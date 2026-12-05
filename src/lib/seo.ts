@@ -786,14 +786,44 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'BUET admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
     crumbEn: 'BUET Admission',
   },
-  '/admissions/engineering/ckruet': {
-    title: 'CKRUET ভর্তি — প্রকৌশল গুচ্ছ | Eduvelto',
+  '/admissions/engineering/ruet': {
+    title: 'RUET ভর্তি — রাজশাহী প্রকৌশল | Eduvelto',
     description:
-      'CKRUET প্রকৌশল গুচ্ছ ভর্তি প্রস্তুতির কাঠামো — সিলেবাস, প্রশ্নের ধরন ও প্রশ্নের অবস্থা সত্যভাবে দেখানো হয়।',
-    crumb: 'CKRUET ভর্তি',
-    titleEn: 'CKRUET Admission — Engineering Cluster | Eduvelto',
+      'RUET ভর্তি পরীক্ষা ২০২৫–২৬ — ৪০০ নম্বরের MCQ, গণিত/পদার্থবিজ্ঞান/রসায়ন ১২০ করে, ইংরেজি ৪০; অফিসিয়াল সার্কুলার অনুযায়ী যাচাইকৃত ধরন।',
+    crumb: 'RUET ভর্তি',
+    titleEn: 'RUET Admission — Rajshahi Engineering | Eduvelto',
     descriptionEn:
-      'CKRUET engineering cluster admission preparation — syllabus, question pattern and verified-question coverage, shown honestly.',
+      'RUET admission test 2025–26 — 400-mark MCQ, Mathematics/Physics/Chemistry 120 each, English 40; pattern verified against the official circular.',
+    crumbEn: 'RUET Admission',
+  },
+  '/admissions/engineering/cuet': {
+    title: 'CUET ভর্তি — চট্টগ্রাম প্রকৌশল | Eduvelto',
+    description:
+      'CUET ভর্তি পরীক্ষা ২০২৫–২৬ — ৫০০ নম্বরের MCQ, গণিত/পদার্থবিজ্ঞান/রসায়ন ১৫০ করে, ইংরেজি ৫০; অফিসিয়াল সার্কুলার অনুযায়ী যাচাইকৃত ধরন।',
+    crumb: 'CUET ভর্তি',
+    titleEn: 'CUET Admission — Chittagong Engineering | Eduvelto',
+    descriptionEn:
+      'CUET admission test 2025–26 — 500-mark MCQ, Mathematics/Physics/Chemistry 150 each, English 50; pattern verified against the official circular.',
+    crumbEn: 'CUET Admission',
+  },
+  '/admissions/engineering/kuet': {
+    title: 'KUET ভর্তি — খুলনা প্রকৌশল | Eduvelto',
+    description:
+      'KUET ভর্তি পরীক্ষা ২০২৫–২৬ — ৫০০ নম্বরের MCQ, গণিত/পদার্থবিজ্ঞান/রসায়ন ১৫০ করে, ইংরেজি ৫০; অফিসিয়াল সার্কুলার অনুযায়ী যাচাইকৃত ধরন।',
+    crumb: 'KUET ভর্তি',
+    titleEn: 'KUET Admission — Khulna Engineering | Eduvelto',
+    descriptionEn:
+      'KUET admission test 2025–26 — 500-mark MCQ, Mathematics/Physics/Chemistry 150 each, English 50; pattern verified against the official circular.',
+    crumbEn: 'KUET Admission',
+  },
+  '/admissions/engineering/ckruet': {
+    title: 'CKRUET ভর্তি পরীক্ষা বন্ধ — RUET, CUET, KUET আলাদা পরীক্ষা | Eduvelto',
+    description:
+      'CKRUET সম্মিলিত ভর্তি পরীক্ষা ২০২৫–২৬ থেকে আর হয় না — RUET, CUET ও KUET এখন আলাদা পরীক্ষা নেয়। তিনটি পাতার লিংক এখানে।',
+    crumb: 'CKRUET ভর্তি',
+    titleEn: 'CKRUET Admission Test Discontinued — RUET, CUET, KUET Hold Separate Tests | Eduvelto',
+    descriptionEn:
+      'The combined CKRUET admission test no longer runs from 2025–26 — RUET, CUET and KUET now hold separate tests. Links to all three pages are here.',
     crumbEn: 'CKRUET Admission',
   },
   '/admissions/gst/a': {

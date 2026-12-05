@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "Chemistry",
   "subjectBn": "রসায়ন",
-  "count": 25,
+  "count": 70,
   "questions": [
     {
       "id": "ADMQ-DU091",
@@ -681,6 +681,1221 @@
       "explanation": "NaOH is caustic soda.",
       "topic": "Chemistry 1st — Bases",
       "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-193",
+      "questionText": "নিচের কোনটি গ্যাস ক্রোমাটোগ্রাফিতে বাহক গ্যাস হিসেবে ব্যবহার করা হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N₂"
+        },
+        {
+          "letter": "B",
+          "text": "H₂"
+        },
+        {
+          "letter": "C",
+          "text": "He"
+        },
+        {
+          "letter": "D",
+          "text": "O₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর O₂। গ্যাস ক্রোমাটোগ্রাফিতে বাহক হিসেবে N₂, H₂, He গ্যাস ব্যবহৃত হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-194",
+      "questionText": "নিচের কোন ক্ষেত্রে ব্যাপন সর্বাধিক হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5°C-এ কার্বন মনোক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "35°C এ কার্বন মনোক্সাইড"
+        },
+        {
+          "letter": "C",
+          "text": "5°C-এ নিয়ন"
+        },
+        {
+          "letter": "D",
+          "text": "35°C এ নিয়ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 35°C এ নিয়ন। ব্যাপন হার r ∝ 1/√(আণবিক ভর); তাপমাত্রা বাড়লে ব্যাপন হার বাড়ে। Ne হালকা, তাই 35°C এ নিয়নের ব্যাপন সর্বাধিক।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-195",
+      "questionText": "নিচের কোন কার্বোক্যাটায়নটি সবচেয়ে বেশি স্থিতিশীল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "⁺CH₃"
+        },
+        {
+          "letter": "B",
+          "text": "(CH₃)₂⁺CH"
+        },
+        {
+          "letter": "C",
+          "text": "H₂C⁺–CH₃"
+        },
+        {
+          "letter": "D",
+          "text": "(CH₃)₃C⁺"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর (CH₃)₃C⁺। স্থিতিশীলতার ক্রম: 3° > 2° > 1° > H₃C⁺; (CH₃)₃C⁺ হলো 3° কার্বোক্যাটায়ন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-196",
+      "questionText": "α, β এবং γ কণাগুলোর চার্জ, যথাক্রমে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2, +1 and 0"
+        },
+        {
+          "letter": "B",
+          "text": "+1, −1 and 0"
+        },
+        {
+          "letter": "C",
+          "text": "−1, +1 and 0"
+        },
+        {
+          "letter": "D",
+          "text": "+2, −1 and 0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর +2, −1 and 0। α কণা = He²⁺ (+2), β কণা = গতিশীল ইলেকট্রন (−1), γ রশ্মি চার্জহীন (0)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-197",
+      "questionText": "নিচের কোন যৌগটি সিস-ট্রান্স সমাণুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₆H₅CHBrCl"
+        },
+        {
+          "letter": "B",
+          "text": "ClCH=CHCl"
+        },
+        {
+          "letter": "C",
+          "text": "CH₂=CH₂"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃CH(OH)COOH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ClCH=CHCl। ClCH=CHCl এর প্রতিটি কার্বনে ভিন্ন দুটি গ্রুপ আছে; তাই সিস-1,2-ডাইক্লোরো ইথিন ও ট্রান্স-1,2-ডাইক্লোরো ইথিন পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-198",
+      "questionText": "যদি ইথাইল বেনজিনকে KMnO₄ এর সাথে তাপ দেওয়া হয়, তবে নিচের কোনটি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেনজিন (Benzene)"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজোয়িক এসিড (Benzoic acid)"
+        },
+        {
+          "letter": "C",
+          "text": "টলুইন (Toluene)"
+        },
+        {
+          "letter": "D",
+          "text": "ইথেন (Ethane)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর বেনজোয়িক এসিড (Benzoic acid)। পার্শ্বশৃঙ্খলযুক্ত অ্যালকাইল বেনজিন KMnO₄ দ্বারা জারিত হয়ে বেনজোয়িক এসিড (C₆H₅COOH) উৎপন্ন করে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-199",
+      "questionText": "CO₂-এর সমইলেকট্রন বিশিষ্ট আয়নটি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NO⁻"
+        },
+        {
+          "letter": "B",
+          "text": "O₃⁻"
+        },
+        {
+          "letter": "C",
+          "text": "ClO⁻"
+        },
+        {
+          "letter": "D",
+          "text": "N₃⁻"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর N₃⁻। CO₂ এ ইলেকট্রন সংখ্যা = 6 + 2×8 = 22; N₃⁻ এ = 3×7 + 1 = 22; অন্যগুলো: NO⁻ = 16, O₃⁻ = 25, ClO⁻ = 26।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-200",
+      "questionText": "NH₄⁺ আয়নের উপস্থিতি নির্ণয়ে ব্যবহৃত বিকারকটি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "K₄[Fe(CN)₆]"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH, K₂HgI₄"
+        },
+        {
+          "letter": "D",
+          "text": "(NH₄)₂C₂O₄"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর NaOH, K₂HgI₄। NH₄⁺ আয়ন নেসলার দ্রবণ (K₂HgI₄ এর ক্ষারীয় দ্রবণ) এর সাথে বিক্রিয়া করে অ্যামোনিয়া মারকিউরিক আয়োডাইডের লালচে বাদামি অধঃক্ষেপ সৃষ্টি করে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-201",
+      "questionText": "R_H রিডবার্গ ধ্রুবক হলে, হাইড্রোজেন বর্ণালীর বামার সিরিজের ২য় লাইনের তরঙ্গদৈর্ঘ্য কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36R_H/5"
+        },
+        {
+          "letter": "B",
+          "text": "16/(3R_H)"
+        },
+        {
+          "letter": "C",
+          "text": "3R_H/16"
+        },
+        {
+          "letter": "D",
+          "text": "5/(36R_H)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 16/(3R_H)। বামার সিরিজের ২য় লাইনে n₁ = 2, n₂ = 4; 1/λ = R_H(1/2² − 1/4²) ⇒ λ = 16/(3R_H)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-202",
+      "questionText": "100 mL 0.2 M Na₂CO₃ জলীয় দ্রবণকে প্রশমিত করতে কত আয়তনের 0.4 M HCl প্রয়োজন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50.0 mL"
+        },
+        {
+          "letter": "B",
+          "text": "25.0 mL"
+        },
+        {
+          "letter": "C",
+          "text": "100.0 mL"
+        },
+        {
+          "letter": "D",
+          "text": "10.0 mL"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 100.0 mL। 2HCl + Na₂CO₃ → 2NaCl + CO₂ + H₂O; 2 × 100 × 0.2 = 1 × 0.4 × V ⇒ V = 100 mL।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-203",
+      "questionText": "নিচের কোন বিক্রিয়াটির Kp ও Kc এর মান সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)"
+        },
+        {
+          "letter": "B",
+          "text": "PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)"
+        },
+        {
+          "letter": "C",
+          "text": "I₂(g) + H₂(g) ⇌ 2HI(g)"
+        },
+        {
+          "letter": "D",
+          "text": "N₂O₄(g) ⇌ 2NO₂(g)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর I₂(g) + H₂(g) ⇌ 2HI(g)। Kp = Kc(RT)^Δn; বিক্রিয়ক ও উৎপাদের মোট মোলসংখ্যা সমান হলে Δn = 0, তাই Kp = Kc। I₂ + H₂ ⇌ 2HI এ Δn = 2 − 2 = 0।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-204",
+      "questionText": "Zn²⁺(aq)|Zn(s) ও Ag⁺(aq)|Ag(s) তড়িৎদ্বারের বিজারণ বিভব যথাক্রমে −0.76 V এবং +0.80 V। এই তড়িৎদ্বার দুটি দ্বারা তৈরি কোষের মোট বিভব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−0.04 V"
+        },
+        {
+          "letter": "B",
+          "text": "+0.04 V"
+        },
+        {
+          "letter": "C",
+          "text": "−1.56 V"
+        },
+        {
+          "letter": "D",
+          "text": "+1.56 V"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর +1.56 V। Zn বিজারক (অ্যানোড), Ag⁺ জারক (ক্যাথোড); E°cell = −(−0.76) + 0.80 = +1.56 V।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-205",
+      "questionText": "দুধ থেকে ছানা তৈরির প্রক্রিয়া হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্দ্রবিশ্লেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "গাঁজন"
+        },
+        {
+          "letter": "C",
+          "text": "কোয়াগুলেশন"
+        },
+        {
+          "letter": "D",
+          "text": "জারণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর কোয়াগুলেশন। দুধ কলয়েডধর্মী পদার্থ; এতে কোয়াগুলেটিং এজেন্ট যোগ করলে এটি জমাট বেঁধে ছানা তৈরি করে, তাই এটি কোয়াগুলেশন প্রক্রিয়া।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-206",
+      "questionText": "CH₂=CH–CH=CH₂ -এর কার্বন পরমাণুসমূহের সংকরায়ন কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp², sp"
+        },
+        {
+          "letter": "B",
+          "text": "sp, sp³"
+        },
+        {
+          "letter": "C",
+          "text": "sp²"
+        },
+        {
+          "letter": "D",
+          "text": "sp, sp², sp³"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর sp²। প্রতিটি কার্বনে একটি দ্বিবন্ধন আছে; তাই প্রতিটি কার্বন sp² সংকরিত।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-207",
+      "questionText": "নিচের কোন যৌগে সর্বাপেক্ষা শক্তিশালী হাইড্রোজেন বন্ধন রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂O"
+        },
+        {
+          "letter": "B",
+          "text": "H₂S"
+        },
+        {
+          "letter": "C",
+          "text": "HF"
+        },
+        {
+          "letter": "D",
+          "text": "NH₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর HF। O, S, F ও N এর তড়িৎ ঋণাত্মকতা যথাক্রমে 3.5, 2.5, 4.0, 3.0। H-বন্ধনের শক্তিক্রম: H…F > H…O > H…N; F এর তড়িৎ ঋণাত্মকতা বেশি, তাই HF এর H-বন্ধন সবচেয়ে শক্তিশালী।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-103",
+      "questionText": "2.5 গ্রাম CaCO₃ থেকে NTP-তে কী পরিমাণ CO₂ উৎপন্ন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "22.4 L"
+        },
+        {
+          "letter": "B",
+          "text": "0.56 L"
+        },
+        {
+          "letter": "C",
+          "text": "5.6 L"
+        },
+        {
+          "letter": "D",
+          "text": "11.2 L"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 0.56 L। 2.5 g CaCO₃ = 0.025 mol; উৎপন্ন CO₂ = 0.025 × 22.4 = 0.56 L।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-104",
+      "questionText": "Al₂Cl₆ অণুতে সমযোজী ও সন্নিবেশ সমযোজী বন্ধনের সংখ্যা যথাক্রমে কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 and 4"
+        },
+        {
+          "letter": "B",
+          "text": "6 and 3"
+        },
+        {
+          "letter": "C",
+          "text": "6 and 2"
+        },
+        {
+          "letter": "D",
+          "text": "7 and 0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 6 and 2। Al₂Cl₆-এ মোট ৮টি বন্ধন: ৬টি সমযোজী ও ২টি সন্নিবেশ সমযোজী।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-105",
+      "questionText": "কোনটি ওজোনস্তর ক্ষয়ের জন্য দায়ী নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO"
+        },
+        {
+          "letter": "B",
+          "text": "CFC-12"
+        },
+        {
+          "letter": "C",
+          "text": "CCl₄"
+        },
+        {
+          "letter": "D",
+          "text": "UV radiation"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর CO। CO ওজোনস্তর ক্ষয়ের জন্য দায়ী নয়; CFC ও CCl₄ ক্লোরিন মুক্ত করে ওজোন ভাঙে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-106",
+      "questionText": "R-CO-R → R-CH₂-R পরিবর্তনের জন্য কোন বিকারকটি প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sn/HCl"
+        },
+        {
+          "letter": "B",
+          "text": "Zn-Hg/HCl"
+        },
+        {
+          "letter": "C",
+          "text": "LiAlH₄"
+        },
+        {
+          "letter": "D",
+          "text": "KMnO₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Zn-Hg/HCl। ক্লেমেনসন বিজারণে (Zn-Hg/HCl) কিটোনের C=O মূলক CH₂-তে পরিণত হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-107",
+      "questionText": "নিচের কোন জোড়া যৌগে সমআয়ন প্রভাব বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄, HCl"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl, CH₃Cl"
+        },
+        {
+          "letter": "C",
+          "text": "H₂S, HCl"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl₂, C₆H₅Cl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর H₂S, HCl। H₂S ও HCl উভয়েই H⁺ আয়ন দেয়, তাই সম-আয়ন প্রভাব দেখা যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-108",
+      "questionText": "Al(OH)₃ এর দ্রাব্যতা যদি 's' হয় তবে এর দ্রাব্যতা গুণাঙ্কের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "27s²"
+        },
+        {
+          "letter": "B",
+          "text": "s⁴"
+        },
+        {
+          "letter": "C",
+          "text": "3s⁴"
+        },
+        {
+          "letter": "D",
+          "text": "27s⁴"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 27s⁴। Al(OH)₃ ⇌ Al³⁺ + 3OH⁻; Ksp = s × (3s)³ = 27s⁴।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-109",
+      "questionText": "গলিত CaCl₂ এর মধ্য দিয়ে 1F তড়িৎ চালনা করলে ক্যাথোডে কত গ্রাম Ca ধাতু জমা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20.0 g"
+        },
+        {
+          "letter": "B",
+          "text": "40.0 g"
+        },
+        {
+          "letter": "C",
+          "text": "80.0 g"
+        },
+        {
+          "letter": "D",
+          "text": "35.5 g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 20.0 g। Ca²⁺ + 2e⁻ → Ca; 1F-এ জমা হয় 40/2 = 20 g Ca।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-110",
+      "questionText": "NH₃, RNH₂, R₂NH যৌগগুলির ক্ষার-ধর্ম প্রদর্শনের ক্রম হচ্ছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₃ > RNH₂ > R₂NH"
+        },
+        {
+          "letter": "B",
+          "text": "R₂NH > RNH₂ >NH₃"
+        },
+        {
+          "letter": "C",
+          "text": "NH₃ > R₂NH > RNH₂"
+        },
+        {
+          "letter": "D",
+          "text": "RNH₂> NH₃ > R₂NH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর R₂NH > RNH₂ >NH₃। জলীয় দ্রবণে ক্ষারকত্ব: R₂NH > RNH₂ > NH₃ (অ্যালকাইল মূলকের +I প্রভাব)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-111",
+      "questionText": "100 mL NaOH এর দ্রবণে 0.5 g NaOH আছে। এই দ্রবণের ঘনমাত্রা ppm এককে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50000"
+        },
+        {
+          "letter": "B",
+          "text": "50"
+        },
+        {
+          "letter": "C",
+          "text": "500"
+        },
+        {
+          "letter": "D",
+          "text": "5000"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 5000। 0.5 g/100 mL = 5 g/L = 5000 mg/L = 5000 ppm।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-112",
+      "questionText": "কোনটি ফেলিং দ্রবণের সাথে বিক্রিয়া করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCOOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃COOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃CH(OH)CH₃"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃COCH₃"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর HCOOH। ফরমিক এসিডে (HCOOH) অ্যালডিহাইড মূলক থাকায় এটি ফেলিং দ্রবণকে বিজারিত করে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-113",
+      "questionText": "25° তাপমাত্রায় পানির pH ও pOH উভয়ই 7.0 হলে অধিক তাপমাত্রায় নিচের কোন সম্পর্কটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pH < 7.0; pOH < 7.0"
+        },
+        {
+          "letter": "B",
+          "text": "pH < 7.0; pOH > 7.0"
+        },
+        {
+          "letter": "C",
+          "text": "pH > 7.0; pOH < 7.0"
+        },
+        {
+          "letter": "D",
+          "text": "pH > 7.0; pOH > 7.0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর pH < 7.0; pOH < 7.0। তাপমাত্রা বাড়লে Kw বাড়ে, তাই নিরপেক্ষ পানিতে pH ও pOH উভয়ই 7-এর কম হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-114",
+      "questionText": "(NH₄)₃[Fe(CN)₆] যৌগে আয়রনের জারণ মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+5"
+        },
+        {
+          "letter": "B",
+          "text": "+4"
+        },
+        {
+          "letter": "C",
+          "text": "+3"
+        },
+        {
+          "letter": "D",
+          "text": "+2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর +3। (NH₄)₃[Fe(CN)₆]: 3(+1) + x + 6(−1) = 0 → x = +3।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-115",
+      "questionText": "কোন যৌগের কার্বনে একাধিক ধরনের সংকরণ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1, 3- butadiene (1, 3-বিউটাডাইন)"
+        },
+        {
+          "letter": "B",
+          "text": "Cyclohexane (সাইক্লোহেক্সেন)"
+        },
+        {
+          "letter": "C",
+          "text": "Vinylbenzene (ভিনাইলবেনজিন)"
+        },
+        {
+          "letter": "D",
+          "text": "1, 2-butadiene (1, 2-বিউটাডাইন)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 1, 2-butadiene (1, 2-বিউটাডাইন)। 1,2-বিউটাডাইনে (CH₂=C=CH–CH₃) sp², sp ও sp³ তিন ধরনের সংকরণ আছে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-116",
+      "questionText": "কোন বিক্রিয়ায় এনথালাপির পরিবর্তন সর্বনিম্ন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃COOH(aq) + NaOH(aq) → CH₃COONa(aq) + H₂O(l)"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃COOH(aq) + NH₄OH(aq) → CH₃COONH₄(aq) + H₂O(l)"
+        },
+        {
+          "letter": "C",
+          "text": "HCl(aq) + NH₄OH(aq) → NH₄Cl(aq) + H₂O(l)"
+        },
+        {
+          "letter": "D",
+          "text": "HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর CH₃COOH(aq) + NH₄OH(aq) → CH₃COONH₄(aq) + H₂O(l)। দুর্বল এসিড (CH₃COOH) ও দুর্বল ক্ষারের (NH₄OH) প্রশমনে আয়নীকরণে শক্তি ব্যয় হয়, তাই প্রশমন তাপ সর্বনিম্ন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-117",
+      "questionText": "Sc মৌলের 3d¹ ইলেকট্রনটির কোয়ান্টাম সংখ্যার সম্ভাব্য সেট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(3, 2, 0, +½)"
+        },
+        {
+          "letter": "B",
+          "text": "(3, 1, 0, +½)"
+        },
+        {
+          "letter": "C",
+          "text": "(3, 1, 0, −½)"
+        },
+        {
+          "letter": "D",
+          "text": "(3, 0, 0, +½)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর (3, 2, 0, +½)। Sc (21): …4s² 3d¹। d-অরবিটালে n = 3, l = 2; m হতে পারে −2…+2 (যেমন 0), s = +½ — তাই (3, 2, 0, +½)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-013",
+      "questionText": "সমুদ্র পৃষ্ঠ হতে 15 কি.মি. থেকে 50 কি.মি. পর্যন্ত বায়ুমণ্ডলের স্তরকে বলা হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমণ্ডল"
+        },
+        {
+          "letter": "B",
+          "text": "মেসোমণ্ডল"
+        },
+        {
+          "letter": "C",
+          "text": "স্ট্র্যাটোমণ্ডল"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রপোমণ্ডল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর স্ট্র্যাটোমণ্ডল। ট্রপোমণ্ডলের উপরে প্রায় 15–50 km পর্যন্ত স্তর স্ট্র্যাটোমণ্ডল, যেখানে ওজোন স্তর থাকে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-014",
+      "questionText": "একটি নির্দেশকের pKin এর মান 9.3 হলে নির্দেশকটি কোন টাইট্রেশনের জন্য সর্বোত্তম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl + NH₄OH"
+        },
+        {
+          "letter": "B",
+          "text": "HCOOH + NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃COOH + NH₄OH"
+        },
+        {
+          "letter": "D",
+          "text": "HCOOH + Na₂CO₃"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর HCOOH + NaOH। pKin 9.3 (ফেনলফথ্যালিন-সদৃশ) নির্দেশক ক্ষারীয় সমতুল্য বিন্দুর দুর্বল এসিড–তীব্র ক্ষার টাইট্রেশনে উপযোগী।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-015",
+      "questionText": "নিচের কোন অণুটির সামগ্রিক ডাইপোল সর্বাধিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Br₂C=CBr₂"
+        },
+        {
+          "letter": "B",
+          "text": "COCl₂"
+        },
+        {
+          "letter": "C",
+          "text": "HCHO"
+        },
+        {
+          "letter": "D",
+          "text": "BF₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর HCHO। Br₂C=CBr₂ ও BF₃ প্রতিসম (ডাইপোল শূন্য); COCl₂ এ C–Cl ডাইপোল C=O এর বিপরীতে কাজ করে, তাই HCHO এর ডাইপোল (≈2.3 D) সর্বাধিক।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-016",
+      "questionText": "কোন যৌগটি জলীয় ব্রোমিন দ্রবণের সাথে বিক্রিয়া করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃CH=CH₂"
+        },
+        {
+          "letter": "B",
+          "text": "C₆H₅OH"
+        },
+        {
+          "letter": "C",
+          "text": "C₆H₅NH₂"
+        },
+        {
+          "letter": "D",
+          "text": "C₆H₅CH₃"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর C₆H₅CH₃। প্রোপিন যুত বিক্রিয়া এবং ফেনল ও অ্যানিলিন প্রতিস্থাপন বিক্রিয়া দেয়; টলুইন ব্রোমিন পানির সাথে বিক্রিয়া করে না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-017",
+      "questionText": "নিচের কোন আয়নের ঘনমাত্রায় Zn(s)/Zn²⁺(aq) || Fe³⁺(aq)/Fe²⁺(aq), Pt(s) সেলের বিভব, এর প্রমাণ সেল বিভবের চেয়ে বেশি? (অন্যান্য আয়ন 1 M)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[Zn²⁺] = 1.0 M"
+        },
+        {
+          "letter": "B",
+          "text": "[Zn²⁺] = 1.1 M"
+        },
+        {
+          "letter": "C",
+          "text": "[Fe³⁺] = 1.1 M"
+        },
+        {
+          "letter": "D",
+          "text": "[Fe²⁺] = 1.1 M"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর [Fe³⁺] = 1.1 M। নার্নস্ট সমীকরণে E = E° − (0.0592/2)log([Zn²⁺][Fe²⁺]²/[Fe³⁺]²); বিক্রিয়ক Fe³⁺ বাড়ালে Q < 1 হয় এবং E > E°।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-018",
+      "questionText": "(NH₄)₂CO₃ →(Δ) 2NH₃ + CO₂ + H₂O এই বিক্রিয়ায় CO₃²⁻ আয়ন কী হিসাবে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জারক"
+        },
+        {
+          "letter": "B",
+          "text": "বিজারক"
+        },
+        {
+          "letter": "C",
+          "text": "এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ক্ষার। CO₃²⁻ আয়ন NH₄⁺ থেকে প্রোটন গ্রহণ করে, তাই এটি ক্ষার (ব্রনস্টেড ক্ষারক)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-019",
+      "questionText": "কোন যৌগটি সবচেয়ে বেশি অ্যাসিডিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH≡CH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₂=CH₂"
+        },
+        {
+          "letter": "C",
+          "text": "C₆H₆"
+        },
+        {
+          "letter": "D",
+          "text": "CH₄"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর CH≡CH। sp কার্বনে s-বৈশিষ্ট্য বেশি (50%) বলে অ্যাসিটিলিনের H সবচেয়ে অম্লীয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-020",
+      "questionText": "হাইড্রাজিন (N₂H₄) অণুতে ∠HNH বন্ধন কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105°"
+        },
+        {
+          "letter": "B",
+          "text": "107°"
+        },
+        {
+          "letter": "C",
+          "text": "109.5°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 107°। প্রতিটি N sp³ সংকরিত এবং একটি নিঃসঙ্গ জোড় আছে, তাই NH₃ এর মতো বন্ধন কোণ প্রায় 107°।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-021",
+      "questionText": "নিচের বিক্রিয়াটির নাম কী? CH₃CONH₂ + Br₂ + 4KOH →(Δ) CH₃NH₂ + 2KBr + K₂CO₃ + 2H₂O",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হফম্যান ক্ষুদ্রাংশকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "স্যান্ডমেয়ার বিক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "উর্টজ-ফিটিগ বিক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লিমেনসেন বিজারণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর হফম্যান ক্ষুদ্রাংশকরণ। অ্যামাইড থেকে এক কার্বন কম প্রাইমারি অ্যামিন তৈরির এই বিক্রিয়া হফম্যান ক্ষুদ্রাংশকরণ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-022",
+      "questionText": "সর্বনিম্ন কত কার্বনের অ্যালকিন আলোক সমাণুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 6। 3-মিথাইল-1-পেন্টিন (CH₂=CH–CH(CH₃)–C₂H₅) এ একটি কাইরাল কার্বন আছে, তাই সর্বনিম্ন 6 কার্বন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-023",
+      "questionText": "কোন যৌগটি টোটোমারিজম দেখায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃COCH₃"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃CH₂CH₂OH"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃CH=CH₂"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃CH₂COOH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর CH₃COCH₃। অ্যাসিটোনে α-হাইড্রোজেন থাকায় কিটো-ইনল টোটোমারিজম ঘটে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-024",
+      "questionText": "নির্দিষ্ট আয়তনের প্রমাণ দ্রবণ তৈরিতে নিচের কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যুরেট"
+        },
+        {
+          "letter": "B",
+          "text": "পিপেট"
+        },
+        {
+          "letter": "C",
+          "text": "মেজারিং সিলিন্ডার"
+        },
+        {
+          "letter": "D",
+          "text": "আয়তনিক ফ্লাস্ক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর আয়তনিক ফ্লাস্ক। নির্দিষ্ট আয়তনের প্রমাণ দ্রবণ তৈরিতে আয়তনিক ফ্লাস্ক (volumetric flask) ব্যবহৃত হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-025",
+      "questionText": "নিচের কোন আয়নটিতে শুধুমাত্র একটি নিঃসঙ্গ ইলেকট্রন জোড় আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃⁺"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃⁻"
+        },
+        {
+          "letter": "C",
+          "text": "NH₂⁻"
+        },
+        {
+          "letter": "D",
+          "text": "NH₄⁺"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর CH₃⁻। CH₃⁻ এ কার্বনে একটি নিঃসঙ্গ জোড়; CH₃⁺ ও NH₄⁺ এ নেই, NH₂⁻ এ দুটি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-026",
+      "questionText": "কোন d-অরবিটালগুলো অক্ষ বরাবর অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "d(x²−y²), d(z²)"
+        },
+        {
+          "letter": "B",
+          "text": "d(xy), d(z²)"
+        },
+        {
+          "letter": "C",
+          "text": "d(yz), d(x²−y²)"
+        },
+        {
+          "letter": "D",
+          "text": "d(xy), d(xz)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর d(x²−y²), d(z²)। d(x²−y²) ও d(z²) অরবিটালের লোব অক্ষ বরাবর থাকে; বাকিগুলো অক্ষের মাঝখানে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-027",
+      "questionText": "একই তাপমাত্রা ও চাপে কোন গ্যাসের 1.0 g গ্রাম সবচেয়ে বেশি আয়তন দখল করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N₂"
+        },
+        {
+          "letter": "B",
+          "text": "O₂"
+        },
+        {
+          "letter": "C",
+          "text": "NH₃"
+        },
+        {
+          "letter": "D",
+          "text": "Ar"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর NH₃। সমান ভরে আণবিক ভর যত কম মোল সংখ্যা তত বেশি; NH₃ (17) এর আণবিক ভর সবচেয়ে কম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
       "source": ""
     }
   ]

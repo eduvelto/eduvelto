@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 285,
+  "count": 422,
   "questions": [
     {
       "id": "JOBQ-D260",
@@ -5335,6 +5335,3084 @@
       }
     },
     {
+      "id": "PYQ-BANK22BB-026",
+      "questionText": "Which of the following is the analogy of WORSHIP: SACRIFICE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Prayer: Temple"
+        },
+        {
+          "letter": "B",
+          "text": "Ritual: Ceremony"
+        },
+        {
+          "letter": "C",
+          "text": "Prediction: Augury"
+        },
+        {
+          "letter": "D",
+          "text": "Faith: Belief"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Worship-এর সঙ্গে Sacrifice যেমন জড়িত, Prediction-এর সঙ্গে তেমনি Augury (ভবিষ্যদ্বাণী)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-027",
+      "questionText": "Which of the following resembles MOCK: IMITATE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "praise : blame"
+        },
+        {
+          "letter": "B",
+          "text": "placate : assuage"
+        },
+        {
+          "letter": "C",
+          "text": "honest : deceit"
+        },
+        {
+          "letter": "D",
+          "text": "brave : coward"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Mock ও Imitate সমার্থক; placate ও assuage-ও সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-028",
+      "questionText": "What is the antonym of the word ABJURE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reject"
+        },
+        {
+          "letter": "B",
+          "text": "Abandon"
+        },
+        {
+          "letter": "C",
+          "text": "Espouse"
+        },
+        {
+          "letter": "D",
+          "text": "Deny"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Abjure অর্থ পরিত্যাগ করা; বিপরীত Espouse (গ্রহণ করা)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-029",
+      "questionText": "Which of the following is the opposite of the word INHIBIT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Prevent"
+        },
+        {
+          "letter": "B",
+          "text": "Restrain"
+        },
+        {
+          "letter": "C",
+          "text": "Forbid"
+        },
+        {
+          "letter": "D",
+          "text": "Encourage"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Inhibit অর্থ বাধা দেওয়া; বিপরীত Encourage।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-030",
+      "questionText": "Select the term that contrasts INTRICATE-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Complex"
+        },
+        {
+          "letter": "B",
+          "text": "Complicated"
+        },
+        {
+          "letter": "C",
+          "text": "Straight forward"
+        },
+        {
+          "letter": "D",
+          "text": "Detailed"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Intricate অর্থ জটিল; বিপরীত Straight forward (সহজ)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-031",
+      "questionText": "Antonym of the word FLAGITIOUS is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wicked"
+        },
+        {
+          "letter": "B",
+          "text": "Innocent"
+        },
+        {
+          "letter": "C",
+          "text": "Criminal"
+        },
+        {
+          "letter": "D",
+          "text": "Guilty"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Flagitious অর্থ জঘন্য; বিপরীত Innocent।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-032",
+      "questionText": "The term ALACRITY is the same as?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Laziness"
+        },
+        {
+          "letter": "B",
+          "text": "Reluctance"
+        },
+        {
+          "letter": "C",
+          "text": "Sadness"
+        },
+        {
+          "letter": "D",
+          "text": "Enthusiasm"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Alacrity অর্থ উৎসাহ; Enthusiasm এর সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-033",
+      "questionText": "Complete the sentence with the appropriate word- ‘The aspiring candidate’s performance in the debate all but ____ any hope he may have had of winning the election’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "supports"
+        },
+        {
+          "letter": "B",
+          "text": "strengthens"
+        },
+        {
+          "letter": "C",
+          "text": "nullifies"
+        },
+        {
+          "letter": "D",
+          "text": "confirms"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'All but' অর্থ প্রায়; বিতর্কে তার পারফরম্যান্স জয়ের আশা প্রায় নষ্ট করে দিয়েছিল—nullifies।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-034",
+      "questionText": "Pick appropriate word and complete the sentence- ‘Philosophical problems arise when people ask question that, though very ____ have certain characteristics in common.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "similar"
+        },
+        {
+          "letter": "B",
+          "text": "diverse"
+        },
+        {
+          "letter": "C",
+          "text": "simple"
+        },
+        {
+          "letter": "D",
+          "text": "clear"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দার্শনিক প্রশ্নগুলো খুব diverse (বিভিন্ন) হলেও কিছু বৈশিষ্ট্যে মিল আছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-035",
+      "questionText": "Fill up the gap of the sentence ‘I am accustomed ____ plain living’ Choosing right preposition.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Accustomed to' সঠিক; accustomed এর পর to বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-036",
+      "questionText": "Fill up the gap of the sentence ‘We must not approve ___ such a conduct’ selecting appropriate preposition.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "of"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Approve of' অর্থ সমর্থন করা; approve এর পর of বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-037",
+      "questionText": "Choose the correct replacement of the underlined portion of the sentence ‘ If I would have known about the traffic jam at the bridge, I would have taken the alternate route’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had I known about"
+        },
+        {
+          "letter": "B",
+          "text": "would I have known about"
+        },
+        {
+          "letter": "C",
+          "text": "if I would have known about"
+        },
+        {
+          "letter": "D",
+          "text": "if I would know about"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অতীতের অসম্ভব শর্তে had I known (inversion) সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-038",
+      "questionText": "Which of the following sentences is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He agreed with my proposal."
+        },
+        {
+          "letter": "B",
+          "text": "He agreed on my proposal."
+        },
+        {
+          "letter": "C",
+          "text": "He agreed to my proposal."
+        },
+        {
+          "letter": "D",
+          "text": "He agreed at my proposal."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Agree to' (প্রস্তাবে সম্মত হওয়া) সঠিক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-039",
+      "questionText": "Identify the correct sentences is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The mobile set is almost same as me."
+        },
+        {
+          "letter": "B",
+          "text": "The mobile set is almost the same as me."
+        },
+        {
+          "letter": "C",
+          "text": "The mobile set is almost the same as mine."
+        },
+        {
+          "letter": "D",
+          "text": "The mobile set is almost same than mine."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'The same as mine' সঠিক গঠন।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-041",
+      "questionText": "Select the appropriate word for expressing the sentence ‘One who cannot be corrected’-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Incurable"
+        },
+        {
+          "letter": "B",
+          "text": "Invincible"
+        },
+        {
+          "letter": "C",
+          "text": "Incorrigible"
+        },
+        {
+          "letter": "D",
+          "text": "Incredible"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যাকে সংশোধন করা যায় না, তাকে Incorrigible বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-042",
+      "questionText": "Decision that cannot be taken back.’ __ the sentence can be expressed by which of the following word?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Irreversible"
+        },
+        {
+          "letter": "B",
+          "text": "Inevitable"
+        },
+        {
+          "letter": "C",
+          "text": "Irrevocable"
+        },
+        {
+          "letter": "D",
+          "text": "Irresistible"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে সিদ্ধান্ত ফেরানো যায় না, তা Irrevocable।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-043",
+      "questionText": "Which of the following spelling is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adultration"
+        },
+        {
+          "letter": "B",
+          "text": "Adultaration"
+        },
+        {
+          "letter": "C",
+          "text": "Adulteration"
+        },
+        {
+          "letter": "D",
+          "text": "Adulteretion"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক বানান Adulteration।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-044",
+      "questionText": "Choose the correct spelling from the following-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rebelious"
+        },
+        {
+          "letter": "B",
+          "text": "Rebellious"
+        },
+        {
+          "letter": "C",
+          "text": "Rebelleous"
+        },
+        {
+          "letter": "D",
+          "text": "Rebelius"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Rebellious।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-045",
+      "questionText": "What is the passive form of the sentence “We teach him a good lesson”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He was taught a good lesson by us."
+        },
+        {
+          "letter": "B",
+          "text": "A good lesson is taught him by us."
+        },
+        {
+          "letter": "C",
+          "text": "He is taught a good lesson by us."
+        },
+        {
+          "letter": "D",
+          "text": "He is being taught a good lesson by us."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Present indefinite-এর passive: He is taught a good lesson by us।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-046",
+      "questionText": "Which of the following words is not a singular?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Radius"
+        },
+        {
+          "letter": "B",
+          "text": "Crisis"
+        },
+        {
+          "letter": "C",
+          "text": "Agenda"
+        },
+        {
+          "letter": "D",
+          "text": "Thesis"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Agenda হলো agendum-এর plural; বাকিগুলো singular।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-047",
+      "questionText": "The phrase “Down-to-earth” means?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arrogant"
+        },
+        {
+          "letter": "B",
+          "text": "Dreamy"
+        },
+        {
+          "letter": "C",
+          "text": "Realistic"
+        },
+        {
+          "letter": "D",
+          "text": "Idealistic"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Down-to-earth' অর্থ বাস্তববাদী (Realistic)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-048",
+      "questionText": "Which of the following is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Twenty miles are a long distance."
+        },
+        {
+          "letter": "B",
+          "text": "Twenty mile is a long distance."
+        },
+        {
+          "letter": "C",
+          "text": "Twenty miles is a long distance."
+        },
+        {
+          "letter": "D",
+          "text": "Twenty miles were a long distance."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দূরত্ব বোঝাতে miles একক হিসেবে singular verb নেয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-049",
+      "questionText": "‘At arm’s length’ means?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Very far"
+        },
+        {
+          "letter": "B",
+          "text": "Very near"
+        },
+        {
+          "letter": "C",
+          "text": "At a distance"
+        },
+        {
+          "letter": "D",
+          "text": "Beyond reach"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'At arm's length' অর্থ হাতের নাগালে, অর্থাৎ খুব কাছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-050",
+      "questionText": "Choose the indirect speech of- Rahim said, ‘I must post the letter’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rahim said that he must post the letter."
+        },
+        {
+          "letter": "B",
+          "text": "Rahim said that he has to post the letter."
+        },
+        {
+          "letter": "C",
+          "text": "Rahim said that he had to post a letter."
+        },
+        {
+          "letter": "D",
+          "text": "Rahim told that he had to post a letter."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Must-এর indirect form had to হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK24OG-026",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: To give currency",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To bestow importance"
+        },
+        {
+          "letter": "B",
+          "text": "To misinterpret"
+        },
+        {
+          "letter": "C",
+          "text": "To make publicly known"
+        },
+        {
+          "letter": "D",
+          "text": "To originate"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To give currency' অর্থ প্রকাশ্যে জানানো।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-027",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: A fool's errand",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A blunder"
+        },
+        {
+          "letter": "B",
+          "text": "An impossible task"
+        },
+        {
+          "letter": "C",
+          "text": "A useless undertaking"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'A fool's errand' অর্থ নিরর্থক কাজ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-028",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: A Greenhorn",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in great hands"
+        },
+        {
+          "letter": "B",
+          "text": "A sore thumb"
+        },
+        {
+          "letter": "C",
+          "text": "Inexperienced"
+        },
+        {
+          "letter": "D",
+          "text": "Hang fire"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'A Greenhorn' অর্থ অনভিজ্ঞ ব্যক্তি।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-029",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: At one's elbow",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Next to someone"
+        },
+        {
+          "letter": "B",
+          "text": "Far away"
+        },
+        {
+          "letter": "C",
+          "text": "Strong grip"
+        },
+        {
+          "letter": "D",
+          "text": "Strong bond"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'At one's elbow' অর্থ কারও পাশে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-030",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: To spill the beans-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To reveal secret information"
+        },
+        {
+          "letter": "B",
+          "text": "To misbehave"
+        },
+        {
+          "letter": "C",
+          "text": "To keep secrets"
+        },
+        {
+          "letter": "D",
+          "text": "To talk irrelevant"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To spill the beans' অর্থ গোপন তথ্য ফাঁস করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-031",
+      "questionText": "Choose the passive form of: Who taught her such things?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Who was she taught such things by?"
+        },
+        {
+          "letter": "B",
+          "text": "She was taught such things by who?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom she was taught such things?"
+        },
+        {
+          "letter": "D",
+          "text": "By whom was she taught such things?"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Who taught her such things?'-এর passive: By whom was she taught such things?",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-032",
+      "questionText": "Choose the passive form of: We hope that we shall win the match.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The match is hoped to be won."
+        },
+        {
+          "letter": "B",
+          "text": "Match winning is our hope."
+        },
+        {
+          "letter": "C",
+          "text": "It is hoped that the match will be won by us."
+        },
+        {
+          "letter": "D",
+          "text": "Winning the match is hoped by us."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'We hope that we shall win the match'-এর passive: It is hoped that the match will be won by us।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-033",
+      "questionText": "Choose the indirect speech of: The Manager said, \"Well, what can I do for you?\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Manager asked what he could do for him."
+        },
+        {
+          "letter": "B",
+          "text": "The Manager wondered what he could do for him."
+        },
+        {
+          "letter": "C",
+          "text": "The Manager wanted to know what he could do for him."
+        },
+        {
+          "letter": "D",
+          "text": "The Manager said that he couldn't do anything for him."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Direct speech-এর indirect রূপ: The Manager wanted to know what he could do for him।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-034",
+      "questionText": "Choose the indirect speech of: He said, \"Can you sing?\" And I said, \"No\".",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He asked me that could I sing and I refused."
+        },
+        {
+          "letter": "B",
+          "text": "He asked me if I could sing and I said that I couldn't."
+        },
+        {
+          "letter": "C",
+          "text": "I denied, when he asked me if l could sing."
+        },
+        {
+          "letter": "D",
+          "text": "He asked me if I could sing and I said no."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হ্যাঁ/না প্রশ্নের indirect speech-এ if বসে: He asked me if I could sing and I said that I couldn't।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-035",
+      "questionText": "Choose the indirect speech of: He said, \"Will you listen to such a man?\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He asked them will you listen to such a man."
+        },
+        {
+          "letter": "B",
+          "text": "He asked them are you listening to such a man."
+        },
+        {
+          "letter": "C",
+          "text": "He asked them whether they would listen to such a man."
+        },
+        {
+          "letter": "D",
+          "text": "He asked them whether they will listen to such a man."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Will-এর indirect রূপ would হয়: He asked them whether they would listen to such a man।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-036",
+      "questionText": "Arrange the parts (P), (Q), (R), (S) to form a complete meaningful sentence: It has been established that (P) Einstein was (Q) although a great scientist (R) weak in arithmetic (S) right from his school days",
+      "options": [
+        {
+          "letter": "A",
+          "text": "QPRS"
+        },
+        {
+          "letter": "B",
+          "text": "QPSR"
+        },
+        {
+          "letter": "C",
+          "text": "RQPS"
+        },
+        {
+          "letter": "D",
+          "text": "SRPQ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক ক্রম QPRS: Although a great scientist, Einstein was weak in arithmetic right from his school days।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-037",
+      "questionText": "Arrange the parts (P), (Q), (R), (S) to form a complete meaningful sentence: Some achievements (P) have made (Q) happier and more comfortable (R) of science (S) human life",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PQRS"
+        },
+        {
+          "letter": "B",
+          "text": "QRSP"
+        },
+        {
+          "letter": "C",
+          "text": "RPSQ"
+        },
+        {
+          "letter": "D",
+          "text": "RSPQ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক ক্রম RPSQ: Some achievements of science have made human life happier and more comfortable।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-038",
+      "questionText": "Arrange the parts (P), (Q), (R), (S) to form a complete meaningful sentence: The man (P) is generally the one (Q) who can work very had (R) when he must work (S) who can play most heartily when he has the chance of playing",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PSQR"
+        },
+        {
+          "letter": "B",
+          "text": "QRPS"
+        },
+        {
+          "letter": "C",
+          "text": "QRSP"
+        },
+        {
+          "letter": "D",
+          "text": "SPQR"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক ক্রম QRPS: The man who can work very hard when he must work is generally the one who can play most heartily when he has the chance of playing।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-039",
+      "questionText": "Arrange the parts (P), (Q), (R), (S) to form a complete meaningful sentence: Reading books (P) is a habit (Q) but also enlarges the mind (R) because it not only increases knowledge (S) which must be cultivated by everybody",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PQSR"
+        },
+        {
+          "letter": "B",
+          "text": "PQRS"
+        },
+        {
+          "letter": "C",
+          "text": "PSRQ"
+        },
+        {
+          "letter": "D",
+          "text": "SRPQ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক ক্রম PSRQ: Reading books is a habit which must be cultivated by everybody because it not only increases knowledge but also enlarges the mind।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-040",
+      "questionText": "Arrange the parts (P), (Q), (R), (S) to form a complete meaningful sentence: Dermatologists tell us (P) that the skin (Q) is a finely laminated coating (R) whose layered nature (S) has inspired comparisons with onions",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PQRS"
+        },
+        {
+          "letter": "B",
+          "text": "PRQS"
+        },
+        {
+          "letter": "C",
+          "text": "PRSQ"
+        },
+        {
+          "letter": "D",
+          "text": "PSRQ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক ক্রম PQRS: Dermatologists tell us that the skin is a finely laminated coating whose layered nature has inspired comparisons with onions।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-041",
+      "questionText": "Choose the word that best fits the blank: Many artists believe that successful imitation, far from being symptomatic of a lack of ______, is the first step in learning to be creative.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "elegance"
+        },
+        {
+          "letter": "B",
+          "text": "resolution"
+        },
+        {
+          "letter": "C",
+          "text": "goodness"
+        },
+        {
+          "letter": "D",
+          "text": "originality"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শূন্যস্থানে originality বসে—অনুকরণ মৌলিকতার অভাবের লক্ষণ নয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-042",
+      "questionText": "Choose the word that best fits the blank: The newborn human infant is not a passive figure, nor an active one, but what might be called an actively _______ one, eagerly attentive as it is to sights and sounds.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adaptive"
+        },
+        {
+          "letter": "B",
+          "text": "selective"
+        },
+        {
+          "letter": "C",
+          "text": "inquisitive"
+        },
+        {
+          "letter": "D",
+          "text": "receptive"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শিশু সক্রিয়ভাবে গ্রহণশীল (receptive)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-043",
+      "questionText": "Choose the word that best fits the blank: In certain forms of discourse i.e. the parable central point of a message can be effectively communicated even though this point is not _______.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "preferred"
+        },
+        {
+          "letter": "B",
+          "text": "explicit"
+        },
+        {
+          "letter": "C",
+          "text": "inferable"
+        },
+        {
+          "letter": "D",
+          "text": "discerned"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বার্তার মূল বিষয়টি স্পষ্ট (explicit) না হলেও তা কার্যকরভাবে পৌঁছে দেওয়া যায়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-044",
+      "questionText": "Choose the word that best fits the blank: While nurturing parents can compensate for adversity, cold or inconsistent parents may ______ it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "exacerbate"
+        },
+        {
+          "letter": "B",
+          "text": "neutralize"
+        },
+        {
+          "letter": "C",
+          "text": "eradicate"
+        },
+        {
+          "letter": "D",
+          "text": "ameliorate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঠান্ডা বা অসঙ্গতিপূর্ণ বাবা-মা প্রতিকূলতা আরও বাড়িয়ে (exacerbate) দিতে পারে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-045",
+      "questionText": "Choose the word that best fits the blank: It is almost always desirable to increase the yield of a crop if ______ increases are not also necessary in energy, labor, and other inputs of crop production.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "predetermined"
+        },
+        {
+          "letter": "B",
+          "text": "commensurate"
+        },
+        {
+          "letter": "C",
+          "text": "compatible"
+        },
+        {
+          "letter": "D",
+          "text": "measured"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফলন বাড়ানো ভালো, যদি আনুপাতিক (commensurate) বাড়তি খরচ না লাগে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-046",
+      "questionText": "Find the part of the sentence that has an error (or 'No error'): (a) For nearly half a century he lived in that village, (b) sharing the joys and sorrows of the people there, but later he left the village and has not (c) been heard of since. (d) No error.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "For nearly half a century"
+        },
+        {
+          "letter": "B",
+          "text": "sharing"
+        },
+        {
+          "letter": "C",
+          "text": "been heard of since"
+        },
+        {
+          "letter": "D",
+          "text": "No error"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Been heard of since' অংশে ভুল আছে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-047",
+      "questionText": "Find the part of the sentence that has an error (or 'No error'): (a) Hardly had he arrived when the (b) house caught fire and everything was (c) reduced to ashes. (d) No error",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hardly had he"
+        },
+        {
+          "letter": "B",
+          "text": "house caught fire"
+        },
+        {
+          "letter": "C",
+          "text": "reduced to ashes"
+        },
+        {
+          "letter": "D",
+          "text": "No error"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাক্যটিতে কোনো ভুল নেই।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-049",
+      "questionText": "Find the part of the sentence that has an error (or 'No error'): The little boy (a) knows how to (b) start engine but does not (c) know to stop it. (d) No error.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "knows how"
+        },
+        {
+          "letter": "B",
+          "text": "start engine"
+        },
+        {
+          "letter": "C",
+          "text": "know to stop it"
+        },
+        {
+          "letter": "D",
+          "text": "No error"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Know to stop it' অংশে ভুল আছে—'know how to stop it' হওয়া উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-050",
+      "questionText": "Find the part of the sentence that has an error (or 'No error'): Knowledge of local language (a) is necessary for bank officers because they (b) are to understand what their (c) customers say. (d) No error",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "they are to understand"
+        },
+        {
+          "letter": "C",
+          "text": "customers say"
+        },
+        {
+          "letter": "D",
+          "text": "No error"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাক্যটিতে কোনো ভুল নেই।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK23SO10-026",
+      "questionText": "Choose the one which best expresses the meaning of the idiom: Hush Money",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Money overdue"
+        },
+        {
+          "letter": "B",
+          "text": "Easy money"
+        },
+        {
+          "letter": "C",
+          "text": "Money earned by wrong means"
+        },
+        {
+          "letter": "D",
+          "text": "Bribe paid to secure silence"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Hush Money অর্থ চুপ করিয়ে রাখার জন্য দেওয়া ঘুষ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-027",
+      "questionText": "Choose the meaning of the idiom: To show the white feather",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To show signs of cowardice"
+        },
+        {
+          "letter": "B",
+          "text": "To seek peace"
+        },
+        {
+          "letter": "C",
+          "text": "To Show arrogance"
+        },
+        {
+          "letter": "D",
+          "text": "To become polite"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'To show the white feather' অর্থ কাপুরুষতার লক্ষণ দেখানো।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-028",
+      "questionText": "Choose the meaning of the idiom: Swan-song",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Music as sweet as a song of birds"
+        },
+        {
+          "letter": "B",
+          "text": "A melodious song in praise of someone"
+        },
+        {
+          "letter": "C",
+          "text": "Praise of a woman by her lover"
+        },
+        {
+          "letter": "D",
+          "text": "Last work of a poet or musician before death"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Swan-song অর্থ কবি বা সংগীতজ্ঞের মৃত্যুর আগের শেষ সৃষ্টি।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-029",
+      "questionText": "Choose the meaning of the idiom: Don't stick your neck out",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Interfere"
+        },
+        {
+          "letter": "B",
+          "text": "Look outside"
+        },
+        {
+          "letter": "C",
+          "text": "Invite trouble unnecessarily"
+        },
+        {
+          "letter": "D",
+          "text": "Move"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'Don't stick your neck out' অর্থ অযথা ঝামেলায় জড়িয়ো না।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-030",
+      "questionText": "Choose the meaning of the idiom: To look down one's nose at",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To backbite"
+        },
+        {
+          "letter": "B",
+          "text": "To show anger"
+        },
+        {
+          "letter": "C",
+          "text": "To insult in the presence of others"
+        },
+        {
+          "letter": "D",
+          "text": "To regard with half-hidden displeasure or contempt"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'To look down one's nose at' অর্থ অবজ্ঞা বা ঘৃণার দৃষ্টিতে দেখা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-031",
+      "questionText": "Choose the passive form of: One should keep one's promise.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One's promise should be kept by us."
+        },
+        {
+          "letter": "B",
+          "text": "One's promise has to be kept."
+        },
+        {
+          "letter": "C",
+          "text": "A promise should be keeping."
+        },
+        {
+          "letter": "D",
+          "text": "A promise should be kept."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'One should keep one's promise'-এর passive: A promise should be kept।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-032",
+      "questionText": "Choose the passive form of: You will have finished this work by tomorrow.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "This work will have been finished tomorrow."
+        },
+        {
+          "letter": "B",
+          "text": "This work will be finished by tomorrow."
+        },
+        {
+          "letter": "C",
+          "text": "This work will finished tomorrow."
+        },
+        {
+          "letter": "D",
+          "text": "This work will have been finished by tomorrow."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Future perfect-এর passive: This work will have been finished by tomorrow।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-033",
+      "questionText": "Choose the passive form of: Please help me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You were requested to help me."
+        },
+        {
+          "letter": "B",
+          "text": "You are being requested to help me."
+        },
+        {
+          "letter": "C",
+          "text": "You are requested to help me."
+        },
+        {
+          "letter": "D",
+          "text": "You have been requested to help me."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অনুরোধের বাক্যের passive: You are requested to help me।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-034",
+      "questionText": "Choose the passive form of: My uncle promised me a present.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A present was promised by my uncle to me."
+        },
+        {
+          "letter": "B",
+          "text": "I was promised a present by my uncle."
+        },
+        {
+          "letter": "C",
+          "text": "I had been promised a present by my uncle."
+        },
+        {
+          "letter": "D",
+          "text": "I was promised by my uncle a present."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুটি object থাকলে ব্যক্তিবাচক object দিয়ে passive হয়: I was promised a present by my uncle।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-035",
+      "questionText": "Choose the passive form of: Why do you waste time?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Why is time wasted by you?"
+        },
+        {
+          "letter": "B",
+          "text": "Why is time been wasted by you?"
+        },
+        {
+          "letter": "C",
+          "text": "Why has time been wasted by you?"
+        },
+        {
+          "letter": "D",
+          "text": "Why is time being wasted by you?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present indefinite প্রশ্নের passive: Why is time wasted by you?",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-036",
+      "questionText": "Choose the most suitable 'one word' for: One who has suddenly gained new wealth, power or prestige.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aristocrat"
+        },
+        {
+          "letter": "B",
+          "text": "Affluent"
+        },
+        {
+          "letter": "C",
+          "text": "Maverick"
+        },
+        {
+          "letter": "D",
+          "text": "Parvenu"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হঠাৎ ধন-সম্পদ বা মর্যাদা পাওয়া ব্যক্তিকে Parvenu বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-037",
+      "questionText": "Choose the most suitable 'one word' for: One who plays a game for pleasure and not professionally.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Veteran"
+        },
+        {
+          "letter": "B",
+          "text": "Player"
+        },
+        {
+          "letter": "C",
+          "text": "Connoisseur"
+        },
+        {
+          "letter": "D",
+          "text": "Amateur"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শখের বশে খেলে এমন ব্যক্তিকে Amateur বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-038",
+      "questionText": "Choose the most suitable 'one word' for: The conclusions derived from experiments showed deviation from the common rule.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Heterogeneity"
+        },
+        {
+          "letter": "B",
+          "text": "Anomaly"
+        },
+        {
+          "letter": "C",
+          "text": "Anonymity"
+        },
+        {
+          "letter": "D",
+          "text": "Strange"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাধারণ নিয়ম থেকে বিচ্যুতিকে Anomaly বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-039",
+      "questionText": "Choose the most suitable 'one word' for: A person who pretends to have more knowledge or skill than he really has.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Renegade"
+        },
+        {
+          "letter": "B",
+          "text": "Apostle"
+        },
+        {
+          "letter": "C",
+          "text": "Charlatan"
+        },
+        {
+          "letter": "D",
+          "text": "Apotheosis"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে নিজের চেয়ে বেশি জ্ঞানী সাজার ভান করে, তাকে Charlatan বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-040",
+      "questionText": "Choose the most suitable 'one word' for: A person's first speech.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Preface"
+        },
+        {
+          "letter": "B",
+          "text": "Maiden"
+        },
+        {
+          "letter": "C",
+          "text": "Opener"
+        },
+        {
+          "letter": "D",
+          "text": "Extempore"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কারও প্রথম বক্তৃতাকে Maiden speech বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-041",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tariff"
+        },
+        {
+          "letter": "B",
+          "text": "Tarriff"
+        },
+        {
+          "letter": "C",
+          "text": "Tarif"
+        },
+        {
+          "letter": "D",
+          "text": "Tarrif"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Tariff।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-042",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sattellite"
+        },
+        {
+          "letter": "B",
+          "text": "Satellite"
+        },
+        {
+          "letter": "C",
+          "text": "Sattelite"
+        },
+        {
+          "letter": "D",
+          "text": "Satelite"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Satellite।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-043",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sovereignty"
+        },
+        {
+          "letter": "B",
+          "text": "Soveriegnty"
+        },
+        {
+          "letter": "C",
+          "text": "Sovereignity"
+        },
+        {
+          "letter": "D",
+          "text": "Soveriegnity"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Sovereignty।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-044",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Commission"
+        },
+        {
+          "letter": "B",
+          "text": "Commisson"
+        },
+        {
+          "letter": "C",
+          "text": "Commision"
+        },
+        {
+          "letter": "D",
+          "text": "Comission"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Commission।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-045",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Incumbent"
+        },
+        {
+          "letter": "B",
+          "text": "Incumbant"
+        },
+        {
+          "letter": "C",
+          "text": "Incambant"
+        },
+        {
+          "letter": "D",
+          "text": "Incambent"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান Incumbent।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-046",
+      "questionText": "Identify the underlined part that must be changed to make the sentence correct: ‘Sooner than he had arrived his friends arranged a reception in his honor in the best hotel in town.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sooner than he had arrived"
+        },
+        {
+          "letter": "B",
+          "text": "arranged"
+        },
+        {
+          "letter": "C",
+          "text": "in his honor in"
+        },
+        {
+          "letter": "D",
+          "text": "the best"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Sooner than he had arrived' অংশে ভুল আছে—সঠিক রূপ 'No sooner had he arrived'।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-047",
+      "questionText": "Identify the underlined part that must be changed to make the sentence correct: ‘The price of crude oil used to be a great deal lower than now, wasn't it?’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "price of"
+        },
+        {
+          "letter": "B",
+          "text": "great"
+        },
+        {
+          "letter": "C",
+          "text": "lower"
+        },
+        {
+          "letter": "D",
+          "text": "wasn't it"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Wasn't it' অংশে ভুল আছে—'used to be' এর tag question 'didn't it' হওয়া উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-048",
+      "questionText": "Identify the underlined part that must be changed to make the sentence correct: ‘If the streets would have been clearly marked it would not have taken us so long to find his house.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would have"
+        },
+        {
+          "letter": "B",
+          "text": "clearly"
+        },
+        {
+          "letter": "C",
+          "text": "would not have"
+        },
+        {
+          "letter": "D",
+          "text": "so long to find his house"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Would have' অংশে ভুল আছে—শর্তবাক্যে 'had been' হওয়া উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-049",
+      "questionText": "Identify the underlined part that must be changed to make the sentence correct: ‘The manager asked the worker why was he again disturbing the schedule of production.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "asked"
+        },
+        {
+          "letter": "B",
+          "text": "was he"
+        },
+        {
+          "letter": "C",
+          "text": "again disturbing"
+        },
+        {
+          "letter": "D",
+          "text": "of production"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Was he' অংশে ভুল আছে—indirect প্রশ্নে 'he was' হওয়া উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-050",
+      "questionText": "Identify the underlined part that must be changed to make the sentence correct: ‘Unless two or more members object to him joining the club, we shall have to accept his application for membership.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Unless"
+        },
+        {
+          "letter": "B",
+          "text": "him joining"
+        },
+        {
+          "letter": "C",
+          "text": "to accept"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Him joining' অংশে ভুল আছে—'his joining' হওয়া উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK22-017",
+      "questionText": "NUMERATOR : DENOMINATOR ::",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Numerator : Fraction"
+        },
+        {
+          "letter": "B",
+          "text": "Dividend : Divisor"
+        },
+        {
+          "letter": "C",
+          "text": "Denominator : Quotient"
+        },
+        {
+          "letter": "D",
+          "text": "Dividend : Remainder"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Numerator ও Denominator যেমন ভগ্নাংশের অংশ, Dividend ও Divisor তেমনি ভাগের অংশ।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-018",
+      "questionText": "Which is the correct spelling?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kindergarden"
+        },
+        {
+          "letter": "B",
+          "text": "Kindergarten"
+        },
+        {
+          "letter": "C",
+          "text": "Kindergarton"
+        },
+        {
+          "letter": "D",
+          "text": "Kinder Garten"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Kindergarten।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-019",
+      "questionText": "Choose the incorrectly spelt word:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pneumonia"
+        },
+        {
+          "letter": "B",
+          "text": "Dysentery"
+        },
+        {
+          "letter": "C",
+          "text": "Typhoide"
+        },
+        {
+          "letter": "D",
+          "text": "Diarrhoea"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Typhoide ভুল বানান; সঠিক বানান Typhoid।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-020",
+      "questionText": "The error in the sentence, ‘One of the recommendation made by him was accepted’ is?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "recommendation"
+        },
+        {
+          "letter": "B",
+          "text": "made"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "accepted"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'One of the' এর পর plural noun বসে, তাই recommendations হবে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-021",
+      "questionText": "We must adapt ourselves ——— all circumstances.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "with"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Adapt to' অর্থ খাপ খাওয়ানো; adapt এর পর to বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-022",
+      "questionText": "I took an aspirin to ———- the pain in my knee.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "alleviate"
+        },
+        {
+          "letter": "B",
+          "text": "increase"
+        },
+        {
+          "letter": "C",
+          "text": "aggravate"
+        },
+        {
+          "letter": "D",
+          "text": "intensify"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Aspirin ব্যথা কমায়; alleviate অর্থ উপশম করা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-023",
+      "questionText": "I was astonished ———– the sad news.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by"
+        },
+        {
+          "letter": "B",
+          "text": "at"
+        },
+        {
+          "letter": "C",
+          "text": "with"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Astonished at' সঠিক; astonished এর পর at বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-024",
+      "questionText": "Find the synonym of the word: PERPETUAL?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Temporary"
+        },
+        {
+          "letter": "B",
+          "text": "Brief"
+        },
+        {
+          "letter": "C",
+          "text": "Everlasting"
+        },
+        {
+          "letter": "D",
+          "text": "Momentary"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Perpetual অর্থ চিরস্থায়ী; Everlasting এর সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-025",
+      "questionText": "What is the opposite word of ‘PLETHORA?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Excess"
+        },
+        {
+          "letter": "B",
+          "text": "Shortage"
+        },
+        {
+          "letter": "C",
+          "text": "Abundance"
+        },
+        {
+          "letter": "D",
+          "text": "Surplus"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plethora অর্থ প্রাচুর্য; এর বিপরীত Shortage।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-026",
+      "questionText": "DEPTH: SEA =",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Length : River"
+        },
+        {
+          "letter": "B",
+          "text": "Width : Ocean"
+        },
+        {
+          "letter": "C",
+          "text": "Breadth : Lake"
+        },
+        {
+          "letter": "D",
+          "text": "Height : Mountain"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সমুদ্রের গভীরতা যেমন Depth, পাহাড়ের উচ্চতা তেমনি Height।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-027",
+      "questionText": "Translate the following sentence into English: ‘আমার যদি পাখির মতো ডানা থাকতো’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Had I the wings of a bird!"
+        },
+        {
+          "letter": "B",
+          "text": "If I had the wings of a bird."
+        },
+        {
+          "letter": "C",
+          "text": "I wish I had wings like a bird."
+        },
+        {
+          "letter": "D",
+          "text": "Would that I had the wings of a bird!"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইচ্ছাসূচক বাক্যে Had I দিয়ে শুরু হয়; সঠিক অনুবাদ Had I the wings of a bird!",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-028",
+      "questionText": "The idiom ‘To break the ice’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to break a promise"
+        },
+        {
+          "letter": "B",
+          "text": "to feel very cold"
+        },
+        {
+          "letter": "C",
+          "text": "to be the first to begin"
+        },
+        {
+          "letter": "D",
+          "text": "to start a quarrel"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'To break the ice' অর্থ প্রথমে কথা বলে জড়তা ভাঙা।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-029",
+      "questionText": "The meaning of the phrase ‘To feather one’s nest’ is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to build a house"
+        },
+        {
+          "letter": "B",
+          "text": "to be selfish"
+        },
+        {
+          "letter": "C",
+          "text": "to decorate one's home"
+        },
+        {
+          "letter": "D",
+          "text": "to save money"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'To feather one's nest' অর্থ নিজের স্বার্থে সম্পদ জমানো, অর্থাৎ স্বার্থপর হওয়া।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-030",
+      "questionText": "No sooner had he reached the station ————–.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "When the train left"
+        },
+        {
+          "letter": "B",
+          "text": "Then the train left"
+        },
+        {
+          "letter": "C",
+          "text": "That the train left"
+        },
+        {
+          "letter": "D",
+          "text": "Than the train left"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "No sooner had... than বসে; সঠিক রূপ Than the train left।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-031",
+      "questionText": "The actor ——— the auditorium before the audience stood up.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had left"
+        },
+        {
+          "letter": "B",
+          "text": "has left"
+        },
+        {
+          "letter": "C",
+          "text": "left"
+        },
+        {
+          "letter": "D",
+          "text": "was leaving"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুটি অতীত ঘটনার আগেরটি past perfect হয়; তাই had left।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-032",
+      "questionText": "‘মন্ত্রের সাধন কিংবা শরীর পতন।’ – সঠিক ইংরেজি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Work or perish"
+        },
+        {
+          "letter": "B",
+          "text": "Do or die"
+        },
+        {
+          "letter": "C",
+          "text": "Try or fail"
+        },
+        {
+          "letter": "D",
+          "text": "Win or lose"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রবাদটির সঠিক ইংরেজি Do or die।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK23SO-026",
+      "questionText": "One who knows everything is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Omnipotent"
+        },
+        {
+          "letter": "B",
+          "text": "Omnipresent"
+        },
+        {
+          "letter": "C",
+          "text": "Omniscient"
+        },
+        {
+          "letter": "D",
+          "text": "Omnivorous"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে সব জানে, তাকে Omniscient বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-027",
+      "questionText": "Habitually silent or talk less is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Loquacious"
+        },
+        {
+          "letter": "B",
+          "text": "Taciturn"
+        },
+        {
+          "letter": "C",
+          "text": "Garrulous"
+        },
+        {
+          "letter": "D",
+          "text": "Verbose"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যে স্বভাবত চুপচাপ বা কম কথা বলে, তাকে Taciturn বলে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-028",
+      "questionText": "Which one of the following spelling is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scintilating"
+        },
+        {
+          "letter": "B",
+          "text": "Scintillating"
+        },
+        {
+          "letter": "C",
+          "text": "Scintillatting"
+        },
+        {
+          "letter": "D",
+          "text": "Sintillating"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Scintillating।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-029",
+      "questionText": "Find the odd word from the given options-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Trifling"
+        },
+        {
+          "letter": "B",
+          "text": "Important"
+        },
+        {
+          "letter": "C",
+          "text": "Significant"
+        },
+        {
+          "letter": "D",
+          "text": "Crucial"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Trifling অর্থ তুচ্ছ; বাকিগুলো গুরুত্বপূর্ণ অর্থে ব্যবহৃত হয়।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-030",
+      "questionText": "What is the passive form of the sentence ‘Have you played football?’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Has football been played by you?"
+        },
+        {
+          "letter": "B",
+          "text": "Have football been played by you?"
+        },
+        {
+          "letter": "C",
+          "text": "Is football played by you?"
+        },
+        {
+          "letter": "D",
+          "text": "Was football played by you?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present perfect-এর passive: Has football been played by you?",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-031",
+      "questionText": "Choose the correct spelling-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ameteur"
+        },
+        {
+          "letter": "B",
+          "text": "Amateur"
+        },
+        {
+          "letter": "C",
+          "text": "Amatuer"
+        },
+        {
+          "letter": "D",
+          "text": "Ammateur"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক বানান Amateur।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-032",
+      "questionText": "‘I already told him about the party’. Here, already is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adjective"
+        },
+        {
+          "letter": "B",
+          "text": "an adverb"
+        },
+        {
+          "letter": "C",
+          "text": "a verb"
+        },
+        {
+          "letter": "D",
+          "text": "a noun"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Already ক্রিয়াকে বিশেষিত করে, তাই এটি adverb।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-033",
+      "questionText": "Choose the correct prefix/suffix from the following-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Unabated"
+        },
+        {
+          "letter": "B",
+          "text": "Unabate"
+        },
+        {
+          "letter": "C",
+          "text": "Abatedly"
+        },
+        {
+          "letter": "D",
+          "text": "Abatement"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Un- উপসর্গ + abated = Unabated (অপ্রশমিত)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-034",
+      "questionText": "Which of the following contrasts FALLOW?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in Use"
+        },
+        {
+          "letter": "B",
+          "text": "Barren"
+        },
+        {
+          "letter": "C",
+          "text": "Uncultivated"
+        },
+        {
+          "letter": "D",
+          "text": "Idle"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Fallow অর্থ পতিত জমি; বিপরীত in Use (ব্যবহারে)।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-035",
+      "questionText": "Which of the following is the opposite of the word INGENIOUS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Clever"
+        },
+        {
+          "letter": "B",
+          "text": "Incompetent"
+        },
+        {
+          "letter": "C",
+          "text": "Skilful"
+        },
+        {
+          "letter": "D",
+          "text": "Creative"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ingenious অর্থ উদ্ভাবনী; বিপরীত Incompetent।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-036",
+      "questionText": "Pick appropriate word and complete the sentence. ‘Taking the time to eat a good breakfast is simply a way to make the morning ___ and the day ___.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "better, easier"
+        },
+        {
+          "letter": "B",
+          "text": "good, easy"
+        },
+        {
+          "letter": "C",
+          "text": "better, easy"
+        },
+        {
+          "letter": "D",
+          "text": "good, easier"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সকাল ও দিনকে better ও easier করা যায়—তুলনামূলক রূপ বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-037",
+      "questionText": "Select from the following and complete the sentence: ‘The police ___ to be alert as the criminal was dangerous.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "was told"
+        },
+        {
+          "letter": "B",
+          "text": "were told"
+        },
+        {
+          "letter": "C",
+          "text": "is told"
+        },
+        {
+          "letter": "D",
+          "text": "are told"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Police plural হিসেবে were told বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-038",
+      "questionText": "Fill in the gap of the sentence from the following choices: ‘I hope you must have ___ by now that failures are the stepping stones of success.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "realize"
+        },
+        {
+          "letter": "B",
+          "text": "realized"
+        },
+        {
+          "letter": "C",
+          "text": "realizing"
+        },
+        {
+          "letter": "D",
+          "text": "realization"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Have-এর পর past participle realized বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-039",
+      "questionText": "Choose appropriate option and complete: ‘The manager ___ to resign because all his proposals were ____ down by his superiors.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "threatened turned"
+        },
+        {
+          "letter": "B",
+          "text": "decided turned"
+        },
+        {
+          "letter": "C",
+          "text": "threatened turning"
+        },
+        {
+          "letter": "D",
+          "text": "forced turned"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ম্যানেজার পদত্যাগের হুমকি (threatened) দিয়েছিলেন, কারণ তার প্রস্তাবগুলো প্রত্যাখ্যাত (turned down) হয়েছিল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-040",
+      "questionText": "Pick appropriate preposition and complete: ‘The man is absorbed ____ meditation.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Absorbed in' সঠিক; absorbed-এর পর in বসে।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-041",
+      "questionText": "Choose appropriate preposition and complete: ‘He was born ____ exactly 2 am.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সময়ের আগে at বসে—born at exactly 2 am।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-042",
+      "questionText": "The term DISINTER is same as-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bury"
+        },
+        {
+          "letter": "B",
+          "text": "Unearth"
+        },
+        {
+          "letter": "C",
+          "text": "Hide"
+        },
+        {
+          "letter": "D",
+          "text": "Cover"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Disinter অর্থ কবর থেকে তোলা; Unearth এর সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-043",
+      "questionText": "The synonym of ENIGMA is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Clarity"
+        },
+        {
+          "letter": "B",
+          "text": "Puzzle"
+        },
+        {
+          "letter": "C",
+          "text": "Simplicity"
+        },
+        {
+          "letter": "D",
+          "text": "Answer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Enigma অর্থ ধাঁধা; Puzzle এর সমার্থক।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-044",
+      "questionText": "Which underlined part of the following sentence has an error? ‘Body temperature is usually highest during the afternoon or evening.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Body"
+        },
+        {
+          "letter": "B",
+          "text": "temperature is usually"
+        },
+        {
+          "letter": "C",
+          "text": "highest"
+        },
+        {
+          "letter": "D",
+          "text": "afternoon or evening"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাক্যে highest অংশে ভুল আছে—এখানে তুলনামূলক রূপ ব্যবহার করা উচিত।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-045",
+      "questionText": "Identify the correct replacement of the underlined portion of the sentence: ‘Aman has the guts to rise from the occasion and come out successful.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to rise to the occasion"
+        },
+        {
+          "letter": "B",
+          "text": "to rise from the occasion"
+        },
+        {
+          "letter": "C",
+          "text": "to rise at the occasion"
+        },
+        {
+          "letter": "D",
+          "text": "to rise in the occasion"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক idiom হলো 'rise to the occasion'।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-046",
+      "questionText": "Identify the correct replacement of the underlined portion of the sentence: ‘As contrasted with the honeybee, the yellow jacket can sting repeatedly without dying and carries a potent venom that can cause intense pain.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "unlike the honeybee"
+        },
+        {
+          "letter": "B",
+          "text": "as contrasted with the honeybee"
+        },
+        {
+          "letter": "C",
+          "text": "contrasting the honeybee"
+        },
+        {
+          "letter": "D",
+          "text": "in contrast of the honeybee"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Unlike the honeybee' সঠিক গঠন।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-047",
+      "questionText": "Which of the following words is required to make the sentence correct? ‘The chief guest of the seminar spoke of the audience concerning career’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "his"
+        },
+        {
+          "letter": "B",
+          "text": "their"
+        },
+        {
+          "letter": "C",
+          "text": "its"
+        },
+        {
+          "letter": "D",
+          "text": "our"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাক্যটি সঠিক করতে 'their' (their career) প্রয়োজন।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-048",
+      "questionText": "Which of the following words is required to make the sentence correct? ‘In a debate, it is sometimes necessary to remind speakers about the main points which are considered’.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "being"
+        },
+        {
+          "letter": "B",
+          "text": "been"
+        },
+        {
+          "letter": "C",
+          "text": "be"
+        },
+        {
+          "letter": "D",
+          "text": "to be"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাক্যটি সঠিক করতে 'being' প্রয়োজন—'which are being considered'।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-049",
+      "questionText": "Which of the following is the analogy of CREASE: FOLDING?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Serration: Braiding"
+        },
+        {
+          "letter": "B",
+          "text": "Cut: Scissors"
+        },
+        {
+          "letter": "C",
+          "text": "Iron: Pressing"
+        },
+        {
+          "letter": "D",
+          "text": "Stitch: Sewing"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Crease যেমন Folding-এর ফল, Serration তেমনি Braiding-এর ফল।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-050",
+      "questionText": "Which of the following resembles STARE: GLANCE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gulp: Sip"
+        },
+        {
+          "letter": "B",
+          "text": "Look: See"
+        },
+        {
+          "letter": "C",
+          "text": "Shout: Whisper"
+        },
+        {
+          "letter": "D",
+          "text": "Run: Walk"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Stare ও Glance যেমন তীব্রতা ও হালকা দৃষ্টির জোড়া, Gulp ও Sip তেমনি।",
+      "topic": "english",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
       "id": "PYQ-BANK-2024-025",
       "questionText": "Which of the following is not an adjective?",
       "options": [
@@ -8147,6 +11225,627 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:17:24.361Z"
       }
+    },
+    {
+      "id": "PYQ-BANK24RC-026",
+      "questionText": "Identify the part of the sentence that has an error (or 'No Error'): ‘One of the world’s smaller coins is found in the museum which is quite near from the old fort.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a)"
+        },
+        {
+          "letter": "B",
+          "text": "(b)"
+        },
+        {
+          "letter": "C",
+          "text": "(c)"
+        },
+        {
+          "letter": "D",
+          "text": "No Error"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘quite near from the old fort’ অংশে ভুল আছে—‘near’-এর পর ‘from’ বসে না, শুধু ‘near’ হবে।",
+      "topic": "error spotting",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-027",
+      "questionText": "Identify the part of the sentence that has an error (or 'No Error'): ‘My book has been missing from my room till yesterday.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a)"
+        },
+        {
+          "letter": "B",
+          "text": "(b)"
+        },
+        {
+          "letter": "C",
+          "text": "(c)"
+        },
+        {
+          "letter": "D",
+          "text": "No Error"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘till yesterday’ অংশে ভুল আছে—present perfect-এর সঙ্গে ‘since yesterday’ হবে।",
+      "topic": "error spotting",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-028",
+      "questionText": "Identify the part of the sentence that has an error (or 'No Error'): ‘The management Committee has requested me not take any action unless and until I don’t see all the documents.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a)"
+        },
+        {
+          "letter": "B",
+          "text": "(b)"
+        },
+        {
+          "letter": "C",
+          "text": "(c)"
+        },
+        {
+          "letter": "D",
+          "text": "No Error"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘unless and until I don’t see’ অংশে ভুল আছে—‘unless’-এর সঙ্গে ‘don’t’ বসে না; ‘unless and until I see’ হবে।",
+      "topic": "error spotting",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-029",
+      "questionText": "Identify the part of the sentence that has an error (or 'No Error'): ‘My uncle frequently goes to abroad on business by air life.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a)"
+        },
+        {
+          "letter": "B",
+          "text": "(b)"
+        },
+        {
+          "letter": "C",
+          "text": "(c)"
+        },
+        {
+          "letter": "D",
+          "text": "No Error"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘goes to abroad’ অংশে ভুল আছে—‘goes abroad’ হবে, ‘abroad’-এর আগে ‘to’ বসে না।",
+      "topic": "error spotting",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-030",
+      "questionText": "Identify the part of the sentence that has an error (or 'No Error'): ‘People who are averse with hard work generally do not succeed in life .’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a)"
+        },
+        {
+          "letter": "B",
+          "text": "(b)"
+        },
+        {
+          "letter": "C",
+          "text": "(c)"
+        },
+        {
+          "letter": "D",
+          "text": "No Error"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘averse with’ অংশে ভুল আছে—সঠিক রূপ ‘averse to hard work’।",
+      "topic": "error spotting",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-031",
+      "questionText": "COIN: DENOMINATION",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Book: Title"
+        },
+        {
+          "letter": "B",
+          "text": "Officer: Rank"
+        },
+        {
+          "letter": "C",
+          "text": "Doctor: Profession"
+        },
+        {
+          "letter": "D",
+          "text": "Tree: Wood"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মুদ্রার মূল্যমান যেমন denomination, তেমনি অফিসারের পদমর্যাদা rank।",
+      "topic": "analogy",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-032",
+      "questionText": "STANZA: POEM",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rhyme: Verse"
+        },
+        {
+          "letter": "B",
+          "text": "Duet: Chorus"
+        },
+        {
+          "letter": "C",
+          "text": "Act: Opera"
+        },
+        {
+          "letter": "D",
+          "text": "Mimicry: Pantomime"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কবিতার অংশ যেমন স্তবক (stanza), তেমনি অপেরার অংশ অঙ্ক (act)।",
+      "topic": "analogy",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-033",
+      "questionText": "MEETING: MINUTES",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Concert: Orchestration"
+        },
+        {
+          "letter": "B",
+          "text": "Filter: Camera"
+        },
+        {
+          "letter": "C",
+          "text": "Sale: Deed"
+        },
+        {
+          "letter": "D",
+          "text": "Earthquake: Vibration"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সভার লিখিত বিবরণ যেমন minutes, তেমনি বিক্রয়ের দলিল deed।",
+      "topic": "analogy",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-034",
+      "questionText": "EXERCISE: STRONG",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perform: Shy"
+        },
+        {
+          "letter": "B",
+          "text": "Watch: Alert"
+        },
+        {
+          "letter": "C",
+          "text": "Decide: Astute"
+        },
+        {
+          "letter": "D",
+          "text": "Read: Knowledge"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ব্যায়াম যেমন শক্তিশালী করে, পড়াশোনা তেমনি জ্ঞান বাড়ায়।",
+      "topic": "analogy",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-035",
+      "questionText": "EXHIBITION: PAINTING",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Concert: Orchestration"
+        },
+        {
+          "letter": "B",
+          "text": "Accompaniment: Melody"
+        },
+        {
+          "letter": "C",
+          "text": "Audition: Chorus"
+        },
+        {
+          "letter": "D",
+          "text": "Improvisation: Solo"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রদর্শনীতে যেমন চিত্রকর্ম থাকে, কনসার্টে তেমনি অর্কেস্ট্রেশন থাকে।",
+      "topic": "analogy",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-036",
+      "questionText": "To beggar’s description",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A poor statement"
+        },
+        {
+          "letter": "B",
+          "text": "To describe things without care"
+        },
+        {
+          "letter": "C",
+          "text": "Beyond one’s power to describe adequately"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘To beggar’s description’ মানে বর্ণনার ক্ষমতার বাইরে—যা ভাষায় প্রকাশ করা যায় না।",
+      "topic": "idiom",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-037",
+      "questionText": "To break the ice",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To start quarreling"
+        },
+        {
+          "letter": "B",
+          "text": "To end the hostility"
+        },
+        {
+          "letter": "C",
+          "text": "To start a conversation"
+        },
+        {
+          "letter": "D",
+          "text": "To end up partnership"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘To break the ice’ মানে আলাপ শুরু করা।",
+      "topic": "idiom",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-038",
+      "questionText": "All and sundry",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Greater share"
+        },
+        {
+          "letter": "B",
+          "text": "All of a sudden"
+        },
+        {
+          "letter": "C",
+          "text": "Completion of work"
+        },
+        {
+          "letter": "D",
+          "text": "Every without distinction"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘All and sundry’ মানে সবাই, কোনো ভেদাভেদ ছাড়া।",
+      "topic": "idiom",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-039",
+      "questionText": "To put one’s hand to plough",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To take up agricultural farming"
+        },
+        {
+          "letter": "B",
+          "text": "To take a difficult task"
+        },
+        {
+          "letter": "C",
+          "text": "To get entangled into unnecessary things"
+        },
+        {
+          "letter": "D",
+          "text": "To take interest in technical"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘To put one’s hand to plough’ মানে কঠিন কাজ হাতে নেওয়া।",
+      "topic": "idiom",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-040",
+      "questionText": "To drive home",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To find out one’s roots"
+        },
+        {
+          "letter": "B",
+          "text": "To return to place if rest"
+        },
+        {
+          "letter": "C",
+          "text": "Back to original position"
+        },
+        {
+          "letter": "D",
+          "text": "To emphasize on residence"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘To drive home’ মানে কোনো কথা জোর দিয়ে বোঝানো।",
+      "topic": "idiom",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-041",
+      "questionText": "Find out the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aproched"
+        },
+        {
+          "letter": "B",
+          "text": "Aproached"
+        },
+        {
+          "letter": "C",
+          "text": "Appraoched"
+        },
+        {
+          "letter": "D",
+          "text": "Approached"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক বানান ‘Approached’।",
+      "topic": "spelling",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-044",
+      "questionText": "My friend said to me, “Has your father returned from Chattogram?”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "My friend said to me, “Has your father returned from Chattogram?”"
+        },
+        {
+          "letter": "B",
+          "text": "My friend asked me if my father had returned from Chattogram"
+        },
+        {
+          "letter": "C",
+          "text": "My friend told me that his father had returned from Chattogram"
+        },
+        {
+          "letter": "D",
+          "text": "My friend enquired me if his father has returned from Chattogram"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রশ্নবোধক indirect speech-এ ‘if’ বসে এবং ‘has returned’ হয় ‘had returned’।",
+      "topic": "narration",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-045",
+      "questionText": "He said, “What a beautiful scene!”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He said that what a beautiful scene it was"
+        },
+        {
+          "letter": "B",
+          "text": "He wondered that it was beautiful scene."
+        },
+        {
+          "letter": "C",
+          "text": "He exclaimed what a beautiful scene it was"
+        },
+        {
+          "letter": "D",
+          "text": "He exclaimed that it was a very beautiful scene."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিস্ময়সূচক বাক্যের indirect speech-এ ‘exclaimed that’ বসে।",
+      "topic": "narration",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-046",
+      "questionText": "The brilliant students will be __________ scholarships.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "honoured"
+        },
+        {
+          "letter": "B",
+          "text": "awarded"
+        },
+        {
+          "letter": "C",
+          "text": "rewarded"
+        },
+        {
+          "letter": "D",
+          "text": "forwarded"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বৃত্তি দেওয়া অর্থে ‘awarded’ বসে।",
+      "topic": "vocabulary",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-047",
+      "questionText": "My mother always kept _____ cash for day-to-day expenses in the drawer.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Small"
+        },
+        {
+          "letter": "B",
+          "text": "little"
+        },
+        {
+          "letter": "C",
+          "text": "running"
+        },
+        {
+          "letter": "D",
+          "text": "petty"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দৈনন্দিন খরচের ছোট অঙ্কের টাকাকে ‘petty cash’ বলে।",
+      "topic": "vocabulary",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-048",
+      "questionText": "The firm is _____ heavy losses due to wrong policies.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Making"
+        },
+        {
+          "letter": "B",
+          "text": "maintaining"
+        },
+        {
+          "letter": "C",
+          "text": "incurring"
+        },
+        {
+          "letter": "D",
+          "text": "reporting"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষতি হওয়া অর্থে ‘incurring losses’ বসে।",
+      "topic": "vocabulary",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-049",
+      "questionText": "To promote trade, it is necessary for the government to ____ restrictions on exports.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "reduce"
+        },
+        {
+          "letter": "B",
+          "text": "relax"
+        },
+        {
+          "letter": "C",
+          "text": "break"
+        },
+        {
+          "letter": "D",
+          "text": "modify"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাণিজ্য বাড়াতে সরকারকে রপ্তানির ওপর বিধিনিষেধ কমাতে হয়—‘reduce’ বসে।",
+      "topic": "vocabulary",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-050",
+      "questionText": "There is no doubt that one has keep ______ with the changing times.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "aside"
+        },
+        {
+          "letter": "B",
+          "text": "oneself"
+        },
+        {
+          "letter": "C",
+          "text": "pace"
+        },
+        {
+          "letter": "D",
+          "text": "himself"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘keep pace with’—পরিবর্তিত সময়ের সঙ্গে তাল মিলিয়ে চলা।",
+      "topic": "vocabulary",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
     }
   ]
 }

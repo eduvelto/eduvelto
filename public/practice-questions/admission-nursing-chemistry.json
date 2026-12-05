@@ -6,7 +6,7 @@
   "examBn": "নার্সিং ভর্তি",
   "subject": "Chemistry",
   "subjectBn": "রসায়ন",
-  "count": 15,
+  "count": 281,
   "questions": [
     {
       "id": "ADMQ-NUR076",
@@ -412,6 +412,7188 @@
       "topic": "যৌগ",
       "difficulty": "easy",
       "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "PYQ-NUR-2134",
+      "questionText": "2.00 মোল নিকেলে সর্বমোট পরমাণুর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58.9"
+        },
+        {
+          "letter": "B",
+          "text": "1.18"
+        },
+        {
+          "letter": "C",
+          "text": "6.023 × 10²³"
+        },
+        {
+          "letter": "D",
+          "text": "1.2 × 10²⁴"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.2 × 10²⁴।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2135",
+      "questionText": "সলভে পদ্ধতির সাহায্যে Na₂CO₃ তৈরিতে নিচের কোন যৌগটি ব্যবহৃত হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaCO₃"
+        },
+        {
+          "letter": "B",
+          "text": "CaCl₂"
+        },
+        {
+          "letter": "C",
+          "text": "NaCl"
+        },
+        {
+          "letter": "D",
+          "text": "NH₃"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CaCl₂।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2136",
+      "questionText": "CH₃MgX-এর সাথে নিচের কোন যৌগের বিক্রিয়ায় আইসোপ্রোপানল উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCHO"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃CHO"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃COCH₃"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃OH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃CHO।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2137",
+      "questionText": "নিচের কোনটির প্রাথমিক প্রমাণ দ্রবণ তৈরি করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KMnO₄"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "K₂Cr₂O₇"
+        },
+        {
+          "letter": "D",
+          "text": "AgNO₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর K₂Cr₂O₇।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2138",
+      "questionText": "বাতাসে ইথেনকে পূর্ণ দহন করলে পাওয়া যায়--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂ + H₂O"
+        },
+        {
+          "letter": "B",
+          "text": "CO + H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "CH₄ + CO + H₂O"
+        },
+        {
+          "letter": "D",
+          "text": "CO₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CO₂ + H₂O।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2139",
+      "questionText": "বিক্রিয়কের ঘনমাত্রা কমলে সাধারণত বিক্রিয়ার হার কমে। কোন বিক্রিয়া এই ধারা অনুসরণ করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "First order reaction"
+        },
+        {
+          "letter": "B",
+          "text": "Zero order reaction"
+        },
+        {
+          "letter": "C",
+          "text": "Fractional order"
+        },
+        {
+          "letter": "D",
+          "text": "Second order"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Zero order reaction।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2140",
+      "questionText": "গ্রিন হাউস প্রভাব দেখাতে গ্যাসগুলো নিচের কোন ধরনের রশ্মি শোষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Infra-red"
+        },
+        {
+          "letter": "B",
+          "text": "Ultra-violet"
+        },
+        {
+          "letter": "C",
+          "text": "Visible"
+        },
+        {
+          "letter": "D",
+          "text": "Microwave"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Infra-red।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2141",
+      "questionText": "এসিটিলিনকে ক্ষারীয় পটাশিয়াম পারম্যাঙ্গানেট দ্বারা জারিত করলে পাওয়া যায়--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Formic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Acetic Acid"
+        },
+        {
+          "letter": "C",
+          "text": "Oxalic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Ethylene glycol"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Oxalic acid।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2142",
+      "questionText": "জৈব যৌগে নাইট্রোজেন, সালফার ও হ্যালোজেন শনাক্ত করার পদ্ধতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lassaigne test"
+        },
+        {
+          "letter": "B",
+          "text": "Oxidation"
+        },
+        {
+          "letter": "C",
+          "text": "Reduction"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrolysis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Lassaigne test।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2143",
+      "questionText": "স্বাদে মিষ্টি হলেও নিচের কোনটি কার্বোহাইড্রেট নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Glucose"
+        },
+        {
+          "letter": "B",
+          "text": "Fructose"
+        },
+        {
+          "letter": "C",
+          "text": "Saccharine"
+        },
+        {
+          "letter": "D",
+          "text": "Galactose"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Saccharine।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2144",
+      "questionText": "পিতল নিম্নের কোন যুগলের সঙ্কর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cu + Zn"
+        },
+        {
+          "letter": "B",
+          "text": "Fe + C"
+        },
+        {
+          "letter": "C",
+          "text": "Cr + Fe"
+        },
+        {
+          "letter": "D",
+          "text": "Ni + Fe"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Cu + Zn।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2145",
+      "questionText": "তড়িৎ বিশ্লেষণ প্রক্রিয়ায় ক্যাথোডে কোন ধরনের বিক্রিয়া ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জারণ"
+        },
+        {
+          "letter": "B",
+          "text": "বিজারণ"
+        },
+        {
+          "letter": "C",
+          "text": "জারণ-বিজারণ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিস্থাপন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিজারণ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2146",
+      "questionText": "N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + তাপ — বিক্রিয়াটির তাপমাত্রা কমালে সাম্যাবস্থা কোন দিকে সরবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাম দিকে"
+        },
+        {
+          "letter": "B",
+          "text": "ডান দিকে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকবে"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ডান দিকে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2147",
+      "questionText": "রেকটিফাইড স্পিরিট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90% ethanol এবং 10% water"
+        },
+        {
+          "letter": "B",
+          "text": "95.6% ethanol এবং 4.4% water"
+        },
+        {
+          "letter": "C",
+          "text": "76% ethanol এবং 24% water"
+        },
+        {
+          "letter": "D",
+          "text": "98% ethanol এবং 2% water"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 95.6% ethanol এবং 4.4% water।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2148",
+      "questionText": "পর্যায় সারণীর বাম দিক থেকে ডান দিকে গেলে ইলেকট্রন আসক্তি--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "কমে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বাড়ে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2149",
+      "questionText": "নিচের কোন যৌগটি প্রাকৃতিক গ্যাসের উপাদান নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄"
+        },
+        {
+          "letter": "B",
+          "text": "C₂H₆"
+        },
+        {
+          "letter": "C",
+          "text": "C₁₈H₁₈"
+        },
+        {
+          "letter": "D",
+          "text": "C₃H₈"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর C₁₈H₁₈।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2150",
+      "questionText": "বিশুদ্ধ বৃষ্টির পানির pH প্রায় 6। এর জন্য দায়ী গ্যাসটি হচ্ছে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Nitrogen"
+        },
+        {
+          "letter": "D",
+          "text": "Sulphur dioxide"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Carbon dioxide।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2151",
+      "questionText": "নিচের কোন যুগল বাফার দ্রবণ তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl এবং NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃COOH এবং NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃COOH এবং CH₃COONa"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl₂ এবং K₂CO₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃COOH এবং CH₃COONa।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2152",
+      "questionText": "কোন অবস্থায় গ্যাস আদর্শ আচরণ হতে সবচেয়ে বেশি বিচ্যুতি প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উচ্চ চাপ ও উচ্চ তাপমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "নিম্ন চাপ ও নিম্ন তাপমাত্রা"
+        },
+        {
+          "letter": "C",
+          "text": "নিম্ন চাপ ও উচ্চ তাপমাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "উচ্চ চাপ ও নিম্ন তাপমাত্রা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উচ্চ চাপ ও নিম্ন তাপমাত্রা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2153",
+      "questionText": "নিচের কোন কোয়ান্টাম সংখ্যার সেটটি পরমাণুর একটি ইলেকট্রনের জন্য সম্ভব নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n = 2, l = 1, m = 0, s = +½"
+        },
+        {
+          "letter": "B",
+          "text": "n = 3, l = 1, m = 2, s = −½"
+        },
+        {
+          "letter": "C",
+          "text": "n = 2, l = 0, m = 0, s = −½"
+        },
+        {
+          "letter": "D",
+          "text": "n = 2, l = 0, m = 0, s = +½"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর n = 3, l = 1, m = 2, s = −½।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1904",
+      "questionText": "নিচের কোন যৌগটি সমতলীয় নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BCl₃"
+        },
+        {
+          "letter": "B",
+          "text": "NH₃"
+        },
+        {
+          "letter": "C",
+          "text": "XeF₄"
+        },
+        {
+          "letter": "D",
+          "text": "C₂H₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NH₃।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1905",
+      "questionText": "আয়নিক যৌগ পানিতে দ্রবীভূত হবে কিনা তা নিম্নের কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydration enthalpy"
+        },
+        {
+          "letter": "B",
+          "text": "Lattice enthalpy"
+        },
+        {
+          "letter": "C",
+          "text": "উপরের কোনোটিই নয়"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের দুটিই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উপরের দুটিই।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1906",
+      "questionText": "২.০০ মোল নিকেলে সর্বমোট পরমাণুর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58.9"
+        },
+        {
+          "letter": "B",
+          "text": "118"
+        },
+        {
+          "letter": "C",
+          "text": "6.023×10²³"
+        },
+        {
+          "letter": "D",
+          "text": "1.2×10²⁴"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.2×10²⁴।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1907",
+      "questionText": "বেনজিন একটি অ্যারোমেটিক যৌগ, কারণ--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এতে ৩টি σ-বন্ধন আছে"
+        },
+        {
+          "letter": "B",
+          "text": "এটি কোল-টার থেকে প্রাপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "এতে ৬টি কনজুগেটেড π-ইলেকট্রন আছে"
+        },
+        {
+          "letter": "D",
+          "text": "এটি প্রতিস্থাপন বিক্রিয়া দেয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এতে ৬টি কনজুগেটেড π-ইলেকট্রন আছে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1908",
+      "questionText": "শিখা পরীক্ষায় কোন ধাতুটি ইটের মতো লাল রং দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Calcium"
+        },
+        {
+          "letter": "B",
+          "text": "Potassium"
+        },
+        {
+          "letter": "C",
+          "text": "Copper"
+        },
+        {
+          "letter": "D",
+          "text": "Sodium"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Calcium।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1909",
+      "questionText": "0.1 মোল অ্যাসিটিক এসিড এবং 0.1 মোল সোডিয়াম অ্যাসিটেটের বাফার দ্রবণের pH কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.4"
+        },
+        {
+          "letter": "B",
+          "text": "6.0"
+        },
+        {
+          "letter": "C",
+          "text": "4.74"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4.74।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1910",
+      "questionText": "কার্বক্সিলিক এসিডের সাথে অ্যালকোহল বিক্রিয়া করলে কী উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এসিড হ্যালাইড"
+        },
+        {
+          "letter": "B",
+          "text": "এস্টার"
+        },
+        {
+          "letter": "C",
+          "text": "এসিড অ্যানহাইড্রাইড"
+        },
+        {
+          "letter": "D",
+          "text": "এসিড অ্যামাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এস্টার।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1911",
+      "questionText": "10% (w/v) Na₂CO₃ দ্রবণের মোলার ঘনমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9434 M"
+        },
+        {
+          "letter": "B",
+          "text": "0.9434 M"
+        },
+        {
+          "letter": "C",
+          "text": "9.434 M"
+        },
+        {
+          "letter": "D",
+          "text": "94.34 M"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.9434 M।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1912",
+      "questionText": "𝑹 𝟐 𝑪=𝑶 যৌগকে জায়মান হাইড্রোজেন দ্বারা বিজারিত করলে পাওয়া যায়--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2° অ্যালকোহল"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালডিহাইড"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বক্সিলিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "3° অ্যালকোহল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2° অ্যালকোহল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1913",
+      "questionText": "NaCl কে H₂SO₄ এর সাথে উত্তপ্ত করলে নিম্নের সমীকরণ অনুসারে HCl উৎপন্ন হয়: 2NaCl + H₂SO₄ → Na₂SO₄ + 2HCl; 100 g NaCl হতে কত গ্রাম HCl পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "62.39 g"
+        },
+        {
+          "letter": "B",
+          "text": "6.239 g"
+        },
+        {
+          "letter": "C",
+          "text": "0.623 g"
+        },
+        {
+          "letter": "D",
+          "text": "63.34 g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 62.39 g।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1914",
+      "questionText": "নিচের কোন যৌগটি অ্যালডল ঘনীভবন বিক্রিয়া দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H−CHO"
+        },
+        {
+          "letter": "B",
+          "text": "C₆H₅−CHO"
+        },
+        {
+          "letter": "C",
+          "text": "(CH₃)₃C−CHO"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃−CHO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃−CHO।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1915",
+      "questionText": "10 g CO₂ গ্যাসে কতটি অণু থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.37×10²³"
+        },
+        {
+          "letter": "B",
+          "text": "13.7×10²³"
+        },
+        {
+          "letter": "C",
+          "text": "0.137×10²³"
+        },
+        {
+          "letter": "D",
+          "text": "1.36×10²²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.37×10²³।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1916",
+      "questionText": "K₂Cr₂O₇ যৌগটির কেলাসের গঠন কাঠামো কোন শ্রেণির অন্তর্ভুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনক"
+        },
+        {
+          "letter": "B",
+          "text": "টেট্রাগোনাল"
+        },
+        {
+          "letter": "C",
+          "text": "হেক্সাগোনাল"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রাইক্লিনিক শ্রেণির"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ট্রাইক্লিনিক শ্রেণির।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1917",
+      "questionText": "A জৈব যৌগ নিনহাইড্রিনের সাথে বিক্রিয়া করে মনোরম নীল বর্ণ ধারণ করে। A যৌগটি হচ্ছে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লুকোজ"
+        },
+        {
+          "letter": "B",
+          "text": "ফিনাইল অ্যালানিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাডিনোসিন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লাইকোজেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফিনাইল অ্যালানিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1918",
+      "questionText": "বেনজিন + CH₃Cl → (অনার্দ্র AlCl₃, তাপ) টলুইন; এই বিক্রিয়ার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উর্টজ-ফিটিগ"
+        },
+        {
+          "letter": "B",
+          "text": "রাইমার-টাইম্যান"
+        },
+        {
+          "letter": "C",
+          "text": "কোলবে"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্রিডেল-ক্রাফটস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফ্রিডেল-ক্রাফটস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1919",
+      "questionText": "রাসায়নিক বিক্রিয়ায় প্রভাবকের ভূমিকা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাম্যাবস্থার পরিবর্তন আনা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাবকের রাসায়নিক পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "উৎপাদের গুণগত পরিবর্তন আনা"
+        },
+        {
+          "letter": "D",
+          "text": "বিক্রিয়ার সক্রিয়ণ শক্তি হ্রাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিক্রিয়ার সক্রিয়ণ শক্তি হ্রাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1920",
+      "questionText": "নিম্নের কোন যৌগটি অলোকসমানুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃CH(OH)COOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃CHBrCH₃"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃CH=CHCH₃"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃CH₂COOH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃CH(OH)COOH।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1921",
+      "questionText": "একটি প্রথম ক্রম বিক্রিয়ার অর্ধায়ু 50 sec হলে বিক্রিয়াটির 75% সম্পন্ন হতে কত সময়ের প্রয়োজন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100.21 min"
+        },
+        {
+          "letter": "B",
+          "text": "1.667 min"
+        },
+        {
+          "letter": "C",
+          "text": "1.766 min"
+        },
+        {
+          "letter": "D",
+          "text": "16.67 min"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.667 min।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1922",
+      "questionText": "একজন রোগীর রক্তে গ্লুকোজের পরিমাণ 10 mmol/L হলে mg/dL এককে এর পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180 mg/dL"
+        },
+        {
+          "letter": "B",
+          "text": "18 mg/dL"
+        },
+        {
+          "letter": "C",
+          "text": "180×10⁻² mg/dL"
+        },
+        {
+          "letter": "D",
+          "text": "18×10⁻² mg/dL"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 180 mg/dL।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1923",
+      "questionText": "ডায়ামন্ডের গঠনে প্রতিটি কার্বন পরমাণুর সংকরিত অরবিটালের আকৃতি হলো--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp²"
+        },
+        {
+          "letter": "B",
+          "text": "sp³"
+        },
+        {
+          "letter": "C",
+          "text": "sp³d²"
+        },
+        {
+          "letter": "D",
+          "text": "sp³d"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর sp³।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1472",
+      "questionText": "একটি দ্রবণের 5.0 মিলিলিটারে 2.8 × 10⁻⁴ গ্রাম ক্যালসিয়াম আয়ন আছে। ppm এককে দ্রবণের ঘনমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18 ppm"
+        },
+        {
+          "letter": "B",
+          "text": "56 ppm"
+        },
+        {
+          "letter": "C",
+          "text": "2.8 × 10⁻¹ ppm"
+        },
+        {
+          "letter": "D",
+          "text": "2.8 × 10² ppm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 56 ppm।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1473",
+      "questionText": "BOD বলতে বুঝায়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Biological Oxygen Demand"
+        },
+        {
+          "letter": "B",
+          "text": "Biodegradable Oxygen Demand"
+        },
+        {
+          "letter": "C",
+          "text": "Biochemical Oxygen Demand"
+        },
+        {
+          "letter": "D",
+          "text": "Biotic Oxygen Demand"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Biochemical Oxygen Demand।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1474",
+      "questionText": "জারণ, বিজারণ ও বিরঞ্জন ক্ষমতা আছে এমন একটি গ্যাস হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂S"
+        },
+        {
+          "letter": "B",
+          "text": "Cl₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂"
+        },
+        {
+          "letter": "D",
+          "text": "SO₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর SO₂।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1475",
+      "questionText": "1-পেন্টিনের সাথে ক্লোরিনের বিক্রিয়ায় প্রধান উৎপাদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1-ক্লোরোপেন্টেন"
+        },
+        {
+          "letter": "B",
+          "text": "2-ক্লোরোপেন্টেন"
+        },
+        {
+          "letter": "C",
+          "text": "1,1-ডাইক্লোরোপেন্টেন"
+        },
+        {
+          "letter": "D",
+          "text": "1,2-ডাইক্লোরোপেন্টেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1,2-ডাইক্লোরোপেন্টেন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1476",
+      "questionText": "'হেমাটাইট' নিচের কোনটির আকরিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামা"
+        },
+        {
+          "letter": "B",
+          "text": "লোহা"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যাগনেশিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "পটাশিয়াম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লোহা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1477",
+      "questionText": "নিচের কোনটির ইলেকট্রন বিন্যাস 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N"
+        },
+        {
+          "letter": "B",
+          "text": "P"
+        },
+        {
+          "letter": "C",
+          "text": "K"
+        },
+        {
+          "letter": "D",
+          "text": "Ca"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর K।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1478",
+      "questionText": "নিচের কোনটি উভয়ধর্মী ধাতব অক্সাইড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Al₂O₃"
+        },
+        {
+          "letter": "B",
+          "text": "Na₂O₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂O"
+        },
+        {
+          "letter": "D",
+          "text": "MgO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Al₂O₃।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1479",
+      "questionText": "গ্যালেনার সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ZnS"
+        },
+        {
+          "letter": "B",
+          "text": "HgS"
+        },
+        {
+          "letter": "C",
+          "text": "PbS"
+        },
+        {
+          "letter": "D",
+          "text": "As₂S₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর PbS।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1480",
+      "questionText": "অম্লরোগে কোন যৌগটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MgO"
+        },
+        {
+          "letter": "B",
+          "text": "CaO"
+        },
+        {
+          "letter": "C",
+          "text": "Ca(OH)₂"
+        },
+        {
+          "letter": "D",
+          "text": "Mg(OH)₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Mg(OH)₂।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1481",
+      "questionText": "0.25 M HCl-এর 30 mL দ্রবণে HCl-এর মোল সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.0065"
+        },
+        {
+          "letter": "B",
+          "text": "0.0085"
+        },
+        {
+          "letter": "C",
+          "text": "0.0075"
+        },
+        {
+          "letter": "D",
+          "text": "0.0095"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.0075।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1981",
+      "questionText": "নিচের কোন যৌগটি cis-trans সমাণুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C₆H₅CHBrCl"
+        },
+        {
+          "letter": "B",
+          "text": "ClCH=CHCl"
+        },
+        {
+          "letter": "C",
+          "text": "CH₂=CH₂"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃CH(OH)COOH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ClCH=CHCl।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1982",
+      "questionText": "ডায়াজোনিয়াম লবণ উৎপন্ন করা হয় নিচের কোন যৌগটি থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aniline"
+        },
+        {
+          "letter": "B",
+          "text": "Lactic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Tartaric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Toluene"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Aniline।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1983",
+      "questionText": "গ্রাফাইটে কোন ধরনের সংকরণ বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp³"
+        },
+        {
+          "letter": "B",
+          "text": "sp²"
+        },
+        {
+          "letter": "C",
+          "text": "sp"
+        },
+        {
+          "letter": "D",
+          "text": "sp³d"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর sp²।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1984",
+      "questionText": "নিম্নের কোন যুগল বাফার দ্রবণ তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl ও NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃COOH ও NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃COOH ও CH₃COONa"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl₂ ও H₂CO₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃COOH ও CH₃COONa।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1985",
+      "questionText": "নিচের কোনটি বায়োগ্যাসের প্রধান উপাদান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂"
+        },
+        {
+          "letter": "D",
+          "text": "H₂O₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₄।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1726",
+      "questionText": "কঠিন জৈব যৌগকে বিশুদ্ধকরণের পদ্ধতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতন"
+        },
+        {
+          "letter": "B",
+          "text": "কেলাসন"
+        },
+        {
+          "letter": "C",
+          "text": "আংশিক পাতন"
+        },
+        {
+          "letter": "D",
+          "text": "ঊর্ধ্বপাতন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কেলাসন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1727",
+      "questionText": "A জৈব যৌগটি নিনহাইড্রিনের সাথে বিক্রিয়া করে মনোরম নীল বর্ণ ধারণ করে। A যৌগটি হচ্ছে -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লুকোজ"
+        },
+        {
+          "letter": "B",
+          "text": "ফিনাইল অ্যালানিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাডিনোসিন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লাইকোজেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফিনাইল অ্যালানিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1728",
+      "questionText": "বেনজিন + CH₃Cl (অনার্দ্র AlCl₃ উপস্থিতিতে) → টলুইন; এই বিক্রিয়ার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উর্টজ-ফিটিগ"
+        },
+        {
+          "letter": "B",
+          "text": "রাইমার-টাইম্যান"
+        },
+        {
+          "letter": "C",
+          "text": "কোলবে"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্রিডেল-ক্রাফটস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফ্রিডেল-ক্রাফটস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1729",
+      "questionText": "রাসায়নিক বিক্রিয়ার প্রভাবকের ভূমিকা কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাম্যাবস্থার পরিবর্তন আনা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাবকের রাসায়নিক পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "উৎপাদের গুণগত পরিবর্তন আনা"
+        },
+        {
+          "letter": "D",
+          "text": "বিক্রিয়ার সক্রিয়ণ শক্তি হ্রাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিক্রিয়ার সক্রিয়ণ শক্তি হ্রাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1730",
+      "questionText": "নিম্নের কোন যৌগটি আলোক সমাণুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃CH(OH)COOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃CH₂CH₂Br"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃CH=CHCH₃"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃CH₂COOH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃CH(OH)COOH।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1731",
+      "questionText": "ম্যাগনেটিক কোয়ান্টাম সংখ্যা নিচের কোনটি নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরবিটালের কৌণিক অবস্থানের দিক (দিকবিন্যাস)"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রনের ঘূর্ণনের দিক"
+        },
+        {
+          "letter": "C",
+          "text": "কক্ষপথের আকৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "কক্ষপথের আকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অরবিটালের কৌণিক অবস্থানের দিক (দিকবিন্যাস)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2189",
+      "questionText": "কোনটি RNA এর বৈশিষ্ট্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক সূত্রক"
+        },
+        {
+          "letter": "B",
+          "text": "ইউরাসিল উপস্থিত"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন ক্ষারক উপস্থিত"
+        },
+        {
+          "letter": "D",
+          "text": "ডিঅক্সিরাইবােজ সুগার উপস্থিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রোজেন ক্ষারক উপস্থিত।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2211",
+      "questionText": "নিমের কোন যুগল বাফার দ্রবণ তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl and NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH 3 COOH and NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH 3 COOH and CH 3 COONa"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl and K 2 CO 3 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 COOH and CH 3 COONa।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2212",
+      "questionText": "গ্রাফাইটে কোন ধরনের সংকরণ বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp3"
+        },
+        {
+          "letter": "B",
+          "text": "sp2"
+        },
+        {
+          "letter": "C",
+          "text": "sp"
+        },
+        {
+          "letter": "D",
+          "text": "sp3d"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর sp2।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2213",
+      "questionText": "নিচের কোন যৌগটি cis-trans সমাণুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C6H5CEBrCI"
+        },
+        {
+          "letter": "B",
+          "text": "CICH = CHCl"
+        },
+        {
+          "letter": "C",
+          "text": "CH2 = CH"
+        },
+        {
+          "letter": "D",
+          "text": "Citric acid"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CICH = CHCl।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2214",
+      "questionText": "লেবুর রসে কোন যৌগটি উপস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ethanoic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Lactic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Tartaric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Toluene"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Ethanoic acid।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2215",
+      "questionText": "ডায়াজোনিয়াম লবণ উৎপন্ন করা হয় নিচের কোন যৌগটি থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aniline"
+        },
+        {
+          "letter": "B",
+          "text": "Lactic acid"
+        },
+        {
+          "letter": "C",
+          "text": "Tartaric acid"
+        },
+        {
+          "letter": "D",
+          "text": "Toluene"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Aniline।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2219",
+      "questionText": "নিচের কোনটি অসত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH 4 +এবং NH 3 ক্ষারকের অনুবন্ধী"
+        },
+        {
+          "letter": "B",
+          "text": "NH- এবং H 2 O ক্ষারকের অনুবন্ধী যুগল"
+        },
+        {
+          "letter": "C",
+          "text": "OH- এবং H 2 O অম্লের অনুবন্ধী খারক"
+        },
+        {
+          "letter": "D",
+          "text": "NH 4 + এবং H 2 O অনুবন্ধী যুগল ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NH- এবং H 2 O ক্ষারকের অনুবন্ধী যুগল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2220",
+      "questionText": "White Gold কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৈরি পােশাক"
+        },
+        {
+          "letter": "B",
+          "text": "পাট সম্পদ"
+        },
+        {
+          "letter": "C",
+          "text": "চিংড়ি সম্পদ"
+        },
+        {
+          "letter": "D",
+          "text": "চামড়া সম্পদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চিংড়ি সম্পদ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2232",
+      "questionText": "কোন দেশের পরিবেশের ভারসাম্য রক্ষার জন্য বনাঞ্চল দরকার___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৩০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৫%।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2234",
+      "questionText": "নিচের কোনটি জীবাশ্ম জ্বালানি নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কয়লা"
+        },
+        {
+          "letter": "B",
+          "text": "পেট্রোলিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "বায়ােগ্যাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বায়ােগ্যাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1559",
+      "questionText": "কোন তাপমাত্রায় একটি অণুর গতিশক্তি শূন্য হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0°C"
+        },
+        {
+          "letter": "B",
+          "text": "173°C"
+        },
+        {
+          "letter": "C",
+          "text": "−273°C"
+        },
+        {
+          "letter": "D",
+          "text": "116°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর −273°C।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1560",
+      "questionText": "পর্যায় সারণির মূল ভিত্তি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারমাণবিক সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "পারমাণবিক ভর"
+        },
+        {
+          "letter": "C",
+          "text": "আণবিক ভর"
+        },
+        {
+          "letter": "D",
+          "text": "ইলেকট্রন বিন্যাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইলেকট্রন বিন্যাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1561",
+      "questionText": "পর্যায় সারণিতে 39 পারমাণবিক সংখ্যাযুক্ত মৌলের অবস্থান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "f- ব্লকে"
+        },
+        {
+          "letter": "B",
+          "text": "d- ব্লকে"
+        },
+        {
+          "letter": "C",
+          "text": "p- ব্লকে"
+        },
+        {
+          "letter": "D",
+          "text": "s- ব্লকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর d- ব্লকে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1562",
+      "questionText": "n = 3, l = 1 উপস্তরে কয়টি ইলেকট্রন থাকতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1563",
+      "questionText": "NH₂CONH₂ (ইউরিয়া) যৌগে নাইট্রোজেনের শতকরা পরিমাণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.67%"
+        },
+        {
+          "letter": "B",
+          "text": "46.70%"
+        },
+        {
+          "letter": "C",
+          "text": "4.60%"
+        },
+        {
+          "letter": "D",
+          "text": "0.467%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 46.70%।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1564",
+      "questionText": "[Ag(NH₃)₂]Cl যৌগটিতে কী ধরনের বন্ধন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আয়নিক"
+        },
+        {
+          "letter": "B",
+          "text": "সমযোজী"
+        },
+        {
+          "letter": "C",
+          "text": "সন্নিবেশ এবং আয়নিক"
+        },
+        {
+          "letter": "D",
+          "text": "আয়নিক, সমযোজী এবং সন্নিবেশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আয়নিক, সমযোজী এবং সন্নিবেশ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1565",
+      "questionText": "নিচের কোন ঘন এসিডের মিশ্রণটি রাজঅম্ল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3HCl + HNO₃"
+        },
+        {
+          "letter": "B",
+          "text": "H₃PO₄ + H₂SO₄"
+        },
+        {
+          "letter": "C",
+          "text": "3HNO₃ + H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "3HNO₃ + HCl"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 3HCl + HNO₃।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1566",
+      "questionText": "pH 2 এর দ্রবণের তুলনায় pH 5 এর দ্রবণ কত গুণ কম অম্লীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "100"
+        },
+        {
+          "letter": "D",
+          "text": "1000"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1000।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1567",
+      "questionText": "25°C তাপমাত্রায় 100 cm³ দ্রবণে 5.85 গ্রাম NaCl দ্রবীভূত আছে। দ্রবণটির মোলারিটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58.5 M"
+        },
+        {
+          "letter": "B",
+          "text": "5.85 M"
+        },
+        {
+          "letter": "C",
+          "text": "1 M"
+        },
+        {
+          "letter": "D",
+          "text": "0.5 M"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1 M।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1568",
+      "questionText": "যে সব পরমাণুর নিউট্রন সংখ্যা সমান তাদেরকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইসোটোন"
+        },
+        {
+          "letter": "B",
+          "text": "আইসোবার"
+        },
+        {
+          "letter": "C",
+          "text": "আইসোমার"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোটোপ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আইসোটোন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1222",
+      "questionText": "নিচের কোনটি অদাহ্য পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেনজিন"
+        },
+        {
+          "letter": "B",
+          "text": "ইথার"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রোজেন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1223",
+      "questionText": "ল্যাবরেটরিতে নিজের নিরাপত্তা নিশ্চিত করতে নিচের কোন প্রাথমিক ব্যবস্থা নিলে ভুল হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাতে গ্লাভস পরা"
+        },
+        {
+          "letter": "B",
+          "text": "পায়ে জুতা পরা"
+        },
+        {
+          "letter": "C",
+          "text": "নিরাপদ চশমা পকেটে রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাপ্রন পরা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিরাপদ চশমা পকেটে রাখা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1224",
+      "questionText": "শিখা পরীক্ষায় ইটের মতো লাল শিখা সৃষ্টি করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ca²⁺"
+        },
+        {
+          "letter": "B",
+          "text": "Cu²⁺"
+        },
+        {
+          "letter": "C",
+          "text": "K⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Na⁺"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Ca²⁺।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1225",
+      "questionText": "নিচের কোনটি অধিক শক্তিশালী এসিড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HNO₃"
+        },
+        {
+          "letter": "B",
+          "text": "H₃PO₄"
+        },
+        {
+          "letter": "C",
+          "text": "H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "HClO₄"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর HClO₄।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1226",
+      "questionText": "ইলেকট্রন ত্যাগ করে ধনাত্মক আয়নে পরিণত হতে যে শক্তি প্রয়োজন হয়, তা হচ্ছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তড়িৎ ঋণাত্মকতা"
+        },
+        {
+          "letter": "B",
+          "text": "আয়নিকরণ শক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "আয়নিক পটেনসিয়াল"
+        },
+        {
+          "letter": "D",
+          "text": "ইলেকট্রন আসক্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আয়নিকরণ শক্তি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1227",
+      "questionText": "কোনটি আয়নিকরণ শক্তি বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন"
+        },
+        {
+          "letter": "B",
+          "text": "ফসফরাস"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সিজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রোজেন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1027",
+      "questionText": "কাঁদুনে গ্যাসের অপর নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফসজিন গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোপিকরিন"
+        },
+        {
+          "letter": "C",
+          "text": "মিথেন"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রোজেন গ্যাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্লোরোপিকরিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1028",
+      "questionText": "আইসোটোপে কোনটি সমান থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউট্রন"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রন"
+        },
+        {
+          "letter": "C",
+          "text": "অণু"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোটন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রোটন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1029",
+      "questionText": "বিশুদ্ধ পানির pH-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.0"
+        },
+        {
+          "letter": "B",
+          "text": "7.0"
+        },
+        {
+          "letter": "C",
+          "text": "9.0"
+        },
+        {
+          "letter": "D",
+          "text": "10.0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 7.0।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1030",
+      "questionText": "৬.০২৩ × ১০²³ দ্বারা কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাভোগেড্রো সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "পরমাণু সংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "অণু সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "মৌলিক সংখ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যাভোগেড্রো সংখ্যা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1031",
+      "questionText": "কপার সালফেটের বর্ণ কিরূপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল"
+        },
+        {
+          "letter": "B",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "সবুজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নীল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1032",
+      "questionText": "ফরমালডিহাইডের ৪০% জলীয় দ্রবণ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিনেগার"
+        },
+        {
+          "letter": "B",
+          "text": "ফরমালিন"
+        },
+        {
+          "letter": "C",
+          "text": "সিলিকন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লিসারল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফরমালিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1033",
+      "questionText": "কয়লার প্রধান উপাদান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রাফাইট"
+        },
+        {
+          "letter": "B",
+          "text": "জিংক"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন মনোক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "কার্বন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্বন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1034",
+      "questionText": "কষ্টিক সোডার রাসায়নিক নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম হাইড্রোক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "সোডিয়াম বাই কার্বনেট"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যাগনেসিয়াম অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সোডিয়াম হাইড্রোক্সাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1035",
+      "questionText": "ব্রোঞ্জ কোন দুটি ধাতুর সমন্বয়ে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামা ও সিসা"
+        },
+        {
+          "letter": "B",
+          "text": "তামা ও নিকেল"
+        },
+        {
+          "letter": "C",
+          "text": "কপার ও টিন"
+        },
+        {
+          "letter": "D",
+          "text": "তামা ও দস্তা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কপার ও টিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-831",
+      "questionText": "নিচের কোনটি ক্ষার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaCl"
+        },
+        {
+          "letter": "B",
+          "text": "HCl"
+        },
+        {
+          "letter": "C",
+          "text": "H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "NaOH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaOH।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-832",
+      "questionText": "কোনটি শিখা পরীক্ষায় সবুজ বর্ণ দেখায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কপার"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যালসিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "পটাসিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "বেরিয়াম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেরিয়াম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-833",
+      "questionText": "ড্রাইসেলের অ্যানোড হিসেবে নিচের কোনটি ব্যবহার করা হয়।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₄Cl"
+        },
+        {
+          "letter": "B",
+          "text": "Cu"
+        },
+        {
+          "letter": "C",
+          "text": "MnO₂"
+        },
+        {
+          "letter": "D",
+          "text": "Zn"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Zn।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-834",
+      "questionText": "সোডিয়াম আয়নে কতগুলো ইলেকট্রন থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-835",
+      "questionText": "নিচের কোনটি সবচেয়ে কম সক্রিয় ধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলভার"
+        },
+        {
+          "letter": "B",
+          "text": "গোল্ড"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রোমিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাটিনাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গোল্ড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-836",
+      "questionText": "পানীয় জলে আর্সেনিকের সর্বোচ্চ গ্রহণযোগ্য মাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.1-0.4 ppm"
+        },
+        {
+          "letter": "B",
+          "text": "0.01-0.04 ppm"
+        },
+        {
+          "letter": "C",
+          "text": "0.01-0.05 ppm"
+        },
+        {
+          "letter": "D",
+          "text": "1.05-0.1 ppm"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.01-0.05 ppm।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-837",
+      "questionText": "ভিনেগারে নিচের কোন এসিডটি উপস্থিত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এসিটিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "টারটারিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "এসকরবিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সাইট্রিক এসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এসিটিক এসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-838",
+      "questionText": "নিচের কোনটি খাদ্য সংরক্ষণে ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেনজিন"
+        },
+        {
+          "letter": "B",
+          "text": "সোডিয়াম মেটাঅ্যালুমিনেট"
+        },
+        {
+          "letter": "C",
+          "text": "টলুইন"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম বেনজোয়েট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সোডিয়াম বেনজোয়েট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-839",
+      "questionText": "কোনটি ইথানল- এর অপর নাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথাইল অ্যালকোহল"
+        },
+        {
+          "letter": "B",
+          "text": "ইথাইল নাইট্রেট"
+        },
+        {
+          "letter": "C",
+          "text": "ইথাইল সালফেট"
+        },
+        {
+          "letter": "D",
+          "text": "মিথাইল অ্যালকোহল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইথাইল অ্যালকোহল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-639",
+      "questionText": "কোন শিল্পে অ্যানিলিং একটি গুরুত্বপূর্ণ ধাপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চামড়া"
+        },
+        {
+          "letter": "B",
+          "text": "সিরামিক শিল্প"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁচ শিল্প"
+        },
+        {
+          "letter": "D",
+          "text": "কাগজ শিল্প"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কাঁচ শিল্প।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-640",
+      "questionText": "নিচের কৃত্রিম খাদ্য সংরক্ষকগুলোর মধ্যে কোনটি সবচেয়ে নিরাপদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালসিয়াম কার্বাইড"
+        },
+        {
+          "letter": "B",
+          "text": "সোডিয়াম বেনজোয়েট"
+        },
+        {
+          "letter": "C",
+          "text": "সরবিটল"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম নাইট্রাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সোডিয়াম বেনজোয়েট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-641",
+      "questionText": "পেপটাইজেশন পদ্ধতিতে নিচের কোনটি তৈরী করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোয়াগুলেশন"
+        },
+        {
+          "letter": "B",
+          "text": "ইমালশন"
+        },
+        {
+          "letter": "C",
+          "text": "কলয়েড"
+        },
+        {
+          "letter": "D",
+          "text": "সাসপেনশন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কলয়েড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-642",
+      "questionText": "নিচের কোনটি অদাহ্য পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথার"
+        },
+        {
+          "letter": "B",
+          "text": "হিলিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "পেট্রোলিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "বেনজিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হিলিয়াম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-643",
+      "questionText": "কোন পদ্ধতিতে ধানের তুষ থেকে ভোজ্য তেল নিষ্কাশন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্টিম পাতন"
+        },
+        {
+          "letter": "B",
+          "text": "আংশিক পাতন"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রাবক নিষ্কাশন"
+        },
+        {
+          "letter": "D",
+          "text": "কলাম ক্রোমাটোগ্রাফি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রাবক নিষ্কাশন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-644",
+      "questionText": "ডিনামাইট তৈরীতে কোন যৌগটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোফেনল"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোটলুইন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোগ্লিসারিন"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রোবেনজিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রোগ্লিসারিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-645",
+      "questionText": "নিচের কোনটি দুর্বল অ্যাসিড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂SO₄"
+        },
+        {
+          "letter": "B",
+          "text": "HNO₃"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃COOH"
+        },
+        {
+          "letter": "D",
+          "text": "HCl"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH₃COOH।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-646",
+      "questionText": "নিচের কোনটিকে \"কার্বলিক এসিড\" বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিনাইল অ্যাসিটেট"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজাইল অ্যালকোহল"
+        },
+        {
+          "letter": "C",
+          "text": "ফেনল"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যামিনো বেনজিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফেনল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-011",
+      "questionText": "কোনটি নীরব ঘাতক(Silent killer) ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO"
+        },
+        {
+          "letter": "B",
+          "text": "KMnO₄"
+        },
+        {
+          "letter": "C",
+          "text": "NH₃"
+        },
+        {
+          "letter": "D",
+          "text": "CO₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CO।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-012",
+      "questionText": "প্যারাফিন কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসম্পৃক্ত হাইড্রোকার্বন"
+        },
+        {
+          "letter": "B",
+          "text": "সম্পৃক্ত হাইড্রোকার্বন"
+        },
+        {
+          "letter": "C",
+          "text": "৯৫% ইথানল"
+        },
+        {
+          "letter": "D",
+          "text": "৪০% ফরমালডিহাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সম্পৃক্ত হাইড্রোকার্বন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-013",
+      "questionText": "অম্লধর্মী মাটির pH বাড়াতে কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রেট"
+        },
+        {
+          "letter": "C",
+          "text": "চুন"
+        },
+        {
+          "letter": "D",
+          "text": "ফসফেট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চুন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-014",
+      "questionText": "ম্যাগনেসিয়াম ফসফেটের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mg₂(PO₄)₂"
+        },
+        {
+          "letter": "B",
+          "text": "Mg₂(PO₄)"
+        },
+        {
+          "letter": "C",
+          "text": "MgPO₄"
+        },
+        {
+          "letter": "D",
+          "text": "Mg₃(PO₄)₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Mg₃(PO₄)₂।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-015",
+      "questionText": "নিচের কোনটি এনজাইম গ্লুকোজকে ইথাইল অ্যালকোহলে পরিবর্তিত করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Diastase"
+        },
+        {
+          "letter": "B",
+          "text": "Invertase"
+        },
+        {
+          "letter": "C",
+          "text": "Zymase"
+        },
+        {
+          "letter": "D",
+          "text": "Maltase"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Zymase।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-016",
+      "questionText": "কোন প্রক্রিয়ায় স্টার্চ ও চিটাগুড় থেকে ইথানল উৎপাদিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাঁজন"
+        },
+        {
+          "letter": "B",
+          "text": "আর্দ্রবিশ্লেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিয়োজন"
+        },
+        {
+          "letter": "D",
+          "text": "জারণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গাঁজন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-017",
+      "questionText": "বিশুদ্ধ পানিতে OH⁻ ও H⁺ এর মোলার ঘনমাত্রার অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "10⁻⁷"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-018",
+      "questionText": "অগ্নি নির্বাপকে কোন গ্যাস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালফার ডাই অক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বন মনো অক্সাইড"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাই অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রোজেন অক্সাইড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্বন ডাই অক্সাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-019",
+      "questionText": "H₂O এর বন্ধন কোণের মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০৭°"
+        },
+        {
+          "letter": "B",
+          "text": "১০৯.৫°"
+        },
+        {
+          "letter": "C",
+          "text": "১২০°"
+        },
+        {
+          "letter": "D",
+          "text": "১০৪.৫°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০৪.৫°।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-020",
+      "questionText": "একক বন্ধনযুক্ত কার্যকরী মূলকে কোন ধরনের বিক্রিয়া ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংযোজন"
+        },
+        {
+          "letter": "B",
+          "text": "বিয়োজন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতিস্থাপন"
+        },
+        {
+          "letter": "D",
+          "text": "আর্দ্রবিশ্লেষণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রতিস্থাপন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-406",
+      "questionText": "নিচের কোন গ্যাস অ্যাসিড ধর্মী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন মনোক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্বন ডাই-অক্সাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-407",
+      "questionText": "নিচের কোনটি জৈব অম্ল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাসিটিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "সালফিউরিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোক্লোরিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যাসিটিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-408",
+      "questionText": "সিমেন্টে জিপসাম যোগ করা হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনত্ব বাড়ানোর জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "দ্রুত জমাট বাঁধার জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রুত জমাট বাঁধা রোধ করার জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "গুণগত মান বৃদ্ধির জন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রুত জমাট বাঁধা রোধ করার জন্য।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-409",
+      "questionText": "সবচেয়ে ভারি মৌলিক গ্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডন"
+        },
+        {
+          "letter": "B",
+          "text": "আর্গন"
+        },
+        {
+          "letter": "C",
+          "text": "জেনন"
+        },
+        {
+          "letter": "D",
+          "text": "নিয়ন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রেডন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-410",
+      "questionText": "কোনটি বৃদ্ধি পেলে নিউক্লিয়াসের ধনাত্মক আধান বৃদ্ধি পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারমাণবিক আয়তন"
+        },
+        {
+          "letter": "B",
+          "text": "পারমাণবিক ওজন"
+        },
+        {
+          "letter": "C",
+          "text": "পারমাণবিক সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "পারমাণবিক ভর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পারমাণবিক সংখ্যা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-411",
+      "questionText": "জারন বিক্রিয়ায় নিচের কোনটি ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইলেকট্রন গ্রহন"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রন আদান প্রদান"
+        },
+        {
+          "letter": "C",
+          "text": "ইলেকট্রন বর্জন"
+        },
+        {
+          "letter": "D",
+          "text": "তড়িৎ ধনাত্মক মূলকের অপসারণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইলেকট্রন বর্জন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-412",
+      "questionText": "দুধে কোন ধরনের অ্যাসিড থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "ফরমিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "ল্যাকটিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ল্যাকটিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-200",
+      "questionText": "বায়ুমণ্ডলের কোন স্তরে ঝড়-ঝঞ্ঝা ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ট্রাটোস্ফিয়ার"
+        },
+        {
+          "letter": "B",
+          "text": "মেসোস্ফিয়ার"
+        },
+        {
+          "letter": "C",
+          "text": "আয়নোস্ফিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রপোস্ফিয়ার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ট্রপোস্ফিয়ার।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-201",
+      "questionText": "ফরমালিন কী কাজে ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুষ্টিগুণ সংরক্ষণ"
+        },
+        {
+          "letter": "B",
+          "text": "আকার সংরক্ষণ"
+        },
+        {
+          "letter": "C",
+          "text": "রং সংরক্ষণ"
+        },
+        {
+          "letter": "D",
+          "text": "পচনরোধন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পচনরোধন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-210",
+      "questionText": "ক্ষারীয় মাধ্যমে PH নির্দেশক ফেনলফথ্যালিনের বর্ণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল"
+        },
+        {
+          "letter": "B",
+          "text": "লালচে বেগুনি"
+        },
+        {
+          "letter": "C",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "D",
+          "text": "লাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লালচে বেগুনি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-213",
+      "questionText": "ভিটামিন গুণসমৃদ্ধ অ্যাসিডের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামিনো অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "সাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "এসকরবিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "এসিটিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এসকরবিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-216",
+      "questionText": "অ্যাসিড বৃষ্টির প্রধান কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এস ও টু"
+        },
+        {
+          "letter": "B",
+          "text": "সি ও টু"
+        },
+        {
+          "letter": "C",
+          "text": "সি ও"
+        },
+        {
+          "letter": "D",
+          "text": "এন ও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এস ও টু।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-218",
+      "questionText": "ইলেকট্রনের বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চার্জ না থাকা"
+        },
+        {
+          "letter": "B",
+          "text": "ভর না থাকা"
+        },
+        {
+          "letter": "C",
+          "text": "ধনাত্মক চার্জ"
+        },
+        {
+          "letter": "D",
+          "text": "ঋণাত্মক চার্জ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঋণাত্মক চার্জ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-250",
+      "questionText": "গ্লুকোজ অণুতে কার্বনের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-270",
+      "questionText": "তাপ ইঞ্জিন কী রূপান্তর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপশক্তিকে যান্ত্রিক শক্তিতে"
+        },
+        {
+          "letter": "B",
+          "text": "যান্ত্রিক শক্তিকে তাপশক্তিতে"
+        },
+        {
+          "letter": "C",
+          "text": "তাপশক্তিকে বৈদ্যুতিক শক্তিতে"
+        },
+        {
+          "letter": "D",
+          "text": "বৈদ্যুতিক শক্তিকে যান্ত্রিক শক্তিতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপশক্তিকে যান্ত্রিক শক্তিতে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-277",
+      "questionText": "উভধর্মী যৌগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচ টু ও"
+        },
+        {
+          "letter": "B",
+          "text": "NH ফোর প্লাস"
+        },
+        {
+          "letter": "C",
+          "text": "এইচ থ্রি ও প্লাস"
+        },
+        {
+          "letter": "D",
+          "text": "NH থ্রি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এইচ টু ও।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-301",
+      "questionText": "ফরমালিন যে কাজে ব্যবহৃত হয় তা হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুষ্টিগুণ সংরক্ষণ"
+        },
+        {
+          "letter": "B",
+          "text": "আকার সংরক্ষণ"
+        },
+        {
+          "letter": "C",
+          "text": "রং সংরক্ষণ"
+        },
+        {
+          "letter": "D",
+          "text": "পচনরোধে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পচনরোধে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-310",
+      "questionText": "ক্ষারীয় মাধ্যমে pH-নির্দেশক ফেনলফথ্যালিনের বর্ণ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল"
+        },
+        {
+          "letter": "B",
+          "text": "লালচে বেগুনি"
+        },
+        {
+          "letter": "C",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "D",
+          "text": "লাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লালচে বেগুনি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-313",
+      "questionText": "ভিটামিন গুণসমৃদ্ধ এসিডের নাম হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামিনো এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাসকরবিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্যাটি এসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যাসকরবিক এসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-316",
+      "questionText": "এসিড বৃষ্টির প্রধান কারণ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO2"
+        },
+        {
+          "letter": "B",
+          "text": "CO2"
+        },
+        {
+          "letter": "C",
+          "text": "CO"
+        },
+        {
+          "letter": "D",
+          "text": "NO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর SO2।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-318",
+      "questionText": "ইলেকট্রনের বৈশিষ্ট্য হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চার্জ না থাকা"
+        },
+        {
+          "letter": "B",
+          "text": "ভর না থাকা"
+        },
+        {
+          "letter": "C",
+          "text": "ধনাত্মক চার্জ"
+        },
+        {
+          "letter": "D",
+          "text": "ঋণাত্মক চার্জ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঋণাত্মক চার্জ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-350",
+      "questionText": "গ্লুকোজ অণুতে কার্বনের সংখ্যা হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-370",
+      "questionText": "তাপ ইঞ্জিন রূপান্তর করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপশক্তিকে যান্ত্রিকশক্তিতে"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যুৎশক্তিকে তাপশক্তিতে"
+        },
+        {
+          "letter": "C",
+          "text": "যান্ত্রিকশক্তিকে তাপশক্তিতে"
+        },
+        {
+          "letter": "D",
+          "text": "তাপশক্তিকে রাসায়নিকশক্তিতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপশক্তিকে যান্ত্রিকশক্তিতে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-377",
+      "questionText": "উভধর্মী যৌগ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H2O"
+        },
+        {
+          "letter": "B",
+          "text": "HCl"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর H2O।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2479",
+      "questionText": "নিচের কোন কোয়ান্টাম সংখ্যার সেটটি পরমাণুর একটি ইলেকট্রনের জন্য সম্ভব নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n = 2, L = 1 m = 0, s = +1/2"
+        },
+        {
+          "letter": "B",
+          "text": "n = 3, L=1, m = 2, s = -1/2"
+        },
+        {
+          "letter": "C",
+          "text": "n = 2, L = 0, m = 0, s =-1/2"
+        },
+        {
+          "letter": "D",
+          "text": "n = 2, L = 0, m = 0, s = + 1/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর n = 3, L=1, m = 2, s = -1/2।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2480",
+      "questionText": "নিচের কোন যৌগটি cis-trans সমাণু প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C6H5CHBrCI"
+        },
+        {
+          "letter": "B",
+          "text": "CICH = CHCI"
+        },
+        {
+          "letter": "C",
+          "text": "CH2 =CH2"
+        },
+        {
+          "letter": "D",
+          "text": "CH3CH(OH)COOH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CICH = CHCI।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2482",
+      "questionText": "নিচের কোন যুগল বাফার দ্রবণ তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CHI এবং NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH2COOH এবং NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "CH 3 COOH এবং CH 3 COONa"
+        },
+        {
+          "letter": "D",
+          "text": "CaCI2 এবং K2CO3 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 COOH এবং CH 3 COONa।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2483",
+      "questionText": "বিশুদ্ধ বৃষ্টির পানির PH প্রায় 6 । এর জন্য দায়ী গ্যাসটি হচ্ছে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbon dioxide"
+        },
+        {
+          "letter": "B",
+          "text": "Oxygen"
+        },
+        {
+          "letter": "C",
+          "text": "Nitrogen dioxide"
+        },
+        {
+          "letter": "D",
+          "text": "Sulphur dioxide"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Carbon dioxide।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2484",
+      "questionText": "নিচের কোন যৌগটি প্রাকৃতিক গ্যাসের উপাদান নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH 4"
+        },
+        {
+          "letter": "B",
+          "text": "C 2 H 6"
+        },
+        {
+          "letter": "C",
+          "text": "C 18 H 18"
+        },
+        {
+          "letter": "D",
+          "text": "C 3 H 8 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর C 18 H 18।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2485",
+      "questionText": "পর্যায় সারণীর বাম দিক থেকে ডান দিকে গেলে ইলেকট্রন আসক্তি___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "কমে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বাড়ে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2487",
+      "questionText": "তড়িৎ বিশ্লেষণ প্রক্রিয়ায় ক্যাথােডে কোন ধরনের বিক্রিয়া ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জারন"
+        },
+        {
+          "letter": "B",
+          "text": "বিজারণ"
+        },
+        {
+          "letter": "C",
+          "text": "জারণ-বিজারণ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিস্থাপন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিজারণ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2489",
+      "questionText": "জৈব যৌগে নাইট্রোজেন, সালফার ও হ্যালােজেন সনাক্ত করার পদ্ধতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lasyne"
+        },
+        {
+          "letter": "B",
+          "text": "Oxidation"
+        },
+        {
+          "letter": "C",
+          "text": "Reduction"
+        },
+        {
+          "letter": "D",
+          "text": "Hydrolysis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Lasyne।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2490",
+      "questionText": "এসিটিলিনকে ক্ষারীয় পটাশিয়াম পারম্যাঙ্গানেট দ্বারা জারিত করলে পাওয়া যায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Formic acid"
+        },
+        {
+          "letter": "B",
+          "text": "Acetic Acid"
+        },
+        {
+          "letter": "C",
+          "text": "Oxalic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Ethylene glycol"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Ethylene glycol।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2491",
+      "questionText": "বিউটেনের ক্ষেত্রে কোনটি প্রযােজ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থূল সংকেত CHjo এবং আনবিক সংকেত C,H,"
+        },
+        {
+          "letter": "B",
+          "text": "স্থূল সংকেত C2H2 এবং আনবিক সংকেত C4H10"
+        },
+        {
+          "letter": "C",
+          "text": "স্থূল সংকেত C 4 H 10 এবং আনবিক সংকেত C n H 2n+2"
+        },
+        {
+          "letter": "D",
+          "text": "স্থূল সংকেত CnH,n+, এবং আনবিক সংকেত CHjo ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর স্থূল সংকেত C 4 H 10 এবং আনবিক সংকেত C n H 2n+2।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2495",
+      "questionText": "আয়নিক যৌগ পানিতে দ্রবীভূত হবে কিনা তা নিম্নের কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydration enthalpy"
+        },
+        {
+          "letter": "B",
+          "text": "Lattice enthalpy"
+        },
+        {
+          "letter": "C",
+          "text": "উপরের কোনেটিই নয়"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের দুটিই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উপরের দুটিই।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2496",
+      "questionText": "নিচের কোন যৌগটি সমতলীয় নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BC1"
+        },
+        {
+          "letter": "B",
+          "text": "NH 3"
+        },
+        {
+          "letter": "C",
+          "text": "XeF4"
+        },
+        {
+          "letter": "D",
+          "text": "C2H4 ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NH 3।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2497",
+      "questionText": "বাতাসে ইথেনকে পূর্ণ দহন করলে পাওয়া যায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO 2 + H 2 O"
+        },
+        {
+          "letter": "B",
+          "text": "CO + H 2 O"
+        },
+        {
+          "letter": "C",
+          "text": "CH 4 + CO + H 2 O"
+        },
+        {
+          "letter": "D",
+          "text": "CO 2 ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CO 2 + H 2 O।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2498",
+      "questionText": "নিচের কোনটির প্রাথমিক প্রমাণ দ্রবণ তৈরি করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KMNO 4"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "K 2 Cr 2 O 7"
+        },
+        {
+          "letter": "D",
+          "text": "AgNO 3 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর K 2 Cr 2 O 7।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2499",
+      "questionText": "সলভে পদ্ধতির সাহায্যে Na,CO, তৈরিতে নিচের কোন যৌগটি ব্যবহৃত হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaCO 3"
+        },
+        {
+          "letter": "B",
+          "text": "CaCl 2"
+        },
+        {
+          "letter": "C",
+          "text": "NaCl"
+        },
+        {
+          "letter": "D",
+          "text": "NH 3 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NH 3 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2500",
+      "questionText": "CH 3 HgX-এর সাথে নিচের কোন যৌগের বিক্রিয়ায় আইসাে প্রােপানল উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCHO"
+        },
+        {
+          "letter": "B",
+          "text": "CH 3 COH"
+        },
+        {
+          "letter": "C",
+          "text": "CH 3 COCH 3"
+        },
+        {
+          "letter": "D",
+          "text": "CH 3 OH ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 COH।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2501",
+      "questionText": "2.00 মােল নিকেলে সর্বমােট পরমাণুর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58.9"
+        },
+        {
+          "letter": "B",
+          "text": "1.18."
+        },
+        {
+          "letter": "C",
+          "text": "6.0 23 ×10 23"
+        },
+        {
+          "letter": "D",
+          "text": "1.2 × 10 24 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.2 × 10 24 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2368",
+      "questionText": "'Blockbuster' means.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a large solid piece of stone"
+        },
+        {
+          "letter": "B",
+          "text": "a device to cut off of a person's head as a punishment."
+        },
+        {
+          "letter": "C",
+          "text": "something that makes movement difficult"
+        },
+        {
+          "letter": "D",
+          "text": "a book or film that is very successful, especially because its exciting."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর a book or film that is very successful, especially because its exciting.।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2397",
+      "questionText": "নিচের কোন ব্যাকটেরিয়া নাইট্রোজেন সংবন্ধনে সক্ষম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Azotobacter"
+        },
+        {
+          "letter": "B",
+          "text": "Bacillus"
+        },
+        {
+          "letter": "C",
+          "text": "Escherichia"
+        },
+        {
+          "letter": "D",
+          "text": "Salmonella"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Azotobacter।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2400",
+      "questionText": "নিচের কোনটি রােধ করার জন্য ইমাঙ্কুলেশন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বপরাগায়ন"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্ত পরাগায়ন"
+        },
+        {
+          "letter": "C",
+          "text": "পর পরাগায়ন"
+        },
+        {
+          "letter": "D",
+          "text": "সংকরায়ন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর স্বপরাগায়ন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2410",
+      "questionText": "ডায়ামভের গঠনে প্রতিটি কার্বন পরমাণুর সংকরিত অরবিটালের আকৃতি হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp 2"
+        },
+        {
+          "letter": "B",
+          "text": "sp 3"
+        },
+        {
+          "letter": "C",
+          "text": "sp 3 d 2"
+        },
+        {
+          "letter": "D",
+          "text": "sp 3 d ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর sp 3।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2411",
+      "questionText": "একজন রােগীর রক্তে গ্লুকোজের পরিমাণ 10m mol/L, mg/dL এককে এর পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180 mg/dL"
+        },
+        {
+          "letter": "B",
+          "text": "18 mg/dL"
+        },
+        {
+          "letter": "C",
+          "text": "180 x102 mg/dL"
+        },
+        {
+          "letter": "D",
+          "text": "18× 102 mg/dL"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 180 mg/dL।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2412",
+      "questionText": "কোনটি অ্যারােমেটিক হাইড্রোকার্বন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH"
+        },
+        {
+          "letter": "B",
+          "text": "- CH"
+        },
+        {
+          "letter": "C",
+          "text": "CH2 - O"
+        },
+        {
+          "letter": "D",
+          "text": "CH 3 - O - CH 3 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 - O - CH 3 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2413",
+      "questionText": "কোন উক্তিটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N2O5 একটি শক্তিশালী বিজারক"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রুপ-VA শ্রেণির মৌলসমূহের পারমাণবিক সংখ্যা বৃদ্ধির সাথে আয়নীকরণ বিভব বৃদ্ধি পায়"
+        },
+        {
+          "letter": "C",
+          "text": "আয়রন পাইরাইটস আকরিক হতে SO2 উৎপাদন করা হয়"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিক এসিড একটি বায়ােপলিমার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিউক্লিক এসিড একটি বায়ােপলিমার।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2415",
+      "questionText": "একটি প্রথম ক্রম বিক্রিয়ার অর্ধায়ু 50 sec হলে বিক্রিয়াটির 75% সম্পন্ন হতে কত সময়ের প্রয়ােজন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100.21 min"
+        },
+        {
+          "letter": "B",
+          "text": "1.667 min"
+        },
+        {
+          "letter": "C",
+          "text": "1.766 min"
+        },
+        {
+          "letter": "D",
+          "text": "16.67 min"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.667 min।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2416",
+      "questionText": "নিম্নের কোন যৌগটি অলােকসমানুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH 3 CH (OH) (COOH)"
+        },
+        {
+          "letter": "B",
+          "text": "CH2 CH Br CH3"
+        },
+        {
+          "letter": "C",
+          "text": "CH3 CH = CH CH3"
+        },
+        {
+          "letter": "D",
+          "text": "CH3 CH2 COOH ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 CH (OH) (COOH)।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2417",
+      "questionText": "কঠিন জৈব যৌগকে বিশুদ্ধকরণের পদ্ধতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতন"
+        },
+        {
+          "letter": "B",
+          "text": "কেলাসন"
+        },
+        {
+          "letter": "C",
+          "text": "আংশিক পাতন"
+        },
+        {
+          "letter": "D",
+          "text": "উর্ধ্ব পাতন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কেলাসন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2418",
+      "questionText": "রাসায়নিক বিক্রিয়ায় প্রভাবকের ভূমিকা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাম্যবস্থার পরিবর্তন আনা"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাবকের রাসায়নিক পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "উৎপাদকের গুণগত পরিবর্তন আনা"
+        },
+        {
+          "letter": "D",
+          "text": "বিক্রিয়ার সক্রিয় শক্তি হ্রাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সাম্যবস্থার পরিবর্তন আনা।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2419",
+      "questionText": "A জৈব যৌগটি নিনহাইড্রিনের সাথে বিক্রিয়া করে মনােরােম নীল বর্ণ ধারণ করে । A যৌগটি হচ্ছে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লুকোজ"
+        },
+        {
+          "letter": "B",
+          "text": "ফিনাইল অ্যালানিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাডিনােসিন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লাইকোজেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফিনাইল অ্যালানিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2420",
+      "questionText": "নিচের কোনটি সিস ট্রান্স সমাণু দেয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিউটিন-২"
+        },
+        {
+          "letter": "B",
+          "text": "2,3- ডাইক্লোরােবিউটিন-2"
+        },
+        {
+          "letter": "C",
+          "text": "2,3- ডাইক্রোরােবিউটিন-1"
+        },
+        {
+          "letter": "D",
+          "text": "2.3- ডাইক্রোরােবিউটিন-2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2,3- ডাইক্রোরােবিউটিন-1।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2421",
+      "questionText": "10gCO 2 গ্যাসের কতটি অণু থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.37 × 10 23"
+        },
+        {
+          "letter": "B",
+          "text": "13.7 × 10 23"
+        },
+        {
+          "letter": "C",
+          "text": "0.137 × 10 23"
+        },
+        {
+          "letter": "D",
+          "text": "1.36 × 10 22 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.36 × 10 22 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2422",
+      "questionText": "K 2 Cr 2 0 7 যৌগটির কেলাস এর গঠন কাঠামাে কোন শ্রেণির অন্তর্ভুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনক"
+        },
+        {
+          "letter": "B",
+          "text": "টেট্রাগােনাল"
+        },
+        {
+          "letter": "C",
+          "text": "হেক্সাগােনাল"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রাইক্লিনিক শ্রেণির"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ট্রাইক্লিনিক শ্রেণির।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2423",
+      "questionText": "নিচের কোন যৌগটি অ্যালডল ঘনীভবন বিক্রিয়া দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H-CHO"
+        },
+        {
+          "letter": "B",
+          "text": "C6H5 -CHO"
+        },
+        {
+          "letter": "C",
+          "text": "(CH3)3-C-CHO"
+        },
+        {
+          "letter": "D",
+          "text": "CH 3 -- CHO ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH 3 -- CHO .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2424",
+      "questionText": "R 2 C = 0 যৌগকে জায়মান হাইড্রোজেন দ্বারা বিজারিত করলে পাওয়া যায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2° অ্যালকোহল"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালডিহাইড"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বক্সিলিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "3° অ্যালকোহল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যালডিহাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2426",
+      "questionText": "10% Na 2 CO 3 দ্রবণের মােলারিটিতে মাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9434 M"
+        },
+        {
+          "letter": "B",
+          "text": "0.9434 M"
+        },
+        {
+          "letter": "C",
+          "text": "9.434 M"
+        },
+        {
+          "letter": "D",
+          "text": "94.34 M"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.9434 M।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2427",
+      "questionText": "কার্বক্সিলিক এসিডের সাথে অ্যালকোহল বিক্রিয়া করলে কি ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এসিড হালাইড"
+        },
+        {
+          "letter": "B",
+          "text": "এস্টার"
+        },
+        {
+          "letter": "C",
+          "text": "এসিড অ্যান হাইড্রোইইড"
+        },
+        {
+          "letter": "D",
+          "text": "এসিড অ্যামাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এস্টার।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2428",
+      "questionText": "0.1 মােল অ্যাসিটিক এসিড এবং 0.1 মােল সােডিয়াম এসিটের বাফার দ্রবণের P H কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.4"
+        },
+        {
+          "letter": "B",
+          "text": "6.0"
+        },
+        {
+          "letter": "C",
+          "text": "4.74"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2429",
+      "questionText": "আয়নিক যৌগ পানিতে দ্রবীভূত হবে কিনা তা নিম্নের কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hydration enthalpy"
+        },
+        {
+          "letter": "B",
+          "text": "Lattice enthalpy"
+        },
+        {
+          "letter": "C",
+          "text": "উপরের কোনােটিই নয়"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের দুটোই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উপরের দুটোই।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2430",
+      "questionText": "শিখা পরীক্ষায় কোন ধাতুটি ইটের মতাে লাল রং দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Calcium"
+        },
+        {
+          "letter": "B",
+          "text": "Potassium"
+        },
+        {
+          "letter": "C",
+          "text": "Copper"
+        },
+        {
+          "letter": "D",
+          "text": "Sodium"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Calcium।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2431",
+      "questionText": "বেনজিন একটি অ্যারােমেটিক যৌগ, কারণ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এতে ৩টি ০ -বন্ধন আছে"
+        },
+        {
+          "letter": "B",
+          "text": "এটি কোল-টার থেকে প্রাপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "এতে ৬টি কনজুগেটেড π -ইলেকট্রন আছে"
+        },
+        {
+          "letter": "D",
+          "text": "এটি প্রতিস্থাপন বিক্রিয়া দেয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এতে ৬টি কনজুগেটেড π -ইলেকট্রন আছে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2432",
+      "questionText": "নিচের কোন যৌগটি সমতলীয় নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BCI 3"
+        },
+        {
+          "letter": "B",
+          "text": "NH 3"
+        },
+        {
+          "letter": "C",
+          "text": "XeF 4"
+        },
+        {
+          "letter": "D",
+          "text": "C2H 4 ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NH 3।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2433",
+      "questionText": "২,০০ মােল নিকেলে সর্বমােট পরমাণুর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "58.9"
+        },
+        {
+          "letter": "B",
+          "text": "118"
+        },
+        {
+          "letter": "C",
+          "text": "6.023 × 10 23"
+        },
+        {
+          "letter": "D",
+          "text": "1.2 × 10 24 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1.2 × 10 24 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2293",
+      "questionText": "নিচের কোন যৌগটির পলিমারকরণে টেফলন পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিনাইল ক্লোরাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ভিনাইল অ্যাসিটেট"
+        },
+        {
+          "letter": "C",
+          "text": "ইথিলিন"
+        },
+        {
+          "letter": "D",
+          "text": "টেট্টাফ্লোরােইথিলিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর টেট্টাফ্লোরােইথিলিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2294",
+      "questionText": "এক মােল কঠিন পদার্থ যে পরিমাণ তাপ শােষণ করে সরাসরি তার গ্যাসীয় অবস্থায় রূপান্তরিত হয়, তা হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাটিস এনথালপি"
+        },
+        {
+          "letter": "B",
+          "text": "উর্ধ্বপাতন এনথালপি"
+        },
+        {
+          "letter": "C",
+          "text": "বাষ্পীকরণ এনথালপি"
+        },
+        {
+          "letter": "D",
+          "text": "পরমাণুকরণ এনথালপি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উর্ধ্বপাতন এনথালপি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2295",
+      "questionText": "পারমাণবিক সংখ্যা 59 বিশিষ্ট মৌলটি পর্যায় সারণির কোন গ্রুপে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IB"
+        },
+        {
+          "letter": "B",
+          "text": "IIB"
+        },
+        {
+          "letter": "C",
+          "text": "VB"
+        },
+        {
+          "letter": "D",
+          "text": "IIIB"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর IIIB।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2297",
+      "questionText": "নিচের কোন বিক্রিয়ার সাহায্যে কোন যৌগে-COCH3 কার্যকরী গ্রুপের উপস্থিতি শনাক্ত করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রিডেল-ক্রাফটস বিক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যানিজারাে বিক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "উর্টজ বিক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যালােফর্ম বিক্রিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্যালােফর্ম বিক্রিয়া।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2301",
+      "questionText": "ইথানয়িক এসিড ও জলীয় NaHCO 3 এর বিক্রিয়ায় CO 2 এর বুদবুদ তৈরি হয় । এখানে CO 2 এর কার্বনটি আসে –--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথানয়িক এসিড হতে"
+        },
+        {
+          "letter": "B",
+          "text": "NaHCO 3 হতে"
+        },
+        {
+          "letter": "C",
+          "text": "বায়ু হতে"
+        },
+        {
+          "letter": "D",
+          "text": "ইথানয়িক এসিড ও NaHCO3 হতে ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaHCO 3 হতে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2303",
+      "questionText": "সবচেয়ে শক্তিশালী অজৈব অম্ল হল—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "HNO 3"
+        },
+        {
+          "letter": "C",
+          "text": "H 2 SO 4"
+        },
+        {
+          "letter": "D",
+          "text": "HCIO 2 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর HCIO 2 .।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2305",
+      "questionText": "44g CO 2 এ কার্বন পরমাণুর সংখ্যা___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.023×10 23"
+        },
+        {
+          "letter": "B",
+          "text": "6.023×10 22"
+        },
+        {
+          "letter": "C",
+          "text": "2.24x10 23"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয় ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6.023×10 23।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2311",
+      "questionText": "ম্যাগনেটাইট যে ধাতুর আকরিক, তাহলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mg"
+        },
+        {
+          "letter": "B",
+          "text": "Mn"
+        },
+        {
+          "letter": "C",
+          "text": "Fe"
+        },
+        {
+          "letter": "D",
+          "text": "Zn"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Fe।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2314",
+      "questionText": "CaF 2 গাঢ় H 2 SO 4 এর বিক্রিয়ায় HF এসিড প্রস্তুতিতে ব্যবহৃত পাত্র হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাটিনাম পাত্র"
+        },
+        {
+          "letter": "B",
+          "text": "চীনামাটির পাত্র"
+        },
+        {
+          "letter": "C",
+          "text": "নিকেল পাত্র"
+        },
+        {
+          "letter": "D",
+          "text": "তামার পাত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্লাটিনাম পাত্র।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2315",
+      "questionText": "‘ফ্রি-ব্যাডিকেল' গুলােতে মুক্ত ইলেকট্রন থাকার কারণে তারা ___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যাটায়ন"
+        },
+        {
+          "letter": "B",
+          "text": "রাসায়নিকভাবে নিষ্ক্রিয়"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানায়ন"
+        },
+        {
+          "letter": "D",
+          "text": "রাসায়নিকভাবে বেশি সক্রিয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রাসায়নিকভাবে বেশি সক্রিয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2316",
+      "questionText": "প্রােটিনে এমাইনাে এসিডগুলাে-বন্ধন দ্বারা পরস্পর যুক্ত থাকে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লাইকোসাইডিক"
+        },
+        {
+          "letter": "B",
+          "text": "আয়নিক"
+        },
+        {
+          "letter": "C",
+          "text": "সমযােজী"
+        },
+        {
+          "letter": "D",
+          "text": "পেপটাইড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পেপটাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2345",
+      "questionText": "কোন বিজ্ঞানী তামাকের মােজাইক ভাইরাসকে পৃথক করতে সক্ষম হন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dimitri Iwanowsky"
+        },
+        {
+          "letter": "B",
+          "text": "Pirie"
+        },
+        {
+          "letter": "C",
+          "text": "Stanley"
+        },
+        {
+          "letter": "D",
+          "text": "Shafferman"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Stanley।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2365",
+      "questionText": "কোন প্রাণিকে যেকোনাে তল বরাবর সমান অংশে ভাগ করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সী অ্যানিমন"
+        },
+        {
+          "letter": "B",
+          "text": "টিনােফোরা"
+        },
+        {
+          "letter": "C",
+          "text": "ভলভক্স"
+        },
+        {
+          "letter": "D",
+          "text": "স্পঞ্জ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ভলভক্স।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2056",
+      "questionText": "কোনটির কারণে মরিচ ঝাল লাগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন-এ"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাপসাইসিন"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন-ডি"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক এসিড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্যাপসাইসিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2057",
+      "questionText": "পারমাণবিক বোমা তৈরি হয় কী ধাতু দিয়ে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "ইউরেনিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যালসিয়াম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইউরেনিয়াম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2058",
+      "questionText": "সবচেয়ে মূল্যবান ধাতু কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাটিনাম"
+        },
+        {
+          "letter": "B",
+          "text": "ইউরেনিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "সোনা"
+        },
+        {
+          "letter": "D",
+          "text": "হীরক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্লাটিনাম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1315",
+      "questionText": "বিষাক্ত নিকোটিন থাকে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চায়ে"
+        },
+        {
+          "letter": "B",
+          "text": "কফিতে"
+        },
+        {
+          "letter": "C",
+          "text": "গাঁজায়"
+        },
+        {
+          "letter": "D",
+          "text": "তামাকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তামাকে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1316",
+      "questionText": "কোন মৌলিক অধাতু সাধারণ তাপমাত্রায় তরল থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রোমিন"
+        },
+        {
+          "letter": "B",
+          "text": "পারদ"
+        },
+        {
+          "letter": "C",
+          "text": "আয়োডিন"
+        },
+        {
+          "letter": "D",
+          "text": "জেনন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ব্রোমিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1317",
+      "questionText": "জলজ শামুক, ঝিনুকের খোলস কি দিয়ে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বনেট"
+        },
+        {
+          "letter": "B",
+          "text": "সালফেট"
+        },
+        {
+          "letter": "C",
+          "text": "ফসফেট"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্বনেট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1318",
+      "questionText": "কোন গ্যাস এসিডধর্মী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন মনোক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্বন ডাই-অক্সাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1117",
+      "questionText": "লেবুর রসে কোন এসিড থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "ল্যাকটিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোক্লোরিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সালফিউরিক এসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সাইট্রিক এসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1118",
+      "questionText": "কোন ধাতুর উপর আঘাত করলে শব্দ হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যান্টিমনি"
+        },
+        {
+          "letter": "B",
+          "text": "তামা"
+        },
+        {
+          "letter": "C",
+          "text": "সোনা"
+        },
+        {
+          "letter": "D",
+          "text": "লোহা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যান্টিমনি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1119",
+      "questionText": "খাবার লবণের রাসায়নিক সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaCl"
+        },
+        {
+          "letter": "B",
+          "text": "HCl"
+        },
+        {
+          "letter": "C",
+          "text": "CaSO₄"
+        },
+        {
+          "letter": "D",
+          "text": "Na₂SO₄"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaCl।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-924",
+      "questionText": "ফরমালিনে শতকরা কত ভাগ মিথানল থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8%"
+        },
+        {
+          "letter": "B",
+          "text": "40%"
+        },
+        {
+          "letter": "C",
+          "text": "52%"
+        },
+        {
+          "letter": "D",
+          "text": "20%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 8%।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-925",
+      "questionText": "'গ্রিনহাউস' প্রভাবের জন্য কোন গ্যাসটি অধিক দায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO₂"
+        },
+        {
+          "letter": "B",
+          "text": "CO"
+        },
+        {
+          "letter": "C",
+          "text": "NO₂"
+        },
+        {
+          "letter": "D",
+          "text": "CO₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CO₂।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-926",
+      "questionText": "বৈদ্যুতিক বাতির মধ্যে কোন নিষ্ক্রিয় গ্যাস থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "আর্গন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আর্গন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-927",
+      "questionText": "সিরামিক শিল্পে প্রধান কাঁচামাল হিসেবে ব্যবহৃত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোরাক্স"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রায়োলাইট"
+        },
+        {
+          "letter": "C",
+          "text": "চুনাপাথর"
+        },
+        {
+          "letter": "D",
+          "text": "চায়না ক্লে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চায়না ক্লে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-928",
+      "questionText": "তামার সাথে কোন ধাতুর মিশ্রণে ব্রোঞ্জ তৈরি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিংক"
+        },
+        {
+          "letter": "B",
+          "text": "টিন"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "সীসা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর টিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-929",
+      "questionText": "নিচের কোন অ্যাসিডের কারণে পিঁপড়ার কামড়ে জ্বালা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফরমিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সালিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বলিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সাইট্রিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফরমিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-930",
+      "questionText": "খাদ্য লবণের রাসায়নিক সংকেত কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaHCO₃"
+        },
+        {
+          "letter": "B",
+          "text": "KCl"
+        },
+        {
+          "letter": "C",
+          "text": "NaCl"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaCl।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-732",
+      "questionText": "নিচের কোনটি ত্বকে ক্ষত সৃষ্টি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরিন"
+        },
+        {
+          "letter": "B",
+          "text": "আয়োডিন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "পেট্রোলিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্লোরিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-733",
+      "questionText": "পেট্রোলের সাথে জ্বালানী হিসাবে কোন পদার্থটি মেশানো হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোপানল"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাসিটোন"
+        },
+        {
+          "letter": "C",
+          "text": "মিথানল"
+        },
+        {
+          "letter": "D",
+          "text": "ইথানল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইথানল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-734",
+      "questionText": "নিচের কোনটি চার্জবিহীন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পজিট্রন"
+        },
+        {
+          "letter": "B",
+          "text": "নিউট্রন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোটন"
+        },
+        {
+          "letter": "D",
+          "text": "ইলেকট্রন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিউট্রন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-735",
+      "questionText": "ইউরিয়া সারে কত শতাংশ নাইট্রোজেন থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬%"
+        },
+        {
+          "letter": "B",
+          "text": "৫০%"
+        },
+        {
+          "letter": "C",
+          "text": "৪৬%"
+        },
+        {
+          "letter": "D",
+          "text": "৪০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৬%।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-736",
+      "questionText": "নিচের কোনটি পটাসিয়াম মৌলের প্রতীক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P"
+        },
+        {
+          "letter": "B",
+          "text": "K"
+        },
+        {
+          "letter": "C",
+          "text": "Po"
+        },
+        {
+          "letter": "D",
+          "text": "Na"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর K।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-737",
+      "questionText": "মৌমাছি কামড়ের ক্ষতস্থান চিকিৎসায় নিচের কোনটি ব্যবহার করা যেতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিনেগার"
+        },
+        {
+          "letter": "B",
+          "text": "পানি"
+        },
+        {
+          "letter": "C",
+          "text": "কলিচুন"
+        },
+        {
+          "letter": "D",
+          "text": "খাবার লবণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কলিচুন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-473",
+      "questionText": "নিচের কোনটি রাসায়নিক পরিবর্তন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপ দ্বারা মোম গলানো"
+        },
+        {
+          "letter": "B",
+          "text": "লোহায় মরিচা পড়া"
+        },
+        {
+          "letter": "C",
+          "text": "বরফ গলে পানি হওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "লবণ পানিতে দ্রবীভূত হওয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লোহায় মরিচা পড়া।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-474",
+      "questionText": "ক্ষারের সংস্পর্শে লিটমাস কাগজের নিচের কোন পরিবর্তনটি দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল লিটমাস বেগুনী লিটমাসে পরিণত হয়"
+        },
+        {
+          "letter": "B",
+          "text": "কোন পরিবর্তন হয় না"
+        },
+        {
+          "letter": "C",
+          "text": "লাল লিটমাস নীল লিটমাসে পরিণত হয়"
+        },
+        {
+          "letter": "D",
+          "text": "নীল লিটমাস লাল লিটমাসে পরিণত হয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লাল লিটমাস নীল লিটমাসে পরিণত হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-475",
+      "questionText": "নিচের কোনটি পানিতে দ্রবীভূত হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        },
+        {
+          "letter": "B",
+          "text": "সালফিউরিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "সোডিয়াম ক্লোরাইড"
+        },
+        {
+          "letter": "D",
+          "text": "চিনি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্যালসিয়াম কার্বনেট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-476",
+      "questionText": "তুঁতের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaHCO₃"
+        },
+        {
+          "letter": "B",
+          "text": "CuSO₄"
+        },
+        {
+          "letter": "C",
+          "text": "Na₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "FeSO₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CuSO₄।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-477",
+      "questionText": "নিচের কোনটি ধনাত্মক যৌগমূলক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামোনিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বনেট"
+        },
+        {
+          "letter": "C",
+          "text": "ডাইক্রোমেট"
+        },
+        {
+          "letter": "D",
+          "text": "ফসফেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অ্যামোনিয়াম।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-478",
+      "questionText": "ব্রোঞ্জ কোন দুটি ধাতুর সমন্বয়ে গঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামা ও লোহা"
+        },
+        {
+          "letter": "B",
+          "text": "তামা ও টিন"
+        },
+        {
+          "letter": "C",
+          "text": "সিলভার ও অ্যালুমিনিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "সিলভার ও দস্তা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তামা ও টিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-479",
+      "questionText": "নিচের কোনটি বিশুদ্ধ পানির বৈশিষ্ট্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সর্বজনীন দ্রাবক"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাদহীন, বর্ণহীন ও গন্ধহীন"
+        },
+        {
+          "letter": "C",
+          "text": "pH = 7"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্যুৎ পরিবাহী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিদ্যুৎ পরিবাহী।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-480",
+      "questionText": "বায়োগ্যাসে শতকরা কত ভাগ মিথেন থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০-৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৮০-৯০"
+        },
+        {
+          "letter": "C",
+          "text": "৬০-৭০"
+        },
+        {
+          "letter": "D",
+          "text": "৫০-৬০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬০-৭০।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-105",
+      "questionText": "অদাহ্য পদার্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথার"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজিন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রোজেন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-122",
+      "questionText": "অ্যাসিটিক অ্যাসিডের অন্য নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিনেগার"
+        },
+        {
+          "letter": "B",
+          "text": "ফরমালিন"
+        },
+        {
+          "letter": "C",
+          "text": "কস্টিক সোডা"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন সি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ভিনেগার।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-127",
+      "questionText": "কোন এনজাইমের প্রভাবে গ্লুকোজ ইথাইলে পরিণত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মল্টেজ"
+        },
+        {
+          "letter": "B",
+          "text": "জাইমেজ"
+        },
+        {
+          "letter": "C",
+          "text": "ইনভার্টেজ"
+        },
+        {
+          "letter": "D",
+          "text": "ডায়াসটেজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জাইমেজ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-129",
+      "questionText": "অক্সিজেন কে আবিষ্কার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইজ্যাক নিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "জোসেফ প্রিস্টলি"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যাভেন্ডিস"
+        },
+        {
+          "letter": "D",
+          "text": "নীলস বোর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জোসেফ প্রিস্টলি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-136",
+      "questionText": "পানিতে কোনটির উপস্থিতি স্থায়ী খরতার কারণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম বাই কার্বোনেট"
+        },
+        {
+          "letter": "B",
+          "text": "পটাশিয়াম ক্লোরেট"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম ক্লোরাইড"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম ক্লোরাইড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্যালসিয়াম ক্লোরাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-137",
+      "questionText": "কোনটি জীবাণুনাশক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রাইট"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজোয়েট"
+        },
+        {
+          "letter": "C",
+          "text": "ফরমালিন"
+        },
+        {
+          "letter": "D",
+          "text": "সালফার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফরমালিন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-139",
+      "questionText": "ল্যাবরেটরিতে হাইড্রোজেন তৈরিতে সালফিউরিক অ্যাসিডের সাথে কোন মৌলের বিক্রিয়া ঘটানো হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিঙ্ক"
+        },
+        {
+          "letter": "B",
+          "text": "আয়রন"
+        },
+        {
+          "letter": "C",
+          "text": "সোডিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "পটাশিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জিঙ্ক।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-149",
+      "questionText": "কোনটি নিজে না জ্বলে অন্যকে জ্বলতে সাহায্য করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "মিথেন"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সিজেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অক্সিজেন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-158",
+      "questionText": "মাটির pH বৃদ্ধিতে কোনটি ব্যবহার হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CaO"
+        },
+        {
+          "letter": "B",
+          "text": "(NH 4 ) 2 HPO 4"
+        },
+        {
+          "letter": "C",
+          "text": "NH 4 NO 3"
+        },
+        {
+          "letter": "D",
+          "text": "KNO 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CaO।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-161",
+      "questionText": "সাপের বিষে কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লেড মনোঅক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্লোরিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "কপার সালফেট"
+        },
+        {
+          "letter": "D",
+          "text": "জিঙ্ক সালফাইড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জিঙ্ক সালফাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-176",
+      "questionText": "নিম্নের কোন যৌগ মূলকের যোজনী 3?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বোনেট"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রেট"
+        },
+        {
+          "letter": "C",
+          "text": "ফসফেট"
+        },
+        {
+          "letter": "D",
+          "text": "সালফাইড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফসফেট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-177",
+      "questionText": "সাবান তৈরির প্রধান কাঁচামাল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রিজ"
+        },
+        {
+          "letter": "B",
+          "text": "নারিকেল তেল"
+        },
+        {
+          "letter": "C",
+          "text": "পামতেল"
+        },
+        {
+          "letter": "D",
+          "text": "চর্বি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চর্বি।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-180",
+      "questionText": "সৌর মডেল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থমসন পরমাণু মডেল"
+        },
+        {
+          "letter": "B",
+          "text": "ডাল্টন পরমাণু মডেল"
+        },
+        {
+          "letter": "C",
+          "text": "রাদারফোর্ড পরমাণু মডেল"
+        },
+        {
+          "letter": "D",
+          "text": "বোর পরমাণু মডেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রাদারফোর্ড পরমাণু মডেল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1405",
+      "questionText": "পারমাণবিক ভর বা ওজন ধারণার প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাউস"
+        },
+        {
+          "letter": "B",
+          "text": "গে-লুসাক"
+        },
+        {
+          "letter": "C",
+          "text": "জন ডাল্টন"
+        },
+        {
+          "letter": "D",
+          "text": "ডেমোক্রিটাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জন ডাল্টন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1406",
+      "questionText": "এক অণু সালফিউরিক অ্যাসিডে কতটি পরমাণু আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1407",
+      "questionText": "স্বর্ণের খাদ বের করতে কোন অ্যাসিড ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোক্লোরিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1408",
+      "questionText": "ইউরিয়া সার তৈরিতে কাঁচামাল হিসেবে ব্যবহার করা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "বর্জ্য পদার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "কাঠ"
+        },
+        {
+          "letter": "D",
+          "text": "বায়োগ্যাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রাকৃতিক গ্যাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1409",
+      "questionText": "ভারী পানির রাসায়নিক সংকেত-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2H₂O₂"
+        },
+        {
+          "letter": "B",
+          "text": "H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "D₂O"
+        },
+        {
+          "letter": "D",
+          "text": "HD₂O₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর D₂O।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1410",
+      "questionText": "লেবুতে কোন এসিড থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাসকরবিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "টারটারিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "এক্সালিক এসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সাইট্রিক এসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1411",
+      "questionText": "খাবার সোডার সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na₂CO₃"
+        },
+        {
+          "letter": "B",
+          "text": "NaHCO₃"
+        },
+        {
+          "letter": "C",
+          "text": "HCl"
+        },
+        {
+          "letter": "D",
+          "text": "ZnSO₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaHCO₃।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1412",
+      "questionText": "সোডিয়াম এর একটি পরমাণুতে রয়েছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি প্রোটন ও ১৩টি নিউট্রন"
+        },
+        {
+          "letter": "B",
+          "text": "১১টি প্রোটন ও ১২টি নিউট্রন"
+        },
+        {
+          "letter": "C",
+          "text": "১২টি প্রোটন ও ১১টি নিউট্রন"
+        },
+        {
+          "letter": "D",
+          "text": "১৩টি প্রোটন ও ১০টি নিউট্রন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১১টি প্রোটন ও ১২টি নিউট্রন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2608",
+      "questionText": "সােডিয়াম-এর (Na23) একটি পরমাণুতে রয়েছে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০টি প্রােটন ও ১৩টি নিউট্রন"
+        },
+        {
+          "letter": "B",
+          "text": "১১টি প্রােটন ও ১২টি নিউট্রন"
+        },
+        {
+          "letter": "C",
+          "text": "১২টি প্রােটন ও ১১টি নিউট্রন"
+        },
+        {
+          "letter": "D",
+          "text": "১৩টি প্রােটন ও ১০টি নিউট্রন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১১টি প্রােটন ও ১২টি নিউট্রন।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2627",
+      "questionText": "ভারী পানির রাসায়নিক সংকেত __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2H2O2"
+        },
+        {
+          "letter": "B",
+          "text": "H2O"
+        },
+        {
+          "letter": "C",
+          "text": "D2O"
+        },
+        {
+          "letter": "D",
+          "text": "HD2O2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর D2O।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2629",
+      "questionText": "ইউরিয়া সার তৈরিতে কাঁচামাল হিসেবে ব্যবহার করা হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "বর্জ্য পদার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "বায়ােগ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "কাঠ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রাকৃতিক গ্যাস।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2631",
+      "questionText": "স্বার্ণের খাদ বের করতে কোন অ্যাসিড ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোক্লোরিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নাইট্রিক অ্যাসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2632",
+      "questionText": "বায়ুমণ্ডলের দ্বিতীয় স্তরটির নাম—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রাপােমণ্ডল"
+        },
+        {
+          "letter": "B",
+          "text": "আয়নােমণ্ডল"
+        },
+        {
+          "letter": "C",
+          "text": "স্ট্রাটোমণ্ডল"
+        },
+        {
+          "letter": "D",
+          "text": "এক্সোস্ফিয়ার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর স্ট্রাটোমণ্ডল।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2636",
+      "questionText": "রেডিও আইসােটোপ ব্যবহৃত হয় __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কিডনির পাথর গলাতে"
+        },
+        {
+          "letter": "B",
+          "text": "পিত্তপাথর গলাতে"
+        },
+        {
+          "letter": "C",
+          "text": "গলগণ্ড রােগ নির্ণয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন পরমাণু তৈরিতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গলগণ্ড রােগ নির্ণয়ে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-566",
+      "questionText": "নিচের কোন ক্ষেত্রে আইসোটোপের ব্যবহার হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অঙ্গপ্রত্যঙ্গের কর্মপদ্ধতি বের করায়"
+        },
+        {
+          "letter": "B",
+          "text": "রোগ নির্ণয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "রোগ প্রতিরোধে"
+        },
+        {
+          "letter": "D",
+          "text": "রোগের চিকিৎসায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রোগ প্রতিরোধে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-567",
+      "questionText": "পানি বিশুদ্ধকরণ প্রক্রিয়া নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম ক্লোরাইড ব্যবহারকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "পাতন"
+        },
+        {
+          "letter": "C",
+          "text": "সোডিয়াম হাইপোক্লোরাইট ব্যবহারকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "পরিস্রাবণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সোডিয়াম ক্লোরাইড ব্যবহারকরণ।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-568",
+      "questionText": "নিচের কোনটি প্লাস্টিকের বৈশিষ্ট্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গলিত অবস্থায় আকার পরিবর্তনশীল"
+        },
+        {
+          "letter": "B",
+          "text": "তাপ পরিবাহী"
+        },
+        {
+          "letter": "C",
+          "text": "বিদ্যুৎ অপরিবাহী"
+        },
+        {
+          "letter": "D",
+          "text": "পানিতে অদ্রবণীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপ পরিবাহী।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-569",
+      "questionText": "মাটি থেকে প্রাপ্ত ধাতব পদার্থ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামা"
+        },
+        {
+          "letter": "B",
+          "text": "লোহা"
+        },
+        {
+          "letter": "C",
+          "text": "আর্সেনিক"
+        },
+        {
+          "letter": "D",
+          "text": "সোনা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আর্সেনিক।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-570",
+      "questionText": "নিচের কোনটি প্রাকৃতিক তন্তু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিল্ক"
+        },
+        {
+          "letter": "B",
+          "text": "পলিস্টার"
+        },
+        {
+          "letter": "C",
+          "text": "রেয়ন"
+        },
+        {
+          "letter": "D",
+          "text": "নাইলন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সিল্ক।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-571",
+      "questionText": "কোনটি দুর্বল এসিড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালফিউরিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "হাইড্রোক্লোরিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সাইট্রিক এসিড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সাইট্রিক এসিড।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

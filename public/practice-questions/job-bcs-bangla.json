@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 473,
+  "count": 590,
   "questions": [
     {
       "id": "JOBQ-D001",
@@ -10118,6 +10118,3165 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:44:26.649Z"
       }
+    },
+    {
+      "id": "PYQ-BCS38-166",
+      "questionText": "রোকেয়া সাখাওয়াত হোসেনের ‘মতিচূর’ কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রবন্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "নাটক"
+        },
+        {
+          "letter": "D",
+          "text": "আত্মজীবনী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘প্রবন্ধ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-168",
+      "questionText": "’আমার ঘরের চাবি পরের হাতে’- গানটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লালন শাহ্‌"
+        },
+        {
+          "letter": "B",
+          "text": "হাসন রাজা"
+        },
+        {
+          "letter": "C",
+          "text": "পাগলা কানাই"
+        },
+        {
+          "letter": "D",
+          "text": "রাধারমণ দত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘লালন শাহ্‌’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-169",
+      "questionText": "‘নদী ও নারী’ উপন্যাসের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী আবদুল ওদুদ"
+        },
+        {
+          "letter": "B",
+          "text": "আবুল ফজদ"
+        },
+        {
+          "letter": "C",
+          "text": "রশীদ করিম"
+        },
+        {
+          "letter": "D",
+          "text": "হুমায়ুন কবির"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘হুমায়ুন কবির’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-170",
+      "questionText": "কোনটি রবীন্দ্রনাথ ঠাকুরের কাব্যগ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেষলেখা"
+        },
+        {
+          "letter": "B",
+          "text": "শেষপ্রশ্ন"
+        },
+        {
+          "letter": "C",
+          "text": "শেষকথা"
+        },
+        {
+          "letter": "D",
+          "text": "শেষদিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘শেষলেখা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-171",
+      "questionText": "দীনবন্ধু মিত্রের ‘নীল-দর্পণ’ নাটক প্রথম কোথায় থেকে প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলকাতা"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "D",
+          "text": "মুর্শিদাবাদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ঢাকা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-172",
+      "questionText": "কাজী নজরুল ইসলামের ‘অগ্নি-বীণা’ কাব্যের প্রথম কবিতা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আগমনী"
+        },
+        {
+          "letter": "B",
+          "text": "কোরবানী"
+        },
+        {
+          "letter": "C",
+          "text": "প্রলয়োল্লাস"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্রোহী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘প্রলয়োল্লাস’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-173",
+      "questionText": "কোনটি জসীমউদ্‌দীনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাজী মিয়াঁর বস্তানী"
+        },
+        {
+          "letter": "B",
+          "text": "হাঁসুলী বাঁকের উপকথা"
+        },
+        {
+          "letter": "C",
+          "text": "ভাওয়াল গড়ের উপাখ্যান"
+        },
+        {
+          "letter": "D",
+          "text": "ঠাকুরবাড়ির আঙিনা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ঠাকুরবাড়ির আঙিনা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-174",
+      "questionText": "কত সালে ‘মেঘনাদবধ কাব্য’ প্রথম প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৬০"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৬৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৫৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৮৬১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৮৬১’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-175",
+      "questionText": "‘পূর্বাশা’ পত্রিকার সম্পাদক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "শাহাদাৎ হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "সঞ্জয় ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "সুধীন্দ্রনাথ দত্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘সঞ্জয় ভট্টাচার্য’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-176",
+      "questionText": "কে ফোর্ট উইলিয়াম কলেজের শিক্ষক ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হরপ্রসাদ শাস্ত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "রামরাম বসু"
+        },
+        {
+          "letter": "C",
+          "text": "দেবেন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "অক্ষয়কুমার দত্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘রামরাম বসু’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-177",
+      "questionText": "‘চন্দরা’ চরিত্রের স্রষ্টা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "মীর মশাররফ হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "সৈযদ শামসুল হক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘রবীন্দ্রনাথ ঠাকুর’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-178",
+      "questionText": "মুনীর চৌধুরী ‘মুখরা রমনী বশীকরণ’ একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "ছোটগল্প"
+        },
+        {
+          "letter": "C",
+          "text": "প্রবন্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "অনুবাদ নাটক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘অনুবাদ নাটক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-179",
+      "questionText": "‘বীরবল’ কোন লেখকের ছদ্মনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবু ইসহাক"
+        },
+        {
+          "letter": "B",
+          "text": "সুনীল গঙ্গোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "প্রমথনাথ বিশী"
+        },
+        {
+          "letter": "D",
+          "text": "প্রমথ চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘প্রমথ চৌধুরী’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-180",
+      "questionText": "কোন শব্দটি শুদ্ধ বানানে লেখা হয়েছে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শূণ্য"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিভুজ"
+        },
+        {
+          "letter": "C",
+          "text": "পূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "ভূবন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ত্রিভুজ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-181",
+      "questionText": "কোনটিতে অপপ্রয়োগ ঘটেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জবাবদিহি"
+        },
+        {
+          "letter": "B",
+          "text": "মিথস্ক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "একত্রিত"
+        },
+        {
+          "letter": "D",
+          "text": "গৌরবিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘একত্রিত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-182",
+      "questionText": "বাংলা ভাষায় ব্যবহৃত মৌলিক স্বরধ্বনি কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭টি"
+        },
+        {
+          "letter": "B",
+          "text": "৮টি"
+        },
+        {
+          "letter": "C",
+          "text": "৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "১১টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘৭টি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-183",
+      "questionText": "“বাবা” কোন ভাষা থেকে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "B",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "C",
+          "text": "অহমিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "তুর্কি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘তুর্কি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-184",
+      "questionText": "“Null and Void” এর বাংলা পরিভাষা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতিল"
+        },
+        {
+          "letter": "B",
+          "text": "পালাবদল"
+        },
+        {
+          "letter": "C",
+          "text": "মামুলি"
+        },
+        {
+          "letter": "D",
+          "text": "নিরপেক্ষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘বাতিল’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-186",
+      "questionText": "“গিন্নি” কোন শ্রেণির শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেশি"
+        },
+        {
+          "letter": "B",
+          "text": "বিদেশী"
+        },
+        {
+          "letter": "C",
+          "text": "তদ্ভব"
+        },
+        {
+          "letter": "D",
+          "text": "অর্ধ-তৎসম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘অর্ধ-তৎসম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-187",
+      "questionText": "“শ্রদ্ধা” শব্দের সঠিক প্রকৃতি-প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রৎ+ধা+অ+আ"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রৎ+ধা+আ"
+        },
+        {
+          "letter": "C",
+          "text": "শ্র+ধা+আ"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রু+ধা+আ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘শ্রৎ+ধা+অ+আ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-188",
+      "questionText": "“পুষ্পসৌরভ” কোন সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘তৎপুরুষ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-189",
+      "questionText": "“সূর্য” শব্দের সমার্থক শব্দ কোনটি ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অর্ণব"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রসূন"
+        },
+        {
+          "letter": "D",
+          "text": "পল্লব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘অর্ক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-190",
+      "questionText": "“হ্ম” যুক্তবর্ণটি কিভাবে গঠিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্‌+ম"
+        },
+        {
+          "letter": "B",
+          "text": "ক্‌+ম"
+        },
+        {
+          "letter": "C",
+          "text": "ষ্‌+ম"
+        },
+        {
+          "letter": "D",
+          "text": "ম্‌+হ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘হ্‌+ম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-191",
+      "questionText": "“সদ্যোজাত” শব্দটি কিভাবে গঠিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৎ + জাত"
+        },
+        {
+          "letter": "B",
+          "text": "সদ্যো + জাত"
+        },
+        {
+          "letter": "C",
+          "text": "সদ্যঃ + জাত"
+        },
+        {
+          "letter": "D",
+          "text": "সদ্য + জাত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘সদ্যঃ + জাত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-192",
+      "questionText": "“ব্যক্ত” শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্যক্ত"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রাহ্য"
+        },
+        {
+          "letter": "C",
+          "text": "দৃঢ়"
+        },
+        {
+          "letter": "D",
+          "text": "গূঢ়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘গূঢ়’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-193",
+      "questionText": "বাংলা কৃৎ-প্রত্যয় সাধিত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চামার"
+        },
+        {
+          "letter": "B",
+          "text": "ধারালো"
+        },
+        {
+          "letter": "C",
+          "text": "মোড়ক"
+        },
+        {
+          "letter": "D",
+          "text": "পোষ্টাই"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘মোড়ক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-194",
+      "questionText": "কোনটি সার্থক বাক্যের গুণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আকাঙ্ক্ষা"
+        },
+        {
+          "letter": "B",
+          "text": "যোগ্যতা"
+        },
+        {
+          "letter": "C",
+          "text": "আসক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "আসত্তি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘আসক্তি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-195",
+      "questionText": "গঠনরীতিতে “শ্রীকৃষ্ণকীর্তন” কাব্য মূলত—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদাবলি"
+        },
+        {
+          "letter": "B",
+          "text": "ধামালি"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রেমগীতি"
+        },
+        {
+          "letter": "D",
+          "text": "নাট্যগীতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘নাট্যগীতি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-196",
+      "questionText": "“সন্ধ্যাভাষা” কোন সাহিত্যকর্মের সঙ্গে যুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চর্যাপদ"
+        },
+        {
+          "letter": "B",
+          "text": "পদাবলি"
+        },
+        {
+          "letter": "C",
+          "text": "মঙ্গলকাব্য"
+        },
+        {
+          "letter": "D",
+          "text": "রোমান্সকাব্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘চর্যাপদ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-197",
+      "questionText": "দৌলত উজির বাহরাম খান কোন অঞ্চলের অধিবাসী ছিলেন ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফরিদপুর"
+        },
+        {
+          "letter": "B",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "C",
+          "text": "কৃষ্ণনগর"
+        },
+        {
+          "letter": "D",
+          "text": "চট্টগ্রাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘চট্টগ্রাম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-198",
+      "questionText": "“চন্দ্রাবতী” কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাটক"
+        },
+        {
+          "letter": "B",
+          "text": "কাব্য"
+        },
+        {
+          "letter": "C",
+          "text": "পদাবলী"
+        },
+        {
+          "letter": "D",
+          "text": "পালাগান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কাব্য’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-199",
+      "questionText": "“বিদ্যাপতি” কোন রাজসভার কবি ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোসাঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "কৃষ্ণনগর"
+        },
+        {
+          "letter": "C",
+          "text": "বিক্রমপুর"
+        },
+        {
+          "letter": "D",
+          "text": "মিথিলা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘মিথিলা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-200",
+      "questionText": "কোনটি বিদ্যাসাগরের আত্মজীবনীমূলক লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আত্মচরিত"
+        },
+        {
+          "letter": "B",
+          "text": "আত্মকথা"
+        },
+        {
+          "letter": "C",
+          "text": "আত্মজিজ্ঞাসা"
+        },
+        {
+          "letter": "D",
+          "text": "আমার কথা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘আত্মচরিত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-023",
+      "questionText": "কোন উপসর্গটি ভিন্নার্থে প্রযুক্ত ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপনেতা"
+        },
+        {
+          "letter": "B",
+          "text": "উপগ্রহ"
+        },
+        {
+          "letter": "C",
+          "text": "উপসাগর"
+        },
+        {
+          "letter": "D",
+          "text": "উপভোগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘উপভোগ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-024",
+      "questionText": "রবীন্দ্রনাথ ঠাকুর রচিত কৌতুক নাটক হচ্ছে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৈকুন্ঠের খাতা"
+        },
+        {
+          "letter": "B",
+          "text": "জামাই বারিক"
+        },
+        {
+          "letter": "C",
+          "text": "বিবাহ-বিভ্রাট"
+        },
+        {
+          "letter": "D",
+          "text": "হিতে বিপরীত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘বৈকুন্ঠের খাতা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-025",
+      "questionText": "‘বেদান্ত গ্রন্থ‘ ও ‘বেদান্ত সার‘ কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "গোলকনাথ শর্মা"
+        },
+        {
+          "letter": "C",
+          "text": "রামরাম বসু"
+        },
+        {
+          "letter": "D",
+          "text": "মৃত্যঞ্জয় বিদ্যালঙ্কার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘রাজা রামমোহন রায়’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-026",
+      "questionText": "মুক্তিযুদ্ধ ভিত্তিক উপন্যাস ‘আগুনের পরশমণি‘ কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমজাদ হোসেন"
+        },
+        {
+          "letter": "B",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "C",
+          "text": "হুমায়ুন আহমেদ"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ শামসুল হক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘হুমায়ুন আহমেদ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-027",
+      "questionText": "‘জীবন থেকে নেয়া‘ চলচ্চিত্রটির পরিচালক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমজাদ হোসেন"
+        },
+        {
+          "letter": "B",
+          "text": "আলমগীর"
+        },
+        {
+          "letter": "C",
+          "text": "সুভাষ দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "জহির রায়হান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘জহির রায়হান’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-028",
+      "questionText": "‘খনার বচন‘ এর মূলভাব কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লৌকিক প্রণয়সঙ্গীত"
+        },
+        {
+          "letter": "B",
+          "text": "শুদ্ধ জীবনযাপন রীতি"
+        },
+        {
+          "letter": "C",
+          "text": "সামাজিক মঙ্গলবোধ"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্র পরিচালনা নীতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘শুদ্ধ জীবনযাপন রীতি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-029",
+      "questionText": "‘দুরবস্থা‘ শব্দটি সন্ধি বিচ্ছেদ করা হলে নিচের কোনটি পাওয়া যায় ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দূর + বস্থা"
+        },
+        {
+          "letter": "B",
+          "text": "দুর + বস্থা"
+        },
+        {
+          "letter": "C",
+          "text": "দুঃ + অবস্থা"
+        },
+        {
+          "letter": "D",
+          "text": "দুর + অবস্থা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘দুঃ + অবস্থা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-030",
+      "questionText": "নিচের কোনটি যৌগিক কালের উদাহরণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করছিলাম"
+        },
+        {
+          "letter": "B",
+          "text": "করেছি"
+        },
+        {
+          "letter": "C",
+          "text": "করছি"
+        },
+        {
+          "letter": "D",
+          "text": "করব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘করব’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-031",
+      "questionText": "জীবনানন্দ দাশকে ‘নির্জনতম কবি‘ বলে আখ্যায়িত করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষ্ণু দে"
+        },
+        {
+          "letter": "B",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ শামসুল হক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘বুদ্ধদেব বসু’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-032",
+      "questionText": "পলাশির যুদ্ধ কবে সংঘটিত হয়েছিল ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২ জুন, ১৭৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ জুন, ১৭৫৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৫ জুন, ১৭৫৭"
+        },
+        {
+          "letter": "D",
+          "text": "২৩ জুন, ১৭৫৭"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘২৩ জুন, ১৭৫৭’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-033",
+      "questionText": "‘তাম্বুলিক‘ শব্দের সমার্থক নয় কোনটি ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বারুই"
+        },
+        {
+          "letter": "B",
+          "text": "পান-ব্যবসায়ী"
+        },
+        {
+          "letter": "C",
+          "text": "তামসিক"
+        },
+        {
+          "letter": "D",
+          "text": "পর্ণকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘তামসিক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-034",
+      "questionText": "‘সরল‘ শব্দের বিপরীতার্থক নয় নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বক্র"
+        },
+        {
+          "letter": "B",
+          "text": "গরল"
+        },
+        {
+          "letter": "C",
+          "text": "কুটিল"
+        },
+        {
+          "letter": "D",
+          "text": "জটিল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘গরল’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-035",
+      "questionText": "বেগম রোকেয়া সাখাওয়াত হোসেন রচিত গ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ্মমণি"
+        },
+        {
+          "letter": "B",
+          "text": "পদ্মরাগ"
+        },
+        {
+          "letter": "C",
+          "text": "পদ্মাবতী"
+        },
+        {
+          "letter": "D",
+          "text": "পদ্মগোখরা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পদ্মরাগ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-036",
+      "questionText": "বিভক্তহীন নাম শব্দকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাতিপদিক"
+        },
+        {
+          "letter": "B",
+          "text": "নাম-পদ"
+        },
+        {
+          "letter": "C",
+          "text": "মৌলিক শব্দ"
+        },
+        {
+          "letter": "D",
+          "text": "কৃদন্ত শব্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘প্রাতিপদিক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-037",
+      "questionText": "‘তুমি তো ভারি সুন্দর ছবি আঁক !’- বাক্যটিতে কোন প্রকারের অব্যয় পদ ব্যবহৃত হয়েছে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুকার অব্যয়"
+        },
+        {
+          "letter": "B",
+          "text": "পদান্বয়ী অব্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "অনন্বয়ী অব্যয়"
+        },
+        {
+          "letter": "D",
+          "text": "অনুসর্গ অব্যয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘অনন্বয়ী অব্যয়’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-038",
+      "questionText": "কোনটি অপাদান কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৃহনীনে গৃহ দাও"
+        },
+        {
+          "letter": "B",
+          "text": "জিজ্ঞাসিব জনে জনে"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রেন স্টেশন ছেড়েছে"
+        },
+        {
+          "letter": "D",
+          "text": "বনে বাঘ আছে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ট্রেন স্টেশন ছেড়েছে’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-039",
+      "questionText": "‘বাঁধনহারা‘ কাজী নজরুল ইসলামের কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "ভ্রমণ কাহিনী"
+        },
+        {
+          "letter": "C",
+          "text": "নাটক"
+        },
+        {
+          "letter": "D",
+          "text": "কবিতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘উপন্যাস’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-040",
+      "questionText": "কোনটি ব্যতিহার বহুব্রীহির উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজানা"
+        },
+        {
+          "letter": "B",
+          "text": "কানাকানি"
+        },
+        {
+          "letter": "C",
+          "text": "দোতলা"
+        },
+        {
+          "letter": "D",
+          "text": "আশীবিষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কানাকানি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-041",
+      "questionText": "‘আগুন‘ এর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনল"
+        },
+        {
+          "letter": "B",
+          "text": "ভাতি"
+        },
+        {
+          "letter": "C",
+          "text": "অংশ"
+        },
+        {
+          "letter": "D",
+          "text": "জ্যোতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘অনল’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-042",
+      "questionText": "প্রতাপাদিত্য কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজপুত রাজা"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলার শাসক"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলার বারো ভুঁইঞাদের একজন"
+        },
+        {
+          "letter": "D",
+          "text": "মোঘল সেনাপতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘বাংলার বারো ভুঁইঞাদের একজন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-043",
+      "questionText": "কোন শব্দটি উপসর্গ দিয়ে গঠিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আউশ"
+        },
+        {
+          "letter": "B",
+          "text": "আনন"
+        },
+        {
+          "letter": "C",
+          "text": "আষাঢ়"
+        },
+        {
+          "letter": "D",
+          "text": "আয়না"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘আনন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-044",
+      "questionText": "Hand out এর শুদ্ধ বাংলা পরিভাষা কি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হস্ত পত্র"
+        },
+        {
+          "letter": "B",
+          "text": "প্রচার পত্র"
+        },
+        {
+          "letter": "C",
+          "text": "জ্ঞাপনপত্র"
+        },
+        {
+          "letter": "D",
+          "text": "তথ্য পত্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘জ্ঞাপনপত্র’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-045",
+      "questionText": "সাধু ও চলিত ভাষার মূল পার্থক্য কোন পদে বেশি বেশি দেখা যায় ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষ্য ও ক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রিয়া ও সর্বনাম"
+        },
+        {
+          "letter": "C",
+          "text": "বিশেষণ ও ক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষ্য ও বিশেষণ পদে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘বিশেষ্য ও বিশেষণ পদে’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-001",
+      "questionText": "বাক্যের ক্রিয়ার সাথে অন্যান্য পদের যে সম্পর্ক তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "প্রত্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অনুসর্গ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘কারক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-002",
+      "questionText": "‘গীর্জা’ কোন ভাষার অন্তর্গত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফারসী"
+        },
+        {
+          "letter": "B",
+          "text": "ওলন্দাজ"
+        },
+        {
+          "letter": "C",
+          "text": "পাঞ্জাবী"
+        },
+        {
+          "letter": "D",
+          "text": "পর্তুগীজ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘পর্তুগীজ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-003",
+      "questionText": "কোন শব্দযুগল বিপরীতার্থক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুটিল-সরল"
+        },
+        {
+          "letter": "B",
+          "text": "কম-বেশী"
+        },
+        {
+          "letter": "C",
+          "text": "ঐচ্ছিক-অনাবশ্যিক"
+        },
+        {
+          "letter": "D",
+          "text": "কদাচার-সদাচার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ঐচ্ছিক-অনাবশ্যিক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-004",
+      "questionText": "দ্বারা, দিয়া, কর্তৃক- বাংলা ব্যাকরণ অনুযায়ী কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃতীয়া বিভক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "প্রথমা বিভক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিতীয়া বিভক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য বিভক্তি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘তৃতীয়া বিভক্তি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-005",
+      "questionText": "‘অভিরাম’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুন্দর"
+        },
+        {
+          "letter": "B",
+          "text": "বিরামহীন"
+        },
+        {
+          "letter": "C",
+          "text": "বালিশ"
+        },
+        {
+          "letter": "D",
+          "text": "চলন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘সুন্দর’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-006",
+      "questionText": "শরতের শিশির- বাগধারা শব্দটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুসময়ের সঞ্চয়"
+        },
+        {
+          "letter": "B",
+          "text": "শরতের শোভা"
+        },
+        {
+          "letter": "C",
+          "text": "শরতের শিউলি ফুল"
+        },
+        {
+          "letter": "D",
+          "text": "সুসময়ের বন্ধু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘সুসময়ের বন্ধু’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-007",
+      "questionText": "শিব রাত্রির সলতে- বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিবরাত্রির আলো"
+        },
+        {
+          "letter": "B",
+          "text": "একমাত্র সন্তান"
+        },
+        {
+          "letter": "C",
+          "text": "একমাত্র সঞ্চয়"
+        },
+        {
+          "letter": "D",
+          "text": "শিবরাত্রির গুরুত্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘একমাত্র সন্তান’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-008",
+      "questionText": "‘প্রোষিতভর্তৃকা’- শব্দটির অর্থ কী",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভর্ৎসনাপ্রাপ্ত তরুণী"
+        },
+        {
+          "letter": "B",
+          "text": "ভূমিতে প্রোথিক তরুমূল"
+        },
+        {
+          "letter": "C",
+          "text": "যে নারীর স্বামী বিদেশে অবস্থান করে"
+        },
+        {
+          "letter": "D",
+          "text": "যে বিবাহিতা নারী পিত্রালয়ে অবস্থান করে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘যে নারীর স্বামী বিদেশে অবস্থান করে’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-009",
+      "questionText": "বাংলা কৃৎ-প্রত্যয় সাধিত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খেলনা"
+        },
+        {
+          "letter": "B",
+          "text": "কারক"
+        },
+        {
+          "letter": "C",
+          "text": "লিখিত"
+        },
+        {
+          "letter": "D",
+          "text": "বেদনা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘খেলনা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-010",
+      "questionText": "‘Attested’- এর বাংলা পরিভাষা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যায়িত"
+        },
+        {
+          "letter": "B",
+          "text": "সত্যায়ন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রত্যয়িত"
+        },
+        {
+          "letter": "D",
+          "text": "সংলগ্ন/সংলাগ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘প্রত্যয়িত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-011",
+      "questionText": "কোনটি শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রজ্বল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোজ্জল"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোজ্বল"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোজ্জ্বল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘প্রোজ্জ্বল’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-012",
+      "questionText": "‘জোছনা’ কোন শ্রেণীর শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ধ-তৎসম"
+        },
+        {
+          "letter": "C",
+          "text": "তৎসম"
+        },
+        {
+          "letter": "D",
+          "text": "দেশী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘অর্ধ-তৎসম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-013",
+      "questionText": "‘জিজীবিষা’ শব্দটি দিয়ে বোঝায়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জয়ের ইচ্ছা"
+        },
+        {
+          "letter": "B",
+          "text": "হত্যার ইচ্ছা"
+        },
+        {
+          "letter": "C",
+          "text": "বেঁচে থাকার ইচ্ছা"
+        },
+        {
+          "letter": "D",
+          "text": "শোনার ইচ্ছা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘বেঁচে থাকার ইচ্ছা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-014",
+      "questionText": "‘সর্বাঙ্গীণ’ শব্দের সঠিক প্রকৃতি-প্রত্যয় __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সর্বাঙ্গ + ঈন"
+        },
+        {
+          "letter": "B",
+          "text": "সর্বঙ্গ + ঈন"
+        },
+        {
+          "letter": "C",
+          "text": "সর্ব + অঙ্গীন"
+        },
+        {
+          "letter": "D",
+          "text": "সর্ব + ঙ্গীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘সর্বাঙ্গ + ঈন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-015",
+      "questionText": "অন্যের রচনা থেকে চুরি করাকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেতসবৃত্তি"
+        },
+        {
+          "letter": "B",
+          "text": "কুম্ভিলকবৃত্তি"
+        },
+        {
+          "letter": "C",
+          "text": "পতঙ্গবৃত্তি"
+        },
+        {
+          "letter": "D",
+          "text": "জলৌকাবৃত্তি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কুম্ভিলকবৃত্তি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-016",
+      "questionText": "‘ঊর্ণনাভ’- শব্দটি দিয়ে বুঝায়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টিকটিকি"
+        },
+        {
+          "letter": "B",
+          "text": "মাকড়সা"
+        },
+        {
+          "letter": "C",
+          "text": "তেলেপোকা"
+        },
+        {
+          "letter": "D",
+          "text": "উইপোকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘মাকড়সা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-017",
+      "questionText": "চর্যাপদে কোন ধর্মমতের কথা আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খ্রীষ্টধর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "প্যাগনিজম"
+        },
+        {
+          "letter": "C",
+          "text": "জৈনধর্ম"
+        },
+        {
+          "letter": "D",
+          "text": "বৌদ্ধধর্ম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘বৌদ্ধধর্ম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-018",
+      "questionText": "উল্লিখিতদের মধ্যে কে প্রাচীন যুগের কবি নন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রমনীপাদ"
+        },
+        {
+          "letter": "B",
+          "text": "কাহ্ণপাদ"
+        },
+        {
+          "letter": "C",
+          "text": "লুইপাদ"
+        },
+        {
+          "letter": "D",
+          "text": "শান্তিপাদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘রমনীপাদ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-019",
+      "questionText": "উল্লিখিত কোন রচনাটি পুঁথি সাহিত্যের অন্তর্গত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউসুফ জুলেখা"
+        },
+        {
+          "letter": "B",
+          "text": "ময়মনসিংহ গীতিকা"
+        },
+        {
+          "letter": "C",
+          "text": "পদ্মাবতী"
+        },
+        {
+          "letter": "D",
+          "text": "লাইলী মজনু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ময়মনসিংহ গীতিকা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-020",
+      "questionText": "জীবনীকাব্য রচনার জন্য বিখ্যাত:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফকির গরীবুল্লাহ"
+        },
+        {
+          "letter": "B",
+          "text": "নরহরি চক্রবর্তী"
+        },
+        {
+          "letter": "C",
+          "text": "বৃন্দাবন দাস"
+        },
+        {
+          "letter": "D",
+          "text": "বিপ্রদাস পিপিলাই"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘বৃন্দাবন দাস’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-021",
+      "questionText": "বৈষ্ণব পদাবলির সঙ্গে কোন ভাষা সম্পর্কিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্ধ্যাভাষা"
+        },
+        {
+          "letter": "B",
+          "text": "অধিভাষা"
+        },
+        {
+          "letter": "C",
+          "text": "সংস্কৃত ভাষা"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রজবুলি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ব্রজবুলি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-022",
+      "questionText": "বাংলা আধুনিক উপন্যাস-এর প্রবর্তক ছিলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "প্যারীচাঁদ মিত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘বঙ্কিমচন্দ্র চট্টোপাধ্যায়’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-023",
+      "questionText": "“কিন্তু আরম্ভের পূর্বেও আরম্ভ আছে। সন্ধ্যা বেলায় দীপ জ্বালার আগে সকাল বেলায় সলতে পাকানো”- বাক্যদ্বয় কোন রচনা থেকে উদ্ধৃত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যোগাযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "নৌকাডুবি"
+        },
+        {
+          "letter": "C",
+          "text": "চোখের বালি"
+        },
+        {
+          "letter": "D",
+          "text": "শেষের কবিতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘যোগাযোগ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-024",
+      "questionText": "মুক্তিযুদ্ধ ভিত্তিক উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তেইশ নম্বর তৈলচিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ইচামতী"
+        },
+        {
+          "letter": "C",
+          "text": "আয়নামতির পালা"
+        },
+        {
+          "letter": "D",
+          "text": "একটি কালো মেয়ের কথা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘একটি কালো মেয়ের কথা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-025",
+      "questionText": "‘কালো বরফ’ উপন্যাসটির বিষয়:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তেভাগা আন্দোলন"
+        },
+        {
+          "letter": "B",
+          "text": "ভাষা আন্দোলন"
+        },
+        {
+          "letter": "C",
+          "text": "দেশভাগ"
+        },
+        {
+          "letter": "D",
+          "text": "মুক্তিযুদ্ধ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘দেশভাগ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-026",
+      "questionText": "‘ঢাকা প্রকাশ’ সাপ্তাহিক পত্রিকাটির সম্পাদক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রামানন্দ চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "কৃষ্ণচন্দ্র মজুমদার"
+        },
+        {
+          "letter": "C",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "D",
+          "text": "সিকান্দার আবু জাফর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কৃষ্ণচন্দ্র মজুমদার’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-027",
+      "questionText": "‘জীবনস্মৃতি’ কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রোকেয়া সাখাওয়াত হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘রবীন্দ্রনাথ ঠাকুর’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-028",
+      "questionText": "দীনবন্ধু মিত্রের ‘নীলদর্পণ’ নাটকটি ইংরেজিতে অনুবাদ করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্যারীচাঁদ মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘মাইকেল মধুসূদন দত্ত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-029",
+      "questionText": "“সকালে উঠিয়া আমি মনে মনে বলি, সারাদিন আমি যেন ভালো হয়ে চলি”- চরণ দু’টির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মদনমোহন তর্কালঙ্কার"
+        },
+        {
+          "letter": "B",
+          "text": "চন্ডীচরণ মুনশী"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘মদনমোহন তর্কালঙ্কার’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-030",
+      "questionText": "জসীম উদ্দীনের রচনা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যাদের দেখেছি"
+        },
+        {
+          "letter": "B",
+          "text": "পথে-প্রবাসে"
+        },
+        {
+          "letter": "C",
+          "text": "কাল নিরবধি"
+        },
+        {
+          "letter": "D",
+          "text": "ভবিষ্যতের বাঙালী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘যাদের দেখেছি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-031",
+      "questionText": "‘কিন্তু মানুষ্য কখনো পাষাণ হয় না’- উক্তিটি কোন উপন্যাসের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথের ‘চোখের বালি’"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্রের ‘রাজসিংহ’"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎচন্দ্রের ‘পথের দাবী’"
+        },
+        {
+          "letter": "D",
+          "text": "শওকত ওসমানের ‘ক্রীতদাসের হাসি’"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘বঙ্কিমচন্দ্রের ‘রাজসিংহ’’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-032",
+      "questionText": "ইয়ংবেঙ্গল গোষ্ঠীভুক্ত ছিলেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এন্টনি ফিরঙ্গি"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষয় কুমার দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "মাইকেল মধুসুদন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "কালীপ্রসন্নসিংহ ঠাকুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘মাইকেল মধুসুদন দত্ত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-033",
+      "questionText": "‘বিদ্রোহী’ কবিতাটি কোন সনে প্রথম প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯২২ সন"
+        },
+        {
+          "letter": "B",
+          "text": "১৯২৩ সন"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৯ সন"
+        },
+        {
+          "letter": "D",
+          "text": "১৯১৮ সন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৯২২ সন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-034",
+      "questionText": "‘আগুন পাখি’- উপন্যাসটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাহাত খান"
+        },
+        {
+          "letter": "B",
+          "text": "সেলিনা হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "ইমদাদুল হক মিলন"
+        },
+        {
+          "letter": "D",
+          "text": "হাসান আজিজুল হক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘হাসান আজিজুল হক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-035",
+      "questionText": "‘একুশে ফেব্রুয়ারী’র বিখ্যাত গানটির সুরকার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুবীর সাহা"
+        },
+        {
+          "letter": "B",
+          "text": "সুধীন দাস"
+        },
+        {
+          "letter": "C",
+          "text": "আলতাফ মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "আলতাফ মামুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘আলতাফ মাহমুদ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা ভাষা ও সাহিত্য",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS42-023",
+      "questionText": "বাংলা আদি অধিবাসীগণ কোন ভাষাভাষী ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলা"
+        },
+        {
+          "letter": "B",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "C",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্ট্রিক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘অষ্ট্রিক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-024",
+      "questionText": "মহাকবি আলাওল রচিত কাব্য–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্রাবতী"
+        },
+        {
+          "letter": "B",
+          "text": "পদ্মাবতী"
+        },
+        {
+          "letter": "C",
+          "text": "মধুমালতী"
+        },
+        {
+          "letter": "D",
+          "text": "লাইলী মজনু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পদ্মাবতী’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-025",
+      "questionText": "‘Notification’ – এর বাংলা পরিভাষা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিজ্ঞাপন"
+        },
+        {
+          "letter": "B",
+          "text": "বিজ্ঞপ্তি"
+        },
+        {
+          "letter": "C",
+          "text": "বিজ্ঞপ্তি ফলক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রজ্ঞাপন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘প্রজ্ঞাপন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-026",
+      "questionText": "নিচের কোনটি মুক্তিযুদ্ধভিত্তিক স্বল্পদৈর্ঘ্য চলচ্চিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধীরে বহে মেঘনা"
+        },
+        {
+          "letter": "B",
+          "text": "কলমিলতা"
+        },
+        {
+          "letter": "C",
+          "text": "আবার তোরা মানুষ হ"
+        },
+        {
+          "letter": "D",
+          "text": "হলিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘হলিয়া’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-027",
+      "questionText": "মধ্যপদলোপী কর্মধারয় সমাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিংহ চিহ্নিত আসন= সিংহাসন"
+        },
+        {
+          "letter": "B",
+          "text": "মহান যে পুরুষ= মহাপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কুসুমের মতোকোমল= কুসুমকোমল"
+        },
+        {
+          "letter": "D",
+          "text": "জায়া ও পতি= দম্পতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘সিংহ চিহ্নিত আসন= সিংহাসন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-028",
+      "questionText": "কোনটি শুদ্ধ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যন্ত্রনা"
+        },
+        {
+          "letter": "B",
+          "text": "শূদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "সহযোগিতা"
+        },
+        {
+          "letter": "D",
+          "text": "স্বতঃস্ফুর্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘যন্ত্রনা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-029",
+      "questionText": "‘যিনি ন্যায়শাস্ত্র জানেন’ এর এককথায় প্রকাশিত রূপ হলো–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ন্যায়বাগীশ"
+        },
+        {
+          "letter": "B",
+          "text": "নৈয়ায়িক"
+        },
+        {
+          "letter": "C",
+          "text": "ন্যায়পাল"
+        },
+        {
+          "letter": "D",
+          "text": "ন্যায়ঋদ্ধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘নৈয়ায়িক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-030",
+      "questionText": "রাষ্ট্রভাষা আন্দোলনে কোন সংস্থা গুরুত্বপূর্ণ ভূমিকা পালন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তমদুন মজলিস"
+        },
+        {
+          "letter": "B",
+          "text": "ভাষা পরিষদ"
+        },
+        {
+          "letter": "C",
+          "text": "মাতৃভাষা পরিষদ"
+        },
+        {
+          "letter": "D",
+          "text": "আমরা বাঙালি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘তমদুন মজলিস’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-031",
+      "questionText": "‘উলুবনে মুক্তা ছড়ানো‘ প্রচলিত এমন শব্দগুচ্ছকে বলে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রবাদ-প্রবচন"
+        },
+        {
+          "letter": "B",
+          "text": "এককথায় প্রকাশ"
+        },
+        {
+          "letter": "C",
+          "text": "ভাবসম্প্রসারণ"
+        },
+        {
+          "letter": "D",
+          "text": "বাক্য সংকোচন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘প্রবাদ-প্রবচন’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-032",
+      "questionText": "‘কৃষ্টি’ শব্দের সঠিক প্রকৃতি–প্রত্যয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষ + তি"
+        },
+        {
+          "letter": "B",
+          "text": "কৃ + টি"
+        },
+        {
+          "letter": "C",
+          "text": "কৃ + ইষ্টি"
+        },
+        {
+          "letter": "D",
+          "text": "কৃষ + ইষ্টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘কৃষ + তি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-033",
+      "questionText": "বঙ্গভঙ্গের ফলে কোন নতুন প্রদেশ সৃষ্টি হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পূর্ববঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "পশ্চিমবঙ্গ ও ত্রিপুরা"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্ববঙ্গও পশ্চিমবঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ববঙ্গও আসাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘পূর্ববঙ্গও আসাম’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-034",
+      "questionText": "আমার জ্বর জ্বর লাগছে. জ্বর জ্বর শব্দ দুটি অৰিকৃতভাবে উচ্চারিত হওয়াকে বলে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিরুক্ত শব্দ"
+        },
+        {
+          "letter": "B",
+          "text": "সমার্থক শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "যুগ্মশব্দ"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দদ্বিত্ব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘দিরুক্ত শব্দ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-035",
+      "questionText": "মানুষের দেহের যে সব অঙ্গ–প্রত্যঙ্গ ধ্বনি তৈরিতে সহায়তা করে তাকে বলে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাক প্রত্যঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "অধ্বনি"
+        },
+        {
+          "letter": "C",
+          "text": "স্বরতন্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "নাসিকাতন্ত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘বাক প্রত্যঙ্গ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-036",
+      "questionText": "কোন সাহিত্যকর্মে সান্ধ্যভাষার প্রয়োগ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদাবলী"
+        },
+        {
+          "letter": "B",
+          "text": "গীতগোবিন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "চর্যাপদ"
+        },
+        {
+          "letter": "D",
+          "text": "চৈতন্যজীবনী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘চর্যাপদ’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-037",
+      "questionText": "ঐহিক এর বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈদৃশ"
+        },
+        {
+          "letter": "B",
+          "text": "পারত্রিক"
+        },
+        {
+          "letter": "C",
+          "text": "মাঙ্গলিক"
+        },
+        {
+          "letter": "D",
+          "text": "অকিস্মিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পারত্রিক’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-038",
+      "questionText": "অধিত্যকা এর বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপত্যকা"
+        },
+        {
+          "letter": "B",
+          "text": "ধিত্যকা"
+        },
+        {
+          "letter": "C",
+          "text": "পার্বত্য"
+        },
+        {
+          "letter": "D",
+          "text": "সমতল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘উপত্যকা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-039",
+      "questionText": "উদ্বাসন শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদ্বাসন শব্দের অর্থ কী?"
+        },
+        {
+          "letter": "B",
+          "text": "বাসভূমির সম্মুখস্থ ভূমি"
+        },
+        {
+          "letter": "C",
+          "text": "অজ্ঞাত বিষয় প্রকাশ করা"
+        },
+        {
+          "letter": "D",
+          "text": "বিকাশ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘বাসভূমির সম্মুখস্থ ভূমি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-040",
+      "questionText": "বাংলাদেশের ছয় ঋতুর সঠিক অনুক্রম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রীষ্ম, বর্ষা, বসন্ত, হেমন্ত, শীত ও শরৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বর্ষা, শরৎ, হেমন্ত, শীত, বসন্ত ও গ্রীষ্ম"
+        },
+        {
+          "letter": "C",
+          "text": "শরৎ, হেমন্ত, শীত, বসন্ত, গ্রীষ্ম ও বর্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-041",
+      "questionText": "বাক্যের দুটি অংশ থাকে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রসাদগুণ, মাধুর্যগুণ"
+        },
+        {
+          "letter": "B",
+          "text": "উপমা, অলংকার"
+        },
+        {
+          "letter": "C",
+          "text": "উদ্দেশ্য, বিধেয়"
+        },
+        {
+          "letter": "D",
+          "text": "সাধু, চলিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘উদ্দেশ্য, বিধেয়’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-042",
+      "questionText": "শুদ্ধ বাক্য নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্বান হলেও তার কোনো অহংকার নেই"
+        },
+        {
+          "letter": "B",
+          "text": "ইশ! যদি পাখির মত পাখা পেতাম"
+        },
+        {
+          "letter": "C",
+          "text": "অকারণে ঋণ করিও না"
+        },
+        {
+          "letter": "D",
+          "text": "হয়তো সোহম আসতে পারে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘অকারণে ঋণ করিও না’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-043",
+      "questionText": "ঢাকা গেইট এর নির্মাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শায়েস্তা খাঁ"
+        },
+        {
+          "letter": "B",
+          "text": "নবাব আবদুল গণি"
+        },
+        {
+          "letter": "C",
+          "text": "লর্ড কার্জন"
+        },
+        {
+          "letter": "D",
+          "text": "মীর জুমলা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘মীর জুমলা’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-044",
+      "questionText": "মুক্তিযুদ্ধভিত্তিক নডেল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রীতদাসের হাসি"
+        },
+        {
+          "letter": "B",
+          "text": "জীবন ও রাজনৈতিক বাস্তবতা"
+        },
+        {
+          "letter": "C",
+          "text": "কানাপর্ব"
+        },
+        {
+          "letter": "D",
+          "text": "প্রদোষে প্রাকৃতজন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘কানাপর্ব’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-045",
+      "questionText": "‘বাবা’ কোন ভাষার অন্তর্গত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎসম"
+        },
+        {
+          "letter": "B",
+          "text": "তদ্ভব"
+        },
+        {
+          "letter": "C",
+          "text": "ফারসী"
+        },
+        {
+          "letter": "D",
+          "text": "তুর্কি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘তুর্কি’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-046",
+      "questionText": "সবুজপত্র পত্রিকাটির সম্পাদক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "শেখ ফজলুল করিম"
+        },
+        {
+          "letter": "C",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "মোহাম্মদ নাসির উদ্দিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘প্রমথ চৌধুরী’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-047",
+      "questionText": "বঙ্গালি উপভাষা অঞ্চল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদীয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিপুরা"
+        },
+        {
+          "letter": "C",
+          "text": "পুরুলিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "বরিশাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘বরিশাল’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-048",
+      "questionText": "সঠিক বানান নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধরণি"
+        },
+        {
+          "letter": "B",
+          "text": "মুর্খ্য"
+        },
+        {
+          "letter": "C",
+          "text": "গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রানী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘প্রানী’। বাংলা ভাষা ও সাহিত্যের নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
     },
     {
       "id": "PYQ-BCS43-001",

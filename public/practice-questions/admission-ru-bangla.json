@@ -6,8 +6,5705 @@
   "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
   "subject": "Bangla",
   "subjectBn": "বাংলা",
-  "count": 24,
+  "count": 235,
   "questions": [
+    {
+      "id": "PYQ-RU-2110",
+      "questionText": "'কবিদের গুরু' যে সমাস-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঞ্চমী তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "ষষ্ঠী তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিতীয়া তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "তৃতীয়া তৎপুরুষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ষষ্ঠী তৎপুরুষ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2111",
+      "questionText": "কোন শব্দটি নিত্য নরবাচক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেতা"
+        },
+        {
+          "letter": "B",
+          "text": "ছেলে"
+        },
+        {
+          "letter": "C",
+          "text": "কৃতদার"
+        },
+        {
+          "letter": "D",
+          "text": "বাবা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কৃতদার’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2112",
+      "questionText": "ঘোষধ্বনিকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্গের তৃতীয় ধ্বনিকে"
+        },
+        {
+          "letter": "B",
+          "text": "বর্গের প্রথম ও দ্বিতীয় ধ্বনিকে"
+        },
+        {
+          "letter": "C",
+          "text": "বর্গের তৃতীয় ও চতুর্থ ধ্বনিকে"
+        },
+        {
+          "letter": "D",
+          "text": "বর্গের প্রথম ধ্বনিকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বর্গের তৃতীয় ও চতুর্থ ধ্বনিকে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2113",
+      "questionText": "'স্থায়ী' শব্দটির সঠিক প্রকৃতি ও প্রত্যয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্তান + ইন"
+        },
+        {
+          "letter": "B",
+          "text": "স্থান + ইন"
+        },
+        {
+          "letter": "C",
+          "text": "স্তান + ঈন"
+        },
+        {
+          "letter": "D",
+          "text": "স্থা + ঈন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘স্থা + ঈন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2114",
+      "questionText": "'সুদূর লাহোর হইতে আমি বাংলাদেশে আসিয়াছি অর্থ উপার্জনের জন্য।' – \"সিরাজউদ্দৌলা\" নাটকে উক্তিটি কে করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হলওয়েল"
+        },
+        {
+          "letter": "B",
+          "text": "ড্রেক"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়াটস"
+        },
+        {
+          "letter": "D",
+          "text": "কিলপ্যাট্রিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ড্রেক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2115",
+      "questionText": "'সেই ফুল আমাদেরই প্রাণ' – \"ফেব্রুয়ারি ১৯৬৯\" কবিতায় এই চরণে 'ফুল' হলো:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ণমালা"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা ভাষা"
+        },
+        {
+          "letter": "C",
+          "text": "কৃষ্ণচূড়া"
+        },
+        {
+          "letter": "D",
+          "text": "শহীদের রক্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বাংলা ভাষা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2116",
+      "questionText": "'মনসা দেবী আমার মা' – কোন গল্পে বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপরিচিতা"
+        },
+        {
+          "letter": "B",
+          "text": "আমার পথ"
+        },
+        {
+          "letter": "C",
+          "text": "মাসি-পিসি"
+        },
+        {
+          "letter": "D",
+          "text": "বিলাসী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বিলাসী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2117",
+      "questionText": "'ঠাঁই নাই, ঠাঁই নাই – ছোটো সে তরী/ আমারি সোনার ধানে গিয়েছে ভরি।' এখানে 'সোনার ধান' বলতে কবি ব্যঞ্জনার্থে কী বুঝিয়েছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৃষ্টি সম্ভার"
+        },
+        {
+          "letter": "B",
+          "text": "স্বীয় জীবনের শ্রম"
+        },
+        {
+          "letter": "C",
+          "text": "মূল্যবান বস্তুগত সম্পদ"
+        },
+        {
+          "letter": "D",
+          "text": "দামি ফসল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘সৃষ্টি সম্ভার’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2118",
+      "questionText": "কোনটি শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেস্তোরা"
+        },
+        {
+          "letter": "B",
+          "text": "শিরচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "সাক্ষর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘শিরচ্ছেদ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2119",
+      "questionText": "'অষ্টরম্ভা' বাগধারার অর্থ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাকি"
+        },
+        {
+          "letter": "B",
+          "text": "ফাঁকি"
+        },
+        {
+          "letter": "C",
+          "text": "অপদার্থ"
+        },
+        {
+          "letter": "D",
+          "text": "অলস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ফাঁকি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2120",
+      "questionText": "'ফুলের গন্ধে ঘুম আসে না।' এই বাক্যে 'ফুলের' কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তা"
+        },
+        {
+          "letter": "C",
+          "text": "করণ"
+        },
+        {
+          "letter": "D",
+          "text": "সম্বন্ধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সম্বন্ধ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2121",
+      "questionText": "কোনটি 'সমুদ্র' শব্দের সমার্থক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীলাম্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তরঙ্গিণী"
+        },
+        {
+          "letter": "C",
+          "text": "পয়োধি"
+        },
+        {
+          "letter": "D",
+          "text": "পাথার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘তরঙ্গিণী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2122",
+      "questionText": "যে সর্বনাম নৈকট্য বা দূরত্ব নির্দেশ করে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাপেক্ষ সর্বনাম"
+        },
+        {
+          "letter": "B",
+          "text": "অনির্দিষ্ট সর্বনাম"
+        },
+        {
+          "letter": "C",
+          "text": "আত্মবাচক সর্বনাম"
+        },
+        {
+          "letter": "D",
+          "text": "নির্দেশক সর্বনাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘নির্দেশক সর্বনাম’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2123",
+      "questionText": "জাতীয় কবি কাজী নজরুল ইসলামের প্রথম কবিতা প্রকাশিত হয় কোন সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৯১৯’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2124",
+      "questionText": "'কালের বিবর্তনে আমরা এখন আর tribe বা গোষ্ঠীবদ্ধ জীব নই – বৃহত্তর মানবতার অংশ।' – উক্তিটি কোন লেখকের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "B",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "D",
+          "text": "আবদুল হক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আবুল ফজল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2125",
+      "questionText": "'আজ বিকেলে যদি সুমন আসত, মজা হতো।' বাক্যটির ক্রিয়া অতীতের কিন্তু ঘটনা যে কালের –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাধারণ বর্তমান"
+        },
+        {
+          "letter": "B",
+          "text": "ঘটমান বর্তমান"
+        },
+        {
+          "letter": "C",
+          "text": "সাধারণ অতীত"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ ভবিষ্যৎ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘সাধারণ অতীত’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2126",
+      "questionText": "'উল্লিখিত' শব্দের সন্ধি-বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উৎ + লিখিত"
+        },
+        {
+          "letter": "B",
+          "text": "উলি + খিত"
+        },
+        {
+          "letter": "C",
+          "text": "উত + লিখিত"
+        },
+        {
+          "letter": "D",
+          "text": "উঃ + লিখিত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘উৎ + লিখিত’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2127",
+      "questionText": "'ঋণ দেয় যে' – এককথায় প্রকাশ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋণার্ত"
+        },
+        {
+          "letter": "B",
+          "text": "ঋণিতা"
+        },
+        {
+          "letter": "C",
+          "text": "উত্তমর্ণ"
+        },
+        {
+          "letter": "D",
+          "text": "অধমর্ণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘উত্তমর্ণ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2128",
+      "questionText": "ভাববাচক বিশেষণের উদাহরণ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোকটা পাগল"
+        },
+        {
+          "letter": "B",
+          "text": "খুব ভালো খবর"
+        },
+        {
+          "letter": "C",
+          "text": "আধা কেজি চাল"
+        },
+        {
+          "letter": "D",
+          "text": "কতক্ষণ সময়?"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘খুব ভালো খবর’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2129",
+      "questionText": "কোন শ্রেণির বাংলা শব্দের লিখিত চেহারা সংস্কৃতের অনুরূপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎসম"
+        },
+        {
+          "letter": "B",
+          "text": "তদ্ভব"
+        },
+        {
+          "letter": "C",
+          "text": "দেশি"
+        },
+        {
+          "letter": "D",
+          "text": "বিদেশি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘তৎসম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2130",
+      "questionText": "কোন শব্দে নিয়ম-বহির্ভূতভাবে মূর্ধন্য-ণ ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্তমান"
+        },
+        {
+          "letter": "B",
+          "text": "অপরাহ্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিষাণ"
+        },
+        {
+          "letter": "D",
+          "text": "লাবণ্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘লাবণ্য’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2131",
+      "questionText": "\"লালসালু\" উপন্যাসে 'নলি' শব্দটি কী অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুতা জড়ানো ছোট নল"
+        },
+        {
+          "letter": "B",
+          "text": "বাঁশ বিশেষ"
+        },
+        {
+          "letter": "C",
+          "text": "ভেলা"
+        },
+        {
+          "letter": "D",
+          "text": "পশু-পাখির লম্বা নখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বাঁশ বিশেষ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2132",
+      "questionText": "ক্রিয়া-বিশেষ্য নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঠন"
+        },
+        {
+          "letter": "B",
+          "text": "শয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "নেওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "মিছিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মিছিল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2133",
+      "questionText": "কোনটি যৌগিক বাক্যের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেই মাত্র সকাল হলো, অমনি বের হলাম।"
+        },
+        {
+          "letter": "B",
+          "text": "এ গ্রামে যে গির্জা আছে, সেটি ব্রিটিশ আমলে নির্মিত।"
+        },
+        {
+          "letter": "C",
+          "text": "বড় ডাক্তার এসেছে, এখন আর ভয় নেই।"
+        },
+        {
+          "letter": "D",
+          "text": "আমরা যখন বাড়ি এসেছি, তখন রাত্রি হয়েছে।"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘বড় ডাক্তার এসেছে, এখন আর ভয় নেই।’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2134",
+      "questionText": "'ঘুম ঘুম চোখে কথা বলো না' – কীসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুকার দ্বিত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "পুনরাবৃত্ত দ্বিত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "ধন্যাত্মক দ্বিত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "সবক'টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘পুনরাবৃত্ত দ্বিত্ব’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2135",
+      "questionText": "\"রম্ভার কাঁদি\" শব্দের অর্থ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলার ছড়া"
+        },
+        {
+          "letter": "B",
+          "text": "ডাবের ছড়া"
+        },
+        {
+          "letter": "C",
+          "text": "লিচুর ছড়া"
+        },
+        {
+          "letter": "D",
+          "text": "খেজুরের ছড়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কলার ছড়া’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2136",
+      "questionText": "\"বিদ্রোহী\" কবিতায় বিশিষ্ট মুনি দুর্বাসার মায়ের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইন্দ্রানী"
+        },
+        {
+          "letter": "B",
+          "text": "তিয়াসা"
+        },
+        {
+          "letter": "C",
+          "text": "পূরবী"
+        },
+        {
+          "letter": "D",
+          "text": "অনসূয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অনসূয়া’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2137",
+      "questionText": "'ঈদৃশ' এর বিপরীত শব্দ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সদৃশ"
+        },
+        {
+          "letter": "B",
+          "text": "এরকম"
+        },
+        {
+          "letter": "C",
+          "text": "তাদৃশ"
+        },
+        {
+          "letter": "D",
+          "text": "সাদৃশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘তাদৃশ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2138",
+      "questionText": "'সূর্য' শব্দের সমার্থক নয় –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিরণ"
+        },
+        {
+          "letter": "B",
+          "text": "মিহির"
+        },
+        {
+          "letter": "C",
+          "text": "আদিত্য"
+        },
+        {
+          "letter": "D",
+          "text": "সবিতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘হিরণ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2139",
+      "questionText": "'-অক' প্রত্যয় দিয়ে গঠিত নরবাচক শব্দকে নারীবাচক করার সময় '-অক' এর জায়গায় কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-একা"
+        },
+        {
+          "letter": "B",
+          "text": "-ওকা"
+        },
+        {
+          "letter": "C",
+          "text": "-আকা"
+        },
+        {
+          "letter": "D",
+          "text": "-ইকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘-ইকা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2140",
+      "questionText": "'জয়সূচক পতাকা' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "উপমান কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "রূপক কর্মধারয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মধ্যপদলোপী কর্মধারয়’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2141",
+      "questionText": "'নাগরিক' শব্দটির সঠিক প্রকৃতি ও প্রত্যয় –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নগর + ষ্ণিক"
+        },
+        {
+          "letter": "B",
+          "text": "নাগর + ষ্ণিক"
+        },
+        {
+          "letter": "C",
+          "text": "নাগর + ইক"
+        },
+        {
+          "letter": "D",
+          "text": "নগর + ইক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘নগর + ইক’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2142",
+      "questionText": "\"সিরাজউদ্দৌলা\" নাটকের কতটি দৃশ্যে সিরাজউদ্দৌলার উপস্থিতি রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছয়"
+        },
+        {
+          "letter": "B",
+          "text": "সাত"
+        },
+        {
+          "letter": "C",
+          "text": "আট"
+        },
+        {
+          "letter": "D",
+          "text": "নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘আট’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2143",
+      "questionText": "'এ জীবনটা না দৈর্ঘ্যের হিসাবে বড়, না গুণের হিসাবে।' – উক্তিটি যে গদ্যের –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানব কল্যাণ"
+        },
+        {
+          "letter": "B",
+          "text": "অপরিচিতা"
+        },
+        {
+          "letter": "C",
+          "text": "চেতনার অ্যালবাম"
+        },
+        {
+          "letter": "D",
+          "text": "আমার পথ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অপরিচিতা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2144",
+      "questionText": "\"সোনার তরী\" কবিতায় 'আমি' প্রতীকী অর্থে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষক"
+        },
+        {
+          "letter": "B",
+          "text": "মাঝি"
+        },
+        {
+          "letter": "C",
+          "text": "তরী"
+        },
+        {
+          "letter": "D",
+          "text": "শিল্পস্রষ্টা কবি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘শিল্পস্রষ্টা কবি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2145",
+      "questionText": "\"আঠারো বছর বয়স\" কবিতাটি কোন ছন্দে লিখিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষরবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "স্বরবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "মাত্রাবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অমিত্রাক্ষর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘মাত্রাবৃত্ত’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2146",
+      "questionText": "কোনটি শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঞ্চনীয়"
+        },
+        {
+          "letter": "B",
+          "text": "আত্তসাৎ"
+        },
+        {
+          "letter": "C",
+          "text": "মৃত্যুঞ্জয়"
+        },
+        {
+          "letter": "D",
+          "text": "মুর্ছা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘মৃত্যুঞ্জয়’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2147",
+      "questionText": "'ধড়াচূড়া' বাগধারার অর্থ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধরার বাহির"
+        },
+        {
+          "letter": "B",
+          "text": "মগডাল"
+        },
+        {
+          "letter": "C",
+          "text": "অলংকার"
+        },
+        {
+          "letter": "D",
+          "text": "সাজ পোশাক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সাজ পোশাক’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2058",
+      "questionText": "'সুবচন নির্বাসনে' কোন ধরনের গ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "নাটক"
+        },
+        {
+          "letter": "C",
+          "text": "কাব্য"
+        },
+        {
+          "letter": "D",
+          "text": "ছোটগল্প"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘নাটক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2059",
+      "questionText": "'নাফরমানি করিও না'- কথাটি কে বলেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জমিলা"
+        },
+        {
+          "letter": "B",
+          "text": "রহিমা"
+        },
+        {
+          "letter": "C",
+          "text": "খালেক ব্যাপারী"
+        },
+        {
+          "letter": "D",
+          "text": "মজিদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মজিদ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2060",
+      "questionText": "বিনে স্বদেশী ভাষা মিটে কি আশা'- কোন অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যতিরেকে"
+        },
+        {
+          "letter": "B",
+          "text": "নিমিত্ত অর্থে"
+        },
+        {
+          "letter": "C",
+          "text": "বিকল্প অর্থে"
+        },
+        {
+          "letter": "D",
+          "text": "বিরুদ্ধ অর্থে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ব্যতিরেকে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2061",
+      "questionText": "আমার মন উতলা করিয়া দিল'-কে মন উতলা করে দিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক"
+        },
+        {
+          "letter": "B",
+          "text": "হরেন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "হরিশ"
+        },
+        {
+          "letter": "D",
+          "text": "মহেশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘হরিশ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2062",
+      "questionText": "নিচের কোনটি আগুনের প্রতিশব্দ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৈশ্বানর"
+        },
+        {
+          "letter": "B",
+          "text": "কৃশানু"
+        },
+        {
+          "letter": "C",
+          "text": "আলোক"
+        },
+        {
+          "letter": "D",
+          "text": "উদক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘উদক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2063",
+      "questionText": "'তখন আমার বয়স ছিল তেইশ, এখন হইয়াছে সাতাশ'- কোন রচনায় এবং কার বয়সের কথা বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "'বিলাসী' গল্পে বিলাসীর"
+        },
+        {
+          "letter": "B",
+          "text": "বিলাসী' গল্পে মৃত্যুঞ্জয়ের"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিচিতা' গল্পে অনুপমের"
+        },
+        {
+          "letter": "D",
+          "text": "গৃহ' প্রবন্ধে প্রাবন্ধিকের"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘অপরিচিতা' গল্পে অনুপমের’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2064",
+      "questionText": "নীল দরিয়ায় মেসেরের আঁসু- এখানে 'আঁসু' অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশ্রু"
+        },
+        {
+          "letter": "B",
+          "text": "হাসি"
+        },
+        {
+          "letter": "C",
+          "text": "কান্না"
+        },
+        {
+          "letter": "D",
+          "text": "দুঃসাহস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অশ্রু’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2065",
+      "questionText": "'সপ্তর্ষি'-র সঠিক সন্ধি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সপ্ত+রষি"
+        },
+        {
+          "letter": "B",
+          "text": "সপ্ত+ঋষি"
+        },
+        {
+          "letter": "C",
+          "text": "সন্তো+ঋষি"
+        },
+        {
+          "letter": "D",
+          "text": "সপ্তগ্র+ঋষি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘সপ্ত+ঋষি’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2066",
+      "questionText": "'ছাই ফেলতে ভাঙা কুলো'- বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘৃণিত ব্যক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "অস্বীকৃত ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "অগণ্য ব্যক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "উপেক্ষিত ব্যক্তি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘উপেক্ষিত ব্যক্তি’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2067",
+      "questionText": "'কানাকানি' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "C",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বহুব্রীহি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2068",
+      "questionText": "'দেশান্তর' শব্দটির সমাস নির্ণয় কর-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিত্য সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাদি সমাস"
+        },
+        {
+          "letter": "C",
+          "text": "বহুব্রীহি সমাস"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘নিত্য সমাস’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2024",
+      "questionText": "যুদ্ধ করতে ইচ্ছুক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুযুৎসু"
+        },
+        {
+          "letter": "B",
+          "text": "যুদ্ধযাত্রী"
+        },
+        {
+          "letter": "C",
+          "text": "যুদ্ধমনস্ক"
+        },
+        {
+          "letter": "D",
+          "text": "যুদ্ধবাজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘যুযুৎসু’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2025",
+      "questionText": "'সাহিত্য' শব্দটির প্রকৃতি-প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাহি+ত্য"
+        },
+        {
+          "letter": "B",
+          "text": "সহিত+য"
+        },
+        {
+          "letter": "C",
+          "text": "সাহিত+ইত"
+        },
+        {
+          "letter": "D",
+          "text": "সাহ্যি+অ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘সহিত+য’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2026",
+      "questionText": "'দিলদরিয়া' কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপমিত কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "C",
+          "text": "উপমান কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "অলুক সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘উপমিত কর্মধারয়’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2027",
+      "questionText": "সমস্ত পদের অংশীভূত পদগুলোকে কী পদ বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাসবাক্য"
+        },
+        {
+          "letter": "B",
+          "text": "সমস্ত পদ"
+        },
+        {
+          "letter": "C",
+          "text": "সমস্যমান পদ"
+        },
+        {
+          "letter": "D",
+          "text": "পরপদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সমস্যমান পদ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2028",
+      "questionText": "'দর্শন' শব্দের প্রকৃতি-প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√দৃশ্+অন"
+        },
+        {
+          "letter": "B",
+          "text": "√দর্শ+অন"
+        },
+        {
+          "letter": "C",
+          "text": "√দশ+অন"
+        },
+        {
+          "letter": "D",
+          "text": "√দশঃ+অন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√দৃশ্+অন’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2029",
+      "questionText": "'বিদ্রোহী' কবিতায় কোন পুরাণের উল্লেখ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভারতীয় পুরাণ"
+        },
+        {
+          "letter": "B",
+          "text": "আরবীয় পুরাণ"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রিক পুরাণ"
+        },
+        {
+          "letter": "D",
+          "text": "সবক'টিই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সবক'টিই’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2030",
+      "questionText": "'সত্যিকার মানব-কল্যাণ মহৎ চিন্তা-ভাবনারই ফসল।' উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবুল হুসেন"
+        },
+        {
+          "letter": "B",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘আবুল ফজল’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2031",
+      "questionText": "কোনটি ফররুখ আহমদ-এর গ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আগুন পাখি"
+        },
+        {
+          "letter": "B",
+          "text": "সোনালী কাবিন"
+        },
+        {
+          "letter": "C",
+          "text": "সিন্দাবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্নিবীণা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সিন্দাবাদ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2032",
+      "questionText": "অঘোষ-মহাপ্রাণ ধ্বনিগুচ্ছ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঠ, থ"
+        },
+        {
+          "letter": "B",
+          "text": "প, ফ"
+        },
+        {
+          "letter": "C",
+          "text": "চ, ছ"
+        },
+        {
+          "letter": "D",
+          "text": "ব, ভ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ঠ, থ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2033",
+      "questionText": "'প্রভাতে উঠিল রবি লোহিত বরণ' কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তায় সপ্তমী"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মে সপ্তমী"
+        },
+        {
+          "letter": "C",
+          "text": "অপাদানে সপ্তমী"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণে সপ্তমী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘অধিকরণে সপ্তমী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1591",
+      "questionText": "‘বঙ্গদর্শন' পত্রিকার প্রতিষ্ঠাতা সম্পাদক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষয়কুমার দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘বঙ্কিমচন্দ্র চট্টোপাধ্যায়’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1592",
+      "questionText": "‘নিপীড়ন’ শব্দে ‘নি' উপসর্গটি কোন অর্থে যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিষেধ"
+        },
+        {
+          "letter": "B",
+          "text": "সম্যকভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "বাজে"
+        },
+        {
+          "letter": "D",
+          "text": "আতিশয্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘আতিশয্য’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1593",
+      "questionText": "‘মানুষের যখন পতন আসে তখন পদে পদে ভুল করে।' -এটি কোন ধরণের বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিশ"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "D",
+          "text": "সরল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘জটিল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1594",
+      "questionText": "‘নির্বেদ' শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভেদাভেদ জ্ঞান নেই"
+        },
+        {
+          "letter": "B",
+          "text": "সংবেদনহীন"
+        },
+        {
+          "letter": "C",
+          "text": "নির্বোধ"
+        },
+        {
+          "letter": "D",
+          "text": "সংসারের প্রতি বিরাগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সংসারের প্রতি বিরাগ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1595",
+      "questionText": "লোইসেল পরিবার কোথায় বসবাস করত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলেজ স্ট্রিটে"
+        },
+        {
+          "letter": "B",
+          "text": "রিপন স্ট্রিটে"
+        },
+        {
+          "letter": "C",
+          "text": "মার্টার স্ট্রিটে"
+        },
+        {
+          "letter": "D",
+          "text": "ডালহৌসি স্ট্রিটে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘মার্টার স্ট্রিটে’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1596",
+      "questionText": "অমিত্রাক্ষর ছন্দ মূলত কোন ছন্দের উপর ভিত্তি করে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাত্রাবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষরবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "মিশ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বরবৃত্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অক্ষরবৃত্ত’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1597",
+      "questionText": "‘বাংলা শব্দতত্ত্ব' গ্রন্থটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘রবীন্দ্রনাথ ঠাকুর’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1598",
+      "questionText": "সমীভবন কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ষত্ব বিধান"
+        },
+        {
+          "letter": "B",
+          "text": "বিদেশি শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "দুটি ব্যঞ্জনের একরকম হওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "দুটি স্বর আলাদা হওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘দুটি ব্যঞ্জনের একরকম হওয়া’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1599",
+      "questionText": "‘Latitude' শব্দের পারিভাষিক অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "দ্রাঘিমাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "বিষুবরেখা"
+        },
+        {
+          "letter": "D",
+          "text": "গোলার্ধ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘অক্ষাংশ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1600",
+      "questionText": "‘ছবি' কবিতায় কোনটির উল্লেখ নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালিফোর্নিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ডাল্লাস"
+        },
+        {
+          "letter": "C",
+          "text": "সান জোসে"
+        },
+        {
+          "letter": "D",
+          "text": "মেম্ফিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সান জোসে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1601",
+      "questionText": "‘কচুবনের কালাচাঁদ' বাগধারার অর্থ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাকাল ফল"
+        },
+        {
+          "letter": "B",
+          "text": "অপদার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "গোবরে পদ্মফুল"
+        },
+        {
+          "letter": "D",
+          "text": "কলির কেষ্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অপদার্থ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1602",
+      "questionText": "নিচের সঠিক বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভুলের মূল্য"
+        },
+        {
+          "letter": "B",
+          "text": "ভূলের মুল্য"
+        },
+        {
+          "letter": "C",
+          "text": "ভুলের মুল্য"
+        },
+        {
+          "letter": "D",
+          "text": "ভূলের মূল্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ভুলের মূল্য’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1603",
+      "questionText": "‘অটবী’ -এর প্রতিশব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থির"
+        },
+        {
+          "letter": "B",
+          "text": "বন"
+        },
+        {
+          "letter": "C",
+          "text": "নদী"
+        },
+        {
+          "letter": "D",
+          "text": "জল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘বন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1604",
+      "questionText": "‘প্রতিদান’ কবিতায় কবি কীসের মাধ্যমে পৃথিবীকে বাসযোগ্য করতে চেয়েছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরার্থপরতা"
+        },
+        {
+          "letter": "B",
+          "text": "বুদ্ধিবৃত্তি"
+        },
+        {
+          "letter": "C",
+          "text": "পরিশ্রম"
+        },
+        {
+          "letter": "D",
+          "text": "সুশিক্ষা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘পরার্থপরতা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1605",
+      "questionText": "‘আমরা কেন মিছামিছি লোক ঠেকাতে যাই।' -উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃত্যুঞ্জয়"
+        },
+        {
+          "letter": "B",
+          "text": "ন্যাড়া"
+        },
+        {
+          "letter": "C",
+          "text": "বিলাসী"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রীকান্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বিলাসী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1606",
+      "questionText": "‘দেশপ্রেম' শব্দটির সঠিক উচ্চারণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেশোপ্রেম"
+        },
+        {
+          "letter": "B",
+          "text": "দ্যাশপ্রেম"
+        },
+        {
+          "letter": "C",
+          "text": "দেশোপ্‌প্রেম্"
+        },
+        {
+          "letter": "D",
+          "text": "দেশোপ্‌প্রেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘দেশোপ্‌প্রেম্’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1607",
+      "questionText": "‘অনুপাত’ শব্দটি কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়ীভাব"
+        },
+        {
+          "letter": "C",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘অব্যয়ীভাব’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1608",
+      "questionText": "‘প্রতীচি’ শব্দের বিপরীতার্থক শব্দ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উন্মুক্ত"
+        },
+        {
+          "letter": "B",
+          "text": "পাশ্চাত্য"
+        },
+        {
+          "letter": "C",
+          "text": "আধুনিক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাচ্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘প্রাচ্য’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1609",
+      "questionText": "‘অনলে পুড়িয়া গেল।” -এখানে ‘অনলে' কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদানে ৩য়া"
+        },
+        {
+          "letter": "B",
+          "text": "কর্মে ৩য়া"
+        },
+        {
+          "letter": "C",
+          "text": "করণে ৭মী"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদানে ৭মী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘করণে ৭মী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1610",
+      "questionText": "‘আহ্বান’ গল্পে নিষ্ঠুর চরিত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চক্কোত্তী মশায়"
+        },
+        {
+          "letter": "B",
+          "text": "বুড়ি"
+        },
+        {
+          "letter": "C",
+          "text": "পাতানো মেয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "বুড়ির নাতজামাই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘বুড়ির নাতজামাই’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1611",
+      "questionText": "‘পুকুরে পদ্মফুল জন্মে।' এখানে জন্মে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উদ্দেশ্য"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রসারণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিধেয়"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রিয়াজাত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘বিধেয়’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1612",
+      "questionText": "‘জেগেছে তবু পরিপূর্ণ আহ্বান।' -এই আহ্বান কীসের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদীতে নৌকা ভাসানোর"
+        },
+        {
+          "letter": "B",
+          "text": "শস্যদানা সংগ্রহের"
+        },
+        {
+          "letter": "C",
+          "text": "জীবন-মৃত্যুর দ্বন্দ্ব নিরসনের"
+        },
+        {
+          "letter": "D",
+          "text": "নব উদ্যমে জীবন শুরু করার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘নব উদ্যমে জীবন শুরু করার’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1613",
+      "questionText": "আবু জাফর ওবায়দুল্লাহ কত খ্রিষ্টাব্দে বাংলা একাডেমি পুরস্কার পান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১৯৭৯’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1614",
+      "questionText": "ঝিরঝির বৃষ্টিতে দাঁড়িয়ে কয়েকজন মানুষ কোথায় অপেক্ষা করছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধানমন্ডি"
+        },
+        {
+          "letter": "B",
+          "text": "আসাদগেট"
+        },
+        {
+          "letter": "C",
+          "text": "গুলিস্তান"
+        },
+        {
+          "letter": "D",
+          "text": "মতিঝিল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘আসাদগেট’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1615",
+      "questionText": "‘স্থাপিলা বিধুরে বিধি স্থাণুর ললাটে।' -এখানে ‘বিধু’ কী অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্ৰ"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "C",
+          "text": "গ্ৰহ"
+        },
+        {
+          "letter": "D",
+          "text": "তারা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘চন্দ্ৰ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1616",
+      "questionText": "‘যজ্ঞ’ শব্দের সন্ধি বিচ্ছেদ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যজ + ঞ"
+        },
+        {
+          "letter": "B",
+          "text": "যজ + জ"
+        },
+        {
+          "letter": "C",
+          "text": "যজ + গ"
+        },
+        {
+          "letter": "D",
+          "text": "যজ্ + ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘যজ্ + ন’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1617",
+      "questionText": "নিচের কোন দুটি যৌগিক স্বরজ্ঞাপক বর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঐ, ঔ"
+        },
+        {
+          "letter": "B",
+          "text": "ই. উ"
+        },
+        {
+          "letter": "C",
+          "text": "অ, এ"
+        },
+        {
+          "letter": "D",
+          "text": "আ, ও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ঐ, ঔ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1618",
+      "questionText": "‘পশ্চাৎ + ইম' কোন প্রত্যয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত কৃৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা তদ্ধিত"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলা কৃৎ‍"
+        },
+        {
+          "letter": "D",
+          "text": "সংস্কৃত তদ্ধিত তদ্ধিত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সংস্কৃত তদ্ধিত তদ্ধিত’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1876",
+      "questionText": "‘কহিল সে স্নিগ্ধ আঁখি তুলি’– এখানে ‘সে’ বলতে কাকে বোঝানো হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শীত"
+        },
+        {
+          "letter": "B",
+          "text": "বসন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কবি-ভক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "কবি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘কবি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1877",
+      "questionText": "নিত্যবৃত্ত অতীত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করা হয়েছে"
+        },
+        {
+          "letter": "B",
+          "text": "করত"
+        },
+        {
+          "letter": "C",
+          "text": "করে"
+        },
+        {
+          "letter": "D",
+          "text": "করেছে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘করত’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1878",
+      "questionText": "যস্মিন দেশে যদাচার–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিনদেশি আচরণ"
+        },
+        {
+          "letter": "B",
+          "text": "দূরদেশে গমন"
+        },
+        {
+          "letter": "C",
+          "text": "যে দেশে যে নিয়ম"
+        },
+        {
+          "letter": "D",
+          "text": "স্বদেশি আচার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘যে দেশে যে নিয়ম’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1879",
+      "questionText": "‘গৌড়ীয় ব্যাকরণ’ কে রচনা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "C",
+          "text": "রামেন্দ্রসুন্দর ত্রিবেদী"
+        },
+        {
+          "letter": "D",
+          "text": "মদনমোহন তর্কালঙ্কার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘রাজা রামমোহন রায়’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1880",
+      "questionText": "‘অভাব’ অর্থে ব্যবহৃত হয়েছে কোন উপসর্গটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অকাজ"
+        },
+        {
+          "letter": "B",
+          "text": "আবছায়া"
+        },
+        {
+          "letter": "C",
+          "text": "আলুনি"
+        },
+        {
+          "letter": "D",
+          "text": "অঘর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আলুনি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1881",
+      "questionText": "‘শিরে সংক্রান্তি’ অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাথার বোঝা"
+        },
+        {
+          "letter": "B",
+          "text": "মাথার রোগ"
+        },
+        {
+          "letter": "C",
+          "text": "আসন্ন বিপদ"
+        },
+        {
+          "letter": "D",
+          "text": "মহাবিপদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘আসন্ন বিপদ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1882",
+      "questionText": "‘বিত্ত- বৈভবই মানুষের প্রকৃত পরিচয় নয়।’– এই ভাবের প্রতিফলন ঘটেছে কোন রচনায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আহ্বান"
+        },
+        {
+          "letter": "B",
+          "text": "অপরিচিতা"
+        },
+        {
+          "letter": "C",
+          "text": "নেকলেস"
+        },
+        {
+          "letter": "D",
+          "text": "আমার পথ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘অপরিচিতা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1883",
+      "questionText": "কত বছর বয়সে কাজী নজরুল ইসলাম বাক্‌শক্তি হারান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৪১ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৪২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৪৩ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৪৩ বছর’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1884",
+      "questionText": "‘সুচেতনা’ কবিতায় শাশ্বত রাত্রির বুকে কী ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্যোদয়"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্যাস্ত"
+        },
+        {
+          "letter": "C",
+          "text": "তারার ঝলকানি"
+        },
+        {
+          "letter": "D",
+          "text": "জোনাকির আলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সূর্যোদয়’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1885",
+      "questionText": "‘পড়াতে তার মন নেই।’ এখানে ‘পড়াতে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপাদানে ৭মী"
+        },
+        {
+          "letter": "B",
+          "text": "অধিকরণে ৭মী"
+        },
+        {
+          "letter": "C",
+          "text": "করণে ৭মী"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মে ৭মী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘অধিকরণে ৭মী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1886",
+      "questionText": "ফররুখ আহমদের কবিতায় প্রধানত কোন বিষয়টির প্রকাশ ঘটেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঙালি আদর্শ ও জীবনবোধ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাকৃত আদর্শ ও জীবনবোধ"
+        },
+        {
+          "letter": "C",
+          "text": "ইসলামি আদর্শ ও জীবনবোধ"
+        },
+        {
+          "letter": "D",
+          "text": "বাঙালি মিথের পুনরুজ্জীবন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘ইসলামি আদর্শ ও জীবনবোধ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1887",
+      "questionText": "‘নেহারি’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হার না মেনে"
+        },
+        {
+          "letter": "B",
+          "text": "অনুসন্ধান করে"
+        },
+        {
+          "letter": "C",
+          "text": "প্রত্যক্ষ করে"
+        },
+        {
+          "letter": "D",
+          "text": "মাথা নত না করে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘প্রত্যক্ষ করে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1888",
+      "questionText": "‘বিলাসী’ গল্পটি প্রথম কোন পত্রিকায় প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভারতী"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্গদর্শন"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্বাশা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবাসী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভারতী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1889",
+      "questionText": "নিম্নের কোন শব্দটি অব্যয়ীভাব সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুক্ষণ"
+        },
+        {
+          "letter": "B",
+          "text": "সপ্তাহ"
+        },
+        {
+          "letter": "C",
+          "text": "যুধিষ্ঠির"
+        },
+        {
+          "letter": "D",
+          "text": "প্রশিক্ষিত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘অনুক্ষণ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1890",
+      "questionText": "কবি জসীমউদ্‌দীন কত সালে একুশে পদক পান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘১৯৭৬’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1891",
+      "questionText": "আবুল ফজলের মতে, বর্তমানে রাষ্ট্র, জাতি, সম্প্রদায় ও গোষ্ঠীগত চেতনা মানুষকে কী করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একাত্ম"
+        },
+        {
+          "letter": "B",
+          "text": "সংগঠিত"
+        },
+        {
+          "letter": "C",
+          "text": "বিভক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "সমাবিষ্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বিভক্ত’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1892",
+      "questionText": "নিম্নের কোন বানানটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুমুক্ষু"
+        },
+        {
+          "letter": "B",
+          "text": "মুমূর্ষূ"
+        },
+        {
+          "letter": "C",
+          "text": "দূরুহ"
+        },
+        {
+          "letter": "D",
+          "text": "পুজারি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মুমুক্ষু’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1893",
+      "questionText": "কোনটি অনুকার অব্যয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রুমঝুম"
+        },
+        {
+          "letter": "B",
+          "text": "ওগো"
+        },
+        {
+          "letter": "C",
+          "text": "পরন্তু"
+        },
+        {
+          "letter": "D",
+          "text": "সুতরাং"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘রুমঝুম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1894",
+      "questionText": "‘জঙ্গম’ শব্দের বিপরীতার্থক শব্দ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্থায়ী"
+        },
+        {
+          "letter": "B",
+          "text": "বহিরঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "শান্তি"
+        },
+        {
+          "letter": "D",
+          "text": "স্থাবর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘স্থাবর’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1895",
+      "questionText": "মেঘনাদবধ কাব্যে মোট কয়টি সর্গ রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬টি"
+        },
+        {
+          "letter": "B",
+          "text": "৭টি"
+        },
+        {
+          "letter": "C",
+          "text": "৮টি"
+        },
+        {
+          "letter": "D",
+          "text": "৯টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৯টি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1896",
+      "questionText": "‘Pact’- এর পারিভাষিক অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চুক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "প্রস্তাব"
+        },
+        {
+          "letter": "C",
+          "text": "অংশ"
+        },
+        {
+          "letter": "D",
+          "text": "মোড়ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘চুক্তি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1897",
+      "questionText": "অরিকে দমন করে যে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরিদম্য"
+        },
+        {
+          "letter": "B",
+          "text": "অরিন্দম"
+        },
+        {
+          "letter": "C",
+          "text": "উদ্যমী"
+        },
+        {
+          "letter": "D",
+          "text": "অরিদ্যম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘অরিন্দম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1898",
+      "questionText": "‘অন্তরঙ্গ’ শব্দের সন্ধিবিচ্ছেদ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্ত + রঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "অন্তর + অঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "অন্তঃ + রঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "অন্তঃ + অঙ্গ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘অন্তঃ + অঙ্গ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1899",
+      "questionText": "‘সত্য’ শব্দের প্রকৃতি ও প্রত্যয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সতি + অ"
+        },
+        {
+          "letter": "B",
+          "text": "সৎ + য"
+        },
+        {
+          "letter": "C",
+          "text": "সৎ + অ"
+        },
+        {
+          "letter": "D",
+          "text": "সতি + য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সৎ + য’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1900",
+      "questionText": "নিম্নের কোনটি প্রগত স্বরসঙ্গতির উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেশি > দিশি"
+        },
+        {
+          "letter": "B",
+          "text": "বিলাতি > বিলিতি"
+        },
+        {
+          "letter": "C",
+          "text": "মোজা > মুজো"
+        },
+        {
+          "letter": "D",
+          "text": "মুলা > মুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মুলা > মুলো’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1901",
+      "questionText": "‘উপমহাদেশ’ গ্রন্থটির রচয়িতা–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ মুজতবা আলী"
+        },
+        {
+          "letter": "C",
+          "text": "শামসুর রাহমান"
+        },
+        {
+          "letter": "D",
+          "text": "সঞ্জীবচন্দ্র চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘আল মাহমুদ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1902",
+      "questionText": "‘অনিকেত’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অল্পভাষী"
+        },
+        {
+          "letter": "B",
+          "text": "গায়ক"
+        },
+        {
+          "letter": "C",
+          "text": "গৃহহীন"
+        },
+        {
+          "letter": "D",
+          "text": "অসুন্দর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘গৃহহীন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1903",
+      "questionText": "“আত্মাকে চিনলেই আত্মনির্ভরতা আসে।”– উক্তিটি কে করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "বনফুল"
+        },
+        {
+          "letter": "D",
+          "text": "মুনীর চৌধুরী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কাজী নজরুল ইসলাম’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1904",
+      "questionText": "‘পশ্চাৎ + ইম’ কোন প্রত্যয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত কৃৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা তদ্ধিত"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলা কৃৎ"
+        },
+        {
+          "letter": "D",
+          "text": "সংস্কৃত তদ্ধিত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সংস্কৃত তদ্ধিত’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1905",
+      "questionText": "নিম্নের কোন দুটি যৌগিক স্বরজ্ঞাপক বর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঐ, ঔ"
+        },
+        {
+          "letter": "B",
+          "text": "ই, উ"
+        },
+        {
+          "letter": "C",
+          "text": "অ, এ"
+        },
+        {
+          "letter": "D",
+          "text": "আ, ও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ঐ, ঔ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1906",
+      "questionText": "‘যজ্ঞ’ শব্দের সন্ধিবিচ্ছেদ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যজ + ঞ"
+        },
+        {
+          "letter": "B",
+          "text": "যজ + জ"
+        },
+        {
+          "letter": "C",
+          "text": "যজ + গ"
+        },
+        {
+          "letter": "D",
+          "text": "যজ্ + ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘যজ্ + ন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1907",
+      "questionText": "‘স্থাপিলা বিধুরে বিধি স্থাণুর ললাটে’– এখানে ‘বিধু’ কী অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রহ"
+        },
+        {
+          "letter": "D",
+          "text": "তারা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘চন্দ্র’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1908",
+      "questionText": "ঝিরঝির বৃষ্টিতে দাঁড়িয়ে কয়েকজন মানুষ কোথায় অপেক্ষা করছিলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধানমন্ডি"
+        },
+        {
+          "letter": "B",
+          "text": "আসাদগেট"
+        },
+        {
+          "letter": "C",
+          "text": "গুলিস্তান"
+        },
+        {
+          "letter": "D",
+          "text": "মতিঝিল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আসাদগেট’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1910",
+      "questionText": "‘জেগেছে তবু পরিপূর্ণ আহ্বান’– এই আহ্বান কীসের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদীতে নৌকা ভাসানোর"
+        },
+        {
+          "letter": "B",
+          "text": "শস্যদানা সংগ্রহের"
+        },
+        {
+          "letter": "C",
+          "text": "জীবন-মৃত্যুর দ্বন্দ্ব নিরসনের"
+        },
+        {
+          "letter": "D",
+          "text": "নব উদ্যমে জীবন শুরু করার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘নব উদ্যমে জীবন শুরু করার’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1911",
+      "questionText": "‘দেশপ্রেম’ শব্দটির সঠিক উচ্চারণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেশোপ্রেম"
+        },
+        {
+          "letter": "B",
+          "text": "দ্যাশপ্রেম"
+        },
+        {
+          "letter": "C",
+          "text": "দেশোপ্‌প্রেম্"
+        },
+        {
+          "letter": "D",
+          "text": "দেশোপ্‌প্রেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘দেশোপ্‌প্রেম্’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1913",
+      "questionText": "‘অটবী’-এর প্রতিশব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থির"
+        },
+        {
+          "letter": "B",
+          "text": "বন"
+        },
+        {
+          "letter": "C",
+          "text": "নদী"
+        },
+        {
+          "letter": "D",
+          "text": "জল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘বন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1914",
+      "questionText": "নিম্নের কোন বানানটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভুলের মূল্য"
+        },
+        {
+          "letter": "B",
+          "text": "ভূলের মুল্য"
+        },
+        {
+          "letter": "C",
+          "text": "ভুলের মুল্য"
+        },
+        {
+          "letter": "D",
+          "text": "ভূলের মূল্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘ভুলের মূল্য’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1915",
+      "questionText": "‘কচুবনের কালাচাঁদ’ বাগ্ধারার অর্থ–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাকাল ফল"
+        },
+        {
+          "letter": "B",
+          "text": "অপদার্থ"
+        },
+        {
+          "letter": "C",
+          "text": "গোবরে পদ্মফুল"
+        },
+        {
+          "letter": "D",
+          "text": "কলির কেষ্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অপদার্থ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1916",
+      "questionText": "সমীভবন কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যত্ব বিধান"
+        },
+        {
+          "letter": "B",
+          "text": "বিদেশি শব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "দুটি ব্যঞ্জনের একরকম হওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "দুটি স্বর আলাদা হওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দুটি ব্যঞ্জনের একরকম হওয়া’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1917",
+      "questionText": "অমিত্রাক্ষর ছন্দ মূলত কোন ছন্দের উপর ভিত্তি করে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাত্রাবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষরবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "মিশ্র"
+        },
+        {
+          "letter": "D",
+          "text": "স্বরবৃত্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘অক্ষরবৃত্ত’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1919",
+      "questionText": "'বঙ্গদর্শন' পত্রিকার প্রতিষ্ঠাতা সম্পাদক ছিলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বুদ্ধদেব বসু"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষয়কুমার দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বঙ্কিমচন্দ্র চট্টোপাধ্যায়’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1920",
+      "questionText": "'নিপীড়ন' শব্দে 'নি' উপসর্গটি কোন অর্থে যুক্ত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিষেধ"
+        },
+        {
+          "letter": "B",
+          "text": "সম্যকভাবে"
+        },
+        {
+          "letter": "C",
+          "text": "বাজে"
+        },
+        {
+          "letter": "D",
+          "text": "আতিশয্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আতিশয্য’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1921",
+      "questionText": "'নির্বেদ' শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভেদাভেদ জ্ঞান নেই"
+        },
+        {
+          "letter": "B",
+          "text": "সংবেদনহীন"
+        },
+        {
+          "letter": "C",
+          "text": "নির্বোধ"
+        },
+        {
+          "letter": "D",
+          "text": "সংসারের প্রতি বিরাগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সংসারের প্রতি বিরাগ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1922",
+      "questionText": "'বাংলা শব্দতত্ত্ব' গ্রন্থটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘রবীন্দ্রনাথ ঠাকুর’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1923",
+      "questionText": "'Latitude' শব্দের পারিভাষিক অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "দ্রাঘিমাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "বিষুবরেখা"
+        },
+        {
+          "letter": "D",
+          "text": "গোলার্ধ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অক্ষাংশ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1924",
+      "questionText": "'ছবি' কবিতায় কোনটির উল্লেখ নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কালিফোর্নিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ডাল্লাস"
+        },
+        {
+          "letter": "C",
+          "text": "সান জোসে"
+        },
+        {
+          "letter": "D",
+          "text": "মেফিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সান জোসে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1925",
+      "questionText": "\"আমরা কেন মিছামিছি লোক ঠকাতে যাই।\"- উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃত্যুঞ্জয়"
+        },
+        {
+          "letter": "B",
+          "text": "ন্যাড়া"
+        },
+        {
+          "letter": "C",
+          "text": "বিলাসী"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রীকান্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘বিলাসী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-411",
+      "questionText": "কোন্ বাক্যে নামপুরুষ ব্যবহার করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওরা কি করে"
+        },
+        {
+          "letter": "B",
+          "text": "আপনি আসবেন"
+        },
+        {
+          "letter": "C",
+          "text": "আমরা যাচ্ছি"
+        },
+        {
+          "letter": "D",
+          "text": "তোরা খাসনে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ওরা কি করে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-412",
+      "questionText": "'পাশেতে বসিয়া রামা কহে দুঃখবাণী'- উক্তিটি কোন্ কবিতার অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋতু বর্ণন"
+        },
+        {
+          "letter": "B",
+          "text": "ফুল্লরার বারোমাস্যা"
+        },
+        {
+          "letter": "C",
+          "text": "মানব-বন্দনা"
+        },
+        {
+          "letter": "D",
+          "text": "সুখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ফুল্লরার বারোমাস্যা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-413",
+      "questionText": "'তা একদিন মোর ঘরখানা না হয় দেখতি গেলে, অ মোর গোপাল।' এখানে গোপাল কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবেদালি"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী আব্দুল ওদুদ"
+        },
+        {
+          "letter": "D",
+          "text": "বিভূতিভূষণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বিভূতিভূষণ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-414",
+      "questionText": "কোন বানানটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্ঞতব্য"
+        },
+        {
+          "letter": "B",
+          "text": "জ্ঞাতব"
+        },
+        {
+          "letter": "C",
+          "text": "জ্ঞাত্যব"
+        },
+        {
+          "letter": "D",
+          "text": "জ্ঞাতব্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘জ্ঞাতব্য’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-415",
+      "questionText": "'আমিত্ব' শব্দের অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীরত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "অহমিকা"
+        },
+        {
+          "letter": "C",
+          "text": "আমি"
+        },
+        {
+          "letter": "D",
+          "text": "নিজস্ব"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘অহমিকা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-416",
+      "questionText": "'ফলে ফুলে ঘর ভরেছে'। এখানে 'ফলে ফুলে' কোন্ কারকে কোন্ বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মে ৭মী"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদানে ৭মী"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে ৭মী"
+        },
+        {
+          "letter": "D",
+          "text": "করণে ৭মী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘করণে ৭মী’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-417",
+      "questionText": "'লোক-লোকান্তর' কবিতায় কবির চেতনার পাখি বসে আছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পানলতায়"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দনের ডালে"
+        },
+        {
+          "letter": "C",
+          "text": "ঝোপের ওপর"
+        },
+        {
+          "letter": "D",
+          "text": "সুপারি গাছে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘চন্দনের ডালে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-418",
+      "questionText": "'অরুণ' শব্দের সমার্থক শব্দ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রভাতরবি"
+        },
+        {
+          "letter": "C",
+          "text": "রক্তিম"
+        },
+        {
+          "letter": "D",
+          "text": "সুন্দর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সুন্দর’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-419",
+      "questionText": "'এতক্ষণে অরিন্দম কহিলা বিষাদে'- এখানে অরিন্দম কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভীষণ"
+        },
+        {
+          "letter": "B",
+          "text": "রাম"
+        },
+        {
+          "letter": "C",
+          "text": "লক্ষ্মণ"
+        },
+        {
+          "letter": "D",
+          "text": "মেঘনাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘মেঘনাদ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-420",
+      "questionText": "'সেই ফুল আমাদেরই প্রাণ'- ফেব্রুয়ারি ১৯৬৯ কবিতায় ফুল বলতে কি বুঝানো হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষ্ণচূড়া ফুল"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা ভাষা"
+        },
+        {
+          "letter": "C",
+          "text": "ভাষা আন্দোলন"
+        },
+        {
+          "letter": "D",
+          "text": "পদ্মবন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘বাংলা ভাষা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-421",
+      "questionText": "কে প্রথম হোসেনের পেছন দিক থেকে তার পিঠ লক্ষ্য করে বিষাক্ত লৌহশর নিক্ষেপ করেছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিয়াদ"
+        },
+        {
+          "letter": "B",
+          "text": "সীমার"
+        },
+        {
+          "letter": "C",
+          "text": "আব্দুর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "অলীদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘জিয়াদ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-422",
+      "questionText": "'ধীরে ধীরে যায়'- বিশেষ্য শব্দযুগলের বিশেষণ রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আধিক্য"
+        },
+        {
+          "letter": "B",
+          "text": "সামান্য"
+        },
+        {
+          "letter": "C",
+          "text": "অনুরূপ"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ক্রিয়া’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-423",
+      "questionText": "বাক্য গঠনের উপাদান হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "প্রত্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "পদ"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘পদ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-424",
+      "questionText": "বর্ণ হচ্ছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শব্দের ক্ষুদ্রতম অংশ"
+        },
+        {
+          "letter": "B",
+          "text": "একসঙ্গে উচ্চারিত ধ্বনিগুচ্ছ"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্বনি নির্দেশক প্রতীক"
+        },
+        {
+          "letter": "D",
+          "text": "ধ্বনির শ্রুতিগ্রাহ্য রূপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘ধ্বনি নির্দেশক প্রতীক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-425",
+      "questionText": "'সত্যকথা না বলে বিপদে পড়েছে'- এটি কোন্ ধরণের বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "B",
+          "text": "জটিল"
+        },
+        {
+          "letter": "C",
+          "text": "সরল"
+        },
+        {
+          "letter": "D",
+          "text": "কঠিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সরল’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-426",
+      "questionText": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভিষীকা"
+        },
+        {
+          "letter": "B",
+          "text": "বিভীষিকা"
+        },
+        {
+          "letter": "C",
+          "text": "বীভিষীকা"
+        },
+        {
+          "letter": "D",
+          "text": "বীবিষীকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বিভীষিকা’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-332",
+      "questionText": "\"আত্মাকে চিনলেই আত্মনির্ভরতা আসে\"- উক্তিটি কোন রচনার অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমার পথ"
+        },
+        {
+          "letter": "B",
+          "text": "অপরিচিতা"
+        },
+        {
+          "letter": "C",
+          "text": "বিড়াল"
+        },
+        {
+          "letter": "D",
+          "text": "আহ্বান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘আমার পথ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-333",
+      "questionText": "নিচের কোন গল্পটির মাধ্যমে ছোটগল্প লেখক হিসেবে রবীন্দ্রনাথ ঠাকুরের আত্মপ্রকাশ ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেষের কবিতা"
+        },
+        {
+          "letter": "B",
+          "text": "ঘরে-বাইরে"
+        },
+        {
+          "letter": "C",
+          "text": "ভিখারিনী"
+        },
+        {
+          "letter": "D",
+          "text": "মুসলমানীর গল্প"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ভিখারিনী’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-334",
+      "questionText": "\"বাবা বাড়ি নেই\"- বাক্যটিতে 'বাড়ি' কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মে শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃকারকে শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "অপাদানে শূন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অধিকরণে শূন্য’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-335",
+      "questionText": "'কন্দর' শব্দের অর্থ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঁটাযুক্ত গুল্ম"
+        },
+        {
+          "letter": "B",
+          "text": "পাহাড়ের গুহা"
+        },
+        {
+          "letter": "C",
+          "text": "গুচ্ছ মূল"
+        },
+        {
+          "letter": "D",
+          "text": "লোহার হাতুড়ি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘পাহাড়ের গুহা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-336",
+      "questionText": "'সুস্মিতা' এর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেহ"
+        },
+        {
+          "letter": "B",
+          "text": "সিংহী"
+        },
+        {
+          "letter": "C",
+          "text": "নারী"
+        },
+        {
+          "letter": "D",
+          "text": "দন্তী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘নারী’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-337",
+      "questionText": "একুশের কৃষ্ণচূড়ায় কীসের রং রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রক্তের রং"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্রোহের রং"
+        },
+        {
+          "letter": "C",
+          "text": "তারুন্যের রং"
+        },
+        {
+          "letter": "D",
+          "text": "চেতনার রং"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘চেতনার রং’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-338",
+      "questionText": "'অপরিচিতা' গদ্যে অনুপমের বাবা কী করে জীবিকা নির্বাহ করতেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাক্তারি"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যবসা"
+        },
+        {
+          "letter": "C",
+          "text": "শিক্ষকতা"
+        },
+        {
+          "letter": "D",
+          "text": "ওকালতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ওকালতি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-260",
+      "questionText": "'ফরিয়াদি প্রসন্ন গোয়ালিনী' এর জটিল বাক্য হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যে ফরিয়াদি সে প্রসন্ন গোয়ালিনী"
+        },
+        {
+          "letter": "B",
+          "text": "ফরিয়াদির নাম হলো প্রসন্ন গোয়ালিনী"
+        },
+        {
+          "letter": "C",
+          "text": "ফরিয়াদি রূপে সে প্রসন্ন গোয়ালিনী"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘যে ফরিয়াদি সে প্রসন্ন গোয়ালিনী’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-261",
+      "questionText": "\"মজিদের মনে কিন্তু অন্য কথা ঘোরে।\" এখানে 'অন্য কথা' হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিতীয় বিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "নারীসঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "সম্পত্তির লোভ"
+        },
+        {
+          "letter": "D",
+          "text": "বদ মতলব"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দ্বিতীয় বিয়ে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-262",
+      "questionText": "'মৃত জনে দেহ প্রাণ' নিম্নরেখ পদটি কোন্ কারকে কোন্ বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্ম, দ্বিতীয়া"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ম, সপ্তমী"
+        },
+        {
+          "letter": "C",
+          "text": "সম্প্রদান, চতুর্থী"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদান, সপ্তমী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সম্প্রদান, সপ্তমী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-263",
+      "questionText": "'সালতি' শব্দের অর্থ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরু শলাকা"
+        },
+        {
+          "letter": "B",
+          "text": "সরু কাপড়ের দড়ি"
+        },
+        {
+          "letter": "C",
+          "text": "বনের সরু রাস্তা"
+        },
+        {
+          "letter": "D",
+          "text": "সরু নৌকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সরু নৌকা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-264",
+      "questionText": "'নিষ্কর' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিষ+কর"
+        },
+        {
+          "letter": "B",
+          "text": "নিম+কর"
+        },
+        {
+          "letter": "C",
+          "text": "নিঃ+কর"
+        },
+        {
+          "letter": "D",
+          "text": "নীঃ+কর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘নিঃ+কর’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-265",
+      "questionText": "'অর্থহীন অপব্যয়' প্রকাশ করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভস্মে ঘি ঢালা"
+        },
+        {
+          "letter": "B",
+          "text": "মশা মারতে কামান দাগা"
+        },
+        {
+          "letter": "C",
+          "text": "গরু মেরে জুতা দান"
+        },
+        {
+          "letter": "D",
+          "text": "অধিক সন্ন্যাসীতে গাজন নষ্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মশা মারতে কামান দাগা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-266",
+      "questionText": "কাজী নজরুল ইসলামের মতে কীসের মধ্য দিয়ে সত্যকে পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনুষ্যত্বের"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্মের"
+        },
+        {
+          "letter": "C",
+          "text": "সংগ্রামের"
+        },
+        {
+          "letter": "D",
+          "text": "ভুলের"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভুলের’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-267",
+      "questionText": "উচ্চারণ স্থান অনুসারে 'প' কোন্ ধ্বনি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওষ্ঠ্য"
+        },
+        {
+          "letter": "B",
+          "text": "তালব্য"
+        },
+        {
+          "letter": "C",
+          "text": "কণ্ঠ্য"
+        },
+        {
+          "letter": "D",
+          "text": "দন্ত্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ওষ্ঠ্য’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-268",
+      "questionText": "\"ঠাট্টার সম্পর্কটাকে স্থায়ী করিবার ইচ্ছা আমার নাই।\" উক্তিটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মামার"
+        },
+        {
+          "letter": "B",
+          "text": "অনুপমের"
+        },
+        {
+          "letter": "C",
+          "text": "শম্ভুনাথের"
+        },
+        {
+          "letter": "D",
+          "text": "হরিশের"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘শম্ভুনাথের’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-269",
+      "questionText": "অনুসর্গ অব্যয় কত প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুই"
+        },
+        {
+          "letter": "B",
+          "text": "তিন"
+        },
+        {
+          "letter": "C",
+          "text": "চার"
+        },
+        {
+          "letter": "D",
+          "text": "পাঁচ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দুই’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-181",
+      "questionText": "'চৌচির' কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাটক"
+        },
+        {
+          "letter": "B",
+          "text": "প্রবন্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "ছোট গল্প"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘উপন্যাস’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-182",
+      "questionText": "'চিরুনি' শব্দটির সন্ধি বিচ্ছেদ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চির + নি"
+        },
+        {
+          "letter": "B",
+          "text": "চির্ + উনি"
+        },
+        {
+          "letter": "C",
+          "text": "চিরুন + ই"
+        },
+        {
+          "letter": "D",
+          "text": "চির + উন্নি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘চির্ + উনি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-183",
+      "questionText": "'জিলাপি' কোন ভাষা হতে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফরাসি"
+        },
+        {
+          "letter": "B",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "C",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "D",
+          "text": "হিন্দি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘হিন্দি’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-184",
+      "questionText": "প্রাচ্যের বিপরীত শব্দ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাশ্চাত্য"
+        },
+        {
+          "letter": "B",
+          "text": "দূরপ্রাচ্য"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাচী"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতীচ্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘প্রতীচ্য’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-185",
+      "questionText": "'ফেব্রুয়ারী ১৯৬৯' কবিতায় বর্ণমালাকে তুলনা করা হয়েছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রৌদ"
+        },
+        {
+          "letter": "B",
+          "text": "নক্ষত্র"
+        },
+        {
+          "letter": "C",
+          "text": "ফুল"
+        },
+        {
+          "letter": "D",
+          "text": "রক্তের সাথে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘নক্ষত্র’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-186",
+      "questionText": "'বৈশিষ্ট্য' শব্দটি গঠিত হয়েছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপসর্গযোগে"
+        },
+        {
+          "letter": "B",
+          "text": "সমাসযোগে"
+        },
+        {
+          "letter": "C",
+          "text": "সন্ধিযোগে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রত্যয়যোগে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘প্রত্যয়যোগে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-187",
+      "questionText": "'অর্ক' শব্দের সমার্থ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়ু"
+        },
+        {
+          "letter": "B",
+          "text": "সমুদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য"
+        },
+        {
+          "letter": "D",
+          "text": "নভোমন্ডল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘সূর্য’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-188",
+      "questionText": "'তুমি বিনে আমার কেউ নেই।' এখানে 'বিনে' একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপসর্গ"
+        },
+        {
+          "letter": "B",
+          "text": "যোজক"
+        },
+        {
+          "letter": "C",
+          "text": "অনুসর্গ"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘অনুসর্গ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-189",
+      "questionText": "'যুগবাণী' কোন ধরণের সাহিত্যকর্ম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পত্রিকা"
+        },
+        {
+          "letter": "B",
+          "text": "কাব্যগ্রন্থ"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘প্রবন্ধ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-190",
+      "questionText": "'বাগবিতন্ডা' শব্দটির সমাস-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৃতীয়া তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "রূপক কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "মধ্যপদলোপী কর্মধারয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘তৃতীয়া তৎপুরুষ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-092",
+      "questionText": "'জামদানি' শব্দটি কোন ভাষা থেকে এসেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আরবি"
+        },
+        {
+          "letter": "B",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "C",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "D",
+          "text": "হিন্দি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ফারসি’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-093",
+      "questionText": "'চর্যাপদ' বাংলা ভাষায় রচিত এ বিষয়টি প্রথম কে প্রমাণ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুকুমার সেন"
+        },
+        {
+          "letter": "B",
+          "text": "ড. মুহম্মদ শহীদুল্লাহ"
+        },
+        {
+          "letter": "C",
+          "text": "হর প্রসাদ শাস্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "ড. সুনীতিকুমার চট্টোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ড. সুনীতিকুমার চট্টোপাধ্যায়’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-094",
+      "questionText": "'বৈষম্যবিরোধী' শব্দটি যে সমাসে নিষ্পন্ন -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘তৎপুরুষ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-095",
+      "questionText": "তৎসম শব্দ কোন গুলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পত্র, কেস্ট, ডাব, সমুদ্র"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্য, চন্দ্র, সাপ, গিন্নি"
+        },
+        {
+          "letter": "C",
+          "text": "আকাশ, বৃক্ষ, ধর্ম, মস্তক"
+        },
+        {
+          "letter": "D",
+          "text": "টোপর, বসুন্ধরা, নক্ষত্র, অনল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘আকাশ, বৃক্ষ, ধর্ম, মস্তক’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-096",
+      "questionText": "'কাঁচা-মিঠা' এর সঠিক ব্যাসবাক্য-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঁচা ও মিঠা"
+        },
+        {
+          "letter": "B",
+          "text": "যা কাঁচা তাই মিঠা"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁচার মিঠা"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁচামিঠা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘যা কাঁচা তাই মিঠা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-097",
+      "questionText": "'প্রাতরাশ' এর সন্ধি বিচ্ছেদ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাত+রাশ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাতঃ+রাশ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাত+আশ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাতঃ+আশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘প্রাতঃ+আশ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-098",
+      "questionText": "'আঠারো বছর বয়স' কবিতাটি কোন ছন্দে রচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "মাত্রাবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষরবৃত্ত ছন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "অমিত্রাক্ষর ছন্দ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাত্রাবৃত্ত ছন্দ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-001",
+      "questionText": "টাকা দাও, ছাড়া পাবে। বাক্যটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জটিল"
+        },
+        {
+          "letter": "B",
+          "text": "সংযুক্ত"
+        },
+        {
+          "letter": "C",
+          "text": "সরল"
+        },
+        {
+          "letter": "D",
+          "text": "যৌগিক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘যৌগিক’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-002",
+      "questionText": "'বায়ান্নর দিনগুলো' রচনায় কোন পার্কের কথা উল্লেখ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিক্টোরিয়া পার্ক"
+        },
+        {
+          "letter": "B",
+          "text": "রমনা পার্ক"
+        },
+        {
+          "letter": "C",
+          "text": "জিন্দা পার্ক"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড পার্ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভিক্টোরিয়া পার্ক’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-003",
+      "questionText": "'তাহারেই পড়ে মনে' কবিতায় যে দুটি ফলের নাম উল্লেখ আছে:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আম ও লিচু"
+        },
+        {
+          "letter": "B",
+          "text": "বাতাবি লেবু ও লিচু"
+        },
+        {
+          "letter": "C",
+          "text": "বাতাবি লেবু ও আম"
+        },
+        {
+          "letter": "D",
+          "text": "আম ও পেয়ারা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘বাতাবি লেবু ও আম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-004",
+      "questionText": "\"যে কবিতা শুনতে জানে না সে আজন্ম ক্রীতদাস\"- এখানে ক্রীতদাস বলতে কী বুঝানো হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরাধীন মানুষ"
+        },
+        {
+          "letter": "B",
+          "text": "ঐতিহ্য ও সংস্কৃতিবিমুখ মানুষ"
+        },
+        {
+          "letter": "C",
+          "text": "যে কাজ করে"
+        },
+        {
+          "letter": "D",
+          "text": "যে কথা বলতে পারেনা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘পরাধীন মানুষ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-005",
+      "questionText": "'বিলাসী' গল্পে লেখক সমাজের কোন চিত্রটি তুলে ধরেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আধুনিক শিক্ষা ব্যবস্থা"
+        },
+        {
+          "letter": "B",
+          "text": "ধনী-গরিবের বৈষম্য"
+        },
+        {
+          "letter": "C",
+          "text": "নারীর ক্ষমতায়ন"
+        },
+        {
+          "letter": "D",
+          "text": "ধর্মীয় গোঁড়ামি ও কুসংস্কার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ধর্মীয় গোঁড়ামি ও কুসংস্কার’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-006",
+      "questionText": "'বিদ্রোহী' কবিতাটি কোন পত্রিকায় প্রথম প্রকাশিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিজলী"
+        },
+        {
+          "letter": "B",
+          "text": "লাঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "ধূমকেতু"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্নিবীণা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বিজলী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-007",
+      "questionText": "'সোনার তরী' কবিতায় 'নৌকার মাঝি' কিসের প্রতীক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবি নিজের"
+        },
+        {
+          "letter": "B",
+          "text": "মহাকালের"
+        },
+        {
+          "letter": "C",
+          "text": "নেতৃত্বের"
+        },
+        {
+          "letter": "D",
+          "text": "সৃষ্টিকর্মের"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘মহাকালের’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-008",
+      "questionText": "\"অলঙ্কার\" এর সঠিক সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অলম + আকার"
+        },
+        {
+          "letter": "B",
+          "text": "অলং + কার"
+        },
+        {
+          "letter": "C",
+          "text": "আলং + কার"
+        },
+        {
+          "letter": "D",
+          "text": "অলম্ + কার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘অলম্ + কার’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-659",
+      "questionText": "'পানকৌড়ির রক্ত' কী ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "B",
+          "text": "গল্প"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘গল্প’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-660",
+      "questionText": "'কাগজপত্র' এটি কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বন্দ্ব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘দ্বন্দ্ব’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-661",
+      "questionText": "বাংলা সাহিত্যে 'গাজী মিয়া' কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাজী মিয়ার বস্তানী"
+        },
+        {
+          "letter": "B",
+          "text": "মীর মশাররফ হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "গাজী ইমদাদুল হক"
+        },
+        {
+          "letter": "D",
+          "text": "গাজী রুহুল আমিন পাটোয়ারী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মীর মশাররফ হোসেন’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-662",
+      "questionText": "'সমীর' শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমতট"
+        },
+        {
+          "letter": "B",
+          "text": "সমুদ্র"
+        },
+        {
+          "letter": "C",
+          "text": "আকাশ"
+        },
+        {
+          "letter": "D",
+          "text": "বাতাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বাতাস’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-663",
+      "questionText": "'শির নেহারী আমারই নত শির'-এখানে 'নেহারী' শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেখে"
+        },
+        {
+          "letter": "B",
+          "text": "শুনে"
+        },
+        {
+          "letter": "C",
+          "text": "জেনে"
+        },
+        {
+          "letter": "D",
+          "text": "ভেবে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘দেখে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-664",
+      "questionText": "'রেইনকোট' গল্পের প্রেক্ষাপট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৫২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘১৯৭১’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-665",
+      "questionText": "কোনটি বিদেশি উপসর্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কম"
+        },
+        {
+          "letter": "B",
+          "text": "নি"
+        },
+        {
+          "letter": "C",
+          "text": "সম"
+        },
+        {
+          "letter": "D",
+          "text": "পরি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কম’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-666",
+      "questionText": "'ঊর্ণনাভ' অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইঁদুরের গর্ত"
+        },
+        {
+          "letter": "B",
+          "text": "মাকড়সার জাল"
+        },
+        {
+          "letter": "C",
+          "text": "মৌচাক"
+        },
+        {
+          "letter": "D",
+          "text": "সাপের খোলস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাকড়সার জাল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-667",
+      "questionText": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মমর্ষু"
+        },
+        {
+          "letter": "B",
+          "text": "মুমূর্ষু"
+        },
+        {
+          "letter": "C",
+          "text": "মুমুর্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "মুমূর্ষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘মুমূর্ষু’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-668",
+      "questionText": "'রায়নন্দিনী' উপন্যাসটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্কিমচন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ ইসমাইল হোসেন সিরাজী"
+        },
+        {
+          "letter": "C",
+          "text": "আল মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "শাহ আবদুল করিম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘সৈয়দ ইসমাইল হোসেন সিরাজী’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-669",
+      "questionText": "'রুবাইয়াৎ-ই-ওমর খৈয়াম' কার অনুবাদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাফিজ"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "মির্জা গালিব"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কাজী নজরুল ইসলাম’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-670",
+      "questionText": "'Zealous' এটি কোন শব্দের পরিভাষা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈর্ষাপরায়ণ"
+        },
+        {
+          "letter": "B",
+          "text": "উৎসাহী"
+        },
+        {
+          "letter": "C",
+          "text": "অনুরাগী"
+        },
+        {
+          "letter": "D",
+          "text": "অসন্তুষ্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘উৎসাহী’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-671",
+      "questionText": "'সবুজ পত্র' পত্রিকাটির প্রকাশসাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৯১৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘১৯১৪’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-672",
+      "questionText": "সনেট'র প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেত্রার্ক"
+        },
+        {
+          "letter": "B",
+          "text": "শেক্সপীয়র"
+        },
+        {
+          "letter": "C",
+          "text": "বনফুল"
+        },
+        {
+          "letter": "D",
+          "text": "বিদ্যাপতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘পেত্রার্ক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-673",
+      "questionText": "'আঠারো বছর বয়স' কবিতায় কত প্রাণ ক্ষত-বিক্ষত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শত"
+        },
+        {
+          "letter": "B",
+          "text": "সহস্র"
+        },
+        {
+          "letter": "C",
+          "text": "লক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "কোটি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সহস্র’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-674",
+      "questionText": "সৈয়দ মুজতবা আলীর ভ্রমণগদ্য রচনা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "য়ুরোপ-প্রবাসীর পত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ছিন্নপত্র"
+        },
+        {
+          "letter": "C",
+          "text": "দেশে বিদেশে"
+        },
+        {
+          "letter": "D",
+          "text": "পালামৌ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দেশে বিদেশে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-675",
+      "questionText": "'সোনালি কাবিন' কোন ধরনের ছন্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সনেট"
+        },
+        {
+          "letter": "B",
+          "text": "দৌপদী"
+        },
+        {
+          "letter": "C",
+          "text": "গদ্যছন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বরবৃত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘সনেট’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-676",
+      "questionText": "'বিশ্বাসের পাথরে খোদাই সে চোখ'- কোন উপন্যাসের উক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবদুল্লাহ"
+        },
+        {
+          "letter": "B",
+          "text": "বিষাদ-সিন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "লালসালু"
+        },
+        {
+          "letter": "D",
+          "text": "হারেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘লালসালু’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-677",
+      "questionText": "'চিলেকোঠার সেপাই' উপন্যাসের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ ওয়ালীউল্লাহ্"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "D",
+          "text": "আখতারুজ্জামান ইলিয়াস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘আখতারুজ্জামান ইলিয়াস’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "বাংলা",
+      "difficulty": "medium",
+      "source": ""
+    },
     {
       "id": "ADMQ-RU001",
       "questionText": "‘বাংলা ভাষা’ প্রবন্ধের লেখক কে?",

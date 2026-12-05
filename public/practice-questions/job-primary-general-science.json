@@ -1,0 +1,39 @@
+{
+  "slug": "job-primary-general-science",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "primary",
+  "examBn": "প্রাথমিক শিক্ষক",
+  "subject": "general-science",
+  "subjectBn": "general-science",
+  "count": 1,
+  "questions": [
+    {
+      "id": "PYQ-PRIMARY-2023P3-072",
+      "questionText": "১০০ ডিগ্রি ফারেনহাইট তাপমাত্রা কত ডিগ্রি সেলসিয়াস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬.৮৭"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭.৮৭"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬.৭৮"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭.৭৮"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর — ৩৭.৭৮।",
+      "topic": "general-science",
+      "difficulty": "medium",
+      "source": "Primary Assistant Teacher 2023 Phase 3, 2024"
+    }
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+  "slug": "admission-nu-english",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "NU",
+  "examBn": "জাতীয় বিশ্ববিদ্যালয়",
+  "subject": "English",
+  "subjectBn": "ইংরেজি",
+  "count": 39,
+  "questions": [
+    {
+      "id": "PYQ-NU-021",
+      "questionText": "What is the meaning of the expression ‘the bottom line’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the last line of a page"
+        },
+        {
+          "letter": "B",
+          "text": "a straight line of the end of a page"
+        },
+        {
+          "letter": "C",
+          "text": "the essential point in a discussion"
+        },
+        {
+          "letter": "D",
+          "text": "the penultimate point in a discussion"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘The bottom line’ মানে আলোচনার মূল কথা বা আসল বিষয়।",
+      "topic": "English — Idioms",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-022",
+      "questionText": "Walking is a good exercise. Here, the word “Walking” is used as a/an -.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "participle"
+        },
+        {
+          "letter": "B",
+          "text": "transitive verb"
+        },
+        {
+          "letter": "C",
+          "text": "gerund"
+        },
+        {
+          "letter": "D",
+          "text": "infinitive verb"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Walking’ এখানে ক্রিয়া থেকে তৈরি বিশেষ্য হিসেবে ব্যবহৃত হয়েছে, তাই এটি gerund।",
+      "topic": "English — Gerund",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-023",
+      "questionText": "Do you know when — ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "color television invented"
+        },
+        {
+          "letter": "B",
+          "text": "color television was invented"
+        },
+        {
+          "letter": "C",
+          "text": "was color television invented"
+        },
+        {
+          "letter": "D",
+          "text": "color television has invented"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পরোক্ষ প্রশ্নে শব্দক্রম সোজা হয়: ‘Do you know when color television was invented?’",
+      "topic": "English — Embedded question",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-024",
+      "questionText": "If I had been rich I — the poor.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will help"
+        },
+        {
+          "letter": "B",
+          "text": "helped"
+        },
+        {
+          "letter": "C",
+          "text": "would have helped"
+        },
+        {
+          "letter": "D",
+          "text": "would help"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘If I had been rich’ — third conditional, তাই ‘would have helped’ হবে।",
+      "topic": "English — Conditional",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-025",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Where have you born?"
+        },
+        {
+          "letter": "B",
+          "text": "Where had you born?"
+        },
+        {
+          "letter": "C",
+          "text": "Where were you born?"
+        },
+        {
+          "letter": "D",
+          "text": "Where did you born?"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জন্মের কথা বলতে ‘Where were you born?’ — passive past tense — সঠিক।",
+      "topic": "English — Correct sentence",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-026",
+      "questionText": "My father forbade me — time.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "not to waste"
+        },
+        {
+          "letter": "B",
+          "text": "not wasting"
+        },
+        {
+          "letter": "C",
+          "text": "to waste"
+        },
+        {
+          "letter": "D",
+          "text": "for wasting"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Forbid’-এর পরে to + verb বসে: ‘My father forbade me to waste time.’",
+      "topic": "English — Verb pattern",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-027",
+      "questionText": "“Life is like a battle field.” This expression is an example of a —.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "simile"
+        },
+        {
+          "letter": "B",
+          "text": "metaphor"
+        },
+        {
+          "letter": "C",
+          "text": "paradox"
+        },
+        {
+          "letter": "D",
+          "text": "hyperbole"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘like’ দিয়ে তুলনা করা হয়েছে, তাই এটি simile।",
+      "topic": "English — Figure of speech",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-028",
+      "questionText": "The synonym of ‘diligence’ is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "disqualified"
+        },
+        {
+          "letter": "B",
+          "text": "incomprehensible"
+        },
+        {
+          "letter": "C",
+          "text": "meticulousness"
+        },
+        {
+          "letter": "D",
+          "text": "agreement"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Diligence’ মানে যত্ন ও নিষ্ঠা; এর সমার্থক ‘meticulousness’।",
+      "topic": "English — Vocabulary",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-029",
+      "questionText": "Our leader is level-headed and he will see us through these difficult times. Here, ‘level-headed’ means the leader is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "very judicious"
+        },
+        {
+          "letter": "B",
+          "text": "too foolish"
+        },
+        {
+          "letter": "C",
+          "text": "they triumph"
+        },
+        {
+          "letter": "D",
+          "text": "emotionless"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Level-headed’ মানে বিচক্ষণ ও সংযত, অর্থাৎ very judicious।",
+      "topic": "English — Vocabulary",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-030",
+      "questionText": "Identify the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One of the book is lost"
+        },
+        {
+          "letter": "B",
+          "text": "The news are being broadcast by all TV channels"
+        },
+        {
+          "letter": "C",
+          "text": "None but the best deserves this prize"
+        },
+        {
+          "letter": "D",
+          "text": "His trouser is new"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘None but the best deserves’ — ‘none’ এখানে singular, তাই ‘deserves’ সঠিক; অন্য বাক্যগুলোতে subject-verb ভুল আছে।",
+      "topic": "English — Correct sentence",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-031",
+      "questionText": "Be careful! If you — the dog, it — bite you!",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hurted, will"
+        },
+        {
+          "letter": "B",
+          "text": "hurt, will"
+        },
+        {
+          "letter": "C",
+          "text": "will hurt, would"
+        },
+        {
+          "letter": "D",
+          "text": "had hurt, will"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘If you hurt the dog, it will bite you!’ — first conditional-এ if-অংশে present tense আর মূল অংশে will।",
+      "topic": "English — Conditional",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-032",
+      "questionText": "“Blow, blow, thou winter wind”. In this line “thou” means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mine"
+        },
+        {
+          "letter": "B",
+          "text": "your"
+        },
+        {
+          "letter": "C",
+          "text": "my"
+        },
+        {
+          "letter": "D",
+          "text": "you"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শেকসপিয়রের কবিতায় ‘thou’ মানে ‘you’ (তুমি)।",
+      "topic": "English — Literature",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-033",
+      "questionText": "‘Birds of a feather flock together’ implies:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "birds are beautiful creatures"
+        },
+        {
+          "letter": "B",
+          "text": "similar people tend to associate"
+        },
+        {
+          "letter": "C",
+          "text": "feathers are important for flying"
+        },
+        {
+          "letter": "D",
+          "text": "one should watch birds carefully"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Birds of a feather flock together’ — একই স্বভাবের মানুষ একসঙ্গে থাকে।",
+      "topic": "English — Proverb",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-034",
+      "questionText": "Identify the verb form used in the sentence: By the time the guests arrived, the host had already left.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "past perfect"
+        },
+        {
+          "letter": "B",
+          "text": "past perfect progressive"
+        },
+        {
+          "letter": "C",
+          "text": "simple past"
+        },
+        {
+          "letter": "D",
+          "text": "present perfect"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘By the time the guests arrived, the host had already left’ — অতীতের দুটি কাজের আগেরটি বোঝাতে past perfect (had left) ব্যবহৃত হয়েছে।",
+      "topic": "English — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-035",
+      "questionText": "‘Break the ice’ means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to melt something"
+        },
+        {
+          "letter": "B",
+          "text": "to start a conversation"
+        },
+        {
+          "letter": "C",
+          "text": "to end a relationship"
+        },
+        {
+          "letter": "D",
+          "text": "to solve a mystery"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Break the ice’ মানে অপরিচিতদের মধ্যে আলাপ শুরু করা।",
+      "topic": "English — Idioms",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-036",
+      "questionText": "Have you ever — a lion in the wild?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "see"
+        },
+        {
+          "letter": "B",
+          "text": "saw"
+        },
+        {
+          "letter": "C",
+          "text": "seen"
+        },
+        {
+          "letter": "D",
+          "text": "seeing"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Have you ever’ — present perfect, তাই past participle ‘seen’ হবে।",
+      "topic": "English — Present perfect",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-037",
+      "questionText": "Do you believe — honesty?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Believe in’ — বিশ্বাস করা বোঝাতে in বসে।",
+      "topic": "English — Preposition",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-038",
+      "questionText": "Choose the correct form: ____ in the garden, he found a rare coin.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "While digging"
+        },
+        {
+          "letter": "B",
+          "text": "While dig"
+        },
+        {
+          "letter": "C",
+          "text": "While he digging"
+        },
+        {
+          "letter": "D",
+          "text": "While dug"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘While digging in the garden, he found a rare coin’ — while-এর পরে verb-এর ing-রূপ বসে।",
+      "topic": "English — Participle phrase",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-039",
+      "questionText": "Who wrote the dystopian novel ‘1984’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aldous Huxley"
+        },
+        {
+          "letter": "B",
+          "text": "Ray Bradbury"
+        },
+        {
+          "letter": "C",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "D",
+          "text": "H. G. wells"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘1984’ উপন্যাসটি লিখেছেন George Orwell।",
+      "topic": "English — Literature",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-156",
+      "questionText": "She’s not a teenager anymore. She looks quite——now.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "overgrown"
+        },
+        {
+          "letter": "B",
+          "text": "outgrown"
+        },
+        {
+          "letter": "C",
+          "text": "grown up"
+        },
+        {
+          "letter": "D",
+          "text": "grown through."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Grown up’ মানে প্রাপ্তবয়স্ক হওয়া — She looks quite grown up now।",
+      "topic": "English — Phrasal verb",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-157",
+      "questionText": "To keep one’s cool is an idiom which means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to watch carefully"
+        },
+        {
+          "letter": "B",
+          "text": "to stay together"
+        },
+        {
+          "letter": "C",
+          "text": "to stay away from"
+        },
+        {
+          "letter": "D",
+          "text": "to remain calm"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘To keep one's cool’ মানে শান্ত থাকা।",
+      "topic": "English — Idioms",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-158",
+      "questionText": "The buses are never on time,?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are they"
+        },
+        {
+          "letter": "B",
+          "text": "isn’t they"
+        },
+        {
+          "letter": "C",
+          "text": "aren’t they"
+        },
+        {
+          "letter": "D",
+          "text": "were they"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘The buses are never on time’ — মূল বাক্যে are আছে, তাই tag-এ ‘are they?’ হবে।",
+      "topic": "English — Question tag",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-159",
+      "questionText": "They were exempted ——–the penalty.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Exempted from’ — অব্যাহতি পাওয়া বোঝাতে from বসে।",
+      "topic": "English — Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-160",
+      "questionText": "Eureka” means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I have found it"
+        },
+        {
+          "letter": "B",
+          "text": "I came"
+        },
+        {
+          "letter": "C",
+          "text": "I am surprised"
+        },
+        {
+          "letter": "D",
+          "text": "In fact"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Eureka’ মানে ‘I have found it’ (পেয়ে গেছি)।",
+      "topic": "English — Vocabulary",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-161",
+      "questionText": "Cut your coat according to your cloth’ is a proverb that implies:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The coat should be made by high quality material"
+        },
+        {
+          "letter": "B",
+          "text": "Spend as much as you wish"
+        },
+        {
+          "letter": "C",
+          "text": "You should spend within your means"
+        },
+        {
+          "letter": "D",
+          "text": "You should make your own clothes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Cut your coat according to your cloth’ — আয়ের মধ্যে ব্যয় করা উচিত।",
+      "topic": "English — Proverb",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-162",
+      "questionText": "I have just seen your advertisement——–a Chinese book.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "about"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Advertisement for a book’ — বিজ্ঞাপন কিসের জন্য, তা বোঝাতে for বসে।",
+      "topic": "English — Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-163",
+      "questionText": "Have you ever ——-to Dhaka?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "being"
+        },
+        {
+          "letter": "B",
+          "text": "been"
+        },
+        {
+          "letter": "C",
+          "text": "went"
+        },
+        {
+          "letter": "D",
+          "text": "gone"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Have you ever’ — present perfect, তাই ‘been’ হবে।",
+      "topic": "English — Present perfect",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-164",
+      "questionText": "Do you know the importance—— clean water?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "drinking"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "is"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘The importance of clean water’ — of বসে।",
+      "topic": "English — Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-165",
+      "questionText": "Find the correct spell word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adulterate"
+        },
+        {
+          "letter": "B",
+          "text": "Adeldurate"
+        },
+        {
+          "letter": "C",
+          "text": "Adulterat"
+        },
+        {
+          "letter": "D",
+          "text": "Adultarate"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক বানান ‘Adulterate’।",
+      "topic": "English — Spelling",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-166",
+      "questionText": "Identify the tense used in the following sentence: She speaks well.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Present perfect"
+        },
+        {
+          "letter": "B",
+          "text": "Simple present"
+        },
+        {
+          "letter": "C",
+          "text": "Present continuous"
+        },
+        {
+          "letter": "D",
+          "text": "Simple future"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘She speaks well’ — নিয়মিত অভ্যাস বোঝায়, তাই simple present tense।",
+      "topic": "English — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-167",
+      "questionText": "In Elizabethan poetry, what is the term for a 14-line poem with a specific rhyme scheme and structure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ballad"
+        },
+        {
+          "letter": "B",
+          "text": "Villanelle"
+        },
+        {
+          "letter": "C",
+          "text": "Sonnet"
+        },
+        {
+          "letter": "D",
+          "text": "Ode"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৪ লাইনের নির্দিষ্ট ছন্দবদ্ধ কবিতাকে sonnet বলে।",
+      "topic": "English — Literature",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-168",
+      "questionText": "Who wrote the story ‘The Gift of the Magi?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Shakespeare"
+        },
+        {
+          "letter": "B",
+          "text": "O Henry"
+        },
+        {
+          "letter": "C",
+          "text": "John Milton"
+        },
+        {
+          "letter": "D",
+          "text": "Sidney Sheldon"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘The Gift of the Magi’ গল্পটি লিখেছেন O. Henry।",
+      "topic": "English — Literature",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-169",
+      "questionText": "It’s raining outside. You need ———an umbrella.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to bring"
+        },
+        {
+          "letter": "B",
+          "text": "bringing"
+        },
+        {
+          "letter": "C",
+          "text": "bring"
+        },
+        {
+          "letter": "D",
+          "text": "brought"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘You need to bring an umbrella’ — need-এর পরে to + verb বসে।",
+      "topic": "English — Infinitive",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-170",
+      "questionText": "Who wrote the fantasy novel “Harry Potter”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Keats"
+        },
+        {
+          "letter": "B",
+          "text": "George Orwell"
+        },
+        {
+          "letter": "C",
+          "text": "J. K. Rowling"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Dickens"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Harry Potter’ লিখেছেন J. K. Rowling।",
+      "topic": "English — Literature",
+      "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-171",
+      "questionText": "Which one of the following is the synonym of the word ‘skill’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "incompetence"
+        },
+        {
+          "letter": "B",
+          "text": "ineptness"
+        },
+        {
+          "letter": "C",
+          "text": "clumsiness"
+        },
+        {
+          "letter": "D",
+          "text": "craftmanship"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘Skill’-এর সমার্থক ‘craftmanship’ (দক্ষতা)।",
+      "topic": "English — Vocabulary",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-172",
+      "questionText": "Supply a suitable word to fill in the blank: He is strong ———to carry the burden.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "most"
+        },
+        {
+          "letter": "B",
+          "text": "of course"
+        },
+        {
+          "letter": "C",
+          "text": "enough"
+        },
+        {
+          "letter": "D",
+          "text": "none of the above"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Strong enough to carry’ — enough বসে adjective-এর পরে।",
+      "topic": "English — Adverb",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-173",
+      "questionText": "We study with an eye to——– our career.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "shine"
+        },
+        {
+          "letter": "B",
+          "text": "establish"
+        },
+        {
+          "letter": "C",
+          "text": "building"
+        },
+        {
+          "letter": "D",
+          "text": "build"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘With an eye to’ — এর পরে verb-এর ing-রূপ বসে: ‘with an eye to building our career’।",
+      "topic": "English — Phrase",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-174",
+      "questionText": "He turned———– my proposal.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "down"
+        },
+        {
+          "letter": "B",
+          "text": "up"
+        },
+        {
+          "letter": "C",
+          "text": "into"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Turn down’ মানে প্রত্যাখ্যান করা।",
+      "topic": "English — Phrasal verb",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NU-175",
+      "questionText": "I saw a man———- on the road.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to stand"
+        },
+        {
+          "letter": "B",
+          "text": "stand"
+        },
+        {
+          "letter": "C",
+          "text": "stood"
+        },
+        {
+          "letter": "D",
+          "text": "standing"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘I saw a man standing on the road’ — দেখার সময় লোকটি দাঁড়িয়ে ছিল, তাই standing।",
+      "topic": "English — Participle",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

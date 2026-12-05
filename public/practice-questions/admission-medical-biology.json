@@ -6,7 +6,7 @@
   "examBn": "মেডিকেল ভর্তি",
   "subject": "Biology",
   "subjectBn": "জীববিজ্ঞান",
-  "count": 39,
+  "count": 98,
   "questions": [
     {
       "id": "ADMQ-MED001",
@@ -1060,6 +1060,1599 @@
       "topic": "মানবদেহ",
       "difficulty": "medium",
       "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "PYQ-MED-107",
+      "questionText": "রাইবোজ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিভিন্ন কো-এনজাইম তৈরিতে ব্যবহৃত হয়"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালডোহেক্সোজ নামে পরিচিত"
+        },
+        {
+          "letter": "C",
+          "text": "60°C তাপে গলে"
+        },
+        {
+          "letter": "D",
+          "text": "DNA এর মূল উপাদান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাইবোজ একটি পেন্টোজ সুগার; ATP, NAD, FAD-এর মতো কো-এনজাইম তৈরিতে এটি ব্যবহৃত হয়।",
+      "topic": "কোষ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-108",
+      "questionText": "সবচেয়ে বেশি খাদ্যসার শোষিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেজুনাম (Jejunum)"
+        },
+        {
+          "letter": "B",
+          "text": "পাকস্থলী (Stomach)"
+        },
+        {
+          "letter": "C",
+          "text": "ডিউডেনাম (Duodenum)"
+        },
+        {
+          "letter": "D",
+          "text": "ইলিয়াম (Ileum)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষুদ্রান্ত্রের জেজুনামে পরিপাককৃত খাদ্যের পুষ্টি সবচেয়ে বেশি শোষিত হয়।",
+      "topic": "পরিপাক ও শোষণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-114",
+      "questionText": "কলেরা বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি ভাইরাসজনিত ছোঁয়াচে রোগ"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রাম নেগেটিভ ব্যাকটেরিয়া এ রোগের কারণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বে প্রতিবছর ২,০০,০০০ লোক মারা যায়"
+        },
+        {
+          "letter": "D",
+          "text": "বাংলাদেশে সাধারণত V. cholerae O139 পাওয়া যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (c) ধরা হয়েছে।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-117",
+      "questionText": "প্রাণীকোষ বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোষে সেন্ট্রোসোম থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "সাইটোপ্লাজমে প্লাস্টিড থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "সঞ্চিত খাদ্য সাধারণত শ্বেতসার"
+        },
+        {
+          "letter": "D",
+          "text": "কোষ কেন্দ্রে বড় কোষ গহ্বর থাকে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রাণীকোষের অনন্য বৈশিষ্ট্য হলো এতে সেন্ট্রোসোম থাকে, যা কোষ বিভাজনে সাহায্য করে।",
+      "topic": "কোষ ও এর গঠন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-118",
+      "questionText": "সরীসৃপের যুগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পালিওজোয়িক"
+        },
+        {
+          "letter": "B",
+          "text": "মেসোজোয়িক"
+        },
+        {
+          "letter": "C",
+          "text": "আরকিওজোয়িক"
+        },
+        {
+          "letter": "D",
+          "text": "সিনোজোয়িক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেসোজোয়িক মহাযুগকে ডাইনোসরসহ সরীসৃপদের যুগ বলা হয়।",
+      "topic": "বংশগতি ও বিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-121",
+      "questionText": "কোন পর্বের প্রাণীতে র‍্যাবডিটিফর্ম লার্ভা দশা দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Platyhelminthes"
+        },
+        {
+          "letter": "B",
+          "text": "Echinodermata"
+        },
+        {
+          "letter": "C",
+          "text": "Arthropoda"
+        },
+        {
+          "letter": "D",
+          "text": "Nematoda"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নেমাটোডা পর্বের পরজীবী কৃমির জীবনচক্রে র‍্যাবডিটিফর্ম লার্ভা দশা দেখা যায়।",
+      "topic": "প্রাণীর বৈচিত্র্য ও শ্রেণিবিন্যাস",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-122",
+      "questionText": "কোন জিনের মাধ্যমে আলু রোগ-প্রতিরোধী হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এসিটাইল ট্রান্সফারেজ জিন"
+        },
+        {
+          "letter": "B",
+          "text": "অসমোটিন জিন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রিস্টাল প্রোটিন জিন"
+        },
+        {
+          "letter": "D",
+          "text": "CP-জিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আলুকে রোগ-প্রতিরোধী করতে অসমোটিন জিন ব্যবহৃত হয়।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-125",
+      "questionText": "কোন এনজাইম ব্যাকটেরিয়া ধ্বংস করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেপসিন"
+        },
+        {
+          "letter": "B",
+          "text": "মল্টেজ"
+        },
+        {
+          "letter": "C",
+          "text": "টায়ালিন"
+        },
+        {
+          "letter": "D",
+          "text": "লাইসোজাইম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চোখের জল ও লালায় থাকা লাইসোজাইম ব্যাকটেরিয়ার কোষপ্রাচীর গলিয়ে ধ্বংস করে।",
+      "topic": "রোগ প্রতিরোধ ব্যবস্থা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-126",
+      "questionText": "নিচের কোনটি অত্যাবশ্যকীয় অ্যামিনো এসিডের বৈশিষ্ট্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ণহীন ও স্ফটিকাকার"
+        },
+        {
+          "letter": "B",
+          "text": "দেহাভ্যন্তরে তৈরি হয়"
+        },
+        {
+          "letter": "C",
+          "text": "নিম্ন গলনাঙ্ক"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যালকোহলে দ্রবণীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তরমালা অনুযায়ী সঠিক উত্তর (b) ধরা হয়েছে। তবে অত্যাবশ্যকীয় অ্যামিনো এসিড দেহ নিজে তৈরি করতে পারে না, এগুলো খাদ্য থেকে পেতে হয়।",
+      "topic": "কোষ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-132",
+      "questionText": "হিমোগ্লোবিনের সাথে CO2 যুক্ত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-NH2"
+        },
+        {
+          "letter": "B",
+          "text": "-HCO3"
+        },
+        {
+          "letter": "C",
+          "text": "-COOH"
+        },
+        {
+          "letter": "D",
+          "text": "-OH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হিমোগ্লোবিনের গ্লোবিন অংশের -NH2 মূলকের সঙ্গে CO2 যুক্ত হয়।",
+      "topic": "শ্বসন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-133",
+      "questionText": "ডেঙ্গু ভাইরাস বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি DNA ভাইরাস"
+        },
+        {
+          "letter": "B",
+          "text": "এটি রাইনো ভাইরাসের উদাহরণ"
+        },
+        {
+          "letter": "C",
+          "text": "আক্রান্ত ব্যক্তির রক্তে IgM অ্যান্টিবডি বেশি পাওয়া যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শুধুমাত্র এডিস এজিপ্টি (Aedes aegypti) মশা রোগ বিস্তার করে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ডেঙ্গু একটি RNA ভাইরাস; এর প্রধান বাহক এডিস এজিপ্টি মশা।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-135",
+      "questionText": "ফল, রুটি এবং অন্যান্য খাদ্যের উপরে কোন ছত্রাক জন্মায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৃতের ছত্রাক"
+        },
+        {
+          "letter": "B",
+          "text": "ডিম্ব ছত্রাক"
+        },
+        {
+          "letter": "C",
+          "text": "থলি ছত্রাক"
+        },
+        {
+          "letter": "D",
+          "text": "জাইগোট ছত্রাক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মিউকর বা রাইজোপাসের মতো জাইগোট ছত্রাক পচা ফল ও রুটির ওপর জন্মায়।",
+      "topic": "শৈবাল ও ছত্রাক",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-140",
+      "questionText": "ম্যালেরিয়া রোগীর রক্তশূন্যতার প্রধান কারণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিমোলাইসিন অ্যান্টিবডি দ্বারা লোহিত কণিকা ধ্বংস"
+        },
+        {
+          "letter": "B",
+          "text": "এরিথ্রোসাইটিক সাইজোগনি চক্রে লোহিত কণিকা ধ্বংস"
+        },
+        {
+          "letter": "C",
+          "text": "পুষ্টির অভাবে রক্তকণিকা তৈরি হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাজমা নিঃসৃত লাইসোসোমল এনজাইম দ্বারা লোহিত কণিকা ধ্বংস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ম্যালেরিয়া পরজীবী লোহিত রক্তকণিকায় বংশবৃদ্ধি করে কণাগুলো ভেঙে দেয়, ফলে রক্তশূন্যতা হয়।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-141",
+      "questionText": "নিচের কোন কোষটি যে কোন ধরনের কোষে পরিণত হতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিডোব্লাস্ট কোষ"
+        },
+        {
+          "letter": "B",
+          "text": "আবরণী কোষ"
+        },
+        {
+          "letter": "C",
+          "text": "সংবেদী কোষ"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্টারস্টিশিয়াল কোষ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হাইড্রার ইন্টারস্টিশিয়াল কোষ টোটিপোটেন্ট, অর্থাৎ দেহের যেকোনো কোষে রূপান্তরিত হতে পারে।",
+      "topic": "হাইড্রা, ঘাসফড়িং ও রুই মাছ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-147",
+      "questionText": "কোন ব্যাকটেরিয়া মুক্ত অক্সিজেন ছাড়া বাঁচে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mycobacterium"
+        },
+        {
+          "letter": "B",
+          "text": "Clostridium"
+        },
+        {
+          "letter": "C",
+          "text": "Vibrio cholerae"
+        },
+        {
+          "letter": "D",
+          "text": "Salmonella typhi"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্লস্ট্রিডিয়াম একটি অবায়ুজীবী ব্যাকটেরিয়া, যা অক্সিজেন ছাড়া বাঁচতে পারে।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-149",
+      "questionText": "কোন প্রাণীর ক্ষেত্রে পুরুষ অপেক্ষা স্ত্রীতে একটি ক্রোমোজোম বেশি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবুতর"
+        },
+        {
+          "letter": "B",
+          "text": "ঘাসফড়িং"
+        },
+        {
+          "letter": "C",
+          "text": "মানুষ"
+        },
+        {
+          "letter": "D",
+          "text": "মুরগী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঘাসফড়িংয়ে পুরুষ XO ও স্ত্রী XX হয়, তাই স্ত্রীতে একটি ক্রোমোজোম বেশি থাকে।",
+      "topic": "বংশগতি ও বিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-151",
+      "questionText": "সেন্ট্রোমিয়ার বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধুমাত্র প্রাণী কোষে থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "মাতৃসূত্র সাথে ক্রোমোজোমকে সংযুক্ত করে"
+        },
+        {
+          "letter": "C",
+          "text": "RNA এবং প্রোটিন নিয়ে গঠিত"
+        },
+        {
+          "letter": "D",
+          "text": "সেন্ট্রিওল থাকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সেন্ট্রোমিয়ার ক্রোমোজোমের দুটি ক্রোমাটিডকে নির্দিষ্ট বিন্দুতে সংযুক্ত রাখে।",
+      "topic": "কোষ ও এর গঠন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-152",
+      "questionText": "ট্রান্সজেনিক সয়াবিনের বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কীটপতঙ্গ ও ভাইরাস প্রতিরোধী"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন সমৃদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "আগাছানাশক সহনশীল"
+        },
+        {
+          "letter": "D",
+          "text": "উচ্চ অলিক এসিড (Oleic acid) সমৃদ্ধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ট্রান্সজেনিক সয়াবিনে উচ্চমাত্রায় অলিক এসিড যুক্ত করা হয়েছে।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-157",
+      "questionText": "প্লাজমার কোন উপাদান রক্তক্ষরণ বন্ধে সহায়তা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালবুমিন"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লোবিউলিন"
+        },
+        {
+          "letter": "C",
+          "text": "সেরোটোনিন"
+        },
+        {
+          "letter": "D",
+          "text": "ফাইব্রিনোজেন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফাইব্রিনোজেন রক্ত জমাট বাঁধার ফ্যাক্টর; ক্ষতস্থানে জালিকা তৈরি করে রক্ত পড়া বন্ধ করে।",
+      "topic": "রক্ত ও সংবহন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-159",
+      "questionText": "নিকট সম্পর্কিত জীবগোষ্ঠী ভিন্ন পরিবেশে বসবাসের ফলে যে বিবর্তন ঘটে তাকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপসারী"
+        },
+        {
+          "letter": "B",
+          "text": "অভিসারী"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যাক্রো"
+        },
+        {
+          "letter": "D",
+          "text": "সমান্তরাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "একই পূর্বপুরুষের জীবগোষ্ঠী ভিন্ন পরিবেশে অভিযোজিত হয়ে ভিন্ন বৈশিষ্ট্য পেলে তাকে অপসারী বিবর্তন বলে।",
+      "topic": "বংশগতি ও বিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-163",
+      "questionText": "বর্ণান্ধ বাবা ও স্বাভাবিক দৃষ্টির মায়ের (বাহক নয়) কন্যা সন্তানের স্বাভাবিক দৃষ্টির সম্ভাব্য হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75%"
+        },
+        {
+          "letter": "B",
+          "text": "100%"
+        },
+        {
+          "letter": "C",
+          "text": "50%"
+        },
+        {
+          "letter": "D",
+          "text": "25%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্ণান্ধ বাবা ও স্বাভাবিক (বাহক নয়) মায়ের সব কন্যাই বাবার কাছ থেকে একটি বর্ণান্ধ জিন পেলেও মায়ের স্বাভাবিক জিন পাওয়ায় তাদের দৃষ্টি স্বাভাবিক হয়।",
+      "topic": "বংশগতি ও বিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-164",
+      "questionText": "জেনেটিক ম্যাপ তৈরি করা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিয়োসিসের বিয়োজন বিভাজনের শতকরা হার থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রসিংওভারের শতকরা হার থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোটিক ইনডেক্স থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "কোষে ক্রোমোজোমের অবস্থান থেকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্রোমোজোমে জিনের দূরত্ব মাপতে ক্রসিংওভারের শতকরা হার ব্যবহার করা হয়।",
+      "topic": "বংশগতি ও বিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-167",
+      "questionText": "শৈবাল বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোহিত শৈবাল কোষ প্রাচীর গঠন করে"
+        },
+        {
+          "letter": "B",
+          "text": "সবুজ এবং লাল শৈবাল মিলিত হয়ে লাইকেন গঠন করে"
+        },
+        {
+          "letter": "C",
+          "text": "ডায়াটমে ফিউকোজ্যানথিন নামক রঞ্জক থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "সোনালী-হলুদ শৈবাল জলজ বাস্তুতন্ত্র নষ্ট করে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শৈবাল ও ছত্রাক মিলে মিথোজীবী হিসেবে লাইকেন গঠন করে।",
+      "topic": "শৈবাল ও ছত্রাক",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-173",
+      "questionText": "গ্লাইকোজেন বিষয়ে নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেশির কাজে শক্তি যোগান দেয়"
+        },
+        {
+          "letter": "B",
+          "text": "উদ্ভিদ দেহে সঞ্চিত খাদ্য হিসেবে থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "আয়োডিন দ্রবণে নীল বর্ণ ধারণ করে"
+        },
+        {
+          "letter": "D",
+          "text": "পানিতে সম্পূর্ণভাবে দ্রবণীয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গ্লাইকোজেন পেশি ও যকৃতে সঞ্চিত থাকে এবং প্রয়োজনে ভেঙে গ্লুকোজ তৈরি করে শক্তি দেয়।",
+      "topic": "কোষ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-174",
+      "questionText": "ব্যাকটেরিয়ার কোষঝিল্লির বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এটি লিপোপ্রোটিন ও কোলেস্টেরল দ্বারা গঠিত"
+        },
+        {
+          "letter": "B",
+          "text": "এতে কোন এনজাইম থাকে না"
+        },
+        {
+          "letter": "C",
+          "text": "এটি কোষ প্রাচীরের বাইরের স্তর"
+        },
+        {
+          "letter": "D",
+          "text": "এটি দ্রবীভূত পদার্থের যাতায়াত নিয়ন্ত্রণ করে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কোষঝিল্লি একটি বৈষম্যভেদ্য পর্দা, যা কোষের ভেতরে-বাইরে পদার্থের যাতায়াত নিয়ন্ত্রণ করে।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-175",
+      "questionText": "নিচের কোনটিতে অরিয় প্রতিসাম্য দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেলিফিশ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রজাপতি"
+        },
+        {
+          "letter": "C",
+          "text": "মানুষ"
+        },
+        {
+          "letter": "D",
+          "text": "শামুক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জেলিফিশকে কেন্দ্রীয় অক্ষ বরাবর একাধিকবার সমান অংশে ভাগ করা যায়, যা অরীয় প্রতিসাম্য।",
+      "topic": "প্রাণীর বৈচিত্র্য ও শ্রেণিবিন্যাস",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-180",
+      "questionText": "নিচের কোনটি লাইসোসোম (Lysosome) এর বৈশিষ্ট্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিক্ষিপ্তভাবে সাইটোপ্লাজমে থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "বাহ্যিক আবরণী দ্বারা আবৃত থাকে না"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোটিন সংশ্লেষণ প্রধান কাজ"
+        },
+        {
+          "letter": "D",
+          "text": "বিভিন্ন ধরনের এনজাইম থাকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লাইসোসোমে প্রায় ৪০ ধরনের এনজাইম থাকে, যা কোষীয় পরিপাক করে।",
+      "topic": "কোষ ও এর গঠন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-184",
+      "questionText": "একশত গ্রাম মাশরুমে কত গ্রাম শর্করা থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8 - 9 grams"
+        },
+        {
+          "letter": "B",
+          "text": "2 - 4 grams"
+        },
+        {
+          "letter": "C",
+          "text": "5 - 6 grams"
+        },
+        {
+          "letter": "D",
+          "text": "4 - 5 grams"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "একশ গ্রাম মাশরুমে শর্করা থাকে প্রায় ৪–৫ গ্রাম।",
+      "topic": "শৈবাল ও ছত্রাক",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-186",
+      "questionText": "Arthropoda পর্বের প্রাণীদের প্রধান রেচন অঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মালপিজিয়ান নালিকা"
+        },
+        {
+          "letter": "B",
+          "text": "নেফ্রন"
+        },
+        {
+          "letter": "C",
+          "text": "শিখা কোষ"
+        },
+        {
+          "letter": "D",
+          "text": "নেফ্রিডিয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সন্ধিপদী প্রাণীদের প্রধান রেচন অঙ্গ মালপিজিয়ান নালিকা।",
+      "topic": "হাইড্রা, ঘাসফড়িং ও রুই মাছ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-194",
+      "questionText": "জীবদেহে বিভিন্ন প্রকার লিপিডের ভূমিকা বিষয়ে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোলেস্টেরল কোষ আবরণীর তারল্য বৃদ্ধি করে"
+        },
+        {
+          "letter": "B",
+          "text": "ফসফোলিপিড কোষের আয়নকে স্থির রাখে"
+        },
+        {
+          "letter": "C",
+          "text": "মহিলাদের রক্তের LDL হৃদরোগের ঝুঁকি কমায়"
+        },
+        {
+          "letter": "D",
+          "text": "লিপিড উদ্ভিদে বর্ণ সৃষ্টি করে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফসফোলিপিড কোষঝিল্লির প্রধান উপাদান হিসেবে কোষের অভ্যন্তরীণ পরিবেশ বজায় রাখতে সাহায্য করে।",
+      "topic": "কোষ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-011",
+      "questionText": "কোষ বিভাজনের সময় কোষপ্লেট তৈরিতে সাহায্য করে কোন অঙ্গাণু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাইসোসোম (Lysosomes)"
+        },
+        {
+          "letter": "B",
+          "text": "গলগি বস্তু (Golgi bodies)"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোটিউবিউলস (Microtubules)"
+        },
+        {
+          "letter": "D",
+          "text": "রাইবোসোম (Ribosomes)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "টেলোফেজে গলগি বস্তু থেকে আসা ভেসিকল একত্র হয়ে কোষপ্লেট গঠন করে।",
+      "topic": "কোষ ও এর গঠন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-014",
+      "questionText": "রেস্ট্রিকশন এনজাইমের কাজ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DNA অণু বৃদ্ধিকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "DNA খণ্ডকে জোড়া লাগানো"
+        },
+        {
+          "letter": "C",
+          "text": "নির্দিষ্ট জীবে রিকম্বিনেন্ট DNA প্রবেশ করানো"
+        },
+        {
+          "letter": "D",
+          "text": "কাঙ্ক্ষিত DNA কে নির্দিষ্ট স্থানে ছেদন করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রেস্ট্রিকশন এনজাইম DNA-এর নির্দিষ্ট স্থানে কেটে দেয়, তাই একে আণবিক কাঁচি বলা হয়।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-016",
+      "questionText": "নিচের কোন ধরনের উদ্ভিদকে এপি মেরালস (Ephemerals) বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খরা সহনশীল"
+        },
+        {
+          "letter": "B",
+          "text": "লবণ সহনশীল"
+        },
+        {
+          "letter": "C",
+          "text": "খরা এড়ানো"
+        },
+        {
+          "letter": "D",
+          "text": "খরা প্রতিরোধী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Ephemerals বা ক্ষণজীবী উদ্ভিদ দ্রুত জীবনচক্র শেষ করে, তাই খরার সময় এড়িয়ে চলে।",
+      "topic": "পরিবেশ ও জীবের সংরক্ষণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-017",
+      "questionText": "নিচের কোনটিতে হাইড্রার বহিঃকোষীয় পরিপাক সংঘটিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্যাস্ট্রোডার্মিস"
+        },
+        {
+          "letter": "B",
+          "text": "হাইপোস্টোম"
+        },
+        {
+          "letter": "C",
+          "text": "সিলেন্টেরন"
+        },
+        {
+          "letter": "D",
+          "text": "কর্ষিকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাইড্রার সিলেন্টেরন গহ্বরে এনজাইম ক্ষরিত হয়ে বহিঃকোষীয় পরিপাক হয়।",
+      "topic": "হাইড্রা, ঘাসফড়িং ও রুই মাছ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-018",
+      "questionText": "মস্তিষ্কের কোন অংশ মানুষের ক্ষুধা নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেডুলা অবলংগাটা"
+        },
+        {
+          "letter": "B",
+          "text": "সেরিবলাম"
+        },
+        {
+          "letter": "C",
+          "text": "হাইপোথ্যালামাস"
+        },
+        {
+          "letter": "D",
+          "text": "সেরিব্রাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাইপোথ্যালামাস ক্ষুধা, তৃষ্ণা ও শরীরের তাপমাত্রা নিয়ন্ত্রণ করে।",
+      "topic": "সমন্বয় ও নিয়ন্ত্রণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-023",
+      "questionText": "নিচের কোনটি মালভেসি গোত্রের উদ্ভিদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্পাস তুলা"
+        },
+        {
+          "letter": "B",
+          "text": "আখ"
+        },
+        {
+          "letter": "C",
+          "text": "যব"
+        },
+        {
+          "letter": "D",
+          "text": "ঢ্যাঁড়শ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কার্পাস তুলা মালভেসি গোত্রের উদ্ভিদ।",
+      "topic": "নগ্নবীজী ও আবৃতবীজী উদ্ভিদ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-025",
+      "questionText": "নিচের কোনটিকে সংক্রমণক্ষম পূর্ণাঙ্গ ভাইরাস কণা বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিয়ন"
+        },
+        {
+          "letter": "B",
+          "text": "ভিরিয়ন"
+        },
+        {
+          "letter": "C",
+          "text": "ভিরয়েড"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিওক্যাপসিড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কোষের বাইরে থাকা সম্পূর্ণ সংক্রামক ভাইরাস কণাকে ভিরিয়ন বলে।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-027",
+      "questionText": "ডেল্টয়েড টিউবারসিটি কোন অস্থির অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলনা (Ulna)"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যাপুলা (Scapula)"
+        },
+        {
+          "letter": "C",
+          "text": "রেডিয়াস (Radius)"
+        },
+        {
+          "letter": "D",
+          "text": "হিউমেরাস (Humerus)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হিউমেরাসের মাঝ বরাবর বাইরের দিকে ডেল্টয়েড পেশি সংযুক্তির স্থানকে ডেল্টয়েড টিউবারসিটি বলে।",
+      "topic": "চলন ও অঙ্গচালনা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-035",
+      "questionText": "ফুসফুসের আবরণকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লিসন ক্যাপসুল"
+        },
+        {
+          "letter": "B",
+          "text": "পেরিকার্ডিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "ডায়াফ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "প্লুরা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফুসফুসের চারপাশের দ্বিস্তরবিশিষ্ট পাতলা পর্দাকে প্লুরা বলে।",
+      "topic": "শ্বসন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-036",
+      "questionText": "ক্রেবস চক্র কোথায় সংঘটিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "সাইটোপ্লাজম"
+        },
+        {
+          "letter": "C",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরোপ্লাস্ট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সবাত শ্বসনের ক্রেবস চক্র মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে সংঘটিত হয়।",
+      "topic": "উদ্ভিদ শারীরবিদ্যা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-037",
+      "questionText": "নিচের কোনটি মানুষের দ্বিতীয় মস্তিষ্ক হিসেবে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুষুম্না কাণ্ড (Spinal cord)"
+        },
+        {
+          "letter": "B",
+          "text": "এন্টারিক স্নায়ুতন্ত্র (Enteric nervous system)"
+        },
+        {
+          "letter": "C",
+          "text": "এক্সট্রিনসিক স্নায়ুতন্ত্র (Extrinsic nervous system)"
+        },
+        {
+          "letter": "D",
+          "text": "মেডুলা অবলংগাটা (Medulla oblongata)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অন্ত্রের এন্টারিক স্নায়ুতন্ত্র স্বাধীনভাবে কাজ করতে পারে বলে একে দ্বিতীয় মস্তিষ্ক বলা হয়।",
+      "topic": "সমন্বয় ও নিয়ন্ত্রণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-038",
+      "questionText": "জেনেটিক ইঞ্জিনিয়ারিং এর প্রধান জীবজ সাধনী (living tool) হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এফ-ফ্যাক্টর"
+        },
+        {
+          "letter": "B",
+          "text": "রেস্ট্রিকশন এনজাইম"
+        },
+        {
+          "letter": "C",
+          "text": "এক্সপ্লান্ট"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাজমিড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জেনেটিক ইঞ্জিনিয়ারিংয়ে কাঙ্ক্ষিত জিন বহনের বাহক হিসেবে প্লাজমিড ব্যবহৃত হয়।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-039",
+      "questionText": "কানের কোন অংশ ভারসাম্য রক্ষায় কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্টিযন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ভেস্টিবুলার যন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "টিম্পেনিক পর্দা"
+        },
+        {
+          "letter": "D",
+          "text": "ককলিয়ার বডি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অন্তঃকর্ণের ভেস্টিবুলার যন্ত্র শরীরের ভারসাম্য রক্ষা করে।",
+      "topic": "সমন্বয় ও নিয়ন্ত্রণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-042",
+      "questionText": "নিচের কোন হরমোনটি মানুষের ডিম্বাশয় থেকে নিঃসৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিটোসিন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোলেকটিন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোজেস্টেরন"
+        },
+        {
+          "letter": "D",
+          "text": "থাইরক্সিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডিম্বাশয়ের করপাস লুটিয়াম থেকে প্রোজেস্টেরন হরমোন নিঃসৃত হয়।",
+      "topic": "সমন্বয় ও নিয়ন্ত্রণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-044",
+      "questionText": "কোন চক্রের মাধ্যমে যকৃতে ইউরিয়া তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন চক্র"
+        },
+        {
+          "letter": "B",
+          "text": "অরনিথিন চক্র"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রেবস চক্র"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রোজেন চক্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যকৃতে অ্যামোনিয়া থেকে ইউরিয়া তৈরির চক্রকে অরনিথিন চক্র বলে।",
+      "topic": "রেচন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-046",
+      "questionText": "কোন এন্টিবডি প্রধানত এলার্জির সাথে সংশ্লিষ্ট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ig A"
+        },
+        {
+          "letter": "B",
+          "text": "Ig M"
+        },
+        {
+          "letter": "C",
+          "text": "Ig G"
+        },
+        {
+          "letter": "D",
+          "text": "Ig E"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Immunoglobulin E (IgE) অ্যালার্জিক প্রতিক্রিয়ার সঙ্গে সরাসরি জড়িত।",
+      "topic": "রোগ প্রতিরোধ ব্যবস্থা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-047",
+      "questionText": "ভাইরাসের বংশবৃদ্ধিতে পোষকের কোন অঙ্গাণুতে প্রোটিন তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "কোষ আবরণী"
+        },
+        {
+          "letter": "C",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "D",
+          "text": "মাইটোকন্ড্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভাইরাস নিজের প্রোটিন তৈরিতে পোষক কোষের রাইবোসোম ব্যবহার করে।",
+      "topic": "অণুজীব",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-049",
+      "questionText": "টিস্যু কালচারের প্রাথমিক লক্ষ্য-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উন্নত বীজ তৈরি করা"
+        },
+        {
+          "letter": "B",
+          "text": "নতুন ধরনের টিস্যু তৈরি করা"
+        },
+        {
+          "letter": "C",
+          "text": "অধিক পরিমাণ টিস্যু তৈরি করা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রচুর পরিমাণে নতুন চারা উৎপাদন করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "টিস্যু কালচারের মূল লক্ষ্য অল্প সময়ে একটি টিস্যু থেকে অসংখ্য রোগমুক্ত চারা তৈরি করা।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-051",
+      "questionText": "পৃথিবীতে প্রাণিকুলের অস্তিত্বের মূলে কোন রাসায়নিক প্রক্রিয়া অত্যাবশ্যক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়োলজিক্যাল ফিক্সেশন"
+        },
+        {
+          "letter": "B",
+          "text": "অসমোসুস পদ্ধতি"
+        },
+        {
+          "letter": "C",
+          "text": "মাটিতে প্রাকৃতিক N-ফিক্সেশন"
+        },
+        {
+          "letter": "D",
+          "text": "হেবার পদ্ধতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হেবার পদ্ধতিতে তৈরি অ্যামোনিয়া থেকে নাইট্রোজেন সার বানানো হয়, যা খাদ্য উৎপাদনে অপরিহার্য।",
+      "topic": "উদ্ভিদ শারীরবিদ্যা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-055",
+      "questionText": "নিচের কোনটি purine base?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Uracil"
+        },
+        {
+          "letter": "B",
+          "text": "Cytosine"
+        },
+        {
+          "letter": "C",
+          "text": "Thymine"
+        },
+        {
+          "letter": "D",
+          "text": "Adenine"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Adenine ও Guanine হলো purine base; Uracil, Cytosine ও Thymine pyrimidine।",
+      "topic": "কোষ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-056",
+      "questionText": "মানবদেহে সপ্তম করোটিক স্নায়ুর নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রক্লিয়ার স্নায়ু"
+        },
+        {
+          "letter": "B",
+          "text": "ফেসিয়াল স্নায়ু"
+        },
+        {
+          "letter": "C",
+          "text": "ভেগাস স্নায়ু"
+        },
+        {
+          "letter": "D",
+          "text": "অপটিক স্নায়ু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সপ্তম করোটিক স্নায়ু হলো ফেসিয়াল স্নায়ু, যা মুখের অভিব্যক্তি নিয়ন্ত্রণ করে।",
+      "topic": "সমন্বয় ও নিয়ন্ত্রণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-065",
+      "questionText": "কোন কোষ হেপারিন তৈরি ও নিঃসরণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউট্রোফিল"
+        },
+        {
+          "letter": "B",
+          "text": "লিম্ফোসাইট"
+        },
+        {
+          "letter": "C",
+          "text": "মনোসাইট"
+        },
+        {
+          "letter": "D",
+          "text": "বেসোফিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বেসোফিল কোষ রক্ত জমাট বাঁধা রোধে হেপারিন তৈরি ও নিঃসরণ করে।",
+      "topic": "রক্ত ও সংবহন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-067",
+      "questionText": "ডগফিশ ক্লাভিকল কোন মাছের কোন তন্ত্রের অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্বসনতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "শিরাতন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "রেচনতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ধমনি তন্ত্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (b) শিরাতন্ত্র ধরা হয়েছে।",
+      "topic": "হাইড্রা, ঘাসফড়িং ও রুই মাছ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-082",
+      "questionText": "জেনেটিকভাবে নিয়ন্ত্রিত কোষের মৃত্যুকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাপোপটোসিস"
+        },
+        {
+          "letter": "B",
+          "text": "নেক্রোসিস"
+        },
+        {
+          "letter": "C",
+          "text": "মেটাস্টেসিস"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাপোহাইফিসিস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জেনেটিকভাবে নিয়ন্ত্রিত সুশৃঙ্খল কোষমৃত্যুকে অ্যাপোপটোসিস বলে।",
+      "topic": "কোষ বিভাজন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-086",
+      "questionText": "নিচের কোনটি নাইট্রোজেনবিহীন পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাকটিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রিয়েটিনিন"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামোনিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরিয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ল্যাকটিক এসিডের সংকেত C₃H₆O₃; এতে নাইট্রোজেন নেই।",
+      "topic": "রেচন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-088",
+      "questionText": "শর্করা জাতীয় খাদ্য থেকে লিভারে সঞ্চিত উপাদান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রুক্টোজ"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লাইকোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "সুক্রোজ"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লুকোজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "খাদ্য থেকে পাওয়া অতিরিক্ত গ্লুকোজ লিভারে গ্লাইকোজেন হিসেবে সঞ্চিত থাকে।",
+      "topic": "পরিপাক ও শোষণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-093",
+      "questionText": "পূর্ণবয়স্ক সুস্থ মানুষের দুই বৃক্কে প্রতি মিনিটে মোট রক্ত সঞ্চালনের পরিমাণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫০ মিঃ লিঃ"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০ মিঃ লিঃ"
+        },
+        {
+          "letter": "C",
+          "text": "৩৭৫ মিঃ লিঃ"
+        },
+        {
+          "letter": "D",
+          "text": "১২০০ মিঃ লিঃ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুস্থ মানুষের দুই বৃক্কে প্রতি মিনিটে মোট হৃৎপিণ্ডের নির্গমনের প্রায় ২০–২৫%, অর্থাৎ প্রায় ১২০০ ml রক্ত প্রবাহিত হয়।",
+      "topic": "রেচন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-095",
+      "questionText": "কোনটির উপস্থিতিতে স্নেহ পদার্থের ইমালসিফিকেশন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইল সল্ট"
+        },
+        {
+          "letter": "B",
+          "text": "এনজাইম"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন"
+        },
+        {
+          "letter": "D",
+          "text": "হরমোন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পিত্তলবণ (bile salt) স্নেহ পদার্থকে ছোট কণায় ভেঙে ইমালসিফিকেশন ঘটায়।",
+      "topic": "পরিপাক ও শোষণ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-099",
+      "questionText": "রিকম্বিনেন্ট DNA টেকনোলজির মাধ্যমে সৃষ্ট উদ্ভিদকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাইব্রিড (Hybrid)"
+        },
+        {
+          "letter": "B",
+          "text": "সাইব্রিড (Cybrid)"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লোন (Clone)"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রান্সজেনিক (Transgenic)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাইরের কাঙ্ক্ষিত জিন প্রবেশ করানো উদ্ভিদকে ট্রান্সজেনিক উদ্ভিদ বলে।",
+      "topic": "জৈবপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

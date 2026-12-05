@@ -1,0 +1,984 @@
+{
+  "slug": "job-grade11-20-ict",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "ict",
+  "subjectBn": "ict",
+  "count": 36,
+  "questions": [
+    {
+      "id": "PYQ-PGCL23CO-028",
+      "questionText": "ইন্টারনেট কোন শিল্প বিপ্লবের আবিষ্কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিল্প বিপ্লব-০১"
+        },
+        {
+          "letter": "B",
+          "text": "শিল্প বিপ্লব-০২"
+        },
+        {
+          "letter": "C",
+          "text": "শিল্প বিপ্লব-০৩"
+        },
+        {
+          "letter": "D",
+          "text": "শিল্প বিপ্লব-০৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘শিল্প বিপ্লব-০৩’। আঠারো শতকের শেষদিকে এসে স্টিমইঞ্জিন বা কারিগরি পরিবর্তন সূচিত হয় সাধারণভাবে তা শিল্প বিপ্লব নামে পরিচিত।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-038",
+      "questionText": "কোনটি অপারেটিং সিস্টেম নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিনাক্স"
+        },
+        {
+          "letter": "B",
+          "text": "মজিলা"
+        },
+        {
+          "letter": "C",
+          "text": "উবুন্টু"
+        },
+        {
+          "letter": "D",
+          "text": "উইন্ডোজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপারেটিং সিস্টেম হলো এমন একটি সফটওয়্যার যা কম্পিউটারের কার্যব্যবস্থা নিয়ন্ত্রণ করে। মজিলা ফায়ারফক্স একটি ওপেন সোর্স ওয়েব ব্রাউজার।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-039",
+      "questionText": "কোনটি ইনপুট এবং আউটপুট উভয় ডিভাইস হিসেবে ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাউস"
+        },
+        {
+          "letter": "B",
+          "text": "কিবোর্ড"
+        },
+        {
+          "letter": "C",
+          "text": "মডেম"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মডেম, টাচস্ক্রিন হলো ইনপুট ও আউটপুট উভয় ডিভাইস।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-040",
+      "questionText": "বাংলাদেশে প্রথম কম্পিউটার স্থাপিত হয় কখন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৬২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৯৬৪’। বাংলাদেশে প্রথম কম্পিউটার স্থাপিত হয় ১৯৬৫ সালে, পাকিস্তান পরমাণু গবেষণা কেন্দ্র, ঢাকায়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-041",
+      "questionText": "কোন মেমরি অস্থিতিশীল এবং মাত্র একবার লেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "ROM"
+        },
+        {
+          "letter": "C",
+          "text": "PROM"
+        },
+        {
+          "letter": "D",
+          "text": "EPROM"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PROM (Programmable Read Only Memory) এ নতুন অবস্থায় কোনো প্রোগ্রাম সংরক্ষিত থাকে না। তবে ব্যবহারকারী মাইক্রোপ্রোগ্রামে রূপান্তর করে নিজেই PROM এ ডেটা সংরক্ষণ করতে পারেন।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-042",
+      "questionText": "নিচের কোনটি প্রিন্টারের প্রকারভেদ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Laser"
+        },
+        {
+          "letter": "B",
+          "text": "Dot Matrix"
+        },
+        {
+          "letter": "C",
+          "text": "Ink-Jet"
+        },
+        {
+          "letter": "D",
+          "text": "Duel core"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Duel core’। ডুয়েল কোর হলো প্রসেসর। যে সিপিইউ তে দুটি প্রসেসর থাকে তাই ডুয়েল কোর।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-043",
+      "questionText": "কোনটি অনলাইন ভিডিও মিটিং প্ল্যাটফর্ম নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়েবম্যাক্স"
+        },
+        {
+          "letter": "B",
+          "text": "জুম"
+        },
+        {
+          "letter": "C",
+          "text": "হোয়াটসঅ্যাপ অ্যাপ"
+        },
+        {
+          "letter": "D",
+          "text": "গুগল টিম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘হোয়াটসঅ্যাপ অ্যাপ’। ওয়েবম্যাক্স, জুম, গুগল টিম, স্কাইপি হলো অনলাইন ভিডিও মিটিং প্ল্যাটফর্ম।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-044",
+      "questionText": "সফটওয়্যারে ভুল সংশোধনের প্রক্রিয়াকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debugging"
+        },
+        {
+          "letter": "B",
+          "text": "Validation"
+        },
+        {
+          "letter": "C",
+          "text": "Desk Cheeking"
+        },
+        {
+          "letter": "D",
+          "text": "Verification"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রোগ্রামের ভুলকে বাগ (Bugs) বলা হয়। প্রোগ্রামের ত্রুটি খুঁজে বের করে তা দূর করাকে ডিবাগিং (Debugging) বলে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-047",
+      "questionText": "কৃত্রিম বুদ্ধিমত্তা প্রয়োগ করার জন্য কোন প্রোগ্রামিং ভাষা ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lotus"
+        },
+        {
+          "letter": "B",
+          "text": "Python"
+        },
+        {
+          "letter": "C",
+          "text": "উভয়ই"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নাই"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Python’। কম্পিউটার ভিশন মেকিং এর জন্য পূর্বের ডাটা অ্যানালিসিস করে প্রপার ডিশন নেওয়ার পদ্ধতিকে আর্টিফিশিয়াল ইন্টেলিজেন্স বলা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-048",
+      "questionText": "পারসোনাল কম্পিউটার যুক্ত করে নিচের কোনটি তৈরি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুপার কম্পিউটার"
+        },
+        {
+          "letter": "B",
+          "text": "নেটওয়ার্ক"
+        },
+        {
+          "letter": "C",
+          "text": "সার্ভার"
+        },
+        {
+          "letter": "D",
+          "text": "এস্টার প্রাইম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুই বা ততোধিক পারসোনাল কম্পিউটার এক সাথে যুক্ত করে একটি নেটওয়ার্ক তৈরি করা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-050",
+      "questionText": "ইন্টারনেট ব্যবহার করে পরিচালিত চিকিৎসা পদ্ধতিকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোবাইল মেডিসিন"
+        },
+        {
+          "letter": "B",
+          "text": "টেলিমেডিসিন"
+        },
+        {
+          "letter": "C",
+          "text": "টেডিজাক্টর"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তথ্য ও যোগাযোগ প্রযুক্তির সাহায্যে কোনো ভৌগোলিক ভিন্ন দূরত্বে অবস্থানরত রোগীকে বিশেষজ্ঞ চিকিৎসক, রোগ নির্ণয় কেন্দ্র, বিশেষজ্ঞ নেটওয়ার্ক ইত্যাদির সমন্বয়ে স্বাস্থ্যসেবা দেওয়াকে টেলিমেডিসিন বলা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-051",
+      "questionText": "কম্পিউটারের ভাইরাসকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "র ্যাম"
+        },
+        {
+          "letter": "B",
+          "text": "ইউট্রোজ"
+        },
+        {
+          "letter": "C",
+          "text": "বাগ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটি নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বাগ’। কম্পিউটার ভাইরাস হলো এক ধরনের কম্পিউটার প্রোগ্রাম যা ব্যবহারকারীর অনুমতি বা ধারণা ছাড়াই নিজে নিজেই কপি হতে পারে বা নিজের প্রতিলূপ সৃষ্টি করতে পারে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-052",
+      "questionText": "ই-মেইল ঠিকানার @ এর পরে অংশকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "User Name"
+        },
+        {
+          "letter": "B",
+          "text": "Domain Name"
+        },
+        {
+          "letter": "C",
+          "text": "Host Name"
+        },
+        {
+          "letter": "D",
+          "text": "Protocol"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Domain Name’। E-mail ঠিকানা @ চিহ্ন দ্বারা দুইভাগে বিভক্ত। প্রথম ভাগে অর্থাৎ @ চিহ্নের আগের অংশে user name থাকে এবং @ চিহ্নের পরের অংশে Domain name থাকে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-053",
+      "questionText": "ওরাকল কোন ধরনের প্রোগ্রাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড প্রসেসিং"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোগ্রামিং"
+        },
+        {
+          "letter": "C",
+          "text": "ডেটাবেজ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম হচ্ছে পরস্পর সম্পর্কযুক্ত তথ্য এবং সে তথ্য পর্যালোচনা করার জন্য প্রয়োজনীয় প্রোগ্রামেমর সমষ্টি।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-057",
+      "questionText": "কম্পিউটার ব্রেইন হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেমরি"
+        },
+        {
+          "letter": "B",
+          "text": "হার্ডডিস্ক"
+        },
+        {
+          "letter": "C",
+          "text": "উইন্ডোজ"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোপ্রসেসর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মাইক্রোপ্রসেসর বা সিপিইউ (CPU: Central Processing Unit) হলো সিলিকনের তৈরি এক ধরনের ভিএলএসআই (VLSI: Very Large Scale Integration) চিপ।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-058",
+      "questionText": "WiFi এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wireless Internet"
+        },
+        {
+          "letter": "B",
+          "text": "Wireless Field"
+        },
+        {
+          "letter": "C",
+          "text": "Wireless Fiber"
+        },
+        {
+          "letter": "D",
+          "text": "Wireless Fidelity"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Bluetooth: এটি হলো অবহীর্ন পার্সোনাল এরিয়া নেটওয়ার্ক। Wi-Fi এর পূর্ণরূপ Wireless Fidelity.",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-059",
+      "questionText": "১ বাইট = কত বিট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "৩২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১ বাইট (Byte) = ৮ বিট (Bit), ১ নিবল (Nibble) = ৪ বিট (Bit)।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-060",
+      "questionText": "একটি প্রিন্টারের আউটপুট এর মান পরিমাপ করা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dot per inch"
+        },
+        {
+          "letter": "B",
+          "text": "Dots per square inch"
+        },
+        {
+          "letter": "C",
+          "text": "Dots printed per unit"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Dot per inch’। যে যন্ত্রের সাহায্যে কম্পিউটারে প্রাপ্ত ফলাফল কাগজে ছাপানো যায়, তাকে প্রিন্টার বলে। প্রিন্টারের রেজুলেশন পরিমাপ একক ডিপিজাই (DPI: Dot Per Inch)।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-061",
+      "questionText": "কম্পিউটার হার্ডওয়্যার ও অ্যাপ্লিকেশন প্রোগ্রামের মধ্যে কাজের যোগসূত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাপ্লিকেশন প্রোগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়ার্ড স্টার"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোসফট ওয়ার্ড"
+        },
+        {
+          "letter": "D",
+          "text": "অপারেটিং সিস্টেম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অপারেটিং সিস্টেম ব্যবহারকারীর সাথে হার্ডওয়্যার ও সফটওয়্যারের যোগাযোগ স্থাপন করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-062",
+      "questionText": "MS Word এর কোন tools টি ব্যবহার করে দ্রুত ও সহজে একটি চিঠি একাধিক ঠিকানায় পাঠানো সম্ভব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Copy Paste"
+        },
+        {
+          "letter": "B",
+          "text": "Letter Template"
+        },
+        {
+          "letter": "C",
+          "text": "Formate Painter"
+        },
+        {
+          "letter": "D",
+          "text": "Mail Merge"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Mail Merge’। Mail merge option ব্যবহার করে কোনো source থেকে MS word-এর document-এ নাম ও অ্যাড্রেস সংযোজন করা যায়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-063",
+      "questionText": "MS Word একটি — সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউটিলিটি"
+        },
+        {
+          "letter": "B",
+          "text": "ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাপ্লিকেশন"
+        },
+        {
+          "letter": "D",
+          "text": "সিস্টেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্যবহারিক সমস্যা সমাধানের জন্য ব্যবহৃত প্রোগ্রামকে ব্যবহারিক বা অ্যাপ্লিকেশন প্রোগ্রাম বলা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-064",
+      "questionText": "নিচের কোনটি একটি ফাইল কম্প্রেশনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wincompress"
+        },
+        {
+          "letter": "B",
+          "text": "MS Compress"
+        },
+        {
+          "letter": "C",
+          "text": "Winzip"
+        },
+        {
+          "letter": "D",
+          "text": "MS Fileip"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফাইল কম্প্রেশন সফটওয়্যার- Winzip, NCH, TurboZip, ALZip, Stuffit, BitZipper ইত্যাদি।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-002",
+      "questionText": "নিচের কোনটি একটি ফাইল কমপ্রেশন সফটওয় ্যারের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wincompress"
+        },
+        {
+          "letter": "B",
+          "text": "MS Compress"
+        },
+        {
+          "letter": "C",
+          "text": "Winzip"
+        },
+        {
+          "letter": "D",
+          "text": "MS Fileip"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Winzip’। WinZip একটি জনপ্রিয় ফাইল কমপ্রেশন সফটওয়্যার। - এটি ফাইলের সাইজ ছোট করে স্টোরেজ স্পেস বাঁচায় এবং ফাইল শেয়ারিং দ্রুততর করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-003",
+      "questionText": "MS Word একটি _______ সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউটিলিটি"
+        },
+        {
+          "letter": "B",
+          "text": "ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাপ্লিকেশন"
+        },
+        {
+          "letter": "D",
+          "text": "সিস্টেম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MS Word একটি অ্যাপ্লিকেশন সফটওয়্যার, যা মাইক্রোসফট কর্পোরেশন দ্বারা তৈরি। - এটি টেক্সট লেখা, সম্পাদনা এবং ফরম্যাটিং করার জন্য ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-004",
+      "questionText": "কম্পিউটার হার্ডওয়ার ও অ্যাপ্লিকেশন প্রোগ্রামের মধ্যে কাজের যোগসূত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাপ্লিকেশন প্রোগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়ার্ড স্টার"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোসফট ওয়ার্ড"
+        },
+        {
+          "letter": "D",
+          "text": "অপারেটিং সিস্টেম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কম্পিউটার হার্ডওয়্যার এবং অ্যাপ্লিকেশন প্রোগ্রামের মধ্যে কাজের যোগসূত্র বা সমন্বয় স্থাপনকারী সফটওয়্যারকে অপারেটিং সিস্টেম (Operating System) বলা হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-005",
+      "questionText": "কম্পিউটারের ব্রেইন হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেমোরি"
+        },
+        {
+          "letter": "B",
+          "text": "হার্ডডিস্ক"
+        },
+        {
+          "letter": "C",
+          "text": "উইন্ডোজ"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোপ্রসেসর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কম্পিউটারের ব্রেইন হলো মাইক্রোপ্রসেসর। - মাইক্রোপ্রসেসর একটি ইলেকট্রনিক চিপ যা কম্পিউটারের কেন্দ্রীয় প্রক্রিয়াকরণ ইউনিট (CPU) হিসেবে কাজ করে।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-007",
+      "questionText": "ওরাকল কোন ধরনের প্রোগ্রাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড প্রসেসিং"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোগামিং"
+        },
+        {
+          "letter": "C",
+          "text": "ডেটাবেজ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ওরাকল (Oracle) হলো একটি ডেটাবেজ ম্যানেজমেন্ট সিস্টেম (DBMS), যা ডেটা সংগঠিত, সঞ্চয় এবং পরিচালনা করার জন্য ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-008",
+      "questionText": "ই-মেইল ঠিকানার @ এর পরে অংশে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "User Name"
+        },
+        {
+          "letter": "B",
+          "text": "Domain Name"
+        },
+        {
+          "letter": "C",
+          "text": "Host Name"
+        },
+        {
+          "letter": "D",
+          "text": "Protocol"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Domain Name’। ই-মেইল (Electronic Mail) ঠিকানা হল ইন্টারনেটের মাধ্যমে যোগাযোগ করার একটি পরিচয় । - ই-মেইল ঠিকানা '@' চিহ্ন দ্বারা দুইভাগে বিভক্ত ।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-009",
+      "questionText": "ইন্টারনেট ব্যবহার করে পরিচালিত চিকিৎসা পদ্ধতিকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোবাইল মেডিসিন"
+        },
+        {
+          "letter": "B",
+          "text": "টেলিমেডিসিন"
+        },
+        {
+          "letter": "C",
+          "text": "টেলিডাক্তার"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "টেলিমেডিসিন হল টেলিফোন , ইন্টারনেট বা অন্য নেটওয়ার্কের মাধ্যমে স্বাস্থ্য সংক্রান্ত তথ্য বা সেবা প্রদানের আধুনিক পদ্ধতি ।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-011",
+      "questionText": "পারাসোনাল কম্পিউটার যুক্ত করে নিচের কোনটি তৈরি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুপার কম্পিউটার"
+        },
+        {
+          "letter": "B",
+          "text": "নেটওয়ার্ক"
+        },
+        {
+          "letter": "C",
+          "text": "সার্ভার"
+        },
+        {
+          "letter": "D",
+          "text": "এন্টারপ্রাইজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘নেটওয়ার্ক’। ১৯৭৫ সালে এডওয়ার্ড রবার্টস ‘Altair-8800’ কম্পিউটার উপস্থাপন করেন এবং এর নামকরণ করেন পার্সোনাল কম্পিউটার।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-012",
+      "questionText": "কৃত্রিম বুদ্ধিমত্তা প্রয়োগ করার জন্য কোন প্রোগ্রামিং ভাষা ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lotus"
+        },
+        {
+          "letter": "B",
+          "text": "Python"
+        },
+        {
+          "letter": "C",
+          "text": "উভয়ই"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Python হল একটি প্রোগ্রামিং ভাষা যা সাধারণত কৃত্রিম বুদ্ধিমত্তা এবং মেশিন লার্নিং অ্যাপ্লিকেশনগুলির জন্য ব্যবহৃত হয়, যা এর সরলতা এবং পঠনযোগ্যতার জন্য পরিচিত।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-016",
+      "questionText": "কোনটি অনলাইন ভিডিও মিটিং প্লাটফর্ম নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়েবএক্স"
+        },
+        {
+          "letter": "B",
+          "text": "জুম"
+        },
+        {
+          "letter": "C",
+          "text": "হোয়াটস অ্যাপ"
+        },
+        {
+          "letter": "D",
+          "text": "গুগল মিট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হোয়াটস অ্যাপ একটি জনপ্রিয় মেসেজিং অ্যাপ্লিকেশন যা টেক্সট মেসেজ, ভয়েস কল, ভিডিও কল, ইমেজ ও ডকুমেন্ট শেয়ারিংয়ের জন্য ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-017",
+      "questionText": "কোন মেমোরি অস্থিতিশীল এবং মাত্র একবার লেখা যায়।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "ROM"
+        },
+        {
+          "letter": "C",
+          "text": "PROM"
+        },
+        {
+          "letter": "D",
+          "text": "EPROM"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "PROM (Programmable Read-Only Memory) এমন একটি মেমোরি যা একটি একক প্রোগ্রামিং সেশন বা একবার লেখা যায়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-018",
+      "questionText": "বাংলাদেশে প্রথম কম্পিউটার স্থাপিত হয় কখন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৬২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পরমাণু শক্তি কেন্দ্র, ঢাকাতে ১৯৬৪ সালে স্থাপিত হয় বাংলাদেশের প্রথম কম্পিউটার। - এটি ছিল ইন্টারন্যাশনাল বিজনেস মেশিন-কোম্পানির ১৬২০ সিরিজের একটি মেইনফ্রেম কম্পিউটার।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-019",
+      "questionText": "'Plotter' কোন ধরণের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনপুট"
+        },
+        {
+          "letter": "B",
+          "text": "আউটপুট"
+        },
+        {
+          "letter": "C",
+          "text": "মেমোরি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Plotter একটি আউটপুট ডিভাইস, যা গ্রাফ, ডিজাইন, বা ইঞ্জিনিয়ারিং ড্রয়িং প্রিন্ট করার জন্য ব্যবহৃত হয়।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PWD-017",
+      "questionText": "কোনটি কম্পিউটারের প্রাইমারি মেমোরি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hard Disk"
+        },
+        {
+          "letter": "B",
+          "text": "Pendrive"
+        },
+        {
+          "letter": "C",
+          "text": "RAM"
+        },
+        {
+          "letter": "D",
+          "text": "HDD"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘RAM’।",
+      "topic": "ICT",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    }
+  ]
+}

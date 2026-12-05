@@ -4,10 +4,1792 @@
   "kind": "practice",
   "exam": "grade11-20",
   "examBn": "১১–২০ গ্রেড",
-  "subject": "Bangla",
-  "subjectBn": "বাংলা",
-  "count": 105,
+  "subject": "bangla",
+  "subjectBn": "bangla",
+  "count": 286,
   "questions": [
+    {
+      "id": "PYQ-BEZA-001",
+      "questionText": "বাংলা সাহিত্যে কিশোর কবি কার উপাধি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আব্দুল করিম"
+        },
+        {
+          "letter": "B",
+          "text": "রামনারায়ণ"
+        },
+        {
+          "letter": "C",
+          "text": "ফররুখ আহমেদ"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্রাচার্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সুকান্ত ভট্রাচার্য’। বাংলা সাহিত্যের কিশোর কবি উপাধি সুকান্ত ভট্টাচার্যের। তিনি মাত্র ২০ বছর ৯ মাস বেচে ছিলেন৷ তার বিখ্যাত কাব্যগ্রন্থগুলো হলো পূর্বাভাস, ছাড়পত্র, ঘুম নেই।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-002",
+      "questionText": "ইতিহাস বিষয়ে অভিজ্ঞ যিনি – এর সঠিক বাক্য সংকোচন হলো:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইতিহাসবিদ"
+        },
+        {
+          "letter": "B",
+          "text": "ইতিহাসবেত্তা"
+        },
+        {
+          "letter": "C",
+          "text": "ঐতিহাসিক"
+        },
+        {
+          "letter": "D",
+          "text": "ইতিহাসবিদ্যা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইতিহাস বিষয়ে অভিজ্ঞ যিনি – ইতিহাসবেত্তা। ইতিহাস রচনা করেন যিনি = ঐতিহাসিক। উৎসঃ বাংলা ভাষার ব্যাকরণ-নবম দশম শ্রেণী এবং বাংলা একাডেমী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-003",
+      "questionText": "‘পৃথিবী’ এর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সলিল"
+        },
+        {
+          "letter": "B",
+          "text": "হিমাংশু"
+        },
+        {
+          "letter": "C",
+          "text": "দ্যুলোক"
+        },
+        {
+          "letter": "D",
+          "text": "বসুন্ধরা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পৃথিবী শব্দের সঠিক প্রতিশব্দ – বসুন্ধরা। এর আরো কয়েকটি প্রতিশব্দ – ধরা, ধরণী, ধরিত্রী, বসুন্ধরা, বসুধা, অবনি, ক্ষিতি, মহী, অখিল ইত্যাদি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-004",
+      "questionText": "এবার আমি পরীক্ষায় উত্তীর্ণ হয়েছি – বাক্যটি কোন কালের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘটমান বর্তমান"
+        },
+        {
+          "letter": "B",
+          "text": "পুরাঘটিত বর্তমান"
+        },
+        {
+          "letter": "C",
+          "text": "পুরাঘটিত অতীত"
+        },
+        {
+          "letter": "D",
+          "text": "নিত্যবৃত্ত অতীত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পূর্বেই শেষ হয়ে যাওয়া কোনো ক্রিয়ার ফল যদি এখনো বর্তমান থাকে তবে তাকে পুরাঘটিত বর্তমান বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-005",
+      "questionText": "নিচের কোনটি সমার্থক শব্দযোগে দ্বন্দ্ব সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাক -মুখ"
+        },
+        {
+          "letter": "B",
+          "text": "লাভ – লোকসান"
+        },
+        {
+          "letter": "C",
+          "text": "দেখা – শোনা"
+        },
+        {
+          "letter": "D",
+          "text": "খাতা -পত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘খাতা -পত্র’। খাতা-পত্র, জন-মানব, হাট-বাজার, নাম-ডাক, লজ্জা-শরম, ঘর – দুয়ার হলো সমার্থক দ্বন্দ্ব সমাস। উৎসঃ বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা-ড. সৌমিত্র শেখর।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-006",
+      "questionText": "‘গোঁফ খেজুরে’ বাগধারাটির অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাটুকার"
+        },
+        {
+          "letter": "B",
+          "text": "অসাবধান"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাতিত্ত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "নিতান্ত অলস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘নিতান্ত অলস’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-007",
+      "questionText": "কারক ও বিভক্তি নির্ণয় করুন। “ঘোড়াকে চাবুক মার”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারকে ৩ য়"
+        },
+        {
+          "letter": "B",
+          "text": "কর্তৃকারকে শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "করণে শুন্য"
+        },
+        {
+          "letter": "D",
+          "text": "করণে ৩য়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘করণে শুন্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-008",
+      "questionText": "‘উচ্ছেদ’ এর সঠিক সন্ধি বিচ্ছেদ হলো:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উচ + ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "উচ্চ + ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "উৎ + ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "উচ্ছে + উদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘উৎ + ছেদ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-009",
+      "questionText": "বিপদ এবং দুঃখ এক সময় আসে – এটি কোন বাক্যের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরল বাক্য"
+        },
+        {
+          "letter": "B",
+          "text": "যৌগিক বাক্য"
+        },
+        {
+          "letter": "C",
+          "text": "মিশ্র বাক্য"
+        },
+        {
+          "letter": "D",
+          "text": "জটিল বাক্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘যৌগিক বাক্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-011",
+      "questionText": "আগুন এর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুন্তাল"
+        },
+        {
+          "letter": "B",
+          "text": "লোচন"
+        },
+        {
+          "letter": "C",
+          "text": "পাবক"
+        },
+        {
+          "letter": "D",
+          "text": "তমস্যা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পাবক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-012",
+      "questionText": "সমাস নির্ণয় করুন: শতাব্দী",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু সমাস"
+        },
+        {
+          "letter": "B",
+          "text": "অলুক বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "উপপদ তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব সমাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দ্বিগু সমাস’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-013",
+      "questionText": "যা আঘাত পায়নি – এর সঠিক বাক্য সংকোচন হলো:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষত"
+        },
+        {
+          "letter": "B",
+          "text": "অনাহত"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত"
+        },
+        {
+          "letter": "D",
+          "text": "অচিন্তা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অনাহত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-014",
+      "questionText": "বাংলা বর্ণমালায় অর্ধ মাত্রার বর্ণ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৮’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-015",
+      "questionText": "নিচের কোনটি দন্তমূলীয় বর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প"
+        },
+        {
+          "letter": "B",
+          "text": "ধ"
+        },
+        {
+          "letter": "C",
+          "text": "হ"
+        },
+        {
+          "letter": "D",
+          "text": "শ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ধ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-016",
+      "questionText": "‘তিলোত্তমাসম্ভব’ কাব্য গ্রন্থের রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "সত্যেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "কায়কোবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "শরৎচন্দ্র চট্রোপাধ্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মাইকেল মধুসূদন দত্ত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-017",
+      "questionText": "‘বীরবল’ কোন কবির ছদ্মনাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মীর মোশাররফ হোসেন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রমথ চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "বিমল ঘোষ"
+        },
+        {
+          "letter": "D",
+          "text": "সমরেশ বসু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘প্রমথ চৌধুরী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-018",
+      "questionText": "‘খাতক’ এর বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খাতক"
+        },
+        {
+          "letter": "B",
+          "text": "ভেজাল"
+        },
+        {
+          "letter": "C",
+          "text": "পাইকারি"
+        },
+        {
+          "letter": "D",
+          "text": "মহাজন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মহাজন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-094",
+      "questionText": "‘শবপােড়া’ শব্দটির কি দোষ দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুরুচণ্ডালী"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্বোধ্যতা"
+        },
+        {
+          "letter": "C",
+          "text": "উপমার ভুল প্রয়ােগ"
+        },
+        {
+          "letter": "D",
+          "text": "আকাঙ্খার ভুল প্রয়ােগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘গুরুচণ্ডালী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-095",
+      "questionText": "‘দুঃখকে প্রাপ্ত’ এটি কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগু"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মধারয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘তৎপুরুষ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-096",
+      "questionText": "‘সূর্য’-এর প্রতিশব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আদিত্য"
+        },
+        {
+          "letter": "B",
+          "text": "সুধাংশু"
+        },
+        {
+          "letter": "C",
+          "text": "শশাঙ্ক"
+        },
+        {
+          "letter": "D",
+          "text": "বিধু"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘আদিত্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-098",
+      "questionText": "‘ডাকঘর’ কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাটক"
+        },
+        {
+          "letter": "B",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘নাটক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-099",
+      "questionText": "কায়কোবাদের ‘মহাশ্মশান’ গ্রন্থটি কোন ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইতিহাস"
+        },
+        {
+          "letter": "B",
+          "text": "গীতিকাব্য"
+        },
+        {
+          "letter": "C",
+          "text": "মহাকাব্য"
+        },
+        {
+          "letter": "D",
+          "text": "উপন্যাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘মহাকাব্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-100",
+      "questionText": "কোনটি শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিসুতী"
+        },
+        {
+          "letter": "B",
+          "text": "নিসুতি"
+        },
+        {
+          "letter": "C",
+          "text": "নিষুতী"
+        },
+        {
+          "letter": "D",
+          "text": "নিষুতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘নিষুতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-101",
+      "questionText": "‘অঞ্চল’ শব্দটি কোন শ্রেণির?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তদ্ভব"
+        },
+        {
+          "letter": "B",
+          "text": "তৎসম"
+        },
+        {
+          "letter": "C",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "D",
+          "text": "ইংরেজি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘তৎসম’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-102",
+      "questionText": "‘ক্ষীয়মাণ’-এর বিপরীত শব্দ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃহৎ"
+        },
+        {
+          "letter": "B",
+          "text": "বর্ধিষ্ণু"
+        },
+        {
+          "letter": "C",
+          "text": "বর্ধমান"
+        },
+        {
+          "letter": "D",
+          "text": "বৃদ্ধিপ্রাপ্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বর্ধমান’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-103",
+      "questionText": "কোন সন্ধিটি নিপাতনে সিদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাক + দান = বাগদান"
+        },
+        {
+          "letter": "B",
+          "text": "উৎ + ছেদ = উচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "পর্ + পর = পরস্পর"
+        },
+        {
+          "letter": "D",
+          "text": "সম + সার = সংসার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পর্ + পর = পরস্পর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-105",
+      "questionText": "খাঁটি বাংলা উপসর্গ যোগে সৃষ্ট পদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আকাঁড়া"
+        },
+        {
+          "letter": "B",
+          "text": "অবেলা"
+        },
+        {
+          "letter": "C",
+          "text": "অপমান"
+        },
+        {
+          "letter": "D",
+          "text": "অতিশয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘আকাঁড়া’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-107",
+      "questionText": "কৃষক হলেও তার আছে রাশি রাশি ধন- বাক্যে ‘রাশি রাশি’ কি অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সামান্য"
+        },
+        {
+          "letter": "B",
+          "text": "আধিক্য"
+        },
+        {
+          "letter": "C",
+          "text": "গভীরতা"
+        },
+        {
+          "letter": "D",
+          "text": "তীব্রতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘আধিক্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-108",
+      "questionText": "‘তুলসী বনের বাঘ’ প্রবাদটির অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "সামান্য ত্রুটি"
+        },
+        {
+          "letter": "C",
+          "text": "অতিশয় পণ্ডিত"
+        },
+        {
+          "letter": "D",
+          "text": "বহিপীর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ভন্ড’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-109",
+      "questionText": "কোনটি ভুল বাক্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দীনতা সব সময় ভাল নয়।"
+        },
+        {
+          "letter": "B",
+          "text": "দেশের দারিদ্র দূর করতে হবে।"
+        },
+        {
+          "letter": "C",
+          "text": "সময় বড় সংক্ষিপ্ত।"
+        },
+        {
+          "letter": "D",
+          "text": "এখানে প্রবেশ নিষিদ্ধ।"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘দেশের দারিদ্র দূর করতে হবে।’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-111",
+      "questionText": "‘সর্বনাশ’ বােঝাতে কোন বাগধারাটি প্রয়ােজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মগের মুল্লুক"
+        },
+        {
+          "letter": "B",
+          "text": "পুকুর চুরি"
+        },
+        {
+          "letter": "C",
+          "text": "বালির বাঁধ"
+        },
+        {
+          "letter": "D",
+          "text": "ভরাডুবি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ভরাডুবি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-112",
+      "questionText": "‘হাটে হাটে বিকিয়ে তাের ভরা আপণ’-এ বাক্যে কোন দ্বিরুক্তির প্রয়ােগ ঘটেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুগরীতি"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়ের"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্বনাত্মক"
+        },
+        {
+          "letter": "D",
+          "text": "পদাত্মক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘পদাত্মক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-151",
+      "questionText": "‘পায়ের আওয়াজ পাওয়া যায়’ কাব্যনাট্যের মৌল বিষয় কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুক্তিযুদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "গৃহযুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "বিশ্বযুদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "ভাষা আন্দোলন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মুক্তিযুদ্ধ’। ‘পায়ের আওয়াজ পাওয়া যায়’ কাব্যনাট্য:– ‘পায়ের আওয়াজ পাওয়া যায়’ সৈয়দ শামসুল হক রচিত মুক্তযুদ্ধ বিষয়ক কাব্যনাট্য।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-159",
+      "questionText": "‘খনার বচন’ এর মূলভাব কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুদ্ধ জীবন যাপন রীতি"
+        },
+        {
+          "letter": "B",
+          "text": "সামাজিক মঙ্গলবোধ"
+        },
+        {
+          "letter": "C",
+          "text": "রাষ্ট্রপরিচালনার নীতি"
+        },
+        {
+          "letter": "D",
+          "text": "লৌকিক প্রণয় সঙ্গীত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘শুদ্ধ জীবন যাপন রীতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-160",
+      "questionText": "‘সার্বভৌম’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ষ্ণ + সর্বভূমি"
+        },
+        {
+          "letter": "B",
+          "text": "সর্বভূমি + ষ্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "সার্বভৌম + ম"
+        },
+        {
+          "letter": "D",
+          "text": "সার্ব + ভৌম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সর্বভূমি + ষ্ণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-163",
+      "questionText": "‘ভুল করা মানুষের স্বভাব’ বাক্যটির সঠিক ইংরেজি অনুবাদ হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To err is human."
+        },
+        {
+          "letter": "B",
+          "text": "To err is a human."
+        },
+        {
+          "letter": "C",
+          "text": "To err is humans."
+        },
+        {
+          "letter": "D",
+          "text": "To err are human."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘To err is human.’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-165",
+      "questionText": "‘চেতন’ শব্দের বিপরীত অর্থ প্রকাশ করছে নিচের কোন শব্দটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সচেতন"
+        },
+        {
+          "letter": "B",
+          "text": "অচেতন"
+        },
+        {
+          "letter": "C",
+          "text": "অবচেতন"
+        },
+        {
+          "letter": "D",
+          "text": "আসচেতন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অচেতন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-168",
+      "questionText": "বাগধারা অতীত কালের কোন ঘটনার স্মারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্থ-সামাজিক"
+        },
+        {
+          "letter": "B",
+          "text": "ভূ-রাজনৈতিক"
+        },
+        {
+          "letter": "C",
+          "text": "সামাজিক- সাংস্কৃতিক"
+        },
+        {
+          "letter": "D",
+          "text": "সামাজিক-মানসিক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সামাজিক- সাংস্কৃতিক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-185",
+      "questionText": "‘ডাক্তার ডাক’ বাক্যটির সঠিক ইংরেজি অনুবাদ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Call to doctor."
+        },
+        {
+          "letter": "B",
+          "text": "Call in a doctor."
+        },
+        {
+          "letter": "C",
+          "text": "Call in doctor."
+        },
+        {
+          "letter": "D",
+          "text": "Call doctor."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Call in a doctor.’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-199",
+      "questionText": "বাংলা সাহিত্যের প্রাচীনতম কবি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাহ্নপা"
+        },
+        {
+          "letter": "B",
+          "text": "লুইপা"
+        },
+        {
+          "letter": "C",
+          "text": "সরহপা"
+        },
+        {
+          "letter": "D",
+          "text": "শবরপা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘শবরপা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-200",
+      "questionText": "বাংলা ভাষায় প্রচলিত যতিচিহ্নগুলোর মধ্যে ‘উদ্ধারচিহ্ন’ এর কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিস্ময় প্রকাশ"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দসংক্ষেপ"
+        },
+        {
+          "letter": "C",
+          "text": "উদাহরণ উপস্থাপন করা"
+        },
+        {
+          "letter": "D",
+          "text": "উদ্ধৃত করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘উদ্ধৃত করা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-205",
+      "questionText": "‘হনন করার ইচ্ছা’- এর বাক্য সংকোচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হন্তা"
+        },
+        {
+          "letter": "B",
+          "text": "দুস্তর"
+        },
+        {
+          "letter": "C",
+          "text": "জিঘাংসা"
+        },
+        {
+          "letter": "D",
+          "text": "জিতেন্দ্রিয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘জিঘাংসা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-208",
+      "questionText": "‘তটিনি’ শব্দের প্রতিশব্দ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কল্লোলিনী"
+        },
+        {
+          "letter": "B",
+          "text": "নির্ঝরনী"
+        },
+        {
+          "letter": "C",
+          "text": "প্রবাহিনী"
+        },
+        {
+          "letter": "D",
+          "text": "বনিতা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বনিতা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-212",
+      "questionText": "‘সকলের তরে সকলে আমরা/ প্রত্যেকে আমরা পরের তরে’- কার রচনা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রজনীকান্ত সেন"
+        },
+        {
+          "letter": "B",
+          "text": "ইসমাইল হোসেন সিরাজী"
+        },
+        {
+          "letter": "C",
+          "text": "কামিনী রায়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিজেন্দ্রলাল রায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কামিনী রায়’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-213",
+      "questionText": "‘পাখির নীড়ের মত চোখ’ বাংলা কাব্যে সুন্দরী নারীর চোখের এই অনবদ্য ও অনিন্দ্যসুন্দর উপমার স্রষ্টা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষ্ণু দে"
+        },
+        {
+          "letter": "B",
+          "text": "অমিয় চক্রবর্তী"
+        },
+        {
+          "letter": "C",
+          "text": "সুধীন দত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "জীবনানন্দ দাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘জীবনানন্দ দাস’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-215",
+      "questionText": "কাজী নজরুল ইসলামের প্রথম নিষিদ্ধকৃত গ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাঙ্গার গান"
+        },
+        {
+          "letter": "B",
+          "text": "প্রলয় শিখা"
+        },
+        {
+          "letter": "C",
+          "text": "বিষের বাঁশি"
+        },
+        {
+          "letter": "D",
+          "text": "যুগবানী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘যুগবানী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-216",
+      "questionText": "‘নিবৃত’ ও ‘নিভৃত’ – শব্দজোড়ের মধ্যে মিল কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উচ্চারণে"
+        },
+        {
+          "letter": "B",
+          "text": "বানানে"
+        },
+        {
+          "letter": "C",
+          "text": "অর্থে"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দশ্রেণিতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘উচ্চারণে’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-DGNM20-001",
+      "questionText": "মুক্তিযুদ্ধ ভিত্তিক উপন্যাস নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নুরলদীনের সারা জীবন"
+        },
+        {
+          "letter": "B",
+          "text": "বং থেকে বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "জোছনা ও জননীর গল্প"
+        },
+        {
+          "letter": "D",
+          "text": "পানকৌড়ির রক্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘জোছনা ও জননীর গল্প’ হুমায়ূন আহমেদের লেখা উপন্যাস, যার পটভূমি ১৯৭১ সালের মুক্তিযুদ্ধ। অন্য তিনটি উপন্যাস বা রচনা আলাদা বিষয়ের।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-002",
+      "questionText": "ঠোট কাটা’ বাগধারার অর্থ হচ্ছে:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পষ্ট ভাষী"
+        },
+        {
+          "letter": "B",
+          "text": "ঠোট কাটা গেছে যার"
+        },
+        {
+          "letter": "C",
+          "text": "ঠোটে কাটা বিধেছে যার"
+        },
+        {
+          "letter": "D",
+          "text": "ঠোটে কাটার দাগ যার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘স্পষ্ট ভাষী’। ‘ঠোঁটকাটা’ বাগধারার অর্থ স্পষ্টভাষী, অর্থাৎ যে মানুষ মুখের ওপর যা মনে আসে তা সরাসরি বলে দেয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-003",
+      "questionText": "“অনুরাগ” —শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভিমান"
+        },
+        {
+          "letter": "B",
+          "text": "অনুভব"
+        },
+        {
+          "letter": "C",
+          "text": "বিবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "বিরাগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘অনুরাগ’ মানে ভালোবাসা বা আসক্তি। এর বিপরীত শব্দ বিরাগ, যার অর্থ অনাসক্তি বা বিতৃষ্ণা। অনু- উপসর্গ যুক্ত হয়ে আসক্তির ভাব এসেছে, আর বি- উপসর্গ বসে তার উল্টো ভাব তৈরি হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-005",
+      "questionText": "কোনটি শুদ্ধ বানান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দন্দ"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "D",
+          "text": "দন্ধ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলা বানানে ‘দ্বন্দ্ব’ শব্দটি দুটি যুক্তবর্ণ দিয়ে গঠিত। প্রথমে ‘দ্ব’ (দ + ব-ফলা), তারপর ‘ন্দ্ব’ (ন + দ + ব-ফলা)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-007",
+      "questionText": "শব্দগুলোর মধ্যে কোনটি বিশেষণ পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরণ্য"
+        },
+        {
+          "letter": "B",
+          "text": "পাহাড়"
+        },
+        {
+          "letter": "C",
+          "text": "রক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "পাহাড়ী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘পাহাড়ী’। যে পদ বিশেষ্য বা সর্বনামের গুণ, দোষ, অবস্থা বা সংখ্যা বোঝায়, তাকে বিশেষণ (Adjective) পদ বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-009",
+      "questionText": "কাজী নজরুল ইসলাম রচিত ‘বিদ্রোহী’ কবিতা কোন কাব্য গ্রন্থের অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষের বাঁশী"
+        },
+        {
+          "letter": "B",
+          "text": "অগ্নিবীণা"
+        },
+        {
+          "letter": "C",
+          "text": "সর্বহারা"
+        },
+        {
+          "letter": "D",
+          "text": "ছায়ানট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বিদ্রোহী’ কবিতাটি কাজী নজরুল ইসলামের প্রথম কাব্যগ্রন্থ ‘অগ্নিবীণা’ (১৯২২)-এর অন্তর্গত। কবিতাটি প্রথমে ‘বিজলী’ পত্রিকায় ১৯২২ সালের জানুয়ারিতে প্রকাশিত হয়ে সারা বাংলায় আলোড়ন তোলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-020",
+      "questionText": "‘হরতাল’ কোন ভাষা থেকে আগত শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুজরাটি"
+        },
+        {
+          "letter": "B",
+          "text": "পাঞ্জাবী"
+        },
+        {
+          "letter": "C",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "D",
+          "text": "ফার্সি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘হরতাল’ শব্দটি গুজরাটি ভাষা থেকে বাংলায় এসেছে। এর মূল অর্থ দোকানপাট বন্ধ রেখে প্রতিবাদ জানানো।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-021",
+      "questionText": "অসীম’ শব্দটির বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সসীম"
+        },
+        {
+          "letter": "B",
+          "text": "নিঃসীম"
+        },
+        {
+          "letter": "C",
+          "text": "সীমাহীন"
+        },
+        {
+          "letter": "D",
+          "text": "স্বল্প"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘অসীম’ শব্দের অর্থ যার সীমা নেই। এর বিপরীত শব্দ সসীম, অর্থাৎ যার সীমা আছে। নিঃসীম ও সীমাহীন শব্দ দুটিও সীমা না থাকার কথাই বলে, তাই এগুলো অসীমের সমার্থক।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-023",
+      "questionText": "‘রমজানের ঐ রোজার শেষে এলো খুশীর ঈদ’ গানটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইসমাইল হোনসেন সিরাজী"
+        },
+        {
+          "letter": "B",
+          "text": "আহসান হাবীব"
+        },
+        {
+          "letter": "C",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রহমান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘রমজানের ঐ রোজার শেষে এলো খুশির ঈদ’ গানটি বিদ্রোহী কবি কাজী নজরুল ইসলামের লেখা। গানটি ঈদুল ফিতরের আনন্দের গান হিসেবে আজও সবচেয়ে বেশি শোনা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-028",
+      "questionText": "কোনটি বঙ্কিমচন্দ্রের উপন্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চরিত্রহীন"
+        },
+        {
+          "letter": "B",
+          "text": "পরিণীতা"
+        },
+        {
+          "letter": "C",
+          "text": "গৃহদাহ"
+        },
+        {
+          "letter": "D",
+          "text": "কপালকুন্ডলা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘কপালকুন্ডলা’। ‘কপালকুণ্ডলা’ বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের লেখা উপন্যাস, ১৮৬৬ সালে প্রকাশিত। এটি তাঁর দ্বিতীয় উপন্যাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-033",
+      "questionText": "বাংলা ভাষায় ব্যবহৃত কয়টি মাত্রাহীন বর্ণ রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ টি"
+        },
+        {
+          "letter": "B",
+          "text": "৭ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৬ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৮ টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১০ টি’। বাংলা বর্ণমালায় মাত্রাহীন বর্ণ ১০টি। বাংলা বর্ণের মাথায় যে আড়াআড়ি দাগ থাকে, তাকে মাত্রা বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-035",
+      "questionText": "ভাষা আন্দোলন ভিত্তিক ‘কবর’ নাটকটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জসীম উদ্দীন"
+        },
+        {
+          "letter": "B",
+          "text": "আহমদ ছফা"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "D",
+          "text": "মুনীর চৌধুরী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘কবর’ একটি একাঙ্ক নাটক, যার রচয়িতা মুনীর চৌধুরী। ১৯৫২ সালের ভাষা আন্দোলনের পটভূমিতে নাটকটি লেখা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-038",
+      "questionText": "সূর্য’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিবস"
+        },
+        {
+          "letter": "B",
+          "text": "আলো"
+        },
+        {
+          "letter": "C",
+          "text": "দিনমান"
+        },
+        {
+          "letter": "D",
+          "text": "দিনমনি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দিনমনি’। ‘সূর্য’ শব্দের সমার্থক শব্দ দিনমণি, অর্থাৎ দিনের মণি, যা দিনকে আলোকিত করে। অন্য তিনটি আলাদা শব্দ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-039",
+      "questionText": "জীবনানন্দ দাশ রচিত কাব্য গ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্নিবীণা"
+        },
+        {
+          "letter": "B",
+          "text": "বিমুখ প্রান্তর"
+        },
+        {
+          "letter": "C",
+          "text": "আরোগ্য"
+        },
+        {
+          "letter": "D",
+          "text": "রূপসী বাংলা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘রূপসী বাংলা’ জীবনানন্দ দাশের লেখা কাব্যগ্রন্থ। এতে বাংলার নদী, মাঠ ও প্রকৃতির রূপ সনেট আকারে ধরা আছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-051",
+      "questionText": "‘পোস্টমাস্টার’- ছোট গল্পটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বিহারীলাল চক্রবর্তী"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘পোস্টমাস্টার’ রবীন্দ্রনাথ ঠাকুরের লেখা বিখ্যাত ছোটগল্প। গল্পে একজন শহুরে পোস্টমাস্টার গ্রামে বদলি হয়ে আসেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-053",
+      "questionText": "মুক্তিযুদ্ধ ভিত্তিক নটক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবর"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাধীনতা আমার স্বাধীনতা"
+        },
+        {
+          "letter": "C",
+          "text": "পায়ের আওয়াজ পাওয়া যায়"
+        },
+        {
+          "letter": "D",
+          "text": "জন্ডিস ও বিবিধ বেলুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘পায়ের আওয়াজ পাওয়া যায়’ সৈয়দ শামসুল হকের কাব্যনাটক, যার পটভূমি মুক্তিযুদ্ধ। কাব্যনাটকে সংলাপ কবিতার ছন্দে লেখা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-054",
+      "questionText": "‘শেষের কবিতা” কোন শ্রেণির রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "গল্প"
+        },
+        {
+          "letter": "C",
+          "text": "নাটক"
+        },
+        {
+          "letter": "D",
+          "text": "কবিতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘শেষের কবিতা’ রবীন্দ্রনাথ ঠাকুরের লেখা উপন্যাস। এটি তাঁর কাব্যধর্মী প্রেমের উপন্যাস হিসেবে পরিচিত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-058",
+      "questionText": "গবেষণা শব্দের সঠিক সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গব্ + এষণা"
+        },
+        {
+          "letter": "B",
+          "text": "গবে+-এষণা"
+        },
+        {
+          "letter": "C",
+          "text": "গো+ এষণা"
+        },
+        {
+          "letter": "D",
+          "text": "গবা+ইষণা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘গো+ এষণা’। ‘গবেষণা’ শব্দের সন্ধি বিচ্ছেদ গো + এষণা। এখানে স্বরসন্ধির নিয়ম খাটে। ‘গো’-এর শেষে ও-কার, তার পর ‘এ’ স্বর এলে ও-কার আব্ হয়ে যায়, ফলে গব্ + এষণা = গবেষণা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-059",
+      "questionText": "‘পরিমিত ব্যয় করে যে’ এক কথায় :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিতব্যয়ী"
+        },
+        {
+          "letter": "B",
+          "text": "কুপণ"
+        },
+        {
+          "letter": "C",
+          "text": "অপচয়কারী"
+        },
+        {
+          "letter": "D",
+          "text": "বিলাস্রী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যে মানুষ পরিমিত পরিমাণে খরচ করে, তাকে এক কথায় মিতব্যয়ী বলে। ‘মিত’ মানে পরিমিত আর ‘ব্যয়’ মানে খরচ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
     {
       "id": "JOBQ-L351",
       "questionText": "'নীরব' শব্দের সন্ধি বিচ্ছেদ কোনটি?",
@@ -2932,6 +4714,3111 @@
       "topic": "সাহিত্য",
       "difficulty": "medium",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "PYQ-PGCL23CO-001",
+      "questionText": "আদ্যিকা উপন্যাসের লেখক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্যারীচাঁদ মিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "সৈয়দ মুজতবা আলী"
+        },
+        {
+          "letter": "C",
+          "text": "মোহাম্মদ মোজাম্মেল হক"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী আব্দুল ওদুদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা সাহিত্যের প্রথম উপন্যাস বা বাংলা উপন্যাস ধারার প্রবর্তক প্যারীচাঁদ মিত্র। প্যারীচাঁদ মিত্র রচিত বাংলা সাহিত্যের প্রথম উপন্যাস আলালের ঘরের দুলাল (১৮৫৮)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-002",
+      "questionText": "পতন হতে পতন বদ্ব্য বঝক -এর এক কথায় প্রকাশ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তুহিন"
+        },
+        {
+          "letter": "B",
+          "text": "দুস্তর"
+        },
+        {
+          "letter": "C",
+          "text": "পরিনন্দ"
+        },
+        {
+          "letter": "D",
+          "text": "সনা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পতন হইতে পতন বদ্ব্য বঝক = তুহিন। দমন করা যায় না যে = অদম্য। কাজে যার অভিজ্ঞতা আছে = অভিজ্ঞ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-003",
+      "questionText": "মায়ের মা বাগধারার অর্থ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিষ্ঠুর"
+        },
+        {
+          "letter": "B",
+          "text": "অত্যাচারী"
+        },
+        {
+          "letter": "C",
+          "text": "কপট"
+        },
+        {
+          "letter": "D",
+          "text": "নীতিহীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মায়ের মা : নিষ্ঠুর, গায়ে হাওয়া লাগানো : গুরুত্ব দেওয়া, গাঁ ঘষা : উত্যক্ত করা, সাপুড়ে বড়ে : ধূর্ত, কাণ্ড জ্ঞানহীন : অসাবধান, ঘাটের মরা : অতি বৃদ্ধ, চট্টগ্রামস্থ : অকর্মা লোক, ঢোঁক গিলেস্থ : নিয়ত অলস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-004",
+      "questionText": "না শব্দটি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "B",
+          "text": "বিশেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "সর্বনাম"
+        },
+        {
+          "letter": "D",
+          "text": "অবয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অবয়’। ন = অব্যয়। যার ব্যয় বা পরিবর্তন হয় না অর্থাৎ যা অপরিবর্তনীয় তাই অব্যয়। যে পদ সর্বদা অপরিবর্তনীয় থেকে কখনো বাক্যের শেষ বর্ধন করে, কখনো একাধিক পদের, বাক্যের সংযোগ বা বিয়োগ সম্বন্ধ ঘটায় তাকে অব্যয় বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-005",
+      "questionText": "মহুয়া পালাটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনসুর বয়াতী"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিজ কানাই"
+        },
+        {
+          "letter": "C",
+          "text": "দীনেশচন্দ্র সেন"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্রকুমার দে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মহুয়া কাব্যটি রচনা করেন দ্বিজ কানাই। মৈমনসিংহ-গীতিকার মহুয়া সুন্দরী পালাটি রচনা করেন মনসুর বয়াতী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-006",
+      "questionText": "দ্রুত শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানব"
+        },
+        {
+          "letter": "B",
+          "text": "মৃত"
+        },
+        {
+          "letter": "C",
+          "text": "ভাবী"
+        },
+        {
+          "letter": "D",
+          "text": "নির্ভূত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দ্রুত শব্দের বিপরীতার্থক শব্দ- ভবিষ্যৎ/ভাবী। কিছু গুরুত্বপূর্ণ বিপরীত শব্দ নিরূপণ: সৌভাগ্য : বাদী/বিবাদী, বর : বধূ, মৃত : জীবিত, বাড়ি : অগ্নি, প্রাত : আলস্য, বিবাদ : মিত্রতা, জ্যেষ্ঠ : কনিষ্ঠ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-007",
+      "questionText": "কোনটি তালব্য বর্ণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ"
+        },
+        {
+          "letter": "B",
+          "text": "ই"
+        },
+        {
+          "letter": "C",
+          "text": "এ"
+        },
+        {
+          "letter": "D",
+          "text": "ও"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উচ্চারস্থান অনুযায়ী স্বরবর্ণগুলোকে নিম্নলিখিতভাবে ভাগ করা যায়। তালব্য বর্ণ হলো ই, ঈ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-065",
+      "questionText": "Data শব্দটি কোন শব্দের বহুবচন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Datum"
+        },
+        {
+          "letter": "B",
+          "text": "Data"
+        },
+        {
+          "letter": "C",
+          "text": "Datam"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Datum’। সুনির্দিষ্ট আউটপুট বা ফলাফল পাওয়ার জন্য প্রসেসিং এ ব্যবহৃত কাঁচামালসমূহকে ডেটা বা উপাত্ত বলে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-015",
+      "questionText": "সফটওয় ্যারে ভুল সংশোধনের প্রক্রিয়াকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Debugging"
+        },
+        {
+          "letter": "B",
+          "text": "Validation"
+        },
+        {
+          "letter": "C",
+          "text": "Desk Cheeking"
+        },
+        {
+          "letter": "D",
+          "text": "Verification"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Debugging হলো সফটওয়্যারের ভুল বা ত্রুটি (বাগ) চিহ্নিত এবং সংশোধন করার প্রক্রিয়া।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PWD-022",
+      "questionText": "শব্দের প্রতিধ্বনি সৃষ্টি হওয়ার কারণ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিফলন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিসরণ"
+        },
+        {
+          "letter": "C",
+          "text": "শোষণ"
+        },
+        {
+          "letter": "D",
+          "text": "অপবর্তন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘প্রতিফলন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-026",
+      "questionText": "‘মুক্তিযুদ্ধ’ ভিত্তিক উপন্যাস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নুরলদীনের সারাজীবন"
+        },
+        {
+          "letter": "B",
+          "text": "বং থেকে বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "জোছনা ও জননীর গল্প"
+        },
+        {
+          "letter": "D",
+          "text": "পানকৌড়ির রক্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘জোছনা ও জননীর গল্প’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-027",
+      "questionText": "নিম্নের কোনটি বঙ্কিমচন্দ্রের উপন্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চরিত্রহীন"
+        },
+        {
+          "letter": "B",
+          "text": "পরিণীতা"
+        },
+        {
+          "letter": "C",
+          "text": "কপালকুন্ডলা"
+        },
+        {
+          "letter": "D",
+          "text": "জুলেখা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কপালকুন্ডলা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-028",
+      "questionText": "‘তোমার ছেলে উঠলে মাগো রাত পোহাবে তবে’ - কোন কবিতার চরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোরের পাখি"
+        },
+        {
+          "letter": "B",
+          "text": "সকাল সকাল"
+        },
+        {
+          "letter": "C",
+          "text": "খোকার সাধ"
+        },
+        {
+          "letter": "D",
+          "text": "শীতের সকাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘খোকার সাধ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-029",
+      "questionText": "বাংলাদেশের জাতীয় সঙ্গীত রচয়িতার নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবি নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "কবি জসীমউদ্ দীন"
+        },
+        {
+          "letter": "C",
+          "text": "কবি জীবনানন্দ দাশ"
+        },
+        {
+          "letter": "D",
+          "text": "কবি রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘কবি রবীন্দ্রনাথ ঠাকুর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-030",
+      "questionText": "ব্যাকরণ অনুযায়ী পদ মোট কয় প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৭ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৫ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৯ প্রকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৫ প্রকার’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-031",
+      "questionText": "বাক্যটি এক কথায় প্রকাশ করুন : পরিমিত ব্যয় করে যে’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিতব্যয়ী"
+        },
+        {
+          "letter": "B",
+          "text": "কৃপণ"
+        },
+        {
+          "letter": "C",
+          "text": "অপচয়কারী"
+        },
+        {
+          "letter": "D",
+          "text": "বিলাসী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মিতব্যয়ী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-032",
+      "questionText": "‘যে মদের নেশা করে’ – এক কথায় প্রকাশ করুন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মদপ্রেমিক"
+        },
+        {
+          "letter": "B",
+          "text": "মদের নেশা"
+        },
+        {
+          "letter": "C",
+          "text": "মদচুর"
+        },
+        {
+          "letter": "D",
+          "text": "মাতাল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মাতাল’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-033",
+      "questionText": "অশুদ্ধ বানানটি শুদ্ধ করুন :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুকূল"
+        },
+        {
+          "letter": "B",
+          "text": "অমাবস্যা"
+        },
+        {
+          "letter": "C",
+          "text": "অনটন"
+        },
+        {
+          "letter": "D",
+          "text": "অধ্যায়ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অধ্যায়ন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-034",
+      "questionText": "‘অনুরাগ’- শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভিমান"
+        },
+        {
+          "letter": "B",
+          "text": "অনুভব"
+        },
+        {
+          "letter": "C",
+          "text": "বিবাদ"
+        },
+        {
+          "letter": "D",
+          "text": "বিরাগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বিরাগ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-035",
+      "questionText": "‘অপবাদ’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দোষারোপ/অপযশ/নিন্দা"
+        },
+        {
+          "letter": "B",
+          "text": "অশ্লীল"
+        },
+        {
+          "letter": "C",
+          "text": "গালাগালি"
+        },
+        {
+          "letter": "D",
+          "text": "পরচর্চা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দোষারোপ/অপযশ/নিন্দা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-037",
+      "questionText": "কোন শব্দটি আরবি ভাষা থেকে আগত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অজুহাত"
+        },
+        {
+          "letter": "B",
+          "text": "আবদালি"
+        },
+        {
+          "letter": "C",
+          "text": "ইস্তক"
+        },
+        {
+          "letter": "D",
+          "text": "মোগলাই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অজুহাত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-038",
+      "questionText": "‘আমি বাড়ি গিয়ে দেখলাম তুমি বসিয়া আছ’। এটা কোন রীতির ভাষা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চলিত রীতি"
+        },
+        {
+          "letter": "B",
+          "text": "সাধু রীতি"
+        },
+        {
+          "letter": "C",
+          "text": "কথ্য রীতি"
+        },
+        {
+          "letter": "D",
+          "text": "সাধু ও চলিত মিশ্রণ রীতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সাধু ও চলিত মিশ্রণ রীতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-039",
+      "questionText": "‘অগ্নিবীণা’- কাব্য গ্রন্থটি লিখেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জীবনানন্দ দাস"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কাজী নজরুল ইসলাম’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-040",
+      "questionText": "বিখ্যাত ‘কবর’ কবিতার রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবি জসীমউদ্ দীন"
+        },
+        {
+          "letter": "B",
+          "text": "কবি কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "মুনীর চৌধূরী"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কবি জসীমউদ্ দীন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-041",
+      "questionText": "‘পোস্টমাস্টার’ – ছোট গল্পটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বিহারীলাল"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘রবীন্দ্রনাথ ঠাকুর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-042",
+      "questionText": "‘ফটিক’ -চরিত্রটি কোন ছোট গল্পের মূল চরিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুসুম বিলাস"
+        },
+        {
+          "letter": "B",
+          "text": "তেপান্তরের মাঠ"
+        },
+        {
+          "letter": "C",
+          "text": "ছুটি"
+        },
+        {
+          "letter": "D",
+          "text": "বিলাসী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ছুটি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-043",
+      "questionText": "নিচের কোনটি শরৎচন্দ্র চট্টোপাধ্যায় রচিত উপন্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কপালকুন্ডলা"
+        },
+        {
+          "letter": "B",
+          "text": "বিষাদ সিন্ধু"
+        },
+        {
+          "letter": "C",
+          "text": "কৃষ্ণকান্তের উইল"
+        },
+        {
+          "letter": "D",
+          "text": "গৃহদাহ্"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘গৃহদাহ্’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-044",
+      "questionText": "বাংলাদেশের সাহিত্যে ‘শামসুর রাহমান’ এর পরিচয় কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবি"
+        },
+        {
+          "letter": "B",
+          "text": "সাহিত্যিক"
+        },
+        {
+          "letter": "C",
+          "text": "উপন্যাস রচয়িতা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ রচয়িতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কবি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-046",
+      "questionText": "‘শেষের কবিতা’ একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রবন্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "নাটক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘উপন্যাস’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-047",
+      "questionText": "বাংলা ব্যাকরণ অনুযায়ী মোট ‘বর্ণ’ কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩০টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪০টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫০টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৫০টি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-048",
+      "questionText": "বাংলা ব্যাকরণ অনুযায়ী মোট ‘বর্ণ’ কয় প্রকার ও কি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বর বর্ণ ও ব্যঞ্জন বর্ণ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতীকী বর্ণ ও সাংকেতিক বর্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যঞ্জন বর্ণ ও অসংযুক্ত বর্ণ"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ববর্তী বর্ণ ও উত্তর বর্ণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘স্বর বর্ণ ও ব্যঞ্জন বর্ণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-049",
+      "questionText": "সন্ধি বিচ্ছেদ করুন : নবান্ন",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নব + অন্ন"
+        },
+        {
+          "letter": "B",
+          "text": "নবো + অন্ন"
+        },
+        {
+          "letter": "C",
+          "text": "নবঃ + অন্ন"
+        },
+        {
+          "letter": "D",
+          "text": "নব +ণ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘নব + অন্ন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-050",
+      "questionText": "ব্যাকরণ অনুযায়ী খাঁটি বাংলা সন্ধি কয় প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৪ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৭ প্রকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২ প্রকার’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-054",
+      "questionText": "‘অসমাপ্ত আত্মজীবনী’ এর রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতির জনক বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "কবি কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "সৈয়দ শামসুল হক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘জাতির জনক বঙ্গবন্ধু শেখ মুজিবুর রহমান’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-102",
+      "questionText": "গঠন অনুসারে বাক্য কত প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ প্রকার"
+        },
+        {
+          "letter": "B",
+          "text": "৫ প্রকার"
+        },
+        {
+          "letter": "C",
+          "text": "৩ প্রকার"
+        },
+        {
+          "letter": "D",
+          "text": "৪ প্রকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৩ প্রকার’। গঠন অনুসারে বাক্য তিন প্রকার। যথা- সরল বাক্য, মিশ্র বা জটিল বাক্য এবং যৌগিক বাক্য। উৎসঃ বাংলা ভাষার ব্যাকরণ-নবম দশম শ্রেণী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-104",
+      "questionText": "‘কবর’ নাটক কোন পটভূমিতে রচিত",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঊনসত্তরের গণ-অভ্যুত্থান"
+        },
+        {
+          "letter": "B",
+          "text": "বায়ান্নর ভাষা আন্দোলন"
+        },
+        {
+          "letter": "C",
+          "text": "বাষট্রির ছাত্র আন্দােলন"
+        },
+        {
+          "letter": "D",
+          "text": "একাত্তরের মুক্তিযুদ্ধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বায়ান্নর ভাষা আন্দোলন’। – মুনীর চৌধুরীর বিখ্যাত নাটক (একাঙ্ক) কবর। – রণেশ দাসগুপ্তের অনুরোধে জেলে থাকাকালীন সময়ে তিনি এটি ১৯৫৩ সালে রচনা করেন এবং তখনই রাজবন্দীদের দ্বারা সেটি অভিনীত হয়েছিল।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-105",
+      "questionText": "মধ্যযুগের বাংলা সাহিত্যে কোন ধর্মপ্রচারকের প্রভাব অপরিসীম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রী চৈতন্যদেব"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রীকৃষ্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "আদিনাথ শিব"
+        },
+        {
+          "letter": "D",
+          "text": "মীননাথ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মধ্যযুগের বাংলা সাহিত্যে শ্রী চৈতন্যদেবের প্রভাব অপরিসীম। তিনি নিজে কোন গ্রন্থ রচনা করে যান নি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-106",
+      "questionText": "‘রবীন্দ্র’ এর সঠিক সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রবী + ঈন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "রবী + ইন্দ্র"
+        },
+        {
+          "letter": "C",
+          "text": "রবি + ইন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "রবি + ঈন্দ্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘রবি + ইন্দ্র’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-108",
+      "questionText": "কোনটি মৌলিক স্বরধ্বনি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঔ"
+        },
+        {
+          "letter": "B",
+          "text": "ঐ"
+        },
+        {
+          "letter": "C",
+          "text": "ঈ"
+        },
+        {
+          "letter": "D",
+          "text": "ই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ই’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-109",
+      "questionText": "‘শ্রীকৃষ্ণকীর্তন’ কাব্যটি আবিষ্কৃত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৯০৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৭০৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১৯০৯’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-110",
+      "questionText": "কোনটি নদীর সমার্থক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরিৎ"
+        },
+        {
+          "letter": "B",
+          "text": "তটিনী"
+        },
+        {
+          "letter": "C",
+          "text": "গাং"
+        },
+        {
+          "letter": "D",
+          "text": "পতিত পাবন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘পতিত পাবন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-111",
+      "questionText": "‘মনোযোগ ‘ শব্দটি কোন সন্ধিতে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিপাতনে সিদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যঞ্জন সন্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "বিসর্গ সন্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "স্বরসন্ধি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বিসর্গ সন্ধি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-113",
+      "questionText": "‘A brief History of Time’ গ্রন্থে বিগ ব্যাং বা মহাবিস্ফোরণ তত্ত্বটি ব্যাখ্যা দিয়েছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জি. লেমেটর"
+        },
+        {
+          "letter": "B",
+          "text": "স্টিফেন হকিং"
+        },
+        {
+          "letter": "C",
+          "text": "আগাস্টা বায়রন"
+        },
+        {
+          "letter": "D",
+          "text": "চার্লস ব্যাবেজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘স্টিফেন হকিং’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-114",
+      "questionText": "মুক্তিযুদ্ধবিষয়ক নাটক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুবচন নির্বাসনে"
+        },
+        {
+          "letter": "B",
+          "text": "রক্তাক্ত প্রান্তর"
+        },
+        {
+          "letter": "C",
+          "text": "পায়ের আওয়াজ পাওয়া যায়"
+        },
+        {
+          "letter": "D",
+          "text": "নূরলদীনের সারাজীবন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পায়ের আওয়াজ পাওয়া যায়’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-115",
+      "questionText": "কাজী নজরুল ইসলামের রচনা নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ছায়ানট"
+        },
+        {
+          "letter": "B",
+          "text": "চক্রবাক"
+        },
+        {
+          "letter": "C",
+          "text": "রুদ্রমঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "বালুচর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বালুচর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-116",
+      "questionText": "‘বার্ষিক’ শব্দটির সঠিক প্রকৃতি প্রত্যয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ষ + ষ্ণিক"
+        },
+        {
+          "letter": "B",
+          "text": "ব + ষ্ণিক"
+        },
+        {
+          "letter": "C",
+          "text": "বরষ + ইক"
+        },
+        {
+          "letter": "D",
+          "text": "বর্ষা + ষ্ণিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বর্ষ + ষ্ণিক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-117",
+      "questionText": "‘সে নাকি আসবে না’ – এ বাক্যে না অব্যয়ের প্রয়োগ কি অর্থে হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুমান অর্থে"
+        },
+        {
+          "letter": "B",
+          "text": "বিস্ময় অর্থে"
+        },
+        {
+          "letter": "C",
+          "text": "সম্ভাবনা অর্থে"
+        },
+        {
+          "letter": "D",
+          "text": "বিরক্তি অর্থে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সম্ভাবনা অর্থে’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-118",
+      "questionText": "‘সংশয়’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রত্যয়"
+        },
+        {
+          "letter": "B",
+          "text": "নির্ভয়"
+        },
+        {
+          "letter": "C",
+          "text": "বিস্ময়"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিধা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘প্রত্যয়’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-120",
+      "questionText": "‘পর্বত’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষিতিধর"
+        },
+        {
+          "letter": "B",
+          "text": "বিহগ"
+        },
+        {
+          "letter": "C",
+          "text": "বিশাল"
+        },
+        {
+          "letter": "D",
+          "text": "পাষাণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ক্ষিতিধর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-121",
+      "questionText": "নিচের কোনটি রূপক সমাসের উদাহরণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোহনিদ্রা"
+        },
+        {
+          "letter": "B",
+          "text": "শোকানল"
+        },
+        {
+          "letter": "C",
+          "text": "মোমবাতি"
+        },
+        {
+          "letter": "D",
+          "text": "দিলদরিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘মোমবাতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-122",
+      "questionText": "মুনীর চৌধুরী অনূদিত নাটক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবর"
+        },
+        {
+          "letter": "B",
+          "text": "চিঠি"
+        },
+        {
+          "letter": "C",
+          "text": "রক্তাক্ত প্রান্তর"
+        },
+        {
+          "letter": "D",
+          "text": "মুখরা রমণী বশীকরণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মুখরা রমণী বশীকরণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-123",
+      "questionText": "কোন বাক্যটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিঠুর কোনো ভৌগোলিক জ্ঞান নেই"
+        },
+        {
+          "letter": "B",
+          "text": "হিমালয় পর্বত দুর্লঙ্ঘনীয়"
+        },
+        {
+          "letter": "C",
+          "text": "গড্ডালিকা প্রবাহে গা ভাসিয়ো না"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাক্ষর লোক মাত্রই শিক্ষিত নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মিঠুর কোনো ভৌগোলিক জ্ঞান নেই’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-124",
+      "questionText": "‘এ-যে আমাদের চেনালোক’ – চেনা কোন পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "B",
+          "text": "অব্যয়"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "বিশেষণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বিশেষণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-125",
+      "questionText": "কোনটি জসীমউদ্দীনের নাটক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাখালী"
+        },
+        {
+          "letter": "B",
+          "text": "মাটির কান্না"
+        },
+        {
+          "letter": "C",
+          "text": "বেদের মেয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "বোবা কাহিনী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বেদের মেয়ে’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-157",
+      "questionText": "কোনো ধারার n তম পদ n.2n−1 হলে ধারাটির প্রথম পাঁচটি পদের যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "129"
+        },
+        {
+          "letter": "B",
+          "text": "152"
+        },
+        {
+          "letter": "C",
+          "text": "98"
+        },
+        {
+          "letter": "D",
+          "text": "106"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘129’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-RAIL-071",
+      "questionText": "বেগম রোকেয়া সাখাওয়াত হোসেন রচিত গ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পল্লী সমাজ"
+        },
+        {
+          "letter": "B",
+          "text": "শেষ প্রশ্ন"
+        },
+        {
+          "letter": "C",
+          "text": "পদ্মরাগ"
+        },
+        {
+          "letter": "D",
+          "text": "পরিণীতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পদ্মরাগ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-074",
+      "questionText": "‘তামার বিষ’ বাগধারাটির অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষণস্থায়ী বস্তু"
+        },
+        {
+          "letter": "B",
+          "text": "অর্থের কু প্রভাব"
+        },
+        {
+          "letter": "C",
+          "text": "তীব্র জালা"
+        },
+        {
+          "letter": "D",
+          "text": "অসম্ভব বস্তু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অর্থের কু প্রভাব’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-084",
+      "questionText": "‘নকশী কাঁথার মাঠ’ কাব্যের নায়িকার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধুমালা"
+        },
+        {
+          "letter": "B",
+          "text": "রুপাই"
+        },
+        {
+          "letter": "C",
+          "text": "সাজু"
+        },
+        {
+          "letter": "D",
+          "text": "দুলী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সাজু’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-086",
+      "questionText": "এক কথায় প্রকাশ করুন ‘হাতির ডাক’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগ্রিন"
+        },
+        {
+          "letter": "B",
+          "text": "বৃংহতি"
+        },
+        {
+          "letter": "C",
+          "text": "হ্রেষা"
+        },
+        {
+          "letter": "D",
+          "text": "কেকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বৃংহতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-093",
+      "questionText": "Shallow এর বিপরীত অর্থবোধক (antonym) শব্দ",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deep"
+        },
+        {
+          "letter": "B",
+          "text": "Small"
+        },
+        {
+          "letter": "C",
+          "text": "Long"
+        },
+        {
+          "letter": "D",
+          "text": "Heavy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Deep’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-101",
+      "questionText": "‘লাঠালাঠি’ কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাণি"
+        },
+        {
+          "letter": "B",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যতিহার বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ব্যতিহার বহুব্রীহি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-105",
+      "questionText": "চর্যাপদে সবচেয়ে বেশি পদ রচনা করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লুইপা"
+        },
+        {
+          "letter": "B",
+          "text": "শরপা"
+        },
+        {
+          "letter": "C",
+          "text": "কাহ্নপা"
+        },
+        {
+          "letter": "D",
+          "text": "ভুসুকপা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কাহ্নপা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-107",
+      "questionText": "‘নাটিকা’ কোন অর্থে স্ত্রীবাচক শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মর্মার্থে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষুদ্রার্থে"
+        },
+        {
+          "letter": "C",
+          "text": "বৃহদার্থে"
+        },
+        {
+          "letter": "D",
+          "text": "বিপরীতার্থে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ক্ষুদ্রার্থে’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-111",
+      "questionText": "‘পদ্মাবতী’ কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৈয়দ সুলতান"
+        },
+        {
+          "letter": "B",
+          "text": "শাহ মুহাম্মদ সগীর"
+        },
+        {
+          "letter": "C",
+          "text": "আব্দুল হাকিম"
+        },
+        {
+          "letter": "D",
+          "text": "আলাওল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘আলাওল’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-114",
+      "questionText": "‘নাবিক’ শব্দের সন্ধি বিচ্ছেদ হরো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নৌ + ইক"
+        },
+        {
+          "letter": "B",
+          "text": "নবৌ + ইক"
+        },
+        {
+          "letter": "C",
+          "text": "নবো + ইক"
+        },
+        {
+          "letter": "D",
+          "text": "না + বিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘নৌ + ইক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-115",
+      "questionText": "কোনটি সমার্থক শব্দ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্দেশ"
+        },
+        {
+          "letter": "B",
+          "text": "সংবাদ"
+        },
+        {
+          "letter": "C",
+          "text": "বার্তা"
+        },
+        {
+          "letter": "D",
+          "text": "গুজব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘গুজব’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-118",
+      "questionText": "‘চাতুর্য’ শব্দের বিশেষণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুরতা"
+        },
+        {
+          "letter": "B",
+          "text": "চতুরালি"
+        },
+        {
+          "letter": "C",
+          "text": "চতুর"
+        },
+        {
+          "letter": "D",
+          "text": "চৈতন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘চতুর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-120",
+      "questionText": "Passion এর সমার্থক (Synonym) শব্দ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Despise"
+        },
+        {
+          "letter": "B",
+          "text": "Love"
+        },
+        {
+          "letter": "C",
+          "text": "Zeal"
+        },
+        {
+          "letter": "D",
+          "text": "Fanatic"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Zeal’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-124",
+      "questionText": "‘অমৃত’ এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরল"
+        },
+        {
+          "letter": "B",
+          "text": "বিষাক্ত"
+        },
+        {
+          "letter": "C",
+          "text": "তিক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "বিরল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘গরল’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-128",
+      "questionText": "‘দশে মিলি করি কাজ’- এখানে ’দশে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃকারকে ৭মী"
+        },
+        {
+          "letter": "B",
+          "text": "সম্প্রদান কারকে ৭মী"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তৃকারকে ২য়া"
+        },
+        {
+          "letter": "D",
+          "text": "কর্তৃকারকে ৪ র্থী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কর্তৃকারকে ৭মী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-129",
+      "questionText": "এক কথায় প্রকাশ করুন- ‘অক্ষির সমীপে’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "পরোক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "নিরপেক্ষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সমক্ষ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-130",
+      "questionText": "রাজা রামমোহন রচিত বাংলা ব্যাকরণের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৌড়ীয় ব্যাকরণ"
+        },
+        {
+          "letter": "B",
+          "text": "ভাষা ও ব্যাকরণ"
+        },
+        {
+          "letter": "C",
+          "text": "বর্ণ পরিচয়"
+        },
+        {
+          "letter": "D",
+          "text": "সরল বাংলা ব্যাকরণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘গৌড়ীয় ব্যাকরণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-135",
+      "questionText": "কোনটি বহুবচনজ্ঞাপক শব্দ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "মহল"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষেত্র"
+        },
+        {
+          "letter": "D",
+          "text": "দাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ক্ষেত্র’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-136",
+      "questionText": "কোনটি দন্ত বর্ণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঙ"
+        },
+        {
+          "letter": "B",
+          "text": "প"
+        },
+        {
+          "letter": "C",
+          "text": "ছ"
+        },
+        {
+          "letter": "D",
+          "text": "দ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-141",
+      "questionText": "দেশে তৃতীয় লিঙ্গের মোট ভোটার কতজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৩৪ জন"
+        },
+        {
+          "letter": "B",
+          "text": "১৫২০ জন"
+        },
+        {
+          "letter": "C",
+          "text": "১৯২৭ জন"
+        },
+        {
+          "letter": "D",
+          "text": "১৩২০ জন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১২৩৪ জন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-143",
+      "questionText": "কোনটি সমার্থক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বারিধি"
+        },
+        {
+          "letter": "B",
+          "text": "বারীশ"
+        },
+        {
+          "letter": "C",
+          "text": "সুধাকর"
+        },
+        {
+          "letter": "D",
+          "text": "রত্নাকর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সুধাকর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-145",
+      "questionText": "‘বাগধারা’ কোথায় আলোচিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধ্বনিতত্ত্বে"
+        },
+        {
+          "letter": "B",
+          "text": "রূপতত্ত্বে"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দতত্ত্বে"
+        },
+        {
+          "letter": "D",
+          "text": "বাক্যতত্ত্বে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বাক্যতত্ত্বে’। [ব্যাখ্যা: অপশনে অর্থতত্ত্ব থাকলে সঠিক উত্তর হবে অর্থতত্ত্ব। ]।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-154",
+      "questionText": "সাহিত্যে নোবেল পুরস্কার প্রত্যাখান করেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পার্ল এস বাক"
+        },
+        {
+          "letter": "B",
+          "text": "জ্য পল সাত্রে"
+        },
+        {
+          "letter": "C",
+          "text": "সল বেলো"
+        },
+        {
+          "letter": "D",
+          "text": "কাহলিল জিবরান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘জ্য পল সাত্রে’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-159",
+      "questionText": "কোনটি সৈয়দ ইসমাইল হোসেন সিরাজীর রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রায়নন্দিনী"
+        },
+        {
+          "letter": "B",
+          "text": "অগ্নিপ্রবাহ"
+        },
+        {
+          "letter": "C",
+          "text": "বহ্নিপ্রবাহ"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্রপথিক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘রায়নন্দিনী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-161",
+      "questionText": "মধ্যযুগের বাংলা সাহিত্যের সেরা কবি আব্দুল হাকিমের জন্মস্থান কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সন্দ্বীপ"
+        },
+        {
+          "letter": "B",
+          "text": "কুতুবদিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সন্দ্বীপ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-165",
+      "questionText": "সনেটের আদি কবি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকেল মধুসূদন দত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "পেত্রার্ক"
+        },
+        {
+          "letter": "C",
+          "text": "টলস্তয়"
+        },
+        {
+          "letter": "D",
+          "text": "অতুলপ্রসাদ সেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘পেত্রার্ক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-170",
+      "questionText": "‘হিন্দি’ শব্দটি কোন ভাষার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিন্দি"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "তামিল"
+        },
+        {
+          "letter": "D",
+          "text": "ফারসি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ফারসি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-171",
+      "questionText": "কোনটি প্রাদি সমাসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিকূল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিদিন"
+        },
+        {
+          "letter": "C",
+          "text": "পরিভ্রমণ"
+        },
+        {
+          "letter": "D",
+          "text": "গৃহান্তর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পরিভ্রমণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-187",
+      "questionText": "‘তুমি আসবে বলে হে স্বাধীনতা, সখিনা বিবির কপাল ভাঙল।’ এটি কোন ধরনের বাক্যের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিশ্র"
+        },
+        {
+          "letter": "B",
+          "text": "সরল"
+        },
+        {
+          "letter": "C",
+          "text": "যৌগিক"
+        },
+        {
+          "letter": "D",
+          "text": "বিভ্রমপূর্ণ বাক্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মিশ্র’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-192",
+      "questionText": "বাংলা ভাষায় খাটি বাংলা উপসর্গ কতটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৯টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৯টি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২১টি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-193",
+      "questionText": "‘হারিকিরি’ শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রিক্সা"
+        },
+        {
+          "letter": "B",
+          "text": "আত্মরক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "আত্মহত্যা"
+        },
+        {
+          "letter": "D",
+          "text": "হারানো"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘আত্মহত্যা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-198",
+      "questionText": "কোনটি বিমূর্ত বিশেষ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদী"
+        },
+        {
+          "letter": "B",
+          "text": "বই"
+        },
+        {
+          "letter": "C",
+          "text": "সৌন্দর্য"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁঠাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সৌন্দর্য’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-202",
+      "questionText": "‘চারুকলা’ কী ধরনের শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংস্কৃত"
+        },
+        {
+          "letter": "B",
+          "text": "প্রমিত"
+        },
+        {
+          "letter": "C",
+          "text": "সমাসবদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সংস্কৃত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-204",
+      "questionText": "‘ফুলে ফুলে সাজিয়েছে ঘর’- এখানে ‘ফুলে ফুলে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণে তৃতীয়া"
+        },
+        {
+          "letter": "B",
+          "text": "করণে সুপ্তমী"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে সপ্তমী"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণে তৃতীয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘করণে সুপ্তমী’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-205",
+      "questionText": "শিশ ধ্বনি ও উষ্ম ধ্বনির মধ্যে পার্থক্য কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতাসের চাপ"
+        },
+        {
+          "letter": "B",
+          "text": "জিহ্বার অগ্রভাগ হতে উচ্চারণ"
+        },
+        {
+          "letter": "C",
+          "text": "জিহ্বার কম্পন"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বাতাসের চাপ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-002",
+      "questionText": "কোনটি খাটি বাংলা উপসর্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইতি"
+        },
+        {
+          "letter": "B",
+          "text": "অব"
+        },
+        {
+          "letter": "C",
+          "text": "পরি"
+        },
+        {
+          "letter": "D",
+          "text": "অতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ইতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-009",
+      "questionText": "‘পাণিনি’ ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাট্যকার"
+        },
+        {
+          "letter": "B",
+          "text": "কবি"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাকরণবিদ"
+        },
+        {
+          "letter": "D",
+          "text": "শিক্ষক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ব্যাকরণবিদ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-016",
+      "questionText": "লিঙ্গান্তর হয় না এমন শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদ"
+        },
+        {
+          "letter": "B",
+          "text": "শিক্ষক"
+        },
+        {
+          "letter": "C",
+          "text": "কবিরাজ"
+        },
+        {
+          "letter": "D",
+          "text": "ননদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কবিরাজ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-017",
+      "questionText": "‘সনেট’ এ কয়টি চরণ থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৪’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-018",
+      "questionText": "‘পরীক্ষা’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরি + ইক্ষা"
+        },
+        {
+          "letter": "B",
+          "text": "পরি + ঈক্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "পরিঃ + ঈক্ষা"
+        },
+        {
+          "letter": "D",
+          "text": "পরী + ঈক্ষা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘পরি + ঈক্ষা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-026",
+      "questionText": "প্রাচীন যুগের বাংলা সাহিত্যের নিদর্শন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "B",
+          "text": "শ্রীকৃষ্ণকীর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "নাথ সাহিত্য"
+        },
+        {
+          "letter": "D",
+          "text": "চর্যাপদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘চর্যাপদ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-029",
+      "questionText": "‘জঙ্গম’ এর বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থাবর"
+        },
+        {
+          "letter": "B",
+          "text": "অরণ্য"
+        },
+        {
+          "letter": "C",
+          "text": "সমুদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "পর্বত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘স্থাবর’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-032",
+      "questionText": "কোন দুটি অঘোষ ধ্বনি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চ, ছ"
+        },
+        {
+          "letter": "B",
+          "text": "ড, ঢ"
+        },
+        {
+          "letter": "C",
+          "text": "ব, ভ"
+        },
+        {
+          "letter": "D",
+          "text": "দ, ধ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘চ, ছ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-035",
+      "questionText": "‘কাকনিদ্রা’ শব্দটির অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অগভীর সতর্ক নিদ্রা"
+        },
+        {
+          "letter": "B",
+          "text": "গভীর নিদ্রার ন্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "দুশ্চিন্তাগ্রস্থ নিদ্রা"
+        },
+        {
+          "letter": "D",
+          "text": "কাকের নিদ্রার ন্যায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অগভীর সতর্ক নিদ্রা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-053",
+      "questionText": "কোনটি দ্বন্দ্ব সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দম্পতি"
+        },
+        {
+          "letter": "B",
+          "text": "সিংহাসন"
+        },
+        {
+          "letter": "C",
+          "text": "রাজপথ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রভাত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দম্পতি’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-054",
+      "questionText": "‘মজলুম’ শব্দের অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অসহায়"
+        },
+        {
+          "letter": "B",
+          "text": "জনপ্রিয়"
+        },
+        {
+          "letter": "C",
+          "text": "অত্যাচারিত"
+        },
+        {
+          "letter": "D",
+          "text": "বিপদাপন্ন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘অত্যাচারিত’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-056",
+      "questionText": "বাংলা ভাষার স্বরবর্ণ কতটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১১’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-058",
+      "questionText": "চলিত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বলবেন"
+        },
+        {
+          "letter": "B",
+          "text": "বলিলেন"
+        },
+        {
+          "letter": "C",
+          "text": "বলিয়াছিলেন"
+        },
+        {
+          "letter": "D",
+          "text": "বলাইয়াছিলেন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বলবেন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-060",
+      "questionText": "মহাকবি আলাওল কোন যুগের কবি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধ্যযুগ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাচীন যুগ"
+        },
+        {
+          "letter": "C",
+          "text": "আধুনিক যুগ"
+        },
+        {
+          "letter": "D",
+          "text": "স্বর্ণযুগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মধ্যযুগ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-064",
+      "questionText": "‘সমুদ্রে মাছ আছে’- এখানে ‘সমুদ্রে’ কোন কারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মকারক"
+        },
+        {
+          "letter": "B",
+          "text": "করণকারক"
+        },
+        {
+          "letter": "C",
+          "text": "অপদান কারক"
+        },
+        {
+          "letter": "D",
+          "text": "অধিকরণ কারক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অধিকরণ কারক’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-TITAS-019",
+      "questionText": "এক কথায় প্রকাশ করুন : ‘শত্রুকে দমন করে যে’।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শত্রুঘ্ন"
+        },
+        {
+          "letter": "B",
+          "text": "অরিন্দম"
+        },
+        {
+          "letter": "C",
+          "text": "কূজন"
+        },
+        {
+          "letter": "D",
+          "text": "নির্ভীক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অরিন্দম’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-020",
+      "questionText": "‘অশ্বমেধ যজ্ঞ’ বাগধারাটির অর্থ ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘোড়া নিধন"
+        },
+        {
+          "letter": "B",
+          "text": "বিপুল আয়োজন"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্বংস করা"
+        },
+        {
+          "letter": "D",
+          "text": "হত্যাযজ্ঞ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বিপুল আয়োজন’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-021",
+      "questionText": "প্রশ্ন (২৩ – ২৫) শুদ্ধ বানান নির্ণয় করুন :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্বেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "অন্বেষন"
+        },
+        {
+          "letter": "C",
+          "text": "অণ্বেষন"
+        },
+        {
+          "letter": "D",
+          "text": "অণ্বেষণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অন্বেষণ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-022",
+      "questionText": "শুদ্ধ বানান নির্ণয় করুন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেদিপ্যমান"
+        },
+        {
+          "letter": "B",
+          "text": "দেদিপ্যমাণ"
+        },
+        {
+          "letter": "C",
+          "text": "দেদীপ্যমাণ"
+        },
+        {
+          "letter": "D",
+          "text": "দেদীপ্যমান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দেদীপ্যমান’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-023",
+      "questionText": "শুদ্ধ বানান নির্ণয় করুন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কল্যানীয়েসু"
+        },
+        {
+          "letter": "B",
+          "text": "কল্যাণীয়েষু"
+        },
+        {
+          "letter": "C",
+          "text": "কল্যাণিয়েষু"
+        },
+        {
+          "letter": "D",
+          "text": "কল্যানিয়েসু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কল্যাণীয়েষু’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-024",
+      "questionText": "প্রশ্ন (২৬ – ৩০) শব্দের অর্থ নির্ণয় করুন : ২৬. কিরীট",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কীট পতঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "ছুরি"
+        },
+        {
+          "letter": "C",
+          "text": "তলোয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "মুকুট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মুকুট’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-025",
+      "questionText": "শব্দের অর্থ নির্ণয় করুন : অভিনিবেশ",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভিযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "মনোযোগ"
+        },
+        {
+          "letter": "C",
+          "text": "অদ্ভুত"
+        },
+        {
+          "letter": "D",
+          "text": "মারাত্মক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মনোযোগ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-026",
+      "questionText": "শব্দের অর্থ নির্ণয় করুন : পীত",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "B",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "C",
+          "text": "গোলাপি"
+        },
+        {
+          "letter": "D",
+          "text": "শুভ্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘হলুদ’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-027",
+      "questionText": "শব্দের অর্থ নির্ণয় করুন : অমিত",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন্ধুর"
+        },
+        {
+          "letter": "B",
+          "text": "পঙ্কিল"
+        },
+        {
+          "letter": "C",
+          "text": "শত্রু"
+        },
+        {
+          "letter": "D",
+          "text": "অসীম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অসীম’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-028",
+      "questionText": "শব্দের অর্থ নির্ণয় করুন : কুহেলী",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুয়াশা"
+        },
+        {
+          "letter": "B",
+          "text": "রাত্রি"
+        },
+        {
+          "letter": "C",
+          "text": "ঢেউ"
+        },
+        {
+          "letter": "D",
+          "text": "চাদর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কুয়াশা’।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
     }
   ]
 }

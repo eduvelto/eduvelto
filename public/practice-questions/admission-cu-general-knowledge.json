@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 24,
+  "count": 126,
   "questions": [
     {
       "id": "ADMQ-CU051",
@@ -655,6 +655,2760 @@
       "topic": "বাংলাদেশের ভূগোল",
       "difficulty": "medium",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; B unit: Bangla 30, English 30, General Knowledge 40"
+    },
+    {
+      "id": "PYQ-CU-321",
+      "questionText": "জুলাই গণঅভ্যুত্থান অধিদপ্তরের কার্যক্রম পরিচালিত হবে কোন মন্ত্রণালয়ের অধীনে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরাষ্ট্র মন্ত্রণালয়"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্তিযুদ্ধ-বিষয়ক মন্ত্রণালয়"
+        },
+        {
+          "letter": "C",
+          "text": "শিক্ষা মন্ত্রণালয়"
+        },
+        {
+          "letter": "D",
+          "text": "সংস্কৃতি-বিষয়ক মন্ত্রণালয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মুক্তিযুদ্ধ-বিষয়ক মন্ত্রণালয়’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-322",
+      "questionText": "Benelux বলতে কোন দেশগুলোকে বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুইডেন, নরওয়ে, ফিনল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "বেলজিয়াম, নেদারল্যান্ডস, লুক্সেমবার্গ"
+        },
+        {
+          "letter": "C",
+          "text": "চেক প্রজাতন্ত্র, পোল্যান্ড, জার্মানি"
+        },
+        {
+          "letter": "D",
+          "text": "ইংল্যান্ড, আইরিশ প্রজাতন্ত্র, ফ্রান্স"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘বেলজিয়াম, নেদারল্যান্ডস, লুক্সেমবার্গ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-323",
+      "questionText": "বিশ্বের দ্বিতীয় জনবহুল শহর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টোকিও"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "করাচি"
+        },
+        {
+          "letter": "D",
+          "text": "নিউইয়র্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ঢাকা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-324",
+      "questionText": "সুন্দরবনের কত শতাংশ বাংলাদেশে পড়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২ শতাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "৬২ শতাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "৬৮ শতাংশ"
+        },
+        {
+          "letter": "D",
+          "text": "৫৮ শতাংশ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৬২ শতাংশ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-325",
+      "questionText": "'The 100' বইটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মরিস বুকাইলি"
+        },
+        {
+          "letter": "B",
+          "text": "নিকোলাস পি. এগনাইড্স"
+        },
+        {
+          "letter": "C",
+          "text": "এস. পি. হান্টিংটন"
+        },
+        {
+          "letter": "D",
+          "text": "মাইকেল এইচ. হার্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাইকেল এইচ. হার্ট’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-326",
+      "questionText": "কত শতাব্দীতে উপমহাদেশে ইসলামের আবির্ভাব হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নবম"
+        },
+        {
+          "letter": "B",
+          "text": "ষষ্ঠ"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চম"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্টম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘অষ্টম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-327",
+      "questionText": "বাংলাদেশের বর্তমান প্রধান নির্বাচন কমিশনার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এ এম এম নাসির উদ্দিন"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী রকিবউদ্দীন আহমেদ"
+        },
+        {
+          "letter": "C",
+          "text": "কে এম নূরুল হুদা"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী হাবিবুল আউয়াল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘এ এম এম নাসির উদ্দিন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-328",
+      "questionText": "'বেলফোর ঘোষণা' জারি করেছিল কোন দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "C",
+          "text": "জার্মানি"
+        },
+        {
+          "letter": "D",
+          "text": "ইসরায়েল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘যুক্তরাজ্য’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-329",
+      "questionText": "দুর্নীতি দমন কমিশনের পূর্বনাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি দমন কর্তৃপক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতি দমন সংঘ"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্নীতি দমন ব্যুরো"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্নীতি দমন এজেন্সি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দুর্নীতি দমন ব্যুরো’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-330",
+      "questionText": "বাংলাদেশে জাতীয় ঐকমত্য কমিশন গঠন করা হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ মার্চ ২০২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ ডিসেম্বর ২০২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২ ফেব্রুয়ারি ২০২৫"
+        },
+        {
+          "letter": "D",
+          "text": "১০ সেপ্টেম্বর ২০২৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘১২ ফেব্রুয়ারি ২০২৫’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-331",
+      "questionText": "প্রফেসর মুহাম্মদ ইউনূসের নেতৃত্বাধীন অন্তর্বর্তী সরকার কত তারিখে শপথ গ্রহণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ আগস্ট ২০২৪"
+        },
+        {
+          "letter": "B",
+          "text": "৮ আগস্ট ২০২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১০ আগস্ট ২০২৪"
+        },
+        {
+          "letter": "D",
+          "text": "৩ আগস্ট ২০২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘৮ আগস্ট ২০২৪’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-332",
+      "questionText": "কৃত্রিম বুদ্ধিমত্তা কোম্পানি DeepSeek -এর প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিয়াং ওয়েনফাং"
+        },
+        {
+          "letter": "B",
+          "text": "এলন মাস্ক"
+        },
+        {
+          "letter": "C",
+          "text": "মার্ক জুকারবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "স্টিভ জবস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘লিয়াং ওয়েনফাং’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-333",
+      "questionText": "বিশ্বের বৃহত্তম বইমেলা অনুষ্ঠিত হয় কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "C",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্রাঙ্কফুর্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফ্রাঙ্কফুর্ট’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-334",
+      "questionText": "বাংলাদেশের প্রথম সরাসরি নির্বাচিত রাষ্ট্রপতির নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিচারপতি আব্দুস সাত্তার"
+        },
+        {
+          "letter": "B",
+          "text": "বিচারপতি শাহাবুদ্দিন আহমেদ"
+        },
+        {
+          "letter": "C",
+          "text": "আব্দুর রহমান বিশ্বাস"
+        },
+        {
+          "letter": "D",
+          "text": "জিয়াউর রহমান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘জিয়াউর রহমান’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-335",
+      "questionText": "পরিসংখ্যান ব্যুরোর তথ্য অনুযায়ী ২০২৪-২০২৫ অর্থবছরে বাংলাদেশের মাথাপিছু আয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২০ ডলার"
+        },
+        {
+          "letter": "B",
+          "text": "২৫২০ ডলার"
+        },
+        {
+          "letter": "C",
+          "text": "২৮২০ ডলার"
+        },
+        {
+          "letter": "D",
+          "text": "২২২০ ডলার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘২৮২০ ডলার’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-336",
+      "questionText": "কোন মুসলিম নারী সর্বপ্রথম নোবেল পুরস্কার পান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিরিন এবাদি"
+        },
+        {
+          "letter": "B",
+          "text": "মালালা ইউসুফজাই"
+        },
+        {
+          "letter": "C",
+          "text": "বেনজির ভুট্টো"
+        },
+        {
+          "letter": "D",
+          "text": "নার্গিস মোহাম্মদি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘শিরিন এবাদি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-337",
+      "questionText": "'হনুজ দিল্লি দূরঅস্ত (দিল্লি এখনো অনেক দূর)।' -উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হযরত নিজামুদ্দিন আউলিয়া রহ."
+        },
+        {
+          "letter": "B",
+          "text": "হযরত শেখ সাদী রহ."
+        },
+        {
+          "letter": "C",
+          "text": "হযরত শাহজালাল রহ."
+        },
+        {
+          "letter": "D",
+          "text": "হযরত খান জাহান আলী রহ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘হযরত নিজামুদ্দিন আউলিয়া রহ.’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-338",
+      "questionText": "ICESCR -এর পূর্ণরূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Convention on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "B",
+          "text": "International Commission on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "C",
+          "text": "International Covenant on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "D",
+          "text": "International Contract on Economic, Social and Cultural Rights"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘International Covenant on Economic, Social and Cultural Rights’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-339",
+      "questionText": "বাংলাদেশের অন্তর্বর্তীকালীন সরকার কয়টি সংস্কার কমিশন গঠন করেছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘১১’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-340",
+      "questionText": "বিশ্ব ইতিহাসে ১৭৮৯ খ্রিষ্টাব্দ কেন বিখ্যাত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৌরবময় ব্রিটিশ বিপ্লব"
+        },
+        {
+          "letter": "B",
+          "text": "আমেরিকান বিপ্লব"
+        },
+        {
+          "letter": "C",
+          "text": "ফরাসি বিপ্লব"
+        },
+        {
+          "letter": "D",
+          "text": "বাংলাদেশ বিপ্লব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ফরাসি বিপ্লব’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-711",
+      "questionText": "কর্ণফুলী নদীর তলদেশে সদ্য স্থাপিত বঙ্গবন্ধু টানেলের মূল দৈর্ঘ্য (শুধুমাত্র টানেল অংশ) কত কি. মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯.৩৯"
+        },
+        {
+          "letter": "B",
+          "text": "৩.৩২"
+        },
+        {
+          "letter": "C",
+          "text": "৩.৫০"
+        },
+        {
+          "letter": "D",
+          "text": "২.১৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৩.৩২’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-712",
+      "questionText": "বাংলাদেশের জাতীয় সংসদে কোরাম হয় কত জনে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৫"
+        },
+        {
+          "letter": "B",
+          "text": "৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘৬০’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-713",
+      "questionText": "পবিত্র কোরআন কত বৎসর ধরে নাজিল হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "২৩"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘২৩’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-714",
+      "questionText": "হুদাইবিয়ার সন্ধি সম্পাদিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬২৪ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "৬২৮ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "৬২৬ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "৬২৭ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৬২৮ সালে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-715",
+      "questionText": "বাংলাদেশের মুক্তিযুদ্ধে মর্যাদা অনুসারে বীরত্বসূচক খেতাবের ক্ষেত্রে তৃতীয় খেতাব-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীর প্রতীক"
+        },
+        {
+          "letter": "B",
+          "text": "বীর বিক্রম"
+        },
+        {
+          "letter": "C",
+          "text": "বীরশ্রেষ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "বীর উত্তম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বীর বিক্রম’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-716",
+      "questionText": "BRICS-এর সদর দপ্তর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেইজিং"
+        },
+        {
+          "letter": "B",
+          "text": "সাংহাই"
+        },
+        {
+          "letter": "C",
+          "text": "মস্কো"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘কোনোটিই নয়’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-717",
+      "questionText": "রাজু ভাস্কর্য-র স্থপতি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শামীম সিকদার"
+        },
+        {
+          "letter": "B",
+          "text": "শ্যামল চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "রাশা"
+        },
+        {
+          "letter": "D",
+          "text": "হামিদুর রহমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘শ্যামল চৌধুরী’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-718",
+      "questionText": "'সেপ্টেম্বর অন যশোর রোড' কবিতাটির রচয়িতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুন্টার গ্রাস"
+        },
+        {
+          "letter": "B",
+          "text": "খুশবন্ত সিং"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যালেন গিন্সবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "জর্জ হ্যারিসন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘অ্যালেন গিন্সবার্গ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-719",
+      "questionText": "মুক্তিযুদ্ধ ভিত্তিক চলচ্চিত্র সংগ্রাম-এর পরিচালক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাষী নজরুল ইসলাম"
+        },
+        {
+          "letter": "B",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "C",
+          "text": "মোরশেদুল ইসলাম"
+        },
+        {
+          "letter": "D",
+          "text": "তারেক মাসুদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘চাষী নজরুল ইসলাম’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-720",
+      "questionText": "'মুর‍্যাল'-এর অর্থ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোলাজ"
+        },
+        {
+          "letter": "B",
+          "text": "দেয়ালচিত্র"
+        },
+        {
+          "letter": "C",
+          "text": "পাতায় আঁকা চিত্র"
+        },
+        {
+          "letter": "D",
+          "text": "নকশা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘দেয়ালচিত্র’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-721",
+      "questionText": "কোন দেশটি নর্ডিক অঞ্চলভুক্ত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেনমার্ক"
+        },
+        {
+          "letter": "B",
+          "text": "ফিনল্যান্ড"
+        },
+        {
+          "letter": "C",
+          "text": "নরওয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "নেদারল্যান্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘নেদারল্যান্ড’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-675",
+      "questionText": "রদাঁ কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চিত্রশিল্পী"
+        },
+        {
+          "letter": "B",
+          "text": "ভাস্কর"
+        },
+        {
+          "letter": "C",
+          "text": "লেখক"
+        },
+        {
+          "letter": "D",
+          "text": "সংগীতশিল্পী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভাস্কর’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-676",
+      "questionText": "কোন দেশের পতাকার ৪টি পাশ নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শ্রীলংকা"
+        },
+        {
+          "letter": "B",
+          "text": "মালদ্বীপ"
+        },
+        {
+          "letter": "C",
+          "text": "নেপাল"
+        },
+        {
+          "letter": "D",
+          "text": "ভুটান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘নেপাল’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-677",
+      "questionText": "উপমহাদেশের ইংরেজ শাসনের সমাপ্তি ঘটে …..",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৩৫ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৫৭ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৭ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৫৭ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘১৯৪৭ সালে’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-678",
+      "questionText": "'বাংলাদেশের 'জাতীয় পতাকা দিবস' কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "২ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "৩ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "৪ মার্চ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২ মার্চ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-679",
+      "questionText": "ভারত ও বাংলাদেশের মধ্যকার অভিন্ন নদী কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৫২"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৫৪’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-680",
+      "questionText": "'ফোর বি' আন্দোলন কিসের সঙ্গে সম্পর্কিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাষ্ট্র সংস্কার আন্দোলন"
+        },
+        {
+          "letter": "B",
+          "text": "নারীবাদী আন্দোলন"
+        },
+        {
+          "letter": "C",
+          "text": "পরিবেশ আন্দোলন"
+        },
+        {
+          "letter": "D",
+          "text": "শিক্ষা আন্দোলন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘নারীবাদী আন্দোলন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-681",
+      "questionText": "জনশুমারি - ২০২২ অনুযায়ী পুরুষ ও নারীর অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ : ৯৮"
+        },
+        {
+          "letter": "B",
+          "text": "৯৮ : ১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১০২ : ৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯৬ : ১০২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘৯৮ : ১০০’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-682",
+      "questionText": "সম্প্রতি সিরিয়ায় ক্ষমতা দখলকারী সংগঠনের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচ. টি. এস"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্রি সিরিয়ান আর্মি"
+        },
+        {
+          "letter": "C",
+          "text": "এস. এ. এ."
+        },
+        {
+          "letter": "D",
+          "text": "এন. ডি. এফ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘এইচ. টি. এস’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-683",
+      "questionText": "সরকারি চাকরির নিয়োগে কোটার নতুন প্রজ্ঞাপন জারি হয় -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ জুলাই ২০২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৩ জুলাই ২০২৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৪ জুলাই ২০২৪"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ জুলাই ২০২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘২৩ জুলাই ২০২৪’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-644",
+      "questionText": "কোন শহরটি 'হলি সিটি' নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেরুজালেম"
+        },
+        {
+          "letter": "B",
+          "text": "ভ্যাটিকান সিটি"
+        },
+        {
+          "letter": "C",
+          "text": "অযোধ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "অজন্তা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘জেরুজালেম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-645",
+      "questionText": "F হলো Q-এর মা। A হলো F-এর একমাত্র ভাই। E ও F হলো M-এর সন্তান। W হলো M-এর স্বামী। Q হলো B-এর পুত্র। A কীভাবে Q-এর সাথে সম্পর্কযুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মামা"
+        },
+        {
+          "letter": "B",
+          "text": "ভাই"
+        },
+        {
+          "letter": "C",
+          "text": "বাবা"
+        },
+        {
+          "letter": "D",
+          "text": "শ্যালক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘মামা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-646",
+      "questionText": "ট্রান্সপারেন্সি ইন্টারন্যাশনাল কোন দেশভিত্তিক আন্তর্জাতিক সংস্থা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুইডেন"
+        },
+        {
+          "letter": "B",
+          "text": "জার্মানি"
+        },
+        {
+          "letter": "C",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "D",
+          "text": "মার্কিন যুক্তরাষ্ট্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘জার্মানি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-647",
+      "questionText": "নিম্নের কোনটি মুক্তিযুদ্ধের ১ নং সেক্টর ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "C",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "D",
+          "text": "ঢাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘চট্টগ্রাম’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-648",
+      "questionText": "'রেংমিচটা' বাংলাদেশের কোন ক্ষুদ্র নৃ-গোষ্ঠীভুক্ত একটি গোত্রের ভাষা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাক"
+        },
+        {
+          "letter": "B",
+          "text": "হাজং"
+        },
+        {
+          "letter": "C",
+          "text": "ম্রো"
+        },
+        {
+          "letter": "D",
+          "text": "খাসিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘ম্রো’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-649",
+      "questionText": "'জুলাই সনদ' স্বাক্ষরিত হয় কোন তারিখে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ অক্টোবর ২০২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ অক্টোবর ২০২৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৮ অক্টোবর ২০২৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯ অক্টোবর ২০২৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘১৭ অক্টোবর ২০২৫’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-650",
+      "questionText": "নিচের কোনটি মুক্তিযুদ্ধের ইতিহাসভিত্তিক রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "'আমার পূর্ব-বাংলা'"
+        },
+        {
+          "letter": "B",
+          "text": "সূর্যদীঘল বাড়ি"
+        },
+        {
+          "letter": "C",
+          "text": "অপরাজিত"
+        },
+        {
+          "letter": "D",
+          "text": "উপমহাদেশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘উপমহাদেশ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-651",
+      "questionText": "বাংলায় মোঘল শাসনের বিরুদ্ধে সর্বশেষ বিদ্রোহের নায়ক কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশা খাঁ"
+        },
+        {
+          "letter": "B",
+          "text": "মুসা খাঁ"
+        },
+        {
+          "letter": "C",
+          "text": "শামসুদ্দিন গাজী"
+        },
+        {
+          "letter": "D",
+          "text": "খাজা ওসমান খান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘খাজা ওসমান খান’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-652",
+      "questionText": "মানবদেহের দ্বিতীয় সর্বাধিক উপাদান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "কার্বন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘কার্বন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-653",
+      "questionText": "২০২৫-এর বিশ্ব পরিবেশ দিবসের প্রধান থিম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন সংরক্ষণ"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাস্টিক দূষণ"
+        },
+        {
+          "letter": "C",
+          "text": "বায়োডাইভারসিটি"
+        },
+        {
+          "letter": "D",
+          "text": "জল সাশ্রয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘প্লাস্টিক দূষণ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-594",
+      "questionText": "জাতিসংঘের অফিসিয়াল ভাষা কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৬’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-595",
+      "questionText": "মৌমাছির চাষ হলো—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এপিকালচার"
+        },
+        {
+          "letter": "B",
+          "text": "সেরিকালচার"
+        },
+        {
+          "letter": "C",
+          "text": "হর্টিকালচার"
+        },
+        {
+          "letter": "D",
+          "text": "পিসিকালচার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘এপিকালচার’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-596",
+      "questionText": "ওয়ার্ল্ড ওয়াইড ওয়েভের (www) জনক বলা হয় কাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টমলিনসন"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্রেড কোহেন"
+        },
+        {
+          "letter": "C",
+          "text": "টিমোথি জন বার্নাস-লি"
+        },
+        {
+          "letter": "D",
+          "text": "গুগলিয়েলমো মার্কেনি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘টিমোথি জন বার্নাস-লি’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-597",
+      "questionText": "জাতীয় পতাকা ১৯৭১ সালে কোন তারিখে প্রথম উত্তোলিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "৩ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ মার্চ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২ মার্চ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-598",
+      "questionText": "আধুনিক ফুটবল খেলার উৎপত্তি কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রান্সে"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রাজিলে"
+        },
+        {
+          "letter": "C",
+          "text": "ইংল্যান্ড"
+        },
+        {
+          "letter": "D",
+          "text": "হল্যান্ডে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ইংল্যান্ড’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-599",
+      "questionText": "‘আমার ভায়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি, আমি কি ভুলিতে পারি’- এ গানের গীতিকার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবদুল লতিফ"
+        },
+        {
+          "letter": "B",
+          "text": "আসাদ চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "আবদুল গাফফার চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "আলতাফ মাহমুদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘আবদুল গাফফার চৌধুরী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-600",
+      "questionText": "‘চট্টগ্রাম’ প্রাচীন কোন জনপদের অন্তর্ভুক্ত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৌড়"
+        },
+        {
+          "letter": "B",
+          "text": "হরিকেল"
+        },
+        {
+          "letter": "C",
+          "text": "পুণ্ড্র"
+        },
+        {
+          "letter": "D",
+          "text": "তাম্রলিপ্ত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘হরিকেল’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-601",
+      "questionText": "‘প্রান্তিক হ্রদ’ কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাঙ্গামাটি"
+        },
+        {
+          "letter": "B",
+          "text": "বান্দরবান"
+        },
+        {
+          "letter": "C",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "D",
+          "text": "সিলেট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বান্দরবান’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-602",
+      "questionText": "কাজী নজরুল ইসলামকে বাংলাদেশের ‘জাতীয় কবি’ ঘোষণা করে গেজেট প্রকাশিত হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ মে ১৯৭২"
+        },
+        {
+          "letter": "B",
+          "text": "৫ ডিসেম্বর ২০২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১ জানুয়ারি ২০২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২ জানুয়ারি ২০২৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘২ জানুয়ারি ২০২৫’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-603",
+      "questionText": "বাংলাদেশের প্রথম আদমশুমারি হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৪ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৬ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৭ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘১৯৭৪ সালে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-604",
+      "questionText": "মরমী কবি বলা হয় কাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাসন রাজা"
+        },
+        {
+          "letter": "B",
+          "text": "লালন শাহ"
+        },
+        {
+          "letter": "C",
+          "text": "জসিমউদ্দীন"
+        },
+        {
+          "letter": "D",
+          "text": "নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘হাসন রাজা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-605",
+      "questionText": "ডেঙ্গুজ্বরের বাহক কোন মশা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাডিস মশা"
+        },
+        {
+          "letter": "B",
+          "text": "কিউলেক্স মশা"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানোফিলিস মশা"
+        },
+        {
+          "letter": "D",
+          "text": "সব ধরনের মশা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অ্যাডিস মশা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-606",
+      "questionText": "বাংলাদেশের বৃহত্তম ব-দ্বীপ কোন জেলায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোলা"
+        },
+        {
+          "letter": "B",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "C",
+          "text": "বরিশাল"
+        },
+        {
+          "letter": "D",
+          "text": "চট্টগ্রাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভোলা’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-607",
+      "questionText": "ই-মেইল পদ্ধতি চালু করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টিমোথি জন বার্নাস-লি"
+        },
+        {
+          "letter": "B",
+          "text": "রেমন্ড স্যামুয়েল টমলিনসন"
+        },
+        {
+          "letter": "C",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "D",
+          "text": "জন ভন নিউম্যান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘রেমন্ড স্যামুয়েল টমলিনসন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-608",
+      "questionText": "বঙ্গভঙ্গ রদ করা হয় কোন সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১১ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১২ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৪ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯১৭ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘১৯১১ সালে’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-609",
+      "questionText": "যকৃতের রোগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাম"
+        },
+        {
+          "letter": "B",
+          "text": "কলেরা"
+        },
+        {
+          "letter": "C",
+          "text": "টাইফয়েড"
+        },
+        {
+          "letter": "D",
+          "text": "জন্ডিস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘জন্ডিস’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-610",
+      "questionText": "বেলফোর ঘোষণা কোন রাষ্ট্র প্রতিষ্ঠার সাথে জড়িত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিলিস্তিন"
+        },
+        {
+          "letter": "B",
+          "text": "তুরস্ক"
+        },
+        {
+          "letter": "C",
+          "text": "ইসরাইল"
+        },
+        {
+          "letter": "D",
+          "text": "আজারবাইজান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ইসরাইল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-611",
+      "questionText": "ফুটবলের রাজপুত্র কাকে বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যারাডোনা"
+        },
+        {
+          "letter": "B",
+          "text": "মেসি"
+        },
+        {
+          "letter": "C",
+          "text": "পেলে"
+        },
+        {
+          "letter": "D",
+          "text": "রোমারিও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ম্যারাডোনা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-612",
+      "questionText": "অর্থনীতিতে জনসংখ্যা তত্ত্বটির প্রবক্তা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এডাম স্মিথ"
+        },
+        {
+          "letter": "B",
+          "text": "অমর্ত্য সেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্ল মার্কস"
+        },
+        {
+          "letter": "D",
+          "text": "রবার্ট ম্যালথাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘রবার্ট ম্যালথাস’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-613",
+      "questionText": "কোন দেশটি জি-৭ সদস্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চীন"
+        },
+        {
+          "letter": "B",
+          "text": "জাপান"
+        },
+        {
+          "letter": "C",
+          "text": "অস্ট্রেলিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "তুরস্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘জাপান’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-418",
+      "questionText": "In a cricket match between Bangladesh and Australia, you were sitting in seat 567. Your brother was sitting to the right of you in seat 568. Your friend Rahman was sitting left of you. An unknown person was sitting to the left of Rahman. Your another friend Raihan was sitting to the right of your brother. What was the seat number of that unknown person and your friend Raihan?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "569 and 570"
+        },
+        {
+          "letter": "B",
+          "text": "565 and 566"
+        },
+        {
+          "letter": "C",
+          "text": "564 and 565"
+        },
+        {
+          "letter": "D",
+          "text": "565 and 569"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘565 and 569’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-419",
+      "questionText": "Choose the word that is an essential part of the word - Mobile.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Battery"
+        },
+        {
+          "letter": "B",
+          "text": "Charger"
+        },
+        {
+          "letter": "C",
+          "text": "Internet"
+        },
+        {
+          "letter": "D",
+          "text": "Memory Card"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘Battery’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-420",
+      "questionText": "No cat can sing, but some cats can talk, if so then-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Some cats can sing"
+        },
+        {
+          "letter": "B",
+          "text": "All cats can't talk"
+        },
+        {
+          "letter": "C",
+          "text": "All cats can't sing"
+        },
+        {
+          "letter": "D",
+          "text": "None of the above"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘All cats can't sing’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-421",
+      "questionText": "P is older than her cousin Q. On the other hand, Q's brother R is older than P. Q and R visit P's house on the weekends. They usually play a game of monopoly. From the following, find the statement that must be true according to the information given.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Of the three, P is the oldest."
+        },
+        {
+          "letter": "B",
+          "text": "When they play monopoly, R always loses."
+        },
+        {
+          "letter": "C",
+          "text": "Of the three, Q is the youngest."
+        },
+        {
+          "letter": "D",
+          "text": "Both P and Q visit R's house during weekdays."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Of the three, Q is the youngest.’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-422",
+      "questionText": "The word ship is not related with-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "River"
+        },
+        {
+          "letter": "B",
+          "text": "Sea"
+        },
+        {
+          "letter": "C",
+          "text": "Ocean"
+        },
+        {
+          "letter": "D",
+          "text": "Pond"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘Pond’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-423",
+      "questionText": "Which word does not belong to others?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "India"
+        },
+        {
+          "letter": "B",
+          "text": "Pakistan"
+        },
+        {
+          "letter": "C",
+          "text": "Nepal"
+        },
+        {
+          "letter": "D",
+          "text": "Spain"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘Spain’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-424",
+      "questionText": "From the following, choose the pair that best represents a similar relationship to the one expressed as Globe : Hand.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cobbler : Shoe"
+        },
+        {
+          "letter": "B",
+          "text": "Tailor : Suit"
+        },
+        {
+          "letter": "C",
+          "text": "Coat : Pocket"
+        },
+        {
+          "letter": "D",
+          "text": "Socks : Feet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Socks : Feet’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-527",
+      "questionText": "প্রদত্ত বিকল্প হতে বিসদৃশ শব্দটি বের করো",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rectangle"
+        },
+        {
+          "letter": "B",
+          "text": "Circle"
+        },
+        {
+          "letter": "C",
+          "text": "Equation"
+        },
+        {
+          "letter": "D",
+          "text": "Cube"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘Equation’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-528",
+      "questionText": "প্রদত্ত বিকল্প হতে বিসদৃশ শব্দটি বের করো",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Philology"
+        },
+        {
+          "letter": "B",
+          "text": "Dramaturgy"
+        },
+        {
+          "letter": "C",
+          "text": "Clergy"
+        },
+        {
+          "letter": "D",
+          "text": "Physiology"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Clergy’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-529",
+      "questionText": "প্রদত্ত বিকল্প হতে বিসদৃশ শব্দটি বের করো",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Okra"
+        },
+        {
+          "letter": "B",
+          "text": "Eggplant"
+        },
+        {
+          "letter": "C",
+          "text": "Tomato"
+        },
+        {
+          "letter": "D",
+          "text": "Beef"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Beef’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-530",
+      "questionText": "রহমান অনামিকার স্বামীর বাবা। প্রিয়াংকা এবং আহমেদ রহমানের একমাত্র দুই সন্তান। প্রিয়াংকা অনামিকার ননদ। আহমেদ অনামিকার কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিতা"
+        },
+        {
+          "letter": "B",
+          "text": "নাতি"
+        },
+        {
+          "letter": "C",
+          "text": "পুত্র"
+        },
+        {
+          "letter": "D",
+          "text": "স্বামী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘স্বামী’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-531",
+      "questionText": "নিচের কোন দেশটি 'আসিয়ান'-এর সদস্যভুক্ত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিলিপাইন"
+        },
+        {
+          "letter": "B",
+          "text": "চীন"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রুনাই"
+        },
+        {
+          "letter": "D",
+          "text": "সিঙ্গাপুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘চীন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-532",
+      "questionText": "কোনটি সাংবিধানিক প্রতিষ্ঠান নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্বাচন কমিশন"
+        },
+        {
+          "letter": "B",
+          "text": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন"
+        },
+        {
+          "letter": "C",
+          "text": "পাবলিক সার্ভিস কমিশন"
+        },
+        {
+          "letter": "D",
+          "text": "অডিটর-জেনারেল-এর কার্যালয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বিশ্ববিদ্যালয় মঞ্জুরী কমিশন’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-533",
+      "questionText": "CPD-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Central Police Department"
+        },
+        {
+          "letter": "B",
+          "text": "Central Publicity Department"
+        },
+        {
+          "letter": "C",
+          "text": "Centre for Policy Dialogue"
+        },
+        {
+          "letter": "D",
+          "text": "Cyber Police Department"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Centre for Policy Dialogue’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-534",
+      "questionText": "'দি স্পিরিট অব ল' বইটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মন্টেস্কু"
+        },
+        {
+          "letter": "B",
+          "text": "হবস"
+        },
+        {
+          "letter": "C",
+          "text": "জন লক"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘মন্টেস্কু’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-461",
+      "questionText": "মণিপুরী জনগোষ্ঠী বাংলাদেশের কোন জেলায় বসবাস করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাঙ্গাইল"
+        },
+        {
+          "letter": "B",
+          "text": "রংপুর"
+        },
+        {
+          "letter": "C",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "D",
+          "text": "খুলনা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সিলেট’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-462",
+      "questionText": "'ওয়াংগালা' কাদের উৎসব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাঁওতাল"
+        },
+        {
+          "letter": "B",
+          "text": "গারো"
+        },
+        {
+          "letter": "C",
+          "text": "মারমা"
+        },
+        {
+          "letter": "D",
+          "text": "তঞ্চঙ্গ্যা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘গারো’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-463",
+      "questionText": "বাংলাদেশের বর্তমান প্রধান নির্বাচন কমিশনার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাজী রকিবউদ্দীন আহমেদ"
+        },
+        {
+          "letter": "B",
+          "text": "কে এম নুরুল হুদা"
+        },
+        {
+          "letter": "C",
+          "text": "এ এম এম নাসির উদ্দিন"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী হাবিবুল আউয়াল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘এ এম এম নাসির উদ্দিন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-464",
+      "questionText": "বেনেলাক্স (Benelux) বলতে কোন দেশগুলোকে বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুইডেন, নরওয়ে, ফিনল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "চেক প্রজাতন্ত্র, পোল্যান্ড, জার্মানি"
+        },
+        {
+          "letter": "C",
+          "text": "বেলজিয়াম, নেদারল্যান্ডস, লুক্সেমবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "ইংল্যান্ড, আইরিশ প্রজাতন্ত্র, ফ্রান্স"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বেলজিয়াম, নেদারল্যান্ডস, লুক্সেমবার্গ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-465",
+      "questionText": "বাংলাদেশে জাতীয় ঐকমত্য কমিশন গঠন করা হয় কবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ মার্চ ২০২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ ডিসেম্বর ২০২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২ ফেব্রুয়ারি ২০২৫"
+        },
+        {
+          "letter": "D",
+          "text": "১০ সেপ্টেম্বর ২০২৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১২ ফেব্রুয়ারি ২০২৫’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-466",
+      "questionText": "'বেলফোর ঘোষণা' জারি করেছিল কোন দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "C",
+          "text": "জার্মানি"
+        },
+        {
+          "letter": "D",
+          "text": "ইসরায়েল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘যুক্তরাজ্য’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-467",
+      "questionText": "বিশ্বের দ্বিতীয় জনবহুল শহর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টোকিও"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "C",
+          "text": "করাচি"
+        },
+        {
+          "letter": "D",
+          "text": "নিউইয়র্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ঢাকা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-468",
+      "questionText": "ICESCR-এর পূর্ণরূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Convention on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "B",
+          "text": "International Covenant on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "C",
+          "text": "International Commission on Economic, Social and Cultural Rights"
+        },
+        {
+          "letter": "D",
+          "text": "International Contract on Economic, Social and Cultural Rights"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘International Covenant on Economic, Social and Cultural Rights’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-469",
+      "questionText": "কত শতাব্দীতে ভারতীয় উপমহাদেশে ইসলামের আবির্ভাব হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নবম"
+        },
+        {
+          "letter": "B",
+          "text": "যষ্ঠ"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চম"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্টম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অষ্টম’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-470",
+      "questionText": "বিশ্বের বৃহত্তম বইমেলা অনুষ্ঠিত হয় কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্রাঙ্কফার্ট"
+        },
+        {
+          "letter": "C",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "D",
+          "text": "নিউইয়র্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘ফ্রাঙ্কফার্ট’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-471",
+      "questionText": "\"হনুজ দিল্লি দুরঅন্ত (দিল্লি এখনো অনেক দূর)। \"উক্তিটি কার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হযরত শেখ সাদী রহ."
+        },
+        {
+          "letter": "B",
+          "text": "হযরত শাহজালাল রহ."
+        },
+        {
+          "letter": "C",
+          "text": "হযরত নিজামুদ্দিন আউলিয়া রহ."
+        },
+        {
+          "letter": "D",
+          "text": "হযরত খান জাহান আলী রহ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘হযরত নিজামুদ্দিন আউলিয়া রহ.’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-472",
+      "questionText": "পরিসংখ্যান ব্যুরোর তথ্য অনুযায়ী ২০২৪-২০২৫ অর্থবছরে বাংলাদেশের মাথাপিছু আয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২০ ডলার"
+        },
+        {
+          "letter": "B",
+          "text": "২৫২০ ডলার"
+        },
+        {
+          "letter": "C",
+          "text": "২২২০ ডলার"
+        },
+        {
+          "letter": "D",
+          "text": "২৮২০ ডলার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘২৮২০ ডলার’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-473",
+      "questionText": "'The 100' বইটি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকেল এইচ. হার্ট"
+        },
+        {
+          "letter": "B",
+          "text": "মরিস বুকাইলি"
+        },
+        {
+          "letter": "C",
+          "text": "নিকোলাস পি. এগনাইট্স"
+        },
+        {
+          "letter": "D",
+          "text": "এস. পি. হান্টিংটন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাইকেল এইচ. হার্ট’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-474",
+      "questionText": "জুলাই গণঅভ্যুত্থান অধিদপ্তরের কার্যক্রম পরিচালিত হবে কোন মন্ত্রণালয়ের অধীনে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বরাষ্ট্র মন্ত্রণালয়"
+        },
+        {
+          "letter": "B",
+          "text": "মুক্তিযুদ্ধ-বিষয়ক মন্ত্রণালয়"
+        },
+        {
+          "letter": "C",
+          "text": "শিক্ষা মন্ত্রণালয়"
+        },
+        {
+          "letter": "D",
+          "text": "সংস্কৃতি-বিষয়ক মন্ত্রণালয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘মুক্তিযুদ্ধ-বিষয়ক মন্ত্রণালয়’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-475",
+      "questionText": "বাংলাদেশের প্রথম সরাসরি নির্বাচিত রাষ্ট্রপতির নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিচারপতি আব্দুস সাত্তার"
+        },
+        {
+          "letter": "B",
+          "text": "বিচারপতি শাহাবুদ্দিন আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "জিয়াউর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "আব্দুর রহমান বিশ্বাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘জিয়াউর রহমান’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-476",
+      "questionText": "দুর্নীতি দমন কমিশনের পূর্বনাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুর্নীতি দমন কর্তৃপক্ষ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্নীতি দমন সংঘ"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্নীতি দমন এজেন্সি"
+        },
+        {
+          "letter": "D",
+          "text": "দুর্নীতি দমন ব্যুরো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দুর্নীতি দমন ব্যুরো’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-477",
+      "questionText": "কোন মুসলিম নারী সর্বপ্রথম নোবেল পুরষ্কার পান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মালালা ইউসুফজাঈ"
+        },
+        {
+          "letter": "B",
+          "text": "শিরিন এবাদি"
+        },
+        {
+          "letter": "C",
+          "text": "বেনজির ভুট্টো"
+        },
+        {
+          "letter": "D",
+          "text": "নার্গিস মোহাম্মদি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘শিরিন এবাদি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

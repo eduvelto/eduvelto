@@ -4,10 +4,631 @@
   "kind": "practice",
   "exam": "ministries",
   "examBn": "মন্ত্রণালয়",
-  "subject": "English",
-  "subjectBn": "ইংরেজি",
-  "count": 542,
+  "subject": "english",
+  "subjectBn": "english",
+  "count": 565,
   "questions": [
+    {
+      "id": "PYQ-BPSC25-041",
+      "questionText": "The problem is anything but easy. Here 'but' is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "conjunction"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "preposition"
+        },
+        {
+          "letter": "D",
+          "text": "pronoun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘preposition’। Anything but মানে 'মোটেও না', অর্থাৎ The problem is anything but easy মানে সমস্যাটি মোটেই সহজ নয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-042",
+      "questionText": "Besides looting all the valuables, the hoodlum also stabbed the pedestrian violently. – This is an example of a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "simple sentence"
+        },
+        {
+          "letter": "B",
+          "text": "complex sentence"
+        },
+        {
+          "letter": "C",
+          "text": "compound sentence"
+        },
+        {
+          "letter": "D",
+          "text": "optative sentence"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘simple sentence’। বাক্যটিতে finite verb একটিই, stabbed; Besides looting all the valuables একটি phrase (preposition + gerund), এতে subject বা finite verb নেই।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-043",
+      "questionText": "Choose the correct sentence from the following :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I prohibited him to go there."
+        },
+        {
+          "letter": "B",
+          "text": "I prohibited to his going there."
+        },
+        {
+          "letter": "C",
+          "text": "I prohibited him from going there."
+        },
+        {
+          "letter": "D",
+          "text": "I prhibited his going there."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘I prohibited him from going there.’। Prohibit-এর পরে ব্যক্তি, তারপর from + verb-ing বসে: prohibit someone from doing something। তাই I prohibited him from going there শুদ্ধ।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-044",
+      "questionText": "Which one is the correct spelling?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "assasination"
+        },
+        {
+          "letter": "B",
+          "text": "aquarium"
+        },
+        {
+          "letter": "C",
+          "text": "armatur"
+        },
+        {
+          "letter": "D",
+          "text": "assylum"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুদ্ধ বানান aquarium, অর্থ মাছ বা জলজ প্রাণী রাখার কাচের পাত্র বা জাদুঘর। বাকিগুলোর শুদ্ধ রূপ: assassination (হত্যা; দুই জায়গায় ss), armature (মোটরের ঘূর্ণায়মান অংশ; শেষে e), আর asylum (আশ্রয়; একটি s)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-045",
+      "questionText": "\"There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.\"– This line has been quoted from Shakespeare's —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "B",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "C",
+          "text": "King Lear"
+        },
+        {
+          "letter": "D",
+          "text": "Measure for Measure"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy' উক্তিটি শেক্সপিয়ারের 'Hamlet' নাটকের (Act 1, Scene 5)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-046",
+      "questionText": "The supervisor knows when the bus will depart from the terminal. The underlined clause is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective clause"
+        },
+        {
+          "letter": "B",
+          "text": "adverbial clause"
+        },
+        {
+          "letter": "C",
+          "text": "independent clause"
+        },
+        {
+          "letter": "D",
+          "text": "noun clause"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘noun clause’। When the bus will depart from the terminal অংশটি verb knows-এর object, অর্থাৎ supervisor কী জানে, তার উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-047",
+      "questionText": "The number of COVID-19 related deaths —.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "are overwhelming the world"
+        },
+        {
+          "letter": "B",
+          "text": "have overwhelmed the world"
+        },
+        {
+          "letter": "C",
+          "text": "has overwhelmed the world"
+        },
+        {
+          "letter": "D",
+          "text": "has been overwhelmed the world"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "The number of + বহুবচন noun মানে 'সংখ্যাটি', যা একবচন subject, তাই verb একবচন হয়: The number of COVID-19 related deaths has overwhelmed the world।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-048",
+      "questionText": "Choose the correct antonym of the word 'macho':",
+      "options": [
+        {
+          "letter": "A",
+          "text": "arrogant"
+        },
+        {
+          "letter": "B",
+          "text": "haughty"
+        },
+        {
+          "letter": "C",
+          "text": "modest"
+        },
+        {
+          "letter": "D",
+          "text": "machismo"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Macho মানে পুরুষালি শক্তি আর দম্ভ জাহির করা, আক্রমণাত্মক আত্মম্ভরিতা দেখানো। এর বিপরীত modest, অর্থাৎ বিনয়ী, যে নিজেকে জাহির করে না।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-049",
+      "questionText": "A burnt child dreads the fire. Here 'burnt' is a—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "past participle"
+        },
+        {
+          "letter": "C",
+          "text": "finite verbs"
+        },
+        {
+          "letter": "D",
+          "text": "present participle"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘past participle’। A burnt child dreads the fire বাক্যে burnt শব্দটি noun child-কে বিশেষিত করছে, অর্থাৎ যে শিশু পুড়েছে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-050",
+      "questionText": "Come on, it's time to go home. Here \"home\" is a/an —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun"
+        },
+        {
+          "letter": "B",
+          "text": "adjective"
+        },
+        {
+          "letter": "C",
+          "text": "adverb"
+        },
+        {
+          "letter": "D",
+          "text": "verb"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Home এখানে কোথায় যাব তা বোঝাচ্ছে, তাই এটি adverb of place। Go home বাক্যে home ক্রিয়া ‘go’-কে বর্ণনা করছে, কোনো noun নয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-051",
+      "questionText": "The noun form of 'replete' is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "repletation"
+        },
+        {
+          "letter": "B",
+          "text": "repletance"
+        },
+        {
+          "letter": "C",
+          "text": "replecacy"
+        },
+        {
+          "letter": "D",
+          "text": "repletion"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Replete (adjective) মানে পরিপূর্ণ বা ভরপুর, যেমন a book replete with examples। এর noun রূপ repletion, অর্থ পরিপূর্ণতা বা অতিরিক্ত ভরাট অবস্থা।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-052",
+      "questionText": "\"A way of speaking or writing that makes something sound better or more exciting than it really is.\" – this can be the best definition of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "oxymoron"
+        },
+        {
+          "letter": "B",
+          "text": "synecdoche"
+        },
+        {
+          "letter": "C",
+          "text": "sarcasm"
+        },
+        {
+          "letter": "D",
+          "text": "hyperbole"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘hyperbole’। Hyperbole হলো এমন কথা বলা বা লেখার ধরন, যাতে কোনো কিছু আসলের চেয়ে বেশি ভালো বা বড় করে দেখানো হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-053",
+      "questionText": "She's mad — me for being late.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to"
+        },
+        {
+          "letter": "B",
+          "text": "towards"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "against"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Mad কে রাগান্বিত অর্থে ব্যবহার করলে ব্যক্তির আগে preposition at বসে: She's mad at me for being late, অর্থাৎ দেরি করায় সে আমার ওপর রেগে আছে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-054",
+      "questionText": "Macbeth killed the king. He was arrested on the charge of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "patricide"
+        },
+        {
+          "letter": "B",
+          "text": "regicide"
+        },
+        {
+          "letter": "C",
+          "text": "fratricide"
+        },
+        {
+          "letter": "D",
+          "text": "homicide"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রাজা হত্যাকে regicide বলে (ল্যাটিন rex = রাজা)। ম্যাকবেথ রাজা ডানকানকে হত্যা করে, তাই তার অপরাধ regicide।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-055",
+      "questionText": "Which of the following nouns has two plural forms?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "father"
+        },
+        {
+          "letter": "B",
+          "text": "mother"
+        },
+        {
+          "letter": "C",
+          "text": "sister"
+        },
+        {
+          "letter": "D",
+          "text": "brother"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Brother-এর দুটি বহুবচন রূপ আছে: brothers (একই মা-বাবার সন্তান অর্থে) আর brethren (একই ধর্ম বা সংগঠনের সদস্য অর্থে)।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-056",
+      "questionText": "Complete the following proverb : Fools rush in where —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an angel fears to tread"
+        },
+        {
+          "letter": "B",
+          "text": "all angels fear to tread"
+        },
+        {
+          "letter": "C",
+          "text": "every angel fears to tread"
+        },
+        {
+          "letter": "D",
+          "text": "angels fear to tread"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রবাদটির পূর্ণ রূপ Fools rush in where angels fear to tread। এটি আলেকজান্ডার পোপের 'An Essay on Criticism' (১৭১১) থেকে এসেছে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-057",
+      "questionText": "All collective nouns are — gender.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "masculine"
+        },
+        {
+          "letter": "B",
+          "text": "feminine"
+        },
+        {
+          "letter": "C",
+          "text": "common"
+        },
+        {
+          "letter": "D",
+          "text": "neuter"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Collective noun হলো দলবাচক বিশেষ্য, যেমন class, team, army, family, committee। ইংরেজি ব্যাকরণে দলকে একটি একক বস্তু হিসেবে ধরা হয়, পুরুষ বা নারী হিসেবে নয়, তাই collective noun-কে neuter gender ধরা হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-058",
+      "questionText": "\"She enjoyed herself immensely at the party.\" Which of the following options is the closest to the above sentence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She had a terrific time at the party."
+        },
+        {
+          "letter": "B",
+          "text": "She had a terrible time at the party."
+        },
+        {
+          "letter": "C",
+          "text": "She had a horrible time at the party."
+        },
+        {
+          "letter": "D",
+          "text": "She had a horrific time at the party."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘She had a terrific time at the party.’। Enjoyed herself immensely মানে সে পার্টিতে দারুণ আনন্দ পেয়েছে। terrific শব্দের প্রচলিত অর্থ চমৎকার বা দারুণ, তাই She had a terrific time at the party সবচেয়ে কাছের অর্থ দেয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-059",
+      "questionText": "Which of the following is a synonym of “diminutive”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "petite"
+        },
+        {
+          "letter": "B",
+          "text": "large"
+        },
+        {
+          "letter": "C",
+          "text": "pigmy"
+        },
+        {
+          "letter": "D",
+          "text": "short"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Diminutive মানে খুব ছোট আকারের। এর সবচেয়ে কাছের সমার্থক petite, অর্থাৎ ছোটখাটো, বিশেষ করে ছোট গড়নের মানুষ বোঝাতে।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-060",
+      "questionText": "Complete the sentence: \"If I had much money, I —\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "would build an orphanage"
+        },
+        {
+          "letter": "B",
+          "text": "would have built an orphanage"
+        },
+        {
+          "letter": "C",
+          "text": "might have built an orphanage"
+        },
+        {
+          "letter": "D",
+          "text": "should have built an orphanage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "If-অংশে past indefinite (had) থাকলে এটি দ্বিতীয় ধরনের শর্তবাক্য, যা বর্তমানের অবাস্তব কল্পনা বোঝায়; মূল অংশে would + verb-এর মূল রূপ বসে: If I had much money, I would build an orphanage।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-061",
+      "questionText": "Change into indirect speech : \"Are you alone, my son?\" asked a soft voice close behind me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "What I was doing these alone was asked by a soft voice."
+        },
+        {
+          "letter": "B",
+          "text": "Addressing me as his son a soft voice asked me if I was alone."
+        },
+        {
+          "letter": "C",
+          "text": "A soft voice told me as his son and asked me if I was alone."
+        },
+        {
+          "letter": "D",
+          "text": "A soft voice from my behind asked me if I was alone."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Addressing me as his son a soft voice asked me if I was alone.’। Direct speech-এ my son সম্বোধন থাকলে indirect-এ তা Addressing me as his son-এর মতো phrase দিয়ে প্রকাশ করা হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-062",
+      "questionText": "Intellectual montage is a/an—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mental condition"
+        },
+        {
+          "letter": "B",
+          "text": "film editing technique that juxtaposes contrasting images"
+        },
+        {
+          "letter": "C",
+          "text": "philosophical terminology"
+        },
+        {
+          "letter": "D",
+          "text": "alternative term for a flashback"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘film editing technique that juxtaposes contrasting images’। Intellectual montage হলো চলচ্চিত্র সম্পাদনার একটি কৌশল, যেখানে পরস্পরবিরোধী বা ভিন্ন ভিন্ন দৃশ্য পাশাপাশি জুড়ে দর্শকের মনে একটি বিমূর্ত ভাবনা জাগানো হয়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-063",
+      "questionText": "Which of the following verbs changes its base form in past and past participle forms?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "read"
+        },
+        {
+          "letter": "B",
+          "text": "breed"
+        },
+        {
+          "letter": "C",
+          "text": "spread"
+        },
+        {
+          "letter": "D",
+          "text": "hurt"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Breed (প্রজনন করা)-এর রূপ breed–bred–bred, অর্থাৎ past আর past participle-এ মূল রূপ বদলে যায়।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
     {
       "id": "JOBQ-M241",
       "questionText": "He ___ here yesterday. (come)",

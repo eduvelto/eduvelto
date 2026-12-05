@@ -1,0 +1,309 @@
+{
+  "slug": "job-ministries-general-science",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ministries",
+  "examBn": "মন্ত্রণালয়",
+  "subject": "general-science",
+  "subjectBn": "general-science",
+  "count": 11,
+  "questions": [
+    {
+      "id": "PYQ-BPSC25-064",
+      "questionText": "কোন রঙের কাপে চা বেশি সময় গরম থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাদা"
+        },
+        {
+          "letter": "B",
+          "text": "কালো"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "সকল রঙের কাপে সমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সাদা কাপে চা বেশি সময় গরম থাকে। কালো রঙ তাপের ভালো শোষক আর ভালো বিকিরকও, তাই কালো কাপ দ্রুত তাপ ছেড়ে দেয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-065",
+      "questionText": "একটি বড় মাপের ভূমিকম্পের পর কী ঘটার সম্ভাবনা থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলোচ্ছ্বাস"
+        },
+        {
+          "letter": "B",
+          "text": "বন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "ঘূর্ণিঝড়"
+        },
+        {
+          "letter": "D",
+          "text": "সুনামি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সুনামি’। সমুদ্রের তলদেশে বড় ভূমিকম্প হলে সমুদ্রের তলার ভূখণ্ড হঠাৎ উপরে-নিচে সরে যায়। এতে সমুদ্রের বিশাল পরিমাণ পানি নড়ে ওঠে এবং অতি দীর্ঘ তরঙ্গ তৈরি করে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-066",
+      "questionText": "স্বর্ণ গলাতে কোন কোন এসিডের মিশ্রণ ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂SO₄:HCl"
+        },
+        {
+          "letter": "B",
+          "text": "H₂SO₄:HNO₃"
+        },
+        {
+          "letter": "C",
+          "text": "HCl:HNO₃"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনোটি নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘HCl:HNO₃’। স্বর্ণ খুবই নিষ্ক্রিয় ধাতু, তাই এটি সাধারণ কোনো একক এসিডে গলে না। কিন্তু ঘন হাইড্রোক্লোরিক এসিড (HCl) ও ঘন নাইট্রিক এসিড (HNO3) প্রায় 3 : 1 অনুপাতে মেশালে যে মিশ্রণ হয়, তা স্বর্ণকে গলিয়ে ফেলে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-067",
+      "questionText": "কোথায় সাঁতার কাটা সহজ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুইমিং পুলে"
+        },
+        {
+          "letter": "B",
+          "text": "পুকুরে"
+        },
+        {
+          "letter": "C",
+          "text": "নদীতে"
+        },
+        {
+          "letter": "D",
+          "text": "সাগরে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সাগরের পানিতে সাঁতার কাটা সবচেয়ে সহজ, কারণ লবণ মেশানো থাকায় সাগরের পানির ঘনত্ব মিঠা পানির চেয়ে বেশি।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-068",
+      "questionText": "লোহা মাধ্যমে শব্দ বাতাসের তুলনায় কত গুণ দ্রুত চলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "১৮ গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "১২ গুণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৫ গুণ’। শব্দের বেগ নির্ভর করে মাধ্যমের স্থিতিস্থাপকতা ও ঘনত্বের ওপর। কঠিন পদার্থের কণাগুলো খুব কাছাকাছি থাকে, তাই কম্পন দ্রুত ছড়ায়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-069",
+      "questionText": "কোন আলোতে সালোকসংশ্লেষণ সবচেয়ে বেশি পরিমাণে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগুনি"
+        },
+        {
+          "letter": "B",
+          "text": "নীল"
+        },
+        {
+          "letter": "C",
+          "text": "লাল"
+        },
+        {
+          "letter": "D",
+          "text": "হলুদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সালোকসংশ্লেষণে ক্লোরোফিল দৃশ্যমান আলোর লাল ও নীল অংশ সবচেয়ে বেশি শোষণ করে। এর মধ্যে লাল আলোতে সালোকসংশ্লেষণের হার সর্বাধিক হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-070",
+      "questionText": "কোনটি ব্যাকটেরিয়া দ্বারা সৃষ্ট রোগ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেপাটাইটিস"
+        },
+        {
+          "letter": "B",
+          "text": "গনোরিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "কুষ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "টাইফয়েড জ্বর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হেপাটাইটিস যকৃতের প্রদাহ, যার প্রধান কারণ হেপাটাইটিস ভাইরাস (A, B, C, D, E)। তাই এটি ব্যাকটেরিয়াজনিত রোগ নয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-071",
+      "questionText": "কলায় বিদ্যমান প্রধান জৈব অ্যাসিড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সালিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "ম্যালিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "এসিটিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "ল্যাকটিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ম্যালিক অ্যাসিড’। কলায় যেসব জৈব এসিড পাওয়া যায়, তার মধ্যে ম্যালিক এসিড (Malic acid) প্রধান। এটি আপেল, কলা প্রভৃতি ফলে থাকে এবং ফলের স্বাদে হালকা টক ভাব আনে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-072",
+      "questionText": "আলুর একটি জাতের নাম—আরও এসেছে: এনটিআরসিএ ১৭তম শিক্ষক নিবন্ধন (স্কুল পর্যায়-২) ২০২২",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডায়মন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "রূপালি"
+        },
+        {
+          "letter": "C",
+          "text": "ড্রামহেড"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রিশাইল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ডায়মন্ড বাংলাদেশে চাষ হওয়া উন্নত জাতের আলুর নাম। অন্য বিকল্পগুলো আলুর জাত নয়: ড্রামহেড বাঁধাকপির একটি জাত, রূপালি তুলার জাত এবং ব্রিশাইল ধানের উন্নত জাত।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-073",
+      "questionText": "ভূপৃষ্ঠে কোন ধাতু সবচেয়ে বেশি পরিমাণে আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালুমিনিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "লোহা"
+        },
+        {
+          "letter": "C",
+          "text": "তামা"
+        },
+        {
+          "letter": "D",
+          "text": "জিংক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পৃথিবীর ভূত্বকে সবচেয়ে বেশি পাওয়া যায় অ্যালুমিনিয়াম (Al), যা মোট ওজনের প্রায় ৮ শতাংশ। ধাতুর মধ্যে এর পরেই আছে লোহা, যা প্রায় ৫ শতাংশ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-074",
+      "questionText": "চাঁদে কোনো বস্তুর ওজন ৩০ কেজি হলে, পৃথিবীতে ঐ বস্তুর ওজন কত কেজি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ কেজি"
+        },
+        {
+          "letter": "B",
+          "text": "৯০ কেজি"
+        },
+        {
+          "letter": "C",
+          "text": "১৮০ কেজি"
+        },
+        {
+          "letter": "D",
+          "text": "২১০ কেজি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৮০ কেজি’। কোনো বস্তুর ওজন হলো তার ওপর পৃথিবী বা চাঁদের মহাকর্ষ বল। চাঁদে মহাকর্ষীয় ত্বরণ পৃথিবীর প্রায় এক-ষষ্ঠাংশ, তাই চাঁদে ওজন পৃথিবীর ওজনের 1/6 অংশ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    }
+  ]
+}

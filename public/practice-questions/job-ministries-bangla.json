@@ -4,10 +4,658 @@
   "kind": "practice",
   "exam": "ministries",
   "examBn": "মন্ত্রণালয়",
-  "subject": "Bangla",
-  "subjectBn": "বাংলা",
-  "count": 124,
+  "subject": "bangla",
+  "subjectBn": "bangla",
+  "count": 148,
   "questions": [
+    {
+      "id": "PYQ-BPSC25-001",
+      "questionText": "'পঞ্চপাণ্ডব' বলা হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিরিশের কবিদের"
+        },
+        {
+          "letter": "B",
+          "text": "চল্লিশের কবিদের"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চাশের কবিদের"
+        },
+        {
+          "letter": "D",
+          "text": "রবীন্দ্রযুগের কবিদের"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘তিরিশের কবিদের’। তিরিশের দশকে রবীন্দ্র-প্রভাবমুক্ত আধুনিক বাংলা কবিতার যে পাঁচজন প্রধান কবি, তাঁদের 'পঞ্চপাণ্ডব' বলা হয়: জীবনানন্দ দাশ, বুদ্ধদেব বসু, সুধীন্দ্রনাথ দত্ত, বিষ্ণু দে আর অমিয় চক্রবর্তী।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-002",
+      "questionText": "'স্বাধীনতা হীনতায় কে বাঁচিতে চায়' চরণটির রচয়িতা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঈশ্বরচন্দ্র গুপ্ত"
+        },
+        {
+          "letter": "B",
+          "text": "হেমচন্দ্র বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "রঙ্গলাল বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "D",
+          "text": "মধুসূদন দত্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'স্বাধীনতা হীনতায় কে বাঁচিতে চায় হে, কে বাঁচিতে চায়' চরণটি রঙ্গলাল বন্দ্যোপাধ্যায়ের 'পদ্মিনী উপাখ্যান' (১৮৫৮) কাব্যের।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-003",
+      "questionText": "'রাজা যায় রাজা আসে' কাব্যগ্রন্থের রচয়িতা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবুল হুসেন"
+        },
+        {
+          "letter": "B",
+          "text": "আবুল হাসান"
+        },
+        {
+          "letter": "C",
+          "text": "আবুল ফজল"
+        },
+        {
+          "letter": "D",
+          "text": "শামসুর রাহমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'রাজা যায় রাজা আসে' (১৯৭২) আবুল হাসানের প্রথম কাব্যগ্রন্থ। তাঁর অন্য কাব্যগ্রন্থ 'যে তুমি হরণ করো' আর 'পৃথক পালঙ্ক'; মাত্র ২৮ বছর বয়সে ১৯৭৫ সালে তিনি মারা যান।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-004",
+      "questionText": "'ডেস্ক' শব্দের উৎস ভাষা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্প্যানিশ"
+        },
+        {
+          "letter": "B",
+          "text": "ইংরেজি"
+        },
+        {
+          "letter": "C",
+          "text": "পর্তুগিজ"
+        },
+        {
+          "letter": "D",
+          "text": "তুর্কি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'ডেস্ক' শব্দটি ইংরেজি desk থেকে বাংলায় এসেছে। বাংলায় আসা আরও কিছু ইংরেজি শব্দ: চেয়ার, টেবিল, স্কুল, কলেজ, অফিস, ব্যাংক।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-005",
+      "questionText": "মীর মশাররফ হোসেনের 'মোসলেম বীরত্ব' কোন ধরনের গ্রন্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "কাব্যগ্রন্থ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রবন্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "নাটক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মীর মশাররফ হোসেনের 'মোসলেম বীরত্ব' (১৯০৭) একটি কাব্যগ্রন্থ, মুসলিম বীরদের কাহিনি নিয়ে লেখা।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-006",
+      "questionText": "মুক্তিযুদ্ধের পটভূমিতে রচিত কাব্যগ্রন্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন্দী শিবির থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "নেকড়ে অরণ্য"
+        },
+        {
+          "letter": "C",
+          "text": "জীবন ও রাজনৈতিক বাস্তবতা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিয়যোদ্ধা প্রিয়তম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'বন্দী শিবির থেকে' (১৯৭২) শামসুর রাহমানের মুক্তিযুদ্ধের পটভূমিতে লেখা কাব্যগ্রন্থ; এর বিখ্যাত কবিতা 'স্বাধীনতা তুমি' আর 'তোমাকে পাওয়ার জন্য, হে স্বাধীনতা'।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-007",
+      "questionText": "কোন বানানটি অশুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবিষ্কার"
+        },
+        {
+          "letter": "B",
+          "text": "পরিষ্কার"
+        },
+        {
+          "letter": "C",
+          "text": "তিরষ্কার"
+        },
+        {
+          "letter": "D",
+          "text": "পুরস্কার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘তিরস্কার’ শব্দের শুদ্ধ বানানে দন্ত্য স থাকে, মূর্ধন্য ষ নয়। তাই ‘তিরষ্কার’ বানানটি অশুদ্ধ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-008",
+      "questionText": "মৌলিক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "B",
+          "text": "কাব্য"
+        },
+        {
+          "letter": "C",
+          "text": "কলম"
+        },
+        {
+          "letter": "D",
+          "text": "পদ্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মৌলিক শব্দ হলো এমন শব্দ, যাকে ভেঙে আলাদা অর্থপূর্ণ অংশে ভাগ করা যায় না। ‘কলম’ এমন শব্দ। কিন্তু ‘কবিতা’, ‘কাব্য’ ও ‘পদ্য’ শব্দগুলো প্রত্যয়যোগে গঠিত, তাই এগুলো সাধিত শব্দ।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-009",
+      "questionText": "'ষ্ণ' যুক্তবর্ণটির মধ্যে রয়েছে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "য্+ঞ"
+        },
+        {
+          "letter": "B",
+          "text": "ষ্+ন"
+        },
+        {
+          "letter": "C",
+          "text": "ঞ+ষ"
+        },
+        {
+          "letter": "D",
+          "text": "ষ্+ণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ষ্+ণ’। 'ষ্ণ' যুক্তবর্ণটি ষ্ + ণ দিয়ে গঠিত, যেমন কৃষ্ণ, তৃষ্ণা, উষ্ণ, বিষ্ণু। ণত্ব বিধান অনুযায়ী ঋ, র, ষ-এর পরে দন্ত্য ন মূর্ধন্য ণ হয়ে যায়, তাই ষ-এর সঙ্গে যুক্ত হলে ণ বসে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-010",
+      "questionText": "'স্বাধীন' এর সন্ধিবিচ্ছেদ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ব + অধীন"
+        },
+        {
+          "letter": "B",
+          "text": "স্বা + অধীন"
+        },
+        {
+          "letter": "C",
+          "text": "স্বা + ধীন"
+        },
+        {
+          "letter": "D",
+          "text": "স্ব + ধীন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সন্ধিবিচ্ছেদ মানে সন্ধি হওয়া শব্দকে আবার আলাদা করা। ‘স্বাধীন’ শব্দটি স্ব + অধীন দিয়ে তৈরি।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-011",
+      "questionText": "কোনটি রবীন্দ্রনাথ ঠাকুরের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুরঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "চতুর্দশী"
+        },
+        {
+          "letter": "C",
+          "text": "চতুষ্কোণ"
+        },
+        {
+          "letter": "D",
+          "text": "চতুষ্পাঠী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'চতুরঙ্গ' (১৯১৬) রবীন্দ্রনাথ ঠাকুরের উপন্যাস; এর চারটি অংশ: জ্যাঠামশায়, শচীশ, দামিনী আর শ্রীবিলাস।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-012",
+      "questionText": "'কোকিল'-এর সমার্থক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহি"
+        },
+        {
+          "letter": "B",
+          "text": "বিধু"
+        },
+        {
+          "letter": "C",
+          "text": "কলকণ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্দু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'কোকিল'-এর সমার্থক শব্দ কলকণ্ঠ, অর্থাৎ যার কণ্ঠ মধুর। কোকিলের আরও সমার্থক: পিক, পরভৃত, বসন্তদূত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-013",
+      "questionText": "রবীন্দ্রনাথ ঠাকুর তাঁর রচিত কোন নাটকটি কাজী নজরুল ইসলামকে উৎসর্গ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিসর্জন"
+        },
+        {
+          "letter": "B",
+          "text": "ডাকঘর"
+        },
+        {
+          "letter": "C",
+          "text": "বসন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অচলায়তন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৯২৩ সালে তাঁর গীতিনাট্য 'বসন্ত' কাজী নজরুল ইসলামকে উৎসর্গ করেন। নজরুল তখন রাজদ্রোহের অভিযোগে আলিপুর জেলে বন্দী ছিলেন; উৎসর্গপত্রে রবীন্দ্রনাথ তাঁকে 'কবি' বলে সম্বোধন করেন।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-014",
+      "questionText": "'নগর পুড়িলে দেবালয় কি এড়ায়?'–উক্তিটি করেছেন—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুকুন্দরাম চক্রবর্তী"
+        },
+        {
+          "letter": "B",
+          "text": "ভারতচন্দ্র রায়গুণাকর"
+        },
+        {
+          "letter": "C",
+          "text": "চণ্ডীদাস"
+        },
+        {
+          "letter": "D",
+          "text": "বড়ু চণ্ডীদাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'নগর পুড়িলে দেবালয় কি এড়ায়?' উক্তিটি ভারতচন্দ্র রায়গুণাকরের 'অন্নদামঙ্গল' কাব্যের। এর অর্থ, শহরে আগুন লাগলে মন্দিরও রক্ষা পায় না; অর্থাৎ সমাজে বিপদ এলে কেউই বাদ যায় না।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-015",
+      "questionText": "'আপনারে বড় বলে, বড় সেই নয়/লোকে যারে বড় বলে, বড় সেই হয়।' কবিতাংশটির রচয়িতা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কামিনী রায়"
+        },
+        {
+          "letter": "B",
+          "text": "সুভাষ মুখোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "সুকান্ত ভট্টাচার্য"
+        },
+        {
+          "letter": "D",
+          "text": "হরিশচন্দ্র মিত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'আপনারে বড় বলে, বড় সেই নয় / লোকে যারে বড় বলে, বড় সেই হয়' চরণ দুটি হরিশচন্দ্র মিত্রের 'বড় কে' কবিতার।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-016",
+      "questionText": "পশুপাখির কাহিনি অবলম্বনে রচিত লোকসাহিত্যকে বলে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপকথা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রতকথা"
+        },
+        {
+          "letter": "C",
+          "text": "রূপকথা"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রাম্যগীতিকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পশুপাখির কাহিনি অবলম্বনে রচিত লোকসাহিত্যকে উপকথা বলে, যেমন বাঘ-শিয়ালের গল্প; এর মধ্য দিয়ে সাধারণত নীতিকথা শেখানো হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-017",
+      "questionText": "'রাজমিস্ত্রী' শব্দের ব্যাসবাক্য—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজার মিস্ত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "মিস্ত্রীর রাজা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজ যে মিস্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "মিস্ত্রী যার রাজা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘রাজমিস্ত্রী’ শব্দের ব্যাসবাক্য ‘মিস্ত্রীর রাজা’, অর্থাৎ মিস্ত্রীদের মধ্যে যে শ্রেষ্ঠ। এখানে ‘রাজ’ শব্দটি শ্রেষ্ঠ অর্থে ব্যবহৃত হয়েছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-018",
+      "questionText": "'Ethics' শব্দের সঠিক পারিভাষিক শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তথ্যচিত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রতকথা"
+        },
+        {
+          "letter": "C",
+          "text": "তথ্যকথা"
+        },
+        {
+          "letter": "D",
+          "text": "নীতিশাস্ত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Ethics শব্দের বাংলা পরিভাষা নীতিশাস্ত্র বা নীতিবিদ্যা, অর্থাৎ ভালো-মন্দ, উচিত-অনুচিত আচরণ নিয়ে আলোচনার শাস্ত্র।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-019",
+      "questionText": "চর্যাপদে কতজন কবির পদ রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১ জন"
+        },
+        {
+          "letter": "B",
+          "text": "২২ জন"
+        },
+        {
+          "letter": "C",
+          "text": "২৩ জন"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ জন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চর্যাপদে ২৪ জন কবির পদ রয়েছে বলে ধরা হয় (কোনো কোনো গবেষক ২৩ জন বলেন)। মোট পদ সাড়ে ছেচল্লিশটি পাওয়া গেছে।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-020",
+      "questionText": "'প্রতীচী' শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্লান"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাচ্য"
+        },
+        {
+          "letter": "C",
+          "text": "মিলন"
+        },
+        {
+          "letter": "D",
+          "text": "ত্যাগ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতীচী মানে পশ্চিম দিক বা পাশ্চাত্য, আর এর বিপরীত প্রাচী বা প্রাচ্য, অর্থাৎ পূর্ব দিক। প্রতীচ্য আর প্রাচ্য শব্দজোড়া দিয়ে পশ্চিমা দেশ আর পূর্বের দেশ বোঝানো হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-021",
+      "questionText": "বঙ্কিমচন্দ্র চট্টোপাধ্যায় রচিত 'বিড়াল' কী ধরনের রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপন্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "কবিতা"
+        },
+        {
+          "letter": "C",
+          "text": "গল্প"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবন্ধ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের 'বিড়াল' একটি রম্য প্রবন্ধ, তাঁর 'কমলাকান্তের দপ্তর' (১৮৭৫) গ্রন্থের অন্তর্ভুক্ত।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-022",
+      "questionText": "মধ্যযুগের বাংলা সাহিত্যের নিদর্শন নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৈষ্ণব পদাবলি"
+        },
+        {
+          "letter": "B",
+          "text": "মঙ্গলকাব্য"
+        },
+        {
+          "letter": "C",
+          "text": "প্রণয়কাব্য"
+        },
+        {
+          "letter": "D",
+          "text": "কথোপকথন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'কথোপকথন' (১৮০১) উইলিয়াম কেরির গদ্যগ্রন্থ, ফোর্ট উইলিয়াম কলেজের পাঠ্য হিসেবে লেখা; এটি আধুনিক যুগের শুরুর দিকের রচনা, মধ্যযুগের নয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-023",
+      "questionText": "'শূন্যপুরাণ' কাব্য কার রচনা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হর্ষবর্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "গোবিন্দদাস"
+        },
+        {
+          "letter": "C",
+          "text": "রামাই পণ্ডিত"
+        },
+        {
+          "letter": "D",
+          "text": "বিপ্রদাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "'শূন্যপুরাণ' রামাই পণ্ডিতের রচনা। এটি ধর্মঠাকুরের পূজাপদ্ধতি নিয়ে লেখা গদ্য-পদ্য মিশ্রিত গ্রন্থ, যা অন্ধকার যুগ বা মধ্যযুগের প্রথম দিকের রচনা বলে ধরা হয়।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-024",
+      "questionText": "'গভীর নিশীথে প্রকৃতি সুপ্ত'– এখানে 'নিশীথে' কোন পদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাম বিশেষণ"
+        },
+        {
+          "letter": "B",
+          "text": "বিশেষ্য"
+        },
+        {
+          "letter": "C",
+          "text": "ভাব বিশেষণ"
+        },
+        {
+          "letter": "D",
+          "text": "সর্বনাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'গভীর নিশীথে প্রকৃতি সুপ্ত' বাক্যে 'নিশীথে' শব্দটি নিশীথ (মধ্যরাত) বিশেষ্যের সঙ্গে 'এ' বিভক্তি যোগে গঠিত, যা সময় বোঝাচ্ছে (অধিকরণ কারক)।",
+      "topic": "Bangla",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
     {
       "id": "JOBQ-M221",
       "questionText": "তৎসম (সংস্কৃত) উপসর্গ কয়টি?",

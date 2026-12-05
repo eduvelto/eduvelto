@@ -1,0 +1,363 @@
+{
+  "slug": "job-ministries-bangladesh-affairs",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ministries",
+  "examBn": "মন্ত্রণালয়",
+  "subject": "bangladesh-affairs",
+  "subjectBn": "bangladesh-affairs",
+  "count": 13,
+  "questions": [
+    {
+      "id": "PYQ-BPSC25-075",
+      "questionText": "ঢাকায় প্রথম শহিদ মিনার তৈরি হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "B",
+          "text": "২৩ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "C",
+          "text": "২৪ ফেব্রুয়ারি ১৯৫২"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ ফেব্রুয়ারি ১৯৫২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৩ ফেব্রুয়ারি ১৯৫২’। ভাষা আন্দোলনের শহিদদের স্মরণে ঢাকায় প্রথম শহিদ মিনার তৈরি হয় ১৯৫২ সালের ২৩ ফেব্রুয়ারি রাতে, ঢাকা মেডিকেল কলেজের ছাত্রদের উদ্যোগে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-076",
+      "questionText": "বাংলাদেশের প্রধান বীজ উৎপাদনকারী প্রতিষ্ঠান—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BARI"
+        },
+        {
+          "letter": "B",
+          "text": "BRRI"
+        },
+        {
+          "letter": "C",
+          "text": "BADC"
+        },
+        {
+          "letter": "D",
+          "text": "BINA"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ কৃষি উন্নয়ন করপোরেশন (BADC) দেশের প্রধান সরকারি বীজ উৎপাদন ও বিতরণকারী প্রতিষ্ঠান, যা ১৯৬১ সালে গঠিত হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-077",
+      "questionText": "বাংলাদেশের জলবায়ু কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রান্তীয় ও উপক্রান্তীয় জলবায়ু"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রান্তীয় ও মৌসুমি জলবায়ু"
+        },
+        {
+          "letter": "C",
+          "text": "উপক্রান্তীয় জলবায়ু"
+        },
+        {
+          "letter": "D",
+          "text": "আর্দ্র ক্রান্তীয় জলবায়ু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ক্রান্তীয় ও মৌসুমি জলবায়ু’। বাংলাদেশের জলবায়ু ক্রান্তীয় মৌসুমি জলবায়ু। কর্কটক্রান্তি রেখা দেশের মাঝখান দিয়ে গেছে, তাই এটি ক্রান্তীয় অঞ্চলে; আর মৌসুমি বায়ুর প্রভাবে গ্রীষ্মে প্রচুর বৃষ্টি আর শীতে শুষ্ক আবহাওয়া থাকে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-078",
+      "questionText": "ঢাকা গেইটের নির্মাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শায়েস্তা খান"
+        },
+        {
+          "letter": "B",
+          "text": "মীর জুমলা"
+        },
+        {
+          "letter": "C",
+          "text": "আবদুল গনি"
+        },
+        {
+          "letter": "D",
+          "text": "লর্ড কার্জন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ঢাকা গেট নির্মাণ করেন মোগল সুবাদার মীর জুমলা, সতেরো শতকের ষাটের দশকে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-079",
+      "questionText": "পলাশীর যুদ্ধ কবে হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২ জুন ১৭৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ জুন ১৭৫৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৩ জুন ১৭৫৭"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ জুন ১৭৫৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২৩ জুন ১৭৫৭’। পলাশীর যুদ্ধ হয় ১৭৫৭ সালের ২৩ জুন, মুর্শিদাবাদের কাছে ভাগীরথী নদীর তীরে পলাশীর প্রান্তরে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-080",
+      "questionText": "বাংলাদেশের প্রথম জাতীয় সংসদ নির্বাচন কবে অনুষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ ফেব্রুয়ারি ১৯৭৩"
+        },
+        {
+          "letter": "B",
+          "text": "৭ জানুয়ারি ১৯৭৩"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ ১৯৭৩"
+        },
+        {
+          "letter": "D",
+          "text": "১ এপ্রিল ১৯৭৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৭ মার্চ ১৯৭৩’। বাংলাদেশের প্রথম জাতীয় সংসদ নির্বাচন অনুষ্ঠিত হয় ১৯৭৩ সালের ৭ মার্চ। এতে আওয়ামী লীগ ৩০০ আসনের মধ্যে ২৯৩টি আসনে জয়ী হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-081",
+      "questionText": "বাংলাদেশের প্রথম আদমশুমারি অনুষ্ঠিত হয় কোন সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৬"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্বাধীন বাংলাদেশের প্রথম আদমশুমারি বা জনশুমারি হয় ১৯৭৪ সালে (ফেব্রুয়ারি-মার্চ); তখন জনসংখ্যা ছিল প্রায় ৭ কোটি ১৫ লাখ।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-082",
+      "questionText": "বাংলাদেশের সমতলে সবচেয়ে বেশি জনসংখ্যার কোন নৃ-গোষ্ঠীর বাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মণিপুরি"
+        },
+        {
+          "letter": "B",
+          "text": "গারো"
+        },
+        {
+          "letter": "C",
+          "text": "সাঁওতাল"
+        },
+        {
+          "letter": "D",
+          "text": "বম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশের সমতল অঞ্চলে সবচেয়ে বেশি জনসংখ্যার নৃ-গোষ্ঠী সাঁওতাল। এরা মূলত রাজশাহী, দিনাজপুর, রংপুর, চাঁপাইনবাবগঞ্জ আর নওগাঁ অঞ্চলে বাস করে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-083",
+      "questionText": "বাংলাদেশের ঘোষিত গ্যাসক্ষেত্রের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৭টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫৭টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫৯টি"
+        },
+        {
+          "letter": "D",
+          "text": "২৯টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রশ্নের সময়কার সরকারি হিসাবে (পেট্রোবাংলা) বাংলাদেশে ঘোষিত গ্যাসক্ষেত্র ২৯টি।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-084",
+      "questionText": "বাংলাদেশের ধান গবেষণা ইনস্টিটিউট মোট কয়টি উচ্চ ফলনশীল ধানের উদ্ভাবন করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "১২৬টি"
+        },
+        {
+          "letter": "C",
+          "text": "১২১টি"
+        },
+        {
+          "letter": "D",
+          "text": "১০১টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি) এ পর্যন্ত ১২১টি ধানের জাত উদ্ভাবন করেছে, যার মধ্যে ৮টি হাইব্রিড।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-085",
+      "questionText": "সোমপুর মহাবিহার বাংলার কোন শাসন আমলের স্থাপত্য কীর্তির নিদর্শন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মৌর্য"
+        },
+        {
+          "letter": "B",
+          "text": "পাল"
+        },
+        {
+          "letter": "C",
+          "text": "গুপ্ত"
+        },
+        {
+          "letter": "D",
+          "text": "চন্দ্র"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সোমপুর মহাবিহার পাল আমলের স্থাপত্য কীর্তি। পাল রাজা ধর্মপাল অষ্টম শতকের শেষে নওগাঁর পাহাড়পুরে এটি নির্মাণ করেন।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-086",
+      "questionText": "পাকিস্তান গণপরিষদের অধিবেশনে বাংলাকে রাষ্ট্রভাষা করার প্রথম দাবি কে উত্থাপন করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আব্দুল মতিন"
+        },
+        {
+          "letter": "B",
+          "text": "শহিদ ধীরেন্দ্রনাথ দত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "শেরে বাংলা এ কে ফজলুল হক"
+        },
+        {
+          "letter": "D",
+          "text": "মওলানা ভাসানী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘শহিদ ধীরেন্দ্রনাথ দত্ত’। পাকিস্তান গণপরিষদে বাংলাকে রাষ্ট্রভাষা করার প্রথম দাবি তোলেন কুমিল্লার ধীরেন্দ্রনাথ দত্ত, ১৯৪৮ সালের ২৩ ফেব্রুয়ারি।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    },
+    {
+      "id": "PYQ-BPSC25-087",
+      "questionText": "বাংলার সর্বপ্রাচীন জনপদের নাম কী?আরও এসেছে: এনটিআরসিএ ১৫তম শিক্ষক নিবন্ধন (স্কুল পর্যায়) ২০১৯, এনটিআরসিএ ১৬তম শিক্ষক নিবন্ধন (স্কুল পর্যায়) ২০১৯",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুণ্ড্র"
+        },
+        {
+          "letter": "B",
+          "text": "তাম্রলিপ্ত"
+        },
+        {
+          "letter": "C",
+          "text": "গৌড়"
+        },
+        {
+          "letter": "D",
+          "text": "হরিকেল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলার সবচেয়ে প্রাচীন জনপদ পুণ্ড্র, যার রাজধানী ছিল পুণ্ড্রনগর, এখনকার বগুড়ার মহাস্থানগড়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BPSC Secretariat Assistant Director, 2025"
+    }
+  ]
+}

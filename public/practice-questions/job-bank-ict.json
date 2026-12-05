@@ -1,0 +1,1524 @@
+{
+  "slug": "job-bank-ict",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "ict",
+  "subjectBn": "ict",
+  "count": 56,
+  "questions": [
+    {
+      "id": "PYQ-BANK22BB-091",
+      "questionText": "RAM belongs to which kind of memory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Secondary Memory"
+        },
+        {
+          "letter": "B",
+          "text": "Main Memory"
+        },
+        {
+          "letter": "C",
+          "text": "External Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Cache Memory"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RAM প্রধান (Main) মেমোরির অন্তর্গত।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-092",
+      "questionText": "The amount of time a message takes to traverse the system is called?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bandwidth"
+        },
+        {
+          "letter": "B",
+          "text": "Latency"
+        },
+        {
+          "letter": "C",
+          "text": "Throughput"
+        },
+        {
+          "letter": "D",
+          "text": "Response Time"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বার্তা সিস্টেম অতিক্রম করতে যে সময় নেয়, তাকে Latency বলে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-093",
+      "questionText": "Which one is the first program of Microsoft?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Windows"
+        },
+        {
+          "letter": "B",
+          "text": "MS-DOS"
+        },
+        {
+          "letter": "C",
+          "text": "MS Word"
+        },
+        {
+          "letter": "D",
+          "text": "MS Excel"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাইক্রোসফটের প্রথম প্রোগ্রাম MS-DOS।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-094",
+      "questionText": "Computer monitor is also known as?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CPU"
+        },
+        {
+          "letter": "B",
+          "text": "VDU"
+        },
+        {
+          "letter": "C",
+          "text": "UPS"
+        },
+        {
+          "letter": "D",
+          "text": "GPU"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কম্পিউটার মনিটরকে VDU-ও বলা হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-095",
+      "questionText": "Which one of the following stores more data than a DVD?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CD"
+        },
+        {
+          "letter": "B",
+          "text": "Blu-Ray-Disk"
+        },
+        {
+          "letter": "C",
+          "text": "Floppy Disk"
+        },
+        {
+          "letter": "D",
+          "text": "VCD"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্লু-রে ডিস্ক DVD-র চেয়ে বেশি ডেটা ধারণ করে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-096",
+      "questionText": "A modem is connected in between a telephone line and a—-?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Parallel port"
+        },
+        {
+          "letter": "B",
+          "text": "Serial port"
+        },
+        {
+          "letter": "C",
+          "text": "USB port"
+        },
+        {
+          "letter": "D",
+          "text": "HDMI port"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মডেম টেলিফোন লাইন ও সিরিয়াল পোর্টের মাঝে সংযুক্ত থাকে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-097",
+      "questionText": "A channel for communicating across a boundary between two or more subsystem is known as-?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Protocol"
+        },
+        {
+          "letter": "B",
+          "text": "interface"
+        },
+        {
+          "letter": "C",
+          "text": "Bus"
+        },
+        {
+          "letter": "D",
+          "text": "Port"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুই বা ততোধিক সাবসিস্টেমের মধ্যে যোগাযোগের চ্যানেলকে interface বলে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-098",
+      "questionText": "The process of copying files to a CD-ROM is known as—— ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Burning"
+        },
+        {
+          "letter": "B",
+          "text": "Formatting"
+        },
+        {
+          "letter": "C",
+          "text": "Copying"
+        },
+        {
+          "letter": "D",
+          "text": "Installing"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "CD-ROM-এ ফাইল কপি করার প্রক্রিয়াকে Burning বলে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-099",
+      "questionText": "RTGS is a-?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Payment System"
+        },
+        {
+          "letter": "B",
+          "text": "Banking Software"
+        },
+        {
+          "letter": "C",
+          "text": "Currency"
+        },
+        {
+          "letter": "D",
+          "text": "Loan Scheme"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "RTGS একটি পেমেন্ট সিস্টেম।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-100",
+      "questionText": "Which technology is used by crypto currencies?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Blockchain"
+        },
+        {
+          "letter": "B",
+          "text": "Cloud Computing"
+        },
+        {
+          "letter": "C",
+          "text": "Artificial Intelligence"
+        },
+        {
+          "letter": "D",
+          "text": "Big Data"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্রিপ্টোকারেন্সিতে Blockchain প্রযুক্তি ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK24OG-091",
+      "questionText": "Bitcoins are created as a reward for a process known as -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mining"
+        },
+        {
+          "letter": "B",
+          "text": "wallet"
+        },
+        {
+          "letter": "C",
+          "text": "bubble"
+        },
+        {
+          "letter": "D",
+          "text": "ledger"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিটকয়েন মাইনিং প্রক্রিয়ার পুরস্কার হিসেবে তৈরি হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-092",
+      "questionText": "Which of the following is a function of NPSB?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Establishing interoperability among banks for transaction"
+        },
+        {
+          "letter": "B",
+          "text": "Establishing interoperability among mobile financial service providers"
+        },
+        {
+          "letter": "C",
+          "text": "Allowing instantaneous transfer of money"
+        },
+        {
+          "letter": "D",
+          "text": "Allowing interoperability among banks and mobile financial service providers"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "NPSB-এর কাজ ব্যাংকগুলোর মধ্যে লেনদেনের আন্তঃকার্যক্ষমতা প্রতিষ্ঠা করা।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-093",
+      "questionText": "Different banks of Bangladesh introduced Mobile Apps (Android version) for providing online financial services to its customers. Which of the following Mobile Apps have been launched by the scheduled banks?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bKash, MTB Smart Banking, iPay and Paytouch"
+        },
+        {
+          "letter": "B",
+          "text": "UPAY, iPay, Nagad, FastPay and NexusPay"
+        },
+        {
+          "letter": "C",
+          "text": "NexusPay, CellFin, Citytouch, UPAY and SKYBANKING"
+        },
+        {
+          "letter": "D",
+          "text": "CellFin, iPay, Nagad, FastPay and Citytouch"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তফসিলি ব্যাংকগুলো চালু করেছে NexusPay, CellFin, Citytouch, UPAY ও SKYBANKING।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-094",
+      "questionText": "Which Memory has the highest speed of access?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RAM"
+        },
+        {
+          "letter": "B",
+          "text": "Cache"
+        },
+        {
+          "letter": "C",
+          "text": "Hard Disk"
+        },
+        {
+          "letter": "D",
+          "text": "CD"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সবচেয়ে দ্রুত অ্যাক্সেসের মেমোরি ক্যাশ মেমোরি।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-095",
+      "questionText": "Who owns the Java programming language?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oracle Corporation"
+        },
+        {
+          "letter": "B",
+          "text": "Microsoft Corporation"
+        },
+        {
+          "letter": "C",
+          "text": "Sun Microsystems"
+        },
+        {
+          "letter": "D",
+          "text": "IBM"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জাভা প্রোগ্রামিং ভাষার মালিক Oracle Corporation।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-096",
+      "questionText": "ABACUS is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A hand operated calculating tool"
+        },
+        {
+          "letter": "B",
+          "text": "A database management system"
+        },
+        {
+          "letter": "C",
+          "text": "A programming language"
+        },
+        {
+          "letter": "D",
+          "text": "An antivirus software"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অ্যাবাকাস হাতে চালিত গণনার যন্ত্র।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-098",
+      "questionText": "Which key board command is used to underline a word or sentence in MsWord?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alt + U"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + U"
+        },
+        {
+          "letter": "C",
+          "text": "Alt + L"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + Alt + U"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "MS Word-এ আন্ডারলাইন করতে Ctrl + U ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-099",
+      "questionText": "Which of the following is not an image/graphic file format?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PNG"
+        },
+        {
+          "letter": "B",
+          "text": "GIF"
+        },
+        {
+          "letter": "C",
+          "text": "BMP"
+        },
+        {
+          "letter": "D",
+          "text": "GUI"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "GUI কোনো ছবির ফাইল ফরম্যাট নয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-100",
+      "questionText": "Cyber Security Act was enacted in Bangladesh in the year-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2018"
+        },
+        {
+          "letter": "B",
+          "text": "2020"
+        },
+        {
+          "letter": "C",
+          "text": "2022"
+        },
+        {
+          "letter": "D",
+          "text": "2023"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশে সাইবার নিরাপত্তা আইন প্রণীত হয় ২০২৩ সালে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK23SO10-091",
+      "questionText": "Which of the following computer language is written in Binary Codes only?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pascal"
+        },
+        {
+          "letter": "B",
+          "text": "Machine language"
+        },
+        {
+          "letter": "C",
+          "text": "C"
+        },
+        {
+          "letter": "D",
+          "text": "C+"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেশিন ভাষা কেবল বাইনারি কোডে লেখা হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-092",
+      "questionText": "Which of the following is the device used for converting maps, pictures and drawing into digital form for storage in computers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Image scanner"
+        },
+        {
+          "letter": "B",
+          "text": "Digitizer"
+        },
+        {
+          "letter": "C",
+          "text": "MICR"
+        },
+        {
+          "letter": "D",
+          "text": "Scanner"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মানচিত্র, ছবি ও অঙ্কনকে ডিজিটাল রূপে রূপান্তরের যন্ত্র ডিজিটাইজার।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-093",
+      "questionText": "What is the decimal equivalent of the binary number of 10111?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "21"
+        },
+        {
+          "letter": "B",
+          "text": "39"
+        },
+        {
+          "letter": "C",
+          "text": "42"
+        },
+        {
+          "letter": "D",
+          "text": "23"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাইনারি ১০১১১-এর দশমিক মান ২৩।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-094",
+      "questionText": "How many types of recipients are there in an e-mail system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One"
+        },
+        {
+          "letter": "B",
+          "text": "Two"
+        },
+        {
+          "letter": "C",
+          "text": "Three"
+        },
+        {
+          "letter": "D",
+          "text": "Four"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ই-মেইল সিস্টেমে প্রাপকের ধরন তিনটি (To, Cc, Bcc)।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-095",
+      "questionText": "Find the odd one among the following-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C++"
+        },
+        {
+          "letter": "B",
+          "text": "Linux"
+        },
+        {
+          "letter": "C",
+          "text": "Windows 10"
+        },
+        {
+          "letter": "D",
+          "text": "Macos"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "C++ একটি প্রোগ্রামিং ভাষা; বাকিগুলো অপারেটিং সিস্টেম।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-096",
+      "questionText": "A harddisk drive can be directly connected to a PC via a -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SCSI interface"
+        },
+        {
+          "letter": "B",
+          "text": "Parallel interface"
+        },
+        {
+          "letter": "C",
+          "text": "WAN interface"
+        },
+        {
+          "letter": "D",
+          "text": "USB interface"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হার্ডডিস্ক ড্রাইভ PC-তে সরাসরি SCSI ইন্টারফেসে সংযুক্ত করা যায়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-097",
+      "questionText": "RAM is also called as -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Virtual memory"
+        },
+        {
+          "letter": "B",
+          "text": "Volatile Memory"
+        },
+        {
+          "letter": "C",
+          "text": "Non-volatile memory"
+        },
+        {
+          "letter": "D",
+          "text": "Cache memory"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "RAM-কে Volatile Memory-ও বলা হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-098",
+      "questionText": "Which is a type of computing that performs computation, storage and even applications as a service across a network?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Parallel computing"
+        },
+        {
+          "letter": "B",
+          "text": "Cloud computing"
+        },
+        {
+          "letter": "C",
+          "text": "Distributed computing"
+        },
+        {
+          "letter": "D",
+          "text": "Virtual computing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নেটওয়ার্কে সেবা হিসেবে কম্পিউটিং, স্টোরেজ ও অ্যাপ্লিকেশন দেয় ক্লাউড কম্পিউটিং।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-099",
+      "questionText": "The computer command of 'Ctrl + Alt + Delete' is applied to-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Copy text"
+        },
+        {
+          "letter": "B",
+          "text": "Change a password"
+        },
+        {
+          "letter": "C",
+          "text": "Copy and paste text"
+        },
+        {
+          "letter": "D",
+          "text": "Shut down the computer"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Ctrl + Alt + Delete' কমান্ড কম্পিউটার বন্ধ করতে ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-100",
+      "questionText": "___________is not a form of data storage media.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Magnetic tape"
+        },
+        {
+          "letter": "B",
+          "text": "Magnetic disc"
+        },
+        {
+          "letter": "C",
+          "text": "Optical disc"
+        },
+        {
+          "letter": "D",
+          "text": "A database"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ডেটাবেজ ডেটা সংরক্ষণের মাধ্যম (media) নয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK22-054",
+      "questionText": "Using output devices one can-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store Data"
+        },
+        {
+          "letter": "B",
+          "text": "Input Data"
+        },
+        {
+          "letter": "C",
+          "text": "Print Data"
+        },
+        {
+          "letter": "D",
+          "text": "Process Data"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আউটপুট ডিভাইস দিয়ে ডেটা প্রিন্ট করা যায়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-055",
+      "questionText": "Spyware is a type of-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hardware"
+        },
+        {
+          "letter": "B",
+          "text": "Software"
+        },
+        {
+          "letter": "C",
+          "text": "Malware"
+        },
+        {
+          "letter": "D",
+          "text": "Firmware"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্পাইওয়্যার এক ধরনের ম্যালওয়্যার, যা গোপনে তথ্য চুরি করে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-056",
+      "questionText": "Which of the following group has only input devices?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Monitor, Printer and Speaker"
+        },
+        {
+          "letter": "B",
+          "text": "Mouse, Keyboard and Scanner"
+        },
+        {
+          "letter": "C",
+          "text": "CPU, RAM and Hard Disk"
+        },
+        {
+          "letter": "D",
+          "text": "Mouse, Monitor and Printer"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাউস, কিবোর্ড ও স্ক্যানার—তিনটিই ইনপুট ডিভাইস।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-057",
+      "questionText": "Python is a –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "operating system"
+        },
+        {
+          "letter": "B",
+          "text": "database"
+        },
+        {
+          "letter": "C",
+          "text": "web browser"
+        },
+        {
+          "letter": "D",
+          "text": "programming language"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Python একটি প্রোগ্রামিং ভাষা।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-058",
+      "questionText": "Which of the following is the shortcut control key for centering text?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl + E"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl + C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl + A"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl + B"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS Word-এ লেখা মাঝখানে (center) করতে Ctrl + E ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-059",
+      "questionText": "Which of the key is not on the number keypad?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Num Lock"
+        },
+        {
+          "letter": "B",
+          "text": "Enter"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নাম্বার কিপ্যাডে Ctrl কি থাকে না।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-060",
+      "questionText": "The new Facebook’s company name ‘Meta’ is a-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Latin Word"
+        },
+        {
+          "letter": "B",
+          "text": "Greek Word"
+        },
+        {
+          "letter": "C",
+          "text": "English Word"
+        },
+        {
+          "letter": "D",
+          "text": "French Word"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "'Meta' একটি গ্রিক শব্দ, যার অর্থ 'পরে' বা 'ঊর্ধ্বে'।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK23SO-091",
+      "questionText": "A Terabytes is equal to –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000 gigabytes (GB)"
+        },
+        {
+          "letter": "B",
+          "text": "1024 gigabytes (GB)"
+        },
+        {
+          "letter": "C",
+          "text": "1024 megabytes (MB)"
+        },
+        {
+          "letter": "D",
+          "text": "100 gigabytes (GB)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ টেরাবাইট = ১০২৪ গিগাবাইট।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-092",
+      "questionText": "RTGS is a –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Payment system"
+        },
+        {
+          "letter": "B",
+          "text": "Banking software"
+        },
+        {
+          "letter": "C",
+          "text": "Currency"
+        },
+        {
+          "letter": "D",
+          "text": "Loan scheme"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "RTGS (Real Time Gross Settlement) একটি পেমেন্ট সিস্টেম।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-093",
+      "questionText": "An offline UPS will typically take _____ to transfer power.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 milliseconds"
+        },
+        {
+          "letter": "B",
+          "text": "8 milliseconds"
+        },
+        {
+          "letter": "C",
+          "text": "10 milliseconds"
+        },
+        {
+          "letter": "D",
+          "text": "12 milliseconds"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অফলাইন UPS বিদ্যুৎ স্থানান্তরে সাধারণত ৮ মিলিসেকেন্ড সময় নেয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-094",
+      "questionText": "A chatbot or chatterbot is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hardware"
+        },
+        {
+          "letter": "B",
+          "text": "Software"
+        },
+        {
+          "letter": "C",
+          "text": "Network"
+        },
+        {
+          "letter": "D",
+          "text": "Database"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চ্যাটবট একটি সফটওয়্যার।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-095",
+      "questionText": "For keeping internet activity anonymous and private by users, which one is used?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "VPN"
+        },
+        {
+          "letter": "B",
+          "text": "Dark web"
+        },
+        {
+          "letter": "C",
+          "text": "Proxy"
+        },
+        {
+          "letter": "D",
+          "text": "Firewall"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইন্টারনেট কার্যক্রম গোপন রাখতে ডার্ক ওয়েব ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-096",
+      "questionText": "Which of the following format is usually used to store data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ASCII"
+        },
+        {
+          "letter": "B",
+          "text": "BCD"
+        },
+        {
+          "letter": "C",
+          "text": "EBCDIC"
+        },
+        {
+          "letter": "D",
+          "text": "Unicode"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ডেটা সংরক্ষণে সাধারণত BCD ফরম্যাট ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-097",
+      "questionText": "Which of the following is not the component of a microprocessor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hard Disk"
+        },
+        {
+          "letter": "B",
+          "text": "ALU"
+        },
+        {
+          "letter": "C",
+          "text": "Control Unit"
+        },
+        {
+          "letter": "D",
+          "text": "Register"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "হার্ড ডিস্ক মাইক্রোপ্রসেসরের অংশ নয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-098",
+      "questionText": "Microsoft Office is an example of a –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Horizontal market software"
+        },
+        {
+          "letter": "B",
+          "text": "Vertical market software"
+        },
+        {
+          "letter": "C",
+          "text": "System software"
+        },
+        {
+          "letter": "D",
+          "text": "Utility software"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Microsoft Office হরাইজন্টাল মার্কেট সফটওয়্যারের উদাহরণ।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-099",
+      "questionText": "Identify the language which is mainly used for artificial Intelligence –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C"
+        },
+        {
+          "letter": "B",
+          "text": "Java"
+        },
+        {
+          "letter": "C",
+          "text": "Prolog"
+        },
+        {
+          "letter": "D",
+          "text": "Python"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কৃত্রিম বুদ্ধিমত্তায় প্রধানত Prolog ভাষা ব্যবহৃত হয়।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-100",
+      "questionText": "Electronic trespassing or criminal hacking is known as-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hacking"
+        },
+        {
+          "letter": "B",
+          "text": "Cracking"
+        },
+        {
+          "letter": "C",
+          "text": "Phishing"
+        },
+        {
+          "letter": "D",
+          "text": "Spoofing"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইলেকট্রনিক অনধিকার প্রবেশ বা অপরাধমূলক হ্যাকিংকে Cracking বলে।",
+      "topic": "ict",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK24RC-091",
+      "questionText": "A computer network which is used within a building is called a—–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WAN"
+        },
+        {
+          "letter": "B",
+          "text": "MAN"
+        },
+        {
+          "letter": "C",
+          "text": "LAN"
+        },
+        {
+          "letter": "D",
+          "text": "SAN"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভবনের ভেতরে ব্যবহৃত নেটওয়ার্ককে LAN বলে।",
+      "topic": "কম্পিউটার নেটওয়ার্ক",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-092",
+      "questionText": "Which of these refers to the PowerPoint view used for displaying only the text (title and bullets)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slide sorter show"
+        },
+        {
+          "letter": "B",
+          "text": "Slide view"
+        },
+        {
+          "letter": "C",
+          "text": "Outline view"
+        },
+        {
+          "letter": "D",
+          "text": "Notes page view"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শুধু লেখা (শিরোনাম ও বুলেট) দেখানোর ভিউ হলো Outline view।",
+      "topic": "MS PowerPoint",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-093",
+      "questionText": "Which of these is a type of sound file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DAT files"
+        },
+        {
+          "letter": "B",
+          "text": "LOG files"
+        },
+        {
+          "letter": "C",
+          "text": "DRV files"
+        },
+        {
+          "letter": "D",
+          "text": "WAV files"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "WAV একটি সাউন্ড ফাইল ফরম্যাট।",
+      "topic": "ফাইল ফরম্যাট",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-094",
+      "questionText": "To insert a chart in MS Excel, which shortcut key is used?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alt + F1"
+        },
+        {
+          "letter": "B",
+          "text": "F2"
+        },
+        {
+          "letter": "C",
+          "text": "F3"
+        },
+        {
+          "letter": "D",
+          "text": "F4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক্সেলে চার্ট ঢোকাতে Alt + F1 শর্টকাট ব্যবহৃত হয়।",
+      "topic": "MS Excel",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-095",
+      "questionText": "Which of the following computer languages is written in binary codes only?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pascal"
+        },
+        {
+          "letter": "B",
+          "text": "Machine Language"
+        },
+        {
+          "letter": "C",
+          "text": "C"
+        },
+        {
+          "letter": "D",
+          "text": "CU"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শুধু বাইনারি কোডে লেখা ভাষা হলো মেশিন ল্যাঙ্গুয়েজ।",
+      "topic": "কম্পিউটার ভাষা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-096",
+      "questionText": "Who among the following is considered as the inventor of the World Wide Web (WWW)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Edward Kasner"
+        },
+        {
+          "letter": "B",
+          "text": "Bill Gates"
+        },
+        {
+          "letter": "C",
+          "text": "Tim Berners Lee"
+        },
+        {
+          "letter": "D",
+          "text": "George C. Devol"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ওয়ার্ল্ড ওয়াইড ওয়েবের আবিষ্কারক টিম বার্নার্স লি।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-097",
+      "questionText": "ULR stands for-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Universal Resource Location"
+        },
+        {
+          "letter": "B",
+          "text": "Universal Response Location"
+        },
+        {
+          "letter": "C",
+          "text": "Unified Response Location"
+        },
+        {
+          "letter": "D",
+          "text": "Uniform Resource Locator"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ULR = Uniform Resource Locator।",
+      "topic": "ইন্টারনেট",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-098",
+      "questionText": "Which one of the following is NOT a web browser?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Firefox"
+        },
+        {
+          "letter": "B",
+          "text": "Facebook"
+        },
+        {
+          "letter": "C",
+          "text": "Chrome"
+        },
+        {
+          "letter": "D",
+          "text": "Safari"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফেসবুক একটি ওয়েব ব্রাউজার নয়, এটি সামাজিক মাধ্যম।",
+      "topic": "ওয়েব ব্রাউজার",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-099",
+      "questionText": "The process of finding and correcting errors in program errors is known as –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bugs"
+        },
+        {
+          "letter": "B",
+          "text": "Debugging"
+        },
+        {
+          "letter": "C",
+          "text": "Hacking"
+        },
+        {
+          "letter": "D",
+          "text": "Cracking"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রোগ্রামের ভুল খুঁজে ঠিক করাকে ডিবাগিং বলে।",
+      "topic": "প্রোগ্রামিং",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-100",
+      "questionText": "A socially intelligent humanoid robot, Sophia, was developed by which of the following countries?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USA"
+        },
+        {
+          "letter": "B",
+          "text": "Hong-Kong"
+        },
+        {
+          "letter": "C",
+          "text": "Japan"
+        },
+        {
+          "letter": "D",
+          "text": "Germany"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উৎসের উত্তর অনুযায়ী সঠিক বিকল্প জাপান।",
+      "topic": "রোবটিক্স",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    }
+  ]
+}

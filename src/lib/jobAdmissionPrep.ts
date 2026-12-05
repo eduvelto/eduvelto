@@ -14,7 +14,10 @@
 //     ADMISSION_STRUCTURE below adds DU (Ka/Kha/Ga), Medical &
 //     Dental, Nursing & Midwifery (BNMC — the first VERIFIED pattern,
 //     29 Nov 2026, circular 7 Jan 2026; see src/lib/nursingAdmission.ts),
-//     Engineering (BUET, CKRUET), GST cluster and the
+//     Engineering (BUET, RUET, CUET, KUET — the combined CKRUET
+//     test no longer runs: from 2025-26 each of RUET, CUET and
+//     KUET holds its own test, owner decision 5 Dec 2026),
+//     GST cluster and the
 //     Agriculture cluster, unit- and subject-wise. DU Ka is the second
 //     VERIFIED pattern (5 Dec 2026, DU Science Unit circular 2025-26;
 //     see src/pages/AdmissionUnitPage.tsx DuKaPatternSection and the DU
@@ -195,12 +198,28 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         patternStatus: UNVERIFIED,
       },
       {
-        slug: 'ckruet',
-        bn: 'CKRUET ভর্তি পরীক্ষা',
-        en: 'CKRUET Admission Test',
+        slug: 'ruet',
+        bn: 'RUET ভর্তি পরীক্ষা',
+        en: 'RUET Admission Test',
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
-        patternStatus: UNVERIFIED,
+        patternStatus: VERIFIED,
+      },
+      {
+        slug: 'cuet',
+        bn: 'CUET ভর্তি পরীক্ষা',
+        en: 'CUET Admission Test',
+        subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
+        subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
+        patternStatus: VERIFIED,
+      },
+      {
+        slug: 'kuet',
+        bn: 'KUET ভর্তি পরীক্ষা',
+        en: 'KUET Admission Test',
+        subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
+        subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
+        patternStatus: VERIFIED,
       },
     ],
   },

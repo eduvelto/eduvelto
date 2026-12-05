@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "Chemistry",
   "subjectBn": "রসায়ন",
-  "count": 15,
+  "count": 74,
   "questions": [
     {
       "id": "ADMQ-CU091",
@@ -412,6 +412,1599 @@
       "topic": "লবণ",
       "difficulty": "easy",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "PYQ-CU-193",
+      "questionText": "প্রোটিনকে ক্ষার সহযোগে আর্দ্র বিশ্লেষণ করলে কি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রুক্টোজ"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামাইনো এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যাফেইন"
+        },
+        {
+          "letter": "D",
+          "text": "পেকটিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অ্যামাইনো এসিড’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-194",
+      "questionText": "প্রোটিন চেইন গঠনে ব্যবহৃত অ্যামাইনো এসিডের সংখ্যা হচ্ছে---",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘20’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-195",
+      "questionText": "অ্যালকেনের সাধারণ সংকেত হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CₙH₂ₙ"
+        },
+        {
+          "letter": "B",
+          "text": "CₙH₂ₙ₋₁"
+        },
+        {
+          "letter": "C",
+          "text": "CₙH₂ₙ₊₁"
+        },
+        {
+          "letter": "D",
+          "text": "CₙH₂ₙ₊₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘CₙH₂ₙ₊₂’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-196",
+      "questionText": "কোনটি আদর্শ গ্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "O₂"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂"
+        },
+        {
+          "letter": "D",
+          "text": "He"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘He’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-197",
+      "questionText": "কোনটি অবস্থান্তর ধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ba"
+        },
+        {
+          "letter": "B",
+          "text": "Ti"
+        },
+        {
+          "letter": "C",
+          "text": "Rn"
+        },
+        {
+          "letter": "D",
+          "text": "Pb"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Ti’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-198",
+      "questionText": "NaCl পানিতে দ্রবীভূত হলে উৎপন্ন হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaOH + HCl"
+        },
+        {
+          "letter": "B",
+          "text": "Na⁺(H₂O) + Cl⁻(H₂O)"
+        },
+        {
+          "letter": "C",
+          "text": "NaOCl + H₂"
+        },
+        {
+          "letter": "D",
+          "text": "HClO + Na"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘Na⁺(H₂O) + Cl⁻(H₂O)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-199",
+      "questionText": "আধুনিক পর্যায় সারণির মূল ভিত্তি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারমাণবিক সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "পারমাণবিক ভর"
+        },
+        {
+          "letter": "C",
+          "text": "আণবিক ভর"
+        },
+        {
+          "letter": "D",
+          "text": "ইলেকট্রন বিন্যাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘পারমাণবিক সংখ্যা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-200",
+      "questionText": "নিচের কোনটি অর্থো-প্যারা নির্দেশক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−NH₂"
+        },
+        {
+          "letter": "B",
+          "text": "−COOH"
+        },
+        {
+          "letter": "C",
+          "text": "−SO₃H"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই সঠিক নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘−NH₂’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-201",
+      "questionText": "কোনটি প্যারাম্যাগনেটিক মৌল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zn"
+        },
+        {
+          "letter": "B",
+          "text": "Cu"
+        },
+        {
+          "letter": "C",
+          "text": "Ca"
+        },
+        {
+          "letter": "D",
+          "text": "Mg"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Cu’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-202",
+      "questionText": "0.1M NaOH দ্রবণের pH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘13’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-203",
+      "questionText": "বিচ্ছিন্ন অবস্থায় একটি পরমাণুর শক্তি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্ত অবস্থার চাইতে কম"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্ত অবস্থার চাইতে অধিক"
+        },
+        {
+          "letter": "C",
+          "text": "যুক্ত অবস্থার সমান"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই সঠিক নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘যুক্ত অবস্থার চাইতে অধিক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-204",
+      "questionText": "STP তে কোনো গ্যাসের 1L এ কত মোল গ্যাস থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.045"
+        },
+        {
+          "letter": "B",
+          "text": "0.224"
+        },
+        {
+          "letter": "C",
+          "text": "0.45"
+        },
+        {
+          "letter": "D",
+          "text": "2.24"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘0.045’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-205",
+      "questionText": "নিচের কোন আয়নটি রঙিন যৌগ গঠন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sc³⁺"
+        },
+        {
+          "letter": "B",
+          "text": "Mg²⁺"
+        },
+        {
+          "letter": "C",
+          "text": "Zn²⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Ni²⁺"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Ni²⁺’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-206",
+      "questionText": "এসিড বৃষ্টিতে কোন এসিডটি থাকে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "সালফিউরিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোক্লোরিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সাকসিনিক এসিড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সাকসিনিক এসিড’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-207",
+      "questionText": "সবচেয়ে শক্তিশালী অজৈব এসিড হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCl"
+        },
+        {
+          "letter": "B",
+          "text": "HNO₃"
+        },
+        {
+          "letter": "C",
+          "text": "H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "HClO₄"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘HClO₄’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-208",
+      "questionText": "লাফিং গ্যাসের সংকেত হল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NO"
+        },
+        {
+          "letter": "B",
+          "text": "NO₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂O₂"
+        },
+        {
+          "letter": "D",
+          "text": "N₂O"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘N₂O’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-209",
+      "questionText": "আইসোটোন বলতে বুঝায় পরমাণুর একই-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভর সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "পারমাণবিক সংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "নিউট্রন সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "আণবিক ভর সংখ্যা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘নিউট্রন সংখ্যা’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-210",
+      "questionText": "নিচের কোনটি তাপহারী বিক্রিয়া-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C + O₂ = CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "N₂ + O₂ = 2NO"
+        },
+        {
+          "letter": "C",
+          "text": "2H₂ + O₂ = 2H₂O"
+        },
+        {
+          "letter": "D",
+          "text": "CH₄ + 2O₂ = CO₂ + 2H₂O"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘N₂ + O₂ = 2NO’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-211",
+      "questionText": "অ্যামোনিয়াক্যাল সিলভার নাইট্রেট দ্রবণকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fehling reagent"
+        },
+        {
+          "letter": "B",
+          "text": "Lucas reagent"
+        },
+        {
+          "letter": "C",
+          "text": "Tollen's reagent"
+        },
+        {
+          "letter": "D",
+          "text": "Grignard reagent"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘Tollen's reagent’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-212",
+      "questionText": "KMnO₄-এ Mn এর জারণ সংখ্যা হচ্ছে---",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+6"
+        },
+        {
+          "letter": "B",
+          "text": "+7"
+        },
+        {
+          "letter": "C",
+          "text": "+12"
+        },
+        {
+          "letter": "D",
+          "text": "+14"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘+7’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-213",
+      "questionText": "নিম্নের কোনটি প্রাথমিক প্রমাণ দ্রব্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HOOC−(CH₂)₂−COOH"
+        },
+        {
+          "letter": "B",
+          "text": "KMnO₄"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH"
+        },
+        {
+          "letter": "D",
+          "text": "Na₂S₂O₃"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘HOOC−(CH₂)₂−COOH’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-214",
+      "questionText": "একটি পরমাণুর ৩য় অরবিটে কয়টি ইলেকট্রন থাকতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘18’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-215",
+      "questionText": "নিম্নের কোন যৌগে আয়নিক বন্ধন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄"
+        },
+        {
+          "letter": "B",
+          "text": "CaCl₂"
+        },
+        {
+          "letter": "C",
+          "text": "HI"
+        },
+        {
+          "letter": "D",
+          "text": "H₂"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘CaCl₂’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-216",
+      "questionText": "এলডিহাইড-এর কার্যকরী মূলক হচ্ছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−OH"
+        },
+        {
+          "letter": "B",
+          "text": "=CO"
+        },
+        {
+          "letter": "C",
+          "text": "−O"
+        },
+        {
+          "letter": "D",
+          "text": "−CHO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘−CHO’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-217",
+      "questionText": "কোন এসিডটি লেবুতে পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিথানয়িক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "ইথানয়িক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "টারটারিক এসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘সাইট্রিক এসিড’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-123",
+      "questionText": "নিচের কোনটি হেটারোসাইক্লিক যৌগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Benzene"
+        },
+        {
+          "letter": "B",
+          "text": "Pyridine"
+        },
+        {
+          "letter": "C",
+          "text": "Toluene"
+        },
+        {
+          "letter": "D",
+          "text": "Phenol"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘Pyridine’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-124",
+      "questionText": "শিখা পরীক্ষায় বর্ণহীন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Be"
+        },
+        {
+          "letter": "B",
+          "text": "Ba"
+        },
+        {
+          "letter": "C",
+          "text": "Ca"
+        },
+        {
+          "letter": "D",
+          "text": "Na"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Be’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-125",
+      "questionText": "শুদ্ধটি নির্বাচন কর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pH = - log[H⁺]"
+        },
+        {
+          "letter": "B",
+          "text": "pH = - log[H]"
+        },
+        {
+          "letter": "C",
+          "text": "pH=-log[H⁺⁺]"
+        },
+        {
+          "letter": "D",
+          "text": "pH = log[H⁺]"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘pH = - log[H⁺]’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-126",
+      "questionText": "STP-তে কোন গ্যাসের 1L এ বিদ্যমান অণুসংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.2689×10²²"
+        },
+        {
+          "letter": "B",
+          "text": "2.689×10²³"
+        },
+        {
+          "letter": "C",
+          "text": "6.023×10²³"
+        },
+        {
+          "letter": "D",
+          "text": "2.689×10²²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘2.689×10²²’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-127",
+      "questionText": "n=4, l= 3 কক্ষপথের অর্বিটাল সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘7’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-128",
+      "questionText": "কোনটি বিষাক্ত বিকারক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Toluene"
+        },
+        {
+          "letter": "B",
+          "text": "Benzene"
+        },
+        {
+          "letter": "C",
+          "text": "Hexane"
+        },
+        {
+          "letter": "D",
+          "text": "Butanol-1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Benzene’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-129",
+      "questionText": "নিচের কোনটিতে সর্বোচ্চ সংখ্যক পরমাণু রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.0 g of Propane"
+        },
+        {
+          "letter": "B",
+          "text": "1.0 g of Nitrogen"
+        },
+        {
+          "letter": "C",
+          "text": "1.0 g of Water"
+        },
+        {
+          "letter": "D",
+          "text": "1.0 g of Silver"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1.0 g of Propane’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-130",
+      "questionText": "CaCl₂ এ ক্লোরিন এর জারণ সংখ্যা_______",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+1"
+        },
+        {
+          "letter": "B",
+          "text": "-1"
+        },
+        {
+          "letter": "C",
+          "text": "+2"
+        },
+        {
+          "letter": "D",
+          "text": "-2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘-1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-131",
+      "questionText": "বন্ধনের হোমোলাইটিক বিভাজনে তৈরি হয়___________",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Free radicals"
+        },
+        {
+          "letter": "B",
+          "text": "Carbenes"
+        },
+        {
+          "letter": "C",
+          "text": "Carbonium ions"
+        },
+        {
+          "letter": "D",
+          "text": "Carbanions"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘Free radicals’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-132",
+      "questionText": "নিচের কোনটির ডাইপোল মোমেন্ট শূন্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CIF"
+        },
+        {
+          "letter": "B",
+          "text": "PCI₃"
+        },
+        {
+          "letter": "C",
+          "text": "SiF₄"
+        },
+        {
+          "letter": "D",
+          "text": "CFCI₃"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘SiF₄’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-133",
+      "questionText": "নিচের কোনটি প্রাথমিক প্রমাণ দ্রব ও জারক পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na₂CO₃"
+        },
+        {
+          "letter": "B",
+          "text": "K₂Cr₂O₇"
+        },
+        {
+          "letter": "C",
+          "text": "KMnO₄"
+        },
+        {
+          "letter": "D",
+          "text": "Na₂C₂O₄"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘K₂Cr₂O₇’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-072",
+      "questionText": "একটি দ্রবের আণবিক ভর 106 হলে সেটার ডেসিমোলার 250 mL দ্রবণ তৈরিতে কত গ্রাম দ্রব লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.65 g"
+        },
+        {
+          "letter": "B",
+          "text": "10.6 g"
+        },
+        {
+          "letter": "C",
+          "text": "26.5 g"
+        },
+        {
+          "letter": "D",
+          "text": "1.06 g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘2.65 g’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-073",
+      "questionText": "N7 এর চেয়ে O8 এরi. আকার ক্ষুদ্রii. আয়নিকরণ শক্তি কমiii. পারমানবিক ব্যাসার্ধ বেশি",
+      "options": [
+        {
+          "letter": "A",
+          "text": "i ও ii"
+        },
+        {
+          "letter": "B",
+          "text": "i ও iii"
+        },
+        {
+          "letter": "C",
+          "text": "ii ও iii"
+        },
+        {
+          "letter": "D",
+          "text": "i ii ও iii"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘i ও ii’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-074",
+      "questionText": "প্রিগনার্ড বিকারক + RCHO → X; X কি ধরনের যৌগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1'-এলকোহল"
+        },
+        {
+          "letter": "B",
+          "text": "জৈব এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "3'-এলকোহল"
+        },
+        {
+          "letter": "D",
+          "text": "2'-এলকোহল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘2'-এলকোহল’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-075",
+      "questionText": "6.023 × 10^20টি অণু 1g CaCO₃ থেকে সরিয়ে ফেলা হলে কত গ্রাম CaCO₃ অবশিষ্ট থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.99 g"
+        },
+        {
+          "letter": "B",
+          "text": "0.90 g"
+        },
+        {
+          "letter": "C",
+          "text": "0.09 g"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘0.90 g’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-076",
+      "questionText": "1.0 মোল CuCl₂ কে তড়িৎ বিশ্লেষণ করতে কত ফ্যারাডে বিদ্যুৎ প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.0"
+        },
+        {
+          "letter": "B",
+          "text": "2.0"
+        },
+        {
+          "letter": "C",
+          "text": "1.0"
+        },
+        {
+          "letter": "D",
+          "text": "3.0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘2.0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-077",
+      "questionText": "নীচের কোনটি লুইস ক্ষার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₂-NH₂"
+        },
+        {
+          "letter": "B",
+          "text": "BF_3"
+        },
+        {
+          "letter": "C",
+          "text": "XeF_6"
+        },
+        {
+          "letter": "D",
+          "text": "AlCl_3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH₂-NH₂’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-078",
+      "questionText": "সাধারণত পানির অস্থায়ী খরতা দুর করা হয়",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুটিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "ঠান্ডা করে"
+        },
+        {
+          "letter": "C",
+          "text": "সোডার সাথে ক্রিয়া করে"
+        },
+        {
+          "letter": "D",
+          "text": "লাইমের সাথে ক্রিয়া করে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘ফুটিয়ে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-079",
+      "questionText": "250 mL Na₂CO₃ দ্রবণের ঘনত্ব 0.5M থেকে কমিয়ে 0.1 M করতে কতটুকু পানি যোগ করতে হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "500 mL"
+        },
+        {
+          "letter": "B",
+          "text": "1000 mL"
+        },
+        {
+          "letter": "C",
+          "text": "250 mL"
+        },
+        {
+          "letter": "D",
+          "text": "1250 mL"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘1000 mL’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-080",
+      "questionText": "কোনটি প্রথমে বিজারিত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ζn²⁺"
+        },
+        {
+          "letter": "B",
+          "text": "Mg^(2+)"
+        },
+        {
+          "letter": "C",
+          "text": "Cu²⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Fe²⁺"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Cu²⁺’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-081",
+      "questionText": "ক্যানিজারো বিক্রিয়া দেখায়i. HCHO ii. C₆H₅CHO iii. CH₃CHO",
+      "options": [
+        {
+          "letter": "A",
+          "text": "i ও ii"
+        },
+        {
+          "letter": "B",
+          "text": "i ও iii"
+        },
+        {
+          "letter": "C",
+          "text": "ii ও iii"
+        },
+        {
+          "letter": "D",
+          "text": "i ii ও iii"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘i ও ii’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-082",
+      "questionText": "আদর্শ গ্যাসের ক্ষেত্রে কোনটি সত্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চার্লসের সূত্র মেনে চলে"
+        },
+        {
+          "letter": "B",
+          "text": "রাউল্টের সূত্র মেনে চলে"
+        },
+        {
+          "letter": "C",
+          "text": "PV=nRT"
+        },
+        {
+          "letter": "D",
+          "text": "বয়েলের সূত্র মেনে চলে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘রাউল্টের সূত্র মেনে চলে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-083",
+      "questionText": "ইথাইন ও ইথিনকে আলাদা করার জন্য কোন বিকারকটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টলেন বিকারক"
+        },
+        {
+          "letter": "B",
+          "text": "বেয়ার বিকারক"
+        },
+        {
+          "letter": "C",
+          "text": "লুকাস বিকারক"
+        },
+        {
+          "letter": "D",
+          "text": "ফেহলিং দ্রবণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘টলেন বিকারক’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-017",
+      "questionText": "ভিনেগার এ কোন এসিড থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "টারটারিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "এসিটিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সালফিউরিক এসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এসিটিক এসিড’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-018",
+      "questionText": "একটি পরমাণুর ৪র্থ অরবিটে কয়টি ইলেকট্রন থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘32’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-019",
+      "questionText": "নিম্নের কোনটির জলীয় দ্রবণ রঙিন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CuSO₄"
+        },
+        {
+          "letter": "B",
+          "text": "MgSO₄"
+        },
+        {
+          "letter": "C",
+          "text": "ZnSO₄"
+        },
+        {
+          "letter": "D",
+          "text": "Na₂SO₄"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘CuSO₄’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-020",
+      "questionText": "CuSO₄ এর জলীয় দ্রবণে অতিরিক্ত NH₄OH যোগ করলে কোনটি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cu(NH₃)₄SO₄"
+        },
+        {
+          "letter": "B",
+          "text": "CuO"
+        },
+        {
+          "letter": "C",
+          "text": "Cu(NH₃)₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "Cu₂(SO₄)₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Cu(NH₃)₄SO₄’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-021",
+      "questionText": "12 g কয়লা পোড়ালে কত গ্রাম CO₂ পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "44 g"
+        },
+        {
+          "letter": "B",
+          "text": "32 g"
+        },
+        {
+          "letter": "C",
+          "text": "24 g"
+        },
+        {
+          "letter": "D",
+          "text": "28 g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘44 g’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-022",
+      "questionText": "কোনটি অবস্থান্তর মৌলের বৈশিষ্ট্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রঙিন যৌগ উৎপন্ন করে"
+        },
+        {
+          "letter": "B",
+          "text": "পরিবর্তনশীল যোজ্যতা বিদামান"
+        },
+        {
+          "letter": "C",
+          "text": "d-ব্লক মৌল"
+        },
+        {
+          "letter": "D",
+          "text": "সন্নিবেশ বন্ধন তৈরী করে না"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘সন্নিবেশ বন্ধন তৈরী করে না’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-023",
+      "questionText": "sp³ সংকর অরবিটালের আকৃতি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিনিয়ার (Linear)"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রাইঅ্যাংগুলার (Triangular)"
+        },
+        {
+          "letter": "C",
+          "text": "স্কোয়ার প্লেনার (Square planar)"
+        },
+        {
+          "letter": "D",
+          "text": "টেট্রাজ্জোল (Tetrahedral)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘টেট্রাজ্জোল (Tetrahedral)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-024",
+      "questionText": "হ্যালোফরম (Haloform) বিক্রিয়া হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালকেন ও অ্যালকিনের সাথে হ্যালোজেনের বিক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালকোহল ও ইথারের সাথে হ্যালোজেনের বিক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "এস্টার ও আঅ্যালকাইনের সাথে হ্যালোজেনের বিক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যালডিহাইড ও কিটোনের সাথে হ্যালোজেনের বিক্রিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অ্যালডিহাইড ও কিটোনের সাথে হ্যালোজেনের বিক্রিয়া’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-025",
+      "questionText": "প্রান্ধীয় অ্যালকাইন এর ক্ষেত্রে কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অম্লীয়"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষারীয়"
+        },
+        {
+          "letter": "C",
+          "text": "নিউট্রাল"
+        },
+        {
+          "letter": "D",
+          "text": "আয়নিক যৌগ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অম্লীয়’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-026",
+      "questionText": "নিম্নের কোন মূলকটি বেনজিন বলয়কে নিষ্ক্রিয় করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-OH"
+        },
+        {
+          "letter": "B",
+          "text": "-OMe"
+        },
+        {
+          "letter": "C",
+          "text": "-NO₂"
+        },
+        {
+          "letter": "D",
+          "text": "-NH₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘-NO₂’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-027",
+      "questionText": "অনার্স AlCl₃ এর উপস্থিতিতে বেনজিন এবং n -প্রোপাইল ক্লোরাইড এর বিক্রিয়ায় কোনটি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n -প্রোপাইলবেনজিন"
+        },
+        {
+          "letter": "B",
+          "text": "n - বিউটাইলবেনজিন"
+        },
+        {
+          "letter": "C",
+          "text": "আইসো-প্রোপাইলবেনজিন"
+        },
+        {
+          "letter": "D",
+          "text": "টলুইন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘আইসো-প্রোপাইলবেনজিন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

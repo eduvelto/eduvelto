@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "Biology",
   "subjectBn": "জীববিজ্ঞান",
-  "count": 25,
+  "count": 89,
   "questions": [
     {
       "id": "ADMQ-CU106",
@@ -682,6 +682,1734 @@
       "topic": "মানবদেহ",
       "difficulty": "medium",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "PYQ-CU-242",
+      "questionText": "রক্তের প্লাজমার স্বাভাবিক pH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.0"
+        },
+        {
+          "letter": "B",
+          "text": "7.2"
+        },
+        {
+          "letter": "C",
+          "text": "7.4"
+        },
+        {
+          "letter": "D",
+          "text": "7.6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘7.4’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-243",
+      "questionText": "উদ্ভিদের বৈজ্ঞানিক নামের ভাষা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রীক"
+        },
+        {
+          "letter": "B",
+          "text": "ইটালিক"
+        },
+        {
+          "letter": "C",
+          "text": "ল্যাটিন"
+        },
+        {
+          "letter": "D",
+          "text": "a এবং c"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘ল্যাটিন’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-244",
+      "questionText": "সরীসৃপের যুগ কোন এরাকে বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্কিওজয়িক"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোটেরোজয়িক"
+        },
+        {
+          "letter": "C",
+          "text": "মেসোজয়িক"
+        },
+        {
+          "letter": "D",
+          "text": "পেলিওজয়িক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘মেসোজয়িক’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-245",
+      "questionText": "মানবদেহের একটি বৃক্কে কত লক্ষ নেফ্রন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8-10"
+        },
+        {
+          "letter": "B",
+          "text": "10-12"
+        },
+        {
+          "letter": "C",
+          "text": "12-14"
+        },
+        {
+          "letter": "D",
+          "text": "14-16"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘10-12’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-246",
+      "questionText": "দূর্বা ঘাস একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বর্ষজীবী উদ্ভিদ"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিবর্ষজীবী উদ্ভিদ"
+        },
+        {
+          "letter": "C",
+          "text": "বহুবর্ষজীবী উদ্ভিদ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘বহুবর্ষজীবী উদ্ভিদ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-247",
+      "questionText": "কোনটির পুষ্পপত্র বিন্যাস ইম্ব্রিকেট (Imbricate)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জবা"
+        },
+        {
+          "letter": "B",
+          "text": "কৃষ্ণচূড়া"
+        },
+        {
+          "letter": "C",
+          "text": "পেয়ারা"
+        },
+        {
+          "letter": "D",
+          "text": "শিম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘কৃষ্ণচূড়া’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-248",
+      "questionText": "স্পোর বহনকারী পাতাকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোরাস"
+        },
+        {
+          "letter": "B",
+          "text": "স্পোরোফিল"
+        },
+        {
+          "letter": "C",
+          "text": "রামেন্টাম"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্ডুসিয়াম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘স্পোরোফিল’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-249",
+      "questionText": "জেনেটিক উপাদানকে সুরক্ষাকারী ভাইরাসের প্রোটিন আবরণকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিরিয়ান"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাপসিড"
+        },
+        {
+          "letter": "C",
+          "text": "পেপলোমান"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যাপসোমিয়ার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ক্যাপসিড’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-250",
+      "questionText": "মাইটোসিসের কোন দশায় ক্রোমোজোম কনডেনসেশন শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোফেজ"
+        },
+        {
+          "letter": "B",
+          "text": "মেটাফেজ"
+        },
+        {
+          "letter": "C",
+          "text": "এনাফেজ"
+        },
+        {
+          "letter": "D",
+          "text": "টেলোফেজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘প্রোফেজ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-251",
+      "questionText": "জীবের মৌলিক গঠনগত ও কার্যগত একক–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউরন"
+        },
+        {
+          "letter": "B",
+          "text": "কোষ"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রোমোজোম"
+        },
+        {
+          "letter": "D",
+          "text": "টিস্যু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘কোষ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-252",
+      "questionText": "ডি-অ্যামাইনেশন প্রক্রিয়া কোথায় হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যকৃৎ"
+        },
+        {
+          "letter": "B",
+          "text": "অগ্ন্যাশয়"
+        },
+        {
+          "letter": "C",
+          "text": "পাকস্থলী"
+        },
+        {
+          "letter": "D",
+          "text": "বৃক্ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘যকৃৎ’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-253",
+      "questionText": "Secondary active transport এর মাধ্যমে কোনটি শোষিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্যালাকটোজ"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লুকোজ"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্রুক্টোজ"
+        },
+        {
+          "letter": "D",
+          "text": "ডাইপেপটাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘গ্লুকোজ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-254",
+      "questionText": "কোন পর্বের প্রাণিদেরকে সামুদ্রিক ফুল বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্থ্রোপোডা"
+        },
+        {
+          "letter": "B",
+          "text": "নিডারিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "নেমাটোডা"
+        },
+        {
+          "letter": "D",
+          "text": "প্ল্যাটিহেলমিনথিস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘নিডারিয়া’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-255",
+      "questionText": "কোনটি অরীয় প্রতিসম প্রাণী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইলিশ"
+        },
+        {
+          "letter": "B",
+          "text": "তারা মাছ"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিবা"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘হাইড্রা’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-256",
+      "questionText": "নিচের কোন কোষটি হেপারিন নিঃসরণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউট্রোফিল"
+        },
+        {
+          "letter": "B",
+          "text": "বেসোফিল"
+        },
+        {
+          "letter": "C",
+          "text": "ইউসিনোফিল"
+        },
+        {
+          "letter": "D",
+          "text": "লিম্ফোসাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বেসোফিল’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-257",
+      "questionText": "নিম্নের কোন কোষের কারণে হাইড্রাকে অমর প্রাণী বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিডোসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "মাসকিউলো-এপিথেলিয়াল"
+        },
+        {
+          "letter": "C",
+          "text": "জার্মসেল"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্টারস্টিসিয়াল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ইন্টারস্টিসিয়াল’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-258",
+      "questionText": "কাইল এক ধরনের-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লসিকা"
+        },
+        {
+          "letter": "B",
+          "text": "টিস্যু"
+        },
+        {
+          "letter": "C",
+          "text": "পেশী"
+        },
+        {
+          "letter": "D",
+          "text": "কোষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘লসিকা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-259",
+      "questionText": "চার প্রকোষ্ঠ বিশিষ্ট হৃৎপিণ্ড কোন প্রাণীতে থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টিকটিকি"
+        },
+        {
+          "letter": "B",
+          "text": "কাছিম"
+        },
+        {
+          "letter": "C",
+          "text": "সাপ"
+        },
+        {
+          "letter": "D",
+          "text": "কুমির"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘কুমির’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-260",
+      "questionText": "নীচের কোন পর্বটি সিউডোসিলোমেট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিফেরা"
+        },
+        {
+          "letter": "B",
+          "text": "নিডারিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "নেমাটোডা"
+        },
+        {
+          "letter": "D",
+          "text": "মলাস্কা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘নেমাটোডা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-261",
+      "questionText": "নিউক্লিক এসিড থেকে প্রোটিন তৈরির প্রক্রিয়াকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রান্সলেশন"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রান্সক্রিপশন"
+        },
+        {
+          "letter": "C",
+          "text": "রেপ্লিকেশন"
+        },
+        {
+          "letter": "D",
+          "text": "রিভার্স ট্রান্সক্রিপশন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ট্রান্সলেশন’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-262",
+      "questionText": "থাইমিন একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাইরিমিডিন ক্ষারক"
+        },
+        {
+          "letter": "B",
+          "text": "পিউরিন ক্ষারক"
+        },
+        {
+          "letter": "C",
+          "text": "রাইবোজ সুগার"
+        },
+        {
+          "letter": "D",
+          "text": "ডি অক্সিরাইবোজ সুগার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘পাইরিমিডিন ক্ষারক’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-263",
+      "questionText": "কোন গোত্রের উদ্ভিদের পরাগরেণু বৃহৎ এবং কণ্টকিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Poaceae"
+        },
+        {
+          "letter": "B",
+          "text": "Liliaceae"
+        },
+        {
+          "letter": "C",
+          "text": "Malvaceae"
+        },
+        {
+          "letter": "D",
+          "text": "Solanaceae"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘Malvaceae’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-264",
+      "questionText": "বাস্ট ফাইবার পাওয়া যায় ভাস্কুলার উদ্ভিদের–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গৌণ ফ্লোয়েমে"
+        },
+        {
+          "letter": "B",
+          "text": "জাইলেমে"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রাউন্ড টিস্যুতে"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষরণকারী টিস্যুতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘গৌণ ফ্লোয়েমে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-265",
+      "questionText": "গ্লাইকোলাইসিস প্রক্রিয়ায় কয়টি ATP খরচ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক"
+        },
+        {
+          "letter": "B",
+          "text": "দুই"
+        },
+        {
+          "letter": "C",
+          "text": "তিন"
+        },
+        {
+          "letter": "D",
+          "text": "আট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দুই’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-134",
+      "questionText": "স্টেম কোষ কোথায় থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্থি"
+        },
+        {
+          "letter": "B",
+          "text": "অস্থিমজ্জা"
+        },
+        {
+          "letter": "C",
+          "text": "পেশী"
+        },
+        {
+          "letter": "D",
+          "text": "পেশী টিস্যু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘অস্থিমজ্জা’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-135",
+      "questionText": "কোন ভাইরাসের নিউক্লিক এসিড DNA?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TMV"
+        },
+        {
+          "letter": "B",
+          "text": "ডেঙ্গু ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "T₂ ভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "নভেল করোনা ভাইরাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘T₂ ভাইরাস’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-136",
+      "questionText": "মেন্ডেলের দ্বিতীয় সূত্র অনুযায়ী F₂ অনুতে হোমোজাইগাস জেনোটাইপের সংখ্যা সাধারণত কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘4’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-137",
+      "questionText": "সঠিক মিল খুঁজে বের কর:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Annelida- Pseudocoelomuate"
+        },
+        {
+          "letter": "B",
+          "text": "Rotifera -Eucoelomate"
+        },
+        {
+          "letter": "C",
+          "text": "Cnideria - Pseudocoelomate"
+        },
+        {
+          "letter": "D",
+          "text": "Ctenophora - Acoelomate"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Ctenophora - Acoelomate’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-138",
+      "questionText": "হৃদপিণ্ড চার প্রকোষ্ঠী নয়_______",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুমির"
+        },
+        {
+          "letter": "B",
+          "text": "বাদুড়"
+        },
+        {
+          "letter": "C",
+          "text": "মানুষ"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যাঙ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘ব্যাঙ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-139",
+      "questionText": "কর্ণাস্থি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টানাম"
+        },
+        {
+          "letter": "C",
+          "text": "স্টেপিস"
+        },
+        {
+          "letter": "D",
+          "text": "স্ক্যাপুলা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘স্টেপিস’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-140",
+      "questionText": "অ্যাড্রেনাল মেডুলা নিঃসৃত হরমোন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যান্ড্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "এপিনেফ্রিন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিটোনিন"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘এপিনেফ্রিন’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-141",
+      "questionText": "নিউক্লিওসাইডের উপাদান হলো______i ) নাইট্রোজেনঘটিত ক্ষার ii) পেন্টোজ সুগার iii) ফসফেটনিচের কোনটি সাঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "i ও ii"
+        },
+        {
+          "letter": "B",
+          "text": "i ও iii"
+        },
+        {
+          "letter": "C",
+          "text": "ii ও iii"
+        },
+        {
+          "letter": "D",
+          "text": "i, ii ও iii"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘i ও ii’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-142",
+      "questionText": "কোন বিভাগের নগ্নবীজী উদ্ভিদ আবৃতবীজী উদ্ভিদের সাথে অধিক ঘনিষ্ঠ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cycadophyta"
+        },
+        {
+          "letter": "B",
+          "text": "Coniferophyta"
+        },
+        {
+          "letter": "C",
+          "text": "Ginkophyta"
+        },
+        {
+          "letter": "D",
+          "text": "Gnetophyta"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘Gnetophyta’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-143",
+      "questionText": "নিচের কোটি ক্ষরণকারী টিস্যু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তরুক্ষীর টিস্যু"
+        },
+        {
+          "letter": "B",
+          "text": "জাইলেম"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্লোয়েম"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারেনকাইমা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘তরুক্ষীর টিস্যু’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-144",
+      "questionText": "রক্ষীকোষে পটাশিয়াম আয়নের (K) ঘনত্ব বৃদ্ধি পেলে কি ঘটে?i) রক্ষীকোষের অভিস্রবনিক চাপ বৃদ্ধি পায় ii) রক্ষীকোষের স্ফীতিচাপ হ্রাস পায় iii) রক্ষীকোষে পানি প্রবেশ করে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "i ও ii"
+        },
+        {
+          "letter": "B",
+          "text": "i ও iii"
+        },
+        {
+          "letter": "C",
+          "text": "ii ও iii"
+        },
+        {
+          "letter": "D",
+          "text": "i, ii ও iii"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘i ও iii’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-145",
+      "questionText": "একটি সম্পূর্ণ বিকশিত উদ্ভিদ কোষের কোষ প্রাচীরে কয়টি স্তর রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘3’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-146",
+      "questionText": "কোন অণুজীবটি জেনেটিক ইঞ্জিনিয়ারিং এ ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E. coli"
+        },
+        {
+          "letter": "B",
+          "text": "Penicillium"
+        },
+        {
+          "letter": "C",
+          "text": "Yeast"
+        },
+        {
+          "letter": "D",
+          "text": "Nostoc"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘E. coli’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-093",
+      "questionText": "কোষ বিভাজনের কোন দশায় সমস্ত ক্রোমোসোম স্পিন্ডল যন্ত্রের বিষুবীয় অঞ্চলে অবস্থান করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টেলোফেজ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রো-মেটাফেজ"
+        },
+        {
+          "letter": "C",
+          "text": "মেটাফেজ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যানাফেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মেটাফেজ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-094",
+      "questionText": "শ্বেতসার সঞ্চয়কারী প্লাস্টিডকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালিউরোপ্লাস্ট"
+        },
+        {
+          "letter": "B",
+          "text": "রোডোপ্লাস্ট"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামাইলোপ্লাস্ট"
+        },
+        {
+          "letter": "D",
+          "text": "ইলাইওপ্লাস্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘অ্যামাইলোপ্লাস্ট’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-095",
+      "questionText": "কোনটি উদ্ভিদ কোষের তুলনায় প্রাণিকোষের অনন্য বৈশিষ্ট্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্তঃকোষীয় হজমের জন্য লাইসোজোম ব্যবহার করে"
+        },
+        {
+          "letter": "B",
+          "text": "কঠিন কোষ প্রাচীর"
+        },
+        {
+          "letter": "C",
+          "text": "বড় কেন্দ্রীয় কোষ গহ্বর"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরোপ্লাস্টের মাধ্যমে সালোকসংশ্লেষণ করে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘অন্তঃকোষীয় হজমের জন্য লাইসোজোম ব্যবহার করে’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-096",
+      "questionText": "রক্তকণিকা প্রধানত কোথায় তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যকৃত"
+        },
+        {
+          "letter": "B",
+          "text": "অস্থিমজ্জা"
+        },
+        {
+          "letter": "C",
+          "text": "প্লীহা"
+        },
+        {
+          "letter": "D",
+          "text": "হৃদপিণ্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অস্থিমজ্জা’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-097",
+      "questionText": "অধিক ধূমপানের ফলে সৃষ্ট রোগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাইফয়েড"
+        },
+        {
+          "letter": "B",
+          "text": "ডেঙ্গু"
+        },
+        {
+          "letter": "C",
+          "text": "ডায়রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রঙ্কাইটিস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ব্রঙ্কাইটিস’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-098",
+      "questionText": "কোন ভিটামিন পানিতে দ্রবণীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন D"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন K"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন A"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন B কমপ্লেক্স"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘ভিটামিন B কমপ্লেক্স’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-099",
+      "questionText": "ক্লোরাইড শিফট কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিমোগ্লোবিনের অক্সিজেনের সাথে বন্ধন প্রক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ফুসফুসে অক্সিজেন ও কার্বন ডাইঅক্সাইডের বিনিময়"
+        },
+        {
+          "letter": "C",
+          "text": "RBC মেমব্রেনের মাধ্যমে HCO₃⁻ এবং CI⁻ আয়নের বিনিময়"
+        },
+        {
+          "letter": "D",
+          "text": "সাইটস অফ ইনফেকশনে স্বেত রক্তকণিকার স্থানান্তর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘RBC মেমব্রেনের মাধ্যমে HCO₃⁻ এবং CI⁻ আয়নের বিনিময়’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-100",
+      "questionText": "কোষের প্রাচীর সম্পর্কে নিচের কোনটি সঠিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোষপ্রাচীর উদ্ভিদকোষকে দৃঢ়তা ও শক্তি প্রদান করে"
+        },
+        {
+          "letter": "B",
+          "text": "উদ্ভিদকোষের প্রাচীর প্রধানত সেলুলোজ দ্বারা তৈরি"
+        },
+        {
+          "letter": "C",
+          "text": "কোষপ্রাচীর কোষে আয়ন ও পুষ্টির প্রবাহ নিয়ন্ত্রণ করে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাণিকোষে কোষপ্রাচীর অনুপস্থিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কোষপ্রাচীর কোষে আয়ন ও পুষ্টির প্রবাহ নিয়ন্ত্রণ করে’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-101",
+      "questionText": "DNA এবং RNA এর গাঠনিক পার্থক্যের ক্ষেত্রে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RNA একটি দ্বিসূত্রবিশিষ্ট অণু যার ডিঅক্সিরাইবোজ সুগার কাঠামো আছে, DNA একটি এককসূত্রবিশিষ্ট অণু যার রাইবোজ সুগার কাঠামো আছে"
+        },
+        {
+          "letter": "B",
+          "text": "RNA একটি এককসূত্রবিশিষ্ট অণু যার রাইবোজ সুগার কাঠামো আছে, DNA একটি একক দ্বিসূত্রবিশিষ্ট অণু যার ডিঅক্সিরাইবোজ সুগার কাঠামো আছে"
+        },
+        {
+          "letter": "C",
+          "text": "RNA এবং DNA উভয়ই একসূত্রবিশিষ্ট RNA তে থাইসিন থাকে DNA তে ইউরাসিল থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "RNA এবং DNA উভয়ই দ্বিসূত্রবিশিষ্ট কিন্তু তাদের সুগার কাঠামোতে পার্থক্য আছে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘RNA একটি এককসূত্রবিশিষ্ট অণু যার রাইবোজ সুগার কাঠামো আছে, DNA একটি একক দ্বিসূত্রবিশিষ্ট অণু যার ডিঅক্সিরাইবোজ সুগার কাঠামো আছে’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-102",
+      "questionText": "BMI ২৫ এর বেশি থাকলে এটি কোন শ্রেণীতে পড়ে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃশকায়"
+        },
+        {
+          "letter": "B",
+          "text": "স্বাভাবিক ওজন"
+        },
+        {
+          "letter": "C",
+          "text": "অতিরিক্ত ওজন"
+        },
+        {
+          "letter": "D",
+          "text": "অল্প ওজন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘অতিরিক্ত ওজন’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-103",
+      "questionText": "ভাইরাস সম্পর্কে কোনটি মিথ্যা নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাইরাসের বিপাকীয় এনজাইম থাকেনা, তবে জেনেটিক উপাদান থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "পোষক (host) থেকে উদ্ভূত একটা লিপিড এনভেলপ সকল ভাইরাসের থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "পোষক কোষের (host cell) রাইবোসোম ব্যবহার করে ভাইরাস স্বাধীনভাবে বংশবৃদ্ধি করতে পারে"
+        },
+        {
+          "letter": "D",
+          "text": "ভাইরাসের জিনোম সবসময় ছোট জিনোমে সংযুক্ত হয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘ভাইরাসের বিপাকীয় এনজাইম থাকেনা, তবে জেনেটিক উপাদান থাকে’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-104",
+      "questionText": "কোন বিবৃতিটি রিকম্বিন্যান্ট ডিএনএ প্রযুক্তিতে রেস্ট্রিকশন এনজাইমের ভূমিকা সঠিকভাবে বর্ণনা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঙ্খিত ডিএনএকে (টার্গেট DNA) একটা নির্দিষ্ট সিকোয়েন্সে কেটে দেয়, ফলে আঠালো (sticky) প্রান্ত তৈরি হয়"
+        },
+        {
+          "letter": "B",
+          "text": "ডিএনএ কে প্লাজমিড ভেক্টরের সাথে যুক্ত করে"
+        },
+        {
+          "letter": "C",
+          "text": "ডিএনএ সিকোয়েন্সকে বৃদ্ধি করে"
+        },
+        {
+          "letter": "D",
+          "text": "কাঙ্খিত ডিএনএতে (টার্গেট DNA) মিউটেশন করে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কাঙ্খিত ডিএনএকে (টার্গেট DNA) একটা নির্দিষ্ট সিকোয়েন্সে কেটে দেয়, ফলে আঠালো (sticky) প্রান্ত তৈরি হয়’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-105",
+      "questionText": "নিচের কোনটি মাইটোকন্ড্রিয়া সম্পর্কে সঠিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এগুলো সালোকসংশ্লেষণের স্থান"
+        },
+        {
+          "letter": "B",
+          "text": "এগুলো কোষের পূর্বনির্ধারিত মৃত্যু (apoptosis) নিয়ন্ত্রণ করে"
+        },
+        {
+          "letter": "C",
+          "text": "এগুলো কোষের স্বসন ক্রিয়ার স্থান"
+        },
+        {
+          "letter": "D",
+          "text": "এগুলোর নিজস্ব ডিএনএ আছে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এগুলো সালোকসংশ্লেষণের স্থান’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-037",
+      "questionText": "Synapsis কোন phase এ ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Leptotene"
+        },
+        {
+          "letter": "B",
+          "text": "Zygotene"
+        },
+        {
+          "letter": "C",
+          "text": "Pachytene"
+        },
+        {
+          "letter": "D",
+          "text": "Diplotene"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Zygotene’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-038",
+      "questionText": "কোনটি প্রারম্ভিক কোডন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UAA"
+        },
+        {
+          "letter": "B",
+          "text": "UGA"
+        },
+        {
+          "letter": "C",
+          "text": "UAG"
+        },
+        {
+          "letter": "D",
+          "text": "AUG"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘AUG’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-039",
+      "questionText": "নিম্নের কোন অঙ্গাণুটি কোষের শক্তি উৎপাদনকারী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "রাইবোজোম"
+        },
+        {
+          "letter": "C",
+          "text": "গলগিবস্তু"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিয়াস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘মাইটোকন্ড্রিয়া’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-040",
+      "questionText": "নিম্নের কোনটি \"অগ্নি-শৈবাল\" নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Euglenophyta"
+        },
+        {
+          "letter": "B",
+          "text": "Pyrrophyta"
+        },
+        {
+          "letter": "C",
+          "text": "Chrysophyta"
+        },
+        {
+          "letter": "D",
+          "text": "Phaeophyta"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Pyrrophyta’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-041",
+      "questionText": "Recombinant DNA technology consists primarily of :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "producing several therapeutically important biomolecules"
+        },
+        {
+          "letter": "B",
+          "text": "giving rise to large amount of protein"
+        },
+        {
+          "letter": "C",
+          "text": "introducing genetic material from one organism into another"
+        },
+        {
+          "letter": "D",
+          "text": "using viral enzyme called reverse transcriptase."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘introducing genetic material from one organism into another’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-042",
+      "questionText": "Transcription (প্রতিলিপিকরন) সংঘটিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রকৃত কোষের নিউক্লিয়াসের মধ্যে"
+        },
+        {
+          "letter": "B",
+          "text": "আদি কোষের নিউক্লিয়াসের মধ্যে"
+        },
+        {
+          "letter": "C",
+          "text": "রাইবোজোমে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রকৃত কোষের সাইটোপ্লাজমে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘প্রকৃত কোষের নিউক্লিয়াসের মধ্যে’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-043",
+      "questionText": "পতঙ্গের রক্তকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিমোসিল"
+        },
+        {
+          "letter": "B",
+          "text": "হিমোসায়ানিন"
+        },
+        {
+          "letter": "C",
+          "text": "হিমোলিক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "হিমোফিলিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘হিমোলিক্ষ’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-044",
+      "questionText": "যকৃত সিরোসিসের (Liver Cirrhosis) জন্য কোন ভাইরাস দায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেপাটাইটিস-সি"
+        },
+        {
+          "letter": "B",
+          "text": "হার্পিস ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "রিট্রোভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "সিমিয়ান ভাইরাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘হেপাটাইটিস-সি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-045",
+      "questionText": "DNA প্রতিলিপনের সময় হাইড্রোজেন বন্ধনী ভেঙ্গে দেয় কোন এনজাইম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেলিকেজ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাইলেজ"
+        },
+        {
+          "letter": "C",
+          "text": "পলিমারেজ"
+        },
+        {
+          "letter": "D",
+          "text": "লাইগেজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘হেলিকেজ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-046",
+      "questionText": "নিষেকের পর ডিম্বকের পরিবর্তিত রূপ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীজ"
+        },
+        {
+          "letter": "B",
+          "text": "ফল"
+        },
+        {
+          "letter": "C",
+          "text": "ভ্রূণ"
+        },
+        {
+          "letter": "D",
+          "text": "সস্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘বীজ’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-047",
+      "questionText": "\"Biological Coin\" বলা হয় কোনটিকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NDP"
+        },
+        {
+          "letter": "B",
+          "text": "ATP"
+        },
+        {
+          "letter": "C",
+          "text": "FAD"
+        },
+        {
+          "letter": "D",
+          "text": "NAD"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘ATP’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-048",
+      "questionText": "ফার্ণের কুন্ডলিত কচি পাতাকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "পিনা"
+        },
+        {
+          "letter": "C",
+          "text": "র‍্যামেন্টাম"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রোজিয়ার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ক্রোজিয়ার’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-685",
+      "questionText": "মানুষের পাকস্থলীতে কোন অ্যাসিড উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালফিউরিক অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোক্লোরিক অ্যাসিড"
+        },
+        {
+          "letter": "D",
+          "text": "সাইট্রিক অ্যাসিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘হাইড্রোক্লোরিক অ্যাসিড’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-615",
+      "questionText": "ভিটামিন ডি-এর সক্রিয় রূপ তৈরির জন্য কোন দুটি অঙ্গ অপরিহার্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হৃদযন্ত্র ও লিভার"
+        },
+        {
+          "letter": "B",
+          "text": "কিডনি ও হৃদযন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "লিভার ও কিডনি"
+        },
+        {
+          "letter": "D",
+          "text": "অগ্ন্যাশয় ও লিভার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘লিভার ও কিডনি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

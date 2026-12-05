@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 540,
+  "count": 653,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -11556,6 +11556,3057 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:21:27.155Z"
       }
+    },
+    {
+      "id": "PYQ-BCS38-131",
+      "questionText": "The plural form of the word ”louse”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "louses"
+        },
+        {
+          "letter": "B",
+          "text": "lice"
+        },
+        {
+          "letter": "C",
+          "text": "lices"
+        },
+        {
+          "letter": "D",
+          "text": "licess"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘lice’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-132",
+      "questionText": "Choose the correct sentence.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He refrained to take any drastic action"
+        },
+        {
+          "letter": "B",
+          "text": "He refrained to taking any drastic action"
+        },
+        {
+          "letter": "C",
+          "text": "He refrained i taking any drastic actions"
+        },
+        {
+          "letter": "D",
+          "text": "He refrained from taking any drastic action"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘He refrained from taking any drastic action’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-133",
+      "questionText": "Which word is closest in meaning to ”Franchise”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ttility"
+        },
+        {
+          "letter": "B",
+          "text": "frankness"
+        },
+        {
+          "letter": "C",
+          "text": "privilege"
+        },
+        {
+          "letter": "D",
+          "text": "superficial"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘privilege’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-134",
+      "questionText": "Once in a Blue Moon means —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "always"
+        },
+        {
+          "letter": "B",
+          "text": "very rarely"
+        },
+        {
+          "letter": "C",
+          "text": "nearly"
+        },
+        {
+          "letter": "D",
+          "text": "hourly"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘very rarely’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-135",
+      "questionText": "Jacobean Period of English Literature refers to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1558-1603"
+        },
+        {
+          "letter": "B",
+          "text": "1625-1649"
+        },
+        {
+          "letter": "C",
+          "text": "1603-1625"
+        },
+        {
+          "letter": "D",
+          "text": "1649-1660"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘1603-1625’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-136",
+      "questionText": "A retired officer lives next door. Here ”retired” word is used as a/an :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gerund"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "preposition"
+        },
+        {
+          "letter": "D",
+          "text": "participle"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘participle’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-137",
+      "questionText": "Choose the appropriate preposition in the blank of the following sentence : Eight men were concerned ____ the plot.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "at"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘in’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-138",
+      "questionText": "Fill in the gap with the right tense : When water ____ it turns into ice.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will freeze"
+        },
+        {
+          "letter": "B",
+          "text": "freezes"
+        },
+        {
+          "letter": "C",
+          "text": "would freeze"
+        },
+        {
+          "letter": "D",
+          "text": "froze"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘freezes’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-139",
+      "questionText": "Which one is the correct antonym of ”frugal”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Extraordinary"
+        },
+        {
+          "letter": "B",
+          "text": "spendthrift"
+        },
+        {
+          "letter": "C",
+          "text": "economical"
+        },
+        {
+          "letter": "D",
+          "text": "authentic"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘spendthrift’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-140",
+      "questionText": "Choose the meaning of the idiom — ”Take the bull by the horns.”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "To challenge the enemy with courage"
+        },
+        {
+          "letter": "B",
+          "text": "Force the enemy to submit"
+        },
+        {
+          "letter": "C",
+          "text": "Out of one’s wit"
+        },
+        {
+          "letter": "D",
+          "text": "Surrender before the enemy"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘To challenge the enemy with courage’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-141",
+      "questionText": "Fill in the blank with the correct quantifier. I still have ____ money.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a few"
+        },
+        {
+          "letter": "B",
+          "text": "quite a few"
+        },
+        {
+          "letter": "C",
+          "text": "many"
+        },
+        {
+          "letter": "D",
+          "text": "a little"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘a little’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-142",
+      "questionText": "Select the right compound structure of the sentence : ”Though he is poor, he is honest”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is poor and honest"
+        },
+        {
+          "letter": "B",
+          "text": "As he is poor, he is honest"
+        },
+        {
+          "letter": "C",
+          "text": "He is poor but honest"
+        },
+        {
+          "letter": "D",
+          "text": "Since he is poor, he is honest"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘He is poor but honest’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-143",
+      "questionText": "Where do the following lines occur in? ”Alone, alone, all, all alone, / Alone on a wide wide sea ……”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Rime of the Ancient Mariner"
+        },
+        {
+          "letter": "B",
+          "text": "Kubla Khan"
+        },
+        {
+          "letter": "C",
+          "text": "The Nightingle"
+        },
+        {
+          "letter": "D",
+          "text": "The Dungeon"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘The Rime of the Ancient Mariner’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-144",
+      "questionText": "For God’s sake hold your tongue, and let me love. This line is written by —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Emily Dickinson"
+        },
+        {
+          "letter": "B",
+          "text": "T.S Eliot"
+        },
+        {
+          "letter": "C",
+          "text": "Mathew Arnold"
+        },
+        {
+          "letter": "D",
+          "text": "John Donne"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘John Donne’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-145",
+      "questionText": "Fill in the blank : Tourists ____ their reservations well in advance if they want to fly to Cox’s Bazar.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "better to had get"
+        },
+        {
+          "letter": "B",
+          "text": "had better to get"
+        },
+        {
+          "letter": "C",
+          "text": "had better got"
+        },
+        {
+          "letter": "D",
+          "text": "had better get"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘had better get’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-146",
+      "questionText": "The sun went down. The ”down” word is used here as a/an :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "preposition"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "noun"
+        },
+        {
+          "letter": "D",
+          "text": "conjuction"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘adverb’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-147",
+      "questionText": "Identify the right passive voice of ”It is impossible to do this”.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Doing this is impossible"
+        },
+        {
+          "letter": "B",
+          "text": "This is impossible to be done"
+        },
+        {
+          "letter": "C",
+          "text": "This is must be done"
+        },
+        {
+          "letter": "D",
+          "text": "This can’t be done"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘This is impossible to be done’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-148",
+      "questionText": "Of the following authors, who wrote an epic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "John Milton"
+        },
+        {
+          "letter": "B",
+          "text": "Jane Mansfield"
+        },
+        {
+          "letter": "C",
+          "text": "William Cowper"
+        },
+        {
+          "letter": "D",
+          "text": "William Shakespeare"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘John Milton’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-149",
+      "questionText": "The literary term ”euphemism” means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vague idea"
+        },
+        {
+          "letter": "B",
+          "text": "in offensive expression"
+        },
+        {
+          "letter": "C",
+          "text": "a sonnet"
+        },
+        {
+          "letter": "D",
+          "text": "wise saying"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘in offensive expression’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-150",
+      "questionText": "Mutton is a/an-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Common noun"
+        },
+        {
+          "letter": "B",
+          "text": "Abstract noun"
+        },
+        {
+          "letter": "C",
+          "text": "Materiel noun"
+        },
+        {
+          "letter": "D",
+          "text": "Proper noun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Materiel noun’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-151",
+      "questionText": "Reading is an excellent habit, Here, the ”Reading” word is a —–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Verbal noun"
+        },
+        {
+          "letter": "B",
+          "text": "Participle"
+        },
+        {
+          "letter": "C",
+          "text": "Verb"
+        },
+        {
+          "letter": "D",
+          "text": "Gerund"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Gerund’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-152",
+      "questionText": "Which one of the following words is an example of a distributive pronoun?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "such"
+        },
+        {
+          "letter": "B",
+          "text": "either"
+        },
+        {
+          "letter": "C",
+          "text": "that"
+        },
+        {
+          "letter": "D",
+          "text": "any"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘either’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-153",
+      "questionText": "Who is not a Victorian poet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mathew Arnold"
+        },
+        {
+          "letter": "B",
+          "text": "Alexander Pope"
+        },
+        {
+          "letter": "C",
+          "text": "Robert Browning"
+        },
+        {
+          "letter": "D",
+          "text": "Alfred Tennyson"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Alexander Pope’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-154",
+      "questionText": "A speech of too many words is called—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A big speech"
+        },
+        {
+          "letter": "B",
+          "text": "Maiden speech"
+        },
+        {
+          "letter": "C",
+          "text": "An unimportant speeech"
+        },
+        {
+          "letter": "D",
+          "text": "A verbose speech"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘A verbose speech’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-155",
+      "questionText": "”Strike while the iron is hot” is an example of —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Noun clause"
+        },
+        {
+          "letter": "B",
+          "text": "Adjective clause"
+        },
+        {
+          "letter": "C",
+          "text": "Adverbial clause"
+        },
+        {
+          "letter": "D",
+          "text": "Subordinate clause"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Adverbial clause’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-156",
+      "questionText": "The play ”The Spanish Tragedy” is written by—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thomas Kyd"
+        },
+        {
+          "letter": "B",
+          "text": "Christopher Marlowe"
+        },
+        {
+          "letter": "C",
+          "text": "Shakespeare"
+        },
+        {
+          "letter": "D",
+          "text": "Ben Jonson"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Thomas Kyd’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-157",
+      "questionText": "Who among the following Indian English writers is a famous novelist?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gayatri Chakravorty Spivak"
+        },
+        {
+          "letter": "B",
+          "text": "R.K. Narayan"
+        },
+        {
+          "letter": "C",
+          "text": "Nissim Ezekiel"
+        },
+        {
+          "letter": "D",
+          "text": "Kamala Das"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘R.K. Narayan’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-158",
+      "questionText": "The word ”Panegyric” means",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Criticism"
+        },
+        {
+          "letter": "B",
+          "text": "elaborate praise"
+        },
+        {
+          "letter": "C",
+          "text": "curse"
+        },
+        {
+          "letter": "D",
+          "text": "high sound"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘elaborate praise’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-159",
+      "questionText": "Select the correctly spelt word :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "heterogeneous"
+        },
+        {
+          "letter": "B",
+          "text": "hetarogeneous"
+        },
+        {
+          "letter": "C",
+          "text": "hetrogeneous"
+        },
+        {
+          "letter": "D",
+          "text": "hetroganeous"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘heterogeneous’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-160",
+      "questionText": "Which period is known as ”The golden age of English literature ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Victorian age"
+        },
+        {
+          "letter": "B",
+          "text": "The Elizabethan age"
+        },
+        {
+          "letter": "C",
+          "text": "The Restoration age"
+        },
+        {
+          "letter": "D",
+          "text": "The Eighteenth Century"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘The Elizabethan age’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-161",
+      "questionText": "Which one is the correct indirect narration? ”Why have you beaten my dog?” he said to me.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He demanded me why had I beaten his dog"
+        },
+        {
+          "letter": "B",
+          "text": "He asked me why I have had beaten his dog"
+        },
+        {
+          "letter": "C",
+          "text": "He enquired me why had I had beaten his dog"
+        },
+        {
+          "letter": "D",
+          "text": "He demanded of me why I had beaten his dog"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘He demanded of me why I had beaten his dog’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-162",
+      "questionText": "Who is the author of ”Man and Superman”?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "G.B. Shaw"
+        },
+        {
+          "letter": "B",
+          "text": "Thomas Hardy"
+        },
+        {
+          "letter": "C",
+          "text": "Ernest hemingway"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Dickens"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘G.B. Shaw’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-163",
+      "questionText": "The most famous satirist in English literature is —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jonathan Swift"
+        },
+        {
+          "letter": "B",
+          "text": "Alexander Popy"
+        },
+        {
+          "letter": "C",
+          "text": "Joseph Addison"
+        },
+        {
+          "letter": "D",
+          "text": "Richard Steel"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Jonathan Swift’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-164",
+      "questionText": "Among is a preposition that is used when _____ people are involved.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "two"
+        },
+        {
+          "letter": "B",
+          "text": "more than two"
+        },
+        {
+          "letter": "C",
+          "text": "two or more than two"
+        },
+        {
+          "letter": "D",
+          "text": "four only"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘more than two’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-165",
+      "questionText": "The novelist has a hold of ____ in writing.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "manner"
+        },
+        {
+          "letter": "B",
+          "text": "history"
+        },
+        {
+          "letter": "C",
+          "text": "tradition"
+        },
+        {
+          "letter": "D",
+          "text": "style"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘style’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language and Literature",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-001",
+      "questionText": "A person who believes that laws and governments are not necessary is known as –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a militant"
+        },
+        {
+          "letter": "B",
+          "text": "a terrorist"
+        },
+        {
+          "letter": "C",
+          "text": "an anarchist"
+        },
+        {
+          "letter": "D",
+          "text": "an extremist"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘an anarchist’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-002",
+      "questionText": "He went to ___ hospital because he had ___ heart attack. Use article in the gap-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "no article, an"
+        },
+        {
+          "letter": "B",
+          "text": "a, an"
+        },
+        {
+          "letter": "C",
+          "text": "no article, a"
+        },
+        {
+          "letter": "D",
+          "text": "the, no article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘no article, a’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-003",
+      "questionText": "The word ‘florid’ indicates–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "flower"
+        },
+        {
+          "letter": "B",
+          "text": "flour"
+        },
+        {
+          "letter": "C",
+          "text": "foliage"
+        },
+        {
+          "letter": "D",
+          "text": "floor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘flower’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-004",
+      "questionText": "Complete the following sentence :’Had I known you were waiting outside, I –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "had invited you to come in"
+        },
+        {
+          "letter": "B",
+          "text": "would invite you to come in"
+        },
+        {
+          "letter": "C",
+          "text": "would be inviting you to come in"
+        },
+        {
+          "letter": "D",
+          "text": "would have invited you to come in"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘would have invited you to come in’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-005",
+      "questionText": "Cricket is a kind of play. It is also a kind of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "food"
+        },
+        {
+          "letter": "B",
+          "text": "bird"
+        },
+        {
+          "letter": "C",
+          "text": "flower"
+        },
+        {
+          "letter": "D",
+          "text": "insect"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘insect’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-006",
+      "questionText": "A soporific speech is likely to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "be incomprehensible"
+        },
+        {
+          "letter": "B",
+          "text": "appeal primarily to emotions"
+        },
+        {
+          "letter": "C",
+          "text": "put one to sleep"
+        },
+        {
+          "letter": "D",
+          "text": "stimulate action"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘put one to sleep’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-007",
+      "questionText": "Select the word with right spelling –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Schizophrenia"
+        },
+        {
+          "letter": "B",
+          "text": "Seizophrania"
+        },
+        {
+          "letter": "C",
+          "text": "Scizophrenia"
+        },
+        {
+          "letter": "D",
+          "text": "Schizophrania"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Schizophrenia’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-008",
+      "questionText": "Love for the whole world is called ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "misogyny"
+        },
+        {
+          "letter": "B",
+          "text": "misanthropy"
+        },
+        {
+          "letter": "C",
+          "text": "philanthropy"
+        },
+        {
+          "letter": "D",
+          "text": "benevolence"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘philanthropy’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-009",
+      "questionText": "When we want to mean a government by the richest class we use the term",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oligarchy"
+        },
+        {
+          "letter": "B",
+          "text": "Cryptocracy"
+        },
+        {
+          "letter": "C",
+          "text": "Aristocracy"
+        },
+        {
+          "letter": "D",
+          "text": "Plutocracy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Plutocracy’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-010",
+      "questionText": "Hospitals ___ the sick",
+      "options": [
+        {
+          "letter": "A",
+          "text": "operate"
+        },
+        {
+          "letter": "B",
+          "text": "admit"
+        },
+        {
+          "letter": "C",
+          "text": "nurse"
+        },
+        {
+          "letter": "D",
+          "text": "treat"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘treat’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-011",
+      "questionText": "The warning of the authority falls on deaf ears. Here warning does the function of –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adverb"
+        },
+        {
+          "letter": "B",
+          "text": "adjective"
+        },
+        {
+          "letter": "C",
+          "text": "verb"
+        },
+        {
+          "letter": "D",
+          "text": "noun"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘noun’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-012",
+      "questionText": "The word ‘culinary’ is related to —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "printing"
+        },
+        {
+          "letter": "B",
+          "text": "dress"
+        },
+        {
+          "letter": "C",
+          "text": "cooking"
+        },
+        {
+          "letter": "D",
+          "text": "musical instrument"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘cooking’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-013",
+      "questionText": "Identify the correct passive form of the sentence below: ‘Do you know them?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Are they known by you?"
+        },
+        {
+          "letter": "B",
+          "text": "Are they known to you?"
+        },
+        {
+          "letter": "C",
+          "text": "Ate they known with you?"
+        },
+        {
+          "letter": "D",
+          "text": "Would they be known by you?"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Are they known to you?’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-014",
+      "questionText": "‘Panacea’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pancreatic"
+        },
+        {
+          "letter": "B",
+          "text": "Cure all"
+        },
+        {
+          "letter": "C",
+          "text": "widespread disease"
+        },
+        {
+          "letter": "D",
+          "text": "gland"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Cure all’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-015",
+      "questionText": "What is the plural number of ‘ovum’ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ovams"
+        },
+        {
+          "letter": "B",
+          "text": "ovumes"
+        },
+        {
+          "letter": "C",
+          "text": "ova"
+        },
+        {
+          "letter": "D",
+          "text": "ovums"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ova’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-016",
+      "questionText": "কোন শব্দযুগলটি ভিন্ন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "False, True"
+        },
+        {
+          "letter": "B",
+          "text": "Sharp, Blunt"
+        },
+        {
+          "letter": "C",
+          "text": "Abundance, Scarcity"
+        },
+        {
+          "letter": "D",
+          "text": "Love, affection"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Love, affection’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-017",
+      "questionText": "‘A Christams Carol’ is a ___ by Charles Dickens.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ballad"
+        },
+        {
+          "letter": "B",
+          "text": "sketch story"
+        },
+        {
+          "letter": "C",
+          "text": "historical novel"
+        },
+        {
+          "letter": "D",
+          "text": "Short Novel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Short Novel’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-018",
+      "questionText": "‘There was a small reception following the wedding’. The word ‘following’ in the sentence above is a/an –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective"
+        },
+        {
+          "letter": "B",
+          "text": "adverb"
+        },
+        {
+          "letter": "C",
+          "text": "Preposition"
+        },
+        {
+          "letter": "D",
+          "text": "noun"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Preposition’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-019",
+      "questionText": "Which of the following words has been formed with a prefix?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "authentic"
+        },
+        {
+          "letter": "B",
+          "text": "amoral"
+        },
+        {
+          "letter": "C",
+          "text": "amnesia"
+        },
+        {
+          "letter": "D",
+          "text": "aspersions"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘amoral’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-020",
+      "questionText": "লেফটেন্যান্ট জেনারেল শব্দের সঠিক ইংরেজি বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lieutenant"
+        },
+        {
+          "letter": "B",
+          "text": "Leaftenant"
+        },
+        {
+          "letter": "C",
+          "text": "Leiftenant"
+        },
+        {
+          "letter": "D",
+          "text": "Lieaflenant"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Lieutenant’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-021",
+      "questionText": "‘To be, or not to be – that is the question,’– is a famous soliloquy from —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hamlet"
+        },
+        {
+          "letter": "B",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "C",
+          "text": "King Lear"
+        },
+        {
+          "letter": "D",
+          "text": "Othello"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Hamlet’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-022",
+      "questionText": "‘Geriatrics’ is the branch of medicine concerned with the diseases and care of —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "old women"
+        },
+        {
+          "letter": "B",
+          "text": "newly-weds"
+        },
+        {
+          "letter": "C",
+          "text": "newborn babies"
+        },
+        {
+          "letter": "D",
+          "text": "old people"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘old people’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-036",
+      "questionText": "‘Please write to me at the above address’. The word ‘above’ in this sentence is a/an-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun"
+        },
+        {
+          "letter": "B",
+          "text": "adjective"
+        },
+        {
+          "letter": "C",
+          "text": "pronoun"
+        },
+        {
+          "letter": "D",
+          "text": "adverb"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘adjective’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-037",
+      "questionText": "In which sentence is the word ‘past’ used as a preposition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tania was a wonderful singer, but she’s past her prime."
+        },
+        {
+          "letter": "B",
+          "text": "Writing letters is a thing of the past"
+        },
+        {
+          "letter": "C",
+          "text": "I look back on the past without regret"
+        },
+        {
+          "letter": "D",
+          "text": "I called out to him as he ran past"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Tania was a wonderful singer, but she’s past her prime.’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-038",
+      "questionText": "The word ‘sibling’ means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a brother"
+        },
+        {
+          "letter": "B",
+          "text": "a brother or sister"
+        },
+        {
+          "letter": "C",
+          "text": "a sister"
+        },
+        {
+          "letter": "D",
+          "text": "an infant"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘a brother or sister’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-039",
+      "questionText": "Fill in the blank: As she was talking, he suddenly broke __, saying, ‘That’s a lie!’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "off"
+        },
+        {
+          "letter": "B",
+          "text": "down"
+        },
+        {
+          "letter": "C",
+          "text": "in"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘in’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-040",
+      "questionText": "Fill in the blank: You may go for a walk if you feel ___ it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "like"
+        },
+        {
+          "letter": "B",
+          "text": "about"
+        },
+        {
+          "letter": "C",
+          "text": "on"
+        },
+        {
+          "letter": "D",
+          "text": "for"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘like’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-041",
+      "questionText": "Identify the word which is spelt incorrectly:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "perseverance"
+        },
+        {
+          "letter": "B",
+          "text": "convalescence"
+        },
+        {
+          "letter": "C",
+          "text": "maintenance"
+        },
+        {
+          "letter": "D",
+          "text": "consciencious"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘consciencious’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-042",
+      "questionText": "‘You look terrific in that dress!’ The word ‘terrific’ in the above sentence means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "funny"
+        },
+        {
+          "letter": "B",
+          "text": "very ugly"
+        },
+        {
+          "letter": "C",
+          "text": "horrible"
+        },
+        {
+          "letter": "D",
+          "text": "excellent"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘excellent’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-043",
+      "questionText": "someone who is capricious is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "easily irritated"
+        },
+        {
+          "letter": "B",
+          "text": "wise and willing to cooperate"
+        },
+        {
+          "letter": "C",
+          "text": "known for sudden changes in attitude or behaviour"
+        },
+        {
+          "letter": "D",
+          "text": "exceedingly conceited and arrogant"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘known for sudden changes in attitude or behaviour’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-044",
+      "questionText": "Which one of the following words is masculine",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mare"
+        },
+        {
+          "letter": "B",
+          "text": "pillow"
+        },
+        {
+          "letter": "C",
+          "text": "lad"
+        },
+        {
+          "letter": "D",
+          "text": "pony"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘lad’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-045",
+      "questionText": "A man whose wife has died is called a ---",
+      "options": [
+        {
+          "letter": "A",
+          "text": "widow"
+        },
+        {
+          "letter": "B",
+          "text": "widower"
+        },
+        {
+          "letter": "C",
+          "text": "spinster"
+        },
+        {
+          "letter": "D",
+          "text": "bachelor"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘widower’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-046",
+      "questionText": "Which word is similar to ‘appal’ ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "deceive"
+        },
+        {
+          "letter": "B",
+          "text": "dismay"
+        },
+        {
+          "letter": "C",
+          "text": "confuse"
+        },
+        {
+          "letter": "D",
+          "text": "solicit"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘dismay’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-047",
+      "questionText": "Which word means the opposite of ‘dearth’ ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "abundance"
+        },
+        {
+          "letter": "B",
+          "text": "lack"
+        },
+        {
+          "letter": "C",
+          "text": "poverty"
+        },
+        {
+          "letter": "D",
+          "text": "shortage"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘abundance’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-048",
+      "questionText": "Indentify the word which remains the same in its plural form:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "intention"
+        },
+        {
+          "letter": "B",
+          "text": "mouse"
+        },
+        {
+          "letter": "C",
+          "text": "aircraft"
+        },
+        {
+          "letter": "D",
+          "text": "thesis"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘aircraft’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-049",
+      "questionText": "Identify the determiner in the following sentence: ‘I have no news for you.’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have"
+        },
+        {
+          "letter": "B",
+          "text": "news"
+        },
+        {
+          "letter": "C",
+          "text": "for"
+        },
+        {
+          "letter": "D",
+          "text": "no"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘no’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-050",
+      "questionText": "‘A lost opportunity never returns.’ Here ‘lost’ is a __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "participle"
+        },
+        {
+          "letter": "C",
+          "text": "verbal noun"
+        },
+        {
+          "letter": "D",
+          "text": "gerundial infinitive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘participle’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-051",
+      "questionText": "The saying 'enough is enough' is used when you want-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "something to stop"
+        },
+        {
+          "letter": "B",
+          "text": "something to continue"
+        },
+        {
+          "letter": "C",
+          "text": "something to continue until it's enough"
+        },
+        {
+          "letter": "D",
+          "text": "to tell instructions are clear"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘something to stop’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-052",
+      "questionText": "‘He ran with great speed.’ The underlined part of the sentence is a -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "noun phrase"
+        },
+        {
+          "letter": "B",
+          "text": "adjective phrase"
+        },
+        {
+          "letter": "C",
+          "text": "participle phrase"
+        },
+        {
+          "letter": "D",
+          "text": "adverb phrase"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘adverb phrase’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-053",
+      "questionText": "‘We must not be late, else we will miss the train.’ This is a -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "complex sentence"
+        },
+        {
+          "letter": "B",
+          "text": "simple sentence"
+        },
+        {
+          "letter": "C",
+          "text": "compound sentence"
+        },
+        {
+          "letter": "D",
+          "text": "interrogative sentence"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘compound sentence’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-054",
+      "questionText": "Change the voice: ‘Who is calling me?’",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom am I being called?"
+        },
+        {
+          "letter": "B",
+          "text": "By whom am I called?"
+        },
+        {
+          "letter": "C",
+          "text": "By whom I am called?"
+        },
+        {
+          "letter": "D",
+          "text": "Whom am I called by?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘By whom am I being called?’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-055",
+      "questionText": "An extra message added at the end of a letter after it is signed is called-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "postscript"
+        },
+        {
+          "letter": "B",
+          "text": "NB"
+        },
+        {
+          "letter": "C",
+          "text": "corrigendum"
+        },
+        {
+          "letter": "D",
+          "text": "RSVP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘postscript’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-056",
+      "questionText": "‘The Rape of the Lock’ by Alexander Pope is a/an-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "epic"
+        },
+        {
+          "letter": "B",
+          "text": "ballad"
+        },
+        {
+          "letter": "C",
+          "text": "elegy"
+        },
+        {
+          "letter": "D",
+          "text": "mock-heroic poem"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘mock-heroic poem’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-057",
+      "questionText": "Which of the following is not an American poet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Robert Frost"
+        },
+        {
+          "letter": "B",
+          "text": "W. B. Yeats"
+        },
+        {
+          "letter": "C",
+          "text": "Emily dickinson"
+        },
+        {
+          "letter": "D",
+          "text": "Langston Hughes"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘W. B. Yeats’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-058",
+      "questionText": "William Shakespeare was born in -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1616"
+        },
+        {
+          "letter": "B",
+          "text": "1664"
+        },
+        {
+          "letter": "C",
+          "text": "1564"
+        },
+        {
+          "letter": "D",
+          "text": "1493"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘1564’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-059",
+      "questionText": "Tennyson’s ‘In Memoriam’ is an elegy on the death of-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arthur Henry Hallam"
+        },
+        {
+          "letter": "B",
+          "text": "John Milton"
+        },
+        {
+          "letter": "C",
+          "text": "John Keats"
+        },
+        {
+          "letter": "D",
+          "text": "Sydney Smith"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Arthur Henry Hallam’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-060",
+      "questionText": "‘Sweet Helen’ make me immortal with a kiss.’ The sentence has been taken from the play-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Romeo and Juliet"
+        },
+        {
+          "letter": "B",
+          "text": "Caesar and Cleopatra"
+        },
+        {
+          "letter": "C",
+          "text": "Doctor Faustus"
+        },
+        {
+          "letter": "D",
+          "text": "Antony and Cleopatra"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Doctor Faustus’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-061",
+      "questionText": "‘What’s in a name? That which we call a rose By any other name would smell as sweet’- Who said this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Romeo"
+        },
+        {
+          "letter": "B",
+          "text": "Portia"
+        },
+        {
+          "letter": "C",
+          "text": "Rosalind"
+        },
+        {
+          "letter": "D",
+          "text": "Juliet"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Juliet’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-062",
+      "questionText": "‘Man’s love is of man’s life a thing apart, ‘Tis woman’s whole existence.’- This is taken from the poem of-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P. B. Shelley"
+        },
+        {
+          "letter": "B",
+          "text": "Lord Byron"
+        },
+        {
+          "letter": "C",
+          "text": "John Keats"
+        },
+        {
+          "letter": "D",
+          "text": "Edmund Spenser"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Lord Byron’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-063",
+      "questionText": "Who translated the ‘rubaiyat of Omar Khayyam’ into English?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thomas Carlyle"
+        },
+        {
+          "letter": "B",
+          "text": "D. G. Rossetti"
+        },
+        {
+          "letter": "C",
+          "text": "Edward Fitzgerald"
+        },
+        {
+          "letter": "D",
+          "text": "William Thackeray"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Edward Fitzgerald’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-064",
+      "questionText": "‘Ulysses’ is a novel written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "James Joyce"
+        },
+        {
+          "letter": "B",
+          "text": "Joseph conrad"
+        },
+        {
+          "letter": "C",
+          "text": "Thomas Hardy"
+        },
+        {
+          "letter": "D",
+          "text": "Charles Dickens"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘James Joyce’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-065",
+      "questionText": "The short story ‘The Diamond Necklace’ was written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Guy de Maupassant"
+        },
+        {
+          "letter": "B",
+          "text": "Somerset Maugham"
+        },
+        {
+          "letter": "C",
+          "text": "O Henry"
+        },
+        {
+          "letter": "D",
+          "text": "George Orwell"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Somerset Maugham’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-066",
+      "questionText": "‘All the perfumes of Arabia will not sweeten this little hand.’- Who said this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Macbeth"
+        },
+        {
+          "letter": "B",
+          "text": "Lady Macbeth"
+        },
+        {
+          "letter": "C",
+          "text": "Lady Macduff"
+        },
+        {
+          "letter": "D",
+          "text": "Macduff"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Lady Macbeth’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-067",
+      "questionText": "‘Where are the songs of Spring? Aye, where are they? Think not of them, thou hast thy music too’.- Who wrote this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "William Wordsworth"
+        },
+        {
+          "letter": "B",
+          "text": "Robert Browning"
+        },
+        {
+          "letter": "C",
+          "text": "Samuel Coleridge"
+        },
+        {
+          "letter": "D",
+          "text": "John Keats"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘John Keats’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-068",
+      "questionText": "Who is the central character of ‘Wuthering Heights’ by Emily Bronte?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Heathcliff"
+        },
+        {
+          "letter": "B",
+          "text": "Mr. Earnshaw"
+        },
+        {
+          "letter": "C",
+          "text": "Catherine"
+        },
+        {
+          "letter": "D",
+          "text": "Hindley Earnshaw"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Heathcliff’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-069",
+      "questionText": "‘The old order changeth, yielding place to new.’- This line is extracted from Tennyson’s poem-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Lotos-Eaters"
+        },
+        {
+          "letter": "B",
+          "text": "Morte d’ Arthur"
+        },
+        {
+          "letter": "C",
+          "text": "Tithonus"
+        },
+        {
+          "letter": "D",
+          "text": "Locksley Hall"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Morte d’ Arthur’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-070",
+      "questionText": "Who wrote the poem ‘The Good-Morrow’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "George Herbert"
+        },
+        {
+          "letter": "B",
+          "text": "Andrew Marvell"
+        },
+        {
+          "letter": "C",
+          "text": "John Donne"
+        },
+        {
+          "letter": "D",
+          "text": "Henry Vaughan"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘John Donne’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English Language & Literature",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS42-001",
+      "questionText": "What is the correct indirect form of He said, “You had better see a doctor”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He advised him to see a doctor"
+        },
+        {
+          "letter": "B",
+          "text": "He advised that he should see a doctor"
+        },
+        {
+          "letter": "C",
+          "text": "He suggested that he had seen a doctor"
+        },
+        {
+          "letter": "D",
+          "text": "He proposed to see a doctor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘He advised him to see a doctor’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-002",
+      "questionText": "Identify the word that remains same in plural form:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "deer"
+        },
+        {
+          "letter": "B",
+          "text": "horse"
+        },
+        {
+          "letter": "C",
+          "text": "elephant"
+        },
+        {
+          "letter": "D",
+          "text": "tiger"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘deer’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-003",
+      "questionText": "যদি ICE : COLDNESS হয়, তবে EARTH: ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "weight"
+        },
+        {
+          "letter": "B",
+          "text": "jungle"
+        },
+        {
+          "letter": "C",
+          "text": "sea"
+        },
+        {
+          "letter": "D",
+          "text": "Gravity"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Gravity’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-004",
+      "questionText": "Which word is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Furnitures"
+        },
+        {
+          "letter": "B",
+          "text": "Informations"
+        },
+        {
+          "letter": "C",
+          "text": "Sceneries"
+        },
+        {
+          "letter": "D",
+          "text": "Proceeds"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Proceeds’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-005",
+      "questionText": "To doctor an animal means:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to treat it"
+        },
+        {
+          "letter": "B",
+          "text": "to sterilize it"
+        },
+        {
+          "letter": "C",
+          "text": "to poison it"
+        },
+        {
+          "letter": "D",
+          "text": "to cure it"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘to sterilize it’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-006",
+      "questionText": "The word ‘flying’ in the sentence ‘Look at the flying bird’ is a:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gerund"
+        },
+        {
+          "letter": "B",
+          "text": "participle"
+        },
+        {
+          "letter": "C",
+          "text": "verbal noun"
+        },
+        {
+          "letter": "D",
+          "text": "gerundial infinitive"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘participle’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-007",
+      "questionText": "Identify the determiner in the sentence “Bring me that book”",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bring"
+        },
+        {
+          "letter": "B",
+          "text": "me"
+        },
+        {
+          "letter": "C",
+          "text": "that"
+        },
+        {
+          "letter": "D",
+          "text": "book"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘that’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-008",
+      "questionText": "“A Passage to India” is written by:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E.M. Forster"
+        },
+        {
+          "letter": "B",
+          "text": "Nirad Chaudhuri"
+        },
+        {
+          "letter": "C",
+          "text": "Rudyard Kipling"
+        },
+        {
+          "letter": "D",
+          "text": "Walt Whitman"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘E.M. Forster’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-009",
+      "questionText": "what is the meaning of musk?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a form of drama"
+        },
+        {
+          "letter": "B",
+          "text": "a face cover"
+        },
+        {
+          "letter": "C",
+          "text": "a substance used in making perfume"
+        },
+        {
+          "letter": "D",
+          "text": "a disguise"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘a substance used in making perfume’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-010",
+      "questionText": "অনুকম্পা শব্দের ইংরেজি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Clemency"
+        },
+        {
+          "letter": "B",
+          "text": "Enthral"
+        },
+        {
+          "letter": "C",
+          "text": "Erudition"
+        },
+        {
+          "letter": "D",
+          "text": "Fathorn"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Clemency’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-011",
+      "questionText": "Identify the correctly spelled one:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cesarean"
+        },
+        {
+          "letter": "B",
+          "text": "caesarean"
+        },
+        {
+          "letter": "C",
+          "text": "ciserian"
+        },
+        {
+          "letter": "D",
+          "text": "scissorian"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Cesarean’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-012",
+      "questionText": "What is the function of a topic sentence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to introduce the topic"
+        },
+        {
+          "letter": "B",
+          "text": "to analyse the topic"
+        },
+        {
+          "letter": "C",
+          "text": "to present the main idea"
+        },
+        {
+          "letter": "D",
+          "text": "to expand the idea"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘to present the main idea’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-013",
+      "questionText": "Who wrote Dr. Zivago?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Maxim Gorky"
+        },
+        {
+          "letter": "B",
+          "text": "Boris Pastornak"
+        },
+        {
+          "letter": "C",
+          "text": "Fyodor Dostoevsky"
+        },
+        {
+          "letter": "D",
+          "text": "Leo Tolstoy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Boris Pastornak’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-014",
+      "questionText": "Would you please find out Bangladesh ____ the map.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "over"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘on’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-015",
+      "questionText": "Hasan has read most of the — of Shakespeare:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "poem"
+        },
+        {
+          "letter": "B",
+          "text": "play"
+        },
+        {
+          "letter": "C",
+          "text": "drama"
+        },
+        {
+          "letter": "D",
+          "text": "works"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘works’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-017",
+      "questionText": "Complete the sentence: If I were you, I ____ take the money:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "shall"
+        },
+        {
+          "letter": "B",
+          "text": "will"
+        },
+        {
+          "letter": "C",
+          "text": "would"
+        },
+        {
+          "letter": "D",
+          "text": "may"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘would’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-018",
+      "questionText": "Go and catch the falling star. Here the “falling” is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an adverb"
+        },
+        {
+          "letter": "B",
+          "text": "a preposition"
+        },
+        {
+          "letter": "C",
+          "text": "an adjective"
+        },
+        {
+          "letter": "D",
+          "text": "a verb"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘an adjective’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-019",
+      "questionText": "Fill in the gap with the correct form of verb: The police – informed yesterday:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "is"
+        },
+        {
+          "letter": "B",
+          "text": "are"
+        },
+        {
+          "letter": "C",
+          "text": "was"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘were’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-020",
+      "questionText": "“Giving someone the cold shoulder” means",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to torture somebody"
+        },
+        {
+          "letter": "B",
+          "text": "to harm someone"
+        },
+        {
+          "letter": "C",
+          "text": "to appreciate someone"
+        },
+        {
+          "letter": "D",
+          "text": "to ignore somebody"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘to ignore somebody’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-021",
+      "questionText": "“September on the Jessore Road” is written by:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Madhusudan Dutt"
+        },
+        {
+          "letter": "B",
+          "text": "Allen Ginsberg"
+        },
+        {
+          "letter": "C",
+          "text": "Kaiser Huq"
+        },
+        {
+          "letter": "D",
+          "text": "Vikram Seth"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Allen Ginsberg’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-022",
+      "questionText": "Liza had given me two:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "pair of jean"
+        },
+        {
+          "letter": "B",
+          "text": "pairs of jean"
+        },
+        {
+          "letter": "C",
+          "text": "pair of jeans"
+        },
+        {
+          "letter": "D",
+          "text": "pairs of jeans"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘pairs of jeans’। English grammar and literature অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "English",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
     },
     {
       "id": "PYQ-BCS43-036",

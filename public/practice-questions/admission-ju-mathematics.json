@@ -6,7 +6,7 @@
   "examBn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 20,
+  "count": 33,
   "questions": [
     {
       "id": "ADMQ-JU041",
@@ -547,6 +547,357 @@
       "topic": "সম্ভাবনা",
       "difficulty": "medium",
       "source": "JU admission circular 2026-27 (ju.ac.bd) — 80 MCQ, 90 marks, -0.20 per wrong answer, pass 40/90, 55 min; A: Math 22, Physics 22, Chemistry 22, ICT 8, Bangla 3, English 3; B: Bangla 20, English 20, Gen Math 20, GK 15, Analytical 5; D: Bangla 4, English 4, IQ 4, Chemistry 24, Biology 44"
+    },
+    {
+      "id": "PYQ-JU-001",
+      "questionText": "কোন ক্ষুদ্রতম সংখ্যাকে ৩, ৫ ও ৬ দ্বারা ভাগ করলে ভাগশেষ হবে ১?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪১"
+        },
+        {
+          "letter": "B",
+          "text": "৩১"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯"
+        },
+        {
+          "letter": "D",
+          "text": "২৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ৩১। ৩, ৫, ৬ এর ল.সা.গু. ৩০; ৩০ + ১ = ৩১।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-002",
+      "questionText": "যদি তেলের মূল্য ২৫% বৃদ্ধি পায় তবে তেলের ব্যবহার শতকরা কত কমালে তেল বাবদ ব্যয় বৃদ্ধি পাবে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "২৪%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ২০%। ব্যবহার কমাতে হবে 25/(100+25) × 100 = 20%।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-003",
+      "questionText": "বেতন ৫% বৃদ্ধি পাওয়ায় মনিরের বেতন ২০০০ টাকা বৃদ্ধি গেল। তার বেতন আগে কত ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০,০০০"
+        },
+        {
+          "letter": "B",
+          "text": "৪০,০০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫,০০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫,০০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ৪০,০০০। বেতনের 5% = 2000 ⇒ আগের বেতন 40,000 টাকা।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-004",
+      "questionText": "৬০ লিটার মিশ্রণে কেরোসিন ও পেট্রোলিয়ামের অনুপাত ৭:৩। এ মিশ্রণে আর কত লিটার পেট্রোলিয়াম মিশালে অনুপাত ৩:৭ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০"
+        },
+        {
+          "letter": "B",
+          "text": "৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৯০"
+        },
+        {
+          "letter": "D",
+          "text": "৯৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ৮০। কেরোসিন 42, পেট্রোল 18; 42/(18+x) = 3/7 ⇒ x = 80 লিটার।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-005",
+      "questionText": "পিতা ও পুত্রের বয়সের অনুপাত ১১ : ৪। পিতার বয়স ৪৪ বছর হলে পিতা ও পুত্রের বয়সের সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৬০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ৬০ বছর। পুত্রের বয়স 44×4/11 = 16; সমষ্টি 60 বছর।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-006",
+      "questionText": "a ও b দুইটি ক্রমিক জোড় সংখ্যা হলে নিচের কোনটি বিজোড় সংখ্যা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a²"
+        },
+        {
+          "letter": "B",
+          "text": "b²"
+        },
+        {
+          "letter": "C",
+          "text": "a²+1"
+        },
+        {
+          "letter": "D",
+          "text": "b²+2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর a²+1। জোড় সংখ্যার বর্গ জোড়; তার সাথে 1 যোগ করলে বিজোড়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-007",
+      "questionText": "কোন পরীক্ষায় পরীক্ষার্থীরা ৮০% গণিত এবং ৭০% বাংলায় পাস করলো। উভয় বিধয়ে গ্যাস করলো ৬০%, উভয় বিষয়ে শতকরা কতজন ফেল করলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১০%"
+        },
+        {
+          "letter": "C",
+          "text": "১২%"
+        },
+        {
+          "letter": "D",
+          "text": "১৬%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ১০%। অন্তত এক বিষয়ে পাস 80+70−60 = 90%; উভয়ে ফেল 10%।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-008",
+      "questionText": "f(x)= √(4-x²) হলে, f এর রেঞ্জ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "- 2 ≤ x ≤ 0"
+        },
+        {
+          "letter": "B",
+          "text": "0 ≤ x ≤ 2"
+        },
+        {
+          "letter": "C",
+          "text": "- 2 ≤ x ≤ 22"
+        },
+        {
+          "letter": "D",
+          "text": "- 4 ≤ x ≤ 4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 0 ≤ x ≤ 2। √(4−x²) এর মান 0 থেকে 2 পর্যন্ত (বিকল্পে চলক x দিয়ে লেখা)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-009",
+      "questionText": "a - {a - (a + 1)} = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a - 1"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "a"
+        },
+        {
+          "letter": "D",
+          "text": "a + 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর a + 1। a − {a − a − 1} = a − (−1) = a + 1।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-010",
+      "questionText": "x + 1/x=3 হলে, x²+1/x² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 7। x² + 1/x² = (x + 1/x)² − 2 = 9 − 2 = 7।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-011",
+      "questionText": "দু'টি ক্রমিক পূর্ণ সংখ্যার বর্গের অন্তর ১৯৯ হলে, বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৯০"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ১০০। n² − (n−1)² = 2n − 1 = 199 ⇒ n = 100।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-012",
+      "questionText": "'?' চিহ্নিত স্থানে কোন সংখ্যাটি বসবে? ৮৬,?, ৭৯, ৭৫, ৭২, ৬৮",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৩"
+        },
+        {
+          "letter": "B",
+          "text": "৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৮৬"
+        },
+        {
+          "letter": "D",
+          "text": "৮২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ৮২। পার্থক্য পর্যায়ক্রমে −4, −3: 86 − 4 = 82, 82 − 3 = 79…",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-JU-013",
+      "questionText": "বিতরণের জন্য কিছু মিষ্টি রাখা আছে। প্রতি প্যাকেটে ২, ৩ বা ৪টি করে মিষ্টি সাজানো হলে ১টি মিষ্টি অবশিষ্ট থাকে; প্রতি প্যাকেটে ৫টি করে মিষ্টি সাজানো হলে কোনো মিষ্টি অবশিষ্ট থাকে না। ন্যূনতম কতগুলি মিষ্টি আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ২৫। সংখ্যা ১২-এর গুণিতক + ১ এবং ৫ দ্বারা বিভাজ্য: ক্ষুদ্রতম ২৫।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

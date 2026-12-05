@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "Physics",
   "subjectBn": "পদার্থবিজ্ঞান",
-  "count": 30,
+  "count": 72,
   "questions": [
     {
       "id": "ADMQ-DU061",
@@ -815,6 +815,1140 @@
       "correctLetter": "A",
       "explanation": "Half-life: time for half of a radioactive sample to decay.",
       "topic": "Physics 2nd — Nuclear Physics",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-178",
+      "questionText": "একটি আদর্শ গ্যাসের ক্ষেত্রে Cp/Cv = x হলে, নিচের কোন সম্পর্কটি ঐ গ্যাসের এক মোলের জন্য সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cv = (x−1)R"
+        },
+        {
+          "letter": "B",
+          "text": "Cv = R/(x−1)"
+        },
+        {
+          "letter": "C",
+          "text": "Cv = R/(1−x)"
+        },
+        {
+          "letter": "D",
+          "text": "Cv = R/(1+x)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Cv = R/(x−1)। Cp = xCv এবং Cp − Cv = R ⇒ xCv − Cv = R ⇒ Cv = R/(x−1)।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-179",
+      "questionText": "নিচের কোনটি ε₀μ₀ এর একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "m²s⁻²"
+        },
+        {
+          "letter": "B",
+          "text": "m^{1/2}s^{-1/2}"
+        },
+        {
+          "letter": "C",
+          "text": "m⁻¹s"
+        },
+        {
+          "letter": "D",
+          "text": "m⁻²s²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর m⁻²s²। C = 1/√(μ₀ε₀) ⇒ μ₀ε₀ = 1/C²; তাই একক = 1/(ms⁻¹)² = m⁻²s²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-180",
+      "questionText": "m ভরের একটি উপগ্রহ R ব্যাসার্ধের একটি বৃত্তাকার কক্ষপথে M ভরের একটি গ্রহকে প্রদক্ষিণ করে। একটি পূর্ণ ঘূর্ণনের জন্য প্রয়োজনীয় সময় নিচের কোনটির সমানুপাতিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "M"
+        },
+        {
+          "letter": "B",
+          "text": "√m"
+        },
+        {
+          "letter": "C",
+          "text": "R^{3/2}"
+        },
+        {
+          "letter": "D",
+          "text": "R²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর R^{3/2}। T² = (4π²/GM)R³ ⇒ T ∝ R^{3/2}।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-181",
+      "questionText": "একটি কণা t = 0 সময়ে স্থির অবস্থা থেকে যাত্রা শুরু করে। কণাটির ওপর প্রযুক্ত লব্ধি বল সময় t এর সমানুপাতিক। কণাটির গতিশক্তি নিচের কোনটির সমানুপাতিক হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "t²"
+        },
+        {
+          "letter": "B",
+          "text": "t³"
+        },
+        {
+          "letter": "C",
+          "text": "√t"
+        },
+        {
+          "letter": "D",
+          "text": "t⁴"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর t⁴। F ∝ t ⇒ a = kt ⇒ v = kt²/2 ⇒ v ∝ t²; গতিশক্তি ∝ v² ∝ t⁴।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-182",
+      "questionText": "q মানের পাঁচটি ধনাত্মক চার্জ r ব্যাসার্ধের একটি বৃত্তের পরিধি বরাবর প্রতিসমভাবে সাজানো হলো। বৃত্তের কেন্দ্রে বৈদ্যুতিক ক্ষেত্রের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "q⁴/(4πε₀r²)"
+        },
+        {
+          "letter": "B",
+          "text": "q⁵/(4πε₀r²)"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "5q/(4πε₀r²)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 0। প্রতিসমভাবে চার্জ সাজানো থাকলে কেন্দ্রে লব্ধি তড়িৎ প্রাবল্য শূন্য।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-183",
+      "questionText": "a দৈর্ঘ্য বিশিষ্ট দুটি বর্গাকার পাত দিয়ে গঠিত ধারক যার পাত দুটির মধ্যবর্তী দূরত্ব d এবং d ≪ a। ধারকের সমস্ত রৈখিক মাত্রা তিনগুণ করা হলে ধারকত্ব কতগুণ পরিবর্তিত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 3। C = ε₀a²/d; নতুন C₂ = ε₀(3a)²/(3d) = 3C; মানে তিনগুণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-184",
+      "questionText": "P = 2î + 2ĵ − k̂ এবং Q = 6î + 3ĵ − 3k̂ ভেক্টরদ্বয়ের উভয়ের ওপর লম্ব দিকে একটি একক ভেক্টর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−î − 2k̂"
+        },
+        {
+          "letter": "B",
+          "text": "−3î − 6k̂"
+        },
+        {
+          "letter": "C",
+          "text": "−3(î + 2k̂)/√45"
+        },
+        {
+          "letter": "D",
+          "text": "−3(î − 2k̂)/√45"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর −3(î + 2k̂)/√45। P × Q = −3î + 0ĵ − 6k̂; একক ভেক্টর = ±(−3î − 6k̂)/√45 = ∓3(î+2k̂)/√45।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-185",
+      "questionText": "সরল দোল গতিসম্পন্ন একটি বস্তু যখন তার সাম্যাবস্থান থেকে 2 cm দূরে, তখন তার গতিশক্তি স্থিতিশক্তির 3 গুণ। বস্তুটির দোলনের বিস্তার কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 cm"
+        },
+        {
+          "letter": "B",
+          "text": "1 cm"
+        },
+        {
+          "letter": "C",
+          "text": "2 cm"
+        },
+        {
+          "letter": "D",
+          "text": "4 cm"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 4 cm। Ek = 3Ep ⇒ ½k(A² − x²) = 3·½kx² ⇒ A² = 4x² ⇒ A = 2x = 4 cm।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-186",
+      "questionText": "দুটি সুসঙ্গত উৎস থেকে λ দৈর্ঘ্যের দুটি তরঙ্গ সমদশায় বের হয়। একটি বিন্দুতে যেখানে তরঙ্গ দুটি মিলিত হয় সেখানে তাদের দশা পার্থক্য 90°। তরঙ্গ দুটির অতিক্রান্ত পথ পার্থক্য তখন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2λ"
+        },
+        {
+          "letter": "B",
+          "text": "λ"
+        },
+        {
+          "letter": "C",
+          "text": "λ/2"
+        },
+        {
+          "letter": "D",
+          "text": "λ/4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর λ/4। পথ পার্থক্য = (λ/2π) × দশা পার্থক্য = (λ/2π) × (π/2) = λ/4।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-187",
+      "questionText": "একটি কার্নো ইঞ্জিন 227°C এবং 127°C তাপমাত্রার মধ্যে কাজ করে। যদি ইঞ্জিন কর্তৃক কৃতকাজের পরিমাণ 500 J হয়, তবে তাপ গ্রাহকে প্রত্যাখ্যাত তাপের পরিমাণ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2000 J"
+        },
+        {
+          "letter": "B",
+          "text": "1500 J"
+        },
+        {
+          "letter": "C",
+          "text": "500 J"
+        },
+        {
+          "letter": "D",
+          "text": "1000 J"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 2000 J। W/Q₂ = (T₁−T₂)/T₂ ⇒ 500/Q₂ = 100/400 ⇒ Q₂ = 2000 J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-188",
+      "questionText": "একটি XOR লজিক গেট নিম্নলিখিত কোন লজিক গেট/গেটগুলোর সমবায়ে গঠিত হতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OR gate"
+        },
+        {
+          "letter": "B",
+          "text": "AND gate, OR gate, and NOT gate"
+        },
+        {
+          "letter": "C",
+          "text": "AND gate and NOT gate"
+        },
+        {
+          "letter": "D",
+          "text": "OR gate and NOT gate"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর AND gate, OR gate, and NOT gate। A⊕B = Ā·B + A·B̄; তাই AND, OR ও NOT গেট প্রয়োজন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-189",
+      "questionText": "নিচের কোনটির মাত্রা নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পীড়ন (Stress)"
+        },
+        {
+          "letter": "B",
+          "text": "ইয়ং-এর গুণাঙ্ক (Young's modulus)"
+        },
+        {
+          "letter": "C",
+          "text": "বিকৃতি (Strain)"
+        },
+        {
+          "letter": "D",
+          "text": "চাপ (Pressure)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর বিকৃতি (Strain)। বিকৃতি দুইটি সমজাতীয় রাশির ভাগফল, তাই এর মাত্রা নেই।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-190",
+      "questionText": "নয়টি বেলনাকৃতির তার, যাদের প্রতিটির ব্যাস d ও দৈর্ঘ্য L, একত্রে শ্রেণি সজ্জায় সংযুক্ত আছে। সজ্জাটির রোধ যদি একটি L দৈর্ঘ্যের বেলনাকৃতির তারের রোধের সমান হয়, তবে তারটির ব্যাস কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3d"
+        },
+        {
+          "letter": "B",
+          "text": "9d"
+        },
+        {
+          "letter": "C",
+          "text": "d/3"
+        },
+        {
+          "letter": "D",
+          "text": "d/9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর d/3। সজ্জার তুল্যরোধ ∝ 9L/d²; একক তারের রোধ ∝ L/D²; সমান হলে D² = d²/9 ⇒ D = d/3।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-191",
+      "questionText": "একটি ট্রেনের স্থির অবস্থায় দৈর্ঘ্য হলো 100 m। এটি অতি উচ্চ বেগে 80 m দৈর্ঘ্যের একটি সুড়ঙ্গের মধ্য দিয়ে যায়। সুড়ঙ্গের দুই প্রান্তে অবস্থিত পর্যবেক্ষকরা লক্ষ করেন যে, একটি মুহূর্তে ট্রেনটির দৈর্ঘ্য ঠিক সুড়ঙ্গের দৈর্ঘ্যের সমান হয়। c এর এককে ট্রেনের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.866 c"
+        },
+        {
+          "letter": "B",
+          "text": "0.333 c"
+        },
+        {
+          "letter": "C",
+          "text": "0.5 c"
+        },
+        {
+          "letter": "D",
+          "text": "0.6 c"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 0.6 c। L = L₀√(1 − v²/c²) ⇒ 80 = 100√(1 − v²/c²) ⇒ v = 0.6c।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-192",
+      "questionText": "0.50 kg ভরের একটি কণা X অক্ষ বরাবর x(t) = −13.00 + 2.000t + 4.0022t² − 3.005t³ সমীকরণ অনুযায়ী চলছে, যেখানে x এর একক মিটার এবং t এর একক সেকেন্ড। t = 2.0 s-এ কণার ওপর লব্ধি বল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−28 N"
+        },
+        {
+          "letter": "B",
+          "text": "−14 N"
+        },
+        {
+          "letter": "C",
+          "text": "8 N"
+        },
+        {
+          "letter": "D",
+          "text": "36 N"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর −14 N। v = dx/dt = 2 + 8t − 9t²; a = dv/dt = 8 − 18t; t = 2 এ a = −28 m/s²; F = ma = 0.5 × (−28) = −14 N।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-088",
+      "questionText": "একটি ইস্পাতের তারের উপাদানের ইয়ং গুণাঙ্ক Y। যদি তারের ব্যাস দ্বিগুণ করা হয় তাহলে পরিবর্তিত ইয়ং গুণাঙ্ক কত হবে? (Young's modulus of the material of a steel wire is Y. If the diameter of the wire is doubled, what will be the changed Young's modulus?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পূর্বের সমান (the same as before)"
+        },
+        {
+          "letter": "B",
+          "text": "পূর্বের অর্ধেক (half the previous value)"
+        },
+        {
+          "letter": "C",
+          "text": "পূর্বের দ্বিগুণ (twice the previous value)"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্বের চারগুণ (four times the previous value)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর পূর্বের সমান (the same as before)। ইয়ং গুণাঙ্ক উপাদানের ধর্ম, তারের মাত্রার ওপর নির্ভর করে না।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-089",
+      "questionText": "ধর, পৃথিবীর ব্যাস বরাবর একটি সুড়ঙ্গ খনন করা হলো এবং পৃথিবীর পৃষ্ঠ থেকে একটি ক্ষুদ্র বস্তুকে সুড়ঙ্গের মধ্যে ছেড়ে দেওয়া হলো বস্তুটি যখন পৃথিবীর কেন্দ্রে পৌঁছাবে তখন মুক্তিবেগ V e এর সাপেক্ষে বস্তুটির বেগ কত হবে? (imagine that a tunnel is dug along a diameter of the Earth and a small body is dropped into the tunnel from the surface. What will be its speed in terms of the escape speed V e when it reaches the centre of the Earth?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(3/2)Vₑ"
+        },
+        {
+          "letter": "B",
+          "text": "(1/2)Vₑ"
+        },
+        {
+          "letter": "C",
+          "text": "Vₑ/√2"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর Vₑ/√2। কেন্দ্রে বেগ v = √(gR), আর মুক্তিবেগ Vₑ = √(2gR); তাই v = Vₑ/√2।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-090",
+      "questionText": "বুলিয়ান বীজগণিতে A + A.B -এর সমতুল্য কোনটি? (Which one is equivalent to A + A.B in Boolean algebra?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "B"
+        },
+        {
+          "letter": "C",
+          "text": "A.B"
+        },
+        {
+          "letter": "D",
+          "text": "A+B"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর A। শোষণ সূত্র: A + A·B = A(1 + B) = A।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-091",
+      "questionText": "হাইড্রোজেন পরমাণুর আদি শক্তিস্তর nᵢ থেকে চূড়ান্ত শক্তিস্তর n_f-এ স্থানান্তরের ফলে নিম্নলিখিত কোনটির ক্ষেত্রে সর্বাধিক শক্তি নির্গত হয়? (Which of the following transitions from an initial state nᵢ to a final state n_f in a hydrogen atom results in the most energy emission?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "nᵢ = 80, n_f = 2"
+        },
+        {
+          "letter": "B",
+          "text": "nᵢ = 1, n_f = 2"
+        },
+        {
+          "letter": "C",
+          "text": "nᵢ = 3, n_f = 90"
+        },
+        {
+          "letter": "D",
+          "text": "nᵢ = 2, n_f = 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর nᵢ = 2, n_f = 1। n=2 → n=1 স্থানান্তরে নির্গত শক্তি 10.2 eV, যা বিকল্পগুলোর মধ্যে সর্বাধিক; n=1→2 ও 3→90 শোষণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-092",
+      "questionText": "একটি ধাতুর ওপর সবুজ আলো আপতিত হলে ফটোইলেক্ট্রন নির্গত হয়। নিচের কোন বর্ণের আলো আপতিত হলে ঐ তল থেকে অবশ্যই ফটোইলেক্ট্রন নির্গত হবে? (A metal surface emits photoelectrons when illuminated by green light. Illumination with which of the following colour of light will definitely cause photoelectrons to be emitted from the surface?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল (Red)"
+        },
+        {
+          "letter": "B",
+          "text": "হলুদ (Yellow)"
+        },
+        {
+          "letter": "C",
+          "text": "নীল (Blue)"
+        },
+        {
+          "letter": "D",
+          "text": "কমলা (Orange)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর নীল (Blue)। সবুজের চেয়ে নীল আলোর কম্পাঙ্ক (ফোটন শক্তি) বেশি, তাই নীল আলোয় অবশ্যই ফটোইলেকট্রন নির্গত হবে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-093",
+      "questionText": "একটি হুইটস্টোন ব্রিজের চারটি বাহু P, Q, R এবং S-এ যথাক্রমে 8Ω, 12Ω, 16Ω এবং 48Ω রোধ যুক্ত আছে। ব্রিজটিকে সাম্যাবস্থায় আনতে চতুর্থ বাহুতে কত রোধ কীভাবে যুক্ত করতে হবে? (The resistances in the four arms P, Q, R and S of a Wheatstone bridge are 8Ω, 12Ω, 16Ω and 48Ω respectively. What resistance needs to be included in the fourth arm, and in what manner, to balance the bridge?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24Ω, series"
+        },
+        {
+          "letter": "B",
+          "text": "24 Ω, parallel"
+        },
+        {
+          "letter": "C",
+          "text": "48 Ω, series"
+        },
+        {
+          "letter": "D",
+          "text": "48Ω, parallel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 48Ω, parallel। P/Q = 8/12 = 2/3; সাম্যের জন্য S = 24Ω দরকার; 48Ω-এর সাথে 48Ω সমান্তরালে যুক্ত করলে 24Ω হয়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-094",
+      "questionText": "পাত-দূরত্ব d এবং ধারকত্ব C. এমন একটি সমান্তরাল পাত ধারকের পাত দুটির মাঝখানে d/2 পুরুত্ববিশিষ্ট একটি ধাতব পাত স্থাপন করা হলো। নতুন ধারকত্ব কত হবে? (A metal plate of thickness d/2 is inserted between the plates of a parallel plate capacitor with plate separation d and capacitance C. What is the new capacitance?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C/d"
+        },
+        {
+          "letter": "B",
+          "text": "C/2"
+        },
+        {
+          "letter": "C",
+          "text": "4Cd"
+        },
+        {
+          "letter": "D",
+          "text": "2C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 2C। d/2 পুরুত্বের ধাতব পাত বসালে কার্যকর দূরত্ব d/2 হয়, তাই C' = ε₀A/(d/2) = 2C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-095",
+      "questionText": "STP-তে একটি আদর্শ গ্যাসকে প্রথমে তার প্রাথমিক আয়তনের এক-তৃতীয়াংশে সংকুচিত করা হয়, এবং তারপর প্রসারিত হতে দেওয়া হয় যতক্ষণ না তার চাপ প্রাথমিক চাপের অর্ধেক হয়। উভয় প্রক্রিয়ায় গ্যাসের তাপমাত্রা স্থির থাকে। যদি গ্যাসের প্রাথমিক অভ্যন্তরীণ শক্তি। হয়ে থাকে তাহলে এর চূড়ান্ত অভ্যন্তরীণ শক্তি কত? (An ideal gas at STP is first compressed to one-third of its initial volume and then allowed to expand until its pressure is half the initial pressure. The temperature of the gas remains constant during both the processes. If the initial internal energy of the gas is U, what is its final internal energy?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "U/3"
+        },
+        {
+          "letter": "B",
+          "text": "U/2"
+        },
+        {
+          "letter": "C",
+          "text": "U"
+        },
+        {
+          "letter": "D",
+          "text": "2U/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর U। আদর্শ গ্যাসের অভ্যন্তরীণ শক্তি শুধু তাপমাত্রার ওপর নির্ভর করে; সমোষ্ণ প্রক্রিয়ায় তা U-ই থাকে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-096",
+      "questionText": "নিচের কোনটি পোলারাইজার নয়? (Which of the following is not a polarizer?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tourmaline"
+        },
+        {
+          "letter": "B",
+          "text": "Fresnel biprism"
+        },
+        {
+          "letter": "C",
+          "text": "Calcite"
+        },
+        {
+          "letter": "D",
+          "text": "Nicol prism"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Fresnel biprism। ফ্রেনেল বাইপ্রিজম ব্যতিচার সৃষ্টিতে ব্যবহৃত হয়, পোলারাইজার নয়; টুরমালিন, ক্যালসাইট, নিকল প্রিজম পোলারাইজার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-097",
+      "questionText": "একটি কণা A বিস্তারে সরল ছন্দিত স্পন্দনে স্পন্দিত হচ্ছে। সাম্যাবস্থা থেকে কত দূরত্বে কণাটির বিভব শক্তি তার মোট শক্তির এক-চতুর্থাংশ হয়? (A particle is executing Simple Harmonic Motion with an amplitude A. At what displacement from the equilibrium position, is the potential energy of the particle one-fourth of its total energy?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A/4"
+        },
+        {
+          "letter": "B",
+          "text": "A/2"
+        },
+        {
+          "letter": "C",
+          "text": "A/√2"
+        },
+        {
+          "letter": "D",
+          "text": "A√2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর A/2। ½kx² = ¼ × ½kA² → x² = A²/4 → x = A/2।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-098",
+      "questionText": "চাঁদের অভিকর্ষজ ত্বরণ পৃথিবীর অভিকর্ষজ ত্বরণের ছয় ভাগের এক ভাগ। চাঁদের ব্যাসার্ধ পৃথিবীর ব্যাসার্ধের এক- চতুর্থাংশ। পৃথিবীর ভর M-এর তুলনায় চাঁদের ভর কত? (The acceleration due to gravity on the Moon is one-sixth of that on the Earth. The radius of the Moon is one-fourth that of the Earth. What is the mass of the Moon compared to that of the Earth, M?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "M/6"
+        },
+        {
+          "letter": "B",
+          "text": "M/16"
+        },
+        {
+          "letter": "C",
+          "text": "M/24"
+        },
+        {
+          "letter": "D",
+          "text": "M/96"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর M/96। g = GM/R² → M' = (g'/g)(R'/R)² M = (1/6)(1/16) M = M/96।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-099",
+      "questionText": "10 g-এর একটি ভর ঘর্ষণহীন একটি অনুভূমিক তলের ওপর দিয়ে গিয়ে দেয়ালের সাথে সংযুক্ত একটি অনুভূমিক স্প্রিংকে 6 m/s বেগে আঘাত করে। যদি স্প্রিংটির স্প্রিং ধ্রুবকের মান 400 N/m হয় তাহলে এটিতে সর্বোচ্চ সংকোচন কত হবে? (A mass of 10 g sliding on a frictionless horizontal surface hits at 6 m/s on a horizontal spring attached to a wall. If the spring has a spring constant of 400 N/m, what is its maximum compression?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.3 cm"
+        },
+        {
+          "letter": "B",
+          "text": "3 /√10cm"
+        },
+        {
+          "letter": "C",
+          "text": "3 cm"
+        },
+        {
+          "letter": "D",
+          "text": "0.9 cm"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 3 cm। ½mv² = ½kx² → x = v√(m/k) = 6 × √(0.01/400) = 0.03 m = 3 cm।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-100",
+      "questionText": "m এবং 2m ভরের দুটি আয়তাকার বাক্স একটি ঘর্ষণহীন অনুভূমিক পৃষ্ঠে একটি দড়ি দ্বারা সংযুক্ত। F মাত্রার একটি সম্মুখ বল দ্বারা ভারী বাক্সটিকে ডানদিকে টানা হচ্ছে। ফলে, হালকা বাক্সটি দড়ি দ্বারা টান অনুভব করে। দড়িটিতে টান কত? (Two rectangular boxes of masses m and 2m are on a frictionless horizontal surface and connected by a rope. A forward force of magnitude F is pulling the more massive box toward right. As a result, the less massive box is pulled by the rope. What is the tension in the rope?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F"
+        },
+        {
+          "letter": "B",
+          "text": "F/6"
+        },
+        {
+          "letter": "C",
+          "text": "F/3"
+        },
+        {
+          "letter": "D",
+          "text": "F/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর F/3। ত্বরণ a = F/3m; হালকা বাক্সের ওপর টান T = m·a = F/3।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-101",
+      "questionText": "দুটি ভেক্টর A⃗ এবং B⃗ -এর যোগফল তাদের পার্থক্যের ওপর লম্ব। নিচের কোন বিবৃতিটি অবশ্যই সত্য? (The sum of two vectors A⃗ and B⃗ is perpendicular to their difference. Which one of the following statements must be true?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "|A⃗| = |B⃗|"
+        },
+        {
+          "letter": "B",
+          "text": "A⃗.B⃗=0"
+        },
+        {
+          "letter": "C",
+          "text": "A⃗×B⃗=0"
+        },
+        {
+          "letter": "D",
+          "text": "A⃗=-2B"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর |A⃗| = |B⃗|। (A⃗+B⃗)·(A⃗−B⃗) = A² − B² = 0, তাই |A⃗| = |B⃗|।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-102",
+      "questionText": "দুটি এক পরমাণুক আদর্শ গ্যাস পরস্পরের সাথে তাপীয় সাম্যাবস্থায় আছে। A গ্যাস m ভরের অণু দ্বারা গঠিত এবং B গ্যাস 4m ভরের অণু দ্বারা গঠিত। A গ্যাসের আয়তন B গ্যাসের আয়তনের দ্বিগুণ। এদের চাপের অনুপাত P_A/P_B কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/4"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 1/2। তাপীয় সাম্যাবস্থায় দুই গ্যাসের মোট গতিশক্তি সমান ধরা হয়েছে: E = (f/2)PV ⇒ P_A·V_A = P_B·V_B ⇒ P_A/P_B = V_B/V_A = 1/2। (অণুর ভর এখানে অপ্রাসঙ্গিক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-001",
+      "questionText": "n = 2 → n = 1 ধাপান্তরের জন্য নিচের কোনটি ক্ষুদ্রতম তরঙ্গ দৈর্ঘ্যের ফোটন উৎপন্ন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H"
+        },
+        {
+          "letter": "B",
+          "text": "D"
+        },
+        {
+          "letter": "C",
+          "text": "He⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Li²⁺"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর Li²⁺। হাইড্রোজেন-সদৃশ আয়নে নিঃসৃত শক্তি Z² এর সমানুপাতিক; Li²⁺ (Z = 3) এর শক্তি সর্বোচ্চ, তরঙ্গদৈর্ঘ্য ক্ষুদ্রতম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-002",
+      "questionText": "একটি পোস্ট অফিস বক্সের ৪র্থ বাহু S-এ 1.0 m দৈর্ঘ্য এবং 1 × 10⁻⁶ m² প্রস্থচ্ছেদের একই ধাতুর দুটি তার সমান্তরালে যুক্ত করা হলো। এখন P বাহু থেকে 1000 Ω, Q বাহু থেকে 10 Ω এবং R বাহু থেকে 2000 Ω রোধের প্লাগ উঠালে গ্যালভানোমিটার শূন্য বিক্ষেপ দেয়। তারের উপাদানের আপেক্ষিক রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 × 10⁻⁶ Ω·m"
+        },
+        {
+          "letter": "B",
+          "text": "40 × 10⁻⁶ Ω·m"
+        },
+        {
+          "letter": "C",
+          "text": "20 × 10⁶ Ω·m"
+        },
+        {
+          "letter": "D",
+          "text": "40 × 10⁶ Ω·m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 40 × 10⁻⁶ Ω·m। S = QR/P = 10×2000/1000 = 20 Ω হলো দুটি সমান তারের সমান্তরাল তুল্যরোধ, তাই প্রতিটি তার 40 Ω; ρ = RA/L = 40×10⁻⁶ Ω·m।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-003",
+      "questionText": "একটি প্রক্রিয়ায় একটি আদর্শ গ্যাসের চাপ দ্বিগুণ করা হয়, যেখানে গ্যাস কর্তৃক ত্যাগকৃত তাপ এর উপর কৃত কাজের সমান। এর ফলে গ্যাসের আয়তনের কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগুণ হবে"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ধেক হবে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকবে"
+        },
+        {
+          "letter": "D",
+          "text": "আরো তথ্য প্রয়োজন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর অর্ধেক হবে। ত্যাগকৃত তাপ = কৃত কাজ হলে ΔU = 0, মানে তাপমাত্রা স্থির (সমোষ্ণ); PV ধ্রুব বলে চাপ দ্বিগুণ হলে আয়তন অর্ধেক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-004",
+      "questionText": "পৃথিবীর পৃষ্ঠ থেকে m ভরের একটি বস্তু উল্লম্ব বরাবর উপরের দিকে নিক্ষিপ্ত হলো। বস্তুটি যদি সর্বোচ্চ rₘ উচ্চতায় উঠে তবে এর আদিবেগ vᵢ কত? পৃথিবীর ব্যাসার্ধ এবং ভর যথাক্রমে R_E এবং M_E।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vᵢ = √(2GM_E(1/R_E − 1/(R_E + rₘ)))"
+        },
+        {
+          "letter": "B",
+          "text": "vᵢ = √(2GM_E(1/R_E + 1/(R_E + rₘ)))"
+        },
+        {
+          "letter": "C",
+          "text": "vᵢ = √(2g(R_E + rₘ))"
+        },
+        {
+          "letter": "D",
+          "text": "vᵢ = √(2GM_E(1/(R_E + rₘ) − 1/R_E))"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর vᵢ = √(2GM_E(1/R_E − 1/(R_E + rₘ)))। শক্তির সংরক্ষণ: ½mvᵢ² − GM_Em/R_E = −GM_Em/(R_E + rₘ), তাই vᵢ = √(2GM_E(1/R_E − 1/(R_E + rₘ)))।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-005",
+      "questionText": "একটি বুলেট সোজা উপরে নিক্ষিপ্ত হওয়ার 10 s পর তার প্রারম্ভিক বিন্দুতে ফিরে আসে। বুলেটের চূড়ান্ত গতি কত? বায়ুর বাধা উপেক্ষা কর।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.8 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "25.0 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "49.0 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "98.0 m/s"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 49.0 m/s। উঠতে 5 s লাগে, তাই আদিবেগ = 9.8 × 5 = 49 m/s; বাধা না থাকলে ফিরে আসার বেগও 49 m/s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-006",
+      "questionText": "একটি প্রোটনের গতিশক্তি এর মোট শক্তির 75%। প্রোটনটির দ্রুতি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(√15/4)c"
+        },
+        {
+          "letter": "B",
+          "text": "(3/4)c"
+        },
+        {
+          "letter": "C",
+          "text": "(9/16)c"
+        },
+        {
+          "letter": "D",
+          "text": "(15/16)c"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর (√15/4)c। গতিশক্তি = 0.75 × মোট শক্তি হলে স্থির শক্তি মোটের 25%, মানে γ = 4; v = c√(1 − 1/16) = (√15/4)c।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-007",
+      "questionText": "নিচের কোন বিবৃতিটি একটি 2 ইনপুট বিশিষ্ট XOR গেটের জন্য সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উভয় ইনপুট 1 হলেই আউটপুট 1 হয়।"
+        },
+        {
+          "letter": "B",
+          "text": "উভয় ইনপুট 0 হলেই আউটপুট 1 হয়।"
+        },
+        {
+          "letter": "C",
+          "text": "ইনপুটগুলো ভিন্ন হলে আউটপুট 1 হয়।"
+        },
+        {
+          "letter": "D",
+          "text": "ইনপুটগুলো ভিন্ন হলে আউটপুট 0 হয়।"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ইনপুটগুলো ভিন্ন হলে আউটপুট 1 হয়।। XOR গেটের আউটপুট তখনই 1 যখন দুই ইনপুট পরস্পর ভিন্ন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-008",
+      "questionText": "একটি তাপগতীয় সিস্টেমকে দুটি ভিন্ন পথে A অবস্থা থেকে B অবস্থায় নেওয়া হয়। দুইটির পথের তাপ শোষণ এবং সিস্টেম কর্তৃক কৃত কাজ যথাক্রমে Q₁ ও Q₂ এবং W₁ ও W₂। এই প্রক্রিয়ার জন্য কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Q₁ = Q₂"
+        },
+        {
+          "letter": "B",
+          "text": "W₁ = W₂"
+        },
+        {
+          "letter": "C",
+          "text": "Q₁ + W₁ = Q₂ + W₂"
+        },
+        {
+          "letter": "D",
+          "text": "Q₁ − W₁ = Q₂ − W₂"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর Q₁ − W₁ = Q₂ − W₂। অন্তঃস্থ শক্তির পরিবর্তন ΔU = Q − W অবস্থা-অপেক্ষক, তাই পথ ভিন্ন হলেও Q − W সমান।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-009",
+      "questionText": "তিনটি ভেক্টর A⃗ = 6î − 8ĵ, B⃗ = −8î + 3ĵ এবং C⃗ = 26î + 19ĵ দেওয়া আছে। যদি aA⃗ + bB⃗ + C⃗ = 0⃗ হয় তবে a ও b এর সম্ভাব্য মানগুলো হবে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a = 7, b = 5"
+        },
+        {
+          "letter": "B",
+          "text": "a = 5, b = 7"
+        },
+        {
+          "letter": "C",
+          "text": "a = 5, b = 8"
+        },
+        {
+          "letter": "D",
+          "text": "a = 3, b = 7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর a = 5, b = 7। 6a − 8b + 26 = 0 এবং −8a + 3b + 19 = 0 সমাধান করলে a = 5, b = 7।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-010",
+      "questionText": "একটি অপবর্তন ঝাঁঝরি (গ্রেটিং) ব্যবহার করে একটি পর্দায় আলোর ডোরা পাওয়া যায়। সমস্ত যন্ত্রপাতি (উৎস, গ্রেটিং এবং পর্দা) 1.33 প্রতিসরাঙ্কের একটি তরলে নিমজ্জিত করা হলে, পর্দায় গঠিত হওয়া আলোর ডোরা–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "ছড়িয়ে যায়"
+        },
+        {
+          "letter": "C",
+          "text": "কাছাকাছি আসে"
+        },
+        {
+          "letter": "D",
+          "text": "এক পাশে সরে যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর কাছাকাছি আসে। তরলে তরঙ্গদৈর্ঘ্য λ/1.33 হয়ে কমে যায়, ফলে অপবর্তন কোণ কমে এবং ডোরাগুলো কাছাকাছি আসে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-011",
+      "questionText": "x = e⁻²ᵗ, y = 2cos3t এবং z = 2sin2t দ্বারা বর্ণিত বক্রপথে একটি কণা ভ্রমণ করে। t = 0 s সময়ে কণাটির বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2î + 4k̂"
+        },
+        {
+          "letter": "B",
+          "text": "−2î − 6ĵ + 4k̂"
+        },
+        {
+          "letter": "C",
+          "text": "−î + 2î"
+        },
+        {
+          "letter": "D",
+          "text": "2î + 6ĵ + 4k̂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর −2î + 4k̂। t = 0 তে dx/dt = −2, dy/dt = −6sin0 = 0, dz/dt = 4cos0 = 4; তাই v = −2î + 4k̂।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-012",
+      "questionText": "1.1 m দৈর্ঘ্য ও 2.0 cm ব্যাস বিশিষ্ট একটি আনুভূমিক রডের একপ্রান্ত একটি দেয়ালের সাথে সুদৃঢ়ভাবে আটকানো আছে। রডটির অপর প্রান্তে 31.4 kg ভর ঝুলানোতে এর কৌণিক বিকৃতি 0.01 রেডিয়ান হলো। রডটির উপাদানের দৃঢ়তার গুণাঙ্ক কত? (g = 10 m/s²)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.25 MPa"
+        },
+        {
+          "letter": "B",
+          "text": "0.025 GPa"
+        },
+        {
+          "letter": "C",
+          "text": "1.0 MPa"
+        },
+        {
+          "letter": "D",
+          "text": "0.1 GPa"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 0.1 GPa। পীড়ন = 314/(π×0.01²) = 10⁶ Pa; দৃঢ়তার গুণাঙ্ক = পীড়ন/কৌণিক বিকৃতি = 10⁶/0.01 = 10⁸ Pa = 0.1 GPa।",
+      "topic": "পদার্থবিজ্ঞান",
       "difficulty": "medium",
       "source": ""
     }

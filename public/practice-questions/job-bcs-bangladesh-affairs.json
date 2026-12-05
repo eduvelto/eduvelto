@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Bangladesh Affairs",
   "subjectBn": "বাংলাদেশ বিষয়াবলি",
-  "count": 429,
+  "count": 507,
   "questions": [
     {
       "id": "JOBQ-D061",
@@ -9420,6 +9420,2112 @@
       "topic": "স্থাপত্য",
       "difficulty": "hard",
       "source": "BPSC 50th BCS Preliminary Syllabus (notice 9 Dec 2025), BPSC — Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Geography 10, General Science 15, ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics 15; total 200, MCQ 2 hrs, -0.5 per wrong answer"
+    },
+    {
+      "id": "PYQ-BCS38-001",
+      "questionText": "প্রাচীন বাংলার হরিকেল জনপদ অঞ্চলভুক্ত এলাকা—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "B",
+          "text": "দিনাজপুর"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা"
+        },
+        {
+          "letter": "D",
+          "text": "চট্টগ্রাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘চট্টগ্রাম’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-002",
+      "questionText": "নিচের মোঘল সম্রাটদের মধ্যে কে প্রথম আত্মজীবনী লিখেছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আকবর"
+        },
+        {
+          "letter": "B",
+          "text": "বাবর"
+        },
+        {
+          "letter": "C",
+          "text": "শাহজাহান"
+        },
+        {
+          "letter": "D",
+          "text": "হুমায়ুন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘বাবর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-003",
+      "questionText": "ঐতিহাসিক ছয় দফা ঘোষণা করা হয় ১৯৬৬ সালের—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেব্রুয়ারিতে"
+        },
+        {
+          "letter": "B",
+          "text": "মে মাসে"
+        },
+        {
+          "letter": "C",
+          "text": "জুলাই মাসে"
+        },
+        {
+          "letter": "D",
+          "text": "আগস্টে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘ফেব্রুয়ারিতে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-004",
+      "questionText": "মুজিবনগর সরকারের ত্রাণ ও পুনবার্সন মন্ত্রী কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যাপ্টেন এম মনসুর আলী"
+        },
+        {
+          "letter": "B",
+          "text": "তাজউদ্দীন আহমদ"
+        },
+        {
+          "letter": "C",
+          "text": "এ. এইচ. এম কামারুজ্জামান"
+        },
+        {
+          "letter": "D",
+          "text": "খন্দকার মোশতাক আহমদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘এ. এইচ. এম কামারুজ্জামান’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-005",
+      "questionText": "কিসের ভিত্তিতে পূর্ব বাংলায় ভাষা আন্দোলন হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বি-জাতি তত্ত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "সামাজিক চেতনা"
+        },
+        {
+          "letter": "C",
+          "text": "অসাম্প্রদায়িকতা"
+        },
+        {
+          "letter": "D",
+          "text": "বাঙ্গালী জাতীয়তাবাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘বাঙ্গালী জাতীয়তাবাদ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-006",
+      "questionText": "১৯৫৪ সালের পূর্ববাংলা প্রাদেশিক পরিষদ নির্বাচনে যুক্ত ছিলেন না—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেরে বাংলা এ কে ফজলুল হক"
+        },
+        {
+          "letter": "B",
+          "text": "হোসেন শহীদ সোহরাওয়ার্দী"
+        },
+        {
+          "letter": "C",
+          "text": "মাওলানা আব্দুল হামিদ খান ভাসানী"
+        },
+        {
+          "letter": "D",
+          "text": "নবাব স্যার সলিমুল্লাহ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘নবাব স্যার সলিমুল্লাহ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-007",
+      "questionText": "জুম চাষ হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বরিশালে"
+        },
+        {
+          "letter": "B",
+          "text": "ময়মনসিংহে"
+        },
+        {
+          "letter": "C",
+          "text": "খাগড়াছড়িতে"
+        },
+        {
+          "letter": "D",
+          "text": "দিনাজপুরে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘খাগড়াছড়িতে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-008",
+      "questionText": "চাকমা জনগোষ্ঠীর লোকসংখা সর্বাধিক—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাঙ্গামাটি জেলায়"
+        },
+        {
+          "letter": "B",
+          "text": "খাগড়াছড়ি জেলায়"
+        },
+        {
+          "letter": "C",
+          "text": "বান্দরবান জেলায়"
+        },
+        {
+          "letter": "D",
+          "text": "সিলেট জেলায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘রাঙ্গামাটি জেলায়’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-009",
+      "questionText": "বাংলাদেশের প্রথম আদমশুমারী হয়—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৯ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৪ সালে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৯৭৪ সালে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-010",
+      "questionText": "বাংলাদেশে মোট দেশজ উৎপাদনে কৃষিখাতের অবদান—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিয়মিতভাবে বৃদ্ধি পাচ্ছে"
+        },
+        {
+          "letter": "B",
+          "text": "অনিয়মিতভাবে বৃদ্ধি পাচ্ছে"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রমহ্রাসমান"
+        },
+        {
+          "letter": "D",
+          "text": "অপরিবর্তিত থাকছে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ক্রমহ্রাসমান’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-011",
+      "questionText": "বাংলাদেশের অন্যতম বিশেষায়িত ব্যাংক —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ কৃষি ব্যাংক"
+        },
+        {
+          "letter": "B",
+          "text": "সোনালী ব্যাংক"
+        },
+        {
+          "letter": "C",
+          "text": "অগ্রণী ব্যাংক"
+        },
+        {
+          "letter": "D",
+          "text": "রূপালী ব্যাংক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘বাংলাদেশ কৃষি ব্যাংক’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-012",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের কোন ধারায় সকল নাগরিককে আইনের দৃষ্টিতে সমতার কথা বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধারা ২৬"
+        },
+        {
+          "letter": "B",
+          "text": "ধারা ২৭"
+        },
+        {
+          "letter": "C",
+          "text": "ধারা ২৮"
+        },
+        {
+          "letter": "D",
+          "text": "ধারা ২৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ধারা ২৭’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-016",
+      "questionText": "বাংলাদেশে বিদ্যুৎ উৎপাদনে জ্বালানি হিসেবে সর্বাধিক ব্যবহৃত হয় —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফার্নেস অয়েল"
+        },
+        {
+          "letter": "B",
+          "text": "কয়লা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "ডিজেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘প্রাকৃতিক গ্যাস’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-017",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান মতে প্রধান নির্বাচন কমিশনারের নিয়োগের মেয়াদকাল—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৪ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৫ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৬ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৫ বছর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-018",
+      "questionText": "দেশের কোনো এলাকাতেই ভোটার হননি এমন ব্যক্তি সংসদ নির্বাচনে—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্বাচন কমিশনের অনুতিক্রমে প্রার্থী হতে পারবেন"
+        },
+        {
+          "letter": "B",
+          "text": "আইন মন্ত্রণালয়ের অনুমতিক্রমে প্রার্থী হতে পারবেন"
+        },
+        {
+          "letter": "C",
+          "text": "সংশ্লিষ্ট দলীয় কর্তৃপক্ষের অনুমতিক্রমে প্রার্থী হতে পারবেন"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোক্রমেই প্রার্থী হতে পারবেন না"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘কোনোক্রমেই প্রার্থী হতে পারবেন না’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-019",
+      "questionText": "কোনটি স্থানীয় সরকার নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৌরসভা"
+        },
+        {
+          "letter": "B",
+          "text": "পল্লী বিদ্যুৎ"
+        },
+        {
+          "letter": "C",
+          "text": "সিটি কর্পোরেশন"
+        },
+        {
+          "letter": "D",
+          "text": "উপজেলা পরিষদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পল্লী বিদ্যুৎ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-020",
+      "questionText": "আইন প্রণয়নের ক্ষমতা—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইন মন্ত্রণালয়ের"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্রপতির"
+        },
+        {
+          "letter": "C",
+          "text": "স্পীকারের"
+        },
+        {
+          "letter": "D",
+          "text": "জাতীয় সংসদের"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘জাতীয় সংসদের’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-021",
+      "questionText": "সমাজের শিক্ষিত শ্রেণীর যে অংশ সরকার বা কর্পোরেট গ্রুপে থাকে না, কিন্তু সকলের উপর প্রভাব বিস্তার করার ক্ষমতা রাখে—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজনৈতিক দল"
+        },
+        {
+          "letter": "B",
+          "text": "সুশীল সমাজ"
+        },
+        {
+          "letter": "C",
+          "text": "বিচার বিভাগ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রশাসন বিভাগ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘সুশীল সমাজ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-022",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের রাষ্ট্রপতি পদে নির্বাচিত হবার নূন্যতম বয়স—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৪০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘৩৫ বছর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-023",
+      "questionText": "বাংলাদেশের জাতীয় আয় গণনায় দেশের অর্থনীতিকে ক’টি খাতে ভাগ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "১৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৫’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-024",
+      "questionText": "টেস্ট ক্রিকেট বাংলাদেশের পক্ষে কে প্রথম ডাবল সেঞ্চুরি করেন ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুশফিক"
+        },
+        {
+          "letter": "B",
+          "text": "তামিম"
+        },
+        {
+          "letter": "C",
+          "text": "সাব্বির"
+        },
+        {
+          "letter": "D",
+          "text": "লিটন দাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘মুশফিক’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-025",
+      "questionText": "নিচের কোনটি নাগরিকের দায়িত্ব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাস্তায় ট্রাফিক আইন মেনে চলা"
+        },
+        {
+          "letter": "B",
+          "text": "শিল্প কারখানায় অধিক শ্রমিক নিয়োগ দেয়া"
+        },
+        {
+          "letter": "C",
+          "text": "দক্ষ জনশক্তি তৈরি করা"
+        },
+        {
+          "letter": "D",
+          "text": "রাজনৈতিক সংগঠনে অন্তর্ভুক্ত হওয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘রাস্তায় ট্রাফিক আইন মেনে চলা’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-026",
+      "questionText": "মায়ানমারের সাথে বাংলাদেশের ক’টি জেলার সীমান্ত রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩টি"
+        },
+        {
+          "letter": "C",
+          "text": "৪টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘৩টি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-027",
+      "questionText": "পার্বত্য চট্টগ্রাম শান্তিচুক্তি কত সালে স্বাক্ষরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "২০০১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১৯৯৭’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-028",
+      "questionText": "বাংলাদেশের তৈরি প্রথম ন্যানো স্যাটেলাইটের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিকন অন্বেষা"
+        },
+        {
+          "letter": "B",
+          "text": "ব্র্যাক অন্বেষা"
+        },
+        {
+          "letter": "C",
+          "text": "নোয়া ১৮"
+        },
+        {
+          "letter": "D",
+          "text": "নোয়া ১৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ব্র্যাক অন্বেষা’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-029",
+      "questionText": "বাংলাদেশ এবং মায়ানমারের মধ্যে সমুদ্র সীমা বিরোধ কোন সংস্থার মাধ্যমে নিষ্পত্তি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Permanent Court of Justice"
+        },
+        {
+          "letter": "B",
+          "text": "International Tribunal for the law of the Sea"
+        },
+        {
+          "letter": "C",
+          "text": "International Court of Justice"
+        },
+        {
+          "letter": "D",
+          "text": "Permanent Court of Arbitration"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘International Tribunal for the law of the Sea’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-030",
+      "questionText": "বাংলাদেশ বর্তমানে সর্বাধিক পরিমাণ অর্থের বিভিন্ন পণ্য আমদানি করে—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভারতে থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "চীন থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "জাপান থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "সিঙ্গাপুর থেকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘চীন থেকে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-062",
+      "questionText": "মুজিবনগর সরকার কখন গঠিত হয় ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২ ই এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৪ ই এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৭ ই এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১০ই এপ্রিল, ১৯৭১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১০ই এপ্রিল, ১৯৭১’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-066",
+      "questionText": "বাংলাদেশের ২০১৮–১৯ অর্থ বছরের প্রস্তাবিত বাজেটে বার্ষিক উন্নয়ন কর্মসূচির জন্য কত বরাদ্দ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১,৭২,০০০ কোটি টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১,৭৩,০০০ কোটি টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১,৭১,০০০ কোটি টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১,৭০,০০০ কোটি টাকা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১,৭৩,০০০ কোটি টাকা’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-073",
+      "questionText": "বাংলাদেশের জিডিপি‘তে কৃষি খাতের (ফসল, বন, প্রাণিসম্পদ, মৎস্যসহ) অবদান কত শতাংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪.১০ %"
+        },
+        {
+          "letter": "B",
+          "text": "১৬%"
+        },
+        {
+          "letter": "C",
+          "text": "১২%"
+        },
+        {
+          "letter": "D",
+          "text": "১৮%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৪.১০ %’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-075",
+      "questionText": "বঙ্গভঙ্গ রদ হয় কোন সালে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১১ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১২ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯০৯ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯০৮ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৯১১ সালে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-077",
+      "questionText": "বাংলাদেশের প্রধান বিচারপতি নিয়োগ দেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাতীয় সংসদ"
+        },
+        {
+          "letter": "B",
+          "text": "রাষ্ট্রপতি"
+        },
+        {
+          "letter": "C",
+          "text": "প্রধানমন্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "স্পীকার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘রাষ্ট্রপতি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-082",
+      "questionText": "বাংলাদেশে প্রজাতন্ত্রের নির্বাহী ক্ষমতা কার কর্তৃত্বে প্রযুক্ত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রধানমন্ত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "সচিব"
+        },
+        {
+          "letter": "C",
+          "text": "মন্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "সবাই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘প্রধানমন্ত্রী’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-086",
+      "questionText": "কোন বিদেশী পত্রিকা বঙ্গবন্ধুকে ‘রাজনীতির কবি‘ (Poet of Politics) উপাধি দিয়েছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউজউইকস"
+        },
+        {
+          "letter": "B",
+          "text": "টাইম"
+        },
+        {
+          "letter": "C",
+          "text": "দি ইকনমিস্ট"
+        },
+        {
+          "letter": "D",
+          "text": "গার্ডিয়ান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘নিউজউইকস’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-088",
+      "questionText": "বাংলাদেশের সংবিধানে মোট কয়টি তফসিল আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ টি"
+        },
+        {
+          "letter": "B",
+          "text": "৭ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৮ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫ টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘৭ টি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-090",
+      "questionText": "বাংলাদেশের প্রধানমন্ত্রী হবার ন্যূনতম বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘২৫ বছর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-092",
+      "questionText": "নির্বাহী বিভাগ থেকে বিচার বিভাগ পৃথক করার বিষয়টি সংবিধানের কোন অনুচ্ছেদে উল্লেখ রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনুচ্ছেদ ২৩"
+        },
+        {
+          "letter": "B",
+          "text": "অনুচ্ছেদ ২২"
+        },
+        {
+          "letter": "C",
+          "text": "অনুচ্ছেদ ২১"
+        },
+        {
+          "letter": "D",
+          "text": "অনুচ্ছেদ ২৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘অনুচ্ছেদ ২২’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-093",
+      "questionText": "বাংলাদেশের ২০১৮–১৯ অর্থ বছরে বাজেটে জিডিপির প্রক্ষেপিত প্রবৃদ্ধির হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮.০০ শতাংশ"
+        },
+        {
+          "letter": "B",
+          "text": "৭.২৮ শতাংশ"
+        },
+        {
+          "letter": "C",
+          "text": "৭.৮০ শতাংশ"
+        },
+        {
+          "letter": "D",
+          "text": "৭.৬৫ শতাংশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৭.৮০ শতাংশ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-094",
+      "questionText": "শিশু মৃত্যুর হার হ্রাসে সাফল্যের জন্য গণপ্রজাতন্ত্রী বাংলাদেশের মাননীয় প্রধানমন্ত্রী শেখ হাসিনা কি এ্যাওয়ার্ড অর্জ করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এমডিজি এ্যাওয়ার্ড- ২০১০"
+        },
+        {
+          "letter": "B",
+          "text": "সম্মানসূচক ডক্টরেট ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "জাতিসংঘ শান্তি পুরস্কার"
+        },
+        {
+          "letter": "D",
+          "text": "Planet 50-50"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘এমডিজি এ্যাওয়ার্ড- ২০১০’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-071",
+      "questionText": "আলাউদ্দিন হোসেন শাহ্ কখন বৃহত্তর বাংলা শাসন করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪৯৮-১৫১৬ খৃষ্টাব্দ"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৯৮-১৫১৭ খৃষ্টাব্দ"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৯৮-১৫১৮ খৃষ্টাব্দ"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৯৮-১৫১৯ খৃষ্টাব্দ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৪৯৮-১৫১৯ খৃষ্টাব্দ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-072",
+      "questionText": "প্রাচীন বাংলা মৌর্য শাসনের প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অশোক মৌর্য"
+        },
+        {
+          "letter": "B",
+          "text": "চন্দ্রগুপ্ত মৌর্য"
+        },
+        {
+          "letter": "C",
+          "text": "সমুদ্র গুপ্ত"
+        },
+        {
+          "letter": "D",
+          "text": "এর কোনটিই না"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘চন্দ্রগুপ্ত মৌর্য’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-073",
+      "questionText": "ইউরোপীয় বণিকদের মধ্যে বাংলায় প্রথম এসেছিলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পর্তুগীজরা"
+        },
+        {
+          "letter": "B",
+          "text": "ইংরেজরা"
+        },
+        {
+          "letter": "C",
+          "text": "ওলন্দাজরা"
+        },
+        {
+          "letter": "D",
+          "text": "ফরাসিরা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘পর্তুগীজরা’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-074",
+      "questionText": "১৯৭১ সালে মুক্তিযুদ্ধের সময় জাতিসংঘে কোন দেশ বাংলাদেশের পক্ষে ‘ভেটো’ প্রদান করেছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্রান্স"
+        },
+        {
+          "letter": "D",
+          "text": "সোভিয়েত ইউনিয়ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘সোভিয়েত ইউনিয়ন’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-075",
+      "questionText": "বঙ্গবন্ধুর ঐতিহাসিক ৭ই মার্চের ভাষণ সংবিধানের কোন তফসিলে অন্তর্ভুক্ত করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুর্থ তফসিল"
+        },
+        {
+          "letter": "B",
+          "text": "ষষ্ঠ তফসিল"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চম তফসিল"
+        },
+        {
+          "letter": "D",
+          "text": "সপ্তম তফসিল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘পঞ্চম তফসিল’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-076",
+      "questionText": "‘বঙ্গভঙ্গ’ কালে ভারতের ভাইসরয় কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লর্ড ওয়াভেল"
+        },
+        {
+          "letter": "B",
+          "text": "লর্ড কার্জন"
+        },
+        {
+          "letter": "C",
+          "text": "লর্ড মাউন্ট ব্যাটেন"
+        },
+        {
+          "letter": "D",
+          "text": "লর্ড লিনলিথগো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘লর্ড কার্জন’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-077",
+      "questionText": "বাংলাদেশের কোন বনভূমি শালবৃক্ষের জন্য বিখ্যাত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলেটের বনভূমি"
+        },
+        {
+          "letter": "B",
+          "text": "পার্বত্য চট্টগ্রামের বনভূমি"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনা, বরিশাল ও পটুয়াখালীর বনভূমি"
+        },
+        {
+          "letter": "D",
+          "text": "ভাওয়াল ও মধুপুরের বনভূমি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ভাওয়াল ও মধুপুরের বনভূমি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-078",
+      "questionText": "বাংলাদেশে সবচেয়ে বেশী পাট উৎপন্ন হয় কোন জেলায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রংপুর"
+        },
+        {
+          "letter": "B",
+          "text": "শেরপুর"
+        },
+        {
+          "letter": "C",
+          "text": "ফরিদপুর"
+        },
+        {
+          "letter": "D",
+          "text": "জামালপুর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ফরিদপুর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-080",
+      "questionText": "‘গারো উপজাতি’ কোন জেলায় বাস করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ময়মনসিংহ"
+        },
+        {
+          "letter": "B",
+          "text": "পার্বত্য চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "D",
+          "text": "টাঙ্গাইল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘ময়মনসিংহ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-081",
+      "questionText": "২০১৮ সালে বাংলাদেশের Per capita GDP (nominal) কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "$ ১,৭৫০ মার্কিন ডলার"
+        },
+        {
+          "letter": "B",
+          "text": "$ ১,৭৫২ মার্কিন ডলার"
+        },
+        {
+          "letter": "C",
+          "text": "$ ১,৭৫১ মার্কিন ডলার"
+        },
+        {
+          "letter": "D",
+          "text": "$ ১,৭৫৩ মার্কিন ডলার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘$ ১,৭৫২ মার্কিন ডলার’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-082",
+      "questionText": "বাংলাদেশে প্রথম আদমশুমারি অনুষ্ঠিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৪ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১৯৭৪ সালে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-083",
+      "questionText": "Inclusive Development Index (IDI)-এর ভিত্তিতে দক্ষিণ এশিয়ায় বাংলাদেশের স্থান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিতীয় স্থান"
+        },
+        {
+          "letter": "B",
+          "text": "প্রথম স্থান"
+        },
+        {
+          "letter": "C",
+          "text": "তৃতীয় স্থান"
+        },
+        {
+          "letter": "D",
+          "text": "চতুর্থ স্থান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘দ্বিতীয় স্থান’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-085",
+      "questionText": "Alliance যে দেশ ভিত্তিক গার্মেন্টস ব্রান্ডগুলোর সংগঠন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাজ্যের"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্রের"
+        },
+        {
+          "letter": "C",
+          "text": "কানাডার"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরোপিয়ান ইউনিয়নের"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘যুক্তরাষ্ট্রের’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-088",
+      "questionText": "বাংলাদেশে প্রথম ভ্যাট (VAT) চালু হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৩ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯১ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৬ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৯৬ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১৯৯১ সালে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-089",
+      "questionText": "সংবিধানের কোন সংশোধনকে ‘first distortion of constitution’ বলে আখ্যায়িত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২য় সংশোধন"
+        },
+        {
+          "letter": "B",
+          "text": "৩য় সংশোধন"
+        },
+        {
+          "letter": "C",
+          "text": "৫ম সংশোধন"
+        },
+        {
+          "letter": "D",
+          "text": "৪র্থ সংশোধন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৫ম সংশোধন’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-090",
+      "questionText": "স্বাধীনতার ঘোষণাপত্র সংবিধানের কততম তফসিলে সংযোজন করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চতুর্থ"
+        },
+        {
+          "letter": "B",
+          "text": "পঞ্চম"
+        },
+        {
+          "letter": "C",
+          "text": "ষষ্ঠ"
+        },
+        {
+          "letter": "D",
+          "text": "সপ্তম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘সপ্তম’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-091",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান প্রবর্তিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭ এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "৭ মার্চ, ১৯৭২"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ মার্চ, ১৯৭৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ডিসেম্বর, ১৯৭২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৬ ডিসেম্বর, ১৯৭২’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-092",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে ‘সরকারি কর্ম কমিশন’ (PSC) গঠনের উল্লেখ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৪ নং অনুচ্ছেদে"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৫ নং অনুচ্ছেদে"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৮ নং অনুচ্ছেদে"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৭ নং অনুচ্ছেদে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৩৭ নং অনুচ্ছেদে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-093",
+      "questionText": "আওয়ামী লীগের ৬-দফা পেশ করা হয়েছিল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৬৭ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬৮ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৬ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬৯ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১৯৬৬ সালে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-094",
+      "questionText": "বঙ্গবন্ধুসহ আগরতলা ষড়যন্ত্র মামলায় মোট আসাম সংখ্যা ছিল কত জন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৪ জন"
+        },
+        {
+          "letter": "B",
+          "text": "৩২ জন"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫ জন"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬ জন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৩৫ জন’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-095",
+      "questionText": "আইন ও সালিশ কেন্দ্র কি ধরনের সংস্থা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অর্থনৈতিক"
+        },
+        {
+          "letter": "B",
+          "text": "মানবাধিকার"
+        },
+        {
+          "letter": "C",
+          "text": "ধর্মীয়"
+        },
+        {
+          "letter": "D",
+          "text": "খেলাধুলা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘মানবাধিকার’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-096",
+      "questionText": "Almond ও powel চাপ সৃষ্টিকারী গোষ্ঠীকে বিভক্ত করেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ ভাগে"
+        },
+        {
+          "letter": "B",
+          "text": "৪ ভাগে"
+        },
+        {
+          "letter": "C",
+          "text": "৫ ভাগে"
+        },
+        {
+          "letter": "D",
+          "text": "৬ ভাগে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘৪ ভাগে’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-097",
+      "questionText": "বাংলাদেশ জাতিসংঘের -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬ তম সদস্য"
+        },
+        {
+          "letter": "B",
+          "text": "১২৬ তম সদস্য"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৬ তম সদস্য"
+        },
+        {
+          "letter": "D",
+          "text": "১১৬ তম সদস্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৩৬ তম সদস্য’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-098",
+      "questionText": "বাংলাদেশে প্রথম জাতীয় সংসদের নির্বাচন হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ ফেব্রুয়ারি, ১৯৭৩"
+        },
+        {
+          "letter": "B",
+          "text": "৭ জানুয়ারি, ১৯৭৩"
+        },
+        {
+          "letter": "C",
+          "text": "৭ মার্চ, ১৯৭৩"
+        },
+        {
+          "letter": "D",
+          "text": "৭ এপ্রিল, ১৯৭৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৭ মার্চ, ১৯৭৩’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-099",
+      "questionText": "তৃণমূল পর্যায়ে স্বাস্থ্য সেবা নিশ্চিত করতে কমিউনিটি ক্লিনিক চালু করা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩ হাজার ১২৫ টি"
+        },
+        {
+          "letter": "B",
+          "text": "১৩ হাজার ১৩০ টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৩ হাজার ১৪৬ টি"
+        },
+        {
+          "letter": "D",
+          "text": "১৩ হাজার ১৩৬ টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৩ হাজার ১৩৬ টি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-100",
+      "questionText": "Let there be Light’- বিখ্যাত ছবিটি পরিচালনা করেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমজাদ হোসেন"
+        },
+        {
+          "letter": "B",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "C",
+          "text": "খান আতাউর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "শেখ নিয়ামত আলী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘জহির রায়হান’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS42-069",
+      "questionText": "বাংলাদেশ সরকারী কর্ম কমিশন সংবিধানের কত অনুচ্ছেদ অনুযায়ী গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১৩৭’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-070",
+      "questionText": "১৯৪৮–১৯৫২ সালের ভাষা আন্দোলনের সময় ‘ভাষা দিবস‘ হিসেবে কোন দিনটি পালন করা হতো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫ শে জানুয়ারি"
+        },
+        {
+          "letter": "B",
+          "text": "১১ ই ফেব্রুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "১১ ই মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ শে এঞ্জিল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১১ ই মার্চ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-071",
+      "questionText": "বাংলাদেশের জাতীয় আয়ে কোন খাতে প্রবৃদ্ধির হার সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষি ও বনজ"
+        },
+        {
+          "letter": "B",
+          "text": "মৎস্য"
+        },
+        {
+          "letter": "C",
+          "text": "শিল্প"
+        },
+        {
+          "letter": "D",
+          "text": "স্বাস্থ্য ও সামাজিক সেবা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘শিল্প’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-072",
+      "questionText": "১৯৭১ সালে মুজিবনগর সরকার কর্তৃক প্রকাশিত পত্রিকার নাম ছিল–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জয় বাংলা"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ"
+        },
+        {
+          "letter": "C",
+          "text": "স্বাধীনতা"
+        },
+        {
+          "letter": "D",
+          "text": "মুক্তির ডাক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘জয় বাংলা’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-074",
+      "questionText": "প্রতিবছর কোন তারিখে বাংলাদেশ জাতীয় জনসংখ্যা দিবস পালন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ ফেব্রুয়ারি"
+        },
+        {
+          "letter": "B",
+          "text": "৮ ফেব্রুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "৮ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "৭ এপ্রিল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘২ ফেব্রুয়ারি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-080",
+      "questionText": "বঙ্গবন্ধু কত সালে এবং কোন শহরে জোট নিরপেক্ষ আন্দোলনের শীর্ষ সম্মেলনে অংশগ্রহণ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭২, কায়রো"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৪, নয়া দিল্লী"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৫, বেলগ্রেড"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৩, আলজিয়ার্স"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৯৭৩, আলজিয়ার্স’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-081",
+      "questionText": "ডিসেম্বর ২০২০ এ অনুষ্ঠিত বাংলাদেশ–ভারত দ্বিপাক্ষিক ভার্চুয়াল শীর্ষ সম্মেলনে কয়টি সমঝোতা স্মারক স্বাক্ষরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৭ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৯ টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৭ টি’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-088",
+      "questionText": "সাবাস বাংলাদেশ‘ ভাস্কর্যটির স্থপতি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হামিদুজ্জামান খান"
+        },
+        {
+          "letter": "B",
+          "text": "রবিউল হুসাইন"
+        },
+        {
+          "letter": "C",
+          "text": "আব্দুর রাজ্জাক"
+        },
+        {
+          "letter": "D",
+          "text": "নিতুন কুণ্ডু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘নিতুন কুণ্ডু’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-089",
+      "questionText": "বঙ্গবন্ধু শেখ মুজিবুর রহমানের ‘অসমাপ্ত আত্মজীবনী‘ প্রথম প্রকাশিত হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১০"
+        },
+        {
+          "letter": "B",
+          "text": "২০১১"
+        },
+        {
+          "letter": "C",
+          "text": "২০১২"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘২০১২’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-091",
+      "questionText": "বাংলাদেশের বর্তমান সভাপতির পূর্বে কোন দেশ CVF- এর সভাপতি ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মার্শাল আইল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "মালদ্বীপ"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রানাডা"
+        },
+        {
+          "letter": "D",
+          "text": "বাহামা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘মালদ্বীপ’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-094",
+      "questionText": "বাংলাদেশে প্রধান বীজ উৎপাদনকারী সরকারি প্রতিষ্ঠান–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BARI"
+        },
+        {
+          "letter": "B",
+          "text": "BRRI"
+        },
+        {
+          "letter": "C",
+          "text": "BADC"
+        },
+        {
+          "letter": "D",
+          "text": "BINA"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘BADC’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-095",
+      "questionText": "মুক্তিযুদ্ধ জাদুঘর কত সালে প্রতিষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০০০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৯৯৬’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-097",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের খসড়া সর্বপ্রথম গণপরিষদে ১৯৭২ সালের কোন তারিখে উত্থাপিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১ নভেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "১২ অক্টোবর"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "৩ মার্চ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১২ অক্টোবর’। বাংলাদেশ বিষয়াবলির তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
     },
     {
       "id": "PYQ-BCS43-071",

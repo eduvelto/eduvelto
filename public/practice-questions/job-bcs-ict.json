@@ -6,8 +6,818 @@
   "examBn": "বিসিএস",
   "subject": "ict",
   "subjectBn": "ict",
-  "count": 53,
+  "count": 83,
   "questions": [
+    {
+      "id": "PYQ-BCS38-086",
+      "questionText": "ই-মেইল গ্রহণ করার অধিক ব্যবহৃত প্রোটকল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "POP3"
+        },
+        {
+          "letter": "B",
+          "text": "POP9"
+        },
+        {
+          "letter": "C",
+          "text": "HTML"
+        },
+        {
+          "letter": "D",
+          "text": "SMTP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘POP3’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-087",
+      "questionText": "কোনটি সঠিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A+0=A"
+        },
+        {
+          "letter": "B",
+          "text": "A. 1=A"
+        },
+        {
+          "letter": "C",
+          "text": "A+A’=1"
+        },
+        {
+          "letter": "D",
+          "text": "A.A’=1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘A.A’=1’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-088",
+      "questionText": "এক word কত বিট বিশিষ্ট হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘16’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-089",
+      "questionText": "কোন ধরনের bus ব্যবহৃত হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "address bus"
+        },
+        {
+          "letter": "B",
+          "text": "input-reader bus"
+        },
+        {
+          "letter": "C",
+          "text": "data bus"
+        },
+        {
+          "letter": "D",
+          "text": "control bus"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘input-reader bus’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-090",
+      "questionText": "ROM ভিত্তিক প্রোগ্রামের নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "malware"
+        },
+        {
+          "letter": "B",
+          "text": "firmware"
+        },
+        {
+          "letter": "C",
+          "text": "virus"
+        },
+        {
+          "letter": "D",
+          "text": "lip-lop"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘firmware’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-092",
+      "questionText": "কোনটি মাইক্রোসফটের প্রথম প্রোগ্রাম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Windows XP"
+        },
+        {
+          "letter": "B",
+          "text": "Windows 98"
+        },
+        {
+          "letter": "C",
+          "text": "MS DOS"
+        },
+        {
+          "letter": "D",
+          "text": "Windows 7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘MS DOS’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-093",
+      "questionText": "ডিস্ক ডিফ্রাগমেন্টেশান ব্যবহৃত হয় —-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাইরাস ধ্বংসের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "খারাপ সেক্টরসমূহ পরীক্ষা করতে"
+        },
+        {
+          "letter": "C",
+          "text": "ডিস্কের ফাইলগুলোকে পুনর্বিন্যস্ত করতে"
+        },
+        {
+          "letter": "D",
+          "text": "ডিস্ক ফরমেট করতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘ডিস্কের ফাইলগুলোকে পুনর্বিন্যস্ত করতে’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-094",
+      "questionText": "কোন সাইটটি কেনা-বেচার জন্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ekhanei.com"
+        },
+        {
+          "letter": "B",
+          "text": "olx.com"
+        },
+        {
+          "letter": "C",
+          "text": "google.com"
+        },
+        {
+          "letter": "D",
+          "text": "amazon.com"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘google.com’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-095",
+      "questionText": "কম্পিউটার নেটওয়ার্ক OSI মডেমের স্তর কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৯"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘৭’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-096",
+      "questionText": "কোন প্রটোকলটি ইন্টারনেট সংযোগের ক্ষেত্রে সর্বাধিক ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TCP/IP"
+        },
+        {
+          "letter": "B",
+          "text": "Novel Netware"
+        },
+        {
+          "letter": "C",
+          "text": "Net BEUI"
+        },
+        {
+          "letter": "D",
+          "text": "Linux"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘TCP/IP’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-097",
+      "questionText": "কোন চিহ্নটি ই-মেইল ঠিকানায় অবশ্যই থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "$"
+        },
+        {
+          "letter": "B",
+          "text": "#"
+        },
+        {
+          "letter": "C",
+          "text": "&"
+        },
+        {
+          "letter": "D",
+          "text": "@"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘@’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-098",
+      "questionText": "নিচের কোনটি সামঞ্জস্যপূর্ণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেসবুক"
+        },
+        {
+          "letter": "B",
+          "text": "টুইটার"
+        },
+        {
+          "letter": "C",
+          "text": "লিংকড ইন"
+        },
+        {
+          "letter": "D",
+          "text": "উইকিপিডিয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘উইকিপিডিয়া’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-099",
+      "questionText": "10101111 এর 1’s complement কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1111 1111"
+        },
+        {
+          "letter": "B",
+          "text": "0000 0000"
+        },
+        {
+          "letter": "C",
+          "text": "0101 0000"
+        },
+        {
+          "letter": "D",
+          "text": "1100 0011"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘0101 0000’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-100",
+      "questionText": "কোন মাধ্যমে আলোর পালস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামার তার"
+        },
+        {
+          "letter": "B",
+          "text": "কো-এক্সিয়াল ক্যাবল"
+        },
+        {
+          "letter": "C",
+          "text": "অপটিকাল ফাইবার"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়্যারলেস মিডিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘অপটিকাল ফাইবার’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-080",
+      "questionText": "Cozy Bear একটি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্যাকার গ্রুপ"
+        },
+        {
+          "letter": "B",
+          "text": "চুক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "বিনোদনকেন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "নদী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘হ্যাকার গ্রুপ’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-146",
+      "questionText": "মুদ্রিত লেখা সরাসরি ইনপুট নেয়ার জন্য নীচের কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OMR"
+        },
+        {
+          "letter": "B",
+          "text": "MICR"
+        },
+        {
+          "letter": "C",
+          "text": "OCR"
+        },
+        {
+          "letter": "D",
+          "text": "Scanner"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘MICR’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-147",
+      "questionText": "নীচের কোন প্রোগ্রামটি একটি সম্পূর্ণ কম্পিউটার প্রোগ্রামকে একবারে অনুবাদ ও সম্পাদন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Compiler"
+        },
+        {
+          "letter": "B",
+          "text": "Interpreter"
+        },
+        {
+          "letter": "C",
+          "text": "Emulator"
+        },
+        {
+          "letter": "D",
+          "text": "Simulator"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Compiler’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-148",
+      "questionText": "নীচের কোনটি একই সাথে ইনপুট ও আউটপুট হিসেবে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mouse"
+        },
+        {
+          "letter": "B",
+          "text": "Microphone"
+        },
+        {
+          "letter": "C",
+          "text": "Touch Screen"
+        },
+        {
+          "letter": "D",
+          "text": "Printer"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Touch Screen’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-149",
+      "questionText": "নীচের কোনটি Octal number নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "77"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "101"
+        },
+        {
+          "letter": "D",
+          "text": "19"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘19’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-150",
+      "questionText": "একটি রিলেশনাল ডাটাবেস মডেলে নীচের কোনটি দ্বারা Relation প্রকাশ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tuples"
+        },
+        {
+          "letter": "B",
+          "text": "Tables"
+        },
+        {
+          "letter": "C",
+          "text": "Attributes"
+        },
+        {
+          "letter": "D",
+          "text": "Rows"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Tables’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-151",
+      "questionText": "Bluetooth কিসের উদাহরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Personal Area Network"
+        },
+        {
+          "letter": "B",
+          "text": "Local Area Network"
+        },
+        {
+          "letter": "C",
+          "text": "Virtual Private Network"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Personal Area Network’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-152",
+      "questionText": "মোবাইল ফোনে কোন Mode-এ যোগাযোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Simplex"
+        },
+        {
+          "letter": "B",
+          "text": "Half-duplex"
+        },
+        {
+          "letter": "C",
+          "text": "Full-duplex"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Full-duplex’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-153",
+      "questionText": "Time-shared OS-এর জন্য কোন scheduling policy সবচেয়ে ভাল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "First come first serve"
+        },
+        {
+          "letter": "B",
+          "text": "Shortest job first"
+        },
+        {
+          "letter": "C",
+          "text": "Round-robin"
+        },
+        {
+          "letter": "D",
+          "text": "Last come first serve"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘Round-robin’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-154",
+      "questionText": "নীচের কোনটি ৫২ (১৬) এর বাইনারী রূপ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0101 0010(2)"
+        },
+        {
+          "letter": "B",
+          "text": "0111 0011(2)"
+        },
+        {
+          "letter": "C",
+          "text": "0000 1100(2)"
+        },
+        {
+          "letter": "D",
+          "text": "1111 0000(2)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘0101 0010(2)’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-155",
+      "questionText": "প্রথম Web browser কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "World wide web"
+        },
+        {
+          "letter": "B",
+          "text": "Netscape Navigator"
+        },
+        {
+          "letter": "C",
+          "text": "Internet Explorer"
+        },
+        {
+          "letter": "D",
+          "text": "Safari"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘World wide web’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-156",
+      "questionText": "Social Networking Site-এ যোগাযোগে কোন media ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Image/video"
+        },
+        {
+          "letter": "B",
+          "text": "Audio"
+        },
+        {
+          "letter": "C",
+          "text": "Text"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘উপরের সবগুলো’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-157",
+      "questionText": "Firewall কি protection দেয়ার জন্য ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fire attacks"
+        },
+        {
+          "letter": "B",
+          "text": "Unauthorized access"
+        },
+        {
+          "letter": "C",
+          "text": "Virus attacks"
+        },
+        {
+          "letter": "D",
+          "text": "Data-driven attacks"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘Unauthorized access’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-158",
+      "questionText": "TV remote এর Carrier frequency-র range কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "< 100 MHZ"
+        },
+        {
+          "letter": "B",
+          "text": "< 1 GHZ"
+        },
+        {
+          "letter": "C",
+          "text": "< 2 GHZ"
+        },
+        {
+          "letter": "D",
+          "text": "Infra-red range-এর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Infra-red range-এর’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-159",
+      "questionText": "CPU কোন address generate করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Logical address"
+        },
+        {
+          "letter": "B",
+          "text": "Physical address"
+        },
+        {
+          "letter": "C",
+          "text": "Both physical and logical addresses"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের কোনটি নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Logical address’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-160",
+      "questionText": "H. 323 Protocol সাধারণত কি কাজে ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "File transfer"
+        },
+        {
+          "letter": "B",
+          "text": "Data Security"
+        },
+        {
+          "letter": "C",
+          "text": "VoIP"
+        },
+        {
+          "letter": "D",
+          "text": "File download"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘VoIP’। কম্পিউটার ও তথ্যপ্রযুক্তির নিয়ম অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
     {
       "id": "PYQ-BCS43-146",
       "questionText": "নিচের কোনটি output device নয়?",

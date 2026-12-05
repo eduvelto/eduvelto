@@ -1,0 +1,741 @@
+{
+  "slug": "job-grade11-20-general-science",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "general-science",
+  "subjectBn": "general-science",
+  "count": 27,
+  "questions": [
+    {
+      "id": "PYQ-BEZA-010",
+      "questionText": "‘রফতানি’ কোন শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইংরেজি"
+        },
+        {
+          "letter": "B",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "C",
+          "text": "চিনা"
+        },
+        {
+          "letter": "D",
+          "text": "ফারসি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ফারসি’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-097",
+      "questionText": "তুর্কি শব্দের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলমারি"
+        },
+        {
+          "letter": "B",
+          "text": "লুঙ্গি"
+        },
+        {
+          "letter": "C",
+          "text": "রিক্সা"
+        },
+        {
+          "letter": "D",
+          "text": "চাকু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘চাকু’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-011",
+      "questionText": "PH এর মান দ্বারা পানিতে কিসের পরিমাণ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "B",
+          "text": "ফসফরাস"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যাগনেসিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "পটাসিয়াম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "pH হলো দ্রবণে হাইড্রোজেন আয়নের ঘনমাত্রার ঋণাত্মক লগারিদম, অর্থাৎ pH = -log[H+]। এর মান দেখে বোঝা যায় পানি বা দ্রবণ অম্লীয়, ক্ষারীয় না নিরপেক্ষ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-019",
+      "questionText": "সন্তান ছেলে কি মেয়ে হবে নির্ভর করে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহিলাদের ডিম্বাশয়ের Chromosome-এর উপর"
+        },
+        {
+          "letter": "B",
+          "text": "পুরুষদের শুক্রানুর Chromosome-এর উপর"
+        },
+        {
+          "letter": "C",
+          "text": "উভয়ের Chromosome এর উপর"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটির উপর নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘পুরুষদের শুক্রানুর Chromosome-এর উপর’। সন্তান ছেলে হবে না মেয়ে, তা নির্ভর করে পিতার শুক্রাণুর ক্রোমোসোমের ওপর। মায়ের ডিম্বাণুতে সবসময় একটি X ক্রোমোসোম থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-027",
+      "questionText": "‘Neurology’ related to—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "heart"
+        },
+        {
+          "letter": "B",
+          "text": "hormone"
+        },
+        {
+          "letter": "C",
+          "text": "nerve"
+        },
+        {
+          "letter": "D",
+          "text": "blood"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘nerve’। Neurology হলো চিকিৎসাবিজ্ঞানের সেই শাখা, যেখানে স্নায়ুতন্ত্র (Nervous system) ও তার রোগ নিয়ে আলোচনা হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-029",
+      "questionText": "যৌন রোগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Syphilis"
+        },
+        {
+          "letter": "B",
+          "text": "ডিপথেরিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "Diabetes"
+        },
+        {
+          "letter": "D",
+          "text": "Cancer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "যে রোগ যৌন মিলনের মাধ্যমে একজন থেকে অন্যজনের দেহে ছড়ায়, তাকে যৌনবাহিত রোগ বলে। সিফিলিস (Syphilis) তেমন একটি রোগ, যা Treponema pallidum নামের ব্যাকটেরিয়ার কারণে হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-041",
+      "questionText": "মানুষের শরীরে সবচেয়ে বৃহৎ গ্রন্থি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃক্ক"
+        },
+        {
+          "letter": "B",
+          "text": "পিটুইটারি"
+        },
+        {
+          "letter": "C",
+          "text": "যকৃত"
+        },
+        {
+          "letter": "D",
+          "text": "থাইরয়েড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মানুষের দেহের সবচেয়ে বড় গ্রন্থি হলো যকৃত বা লিভার (Liver)। এটি পেটের ডান দিকে, মধ্যচ্ছদার নিচে থাকে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-047",
+      "questionText": "স্কার্ভি রোগ কোন ভিটামিনের অভাবে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin A"
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin D"
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin C"
+        },
+        {
+          "letter": "D",
+          "text": "Vitamin K"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Vitamin C’। দেহে ভিটামিন সি (অ্যাস্কর্বিক অ্যাসিড)-এর অভাব হলে স্কার্ভি রোগ হয়। এই রোগে মাড়ি ফুলে যায়, মাড়ি থেকে রক্ত পড়ে, ক্ষত দেরিতে সারে এবং দেহে ক্লান্তি আসে।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-PGCL23CO-035",
+      "questionText": "টায়রাইজন্যিত রোগ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জন্ডিস"
+        },
+        {
+          "letter": "B",
+          "text": "এইডস"
+        },
+        {
+          "letter": "C",
+          "text": "নিউমোনিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "চোখ ওঠা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘নিউমোনিয়া’। টায়রাইজন্যিত রোগ: জন্ডিস, হাম, সোয়াইন ফ্লু, হার্পিস, মাম্পস, পোলিও, গুটি বসন্ত, ইনফ্লুয়েঞ্জা, এইডস, জল বসন্ত, বার্ড ফ্লু, জলাতঙ্ক, নিপাহ, ইবোলা, ডেঙ্গু জ্বর, জিকা জ্বর, ট্রিয়ান রোগ, রানিক্ষেত রোগ।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-036",
+      "questionText": "নিষ্ক্রিয় গ্যাস কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৬’। পর্যায় সারণির শূন্য (০) গ্রুপের অন্তর্গত হিলিয়াম, নিয়ন, আর্গন, ক্রিপটন, জেনন এবং রেডন-এ ছয়টি মৌলকে নিষ্ক্রিয় গ্যাস বা অভিজাত গ্যাস (noble gases) বলা হয়।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PWD-001",
+      "questionText": "সূর্য থেকে পৃথিবীতে আলো পৌঁছাতে সাধারণত কত সময় লাগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ সে."
+        },
+        {
+          "letter": "B",
+          "text": "৩০০ সে."
+        },
+        {
+          "letter": "C",
+          "text": "৪০০ সে."
+        },
+        {
+          "letter": "D",
+          "text": "৫০০ সে."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৫০০ সে.’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-003",
+      "questionText": "কোন বস্তুটি বহু দিন পানি বা রোদে থাকলে নষ্ট হয় না-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাঠ"
+        },
+        {
+          "letter": "B",
+          "text": "কাচঁ"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাস্টিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কাচঁ’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-016",
+      "questionText": "গর্ভাবস্থায় মায়ের জন্য অত্যাবশ্যকীয় টিকা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TT"
+        },
+        {
+          "letter": "B",
+          "text": "BCG"
+        },
+        {
+          "letter": "C",
+          "text": "OPV"
+        },
+        {
+          "letter": "D",
+          "text": "DPT"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘TT’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-020",
+      "questionText": "নবায়নযোগ্য জ্বালানি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরমাণু শক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাকৃতিক গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "পেট্রোল"
+        },
+        {
+          "letter": "D",
+          "text": "কয়লা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘পরমাণু শক্তি’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-036",
+      "questionText": "খাঁটি দ্বিরুক্ত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাসি-খুশি"
+        },
+        {
+          "letter": "B",
+          "text": "ঝড়-ঝঞ্ঝা"
+        },
+        {
+          "letter": "C",
+          "text": "রাশি-রাশি"
+        },
+        {
+          "letter": "D",
+          "text": "জন্ম-মৃত্যু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘রাশি-রাশি’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-058",
+      "questionText": "ভিটামিন ‘সি’ কোন ফলে অধিক আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আম"
+        },
+        {
+          "letter": "B",
+          "text": "কাঁঠাল"
+        },
+        {
+          "letter": "C",
+          "text": "লেবু"
+        },
+        {
+          "letter": "D",
+          "text": "লিচু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘লেবু’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-059",
+      "questionText": "পানি কত ডিগ্রি Centigrade এ ফুটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০°C"
+        },
+        {
+          "letter": "B",
+          "text": "২০০°C"
+        },
+        {
+          "letter": "C",
+          "text": "২৩২°C"
+        },
+        {
+          "letter": "D",
+          "text": "১১০°C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১০০°C’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-066",
+      "questionText": "জলবায়ু সংক্রান্ত চুক্তি কোথায় স্বাক্ষরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্যারিস"
+        },
+        {
+          "letter": "B",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "C",
+          "text": "তেহরান"
+        },
+        {
+          "letter": "D",
+          "text": "টোকিও"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘প্যারিস’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-103",
+      "questionText": "শুদ্ধ শব্দ গুচ্ছ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণনা, গণিকা, শোণিত"
+        },
+        {
+          "letter": "B",
+          "text": "গনণা, গনিকা, শোনিত"
+        },
+        {
+          "letter": "C",
+          "text": "গননা, গণিকা, শোনিত"
+        },
+        {
+          "letter": "D",
+          "text": "গণনা, গনিকা, শোসিত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলা একাডেমী আধুনিক বাংলা অভিধান অনুসারে শুদ্ধ শব্দ গুচ্ছ হলো – গণনা, গণিকা, শোণিত।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-112",
+      "questionText": "‘হেড মৌলভী’ – কোন কোন ভাষার শব্দযোগে গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইংরেজি + ফার্সি"
+        },
+        {
+          "letter": "B",
+          "text": "ইংরেজি + আরবি"
+        },
+        {
+          "letter": "C",
+          "text": "তুর্কি + আরবি"
+        },
+        {
+          "letter": "D",
+          "text": "ইংরেজি + পর্তুগিজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ইংরেজি + আরবি’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-180",
+      "questionText": "কৃষি কাজের জন্য সবচেয়ে উপযোগী মাটি হলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পলি মাটি"
+        },
+        {
+          "letter": "B",
+          "text": "বেলে মাটি"
+        },
+        {
+          "letter": "C",
+          "text": "এঁটেল মাটি"
+        },
+        {
+          "letter": "D",
+          "text": "দো – আঁশ মাটি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দো – আঁশ মাটি’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-187",
+      "questionText": "ইউরিয়া সারের কাঁচমাল কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "মিথেন গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাইক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "এমোনিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মিথেন গ্যাস’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-RAIL-078",
+      "questionText": "অগ্নি নির্বাপক যন্ত্রে কি গ্যাস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "মিথেন"
+        },
+        {
+          "letter": "D",
+          "text": "কার্বন ডাই অক্সাইড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘কার্বন ডাই অক্সাইড’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-088",
+      "questionText": "খাঁটি বাংলা শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হালুয়া"
+        },
+        {
+          "letter": "B",
+          "text": "চাঁদ"
+        },
+        {
+          "letter": "C",
+          "text": "ঈদ"
+        },
+        {
+          "letter": "D",
+          "text": "ঢোল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ঢোল’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-174",
+      "questionText": "কোনটি বাংলা ধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাট্"
+        },
+        {
+          "letter": "B",
+          "text": "কৃ"
+        },
+        {
+          "letter": "C",
+          "text": "মাগ্"
+        },
+        {
+          "letter": "D",
+          "text": "গম্"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘কাট্’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-028",
+      "questionText": "‘গোধূলি’ এর ইংরেজি শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sunset"
+        },
+        {
+          "letter": "B",
+          "text": "Twilight"
+        },
+        {
+          "letter": "C",
+          "text": "Evening"
+        },
+        {
+          "letter": "D",
+          "text": "Afternoon"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Twilight’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-040",
+      "questionText": "বৈশ্বিক উষ্ণায়নের জন্য মূলত দায়ী যে গ্যাস-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিথেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন-ডাই-অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "হিলিয়াম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘কার্বন-ডাই-অক্সাইড’।",
+      "topic": "General Science",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    }
+  ]
+}

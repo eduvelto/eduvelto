@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 287,
+  "count": 320,
   "questions": [
     {
       "id": "JOBQ-D182",
@@ -7143,6 +7143,897 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:57:46.298Z"
       }
+    },
+    {
+      "id": "PYQ-BCS38-071",
+      "questionText": "কোন গ্যাসটি “ড্রাই আইস” তৈরিতে ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "কার্ব ডাই-অক্সাইড"
+        },
+        {
+          "letter": "C",
+          "text": "সালফার ডাই-অক্সাই"
+        },
+        {
+          "letter": "D",
+          "text": "নাইট্রোজেন ডাই-অক্সাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কার্ব ডাই-অক্সাইড’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-072",
+      "questionText": "বর্তমানে পরিবেশ-বান্ধব কোন গ্যাসটি রেফ্রিজারেটরের কম্প্রেসরে ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাইক্লোরোটাইফ্লুরো ইথেন"
+        },
+        {
+          "letter": "B",
+          "text": "টেট্রাফ্লুরো ইথেন"
+        },
+        {
+          "letter": "C",
+          "text": "ডাইক্লোরো ডাইফ্লুরো ইথেন"
+        },
+        {
+          "letter": "D",
+          "text": "আর্গন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘টেট্রাফ্লুরো ইথেন’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-073",
+      "questionText": "ক্যান্সার চিকিৎসায় যে বিকিরণ ব্যবহার করা হয় তা হলো —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলফা রে (Alpha rays)"
+        },
+        {
+          "letter": "B",
+          "text": "বিটা রে (Beta rays)"
+        },
+        {
+          "letter": "C",
+          "text": "গামা রে (Gama rays)"
+        },
+        {
+          "letter": "D",
+          "text": "এক্স রে (X-rays)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘গামা রে (Gama rays)’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-074",
+      "questionText": "ব্যাকটেরিয়ার কোষে নিচের কোনটি উপস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাসটিড"
+        },
+        {
+          "letter": "B",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "নিউক্লিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রোমাটিন বস্তু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ক্রোমাটিন বস্তু’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-075",
+      "questionText": "মস্তিষ্কের ডোপামিন তৈরির কোষগুলো নষ্ট হলে কি রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এপিলেপসি"
+        },
+        {
+          "letter": "B",
+          "text": "পারকিনসন"
+        },
+        {
+          "letter": "C",
+          "text": "প্যারালাইসিস"
+        },
+        {
+          "letter": "D",
+          "text": "থ্রমবোসিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পারকিনসন’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-076",
+      "questionText": "নিচের কোন উদ্ভিদ কেবল ম্যানগ্রোভ বনাঞ্চলে দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খেজুর পাম"
+        },
+        {
+          "letter": "B",
+          "text": "সাগু পাম"
+        },
+        {
+          "letter": "C",
+          "text": "নিপা পাম"
+        },
+        {
+          "letter": "D",
+          "text": "তাল পাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘নিপা পাম’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-077",
+      "questionText": "বায়ুমন্ডলের কোন স্তরে বজ্রপাত ঘটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রপোমন্ডল (Troposphere)"
+        },
+        {
+          "letter": "B",
+          "text": "স্ট্রাটোমন্ডল (Stratosphere)"
+        },
+        {
+          "letter": "C",
+          "text": "মেসোমন্ডল (Mesosphere)"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমন্ডল (Thermosphere)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘ট্রপোমন্ডল (Troposphere)’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-078",
+      "questionText": "পৃথিবীর বারি মন্ডলের জলরাশির শতকরা কতভাগ জল ভূগর্ভে ধারন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২.০৫%"
+        },
+        {
+          "letter": "B",
+          "text": "০.৬৮%"
+        },
+        {
+          "letter": "C",
+          "text": "০.০১%"
+        },
+        {
+          "letter": "D",
+          "text": "০.০০১%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘০.৬৮%’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-079",
+      "questionText": "বাণিজ্যিকভাবে মৌমাছি পালনকে বলা হয়—-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিসিকালচার"
+        },
+        {
+          "letter": "B",
+          "text": "এপিকালচার"
+        },
+        {
+          "letter": "C",
+          "text": "মেরিকালচার"
+        },
+        {
+          "letter": "D",
+          "text": "সেরিকালচার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘এপিকালচার’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-080",
+      "questionText": "মা-এর রক্তে হেপাইটিস-বি (Hepatitis-B) ভাইরাস থাকলে নবজাতকের স্বাস্থ্যঝুঁকি ব্যবস্থাপনা কি হওয়া উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ দিনের মধ্যে ভ্যাকসিন দিতে হবে"
+        },
+        {
+          "letter": "B",
+          "text": "৭ দিন ইনকিউবেটরে রাখতে হবে"
+        },
+        {
+          "letter": "C",
+          "text": "জন্মের ১২ ঘন্টার মধ্যে ভ্যাকসিন ও এইচবিআইজি (HBIG) শট দিতে হয়"
+        },
+        {
+          "letter": "D",
+          "text": "জন্মের ১ মাস পর কেবলমাত্র (HBIG) শট দিতে হয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘জন্মের ১২ ঘন্টার মধ্যে ভ্যাকসিন ও এইচবিআইজি (HBIG) শট দিতে হয়’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-081",
+      "questionText": "ডেঙ্গু রোগ ছড়ায়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aedes aegypti মশা"
+        },
+        {
+          "letter": "B",
+          "text": "House flies"
+        },
+        {
+          "letter": "C",
+          "text": "Anopheles মশা"
+        },
+        {
+          "letter": "D",
+          "text": "ইঁদুর ও কাঠবেড়ালী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘Aedes aegypti মশা’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-082",
+      "questionText": "বায়ুমন্ডলের যে স্তরে বেতার তরঙ্গ প্রতিফলিত হয় —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ট্রাটোস্ফিয়ার"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রপোস্ফিয়ার"
+        },
+        {
+          "letter": "C",
+          "text": "আয়োনোস্ফিয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "ওজোনস্তর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘আয়োনোস্ফিয়ার’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-083",
+      "questionText": "স্টিফেন হকিন্স একজন—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দার্শনিক"
+        },
+        {
+          "letter": "B",
+          "text": "পদার্থবিদ"
+        },
+        {
+          "letter": "C",
+          "text": "রসায়নিকবিদ"
+        },
+        {
+          "letter": "D",
+          "text": "কবি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পদার্থবিদ’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-084",
+      "questionText": "প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন গ্যাস"
+        },
+        {
+          "letter": "B",
+          "text": "মিথেন গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোজেন গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "কার্বন মনোক্সাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘মিথেন গ্যাস’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-085",
+      "questionText": "কোনটি নবায়নযোগ্য শক্তির উৎস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তেল"
+        },
+        {
+          "letter": "B",
+          "text": "সমুদ্রের ঢেউ"
+        },
+        {
+          "letter": "C",
+          "text": "গ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "কয়লা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘সমুদ্রের ঢেউ’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-061",
+      "questionText": "সমুদ্রতীরে কোনটির প্রাচুর্য থাকে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাইট্রোজেন (Nitrogen)"
+        },
+        {
+          "letter": "B",
+          "text": "হাইড্রোজেন (Hydrogen)"
+        },
+        {
+          "letter": "C",
+          "text": "অক্সিজেন (Oxygen)"
+        },
+        {
+          "letter": "D",
+          "text": "ওজোন (Ozone)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘নাইট্রোজেন (Nitrogen)’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-131",
+      "questionText": "মৌলের নিউট্রন সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "17"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘17’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-132",
+      "questionText": "কোন কঠিন পদার্থ বিশুদ্ধ নাকি অবিশুদ্ধ তা কিসের মাধ্যমে নির্ণয় করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনীভবন"
+        },
+        {
+          "letter": "B",
+          "text": "বাষ্পীভবন"
+        },
+        {
+          "letter": "C",
+          "text": "গলনাংক"
+        },
+        {
+          "letter": "D",
+          "text": "স্ফুটনাংক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘গলনাংক’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-133",
+      "questionText": "অ্যানোডে কোন বিক্রিয়া সম্পন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জারণ"
+        },
+        {
+          "letter": "B",
+          "text": "বিজারণ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশমন"
+        },
+        {
+          "letter": "D",
+          "text": "পানি যোজন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘জারণ’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-134",
+      "questionText": "একটি বাল্বে “60W-220V” লেখা আছে। বাল্বটির রোধ কত ওহম (Ohm)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16.36"
+        },
+        {
+          "letter": "B",
+          "text": "160"
+        },
+        {
+          "letter": "C",
+          "text": "280"
+        },
+        {
+          "letter": "D",
+          "text": "806.67"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘806.67’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-135",
+      "questionText": "নবায়নযোগ্য জ্বালানীর উৎস-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তেল"
+        },
+        {
+          "letter": "B",
+          "text": "গ্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "বায়োগ্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "কয়লা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘বায়োগ্যাস’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-136",
+      "questionText": "কার্বোহাইড্রেডে C, H এবং O-এর অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ : ১ : ২"
+        },
+        {
+          "letter": "B",
+          "text": "১ : ২ : ১"
+        },
+        {
+          "letter": "C",
+          "text": "১ : ৩ : ১"
+        },
+        {
+          "letter": "D",
+          "text": "১ : ৩ : ২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১ : ২ : ১’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-137",
+      "questionText": "AC কে DC করার যন্ত্র-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেকটিফায়ার"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামপ্লিফায়ার"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রানজিস্টর"
+        },
+        {
+          "letter": "D",
+          "text": "ডায়োড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘রেকটিফায়ার’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-138",
+      "questionText": "বিদ্যুৎ শক্তিকে শব্দ শক্তিতে রূপান্তরিত করা হয় কোন যন্ত্রের মাধ্যমে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামপ্লিফায়ার"
+        },
+        {
+          "letter": "B",
+          "text": "লাউড স্পিকার"
+        },
+        {
+          "letter": "C",
+          "text": "জেনারেটর"
+        },
+        {
+          "letter": "D",
+          "text": "মাল্টিমিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘লাউড স্পিকার’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-139",
+      "questionText": "বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইকোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "হাইগ্রোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রাভিমিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘হাইগ্রোমিটার’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-140",
+      "questionText": "কোথায় সাঁতার কাটা সহজ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাগরে"
+        },
+        {
+          "letter": "B",
+          "text": "পুকুরে"
+        },
+        {
+          "letter": "C",
+          "text": "খালে"
+        },
+        {
+          "letter": "D",
+          "text": "নদীতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘সাগরে’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-141",
+      "questionText": "ডিমে কোন ভিটামিন নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন-এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন-বি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন-ডি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন-সি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ভিটামিন-সি’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-142",
+      "questionText": "কোনটির জন্য পুষ্প রঙ্গিন ও সুন্দর হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরোপ্লাষ্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রোমোটোপ্লাষ্ট"
+        },
+        {
+          "letter": "C",
+          "text": "লিউকোপ্লাষ্ট"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রোমোপ্লাষ্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ক্রোমোপ্লাষ্ট’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-143",
+      "questionText": "সোডিয়াম এসিটেটের সংকেত-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH2COONa"
+        },
+        {
+          "letter": "B",
+          "text": "CHCOONa"
+        },
+        {
+          "letter": "C",
+          "text": "CH3COONa"
+        },
+        {
+          "letter": "D",
+          "text": "(CH3COO)2Na"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘CH2COONa’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-144",
+      "questionText": "ক্যান্সার চিকিৎসায় ব্যবহৃত গামা বিকিরণের উৎস কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইসোটোন"
+        },
+        {
+          "letter": "B",
+          "text": "আইসোবার"
+        },
+        {
+          "letter": "C",
+          "text": "আইসোটোপ"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোমার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘আইসোটোপ’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-145",
+      "questionText": "খাদ্য তৈরীর জন্য উদ্ভিদ বায়ু থেকে গ্রহণ করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "জলীয় বাষ্প"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কার্বন ডাই-অক্সাইড’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS42-085",
+      "questionText": "বাংলাদেশের প্রথম সামুদ্রিক গ্যাসক্ষেত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাতিয়া প্রণালী"
+        },
+        {
+          "letter": "B",
+          "text": "জাফোর্ড পয়েন্ট"
+        },
+        {
+          "letter": "C",
+          "text": "সাঙু ভ্যালি"
+        },
+        {
+          "letter": "D",
+          "text": "মাতারবাড়ি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘সাঙু ভ্যালি’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-087",
+      "questionText": "গ্রীন হাউস গ্যাসসমূহ নিঃসরণ নিয়ন্ত্রণ সংক্রান্ত চুক্তি “The Kyoto Protocol” জাতিসংঘ কর্তৃক কত সালে গৃহীত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৯৯"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৩"
+        },
+        {
+          "letter": "D",
+          "text": "২০০৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৯৯৭’। বিজ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
     },
     {
       "id": "PYQ-BCS43-131",

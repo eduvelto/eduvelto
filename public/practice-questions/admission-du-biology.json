@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "Biology",
   "subjectBn": "জীববিজ্ঞান",
-  "count": 25,
+  "count": 70,
   "questions": [
     {
       "id": "ADMQ-DU116",
@@ -681,6 +681,1221 @@
       "explanation": "Xylem transports water and minerals; phloem transports food.",
       "topic": "Biology 1st — Plant Anatomy",
       "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-223",
+      "questionText": "Hydra-র বহিঃত্বকের কোষ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষণপদীয় কোষ"
+        },
+        {
+          "letter": "B",
+          "text": "সংবেদী কোষ"
+        },
+        {
+          "letter": "C",
+          "text": "পেশি-আবরণী কোষ"
+        },
+        {
+          "letter": "D",
+          "text": "নিডোসাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ক্ষণপদীয় কোষ। হাইড্রার অন্তঃত্বকের পেশি-আবরণী কোষ দুই রকম: ক্ষণপদীয় ও ফ্ল্যাজেলীয় কোষ। বহিঃত্বকের পেশি-আবরণী কোষে এ দুই ধরন অনুপস্থিত।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-224",
+      "questionText": "ঘাসফড়িংয়ের রেচন অঙ্গের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেফ্রিডিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "শিখা কোষ"
+        },
+        {
+          "letter": "C",
+          "text": "মালপিজিয়ান নালিকা"
+        },
+        {
+          "letter": "D",
+          "text": "মালপিজিয়ান বডি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর মালপিজিয়ান নালিকা। নেফ্রিডিয়া → Annelida পর্বের প্রাণীতে; শিখাকোষ → Platyhelminthes পর্বে; মালপিজিয়ান বডি → মানবদেহে বৃক্কের নেফ্রনে। পতঙ্গের রেচন অঙ্গ মালপিজিয়ান নালিকা।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-225",
+      "questionText": "ক্যালভিন চক্রে CO₂ গ্রহীতা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RuBP"
+        },
+        {
+          "letter": "B",
+          "text": "PGA"
+        },
+        {
+          "letter": "C",
+          "text": "PEP"
+        },
+        {
+          "letter": "D",
+          "text": "OAA"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর RuBP। C₃ চক্রে CO₂ গ্রহীতা RuBP (রাইবুলোজ-১,৫-বিসফসফেট), প্রথম স্থায়ী পদার্থ 3-PGA। C₄ চক্রে CO₂ গ্রহীতা PEP, প্রথম স্থায়ী পদার্থ OAA।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-226",
+      "questionText": "রুই মাছের হৃৎপিণ্ডে কোন অংশটি নেই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইনাস ভেনোসাস"
+        },
+        {
+          "letter": "B",
+          "text": "অলিন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "বাল্বাস আর্টারিওসাস"
+        },
+        {
+          "letter": "D",
+          "text": "কোনাস আর্টারিওসাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর কোনাস আর্টারিওসাস। রুই মাছের হৃদপিণ্ড দুই প্রকোষ্ঠ বিশিষ্ট: অলিন্দ ও নিলয়; সাইনাস ভেনোসাস হৃদপিণ্ডের একটি উপপ্রকোষ্ঠ। কোনাস আর্টারিওসাসের পরিবর্তে বাল্বাস আর্টারিওসাস উপস্থিত।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-227",
+      "questionText": "একজন মানুষের বাম ফুসফুসে কয়টি লোবিউল পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 8। বাম ফুসফুসে ৮টি এবং ডান ফুসফুসে ১০টি লোবিউল থাকে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-228",
+      "questionText": "কোন এনজাইম স্নেহ জাতীয় খাদ্যকে পরিপাক করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাইপেজ"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামাইলেজ"
+        },
+        {
+          "letter": "C",
+          "text": "মল্টেজ"
+        },
+        {
+          "letter": "D",
+          "text": "পেপসিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর লাইপেজ। মল্টেজ, অ্যামাইলেজ শর্করাজাতীয় খাদ্য, লাইপেজ স্নেহজাতীয় খাদ্য এবং পেপসিন আমিষজাতীয় খাদ্য পরিপাক করে। স্নেহজাতীয় খাদ্য —(লাইপেজ)→ ফ্যাটি এসিড + গ্লিসারল।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-229",
+      "questionText": "নিচের কোন উদ্ভিদে লেপ্টোসেন্ট্রিক ভাস্কুলার বান্ডল পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dracaena"
+        },
+        {
+          "letter": "B",
+          "text": "Lycopodium"
+        },
+        {
+          "letter": "C",
+          "text": "Pteris"
+        },
+        {
+          "letter": "D",
+          "text": "Selaginella"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর Dracaena। Pteris, Lycopodium, Selaginella এ হাইড্রোসেন্ট্রিক ভাস্কুলার বান্ডল পাওয়া যায়; লেপ্টোসেন্ট্রিক বান্ডল পাওয়া যায় Dracaena তে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-230",
+      "questionText": "সাইট্রিক এসিড থেকে আইসোসাইট্রিক এসিড উৎপন্নের জন্য কোন এনজাইমের প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একোনাইটেজ"
+        },
+        {
+          "letter": "B",
+          "text": "হেক্সোকাইনেজ"
+        },
+        {
+          "letter": "C",
+          "text": "ইনোলেজ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যালডোলেজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর একোনাইটেজ। সাইট্রিক এসিড → আইসোসাইট্রিক এসিড রূপান্তরে একোনাইটেজ এনজাইম লাগে। (হেক্সোকাইনেজ: গ্লুকোজ→গ্লুকোজ-৬-ফসফেট; ইনোলেজ: ২-ফসফোগ্লিসারিক এসিড→PEP; অ্যালডোলেজ: ফ্রুক্টোজ-১,৬-বিসফসফেট→৩-ফসফোগ্লিসারাল্ডিহাইড।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-231",
+      "questionText": "পানির সালোক বিভাজনের জন্য নিচের কোনটি প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোরন"
+        },
+        {
+          "letter": "B",
+          "text": "জিংক"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যাঙ্গানিজ"
+        },
+        {
+          "letter": "D",
+          "text": "কপার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ম্যাঙ্গানিজ। পানির সালোক বিভাজনে Mn⁺⁺ ও Cl⁻ আয়ন সাহায্য করে। বোরন ফুলের কুঁড়ি তৈরিতে সহায়তা করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-232",
+      "questionText": "জীববিজ্ঞানের কোন শাখায় সাপ নিয়ে আলোচনা করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনকোলজি"
+        },
+        {
+          "letter": "B",
+          "text": "হারপেটোলজি"
+        },
+        {
+          "letter": "C",
+          "text": "অরনাইথোলজি"
+        },
+        {
+          "letter": "D",
+          "text": "জিওলজি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর হারপেটোলজি। অনকোলজিতে ক্যান্সার, অরনাইথোলজিতে পাখি, জিওলজিতে ভূ-তত্ত্ব নিয়ে আলোচনা হয়। হারপেটোলজিতে উভচর ও সরীসৃপ নিয়ে আলোচনা করা হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-233",
+      "questionText": "কোন কৃমি চোখকে আক্রান্ত করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Loa loa"
+        },
+        {
+          "letter": "B",
+          "text": "Ascaris lumbricoides"
+        },
+        {
+          "letter": "C",
+          "text": "Necator americanus"
+        },
+        {
+          "letter": "D",
+          "text": "Wuchereria bancrofti"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর Loa loa। Ascaris lumbricoides (গোলকৃমি) দ্বারা অ্যাসকারিয়াসিস, Necator americanus (হুক কৃমি) দ্বারা রক্তাল্পতা এবং Wuchereria bancrofti দ্বারা গোদ রোগ হয়। Loa loa চোখকে আক্রান্ত করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-234",
+      "questionText": "সমপ্রকটতার ফিনোটাইপিক অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2:2:1"
+        },
+        {
+          "letter": "B",
+          "text": "15:1"
+        },
+        {
+          "letter": "C",
+          "text": "9:6:1"
+        },
+        {
+          "letter": "D",
+          "text": "1:2:1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 1:2:1। সমপ্রকটতা/অসম্পূর্ণ প্রকটতায় F₂ প্রজন্মে ফিনোটাইপিক অনুপাত 1:2:1।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-235",
+      "questionText": "নিয়ত বর্ধনশীল মঞ্জরীদণ্ডযুক্ত পুষ্পমঞ্জরী দেখা যায় না কোন উদ্ভিদে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রজনীগন্ধা"
+        },
+        {
+          "letter": "B",
+          "text": "সরিষা"
+        },
+        {
+          "letter": "C",
+          "text": "ধান"
+        },
+        {
+          "letter": "D",
+          "text": "জবা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর জবা। রজনীগন্ধা (স্পাইক), ধান (স্পাইকলেট), সরিষা (রেসিম) ইত্যাদি অনিয়ত পুষ্পমঞ্জরীযুক্ত ফুল।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-236",
+      "questionText": "দ্বিনিষেকের ফলে উৎপন্ন শস্য কী ধরনের হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্যাপ্লয়েড"
+        },
+        {
+          "letter": "B",
+          "text": "ডিপ্লয়েড"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রিপ্লয়েড"
+        },
+        {
+          "letter": "D",
+          "text": "হেক্সাপ্লয়েড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ট্রিপ্লয়েড। দ্বিনিষেকে শস্য (এন্ডোস্পার্ম) ট্রিপ্লয়েড (3n) হয়; যেসব উদ্ভিদে দ্বিনিষেক হয় না সেখানে শস্য হ্যাপ্লয়েড।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-237",
+      "questionText": "নিচের কোন ফলটি পারথেনোকার্পিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেগুন"
+        },
+        {
+          "letter": "B",
+          "text": "আপেল"
+        },
+        {
+          "letter": "C",
+          "text": "কলা"
+        },
+        {
+          "letter": "D",
+          "text": "কাঁঠাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর কলা। নিষেক ছাড়াই ডিম্বাশয় থেকে ফল উৎপন্ন হওয়াকে পারথেনোকার্পি বলে; এরূপ ফল সাধারণত বীজহীন হয়। এটি প্রাকৃতিকভাবে (যেমন কলা, আনারস) বা হরমোন প্রয়োগে কৃত্রিমভাবে ঘটতে পারে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-133",
+      "questionText": "নিচের কোনটি হ্যাচ ও স্ল্যাক চক্রে CO₂ গ্রহীতা? (Which of the following is the CO₂ acceptor in Hatch and Slack cycle?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাইবুলোজ 1,5-বিসফসফেট (Ribulose 1,5-bisphosphate)"
+        },
+        {
+          "letter": "B",
+          "text": "3-ফসফোগ্লিসারিক অ্যাসিড (3-Phosphoglyceric acid)"
+        },
+        {
+          "letter": "C",
+          "text": "ফসফোইনল পাইরুভিক অ্যাসিড (Phosphoenolpyruvic acid)"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সালো অ্যাসিটিক অ্যাসিড (Oxaloacetic acid)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ফসফোইনল পাইরুভিক অ্যাসিড (Phosphoenolpyruvic acid)। হ্যাচ-স্ল্যাক (C₄) চক্রে প্রাথমিক CO₂ গ্রাহক ফসফোইনল পাইরুভিক এসিড (PEP)।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-134",
+      "questionText": "দুই জোড়া বিপরীত বৈশিষ্ট্যসম্পন্ন জীবের মধ্যে ক্রস ঘটালে F₂ জনুতে কোন ধরনের ফিনোটাইপিক অনুপাত পাওয়া যাবে? (What phenotypic ratio will be found in F₂ generation when organisms having two pairs of contrasting characters are crossed?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 : 3 : 3 : 1"
+        },
+        {
+          "letter": "B",
+          "text": "9 : 7"
+        },
+        {
+          "letter": "C",
+          "text": "13 : 3"
+        },
+        {
+          "letter": "D",
+          "text": "3 : 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 9 : 3 : 3 : 1। দ্বিসংকর ক্রসে F₂ জনুতে ফিনোটাইপিক অনুপাত 9:3:3:1।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-135",
+      "questionText": "কোন পর্বের প্রাণীতে মেসোগ্লিয়া থাকে? (Which of the following phyla contains mesoglea?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Annelida"
+        },
+        {
+          "letter": "B",
+          "text": "Porifera"
+        },
+        {
+          "letter": "C",
+          "text": "Cnidaria"
+        },
+        {
+          "letter": "D",
+          "text": "Mollusca"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর Cnidaria। নিডারিয়া পর্বের প্রাণীর এক্টোডার্ম ও এন্ডোডার্মের মাঝে মেসোগ্লিয়া থাকে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-136",
+      "questionText": "পুষ্পক উদ্ভিদের মূলে কোন ধরনের ভাস্কুলার বান্ডল থাকে? (Which type of vascular bundle is present in the root of flowering plants?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংযুক্ত (Conjoint)"
+        },
+        {
+          "letter": "B",
+          "text": "সমপার্শ্বীয় (Collateral)"
+        },
+        {
+          "letter": "C",
+          "text": "অরীয় (Radial)"
+        },
+        {
+          "letter": "D",
+          "text": "কেন্দ্রিক (Concentric)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর অরীয় (Radial)। মূলে জাইলেম ও ফ্লোয়েম ভিন্ন ব্যাসার্ধে থাকে — অরীয় ভাস্কুলার বান্ডল।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-137",
+      "questionText": "নিচের কোনটি পনির তৈরিতে ব্যবহৃত হয়? (Which of the following is used in making cheese?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামাইলেজ (Amylase)"
+        },
+        {
+          "letter": "B",
+          "text": "রেনিন (Renin)"
+        },
+        {
+          "letter": "C",
+          "text": "পেকটিনেজ (Pectinase)"
+        },
+        {
+          "letter": "D",
+          "text": "জাইমেজ (Zymase)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর রেনিন (Renin)। রেনিন (কাইমোসিন) দুধের কেসিন জমাট বাঁধিয়ে পনির তৈরিতে সাহায্য করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-138",
+      "questionText": "রক্তের কোন গ্রুপে অ্যান্টিজেন অনুপস্থিত? (Which blood group has no antigens?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রুপ O (Group O)"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রুপ A (Group A)"
+        },
+        {
+          "letter": "C",
+          "text": "গ্রুপ B (Group B)"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রুপ AB (Group AB)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর গ্রুপ O (Group O)। O গ্রুপের লোহিত কণিকায় A বা B অ্যান্টিজেন থাকে না।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-139",
+      "questionText": "কোন ধমনী হৃৎপিণ্ডের প্রাচীরে রক্ত সরবরাহ করে? (Which artery supplies blood to the wall of heart?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পালমোনারি (Pulmonary)"
+        },
+        {
+          "letter": "B",
+          "text": "করোনারি (Coronary)"
+        },
+        {
+          "letter": "C",
+          "text": "সাব-ক্লেভিয়ান (Sub-clavian)"
+        },
+        {
+          "letter": "D",
+          "text": "বৃক্কীয় (Renal)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর করোনারি (Coronary)। করোনারি ধমনী হৃৎপিণ্ডের প্রাচীরে রক্ত সরবরাহ করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-140",
+      "questionText": "নিচের কোনটি আমিষ পরিপাকে সহায়তা করে না? (Which one of the following is not involved in protein digestion?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেনিন (Renin)"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রিপসিন (Trypsin)"
+        },
+        {
+          "letter": "C",
+          "text": "পেপসিন (Pepsin)"
+        },
+        {
+          "letter": "D",
+          "text": "লাইপেজ (Lipase)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর লাইপেজ (Lipase)। লাইপেজ চর্বি (লিপিড) পরিপাক করে; রেনিন, ট্রিপসিন, পেপসিন আমিষ পরিপাক করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-141",
+      "questionText": "মানবদেহে ক্ষুদ্রতম হাড় কোনটি? (Which one is the smallest bone in human body?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যালিয়াস (Malleus)"
+        },
+        {
+          "letter": "B",
+          "text": "ইনকাস (Incus)"
+        },
+        {
+          "letter": "C",
+          "text": "স্টেপস (Stapes)"
+        },
+        {
+          "letter": "D",
+          "text": "অটোলিখ (Otolith)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর স্টেপস (Stapes)। মধ্যকর্ণের স্টেপিস মানবদেহের ক্ষুদ্রতম অস্থি।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-142",
+      "questionText": "নিচের কোনটি Arthropoda পর্বের বৈশিষ্ট্য? (Which one of the following is a characteristic of phylum Arthropoda?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হৃৎপিণ্ড দুই প্রকোষ্ঠবিশিষ্ট (Heart two-chambered)"
+        },
+        {
+          "letter": "B",
+          "text": "ডায়াফ্রাম উপস্থিত (Diaphram present)"
+        },
+        {
+          "letter": "C",
+          "text": "শ্বাসযন্ত্রের অঙ্গ: ট্রাকিয়া (Trachea: the respiratory organ)"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারাপোডিয়া চলনে সহায়তা করে (Parapodia help in locomotion)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর শ্বাসযন্ত্রের অঙ্গ: ট্রাকিয়া (Trachea: the respiratory organ)। আর্থ্রোপোডার শ্বসন অঙ্গ ট্রাকিয়া (এছাড়া বুকলাং/ফুলকা)।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-143",
+      "questionText": "নিচের কোনটি Mollusca পর্বের প্রাণী? (Which of the following belongs to phylum Mollusca?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wuchereria bancrofti"
+        },
+        {
+          "letter": "B",
+          "text": "Octopus punctatus"
+        },
+        {
+          "letter": "C",
+          "text": "Neanthes virens"
+        },
+        {
+          "letter": "D",
+          "text": "Aurelia aurita"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Octopus punctatus। Octopus মলাস্কা পর্বের প্রাণী।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-144",
+      "questionText": "নিচের কোনটি রেস্ট্রিকশন এনজাইম নয়? (Which of the following is not a restriction enzyme?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PBR322"
+        },
+        {
+          "letter": "B",
+          "text": "EcoRI"
+        },
+        {
+          "letter": "C",
+          "text": "HindIII"
+        },
+        {
+          "letter": "D",
+          "text": "BamHI"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর PBR322। pBR322 একটি প্লাজমিড ভেক্টর; EcoRI, HindIII, BamHI রেস্ট্রিকশন এনজাইম।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-145",
+      "questionText": "নিউক্লিক অ্যাসিড পুনরাবৃত্ত একক কোনটি? (Which one is the repeating unit of nucleic acid?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেপটাইড (Peptide)"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন বেস (Nitrogen base)"
+        },
+        {
+          "letter": "C",
+          "text": "নিউক্লিওসাইড (Nucleoside)"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিওটাইড (Nucleotide)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর নিউক্লিওটাইড (Nucleotide)। নিউক্লিক এসিডের পুনরাবৃত্ত একক নিউক্লিওটাইড।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-146",
+      "questionText": "টোবাকো মোজাইক ভাইরাসের প্রোটিন আবরণকে বলে- (The protein coat of tobacco mosaic virus is called-)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যাপসোমিয়ার (Capsomere)"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাপসিড (Capsid)"
+        },
+        {
+          "letter": "C",
+          "text": "ভিরয়েডস (Viroids)"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লাইকোপ্রোটিন (Glycoprotein)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ক্যাপসিড (Capsid)। ভাইরাসের প্রোটিন আবরণকে ক্যাপসিড বলে (এর একককে ক্যাপসোমিয়ার)।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-147",
+      "questionText": "নিচের কোন কোষটি নিউক্লিয়াসবিহীন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিভনল"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারেনকাইমা"
+        },
+        {
+          "letter": "C",
+          "text": "কোলেনকাইমা"
+        },
+        {
+          "letter": "D",
+          "text": "ট্র্যাকিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর সিভনল। ফ্লোয়েমের সিভনল পরিণত অবস্থায় নিউক্লিয়াসবিহীন জীবিত কোষ — সঙ্গীকোষ তার কাজ নিয়ন্ত্রণ করে। প্যারেনকাইমা ও কোলেনকাইমা নিউক্লিয়াসযুক্ত জীবিত কোষ; ট্র্যাকিড মৃত কোষ।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-043",
+      "questionText": "কোনটিকে মানবদেহের রবিন হুড বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লুকাগন"
+        },
+        {
+          "letter": "B",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "C",
+          "text": "হিমোগ্লোবিন"
+        },
+        {
+          "letter": "D",
+          "text": "সিক্রেটিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর হিমোগ্লোবিন। প্রকাশিত সমাধান অনুযায়ী হিমোগ্লোবিন — এটি অক্সিজেন-সমৃদ্ধ ফুসফুস থেকে নিয়ে অক্সিজেন-ঘাটতির টিস্যুতে দেয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-044",
+      "questionText": "হেপাটাইটিস নির্ণয়ে নিচের কোন পরীক্ষাটি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচবি সারফেইস অ্যান্টিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাটিলেট"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যান্টিবডি"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলোই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর এইচবি সারফেইস অ্যান্টিজেন। হেপাটাইটিস B নিশ্চিত করতে HBsAg পরীক্ষা করা হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-045",
+      "questionText": "নিচের কোনটি অমেরুদণ্ডী প্রাণীর রেচন অঙ্গ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মালপিজিয়ান নালিকা"
+        },
+        {
+          "letter": "B",
+          "text": "মালপিজিয়ান বডি"
+        },
+        {
+          "letter": "C",
+          "text": "নেফ্রিডিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরেট কোষ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর মালপিজিয়ান বডি। মালপিজিয়ান বডি মেরুদণ্ডীদের বৃক্কের নেফ্রনের অংশ; বাকিগুলো অমেরুদণ্ডীর রেচন অঙ্গ।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-046",
+      "questionText": "সর্বমুখ পরাগধানী যে পরিবারে দেখা যায়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাইপেরাসি"
+        },
+        {
+          "letter": "B",
+          "text": "মালভাসি"
+        },
+        {
+          "letter": "C",
+          "text": "পোয়াসি"
+        },
+        {
+          "letter": "D",
+          "text": "ফেবাসি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর পোয়াসি। পোয়াসি (ঘাস) পরিবারে পরাগধানী সর্বমুখ (versatile) হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-047",
+      "questionText": "কোনটি রুই মাছের বায়ুথলির সাথে সম্পর্কিত নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়েবেরিয়ান অসিক্যাল"
+        },
+        {
+          "letter": "B",
+          "text": "নিউম্যাটিক নালি"
+        },
+        {
+          "letter": "C",
+          "text": "রেটি মিরাবাইল"
+        },
+        {
+          "letter": "D",
+          "text": "পার্শ্বরেখা নালি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর পার্শ্বরেখা নালি। ওয়েবেরিয়ান অসিকল, নিউম্যাটিক নালি ও রেটি মিরাবিলি বায়ুথলির সাথে যুক্ত; পার্শ্বরেখা একটি সংবেদী তন্ত্র।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-048",
+      "questionText": "গাঠনিক জিন, প্রোমোটর জিন, অপারেটর জিন এবং রেগুলেটর জিনকে একত্রে বলা হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "লিংকড জিন"
+        },
+        {
+          "letter": "C",
+          "text": "অপেরন"
+        },
+        {
+          "letter": "D",
+          "text": "লিথাল জিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর অপেরন। একসাথে নিয়ন্ত্রিত এই জিন-সমষ্টিকে অপেরন বলে (যেমন lac operon)।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-049",
+      "questionText": "বর্ণান্ধ পুরুষ ও স্বাভাবিক মহিলার মধ্যে বিয়ে হলে তাদের সন্তান হবে–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুত্র বর্ণান্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "পুত্র 50% বর্ণান্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "পুত্র ও কন্যা উভয়েই স্বাভাবিক দৃষ্টি সম্পন্ন"
+        },
+        {
+          "letter": "D",
+          "text": "কন্যা বর্ণান্ধ বাহক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর কন্যা বর্ণান্ধ বাহক। বাবার X ক্রোমোসোম কেবল কন্যা পায়, তাই সব কন্যা বাহক এবং পুত্ররা স্বাভাবিক হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-050",
+      "questionText": "নিচের কোন গ্রুপের উদ্ভিদসমূহ উভচর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রায়োফাইটা"
+        },
+        {
+          "letter": "B",
+          "text": "টেরিডোফাইটা"
+        },
+        {
+          "letter": "C",
+          "text": "জিমনোস্পার্ম"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলোই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ব্রায়োফাইটা। ব্রায়োফাইটা স্থলে জন্মালেও নিষেকের জন্য পানি প্রয়োজন, তাই এদের উদ্ভিদজগতের উভচর বলে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-051",
+      "questionText": "ভুট্টাকে খরা প্রতিরোধী উদ্ভিদ হিসাবে তৈরি করতে নিচের কোন জিনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cry1 AC"
+        },
+        {
+          "letter": "B",
+          "text": "PDH 45"
+        },
+        {
+          "letter": "C",
+          "text": "At NHX1"
+        },
+        {
+          "letter": "D",
+          "text": "csp B"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর csp B। ব্যাকটেরিয়ার cspB (cold shock protein B) জিন দিয়ে খরা সহিষ্ণু ভুট্টা (MON 87460) তৈরি করা হয়েছে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-052",
+      "questionText": "গ্লাইকোলাইসিস প্রক্রিয়ায় একমুখী বিক্রিয়ার সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুটি"
+        },
+        {
+          "letter": "B",
+          "text": "তিনটি"
+        },
+        {
+          "letter": "C",
+          "text": "চারটি"
+        },
+        {
+          "letter": "D",
+          "text": "ছয়টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর তিনটি। হেক্সোকাইনেজ, ফসফোফ্রুক্টোকাইনেজ ও পাইরুভেট কাইনেজ নিয়ন্ত্রিত তিনটি ধাপ একমুখী।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-053",
+      "questionText": "সারফেকটেন্ট কোথায় পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালভিওলাসে"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রঙ্কাসে"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রাকিয়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "নাসারন্ধ্রে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর অ্যালভিওলাসে। ফুসফুসের অ্যালভিওলাসের কোষ সারফেকট্যান্ট নিঃসরণ করে, যা পৃষ্ঠটান কমিয়ে অ্যালভিওলাস চুপসে যাওয়া রোধ করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-054",
+      "questionText": "বিশ্বের সর্বোচ্চ উদ্ভিদ হলো–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shorea faguetiana"
+        },
+        {
+          "letter": "B",
+          "text": "Sequoia sempervirens"
+        },
+        {
+          "letter": "C",
+          "text": "Eucalyptus"
+        },
+        {
+          "letter": "D",
+          "text": "Swietenia floribunda"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Sequoia sempervirens। ক্যালিফোর্নিয়ার রেডউড Sequoia sempervirens বিশ্বের সবচেয়ে উঁচু উদ্ভিদ।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-055",
+      "questionText": "কোন ধরনের প্রাণীর জীবন চক্রে প্রতীপ রূপান্তর দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউরোকর্ডেট"
+        },
+        {
+          "letter": "B",
+          "text": "সেফালোকর্ডেট"
+        },
+        {
+          "letter": "C",
+          "text": "স্তন্যপায়ী"
+        },
+        {
+          "letter": "D",
+          "text": "উভচর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ইউরোকর্ডেট। ইউরোকর্ডেট (যেমন Herdmania) এর লার্ভায় উন্নত বৈশিষ্ট্য থাকলেও পূর্ণাঙ্গে তা হারায় — একে প্রতীপ রূপান্তর বলে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-056",
+      "questionText": "বাংলাদেশে কোন GMO ফসলটি সরকার অনুমোদন দিয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bt Maize"
+        },
+        {
+          "letter": "B",
+          "text": "Bt Brinjal"
+        },
+        {
+          "letter": "C",
+          "text": "Bt Cotton"
+        },
+        {
+          "letter": "D",
+          "text": "Bt Corn"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর Bt Brinjal। ২০১৩ সালে বাংলাদেশ সরকার বিটি বেগুন (Bt Brinjal) চাষের অনুমোদন দেয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-057",
+      "questionText": "উইর্সাং নালি মানবদেহে কোন অঙ্গে পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোলন"
+        },
+        {
+          "letter": "B",
+          "text": "যকৃত"
+        },
+        {
+          "letter": "C",
+          "text": "অগ্ন্যাশয়"
+        },
+        {
+          "letter": "D",
+          "text": "ফুসফুস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর অগ্ন্যাশয়। উইর্সাং নালি অগ্ন্যাশয়ের প্রধান নালি, যা অগ্ন্যাশয় রস ডিওডেনামে বহন করে।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
       "source": ""
     }
   ]

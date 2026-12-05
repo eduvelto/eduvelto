@@ -6,7 +6,7 @@
   "examBn": "নার্সিং ভর্তি",
   "subject": "Physics",
   "subjectBn": "পদার্থবিজ্ঞান",
-  "count": 15,
+  "count": 283,
   "questions": [
     {
       "id": "ADMQ-NUR061",
@@ -412,6 +412,7242 @@
       "topic": "তরঙ্গ",
       "difficulty": "easy",
       "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "PYQ-NUR-2123",
+      "questionText": "মরীচিকা সৃষ্টি হয়--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলোর প্রতিফলনের ফলে"
+        },
+        {
+          "letter": "B",
+          "text": "আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলনের ফলে"
+        },
+        {
+          "letter": "C",
+          "text": "আলোর সমবর্তনের ফলে"
+        },
+        {
+          "letter": "D",
+          "text": "আলোর অপবর্তনের ফলে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলনের ফলে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2124",
+      "questionText": "ট্রান্সফর্মারের কুণ্ডলীদ্বয়ের তড়িৎচালক বল তাদের পাকসংখ্যার--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগুণ"
+        },
+        {
+          "letter": "B",
+          "text": "তিনগুণ"
+        },
+        {
+          "letter": "C",
+          "text": "বর্গের সমানুপাতিক"
+        },
+        {
+          "letter": "D",
+          "text": "সমানুপাতিক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সমানুপাতিক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2125",
+      "questionText": "অবতল দর্পণের অতি নিকটে একটি বস্তু রাখলে বস্তুটির প্রতিবিম্বের আকার দেখা যাবে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুটির সমান"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর চেয়ে ছোট"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর চেয়ে বড়"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর অর্ধেক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর চেয়ে বড়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2126",
+      "questionText": "একটি দিক পরিবর্তী প্রবাহের শীর্ষমান 50 A হলে এর গড় বর্গ প্রবাহের বর্গমূল (rms) মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35.35 A"
+        },
+        {
+          "letter": "B",
+          "text": "70.70 A"
+        },
+        {
+          "letter": "C",
+          "text": "25.00 A"
+        },
+        {
+          "letter": "D",
+          "text": "100.00 A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 35.35 A।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2127",
+      "questionText": "একটি কোষের তড়িৎচালক বল 2 V। এতে যখন 5 A বিদ্যুৎ প্রবাহিত হয় তখন এর বিভব পার্থক্য 1.8 V হয়। কোষটির অভ্যন্তরীণ রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.06 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "0.04 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "0.02 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "0.08 Ω"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.04 Ω।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2128",
+      "questionText": "তরলকে তড়িতাহিত করা হলে ঐ তরলের পৃষ্ঠটান--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "কোনো পরিবর্তন হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2129",
+      "questionText": "একটি সরল দোলকের গতির বিস্তার A এবং দোলনকাল T। এর সর্বোচ্চ বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2πA/T"
+        },
+        {
+          "letter": "B",
+          "text": "2π/(AT)"
+        },
+        {
+          "letter": "C",
+          "text": "A/(2πT)"
+        },
+        {
+          "letter": "D",
+          "text": "AT/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2πA/T।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2130",
+      "questionText": "৬ কেজি ভরের একটি বস্তু স্থির অবস্থায় ছিল। 30 N বল প্রয়োগ করায় 10 সে. পর বস্তুটির বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "25 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "15 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "50 m/s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 50 m/s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2131",
+      "questionText": "একটি বস্তুর উপর 4 N বল 10 সে. ক্রিয়া করল। বস্তুটির উপর প্রযুক্ত বলের ঘাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 N·s"
+        },
+        {
+          "letter": "B",
+          "text": "15 N·s"
+        },
+        {
+          "letter": "C",
+          "text": "10 N·s"
+        },
+        {
+          "letter": "D",
+          "text": "40 N·s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 40 N·s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2132",
+      "questionText": "গাছে থাকা অবস্থায় একটি আপেল পৃথিবীকে f বল দ্বারা আকর্ষণ করছে এবং পৃথিবী আপেলকে F বল দ্বারা আকর্ষণ করছে। সুতরাং--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F ≫ f"
+        },
+        {
+          "letter": "B",
+          "text": "F > f"
+        },
+        {
+          "letter": "C",
+          "text": "F = f"
+        },
+        {
+          "letter": "D",
+          "text": "F < f"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর F = f।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2133",
+      "questionText": "তাপ গতিবিজ্ঞানের কোন সূত্রটি শক্তির নিত্যতা সূত্রের ভিত্তিতে প্রতিষ্ঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ম সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "২য় সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "৩য় সূত্র"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১ম সূত্র।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1879",
+      "questionText": "তড়িৎ চৌম্বক বিকিরণের সকল তরঙ্গ দৈর্ঘ্যের জন্য কোন সমীকরণটি প্রযোজ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "c = π²"
+        },
+        {
+          "letter": "B",
+          "text": "c = fλ"
+        },
+        {
+          "letter": "C",
+          "text": "c = f²"
+        },
+        {
+          "letter": "D",
+          "text": "c = πfλ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর c = fλ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1880",
+      "questionText": "পৃথিবীর দুই মেরুতে বিনতির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0°"
+        },
+        {
+          "letter": "B",
+          "text": "90°"
+        },
+        {
+          "letter": "C",
+          "text": "45°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 90°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1881",
+      "questionText": "চৌম্বক ভ্রামকের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A·m²"
+        },
+        {
+          "letter": "B",
+          "text": "N·m⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "m"
+        },
+        {
+          "letter": "D",
+          "text": "N·m²"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর A·m²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1882",
+      "questionText": "দর্শনানুভূতির স্থায়িত্বকাল--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.01 সে."
+        },
+        {
+          "letter": "B",
+          "text": "0.1 সে."
+        },
+        {
+          "letter": "C",
+          "text": "1 সে."
+        },
+        {
+          "letter": "D",
+          "text": "0.5 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.1 সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1883",
+      "questionText": "একটি পরিবাহীর ধারকত্ব 2 μF। এতে কী পরিমাণ চার্জ প্রদান করলে এর বিভব 20 ভোল্ট হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8 × 10⁻⁵ C"
+        },
+        {
+          "letter": "B",
+          "text": "2 × 10⁻⁵ C"
+        },
+        {
+          "letter": "C",
+          "text": "4 × 10⁻⁵ C"
+        },
+        {
+          "letter": "D",
+          "text": "10 × 10⁻⁵ C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4 × 10⁻⁵ C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1884",
+      "questionText": "কত তাপমাত্রায় বাতাসে শব্দের বেগ 0°C তাপমাত্রায় শব্দের বেগের তিন গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2184°C"
+        },
+        {
+          "letter": "B",
+          "text": "2184 K"
+        },
+        {
+          "letter": "C",
+          "text": "819°C"
+        },
+        {
+          "letter": "D",
+          "text": "819 K"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2184°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1885",
+      "questionText": "1 কিলোওয়াট-ঘণ্টা সমান কত জুল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36 × 10⁵ J"
+        },
+        {
+          "letter": "B",
+          "text": "35 × 10¹⁰ J"
+        },
+        {
+          "letter": "C",
+          "text": "36 × 10¹⁰ J"
+        },
+        {
+          "letter": "D",
+          "text": "38 × 10⁵ J"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 36 × 10⁵ J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1886",
+      "questionText": "মাধ্যমের গতির দিক ও শব্দ তরঙ্গের গতির দিক একই হলে কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শব্দ তরঙ্গের গতি বাড়বে"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দের ক্ষমতা বাড়বে"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দের তীব্রতা বাড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দের তরঙ্গ দৈর্ঘ্য বাড়বে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শব্দ তরঙ্গের গতি বাড়বে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1887",
+      "questionText": "একটি শীতল বস্তুর তাপমাত্রা −33°C হলে তাপমাত্রার পরম স্কেলে এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "220 K"
+        },
+        {
+          "letter": "B",
+          "text": "235 K"
+        },
+        {
+          "letter": "C",
+          "text": "245 K"
+        },
+        {
+          "letter": "D",
+          "text": "240 K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 240 K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1888",
+      "questionText": "রুদ্ধতাপীয় প্রক্রিয়ায় কৃতকাজ কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রার পরিবর্তন"
+        },
+        {
+          "letter": "B",
+          "text": "আয়তনের পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "চাপের পরিবর্তন"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রা ও চাপের পরিবর্তন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপমাত্রার পরিবর্তন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1889",
+      "questionText": "পৃথিবীর কেন্দ্রে সরলদোলকের দোলনকাল--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 সে."
+        },
+        {
+          "letter": "B",
+          "text": "অসীম"
+        },
+        {
+          "letter": "C",
+          "text": "10 সে."
+        },
+        {
+          "letter": "D",
+          "text": "100 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অসীম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1890",
+      "questionText": "বিকৃতির একক হলো--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N/m"
+        },
+        {
+          "letter": "B",
+          "text": "N/m²"
+        },
+        {
+          "letter": "C",
+          "text": "একক নাই"
+        },
+        {
+          "letter": "D",
+          "text": "N/m³"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর একক নাই।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1891",
+      "questionText": "ক্ষমতার মাত্রা সমীকরণ হলো--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ML²T⁻²"
+        },
+        {
+          "letter": "B",
+          "text": "ML³T⁻³"
+        },
+        {
+          "letter": "C",
+          "text": "ML²T⁻³"
+        },
+        {
+          "letter": "D",
+          "text": "M²L²T⁻²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ML²T⁻³।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1892",
+      "questionText": "কৌণিক বেগের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিগ্রি/মি."
+        },
+        {
+          "letter": "B",
+          "text": "রেডিয়ান/সে."
+        },
+        {
+          "letter": "C",
+          "text": "মিটার/সে."
+        },
+        {
+          "letter": "D",
+          "text": "সেন্টিগ্রেড/সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রেডিয়ান/সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1893",
+      "questionText": "একজন বালক 49 m/s বেগে একটি বল খাড়া উপরের দিকে নিক্ষেপ করে। বলটি কত সময় শূন্যে থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 সে."
+        },
+        {
+          "letter": "B",
+          "text": "10 সে."
+        },
+        {
+          "letter": "C",
+          "text": "20 সে."
+        },
+        {
+          "letter": "D",
+          "text": "30 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10 সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1894",
+      "questionText": "অবতল দর্পণের অতি নিকটে (ফোকাস দূরত্বের মধ্যে) একটি বস্তু রাখলে বস্তুটির প্রতিবিম্বের আকার দেখা যাবে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুটির সমান"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর চেয়ে ছোট"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর চেয়ে বড়"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর অর্ধেক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর চেয়ে বড়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1895",
+      "questionText": "একটি পরিবর্তী প্রবাহের শীর্ষমান 50 A হলে এর গড় বর্গ প্রবাহের বর্গমূল (rms) মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35.35 A"
+        },
+        {
+          "letter": "B",
+          "text": "70.70 A"
+        },
+        {
+          "letter": "C",
+          "text": "25.00 A"
+        },
+        {
+          "letter": "D",
+          "text": "100.00 A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 35.35 A।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1896",
+      "questionText": "একটি কোষের তড়িচ্চালক বল 2 V। এতে যখন 5 A বিদ্যুৎ প্রবাহিত হয় তখন এর বিভব পার্থক্য 1.8 V হয়। কোষটির অভ্যন্তরীণ রোধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.06 Ω"
+        },
+        {
+          "letter": "B",
+          "text": "0.04 Ω"
+        },
+        {
+          "letter": "C",
+          "text": "0.02 Ω"
+        },
+        {
+          "letter": "D",
+          "text": "0.08 Ω"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.04 Ω।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1897",
+      "questionText": "তরলে তড়িতাহিত করা হলে ঐ তরলের পৃষ্ঠটান--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "কোনো পরিবর্তন হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1898",
+      "questionText": "গ্যাসের গতিতত্ত্ব অনুসারে 0 K তাপমাত্রায় গ্যাসের গতিশক্তি হবে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সর্বাধিক"
+        },
+        {
+          "letter": "B",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "খুব বেশিও না আবার কমও না"
+        },
+        {
+          "letter": "D",
+          "text": "ধনাত্মক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শূন্য।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1899",
+      "questionText": "একটি সরল ছন্দিত গতির বিস্তার A এবং দোলনকাল T। এর সর্বোচ্চ বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2πA/T"
+        },
+        {
+          "letter": "B",
+          "text": "2π/(AT)"
+        },
+        {
+          "letter": "C",
+          "text": "2πAT"
+        },
+        {
+          "letter": "D",
+          "text": "AT/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2πA/T।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1900",
+      "questionText": "6 kg ভরের একটি বস্তু স্থির অবস্থায় ছিল। 30 N বল প্রয়োগ করায় 10 sec পর বস্তুটির বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 m/s"
+        },
+        {
+          "letter": "B",
+          "text": "25 m/s"
+        },
+        {
+          "letter": "C",
+          "text": "15 m/s"
+        },
+        {
+          "letter": "D",
+          "text": "50 m/s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 50 m/s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1901",
+      "questionText": "একটি বস্তুর উপর 4 N বল 10 sec ক্রিয়া করল। বস্তুটির উপর প্রযুক্ত বলের ঘাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 N·s"
+        },
+        {
+          "letter": "B",
+          "text": "15 N·s"
+        },
+        {
+          "letter": "C",
+          "text": "10 N·s"
+        },
+        {
+          "letter": "D",
+          "text": "40 N·s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 40 N·s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1902",
+      "questionText": "গাছে থাকা অবস্থায় একটি আপেল পৃথিবীকে f বল দ্বারা আকর্ষণ করছে এবং পৃথিবী আপেলকে F বল দ্বারা আকর্ষণ করছে। এখানে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F ≫ f"
+        },
+        {
+          "letter": "B",
+          "text": "F > f"
+        },
+        {
+          "letter": "C",
+          "text": "F = f"
+        },
+        {
+          "letter": "D",
+          "text": "F < f"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর F = f।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1903",
+      "questionText": "A⃗ = î + ĵ এবং B⃗ = k̂ হলে--",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A⃗ ও B⃗ পরস্পর সমান্তরাল"
+        },
+        {
+          "letter": "B",
+          "text": "A⃗ ও B⃗ পরস্পর লম্ব"
+        },
+        {
+          "letter": "C",
+          "text": "A⃗ ও B⃗ এর মধ্যবর্তী কোণ 60°"
+        },
+        {
+          "letter": "D",
+          "text": "A⃗ ও B⃗ এর মধ্যবর্তী কোণ 45°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর A⃗ ও B⃗ পরস্পর লম্ব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1462",
+      "questionText": "27°C তাপমাত্রায় একটি অক্সিজেন অণুর গড় গতিশক্তি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.21272 × 10⁻²¹ J"
+        },
+        {
+          "letter": "B",
+          "text": "3.21172 × 10⁻²¹ J"
+        },
+        {
+          "letter": "C",
+          "text": "5.21272 × 10⁻⁷ J"
+        },
+        {
+          "letter": "D",
+          "text": "10.21232 × 10⁻²⁰ J"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6.21272 × 10⁻²¹ J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1463",
+      "questionText": "0°C তাপমাত্রায় অক্সিজেনের মূল গড় বর্গবেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "461 m s⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "441 m s⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "146 m s⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "416 m s⁻¹"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 461 m s⁻¹।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1464",
+      "questionText": "যে যন্ত্রের সাহায্যে যান্ত্রিক শক্তি তড়িৎ শক্তিতে রূপান্তর হয় তাকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রান্সফর্মার"
+        },
+        {
+          "letter": "B",
+          "text": "মোটর"
+        },
+        {
+          "letter": "C",
+          "text": "ডায়নামো"
+        },
+        {
+          "letter": "D",
+          "text": "পাখা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ডায়নামো।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1465",
+      "questionText": "দোলন গতির উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবীর গতি"
+        },
+        {
+          "letter": "B",
+          "text": "যাঁতার গতি"
+        },
+        {
+          "letter": "C",
+          "text": "সরল দোলকের গতি"
+        },
+        {
+          "letter": "D",
+          "text": "লাটিমের গতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সরল দোলকের গতি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1466",
+      "questionText": "ইউরেনিয়ামের (U-238) অর্ধায়ু কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "450 কোটি"
+        },
+        {
+          "letter": "B",
+          "text": "450 বছর"
+        },
+        {
+          "letter": "C",
+          "text": "450 লক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "500 কোটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 450 কোটি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1467",
+      "questionText": "বায়ুতে একটি কাঁচের লেন্সের ফোকাস দূরত্ব 20 cm হলে পানিতে এর ফোকাস দূরত্ব কত? (বায়ুতে কাঁচের প্রতিসরাংক 3/2 এবং পানির প্রতিসরাংক 4/3)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80 cm"
+        },
+        {
+          "letter": "B",
+          "text": "5 cm"
+        },
+        {
+          "letter": "C",
+          "text": "90 cm"
+        },
+        {
+          "letter": "D",
+          "text": "-70 cm"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 80 cm।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1468",
+      "questionText": "পৃথিবীর অভিকর্ষজ ত্বরণ g = 9.8 m s⁻² এবং ব্যাসার্ধ R = 6400 km হলে একটি বস্তুর মুক্তিবেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10.2 km s⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "11.2 km s⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "12.0 km s⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "12.2 km s⁻¹"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 11.2 km s⁻¹।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1469",
+      "questionText": "একই স্থানে একটি সেকেন্ড দোলকের দৈর্ঘ্য তিন গুণ বৃদ্ধি করা হলে তার দোলনকাল কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.70 sec"
+        },
+        {
+          "letter": "B",
+          "text": "1.414 sec"
+        },
+        {
+          "letter": "C",
+          "text": "1.71 sec"
+        },
+        {
+          "letter": "D",
+          "text": "4 sec"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4 sec।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1470",
+      "questionText": "যেকোনো ব্যবস্থায় সম্পন্ন কাজ ও অভ্যন্তরীণ শক্তির পরিবর্তনের সমষ্টি সর্বদা প্রযুক্ত তাপের-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমান"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ধেক"
+        },
+        {
+          "letter": "C",
+          "text": "দ্বিগুণ"
+        },
+        {
+          "letter": "D",
+          "text": "এক-তৃতীয়াংশ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সমান।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1471",
+      "questionText": "2 Ω অভ্যন্তরীণ রোধের একটি ব্যাটারির প্রান্তদ্বয় 8 Ω রোধের সাথে যুক্ত করলে 0.3 A প্রবাহ চলে। ব্যাটারির তড়িচ্চালক শক্তি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18V"
+        },
+        {
+          "letter": "B",
+          "text": "3V"
+        },
+        {
+          "letter": "C",
+          "text": "13V"
+        },
+        {
+          "letter": "D",
+          "text": "30V"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 3V।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1971",
+      "questionText": "বায়ু ও হীরকের সংকট কোণ 25° হলে হীরকের প্রতিসরাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.37"
+        },
+        {
+          "letter": "B",
+          "text": "1.37"
+        },
+        {
+          "letter": "C",
+          "text": "3.37"
+        },
+        {
+          "letter": "D",
+          "text": "2.0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2.37।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1972",
+      "questionText": "একটি কার্নো ইঞ্জিন 300°C এবং 100°C তাপমাত্রার মধ্যে কাজ করে। ইঞ্জিনটির দক্ষতা বের কর।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50%"
+        },
+        {
+          "letter": "B",
+          "text": "34%"
+        },
+        {
+          "letter": "C",
+          "text": "70.8%"
+        },
+        {
+          "letter": "D",
+          "text": "90%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 34%।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1973",
+      "questionText": "একটি শব্দ তরঙ্গের তরঙ্গদৈর্ঘ্য বৃদ্ধি পেলে, এর কম্পাঙ্ক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্রুব থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "বেগের সমান হয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1974",
+      "questionText": "দুটি ভেক্টর A = 2î + 2ĵ এবং B = 6î − 3ĵ হলে এদের মধ্যবর্তী কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "61°"
+        },
+        {
+          "letter": "B",
+          "text": "71°"
+        },
+        {
+          "letter": "C",
+          "text": "80°"
+        },
+        {
+          "letter": "D",
+          "text": "105°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 71°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1975",
+      "questionText": "লোহার ইয়ং-এর গুণাঙ্ক 20 × 10¹⁰ N m⁻² এবং ঘনত্ব 7800 kg m⁻³ হলে লোহার মধ্য দিয়ে শব্দের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5063.7 m s⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "6300 m s⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "7200 m s⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "5500 m s⁻¹"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5063.7 m s⁻¹।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1976",
+      "questionText": "একটি চাকার ভর 10.0 kg এবং চক্রগতির ব্যাসার্ধ 0.5 m হলে এর জড়তার ভ্রামক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.0 kg m²"
+        },
+        {
+          "letter": "B",
+          "text": "5.0 kg m²"
+        },
+        {
+          "letter": "C",
+          "text": "2.5 kg m²"
+        },
+        {
+          "letter": "D",
+          "text": "4.0 kg m²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2.5 kg m²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1977",
+      "questionText": "নিচের কোনটি টর্কের মাত্রা সমীকরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[MLT⁻¹]"
+        },
+        {
+          "letter": "B",
+          "text": "[ML²T⁻²]"
+        },
+        {
+          "letter": "C",
+          "text": "[ML²T⁻¹]"
+        },
+        {
+          "letter": "D",
+          "text": "[MLT⁻²]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর [ML²T⁻²]।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1978",
+      "questionText": "একটি পাথরকে 4.9 m s⁻¹ বেগে খাড়া উপরের দিকে নিক্ষেপ করা হলো। কত সেকেন্ড পরে পাথরটি ভূ-পৃষ্ঠে ফিরে আসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.9 s"
+        },
+        {
+          "letter": "B",
+          "text": "9.4 s"
+        },
+        {
+          "letter": "C",
+          "text": "2 s"
+        },
+        {
+          "letter": "D",
+          "text": "1 s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1 s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1979",
+      "questionText": "কোনটি চৌম্বক পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারদ"
+        },
+        {
+          "letter": "B",
+          "text": "কোবাল্ট"
+        },
+        {
+          "letter": "C",
+          "text": "বিসমাথ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্টিমনি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কোবাল্ট।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1980",
+      "questionText": "যে সর্বোচ্চ শ্রুতি সীমার উপরে মানুষ বধির হতে পারে তা হচ্ছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105 ডিবি"
+        },
+        {
+          "letter": "B",
+          "text": "75 ডিবি"
+        },
+        {
+          "letter": "C",
+          "text": "90 ডিবি"
+        },
+        {
+          "letter": "D",
+          "text": "120 ডিবি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 105 ডিবি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1720",
+      "questionText": "100 m গভীর একটি কুয়া থেকে ইঞ্জিনের সাহায্যে প্রতি মিনিটে 1000 kg পানি উঠানো হয়। যদি ইঞ্জিনটির ক্ষমতার 42% নষ্ট হয়, তাহলে এর অশ্বক্ষমতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "37.75 H.P"
+        },
+        {
+          "letter": "B",
+          "text": "27.36 H.P"
+        },
+        {
+          "letter": "C",
+          "text": "39.73 H.P"
+        },
+        {
+          "letter": "D",
+          "text": "47.73 H.P"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 37.75 H.P।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1721",
+      "questionText": "একটি পেন্ডুলাম ঘড়ি বিষুবরেখা হতে মেরুতে নিয়ে যাওয়া হলো, ঘড়িটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধীরে চলবে"
+        },
+        {
+          "letter": "B",
+          "text": "ঠিক সময় দিবে"
+        },
+        {
+          "letter": "C",
+          "text": "কোনো প্রকার প্রভাবিত হবে না"
+        },
+        {
+          "letter": "D",
+          "text": "দ্রুত চলবে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রুত চলবে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1722",
+      "questionText": "বায়ুর সংস্পর্শে পানির পৃষ্ঠটান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "70 × 10⁻³ N m⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "72 × 10⁻³ N m⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "71 × 10⁻³ N m⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "72 × 10⁻² N m⁻¹"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 72 × 10⁻³ N m⁻¹।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1723",
+      "questionText": "একটি দিক পরিবর্তী প্রবাহের শীর্ষমান 50 A হলে এর গড় বর্গের বর্গমূল (rms) মান কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35.35 A"
+        },
+        {
+          "letter": "B",
+          "text": "70.70 A"
+        },
+        {
+          "letter": "C",
+          "text": "25.00 A"
+        },
+        {
+          "letter": "D",
+          "text": "100.00 A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 35.35 A।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1724",
+      "questionText": "1 amu ভরের সমতুল্য শক্তি MeV এককে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "904 MeV"
+        },
+        {
+          "letter": "B",
+          "text": "924 MeV"
+        },
+        {
+          "letter": "C",
+          "text": "931 MeV"
+        },
+        {
+          "letter": "D",
+          "text": "914 MeV"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 931 MeV।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1725",
+      "questionText": "দুইটি সমমানের ভেক্টর একটি বিন্দুতে ক্রিয়াশীল। এদের লব্ধির মান যেকোনো একটি ভেক্টরের মানের সমান। ভেক্টরদ্বয়ের মধ্যবর্তী কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180°"
+        },
+        {
+          "letter": "B",
+          "text": "90°"
+        },
+        {
+          "letter": "C",
+          "text": "0°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 120°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2193",
+      "questionText": "নিচের কোনটি ওয়াটার মোন্ড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Penicillium"
+        },
+        {
+          "letter": "B",
+          "text": "Saprolegnia"
+        },
+        {
+          "letter": "C",
+          "text": "Agaricus"
+        },
+        {
+          "letter": "D",
+          "text": "Helininthosporium"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Saprolegnia।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2200",
+      "questionText": "কোনটি চৌম্বক পদার্থ? -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারদ"
+        },
+        {
+          "letter": "B",
+          "text": "কোবাল্ট"
+        },
+        {
+          "letter": "C",
+          "text": "বিসমাথ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্টিমনি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কোবাল্ট।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2202",
+      "questionText": "একটি পাথরকে 4.9ms -1 বেগে খাড়া উপরের দিকে নিক্ষেপ করা হলাে । কত সেকেন্ড পরে পাথরটি ভূ-পৃষ্ঠে ফিরে আসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.9s"
+        },
+        {
+          "letter": "B",
+          "text": "9.4s"
+        },
+        {
+          "letter": "C",
+          "text": "2s"
+        },
+        {
+          "letter": "D",
+          "text": "1s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2207",
+      "questionText": "একটি শব্দ তরঙ্গের তরঙ্গদৈর্ঘ্য বৃদ্ধি পেলে, এর কম্পাঙ্ক—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "ধ্রুব থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "বেগের সমান হয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2208",
+      "questionText": "একটি কার্নোর ইঞ্জিন 300°C এবং 100°C তাপমাত্রার মধ্যে কাজ করে। ইঞ্জিনটির দক্ষতা বের কর।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50%"
+        },
+        {
+          "letter": "B",
+          "text": "34.9%"
+        },
+        {
+          "letter": "C",
+          "text": "70.8%"
+        },
+        {
+          "letter": "D",
+          "text": "90%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 34.9%।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1548",
+      "questionText": "কোন পদার্থ সবচেয়ে বেশি বিদ্যুৎ পরিবাহী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রূপা"
+        },
+        {
+          "letter": "B",
+          "text": "পাথর"
+        },
+        {
+          "letter": "C",
+          "text": "সোনা"
+        },
+        {
+          "letter": "D",
+          "text": "লোহা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রূপা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1549",
+      "questionText": "কোন তাপমাত্রায় বিশুদ্ধ বরফ, পানি ও জলীয় বাষ্প সাম্যাবস্থায় থাকতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 K"
+        },
+        {
+          "letter": "B",
+          "text": "273°C"
+        },
+        {
+          "letter": "C",
+          "text": "273.16 K"
+        },
+        {
+          "letter": "D",
+          "text": "32 K"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 273.16 K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1550",
+      "questionText": "ভূ-পৃষ্ঠে মাধ্যাকর্ষণজনিত ত্বরণ g-এর মান 9.8 ms⁻²। পৃথিবীর সমান আকৃতির কিন্তু পৃথিবীর দ্বিগুণ ঘনত্বের অপর একটি গ্রহের পৃষ্ঠে g-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.9 ms⁻²"
+        },
+        {
+          "letter": "B",
+          "text": "9.8 ms⁻²"
+        },
+        {
+          "letter": "C",
+          "text": "19.6 ms⁻²"
+        },
+        {
+          "letter": "D",
+          "text": "2.45 ms⁻²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 19.6 ms⁻²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1551",
+      "questionText": "কোন তাপমাত্রায় বিশুদ্ধ বরফ, পানি ও জলীয়বাস্প সাম্যবস্থায় থাকতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 K"
+        },
+        {
+          "letter": "B",
+          "text": "273°C"
+        },
+        {
+          "letter": "C",
+          "text": "273.16 K"
+        },
+        {
+          "letter": "D",
+          "text": "32 K"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 273.16 K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1552",
+      "questionText": "একটি শূন্য ভরের কণিকার দ্রুতি হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সসীম"
+        },
+        {
+          "letter": "B",
+          "text": "অসীম"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "D",
+          "text": "c এর চেয়ে কম যেকোনো দ্রুতি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সসীম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1553",
+      "questionText": "পাউলির বর্জন নীতি মেনে চলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সকল কণা"
+        },
+        {
+          "letter": "B",
+          "text": "সকল কণা যাদের স্পিন কোয়ান্টাম সংখ্যা ½"
+        },
+        {
+          "letter": "C",
+          "text": "সকল ভরযুক্ত কণা"
+        },
+        {
+          "letter": "D",
+          "text": "সকল কণা যাদের স্পিন কোয়ান্টাম সংখ্যা 1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সকল কণা যাদের স্পিন কোয়ান্টাম সংখ্যা ½।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1554",
+      "questionText": "প্ল্যাংকের ধ্রুবকের একক নিচের কোন রাশির এককের সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্তি"
+        },
+        {
+          "letter": "B",
+          "text": "ভরবেগ"
+        },
+        {
+          "letter": "C",
+          "text": "কৌণিক ভরবেগ"
+        },
+        {
+          "letter": "D",
+          "text": "কম্পাংক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কৌণিক ভরবেগ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1555",
+      "questionText": "একটি ত্রি-পারমাণবিক অণুর স্বাধীনতার মাত্রার সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1556",
+      "questionText": "কত তাপমাত্রায় বায়ুতে শব্দের বেগ 0°C তাপমাত্রার বেগের দ্বিগুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "818°C"
+        },
+        {
+          "letter": "B",
+          "text": "810°C"
+        },
+        {
+          "letter": "C",
+          "text": "819°C"
+        },
+        {
+          "letter": "D",
+          "text": "815°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 819°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1557",
+      "questionText": "ভূ-পৃষ্ঠে অভিকর্ষজ ত্বরণ g এর মান 9.8 ms⁻²। পৃথিবীর সমান আকৃতির কিন্তু পৃথিবীর দ্বিগুণ ঘনত্বের অপর একটি গ্রহের পৃষ্ঠে g এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.9 ms⁻²"
+        },
+        {
+          "letter": "B",
+          "text": "9.8 ms⁻²"
+        },
+        {
+          "letter": "C",
+          "text": "19.6 ms⁻²"
+        },
+        {
+          "letter": "D",
+          "text": "2.45 ms⁻²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 19.6 ms⁻²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1558",
+      "questionText": "আপেক্ষিক রোধের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ω kg⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "Ω m⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "Ω cm⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "Ω m"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Ω m।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1211",
+      "questionText": "বস্তু যে অবস্থায় আছে চিরকাল সে অবস্থায় থাকতে চাওয়ার যে প্রবণতা, তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্বরণ"
+        },
+        {
+          "letter": "B",
+          "text": "জড়তা"
+        },
+        {
+          "letter": "C",
+          "text": "বেগ"
+        },
+        {
+          "letter": "D",
+          "text": "বল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জড়তা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1212",
+      "questionText": "15 ওয়াট ক্ষমতা বলতে বোঝায়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 সেকেন্ডে 1 জুল কাজ"
+        },
+        {
+          "letter": "B",
+          "text": "3 সেকেন্ডে 5 জুল কাজ"
+        },
+        {
+          "letter": "C",
+          "text": "1 সেকেন্ডে 15 জুল কাজ"
+        },
+        {
+          "letter": "D",
+          "text": "5 সেকেন্ডে 3 জুল কাজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1 সেকেন্ডে 15 জুল কাজ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1213",
+      "questionText": "নিউক্লিয়াসের মধ্যে কোন কণার পারস্পরিক বিনিময়ের দ্বারা সকল নিউক্লিয় বলের উৎপত্তি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেসন"
+        },
+        {
+          "letter": "B",
+          "text": "নিউট্রিনো"
+        },
+        {
+          "letter": "C",
+          "text": "ইলেক্ট্রন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রাভিটন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মেসন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1214",
+      "questionText": "অভিকর্ষজ ত্বরণ ‘g’ এর মান কোথায় সর্বাধিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেরু অঞ্চলে"
+        },
+        {
+          "letter": "B",
+          "text": "বিষুবীয় অঞ্চলে"
+        },
+        {
+          "letter": "C",
+          "text": "পাহাড়ের চূড়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "ভূ-কেন্দ্রে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মেরু অঞ্চলে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1215",
+      "questionText": "বিদ্যুৎ চুম্বকীয় বিকিরণের সর্বাধিক তরঙ্গদৈর্ঘ্য পরিসর নিচের কোনটিতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UV রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "টেলিভিশন"
+        },
+        {
+          "letter": "C",
+          "text": "অবলোহিত রশ্মি"
+        },
+        {
+          "letter": "D",
+          "text": "X-ray"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর টেলিভিশন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1216",
+      "questionText": "জালনোট শনাক্তকরণে কোন পদ্ধতি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UV"
+        },
+        {
+          "letter": "B",
+          "text": "MRI"
+        },
+        {
+          "letter": "C",
+          "text": "DOT"
+        },
+        {
+          "letter": "D",
+          "text": "NMR"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর UV।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1217",
+      "questionText": "একটি রাশির প্রকৃত মান ও পরিমাপকৃত মানের পাথর্ক্যকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিয়মিত ত্রুটি"
+        },
+        {
+          "letter": "B",
+          "text": "আপেক্ষিক ত্রুটি"
+        },
+        {
+          "letter": "C",
+          "text": "পরম ত্রুটি"
+        },
+        {
+          "letter": "D",
+          "text": "সামগ্রিক ত্রুটি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পরম ত্রুটি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1218",
+      "questionText": "সবচেয়ে দুর্বল বল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহাকর্ষ বল"
+        },
+        {
+          "letter": "B",
+          "text": "তড়িৎ চৌম্বক বল"
+        },
+        {
+          "letter": "C",
+          "text": "নিউক্লিয় দুর্বল বল"
+        },
+        {
+          "letter": "D",
+          "text": "নিউক্লিয় সবল বল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মহাকর্ষ বল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1219",
+      "questionText": "কাজের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেলভিন"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "জুল"
+        },
+        {
+          "letter": "D",
+          "text": "নিউটন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জুল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1220",
+      "questionText": "সময়ের সাথে দূরত্বের পরিবর্তনের হারকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্বরণ"
+        },
+        {
+          "letter": "B",
+          "text": "সরণ"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রুতি"
+        },
+        {
+          "letter": "D",
+          "text": "বেগ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রুতি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1221",
+      "questionText": "বলের মাত্রা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[MLT⁻¹]"
+        },
+        {
+          "letter": "B",
+          "text": "[MLT⁻²]"
+        },
+        {
+          "letter": "C",
+          "text": "[ML⁻²T⁻²]"
+        },
+        {
+          "letter": "D",
+          "text": "[ML⁻¹T⁻²]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর [MLT⁻²]।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1017",
+      "questionText": "দৈর্ঘ্যের ক্ষুদ্রতম একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "সেন্টিমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "ফুট"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোমিটার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মাইক্রোমিটার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1018",
+      "questionText": "তেজস্ক্রিয় তীব্রতার একক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুরি"
+        },
+        {
+          "letter": "B",
+          "text": "বেকেরেল"
+        },
+        {
+          "letter": "C",
+          "text": "রেডন"
+        },
+        {
+          "letter": "D",
+          "text": "রেডিয়াম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেকেরেল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1019",
+      "questionText": "কোনটি চৌম্বক পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোহা"
+        },
+        {
+          "letter": "B",
+          "text": "সোনা"
+        },
+        {
+          "letter": "C",
+          "text": "তামা"
+        },
+        {
+          "letter": "D",
+          "text": "পিতল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লোহা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1020",
+      "questionText": "বিদ্যুৎ পরিবাহী পদার্থ হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কাচ"
+        },
+        {
+          "letter": "B",
+          "text": "সিলিকন"
+        },
+        {
+          "letter": "C",
+          "text": "রাবার"
+        },
+        {
+          "letter": "D",
+          "text": "তামা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তামা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1021",
+      "questionText": "বিভব পার্থক্য পরিবর্তন করা হয় যার মাধ্যমে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাউডস্পিকার"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রান্সফরমার"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোফোন"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যামপ্লিফায়ার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ট্রান্সফরমার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1022",
+      "questionText": "একটি বৈদ্যুতিক বাল্বের ফিলামেন্টের রোধ 50 ওহম। এর দুই প্রান্তে বিভব পার্থক্য 200V। এর মধ্য দিয়ে কী পরিমাণ তড়িৎ প্রবাহ চলবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4A"
+        },
+        {
+          "letter": "B",
+          "text": "6A"
+        },
+        {
+          "letter": "C",
+          "text": "8A"
+        },
+        {
+          "letter": "D",
+          "text": "10A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4A।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1023",
+      "questionText": "কোনটির তরঙ্গ দৈর্ঘ্য বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ আলো"
+        },
+        {
+          "letter": "B",
+          "text": "লাল আলো"
+        },
+        {
+          "letter": "C",
+          "text": "বেগুনি আলো"
+        },
+        {
+          "letter": "D",
+          "text": "হলুদ আলো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লাল আলো।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1024",
+      "questionText": "নভো দূরবীক্ষণ যন্ত্র আবিষ্কার করেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্যালিলিও"
+        },
+        {
+          "letter": "B",
+          "text": "এডিসন"
+        },
+        {
+          "letter": "C",
+          "text": "টরেসিলি"
+        },
+        {
+          "letter": "D",
+          "text": "জর্জ কেলী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গ্যালিলিও।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1025",
+      "questionText": "কোন মাধ্যমে শব্দের বেগ বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পানি"
+        },
+        {
+          "letter": "B",
+          "text": "বাতাস"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্যতায়"
+        },
+        {
+          "letter": "D",
+          "text": "ইস্পাতে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ইস্পাতে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1026",
+      "questionText": "সার্চ লাইটে কোন দর্পণ ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তল"
+        },
+        {
+          "letter": "B",
+          "text": "অবতল"
+        },
+        {
+          "letter": "C",
+          "text": "সমতল"
+        },
+        {
+          "letter": "D",
+          "text": "গোলীয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অবতল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-821",
+      "questionText": "পর্যায়কাল দ্বিগুণ করতে সরল দোলকের দৈর্ঘ্য কত গুণ করতে হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-822",
+      "questionText": "বায়ুচাপ পরিমাপের যন্ত্রের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যানোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "থার্মোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পাইরোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যারোমিটার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ব্যারোমিটার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-823",
+      "questionText": "কোন তাপমাত্রায় সেলসিয়াস এবং ফারেনহাইট স্কেল সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−50"
+        },
+        {
+          "letter": "B",
+          "text": "−20"
+        },
+        {
+          "letter": "C",
+          "text": "−40"
+        },
+        {
+          "letter": "D",
+          "text": "−10"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর −40।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-824",
+      "questionText": "লেন্সের ক্ষমতার একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডায়াপ্টার"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "অশ্ব ক্ষমতা"
+        },
+        {
+          "letter": "D",
+          "text": "কিলোওয়াট ঘণ্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ডায়াপ্টার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-825",
+      "questionText": "ভূ-স্থির উপগ্রহের আবর্তনকাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24 ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "30 দিন"
+        },
+        {
+          "letter": "C",
+          "text": "365 দিন"
+        },
+        {
+          "letter": "D",
+          "text": "12 ঘণ্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 24 ঘণ্টা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-826",
+      "questionText": "সাইকেলের বেগ ও চাকার ঘর্ষণের মধ্যবর্তী কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90°"
+        },
+        {
+          "letter": "B",
+          "text": "180°"
+        },
+        {
+          "letter": "C",
+          "text": "360°"
+        },
+        {
+          "letter": "D",
+          "text": "0°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 180°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-827",
+      "questionText": "নিচের কোনটি লব্ধ রাশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপ"
+        },
+        {
+          "letter": "B",
+          "text": "দীপন তীব্রতা"
+        },
+        {
+          "letter": "C",
+          "text": "সময়"
+        },
+        {
+          "letter": "D",
+          "text": "দৈর্ঘ্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-828",
+      "questionText": "MRI যন্ত্রের সাহায্যে রোগ নির্ণয়ে কোন মৌলের ভূমিকা প্রধান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলিকন"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "নিয়ন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হাইড্রোজেন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-829",
+      "questionText": "শব্দের প্রতিধ্বনি সৃষ্টি হওয়ার কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপবর্তন"
+        },
+        {
+          "letter": "B",
+          "text": "শোষণ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রতিসরণ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিফলন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রতিফলন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-830",
+      "questionText": "প্রাথমিক বর্ণ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল"
+        },
+        {
+          "letter": "B",
+          "text": "সবুজ"
+        },
+        {
+          "letter": "C",
+          "text": "লাল"
+        },
+        {
+          "letter": "D",
+          "text": "বেগুনি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেগুনি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-629",
+      "questionText": "বল ও সরণের মধ্যবর্তী কোণ কত হলে কোনো কাজই হবে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120°"
+        },
+        {
+          "letter": "B",
+          "text": "180°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 90°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-630",
+      "questionText": "দুটি গতিশীল বস্তুর একটির সাপেক্ষে অপরটির গতিকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপেক্ষিক স্থিতি"
+        },
+        {
+          "letter": "B",
+          "text": "পরম গতি"
+        },
+        {
+          "letter": "C",
+          "text": "আপেক্ষিক গতি"
+        },
+        {
+          "letter": "D",
+          "text": "পরম স্থিতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আপেক্ষিক গতি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-631",
+      "questionText": "কোন রংয়ের আলোর বেগ সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাল"
+        },
+        {
+          "letter": "B",
+          "text": "বেগুনী"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "সবুজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেগুনী।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-632",
+      "questionText": "নিচের কোন তরঙ্গটির তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অবলোহিত"
+        },
+        {
+          "letter": "B",
+          "text": "গামা"
+        },
+        {
+          "letter": "C",
+          "text": "বেতার"
+        },
+        {
+          "letter": "D",
+          "text": "অতিবেগুনি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেতার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-633",
+      "questionText": "নিচের কোনটি ফেরোচৌম্বক পদার্থ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সীসা"
+        },
+        {
+          "letter": "B",
+          "text": "কোবাল্ট"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "নিকেল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সীসা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-634",
+      "questionText": "দুটি বস্তুর ঘর্ষনের ফলে যে তাপ উৎপন্ন হয়, এটি কোন ধরনের প্রক্রিয়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রুদ্ধতাপীয় প্রক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "প্রত্যাবর্তী প্রক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "অপ্রত্যাবর্তী প্রক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "সমোষ্ণ প্রক্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অপ্রত্যাবর্তী প্রক্রিয়া।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-635",
+      "questionText": "তাপমাত্রা 40° সেলসিয়াস হলে ফারেনহাইটে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "104°F"
+        },
+        {
+          "letter": "B",
+          "text": "72°F"
+        },
+        {
+          "letter": "C",
+          "text": "40°F"
+        },
+        {
+          "letter": "D",
+          "text": "213°F"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 104°F।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-636",
+      "questionText": "রঞ্জন রশ্মি কে আবিষ্কার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইজাক নিউটন"
+        },
+        {
+          "letter": "B",
+          "text": "হেনরি বেকেরেল"
+        },
+        {
+          "letter": "C",
+          "text": "উইলহেম রন্টজেন"
+        },
+        {
+          "letter": "D",
+          "text": "মেরী কুরি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উইলহেম রন্টজেন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-637",
+      "questionText": "অসংরক্ষনশীল বল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘর্ষণ বল"
+        },
+        {
+          "letter": "B",
+          "text": "বৈদ্যুতিক বল"
+        },
+        {
+          "letter": "C",
+          "text": "অভিকর্ষ বল"
+        },
+        {
+          "letter": "D",
+          "text": "চুম্বক বল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঘর্ষণ বল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-638",
+      "questionText": "তাড়িতচৌম্বক বল কোন কণার পারস্পরিক বিনিময়ের জন্য কার্যকর হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রাভিটন"
+        },
+        {
+          "letter": "B",
+          "text": "মেসন"
+        },
+        {
+          "letter": "C",
+          "text": "ফোটন"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোটন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফোটন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-001",
+      "questionText": "আলোকবর্ষ (light year) কিসের একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়"
+        },
+        {
+          "letter": "B",
+          "text": "শক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "গতিবেগ"
+        },
+        {
+          "letter": "D",
+          "text": "দূরত্ব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দূরত্ব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-002",
+      "questionText": "পড়ন্ত বস্তুর ক্ষেত্রে নিচের কোন উক্তিটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুর বেগ ও ত্বরণ দুটোই ধ্রুব থাকবে"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর বেগ ধ্রুব থাকবে"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর বেগ ও ত্বরণ দুটোই বাড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর ত্বরণ ধ্রুব থাকবে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর ত্বরণ ধ্রুব থাকবে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-003",
+      "questionText": "বায়ুর আপেক্ষিক আর্দ্রতা কম হলে কোন গতিতে বাষ্পায়ন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাধারণ গতিতে"
+        },
+        {
+          "letter": "B",
+          "text": "ধীর গতিতে"
+        },
+        {
+          "letter": "C",
+          "text": "অতি ধীর গতিতে"
+        },
+        {
+          "letter": "D",
+          "text": "দ্রুত গতিতে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রুত গতিতে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-004",
+      "questionText": "রুদ্ধতাপীয় প্রক্রিয়ায় এনট্রপির (Entropy) কী পরিবর্তন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কোনোটিই নয়"
+        },
+        {
+          "letter": "B",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "C",
+          "text": "কমে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "কোনো পরিবর্তন হয় না"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কোনো পরিবর্তন হয় না।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-005",
+      "questionText": "ভূমিকম্পের ফলে কোন ধরনের তরঙ্গের সৃষ্টি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লম্বিক"
+        },
+        {
+          "letter": "B",
+          "text": "আড়"
+        },
+        {
+          "letter": "C",
+          "text": "আড় ও লম্বিক"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আড় ও লম্বিক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-006",
+      "questionText": "নির্দিষ্ট ভরের কোনো গ্যাসের আয়তন প্রকাশে কী উল্লেখ করা প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরম শূন্য তাপমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "চাপ ও তাপমাত্রা"
+        },
+        {
+          "letter": "C",
+          "text": "চাপ"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চাপ ও তাপমাত্রা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-007",
+      "questionText": "কোনটি সংরক্ষণশীল বল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চুম্বকীয় বল"
+        },
+        {
+          "letter": "B",
+          "text": "সান্দ্র বল"
+        },
+        {
+          "letter": "C",
+          "text": "ঘর্ষণ"
+        },
+        {
+          "letter": "D",
+          "text": "অভিকর্ষণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অভিকর্ষণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-008",
+      "questionText": "কোন রঙের বিচ্যুতি সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমলা"
+        },
+        {
+          "letter": "B",
+          "text": "লাল"
+        },
+        {
+          "letter": "C",
+          "text": "বেগুনী"
+        },
+        {
+          "letter": "D",
+          "text": "হলুদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বেগুনী।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-009",
+      "questionText": "বৈদ্যুতিক সঞ্চালন লাইনের সিস্টেমে লস কমানোর প্রযুক্তি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তারের রোধ বৃদ্ধি"
+        },
+        {
+          "letter": "B",
+          "text": "নিম্ন বিভব"
+        },
+        {
+          "letter": "C",
+          "text": "উচ্চ বিদ্যুৎ প্রবাহ"
+        },
+        {
+          "letter": "D",
+          "text": "উচ্চ বিভব"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উচ্চ বিভব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-010",
+      "questionText": "যদি স্পর্শ কোণ 90° এর চেয়ে কম হয় তবে তরলের পৃষ্ঠ কেমন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অবতল হবে"
+        },
+        {
+          "letter": "B",
+          "text": "তরঙ্গায়িত হবে"
+        },
+        {
+          "letter": "C",
+          "text": "সমতল হবে"
+        },
+        {
+          "letter": "D",
+          "text": "উত্তল হবে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অবতল হবে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-397",
+      "questionText": "তড়িৎ বিশ্লেষণের সূত্র কে আবিষ্কার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্যালিগিও"
+        },
+        {
+          "letter": "B",
+          "text": "মেন্ডেলিয়"
+        },
+        {
+          "letter": "C",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্যারডে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফ্যারডে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-398",
+      "questionText": "অতিকর্ষজ ত্বরণ এর মান কোথায় সর্বাধিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিষুব অঞ্চলে"
+        },
+        {
+          "letter": "B",
+          "text": "নিরক্ষ রেখায়"
+        },
+        {
+          "letter": "C",
+          "text": "পর্বতের চূড়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "মেরু অঞ্চলে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মেরু অঞ্চলে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-399",
+      "questionText": "পর্বতের চূড়ায় আরোহণ করলে শ্বাসকষ্ট হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপরে ঠান্ডা বায়ুর কারণে"
+        },
+        {
+          "letter": "B",
+          "text": "উপরে বায়ুর চাপ বেশি"
+        },
+        {
+          "letter": "C",
+          "text": "উপরে বায়ুর ওজন বেশি"
+        },
+        {
+          "letter": "D",
+          "text": "উপরে বায়ুর চাপ কম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উপরে বায়ুর চাপ কম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-400",
+      "questionText": "সমুদের পানিকে নীল দেখায় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপতিত সূর্য রশ্মির প্রতিসরণ"
+        },
+        {
+          "letter": "B",
+          "text": "আপতিত সূর্য রশ্মির বিক্ষেপণ"
+        },
+        {
+          "letter": "C",
+          "text": "আপতিত সূর্য রশ্মির শোষণ"
+        },
+        {
+          "letter": "D",
+          "text": "আপতিত সূর্য রশ্মির প্রতিফলন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আপতিত সূর্য রশ্মির বিক্ষেপণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-401",
+      "questionText": "বাতাসের প্রবাহ দিয়ে তৈরি বাদ্যযন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হারমোনিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "বেহালা"
+        },
+        {
+          "letter": "C",
+          "text": "তবলা"
+        },
+        {
+          "letter": "D",
+          "text": "সেতার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হারমোনিয়াম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-402",
+      "questionText": "আন্তর্জাতিক পদ্ধতিতে তাপমাত্রার একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেলসিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "কেলভিন"
+        },
+        {
+          "letter": "C",
+          "text": "র‍্যাংকাইন"
+        },
+        {
+          "letter": "D",
+          "text": "ফারেনহাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কেলভিন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-403",
+      "questionText": "থার্মোমিটারে পারদ ব্যবহার করা হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একমাত্র তরল ধাতু"
+        },
+        {
+          "letter": "B",
+          "text": "স্ফুটনাঙ্ক বেশি"
+        },
+        {
+          "letter": "C",
+          "text": "অল্প তাপে আয়তন অনেক বৃদ্ধি পায়"
+        },
+        {
+          "letter": "D",
+          "text": "গলনাঙ্ক কম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অল্প তাপে আয়তন অনেক বৃদ্ধি পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-404",
+      "questionText": "মানব চোখের লেন্স কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অবতল"
+        },
+        {
+          "letter": "B",
+          "text": "উভউত্তল"
+        },
+        {
+          "letter": "C",
+          "text": "উভঅবতল"
+        },
+        {
+          "letter": "D",
+          "text": "সমোতল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উভউত্তল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-405",
+      "questionText": "পৃথিবী পৃষ্ঠে কোন বস্তুর ভর 70 কিলোগ্রাম হলে বঙ্গল পৃষ্ঠে একই বস্তুর ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7 কিলোগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "0 কিলোগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "49 কিলোগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "70 কিলোগ্রাম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 70 কিলোগ্রাম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-199",
+      "questionText": "১ মোল পানির ওজন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮ গ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "১৮.২৫ গ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "১৮.৫ গ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "১৮.২ গ্রাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৮ গ্রাম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-202",
+      "questionText": "কোন আলোকরশ্মি মানবদেহে ভিটামিন তৈরিতে সাহায্য করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলফা রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "ইনফ্রারেড রশ্মি"
+        },
+        {
+          "letter": "C",
+          "text": "অতিবেগুনি রশ্মি"
+        },
+        {
+          "letter": "D",
+          "text": "গামা রশ্মি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অতিবেগুনি রশ্মি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-208",
+      "questionText": "পরম শূন্য তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−২৭৩ ডিগ্রি কেলভিন"
+        },
+        {
+          "letter": "B",
+          "text": "০ কেলভিন"
+        },
+        {
+          "letter": "C",
+          "text": "০ ডিগ্রি সেলসিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "০ ডিগ্রি ফারেনহাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ০ কেলভিন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-231",
+      "questionText": "দুর্বল অ্যাসিডের সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচ টু এস ও ফোর"
+        },
+        {
+          "letter": "B",
+          "text": "CH থ্রি সি ও ও এইচ"
+        },
+        {
+          "letter": "C",
+          "text": "HCL"
+        },
+        {
+          "letter": "D",
+          "text": "HN ও থ্রি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH থ্রি সি ও ও এইচ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-243",
+      "questionText": "শিশিরাঙ্ক কী প্রকাশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপেক্ষিক আর্দ্রতা"
+        },
+        {
+          "letter": "B",
+          "text": "বাষ্পীয় চাপ"
+        },
+        {
+          "letter": "C",
+          "text": "তাপমাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "আর্দ্রতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপমাত্রা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-280",
+      "questionText": "দোলকের ববের ভর বেশি হলে দোলনকাল কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "C",
+          "text": "কমে"
+        },
+        {
+          "letter": "D",
+          "text": "ভরের বর্গমূলের সমানুপাতিক হয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অপরিবর্তিত থাকে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-294",
+      "questionText": "আলোকবর্ষ কী পরিমাপ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়"
+        },
+        {
+          "letter": "B",
+          "text": "দূরত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "ভর"
+        },
+        {
+          "letter": "D",
+          "text": "গতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দূরত্ব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-299",
+      "questionText": "এক মোল পানির ওজন হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮.০ গ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "১৮.২৫ গ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "১৮.৫ গ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "১৮.২ গ্রাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৮.০ গ্রাম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-302",
+      "questionText": "যে আলোক রশ্মি মানব শরীরে ভিটামিন তৈরিতে সাহায্য করে তার নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলফা রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "ইনফ্রারেড রশ্মি"
+        },
+        {
+          "letter": "C",
+          "text": "অতিবেগুনি রশ্মি"
+        },
+        {
+          "letter": "D",
+          "text": "গামা রশ্মি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অতিবেগুনি রশ্মি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-308",
+      "questionText": "‘পরম শূন্য’ তাপমাত্রা হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-273° K"
+        },
+        {
+          "letter": "B",
+          "text": "0° K"
+        },
+        {
+          "letter": "C",
+          "text": "0° C"
+        },
+        {
+          "letter": "D",
+          "text": "0° F"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0° K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-331",
+      "questionText": "দুর্বল এসিডের সংকেত হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H2SO4"
+        },
+        {
+          "letter": "B",
+          "text": "CH3COOH"
+        },
+        {
+          "letter": "C",
+          "text": "HCl"
+        },
+        {
+          "letter": "D",
+          "text": "HNO3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CH3COOH।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-343",
+      "questionText": "শিশিরাঙ্ক প্রকাশ করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপেক্ষিক আদ্রতা"
+        },
+        {
+          "letter": "B",
+          "text": "বাষ্পীয় চাপ"
+        },
+        {
+          "letter": "C",
+          "text": "তাপমাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "আদ্রতা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপমাত্রা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-380",
+      "questionText": "দোলকের ববের ভর বেশী হলে দোলনকাল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "কমে যায়"
+        },
+        {
+          "letter": "C",
+          "text": "বেড়ে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য হয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অপরিবর্তিত থাকে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-394",
+      "questionText": "‘আলোকবর্ষ’ পরিমাপ করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়"
+        },
+        {
+          "letter": "B",
+          "text": "দূরত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "আলোক তীব্রতা"
+        },
+        {
+          "letter": "D",
+          "text": "ভর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দূরত্ব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2458",
+      "questionText": "The rise in world temperature may affect___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "food production"
+        },
+        {
+          "letter": "B",
+          "text": "food distribution"
+        },
+        {
+          "letter": "C",
+          "text": "food management"
+        },
+        {
+          "letter": "D",
+          "text": "food adulteration"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর food production।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2502",
+      "questionText": "গাছে থাকা অবস্থায় একটি আপেল পৃথিবীকে f বল দ্বারা আকর্ষণ করছে এবং পৃথিবী আপেলকে বল F দ্বারা আকর্ষণ করছে । সুতরাং__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F >>f"
+        },
+        {
+          "letter": "B",
+          "text": "F>F"
+        },
+        {
+          "letter": "C",
+          "text": "F = f"
+        },
+        {
+          "letter": "D",
+          "text": "F <f"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর F = f।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2503",
+      "questionText": "একজন বালক 49ms-1 বেগে একটি বল খাড়া উপরের দিকে নিক্ষেপ করে । বলটি কত সময় শূন্য থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 সে"
+        },
+        {
+          "letter": "B",
+          "text": "10 সে."
+        },
+        {
+          "letter": "C",
+          "text": "20 সে."
+        },
+        {
+          "letter": "D",
+          "text": "30 সে."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20 সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2504",
+      "questionText": "কৌণিক বেগের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিগ্রি/ মি."
+        },
+        {
+          "letter": "B",
+          "text": "রেডিয়াম /সে."
+        },
+        {
+          "letter": "C",
+          "text": "মিটার/সে."
+        },
+        {
+          "letter": "D",
+          "text": "সেন্টিগ্রেড/সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রেডিয়াম /সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2506",
+      "questionText": "একটি বস্তুর উপর 4N বল 10 সে. ক্রিয়া করলাে । বস্তুটির উপর প্রযুক্ত বলের ঘাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20N-s"
+        },
+        {
+          "letter": "B",
+          "text": "15N-s"
+        },
+        {
+          "letter": "C",
+          "text": "10N-s"
+        },
+        {
+          "letter": "D",
+          "text": "40N-s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 40N-s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2507",
+      "questionText": "6 কেজি ভরের একটি বস্তু স্থির অবস্থায় ছিল । 30N বল প্রয়ােগ করায় 10 সে. পর বস্তুটির বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5ms-1"
+        },
+        {
+          "letter": "B",
+          "text": "25ms-1"
+        },
+        {
+          "letter": "C",
+          "text": "15 ms-1"
+        },
+        {
+          "letter": "D",
+          "text": "50ms-1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 50ms-1।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2508",
+      "questionText": "একটি সরলদোলক গতির বিস্তার A এবং T দোলনকাল । এর সর্বোচ্চ বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2πA/T"
+        },
+        {
+          "letter": "B",
+          "text": "2T/AT"
+        },
+        {
+          "letter": "C",
+          "text": "A/2TT"
+        },
+        {
+          "letter": "D",
+          "text": "AT/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2πA/T।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2509",
+      "questionText": "পৃথিবীর কেন্দ্রে সরলদোলকের দোলনকাল__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 সে."
+        },
+        {
+          "letter": "B",
+          "text": "অসীম"
+        },
+        {
+          "letter": "C",
+          "text": "10 সে."
+        },
+        {
+          "letter": "D",
+          "text": "100 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অসীম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2510",
+      "questionText": "রুদ্ধতাপীয় প্রক্রিয়ায় কৃতকাজ কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রার পরিবর্তন"
+        },
+        {
+          "letter": "B",
+          "text": "আয়তনের পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "চাপের পরিবর্তন"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রার ও চাপের পরিবর্তন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপমাত্রার ও চাপের পরিবর্তন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2511",
+      "questionText": "তরলে তাড়িতাহিত করা হলে ঐ তরলের পৃষ্ঠটান—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "কোনাে পরিবর্তন হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2512",
+      "questionText": "একটি শীতল বস্তুর তাপমাত্রা –33°C হলে তাপমাত্রার গরমস্কেলে এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "220K"
+        },
+        {
+          "letter": "B",
+          "text": "235K"
+        },
+        {
+          "letter": "C",
+          "text": "245K"
+        },
+        {
+          "letter": "D",
+          "text": "240K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 240K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2513",
+      "questionText": "মাধ্যমে গতির দিক ও শব্দ তরঙ্গের গতির দিক একই হলে কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শব্দ তরঙ্গের গতি বাড়বে"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দের ক্ষমতা বাড়বে"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দের তীব্রতা বাড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দের তরঙ্গদৈর্ঘ্য বাড়বে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শব্দ তরঙ্গের গতি বাড়বে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2514",
+      "questionText": "কত তাপমাত্রায় বাতাসে শব্দের বেগ 0°C তাপমাত্রায় শব্দের বেগের তিন গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2184°C"
+        },
+        {
+          "letter": "B",
+          "text": "2184KC"
+        },
+        {
+          "letter": "C",
+          "text": "819°C"
+        },
+        {
+          "letter": "D",
+          "text": "৪19K"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2184°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2515",
+      "questionText": "1 কিলােওয়াট ঘণ্টা সমান কত জুল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36 × 10 5 J"
+        },
+        {
+          "letter": "B",
+          "text": "35 × 10 10 J"
+        },
+        {
+          "letter": "C",
+          "text": "36 × 10 10 J"
+        },
+        {
+          "letter": "D",
+          "text": "38 × 10 8 J ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 36 × 10 5 J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2516",
+      "questionText": "একটি পরিবাহীর ধারত্ব 2uF । এতে কি পরিমাণ চার্জ প্রদান করলে এর বিভব ২০ ভােল্ট হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪× 10-5C"
+        },
+        {
+          "letter": "B",
+          "text": "2x10-5C"
+        },
+        {
+          "letter": "C",
+          "text": "4 x 10-5C"
+        },
+        {
+          "letter": "D",
+          "text": "10x10-5C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4 x 10-5C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2518",
+      "questionText": "একটি কোষের তড়িৎচালক বল 2V । এতে যখন 5A বিদ্যুৎ প্রবাহিত হয় তখন এর বিভব পার্থক্য 1.8V হয় । কোষটির অভ্যন্তরীণ রােধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.06Ω"
+        },
+        {
+          "letter": "B",
+          "text": "0.04Ω"
+        },
+        {
+          "letter": "C",
+          "text": "0.029Ω"
+        },
+        {
+          "letter": "D",
+          "text": "0.08Ω"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.04Ω।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2519",
+      "questionText": "চৌম্বক ভ্রামকের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Am2"
+        },
+        {
+          "letter": "B",
+          "text": "Nm-1"
+        },
+        {
+          "letter": "C",
+          "text": "m"
+        },
+        {
+          "letter": "D",
+          "text": "Nm2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Am2।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2521",
+      "questionText": "তড়িৎ চৌম্বক বিকিরণের সকল তরঙ্গ দৈর্ঘ্যের জন্য কোন সমীকরণটি প্রযােজ্য___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "c = π2"
+        },
+        {
+          "letter": "B",
+          "text": "c = fλ"
+        },
+        {
+          "letter": "C",
+          "text": "c = f2"
+        },
+        {
+          "letter": "D",
+          "text": "c = πfλ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর c = fλ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2522",
+      "questionText": "অবতল দর্পণের অতি নিকটে একটি বস্তু রাখলে বস্তুটির প্রতিবিম্বের আকার দেখা যাবে___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুটির সমান"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর চেয়ে ছােট"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর চেয়ে বড়"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর অর্ধেক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর চেয়ে বড়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2524",
+      "questionText": "মরীচিকা সৃষ্টি হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলাের প্রতিফলনের ফলে"
+        },
+        {
+          "letter": "B",
+          "text": "আলাের পূর্ণ অভ্যন্তরীণ প্রতিফলনের ফলে"
+        },
+        {
+          "letter": "C",
+          "text": "আলাের সমবর্তনের ফলে"
+        },
+        {
+          "letter": "D",
+          "text": "আলাের অপবর্তনের ফলে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আলাের পূর্ণ অভ্যন্তরীণ প্রতিফলনের ফলে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2435",
+      "questionText": "গাছে থাকা অবস্থায় একটি আপেল পৃথিবীকে f বল দ্বারা আকর্ষণ করছে এবং পৃথিবী আপেলকে F বল দ্বারা আকর্ষণ করছে। এখানে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F >> f"
+        },
+        {
+          "letter": "B",
+          "text": "F > f"
+        },
+        {
+          "letter": "C",
+          "text": "F = f"
+        },
+        {
+          "letter": "D",
+          "text": "F <f"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর F >> f।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2436",
+      "questionText": "একজন বালক 49 ms -1 বেগে একটি বল খাড়া উপরের দিকে নিক্ষেপ করে । বলটি কত সময় শূন্যে থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 সে."
+        },
+        {
+          "letter": "B",
+          "text": "10 সে."
+        },
+        {
+          "letter": "C",
+          "text": "20 সে."
+        },
+        {
+          "letter": "D",
+          "text": "30 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10 সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2437",
+      "questionText": "কৌণিক বেগের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিগ্রি/মি."
+        },
+        {
+          "letter": "B",
+          "text": "রেডিয়ান/সে."
+        },
+        {
+          "letter": "C",
+          "text": "মিটার/সে."
+        },
+        {
+          "letter": "D",
+          "text": "সেন্টিগ্রেড/ সে,"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর রেডিয়ান/সে.।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2439",
+      "questionText": "একটি বস্তুর উপর 4N বল 10 sec ক্রিয়া করল । বস্তুটির উপর প্রযুক্ত বলের ঘাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 N-s"
+        },
+        {
+          "letter": "B",
+          "text": "15 N-s"
+        },
+        {
+          "letter": "C",
+          "text": "10 N-s"
+        },
+        {
+          "letter": "D",
+          "text": "40 N-s"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 40 N-s।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2440",
+      "questionText": "6 kg ভরের একটি বস্তু স্থির অবস্থায় ছিল । 30 N বল প্রয়ােগ করায় 10 sec পর বস্তুটির বেগ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 ms-1"
+        },
+        {
+          "letter": "B",
+          "text": "25 ms-1"
+        },
+        {
+          "letter": "C",
+          "text": "15 ms-1"
+        },
+        {
+          "letter": "D",
+          "text": "50 ms -1 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 50 ms -1 .।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2442",
+      "questionText": "একটি সরলদোলক গতির বিস্তার A এবং দোলনকাল T । এর সর্বোচ্চ বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2πA/T"
+        },
+        {
+          "letter": "B",
+          "text": "2π/AT"
+        },
+        {
+          "letter": "C",
+          "text": "A2πT"
+        },
+        {
+          "letter": "D",
+          "text": "AT/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2πA/T।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2443",
+      "questionText": "পৃথিবীর কেন্দ্রে সরলদোলকের দোলনকাল—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 সে."
+        },
+        {
+          "letter": "B",
+          "text": "অসীম"
+        },
+        {
+          "letter": "C",
+          "text": "10 সে."
+        },
+        {
+          "letter": "D",
+          "text": "100 সে."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অসীম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2444",
+      "questionText": "গ্যাসের গতিতত্ত্ব অনুসারে OK তাপমাত্রায় গ্যাসের গতিশক্তি হবে__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সর্বাধিক"
+        },
+        {
+          "letter": "B",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "C",
+          "text": "খুব বেশিও না আবার কমও না"
+        },
+        {
+          "letter": "D",
+          "text": "ধনাত্মক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শূন্য।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2445",
+      "questionText": "রূদ্ধতাপীয় প্রক্রিয়ায় কৃতকাজ কোনটির উপর নির্ভর করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রার পরিবর্তন"
+        },
+        {
+          "letter": "B",
+          "text": "আয়তনের পরিবর্তন"
+        },
+        {
+          "letter": "C",
+          "text": "চাপের পরিবর্তন"
+        },
+        {
+          "letter": "D",
+          "text": "তাপমাত্রার ও চাপের পরিবর্তন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তাপমাত্রার ও চাপের পরিবর্তন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2446",
+      "questionText": "তরলে তড়িতাহিত করা হলে ঐ তরলের পৃষ্ঠটান—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃদ্ধি পায়"
+        },
+        {
+          "letter": "B",
+          "text": "হ্রাস পায়"
+        },
+        {
+          "letter": "C",
+          "text": "কোনাে পরিবর্তন হয় না"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হ্রাস পায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2447",
+      "questionText": "একটি শীতল বস্তুর তাপমাত্রা -33°C হলে তাপমাত্রার পরমস্কেলে এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "220 K"
+        },
+        {
+          "letter": "B",
+          "text": "235K"
+        },
+        {
+          "letter": "C",
+          "text": "245 K"
+        },
+        {
+          "letter": "D",
+          "text": "240 K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 240 K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2448",
+      "questionText": "মাধ্যমে গতির দিক ও শব্দ তরঙ্গের গতির দিক একই হলে কী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শব্দ তরঙ্গের গতি বাড়বে"
+        },
+        {
+          "letter": "B",
+          "text": "শব্দের ক্ষমতা বাড়বে"
+        },
+        {
+          "letter": "C",
+          "text": "শব্দের তীব্রতা বাড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দের তরঙ্গ দৈর্ঘ্য বাড়বে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শব্দের তীব্রতা বাড়বে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2449",
+      "questionText": "কত তাপমাত্রায় বাতাসে শব্দের বেগ 0°C তাপমাত্রায় শব্দের বেগের তিন গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2184°C"
+        },
+        {
+          "letter": "B",
+          "text": "2184 KC"
+        },
+        {
+          "letter": "C",
+          "text": "819°C"
+        },
+        {
+          "letter": "D",
+          "text": "৪19 K"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2184°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2450",
+      "questionText": "1 কিলােওয়াট-ঘণ্টা সমান কত জুল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36× 10 5 J"
+        },
+        {
+          "letter": "B",
+          "text": "35 × 10 10 J"
+        },
+        {
+          "letter": "C",
+          "text": "36 × 10 10 J"
+        },
+        {
+          "letter": "D",
+          "text": "38 × 10 5 J ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 36× 10 5 J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2451",
+      "questionText": "একটি পরিবাহীর ধারকত্ব 2uF । এতে কি পরিমাণ চার্জ প্রদান করলে এর বিভব 20 ভােল্ট হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪×10 -5 C"
+        },
+        {
+          "letter": "B",
+          "text": "2 × 10 -5 C"
+        },
+        {
+          "letter": "C",
+          "text": "4 × 10 -5 C"
+        },
+        {
+          "letter": "D",
+          "text": "10 × 10 -5 C ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4 × 10 -5 C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2453",
+      "questionText": "একটি কোষের তড়িৎ চালক বল 2V । এতে যখন 5A বিদ্যুৎ প্রবাহিত হয় তখন এর বিভব পার্থক্য 1.8V হয় । কোষটির অভ্যন্তরীণ রােধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.06Ω"
+        },
+        {
+          "letter": "B",
+          "text": "0.04Ω"
+        },
+        {
+          "letter": "C",
+          "text": "0.02Ω"
+        },
+        {
+          "letter": "D",
+          "text": "0.08Ω"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.04Ω।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2454",
+      "questionText": "চৌম্বক ভ্রামকের একক কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Am 2"
+        },
+        {
+          "letter": "B",
+          "text": "Nm-1"
+        },
+        {
+          "letter": "C",
+          "text": "m"
+        },
+        {
+          "letter": "D",
+          "text": "Nm2 ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Am 2।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2456",
+      "questionText": "তড়িৎ চৌম্বক বিকিরণের সকল তরঙ্গ দৈর্ঘ্যের জন্য কোন সমীকরণটি প্রযােজ্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "c= π2"
+        },
+        {
+          "letter": "B",
+          "text": "c=f2"
+        },
+        {
+          "letter": "C",
+          "text": "c = f λ"
+        },
+        {
+          "letter": "D",
+          "text": "c = πfλ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর c = f λ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2280",
+      "questionText": "Electric wires should always be well — with non-conductive material.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "covered"
+        },
+        {
+          "letter": "B",
+          "text": "bandaged"
+        },
+        {
+          "letter": "C",
+          "text": "insulated"
+        },
+        {
+          "letter": "D",
+          "text": "isolated"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর covered।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2284",
+      "questionText": "– energy may be used in future as a substitute for the rules fuel on earth.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Terrestrial"
+        },
+        {
+          "letter": "B",
+          "text": "Solar"
+        },
+        {
+          "letter": "C",
+          "text": "Arboreal"
+        },
+        {
+          "letter": "D",
+          "text": "Lunar"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Solar।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2309",
+      "questionText": "শিখা পরীক্ষায় বেগুনী বর্ণের শিখা প্রদর্শন করে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na"
+        },
+        {
+          "letter": "B",
+          "text": "CO 2"
+        },
+        {
+          "letter": "C",
+          "text": "Ca"
+        },
+        {
+          "letter": "D",
+          "text": "K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2318",
+      "questionText": "একটি বস্তুকে 98ms -1 বেগে খাড়া উপরের দিকে নিক্ষেপ করা হলাে । বস্তুটি সর্বাধিক উচ্চতায় পৌছতে কত সেকেন্ড লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2319",
+      "questionText": "বৃত্তের গতির ক্ষেত্রে কৌণিক ভরবেগের রাশি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "mrω"
+        },
+        {
+          "letter": "B",
+          "text": "mr 2 ω"
+        },
+        {
+          "letter": "C",
+          "text": "mrω 2"
+        },
+        {
+          "letter": "D",
+          "text": "ωmr ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর mr 2 ω।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2320",
+      "questionText": "2N বল কোনাে নির্দিষ্ট ভরের বস্তুর উপর ক্রিয়া করায় বস্তুটি বলের দিকের সাথে 60° কোণ উৎপন্ন করে 5m দূরে গেল । কাজের পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.5J"
+        },
+        {
+          "letter": "B",
+          "text": "5J"
+        },
+        {
+          "letter": "C",
+          "text": "10J"
+        },
+        {
+          "letter": "D",
+          "text": "15J"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5J।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2321",
+      "questionText": "25N বল দ্বারা কোনাে স্প্রিংকে টেনে 10cm বৃদ্ধি করা হলাে । এর স্প্রিং ধ্রুবক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "22.5 Ncm"
+        },
+        {
+          "letter": "B",
+          "text": "250Ncm"
+        },
+        {
+          "letter": "C",
+          "text": "2.5Nm"
+        },
+        {
+          "letter": "D",
+          "text": "250Nm -1 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 250Nm -1 .।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2322",
+      "questionText": "পৃথিবীর ভর M এবং ব্যাসার্ধ R হলে, h উচ্চতায় কৃত্রিম উপগ্রহের কক্ষীয় বেগ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√[GM➗(R+h)]"
+        },
+        {
+          "letter": "B",
+          "text": "√[(R+h)➗GM]"
+        },
+        {
+          "letter": "C",
+          "text": "[GM➗(R+h)]"
+        },
+        {
+          "letter": "D",
+          "text": "[(R+h)➗GM] ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর √[GM➗(R+h)]।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2324",
+      "questionText": "তরলের পৃষ্ঠে কোনাে তেল বা চর্বি জাতীয় পদার্থ ভাসমান থাকলে তরলের পৃষ্ঠটান কি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেড়ে যায়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগুণ বাড়ে"
+        },
+        {
+          "letter": "C",
+          "text": "কমে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "সমান থাকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কমে যায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2325",
+      "questionText": "L দৈর্ঘ্য এবং A প্রস্থচ্ছেদ বিশিষ্ট একটি তারে দৈর্ঘ্য বরাবর F বল প্রয়ােগ করায় দৈর্ঘ্য l পরিমাণ বৃদ্ধি পায়। তারটিতে কৃতকাজের পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F × L"
+        },
+        {
+          "letter": "B",
+          "text": "F × L / 2"
+        },
+        {
+          "letter": "C",
+          "text": "E × L"
+        },
+        {
+          "letter": "D",
+          "text": "F × 1 / 2 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর F × 1 / 2 .।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2326",
+      "questionText": "কোন তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট স্কেলে একই পাঠ পাওয়া যায় :",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80°"
+        },
+        {
+          "letter": "B",
+          "text": "–80°"
+        },
+        {
+          "letter": "C",
+          "text": "- 40°"
+        },
+        {
+          "letter": "D",
+          "text": "40°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর - 40°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2327",
+      "questionText": "তাপমাত্রার পরিবর্তন না করে তরল অবস্থা থেকে কঠিন অবস্থায় পরিণত হতে একক ভরের বর্জিত তাপকে বলা হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুপ্ততাপ"
+        },
+        {
+          "letter": "B",
+          "text": "গলনের আপেক্ষিক সুপ্ততাপ"
+        },
+        {
+          "letter": "C",
+          "text": "কঠিনীভবনের আপেক্ষিক সুপ্ততাপ"
+        },
+        {
+          "letter": "D",
+          "text": "বাষ্পীভবনের আপেক্ষিক সুপ্ততাপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কঠিনীভবনের আপেক্ষিক সুপ্ততাপ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2328",
+      "questionText": "কোনাে তরঙ্গের উপর অবস্থিত সমদশাসম্পন্ন কণাগুলাের গতিপথকে বলা হয় –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিস্তার"
+        },
+        {
+          "letter": "B",
+          "text": "তীব্রতা"
+        },
+        {
+          "letter": "C",
+          "text": "দশা"
+        },
+        {
+          "letter": "D",
+          "text": "তরঙ্গমুখ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তরঙ্গমুখ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2329",
+      "questionText": "একটি নির্দিষ্ট মাধ্যমে সৃষ্ট স্থির তরঙ্গের কম্পাঙ্ক 480 Hz । তরঙ্গের পর পর দুটি নিস্পন্দ বিন্দুর দুরত্ব 0.75m । ঐ মাধ্যমে তরঙ্গ বেগের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75.5 ms -1"
+        },
+        {
+          "letter": "B",
+          "text": "730 ms -1"
+        },
+        {
+          "letter": "C",
+          "text": "720 ms -1"
+        },
+        {
+          "letter": "D",
+          "text": "715 ms -1 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 720 ms -1।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2331",
+      "questionText": "একটি সুষম তড়িৎ ক্ষেত্রে 25cm ব্যবধানে অবস্থিত দুটি বিন্দুর বিভব পার্থক্য 150V । তড়িৎ ক্ষেত্রের প্রাবল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "600Vm -1"
+        },
+        {
+          "letter": "B",
+          "text": "60Vm -1"
+        },
+        {
+          "letter": "C",
+          "text": "60OVm"
+        },
+        {
+          "letter": "D",
+          "text": "60Vm ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 600Vm -1।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2335",
+      "questionText": "'-50 D' ক্ষমতা বিশিষ্ট একটি অবতল লেন্সের ফোকাস দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.02m"
+        },
+        {
+          "letter": "B",
+          "text": "0.20m"
+        },
+        {
+          "letter": "C",
+          "text": "0.25m"
+        },
+        {
+          "letter": "D",
+          "text": "- 0.02m"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর - 0.02m।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2340",
+      "questionText": "আপেক্ষিক রােধ’ এর একক কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ohm"
+        },
+        {
+          "letter": "B",
+          "text": "mho"
+        },
+        {
+          "letter": "C",
+          "text": "ohm m"
+        },
+        {
+          "letter": "D",
+          "text": "mho m"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ohm m।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2355",
+      "questionText": "নিচের কোন উদ্ভিদ কেবল ম্যানগ্রাভ বনাঞ্চলে দেখা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খেজুর পাম।"
+        },
+        {
+          "letter": "B",
+          "text": "সাগু পাম"
+        },
+        {
+          "letter": "C",
+          "text": "নিপা পাম"
+        },
+        {
+          "letter": "D",
+          "text": "তাল পাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিপা পাম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1807",
+      "questionText": "0.4 m পারদ চাপে এবং কত তাপমাত্রায় একটি গ্যাসের আয়তন তার স্বাভাবিক চাপ ও স্বাভাবিক তাপমাত্রার আয়তনের তিনগুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "431°C"
+        },
+        {
+          "letter": "B",
+          "text": "413 K"
+        },
+        {
+          "letter": "C",
+          "text": "413 °C"
+        },
+        {
+          "letter": "D",
+          "text": "431 K"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 431 K।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1808",
+      "questionText": "পৃথিবীর পৃষ্ঠে কোন বস্তুর মুক্তিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11.2 m s⁻¹"
+        },
+        {
+          "letter": "B",
+          "text": "11.2 m h⁻¹"
+        },
+        {
+          "letter": "C",
+          "text": "11.2 km s⁻¹"
+        },
+        {
+          "letter": "D",
+          "text": "11.2 km h⁻¹"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 11.2 km s⁻¹।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1809",
+      "questionText": "100 m গভীর একটি কুয়া থেকে ইঞ্জিনের সাহায্যে প্রতি মিনিটে 1000 kg পানি ওঠানো হয়। যদি ইঞ্জিনটির ক্ষমতার 42% নষ্ট হয়, তাহলে এর অশ্বক্ষমতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "37.75 H.P"
+        },
+        {
+          "letter": "B",
+          "text": "27.36 H.P"
+        },
+        {
+          "letter": "C",
+          "text": "39.73 H.P"
+        },
+        {
+          "letter": "D",
+          "text": "47.73 H.P"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 37.75 H.P।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1810",
+      "questionText": "প্রমাণ বায়ুচাপে পানি কত ডিগ্রি তাপমাত্রায় ফোটে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100°সেন্টিগ্রেড"
+        },
+        {
+          "letter": "B",
+          "text": "104°সেন্টিগ্রেড"
+        },
+        {
+          "letter": "C",
+          "text": "99°সেন্টিগ্রেড"
+        },
+        {
+          "letter": "D",
+          "text": "212°সেন্টিগ্রেড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 100°সেন্টিগ্রেড।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1308",
+      "questionText": "মোটর গাড়ির অতিক্রান্ত দূরত্ব নির্ণায়ক যন্ত্রের নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওডোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "গ্র্যাভিমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যানোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রোনোমিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ওডোমিটার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1309",
+      "questionText": "আইনস্টাইনের ভর ও শক্তির সমতুল্যতা বিষয়ক সূত্র হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E = mc"
+        },
+        {
+          "letter": "B",
+          "text": "E = m²c²"
+        },
+        {
+          "letter": "C",
+          "text": "E = mc²"
+        },
+        {
+          "letter": "D",
+          "text": "E = ½mc²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর E = mc²।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1310",
+      "questionText": "গোধূলির কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিফলন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিসরণ"
+        },
+        {
+          "letter": "C",
+          "text": "বিক্ষেপণ"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিক্ষেপণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1311",
+      "questionText": "বাংলাদেশে টিভি সম্প্রচারের ক্ষেত্রে অডিও সিগন্যাল পাঠানো হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামপ্লিচিউড মডুলেশন করে"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্রিকোয়েন্সি মডুলেশন করে"
+        },
+        {
+          "letter": "C",
+          "text": "ফেজ মডুলেশন করে"
+        },
+        {
+          "letter": "D",
+          "text": "বাইনারি মডুলেশন করে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ফ্রিকোয়েন্সি মডুলেশন করে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1312",
+      "questionText": "রংধনু সৃষ্টির বেলায় পানির কণাগুলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দর্পণের কাজ করে"
+        },
+        {
+          "letter": "B",
+          "text": "লেন্সের কাজ করে"
+        },
+        {
+          "letter": "C",
+          "text": "আতশী কাচের কাজ করে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিজমের কাজ করে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রিজমের কাজ করে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1313",
+      "questionText": "লোকভর্তি হল ঘরে শূন্য ঘরের চেয়ে শব্দ ক্ষীণ হয়, কারণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোকভর্তি ঘরে মানুষের সোরগোল হয়"
+        },
+        {
+          "letter": "B",
+          "text": "শূন্য ঘর নীরব থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য ঘরে শব্দের শোষণ বেশি হয়"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য ঘরে শব্দের শোষণ কম হয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শূন্য ঘরে শব্দের শোষণ কম হয়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1314",
+      "questionText": "বাতাসের তাপমাত্রা হ্রাস পেলে আপেক্ষিক আর্দ্রতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "কমে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রথম বাড়ে পরে কমে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বাড়ে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1116",
+      "questionText": "সূর্য থেকে পৃথিবীতে কোন প্রক্রিয়ায় তাপ আসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিকিরণ"
+        },
+        {
+          "letter": "B",
+          "text": "পরিচলন"
+        },
+        {
+          "letter": "C",
+          "text": "পরিবহণ"
+        },
+        {
+          "letter": "D",
+          "text": "শোষণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিকিরণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-919",
+      "questionText": "ভূ পৃষ্ঠে কোনো বস্তুর ভর 50 কেজি হলে, চাঁদে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "980 kg"
+        },
+        {
+          "letter": "B",
+          "text": "0 kg"
+        },
+        {
+          "letter": "C",
+          "text": "98 kg"
+        },
+        {
+          "letter": "D",
+          "text": "50 kg"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 50 kg।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-920",
+      "questionText": "নিচের কোনটির পৃষ্ঠের মহাকর্ষ প্রাবল্য সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবী"
+        },
+        {
+          "letter": "B",
+          "text": "বৃহস্পতি"
+        },
+        {
+          "letter": "C",
+          "text": "চন্দ্র"
+        },
+        {
+          "letter": "D",
+          "text": "বুধ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বৃহস্পতি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-921",
+      "questionText": "পরমশূন্য তাপমাত্রার মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-273°C"
+        },
+        {
+          "letter": "B",
+          "text": "-273°F"
+        },
+        {
+          "letter": "C",
+          "text": "-100°C"
+        },
+        {
+          "letter": "D",
+          "text": "0°C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর -273°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-922",
+      "questionText": "'আলোকবর্ষ' ব্যবহার করে কী পরিমাপ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সময়"
+        },
+        {
+          "letter": "B",
+          "text": "দূরত্ব"
+        },
+        {
+          "letter": "C",
+          "text": "বেগ"
+        },
+        {
+          "letter": "D",
+          "text": "ত্বরণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দূরত্ব।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-923",
+      "questionText": "কোন মাধ্যমে শব্দের গতি সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতাস"
+        },
+        {
+          "letter": "B",
+          "text": "পানি"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লোহা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-724",
+      "questionText": "তরলে নিমজ্জিত বস্তু ওজন হারায় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃষ্ঠটানের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "বায়ুচাপের জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "নিম্নমুখী বলের জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "ঊর্ধ্বমুখী বলের জন্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঊর্ধ্বমুখী বলের জন্য।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-725",
+      "questionText": "পাহাড়ি রাস্তার বাঁকে নিচের কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উত্তল দর্পণ"
+        },
+        {
+          "letter": "B",
+          "text": "অবতল দর্পণ"
+        },
+        {
+          "letter": "C",
+          "text": "সমতল দর্পণ"
+        },
+        {
+          "letter": "D",
+          "text": "উত্তল লেন্স"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উত্তল দর্পণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-726",
+      "questionText": "কোন ধরনের তরঙ্গ আমাদের কানে শ্রবণের অনুভূতি জন্মায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেতার তরঙ্গ"
+        },
+        {
+          "letter": "B",
+          "text": "আলোক তরঙ্গ"
+        },
+        {
+          "letter": "C",
+          "text": "তাড়িতচৌম্বক তরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "যান্ত্রিক তরঙ্গ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর যান্ত্রিক তরঙ্গ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-727",
+      "questionText": "নিচের কোনটি যৌগিক রাশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষমতা"
+        },
+        {
+          "letter": "C",
+          "text": "ভর"
+        },
+        {
+          "letter": "D",
+          "text": "দীপন তীব্রতা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্ষমতা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-728",
+      "questionText": "জাল টাকা শনাক্তকরণে নিচের কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আল্ট্রাভায়োলেট-রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "গামা-রশ্মি"
+        },
+        {
+          "letter": "C",
+          "text": "আলফা-রশ্মি"
+        },
+        {
+          "letter": "D",
+          "text": "এক্স-রশ্মি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আল্ট্রাভায়োলেট-রশ্মি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-729",
+      "questionText": "কোন গতিশীল বস্তুর ভর দ্বিগুণ হলে বেগ কত গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগুণ"
+        },
+        {
+          "letter": "B",
+          "text": "চারগুণ"
+        },
+        {
+          "letter": "C",
+          "text": "সমান"
+        },
+        {
+          "letter": "D",
+          "text": "অর্ধেক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অর্ধেক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-730",
+      "questionText": "নিচের কোনটির ঘনত্ব সবচেয়ে বেশী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পারদ"
+        },
+        {
+          "letter": "B",
+          "text": "রূপা"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "সোনা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সোনা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-731",
+      "questionText": "তাপমাত্রার সাথে অবস্থার পরিবর্তন হলেও নিচের কোনটি পরিবর্তিত হয় না।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনত্ব"
+        },
+        {
+          "letter": "B",
+          "text": "নিজস্ব বৈশিষ্ট্য"
+        },
+        {
+          "letter": "C",
+          "text": "আন্তঃআণবিক দূরত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "অণুর গঠন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অণুর গঠন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-466",
+      "questionText": "মোটর, জেনারেটর, ট্রান্সফর্মার ইত্যাদিতে কি ধরনের চুম্বক ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অস্থায়ী চুম্বক"
+        },
+        {
+          "letter": "B",
+          "text": "স্থায়ী চুম্বক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাকৃতিক চুম্বক"
+        },
+        {
+          "letter": "D",
+          "text": "সিরামিক চুম্বক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অস্থায়ী চুম্বক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-467",
+      "questionText": "কোনো বস্তুর ভর ২০kg হলে বস্তুটির ওজন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯.৮N"
+        },
+        {
+          "letter": "B",
+          "text": "৯৮N"
+        },
+        {
+          "letter": "C",
+          "text": "২০N"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৬N"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৯৬N।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-468",
+      "questionText": "ভরের আন্তর্জাতিক একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কিলোগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "জুল"
+        },
+        {
+          "letter": "C",
+          "text": "পাউন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "আউন্স"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কিলোগ্রাম।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-469",
+      "questionText": "আধানের অস্তিত্ব নির্ণয়ের যন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ভোল্টমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "তড়িৎবীক্ষণ যন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "অনুবীক্ষণ যন্ত্র"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর তড়িৎবীক্ষণ যন্ত্র।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-470",
+      "questionText": "বরফ পানিতে ভাসে কারণ বরফের তুলনায় পানির-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনত্ব কম"
+        },
+        {
+          "letter": "B",
+          "text": "সান্দ্রতা বেশি"
+        },
+        {
+          "letter": "C",
+          "text": "ঘনত্ব বেশি"
+        },
+        {
+          "letter": "D",
+          "text": "দ্রবণীয়তা বেশি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঘনত্ব বেশি।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-471",
+      "questionText": "অভিকর্ষ কে আবিষ্কার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাদারফোর্ড"
+        },
+        {
+          "letter": "B",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "C",
+          "text": "আইনস্টাইন"
+        },
+        {
+          "letter": "D",
+          "text": "বোর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিউটন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-472",
+      "questionText": "নিচের কোন আলোটির তরঙ্গদৈর্ঘ্য বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কমলা"
+        },
+        {
+          "letter": "B",
+          "text": "লাল"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "সবুজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর লাল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-128",
+      "questionText": "ভূ-স্থির উপগ্রহের আবর্তনকাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪ ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "১২ ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৪ ঘণ্টা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-141",
+      "questionText": "বেগম রোকেয়া কোন গ্রামে জন্মগ্রহণ করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিঠাপুকুর"
+        },
+        {
+          "letter": "B",
+          "text": "পায়রাবন্দ"
+        },
+        {
+          "letter": "C",
+          "text": "নিশ্চিন্তপুর"
+        },
+        {
+          "letter": "D",
+          "text": "পাগলাপীর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পায়রাবন্দ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-153",
+      "questionText": "দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য কত ন্যানোমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৮০-৭৮০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮০-১০"
+        },
+        {
+          "letter": "C",
+          "text": "১০-৩৮০"
+        },
+        {
+          "letter": "D",
+          "text": "১০ −৬ – ৩৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩৮০-৭৮০।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-162",
+      "questionText": "সূর্য ও পৃথিবীর মাঝে চাঁদ অবস্থান নিলে কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্যগ্রহণ"
+        },
+        {
+          "letter": "B",
+          "text": "অমাবস্যা"
+        },
+        {
+          "letter": "C",
+          "text": "চন্দ্রগ্রহণ"
+        },
+        {
+          "letter": "D",
+          "text": "পূর্ণিমা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সূর্যগ্রহণ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-171",
+      "questionText": "সাইকেলের বেগ ও চাকার ঘর্ষণের মধ্যবর্তী কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90°"
+        },
+        {
+          "letter": "B",
+          "text": "0°"
+        },
+        {
+          "letter": "C",
+          "text": "360°"
+        },
+        {
+          "letter": "D",
+          "text": "180°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 180°।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-190",
+      "questionText": "স্থূলতার পরিমাপক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উষ্ণতা"
+        },
+        {
+          "letter": "B",
+          "text": "বিএমআর"
+        },
+        {
+          "letter": "C",
+          "text": "ওজন"
+        },
+        {
+          "letter": "D",
+          "text": "বিএমআই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিএমআই।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1394",
+      "questionText": "রেডিও আইসোটোপ ব্যবহৃত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কিডনির পাথর গলাতে"
+        },
+        {
+          "letter": "B",
+          "text": "পিত্তপাথর গলাতে"
+        },
+        {
+          "letter": "C",
+          "text": "গলগণ্ড রোগ নির্ণয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "নতুন পরমাণু তৈরিতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গলগণ্ড রোগ নির্ণয়ে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1395",
+      "questionText": "রাডারে যে তড়িৎচৌম্বক তরঙ্গ ব্যবহার করা হয় তার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গামা রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "অবলোহিত বিকিরণ"
+        },
+        {
+          "letter": "C",
+          "text": "আলোক তরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোওয়েভ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মাইক্রোওয়েভ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1396",
+      "questionText": "মহাজাগতিক রশ্মির আবিষ্কারক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেস"
+        },
+        {
+          "letter": "B",
+          "text": "আইনস্টাইন"
+        },
+        {
+          "letter": "C",
+          "text": "টলেমি"
+        },
+        {
+          "letter": "D",
+          "text": "হাবল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর হেস।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1397",
+      "questionText": "বাতাসের আর্দ্রতা বাড়লে শব্দের বেগ কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "সামান্য কমে"
+        },
+        {
+          "letter": "C",
+          "text": "কমে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "অপরিবর্তিত থাকে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বাড়ে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1398",
+      "questionText": "সূক্ষ্ম সময় মাপার যন্ত্র-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রোনোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "গ্যালভানোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "ম্যানোমিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্রোনোমিটার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1399",
+      "questionText": "একটি বায়ুশূন্য স্থানে একটি পালক ও একটি লোহার বল একত্রে ছেড়ে দিলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উভয়টিই একসাথে পড়বে"
+        },
+        {
+          "letter": "B",
+          "text": "লোহার বলটি আগে পড়বে"
+        },
+        {
+          "letter": "C",
+          "text": "পালকটি আগে পড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "আদৌ পড়বে না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উভয়টিই একসাথে পড়বে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1400",
+      "questionText": "শব্দের গতি কোন মাধ্যমে সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "বায়বীয়"
+        },
+        {
+          "letter": "C",
+          "text": "কঠিন"
+        },
+        {
+          "letter": "D",
+          "text": "তরল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কঠিন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1401",
+      "questionText": "কৃষ্ণগহ্বর নামে আখ্যায়িত অঞ্চলের সীমাকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পূর্ব দিগন্ত"
+        },
+        {
+          "letter": "B",
+          "text": "পশ্চিম দিগন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "আদিগন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "ঘটনা দিগন্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঘটনা দিগন্ত।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1402",
+      "questionText": "টেপ রেকর্ডার এবং কম্পিউটারের স্মৃতির ফিতায় কি ধরনের চুম্বক ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থায়ী চুম্বক"
+        },
+        {
+          "letter": "B",
+          "text": "অস্থায়ী চুম্বক"
+        },
+        {
+          "letter": "C",
+          "text": "সংকর চুম্বক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাকৃতিক চুম্বক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর স্থায়ী চুম্বক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1403",
+      "questionText": "কোন তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0°C"
+        },
+        {
+          "letter": "B",
+          "text": "10°C"
+        },
+        {
+          "letter": "C",
+          "text": "4°C"
+        },
+        {
+          "letter": "D",
+          "text": "100°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1404",
+      "questionText": "গ্যাসের চাপ নির্ধারণ যন্ত্র-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "সিসমোগ্রাফ"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যানোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "গ্যাসোমিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ম্যানোমিটার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2606",
+      "questionText": "কোন তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০°C"
+        },
+        {
+          "letter": "B",
+          "text": "১০°C"
+        },
+        {
+          "letter": "C",
+          "text": "৪°C"
+        },
+        {
+          "letter": "D",
+          "text": "১০০°C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪°C।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2607",
+      "questionText": "টেপ রেকর্ডার এবং কম্পিউটারের স্মৃতির ফিতায় কি ধরনের চুম্বক ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্থায়ী চুম্বক"
+        },
+        {
+          "letter": "B",
+          "text": "অস্থায়ী চুম্বক"
+        },
+        {
+          "letter": "C",
+          "text": "সংকর চুম্বক"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাকৃতিক চুম্বক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর স্থায়ী চুম্বক।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2609",
+      "questionText": "সিমেন্টে জিপসাম যােগ করা হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘনত্ব বাড়ানাের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "ওজন বাড়ানাের জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রুত জমাট রােধ করার জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "দ্রুত জমাট বৃদ্ধি করার জন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর দ্রুত জমাট রােধ করার জন্য।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2623",
+      "questionText": "একটি বায়ুশূন্য স্থানে একটি পালক ও একটি লােহার বল একত্রে ছেড়ে দিলে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উভয়টিই একসাথে পড়বে"
+        },
+        {
+          "letter": "B",
+          "text": "লােহার বলটি আগে পড়বে"
+        },
+        {
+          "letter": "C",
+          "text": "পালকটি আগে পড়বে"
+        },
+        {
+          "letter": "D",
+          "text": "আদৌও পড়বে না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর উভয়টিই একসাথে পড়বে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2624",
+      "questionText": "বাতাসের আর্দ্রতা বাড়লে শব্দের বেগ কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাড়ে"
+        },
+        {
+          "letter": "B",
+          "text": "সামান্য কমে"
+        },
+        {
+          "letter": "C",
+          "text": "কমে যায়"
+        },
+        {
+          "letter": "D",
+          "text": "অপরিবর্তিত থাকে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বাড়ে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2626",
+      "questionText": "রাডারে যে তড়িৎ চৌম্বক ব্যবহার করা হয় তার নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গামা রশ্মি"
+        },
+        {
+          "letter": "B",
+          "text": "অবলােহিত বিকিরণ"
+        },
+        {
+          "letter": "C",
+          "text": "আলােকে তরঙ্গ"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোওয়েভ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর মাইক্রোওয়েভ।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2628",
+      "questionText": "মঙ্গল গ্রহে অবতরণকারী মহাকাশযানের নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাথফাইন্ডার"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাসিনি"
+        },
+        {
+          "letter": "C",
+          "text": "সােজার্নার"
+        },
+        {
+          "letter": "D",
+          "text": "ইয়ােগি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পাথফাইন্ডার।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2633",
+      "questionText": "পারমাণবিক ভর বা ওজন ধারণার প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাউস"
+        },
+        {
+          "letter": "B",
+          "text": "গে লুস্যাক"
+        },
+        {
+          "letter": "C",
+          "text": "জন ডাল্টন"
+        },
+        {
+          "letter": "D",
+          "text": "ডেকোক্রিটাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জন ডাল্টন।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-563",
+      "questionText": "নিচের কোনটি মৌলিক বলের উদাহরণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মহাকর্ষ বল"
+        },
+        {
+          "letter": "B",
+          "text": "নিউক্লীয় বল"
+        },
+        {
+          "letter": "C",
+          "text": "তড়িৎচৌম্বক বল"
+        },
+        {
+          "letter": "D",
+          "text": "ঘর্ষণ বল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঘর্ষণ বল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-564",
+      "questionText": "ক্ষীণদৃষ্টির কারণ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষিগোলকের ব্যাসার্ধ কমে যাওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "চোখের লেন্সের ফোকাস দূরত্ব বেড়ে যাওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "চোখের লেন্সের ফোকাস দূরত্ব কমে যাওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "চোখের লেন্সের অভিসারী ক্ষমতা হ্রাস পাওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চোখের লেন্সের ফোকাস দূরত্ব কমে যাওয়া।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-565",
+      "questionText": "নিচের কোন আলোটির তরঙ্গদৈর্ঘ্য বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "B",
+          "text": "বেগুনী"
+        },
+        {
+          "letter": "C",
+          "text": "কমলা"
+        },
+        {
+          "letter": "D",
+          "text": "সবুজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কমলা।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

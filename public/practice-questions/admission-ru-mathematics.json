@@ -6,8 +6,5705 @@
   "examBn": "রাজশাহী বিশ্ববিদ্যালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 15,
+  "count": 226,
   "questions": [
+    {
+      "id": "PYQ-RU-2094",
+      "questionText": "২ + ৭ + ১২ + ...... + ২৪৭ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬২৫২"
+        },
+        {
+          "letter": "B",
+          "text": "৬২২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬২৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "৫২২৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘৬২২৫’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2095",
+      "questionText": "৩৫০ টাকা দরে ৩ কেজি মিষ্টি কিনে ৪ টাকা হারে ভ্যাট দিলে ভ্যাটের পরিমাণ কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "১০৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৪২’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2096",
+      "questionText": "একটি ত্রিভুজের উচ্চতা ৯ মিটার ও ক্ষেত্রফল ৫৪ বর্গমিটার। ঐ ত্রিভুজের ভূমির মাপ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "১৬ মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৯ মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "১২ মিটার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১২ মিটার’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2097",
+      "questionText": "৬, ৯, ১৪ এই ধারার ১২তম পদ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৪৯"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘১৪৯’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2098",
+      "questionText": "৪, ৭, ১২ এই ধারার ১১তম পদ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২৪"
+        },
+        {
+          "letter": "B",
+          "text": "১২০"
+        },
+        {
+          "letter": "C",
+          "text": "১২৬"
+        },
+        {
+          "letter": "D",
+          "text": "১১৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘১২৪’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2099",
+      "questionText": "যদি ১৩৯৪ = ACID হয়, তাহলে ৪৫১৬ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DEAD"
+        },
+        {
+          "letter": "B",
+          "text": "DEAL"
+        },
+        {
+          "letter": "C",
+          "text": "DEAN"
+        },
+        {
+          "letter": "D",
+          "text": "DEAF"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘DEAF’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2100",
+      "questionText": "একটি ব্যাট ও বলের মোট মূল্য ১০১.১০ টাকা। ব্যাটের মূল্য বলের মূল্য থেকে ১০০ টাকা বেশি হলে বলের মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.৫০"
+        },
+        {
+          "letter": "B",
+          "text": "০.৫৫"
+        },
+        {
+          "letter": "C",
+          "text": "০.৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "১.১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘০.৫৫’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2101",
+      "questionText": "৭ + ১২ + ১৭ + ...... + ২৫২ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৪৫৭"
+        },
+        {
+          "letter": "B",
+          "text": "৬৩৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬২৫২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘৬৪৭৫’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2102",
+      "questionText": "AOP, CQR, EST, GUV সিরিজের পরবর্তী বর্ণগুচ্ছ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IYZ"
+        },
+        {
+          "letter": "B",
+          "text": "IWX"
+        },
+        {
+          "letter": "C",
+          "text": "HWX"
+        },
+        {
+          "letter": "D",
+          "text": "YIU"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘IWX’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2103",
+      "questionText": "টাকায় ৫টি পণ্য কিনে টাকায় ৪টি বিক্রয় করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০%"
+        },
+        {
+          "letter": "B",
+          "text": "৩০%"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫%"
+        },
+        {
+          "letter": "D",
+          "text": "২৫%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘২৫%’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2104",
+      "questionText": "৩, ৬, ১১, ১৮ এই ধারার ১০ তম পদ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২"
+        },
+        {
+          "letter": "B",
+          "text": "১১৬"
+        },
+        {
+          "letter": "C",
+          "text": "১৭২"
+        },
+        {
+          "letter": "D",
+          "text": "১২৩"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১০২’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2105",
+      "questionText": "৫ + ৮ + ১১ + ... + ১৫২ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৯৫২"
+        },
+        {
+          "letter": "B",
+          "text": "৩১৫২"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩২৯৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘৩৯২৫’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2106",
+      "questionText": "১৫, ২০, ২৭, ৩৬ এই ধারার ১০তম পদটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯২"
+        },
+        {
+          "letter": "B",
+          "text": "১১১"
+        },
+        {
+          "letter": "C",
+          "text": "১৩২"
+        },
+        {
+          "letter": "D",
+          "text": "১৫৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘১৩২’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2107",
+      "questionText": "২, ৫, ১০, ১৮, ২৬, ৩৭, ৫০ সংখ্যা সারিতে ভুলভাবে প্রদত্ত সংখ্যাটি হলো –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৬"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১৮’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2108",
+      "questionText": "১৯ ডিগ্রি কোণের বিপ্রতীপ কোণ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭১ ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮ ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "৫৭ ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "১৯ ডিগ্রি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১৯ ডিগ্রি’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-2109",
+      "questionText": "৩ + ৫ + ৭ + ৯ + ............ + ২০১ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০২০১"
+        },
+        {
+          "letter": "B",
+          "text": "১০০২০"
+        },
+        {
+          "letter": "C",
+          "text": "১০১০০"
+        },
+        {
+          "letter": "D",
+          "text": "১০২০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘১০২০০’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1440",
+      "questionText": "x এর বাস্তব মানের জন্য |2x + 3| > 7 অসমতাটির সমাধান নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x ≤ −5 অথবা x > 2"
+        },
+        {
+          "letter": "B",
+          "text": "x ≤ −5 অথবা x ≥ 2"
+        },
+        {
+          "letter": "C",
+          "text": "x < −5 অথবা x ≥ 2"
+        },
+        {
+          "letter": "D",
+          "text": "x < −5 অথবা x > 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘x < −5 অথবা x > 2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1441",
+      "questionText": "বাস্তব সংখ্যায় |x − 1| > 2 অসমতাটির সমাধান সেট হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(−∞, −3] ∪ [3, ∞)"
+        },
+        {
+          "letter": "B",
+          "text": "(−∞, −3) ∪ (3, ∞)"
+        },
+        {
+          "letter": "C",
+          "text": "(−3, 3)"
+        },
+        {
+          "letter": "D",
+          "text": "(−∞, −1) ∪ (3, ∞)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘(−∞, −1) ∪ (3, ∞)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1442",
+      "questionText": "যদি ∫ g(x) dx = x/(1 + log x) + C, যেখানে C যোজিতকরণ ধ্রুবক, তাহলে g(x) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "log x/(1 + log x)"
+        },
+        {
+          "letter": "B",
+          "text": "log x/(1 + log x)²"
+        },
+        {
+          "letter": "C",
+          "text": "x log x/(1 + log x)²"
+        },
+        {
+          "letter": "D",
+          "text": "x/(1 + log x)²"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘log x/(1 + log x)²’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1443",
+      "questionText": "∫₀^(1/2) e^(1−2x) dx এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e − 1"
+        },
+        {
+          "letter": "B",
+          "text": "(e − 1)/2"
+        },
+        {
+          "letter": "C",
+          "text": "e/2"
+        },
+        {
+          "letter": "D",
+          "text": "−e/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘(e − 1)/2’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1444",
+      "questionText": "একটি গোলকের বলের আয়তনের বৃদ্ধির হার তার ব্যাসার্ধ r এর বৃদ্ধির হারের কত গুণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "2πr"
+        },
+        {
+          "letter": "C",
+          "text": "4πr²"
+        },
+        {
+          "letter": "D",
+          "text": "(4/3)πr²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘4πr²’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1445",
+      "questionText": "2, √5 এবং 3 মানের তিনটি বল কোন এক বিন্দুতে ক্রিয়ারত। এরা পরস্পর ভারসাম্য সৃষ্টি করলে প্রথম দুইটি বলের মধ্যবর্তী কোণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘90°’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1446",
+      "questionText": "0 ≤ x ≤ π/2 সীমার মধ্যে y = 1 + 2 sin x + 2 cos²x এর মান x এর কোন মানদ্বয়ের জন্য গরিষ্ঠ বা লঘিষ্ঠ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/2, π/3"
+        },
+        {
+          "letter": "B",
+          "text": "π/6, π/3"
+        },
+        {
+          "letter": "C",
+          "text": "π/2, π/6"
+        },
+        {
+          "letter": "D",
+          "text": "0, π/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘π/2, π/6’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1447",
+      "questionText": "lim(x→0) (√(1 + 3x) − √(1 − 4x))/x এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7/2"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "9/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘7/2’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1448",
+      "questionText": "−2i জটিল সংখ্যাটির আর্গুমেন্ট হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90°"
+        },
+        {
+          "letter": "B",
+          "text": "270°"
+        },
+        {
+          "letter": "C",
+          "text": "120°"
+        },
+        {
+          "letter": "D",
+          "text": "300°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘270°’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1449",
+      "questionText": "θ কোণ 90° থেকে বেড়ে 180° হলে- (i) cos θ এর মান 0 থেকে কমে −1 হবে (ii) sin θ এর মান 1 থেকে কমে 0 হবে (iii) cot θ এর মান 0 থেকে বাড়তে থাকবে। নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "i, ii"
+        },
+        {
+          "letter": "B",
+          "text": "i, iii"
+        },
+        {
+          "letter": "C",
+          "text": "ii, iii"
+        },
+        {
+          "letter": "D",
+          "text": "i, ii, iii"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘i, ii’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1450",
+      "questionText": "3x² + 4y² − 6x = 9 সমীকরণটি কী বর্ণনা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক জোড়া সরলরেখা"
+        },
+        {
+          "letter": "B",
+          "text": "পরাবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "উপবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অধিবৃত্ত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘উপবৃত্ত’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1451",
+      "questionText": "aî − 3aĵ − 4k̂ এবং aî + 2ĵ − 2k̂ ভেক্টরদ্বয় পরস্পর লম্ব হলে a এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1, 1"
+        },
+        {
+          "letter": "B",
+          "text": "2, 3"
+        },
+        {
+          "letter": "C",
+          "text": "1, 4"
+        },
+        {
+          "letter": "D",
+          "text": "2, 4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘2, 4’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1452",
+      "questionText": "x²(2x + 1/(2x))¹⁰ এর বিস্তৃতিতে x-বর্জিত পদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "252"
+        },
+        {
+          "letter": "B",
+          "text": "105"
+        },
+        {
+          "letter": "C",
+          "text": "210"
+        },
+        {
+          "letter": "D",
+          "text": "105/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘105/2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1453",
+      "questionText": "f: ℝ → ℝ, g: ℝ → ℝ, f(x) = x² + 3x + 1 এবং g(x) = 2x − 3 হলে gof(2) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "19"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘19’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1454",
+      "questionText": "A ও B দুইটি প্রতিসম ম্যাট্রিক্স হলে AB − BA একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রতিসম ম্যাট্রিক্স"
+        },
+        {
+          "letter": "B",
+          "text": "কর্ণ ম্যাট্রিক্স"
+        },
+        {
+          "letter": "C",
+          "text": "বিপ্রতিসম ম্যাট্রিক্স"
+        },
+        {
+          "letter": "D",
+          "text": "শূন্য ম্যাট্রিক্স"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বিপ্রতিসম ম্যাট্রিক্স’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1455",
+      "questionText": "y = (ln x)/x হলে dy/dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1 − ln x)/x²"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ln x)/x²"
+        },
+        {
+          "letter": "C",
+          "text": "−(ln x)/x²"
+        },
+        {
+          "letter": "D",
+          "text": "(1 − ln x)/x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘(1 − ln x)/x²’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1456",
+      "questionText": "ABC ত্রিভুজের একটি বিন্দু A(8,2) এবং BC বাহুর মধ্যবিন্দু D(5,2) হলে ত্রিভুজটির ভরকেন্দ্রের স্থানাংক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(9,3)"
+        },
+        {
+          "letter": "B",
+          "text": "(3,9)"
+        },
+        {
+          "letter": "C",
+          "text": "(2,6)"
+        },
+        {
+          "letter": "D",
+          "text": "(6,2)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘(6,2)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1457",
+      "questionText": "x = ∛1 সমীকরণের মূল তিনটির গুণফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1458",
+      "questionText": "ABC ত্রিভুজে যদি ∠A = 75° এবং ∠B = 45° হয়, তবে c : b = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√2 : √3"
+        },
+        {
+          "letter": "B",
+          "text": "√5 : √7"
+        },
+        {
+          "letter": "C",
+          "text": "√3 : √2"
+        },
+        {
+          "letter": "D",
+          "text": "√7 : √5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√3 : √2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1459",
+      "questionText": "2î − 3k̂ এবং î + ĵ + k̂ ভেক্টরদ্বয়ের অন্তর্ভুক্ত কোণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cos⁻¹(−1/√39)"
+        },
+        {
+          "letter": "B",
+          "text": "cos⁻¹(1/√39)"
+        },
+        {
+          "letter": "C",
+          "text": "cos⁻¹(√(−1/39))"
+        },
+        {
+          "letter": "D",
+          "text": "cos⁻¹(−1/√36)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘cos⁻¹(−1/√39)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1460",
+      "questionText": "f(x) = x + 3, g(x) = x² + 3x + 4 হলে fog(2) এর মান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "17"
+        },
+        {
+          "letter": "B",
+          "text": "27"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "−10"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘17’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1461",
+      "questionText": "যদি ∫f(x)dx = eˣ log x + c হয়, যেখানে c যোগজীকরণ ধ্রুবক, তাহলে f(x) কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(eˣ/x)(1 + log x)"
+        },
+        {
+          "letter": "B",
+          "text": "(eˣ/x)(x + log x)"
+        },
+        {
+          "letter": "C",
+          "text": "(eˣ/x)(1 + x log x)"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘(eˣ/x)(1 + x log x)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1462",
+      "questionText": "√3 sinθ + cosθ এর সর্বোচ্চ মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3 + 1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "√3 − 1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1463",
+      "questionText": "y = 3x, x অক্ষ এবং x = 2 রেখা দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘6’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1464",
+      "questionText": "x² + 5x + a = 0 সমীকরণের একটি মূল −2 হলে অপর মূলটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "−7"
+        },
+        {
+          "letter": "C",
+          "text": "−3"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘−3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1319",
+      "questionText": "একটি বাক্সে 6 টি সাদা বল ও 5 টি লাল বল আছে। বাক্স হতে পুনঃস্থাপন করে দুটি বল নেওয়া হলো। বল দুটি সাদা হওয়ার সম্ভাব্যতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "¹¹C₂"
+        },
+        {
+          "letter": "B",
+          "text": "6/11"
+        },
+        {
+          "letter": "C",
+          "text": "36/121"
+        },
+        {
+          "letter": "D",
+          "text": "36/11"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘36/121’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1320",
+      "questionText": "y + x + c = 0 সরলরেখাটি x²/20 + y²/5 = 1 উপবৃত্তকে স্পর্শ করলে c-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "2√5"
+        },
+        {
+          "letter": "C",
+          "text": "±5"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘±5’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1321",
+      "questionText": "দেওয়া আছে ∫ 2ˣ dx = f(x) + c তাহলে f(x) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2ˣ"
+        },
+        {
+          "letter": "B",
+          "text": "2ˣ log 2"
+        },
+        {
+          "letter": "C",
+          "text": "2ˣ/log 2"
+        },
+        {
+          "letter": "D",
+          "text": "2ˣ⁺¹/(x + 1)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘2ˣ/log 2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1322",
+      "questionText": "(5 + i)/(3 − 2i) এর মডুলাস কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√2"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2√2"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1323",
+      "questionText": "x -এর বাস্তব মানের জন্য |4x − 3| > 1 অসমতার সেট-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(−8, 1/2)"
+        },
+        {
+          "letter": "B",
+          "text": "(1, ∞)"
+        },
+        {
+          "letter": "C",
+          "text": "(−∞, 1/2) ∪ (1, ∞)"
+        },
+        {
+          "letter": "D",
+          "text": "(−∞, 1/2] ∪ [1, ∞]"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘(−∞, 1/2) ∪ (1, ∞)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1324",
+      "questionText": "cos⁻¹x + cos⁻¹y = π/2 হলে, sin⁻¹x + sin⁻¹y = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "π/4"
+        },
+        {
+          "letter": "C",
+          "text": "π/2"
+        },
+        {
+          "letter": "D",
+          "text": "π"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘π/2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1325",
+      "questionText": "19.6 ms⁻¹ আদিবেগে ও অনুভূমিকের সাথে 30° কোণে একটি বস্তুকে শূন্যে প্রক্ষেপ করা হলো। বস্তুটির মোট বিচরণকাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4s"
+        },
+        {
+          "letter": "B",
+          "text": "2s"
+        },
+        {
+          "letter": "C",
+          "text": "1s"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘2s’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1326",
+      "questionText": "9x² − 16y² − 18x − 64y − 199 = 0 অধিবৃত্তের অসীমতটদ্বয়ের ছেদবিন্দুর স্থানাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(2, 1)"
+        },
+        {
+          "letter": "B",
+          "text": "(1, 2)"
+        },
+        {
+          "letter": "C",
+          "text": "(1, −2)"
+        },
+        {
+          "letter": "D",
+          "text": "(−2, 1)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(1, −2)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1327",
+      "questionText": "∫₂⁷ f(x)dx = 5 হলে ∫₀¹ f(5x + 2)dx এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1328",
+      "questionText": "একজন পরীক্ষার্থীকে 12 টি প্রশ্ন থেকে 6 টি প্রশ্নের উত্তর দিতে হবে। তাকে প্রথম 5 টি প্রশ্ন হতে ঠিক 4 টি প্রশ্ন বাছাই করতে হলে, সে কত প্রকারে প্রশ্নগুলি বাছাই করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "210"
+        },
+        {
+          "letter": "B",
+          "text": "⁷C₂"
+        },
+        {
+          "letter": "C",
+          "text": "105"
+        },
+        {
+          "letter": "D",
+          "text": "⁷C₂ + ⁵C₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘105’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1329",
+      "questionText": "|x| < 1 শর্তে (1 − x)/(1 + x) এর বিস্তৃতিতে x³ এর সহগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "−2"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘−2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1330",
+      "questionText": "একটি বৃত্তের কেন্দ্র y-অক্ষের উপর অবস্থিত এবং যা মূল বিন্দু এবং (p, q) বিন্দু দিয়ে যায়। বৃত্তটির সমীকরণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "p(x² + y²) = x(p² + q²)"
+        },
+        {
+          "letter": "B",
+          "text": "q²(x² + y²) = p²(p² + q²)"
+        },
+        {
+          "letter": "C",
+          "text": "q(x² + y²) = y(p² + q²)"
+        },
+        {
+          "letter": "D",
+          "text": "p(x² + y²) = y(p² + q²)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘q(x² + y²) = y(p² + q²)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1331",
+      "questionText": "(x² − 2 + 1/x²)⁸ -এর বিস্তৃতিতে x বর্জিত পদটি কত তম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7 তম"
+        },
+        {
+          "letter": "B",
+          "text": "9 তম"
+        },
+        {
+          "letter": "C",
+          "text": "6 তম"
+        },
+        {
+          "letter": "D",
+          "text": "8 তম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘9 তম’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1332",
+      "questionText": "একটি দ্বিঘাত সমীকরণের একটি মূল 3 + √−5 হলে সমীকরণটি হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² − 10x + 12 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² − 6x + 14 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "2x² − 6x + 10 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² − 8x + 10 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘x² − 6x + 14 = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1333",
+      "questionText": "A⃗ = î + ĵ, B⃗ = ĵ + k̂ হলে A⃗ ভেক্টর বরাবর B⃗ ভেক্টরের উপাংশ কোনটি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1/2)(î + ĵ)"
+        },
+        {
+          "letter": "B",
+          "text": "(1/√2)(î + ĵ)"
+        },
+        {
+          "letter": "C",
+          "text": "2(î + ĵ)"
+        },
+        {
+          "letter": "D",
+          "text": "(3/2)(î + ĵ)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘(1/2)(î + ĵ)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1334",
+      "questionText": "যদি A = [[1, 2], [3, −4]] (প্রথম সারি 1, 2; দ্বিতীয় সারি 3, −4) তবে A² + 3A − 10I হবে একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অভেদক ম্যাট্রিক্স"
+        },
+        {
+          "letter": "B",
+          "text": "প্রতিসম ম্যাট্রিক্স"
+        },
+        {
+          "letter": "C",
+          "text": "শূন্য ম্যাট্রিক্স"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘শূন্য ম্যাট্রিক্স’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1335",
+      "questionText": "α + β = 5, α³ + β³ = 20 হলে α ও β মূলবিশিষ্ট সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x² − 5x + 7 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "3x² − 7x + 5 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² − 5x + 7 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² − 7x + 10 = 0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘x² − 5x + 7 = 0’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1336",
+      "questionText": "একটি পরাবৃত্তের শীর্ষবিন্দু (0, 2), অক্ষরেখা y অক্ষের সমান্তরাল এবং যা (1, 5) বিন্দু দিয়ে অতিক্রম করে, তার সমীকরণ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3x² = 12(y − 2)"
+        },
+        {
+          "letter": "B",
+          "text": "4x² = 3(y − 2)"
+        },
+        {
+          "letter": "C",
+          "text": "3x² = (y − 2)"
+        },
+        {
+          "letter": "D",
+          "text": "3x² = 4(y − 2)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘3x² = (y − 2)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1337",
+      "questionText": "3x − 4y + 8 = 0 রেখার উপর লম্ব সরলরেখা নির্ণয় কর যা (1, 2) বিন্দুগামী।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3x + 4y − 11 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "4x + 3y − 10 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "4x − 3y + 2 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "3x + 3y − 9 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘4x + 3y − 10 = 0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1338",
+      "questionText": "tan θ (1 + sec 2θ) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tan θ"
+        },
+        {
+          "letter": "B",
+          "text": "sin 2θ"
+        },
+        {
+          "letter": "C",
+          "text": "sin θ"
+        },
+        {
+          "letter": "D",
+          "text": "tan 2θ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘tan 2θ’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1339",
+      "questionText": "cos θ = 5/12 এবং θ < 90° হলে tan 2θ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5√119/47"
+        },
+        {
+          "letter": "B",
+          "text": "−5√119/47"
+        },
+        {
+          "letter": "C",
+          "text": "5√119/72"
+        },
+        {
+          "letter": "D",
+          "text": "−5√119/72"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘−5√119/47’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1340",
+      "questionText": "P, Q, R সুস্থিত তিনটি বলের ক্রিয়ারেখা যথাক্রমে ABC ত্রিভুজের BC, CA, AB বাহুর সমান্তরাল। বাহু তিনটির দৈর্ঘ্য যথাক্রমে 3 মিটার, 4 মিটার এবং 5 মিটার। P ও Q বলদ্বয়ের সমষ্টি 28 নিউটন। R বলটির মান কত নিউটন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘20’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1341",
+      "questionText": "y = tan⁻¹((1 + x)/(1 − x)) হলে, dy/dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/(1 − x²)"
+        },
+        {
+          "letter": "B",
+          "text": "1/(1 + x²)"
+        },
+        {
+          "letter": "C",
+          "text": "1/√(1 − x²)"
+        },
+        {
+          "letter": "D",
+          "text": "−1/(1 + x²)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1/(1 + x²)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1342",
+      "questionText": "lim(x→0) (1 − cos x)/x² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "−1/2"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1/2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1343",
+      "questionText": "যদি f : ℝ − {3} → ℝ − {1} ফাংশনটি f(x) = (x − 2)/(x − 3) দ্বারা সংজ্ঞায়িত হয়, তবে f⁻¹(1/2) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1344",
+      "questionText": "ⁿC₆ = ⁿC₈ হলে ⁿC₁₂ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "182"
+        },
+        {
+          "letter": "B",
+          "text": "364"
+        },
+        {
+          "letter": "C",
+          "text": "91"
+        },
+        {
+          "letter": "D",
+          "text": "200"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘91’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1345",
+      "questionText": "বাস্তব সংখ্যায় |2x − 3| ≤ 1 অসমতাটির সমাধান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 < x < 2"
+        },
+        {
+          "letter": "B",
+          "text": "1 ≤ x ≤ 2"
+        },
+        {
+          "letter": "C",
+          "text": "2 ≤ x ≤ 3"
+        },
+        {
+          "letter": "D",
+          "text": "2 < x < 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1 ≤ x ≤ 2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1346",
+      "questionText": "যদি A = [[1, 3], [3, 4]] (প্রথম সারি 1, 3; দ্বিতীয় সারি 3, 4) এবং A² − kA − 5I = 0 হলে, k এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘5’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1347",
+      "questionText": "(x² + 2 + 1/x²)⁶ -এর বিস্তৃতিতে ধ্রুব পদটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120"
+        },
+        {
+          "letter": "B",
+          "text": "925"
+        },
+        {
+          "letter": "C",
+          "text": "720"
+        },
+        {
+          "letter": "D",
+          "text": "924"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘924’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1348",
+      "questionText": "y = tan⁻¹√((1 − x)/(1 + x)) হলে dy/dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/(1 + x²)"
+        },
+        {
+          "letter": "B",
+          "text": "1/(2√(1 − x²))"
+        },
+        {
+          "letter": "C",
+          "text": "−1/(2√(1 − x²))"
+        },
+        {
+          "letter": "D",
+          "text": "1/(2√(1 + x²))"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘−1/(2√(1 − x²))’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1182",
+      "questionText": "√(e^√x) এর অন্তরজ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1/(2√(e^√x))"
+        },
+        {
+          "letter": "B",
+          "text": "−e^√x/√(x·e^√x)"
+        },
+        {
+          "letter": "C",
+          "text": "e^√x/(2√(x·e^√x))"
+        },
+        {
+          "letter": "D",
+          "text": "e^√x/(4√(x·e^√x))"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘e^√x/(4√(x·e^√x))’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1183",
+      "questionText": "যদি |a 0 1; 3 2 5; 4 0 3| = 10 হয় (সারি তিনটি সেমিকোলন দিয়ে আলাদা), তবে a এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "−2"
+        },
+        {
+          "letter": "D",
+          "text": "−3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1184",
+      "questionText": "y = x + 1/x ফাংশনের লঘুমান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "−2"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1185",
+      "questionText": "(5, 2) বিন্দুগামী এবং x + 2y − 3 = 0 ও x − y − 2 = 0 রেখাদ্বয়ের ছেদবিন্দুগামী সরলরেখার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8y + 9 = 5x"
+        },
+        {
+          "letter": "B",
+          "text": "6x = 12 − 6y"
+        },
+        {
+          "letter": "C",
+          "text": "3x − 5y = 5"
+        },
+        {
+          "letter": "D",
+          "text": "y = 20 − 3x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘8y + 9 = 5x’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1186",
+      "questionText": "c এর কোন মানের জন্য 4x + 3y = c ও 12x − 5y = 2(c + 3) রেখাদ্বয় মূলবিন্দু হতে সমদূরবর্তী হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘10’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1187",
+      "questionText": "lim_(x→0) (eˣ − 1)/x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1188",
+      "questionText": "দেওয়া আছে f(x) = 3sin²x + 4cos²x; 0 ≤ x ≤ π/2, f(x) এর সর্বনিম্ন মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1189",
+      "questionText": "j² = −1 হলে, [[j, j], [2j, j]] এর বিপরীত ম্যাট্রিক্স কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[j, −j], [2j, −j]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[−j, 2j], [j, −j]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[j, 2j], [j, j]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[j, −j], [−2j, j]]"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘[[j, −j], [−2j, j]]’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1190",
+      "questionText": "দুইটি বিপরীতমুখী সমান্তরাল বলের লব্ধি 10N। লব্ধি তাদের একটি হতে 3m এবং অপরটি হতে 5m দূরে ক্রিয়া করে। বলদ্বয়ের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25N, 15N"
+        },
+        {
+          "letter": "B",
+          "text": "10N, 25N"
+        },
+        {
+          "letter": "C",
+          "text": "15N, 20N"
+        },
+        {
+          "letter": "D",
+          "text": "10N, 20N"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘25N, 15N’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1191",
+      "questionText": "x³ + px + q = 0 সমীকরণের মূলগুলি a, b ও c হলে, a² + b² + c² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2p"
+        },
+        {
+          "letter": "B",
+          "text": "−p"
+        },
+        {
+          "letter": "C",
+          "text": "−2p"
+        },
+        {
+          "letter": "D",
+          "text": "−q"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘−2p’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1192",
+      "questionText": "x²/36 + y²/25 = 1 উপবৃত্তের স্পর্শক y = 2x + c হলে, c এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±10"
+        },
+        {
+          "letter": "B",
+          "text": "±11"
+        },
+        {
+          "letter": "C",
+          "text": "±12"
+        },
+        {
+          "letter": "D",
+          "text": "±13"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘±13’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1193",
+      "questionText": "∫₀^(π/4) dx/(1 + sin x) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 + √2"
+        },
+        {
+          "letter": "B",
+          "text": "2 − √2"
+        },
+        {
+          "letter": "C",
+          "text": "√2 − 2"
+        },
+        {
+          "letter": "D",
+          "text": "√2 + 1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘2 − √2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1194",
+      "questionText": "দুইটি বল পরস্পর লম্বভাবে ক্রিয়ারত থাকলে লব্ধি √13 N, আবার এরা পরস্পর 120° কোণে ক্রিয়ারত থাকলে এদের লব্ধি √7 N। বলদ্বয়ের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3N, 4N"
+        },
+        {
+          "letter": "B",
+          "text": "2N, 3N"
+        },
+        {
+          "letter": "C",
+          "text": "2N, 5N"
+        },
+        {
+          "letter": "D",
+          "text": "5N, 6N"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2N, 3N’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1195",
+      "questionText": "ABC ত্রিভুজের A(8, 2) এবং BC বাহুর মধ্যবিন্দু D(5, 2) হলে ত্রিভুজটির ভরকেন্দ্রের স্থানাংক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(2, 6)"
+        },
+        {
+          "letter": "B",
+          "text": "(6, 2)"
+        },
+        {
+          "letter": "C",
+          "text": "(6, 3)"
+        },
+        {
+          "letter": "D",
+          "text": "(3, 6)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘(6, 2)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1196",
+      "questionText": "y = 2x² + 8x⁻² − 9 বক্ররেখার স্পর্শকের সমীকরণ কোনটি, যখন x = 2?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y = 6x − 11"
+        },
+        {
+          "letter": "B",
+          "text": "x + 6y = 8"
+        },
+        {
+          "letter": "C",
+          "text": "6x − y = 8"
+        },
+        {
+          "letter": "D",
+          "text": "y = 6x + 11"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘y = 6x − 11’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1197",
+      "questionText": "x, y ∈ ℝ এবং (2x + y) + i(y − 5) = 0 হলে, x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/2"
+        },
+        {
+          "letter": "B",
+          "text": "−5/2"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "5/3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘−5/2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1198",
+      "questionText": "x = 3y + 10 রেখাটি x² + y² = 20 বৃত্তকে A এবং B বিন্দুতে ছেদ করে। A এবং B এর স্থানাংক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(2, −4) এবং (4, −2)"
+        },
+        {
+          "letter": "B",
+          "text": "(−2, −4) এবং (4, −2)"
+        },
+        {
+          "letter": "C",
+          "text": "(−2, −4) এবং (4, 2)"
+        },
+        {
+          "letter": "D",
+          "text": "(−2, −4) এবং (−4, −2)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(−2, −4) এবং (4, −2)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1199",
+      "questionText": "∫ dx/(x(1 + lnx)²) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ln(1 + lnx) + c"
+        },
+        {
+          "letter": "B",
+          "text": "−1/(1 + lnx) + c"
+        },
+        {
+          "letter": "C",
+          "text": "−1/ln|x| + c"
+        },
+        {
+          "letter": "D",
+          "text": "x + lnx + c"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘−1/(1 + lnx) + c’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1200",
+      "questionText": "z = (1 − cos x)/(1 + cos x) হলে, d/dx(tan⁻¹√z) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/4"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "3/4"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘1/2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1201",
+      "questionText": "y²/36 − x²/4 = 1 অধিবৃত্তের অসিমতটদ্বয়ের সমীকরণ –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y = ±(1/3)x"
+        },
+        {
+          "letter": "B",
+          "text": "y = ±(1/6)x"
+        },
+        {
+          "letter": "C",
+          "text": "y = ±3x"
+        },
+        {
+          "letter": "D",
+          "text": "y = ±6x"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘y = ±3x’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1202",
+      "questionText": "y² = 8x − 8y পরাবৃত্তের নিয়ামকের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x − 4 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x + 4 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "y + 4 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "y − 4 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x + 4 = 0’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1203",
+      "questionText": "যদি y = sin⁻¹(sinx) হয়, তবে dy/dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sinx"
+        },
+        {
+          "letter": "B",
+          "text": "cosx"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "x"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1204",
+      "questionText": "∫ x/√(1 + x²) dx = f(x) হলে, f(x) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ln√(1 + x²) + c"
+        },
+        {
+          "letter": "B",
+          "text": "√(1 + x²) + c"
+        },
+        {
+          "letter": "C",
+          "text": "tan⁻¹x + c"
+        },
+        {
+          "letter": "D",
+          "text": "sin⁻¹x + c"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘√(1 + x²) + c’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1205",
+      "questionText": "বহুপদী f(p²) কে p² + b দ্বারা ভাগ করলে ভাগশেষ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "f(b²)"
+        },
+        {
+          "letter": "B",
+          "text": "f(−b²)"
+        },
+        {
+          "letter": "C",
+          "text": "f(b)"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘কোনটিই নয়’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1206",
+      "questionText": "A = (aᵢⱼ)ₘₓₙ ও B = (bᵢⱼ)ₙₓₙ হলে, ABᵐ এর কলাম সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "m"
+        },
+        {
+          "letter": "B",
+          "text": "n"
+        },
+        {
+          "letter": "C",
+          "text": "m + n"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘n’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1207",
+      "questionText": "sin⁻¹x + sin⁻¹y = π/2 হলে x√(1 − y²) + y√(1 − x²) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "√2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1208",
+      "questionText": "lim_(x→0) (√(1 − 2x) − 1)/x = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘−1’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1209",
+      "questionText": "∫₀^π (sin x + 2cos x) dx এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−2"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "−1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1210",
+      "questionText": "একটি সরলরেখা অক্ষদ্বয় হতে সমমানের যোগবোধক অংশ ছেদ করে এবং মূলবিন্দু থেকে তার উপর অংকিত লম্ব দূরত্ব 4 একক। রেখাটির সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x − y = 4√2"
+        },
+        {
+          "letter": "B",
+          "text": "x + y = 1"
+        },
+        {
+          "letter": "C",
+          "text": "x + y = 4"
+        },
+        {
+          "letter": "D",
+          "text": "x + y = 4√2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x + y = 4√2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1211",
+      "questionText": "y = 2x + c রেখাটি x²/4 + y²/3 = 1 উপবৃত্তের স্পর্শক হলে, c এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±19"
+        },
+        {
+          "letter": "B",
+          "text": "−19"
+        },
+        {
+          "letter": "C",
+          "text": "19"
+        },
+        {
+          "letter": "D",
+          "text": "±√19"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘±√19’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1051",
+      "questionText": "একটি চাকার ব্যাস 100 সে.মি. হলে, 10 সে.মি. যেতে চাকাটি কত ডিগ্রি ঘুরবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7°11′"
+        },
+        {
+          "letter": "B",
+          "text": "9°13′"
+        },
+        {
+          "letter": "C",
+          "text": "10°27′"
+        },
+        {
+          "letter": "D",
+          "text": "11°27′"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘11°27′’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1052",
+      "questionText": "k এর কোন মানের জন্য x² − 3x + 2 + k বহুপদীর একটি উৎপাদক (x − 3) হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−3"
+        },
+        {
+          "letter": "B",
+          "text": "−2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘−2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1053",
+      "questionText": "P + Q = [[1, 2], [3, 4]] এবং P − Q = [[5, 6], [7, 8]] হলে, P = কত? (ম্যাট্রিক্স সারি আকারে)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[−4, 2], [−6, 4]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[3, 4], [5, 6]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[1, −2], [5, 6]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[5, −6], [5, −8]]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘[[3, 4], [5, 6]]’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1054",
+      "questionText": "(1 + √3i)/(√3 + i) এর আর্গুমেন্ট কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "tan⁻¹3"
+        },
+        {
+          "letter": "C",
+          "text": "30°"
+        },
+        {
+          "letter": "D",
+          "text": "45°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘30°’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1055",
+      "questionText": "y = (x − 2)(x − 3) − x + 7 বক্ররেখাটির কোন বিন্দুতে স্পর্শকের ঢাল 4 হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(2,3)"
+        },
+        {
+          "letter": "B",
+          "text": "(2,7)"
+        },
+        {
+          "letter": "C",
+          "text": "(3,7)"
+        },
+        {
+          "letter": "D",
+          "text": "(5,8)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘(5,8)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1056",
+      "questionText": "y = x − 5 সরলরেখাটি 9x² + 16y² = 144 উপবৃত্তকে স্পর্শ করে। স্পর্শ বিন্দুর স্থানাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(−16/5, 9/5)"
+        },
+        {
+          "letter": "B",
+          "text": "(16/5, −9/5)"
+        },
+        {
+          "letter": "C",
+          "text": "(16/5, 9/5)"
+        },
+        {
+          "letter": "D",
+          "text": "(−16/5, −9/5)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘(16/5, −9/5)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1057",
+      "questionText": "x² = 4(2 − y) পরাবৃত্তের নিয়ামকের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y = 1"
+        },
+        {
+          "letter": "B",
+          "text": "y + 3 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "y = 3"
+        },
+        {
+          "letter": "D",
+          "text": "x = 3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘y = 3’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1058",
+      "questionText": "একটি ত্রিভুজের ক্ষেত্রফল 15√3/4 বর্গ একক এবং উহার দুটি বাহুর দৈর্ঘ্য যথাক্রমে 3 ও 5 একক। উক্ত বাহু দুটির অন্তর্গত কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘60°’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1059",
+      "questionText": "যদি ∫₀⁴ f(x)dx = 5 হয়, তবে ∫₁⁵ f(x − 1)dx এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘5’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1060",
+      "questionText": "x² + y² − 5x = 0 ও x² + y² + 3x = 0 বৃত্তদ্বয়ের কেন্দ্রদ্বয়ের মধ্যবর্তী দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘4’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1061",
+      "questionText": "নিচের কোন বৃত্তটি x² + y² = 2ax এবং x² + y² = 2by বৃত্তদ্বয়ের ছেদবিন্দু দিয়ে যায় এবং যার কেন্দ্র bx − ay = 2ab রেখার উপর অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + y² + 3ax + by = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² + y² − 3ax + by = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² + y² − 3ax − by = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² + y² + 3ax − by = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘x² + y² − 3ax + by = 0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1062",
+      "questionText": "একটি সরলরেখা মূলবিন্দু থেকে y − x = 0 রেখাকে 3 একক দূরত্বে লম্বভাবে ছেদ করে। রেখাটির সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + y = 3√2"
+        },
+        {
+          "letter": "B",
+          "text": "x − y = 3"
+        },
+        {
+          "letter": "C",
+          "text": "2x + y = 3"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x + y = 3√2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1063",
+      "questionText": "k-এর মান কত হলে, 2x − y − 7 = 0 ও 3x + ky − 5 = 0 রেখা দুটি পরস্পর লম্ব হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘6’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1064",
+      "questionText": "4eˣ + 9e⁻ˣ এর লঘুমান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘12’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1065",
+      "questionText": "∫₀¹ e^(√x)/√x dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e − 1"
+        },
+        {
+          "letter": "B",
+          "text": "(1/2)(e − 1)"
+        },
+        {
+          "letter": "C",
+          "text": "2(e − 1)"
+        },
+        {
+          "letter": "D",
+          "text": "2(1 − e)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘2(e − 1)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1066",
+      "questionText": "xˣyʸ = 1 হলে, dy/dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1 + ln x)/(1 + ln y)"
+        },
+        {
+          "letter": "B",
+          "text": "−(1 + ln x)/(1 + ln y)"
+        },
+        {
+          "letter": "C",
+          "text": "(1 − ln x)/(1 + ln y)"
+        },
+        {
+          "letter": "D",
+          "text": "(1 + ln x)/(1 − ln y)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−(1 + ln x)/(1 + ln y)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1067",
+      "questionText": "∫ sin x/(3 + 4 cos x) dx = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−(1/4) ln(3 + 4 cos x) + c"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "−(3/4) ln(3 + 4 cos x) + c"
+        },
+        {
+          "letter": "D",
+          "text": "−(1/4) ln sin x + c"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘−(1/4) ln(3 + 4 cos x) + c’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1068",
+      "questionText": "y(x − 1)(x − 2) − x + 3 = 0 বক্ররেখাটি যে বিন্দুতে x-অক্ষকে ছেদ করে ঐ বিন্দুতে বক্ররেখাটির স্পর্শকের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x − 2y − 3 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x − 2y − 3 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x + 2y + 3 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x + 2y − 3 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘x − 2y − 3 = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1069",
+      "questionText": "lim(x→0) (e^(sin x) − 1)/sin x = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1070",
+      "questionText": "sin cot⁻¹ tan cos⁻¹(3/4) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "3/2"
+        },
+        {
+          "letter": "C",
+          "text": "3/4"
+        },
+        {
+          "letter": "D",
+          "text": "1/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘3/4’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1071",
+      "questionText": "স্থির অবস্থা হতে একটি বস্তু 4 ms⁻² সমত্বরণে চলতে থাকলো। সপ্তম সেকেন্ডে এটি কত মিটার দূরত্ব অতিক্রম করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "39"
+        },
+        {
+          "letter": "C",
+          "text": "52"
+        },
+        {
+          "letter": "D",
+          "text": "26"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘26’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1072",
+      "questionText": "কোন বিন্দুতে 1, 2 এবং √3 একক বলত্রয় ক্রিয়া করে ভারসাম্য সৃষ্টি করলে 1 ও 2 বলদ্বয়ের মধ্যবর্তী কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120°"
+        },
+        {
+          "letter": "B",
+          "text": "150°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘120°’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1073",
+      "questionText": "cos θ = 1/2 এবং sin δ = 1/√2 হলে, sin(θ + δ)·sin(θ − δ) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/√2"
+        },
+        {
+          "letter": "B",
+          "text": "√3/2"
+        },
+        {
+          "letter": "C",
+          "text": "1/4"
+        },
+        {
+          "letter": "D",
+          "text": "2/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1/4’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1074",
+      "questionText": "AB⃗ = 3î + 2ĵ − k̂ এবং AC⃗ = 5î − ĵ + 2k̂ সামন্তরিকের দুটি বাহু হলে, সামন্তরিকটির ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√279"
+        },
+        {
+          "letter": "B",
+          "text": "√289"
+        },
+        {
+          "letter": "C",
+          "text": "√299"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√299’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1075",
+      "questionText": "tan(sin⁻¹(1/2)) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2/√3"
+        },
+        {
+          "letter": "B",
+          "text": "1/√3"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "√3/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘1/√3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1076",
+      "questionText": "P এর কোন মানের জন্য |1 2 3; 1 2 P; 3 4 0| নির্ণায়কটির মান শূন্য হবে? (সারিগুলো ; দ্বারা পৃথ",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক ) −3/5"
+        },
+        {
+          "letter": "B",
+          "text": "3/5"
+        },
+        {
+          "letter": "C",
+          "text": "−3"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1077",
+      "questionText": "x + iy = √((p + iq)/(r + iq)) হলে, (x² + y²)² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(p² − q²)/(r² + q²)"
+        },
+        {
+          "letter": "B",
+          "text": "(p² + q²)/(r² − q²)"
+        },
+        {
+          "letter": "C",
+          "text": "(p² + q²)/(r² + q²)"
+        },
+        {
+          "letter": "D",
+          "text": "(p² − q²)/(r² − q²)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘(p² + q²)/(r² + q²)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1078",
+      "questionText": "x²/a² − y²/b² = 1 অধিবৃত্তের অসীমতটের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y = ±x"
+        },
+        {
+          "letter": "B",
+          "text": "y = ±ax"
+        },
+        {
+          "letter": "C",
+          "text": "y = ±(a/b)x"
+        },
+        {
+          "letter": "D",
+          "text": "y = ±(b/a)x"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘y = ±(b/a)x’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1079",
+      "questionText": "A(2,5), B(5,9) এবং D(6,8) বিন্দুত্রয় ABCD রম্বসের তিনটি শীর্ষবিন্দু হলে, চতুর্থ বিন্দু C এর স্থানাঙ্ক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(4,3)"
+        },
+        {
+          "letter": "B",
+          "text": "(9,12)"
+        },
+        {
+          "letter": "C",
+          "text": "(4,7)"
+        },
+        {
+          "letter": "D",
+          "text": "(7,9)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘(9,12)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1080",
+      "questionText": "x² + y² = 9 বৃত্তকে বহিঃস্থভাবে স্পর্শ করে এরূপ বৃত্তের কেন্দ্রের স্থানাঙ্ক (3,4) হলে, বৃত্তটির সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + y² + 6x + 8y + 21 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² + y² + 6x + 8y − 21 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² + y² + 6x − 8y − 21 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² + y² − 6x − 8y + 21 = 0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘x² + y² − 6x − 8y + 21 = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-919",
+      "questionText": "m এর কিরূপ মানের জন্য 1 + mx + x² = 0 সমীকরণটির মূলদ্বয় জটিল হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0 ≤ m < 2"
+        },
+        {
+          "letter": "B",
+          "text": "−2 ≤ m ≤ 2"
+        },
+        {
+          "letter": "C",
+          "text": "0 ≤ m ≤ 2"
+        },
+        {
+          "letter": "D",
+          "text": "−2 < m < 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘−2 < m < 2’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-920",
+      "questionText": "(1, −1) বিন্দুগামী এবং 2x − 3y + 1 = 0 রেখার উপর লম্ব রেখার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3x + 2y − 1 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "3x − 2y − 1 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "−3x + 2y + 1 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "2x + 3y + 1 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘3x + 2y − 1 = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-921",
+      "questionText": "d/dx (cos 5x°) = কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sin5x°"
+        },
+        {
+          "letter": "B",
+          "text": "−5sin5x°"
+        },
+        {
+          "letter": "C",
+          "text": "−(5π/180) sin5x°"
+        },
+        {
+          "letter": "D",
+          "text": "(5π/180) sin5x°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘−(5π/180) sin5x°’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-922",
+      "questionText": "একটি ত্রিভুজের বাহুর দৈর্ঘ্য 9, 40 এবং 41। এর পরিবৃত্তের ব্যাসার্ধ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24.5"
+        },
+        {
+          "letter": "B",
+          "text": "25.5"
+        },
+        {
+          "letter": "C",
+          "text": "20.5"
+        },
+        {
+          "letter": "D",
+          "text": "25.0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘20.5’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-923",
+      "questionText": "y = 2x + 1 রেখাটি y² = 4cx পরাবৃত্তকে স্পর্শ করলে c = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘2’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-924",
+      "questionText": "∫₀¹ (e^√x/√x) dx = কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2(e − 1)"
+        },
+        {
+          "letter": "B",
+          "text": "2(e + 1)"
+        },
+        {
+          "letter": "C",
+          "text": "e − 1"
+        },
+        {
+          "letter": "D",
+          "text": "2(1 − e)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘2(e − 1)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-925",
+      "questionText": "2x² − 3y² = 1 অধিবৃত্তের অসীমতট রেখার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3y ± √2x = 0"
+        },
+        {
+          "letter": "B",
+          "text": "√2y ± 3x = 0"
+        },
+        {
+          "letter": "C",
+          "text": "√3x ± √2y = 0"
+        },
+        {
+          "letter": "D",
+          "text": "√2x ± √3y = 0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘√2x ± √3y = 0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-926",
+      "questionText": "sec(−945°) এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√2"
+        },
+        {
+          "letter": "B",
+          "text": "−√2"
+        },
+        {
+          "letter": "C",
+          "text": "2/√3"
+        },
+        {
+          "letter": "D",
+          "text": "−√3/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−√2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-927",
+      "questionText": "i² = −1 হলে (i + i⁻¹)/(i − i⁻¹) এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "−2i"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "2i"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘0’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-928",
+      "questionText": "3x² + 7x − 2 = 0 সমীকরণের মূলদ্বয়ের যোগফল ও গুণফলের সমষ্টি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "−3"
+        },
+        {
+          "letter": "C",
+          "text": "−5/3"
+        },
+        {
+          "letter": "D",
+          "text": "4/3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘−3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-929",
+      "questionText": "a − b = 5 এবং a² − b² = 15 হলে a ও b মূল বিশিষ্ট সমীকরণ—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + 4x + 3 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² − 3x − 4 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² + 3x + 5 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² + 3x − 4 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘x² − 3x − 4 = 0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-930",
+      "questionText": "যদি ∫₋₅⁴ f(x) dx = 10 হয়, তবে ∫₁¹⁰ 6f(x − 6) dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "80"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘60’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-931",
+      "questionText": "x² + y² − 4x + 6y + 5 = 0 বৃত্তের যে ব্যাসটি (5, 7) বিন্দু দিয়ে যায় তার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10x − 3y − 29 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "4x − 7y + 29 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x − 9y + 58 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "13x − y − 58 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘10x − 3y − 29 = 0’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-932",
+      "questionText": "কোন বিন্দুতে 60° কোণে ক্রিয়ারত দুইটি সমান বলকে একই বিন্দুতে ক্রিয়ারত 15 N বলের সাহায্যে ভারসাম্যে রাখলে বলের মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5√2 N"
+        },
+        {
+          "letter": "B",
+          "text": "5√3 N"
+        },
+        {
+          "letter": "C",
+          "text": "2√2 N"
+        },
+        {
+          "letter": "D",
+          "text": "3√2 N"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘5√3 N’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-933",
+      "questionText": "z = 1 + ix হলে |z + 1| = 4 দ্বারা নির্দেশিত সঞ্চারপথ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² − 12 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² + 12 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² − 6 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² + 6 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘x² − 12 = 0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-934",
+      "questionText": "cot cos⁻¹ sin tan⁻¹(3/4) = কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4/3"
+        },
+        {
+          "letter": "B",
+          "text": "3/16"
+        },
+        {
+          "letter": "C",
+          "text": "9/4"
+        },
+        {
+          "letter": "D",
+          "text": "3/4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘3/4’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-935",
+      "questionText": "y = 3x + 7 এবং 3y − x − 8 = 0 রেখাদ্বয়ের অন্তর্ভুক্ত সূক্ষ্মকোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tan⁻¹1"
+        },
+        {
+          "letter": "B",
+          "text": "tan⁻¹(1/2)"
+        },
+        {
+          "letter": "C",
+          "text": "tan⁻¹(4/3)"
+        },
+        {
+          "letter": "D",
+          "text": "tan⁻¹(3/4)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘tan⁻¹(4/3)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-936",
+      "questionText": "(−9, 9) ও (5, 5) বিন্দুদ্বয়ের সংযোজক রেখাকে ব্যাস ধরে অংকিত বৃত্তের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + y² + 4x + 14 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² + y² + 4x − 14y = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² + y² − 4x + 14y = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² + y² − 4x − 14y = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘x² + y² + 4x − 14y = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-937",
+      "questionText": "n এর কোন মানের জন্য y = nx − 5 রেখাটি x²/16 + y²/9 = 1 উপবৃত্তকে স্পর্শ করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "1/√2"
+        },
+        {
+          "letter": "C",
+          "text": "2/√3"
+        },
+        {
+          "letter": "D",
+          "text": "√3/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-938",
+      "questionText": "y = A cos x + B sin x হলে y₂ = কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−y"
+        },
+        {
+          "letter": "B",
+          "text": "y"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "(A + B) sin x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−y’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-939",
+      "questionText": "f(x) = x² − x ফাংশনটির কোন বিন্দুতে স্পর্শক x-অক্ষের সাথে 45° কোণ উৎপন্ন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1, 0)"
+        },
+        {
+          "letter": "B",
+          "text": "(1, 2)"
+        },
+        {
+          "letter": "C",
+          "text": "(0, −1)"
+        },
+        {
+          "letter": "D",
+          "text": "(1, 1)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘(1, 0)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-940",
+      "questionText": "∫ e^(2x + e^(2x)) dx এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2e^(e^(2x)) + c"
+        },
+        {
+          "letter": "B",
+          "text": "e^(2x + 1) + c"
+        },
+        {
+          "letter": "C",
+          "text": "(1/2)e^(2x) + c"
+        },
+        {
+          "letter": "D",
+          "text": "(1/2)e^(e^(2x)) + c"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘(1/2)e^(e^(2x)) + c’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-941",
+      "questionText": "20 ms⁻¹ বেগে ঊর্ধ্বগামী কোন বেলুন থেকে পতিত এক টুকরো পাথর 20 s পরে মাটিতে পড়ল। পাথরের টুকরো বেলুন থেকে পতিত হওয়ার সময় বেলুনের উচ্চতা কত ছিল? (g = 9.8 ms⁻²)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1500 m"
+        },
+        {
+          "letter": "B",
+          "text": "1520 m"
+        },
+        {
+          "letter": "C",
+          "text": "1540 m"
+        },
+        {
+          "letter": "D",
+          "text": "1560 m"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘1560 m’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-942",
+      "questionText": "যদি A একটি 2 × 3 ম্যাট্রিক্স হয়, তবে AAᵀ এর ক্রম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 × 3"
+        },
+        {
+          "letter": "B",
+          "text": "2 × 2"
+        },
+        {
+          "letter": "C",
+          "text": "2 × 3"
+        },
+        {
+          "letter": "D",
+          "text": "3 × 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2 × 2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-943",
+      "questionText": "যদি A একটি 3 × 3 ম্যাট্রিক্স এবং |A| = 10 হয়, তবে |3A| = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "270"
+        },
+        {
+          "letter": "D",
+          "text": "60"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘270’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-944",
+      "questionText": "কোন 2 × 2 ম্যাট্রিক্স [aᵢⱼ] এর ক্ষেত্রে aᵢⱼ = 1 যখন i ≠ j এবং aᵢⱼ = 0 যখন i = j?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[1, 0], [0, 1]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[0, 1], [0, 0]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[0, 1], [1, 0]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[1, 0], [1, 1]]"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘[[0, 1], [1, 0]]’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-945",
+      "questionText": "sin⁻¹(x/2) এর ডোমেন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[−π, π]"
+        },
+        {
+          "letter": "B",
+          "text": "[−2, 2]"
+        },
+        {
+          "letter": "C",
+          "text": "[−1, 1]"
+        },
+        {
+          "letter": "D",
+          "text": "[−∞, ∞]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘[−2, 2]’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-946",
+      "questionText": "2x + y + 2 = 0 এবং 4x − ky − 3 = 0 রেখাদ্বয় পরস্পর লম্ব হলে k এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "−8"
+        },
+        {
+          "letter": "C",
+          "text": "−2"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘8’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-947",
+      "questionText": "∫ x/√(1 − x²) dx এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√(1 − x²) + c"
+        },
+        {
+          "letter": "B",
+          "text": "2√(1 − x²) + c"
+        },
+        {
+          "letter": "C",
+          "text": "−√(1 − x²) + c"
+        },
+        {
+          "letter": "D",
+          "text": "(1/2)√(1 − x²) + c"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘−√(1 − x²) + c’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-948",
+      "questionText": "y² = 0 সমীকরণের নিশ্চায়ক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−4"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1581",
+      "questionText": "x/6 + y/5 = 1 সরলরেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘15’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-1583",
+      "questionText": "ω যদি এককের একটি কাল্পনিক ঘনমূল হয়, তবে ( 1 − ω + ω 2 ) ( 1 − ω 2 + ω 4 ) এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘4’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-787",
+      "questionText": "5N, 7N এবং 8N বলত্রয় একটি বস্তুর উপর ক্রিয়া করে ভারসাম্য সৃষ্টি করলে 8N এবং 5N বলদ্বয়ের মধ্যবর্তী কোণ হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "120°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘120°’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-788",
+      "questionText": "cos 20° = x হলে, sin40° = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x − 1"
+        },
+        {
+          "letter": "B",
+          "text": "2x"
+        },
+        {
+          "letter": "C",
+          "text": "2x√(1 − x²)"
+        },
+        {
+          "letter": "D",
+          "text": "2x√(x² − 1)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘2x√(1 − x²)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-789",
+      "questionText": "নির্ণায়ক |1 −1 6; 5 x 1; 2 2 1| (সারিগুলো যথাক্রমে 1, −1, 6; 5, x, 1; 2, 2, 1)-এর (1,3)-তম অনুরাশি 2 হলে x এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "−4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘4’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-790",
+      "questionText": "∫ dx/(eˣ + e⁻ˣ) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tan⁻¹eˣ + c"
+        },
+        {
+          "letter": "B",
+          "text": "tan⁻¹(1/eˣ) + c"
+        },
+        {
+          "letter": "C",
+          "text": "sin⁻¹eˣ + c"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘tan⁻¹eˣ + c’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-791",
+      "questionText": "x³ − 3x² − 16x + 48 = 0 সমীকরণের দুইটি মূলের যোগফল শূন্য হলে তৃতীয় মূলটি হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "−3"
+        },
+        {
+          "letter": "D",
+          "text": "−4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-792",
+      "questionText": "y² = 4x বক্ররেখা এবং y = x সরলরেখা দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "5/3"
+        },
+        {
+          "letter": "C",
+          "text": "8/3"
+        },
+        {
+          "letter": "D",
+          "text": "7/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘8/3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-793",
+      "questionText": "x² − 8y² = 2 অধিবৃত্তের উপকেন্দ্রিক লম্বের দৈর্ঘ্য-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3/2"
+        },
+        {
+          "letter": "B",
+          "text": "√(3/2)"
+        },
+        {
+          "letter": "C",
+          "text": "1/(2√2)"
+        },
+        {
+          "letter": "D",
+          "text": "1/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1/(2√2)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-794",
+      "questionText": "∫₀¹ (1 − x)/(1 + x) dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 ln 3 + 1/2"
+        },
+        {
+          "letter": "B",
+          "text": "2 ln 2 − 1"
+        },
+        {
+          "letter": "C",
+          "text": "4 ln 3 + 1"
+        },
+        {
+          "letter": "D",
+          "text": "(1/2) ln 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2 ln 2 − 1’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-795",
+      "questionText": "y = x + a রেখাটি 9x² + 16y² = 144 উপবৃত্তকে স্পর্শ করলে a এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±3"
+        },
+        {
+          "letter": "B",
+          "text": "±4"
+        },
+        {
+          "letter": "C",
+          "text": "±5"
+        },
+        {
+          "letter": "D",
+          "text": "±6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘±5’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-796",
+      "questionText": "যদি tan²θ + secθ = −1; 0 < θ < 2π হয়, তবে θ এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π"
+        },
+        {
+          "letter": "B",
+          "text": "π/2"
+        },
+        {
+          "letter": "C",
+          "text": "π/4"
+        },
+        {
+          "letter": "D",
+          "text": "3π/2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘π’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-797",
+      "questionText": "2 × 2 বর্গ ম্যাট্রিক্সের aᵢⱼ = i + j (যখন i ≠ j) এবং aᵢⱼ = 2i − j (যখন i = j) হলে নিচের কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[1, 3], [3, 2]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[1, 2], [2, 3]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[1, 2], [3, 3]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[2, 3], [3, 1]]"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘[[1, 3], [3, 2]]’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-798",
+      "questionText": "x = 1, x = 5, y = 4 এবং y = 8 রেখাগুলো দ্বারা গঠিত চতুর্ভুজের একটি কর্ণের ঢাল হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-799",
+      "questionText": "কোন বিন্দুতে ক্রিয়ারত P ও 25N মানের দুইটি বলের লব্ধি 20N যা P বলের দিকের সাথে সমকোণ উৎপন্ন করে। P-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10N"
+        },
+        {
+          "letter": "B",
+          "text": "20N"
+        },
+        {
+          "letter": "C",
+          "text": "25N"
+        },
+        {
+          "letter": "D",
+          "text": "15N"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘15N’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-800",
+      "questionText": "x/6 + y/5 = 1 সরলরেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘15’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-801",
+      "questionText": "∫₁ᵉ dx/(x(1 + ln x)) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e"
+        },
+        {
+          "letter": "B",
+          "text": "e + 1"
+        },
+        {
+          "letter": "C",
+          "text": "ln e + 1"
+        },
+        {
+          "letter": "D",
+          "text": "ln 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ln 2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-802",
+      "questionText": "4x² + 5y² = 20 উপবৃত্তের উৎকেন্দ্রিকতা হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/√5"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "3/4"
+        },
+        {
+          "letter": "D",
+          "text": "√5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1/√5’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-803",
+      "questionText": "ω যদি এককের একটি কাল্পনিক ঘনমূল হয়, তবে (1 − ω + ω²)(1 − ω² + ω⁴) এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘4’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-804",
+      "questionText": "x² − 2x − 5 = 0 সমীকরণের মূলদ্বয় p, q হলে p − q = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "−24"
+        },
+        {
+          "letter": "C",
+          "text": "√24"
+        },
+        {
+          "letter": "D",
+          "text": "√34"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘√24’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-805",
+      "questionText": "y = |x| (x < 0) হলে dy/dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘−1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-806",
+      "questionText": "যদি tanθ = 5/12 এবং cosθ ধনাত্মক হয়, তবে (sinθ + cos(−θ))/(sec(−θ) + tanθ) এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "34/39"
+        },
+        {
+          "letter": "B",
+          "text": "34/40"
+        },
+        {
+          "letter": "C",
+          "text": "30/39"
+        },
+        {
+          "letter": "D",
+          "text": "35/50"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘34/39’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-807",
+      "questionText": "x² − y² = 18 অধিবৃত্তের ফোকাসদ্বয়ের মধ্যবর্তী দূরত্ব কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12√2"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘12’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-808",
+      "questionText": "∫ dx/(x ln x) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ln(1/x) + c"
+        },
+        {
+          "letter": "B",
+          "text": "ln(ln(1/x)) + c"
+        },
+        {
+          "letter": "C",
+          "text": "ln(ln x) + c"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘ln(ln x) + c’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-809",
+      "questionText": "5x + 8y − 12 = 0 এবং 3x − py + 13 = 0 সরলরেখা দুইটি পরস্পর লম্ব হলে p-এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8/15"
+        },
+        {
+          "letter": "B",
+          "text": "12/13"
+        },
+        {
+          "letter": "C",
+          "text": "5/8"
+        },
+        {
+          "letter": "D",
+          "text": "15/8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘15/8’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-810",
+      "questionText": "i⁹ + i¹⁰ + i¹¹ + i¹² + i¹³ = ? (যেখানে i = √−1)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "i"
+        },
+        {
+          "letter": "D",
+          "text": "−i"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘i’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-811",
+      "questionText": "A, B এবং C ম্যাট্রিক্সগুলোর মাত্রা যথাক্রমে 5 × 4, 4 × 5 এবং 5 × 3 হলে (AB)ᵀC ম্যাট্রিক্সের মাত্রা হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 × 3"
+        },
+        {
+          "letter": "B",
+          "text": "4 × 5"
+        },
+        {
+          "letter": "C",
+          "text": "5 × 5"
+        },
+        {
+          "letter": "D",
+          "text": "4 × 4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘5 × 3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-812",
+      "questionText": "যদি sinθ + cosecθ = 2 হয়, তবে sin²⁰θ + cosec²¹θ এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "−2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-813",
+      "questionText": "∫₀²ᵇ dx/√(2bx − x²) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π"
+        },
+        {
+          "letter": "B",
+          "text": "π/2"
+        },
+        {
+          "letter": "C",
+          "text": "2π"
+        },
+        {
+          "letter": "D",
+          "text": "π/3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘π’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-814",
+      "questionText": "tan⁻¹(2/3) + cos⁻¹(2/√13) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/3"
+        },
+        {
+          "letter": "B",
+          "text": "π/4"
+        },
+        {
+          "letter": "C",
+          "text": "π/2"
+        },
+        {
+          "letter": "D",
+          "text": "π"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘π/2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-815",
+      "questionText": "x এর কোন মানের জন্য √3 sin x + 3 cos x বৃহত্তম হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/3"
+        },
+        {
+          "letter": "B",
+          "text": "−π/3"
+        },
+        {
+          "letter": "C",
+          "text": "π/6"
+        },
+        {
+          "letter": "D",
+          "text": "−π/6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘π/6’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-816",
+      "questionText": "(g,f) কেন্দ্রবিশিষ্ট বৃত্তটি y-অক্ষকে স্পর্শ করলে তার সমীকরণ হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − g)² + (y − f)² = f²"
+        },
+        {
+          "letter": "B",
+          "text": "(x + g)² + (y + f)² = f²"
+        },
+        {
+          "letter": "C",
+          "text": "(x − g)² + (y − f)² = g²"
+        },
+        {
+          "letter": "D",
+          "text": "(x + g)² + (y + f)² = g²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘(x − g)² + (y − f)² = g²’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-622",
+      "questionText": "m এর কোন মানের জন্য x² − (m + 7)x + 5 = 0 সমীকরণের মূলদ্বয়ের যোগফল এদের গুণফলের 5 গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘18’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-623",
+      "questionText": "k এর মান কত হলে (k² − 3)x² + 3kx + 3k + 1 = 0 সমীকরণের মূলদ্বয় পরস্পর উল্টো হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "−4"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "−2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘4’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-624",
+      "questionText": "4x² + py² = 80 উপবৃত্তটি (0, 4) বিন্দু দিয়ে অতিক্রম করলে উপবৃত্তটির উৎকেন্দ্রিকতা কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√5"
+        },
+        {
+          "letter": "B",
+          "text": "1/√5"
+        },
+        {
+          "letter": "C",
+          "text": "2/3"
+        },
+        {
+          "letter": "D",
+          "text": "1/√3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘1/√5’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-625",
+      "questionText": "z ≠ 0 কাল্পনিক সংখ্যার জন্য arg(zz̄) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "−π/2"
+        },
+        {
+          "letter": "D",
+          "text": "π/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-626",
+      "questionText": "যদি x³ + 3x² + ax + 4 = 0 সমীকরণের একটি মূল 1 হয় তবে অপর মূলদ্বয়ের যোগফল ও গুণফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4, 4"
+        },
+        {
+          "letter": "B",
+          "text": "4, −4"
+        },
+        {
+          "letter": "C",
+          "text": "−4, 4"
+        },
+        {
+          "letter": "D",
+          "text": "−4, −4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−4, −4’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-627",
+      "questionText": "∫ dx/√(a²e^(−2x) − 1) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1/a) sin⁻¹(eˣ/a) + c"
+        },
+        {
+          "letter": "B",
+          "text": "(1/a) sin⁻¹ eˣ + c"
+        },
+        {
+          "letter": "C",
+          "text": "sin⁻¹(e⁻ˣ/a) + c"
+        },
+        {
+          "letter": "D",
+          "text": "sin⁻¹(eˣ/a) + c"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘sin⁻¹(eˣ/a) + c’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-628",
+      "questionText": "যদি y = e^(sin⁻¹x) এবং z = e^(−cos⁻¹x) হয়, তবে dy/dz এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e^(π/2)"
+        },
+        {
+          "letter": "B",
+          "text": "e^(πx/2)"
+        },
+        {
+          "letter": "C",
+          "text": "e^(sin⁻¹x)"
+        },
+        {
+          "letter": "D",
+          "text": "e^(cos⁻¹x)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘e^(π/2)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-629",
+      "questionText": "z − 2 − 2√3i = 0 হলে arg(√z) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/3"
+        },
+        {
+          "letter": "B",
+          "text": "−π/6"
+        },
+        {
+          "letter": "C",
+          "text": "π/6"
+        },
+        {
+          "letter": "D",
+          "text": "−π/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘π/6’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-630",
+      "questionText": "y = e^(xeˣ) হলে dy/dx এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e^(xeˣ)"
+        },
+        {
+          "letter": "B",
+          "text": "(1 + x)eˣ"
+        },
+        {
+          "letter": "C",
+          "text": "(1 + x)e^(x + xeˣ)"
+        },
+        {
+          "letter": "D",
+          "text": "xe^(xeˣ)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(1 + x)e^(x + xeˣ)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-631",
+      "questionText": "x² − 3y² − 2x = 8 অধিবৃত্তের কেন্দ্রের স্থানাঙ্ক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1, 0)"
+        },
+        {
+          "letter": "B",
+          "text": "(0, 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(1, 1)"
+        },
+        {
+          "letter": "D",
+          "text": "(2, 2)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘(1, 0)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-632",
+      "questionText": "b এর কোন মানের জন্য 3x + by − 1 = 0 রেখাটি x² + y² − 8x − 2y + 4 = 0 বৃত্তকে স্পর্শ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-633",
+      "questionText": "eˣ − x এর লঘু মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-634",
+      "questionText": "পরস্পর α কোণে ক্রিয়ারত P ও Q বল দুইটির লব্ধি R, P বলকে দ্বিগুণ করলে লব্ধি √2R হলে নিচের কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Q = P sinα"
+        },
+        {
+          "letter": "B",
+          "text": "P = √2Q"
+        },
+        {
+          "letter": "C",
+          "text": "Q = P"
+        },
+        {
+          "letter": "D",
+          "text": "Q = √2P"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Q = √2P’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-635",
+      "questionText": "A = [[2, 0], [1, 2]] এবং f(x) = x² + 2x − 11 হলে f(A) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[3, 0], [6, −3]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[−3, 0], [6, 7]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[−3, 0], [6, −3]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[3, 0], [−6, −3]]"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘[[−3, 0], [6, −3]]’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-636",
+      "questionText": "∫₁^(e²) dx/[x(1 + ln x²)] = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ln2"
+        },
+        {
+          "letter": "B",
+          "text": "½ ln 3"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "ln √5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘ln √5’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-637",
+      "questionText": "tan⁻¹1 + tan⁻¹2 + tan⁻¹3 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "π"
+        },
+        {
+          "letter": "C",
+          "text": "2π"
+        },
+        {
+          "letter": "D",
+          "text": "π/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘π’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-638",
+      "questionText": "lim(x→π/2) (1 − sin x) tan x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘0’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-RU-639",
+      "questionText": "A = [[2, 4], [2, 3]] এর বিপরীত ম্যাট্রিক্স কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[−1.5, 2], [1, −1]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[3, −4], [−2, 2]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[1.5, −2], [−1, 1]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[1.5, −2], [−1, 2]]"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘[[−1.5, 2], [1, −1]]’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
     {
       "id": "ADMQ-RU126",
       "questionText": "The value of 7² − 5² is —",

@@ -6,7 +6,7 @@
   "examBn": "মেডিকেল ভর্তি",
   "subject": "Chemistry",
   "subjectBn": "রসায়ন",
-  "count": 30,
+  "count": 77,
   "questions": [
     {
       "id": "ADMQ-MED041",
@@ -817,6 +817,1275 @@
       "topic": "জারণ-বিজারণ",
       "difficulty": "medium",
       "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "PYQ-MED-102",
+      "questionText": "কোন মৌলটির আয়নীকরণ শক্তি সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "K"
+        },
+        {
+          "letter": "B",
+          "text": "Na"
+        },
+        {
+          "letter": "C",
+          "text": "Cs"
+        },
+        {
+          "letter": "D",
+          "text": "Rb"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একই গ্রুপে ওপর থেকে নিচে নামলে আয়নীকরণ শক্তি কমে; তাই Na, K, Rb, Cs-এর মধ্যে Na-এর আয়নীকরণ শক্তি সবচেয়ে বেশি।",
+      "topic": "পর্যায় ধর্ম ও বন্ধন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-103",
+      "questionText": "গ্যাসীয় অবস্থায় এক মোল পরমাণুতে এক মোল ইলেকট্রন যুক্ত হলে যে শক্তির পরিবর্তন হয় তাকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইলেকট্রোনেগেটিভিটি"
+        },
+        {
+          "letter": "B",
+          "text": "১ম আয়নীকরণ শক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "১ম ইলেকট্রন আসক্তি"
+        },
+        {
+          "letter": "D",
+          "text": "২য় ইলেকট্রন আসক্তি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গ্যাসীয় পরমাণুতে এক মোল ইলেকট্রন যুক্ত হলে নির্গত শক্তিকে প্রথম ইলেকট্রন আসক্তি বলে।",
+      "topic": "পর্যায় ধর্ম ও বন্ধন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-106",
+      "questionText": "18°C তাপমাত্রায় 0.8 atm চাপে একটি গ্যাসের ঘনত্ব 2.25 g/L হলে এর আণবিক ভর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24.36 g/mol"
+        },
+        {
+          "letter": "B",
+          "text": "36.63 g/mol"
+        },
+        {
+          "letter": "C",
+          "text": "67.11 g/mol"
+        },
+        {
+          "letter": "D",
+          "text": "36.24 g/mol"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "M = dRT/P = (২.২৫ × ০.০৮২১ × ২৯১)/০.৮ ≈ ৬৭.১১ g/mol।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-111",
+      "questionText": "250 mL 0.1 M Na₂CO₃ দ্রবণ প্রস্তুত করতে কত গ্রাম Na₂CO₃ দরকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26.5 g"
+        },
+        {
+          "letter": "B",
+          "text": "2.65 g"
+        },
+        {
+          "letter": "C",
+          "text": "10.6 g"
+        },
+        {
+          "letter": "D",
+          "text": "1.60 g"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "W = SMV/১০০০ = (০.১ × ১০৬ × ২৫০)/১০০০ = ২.৬৫ g।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-113",
+      "questionText": "20 cm³ 0.25 M H₂SO₄ দ্রবণকে ডেসিমোলার দ্রবণে রূপান্তরিত করতে কি পরিমাণ পানি যোগ করতে হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 cm³"
+        },
+        {
+          "letter": "B",
+          "text": "30 cm³"
+        },
+        {
+          "letter": "C",
+          "text": "20 cm³"
+        },
+        {
+          "letter": "D",
+          "text": "50 cm³"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "V₁S₁ = V₂S₂ সূত্রে ২০ × ০.২৫ = V₂ × ০.১, তাই মোট আয়তন ৫০ cm³; অর্থাৎ ৩০ cm³ পানি যোগ করতে হবে।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-115",
+      "questionText": "বায়ুতে H₂S এর কত ppm মাত্রা মানুষের জন্য প্রাণঘাতী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 ppm"
+        },
+        {
+          "letter": "B",
+          "text": "40 ppm"
+        },
+        {
+          "letter": "C",
+          "text": "50 ppm"
+        },
+        {
+          "letter": "D",
+          "text": "30 ppm"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (d) ৩০ ppm ধরা হয়েছে।",
+      "topic": "পরীক্ষাগারে নিরাপত্তা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-119",
+      "questionText": "ক্ষারীয় বাফার দ্রবণ তৈরি করতে কোন জোড়াটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃COOH and CH₃COONa"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH and NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "Na₂SO₄ and H₂SO₄"
+        },
+        {
+          "letter": "D",
+          "text": "NH₄Cl and NH₄OH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মৃদু ক্ষার NH₄OH ও তার লবণ NH₄Cl-এর মিশ্রণ ক্ষারীয় বাফার হিসেবে কাজ করে।",
+      "topic": "রাসায়নিক পরিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-120",
+      "questionText": "কোনটিতে অ্যালকোহল ও এসিড কার্যকরী মূলক উভয়ই বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাকটিক এসিড (Lactic acid)"
+        },
+        {
+          "letter": "B",
+          "text": "ম্যালেনিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "ফিউমারিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সালিক এসিড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ল্যাকটিক এসিডে হাইড্রক্সিল (-OH) ও কার্বক্সিল (-COOH) উভয় মূলকই আছে।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-124",
+      "questionText": "ব্যুরেটের প্রতি ক্ষুদ্রতম দুই দাগের পার্থক্য কত মিঃ লিঃ (mL)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.001 mL"
+        },
+        {
+          "letter": "B",
+          "text": "1.0 mL"
+        },
+        {
+          "letter": "C",
+          "text": "0.1 mL"
+        },
+        {
+          "letter": "D",
+          "text": "0.01 mL"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সাধারণ ব্যুরেটের প্রতি ক্ষুদ্রতম ঘরের মান ০.১ mL।",
+      "topic": "পরীক্ষাগারে নিরাপত্তা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-139",
+      "questionText": "নিচের কোনটি শিখা পরীক্ষায় বেগুনী বর্ণ দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "K+"
+        },
+        {
+          "letter": "B",
+          "text": "Al3+"
+        },
+        {
+          "letter": "C",
+          "text": "Ni2+"
+        },
+        {
+          "letter": "D",
+          "text": "Na+"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পটাশিয়াম (K+) শিখা পরীক্ষায় বেগুনি বর্ণ দেয়।",
+      "topic": "গুণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-145",
+      "questionText": "50 mL সম্পৃক্ত দ্রবণে 5g CaCl2 আছে। লিটার প্রতি এর দ্রাব্যতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 g/L"
+        },
+        {
+          "letter": "B",
+          "text": "110 g/L"
+        },
+        {
+          "letter": "C",
+          "text": "101 g/L"
+        },
+        {
+          "letter": "D",
+          "text": "100 g/L"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দ্রাব্যতা = (৫ × ১০০০)/৫০ = ১০০ g/L।",
+      "topic": "গুণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-146",
+      "questionText": "ফরমালডিহাইড এবং পটাশিয়াম একত্রে উত্তপ্ত করা হলে কি পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "methyl alcohol"
+        },
+        {
+          "letter": "B",
+          "text": "methane"
+        },
+        {
+          "letter": "C",
+          "text": "ethyl formate"
+        },
+        {
+          "letter": "D",
+          "text": "acetylene"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্যানিজারো বিক্রিয়ায় ফরমালডিহাইড বিজারিত হয়ে মিথাইল অ্যালকোহল তৈরি হয়।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-153",
+      "questionText": "বজ্রপাতের সময় বায়ুমণ্ডলের কোন গ্যাসটি সক্রিয় হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO2"
+        },
+        {
+          "letter": "B",
+          "text": "N2"
+        },
+        {
+          "letter": "C",
+          "text": "H2"
+        },
+        {
+          "letter": "D",
+          "text": "Ar"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বজ্রপাতের উচ্চ তাপে বাতাসের নাইট্রোজেন সক্রিয় হয়ে অক্সিজেনের সঙ্গে যুক্ত হয়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-155",
+      "questionText": "নিচের কোনটি আলোক সক্রিয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(CH3)3C-OH"
+        },
+        {
+          "letter": "B",
+          "text": "CH3CH=CHCH3"
+        },
+        {
+          "letter": "C",
+          "text": "NO2CH2-Cl"
+        },
+        {
+          "letter": "D",
+          "text": "CH3CH(NH2)COOH"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অ্যালানিনে কাইরাল কার্বন আছে, তাই এটি আলোক সক্রিয়।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-161",
+      "questionText": "কোন গ্যাসদ্বয়ের ব্যাপনের হার সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C2H4, O2"
+        },
+        {
+          "letter": "B",
+          "text": "CO, O2"
+        },
+        {
+          "letter": "C",
+          "text": "N2, O2"
+        },
+        {
+          "letter": "D",
+          "text": "N2, CO"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "N2 ও CO-এর আণবিক ভর সমান (২৮), তাই এদের ব্যাপনের হারও সমান।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-162",
+      "questionText": "পটাশিয়াম পাইরোঅ্যান্টিমোনেট দ্রবণ দ্বারা কোন ক্যাটায়ন শনাক্ত করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zn2+"
+        },
+        {
+          "letter": "B",
+          "text": "Cu2+"
+        },
+        {
+          "letter": "C",
+          "text": "Na+"
+        },
+        {
+          "letter": "D",
+          "text": "NH4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পটাশিয়াম পাইরোঅ্যান্টিমোনেট দ্রবণ দিয়ে Na+ ক্যাটায়ন শনাক্ত করা যায়।",
+      "topic": "গুণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-165",
+      "questionText": "NTP তে 2.24 L গ্যাসে কয়টি CO2 অণু থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.011 × 10²³"
+        },
+        {
+          "letter": "B",
+          "text": "6.023 × 10²²"
+        },
+        {
+          "letter": "C",
+          "text": "6.023 × 10²¹"
+        },
+        {
+          "letter": "D",
+          "text": "6.023 × 10²³"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "NTP-তে ২.২৪ L গ্যাসে থাকে ০.১ মোল অণু, অর্থাৎ ৬.০২৩ × ১০²²টি CO2 অণু।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-166",
+      "questionText": "বরফ গঠনে একটি অক্সিজেন পরমাণু কয়টি H-বন্ধন বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বরফের কেলাসে প্রতিটি অক্সিজেন পরমাণু দুটি হাইড্রোজেন পরমাণুর সঙ্গে সরাসরি যুক্ত থাকে।",
+      "topic": "পর্যায় ধর্ম ও বন্ধন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-176",
+      "questionText": "H2 ফুয়েল সেলে অ্যানোডে ও ক্যাথোড হিসাবে কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "nickel (Ni)"
+        },
+        {
+          "letter": "B",
+          "text": "silver (Ag)"
+        },
+        {
+          "letter": "C",
+          "text": "graphite (Gr)"
+        },
+        {
+          "letter": "D",
+          "text": "platinum (Pt)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফুয়েল সেলে প্লাটিনাম কার্যকর প্রভাবক হিসেবে ইলেকট্রোডে ব্যবহৃত হয়।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-182",
+      "questionText": "কোন জৈব যৌগে H atom নাই?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cyclohexane"
+        },
+        {
+          "letter": "B",
+          "text": "dichloromethane"
+        },
+        {
+          "letter": "C",
+          "text": "iodoform"
+        },
+        {
+          "letter": "D",
+          "text": "hexachlorobenzene"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হেক্সাক্লোরোবেনজিনের সংকেত C6Cl6; এতে কোনো হাইড্রোজেন পরমাণু নেই।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-183",
+      "questionText": "ইথাইল আয়োডাইড ও KOH(aq) এর বিক্রিয়ায় কোনটি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ethane"
+        },
+        {
+          "letter": "B",
+          "text": "ethyne"
+        },
+        {
+          "letter": "C",
+          "text": "ethene"
+        },
+        {
+          "letter": "D",
+          "text": "ethanol"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জলীয় KOH-এর সঙ্গে অ্যালকাইল হ্যালাইডের আর্দ্রবিশ্লেষণে অ্যালকোহল তৈরি হয়; এখানে ইথানল পাওয়া যায়।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-185",
+      "questionText": "30° C উষ্ণতায় KCl এর দ্রাব্যতা ৩৭.২। ৮৫.৫ গ্রাম KCl এর সম্পৃক্ত দ্রবণ প্রস্তুত করতে কতটুকু পানি প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "230.95 g"
+        },
+        {
+          "letter": "B",
+          "text": "230.56 g"
+        },
+        {
+          "letter": "C",
+          "text": "228.80 g"
+        },
+        {
+          "letter": "D",
+          "text": "229.84 g"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দ্রাব্যতা ৩৭.২ মানে ১০০ g পানিতে ৩৭.২ g KCl দ্রবীভূত হয়; ৮৫.৫ g KCl-এর জন্য পানি লাগে (১০০/৩৭.২) × ৮৫.৫ ≈ ২২৯.৮৪ g।",
+      "topic": "গুণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-191",
+      "questionText": "তীব্র এসিড ও মৃদু ক্ষার টাইট্রেশনের জন্য উপযুক্ত নির্দেশক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "phenolphthalein"
+        },
+        {
+          "letter": "B",
+          "text": "thymol blue"
+        },
+        {
+          "letter": "C",
+          "text": "litmus"
+        },
+        {
+          "letter": "D",
+          "text": "methyl orange"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তীব্র এসিড ও মৃদু ক্ষারের টাইট্রেশনে অম্লীয় পরিসরের নির্দেশক মিথাইল অরেঞ্জ ব্যবহৃত হয়।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-192",
+      "questionText": "কোনটিতে যোজনী ও জারণ মান উভয়ই শূন্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH2Cl"
+        },
+        {
+          "letter": "B",
+          "text": "MgO"
+        },
+        {
+          "letter": "C",
+          "text": "Ne"
+        },
+        {
+          "letter": "D",
+          "text": "FeO"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নিয়ন নিষ্ক্রিয় গ্যাস; এটি অন্য মৌলের সঙ্গে যুক্ত হয় না, তাই এর যোজনী ও জারণ মান শূন্য।",
+      "topic": "পর্যায় ধর্ম ও বন্ধন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-195",
+      "questionText": "কোন যৌগটি জলীয় NaOH এর সাথে বিক্রিয়া করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH3CH2OH"
+        },
+        {
+          "letter": "B",
+          "text": "C6H5COOH"
+        },
+        {
+          "letter": "C",
+          "text": "C6H5OH"
+        },
+        {
+          "letter": "D",
+          "text": "CH3COOH"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইথাইল অ্যালকোহল অতি মৃদু এসিড; জলীয় NaOH-এর সঙ্গে সাধারণ অবস্থায় এটি বিক্রিয়া করে না।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-001",
+      "questionText": "বাংলাদেশে পানীয় জলে As (আর্সেনিক) এর গ্রহণযোগ্য মাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.01 ppm"
+        },
+        {
+          "letter": "B",
+          "text": "0.05 ppm"
+        },
+        {
+          "letter": "C",
+          "text": "0.5 g/L"
+        },
+        {
+          "letter": "D",
+          "text": "0.1 ppm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশে পানীয় জলে আর্সেনিকের গ্রহণযোগ্য মাত্রা ০.০৫ ppm। বিশ্ব স্বাস্থ্য সংস্থার মান ০.০১ ppm হলেও বাংলাদেশে এই মাত্রা ধরা হয়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-004",
+      "questionText": "নিচের কোনটি তাপহারী (endothermic) বিক্রিয়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C + O₂ = CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "N₂ + O₂ = 2NO"
+        },
+        {
+          "letter": "C",
+          "text": "CH₄ + 2O₂ = CO₂ + 2H₂O"
+        },
+        {
+          "letter": "D",
+          "text": "2H₂ + O₂ = 2H₂O"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নাইট্রোজেন ও অক্সিজেন মিলে নাইট্রিক অক্সাইড তৈরি হতে তাপ শোষিত হয়, তাই এটি তাপহারী বিক্রিয়া।",
+      "topic": "রাসায়নিক পরিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-009",
+      "questionText": "নিচের কোনটি ক্যান্সার সৃষ্টি করতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃COOH"
+        },
+        {
+          "letter": "B",
+          "text": "HCHO"
+        },
+        {
+          "letter": "C",
+          "text": "C₂H₅OH"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃OH"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফরমালডিহাইড (HCHO) একটি পরিচিত কার্সিনোজেন, অর্থাৎ এটি ক্যান্সার সৃষ্টি করতে পারে।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-012",
+      "questionText": "নিচের কোনটি প্রধান গ্রিনহাউস গ্যাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "CH₄"
+        },
+        {
+          "letter": "C",
+          "text": "O₃"
+        },
+        {
+          "letter": "D",
+          "text": "N₂O"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বায়ুমণ্ডলের তাপ ধরে রাখায় কার্বন ডাই-অক্সাইডের ভূমিকা সবচেয়ে বেশি, তাই এটিই প্রধান গ্রিনহাউস গ্যাস।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-020",
+      "questionText": "35°C পানিতে O₂ এর দ্রাব্যতা 2.3 x 10⁻⁴ mole ppm এককে তা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.90"
+        },
+        {
+          "letter": "B",
+          "text": "0.74"
+        },
+        {
+          "letter": "C",
+          "text": "7.01"
+        },
+        {
+          "letter": "D",
+          "text": "7.36"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দ্রাব্যতা ২.৩ × ১০⁻⁴ mol/L কে O₂-এর আণবিক ভর ৩২ দিয়ে গুণ করলে ৭.৩৬ ppm পাওয়া যায়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-024",
+      "questionText": "ডাউ পদ্ধতিতে নিচের কোনটি উৎপন্ন করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেনল"
+        },
+        {
+          "letter": "B",
+          "text": "টলুইন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লোরোবেনজিন"
+        },
+        {
+          "letter": "D",
+          "text": "বেনজিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ডাউ পদ্ধতিতে ক্লোরোবেনজিনের সঙ্গে NaOH-এর বিক্রিয়ায় উচ্চ তাপ ও চাপে ফেনল তৈরি হয়।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-026",
+      "questionText": "নিচের কোনটির কারণে পচা মাছে গন্ধ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যামাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্যাটি এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিন"
+        },
+        {
+          "letter": "D",
+          "text": "কিটোন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পচা মাছে ব্যাকটেরিয়ার ক্রিয়ায় ট্রাইমিথাইল অ্যামিন তৈরি হয়, যা পচা গন্ধের কারণ।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-028",
+      "questionText": "অন্ত্রের ইমেজিং কাজে ব্যবহৃত বেরিয়াম সালফেট মিশ্রণ কোন শ্রেণিভুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলয়েড"
+        },
+        {
+          "letter": "B",
+          "text": "সাসপেনশন"
+        },
+        {
+          "letter": "C",
+          "text": "অধঃক্ষেপ"
+        },
+        {
+          "letter": "D",
+          "text": "কোয়াগুলেন্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বেরিয়াম সালফেট পানিতে অদ্রবণীয়; এর সূক্ষ্ম কণা পানিতে ভেসে থাকে বলে এটি সাসপেনশন।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-033",
+      "questionText": "বর্জ্য রিসাইক্লিং থেকে প্রধান কী সুফল পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দূষণ হ্রাস পায়"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যুৎ খরচ কমে"
+        },
+        {
+          "letter": "C",
+          "text": "কাঁচামালের ব্যবহার বাড়ে"
+        },
+        {
+          "letter": "D",
+          "text": "পণ্য উৎপাদন খরচ কমে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বর্জ্য রিসাইক্লিং করলে পরিবেশ দূষণ কমে, কারণ বর্জ্য আবার ব্যবহারযোগ্য হয়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-034",
+      "questionText": "নিচের কোন মূলকটি বেনজিন বলয়ে অর্থো-প্যারা নির্দেশক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-CH₃"
+        },
+        {
+          "letter": "B",
+          "text": "-NO₂"
+        },
+        {
+          "letter": "C",
+          "text": "-CHO"
+        },
+        {
+          "letter": "D",
+          "text": "-CN"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মিথাইল মূলক বেনজিন বলয়ে ইলেকট্রন দেয়, তাই এটি অর্থো ও প্যারা অবস্থান নির্দেশ করে।",
+      "topic": "জৈব রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-053",
+      "questionText": "নিচের কোনটি বিজারক পদার্থের বৈশিষ্ট্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংশ্লিষ্ট পরমাণুর O.N. হ্রাস করা"
+        },
+        {
+          "letter": "B",
+          "text": "নিজের বিজারণ ঘটানো"
+        },
+        {
+          "letter": "C",
+          "text": "ইলেকট্রন হারানো"
+        },
+        {
+          "letter": "D",
+          "text": "জারণ ঘটানো"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিজারক পদার্থ ইলেকট্রন ত্যাগ করে নিজে জারিত হয় এবং অন্যকে বিজারিত করে।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-054",
+      "questionText": "নিচের কোনটি সামঞ্জস্যতা (oxidation-reduction) বিক্রিয়া?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂S + SO₂ → 2H₂O + 3 S"
+        },
+        {
+          "letter": "B",
+          "text": "CaCO₃ → CaO + CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH + HCl → NaCl + H₂"
+        },
+        {
+          "letter": "D",
+          "text": "CaF₂ + 2AgNO₃ → 2 AgF + Ca(NO₃)₂"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই বিক্রিয়ায় সালফার একই সঙ্গে জারিত ও বিজারিত হয়, তাই এটি redox বিক্রিয়া।",
+      "topic": "তড়িৎ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-057",
+      "questionText": "কোন দ্রবণের OH⁻ আয়নের ঘনমাত্রা 3.5 x 10⁻⁴ M হলে তার pH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12.50"
+        },
+        {
+          "letter": "B",
+          "text": "13.55"
+        },
+        {
+          "letter": "C",
+          "text": "10.54"
+        },
+        {
+          "letter": "D",
+          "text": "3.55"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "pOH = −log(৩.৫ × ১০⁻⁴) ≈ ৩.৪৬, তাই pH = ১৪ − ৩.৪৬ = ১০.৫৪।",
+      "topic": "রাসায়নিক পরিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-061",
+      "questionText": "10% Na₂CO₃ দ্রবণের মোলারিটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.95"
+        },
+        {
+          "letter": "B",
+          "text": "9.15"
+        },
+        {
+          "letter": "C",
+          "text": "1.94"
+        },
+        {
+          "letter": "D",
+          "text": "0.94"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১০% Na₂CO₃ দ্রবণের মোলারিটি = (১০ × ১০)/১০৬ ≈ ০.৯৪ M।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-062",
+      "questionText": "কোন বায়ু-দূষক এসিড বৃষ্টি ঘটায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO₂"
+        },
+        {
+          "letter": "B",
+          "text": "CO₂"
+        },
+        {
+          "letter": "C",
+          "text": "N₂O"
+        },
+        {
+          "letter": "D",
+          "text": "CO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SO₂ বাতাসের জলীয় বাষ্পের সঙ্গে মিশে সালফিউরিক এসিড তৈরি করে, যা এসিড বৃষ্টি ঘটায়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-064",
+      "questionText": "নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na₂CO₃"
+        },
+        {
+          "letter": "B",
+          "text": "NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "HCl"
+        },
+        {
+          "letter": "D",
+          "text": "KMnO₄"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সোডিয়াম কার্বনেট বিশুদ্ধ অবস্থায় পাওয়া যায় ও বাতাসে সহজে বদলায় না, তাই এটি primary standard।",
+      "topic": "পরিমাণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-071",
+      "questionText": "নিচের কোনটি উভয়ধর্মী যৌগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂O"
+        },
+        {
+          "letter": "B",
+          "text": "H₃O⁺"
+        },
+        {
+          "letter": "C",
+          "text": "NH₃"
+        },
+        {
+          "letter": "D",
+          "text": "NH₄⁺"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পানি প্রোটন দান করে এসিড ও প্রোটন নিয়ে ক্ষার হিসেবে কাজ করতে পারে, তাই এটি উভয়ধর্মী।",
+      "topic": "রাসায়নিক পরিবর্তন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-076",
+      "questionText": "শিখা পরীক্ষায় ব্যবহৃত কোবাল্ট ব্লু গ্লাস কোন আলো সম্পূর্ণ শোষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হালকা বেগুনি"
+        },
+        {
+          "letter": "B",
+          "text": "গোলাপী লাল"
+        },
+        {
+          "letter": "C",
+          "text": "সোনালি হলুদ"
+        },
+        {
+          "letter": "D",
+          "text": "নীলাভ সবুজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোবাল্ট ব্লু গ্লাস সোডিয়ামের সোনালি হলুদ বর্ণ শোষণ করে, ফলে পটাশিয়ামের বেগুনি বর্ণ দেখা যায়।",
+      "topic": "গুণগত রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-080",
+      "questionText": "মানবদেহে কোন ধাতুর আধিক্যে হিমোগ্লোবিনের উৎপাদন বাধাপ্রাপ্ত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "As"
+        },
+        {
+          "letter": "B",
+          "text": "Fe"
+        },
+        {
+          "letter": "C",
+          "text": "Cr"
+        },
+        {
+          "letter": "D",
+          "text": "Cd"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্যাডমিয়ামের বিষক্রিয়া শরীরে আয়রন বিপাক ও হিমোগ্লোবিন উৎপাদনে বাধা দেয়।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-081",
+      "questionText": "নিচের কোন বর্ণটি \"পরিবেশ দূষক\" এর প্রতীক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "O"
+        },
+        {
+          "letter": "B",
+          "text": "T"
+        },
+        {
+          "letter": "C",
+          "text": "C"
+        },
+        {
+          "letter": "D",
+          "text": "N"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (a) O ধরা হয়েছে।",
+      "topic": "পরীক্ষাগারে নিরাপত্তা",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-085",
+      "questionText": "ডেটলের মূল উপাদান কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরো-জাইলিন"
+        },
+        {
+          "letter": "B",
+          "text": "আইসোপ্রোপাইন অ্যালকোহল"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লোরাল"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরো-জাইলিনল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ডেটলের প্রধান সক্রিয় উপাদান ক্লোরো-জাইলিনল (chloroxylenol)।",
+      "topic": "প্রায়োগিক রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-091",
+      "questionText": "সোডিয়াম ক্লোরাইড দ্রবণের বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এর কণাগুলো কোন মাধ্যমে দৃশ্যমান"
+        },
+        {
+          "letter": "B",
+          "text": "এটি টিনডাল প্রভাব দেখায়"
+        },
+        {
+          "letter": "C",
+          "text": "এর ব্রাউনীয় গতি আছে"
+        },
+        {
+          "letter": "D",
+          "text": "মিশ্রণের স্থিতি সৃষ্টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (a) ধরা হয়েছে।",
+      "topic": "পরিবেশ রসায়ন",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

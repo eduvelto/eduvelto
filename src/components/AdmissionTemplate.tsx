@@ -510,13 +510,13 @@ export function buildAdmissionFaq(
     qEn: 'Is there negative marking?',
     aBn:
       profile?.negativeMarking === undefined
-        ? unverifiedBn
+        ? (profile?.negativeMarkingNoteBn ?? unverifiedBn)
         : profile.negativeMarking === null
           ? 'বিজ্ঞপ্তিতে নেগেটিভ মার্কিংয়ের উল্লেখ নেই।'
           : `হ্যাঁ — ভুল উত্তরে ${bnDigits(profile.negativeMarking)} নম্বর কাটা যায়।`,
     aEn:
       profile?.negativeMarking === undefined
-        ? unverifiedEn
+        ? (profile?.negativeMarkingNoteEn ?? unverifiedEn)
         : profile.negativeMarking === null
           ? 'The circular does not mention any negative marking.'
           : `Yes — ${profile.negativeMarking} mark is deducted per wrong answer.`,

@@ -1,0 +1,66 @@
+{
+  "slug": "admission-cu-general-science",
+  "bank": "admission",
+  "kind": "practice",
+  "exam": "CU",
+  "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+  "subject": "General Science",
+  "subjectBn": "সাধারণ বিজ্ঞান",
+  "count": 2,
+  "questions": [
+    {
+      "id": "PYQ-CU-654",
+      "questionText": "ই-মেইল ঠিকানায় '@' চিহ্ন সর্বপ্রথম কে ব্যবহার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিন্টন গ্রে সারফ"
+        },
+        {
+          "letter": "B",
+          "text": "রেমন্ড স্যামুয়েল টমলিনসন"
+        },
+        {
+          "letter": "C",
+          "text": "রবার্ট এলিয়ট কান"
+        },
+        {
+          "letter": "D",
+          "text": "লিওনার্ড ক্রেনরক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘রেমন্ড স্যামুয়েল টমলিনসন’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "আইসিটি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-655",
+      "questionText": "নিচের কোনটি সার্চ ইঞ্জিন নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Yahoo"
+        },
+        {
+          "letter": "B",
+          "text": "Bing"
+        },
+        {
+          "letter": "C",
+          "text": "Opera"
+        },
+        {
+          "letter": "D",
+          "text": "Google"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Opera’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "আইসিটি",
+      "difficulty": "medium",
+      "source": ""
+    }
+  ]
+}

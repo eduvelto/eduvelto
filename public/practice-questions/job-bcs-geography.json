@@ -6,8 +6,629 @@
   "examBn": "বিসিএস",
   "subject": "geography",
   "subjectBn": "geography",
-  "count": 38,
+  "count": 61,
   "questions": [
+    {
+      "id": "PYQ-BCS38-121",
+      "questionText": "‘পলল পাখা’ জাতীয় ভূমিরূপ গড়ে উঠে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাহাড়ের পাদদেশে"
+        },
+        {
+          "letter": "B",
+          "text": "নদীর নিম্ন অববাহিকায়"
+        },
+        {
+          "letter": "C",
+          "text": "নদীর উৎপত্তিস্থলে"
+        },
+        {
+          "letter": "D",
+          "text": "নদী মোহনায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘পাহাড়ের পাদদেশে’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-122",
+      "questionText": "‘সেন্দাই ফ্রেমওয়ার্ক ২০১৫-৩০’ হচ্ছে একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাপানের উন্নয়ন কৌশল"
+        },
+        {
+          "letter": "B",
+          "text": "সুনামি দুর্যোগের ঝুঁকি হ্রাস কৌশল"
+        },
+        {
+          "letter": "C",
+          "text": "দুর্যোগের ঝুঁকি হ্রাস কৌশল"
+        },
+        {
+          "letter": "D",
+          "text": "ভূমিকম্পের ঝুঁকি হ্রাস কৌশল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘দুর্যোগের ঝুঁকি হ্রাস কৌশল’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-123",
+      "questionText": "ভূতাত্ত্বিকভাবে বাংলাদেশের সবচেয়ে পুরাতন ভূমিরূপ গঠিত হয়:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টারশিয়ারী যুগে"
+        },
+        {
+          "letter": "B",
+          "text": "প্লািইস্টোসিন যুগে"
+        },
+        {
+          "letter": "C",
+          "text": "কোয়াটারনারী যুগে"
+        },
+        {
+          "letter": "D",
+          "text": "সাম্প্রতিক কালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘টারশিয়ারী যুগে’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-124",
+      "questionText": "বাংলাদেশের এফ. সি. ডি. আই প্রকল্পের উদ্দেশ্য:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বন্যা নিয়ন্ত্রণ"
+        },
+        {
+          "letter": "B",
+          "text": "পানি নিষ্কাশন"
+        },
+        {
+          "letter": "C",
+          "text": "পানি সেচ"
+        },
+        {
+          "letter": "D",
+          "text": "উপরের তিনটি (ক, খ ও গ)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘উপরের তিনটি (ক, খ ও গ)’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-125",
+      "questionText": "বাংলাদেশের জলবায়ু কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রান্তীয় ও উপক্রান্তীয় জলবায়ু"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রান্তীয় মৌসুমী জলবায়ু"
+        },
+        {
+          "letter": "C",
+          "text": "উপক্রান্তীয় জলবায়ু"
+        },
+        {
+          "letter": "D",
+          "text": "আর্দ্র ক্রান্তীয় জলবায়ু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ক্রান্তীয় মৌসুমী জলবায়ু’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-126",
+      "questionText": "নিচের কোন জেলাতে প্লাস্টোসিন চত্বরভূমি রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদপুর"
+        },
+        {
+          "letter": "B",
+          "text": "পিরোজপুর"
+        },
+        {
+          "letter": "C",
+          "text": "মাদারীপুর"
+        },
+        {
+          "letter": "D",
+          "text": "গাজীপুর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘গাজীপুর’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-127",
+      "questionText": "আফ্রিকার সাব-সাহারা অঞ্চলকে কী নামে অভিহিত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাভানা"
+        },
+        {
+          "letter": "B",
+          "text": "তুন্দ্রা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রেইরি"
+        },
+        {
+          "letter": "D",
+          "text": "সাহেল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘সাহেল’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-128",
+      "questionText": "কোনটি জলবায়ুর উপাদান নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উষ্ণতা"
+        },
+        {
+          "letter": "B",
+          "text": "আর্দ্রতা"
+        },
+        {
+          "letter": "C",
+          "text": "সমুদ্রস্রোত"
+        },
+        {
+          "letter": "D",
+          "text": "বায়ুপ্রবাহ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘সমুদ্রস্রোত’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-129",
+      "questionText": "নিচের কোন ভৌগোলিক এলাকাটি “রামসার সাইট” হিসেবে স্বীকৃত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রামসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "বগা লেইক (Lake)"
+        },
+        {
+          "letter": "C",
+          "text": "টাঙ্গুয়ার হাওর"
+        },
+        {
+          "letter": "D",
+          "text": "কাপ্তাই হ্রদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘টাঙ্গুয়ার হাওর’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-130",
+      "questionText": "কোনটি জলজ আবহাওয়াজনিত (hydor-meteorological) দুর্যোগ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভূমিকম্প"
+        },
+        {
+          "letter": "B",
+          "text": "ভূমিধস"
+        },
+        {
+          "letter": "C",
+          "text": "নদীভাঙ্গন"
+        },
+        {
+          "letter": "D",
+          "text": "ঘূর্ণিঝড়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘ভূমিকম্প’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS39-089",
+      "questionText": "২০১৮ সালের বিশ্ব পরিবেশ দিবসের প্রতিপাদ্য বিষয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাস্টিক দূষণকে পরাজিত করি"
+        },
+        {
+          "letter": "B",
+          "text": "সবুজ বিশ্ব গড়ে তুলি"
+        },
+        {
+          "letter": "C",
+          "text": "জলবায়ু উষ্ণতা প্রতিরোধ তহবিল গড়ি"
+        },
+        {
+          "letter": "D",
+          "text": "জলবায়ু উষ্ণতাকে রুখে দেই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘প্লাস্টিক দূষণকে পরাজিত করি’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS40-121",
+      "questionText": "নিম্নের কোনটি পাললিক শিলা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মার্বেল"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রানাইট"
+        },
+        {
+          "letter": "C",
+          "text": "নিস"
+        },
+        {
+          "letter": "D",
+          "text": "কয়লা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘কয়লা’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-122",
+      "questionText": "নিম্নের কোনটি বৃহৎ স্কেল মানচিত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ : ১০০,০০০"
+        },
+        {
+          "letter": "B",
+          "text": "১ : ১০,০০০"
+        },
+        {
+          "letter": "C",
+          "text": "১ : ১০০০,০০০"
+        },
+        {
+          "letter": "D",
+          "text": "১ : ২৫০০,০০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১ : ১০,০০০’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-123",
+      "questionText": "সমবৃষ্টিপাত সম্পন্ন স্থানসমূহকে যোগকারী রেখাকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আইসোহাইট"
+        },
+        {
+          "letter": "B",
+          "text": "আইসোথার্ম"
+        },
+        {
+          "letter": "C",
+          "text": "আইসোবার"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোহেলাইন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘আইসোহাইট’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-124",
+      "questionText": "বাংলাদেশের লাউয়াছড়া জাতীয় উদ্যান কি ধরণের বনভূমি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্রান্তীয় আর্দ্র পত্র পতনশীল জাতীয়"
+        },
+        {
+          "letter": "B",
+          "text": "পত্র পতনশীল জাতীয়"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যানগ্রোভ জাতীয়"
+        },
+        {
+          "letter": "D",
+          "text": "ক্রান্তীয় চিরহরিৎ, আধা-চিরহরিৎ জাতীয়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘ক্রান্তীয় চিরহরিৎ, আধা-চিরহরিৎ জাতীয়’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-125",
+      "questionText": "বাংলাদেশে সংঘটিত বন্যার রেকর্ড অনুযায়ী (১৯৭১-২০০৭) কোন সালের বন্যায় সবচেয়ে বেশী এলাকা প্লাবিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৪"
+        },
+        {
+          "letter": "B",
+          "text": "২০০৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৯৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১৯৮৮’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-126",
+      "questionText": "সার্ক দুর্যোগ ব্যবস্থাপনা কেন্দ্র কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলম্বো"
+        },
+        {
+          "letter": "B",
+          "text": "নয়া দিল্লি"
+        },
+        {
+          "letter": "C",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "D",
+          "text": "কাঠমুন্ডু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘নয়া দিল্লি’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-127",
+      "questionText": "নীচের কোনটি জলজ উদ্ভিদ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিজল"
+        },
+        {
+          "letter": "B",
+          "text": "করচ"
+        },
+        {
+          "letter": "C",
+          "text": "ডুমুর"
+        },
+        {
+          "letter": "D",
+          "text": "গজারী"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘গজারী’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-128",
+      "questionText": "নীচের কোনটি মানবসৃষ্ট আপদ (hazard) নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বায়ু দূষণ"
+        },
+        {
+          "letter": "B",
+          "text": "দুর্ভিক্ষ"
+        },
+        {
+          "letter": "C",
+          "text": "কালবৈশাখী (Norwester)"
+        },
+        {
+          "letter": "D",
+          "text": "মহামারী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘কালবৈশাখী (Norwester)’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-129",
+      "questionText": "বাংলাদেশের অর্থনৈতিক সেক্টরগুলোর মধ্যে কোন খাতে বেশী কর্মসংস্থান হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কৃষি খাত"
+        },
+        {
+          "letter": "B",
+          "text": "নির্মাণ খাত"
+        },
+        {
+          "letter": "C",
+          "text": "সেবা খাত"
+        },
+        {
+          "letter": "D",
+          "text": "শিল্প কারখানা খাত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘কৃষি খাত’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-130",
+      "questionText": "বাংলাদেশের উপকূলীয় সমভূমিতে বসবাসকারী জনগোষ্ঠী যে ধরণের বন্যা কবলীত হয় তার নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলোচ্ছ্বাসজনিত বন্যা"
+        },
+        {
+          "letter": "B",
+          "text": "নদীজ বন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "আকস্মিক বন্যা"
+        },
+        {
+          "letter": "D",
+          "text": "বৃষ্টিজনিত বন্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘জলোচ্ছ্বাসজনিত বন্যা’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS42-090",
+      "questionText": "কৃষিক্ষেত্রে রবি মৌসুম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্তিক- ফাল্গুন"
+        },
+        {
+          "letter": "B",
+          "text": "চৈত্র- বৈশাখ"
+        },
+        {
+          "letter": "C",
+          "text": "ভাদ্র- অগ্রহায়ণ"
+        },
+        {
+          "letter": "D",
+          "text": "শ্রাবণ- আশ্বিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘কার্তিক- ফাল্গুন’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-092",
+      "questionText": "কোনটি যমুনার উপনদী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিস্তা"
+        },
+        {
+          "letter": "B",
+          "text": "ধলেশ্বরী"
+        },
+        {
+          "letter": "C",
+          "text": "খোয়াই"
+        },
+        {
+          "letter": "D",
+          "text": "বংশী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘তিস্তা’। ভূগোলের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
     {
       "id": "PYQ-BCS43-121",
       "questionText": "বাংলাদেশের কোন জেলাটি কয়লা সমৃদ্ধ–",

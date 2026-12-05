@@ -1,0 +1,579 @@
+{
+  "slug": "job-bcs-general-knowledge",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bcs",
+  "examBn": "বিসিএস",
+  "subject": "general-knowledge",
+  "subjectBn": "general-knowledge",
+  "count": 21,
+  "questions": [
+    {
+      "id": "PYQ-BCS39-065",
+      "questionText": "ট্রাম্প–কিম শীর্ষ বৈঠকটি সিঙ্গাপুরের কোথায় অনুষ্ঠিত হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেনার আয়ল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "সেন্তোষা"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যারিনা বে"
+        },
+        {
+          "letter": "D",
+          "text": "ইষ্টানা আইল্যান্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘সেন্তোষা’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-067",
+      "questionText": "বিখ্যাত ‘ওয়াশিংটন কনসেনসাস‘ (Washington Consensus) কোন বিষয়ের সঙ্গে জড়িত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নয়া উদারতাবাদী অর্থনৈতিক নীতি বাস্তবায়ন"
+        },
+        {
+          "letter": "B",
+          "text": "আন্তর্জাতিক অভিবাসন নীতি"
+        },
+        {
+          "letter": "C",
+          "text": "অস্ত্র নিয়ন্ত্রণ"
+        },
+        {
+          "letter": "D",
+          "text": "আন্তর্জাতিক সন্ত্রাসবাদ দমন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘নয়া উদারতাবাদী অর্থনৈতিক নীতি বাস্তবায়ন’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-068",
+      "questionText": "মুক্তযুদ্ধের সময় নৌ কমান্ড গঠিত হয় কোন সেক্টর নিয়ে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১ নং সেক্টর"
+        },
+        {
+          "letter": "B",
+          "text": "৮ নং সেক্টর"
+        },
+        {
+          "letter": "C",
+          "text": "১০ নং সেক্টর"
+        },
+        {
+          "letter": "D",
+          "text": "৯ নং সেক্টর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১০ নং সেক্টর’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-070",
+      "questionText": "আধুনিক রাষ্ট্রব্যবস্থা উদ্ভবের সময়কাল কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬০০-১৮০০ সাল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাচীন গ্রীস সময়কাল"
+        },
+        {
+          "letter": "C",
+          "text": "প্রথম বিশ্বযুদ্ধ পরবর্তীকাল"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাচীন রোম শাসনকাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১৬০০-১৮০০ সাল’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-074",
+      "questionText": "৯২ বছর বয়সী মালয়েশিয়ার প্রধানমন্ত্রী মাহাথির মোহাম্মদ এর রাজনৈতিক জোট হচ্ছে ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউএমএনও"
+        },
+        {
+          "letter": "B",
+          "text": "পাকাতান- হারাপান"
+        },
+        {
+          "letter": "C",
+          "text": "বারিসান ন্যাশনাল"
+        },
+        {
+          "letter": "D",
+          "text": "পাটি পেরিকাতান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘পাকাতান- হারাপান’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-076",
+      "questionText": "মেসোপটেমীয় সভ্যতা গড়ে উঠেছিল কোথায় ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হোয়াংহো নদীর তীরে"
+        },
+        {
+          "letter": "B",
+          "text": "ইয়াংসিকিয়াং নদীর তীরে"
+        },
+        {
+          "letter": "C",
+          "text": "টাইগ্রীস ও ইউফ্রেটিস নদীর তীরে"
+        },
+        {
+          "letter": "D",
+          "text": "নীলনদের তীরে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘টাইগ্রীস ও ইউফ্রেটিস নদীর তীরে’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-078",
+      "questionText": "বাইজেনটাইন (Byzantine) সাম্রাজ্যের রাজধানী ছিল কোন নগরী ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিসবন"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারিস"
+        },
+        {
+          "letter": "C",
+          "text": "কনস্টান্টিনোপল"
+        },
+        {
+          "letter": "D",
+          "text": "ভিয়েনা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘কনস্টান্টিনোপল’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-079",
+      "questionText": "ফলকেটিং (Folketing) কোন দেশের আইনসভা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেলজিয়াম"
+        },
+        {
+          "letter": "B",
+          "text": "ডেনমার্ক"
+        },
+        {
+          "letter": "C",
+          "text": "নরওয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "ফিনল্যান্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘ডেনমার্ক’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-083",
+      "questionText": "ন্যাশনাল লীগ ফর ডেমোক্রেসি কোন দেশের রাজনৈতিক দল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিয়ানমার"
+        },
+        {
+          "letter": "B",
+          "text": "মালয়েশিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত"
+        },
+        {
+          "letter": "D",
+          "text": "থাইল্যান্ড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘মিয়ানমার’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-085",
+      "questionText": "সাম্প্রতিক কাতার সংকটের সময় কোন দেশটি কাতারের সাথে কূটনৈতিক সম্পর্ক ছিন্ন করে নাই ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাহরাইন"
+        },
+        {
+          "letter": "B",
+          "text": "কুয়েত"
+        },
+        {
+          "letter": "C",
+          "text": "সংযুক্ত আরব আমিরাত"
+        },
+        {
+          "letter": "D",
+          "text": "মিশর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘কুয়েত’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS39-091",
+      "questionText": "কোন সালে হিটলার জার্মান চ্যান্সেলর নিযুক্ত হন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৩৪"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৩১"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৩২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১৯৩৩’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "39th BCS Special Preliminary, 2018"
+    },
+    {
+      "id": "PYQ-BCS42-064",
+      "questionText": "নওগাঁ জেলার পাহাপুরে অবস্থিত ‘সোমপুর বিহার‘ এর প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গোপাল"
+        },
+        {
+          "letter": "B",
+          "text": "ধর্মপাল"
+        },
+        {
+          "letter": "C",
+          "text": "মহীপাল"
+        },
+        {
+          "letter": "D",
+          "text": "বিগ্রহপাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘মহীপাল’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-073",
+      "questionText": "ভারতে বছরের কোন দিনটি সিভিল সার্ভিস দিবস (Civil Service Day) হিসেবে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১ এপ্রিল"
+        },
+        {
+          "letter": "B",
+          "text": "২ অক্টোবর"
+        },
+        {
+          "letter": "C",
+          "text": "২৬ জানুয়ারি"
+        },
+        {
+          "letter": "D",
+          "text": "১০ মে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘২১ এপ্রিল’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-075",
+      "questionText": "১৯৭১ সালে ‘The Concert for Bangladesh’ কোথায় অনুষ্ঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "কলকাতা"
+        },
+        {
+          "letter": "C",
+          "text": "লন্ডন"
+        },
+        {
+          "letter": "D",
+          "text": "নিউইয়র্ক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘নিউইয়র্ক’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-078",
+      "questionText": "Global Vaccine Summit অনুষ্ঠিত হয়–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ মে ২০২০"
+        },
+        {
+          "letter": "B",
+          "text": "৪ জুন ২০২০"
+        },
+        {
+          "letter": "C",
+          "text": "৬ জুলাই ২০২০"
+        },
+        {
+          "letter": "D",
+          "text": "৮ আগস্ট ২০২০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘৪ জুন ২০২০’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-082",
+      "questionText": "কার্টাগেনা প্রটোকল কোন সালে স্বাক্ষরিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০০ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "২০০১ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "২০০৩ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "২০০৫ সালে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘২০০০ সালে’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-083",
+      "questionText": "কোনটি “Bretton Woods Institutions” এর অন্তর্ভুক্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IDB"
+        },
+        {
+          "letter": "B",
+          "text": "IMF"
+        },
+        {
+          "letter": "C",
+          "text": "WTO"
+        },
+        {
+          "letter": "D",
+          "text": "ADB"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘IMF’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-084",
+      "questionText": "সম্প্রতি (সেপ্টেম্বর ২০২০) কোন অঞ্চলের নিয়ন্ত্রণ নিয়ে আজারবাইজান ও আর্মেনিয়ার মাঝে সংঘর্ষ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্টসাখ প্রজাতন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "নীগর্নো-কারাবাখ"
+        },
+        {
+          "letter": "C",
+          "text": "ইয়েরেভান"
+        },
+        {
+          "letter": "D",
+          "text": "নাকাৰ্চভন ছিটমহল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘নীগর্নো-কারাবাখ’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-086",
+      "questionText": "ব্রিটিশ কৃষি বিপ্লব কখন সংঘটিত হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উনবিংশ শতাব্দীতে"
+        },
+        {
+          "letter": "B",
+          "text": "অষ্টাদশ শতাব্দীতে"
+        },
+        {
+          "letter": "C",
+          "text": "ষোড়শ শতাব্দীতে"
+        },
+        {
+          "letter": "D",
+          "text": "চতুর্দশ শতাব্দীতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘উনবিংশ শতাব্দীতে’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-093",
+      "questionText": "কোন দেশটি সম্প্রতি ইসরাইলের সাথে কূটনৈতিক সম্পর্ক স্থাপন করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৌদিআরব"
+        },
+        {
+          "letter": "B",
+          "text": "কুয়েত"
+        },
+        {
+          "letter": "C",
+          "text": "সংযুক্ত আরব আমিরাত"
+        },
+        {
+          "letter": "D",
+          "text": "ওমান"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘সংযুক্ত আরব আমিরাত’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    },
+    {
+      "id": "PYQ-BCS42-096",
+      "questionText": "আধুনিক মেধাভিত্তিক সিভিল সার্ভিস এর উন্মেষ ঘটে কোন দেশ হতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাজ্য"
+        },
+        {
+          "letter": "B",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "C",
+          "text": "চীন"
+        },
+        {
+          "letter": "D",
+          "text": "ভারত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘চীন’। সাধারণ জ্ঞানের তথ্য অনুযায়ী এটিই সঠিক উত্তর।",
+      "topic": "সাধারণ জ্ঞান ও অন্যান্য",
+      "difficulty": "medium",
+      "source": "42nd BCS Special Preliminary, 2021"
+    }
+  ]
+}

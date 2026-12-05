@@ -6,7 +6,7 @@
   "examBn": "মেডিকেল ভর্তি",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 20,
+  "count": 49,
   "questions": [
     {
       "id": "ADMQ-MED091",
@@ -547,6 +547,789 @@
       "topic": "Preposition",
       "difficulty": "medium",
       "source": "BMDC Admission Policy for MBBS/BDS 2025-26 (dgme.gov.bd / DGHS) — 100 MCQ, 75 min, -0.25 per wrong answer, pass 40; Biology 30, Chemistry 25, Physics 15, English 15, General Knowledge 15"
+    },
+    {
+      "id": "PYQ-MED-101",
+      "questionText": "Which one of the following is an abstract noun?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "child"
+        },
+        {
+          "letter": "B",
+          "text": "childhood"
+        },
+        {
+          "letter": "C",
+          "text": "family"
+        },
+        {
+          "letter": "D",
+          "text": "boy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "childhood কোনো অবস্থাকে বোঝায়, যা ধরা-ছোঁয়া যায় না; তাই এটি abstract noun।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-127",
+      "questionText": "The antonym of the word 'impediment' is:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "helpful"
+        },
+        {
+          "letter": "B",
+          "text": "hindrance"
+        },
+        {
+          "letter": "C",
+          "text": "obstacle"
+        },
+        {
+          "letter": "D",
+          "text": "useful"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (d) useful ধরা হয়েছে।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-129",
+      "questionText": "\"Call it a day\" means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "spend the time"
+        },
+        {
+          "letter": "B",
+          "text": "open an event"
+        },
+        {
+          "letter": "C",
+          "text": "finish work"
+        },
+        {
+          "letter": "D",
+          "text": "fix an appointment"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "“Call it a day” ইডিয়মের অর্থ সেদিনের মতো কাজ শেষ করা।",
+      "topic": "ইডিয়ম ও ফ্রেজ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-136",
+      "questionText": "Which one of the following is an example of an indefinite pronoun?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "such"
+        },
+        {
+          "letter": "B",
+          "text": "either"
+        },
+        {
+          "letter": "C",
+          "text": "this"
+        },
+        {
+          "letter": "D",
+          "text": "any"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "any কোনো নির্দিষ্ট ব্যক্তি বা বস্তুকে নির্দেশ করে না, তাই এটি indefinite pronoun।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-142",
+      "questionText": "Select the correct word to fill up the gap: \"He complained to me ____ your conduct.\"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "about"
+        },
+        {
+          "letter": "D",
+          "text": "of"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কারো আচরণের বিষয়ে অভিযোগ করতে complain about ব্যবহৃত হয়।",
+      "topic": "উপযুক্ত প্রিপজিশন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-143",
+      "questionText": "Choose the correct one: \"I came to England ____ English\".",
+      "options": [
+        {
+          "letter": "A",
+          "text": "to learn"
+        },
+        {
+          "letter": "B",
+          "text": "for to learn"
+        },
+        {
+          "letter": "C",
+          "text": "to learning"
+        },
+        {
+          "letter": "D",
+          "text": "for learning"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তরমালা অনুযায়ী সঠিক উত্তর (b) “for to learn” ধরা হয়েছে; তবে উদ্দেশ্য বোঝাতে সাধারণত “to learn” ব্যবহৃত হয়।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-148",
+      "questionText": "Few men are free from faults. Here 'few' means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "none"
+        },
+        {
+          "letter": "B",
+          "text": "hardly any"
+        },
+        {
+          "letter": "C",
+          "text": "some"
+        },
+        {
+          "letter": "D",
+          "text": "not much"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নেতিবাচক অর্থে few মানে “নেই বললেই চলে”, অর্থাৎ hardly any।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-150",
+      "questionText": "What is the correct indirect form of: He said, \"You had better see a doctor\"?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He advised me to see a doctor"
+        },
+        {
+          "letter": "B",
+          "text": "He advised that he should see a doctor"
+        },
+        {
+          "letter": "C",
+          "text": "He suggested that he had seen a doctor"
+        },
+        {
+          "letter": "D",
+          "text": "He proposed to see a doctor"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "“had better” পরামর্শ বোঝায়, তাই indirect রূপে advised ব্যবহৃত হয়।",
+      "topic": "ভয়েস, ন্যারেশন ও রূপান্তর",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-154",
+      "questionText": "The synonym of the word 'anarchy' is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "discipline"
+        },
+        {
+          "letter": "B",
+          "text": "lawlessness"
+        },
+        {
+          "letter": "C",
+          "text": "placidity"
+        },
+        {
+          "letter": "D",
+          "text": "serenity"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "anarchy মানে অরাজকতা বা আইনশৃঙ্খলার অভাব, যার সমার্থক lawlessness।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-156",
+      "questionText": "Choose the word which never has a plural form:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Information"
+        },
+        {
+          "letter": "B",
+          "text": "Mouse"
+        },
+        {
+          "letter": "C",
+          "text": "Woman"
+        },
+        {
+          "letter": "D",
+          "text": "Inventor"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "information একটি uncountable noun, এর কোনো plural রূপ হয় না।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-160",
+      "questionText": "We work every day except Friday. What part of speech is 'except'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "adjective"
+        },
+        {
+          "letter": "B",
+          "text": "conjunction"
+        },
+        {
+          "letter": "C",
+          "text": "adverb"
+        },
+        {
+          "letter": "D",
+          "text": "preposition"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে except “শুক্রবার ব্যতীত” অর্থে নামের আগে বসেছে, তাই এটি preposition।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-170",
+      "questionText": "Choose the correct sentence:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I do need some furnitures"
+        },
+        {
+          "letter": "B",
+          "text": "I need a few furniture"
+        },
+        {
+          "letter": "C",
+          "text": "I need a few furnitures"
+        },
+        {
+          "letter": "D",
+          "text": "I do not need furniture"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উত্তরমালা অনুযায়ী সঠিক উত্তর (b) “I need a few furniture” ধরা হয়েছে; তবে furniture uncountable noun, তাই “a few furniture” ব্যাকরণগতভাবে শুদ্ধ নয়।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-177",
+      "questionText": "Find out the mis-spelled word:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "suggestive"
+        },
+        {
+          "letter": "B",
+          "text": "symbolic"
+        },
+        {
+          "letter": "C",
+          "text": "symetery"
+        },
+        {
+          "letter": "D",
+          "text": "scintillating"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "symmetry শব্দের সঠিক বানানে দুটি m থাকে; “symetery” বানানটি ভুল।",
+      "topic": "বানান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-179",
+      "questionText": "What does the phrase \"keep your chin up\" mean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "be cheerful"
+        },
+        {
+          "letter": "B",
+          "text": "be brave"
+        },
+        {
+          "letter": "C",
+          "text": "be careful"
+        },
+        {
+          "letter": "D",
+          "text": "be smart"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "“keep your chin up” মানে কঠিন সময়েও সাহস না হারানো।",
+      "topic": "ইডিয়ম ও ফ্রেজ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-003",
+      "questionText": "Which of the following sentences is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Can you run as fast as he could?"
+        },
+        {
+          "letter": "B",
+          "text": "Can you run as fast as he runs?"
+        },
+        {
+          "letter": "C",
+          "text": "Can you run as fast as he?"
+        },
+        {
+          "letter": "D",
+          "text": "Can you run as fast as he can?"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "as...as তুলনায় পূর্ণাঙ্গ clause বসে, তাই “Can you run as fast as he can?” শুদ্ধ।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-005",
+      "questionText": "If you succeed, I shall be happy. The correct simple form of the sentence is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I am happy when you succeed."
+        },
+        {
+          "letter": "B",
+          "text": "I am happy for your success."
+        },
+        {
+          "letter": "C",
+          "text": "Your success makes me happy."
+        },
+        {
+          "letter": "D",
+          "text": "Your success will make me happy."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Simple বাক্যে একটি মাত্র finite verb থাকে; ভবিষ্যৎ অর্থ ধরে রাখতে “Your success will make me happy” সঠিক।",
+      "topic": "ভয়েস, ন্যারেশন ও রূপান্তর",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-007",
+      "questionText": "Which of the following is the active form of the statement; \"My book has been lost by me.\"?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I had lost my book."
+        },
+        {
+          "letter": "B",
+          "text": "I lost my book."
+        },
+        {
+          "letter": "C",
+          "text": "I have lost my book."
+        },
+        {
+          "letter": "D",
+          "text": "A book of mine is lost."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Passive বাক্যটি Present Perfect-এ আছে, তাই Active রূপ “I have lost my book”।",
+      "topic": "ভয়েস, ন্যারেশন ও রূপান্তর",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-013",
+      "questionText": "Which of the following is the passive form of the statement: \"You have to admit this.\"-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You are to have admitted this."
+        },
+        {
+          "letter": "B",
+          "text": "This has to be admitted by you."
+        },
+        {
+          "letter": "C",
+          "text": "This had to be admitted by you."
+        },
+        {
+          "letter": "D",
+          "text": "This is to be admitted by you."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "have to যুক্ত বাক্যের Passive গঠন has to be + V3, তাই “This has to be admitted by you”।",
+      "topic": "ভয়েস, ন্যারেশন ও রূপান্তর",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-022",
+      "questionText": "The word 'anybody' is an example of-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "distributive pronoun"
+        },
+        {
+          "letter": "B",
+          "text": "relative pronoun"
+        },
+        {
+          "letter": "C",
+          "text": "reciprocal pronoun"
+        },
+        {
+          "letter": "D",
+          "text": "indefinite pronoun"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "anybody কোনো নির্দিষ্ট ব্যক্তিকে বোঝায় না, তাই এটি indefinite pronoun।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-041",
+      "questionText": "The chairperson ...... Complete the sentence with the parts given below:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gave a good speech"
+        },
+        {
+          "letter": "B",
+          "text": "uttered a good speech"
+        },
+        {
+          "letter": "C",
+          "text": "pronounced a good speech"
+        },
+        {
+          "letter": "D",
+          "text": "made a good speech"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বক্তৃতা দেওয়ার ক্ষেত্রে সঠিক collocation হলো make a speech।",
+      "topic": "ইডিয়ম ও ফ্রেজ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-045",
+      "questionText": "He got the price ...... hard work. Complete the sentence with the parts given below:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by dint of"
+        },
+        {
+          "letter": "B",
+          "text": "by engaging in"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "by using"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "by dint of অর্থ “বদৌলতে”; কঠোর পরিশ্রমের বদৌলতে সে পুরস্কার পেয়েছে।",
+      "topic": "ইডিয়ম ও ফ্রেজ",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-052",
+      "questionText": "Complete the sentence with one of the words given below: You may accept the gift ...... you may refuse it.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "or"
+        },
+        {
+          "letter": "B",
+          "text": "and"
+        },
+        {
+          "letter": "C",
+          "text": "but"
+        },
+        {
+          "letter": "D",
+          "text": "as"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুটি বিকল্পের মধ্যে একটি বেছে নিতে or conjunction ব্যবহৃত হয়।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-059",
+      "questionText": "The sentence \"He seems to have acted rightly\" is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Past Continuous"
+        },
+        {
+          "letter": "B",
+          "text": "Simple Past"
+        },
+        {
+          "letter": "C",
+          "text": "Past Perfect"
+        },
+        {
+          "letter": "D",
+          "text": "Perfect infinitive"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "to have + past participle গঠনকে perfect infinitive বলে।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-070",
+      "questionText": "The term 'Bravo' is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a conjunction"
+        },
+        {
+          "letter": "B",
+          "text": "an interjection"
+        },
+        {
+          "letter": "C",
+          "text": "an adverb"
+        },
+        {
+          "letter": "D",
+          "text": "a preposition"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Bravo প্রশংসা বা আবেগ প্রকাশ করে, তাই এটি interjection।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-073",
+      "questionText": "I have a cow which is red. The principal clause in the sentence is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "which is red"
+        },
+        {
+          "letter": "B",
+          "text": "cow which is red"
+        },
+        {
+          "letter": "C",
+          "text": "I have a cow"
+        },
+        {
+          "letter": "D",
+          "text": "a cow which is red"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "“I have a cow” অংশটি নিজে অর্থ প্রকাশ করতে পারে, তাই এটিই principal clause।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-075",
+      "questionText": "The adverb of the noun rotation is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rotary"
+        },
+        {
+          "letter": "B",
+          "text": "rotating"
+        },
+        {
+          "letter": "C",
+          "text": "rotationally"
+        },
+        {
+          "letter": "D",
+          "text": "rotational"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "rotation থেকে rotational (adjective), তার সঙ্গে -ly যোগে adverb rotationally হয়।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-077",
+      "questionText": "Complete the sentence as generic by words given below: ...... Bengalis are intelligent.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All"
+        },
+        {
+          "letter": "B",
+          "text": "Most"
+        },
+        {
+          "letter": "C",
+          "text": "Some"
+        },
+        {
+          "letter": "D",
+          "text": "The"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উত্তরমালা অনুযায়ী এই প্রশ্নের সঠিক উত্তর (c) Some ধরা হয়েছে।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-078",
+      "questionText": "He ...... when the teacher entered the room. Complete the sentence with the parts given below:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will have studied"
+        },
+        {
+          "letter": "B",
+          "text": "had studied"
+        },
+        {
+          "letter": "C",
+          "text": "was studying"
+        },
+        {
+          "letter": "D",
+          "text": "has studied"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অতীতে একটি কাজ চলছিল এমন সময় অন্য কাজ ঘটলে Past Continuous + Simple Past ব্যবহৃত হয়।",
+      "topic": "ইংরেজি ব্যাকরণ ও শুদ্ধ বাক্য",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-MED-094",
+      "questionText": "The word 'artisan' means-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "an artist"
+        },
+        {
+          "letter": "B",
+          "text": "a producer"
+        },
+        {
+          "letter": "C",
+          "text": "a crafts person"
+        },
+        {
+          "letter": "D",
+          "text": "a craft"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "artisan বলতে দক্ষ হস্তশিল্পী বা crafts person বোঝায়।",
+      "topic": "সমার্থক ও বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

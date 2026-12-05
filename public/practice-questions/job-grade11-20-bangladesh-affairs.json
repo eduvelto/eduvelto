@@ -1,0 +1,1497 @@
+{
+  "slug": "job-grade11-20-bangladesh-affairs",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "bangladesh-affairs",
+  "subjectBn": "bangladesh-affairs",
+  "count": 55,
+  "questions": [
+    {
+      "id": "PYQ-BEZA-104",
+      "questionText": "নিচের কোনটিতে বিরামচিহ্ন যথাযথভাবে ব্যবহৃত হয়নি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিসেম্বর ১৬, ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "২৬ মার্চ, ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "পয়লা বৈশাখ, চৌদ্দশত সাত"
+        },
+        {
+          "letter": "D",
+          "text": "ঢাকা, ২১ ফেব্রুয়ারি ১৯৫২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ঢাকা, ২১ ফেব্রুয়ারি ১৯৫২’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-157",
+      "questionText": "বাংলাদেশের প্রথম পঞ্চবার্ষিক পরিকল্পনা (First five year plan) কোন মেয়াদকালের জন্য প্রযোজ্য ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৯২-১৯৯৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৭৩-১৯৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৭৪-১৯৭৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭৫-১৯৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৯৭৩-১৯৭৮’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-158",
+      "questionText": "বাংলাদেশের আর্থিক বছর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জানুয়ারি-ডিসেম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "ডিসেম্বর-জানুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "জুন-জুলাই"
+        },
+        {
+          "letter": "D",
+          "text": "জুলাই-জুন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘জুলাই-জুন’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-173",
+      "questionText": "‘বাংলাদেশের স্বাধীনতা যুদ্ধ : দলিলপত্র’ কে সম্পাদনা করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ড. আনিসুজ্জামান"
+        },
+        {
+          "letter": "B",
+          "text": "ড. আনোয়ার হোসেন"
+        },
+        {
+          "letter": "C",
+          "text": "হাসান হাফিজুর রহমান"
+        },
+        {
+          "letter": "D",
+          "text": "ড. মুনতাসির মামুন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘হাসান হাফিজুর রহমান’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-174",
+      "questionText": "সংবিধানের কোন অনুচ্ছেদে রিট আবেদন করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০১"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১০২"
+        },
+        {
+          "letter": "D",
+          "text": "১০৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১০২’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-181",
+      "questionText": "‘পদ্মা সেতু’ কোন দুটি জেলাকে সংযুক্ত করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুন্সিগঞ্জ ও মাদারীপুর।"
+        },
+        {
+          "letter": "B",
+          "text": "শরীয়তপুর ও মুন্সিগঞ্জ।"
+        },
+        {
+          "letter": "C",
+          "text": "মাদারীপুর ও শরীয়তপুর।"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নয়।"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘শরীয়তপুর ও মুন্সিগঞ্জ।’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-184",
+      "questionText": "‘সোয়াচ অব নো গ্রাউন্ড’ কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নাফ নদীতে"
+        },
+        {
+          "letter": "B",
+          "text": "যমুনা নদীতে"
+        },
+        {
+          "letter": "C",
+          "text": "সন্দ্বীপ চ্যানেলে"
+        },
+        {
+          "letter": "D",
+          "text": "বঙ্গোপসাগর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বঙ্গোপসাগর’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-194",
+      "questionText": "কে বায়ান্নর ভাষা আন্দোলনে শহিদ নন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সালাম"
+        },
+        {
+          "letter": "B",
+          "text": "জব্বার"
+        },
+        {
+          "letter": "C",
+          "text": "বরকত"
+        },
+        {
+          "letter": "D",
+          "text": "আসাদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘আসাদ’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-196",
+      "questionText": "বঙ্গবন্ধু শেখ মুজিব শিল্পনগরটি কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেনী"
+        },
+        {
+          "letter": "B",
+          "text": "কক্সবাজার"
+        },
+        {
+          "letter": "C",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "a এবং c"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘a এবং c’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-204",
+      "questionText": "জাতীয় শোক দিবস-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ আগস্ট"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর"
+        },
+        {
+          "letter": "D",
+          "text": "২১ ফেব্রুয়ারি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৫ আগস্ট’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-219",
+      "questionText": "২০২৪ সালে অনুষ্ঠিত জাতীয় সংসদ নির্বাচন কত তম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "১১"
+        },
+        {
+          "letter": "C",
+          "text": "১৩"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১২’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-DGNM20-006",
+      "questionText": "How many sectors were created to conduct our liberation war?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ten"
+        },
+        {
+          "letter": "B",
+          "text": "eleven"
+        },
+        {
+          "letter": "C",
+          "text": "seven"
+        },
+        {
+          "letter": "D",
+          "text": "twelve"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১৯৭১ সালের মুক্তিযুদ্ধ সুসংগঠিতভাবে পরিচালনার জন্য সারা দেশকে ১১টি (eleven) সেক্টরে ভাগ করা হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-010",
+      "questionText": "বাংলাদেশ কোন সালে প্রথম LNG আমদানী করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১৬ সাল"
+        },
+        {
+          "letter": "B",
+          "text": "২০১৮ সাল"
+        },
+        {
+          "letter": "C",
+          "text": "২০১৯ সাল"
+        },
+        {
+          "letter": "D",
+          "text": "২০১২ সাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশ ২০১৮ সালে প্রথম তরলীকৃত প্রাকৃতিক গ্যাস (Liquefied Natural Gas, LNG) আমদানি করে। কাতার থেকে আনা এই গ্যাস কক্সবাজারের মহেশখালীতে বসানো ভাসমান টার্মিনালে (FSRU) নামানো হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-013",
+      "questionText": "কঠিন শিলা বাংলাদেশের কোন খনি থেকে উত্তোলিত হচ্ছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধ্যপাড়া কঠিন শিলা খনি"
+        },
+        {
+          "letter": "B",
+          "text": "জয়পুরহাট এর চুনাপাথর খনি"
+        },
+        {
+          "letter": "C",
+          "text": "বিছানাকান্দি পাথর মহাল"
+        },
+        {
+          "letter": "D",
+          "text": "তাহিরপুর এর চুনাপাথর খনি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশে কঠিন শিলা (Hard Rock) উত্তোলিত হয় দিনাজপুর জেলার পার্বতীপুর উপজেলার মধ্যপাড়া কঠিন শিলা খনি থেকে।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-016",
+      "questionText": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানে মােট কয়টি অনুচ্ছেদ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৩ টি"
+        },
+        {
+          "letter": "B",
+          "text": "২২ টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪ টি"
+        },
+        {
+          "letter": "D",
+          "text": "৯০ টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৫৩ টি’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-040",
+      "questionText": "ভৈরব নদী বন্দর কোন নদীর তীরে অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ্মা"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "C",
+          "text": "কুশিয়ারা"
+        },
+        {
+          "letter": "D",
+          "text": "যমুনা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভৈরব নদী বন্দর কিশোরগঞ্জ জেলার ভৈরব উপজেলায় মেঘনা নদীর তীরে অবস্থিত। নদীর অপর তীরে ব্রাহ্মণবাড়িয়া জেলার আশুগঞ্জ।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-043",
+      "questionText": "বাংলাদেশের পদ্মা নদী কোথায় যমুনা নদীর সাথে মিলিত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদপুর"
+        },
+        {
+          "letter": "B",
+          "text": "আরিচা"
+        },
+        {
+          "letter": "C",
+          "text": "ভোলা"
+        },
+        {
+          "letter": "D",
+          "text": "বরিশাল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশে পদ্মা ও যমুনা নদী আরিচা-গোয়ালন্দ এলাকায় মিলিত হয়েছে। আরিচা মানিকগঞ্জ জেলার শিবালয় উপজেলায় পড়ে, আর অপর পাশে রাজবাড়ীর গোয়ালন্দ।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-044",
+      "questionText": "আসাদ গেট কোন ঐতিহাসিক ঘটনার সাথে সম্পর্কিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৫২ সালের ভাষা আন্দোলন"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৬৬ সালের ছয়দফা আন্দোলন"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৬৯ সালের গণঅভ্যুত্থান"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৭১ এর মুক্তিযুদ্ধ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৯৬৯ সালের গণঅভ্যুত্থানের সময় ২০ জানুয়ারি ঢাকা বিশ্ববিদ্যালয়ের ছাত্র আসাদুজ্জামান পুলিশের গুলিতে নিহত হন।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-045",
+      "questionText": "বঙ্গবন্ধু স্যাটেলাইট কবে উৎক্ষেপন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ মার্চ, ২০১৮"
+        },
+        {
+          "letter": "B",
+          "text": "১১ মে, ২০১৮"
+        },
+        {
+          "letter": "C",
+          "text": "৬ জুন, ২০১৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৬ ডিসেম্বর, ২০১৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১১ মে, ২০১৮’। বঙ্গবন্ধু স্যাটেলাইট-১ ২০১৮ সালের ১১ মে (যুক্তরাষ্ট্রের স্থানীয় সময়) ফ্লোরিডার কেপ ক্যানাভেরাল অঞ্চলে অবস্থিত কেনেডি স্পেস সেন্টার থেকে উৎক্ষেপণ করা হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-DGNM20-055",
+      "questionText": "বাংলাদেশের কোন কয়লা খনি হতে কয়লা উত্তোলন হচ্ছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীঘিপাড়া"
+        },
+        {
+          "letter": "B",
+          "text": "দীঘিপাড়া"
+        },
+        {
+          "letter": "C",
+          "text": "বড়পুকুরিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "খালাসপীর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশে বর্তমানে যে কয়লাখনি থেকে কয়লা তোলা হচ্ছে, সেটি বড়পুকুরিয়া। এটি দিনাজপুর জেলার পার্বতীপুর উপজেলায় অবস্থিত এবং ১৯৮৫ সালে আবিষ্কৃত হয়।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-PGCL23CO-033",
+      "questionText": "বাংলাদেশের সবচেয়ে বেশি বিনিয়োগ করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাপান"
+        },
+        {
+          "letter": "B",
+          "text": "চীন"
+        },
+        {
+          "letter": "C",
+          "text": "ভারত"
+        },
+        {
+          "letter": "D",
+          "text": "যুক্তরাষ্ট্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিশ্ব বিনিয়োগ প্রতিবেদন ২০২৩: প্রতিবেদন প্রকাশ করে- UNCTAD, বিনিয়োগ প্রাপ্তিতে শীর্ষ দেশ- ১. যুক্তরাষ্ট্র, ২. চীন, ৩. সিঙ্গাপুর।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PWD-055",
+      "questionText": "ফারাক্কা বাঁধ কোন নদীর উপর নির্মিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পদ্মা"
+        },
+        {
+          "letter": "B",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "C",
+          "text": "যমুনা"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রহ্মপুত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘পদ্মা’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-056",
+      "questionText": "মুক্তিযুদ্ধ যাদুঘর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "ঢাকায়"
+        },
+        {
+          "letter": "C",
+          "text": "খুলনায়"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহীতে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ঢাকায়’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-060",
+      "questionText": "বাংলাদেশের জাতীয় পশু কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গরু"
+        },
+        {
+          "letter": "B",
+          "text": "ঘোড়া"
+        },
+        {
+          "letter": "C",
+          "text": "হরিণ"
+        },
+        {
+          "letter": "D",
+          "text": "বাঘ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বাঘ’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-062",
+      "questionText": "বাংলাদেশের অস্থায়ী সরকার কোথায় গঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মুজিবনগর"
+        },
+        {
+          "letter": "B",
+          "text": "কোলকাতা"
+        },
+        {
+          "letter": "C",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "D",
+          "text": "আগরতলায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মুজিবনগর’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-063",
+      "questionText": "জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমানরে স্বদেশ প্রত্যাবর্তন দিবস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ জানুয়ারি"
+        },
+        {
+          "letter": "B",
+          "text": "১০ জানুয়ারি"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ জানুয়ারি"
+        },
+        {
+          "letter": "D",
+          "text": "২০ জানুয়ারি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১০ জানুয়ারি’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-065",
+      "questionText": "এক দিনের আন্তর্জাতিক ক্রিকেটে বিশ্বে বাংলাদেশের স্থান কততম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঞ্চম"
+        },
+        {
+          "letter": "B",
+          "text": "৬ষ্ঠ"
+        },
+        {
+          "letter": "C",
+          "text": "৭ম"
+        },
+        {
+          "letter": "D",
+          "text": "অষ্টম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৭ম’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-072",
+      "questionText": "জার্মানির চ্যান্সেলারের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এ্যাঞ্জেলা মার্কেল"
+        },
+        {
+          "letter": "B",
+          "text": "ইম্যানুয়াল ম্যাখরো"
+        },
+        {
+          "letter": "C",
+          "text": "রিসেপ এরদোগান"
+        },
+        {
+          "letter": "D",
+          "text": "ভ্লাদিমির পুতিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘এ্যাঞ্জেলা মার্কেল’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-073",
+      "questionText": "বাংলাদেশে জাতীয় শিশু দিবস কোন তারিখে পালিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ মার্চ"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ মার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "১৮ মার্চ"
+        },
+        {
+          "letter": "D",
+          "text": "১৯ মার্চ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৭ মার্চ’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-074",
+      "questionText": "জাতীয় শোক দিবস কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ আগস্ট"
+        },
+        {
+          "letter": "B",
+          "text": "১০ আগস্ট"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ আগস্ট"
+        },
+        {
+          "letter": "D",
+          "text": "২০ আগস্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৫ আগস্ট’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-075",
+      "questionText": "বাংলাদেশের প্রধান সমুদ্র বন্দর কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "মংলা"
+        },
+        {
+          "letter": "C",
+          "text": "নারায়ণগঞ্জ"
+        },
+        {
+          "letter": "D",
+          "text": "কক্সবাজার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘চট্টগ্রাম’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-107",
+      "questionText": "বাংলাদেশের বীরত্বসূচক উপাধিগুলোর মধ্যে মর্যাদার দিক থেকে কোনটি দ্বিতীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীর-বিক্রম"
+        },
+        {
+          "letter": "B",
+          "text": "বীরশ্রেষ্ঠ"
+        },
+        {
+          "letter": "C",
+          "text": "বীর -উত্তম"
+        },
+        {
+          "letter": "D",
+          "text": "বীর-প্রতীক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বীর -উত্তম’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-174",
+      "questionText": "১৯৭১ সালের কত তারিখে মুজিবনগর সরকার গঠিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ, ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১০ এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৭ এপ্রিল, ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "২৭ এপ্রিল, ১৯৭১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১০ এপ্রিল, ১৯৭১’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-176",
+      "questionText": "মুক্তিযুদ্ধ চলাকালীন সময়ে ঢাকা বিশ্ববিদ্যালয়ের উপাচার্য কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নুরুল আমিন"
+        },
+        {
+          "letter": "B",
+          "text": "অধ্যাপক আবদুল মতিন চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "বিচারপতি আবু সাঈদ চৌধুরী"
+        },
+        {
+          "letter": "D",
+          "text": "অধ্যাপক ফজলুল হালিম চৌধুরী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বিচারপতি আবু সাঈদ চৌধুরী’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-177",
+      "questionText": "বাংলাদেশের সংবিধান এ পর্যন্ত কতবার সংশোধন করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৪ বার"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ বার"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ বার"
+        },
+        {
+          "letter": "D",
+          "text": "১৩ বার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৭ বার’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-179",
+      "questionText": "কর্ণফুলী নদীর উৎপত্তিস্থল ভারতের কোন রাজ্যে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্রিপুরা"
+        },
+        {
+          "letter": "B",
+          "text": "মিজোরাম"
+        },
+        {
+          "letter": "C",
+          "text": "মনিপুর"
+        },
+        {
+          "letter": "D",
+          "text": "আসাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মিজোরাম’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-182",
+      "questionText": "দুবলার চর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোলার মনপুরায়"
+        },
+        {
+          "letter": "B",
+          "text": "রামগতি উপজেলার দক্ষিণে"
+        },
+        {
+          "letter": "C",
+          "text": "সুন্দরবনের দক্ষিণ উপকূলে"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়াকাটার দক্ষিণে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সুন্দরবনের দক্ষিণ উপকূলে’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-185",
+      "questionText": "বিশ্বের সবচেয়ে বড় সংবিধান কোন দেশের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "B",
+          "text": "ভারত"
+        },
+        {
+          "letter": "C",
+          "text": "বাংলাদেশ"
+        },
+        {
+          "letter": "D",
+          "text": "অস্ট্রেলিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ভারত’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-189",
+      "questionText": "কোন জেলায় সবচেয়ে বেশী চা বাগান রয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পঞ্চগড়"
+        },
+        {
+          "letter": "B",
+          "text": "সিলেট"
+        },
+        {
+          "letter": "C",
+          "text": "হবিগঞ্জ"
+        },
+        {
+          "letter": "D",
+          "text": "মৌলভীবাজার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মৌলভীবাজার’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-190",
+      "questionText": "জাতীয় তথ্য বাতায়ন ওয়েব পোর্টাল কবে উদ্ধোধন করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৬ মার্চ, ২০১৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৩ জুন, ২০১৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ ডিসেম্বর, ২০১৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৩ জুন, ২০১৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৩ জুন, ২০১৪’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-191",
+      "questionText": "বঙ্গবন্ধুর ৭ মার্চের ভাষণের উপর ভিত্তি করে নির্মিত চলচ্চিত্রের নাম-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভয়েস অব লিবার্টি"
+        },
+        {
+          "letter": "B",
+          "text": "দ্যা স্পিচ"
+        },
+        {
+          "letter": "C",
+          "text": "ওরা ১১ জন"
+        },
+        {
+          "letter": "D",
+          "text": "স্টপ জেনোসাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘দ্যা স্পিচ’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-194",
+      "questionText": "জাতিসংঘের কত তম সাধারণ অধিবেশনে বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলায় ভাষণ দিয়েছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৯ তম"
+        },
+        {
+          "letter": "B",
+          "text": "১৯ তম"
+        },
+        {
+          "letter": "C",
+          "text": "৩৯ তম"
+        },
+        {
+          "letter": "D",
+          "text": "৩১ তম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২৯ তম’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-RAIL-069",
+      "questionText": "মুজিবনগর সরকার কখন শপথ গ্রহণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ই এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "B",
+          "text": "১৪ই এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "C",
+          "text": "১৭ই এপ্রিল ১৯৭১"
+        },
+        {
+          "letter": "D",
+          "text": "১লা এপ্রিল ১৯৭১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৭ই এপ্রিল ১৯৭১’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-082",
+      "questionText": "বঙ্গবন্ধু কবে ‘ছয় দফা’ ঘোষণা করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ জানুয়ারি ১৯৬৬"
+        },
+        {
+          "letter": "B",
+          "text": "৫ ফেব্রুয়ারি ১৯৬৬"
+        },
+        {
+          "letter": "C",
+          "text": "১ ফেব্রুয়ারি ১৯৬৬"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ জুন ১৯৬৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৫ ফেব্রুয়ারি ১৯৬৬’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-094",
+      "questionText": "বাংলাদেশের দীর্ঘতম নদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেঘনা"
+        },
+        {
+          "letter": "B",
+          "text": "যমুনা"
+        },
+        {
+          "letter": "C",
+          "text": "কপোতাক্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রহ্মপুত্র"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ব্রহ্মপুত্র’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-104",
+      "questionText": "কোনটি জংশন স্টেশন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "C",
+          "text": "আখাউড়া"
+        },
+        {
+          "letter": "D",
+          "text": "খুলনা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘আখাউড়া’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-144",
+      "questionText": "বাংলাদেশের দীর্ঘতম একক রেলসেতু কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মধুমতি রেলসেতু"
+        },
+        {
+          "letter": "B",
+          "text": "রুপসা রেলসেতু"
+        },
+        {
+          "letter": "C",
+          "text": "যমুনা রেলসেতু"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ডিঞ্জ ব্রিজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘যমুনা রেলসেতু’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-158",
+      "questionText": "‘তিতাস’ নদীর তীরে কোন শহর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুমিল্লা"
+        },
+        {
+          "letter": "B",
+          "text": "ভৈরব"
+        },
+        {
+          "letter": "C",
+          "text": "কিশোরগঞ্জ"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রাহ্মণবাড়িয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ব্রাহ্মণবাড়িয়া’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-166",
+      "questionText": "‘পেঁয়াজ’ উৎপাদনে শীর্ষ জেলা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফরিদপুর"
+        },
+        {
+          "letter": "B",
+          "text": "পাবনা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজবাড়ী"
+        },
+        {
+          "letter": "D",
+          "text": "রাজশাহী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘পাবনা’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-168",
+      "questionText": "৬ষ্ঠ আদমশুমারি অনুযায়ী কোন জেলায় স্বাক্ষরতার হার বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিরোজপুর"
+        },
+        {
+          "letter": "B",
+          "text": "চুয়াডাঙ্গা"
+        },
+        {
+          "letter": "C",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "D",
+          "text": "কুমিল্লা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘পিরোজপুর’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-176",
+      "questionText": "বিশ্ব বাজারে বাংলাদেশের ‘ব্লাক বেঙ্গল’ ছাগলের চামড়া কী নামে পরিচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেহেরপুর গ্রেড"
+        },
+        {
+          "letter": "B",
+          "text": "চুয়াডাঙ্গা গ্রেড"
+        },
+        {
+          "letter": "C",
+          "text": "ঝিনাইদহ গ্রেড"
+        },
+        {
+          "letter": "D",
+          "text": "কুষ্টিয়া গ্রেড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘কুষ্টিয়া গ্রেড’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-183",
+      "questionText": "বাংলাদেশের তৈরি জাহাজ ‘স্টেলা মেরিস’ রপ্তানি হয়েছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেনমার্কে"
+        },
+        {
+          "letter": "B",
+          "text": "নরওয়েতে"
+        },
+        {
+          "letter": "C",
+          "text": "ফিনল্যান্ডে"
+        },
+        {
+          "letter": "D",
+          "text": "সুইডেনে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ডেনমার্কে’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-034",
+      "questionText": "বাংলাদেশের জাতীয় সংসদের অধিবেশন আহ্বান করেন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রধানমন্ত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "স্পীকার"
+        },
+        {
+          "letter": "C",
+          "text": "সংসদ নেতা"
+        },
+        {
+          "letter": "D",
+          "text": "রাষ্ট্রপতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘রাষ্ট্রপতি’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-036",
+      "questionText": "‘অসমাপ্ত আত্মজীবনী’ – কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+        },
+        {
+          "letter": "B",
+          "text": "কাজী নজরুল ইসলাম"
+        },
+        {
+          "letter": "C",
+          "text": "রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "letter": "D",
+          "text": "আবুল মনসুর আহমদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বঙ্গবন্ধু শেখ মুজিবুর রহমান’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-068",
+      "questionText": "মুজিবনগর কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুষ্টিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "মেহেরপুর"
+        },
+        {
+          "letter": "C",
+          "text": "চুয়াডাঙ্গা"
+        },
+        {
+          "letter": "D",
+          "text": "যশোর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মেহেরপুর’।",
+      "topic": "Bangladesh Affairs",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ import {
 } from '../publicBcsPyq';
 
 describe('admission structure (28 Nov 2026)', () => {
-  it('covers DU Ka/Kha/Ga, Medical & Dental, Nursing (BNMC), BUET/CKRUET, GST A/B/C and Agriculture', () => {
+  it('covers DU Ka/Kha/Ga, Medical & Dental, Nursing (BNMC), BUET/RUET/CUET/KUET, GST A/B/C and Agriculture', () => {
     expect(ADMISSION_STRUCTURE.map((i) => i.slug)).toEqual([
       'du',
       'medical',
@@ -40,20 +40,25 @@ describe('admission structure (28 Nov 2026)', () => {
     expect(du.units.map((u) => u.slug)).toEqual(['ka', 'kha', 'ga']);
     expect(ADMISSION_STRUCTURE[1].units.map((u) => u.slug)).toEqual(['mbbs', 'bds']);
     expect(ADMISSION_STRUCTURE[2].units.map((u) => u.slug)).toEqual(['bsc', 'diploma']);
-    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['buet', 'ckruet']);
+    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['buet', 'ruet', 'cuet', 'kuet']);
     expect(ADMISSION_STRUCTURE[4].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
     expect(ADMISSION_STRUCTURE[5].units.map((u) => u.slug)).toEqual(['agriculture']);
   });
 
-  it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026) and DU Ka (verified 5 Dec 2026); no marks, no timing, no questions invented on the structure itself', () => {
+  it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026), DU Ka (verified 5 Dec 2026) and RUET/CUET/KUET (own 2025-26 circulars, verified 5 Dec 2026); no marks, no timing, no questions invented on the structure itself', () => {
     for (const inst of ADMISSION_STRUCTURE) {
       for (const unit of inst.units) {
         expect(unit.subjectsBn.length).toBeGreaterThan(0);
         expect(unit.subjectsEn.length).toBe(unit.subjectsBn.length);
-        // Nursing (BNMC circular 7 Jan 2026) and DU Ka (DU Science
-        // Unit circular 2025-26) are the verified patterns; everything
+        // Nursing (BNMC circular 7 Jan 2026), DU Ka (DU Science
+        // Unit circular 2025-26) and RUET/CUET/KUET (each its own
+        // 2025-26 circular) are the verified patterns; everything
         // else stays unverified until checked against its own circular.
-        if (inst.slug === 'nursing' || (inst.slug === 'du' && unit.slug === 'ka')) {
+        if (
+          inst.slug === 'nursing' ||
+          (inst.slug === 'du' && unit.slug === 'ka') ||
+          (inst.slug === 'engineering' && ['ruet', 'cuet', 'kuet'].includes(unit.slug))
+        ) {
           expect(unit.patternStatus).toBe('verified');
         } else {
           expect(unit.patternStatus).toBe('unverified');

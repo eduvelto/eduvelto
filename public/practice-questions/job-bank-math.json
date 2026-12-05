@@ -1,0 +1,3090 @@
+{
+  "slug": "job-bank-math",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "bank",
+  "examBn": "ব্যাংক",
+  "subject": "math",
+  "subjectBn": "math",
+  "count": 114,
+  "questions": [
+    {
+      "id": "PYQ-BANK22BB-051",
+      "questionText": "2^12 +2^12 +2^12 +2^12 =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2^16"
+        },
+        {
+          "letter": "B",
+          "text": "2^12"
+        },
+        {
+          "letter": "C",
+          "text": "2^48"
+        },
+        {
+          "letter": "D",
+          "text": "2^14"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪টি 2^12 যোগ করলে ৪ × 2^12 = 2^2 × 2^12 = 2^14।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-052",
+      "questionText": "Which of the following is not equal to 0.0675?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.0675"
+        },
+        {
+          "letter": "B",
+          "text": "6.75%"
+        },
+        {
+          "letter": "C",
+          "text": "67.5/1000"
+        },
+        {
+          "letter": "D",
+          "text": "6.75×10^-3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "6.75×10^-3 = 0.00675, যা 0.0675-এর সমান নয়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-053",
+      "questionText": "If (3x+2y)= 8 and (2x-2y)=2, then find the value of (4-3x).",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "-2"
+        },
+        {
+          "letter": "D",
+          "text": "-4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দুটি সমীকরণ যোগ করলে 5x = 10, অর্থাৎ x = 2; তাই 4 − 3x = −2।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-054",
+      "questionText": "In a group of buffaloes and ducks, the number of legs is 24 more than twice the number of heads. What is the number of buffaloes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "14"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মহিষ ৪ পা, হাঁস ২ পা; 4b+2d = 2(b+d)+24 হলে 2b = 24, অর্থাৎ মহিষ ১২টি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-055",
+      "questionText": "An employee may claim Tk. 7 for each kilometer when he travels by taxi and Tk. 6 for each kilometer when he drives his own car. If in one week he claimed Tk. 900 for traveling 135 km, how many kilometers did he travel by taxi?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45 KM"
+        },
+        {
+          "letter": "B",
+          "text": "60 KM"
+        },
+        {
+          "letter": "C",
+          "text": "90 KM"
+        },
+        {
+          "letter": "D",
+          "text": "100 KM"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ট্যাক্সিতে x কিমি হলে 7x + 6(135−x) = 900; তাই x = 90।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-056",
+      "questionText": "A school has a total of 90 students. There are 30 students taking physics, 25 taking English, and 13 taking both, Approximately what percentage of the students is taking either Physics or English?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "42%"
+        },
+        {
+          "letter": "B",
+          "text": "50%"
+        },
+        {
+          "letter": "C",
+          "text": "47%"
+        },
+        {
+          "letter": "D",
+          "text": "55%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পদার্থবিদ্যা বা ইংরেজি নেয় ৩০+২৫−১৩ = ৪২ জন; ৪২/৯০ ≈ ৪৭%।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-057",
+      "questionText": "The average temperature for the first 4 days of a week is 40.2° C and that of the last 4 days is 41.3° C. If the average temperature for the whole week is 40.6° C . Then the temperature of the 4th day is-?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40.6° C"
+        },
+        {
+          "letter": "B",
+          "text": "41.3° C"
+        },
+        {
+          "letter": "C",
+          "text": "41.8° C"
+        },
+        {
+          "letter": "D",
+          "text": "40.2° C"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৪×৪০.২ + ৪×৪১.৩ − ৭×৪০.৬ = ৪১.৮° C।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-058",
+      "questionText": "There are two numbers where the sum of twice the first number and thrice the second number is 100. And the sum of thrice the first number and twice the second number is 120. Which is the largest number?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "28"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "2a+3b = 100, 3a+2b = 120 হলে a = 32, b = 12; বড় সংখ্যা ৩২।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-059",
+      "questionText": "The interest charged on a loan is ‘P’ per Tk. 1000 for the fast quarter ( 3 months), and ‘Q’ per Tk. 1000 for each month after the first quarter. How much interest will be charged for the first year on Tk. 10,000?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10(P+Q)"
+        },
+        {
+          "letter": "B",
+          "text": "10P+9Q"
+        },
+        {
+          "letter": "C",
+          "text": "10(P+9Q)"
+        },
+        {
+          "letter": "D",
+          "text": "100(P+9Q)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রথম ৩ মাসে 10P, পরের ৯ মাসে 90Q; মোট 10P + 90Q = 10(P+9Q)।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-060",
+      "questionText": "X sales on item to Y at a profit of 28% on this cost and Y sales the same item to Z at a loss of 25% on his cost. If Y thus sold the item to Z at Tk. 2 less than the cost of the item to X, then what is the cost of the item to X?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 Tk."
+        },
+        {
+          "letter": "B",
+          "text": "60 Tk."
+        },
+        {
+          "letter": "C",
+          "text": "50 Tk."
+        },
+        {
+          "letter": "D",
+          "text": "70 Tk."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "X-এর ক্রয়মূল্য ৫০ টাকা হলে Y-এর কাছে বিক্রয় ৬৪ টাকা, Z-এর কাছে ৪৮ টাকা; ৪৮ টাকা ৫০ টাকার চেয়ে ২ টাকা কম।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-061",
+      "questionText": "A salesman receives daily wage of Tk.250 and earns a commission of 15% on all sales he makes. How much taka worth of sales does he need to make in order to bring his total daily income of Tk.1000?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4000 TK."
+        },
+        {
+          "letter": "B",
+          "text": "6000 TK."
+        },
+        {
+          "letter": "C",
+          "text": "7500 TK."
+        },
+        {
+          "letter": "D",
+          "text": "5000 TK."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(১০০০ − ২৫০) ÷ ০.১৫ = ৫০০০ টাকার বিক্রয় দরকার।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-062",
+      "questionText": "A train travels 360km at a uniform speed. If the speed had been 5km/h more, it would have taken 1 hour less for the same journey. Find the speed of the train.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35 km/h"
+        },
+        {
+          "letter": "B",
+          "text": "45 km/h"
+        },
+        {
+          "letter": "C",
+          "text": "30 km/h"
+        },
+        {
+          "letter": "D",
+          "text": "40 km/h"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৩৬০/x − ৩৬০/(x+5) = ১ হলে x = ৪০ কিমি/ঘণ্টা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-063",
+      "questionText": "A man’s investment doubles in every 5 years. If he invested Taka 5,000 in each of the years 2010, 2015, 2020, then what will be the amount received by him in 2025?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60,000"
+        },
+        {
+          "letter": "B",
+          "text": "80,000"
+        },
+        {
+          "letter": "C",
+          "text": "70,000"
+        },
+        {
+          "letter": "D",
+          "text": "50,000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০১০-এর ৫০০০ টাকা ৩ বার দ্বিগুণ হয়ে ৪০০০০, ২০১৫-এরটা ২০০০০, ২০২০-এরটা ১০০০০; মোট ৭০০০০।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-064",
+      "questionText": "In a family the father took 1/4 of the cake and had 3 times as much as each of the other members. The total number of family members is.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "11"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাবা পেল ১/৪; বাকিদের প্রত্যেকে (৩/৪)/(n−1); ১/৪ = ৩×(৩/৪)/(n−1) হলে n = ১০।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-065",
+      "questionText": "In 10 years, A will be twice as old as B was 10 years ago. If A is now 9 years older than B then the present age of B is?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "29 Years"
+        },
+        {
+          "letter": "B",
+          "text": "49 Years"
+        },
+        {
+          "letter": "C",
+          "text": "19 Years"
+        },
+        {
+          "letter": "D",
+          "text": "39 Years"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "B-এর বয়স x হলে A = x+9; x+9+10 = 2(x−10) হলে x = ৩৯।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-066",
+      "questionText": "A natural number when increased by 12 equals 160 times reciprocal. The number is?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "n+12 = 160/n হলে n²+12n−160 = 0; (n+20)(n−8) = 0, তাই n = ৮।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-067",
+      "questionText": "The mean of the data set of 1000 items is 5 from each item 3 is subtracted and then each number is multiplied by 2. The new mean will be?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গড় ৫ থেকে ৩ বিয়োগ করলে ২, তারপর ২ দিয়ে গুণ করলে ৪।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-068",
+      "questionText": "The measurement of a rectangle is 16 feet by 12 feet. What is the area of the smallest circle that can cover his rectangular entirely (so that no part of the rectangle is outside the circle)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80π square feet"
+        },
+        {
+          "letter": "B",
+          "text": "64π square feet"
+        },
+        {
+          "letter": "C",
+          "text": "100π square feet"
+        },
+        {
+          "letter": "D",
+          "text": "144π square feet"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আয়তক্ষেত্রের কর্ণ ২০ ফুট; বৃত্তের ব্যাসার্ধ ১০ ফুট, ক্ষেত্রফল 100π বর্গফুট।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-069",
+      "questionText": "The perimeter of rectangle is 200 meters. The breadth is 3/7 part of the length. What is the length?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60 Meters"
+        },
+        {
+          "letter": "B",
+          "text": "80 Meters"
+        },
+        {
+          "letter": "C",
+          "text": "50 Meters"
+        },
+        {
+          "letter": "D",
+          "text": "70 Meters"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "2(L + 3L/7) = 200 হলে L = ৭০ মিটার।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-070",
+      "questionText": "In the figure shown, DE is parallel to BC. If the area of triangle ADE is half that of trapezoid DECB, what is the ratio of AE to AC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1:√3"
+        },
+        {
+          "letter": "B",
+          "text": "1:√2"
+        },
+        {
+          "letter": "C",
+          "text": "1:2"
+        },
+        {
+          "letter": "D",
+          "text": "√3:1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ত্রিভুজ ADE ও ABC-এর ক্ষেত্রফলের অনুপাত ১:৩; বাহুর অনুপাত √১:√৩, অর্থাৎ AE:AC = 1:√3।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK24OG-051",
+      "questionText": "In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45"
+        },
+        {
+          "letter": "B",
+          "text": "90"
+        },
+        {
+          "letter": "C",
+          "text": "63"
+        },
+        {
+          "letter": "D",
+          "text": "126"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭ জন থেকে ৫ জন পুরুষ C(7,5)=২১ ও ৩ জন থেকে ২ জন নারী C(3,2)=৩; মোট ২১×৩=৬৩ উপায়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-052",
+      "questionText": "In a box, there are 8 red, 7 blue and 6 green balls. One ball is picked up randomly. What is the probability that it is neither blue nor green?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2/3"
+        },
+        {
+          "letter": "B",
+          "text": "3/4"
+        },
+        {
+          "letter": "C",
+          "text": "7/19"
+        },
+        {
+          "letter": "D",
+          "text": "8/21"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নীল বা সবুজ নয় মানে লাল; সম্ভাবনা ৮/২১।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-053",
+      "questionText": "The area of a square is three-fifths the area of a rectangle. the length of the rectangle is 25 cm and its breadth is 10 cm less than its length. What is the perimeter of the square?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60cm"
+        },
+        {
+          "letter": "B",
+          "text": "44cm"
+        },
+        {
+          "letter": "C",
+          "text": "80cm"
+        },
+        {
+          "letter": "D",
+          "text": "cannot be determined"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল ৩৭৫; বর্গক্ষেত্রের ক্ষেত্রফল ২২৫, বাহু ১৫; পরিসীমা ৬০ সেমি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-054",
+      "questionText": "In every 30 minutes the time of a watch increases by 3 minutes. After showing the correct time at 5 a.m. What time will the watch show after 6 hours?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10:54 am"
+        },
+        {
+          "letter": "B",
+          "text": "11:30 am"
+        },
+        {
+          "letter": "C",
+          "text": "11:36 am"
+        },
+        {
+          "letter": "D",
+          "text": "11:42 am"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৬ ঘণ্টায় ঘড়ি ৩৬ মিনিট এগিয়ে যায়; ১১টার জায়গায় ১১:৩৬ দেখাবে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-055",
+      "questionText": "If x > 2 and x < 3, then which of the following is positive?(I) (x - 2)(x - 3) (II) (2 - x)(x - 3) (III) (2 - x)(3 - x)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(I) only"
+        },
+        {
+          "letter": "B",
+          "text": "(III) only"
+        },
+        {
+          "letter": "C",
+          "text": "(I) and (II) only"
+        },
+        {
+          "letter": "D",
+          "text": "(II) only"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "২ < x < ৩ হলে কেবল (II) (2−x)(x−3) ধনাত্মক হয়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-056",
+      "questionText": "A boy read 3/8th of a book on one day and 4/5th of the remainder on another day. If there were 30 pages unread, how many pages did the book contain?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "240"
+        },
+        {
+          "letter": "B",
+          "text": "300"
+        },
+        {
+          "letter": "C",
+          "text": "600"
+        },
+        {
+          "letter": "D",
+          "text": "800"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পড়া হয়েছে ৭/৮ অংশ; অপঠিত ১/৮ = ৩০ পৃষ্ঠা; মোট ২৪০ পৃষ্ঠা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-057",
+      "questionText": "The number 3 divides 'a' with a result of 'b' and a reminder of 2. The number 3 divides 'b' with a result of 2 and 'a' reminder of 1. What is the value of 'a'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "17"
+        },
+        {
+          "letter": "C",
+          "text": "23"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "b = ৩×২+১ = ৭; a = ৩×৭+২ = ২৩।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-058",
+      "questionText": "The lengths of two sides of a triangle are 7 and 11. If the length of the third side is an integer, what is the least possible perimeter of the triangle?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "23"
+        },
+        {
+          "letter": "B",
+          "text": "18"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তৃতীয় বাহু ৪-এর বেশি হতে হবে; সর্বনিম্ন পূর্ণসংখ্যা ৫; পরিসীমা ৭+১১+৫ = ২৩।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-059",
+      "questionText": "The average length of the sides of ∆ABC is 12, where angle B=60, What is the perimeter at ∆ABC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "36"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাহুগুলোর গড় দৈর্ঘ্য ১২; পরিসীমা ৩×১২ = ৩৬।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-061",
+      "questionText": "If (x/y) + (y/x) = 6 the value of (x3/y3) + (y3/x3) is -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "198"
+        },
+        {
+          "letter": "B",
+          "text": "176"
+        },
+        {
+          "letter": "C",
+          "text": "156"
+        },
+        {
+          "letter": "D",
+          "text": "144"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "t + 1/t = 6 হলে t³ + 1/t³ = ৬³ − ৩×৬ = ১৯৮।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-062",
+      "questionText": "What percentage of numbers from 1 to 70 have squares that end in the digit 1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "21"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ থেকে ৭০-এর মধ্যে ১৪টি সংখ্যার বর্গ ১ দিয়ে শেষ হয়; ১৪/৭০ = ২০%।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-063",
+      "questionText": "Average of ten positive numbers is x. If each number increases by 10%, then x-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "remains unchanged"
+        },
+        {
+          "letter": "B",
+          "text": "may increase or decrease"
+        },
+        {
+          "letter": "C",
+          "text": "will increase"
+        },
+        {
+          "letter": "D",
+          "text": "is increased by 10%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রতিটি সংখ্যা ১০% বাড়লে গড়ও ১০% বাড়ে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-064",
+      "questionText": "There are 23 poles with a constant distance between each pole. A car takes 24 seconds to reach the 12th pole. How much more time will it take to reach the last pole?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 seconds"
+        },
+        {
+          "letter": "B",
+          "text": "44 seconds"
+        },
+        {
+          "letter": "C",
+          "text": "48 seconds"
+        },
+        {
+          "letter": "D",
+          "text": "46 seconds"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১২তম খুঁটিতে পৌঁছাতে ২৪ সেকেন্ড লাগলে ২৩তম (শেষ) খুঁটিতে পৌঁছাতে মোট ৪৮ সেকেন্ড লাগে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-065",
+      "questionText": "Find out the wrong number in the series: 190, 166, 145, 128, 112, 100, 91",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "128"
+        },
+        {
+          "letter": "C",
+          "text": "145"
+        },
+        {
+          "letter": "D",
+          "text": "112"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধারাটির পার্থক্য ২৪, ২১, ১৮, ১৫, ১২, ৯ হওয়া উচিত; ১২৮ ভুল সংখ্যা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-066",
+      "questionText": "If the nth terms of an arithmetic progression is 4n + 1, then the common difference is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "nতম পদ 4n+1 হলে সাধারণ অন্তর ৪।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-067",
+      "questionText": "A boat goes 13km upstream in 39 minutes. The speed of stream is 3km/hr. The speed of boat in still water is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "27 km/hr"
+        },
+        {
+          "letter": "B",
+          "text": "25 km/hr"
+        },
+        {
+          "letter": "C",
+          "text": "20 km/hr"
+        },
+        {
+          "letter": "D",
+          "text": "23 km/hr"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্রোতের বিপরীতে গতি ২০ কিমি/ঘণ্টা; স্থির পানিতে নৌকার গতি ২০+৩ = ২৩ কিমি/ঘণ্টা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-068",
+      "questionText": "In a 500m race, the ratio of speeds of two contestants A and B is 3:4. A has a start of 140m. Then A wins by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60m"
+        },
+        {
+          "letter": "B",
+          "text": "40m"
+        },
+        {
+          "letter": "C",
+          "text": "20m"
+        },
+        {
+          "letter": "D",
+          "text": "10m"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A ৩৬০ মিটার দৌড়ে ১২০ সময় নেয়; ততক্ষণে B ৪৮০ মিটার যায়; A ২০ মিটার ব্যবধানে জেতে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-069",
+      "questionText": "A person buys certain number of marbles at 20 per taka and an equal number at 30 per taka. He mixes them and sells them at 25 per taka. His gain or loss in the transaction is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2% loss"
+        },
+        {
+          "letter": "B",
+          "text": "4% loss"
+        },
+        {
+          "letter": "C",
+          "text": "2% gain"
+        },
+        {
+          "letter": "D",
+          "text": "4% gain"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় ক্রয়মূল্য প্রতি মার্বেল ১/২৪ টাকা, বিক্রয়মূল্য ১/২৫ টাকা; ক্ষতি ৪%।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-070",
+      "questionText": "The simple interest on a sum of money at 8% per annum for 6 years is half the sum. the sum is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 4800"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 6000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 8000"
+        },
+        {
+          "letter": "D",
+          "text": "Data is inadequate"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রদত্ত তথ্য থেকে আসলের পরিমাণ নির্ণয় করা যায় না।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK23SO10-051",
+      "questionText": "A, B, C, D and E are five consecutive numbers in increasing order of size. Deleting one of the five numbers from the set decreased the sum of the remaining numbers in the set by 20%. Which one of the following numbers was deleted?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "B"
+        },
+        {
+          "letter": "B",
+          "text": "A"
+        },
+        {
+          "letter": "C",
+          "text": "D"
+        },
+        {
+          "letter": "D",
+          "text": "C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাঁচটি ক্রমিক সংখ্যার যোগফলের ২০% হলো মাঝের সংখ্যা C।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-052",
+      "questionText": "Bowl S contains only marbles. If (1/4) of the marbles were removed, the bowl would be filled to (1/2) of its capacity. If 100 marbles were added, the bowl would be full. How many marbles are in bowl S?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "300"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাটিতে ২০০টি মার্বেল আছে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-053",
+      "questionText": "Square ABCD is inscribed in a circle whose radius is 4cm. Calculate the area of the square.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "48"
+        },
+        {
+          "letter": "B",
+          "text": "None"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বৃত্তের ব্যাস ৮ সেমি বর্গক্ষেত্রের কর্ণ; ক্ষেত্রফল = ৮²/২ = ৩২ বর্গসেমি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-054",
+      "questionText": "What is the difference between the amount of interest earned on a principal of Tk. 100 for 2 years at 10% simple interest rate and 10% compounding interest rate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 121"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 120"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 2"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সরল সুদ ২০ টাকা, চক্রবৃদ্ধি সুদ ২১ টাকা; পার্থক্য ১ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-055",
+      "questionText": "If 0 < x ≤ 1, then which one of the following is the maximum value of (x - 1)2 + x?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "- 2"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "- 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "0 < x ≤ 1 হলে (x−1)² + x-এর সর্বোচ্চ মান ১।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-056",
+      "questionText": "Point A is 10 km west of point B. Point B is 30 km north of point C. Point C is 20 km east of point D. What is the distance between points A and D?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10√20 km"
+        },
+        {
+          "letter": "B",
+          "text": "10√10 km"
+        },
+        {
+          "letter": "C",
+          "text": "20√10 km"
+        },
+        {
+          "letter": "D",
+          "text": "30√10 km"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "A ও D-এর মধ্যে অনুভূমিক দূরত্ব ১০ কিমি, উল্লম্ব ৩০ কিমি; দূরত্ব = √(১০²+৩০²) = 10√10 কিমি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-057",
+      "questionText": "There are 3 doors to a lecture room. In how many ways can a lecturer enter the room from one door and leave from another door?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রবেশের ৩টি ও প্রস্থানের ২টি উপায়; মোট ৩ × ২ = ৬টি উপায়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-058",
+      "questionText": "A rhombus is a quadrilateral -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Whose all sides are equal"
+        },
+        {
+          "letter": "B",
+          "text": "Whose any two opposite sides are parallel"
+        },
+        {
+          "letter": "C",
+          "text": "Whose all sides are equal and four angels are equal to 90°"
+        },
+        {
+          "letter": "D",
+          "text": "Both (a) and (b)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রম্বসের সব বাহু সমান এবং বিপরীত বাহুগুলো সমান্তরাল।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-059",
+      "questionText": "For a research purpose 2500 individuals were interviewed. Among them 750 persons have bank accounts in State Owned Commercial Banks (SOCBs) and 2250 persons have bank accounts in Private Commercial Banks (PCBs). How many of them have bank accounts in both SOCBs and PCBs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250"
+        },
+        {
+          "letter": "B",
+          "text": "300"
+        },
+        {
+          "letter": "C",
+          "text": "500"
+        },
+        {
+          "letter": "D",
+          "text": "600"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৭৫০ + ২২৫০ − ২৫০০ = ৫০০ জনের দুই ধরনের ব্যাংকেই অ্যাকাউন্ট আছে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-060",
+      "questionText": "What would be the value of 20% of m as a percentage of p, if 8% of m = 4% of p?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80%"
+        },
+        {
+          "letter": "B",
+          "text": "16%"
+        },
+        {
+          "letter": "C",
+          "text": "10%"
+        },
+        {
+          "letter": "D",
+          "text": "None"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "8% of m = 4% of p হলে m = p/2; 20% of m = 10% of p।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-061",
+      "questionText": "Which is the larger between two numbers if they are in the ratio of 6:13 and their least common multiple is 312?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "52"
+        },
+        {
+          "letter": "B",
+          "text": "26"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনুপাত ৬:১৩ ও লসাগু ৩১২ হলে সংখ্যা দুটি ২৪ ও ৫২; বড়টি ৫২।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-062",
+      "questionText": "Three coins are tossed. Find the probability of exactly 2 heads -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(3/8)"
+        },
+        {
+          "letter": "B",
+          "text": "(1/2)"
+        },
+        {
+          "letter": "C",
+          "text": "(1/8)"
+        },
+        {
+          "letter": "D",
+          "text": "None"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩টি কয়েনে ঠিক ২টি head পাওয়ার সম্ভাবনা ৩/৮।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-063",
+      "questionText": "A rectangular sheet of paper, 10cm long and 8cm wide has squares of side 2cm cut from each of its corner. The sheet is then folded to form a tray of depth 2cm. What is the volume of this tray?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "32cm3"
+        },
+        {
+          "letter": "B",
+          "text": "48cm3"
+        },
+        {
+          "letter": "C",
+          "text": "49cm3"
+        },
+        {
+          "letter": "D",
+          "text": "54cm3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্রের দৈর্ঘ্য ৬, প্রস্থ ৪ ও গভীরতা ২ সেমি; আয়তন ৪৮ ঘনসেমি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-064",
+      "questionText": "A group of 20 friends formed an investment club, with each member contributing an equal amount to the general fund. The club then invested the entire fund, which amounted to 1 taka, in stock X. The value of the stock subsequently increased 40 percent, at that point the stock was sold and the proceeds divided evenly among the members. In terms of t, how much money did each member of the club receive from the sale?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "800t"
+        },
+        {
+          "letter": "B",
+          "text": "(t/2)"
+        },
+        {
+          "letter": "C",
+          "text": "(7t/5)"
+        },
+        {
+          "letter": "D",
+          "text": "(7t/100)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট তহবিল t টাকা ৪০% বেড়ে ৭t/৫ হয়; ২০ জনে ভাগ করলে প্রত্যেকে ৭t/১০০ পায়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-065",
+      "questionText": "A machine is sold at a profit of 10%. Had it been sold for Tk. 40 less, there would have been a loss of 10%. What was the cost price?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk.175"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 200"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 225"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 250"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্রয়মূল্য x হলে ১.১x − ৪০ = ০.৯x; x = ২০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-066",
+      "questionText": "A train crossed a platform in 45 seconds travelling with a speed of 36 km/h. If the length of train is 200 meters, then what will be the length (in meters) of the platform?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250"
+        },
+        {
+          "letter": "B",
+          "text": "200"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "350"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩৬ কিমি/ঘণ্টা = ১০ মি/সে; ৪৫ সেকেন্ডে ৪৫০ মিটার; প্ল্যাটফর্ম ৪৫০ − ২০০ = ২৫০ মিটার।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-068",
+      "questionText": "If a + b + c = 0, the value of (a2/bc) + (b2/ca) + (c2/ab) is -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3abc"
+        },
+        {
+          "letter": "B",
+          "text": "(1/3)"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "a + b + c = 0 হলে (a³ + b³ + c³)/abc = 3।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-069",
+      "questionText": "In a set of 3 numbers, the average of first two numbers is 2, the average of the last two numbers is 3, and the average of the first and the last numbers is 4. What is the average of three numbers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "2.5"
+        },
+        {
+          "letter": "D",
+          "text": "3.5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তিনটি সংখ্যার যোগফল ৯; গড় ৩।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-070",
+      "questionText": "What is the value of √(10+√(25+√(108+√(154+√225))))?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভেতর থেকে হিসাব করলে মান ৪ হয়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK22-033",
+      "questionText": "10, 4, 26, 16 what is the median of the numbers shown?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "13"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সংখ্যাগুলো সাজালে 4, 10, 16, 26; মাঝের দুটির গড় (10+16)/2 = 13।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-034",
+      "questionText": "If x + y = 7 and x – y = 3, then x² – y² = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "21"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "14"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² − y² = (x+y)(x−y) = 7 × 3 = 21।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-035",
+      "questionText": "Company C produces toy trucks at a cost of Tk.5.00 each for the first 100 trucks and Tk.3.50 for each additional truck. If 500 toy trucks were produced by Company C and sold for Tk.10.00 each, what was Company C’s gross profit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3100"
+        },
+        {
+          "letter": "B",
+          "text": "3000"
+        },
+        {
+          "letter": "C",
+          "text": "1900"
+        },
+        {
+          "letter": "D",
+          "text": "5000"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট খরচ ৫০০ + ১৪০০ = ১৯০০ টাকা; বিক্রয় ৫০০০ টাকা; লাভ ৫০০০ − ১৯০০ = ৩১০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-036",
+      "questionText": "If p is an even integer and q is an odd integer, which of the following must be an odd integer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "p + q"
+        },
+        {
+          "letter": "B",
+          "text": "2p + q"
+        },
+        {
+          "letter": "C",
+          "text": "2p"
+        },
+        {
+          "letter": "D",
+          "text": "pq"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2p জোড়, q বিজোড়; জোড় + বিজোড় = বিজোড়, তাই 2p + q বিজোড়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-037",
+      "questionText": "The product P of two prime numbers is between 9 and 55. If one of the prime numbers is greater than 2 but less than 6 and the other is greater than 13 but less than 25, then P =",
+      "options": [
+        {
+          "letter": "A",
+          "text": "57"
+        },
+        {
+          "letter": "B",
+          "text": "39"
+        },
+        {
+          "letter": "C",
+          "text": "51"
+        },
+        {
+          "letter": "D",
+          "text": "65"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩ × ১৭ = ৫১; অন্য গুণফলগুলো সীমার মধ্যে পড়ে না।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-038",
+      "questionText": "A certain machine produces 1,000 units of product P per hour. Working continuously at this constant rate, this machine will produce how many units of product P in 7 days?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1,20,000"
+        },
+        {
+          "letter": "B",
+          "text": "1,44,000"
+        },
+        {
+          "letter": "C",
+          "text": "1,00,000"
+        },
+        {
+          "letter": "D",
+          "text": "1,68,000"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৭ দিনে ১৬৮ ঘণ্টা; ১০০০ × ১৬৮ = ১,৬৮,০০০।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-039",
+      "questionText": "If Mario was 32 years old 8 years ago, how old was he x years ago?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 – x"
+        },
+        {
+          "letter": "B",
+          "text": "32 – x"
+        },
+        {
+          "letter": "C",
+          "text": "40 + x"
+        },
+        {
+          "letter": "D",
+          "text": "32 + x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মারিওর বর্তমান বয়স ৪০; x বছর আগে বয়স ছিল 40 − x।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-040",
+      "questionText": "The 180 students in a group are to be seated in rows so that there are an equal number of students in each row. Each of the following could be the number of rows except-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "45"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "40"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সারির সংখ্যা ১৮০-এর ভাজক হতে হবে; ৪০ দিয়ে ১৮০ ভাগ যায় না।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-041",
+      "questionText": "The price of a coat in a certain store is Tk.500. If the price of the coat is to be reduced by Tk.150, by what percent is the price to be reduced?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20%"
+        },
+        {
+          "letter": "B",
+          "text": "25%"
+        },
+        {
+          "letter": "C",
+          "text": "30%"
+        },
+        {
+          "letter": "D",
+          "text": "35%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১৫০ ÷ ৫০০ = ০.৩, অর্থাৎ ৩০%।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-042",
+      "questionText": "Which of the following is equivalent to the pair of inequalities x + y > 10 and x – 3 < = 5?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 < x ≤ 8"
+        },
+        {
+          "letter": "B",
+          "text": "x > 4"
+        },
+        {
+          "letter": "C",
+          "text": "x ≤ 8"
+        },
+        {
+          "letter": "D",
+          "text": "4 < x < 8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুটি অসমতা একত্রে 4 < x ≤ 8 এর সমতুল্য।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-043",
+      "questionText": "If the sum of 5, 8, 12 and 15 is equal to the sum of 3, 4, x, and x + 3, what is the value of x?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৫+৮+১২+১৫ = ৪০; ৩+৪+x+x+৩ = ১০+২x; তাই ২x = ৩০, x = ১৫।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-044",
+      "questionText": "A rectangular floor that measures 8 meters by 10 meters is to be covered with carpet that each measures 2 meters by 2 meters. If the carpet cost Tk.12 a piece, what is the total cost to cover the floor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TK. 200"
+        },
+        {
+          "letter": "B",
+          "text": "TK. 240"
+        },
+        {
+          "letter": "C",
+          "text": "TK. 120"
+        },
+        {
+          "letter": "D",
+          "text": "TK. 480"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মেঝে ৮০ বর্গমিটার, কার্পেট ৪ বর্গমিটার; লাগবে ২০টি, দাম ২০ × ১২ = ২৪০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-045",
+      "questionText": "For which of the following value of s is (50+s)/s an integer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "50"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(50+s)/s = 50/s + 1; 50/s পূর্ণসংখ্যা হতে s-কে ৫০-এর ভাজক হতে হবে, এখানে শুধু ৫০-ই ভাজক।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-046",
+      "questionText": "The amount of time that three secretaries worked on a special project are in the ratio of 1 to 2 to 5. If they worked a combined total of 112 hours, how many hours did the secretary who worked the longest spend on the project?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "56"
+        },
+        {
+          "letter": "B",
+          "text": "28"
+        },
+        {
+          "letter": "C",
+          "text": "14"
+        },
+        {
+          "letter": "D",
+          "text": "70"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১১২ ঘণ্টার ৫/৮ অংশ = ৭০ ঘণ্টা সবচেয়ে বেশি কাজ করা সচিবের।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-047",
+      "questionText": "The ratio of the length to the width of a rectangular advertising display is approximately 3.3 to 2. If the width of the display is 8 meters, what is the approximate length of the display, in meters?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দৈর্ঘ্য = ৮ × ৩.৩/২ = ১৩.২ ≈ ১৩ মিটার।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-048",
+      "questionText": "A gym class can be divided into 8 teams with an equal numbers of players on each team or into 12 teams with an equal numbers of players on each team. What is the lowest possible number of students in the class?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "48"
+        },
+        {
+          "letter": "C",
+          "text": "24"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮ ও ১২-এর ল.সা.গু ২৪, তাই সর্বনিম্ন ২৪ জন ছাত্র থাকতে পারে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-049",
+      "questionText": "A retail appliance store priced a video recorder at 20 percent above the wholesale cost of Tk.200. If a store employee applied the 10 percent employee discount to the retail price to buy the recorder, how much did the employee pay for the recorder?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "240"
+        },
+        {
+          "letter": "B",
+          "text": "216"
+        },
+        {
+          "letter": "C",
+          "text": "200"
+        },
+        {
+          "letter": "D",
+          "text": "180"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "খুচরা মূল্য ২৪০ টাকা; ১০% ছাড়ে দাম ২৪০ × ০.৯ = ২১৬ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-050",
+      "questionText": "A bag contains 7 red, 9 yellow, and 3 black balls. If a ball is picked at random, what is the probability that the ball drawn will be either a red or a black ball?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7/19"
+        },
+        {
+          "letter": "B",
+          "text": "3/19"
+        },
+        {
+          "letter": "C",
+          "text": "9/19"
+        },
+        {
+          "letter": "D",
+          "text": "10/19"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লাল বা কালো বল মোট ১০টি, মোট বল ১৯টি; সম্ভাবনা ১০/১৯।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-051",
+      "questionText": "Committee X has 4 members, committee Y has 5 members, and these committees have members in common. If a task force is to be formed consisting of one member of X and one member of Y, how many different task forces are possible?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "25"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪ × ৫ = ২০টি ভিন্ন টাস্ক ফোর্স গঠন করা যায়।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-052",
+      "questionText": "As a salesperson, Poly can choose one of two methods of annual payment: either an annual salary of Tk.35,000 with no commission or an annual salary of Tk.10,000 plus a 20 percent commission on her total annual sales. What must her total annual sales be to give her the same annual pay with either method?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100000"
+        },
+        {
+          "letter": "B",
+          "text": "150000"
+        },
+        {
+          "letter": "C",
+          "text": "125000"
+        },
+        {
+          "letter": "D",
+          "text": "200000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩৫০০০ = ১০০০০ + ০.২S হলে S = ১,২৫,০০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK23SO-051",
+      "questionText": "In a class, 120 students are male and 100 students are female. 25% of male students and 20% of female students are engineering students. 20% of the male engineering students and 25% of the female engineering students passed the final exam. What percentage of engineering students passed the exam?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20%"
+        },
+        {
+          "letter": "B",
+          "text": "22%"
+        },
+        {
+          "letter": "C",
+          "text": "25%"
+        },
+        {
+          "letter": "D",
+          "text": "30%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইঞ্জিনিয়ারিং ছাত্র ৫০ জন; পাস করেছে ১১ জন; ১১/৫০ = ২২%।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-052",
+      "questionText": "M is a girl and has the same number of brothers as sisters. N is a boy and has twice as many sisters as brothers. M and N are the children of Q. How many children does Q have?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছেলে ৩ জন, মেয়ে ৪ জন; মোট সন্তান ৭ জন।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-053",
+      "questionText": "The area of the floor of an auditorium is 600 sq. meter. How many unbroken tiles of dimension 10 × 30 cm² will be required to cover the floor completely?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10000"
+        },
+        {
+          "letter": "B",
+          "text": "15000"
+        },
+        {
+          "letter": "C",
+          "text": "20000"
+        },
+        {
+          "letter": "D",
+          "text": "25000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একটি টাইলস ০.০৩ বর্গমিটার; ৬০০ ÷ ০.০৩ = ২০০০০টি টাইলস লাগবে।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-054",
+      "questionText": "The average daily wage of 10 workers is Tk.400. If the lowest wage is Tk.300, then what is the possible maximum wage?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000"
+        },
+        {
+          "letter": "B",
+          "text": "1300"
+        },
+        {
+          "letter": "C",
+          "text": "1500"
+        },
+        {
+          "letter": "D",
+          "text": "1200"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মোট মজুরি ৪০০০ টাকা; বাকি ৯ জন সর্বনিম্ন ৩০০ করে পেলে সর্বোচ্চ মজুরি ১৩০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-055",
+      "questionText": "Ruby’s height is 5’2”. Ans is taller than Ruby but she is not taller than Pamela. Pamela is shorter than her cousin Rony but she is not shorter than Ruby. Who is the tallest in the group?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rony"
+        },
+        {
+          "letter": "B",
+          "text": "Pamela"
+        },
+        {
+          "letter": "C",
+          "text": "Ans"
+        },
+        {
+          "letter": "D",
+          "text": "Ruby"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Rony পামেলার চেয়ে লম্বা, পামেলা আনস ও রুবির চেয়ে লম্বা; তাই Rony সবচেয়ে লম্বা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-056",
+      "questionText": "A clock seen through a mirror shows quarter past three. What is the correct time shown by the clock?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8:45"
+        },
+        {
+          "letter": "B",
+          "text": "3:15"
+        },
+        {
+          "letter": "C",
+          "text": "9:45"
+        },
+        {
+          "letter": "D",
+          "text": "8:15"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আয়নায় ৩:১৫ দেখালে আসল সময় ১২:০০ − ৩:১৫ = ৮:৪৫।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-057",
+      "questionText": "If x/y = ⅓, then the value of (x² + y²)/(x² – y²) is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-5/4"
+        },
+        {
+          "letter": "B",
+          "text": "5/4"
+        },
+        {
+          "letter": "C",
+          "text": "-4/5"
+        },
+        {
+          "letter": "D",
+          "text": "4/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x = y/3 বসালে (1+9)/(1−9) = 10/−8 = −5/4।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-058",
+      "questionText": "What is the total sum of all the interior angles of a parallelogram?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180 ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "360 ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "270 ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "90 ডিগ্রি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সামান্তরিকের সব অন্তঃকোণের সমষ্টি ৩৬০ ডিগ্রি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-059",
+      "questionText": "The diameter of the driving wheel of a bus is 140 cm. How many revolutions per minute must the wheel make in order to keep a speed of 66 km per hour?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "200"
+        },
+        {
+          "letter": "B",
+          "text": "250"
+        },
+        {
+          "letter": "C",
+          "text": "300"
+        },
+        {
+          "letter": "D",
+          "text": "350"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চাকার পরিধি ৪.৪ মিটার; ৬৬ কিমি/ঘণ্টা = ১১০০ মিটার/মিনিট; ১১০০ ÷ ৪.৪ = ২৫০ বার।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-060",
+      "questionText": "The perimeter of a rectangle is 20 cm. If the length of the rectangle is 6 cm, then its breadth will be-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3 cm"
+        },
+        {
+          "letter": "B",
+          "text": "4 cm"
+        },
+        {
+          "letter": "C",
+          "text": "5 cm"
+        },
+        {
+          "letter": "D",
+          "text": "6 cm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "2(6 + b) = 20 হলে b = ৪ সেমি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-061",
+      "questionText": "A man needs money for 120 days. He asked the banker for a loan and the banker charged Tk. 360 @ 6% per annum. What is the amount of loan?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 12000"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 15000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 18000"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 20000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ ৩৬০ = আসল × ৬% × ১২০/৩৬০; আসল = ১৮০০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-062",
+      "questionText": "The average monthly income of P and Q is Tk.5050. The average monthly income of Q and R is Tk.6250 and the average monthly income of P and R is Tk.5250. Calculate the monthly income of P.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 3500"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 4000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 4500"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 5000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় থেকে P-এর মাসিক আয় Tk. 4000।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-063",
+      "questionText": "The present ratio of students to teachers at a certain school is 30 to 1. If the number of students were to increase by 50 and that of teachers were to increase by 5, the ratio of students to teachers would be 25 to 1. What is the present numbers of teachers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছাত্র 30T, শিক্ষক T; (30T+50)/(T+5) = 25 হলে T = ১৫।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-064",
+      "questionText": "A worker was hired for 7 days. Each day, he was paid Tk. 10 more than what he was paid for the previous day of work. The total amount he was paid in the first 4 days of work equaled the total amount he was paid in the last 3 days. What was his starting pay?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 80"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 90"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 100"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 110"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রথম দিনের মজুরি x হলে প্রথম ৪ দিনের মোট = শেষ ৩ দিনের মোট; x = ৯০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-065",
+      "questionText": "A man sells 2 commodities for Tk. 4000 each, neither losing nor gaining in the deal. If he sold one commodity at a gain of 25% then what is the cost price of another commodity?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 3200"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 4000"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 4800"
+        },
+        {
+          "letter": "D",
+          "text": "Tk. 5000"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৫% লাভে বিক্রি করা পণ্যের ক্রয়মূল্য ৩২০০; মোট ক্রয়মূল্য ৮০০০, তাই অপরটির ৪৮০০ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-066",
+      "questionText": "Find the number of zeroes in 10 × 20 × 30 ……… × 1000.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120"
+        },
+        {
+          "letter": "B",
+          "text": "124"
+        },
+        {
+          "letter": "C",
+          "text": "125"
+        },
+        {
+          "letter": "D",
+          "text": "130"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গুণফলে শূন্যের সংখ্যা ১২৪টি।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-067",
+      "questionText": "The total number obtained by a student in Physics, Chemistry and Mathematics together is 120 more than the marks obtained by him in Chemistry. What is the average mark obtained by him in Physics and Mathematics together?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "80"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পদার্থবিদ্যা ও গণিতে মোট ১২০; গড় ৬০।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-068",
+      "questionText": "In a factory, there are workers, executives and clerks 58% of the employees are workers, 660 are executives and the remaining 264 employees are clerks. How many employees are there in the factory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2000"
+        },
+        {
+          "letter": "B",
+          "text": "2200"
+        },
+        {
+          "letter": "C",
+          "text": "2400"
+        },
+        {
+          "letter": "D",
+          "text": "2500"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬৬০ + ২৬৪ = ৯২৪ জন ৪২%; মোট কর্মচারী ২২০০ জন।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-069",
+      "questionText": "Salam earns Tk. 8.50 per hour on days other than Friday and twice than the rate on Friday. Last week he worked a total of 50 hours including 8 hours on Friday. What is the earning for the week?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk 450"
+        },
+        {
+          "letter": "B",
+          "text": "Tk 493"
+        },
+        {
+          "letter": "C",
+          "text": "Tk 500"
+        },
+        {
+          "letter": "D",
+          "text": "Tk 425"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪২ ঘণ্টা × ৮.৫০ = ৩৫৭; শুক্রবার ৮ ঘণ্টা × ১৭ = ১৩৬; মোট ৪৯৩ টাকা।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-070",
+      "questionText": "A train 240 m long passes a pole in 24 seconds. How long will it take to pass platform 650 m long? –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "79 sec"
+        },
+        {
+          "letter": "B",
+          "text": "89 sec"
+        },
+        {
+          "letter": "C",
+          "text": "99 sec"
+        },
+        {
+          "letter": "D",
+          "text": "109 sec"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ট্রেনের গতি ১০ মি/সে; (২৪০+৬৫০) ÷ ১০ = ৮৯ সেকেন্ড।",
+      "topic": "math",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK24RC-051",
+      "questionText": "1/3 + 1/3 equals how many twelfths?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১/৩ + ১/৩ = ২/৩ = ৮/১২, তাই ৮টি twelfth।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-053",
+      "questionText": "If 9 is 3/4 of n, what number is 5/6 of n?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "15"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "12.5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৯ হলো n-এর ৩/৪, তাই n = ১২; ১২-এর ৫/৬ = ১০।",
+      "topic": "ভগ্নাংশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-054",
+      "questionText": "Which of the following is greater than 1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.00004/0.005"
+        },
+        {
+          "letter": "B",
+          "text": "0.01/0.003"
+        },
+        {
+          "letter": "C",
+          "text": "0.003/0.006"
+        },
+        {
+          "letter": "D",
+          "text": "0.001/0.03"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "০.০১/০.০০৩ ≈ ৩.৩৩, যা ১-এর চেয়ে বড়; বাকিগুলো ১-এর ছোট।",
+      "topic": "দশমিক ভগ্নাংশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-055",
+      "questionText": "In a party 15 people shake their hands with each other. How many times did the hand-shake take place?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "105"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "135"
+        },
+        {
+          "letter": "D",
+          "text": "165"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৫ জনের মধ্যে জোড়া হয় ¹⁵C₂ = ১০৫টি।",
+      "topic": "সমাবেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-056",
+      "questionText": "At what profit percent must an article be sold so that by selling at half that price, there will a a loss of 30%?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25%"
+        },
+        {
+          "letter": "B",
+          "text": "36%"
+        },
+        {
+          "letter": "C",
+          "text": "42%"
+        },
+        {
+          "letter": "D",
+          "text": "40%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অর্ধেক দামে ৩০% ক্ষতি হলে পুরো দামে লাভ হয় ৪০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-057",
+      "questionText": "The speed of three cars is in ratio of 2:3 : 4. The ratio of the times taken these cars to travel the same distance is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2:3: 4"
+        },
+        {
+          "letter": "B",
+          "text": "4:3:2"
+        },
+        {
+          "letter": "C",
+          "text": "4:3:6"
+        },
+        {
+          "letter": "D",
+          "text": "6:4:3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "একই দূরত্বে সময় গতির বিপরীত অনুপাতে হয়—১/২ : ১/৩ : ১/৪ = ৬ : ৪ : ৩।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-058",
+      "questionText": "A man swimming is a stream which flows 1 1 2 km/hr finds that in a given time he can swim twice as far with the stream as be can against it. At what rate docs be swim?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 1/2 km/hr"
+        },
+        {
+          "letter": "B",
+          "text": "5 1/2 km/hr"
+        },
+        {
+          "letter": "C",
+          "text": "7 1/2 km/hr"
+        },
+        {
+          "letter": "D",
+          "text": "3 1/2 km/hr"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্রোতের বেগ ১.৫ কিমি/ঘণ্টা; স্রোতের অনুকূলে দূরত্ব দ্বিগুণ হলে সাঁতারুর বেগ ৪.৫ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-059",
+      "questionText": "In a class 75% passed in English, 60% Mathematics and 25% failed in both the subjects. What is the percentage who passed in both subjects?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60%"
+        },
+        {
+          "letter": "B",
+          "text": "55%"
+        },
+        {
+          "letter": "C",
+          "text": "50%"
+        },
+        {
+          "letter": "D",
+          "text": "45%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উভয় বিষয়ে পাস = ১০০ − ২৫ − ৪০ + ২৫ = ৬০%।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-061",
+      "questionText": "There are 3 green 4 orange 5 white colour bulbs in a bag. If a bulb is picked at random, what is the probability of having either a green or a white bulb?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3/4"
+        },
+        {
+          "letter": "B",
+          "text": "2/5"
+        },
+        {
+          "letter": "C",
+          "text": "1/3"
+        },
+        {
+          "letter": "D",
+          "text": "2/3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সবুজ বা সাদা বাল্ব ৩ + ৫ = ৮টি; সম্ভাবনা ৮/১২ = ২/৩।",
+      "topic": "সম্ভাবনা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-063",
+      "questionText": "The tax on a commodity is diminished by 10% and it’s consumption increases by 10%. Find the effects on revenue.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increases by 2%"
+        },
+        {
+          "letter": "B",
+          "text": "Decreases by 1%"
+        },
+        {
+          "letter": "C",
+          "text": "Increases by 1%"
+        },
+        {
+          "letter": "D",
+          "text": "Decreases by 2%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রাজস্ব = ০.৯ × ১.১ = ০.৯৯, অর্থাৎ ১% কমে।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-064",
+      "questionText": "There are two squares S 1 and S 2 The ratio of their areas is 4.25, If the side of S 1 is 6 cm. what is the side of S 2 ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 cm"
+        },
+        {
+          "letter": "B",
+          "text": "5 cm"
+        },
+        {
+          "letter": "C",
+          "text": "15 cm"
+        },
+        {
+          "letter": "D",
+          "text": "12 cm"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্ষেত্রফলের অনুপাত ৪:২৫ হলে বাহুর অনুপাত ২:৫; S₂-এর বাহু = ৬ × ৫/২ = ১৫ সেমি।",
+      "topic": "ক্ষেত্রফল",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-065",
+      "questionText": "A is twice as good a workman as B and together they finish a piece of work in 14 day. A alone can finish the work in –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "28 days"
+        },
+        {
+          "letter": "B",
+          "text": "24 days"
+        },
+        {
+          "letter": "C",
+          "text": "25 days"
+        },
+        {
+          "letter": "D",
+          "text": "21 days"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A একা কাজটি করতে B-এর অর্ধেক সময় নেয়; একসঙ্গে ১৪ দিনে শেষ হলে A একা ২১ দিনে শেষ করবে।",
+      "topic": "সময় ও কাজ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-066",
+      "questionText": "The average of the two numbers is 62. If 2 is added to the smaller number, the ratio between the numbers becomes 1:2. What is the smaller number?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "80"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দুটি সংখ্যার যোগফল ১২৪; ছোট সংখ্যায় ২ যোগ করলে অনুপাত ১:২ হয়—ছোট সংখ্যাটি ৪০।",
+      "topic": "গড়",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-067",
+      "questionText": "If the interest of Tk, M at M% in 4 years is Tk M, then M = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "30"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরল সুদ M × M% × ৪ = M হলে M = ২৫।",
+      "topic": "সরল সুদ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-068",
+      "questionText": "Two trains of equal length are running on parallel lines in the same direction at 46 km and 36 km per hour. The faster train passes the slower train in 36 seconds. The length of each train is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80m"
+        },
+        {
+          "letter": "B",
+          "text": "72m"
+        },
+        {
+          "letter": "C",
+          "text": "50m"
+        },
+        {
+          "letter": "D",
+          "text": "82m"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আপেক্ষিক বেগ ১০ কিমি/ঘণ্টা; ৩৬ সেকেন্ডে অতিক্রম ১০০ মি = দুটি ট্রেনের দৈর্ঘ্য, তাই প্রতিটি ৫০ মি।",
+      "topic": "গতি",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-069",
+      "questionText": "In a mixture of 45 liters, the ratio of milk and water is 4:1. How much water must be added to make the mixture ratio 3:2?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 liters"
+        },
+        {
+          "letter": "B",
+          "text": "20 liters"
+        },
+        {
+          "letter": "C",
+          "text": "25 liters"
+        },
+        {
+          "letter": "D",
+          "text": "10 liters"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪৫ লিটারে দুধ ৩৬ ও পানি ৯ লিটার; অনুপাত ৩:২ করতে পানি যোগ করতে হবে ১৫ লিটার।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    }
+  ]
+}

@@ -4,10 +4,388 @@
   "kind": "practice",
   "exam": "grade11-20",
   "examBn": "১১–২০ গ্রেড",
-  "subject": "General Knowledge",
-  "subjectBn": "সাধারণ জ্ঞান",
-  "count": 79,
+  "subject": "general-knowledge",
+  "subjectBn": "general-knowledge",
+  "count": 151,
   "questions": [
+    {
+      "id": "PYQ-BEZA-106",
+      "questionText": "‘ডালে ডালে কুসুম ভার’-এখানে ‘ভার’ কোন অর্থ প্রকাশ করেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমূহ"
+        },
+        {
+          "letter": "B",
+          "text": "বােঝা"
+        },
+        {
+          "letter": "C",
+          "text": "গুরুত্ব"
+        },
+        {
+          "letter": "D",
+          "text": "অতিশয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সমূহ’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-110",
+      "questionText": "আসামির পক্ষে উকিল কে? এখানে ‘পক্ষে’ কী অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রশ্ন অর্থে"
+        },
+        {
+          "letter": "B",
+          "text": "আদেশ অর্থে"
+        },
+        {
+          "letter": "C",
+          "text": "সহায় অর্থে"
+        },
+        {
+          "letter": "D",
+          "text": "প্রার্থনা অর্থে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সহায় অর্থে’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-152",
+      "questionText": "দুইটি সংখ্যার বর্গের সমষ্টি 181 এবং সংখ্যা দুইটির গুণফল 90 হলে, সংখ্যা দুইটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5, 18"
+        },
+        {
+          "letter": "B",
+          "text": "10, 9"
+        },
+        {
+          "letter": "C",
+          "text": "2, 45"
+        },
+        {
+          "letter": "D",
+          "text": "6, 15"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রশ্ন: দুইটি সংখ্যার বর্গের সমষ্টি 181 এবং সংখ্যা দুইটির গুণফল 90 হলে, সংখ্যা দুইটি কত?সমাধান:মনেকরি,সংখ্যা দুটি x ও yপ্রশ্নমতেx2 + y2 = 181xy = 90আমরা জানি(x + y)2 = x2 + y2 + 2xy(x + y)2 = 181 + 2 × 90(x + y)2 = 181 + 180(x + y)2 = 361(x + y)2 = 192(x + y) = 19………………(1)আবার(x – y)2 = x2 + y2।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-153",
+      "questionText": "দুইটি সরলরেখা পরস্পর ছেদ করলে কয়টি কোণ তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১টি"
+        },
+        {
+          "letter": "B",
+          "text": "২টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩টি"
+        },
+        {
+          "letter": "D",
+          "text": "৪টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৪টি’। প্রশ্ন: দুইটি সরলরেখা পরস্পর ছেদ করলে কয়টি কোণ তৈরি হয়?সমাধান:– দুইটি সরলরেখা কোনো বিন্দুতে পরস্পরকে ছেদ করলে, ছেদ বিন্দুতে দুই জোড়া বিপ্রতীপ কোণ উৎপন্ন হয়।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-155",
+      "questionText": "চর্যাপদের ভাষাকে কে বাংলায় প্রতিপন্ন করেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুনীতিকুমার চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "বিধু শেখর শাস্ত্রী"
+        },
+        {
+          "letter": "C",
+          "text": "হরপ্রসাদ শাস্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবোধকুমার বাগচী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সুনীতিকুমার চট্টোপাধ্যায়’। চর্যাপদ:– চর্যাপদের ভাষাকে বলা হয় ‘সন্ধ্যা’ বা ‘সান্ধ্য ভাষা’। – এ ভাষা কোথাও স্পষ্ট, কোথাও অস্পষ্ট।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-162",
+      "questionText": "বাগযন্ত্রের মধ্যে সবচেয়ে সচল ও সক্রিয় প্রত্যঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিহ্বা"
+        },
+        {
+          "letter": "B",
+          "text": "শ্বাসনালী"
+        },
+        {
+          "letter": "C",
+          "text": "ফুসফুস"
+        },
+        {
+          "letter": "D",
+          "text": "ওষ্ঠ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘জিহ্বা’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-166",
+      "questionText": "‘স্টপ জেনোসাইড’ কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জহির রায়হান"
+        },
+        {
+          "letter": "B",
+          "text": "মুনীর চৌধুরী"
+        },
+        {
+          "letter": "C",
+          "text": "অমিয় চক্রবর্তী"
+        },
+        {
+          "letter": "D",
+          "text": "সুকান্ত ভট্টাচার্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘জহির রায়হান’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-178",
+      "questionText": "কোন পরীক্ষায় ৬৮% পরীক্ষার্থী উত্তীর্ণ হলো। যদি আরো ১৪ জন বেশি উত্তীর্ণ হতো তাহলে পাশের হার ৭৫% হতো। পরীক্ষার্থীর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ জন"
+        },
+        {
+          "letter": "B",
+          "text": "১৫০ জন"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০ জন"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ জন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২০০ জন’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-188",
+      "questionText": "শামসুর রাহমানের আত্মজীবনী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিধ্বস্ত নীলিমা"
+        },
+        {
+          "letter": "B",
+          "text": "কালে ধূলোয় খেলা"
+        },
+        {
+          "letter": "C",
+          "text": "বন্দী শিবির থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "নিজ বাসভূমে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘কালে ধূলোয় খেলা’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-190",
+      "questionText": "বাংলাদেশ অর্থনৈতিক অঞ্চলের সংক্ষিপ্ত রূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ΒΕΡΖΑ"
+        },
+        {
+          "letter": "B",
+          "text": "BIDA"
+        },
+        {
+          "letter": "C",
+          "text": "BEZA"
+        },
+        {
+          "letter": "D",
+          "text": "BAZA"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘BEZA’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-197",
+      "questionText": "বিধবা বিবাহ আইন প্রচলনে কার অবদান ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রাজা রামমোহন রায়"
+        },
+        {
+          "letter": "B",
+          "text": "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+        },
+        {
+          "letter": "C",
+          "text": "মৃত্যঞ্জয় বিদ্যালংকার"
+        },
+        {
+          "letter": "D",
+          "text": "দেবেন্দ্রনাথ ঠাকুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ঈশ্বরচন্দ্র বিদ্যাসাগর’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-198",
+      "questionText": "‘সবার উপরে মানুষ সত্য, তাহার উপরে নাই’ কে বলেছেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চণ্ডীদাস"
+        },
+        {
+          "letter": "B",
+          "text": "বিদ্যাপতি"
+        },
+        {
+          "letter": "C",
+          "text": "রামকৃষ্ণ পরমহংস"
+        },
+        {
+          "letter": "D",
+          "text": "বিবেকানন্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘চণ্ডীদাস’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-206",
+      "questionText": "১২ জন কৃষকের একটি জমির ফসল কাটতে ১৪ দিন লাগল। ২১ জন কৃষকের ঐ জমির ফসল কাটতে কত দিন লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৮ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "৯ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "১১ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৮ দিন’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-DGNM20-018",
+      "questionText": "জমিদারী প্রথা বাংলাদেশ হতে কোন সালে উচ্ছেদ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৪৭"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৫৩"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৫৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১৯৫৬’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
     {
       "id": "JOBQ-0261",
       "questionText": "বাংলাদেশের জাতীয় পাখি কোনটি?",
@@ -2240,6 +2618,1572 @@
       "topic": "প্রযুক্তি",
       "difficulty": "easy",
       "source": "11-20 grade recruitment circulars (official ministry/department websites & teletalk portals) — common pattern: written/MCQ 70-80 marks (Bangla 20, English 20, Math 20, GK+ICT 10-20), practical/typing test + viva 20. Pattern, grades and typing speeds vary by post/circular — check the specific circular."
+    },
+    {
+      "id": "PYQ-PGCL23CO-024",
+      "questionText": "একটি শ্রেণিতে প্রতি বেঞ্চে ৪ জন করে ছাত্র বসলে ৩ খানা বেঞ্চ খালি থাকে। কিন্তু প্রতি বেঞ্চে ৩ জন করে বসলে ৬ জন ছাত্র দাঁড়িয়ে থাকে। শ্রেণির বেঞ্চ সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধরি, মোট ছাত্র সংখ্যা ক জন। প্রশ্নমতে, (ক/৪) + ৩ = (ক + ৬)/৩ => বেঞ্চ সংখ্যা ১৮টি।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-025",
+      "questionText": "একটি ষড়ভুজের সবচলো কোণের সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৪০ ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "৬৩০ ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "৭২০ ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "৯০০ ডিগ্রি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোণগুলোর সমষ্টি = (২ক - ৮) × ৯০ = (২ × ৬ - ৮) × ৯০ = ৭২০ ডিগ্রি।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-029",
+      "questionText": "অক্সফাম-এর সদর দপ্তর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "B",
+          "text": "হেইগ"
+        },
+        {
+          "letter": "C",
+          "text": "অটোয়া"
+        },
+        {
+          "letter": "D",
+          "text": "লন্ডন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘লন্ডন’। নাইরোবি, কেনিয়া: ১৯৪২ সালে বিশ্বব্যাপী দারিদ্র বিমোচনের লক্ষ্য নিয়ে যুক্তরাজ্যের অক্সফোর্ড দাতব্য সংস্থা অক্সফাম যাত্রা শুরু করে।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-037",
+      "questionText": "Plotter কোন ধরনের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনপুট"
+        },
+        {
+          "letter": "B",
+          "text": "আউটপুট"
+        },
+        {
+          "letter": "C",
+          "text": "মেমরি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটি নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইনপুট ডিভাইস: কী-বোর্ড, মাউস, স্ক্যানার, ওএমআর ইত্যাদি। আউটপুট ডিভাইস: মনিটর, প্রিন্টার, স্পিকার, প্লটার, প্রজেক্টর ইত্যাদি।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-046",
+      "questionText": "bps এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bit per second"
+        },
+        {
+          "letter": "B",
+          "text": "byto per second"
+        },
+        {
+          "letter": "C",
+          "text": "binary per second"
+        },
+        {
+          "letter": "D",
+          "text": "bit per systems"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘bit per second’। BPS (Bit Per Second) হলো ডেটা ট্রান্সমিশন গতির একটি পরিমাপ যা এক সেকেন্ডে কতগুলি বিট নির্দিষ্ট পয়েন্টে পাস করে তা নির্দেশ করে।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-055",
+      "questionText": "DDL কমান্ড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Select"
+        },
+        {
+          "letter": "B",
+          "text": "Alter"
+        },
+        {
+          "letter": "C",
+          "text": "Internet"
+        },
+        {
+          "letter": "D",
+          "text": "Update"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Alter’। DDL এর পূর্ণরূপ হলো Data Defination Language. Create স্টেটমেন্টের মাধ্যমে SQL এর সাহায্যে ডেটা সংজ্ঞায়িত বা ডিফাইন করা হয়।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-056",
+      "questionText": "DML কমান্ড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create"
+        },
+        {
+          "letter": "B",
+          "text": "Alter"
+        },
+        {
+          "letter": "C",
+          "text": "Select"
+        },
+        {
+          "letter": "D",
+          "text": "Delete"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Delete’। DML এর পূর্ণরূপ হলো Data Manipulation Language. ডেটাকে Insert, update, delete করার জন্য যে ভাষা ব্যবহার করা হয়, তাকে DML বলে।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-066",
+      "questionText": "ফরমেন্টে রিপোর্টে কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Report Header"
+        },
+        {
+          "letter": "B",
+          "text": "Details"
+        },
+        {
+          "letter": "C",
+          "text": "Report Footer"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সবগুলো’। Report Header, Details Report Footer সবই ফরমেটে রিপোর্টের অংশ।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-001",
+      "questionText": "ফরমেডেট রিপোর্টে কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Report Header"
+        },
+        {
+          "letter": "B",
+          "text": "Details"
+        },
+        {
+          "letter": "C",
+          "text": "Report Footer"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সবগুলো’। ফরমেটেড রিপোর্ট হল একটি সুগঠিত এবং সুসজ্জিত প্রতিবেদন যা কোনো তথ্য বা ডেটা নির্দিষ্ট কাঠামোয় উপস্থাপন করে।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-006",
+      "questionText": "DML কমান্ড কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create"
+        },
+        {
+          "letter": "B",
+          "text": "Alter"
+        },
+        {
+          "letter": "C",
+          "text": "Next"
+        },
+        {
+          "letter": "D",
+          "text": "Delete"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Delete’। DML (Data Manipulation Language) হলো SQL কমান্ডের একটি শ্রেণী, যা ডেটাবেজের তথ্য বা ডেটা পরিচালনা করতে ব্যবহৃত হয়।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23TECH-013",
+      "questionText": "bps এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bit per second"
+        },
+        {
+          "letter": "B",
+          "text": "byte per second"
+        },
+        {
+          "letter": "C",
+          "text": "binary per second"
+        },
+        {
+          "letter": "D",
+          "text": "bit per systems"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘bit per second’। bps এর পূর্ণরূপ - Bit per second. একটি মাধ্যমের মধ্য দিয়ে উৎস পয়েন্ট থেকে গন্তব্যের দিকে যে পরিমাপ ডেটা একক সময়ে পরিবাহিত হতে পারে তাকে Bandwidth বলে।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PGCL Technician, 2023"
+    },
+    {
+      "id": "PYQ-PWD-005",
+      "questionText": "পিতা-পুত্রের বর্তমান বয়সের সমষ্টি ৮০ বছর। আগামী তিন বছর পর পিতার বয়স ৬০ বছর হলে তখন পুত্রের বয়স কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২৬ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৩২ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৬ বছর’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-013",
+      "questionText": "চতুর্ভুজের চার কোণের সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুই সমকোণ"
+        },
+        {
+          "letter": "B",
+          "text": "তিন সমকোণ"
+        },
+        {
+          "letter": "C",
+          "text": "তিন সমকোণের বেশি কিন্তু চার সমকোণের কম"
+        },
+        {
+          "letter": "D",
+          "text": "চার সমকোণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘চার সমকোণ’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-018",
+      "questionText": "সামাজিক যোগাযোগ মাধ্যম ‘ফেসবুক’ এর প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মার্ক জুকারবার্গ"
+        },
+        {
+          "letter": "B",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "C",
+          "text": "এন্ডি গ্রোভ"
+        },
+        {
+          "letter": "D",
+          "text": "গর্ডন ই-মূর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মার্ক জুকারবার্গ’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-019",
+      "questionText": "আকাশ নীল দেখায় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নীল আলোর প্রতিফলন বেশি বলে"
+        },
+        {
+          "letter": "B",
+          "text": "নীল আলোর বিক্ষেপণ অপেক্ষাকৃত বেশি হয়"
+        },
+        {
+          "letter": "C",
+          "text": "নীল সমুদ্রের প্রতিফলনের ফলে"
+        },
+        {
+          "letter": "D",
+          "text": "নীল আলোর তরঙ্গ দৈর্ঘ্য বেশি বলে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘নীল আলোর বিক্ষেপণ অপেক্ষাকৃত বেশি হয়’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-045",
+      "questionText": "একাত্তরের ডায়রী লিখেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুফিয়া কামাল"
+        },
+        {
+          "letter": "B",
+          "text": "জাহানারা ইমাম"
+        },
+        {
+          "letter": "C",
+          "text": "সেলিনা হোসেন"
+        },
+        {
+          "letter": "D",
+          "text": "রিজিয়া রহমান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সুফিয়া কামাল’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-052",
+      "questionText": "OIC এর সদর দপ্তর কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মক্কায়"
+        },
+        {
+          "letter": "B",
+          "text": "জেদ্দায়"
+        },
+        {
+          "letter": "C",
+          "text": "আম্মানে"
+        },
+        {
+          "letter": "D",
+          "text": "তেহরানে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘জেদ্দায়’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-057",
+      "questionText": "BUET এর পূর্ণরূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangladesh University of Engineering & Technology"
+        },
+        {
+          "letter": "B",
+          "text": "Bangladesh University of Energy & Trade"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh University of Engineering terminology"
+        },
+        {
+          "letter": "D",
+          "text": "Bangladesh University of Equity Trust"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Bangladesh University of Engineering & Technology’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-064",
+      "questionText": "UNO বলতে কি বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "United Nations Organisation"
+        },
+        {
+          "letter": "B",
+          "text": "Universal Network Organisation"
+        },
+        {
+          "letter": "C",
+          "text": "University of New Orleans"
+        },
+        {
+          "letter": "D",
+          "text": "Union of New Organisation"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘United Nations Organisation’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-071",
+      "questionText": "SDG বাস্তবায়ন এর লক্ষ্যমাত্রা কোন সাল পর্যন্ত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২০ সাল"
+        },
+        {
+          "letter": "B",
+          "text": "২০২৫ সাল"
+        },
+        {
+          "letter": "C",
+          "text": "২০৩০ সাল"
+        },
+        {
+          "letter": "D",
+          "text": "২০৩৫ সাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২০৩০ সাল’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-101",
+      "questionText": "‘সবুজপত্র’ প্রকাশিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯০৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৯১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৯১৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৯২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৯১৪’। বাংলা সাহিত্যে চলিত গদ্যরীতির প্রবর্তক হলেন প্রমথ চৌধুরী। প্রমথ চৌধুরীর সাহিত্যিক ছদ্মনাম ছিল বীরবল।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-119",
+      "questionText": "‘প্রাগৈতিহাসিক’ গল্পটি লিখেছেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মানিক বন্দ্যোপাধ্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        {
+          "letter": "C",
+          "text": "শওকত ওসমান"
+        },
+        {
+          "letter": "D",
+          "text": "জহির রায়হান"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মানিক বন্দ্যোপাধ্যায়’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-126",
+      "questionText": "কোনটি রাজহাঁসের ডাক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্রেষা"
+        },
+        {
+          "letter": "B",
+          "text": "বৃংহতি"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রেকার"
+        },
+        {
+          "letter": "D",
+          "text": "কুজন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ক্রেকার’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-151",
+      "questionText": "ভূমির উপর লম্বভাবে দণ্ডায়মান একটি খুঁটি এক তৃতীয়াংশ উচ্চতায় ভেঁঙ্গে গেল এবং ভাঁঙ্গা অংশ দণ্ডায়মান অংশের সাথে অবিচ্ছিন্ন থেকে খুঁটির শীর্ষবিন্দু ভূমি স্পর্শ করল। খুঁটির ভাঁঙ্গা অংশ কর্তৃক ভূমির সাথে উৎপন্ন কোণের পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45°"
+        },
+        {
+          "letter": "B",
+          "text": "30°"
+        },
+        {
+          "letter": "C",
+          "text": "50°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘30°’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-153",
+      "questionText": "কোনো রম্বসের একটি বাহু ও একটি কর্ণের দৈর্ঘ্য যথাক্রমে ১৩ সেমি. ও ২৪ সেমি. রম্বসটির অপর কর্ণের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ সেমি."
+        },
+        {
+          "letter": "B",
+          "text": "১৬ সেমি."
+        },
+        {
+          "letter": "C",
+          "text": "৫ সেমি."
+        },
+        {
+          "letter": "D",
+          "text": "৮ সেমি."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১০ সেমি.’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-155",
+      "questionText": "যদি 0<X<1 হয় তবে নিচের কোনটি অপর তিনটি হতে বড়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/x"
+        },
+        {
+          "letter": "B",
+          "text": "1/x2"
+        },
+        {
+          "letter": "C",
+          "text": "x2"
+        },
+        {
+          "letter": "D",
+          "text": "x3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1/x2’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-161",
+      "questionText": "কালামের বাড়ি থেকে ডাকঘরে যাওয়ার পাঁচটি পথ আছে। সে কতভাবে বাড়ি থেকে ডাকঘরে গিয়ে আবার বাড়িতে ফিরে আসতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২৫’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-172",
+      "questionText": "একটি বাক্সে ১০ টি নীল ও ১৫ টি লাল মার্বেল আছে। যেমন খুশী টানলে প্রতিবার ২ টি একই রংয়ের মার্বেল হওয়ার সম্ভাব্যতা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "১/৪"
+        },
+        {
+          "letter": "D",
+          "text": "১/৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১/২’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-175",
+      "questionText": "পরী বিবি কে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আওরঙ্গজেবের কন্যা"
+        },
+        {
+          "letter": "B",
+          "text": "শায়েস্তা খানের কন্যা"
+        },
+        {
+          "letter": "C",
+          "text": "মুর্শিদকুলি খানের স্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "শাহজাহানের কন্যা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘শায়েস্তা খানের কন্যা’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-RAIL-073",
+      "questionText": "Translate into english, এই চাকরিটি আমার খুবই প্রয়োজন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I need this job badly."
+        },
+        {
+          "letter": "B",
+          "text": "I need this job urgently."
+        },
+        {
+          "letter": "C",
+          "text": "I need this work very urgently."
+        },
+        {
+          "letter": "D",
+          "text": "I am in need of this job."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘I need this job badly.’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-079",
+      "questionText": "বখতিয়ার খলজি বাংলা জয় করেন কোন সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২১১"
+        },
+        {
+          "letter": "B",
+          "text": "১২০৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২১২"
+        },
+        {
+          "letter": "D",
+          "text": "১২০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১২০৪’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-083",
+      "questionText": "১০টি বানর ১ মিনিটে ১০টি কলা খেতে পারে। ৫০টি বানরের ৫০টি কলা খেতে কত সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ মিনিট"
+        },
+        {
+          "letter": "B",
+          "text": "৫ মিনিট"
+        },
+        {
+          "letter": "C",
+          "text": "১০ মিনিট"
+        },
+        {
+          "letter": "D",
+          "text": "৫০ মিনিট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১ মিনিট’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-085",
+      "questionText": "বাংলা ভাষায় ছন্দ কত প্রকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুই"
+        },
+        {
+          "letter": "B",
+          "text": "চার"
+        },
+        {
+          "letter": "C",
+          "text": "তিন"
+        },
+        {
+          "letter": "D",
+          "text": "পাঁচ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘তিন’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-108",
+      "questionText": "নীচের কোনটি বড়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫/১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১/১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১.২৫"
+        },
+        {
+          "letter": "D",
+          "text": "০.১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১.২৫’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-113",
+      "questionText": "কোন বানানটি শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংসপ্তক"
+        },
+        {
+          "letter": "B",
+          "text": "সংশপ্তক"
+        },
+        {
+          "letter": "C",
+          "text": "শংসপ্তক"
+        },
+        {
+          "letter": "D",
+          "text": "শংশপ্তক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সংশপ্তক’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-121",
+      "questionText": "৭২০ এর ৬.৫% কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৭"
+        },
+        {
+          "letter": "B",
+          "text": "৪৬.৮"
+        },
+        {
+          "letter": "C",
+          "text": "৫৬.৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৪৬.৮’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-133",
+      "questionText": "১৫ টি ছাগলের মূল্য ৩টি গরুর মূল্যের সমান। ২০টি ছাগলের পরিবর্তে কয়টি গরু পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫টি"
+        },
+        {
+          "letter": "C",
+          "text": "৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "১০টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৪টি’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-142",
+      "questionText": "একটি শ্রেণীকক্ষে প্রতি বেঞ্চে ৪ জন করে বসারে ৩টি বেঞ্চ খালি থাকে, আবার প্রতি বেঞ্চে ৩ জন করে বসালে ৬ জন ছাত্রকে দাঁড়িয়ে থাকতে হয়। ঐ শ্রেণীর ছাত্র সংখ্যা কত জন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৬০"
+        },
+        {
+          "letter": "C",
+          "text": "৭০"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৬০’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-152",
+      "questionText": "‘ওপেক প্লাস’-এ যুক্ত হওয়া মোট দেশ কতটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮টি"
+        },
+        {
+          "letter": "B",
+          "text": "৯টি"
+        },
+        {
+          "letter": "C",
+          "text": "১০টি"
+        },
+        {
+          "letter": "D",
+          "text": "১১টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১০টি’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-162",
+      "questionText": "‘কোথা থেকে আসা হচ্ছে?’- উক্ত উদাহরণটি কোন বাচ্যের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্তৃবাচ্য"
+        },
+        {
+          "letter": "B",
+          "text": "ভাববাচ্য"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মবাচ্য"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ভাববাচ্য’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-175",
+      "questionText": "কত সালে Dacca বানানকে Dhaka বানানে রূপান্তর করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯৭৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৯৮২"
+        },
+        {
+          "letter": "C",
+          "text": "১৯৮৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯৮৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৯৮২’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-177",
+      "questionText": "সিন্ধু অভিযানে মুসলিম সেনাপতি কে ছিলেন-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হাজ্জাজ বিন ইউসুফ"
+        },
+        {
+          "letter": "B",
+          "text": "মুহাম্মদ বিন কাসেম"
+        },
+        {
+          "letter": "C",
+          "text": "সুলতান মাহমুদ"
+        },
+        {
+          "letter": "D",
+          "text": "খান জাহান আলী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মুহাম্মদ বিন কাসেম’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-178",
+      "questionText": "৫৬৭২৮ জন সৈন্য থেকে কমপক্ষে কত জন সৈন্য সারিয়ে রাখলে সৈন্য দলকে বর্গকারে সাজানো যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২ জন"
+        },
+        {
+          "letter": "B",
+          "text": "৮৪ জন"
+        },
+        {
+          "letter": "C",
+          "text": "১৬৮ জন"
+        },
+        {
+          "letter": "D",
+          "text": "১২৬ জন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৮৪ জন’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-179",
+      "questionText": "একটি প্রতিষ্ঠানের ৪০% কর্মচারী নিরক্ষর। অবশিষ্ট কর্মচারীর ৫০% এসএসসি পাশ এবং অবশিষ্ট ১০ জনন গ্রাজুয়েট। প্রতিষ্ঠানের কতজন কর্মচারী এসএসসি পাশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০ জন"
+        },
+        {
+          "letter": "B",
+          "text": "৯০ জন"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫ জন"
+        },
+        {
+          "letter": "D",
+          "text": "সঠিক উত্তর নেই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সঠিক উত্তর নেই’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-182",
+      "questionText": "আনুষ্ঠানিকভাবে গণভোট শুরু হয় কোন দেশে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আয়ারল্যান্ডে"
+        },
+        {
+          "letter": "B",
+          "text": "সুইজারল্যান্ডে"
+        },
+        {
+          "letter": "C",
+          "text": "ফিনল্যান্ডে"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রিনল্যান্ডে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সুইজারল্যান্ডে’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-189",
+      "questionText": "নিচের কোন পত্রিকা প্রথমে সাপ্তাহিক, পরে দৈনিক ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংবাদ প্রভাকর"
+        },
+        {
+          "letter": "B",
+          "text": "বর্তমান"
+        },
+        {
+          "letter": "C",
+          "text": "দিগদর্শন"
+        },
+        {
+          "letter": "D",
+          "text": "কল্লোল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সংবাদ প্রভাকর’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-197",
+      "questionText": "২০২৫ সালে নিউজিল্যান্ড কোন পর্বতকে ‘মানুষ’ হিসেবে স্বীকৃতি দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mount Tasman"
+        },
+        {
+          "letter": "B",
+          "text": "Malie Brun"
+        },
+        {
+          "letter": "C",
+          "text": "Mount Taranaki"
+        },
+        {
+          "letter": "D",
+          "text": "Mount Haast"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Mount Taranaki’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-206",
+      "questionText": "‘শিরে-সংক্রান্তি’ অর্থ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাথার বোঝা"
+        },
+        {
+          "letter": "B",
+          "text": "মহাবিপদ"
+        },
+        {
+          "letter": "C",
+          "text": "আসন্ন বিপদ"
+        },
+        {
+          "letter": "D",
+          "text": "সামান্য বিপদ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘আসন্ন বিপদ’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-005",
+      "questionText": "৫ অংকের ক্ষুদ্রতম সংখ্যা এবং ৪ অংকের বৃহত্তম সংখ্যার পার্থক্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১১১"
+        },
+        {
+          "letter": "B",
+          "text": "১১১"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-041",
+      "questionText": "কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভাজ্য = ভাগফল x ভাগশেষ"
+        },
+        {
+          "letter": "B",
+          "text": "ভাজ্য = ভাজক x ভাগফল + ভাগশেষ"
+        },
+        {
+          "letter": "C",
+          "text": "ভাজক = ভাজ্য + ভাগফল"
+        },
+        {
+          "letter": "D",
+          "text": "ভাগফল = ভাজ্য – ভাজক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘ভাজ্য = ভাজক x ভাগফল + ভাগশেষ’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-043",
+      "questionText": "১ হেক্টর = কত একর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩.৬৩"
+        },
+        {
+          "letter": "B",
+          "text": "২.৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪.৩৯"
+        },
+        {
+          "letter": "D",
+          "text": "১.০৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২.৪৭’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-045",
+      "questionText": "একাত্তরের দিনগুলি কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জসীম উদ্দীন"
+        },
+        {
+          "letter": "B",
+          "text": "সুফিয়া কামাল"
+        },
+        {
+          "letter": "C",
+          "text": "জাহানারা ইমাম"
+        },
+        {
+          "letter": "D",
+          "text": "আলাওল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘জাহানারা ইমাম’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-051",
+      "questionText": ".০০১/.১x.১ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.০০১"
+        },
+        {
+          "letter": "B",
+          "text": "০.০১"
+        },
+        {
+          "letter": "C",
+          "text": "০.১"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘০.১’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-061",
+      "questionText": "‘ফিরিঙ্গি’ কাদের বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফরাসিদের"
+        },
+        {
+          "letter": "B",
+          "text": "মগদের"
+        },
+        {
+          "letter": "C",
+          "text": "পর্তুগিজদের"
+        },
+        {
+          "letter": "D",
+          "text": "দিনেমারদের"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘পর্তুগিজদের’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-062",
+      "questionText": "‘আবোল-তাবোল’ কার লেখা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সত্যজিত রায়"
+        },
+        {
+          "letter": "B",
+          "text": "ফররুখ আহমেদ"
+        },
+        {
+          "letter": "C",
+          "text": "সুকুমার রায়"
+        },
+        {
+          "letter": "D",
+          "text": "কাজী নজরুল ইসলাম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সুকুমার রায়’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-065",
+      "questionText": "বাংলাদেশ জাতিসঘের কততম সদস্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৫"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১৩৬’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-066",
+      "questionText": "রবীন্দ্রনাথ ঠাকুরের জন্মসাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮৬৩"
+        },
+        {
+          "letter": "B",
+          "text": "১৮৬১"
+        },
+        {
+          "letter": "C",
+          "text": "১৮৬২"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৬১"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৮৬১’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-067",
+      "questionText": "‘দান করার ইচ্ছা’ – এককথায় প্রকাশ করুন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দিৎসা"
+        },
+        {
+          "letter": "B",
+          "text": "দিসা"
+        },
+        {
+          "letter": "C",
+          "text": "দানবীর"
+        },
+        {
+          "letter": "D",
+          "text": "দোসা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘দিৎসা’।",
+      "topic": "General Knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
     }
   ]
 }

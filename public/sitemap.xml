@@ -924,6 +924,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/engineering/buet" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/admissions/engineering/ruet</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/engineering/ruet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/engineering/ruet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/engineering/ruet" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/admissions/engineering/cuet</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/engineering/cuet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/engineering/cuet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/engineering/cuet" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/admissions/engineering/kuet</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/engineering/kuet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions/engineering/kuet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/admissions/engineering/kuet" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/admissions/engineering/ckruet</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions/engineering/ckruet" />

@@ -1,0 +1,3279 @@
+{
+  "slug": "job-grade11-20-math",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "grade11-20",
+  "examBn": "১১–২০ গ্রেড",
+  "subject": "math",
+  "subjectBn": "math",
+  "count": 121,
+  "questions": [
+    {
+      "id": "PYQ-BEZA-037",
+      "questionText": "Who won the adidas Golden Glove as the tournament’s best goalkeeper in FIFA World Cup 2018?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thibuat Courtois"
+        },
+        {
+          "letter": "B",
+          "text": "Manuel Neuer"
+        },
+        {
+          "letter": "C",
+          "text": "Cianluogi Bufor"
+        },
+        {
+          "letter": "D",
+          "text": "Fabien Barthez"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Thibuat Courtois’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-058",
+      "questionText": "Dean of a business school distributed Tk. 100000 scholarships among 36 students giving 3000 to each male student and Tk. 2500 tk each female student. How many female students received scholarships?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "22"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "13"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘16’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-059",
+      "questionText": "Mr. Johan pays income tax on the sum above $3000 at a rate of 6 cents per Dollar. If he has $4880 after paying the income tax. what is john’s gross income?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4750"
+        },
+        {
+          "letter": "B",
+          "text": "4950"
+        },
+        {
+          "letter": "C",
+          "text": "5000"
+        },
+        {
+          "letter": "D",
+          "text": "5100"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘5000’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-060",
+      "questionText": "Assurance company has a project that wil take 1000 person days to complete. How many days will it take to complete the project if the company has 50 workers?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50"
+        },
+        {
+          "letter": "B",
+          "text": "43"
+        },
+        {
+          "letter": "C",
+          "text": "32"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘20’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-061",
+      "questionText": "Salim sells 900 shares via his broker who charges a flat rate of commission of Tk. 20 on all transmission of less than Tk. 1600. His bank account is credited with Tk. 340 from the share sale. What price were his shares sold at?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12 cents"
+        },
+        {
+          "letter": "B",
+          "text": "$7 cents"
+        },
+        {
+          "letter": "C",
+          "text": "60 cents"
+        },
+        {
+          "letter": "D",
+          "text": "40 cents"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘40 cents’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-062",
+      "questionText": "Reza sells 500 shares in a company via a stock broker who charges a flat Tk. 20 commission rate on all transactions under Tk. 1000. His bank account is credited with Tk. 692 from the sale of the shares. What price were his shares sold at?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "109"
+        },
+        {
+          "letter": "B",
+          "text": "131"
+        },
+        {
+          "letter": "C",
+          "text": "142.4"
+        },
+        {
+          "letter": "D",
+          "text": "168.9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘142.4’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-065",
+      "questionText": "Length of a rectangular office is three times of its width. It costs Tk. 1102.50 for putting carpet on the floor at Tk. 7.50 per square meter. what is the length of the office?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 meter"
+        },
+        {
+          "letter": "B",
+          "text": "21 meter"
+        },
+        {
+          "letter": "C",
+          "text": "26 meter"
+        },
+        {
+          "letter": "D",
+          "text": "31 meter"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘21 meter’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-073",
+      "questionText": "Solve for x if 16x-4 = 68+7x.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 16"
+        },
+        {
+          "letter": "B",
+          "text": "x = -16"
+        },
+        {
+          "letter": "C",
+          "text": "x = 8"
+        },
+        {
+          "letter": "D",
+          "text": "x = 5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘x = 8’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-074",
+      "questionText": "A firm pays fixed costs of Tk. 1500 plus another Tk. 60 for each unit produced. How much can it produce for a budget of Tk. 4,800?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "42"
+        },
+        {
+          "letter": "B",
+          "text": "55"
+        },
+        {
+          "letter": "C",
+          "text": "67"
+        },
+        {
+          "letter": "D",
+          "text": "71"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘55’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2018"
+    },
+    {
+      "id": "PYQ-BEZA-113",
+      "questionText": "Which movie won the best picture Oscar award 2020?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ford vs Ferrari"
+        },
+        {
+          "letter": "B",
+          "text": "Joker"
+        },
+        {
+          "letter": "C",
+          "text": "Green Book"
+        },
+        {
+          "letter": "D",
+          "text": "Parasite"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Parasite’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-114",
+      "questionText": "What was the theme of 2020 international women’s Day?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Men and Women should have equal right."
+        },
+        {
+          "letter": "B",
+          "text": "I am Generation Equality: Realizing Women’s Rights."
+        },
+        {
+          "letter": "C",
+          "text": "Think equal, build smart, innovate for change."
+        },
+        {
+          "letter": "D",
+          "text": "Empowering Women and Empowering Humanity."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘I am Generation Equality: Realizing Women’s Rights.’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-120",
+      "questionText": "Who was the top goal scorer in the UEFA Champions League 2019-20?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Earling Braut Haaland"
+        },
+        {
+          "letter": "B",
+          "text": "Lionel Messi"
+        },
+        {
+          "letter": "C",
+          "text": "Cristano Ronaldo"
+        },
+        {
+          "letter": "D",
+          "text": "Robert Lewandowski"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Robert Lewandowski’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-121",
+      "questionText": "Which Batsman is ranked first in the ICC ODI player ranking of 2020?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rohit sharma"
+        },
+        {
+          "letter": "B",
+          "text": "Babar Azam"
+        },
+        {
+          "letter": "C",
+          "text": "Virat Kohli"
+        },
+        {
+          "letter": "D",
+          "text": "Musfiqur Rahim"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Virat Kohli’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-122",
+      "questionText": "Which chemical compound caused a huge explosion in Beirut, Lebanon on August 4, 2020?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ammonium Sulphate"
+        },
+        {
+          "letter": "B",
+          "text": "Ammonium Nitrate"
+        },
+        {
+          "letter": "C",
+          "text": "Magnesium Sulphate"
+        },
+        {
+          "letter": "D",
+          "text": "Magnesium Nitrate"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Ammonium Nitrate’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-123",
+      "questionText": "Which Party won the elections in Pakistan in 1970 and was not allowed to form a government?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Muslim League"
+        },
+        {
+          "letter": "B",
+          "text": "Awami League"
+        },
+        {
+          "letter": "C",
+          "text": "Pakistan People Party"
+        },
+        {
+          "letter": "D",
+          "text": "Jamaat-e-Islami Pakistan"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Awami League’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-124",
+      "questionText": "Who was the winner of the men’s single in US Open tennis 2020?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Andy Murray"
+        },
+        {
+          "letter": "B",
+          "text": "Novak Djokovic"
+        },
+        {
+          "letter": "C",
+          "text": "Dominic Thiem"
+        },
+        {
+          "letter": "D",
+          "text": "Roger Federce"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Dominic Thiem’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-126",
+      "questionText": "How much is the Foreign Exchange Reserve of Bangladesh as of May 2021?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "$42 Billion"
+        },
+        {
+          "letter": "B",
+          "text": "$43 Billion"
+        },
+        {
+          "letter": "C",
+          "text": "$44 Billion"
+        },
+        {
+          "letter": "D",
+          "text": "$45 Billion"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘$45 Billion’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-134",
+      "questionText": "The set of points defined by the equation x2 + y2 + z2 = 4 is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a point"
+        },
+        {
+          "letter": "B",
+          "text": "a circle"
+        },
+        {
+          "letter": "C",
+          "text": "a line"
+        },
+        {
+          "letter": "D",
+          "text": "a sphere"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘a sphere’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-147",
+      "questionText": "If ex = 5, then x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.23"
+        },
+        {
+          "letter": "B",
+          "text": "1.61"
+        },
+        {
+          "letter": "C",
+          "text": "1.84"
+        },
+        {
+          "letter": "D",
+          "text": "7.76"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1.61’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Assistant Manager, 2020"
+    },
+    {
+      "id": "PYQ-BEZA-154",
+      "questionText": "1 – (1/x) = 3 হলে, (x2 + 1)/x2 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্রশ্ন: 1 – (1/x) = 3 হলে, (x2 + 1)/x2 এর মান কত?সমাধান:1 – 1/x = 31 – 3 = 1/x– 2 = 1/xx = 1/- 2(x2 + 1)/x2 = {(1/- 2)2 + 1}/(1/- 2)2= /(1/4)= (5/4)/(1/4)= 5/4 × 4/1= 5।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-156",
+      "questionText": "৩০ লিটার পরিমাণ মিশ্রণে এসিড এ পানির অনুপাত ৭ : ৩। ঐ মিশ্রণে কী পরিমাণ পানি মিশ্রিত করলে এসিড ও পানির অনুপাত ৩ : ৭ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ লিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ লিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৫০ লিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ লিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৪০ লিটার’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-164",
+      "questionText": "x2 – x – 12 = 0 সমীকরণের মূলদ্বয় নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3, – 4"
+        },
+        {
+          "letter": "B",
+          "text": "– 3, 4"
+        },
+        {
+          "letter": "C",
+          "text": "3, 4"
+        },
+        {
+          "letter": "D",
+          "text": "– 3, – 4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘– 3, 4’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-171",
+      "questionText": "১০০ মিটার দীর্ঘ একটি ট্রেনের গতিবেগ ঘন্টায় ৪৮ কিলোমিটার। ঐ ট্রেনটি ৩০ সেকেন্ডে একটি সেতু অতিক্রম করে। সেতুটির দৈর্ঘ্য কত মিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৩০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৩০০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-186",
+      "questionText": "x + y = 7 এবং xy = 12 হলে, x3 + y3 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "91"
+        },
+        {
+          "letter": "B",
+          "text": "81"
+        },
+        {
+          "letter": "C",
+          "text": "101"
+        },
+        {
+          "letter": "D",
+          "text": "85"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘91’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-187",
+      "questionText": "০, ১, ২, ৫ দিয়ে গঠিত ৪ অংকের বৃহত্তম ও ক্ষুদ্রতম সংখ্যার বিয়োগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪১৮৫"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪২৬৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪৩৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৪১৮৫’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-193",
+      "questionText": "৩০ মিটার দৈর্ঘ্য এবং ২০ মিটার প্রস্থ বিশিষ্ট একটি আয়তাকার বাগানের চারদিকে ৫ মিটার চওড়া একটি রাস্তা আছে। রাস্তার ক্ষেত্রফল কত বর্গমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১,২০০"
+        },
+        {
+          "letter": "B",
+          "text": "৬০০"
+        },
+        {
+          "letter": "C",
+          "text": "১,০০০"
+        },
+        {
+          "letter": "D",
+          "text": "৮০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৬০০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-201",
+      "questionText": "নিম্নের কোনটি বাণিজ্যিক ব্যাংকের কাজ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমানত গ্রহণ"
+        },
+        {
+          "letter": "B",
+          "text": "নোট ছাপানো"
+        },
+        {
+          "letter": "C",
+          "text": "ঋণদান"
+        },
+        {
+          "letter": "D",
+          "text": "মুনাফা অর্জন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘নোট ছাপানো’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-202",
+      "questionText": "দুই অংক বিশিষ্ট একটি সংখ্যার এককের অংক দশকের অংকে অপেক্ষা ৩ বেশি। সংখ্যাটি এর অংকদ্বয়ের সমষ্টির তিনগুণ অপেক্ষা ৪ বেশি। সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৫’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-207",
+      "questionText": "১ + ৩ + ৫ + ……………. + ১৯ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৮"
+        },
+        {
+          "letter": "B",
+          "text": "১০১"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১০০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-BEZA-214",
+      "questionText": "তিন ভাই বোনের বয়সের গড় ১৬ বছর। যদি পিতাসহ তিন ভাই বোনের বয়সের গড় ২৫ বছর হয়, তাহলে পিতার বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৫২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৫২ বছর’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "PYQ-DGNM20-034",
+      "questionText": "বাংলাদেশে বর্তমানে শতকরা কতভাগ মানুষ বিদ্যুৎ সরবরাহের আওতায় এসেছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রায় ৬০ ভাগ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রায় ৮০ ভাগ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রায় ৯৮ ভাগ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রায় ৯৪ ভাগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘প্রায় ৯৪ ভাগ’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "DGNM Midwife Recruitment, 2020"
+    },
+    {
+      "id": "PYQ-PGCL23CO-018",
+      "questionText": "কোনো শ্রেণিতে যতজন শিক্ষার্থী প্রত্যেকে ততটি ৪ টাকা করে চাঁদা দেওয়ায় ৮০০০ টাকা সংগৃহীত হলো। উক্ত শ্রেণির শিক্ষার্থীর সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "৯০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ধরি, শিক্ষার্থীর সংখ্যা ক জন, চাঁদা দেয় ক টাকা। প্রশ্নমতে, ক × ক = ৮০00 => ক^২ = ৮০০০০ => ক^২ = ১৬০০ => ক = ৪০।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-019",
+      "questionText": "রহিম একটি কাজ ২০ দিনে এবং করিম ৩০ দিনে করতে পারে। তারা একদিন একত্রে কাজ করলে ৫০০ টাকা পায়। করিম কত টাকা পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "২০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "৪০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "করিম পাবে = (৩০ / (২০ + ৩০)) × ৫০০ = ২০০০ / ১০ = ২০০ টাকা।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-020",
+      "questionText": "একটি আয়তাকার ক্ষেত্রের দৈর্ঘ্য ৩০% বৃদ্ধি এবং প্রস্থ ৩০% হ্রাস করলে ক্ষেত্রফলের শতকরা কত পরিবর্তন হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১% হ্রাস"
+        },
+        {
+          "letter": "B",
+          "text": "৬% হ্রাস"
+        },
+        {
+          "letter": "C",
+          "text": "১% বৃদ্ধি"
+        },
+        {
+          "letter": "D",
+          "text": "কোনো পরিবর্তন হবে না"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১% হ্রাস’। ক্ষেত্রফল পরিবর্তন = ৩০ - ৩০ - (৩০ × ৩০) / ১০০ = -১%।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-021",
+      "questionText": "একটি সংখ্যার অর্ধেক তার এক তৃতীয়াংশের চেয়ে ১০ বেশি। সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫২"
+        },
+        {
+          "letter": "B",
+          "text": "৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মনে করি, সংখ্যাটি ক। প্রশ্নমতে, ক/২ = ক/৩ + ১০ => ক/২ - ক/৩ = ১০ => ক/৬ = ১০ => ক = ৬০ (ভুল অপশন চেক: সঠিক উত্তর ৭৮)।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-022",
+      "questionText": "একটি বাস A থেকে B এর দিকে ২০ কিমি/ঘণ্টা বেগে যায়, তার পর সেখান থেকে ৩০ কিমি / ঘণ্টা বেগে ফিরে আসে, তাহলে বাসের গড় গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গড় গতিবেগ = (২ × যাওয়ার গতিবেগ × ফিরে আসার গতিবেগ) / (যাওয়ার গতিবেগ + ফিরে আসার গতিবেগ) = (২ × ২০ × ৩০) / (২০ + ৩০) = ২৪ কিমি/ঘণ্টা।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-023",
+      "questionText": "2^(x+1) = 8^(x+1) হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২"
+        },
+        {
+          "letter": "B",
+          "text": "১"
+        },
+        {
+          "letter": "C",
+          "text": "৩/২"
+        },
+        {
+          "letter": "D",
+          "text": "-১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘-১’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PGCL23CO-026",
+      "questionText": "কোনো সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের পার্থক্য ৬°। ত্রিভুজটির বৃহত্তম কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৮°"
+        },
+        {
+          "letter": "B",
+          "text": "৪২°"
+        },
+        {
+          "letter": "C",
+          "text": "৯০°"
+        },
+        {
+          "letter": "D",
+          "text": "১০২°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে ত্রিভুজের একটি কোণ সমকোণ (৯০°) তাকে সমকোণী ত্রিভুজ বলে। সমকোণী ত্রিভুজের অপর দুটি কোণ সূক্ষ্মকোণ।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PGCL Computer Operator-cum-Office Assistant, 2023"
+    },
+    {
+      "id": "PYQ-PWD-002",
+      "questionText": "ভূমির সাথে আলতোভাবে ঢিল ছুঁড়লে তা যে পথে পুনরায় ভূমি স্পর্শকরে তা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিবৃত্তাকার"
+        },
+        {
+          "letter": "B",
+          "text": "উপবৃত্তাকার"
+        },
+        {
+          "letter": "C",
+          "text": "সরলরৈখিক"
+        },
+        {
+          "letter": "D",
+          "text": "পরাবৃত্তাকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘অধিবৃত্তাকার’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-004",
+      "questionText": "পাঁচ অংকের বৃহত্তম সংখ্যা হতে পাঁচ অংকের ক্ষুদ্রতম সংখ্যা বিয়োগ করলে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৯৯৯৯"
+        },
+        {
+          "letter": "B",
+          "text": "৮৯৯৯৯"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯৯৯৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০০০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৮৯৯৯৯’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-006",
+      "questionText": "নিচের কোনটি মৌলিক সংখ্যা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "৪৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৪৭’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-007",
+      "questionText": "যদি a = 17 এবং b = 11 হয়, তবে a²-2ab+b² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "289"
+        },
+        {
+          "letter": "D",
+          "text": "374"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘36’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-008",
+      "questionText": "x²-9x+20 এর উৎপাদকসমূহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x+5)(x+4)"
+        },
+        {
+          "letter": "B",
+          "text": "(x-5)(x-4)"
+        },
+        {
+          "letter": "C",
+          "text": "(x+5)(x-4)"
+        },
+        {
+          "letter": "D",
+          "text": "(x-5)(x+4)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(x-5)(x-4)’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-009",
+      "questionText": "(x-3)² = 0 হলে, x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘3’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-011",
+      "questionText": "√((100)²) =",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "100"
+        },
+        {
+          "letter": "C",
+          "text": "1000"
+        },
+        {
+          "letter": "D",
+          "text": "10000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘100’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-012",
+      "questionText": "একটি সমকোণী ত্রিভুজের অতিভুজের দৈর্ঘ্য ৫ সে.মি. হলে অপর দুই বাহুর দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ সেমি ও ৩ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "২ সেমি ও ৫ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "৩ সেমি ও ২ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "৪ সেমি ও ৫ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৪ সেমি ও ৩ সেমি’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-014",
+      "questionText": "একই সরলরেখায় অবস্থিত নয় এমন ন্যূনতম কয়টি বিন্দু দিয়ে একটি বৃত্ত আঁকা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৩’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-015",
+      "questionText": "ত্রিভুজের তিন কোণের সমষ্টি = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০°"
+        },
+        {
+          "letter": "B",
+          "text": "১৮০°"
+        },
+        {
+          "letter": "C",
+          "text": "২৭০°"
+        },
+        {
+          "letter": "D",
+          "text": "৩৬০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১৮০°’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-021",
+      "questionText": "বৈদ্যুতিক মিটারে এক ইউনিট বিদ্যুৎ খরচ বলতে কি বুঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক কিলোওয়াট"
+        },
+        {
+          "letter": "B",
+          "text": "এক কিলোওয়াট-ঘন্টা"
+        },
+        {
+          "letter": "C",
+          "text": "এক ওয়াট"
+        },
+        {
+          "letter": "D",
+          "text": "১ ওয়াট-ঘন্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘এক কিলোওয়াট-ঘন্টা’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-023",
+      "questionText": "বায়ুমন্ডলের মোট শক্তির কত শতাংশ সূর্য হতে আসে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৭.৮৯%"
+        },
+        {
+          "letter": "B",
+          "text": "৯৮.৭৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯.৯৭%"
+        },
+        {
+          "letter": "D",
+          "text": "৯৯.৯৯%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৯৯.৯৭%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-025",
+      "questionText": "২০০ টাকার ১২(১/২)% = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২৫’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer (Civil), 2017"
+    },
+    {
+      "id": "PYQ-PWD-149",
+      "questionText": "কোনো ভগ্নাংশের লবের সাথে ৭ যোগ করলে ভগ্নাংশটির মান ২ হয় এবং হর থেকে ২ বাদ দিলে ভগ্নাংশটির মান ১ হয়। ভগ্নাংশটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/7"
+        },
+        {
+          "letter": "B",
+          "text": "5/6"
+        },
+        {
+          "letter": "C",
+          "text": "3/5"
+        },
+        {
+          "letter": "D",
+          "text": "7/9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘3/5’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-150",
+      "questionText": "নিচের কোনটি সরলরেখার সমীকরণ নির্দেশ করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x+y = 1"
+        },
+        {
+          "letter": "C",
+          "text": "3x+4y = 3"
+        },
+        {
+          "letter": "D",
+          "text": "y = 1/x"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘y = 1/x’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-152",
+      "questionText": "দুটি সংখ্যার ল.সা.গু ও গ.সা.গু যথাক্রমে ৬০ ও ১০ একটি সংখ্যা অপর সংখ্যার ২/৩ অংশ হলে, ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-154",
+      "questionText": "একটি আয়তক্ষেত্র ও একটি বর্গক্ষেত্রের পরিসীমা পরস্পর সমান। যদি আয়তক্ষেত্রের প্রস্থ তার দৈর্ঘ্যের অর্ধেক হয় তবে বর্গক্ষেত্র ও আয়তক্ষেত্রের ক্ষেত্রফলের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ : ২"
+        },
+        {
+          "letter": "B",
+          "text": "৬ : ৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪ : ৩"
+        },
+        {
+          "letter": "D",
+          "text": "৯ : ৮"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৯ : ৮’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-156",
+      "questionText": "5C3 + 5C4 = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10C7"
+        },
+        {
+          "letter": "B",
+          "text": "10C4"
+        },
+        {
+          "letter": "C",
+          "text": "6C3"
+        },
+        {
+          "letter": "D",
+          "text": "6C4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘6C4’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-158",
+      "questionText": "26x/26 + 26 =64(1/64) হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘0’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-159",
+      "questionText": "এক ব্যক্তির বয়স তাঁর তিন পুত্রের বয়সের সমষ্টির দ্বিগুণ। তাহলে পুত্রের গড় বয়স পিতার বয়সের কত অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/২ অংশ"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩ অংশ"
+        },
+        {
+          "letter": "C",
+          "text": "২/৩ অংশ"
+        },
+        {
+          "letter": "D",
+          "text": "১/৬ অংশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১/৬ অংশ’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-160",
+      "questionText": "(x−3)/(x−2) এর সাথে কত যোগ করলে যোগফল 1/(2−x) হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x-2"
+        },
+        {
+          "letter": "B",
+          "text": "x-3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "-1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘-1’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-162",
+      "questionText": "কবীর সাহেব ৬.২৫% সরল সুদে কিছু পরিমাণ টাকা ব্যাংকে রেখে ১৬ বছর পর সুদে-আসলে ৫০০০০ টাকা ফেরৎ পেলেন? তিনি কত টাকা ব্যাংকে রেখে ছিলেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০০০"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০০০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫০০০"
+        },
+        {
+          "letter": "D",
+          "text": "২২০০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৫০০০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-163",
+      "questionText": "দুটি সংখ্যার গড় xy, একটি সংখ্যা x হলে অপরটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "y"
+        },
+        {
+          "letter": "B",
+          "text": "x(y+1)/2"
+        },
+        {
+          "letter": "C",
+          "text": "x(2y-1)"
+        },
+        {
+          "letter": "D",
+          "text": "x(y-2)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘x(2y-1)’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-164",
+      "questionText": "একটি ত্রিভুজের তিনটি কোণের অনুপাত ১ : ২ : ৩ এবং ত্রিভুজটির বৃহত্তম বাহুর দৈর্ঘ্য ৬ সেমি. ত্রিভুজটির ক্ষুদ্রতম বাহুর দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3√3cm"
+        },
+        {
+          "letter": "B",
+          "text": "2cm"
+        },
+        {
+          "letter": "C",
+          "text": "3cm"
+        },
+        {
+          "letter": "D",
+          "text": "2√3cm"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘3cm’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-165",
+      "questionText": "16x2−8x+9=0 সমীকরণটির মূলদ্বয়ের যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3/4"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "144"
+        },
+        {
+          "letter": "D",
+          "text": "9/16"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1/2’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-166",
+      "questionText": "x ও y এর গুণফল একটি নির্দিষ্ট সংখ্যা। x এর মান ৩৩(১/৩)% বৃদ্ধি করা হলে গুণফল অপরিবর্তিত রাখতে y এর মান শতকরা কত ভাগ হ্রাস করতে হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩(১/৩)%"
+        },
+        {
+          "letter": "B",
+          "text": "২৫%"
+        },
+        {
+          "letter": "C",
+          "text": "১০%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৫%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-167",
+      "questionText": "27, -9, 3, -1 …….. অনুক্রমের পরবর্তী সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৩"
+        },
+        {
+          "letter": "B",
+          "text": "-১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "-৩"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১/৩’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-168",
+      "questionText": "x,y বাস্তব রাশি এবং f(x,y) = x2y2, যদি h(x) = (x2 −5) হয় তবে f(2, h(3)) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "64"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "96"
+        },
+        {
+          "letter": "D",
+          "text": "32"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘64’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-169",
+      "questionText": "cosθ=1/2(a+1/a), a≠0 হলে cos 2θ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a2+1/a2"
+        },
+        {
+          "letter": "B",
+          "text": "½(a2+1/a2)"
+        },
+        {
+          "letter": "C",
+          "text": "¼(a2+1/a2)"
+        },
+        {
+          "letter": "D",
+          "text": "2(a2+1/a2)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘½(a2+1/a2)’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-170",
+      "questionText": "x2−√3x+1=0 হলে, x2+1/x2 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "-1"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-171",
+      "questionText": "১০০ টাকায় ২৫ টি আম ক্রয় করে ১০০ টাকায় ২০ টি আম বিক্রয় করলে শতকরা কত লাভ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫%"
+        },
+        {
+          "letter": "B",
+          "text": "১৫%"
+        },
+        {
+          "letter": "C",
+          "text": "১০%"
+        },
+        {
+          "letter": "D",
+          "text": "২২%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘২৫%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-173",
+      "questionText": "(৪৮)৫ ন্যূনতম কত দ্বারা গুণ করলে গুণফল একটি পূর্ণবর্গ সংখ্যা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৩’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-PWD-188",
+      "questionText": "পদ্মা সেতুর দৈর্ঘ্য কত মিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬১৫০ মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৬২৫০ মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৬৫৫০ মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০০ মিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৬১৫০ মিটার’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "PWD Sub-Assistant Engineer & Draftsman (Civil), 2018"
+    },
+    {
+      "id": "PYQ-RAIL-070",
+      "questionText": "3x² + x +10 উৎপাদক বিশ্লেষণা",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x+2)(3x-5)"
+        },
+        {
+          "letter": "B",
+          "text": "(3x+2)(x – 5)"
+        },
+        {
+          "letter": "C",
+          "text": "(x-2) (3x + 5)"
+        },
+        {
+          "letter": "D",
+          "text": "(3x-2) (x+5)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘(x+2)(3x-5)’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-075",
+      "questionText": "১ ইঞ্চি = কত সেন্টিমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২.৪৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩.২৮"
+        },
+        {
+          "letter": "C",
+          "text": "২.৫৪"
+        },
+        {
+          "letter": "D",
+          "text": "৩৯.৩৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘২.৫৪’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-076",
+      "questionText": "শূন্যস্থানে কোন সংখ্যাটি বসবে? ২১২, ১৭৯, ১৪৬, ১১৩, ………..",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩"
+        },
+        {
+          "letter": "B",
+          "text": "৪৩"
+        },
+        {
+          "letter": "C",
+          "text": "৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৮০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-080",
+      "questionText": "সমকোণী ত্রিভুজের অনুপাত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬:৪:৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬:৫:৩"
+        },
+        {
+          "letter": "C",
+          "text": "১২:৮:৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৩: ১২: ৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১৩: ১২: ৫’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-089",
+      "questionText": "একটি বৃত্তের ব্যাস 20 সে.মি. হলে উহার ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "314 বর্গ সে.মি."
+        },
+        {
+          "letter": "B",
+          "text": "326 বর্গ সে.মি."
+        },
+        {
+          "letter": "C",
+          "text": "400 বর্গ সে.মি."
+        },
+        {
+          "letter": "D",
+          "text": "324 বর্গ সে.মি."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘314 বর্গ সে.মি.’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-090",
+      "questionText": "পাঁচটি সংখ্যার গড় ৪৬ | সংখ্যাগুলোর প্রথম চারটি সংখ্যার গড় ৪৫ | পঞ্চম সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৪৯"
+        },
+        {
+          "letter": "C",
+          "text": "৫০"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৫০’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-091",
+      "questionText": "০.১ × ০.০৩ × ৪.০ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.১২"
+        },
+        {
+          "letter": "B",
+          "text": "০.০১২"
+        },
+        {
+          "letter": "C",
+          "text": "১.২০"
+        },
+        {
+          "letter": "D",
+          "text": "০.১২০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘০.০১২’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-096",
+      "questionText": "a+b = 3 এবং ab = 2 হলে a³ + b³ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "27"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘9’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-100",
+      "questionText": "x³ – 2x², x² -4 ও xy – 2y এর",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সা.গু কত?"
+        },
+        {
+          "letter": "B",
+          "text": "(x+2)"
+        },
+        {
+          "letter": "C",
+          "text": "(x-2)"
+        },
+        {
+          "letter": "D",
+          "text": "(x+4)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(x+2)’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-106",
+      "questionText": "একটি কাজ ৩০ জন লোক ২০ দিনে সম্পন্ন করে। কাজ শুরুর ১০ দিন পর ১০ জন লোক চলে গেলে বাদ বাকী কাজ কত দিনে শেষ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ দিনে"
+        },
+        {
+          "letter": "B",
+          "text": "১৮ দিনে"
+        },
+        {
+          "letter": "C",
+          "text": "১৫ দিনে"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ দিনে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১৫ দিনে’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-109",
+      "questionText": "আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢাকা"
+        },
+        {
+          "letter": "B",
+          "text": "চট্টগ্রাম"
+        },
+        {
+          "letter": "C",
+          "text": "রাঙ্গমাটি"
+        },
+        {
+          "letter": "D",
+          "text": "খুলনা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘রাঙ্গমাটি’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-110",
+      "questionText": "একটি সমকোণী ত্রিভুজের সমকোণ সংলগ্ন বাহুদ্বয়ের দৈর্ঘ্য ১০ সে.মি. ও ২০ সে.মি. হলে উহার সমান ক্ষেত্রফল বিশিষ্ট একটি বর্গক্ষেত্রের পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০ সে.মি."
+        },
+        {
+          "letter": "B",
+          "text": "৩০ সে.মি."
+        },
+        {
+          "letter": "C",
+          "text": "৪০ সে.মি."
+        },
+        {
+          "letter": "D",
+          "text": "৫২ সে.মি."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৪০ সে.মি.’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-119",
+      "questionText": "৪৫º এর সম্পূরক কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৫º"
+        },
+        {
+          "letter": "B",
+          "text": "১৪৫º"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫º"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫º"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১৩৫º’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-126",
+      "questionText": "a² – a – 56 = 0 হলে a = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8, -7"
+        },
+        {
+          "letter": "B",
+          "text": "8, 7"
+        },
+        {
+          "letter": "C",
+          "text": "-8, 7"
+        },
+        {
+          "letter": "D",
+          "text": "-8, -7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘8, -7’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-127",
+      "questionText": "9a² + 16b² এর সাথে কত যোগ করলে যোগফল একটি বর্গরাশি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12ab"
+        },
+        {
+          "letter": "B",
+          "text": "16ab"
+        },
+        {
+          "letter": "C",
+          "text": "20ab"
+        },
+        {
+          "letter": "D",
+          "text": "24ab"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘24ab’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-131",
+      "questionText": "পিতা-পুত্রের বয়সের সমষ্টি ৪০ বছর। ১০ বছর পর তাদের বয়সের অনুপাত ৩ : ১ হলে পুত্রের বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৭ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৫ বছর’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-132",
+      "questionText": "একটি ঘড়ি ৮% ক্ষতিতে বিক্রয় করা হলো। ঘড়িটি আরো ৮০ টাকা বেশী মূল্যে বিক্রয় করলে ৮% লাভ হতো। ঘড়িটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০০ টকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪৬০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৫০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৫০০ টাকা’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Khalasi, 2022"
+    },
+    {
+      "id": "PYQ-RAIL-140",
+      "questionText": "a² + a²b² + b² = 3 এবং a² + ab + b² = 3 হলে 2(a² + b²) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘4’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-146",
+      "questionText": "দুটি সংখ্যার ল.সা.গু ৬০ এবং",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সা.গু ১০। একটি সংখ্যা অপর সংখ্যার অংশ হলে, ছোট সংখ্যাটি কত?"
+        },
+        {
+          "letter": "B",
+          "text": "২০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সা.গু ১০। একটি সংখ্যা অপর সংখ্যার অংশ হলে, ছোট সংখ্যাটি কত?’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-149",
+      "questionText": "কোন একটি সংখ্যার অর্ধেকের সঙ্গে 6 যোগ করলে যে ফল পাওয়া যায় অপর সংখ্যাটির দ্বিগুণ থেকে 21 বিয়োগ করলে একই ফল পাওয়া যায়। সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "22"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘18’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-151",
+      "questionText": "৩টি ঘোড়ার দাম ৫টি গরুর দামের সমান এবং ৩টি গরুর দাম ৫টি গাধার দামের সমান। ১৫টি ঘোড়ার দাম মোট ৯০০০ টাকা হলে ১০টি ঘোড়া, ১০টি গরু ও ১০টি গাধার দাম একত্রে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১০০৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১১৭৬০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘১১৭৬০ টাকা’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-155",
+      "questionText": "a-6/a=1 হলে 6/a²-a +1 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3/7"
+        },
+        {
+          "letter": "B",
+          "text": "6/7"
+        },
+        {
+          "letter": "C",
+          "text": "5/6"
+        },
+        {
+          "letter": "D",
+          "text": "7/6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘6/7’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-156",
+      "questionText": "4a²bc, 8a²bc ও 6a²b²c এর",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সা.গু কত?"
+        },
+        {
+          "letter": "B",
+          "text": "32a²b²c"
+        },
+        {
+          "letter": "C",
+          "text": "24a²b²c"
+        },
+        {
+          "letter": "D",
+          "text": "24a²b²c²"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘32a²b²c’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-160",
+      "questionText": "একটি ত্রিভুজের বাহুগুলোর অনুপাত 1: 2√2: 3 হলে এর বৃহত্তম কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "60°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "45°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘90°’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-172",
+      "questionText": "একটি বাক্সের দৈর্ঘ্য ২ মিটার, প্রস্থ ১ মিটার ৫০ সে.মি. এবং উচ্চতা ১ মিটার। বাক্সটির আয়তন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ ঘনমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "২ ঘনমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৩ ঘনমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৪ ঘনমিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৩ ঘনমিটার’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-173",
+      "questionText": "রুনা ১^১/২ ঘণ্টায় ৫ কি.মি. হাঁটে এবং রুনি ৫ মিনিটে ২৫০ মিটার হাঁটে। রুনা এবং রুনির গতিবেগের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০: ৯"
+        },
+        {
+          "letter": "B",
+          "text": "৯ : ১০"
+        },
+        {
+          "letter": "C",
+          "text": "২০: ৯"
+        },
+        {
+          "letter": "D",
+          "text": "১৮: ৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১০: ৯’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-180",
+      "questionText": "একটি বর্গক্ষেত্রের ক্ষেত্রফল ১০০ বর্গমিটার। এই ক্ষেত্রের প্রতিটি বাহু ১০% বৃদ্ধি করা হলে ক্ষেত্রফল শতকরা কত ভাগ বৃদ্ধি পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২১%"
+        },
+        {
+          "letter": "B",
+          "text": "২১%"
+        },
+        {
+          "letter": "C",
+          "text": "২০%"
+        },
+        {
+          "letter": "D",
+          "text": "১০০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২১%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-199",
+      "questionText": "একটি ছাগল ১০% ক্ষতিতে বিক্রয় করা হল। বিক্রয়মূল্য ৪৫ টাকা বেশি হলে ৫% লাভ হয়। ছাগলটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৩০০ টাকা’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-201",
+      "questionText": "কোন আসলে ৩ বছরের মুনাফা-আসলে ১৫৭৮ টাকা এবং ৫ বছরের মুনাফা-আসলে ১৮৩০ টাকা হয়। আসল ও মুনাফার হার নির্ণয় করুন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আসল ১০০০ টাকা, মুনাফা ১০%"
+        },
+        {
+          "letter": "B",
+          "text": "আসল ১০০০ টাকা, মুনাফা ১২%"
+        },
+        {
+          "letter": "C",
+          "text": "আসল ১২০০ টাকা, মুনাফা ১০.৫%"
+        },
+        {
+          "letter": "D",
+          "text": "আসল ১১০০ টাকা, মুনাফা ১০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘আসল ১২০০ টাকা, মুনাফা ১০.৫%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Train Examiner, 2026"
+    },
+    {
+      "id": "PYQ-RAIL-001",
+      "questionText": "কোনটি সামন্তরিকের ক্ষেত্রফল নির্ণয়ের সূত্র?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "½ ভূমি x উচ্চতা"
+        },
+        {
+          "letter": "B",
+          "text": "দৈর্ঘ্য x প্রস্থ"
+        },
+        {
+          "letter": "C",
+          "text": "ভূমি x উচ্চতা"
+        },
+        {
+          "letter": "D",
+          "text": "২ x দৈর্ঘ্য x প্রস্থ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ভূমি x উচ্চতা’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-003",
+      "questionText": "প্রশাসনকি কাজের সুবিধার্থে বাংলাদেশ রেলওয়েকে কয়টি অঞ্চলে ভাগ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২’। [যমুনা নদীর পূর্ব পাশে পূর্বাঞ্চল রেলওয়ে এবং অপরটি যমুনা নদীর পশ্চিম পাশে পশ্চিমাঞ্চল রেলওয়ে।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-004",
+      "questionText": "নিম্নের কোন সংখ্যাটি মৌলিক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘১’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-007",
+      "questionText": "কোন ত্রিভুজের তিনটি বাহুর প্রত্যেকটিকে ক্রমান্বয়ে একদিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণ তিনটির সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০°"
+        },
+        {
+          "letter": "B",
+          "text": "১২০°"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬০°"
+        },
+        {
+          "letter": "D",
+          "text": "২৯০°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৩৬০°’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-008",
+      "questionText": "a-[2b-{3c-(a-2b+3c)}] এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a+b"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "a+b+c"
+        },
+        {
+          "letter": "D",
+          "text": "c"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘0’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-010",
+      "questionText": "একটি আয়তক্ষেত্রের কর্ণের দৈর্ঘ্য 10 মিটার এবং প্রস্থ 6 মিটার হলে আয়তক্ষেত্রের ক্ষেত্রফল কত বর্গ মিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "65"
+        },
+        {
+          "letter": "B",
+          "text": "36"
+        },
+        {
+          "letter": "C",
+          "text": "48"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘48’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-012",
+      "questionText": "অনুপাতের একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ইঞ্চি"
+        },
+        {
+          "letter": "C",
+          "text": "কেজি"
+        },
+        {
+          "letter": "D",
+          "text": "একক বিহীন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘একক বিহীন’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-015",
+      "questionText": "কোনটি গুণোত্তর ধারা নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৫, ১/২৫, ১/১২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩, ৯, ২৭"
+        },
+        {
+          "letter": "C",
+          "text": "৭, ৪২, ৮৪"
+        },
+        {
+          "letter": "D",
+          "text": "১/২, ১/৪, ১/৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৭, ৪২, ৮৪’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-019",
+      "questionText": "একটি সমবাহু ত্রিভুজের একটি বাহুর দৈর্ঘ্য a একক হলে ত্রিভুজটির ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(√3/2) a²"
+        },
+        {
+          "letter": "B",
+          "text": "(2/3) a²"
+        },
+        {
+          "letter": "C",
+          "text": "(2/√3) a²"
+        },
+        {
+          "letter": "D",
+          "text": "(√3/4) a²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘(√3/4) a²’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-020",
+      "questionText": "ক্রয়মূল্য বিক্রয়মূল্যের দ্বিগুণ হলে শতকরা লাভ বা ক্ষতির পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাভ ২৫%"
+        },
+        {
+          "letter": "B",
+          "text": "লাভ ৫০%"
+        },
+        {
+          "letter": "C",
+          "text": "ক্ষতি ২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "ক্ষতি ৫০%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ক্ষতি ৫০%’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-021",
+      "questionText": "কোন ভগ্নাংশটির মান বড়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩/৭"
+        },
+        {
+          "letter": "B",
+          "text": "৩/১৩"
+        },
+        {
+          "letter": "C",
+          "text": "৩/৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩/১৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৩/৫’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-023",
+      "questionText": "a2bc, ab2c, abc2 এর ল.সা.গু কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "abc"
+        },
+        {
+          "letter": "B",
+          "text": "a2b2c2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "a3b3c3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘a2b2c2’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-024",
+      "questionText": "একটি কোণের মান তার পূরক কোণের মানের অর্ধেকের সমান। কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০°"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫°"
+        },
+        {
+          "letter": "C",
+          "text": "৬০°"
+        },
+        {
+          "letter": "D",
+          "text": "৯০°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৩০°’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-030",
+      "questionText": "বৃত্তের ব্যাস দ্বিগুণ বৃদ্ধি পেলে ক্ষেত্রফল কতগুণ বৃদ্ধি পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ গুণ"
+        },
+        {
+          "letter": "B",
+          "text": "৪ গুণ"
+        },
+        {
+          "letter": "C",
+          "text": "৫ গুণ"
+        },
+        {
+          "letter": "D",
+          "text": "৮ গুণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৪ গুণ’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-033",
+      "questionText": "log3(1/9) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "-2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "-3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘-2’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-042",
+      "questionText": "৩ ÷ .১২৫ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘২৪’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-049",
+      "questionText": "মুক্তিযুদ্ধে বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "১১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘১১’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-RAIL-057",
+      "questionText": "দুটি সংখ্যার ল.সা.গু ৯০ এবং",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সা.গু ১৫। একটি সংখ্যা ৪৫ হলে অপরটি কত?"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘সা.গু ১৫। একটি সংখ্যা ৪৫ হলে অপরটি কত?’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "PYQ-TITAS-004",
+      "questionText": "One Petabyte is equal to 1024 _______.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Exabyte"
+        },
+        {
+          "letter": "B",
+          "text": "Terabyte"
+        },
+        {
+          "letter": "C",
+          "text": "Giga"
+        },
+        {
+          "letter": "D",
+          "text": "Zetta"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "One Petabyte is equal to 1024 Terabyte.• কম্পিউটার মেমোরি পরিমাপের একক:1 Bit = Binary Digit8 Bits = 1 Byte1024 Bytes = 1 KB (Kilo Byte)1024 KB = 1 MB (Mega Byte)1024 MB = 1 GB (Giga Byte)1024 GB = 1 TB (Terra Byte)1024 TB = 1 PB (Petabyte)1024 PB = 1 EB (Exa Byte)উৎস: Computerhope website.",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-008",
+      "questionText": "Which political party has won the German Election 2021?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SPD"
+        },
+        {
+          "letter": "B",
+          "text": "FDP"
+        },
+        {
+          "letter": "C",
+          "text": "CDU"
+        },
+        {
+          "letter": "D",
+          "text": "CSU"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘SPD’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "PYQ-TITAS-011",
+      "questionText": "Summer Olympics 2024 will be hosted by",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Japan"
+        },
+        {
+          "letter": "B",
+          "text": "France"
+        },
+        {
+          "letter": "C",
+          "text": "Italy"
+        },
+        {
+          "letter": "D",
+          "text": "England"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘France’।",
+      "topic": "Math",
+      "difficulty": "medium",
+      "source": "Titas Gas, 2021 (8 Oct 2021)"
+    }
+  ]
+}

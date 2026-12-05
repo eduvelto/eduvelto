@@ -6,7 +6,7 @@
   "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 15,
+  "count": 102,
   "questions": [
     {
       "id": "ADMQ-GST066",
@@ -410,6 +410,2355 @@
       "correctLetter": "D",
       "explanation": "n(n+1)/2 = 100×101/2 = 5050.",
       "topic": "Math 1st — Series",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-051",
+      "questionText": "∫₁² logₑx dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "logₑ2"
+        },
+        {
+          "letter": "B",
+          "text": "logₑ2 − 1"
+        },
+        {
+          "letter": "C",
+          "text": "2logₑ2"
+        },
+        {
+          "letter": "D",
+          "text": "2logₑ2 − 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘2logₑ2 − 1’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-052",
+      "questionText": "x-এর কোন মানের জন্য F(x) = ∫₀ˣ (t − 4)/(9 − t²) dt ফাংশনটির মান বৃহত্তম হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "−4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-053",
+      "questionText": "5 সে. মি. ব্যাসার্ধবিশিষ্ট বৃত্তের একটি চাপ 40° কোণ উৎপন্ন করলে ঐ চাপের দৈর্ঘ্য কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.641"
+        },
+        {
+          "letter": "B",
+          "text": "3.491"
+        },
+        {
+          "letter": "C",
+          "text": "3.520"
+        },
+        {
+          "letter": "D",
+          "text": "4.20"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘3.491’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-054",
+      "questionText": "তিনটি বল P, √3P এবং P সাম্যাবস্থায় থাকলে প্রথম দুইটি বলের মধ্যবর্তী কোণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "90°"
+        },
+        {
+          "letter": "C",
+          "text": "120°"
+        },
+        {
+          "letter": "D",
+          "text": "150°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘150°’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-055",
+      "questionText": "দুইটি সরলরেখার মধ্যবর্তী সূক্ষ্মকোণ 45° এবং একটি সরলরেখার ঢাল 1/2 হলে, অপর সরলরেখার ঢাল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "−1/3"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘−1/3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-056",
+      "questionText": "x²/a² − y²/b² = 1 অধিবৃত্তের পরামিতিক সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = a tanθ, y = b secθ"
+        },
+        {
+          "letter": "B",
+          "text": "x = b tanθ, y = a secθ"
+        },
+        {
+          "letter": "C",
+          "text": "x = a secθ, y = b tanθ"
+        },
+        {
+          "letter": "D",
+          "text": "x = b secθ, y = a tanθ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x = a secθ, y = b tanθ’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-057",
+      "questionText": "k-এর কোন মানের জন্য y = kx(1 − x) বক্ররেখার মূলবিন্দুতে স্পর্শকটি x-অক্ষের সাথে 30° কোণ উৎপন্ন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/√3"
+        },
+        {
+          "letter": "B",
+          "text": "√3"
+        },
+        {
+          "letter": "C",
+          "text": "√3/2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘1/√3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-058",
+      "questionText": "কোনো বিন্দুতে 3P এবং 2P দুইটি বলের লব্ধি R; প্রথম বলটির মান দ্বিগুণ করলে লব্ধির মানও দ্বিগুণ হয়। বলদ্বয়ের অন্তর্গত কোণ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/3"
+        },
+        {
+          "letter": "B",
+          "text": "π/6"
+        },
+        {
+          "letter": "C",
+          "text": "2π/3"
+        },
+        {
+          "letter": "D",
+          "text": "5π/6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2π/3’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-059",
+      "questionText": "যদি x² − bx + c = 0 এর মূলদ্বয় ক্রমিক পূর্ণসংখ্যা হয়, তবে b² − 4c এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘1’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-060",
+      "questionText": "y = 1/x হলে yₙ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n!/xⁿ"
+        },
+        {
+          "letter": "B",
+          "text": "(n − 1)!/x⁽ⁿ⁻¹⁾"
+        },
+        {
+          "letter": "C",
+          "text": "1/xⁿ"
+        },
+        {
+          "letter": "D",
+          "text": "(−1)ⁿ n!/xⁿ⁺¹"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(−1)ⁿ n!/xⁿ⁺¹’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-061",
+      "questionText": "20 ms⁻¹ বেগে ও 4 ms⁻² সমত্বরণে চলমান বস্তুকণার ৫-তম সেকেন্ডে অতিক্রান্ত দূরত্ব কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36 m"
+        },
+        {
+          "letter": "B",
+          "text": "38 m"
+        },
+        {
+          "letter": "C",
+          "text": "42 m"
+        },
+        {
+          "letter": "D",
+          "text": "48 m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘38 m’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-062",
+      "questionText": "lim(x→∞) 2ˣ sin(y/2ˣ) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "∞"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "2ʸ"
+        },
+        {
+          "letter": "D",
+          "text": "y"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘y’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-063",
+      "questionText": "x² − 11x + a = 0 ও x² − 14x + 2a = 0 সমীকরণদ্বয়ের একটি সাধারণ মূল থাকলে, a = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0, 24"
+        },
+        {
+          "letter": "B",
+          "text": "0, −24"
+        },
+        {
+          "letter": "C",
+          "text": "1, −1"
+        },
+        {
+          "letter": "D",
+          "text": "−2, 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘0, 24’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-064",
+      "questionText": "যদি A = [4 2; 3 5], B = [6; 1], X = [x; y] এবং AX = B হয়, তাহলে ক্রেমারের সূত্র মতে x ও y এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2, −1"
+        },
+        {
+          "letter": "B",
+          "text": "3, −1"
+        },
+        {
+          "letter": "C",
+          "text": "−1, 3"
+        },
+        {
+          "letter": "D",
+          "text": "−1, 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2, −1’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-065",
+      "questionText": "sin⁴x + cos⁴x-এর পর্যায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/2"
+        },
+        {
+          "letter": "B",
+          "text": "π/3"
+        },
+        {
+          "letter": "C",
+          "text": "π"
+        },
+        {
+          "letter": "D",
+          "text": "2π/3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘π/2’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-066",
+      "questionText": "sin[π/3 − sin⁻¹(−1/2)] = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "1/3"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-067",
+      "questionText": "i = √−1 হলে 1 + i + i² + ... + i³⁹ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "i"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘0’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-068",
+      "questionText": "যদি x² + y² = 9 বৃত্তের স্পর্শক x-অক্ষের সাথে 45° কোণ উৎপন্ন করে, তাহলে উক্ত স্পর্শকের সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + y ± 3√2 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x − y ± 3√2 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x + y ± 2√3 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x − y ± 2√3 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x − y ± 3√2 = 0’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-069",
+      "questionText": "θ = cos⁻¹(4/5) হলে (1 − tan²θ)/(1 + tan²θ) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16/25"
+        },
+        {
+          "letter": "B",
+          "text": "9/25"
+        },
+        {
+          "letter": "C",
+          "text": "8/25"
+        },
+        {
+          "letter": "D",
+          "text": "7/25"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘7/25’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-070",
+      "questionText": "xy = 4 অধিবৃত্ত, x-অক্ষ, x = 1 এবং x = e রেখা দুইটি দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-071",
+      "questionText": "3x + 4y = 12 রেখাটি x ও y-অক্ষকে যথাক্রমে A ও B বিন্দুতে ছেদ করলে, মূলবিন্দু হতে AB রেখার উপর লম্ব দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12/5"
+        },
+        {
+          "letter": "B",
+          "text": "5/12"
+        },
+        {
+          "letter": "C",
+          "text": "12/25"
+        },
+        {
+          "letter": "D",
+          "text": "7/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘12/5’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-072",
+      "questionText": "1 + ω¹⁹⁹⁹⁹ + ω¹⁵⁵⁵⁸ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "1 + 2ω"
+        },
+        {
+          "letter": "D",
+          "text": "2 + ω"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2 + ω’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-073",
+      "questionText": "যদি একটি কণা V বেগে নিক্ষিপ্ত হয় এবং এর আনুভূমিক পাল্লা সর্বোচ্চ উচ্চতার 4 গুণ হয়, তাহলে প্রক্ষেপণ কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘45°’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-074",
+      "questionText": "নির্ণায়ক |2 3 x; 0 3 x; 1 3 1−x| এর (2, 1) তম ভুক্তির সহগুণক 9 হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "1.5"
+        },
+        {
+          "letter": "C",
+          "text": "0.5"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-075",
+      "questionText": "sin⁻¹p + sin⁻¹q = π/2 হলে p√(1 − q²) + q√(1 − p²) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-200",
+      "questionText": "√3y - x + 5 = 0 সরলরেখাটি y-অক্ষের সাথে যে কোণ উৎপন্ন করে তার মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "45°"
+        },
+        {
+          "letter": "B",
+          "text": "60°"
+        },
+        {
+          "letter": "C",
+          "text": "30°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘60°’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-201",
+      "questionText": "∫₋₃⁻²(x+|x|)dx এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "-3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘0’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-202",
+      "questionText": "y²=4px পরাবৃত্তটি (3,-2) বিন্দু দিয়ে অতিক্রম করলে উপকেন্দ্রের স্থানাঙ্ক -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(4,0)"
+        },
+        {
+          "letter": "B",
+          "text": "(1/4,0)"
+        },
+        {
+          "letter": "C",
+          "text": "(3,0)"
+        },
+        {
+          "letter": "D",
+          "text": "(1/3,0)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(1/3,0)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-203",
+      "questionText": "x²+px+q=0 সমীকরণের মূলদ্বয়ের পার্থক্য 1 হলে p²+4q² এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1+4q²"
+        },
+        {
+          "letter": "B",
+          "text": "(1+2q)²"
+        },
+        {
+          "letter": "C",
+          "text": "2p + q"
+        },
+        {
+          "letter": "D",
+          "text": "4q²"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(1+2q)²’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-204",
+      "questionText": "যদি z²=5+12i হয়, তবে z এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±(3 + 2i)"
+        },
+        {
+          "letter": "B",
+          "text": "±4i"
+        },
+        {
+          "letter": "C",
+          "text": "7i"
+        },
+        {
+          "letter": "D",
+          "text": "±(1 - 2i)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘±(3 + 2i)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-205",
+      "questionText": "tan (sin⁻¹√(1-x²))=sin (cos⁻¹1/(√5)) হলে x এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±√5/3"
+        },
+        {
+          "letter": "B",
+          "text": "√5/3"
+        },
+        {
+          "letter": "C",
+          "text": "-√5/3"
+        },
+        {
+          "letter": "D",
+          "text": "5/3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘±√5/3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-206",
+      "questionText": "f(x) = √(x-3) হলে f⁻¹(2) এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "-7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘7’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-207",
+      "questionText": "x²+12y=0 পরাবৃত্তের নিয়ামকের সমীকরণ -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = 3"
+        },
+        {
+          "letter": "B",
+          "text": "y = 3"
+        },
+        {
+          "letter": "C",
+          "text": "x = - 3"
+        },
+        {
+          "letter": "D",
+          "text": "y = - 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘y = 3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-208",
+      "questionText": "cos(π / 2 + cos⁻¹x) এর মান –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-x"
+        },
+        {
+          "letter": "B",
+          "text": "-√(1-x²)"
+        },
+        {
+          "letter": "C",
+          "text": "x"
+        },
+        {
+          "letter": "D",
+          "text": "√(1-x²)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘-√(1-x²)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-209",
+      "questionText": "যদি x² + y² − 4x − 6y + c = 0 বৃত্তটি x-অক্ষকে স্পর্শ করে, তবে c এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘4’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-210",
+      "questionText": "(x²)/25+(y²)/9=1 সমীকরণের উৎকেন্দ্রিকতা –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4/5"
+        },
+        {
+          "letter": "B",
+          "text": "7/9"
+        },
+        {
+          "letter": "C",
+          "text": "5/4"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4/5’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-211",
+      "questionText": "4x + 3y = 12 সরলরেখা দ্বারা অক্ষদ্বয়ের মধ্যবর্তী খন্ডিতাংশের দৈর্ঘ্য -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘5’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-212",
+      "questionText": "x²-x+1=0 সমীকরণের মূলদ্বয় α, β হলে α³+β³ এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "-2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "-3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘-2’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-213",
+      "questionText": "x²+y²+10y=0 বৃত্তের ব্যাসার্ধ -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘5’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-214",
+      "questionText": "A(h, k) বিন্দুটি 6x − y = 1 রেখার উপর এবং B(k, h) বিন্দুটি 2x − 5y = 5 রেখার উপর অবস্থিত হলে, AB রেখাটির সমীকরণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + y = 6"
+        },
+        {
+          "letter": "B",
+          "text": "3x - 5y - 5 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "2x - 5y + 5 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "2x - 5y - 5 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x + y = 6’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-215",
+      "questionText": "(1, - √3) বিন্দুটির পোলার স্থানাঙ্ক -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(5,-π/4)"
+        },
+        {
+          "letter": "B",
+          "text": "(- 2, π / 4)"
+        },
+        {
+          "letter": "C",
+          "text": "(2, 5π / 3)"
+        },
+        {
+          "letter": "D",
+          "text": "(2, π / 3)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘(2, 5π / 3)’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-216",
+      "questionText": "A - B = π / 4 হলে (1+ tanA) (1 – tanB) এর মান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "-2"
+        },
+        {
+          "letter": "C",
+          "text": "√2"
+        },
+        {
+          "letter": "D",
+          "text": "-√2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-217",
+      "questionText": "r² - 2rsinθ = 3 বৃত্তের ব্যাসার্ধ -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘2’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-218",
+      "questionText": "y = 1/x সমীকরণটি নির্দেশ করে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরলরেখা"
+        },
+        {
+          "letter": "B",
+          "text": "পরাবৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "উপবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "অধিবৃত্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অধিবৃত্ত’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-219",
+      "questionText": "x²+y²-4x+6y-36=0 এবং x²+y²-5x+8y-43=0 এর সাধারণ জ্যা-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x - 2y + 14 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x - 2y + 7 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x + 2y + 7 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x - 2y - 7 = 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘x - 2y + 7 = 0’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-220",
+      "questionText": "1/x+ a - bx = 0 সমীকরণের মূলদ্বয় সমান হলে, সঠিক সমীকরণ -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a²-4b=0"
+        },
+        {
+          "letter": "B",
+          "text": "b²-4a=0"
+        },
+        {
+          "letter": "C",
+          "text": "b²+4a=0"
+        },
+        {
+          "letter": "D",
+          "text": "a²+4b=0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘a²+4b=0’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-221",
+      "questionText": "f(x) =√((1 - x)/x) ফাংশনটির ডোমেইন -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(0,1)"
+        },
+        {
+          "letter": "B",
+          "text": "[0,1)"
+        },
+        {
+          "letter": "C",
+          "text": "(0,1]"
+        },
+        {
+          "letter": "D",
+          "text": "[0,1]"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘(0,1]’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-319",
+      "questionText": "|5 − 2x| ≤ 4 অসমতাটির সমাধান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1 ≤ x ≤ 9"
+        },
+        {
+          "letter": "B",
+          "text": "−1/2 ≤ x ≤ 9/2"
+        },
+        {
+          "letter": "C",
+          "text": "9/2 ≥ x ≥ 1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2 < x < 9/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘9/2 ≥ x ≥ 1/2’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-320",
+      "questionText": "f(x) = |sin x| হলে f(x) এর সর্বোচ্চ ও সর্বনিম্ন মান যথাক্রমে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0, −1"
+        },
+        {
+          "letter": "B",
+          "text": "1, −1"
+        },
+        {
+          "letter": "C",
+          "text": "1, 0"
+        },
+        {
+          "letter": "D",
+          "text": "2, −2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘1, 0’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-321",
+      "questionText": "k এর মান কত হলে (2x − ky)² + 8xy + 16x − 20y = 0 সমীকরণটি একটি বৃত্ত নির্দেশ করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-322",
+      "questionText": "সরলরেখা y = 2x এবং পরাবৃত্ত x² = 4y দ্বারা আবদ্ধ অংশের ক্ষেত্রফল হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "32/3"
+        },
+        {
+          "letter": "B",
+          "text": "64/3"
+        },
+        {
+          "letter": "C",
+          "text": "128/3"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘64/3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-323",
+      "questionText": "∫₀⁴ f(x)dx = 6 হলে ∫₋₁³ f(x + 1)dx এর মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘6’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-324",
+      "questionText": "কোন ব্যবধিতে ফাংশন f(x) = x/(x² + 1) ক্রমবর্ধমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(−∞, 0)"
+        },
+        {
+          "letter": "B",
+          "text": "(−1, 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(0, −∞)"
+        },
+        {
+          "letter": "D",
+          "text": "(−1, ∞)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(−1, 1)’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-325",
+      "questionText": "3x + 4y = k রেখাটি x² + y² = 10x বৃত্তকে স্পর্শ করলে k এর মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40, −10"
+        },
+        {
+          "letter": "B",
+          "text": "40, 10"
+        },
+        {
+          "letter": "C",
+          "text": "−40, 11"
+        },
+        {
+          "letter": "D",
+          "text": "25, −6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘40, −10’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-326",
+      "questionText": "z = 1 − i/(1 − 1/(1 + i)) জটিল সংখ্যার মডুলাস ও আর্গুমেন্ট হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1, 0"
+        },
+        {
+          "letter": "B",
+          "text": "1, π/2"
+        },
+        {
+          "letter": "C",
+          "text": "1, π"
+        },
+        {
+          "letter": "D",
+          "text": "1, 3π/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘1, 3π/2’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-327",
+      "questionText": "r = 2a cosθ বৃত্তের কেন্দ্র হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(−a, a)"
+        },
+        {
+          "letter": "B",
+          "text": "(0, 0)"
+        },
+        {
+          "letter": "C",
+          "text": "(a, 0)"
+        },
+        {
+          "letter": "D",
+          "text": "(−a, 0)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(a, 0)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-328",
+      "questionText": "যদি z = x + iy এবং |z − i| = 2 হয়, তাহলে এটি কোন জ্যামিতিক স্থান নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "সরলরেখা"
+        },
+        {
+          "letter": "C",
+          "text": "পরাবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "উপবৃত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বৃত্ত’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-329",
+      "questionText": "যদি a = (1 + i)/√2 হয়, তবে a⁶ হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "i"
+        },
+        {
+          "letter": "D",
+          "text": "−i"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−i’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-330",
+      "questionText": "²ᵐP₃ = 2 × ᵐP₄ হলে m এর মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘8’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-331",
+      "questionText": "f(x) = √(196 − 4x²) ফাংশন এর রেঞ্জ হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[0, 7]"
+        },
+        {
+          "letter": "B",
+          "text": "[0, ∞)"
+        },
+        {
+          "letter": "C",
+          "text": "(0, 14)"
+        },
+        {
+          "letter": "D",
+          "text": "[0, 14]"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘[0, 14]’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-332",
+      "questionText": "x³ − x² + x − 1 = 0 সমীকরণের দুইটি মূল 1 ও i হলে অন্য মূলের মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "−i²"
+        },
+        {
+          "letter": "D",
+          "text": "i³"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘i³’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-333",
+      "questionText": "x² = −10y পরাবৃত্তের উপকেন্দ্রিক লম্বের দৈর্ঘ্য হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘10’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-334",
+      "questionText": "যদি f(x) = (x − 3)/(2x + 1) এবং x ≠ −1/2 হয়, তাহলে f⁻¹(2) এর মান−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "−1/5"
+        },
+        {
+          "letter": "C",
+          "text": "1/5"
+        },
+        {
+          "letter": "D",
+          "text": "−5/3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘−5/3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-335",
+      "questionText": "bx² + cx + a = 0 সমীকরণটির মূলদ্বয় একটি অপরটির উল্টো ও বিপরীত চিহ্ন হলে নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a + b = 0"
+        },
+        {
+          "letter": "B",
+          "text": "c + a = 0"
+        },
+        {
+          "letter": "C",
+          "text": "c − a = 0"
+        },
+        {
+          "letter": "D",
+          "text": "b = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘a + b = 0’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-336",
+      "questionText": "y = mx + c কার্তেসীয় সমীকরণটির পোলার সমীকরণ হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "r = mc"
+        },
+        {
+          "letter": "B",
+          "text": "r tanθ = c"
+        },
+        {
+          "letter": "C",
+          "text": "r(tanθ − m) = c secθ"
+        },
+        {
+          "letter": "D",
+          "text": "r sin2θ = 3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘r(tanθ − m) = c secθ’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-337",
+      "questionText": "যদি sin(3x + 10)° = cos(2x − 5)° হয়, তবে x এর মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "27"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘17’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-338",
+      "questionText": "1, ω, ω² এককের তিনটি ঘনমূল হলে, 1/ω + 1/ω² − 1/ω³ এর মান হবে−",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘−2’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-567",
+      "questionText": "দুটি সংখ্যার গাণিতিক গড় 26 এবং গড় ব্যবধান 5 হলে, সংখ্যা দুটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16, 36"
+        },
+        {
+          "letter": "B",
+          "text": "12,40"
+        },
+        {
+          "letter": "C",
+          "text": "20,32"
+        },
+        {
+          "letter": "D",
+          "text": "21,31"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘21,31’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-604",
+      "questionText": "অসমান x ও y এর যেকোনো একটির বর্গ অপরটির সমান হলে সম্পর্কটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x = y - 1"
+        },
+        {
+          "letter": "B",
+          "text": "x = y + 2"
+        },
+        {
+          "letter": "C",
+          "text": "x = −y + 2"
+        },
+        {
+          "letter": "D",
+          "text": "x = - y - 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x = y - 1’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-605",
+      "questionText": "k এর মান কত হলে (k + 1) x² + (k + 1)x + 1 = 0 সমীকরণের মূলগুলি কাল্পনিক হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-1 < k <3"
+        },
+        {
+          "letter": "B",
+          "text": "-3 < k < 1"
+        },
+        {
+          "letter": "C",
+          "text": "-1≤ k ≤3"
+        },
+        {
+          "letter": "D",
+          "text": "1 < k <3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘-1 < k <3’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-606",
+      "questionText": "(4, 3) কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসের এক প্রান্তের স্থানাঙ্ক (3, 1) হলে অপর প্রান্তের স্থানাঙ্ক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(4,0)"
+        },
+        {
+          "letter": "B",
+          "text": "(5,-5)"
+        },
+        {
+          "letter": "C",
+          "text": "(4,7)"
+        },
+        {
+          "letter": "D",
+          "text": "(5,5)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(5,-5)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-607",
+      "questionText": "যদি [a, b] ব্যবধিতে f(x) একটি অবিচ্ছিন্ন ফাংশন হয়, যেখানে f(a)f(b) > 0, তবে উক্ত ব্যবধিতে f(x) = 0 সমীকরণের বাস্তব মূল থাকবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জোড় সংখ্যক"
+        },
+        {
+          "letter": "B",
+          "text": "মাত্র ২ টি"
+        },
+        {
+          "letter": "C",
+          "text": "মাত্র ১ টি"
+        },
+        {
+          "letter": "D",
+          "text": "বিজোড় সংখ্যক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মাত্র ২ টি’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-608",
+      "questionText": "যদি ⁿcₓ = ⁿcᵧ হয়, যেখানে x ≠ y, তবে কোন সম্পর্কটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n = x - y"
+        },
+        {
+          "letter": "B",
+          "text": "n = -x + y"
+        },
+        {
+          "letter": "C",
+          "text": "n = x + y"
+        },
+        {
+          "letter": "D",
+          "text": "n = -x - y"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘n = x - y’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-609",
+      "questionText": "3 x 2 এবং 2 x 3 ক্রম বিশিষ্ট দুটি ম্যাট্রিক্স যথাক্রমে A এবং B এর ভুক্তি 0 বা 1 হলে tr(BA) এর সর্বোচ্চ মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘6’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-610",
+      "questionText": "যদি f(x) = x + sin x হয়, তবে x এর কোন মানটির জন্য f' (x) = 0 হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/5"
+        },
+        {
+          "letter": "B",
+          "text": "π/4"
+        },
+        {
+          "letter": "C",
+          "text": "π/2"
+        },
+        {
+          "letter": "D",
+          "text": "π"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘π/5’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-611",
+      "questionText": "[ – π, 2 π ] ব্যবধিতে cosθ + 1 = 0 এর সমাধান সেট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "{-π, π}"
+        },
+        {
+          "letter": "B",
+          "text": "{π, 2π}"
+        },
+        {
+          "letter": "C",
+          "text": "{π, 3π/2}"
+        },
+        {
+          "letter": "D",
+          "text": "{-π, 3π/2}"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘{-π, π}’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-612",
+      "questionText": "দুইজন ছাত্রের কোন একটি কাজ সম্পন্ন করার সম্ভাবনা 1/2 এবং 1/3; তাদের একত্রে কাজটি সম্পন্ন করার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/6"
+        },
+        {
+          "letter": "B",
+          "text": "1/3"
+        },
+        {
+          "letter": "C",
+          "text": "2/3"
+        },
+        {
+          "letter": "D",
+          "text": "5/6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2/3’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-613",
+      "questionText": "একটি চলমান বিন্দুর ভুজ ও কোটি সমান হলে বিন্দুটির সঞ্চার পথের সমীকরণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + y = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x - y = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x - y = 1"
+        },
+        {
+          "letter": "D",
+          "text": "x + y = 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘x + y = 0’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-698",
+      "questionText": "A (-1, 3) এবং B (-2, 1) বিন্দুগামী সরলরেখার উপরিস্থিত P(a, a) বিন্দুতে স্থানাংক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(5, 5)"
+        },
+        {
+          "letter": "B",
+          "text": "(-5, -5)"
+        },
+        {
+          "letter": "C",
+          "text": "(4, 4)"
+        },
+        {
+          "letter": "D",
+          "text": "(-4, -4)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(5, 5)’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-699",
+      "questionText": "r = 8cosθ + 6sinθ কনিক দ্বারা x-অক্ষের খণ্ডিত অংশের দৈর্ঘ্য কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘8’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-700",
+      "questionText": "4y - 3x + 12 = 0 এবং 4y - 3x + 3 = 0 রেখাদ্বয়ের মধ্যবর্তী দূরত্ব কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9/5"
+        },
+        {
+          "letter": "B",
+          "text": "12/5"
+        },
+        {
+          "letter": "C",
+          "text": "3/5"
+        },
+        {
+          "letter": "D",
+          "text": "6/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘9/5’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-701",
+      "questionText": "x² - 8x + 4y - 4 = 0 কনিকটির দিকাক্ষের পাদবিন্দুর স্থানাঙ্ক-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(4, 6)"
+        },
+        {
+          "letter": "B",
+          "text": "(4, -6)"
+        },
+        {
+          "letter": "C",
+          "text": "(-4, -6)"
+        },
+        {
+          "letter": "D",
+          "text": "(6, 4)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘(4, 6)’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-780",
+      "questionText": "xy – 4 = 0 অধিবৃত্ত, x-অক্ষ, x = 1 এবং x = e রেখা দুইটি দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-781",
+      "questionText": "5 সে. মি. ব্যাসার্ধবিশিষ্ট বৃত্তের একটি চাপ 40° কোণ উৎপন্ন করলে ঐ চাপের দৈর্ঘ্য কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.641"
+        },
+        {
+          "letter": "B",
+          "text": "3.491"
+        },
+        {
+          "letter": "C",
+          "text": "3.52"
+        },
+        {
+          "letter": "D",
+          "text": "4.2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘3.491’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-782",
+      "questionText": "3x + 4y = 12 রেখাটি x ও y-অক্ষকে যথাক্রমে A ও B বিন্দুতে ছেদ করলে, মূলবিন্দু হতে AB রেখার ওপর লম্ব দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12/5"
+        },
+        {
+          "letter": "B",
+          "text": "5/12"
+        },
+        {
+          "letter": "C",
+          "text": "12/25"
+        },
+        {
+          "letter": "D",
+          "text": "7/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘12/5’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-783",
+      "questionText": "যদি একটি কণা V বেগে নিক্ষিপ্ত হয় এবং এর আনুভূমিক পাল্লা সর্বোচ্চ উচ্চতার 4 গুণ হয়, তাহলে প্রক্ষেপণ কোণের মান কত ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘45°’। উচ্চতর গণিত অংশের নিয়ম প্রয়োগ করে উত্তরটি পাওয়া যায়।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-784",
+      "questionText": "20ms⁻¹ বেগে ও 4ms⁻² সমত্বরণে চলমান বস্তুকণার ৫-তম সেকেন্ডে অতিক্রান্ত দূরত্ব কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36 m"
+        },
+        {
+          "letter": "B",
+          "text": "38 m"
+        },
+        {
+          "letter": "C",
+          "text": "42 m"
+        },
+        {
+          "letter": "D",
+          "text": "48 m"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘38 m’। ধাপে ধাপে হিসাব করলে উত্তরটি মিলে যায়।",
+      "topic": "উচ্চতর গণিত",
       "difficulty": "medium",
       "source": ""
     }

@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "Mental Ability",
   "subjectBn": "মানসিক দক্ষতা",
-  "count": 260,
+  "count": 285,
   "questions": [
     {
       "id": "JOBQ-G201",
@@ -6842,6 +6842,681 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T02:16:46.391Z"
       }
+    },
+    {
+      "id": "PYQ-BCS38-046",
+      "questionText": "আগামী পরশুর পরের দিন যদি রবিবার হয় তবে, গতকালের আগের দিন কি বার ছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোমবার"
+        },
+        {
+          "letter": "B",
+          "text": "মঙ্গলবার"
+        },
+        {
+          "letter": "C",
+          "text": "বৃহস্পতিবার"
+        },
+        {
+          "letter": "D",
+          "text": "শনিবার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘মঙ্গলবার’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-047",
+      "questionText": "১৯৯৪ সালের ১ ডিসেম্বর বৃহস্পতিবার হলে ১৯৯৫ সালের একই তারিখ কি বার হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃহস্পতিবার"
+        },
+        {
+          "letter": "B",
+          "text": "শুক্রবার"
+        },
+        {
+          "letter": "C",
+          "text": "বুধবার"
+        },
+        {
+          "letter": "D",
+          "text": "শনিবার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘শুক্রবার’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-048",
+      "questionText": "কোন সংখ্যাটি নিম্নোক্ত ধারায় অন্তর্ভুক্ত নয়? ১-২-৫-১০-১৩-২৬-২৯-৪৮",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "২৯"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘৪৮’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-049",
+      "questionText": "নিচের কোনটি প্রশ্নবোধক স্থানে বসবে? JD – KF – ? – PM – TR",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NJ"
+        },
+        {
+          "letter": "B",
+          "text": "MI"
+        },
+        {
+          "letter": "C",
+          "text": "NI"
+        },
+        {
+          "letter": "D",
+          "text": "OJ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘MI’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-050",
+      "questionText": "একজন লোক একটি নির্দিষ্ট স্থান A থেকে যাত্রা শুরু করে ১২ কিলোমিটার উত্তর দিকে গেল এং সেখান থেকে ৫ কিলোমিটার পূর্ব দিকে গেল। যাত্রা শেষে সে A অবস্থান থেকে কত দূরে থাকবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭ কি. মি."
+        },
+        {
+          "letter": "B",
+          "text": "১৫ কি. মি."
+        },
+        {
+          "letter": "C",
+          "text": "১৪ কি. মি."
+        },
+        {
+          "letter": "D",
+          "text": "১৩ কি. মি."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘১৩ কি. মি.’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-051",
+      "questionText": "সেট A = {x: x Fibonacci সংখ্যা এবং x²<64} হলে, P(A) এর উপাদান কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "128"
+        },
+        {
+          "letter": "B",
+          "text": "32"
+        },
+        {
+          "letter": "C",
+          "text": "64"
+        },
+        {
+          "letter": "D",
+          "text": "256"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘32’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-052",
+      "questionText": "৩০ থেকে ৪০ পর্যন্ত সংখ্যা থেকে যে কোন একটিকে ইচ্ছেমত নিলে সে সংখ্যাটি মৌলিক অথবা 5 এর গুণিতক হওয়ার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/11"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "3/5"
+        },
+        {
+          "letter": "D",
+          "text": "6/11"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘5/11’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-053",
+      "questionText": "প্রশ্নবোধক চিহ্নের স্থানে কি বসবে? [চিত্রভিত্তিক প্রশ্ন]",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৯১"
+        },
+        {
+          "letter": "B",
+          "text": "৯৭"
+        },
+        {
+          "letter": "C",
+          "text": "১৬৪"
+        },
+        {
+          "letter": "D",
+          "text": "১৩৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘১৬৪’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-054",
+      "questionText": "একটি ঘড়ির দর্পণ প্রতিবিম্ব নিম্নরুপ। বাস্তবে এই ঘড়িতে কটা বাজে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ঃ১৫"
+        },
+        {
+          "letter": "B",
+          "text": "৮ঃ৪০"
+        },
+        {
+          "letter": "C",
+          "text": "৭ঃ২০"
+        },
+        {
+          "letter": "D",
+          "text": "৭ঃ৪০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘৭ঃ২০’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-055",
+      "questionText": "কোন আসল 3 বছরের মুনাফা-আসলে 5500 টাকা হয়। মুনাফা আসলের 3/8 অংশ হলে, মুনাফার হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10%"
+        },
+        {
+          "letter": "B",
+          "text": "12.5%"
+        },
+        {
+          "letter": "C",
+          "text": "15%"
+        },
+        {
+          "letter": "D",
+          "text": "12%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘12.5%’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-056",
+      "questionText": "Which one of the following words is in singular form?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "agenda"
+        },
+        {
+          "letter": "B",
+          "text": "oases"
+        },
+        {
+          "letter": "C",
+          "text": "radius"
+        },
+        {
+          "letter": "D",
+          "text": "formulae"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘radius’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-057",
+      "questionText": "“RAPIS” অক্ষরগুলোকে নতুন করে সাজালে নিচের কোনটি পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একটি মহাসাগর"
+        },
+        {
+          "letter": "B",
+          "text": "একটি শহর"
+        },
+        {
+          "letter": "C",
+          "text": "একটি দেশ"
+        },
+        {
+          "letter": "D",
+          "text": "একটি প্রাণী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘একটি শহর’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-058",
+      "questionText": "অম্বর এর প্রতিশব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবী"
+        },
+        {
+          "letter": "B",
+          "text": "জল"
+        },
+        {
+          "letter": "C",
+          "text": "সমুদ্র"
+        },
+        {
+          "letter": "D",
+          "text": "আকাশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘আকাশ’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS38-059",
+      "questionText": "নিম্নের চারটির মধ্যে কোনটি ভিন্ন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিতল"
+        },
+        {
+          "letter": "B",
+          "text": "তামা"
+        },
+        {
+          "letter": "C",
+          "text": "লোহা"
+        },
+        {
+          "letter": "D",
+          "text": "টিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘পিতল’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "38th BCS Preliminary, 2017"
+    },
+    {
+      "id": "PYQ-BCS40-176",
+      "questionText": "শুদ্ধ বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধ:গতি"
+        },
+        {
+          "letter": "B",
+          "text": "অধোগতি"
+        },
+        {
+          "letter": "C",
+          "text": "অধো:গতি"
+        },
+        {
+          "letter": "D",
+          "text": "অধগতি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘অধোগতি’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-177",
+      "questionText": "সঠিক বানান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Indwling"
+        },
+        {
+          "letter": "B",
+          "text": "Induelling"
+        },
+        {
+          "letter": "C",
+          "text": "Indweling"
+        },
+        {
+          "letter": "D",
+          "text": "Indwelling"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর: ‘Indwelling’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-178",
+      "questionText": "বাংলা ‘ব্যঞ্জনবর্ণ’-মালায় ‘ম’ অক্ষরটির পূর্বের পঞ্চম অক্ষরটি কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "‘ধ’"
+        },
+        {
+          "letter": "B",
+          "text": "‘প’"
+        },
+        {
+          "letter": "C",
+          "text": "‘ন’"
+        },
+        {
+          "letter": "D",
+          "text": "‘ল’"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘‘ন’’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-179",
+      "questionText": "যদি ABC = ZYX হয়, তবে GIVV = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TREE"
+        },
+        {
+          "letter": "B",
+          "text": "TERE"
+        },
+        {
+          "letter": "C",
+          "text": "TEER"
+        },
+        {
+          "letter": "D",
+          "text": "FREE"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘TREE’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-181",
+      "questionText": "রাস্তা সমান করার রোলার সরাবার জন্য সহজ হবে, যদি রোলারকে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঠেলে নিয়ে যাওয়া হয়"
+        },
+        {
+          "letter": "B",
+          "text": "টেনে নিয়ে যাওয়া হয়"
+        },
+        {
+          "letter": "C",
+          "text": "তুলে নিয়ে যাওয়া হয়"
+        },
+        {
+          "letter": "D",
+          "text": "সমান সহজ হয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘টেনে নিয়ে যাওয়া হয়’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-182",
+      "questionText": ".১ × .০১ × .০০১ =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১.০০০১"
+        },
+        {
+          "letter": "B",
+          "text": ".১০০০১"
+        },
+        {
+          "letter": "C",
+          "text": ".০০০০০১"
+        },
+        {
+          "letter": "D",
+          "text": ".০০০০১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘.০০০০০১’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-183",
+      "questionText": "যদি চ × G = ৪২ হয় তবে J × ট = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০"
+        },
+        {
+          "letter": "C",
+          "text": "৯২"
+        },
+        {
+          "letter": "D",
+          "text": "১১৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘১১০’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-187",
+      "questionText": "কোন শব্দগুচ্ছ শুদ্ধ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আবশ্যক, মিথস্ক্রিয়া, গীতালি"
+        },
+        {
+          "letter": "B",
+          "text": "আয়ত্তাধীন, অহোরত্রি, অদ্যপি"
+        },
+        {
+          "letter": "C",
+          "text": "গড্ডালিকা, চিন্ময়, কল্যান"
+        },
+        {
+          "letter": "D",
+          "text": "গৃহন্ত, গণনা, ইদানিং"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘আবশ্যক, মিথস্ক্রিয়া, গীতালি’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-188",
+      "questionText": "\"ভারসাম্য রক্ষা করতে নির্দেশিত স্থানে কত কেজি ওজন রাখতে হবে? \"",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর: ‘১৪০’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-189",
+      "questionText": "একজন ব্যক্তি ভ্রমণে ৪ মাইল উত্তরে, ১২ মাইল পূর্বে, তারপর আবার ১২ মাইল উত্তরে যায়। সে শুরুর স্থান থেকে কত মাইল দূবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "২১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর: ‘২০’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
+    },
+    {
+      "id": "PYQ-BCS40-190",
+      "questionText": "ঢাকা থেকে হংকং হয়ে প্লেন নিউইয়র্ক যাওয়ার সময় দিনের সময় কালকে অপেক্ষাকৃত ছোট মনে হয়, কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবী সূর্যের চারদিকে ঘুরছে বলে"
+        },
+        {
+          "letter": "B",
+          "text": "পৃথিবী পশ্চিম দিকে ঘুরছে বলে"
+        },
+        {
+          "letter": "C",
+          "text": "এক্ষেত্রে এসব ঘূর্ণনের কোন প্রভাব নেই"
+        },
+        {
+          "letter": "D",
+          "text": "অন্য কোন কারণ আছে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর: ‘পৃথিবী সূর্যের চারদিকে ঘুরছে বলে’। যুক্তি মিলিয়ে দেখলে উত্তরটি এটিই হয়।",
+      "topic": "মানসিক দক্ষতা",
+      "difficulty": "medium",
+      "source": "40th BCS Preliminary, 2019"
     },
     {
       "id": "PYQ-BCS43-176",

@@ -6,7 +6,7 @@
   "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
   "subject": "Biology",
   "subjectBn": "জীববিজ্ঞান",
-  "count": 14,
+  "count": 102,
   "questions": [
     {
       "id": "ADMQ-GST051",
@@ -384,6 +384,2382 @@
       "explanation": "Mitochondria produce ATP through respiration.",
       "topic": "Biology 1st — Cell",
       "difficulty": "easy",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-076",
+      "questionText": "Poaceae গোত্রের উদ্ভিদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাঁশ"
+        },
+        {
+          "letter": "B",
+          "text": "জবা"
+        },
+        {
+          "letter": "C",
+          "text": "বন ওকড়া"
+        },
+        {
+          "letter": "D",
+          "text": "স্থলপদ্ম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘বাঁশ’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-077",
+      "questionText": "হৃদপিণ্ডের পেশীর অবস্থা জানা যায় কোন পরীক্ষার মাধ্যমে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইসিজি"
+        },
+        {
+          "letter": "B",
+          "text": "ইটিটি"
+        },
+        {
+          "letter": "C",
+          "text": "এমআরআই"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রপোনিন-১"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এমআরআই’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-078",
+      "questionText": "কোন্ কোষ হতে হিস্টামিন ক্ষরণ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনোসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "নিউট্রোফিল"
+        },
+        {
+          "letter": "C",
+          "text": "লিম্ফোসাইট"
+        },
+        {
+          "letter": "D",
+          "text": "বেসোফিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বেসোফিল’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-079",
+      "questionText": "উওজেনেসিস প্রক্রিয়ায় হাইড্রা উওসাইটকে মিয়োসিস বিভাজনে কয়টি ডিম্বাণু তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একটি"
+        },
+        {
+          "letter": "B",
+          "text": "দুইটি"
+        },
+        {
+          "letter": "C",
+          "text": "তিনটি"
+        },
+        {
+          "letter": "D",
+          "text": "চারটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘একটি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-080",
+      "questionText": "পত্ররন্ধ্র উন্মোচন ও বন্ধ হওয়া নিয়ন্ত্রণ করে না কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যাগনেসিয়াম আয়ন"
+        },
+        {
+          "letter": "B",
+          "text": "স্টার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "পটাসিয়াম আয়ন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লুকোজ-৬-ফসফেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ম্যাগনেসিয়াম আয়ন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-081",
+      "questionText": "রক্তের মাধ্যমে বেশিরভাগ কার্বন-ডাই-অক্সাইড কোন প্রক্রিয়ায় পরিবহন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইকার্বোনেট যৌগরূপে"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাজমার সাথে"
+        },
+        {
+          "letter": "C",
+          "text": "হিমোগ্লোবিনের সাথে"
+        },
+        {
+          "letter": "D",
+          "text": "অধঃক্ষেপরূপে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বাইকার্বোনেট যৌগরূপে’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-082",
+      "questionText": "কোনটি রক্তনালীর সংকোচন ঘটিয়ে রক্তপাত হ্রাস করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেপারিন"
+        },
+        {
+          "letter": "B",
+          "text": "হিস্টামিন"
+        },
+        {
+          "letter": "C",
+          "text": "থ্রম্বোপ্লাস্টিন"
+        },
+        {
+          "letter": "D",
+          "text": "সেরোটোনিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সেরোটোনিন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-083",
+      "questionText": "DNA হেলিকেজ-এর কাজ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রুফ রিডিং করা"
+        },
+        {
+          "letter": "B",
+          "text": "DNA ডাবল হেলিক্স প্যাঁচ খোলা"
+        },
+        {
+          "letter": "C",
+          "text": "DNA প্রতিলিপি সৃষ্টি"
+        },
+        {
+          "letter": "D",
+          "text": "শিকল থেকে প্রাইমার অপসারণ করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘DNA ডাবল হেলিক্স প্যাঁচ খোলা’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-084",
+      "questionText": "হ্যামস্ট্রিং পেশী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেক্টাস ফিমোরিস"
+        },
+        {
+          "letter": "B",
+          "text": "বাইসেপস ফিমোরিস"
+        },
+        {
+          "letter": "C",
+          "text": "ভাস্টাস মিডিয়ালিস"
+        },
+        {
+          "letter": "D",
+          "text": "ভাস্টাস ল্যাটারালিস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বাইসেপস ফিমোরিস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-085",
+      "questionText": "কোন্ বিজ্ঞানী \"সাইটোসল\" শব্দটি প্রথম ব্যবহার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এস জে সিংগার"
+        },
+        {
+          "letter": "B",
+          "text": "এইচ এ লার্ডি"
+        },
+        {
+          "letter": "C",
+          "text": "জে কিউ প্লাওয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "কার্ল পি সোয়ানসন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এইচ এ লার্ডি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-086",
+      "questionText": "কোন্ BMI প্রথম শ্রেণির স্থূলতা নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18.5–24.9 kg/m²"
+        },
+        {
+          "letter": "B",
+          "text": "25.0–29.9 kg/m²"
+        },
+        {
+          "letter": "C",
+          "text": "30.0–34.9 kg/m²"
+        },
+        {
+          "letter": "D",
+          "text": "35.0–39.9 kg/m²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘30.0–34.9 kg/m²’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-087",
+      "questionText": "এপিনেফ্রিন হরমোন কোনটি নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লাইপোজেনেসিস"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লুকোনিওজেনেসিস"
+        },
+        {
+          "letter": "C",
+          "text": "গ্লাইকোজেনেসিস"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লাইকোজেনোলাইসিস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘গ্লাইকোজেনোলাইসিস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-088",
+      "questionText": "রুই মাছের কোথায় CO₂-যুক্ত রক্ত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেপাটিক ধমনী"
+        },
+        {
+          "letter": "B",
+          "text": "অন্তর্বাহী ব্রঙ্কিয়াল ধমনী"
+        },
+        {
+          "letter": "C",
+          "text": "বহির্বাহী ব্রঙ্কিয়াল ধমনী"
+        },
+        {
+          "letter": "D",
+          "text": "ডর্সাল অ্যাওর্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘অন্তর্বাহী ব্রঙ্কিয়াল ধমনী’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-089",
+      "questionText": "\"Holothuria tubulosa\" কোন পর্বের প্রাণী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যানিলিডা"
+        },
+        {
+          "letter": "B",
+          "text": "একাইনোডার্মাটা"
+        },
+        {
+          "letter": "C",
+          "text": "মোলাস্কা"
+        },
+        {
+          "letter": "D",
+          "text": "নেমাটোডা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘একাইনোডার্মাটা’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-090",
+      "questionText": "ব্যারোরিসেপ্টর কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্বয়ংক্রিয় স্নায়ু প্রান্ত"
+        },
+        {
+          "letter": "B",
+          "text": "সংবেদী স্নায়ু প্রান্ত"
+        },
+        {
+          "letter": "C",
+          "text": "জাক্সটা-গ্লোমেরুলার কোষ"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারাসিমপ্যাথেটিক স্নায়ু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সংবেদী স্নায়ু প্রান্ত’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-091",
+      "questionText": "মাইটোসিসের কোন ধাপে অ্যাস্টার রশ্মি গঠন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোফেজ"
+        },
+        {
+          "letter": "B",
+          "text": "টেলোফেজ"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোমেটাফেজ"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যানাফেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘প্রোমেটাফেজ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-092",
+      "questionText": "অঙ্গের প্রতিস্থাপন সম্ভব কোন পদ্ধতিতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিন ক্লোনিং"
+        },
+        {
+          "letter": "B",
+          "text": "জিনোম স্ক্যানিং"
+        },
+        {
+          "letter": "C",
+          "text": "ন্যানোটেকনোলজি"
+        },
+        {
+          "letter": "D",
+          "text": "স্টেম সেল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘স্টেম সেল’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-093",
+      "questionText": "মধ্যকর্ণের সংক্রমণের জন্য দায়ী কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SARS-CoV-2"
+        },
+        {
+          "letter": "B",
+          "text": "Vibrio mimicus"
+        },
+        {
+          "letter": "C",
+          "text": "Streptococcus pneumoniae"
+        },
+        {
+          "letter": "D",
+          "text": "Staphylococcus aureus"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Streptococcus pneumoniae’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-094",
+      "questionText": "ক্রেবস চক্রের অক্সালোসাকসিনিক অ্যাসিড-কে আলফা কিটোগ্লুটারিক অ্যাসিড-এ পরিণত করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিহাইড্রোজিনেজ"
+        },
+        {
+          "letter": "B",
+          "text": "থায়োকাইনেজ"
+        },
+        {
+          "letter": "C",
+          "text": "ডিকার্বোক্সিলেজ"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোমারেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ডিকার্বোক্সিলেজ’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-095",
+      "questionText": "কোষ বিভাজনের সময় ক্রোমোসোমের বিপরীত মেরুতে চলতে সাহায্য করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এন্ডোপ্লাজমিক রেটিকুলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "C",
+          "text": "গলজি বস্তু"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোটিউবিউলস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাইক্রোটিউবিউলস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-096",
+      "questionText": "সাধারণ সর্দি কাশি কোন ভাইরাসের কারণে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রোটা ভাইরাস"
+        },
+        {
+          "letter": "B",
+          "text": "ইনফ্লুয়েঞ্জা ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "রেট্রো ভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "রাইনো ভাইরাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘রাইনো ভাইরাস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-097",
+      "questionText": "হিমোলাইটিক ডিজিজ অব নিউবর্ন-এর জন্য কোনটি দায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লটিং ফ্যাক্টর"
+        },
+        {
+          "letter": "B",
+          "text": "লিথাল জিন"
+        },
+        {
+          "letter": "C",
+          "text": "পলিজেনিক ইনহেরিট্যান্স"
+        },
+        {
+          "letter": "D",
+          "text": "রেসাস ফ্যাক্টর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘রেসাস ফ্যাক্টর’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-098",
+      "questionText": "মানুষের রূপান্তরিত কশেরুকার সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নয়টি"
+        },
+        {
+          "letter": "B",
+          "text": "পাঁচটি"
+        },
+        {
+          "letter": "C",
+          "text": "চারটি"
+        },
+        {
+          "letter": "D",
+          "text": "দুইটি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘দুইটি’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-099",
+      "questionText": "প্রদত্ত ভাইরাসগুলোর মধ্যে সবচেয়ে ছোট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুট অ্যান্ড মাউথ ভাইরাস"
+        },
+        {
+          "letter": "B",
+          "text": "করোনা ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "মোজাইক ভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "টি-২ ভাইরাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফুট অ্যান্ড মাউথ ভাইরাস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-100",
+      "questionText": "স্ত্রী ঘাস ফড়িং এর বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপেক্ষাকৃত ছোট"
+        },
+        {
+          "letter": "B",
+          "text": "সুপ্রাঅ্যানাল প্লেট থাকে"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানাল সারকি থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "ওভিপজিটর থাকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ওভিপজিটর থাকে’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-222",
+      "questionText": "কোন হরমোন ক্ষুধার উদ্রেক ঘটায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রিলিন"
+        },
+        {
+          "letter": "C",
+          "text": "সিক্রেটিন"
+        },
+        {
+          "letter": "D",
+          "text": "পিপি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘গ্রিলিন’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-223",
+      "questionText": "ক্রসিং ওভার ঘটে মিয়োসিসের কোন পর্যায়ে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোফেজ ১"
+        },
+        {
+          "letter": "B",
+          "text": "মেটাফেজ ১"
+        },
+        {
+          "letter": "C",
+          "text": "এনাফেজ 2"
+        },
+        {
+          "letter": "D",
+          "text": "টেলোফেজ ১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘প্রোফেজ ১’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-224",
+      "questionText": "কোন হরমোন উদ্ভিদ মূলের বৃদ্ধি নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিবারেলিন"
+        },
+        {
+          "letter": "B",
+          "text": "সাইটোকাইনিন"
+        },
+        {
+          "letter": "C",
+          "text": "অক্সিন"
+        },
+        {
+          "letter": "D",
+          "text": "এন্টেরোকাইনিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অক্সিন’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-225",
+      "questionText": "প্লাজমা মেমব্রেন গঠণের উপাদান -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেলুলোজ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোটিন ও লিপিড"
+        },
+        {
+          "letter": "C",
+          "text": "কাইটিন"
+        },
+        {
+          "letter": "D",
+          "text": "কার্বোহাইড্রেট ও পানি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘প্রোটিন ও লিপিড’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-226",
+      "questionText": "Penicillium এর জনন কোষের নাম -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কনিডিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "উস্পোর"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাসিডিওস্পোর"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাসকোম্পোর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘কনিডিয়া’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-227",
+      "questionText": "Nematoda পর্বের বৈশিষ্ট্য নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্যুডোসিলোমেট"
+        },
+        {
+          "letter": "B",
+          "text": "কিউটিকল উপস্থিত"
+        },
+        {
+          "letter": "C",
+          "text": "বদ্ধ সংবহনতন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "দেহ নলাকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বদ্ধ সংবহনতন্ত্র’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-228",
+      "questionText": "কোন অঙ্গাণুটি অটোফ্যাগির সাথে জড়িত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "এন্ডোপ্লাজমিক রেটিকুলাম"
+        },
+        {
+          "letter": "C",
+          "text": "গলজি বডি"
+        },
+        {
+          "letter": "D",
+          "text": "লাইসোজোম"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘লাইসোজোম’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-229",
+      "questionText": "প্রোটিন সংশ্লেষণে কোনটিকে সমাপনী কোডন বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AUG"
+        },
+        {
+          "letter": "B",
+          "text": "UAG"
+        },
+        {
+          "letter": "C",
+          "text": "UGU"
+        },
+        {
+          "letter": "D",
+          "text": "GUU"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘UAG’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-230",
+      "questionText": "প্রোটন প্রবাহ মতবাদ অনুযায়ী কোন আয়ন পত্ররন্ত্র খোলা ও বন্ধ করা নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na⁺"
+        },
+        {
+          "letter": "B",
+          "text": "K⁺"
+        },
+        {
+          "letter": "C",
+          "text": "Ca²⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Mg²⁺"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘K⁺’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-231",
+      "questionText": "প্রতিটি সজীব উদ্ভিদ কোষের পূর্ণাঙ্গ উদ্ভিদে পরিনত হওয়ার ক্ষমতাকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুরিপোটেন্সী"
+        },
+        {
+          "letter": "B",
+          "text": "পার্থেনোকার্পী"
+        },
+        {
+          "letter": "C",
+          "text": "টটিপোটেন্সি"
+        },
+        {
+          "letter": "D",
+          "text": "এমব্রায়োজিনেসিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘টটিপোটেন্সি’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-232",
+      "questionText": "হিমোফিলিয়া কোন ধরনের বংশগত রোগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অটোজোমাল রিসেসিভ"
+        },
+        {
+          "letter": "B",
+          "text": "এক্স-লিংকড্ রিসেসিভ"
+        },
+        {
+          "letter": "C",
+          "text": "অটোজোমাল ডমিনেন্ট"
+        },
+        {
+          "letter": "D",
+          "text": "ভাইরাস সংক্রমণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এক্স-লিংকড্ রিসেসিভ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-233",
+      "questionText": "বাংলাদেশে কোন GMO ফসলটি সরকার অনুমোদন দিয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bt Corn"
+        },
+        {
+          "letter": "B",
+          "text": "Bt Cotton"
+        },
+        {
+          "letter": "C",
+          "text": "Bt Maize"
+        },
+        {
+          "letter": "D",
+          "text": "Bt Brinjal"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Bt Brinjal’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-234",
+      "questionText": "কোনটি গোলাকার ভাইরাসের উদাহরণ নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হার্পিস"
+        },
+        {
+          "letter": "B",
+          "text": "ডেঙ্গু"
+        },
+        {
+          "letter": "C",
+          "text": "পোলিও"
+        },
+        {
+          "letter": "D",
+          "text": "HIV"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘হার্পিস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-235",
+      "questionText": "রক্তের কোন কোষে এন্টিবডি তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিম্ফোসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "থ্রম্বোসাইট"
+        },
+        {
+          "letter": "C",
+          "text": "মনোসাইট"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রানিউলোসাইট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘লিম্ফোসাইট’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-236",
+      "questionText": "কোন অণুতে হেয়ারপিন লুপ আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিএনএ"
+        },
+        {
+          "letter": "B",
+          "text": "আরএনএ"
+        },
+        {
+          "letter": "C",
+          "text": "টাইরোসিন"
+        },
+        {
+          "letter": "D",
+          "text": "সাইটোসিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আরএনএ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-237",
+      "questionText": "মানবদেহে সবচেয়ে বড় লালাগ্রন্থি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাবমেন্ডিবোলার গ্রন্থি"
+        },
+        {
+          "letter": "B",
+          "text": "প্যারোটিড গ্রন্থি"
+        },
+        {
+          "letter": "C",
+          "text": "সাবলিঙ্গুয়াল গ্রন্থি"
+        },
+        {
+          "letter": "D",
+          "text": "ম্যান্ডিবোলার গ্রন্থি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘প্যারোটিড গ্রন্থি’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-238",
+      "questionText": "কোন এনজাইম দুধের ক্যাসিনোজেনকে ক্যাসিনে পরিনত করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোরেনিন"
+        },
+        {
+          "letter": "B",
+          "text": "রেনিন"
+        },
+        {
+          "letter": "C",
+          "text": "পেপটন"
+        },
+        {
+          "letter": "D",
+          "text": "পিপসিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘রেনিন’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-239",
+      "questionText": "নিচের কোনটি গ্লাইকোলাইসিস ও ক্রেবস্ চক্রকে সংযোগ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাক্সিনিকি এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "সাইট্রিক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "ম্যালিক এসিড"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাসিটাইল কো-এ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘অ্যাসিটাইল কো-এ’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-339",
+      "questionText": "হাফিজের উচ্চতা ৫ ফুট ৪ ইঞ্চি এবং ওজন ৬৫ কেজি। তার BMI কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩.৫"
+        },
+        {
+          "letter": "B",
+          "text": "২৪.০১"
+        },
+        {
+          "letter": "C",
+          "text": "২৪.৮"
+        },
+        {
+          "letter": "D",
+          "text": "২৫.১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘২৪.৮’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-340",
+      "questionText": "XX-XO পদ্ধতিতে লিঙ্গ নির্ধারণ হয় কোন প্রাণীতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘাস ফড়িং"
+        },
+        {
+          "letter": "B",
+          "text": "ড্রসোফিলা"
+        },
+        {
+          "letter": "C",
+          "text": "গিনিপিগ"
+        },
+        {
+          "letter": "D",
+          "text": "মানুষ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ঘাস ফড়িং’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-341",
+      "questionText": "হেপাটাইটিস নির্ণয়ে কোন পরীক্ষাটি করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এইচবি সারফেস অ্যান্টিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাটিলেট"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যান্টিবডি"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলোই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এইচবি সারফেস অ্যান্টিজেন’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-342",
+      "questionText": "ঘাসফড়িং-এর ম্যাক্সিলার কাজ নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "খাবারের স্বাদ গ্রহণ"
+        },
+        {
+          "letter": "B",
+          "text": "খাবার ধরে রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "খাদ্য চূর্ণকরণ"
+        },
+        {
+          "letter": "D",
+          "text": "খাদ্য লালার সাথে মেশানো"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘খাদ্য লালার সাথে মেশানো’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-343",
+      "questionText": "প্রাণীজগতের বৃহত্তম Phylum কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arthropoda"
+        },
+        {
+          "letter": "B",
+          "text": "Porifera"
+        },
+        {
+          "letter": "C",
+          "text": "Mollusca"
+        },
+        {
+          "letter": "D",
+          "text": "Annelida"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Arthropoda’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-344",
+      "questionText": "পুষ্পপুট পাওয়া যায় কোনটিতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরিষাফুল"
+        },
+        {
+          "letter": "B",
+          "text": "পেঁয়াজ"
+        },
+        {
+          "letter": "C",
+          "text": "ধুতুরা"
+        },
+        {
+          "letter": "D",
+          "text": "জবা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘পেঁয়াজ’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-345",
+      "questionText": "ইন্টারফেরন প্রধানত কোন ধরনের সংক্রমণের বিরুদ্ধে দেহকে সাহায্য করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাকটেরিয়া সংক্রমণ"
+        },
+        {
+          "letter": "B",
+          "text": "ভাইরাস সংক্রমণ"
+        },
+        {
+          "letter": "C",
+          "text": "ছত্রাক সংক্রমণ"
+        },
+        {
+          "letter": "D",
+          "text": "পরজীবী সংক্রমণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ভাইরাস সংক্রমণ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-346",
+      "questionText": "Malvaceae গোত্রের বৈশিষ্ট্য নয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতা সরল, একান্তর"
+        },
+        {
+          "letter": "B",
+          "text": "পরাগধানী একপ্রকোষ্ঠি ও বৃক্কাকার"
+        },
+        {
+          "letter": "C",
+          "text": "পরাগরেণু বৃহৎ ও কন্টকিত"
+        },
+        {
+          "letter": "D",
+          "text": "মূল অস্থানিক ও গুচ্ছাকার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘মূল অস্থানিক ও গুচ্ছাকার’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-347",
+      "questionText": "'Suicidal bag of the cell' কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গলজি বডি"
+        },
+        {
+          "letter": "B",
+          "text": "লাইসোজোম"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ভ্যাকুয়োল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘লাইসোজোম’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-348",
+      "questionText": "অক্সিডেটিভ ফসফোরাইলেশন সংঘটিত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্লোরোপ্লাস্টে"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাস্টিডে"
+        },
+        {
+          "letter": "C",
+          "text": "মাইটোকন্ড্রিয়ায়"
+        },
+        {
+          "letter": "D",
+          "text": "সাইটোপ্লাজমে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘মাইটোকন্ড্রিয়ায়’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-349",
+      "questionText": "কোনটি অগ্ন্যাশয় রস নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রিপসিন"
+        },
+        {
+          "letter": "B",
+          "text": "লাইপেজ"
+        },
+        {
+          "letter": "C",
+          "text": "টায়ালিন"
+        },
+        {
+          "letter": "D",
+          "text": "মল্টেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘টায়ালিন’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-350",
+      "questionText": "কোন হরমোন রক্তের ক্যালসিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লুকাগন"
+        },
+        {
+          "letter": "B",
+          "text": "ইনসুলিন"
+        },
+        {
+          "letter": "C",
+          "text": "থাইরক্সিন"
+        },
+        {
+          "letter": "D",
+          "text": "থাইরোক্যালসিটোনিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘থাইরোক্যালসিটোনিন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-351",
+      "questionText": "কোনটি Poaceae গোত্রের ফল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিলিকুয়া"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যাপসিউল"
+        },
+        {
+          "letter": "C",
+          "text": "লোমেন্টাম"
+        },
+        {
+          "letter": "D",
+          "text": "ক্যারিঅপসিস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ক্যারিঅপসিস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-352",
+      "questionText": "হাইড্রার কোন ধরনের চলনকে অ্যামিবয়েড চলন বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লুপিং"
+        },
+        {
+          "letter": "B",
+          "text": "সমারসল্টিং"
+        },
+        {
+          "letter": "C",
+          "text": "গ্লাইডিং"
+        },
+        {
+          "letter": "D",
+          "text": "সুইমিং"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘গ্লাইডিং’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-353",
+      "questionText": "মানবদেহের হৃদযন্ত্রের কোনটিকে পেসমেকার বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AVN"
+        },
+        {
+          "letter": "B",
+          "text": "SAN"
+        },
+        {
+          "letter": "C",
+          "text": "BOH"
+        },
+        {
+          "letter": "D",
+          "text": "PF"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘SAN’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-354",
+      "questionText": "পদ্ম ফুলের বৈজ্ঞানিক নাম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nelumbo nucifera"
+        },
+        {
+          "letter": "B",
+          "text": "Nymphaea nouchali"
+        },
+        {
+          "letter": "C",
+          "text": "Rosa centifolia"
+        },
+        {
+          "letter": "D",
+          "text": "Hibiscus rosa-sinensis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Nelumbo nucifera’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-355",
+      "questionText": "কোন উদ্ভিদ হরমোনকে স্ট্রেস-হরমোন বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Auxin"
+        },
+        {
+          "letter": "B",
+          "text": "Cytokinin"
+        },
+        {
+          "letter": "C",
+          "text": "Abscisic acid"
+        },
+        {
+          "letter": "D",
+          "text": "Gibberellin"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Abscisic acid’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-356",
+      "questionText": "কোনটি ভাইরাসজনিত রোগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যক্ষ্মা (Tuberculosis)"
+        },
+        {
+          "letter": "B",
+          "text": "কলেরা (Cholera)"
+        },
+        {
+          "letter": "C",
+          "text": "জলাতঙ্ক (Rabies)"
+        },
+        {
+          "letter": "D",
+          "text": "ধনুষ্টংকার (Tetanus)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘জলাতঙ্ক (Rabies)’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-357",
+      "questionText": "Homo sapiens প্রজাতির ক্ষেত্রে কোনটি সত্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অটোসোম ক্রোমোজোম ৪৪টি"
+        },
+        {
+          "letter": "B",
+          "text": "হ্যাপ্লয়েড ক্রোমোজোম ২৩ জোড়া"
+        },
+        {
+          "letter": "C",
+          "text": "হ্যাপ্লয়েড ক্রোমোজোম ২৩টি"
+        },
+        {
+          "letter": "D",
+          "text": "ডিপ্লয়েড ক্রোমোজোম ২৩ জোড়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘হ্যাপ্লয়েড ক্রোমোজোম ২৩ জোড়া’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-358",
+      "questionText": "হেপারিন কি ধরনের রাসায়নিক উপাদান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিপোপ্রোটিন"
+        },
+        {
+          "letter": "B",
+          "text": "মিউকোপ্রোটিন"
+        },
+        {
+          "letter": "C",
+          "text": "ফসফোপ্রোটিন"
+        },
+        {
+          "letter": "D",
+          "text": "ফ্ল্যাভোপ্রোটিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘মিউকোপ্রোটিন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-359",
+      "questionText": "কোনটি ত্রিস্তরীয় ও অ্যাসিলোমেট প্রাণী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেঁচো"
+        },
+        {
+          "letter": "B",
+          "text": "গোল কৃমি"
+        },
+        {
+          "letter": "C",
+          "text": "ফিতা কৃমি"
+        },
+        {
+          "letter": "D",
+          "text": "শামুক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফিতা কৃমি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-360",
+      "questionText": "পার্থেনোজেনেসিসের ক্ষেত্রে স্ত্রীরেণু মাতৃকোষে বিভাজিত হয় কোন প্রক্রিয়ায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইটোসিস"
+        },
+        {
+          "letter": "B",
+          "text": "মিয়োসিস"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামাইটোসিস"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিবিভাজন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘মাইটোসিস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-361",
+      "questionText": "কোনটি জিনের বৈশিষ্ট্য প্রকাশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এলিল"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রোমজোম"
+        },
+        {
+          "letter": "C",
+          "text": "জিনোটাইপ"
+        },
+        {
+          "letter": "D",
+          "text": "ফিনোটাইপ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফিনোটাইপ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-362",
+      "questionText": "মানুষের দেহে দাদরোগ সৃষ্টি হয় কোন ছত্রাকের আক্রমণে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Trichophyton rubrum"
+        },
+        {
+          "letter": "B",
+          "text": "Absidia corymbifera"
+        },
+        {
+          "letter": "C",
+          "text": "Microsporum"
+        },
+        {
+          "letter": "D",
+          "text": "Candida albicans"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘Trichophyton rubrum’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-363",
+      "questionText": "Kupffer কোষের কাজ কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনসুলিন নিঃসরণ"
+        },
+        {
+          "letter": "B",
+          "text": "ফ্যাগোসাইটোসিস"
+        },
+        {
+          "letter": "C",
+          "text": "পিত্ত উৎপাদন"
+        },
+        {
+          "letter": "D",
+          "text": "ইউরিয়া সংশ্লেষণ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফ্যাগোসাইটোসিস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-785",
+      "questionText": "কোন বিজ্ঞানী “সাইটোসল” শব্দটি প্রথম ব্যবহার করেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জে কিউ প্লাওয়ার"
+        },
+        {
+          "letter": "B",
+          "text": "কার্ল পি সোয়ানসন"
+        },
+        {
+          "letter": "C",
+          "text": "এস জে সিংগার"
+        },
+        {
+          "letter": "D",
+          "text": "এইচ এ লার্ডি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘এইচ এ লার্ডি’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-786",
+      "questionText": "“Holothuria tubulosa” কোন পর্বের প্রাণী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নেমাটোড"
+        },
+        {
+          "letter": "B",
+          "text": "একাইনোডার্মাটা"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যানিলিডা"
+        },
+        {
+          "letter": "D",
+          "text": "মোলাস্কা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘একাইনোডার্মাটা’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-787",
+      "questionText": "স্ত্রী ঘাসফড়িং-এর বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যানাল সারকি থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "অপেক্ষাকৃত ছোট"
+        },
+        {
+          "letter": "C",
+          "text": "ওভিপজিটর থাকে"
+        },
+        {
+          "letter": "D",
+          "text": "সুপ্রাঅ্যানাল প্লেট থাকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ওভিপজিটর থাকে’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-788",
+      "questionText": "কোষ বিভাজনের সময় ক্রোমোসোমের বিপরীত মেরুতে চলতে সাহায্য করে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এন্ডোপ্লাজমিক রেটিকুলাম"
+        },
+        {
+          "letter": "B",
+          "text": "রাইবোসোম"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোটিউবিউল"
+        },
+        {
+          "letter": "D",
+          "text": "গলগি বডি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘মাইক্রোটিউবিউল’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-789",
+      "questionText": "পত্ররন্ধ্র উন্মোচন ও বন্ধ হওয়া নিয়ন্ত্রণ করে না কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যাগনেশিয়াম আয়ন"
+        },
+        {
+          "letter": "B",
+          "text": "স্টার্চ"
+        },
+        {
+          "letter": "C",
+          "text": "পটাশিয়াম আয়ন"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লুকোজ-৬ ফসফেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ম্যাগনেশিয়াম আয়ন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-790",
+      "questionText": "সাধারণ সর্দি কাশি কোন ভাইরাসের কারণে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনফুয়েঞ্জা ভাইরাস"
+        },
+        {
+          "letter": "B",
+          "text": "রাইনো ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "রোটা ভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "রেট্রো ভাইরাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘রাইনো ভাইরাস’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-791",
+      "questionText": "প্রদত্ত ভাইরাসগুলোর মধ্যে সবচেয়ে ছোট কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করোনা ভাইরাস"
+        },
+        {
+          "letter": "B",
+          "text": "মোজাইক ভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "ফুট অ্যান্ড মাউথ ভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "টি-২ ভাইরাস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ফুট অ্যান্ড মাউথ ভাইরাস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-792",
+      "questionText": "হৃৎপিণ্ডের পেশির অবস্থা জানা যায় কোন পরীক্ষার মাধ্যমে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রপোনিন-১"
+        },
+        {
+          "letter": "B",
+          "text": "ইসিজি"
+        },
+        {
+          "letter": "C",
+          "text": "ইটিটি"
+        },
+        {
+          "letter": "D",
+          "text": "এমআরআই"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘এমআরআই’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-793",
+      "questionText": "কোনটি রক্তনালির সংকোচন ঘটিয়ে রক্তপাত হ্রাস করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হিস্টামিন"
+        },
+        {
+          "letter": "B",
+          "text": "সেরোটোনিন"
+        },
+        {
+          "letter": "C",
+          "text": "থ্রম্বোপ্লাস্টিন"
+        },
+        {
+          "letter": "D",
+          "text": "হেপারিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘সেরোটোনিন’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-794",
+      "questionText": "মানুষের রূপান্তরিত কশেরুকার সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দুইটি"
+        },
+        {
+          "letter": "B",
+          "text": "চারটি"
+        },
+        {
+          "letter": "C",
+          "text": "পাঁচটি"
+        },
+        {
+          "letter": "D",
+          "text": "নয়টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দুইটি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-795",
+      "questionText": "হ্যামস্ট্রিং পেশি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেক্টাস ফিমোরিস"
+        },
+        {
+          "letter": "B",
+          "text": "বাইসেপস ফিমোরিস"
+        },
+        {
+          "letter": "C",
+          "text": "ভাস্টাস মিডিয়ালিস"
+        },
+        {
+          "letter": "D",
+          "text": "ভাস্টাস ল্যাটারালিস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘বাইসেপস ফিমোরিস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-796",
+      "questionText": "উওজেনেসিস প্রক্রিয়ায় হাইড্রা উওসাইটকে মায়োসিস বিভাজনে কয়টি ডিম্বাণু তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একটি"
+        },
+        {
+          "letter": "B",
+          "text": "দুইটি"
+        },
+        {
+          "letter": "C",
+          "text": "তিনটি"
+        },
+        {
+          "letter": "D",
+          "text": "চারটি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘একটি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-797",
+      "questionText": "এপিনেফ্রিন হরমোন কোনটি নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্লাইকোজেনেসিস"
+        },
+        {
+          "letter": "B",
+          "text": "গ্লুকোনিয়োজেনেসিস"
+        },
+        {
+          "letter": "C",
+          "text": "গ্লাইকোজেনোলাইসিস"
+        },
+        {
+          "letter": "D",
+          "text": "লাইপোজেনেসিস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘গ্লাইকোজেনোলাইসিস’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-798",
+      "questionText": "রুই মাছের কোথায় CO₂-যুক্ত রক্ত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেপাটিক ধমনি"
+        },
+        {
+          "letter": "B",
+          "text": "অন্তর্বাহী ব্রংকিয়াল ধমনি"
+        },
+        {
+          "letter": "C",
+          "text": "বহির্বাহী ব্রংকিয়াল ধমনি"
+        },
+        {
+          "letter": "D",
+          "text": "ডর্সাল অ্যাওর্টা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘অন্তর্বাহী ব্রংকিয়াল ধমনি’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-799",
+      "questionText": "ব্যারোরিসেপ্টর কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জাক্সটা - গ্লোমেরুলার কোষ"
+        },
+        {
+          "letter": "B",
+          "text": "স্বয়ংক্রিয় স্নায়ু প্রান্ত"
+        },
+        {
+          "letter": "C",
+          "text": "প্যারাসিমপ্যাথেটিক স্নায়ু"
+        },
+        {
+          "letter": "D",
+          "text": "সংবেদী স্নায়ু প্রান্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘সংবেদী স্নায়ু প্রান্ত’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-800",
+      "questionText": "মধ্যকর্ণের সংক্রমণের জন্য দায়ী কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Streptococcus pneumoniae"
+        },
+        {
+          "letter": "B",
+          "text": "Vibrio mimicus"
+        },
+        {
+          "letter": "C",
+          "text": "Staphylococcus aureus"
+        },
+        {
+          "letter": "D",
+          "text": "SARS-CoV-2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Streptococcus pneumoniae’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-801",
+      "questionText": "রক্তের মাধ্যমে বেশিরভাগ কার্বন-ডাইঅক্সাইড কোন প্রক্রিয়ায় পরিবহন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাজমার সাথে"
+        },
+        {
+          "letter": "B",
+          "text": "হিমোগ্লোবিনের সাথে"
+        },
+        {
+          "letter": "C",
+          "text": "বাইকার্বোনেট যৌগরূপে"
+        },
+        {
+          "letter": "D",
+          "text": "অধঃক্ষেপরূপে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বাইকার্বোনেট যৌগরূপে’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-802",
+      "questionText": "অঙ্গের প্রতিস্থাপন সম্ভব কোন পদ্ধতিতে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জিনোম স্ক্যানিং"
+        },
+        {
+          "letter": "B",
+          "text": "স্টেম সেল"
+        },
+        {
+          "letter": "C",
+          "text": "ন্যানোটেকনোলজি"
+        },
+        {
+          "letter": "D",
+          "text": "জিন ক্লোনিং"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘স্টেম সেল’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-803",
+      "questionText": "কোন কোষ হতে হিস্টামিন ক্ষরণ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনোসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "নিউট্রোফিল"
+        },
+        {
+          "letter": "C",
+          "text": "লিম্ফোসাইট"
+        },
+        {
+          "letter": "D",
+          "text": "বেসোফিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘বেসোফিল’। জীববিজ্ঞান অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-804",
+      "questionText": "ক্রেবস চক্রের অক্সালো সাকসিনিক অ্যাসিড-কে আলফা কিটো গ্লুটারিক অ্যাসিড-এ পরিণত করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিহাইড্রোজিনেজ"
+        },
+        {
+          "letter": "B",
+          "text": "থায়োকাইনেজ"
+        },
+        {
+          "letter": "C",
+          "text": "ডিকার্বোক্সিলেজ"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোমারেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ডিকার্বোক্সিলেজ’। জীববিজ্ঞান ভালো করে পড়লে এমন প্রশ্ন সহজ হয়।",
+      "topic": "জীববিজ্ঞান",
+      "difficulty": "medium",
       "source": ""
     }
   ]

@@ -6,7 +6,7 @@
   "examBn": "নার্সিং ভর্তি",
   "subject": "General Science",
   "subjectBn": "সাধারণ বিজ্ঞান",
-  "count": 15,
+  "count": 26,
   "questions": [
     {
       "id": "ADMQ-NUR091",
@@ -412,6 +412,303 @@
       "topic": "মানবদেহ",
       "difficulty": "easy",
       "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "PYQ-NUR-104",
+      "questionText": "‘মর্মকথা’ এর সঠিক শব্দার্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিহ্বলতা"
+        },
+        {
+          "letter": "B",
+          "text": "মহৎ ব্যক্তি"
+        },
+        {
+          "letter": "C",
+          "text": "হতাশা"
+        },
+        {
+          "letter": "D",
+          "text": "নিগূঢ় অর্থ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিগূঢ় অর্থ।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-126",
+      "questionText": "নিচের কোন রাশিটি মাত্রাবিহীন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইয়াংয়ের গুণাঙ্ক"
+        },
+        {
+          "letter": "B",
+          "text": "দৃঢ়তার গুণাঙ্ক"
+        },
+        {
+          "letter": "C",
+          "text": "বিকৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "পীড়ন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিকৃতি।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-163",
+      "questionText": "কোন নম্বরে ডায়াল করলে সেবা পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১১"
+        },
+        {
+          "letter": "B",
+          "text": "৬৬৬"
+        },
+        {
+          "letter": "C",
+          "text": "৯৯৯"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩৩"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৯৯৯।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-167",
+      "questionText": "ভাদ্রমাস কোন ঋতুর অন্তর্গত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শরৎ"
+        },
+        {
+          "letter": "B",
+          "text": "হেমন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "বসন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রীষ্ম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শরৎ।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-172",
+      "questionText": "ঘটমান বর্তমান কালের উদাহরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমি প্রতিদিন গাছে পানি দিই"
+        },
+        {
+          "letter": "B",
+          "text": "আমি গাছে পানি দিচ্ছি"
+        },
+        {
+          "letter": "C",
+          "text": "আমি গাছে পানি দিয়েছি"
+        },
+        {
+          "letter": "D",
+          "text": "আমি গাছে পানি দিয়েছিলাম"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আমি গাছে পানি দিচ্ছি।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-191",
+      "questionText": "কোন যুদ্ধে সেবা করে ফ্লোরেন্স নাইটিঙ্গেল বিখ্যাত হন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিতীয় বিশ্বযুদ্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "কার্গিল যুদ্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রিমিয়ার যুদ্ধ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রথম বিশ্বযুদ্ধ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্রিমিয়ার যুদ্ধ।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2610",
+      "questionText": "খাবার সােডার সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaCO3"
+        },
+        {
+          "letter": "B",
+          "text": "NaHCO3"
+        },
+        {
+          "letter": "C",
+          "text": "HCl"
+        },
+        {
+          "letter": "D",
+          "text": "ZnSO4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর NaHCO3।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2611",
+      "questionText": "নিচের কোন গাছটি জীবন্ত বেড়া হিসেবে ব্যবহারযােগ্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঢােলকলমি"
+        },
+        {
+          "letter": "B",
+          "text": "বাবলা"
+        },
+        {
+          "letter": "C",
+          "text": "গর্জন"
+        },
+        {
+          "letter": "D",
+          "text": "নিশিন্দা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর গর্জন।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2614",
+      "questionText": "কৃষ্ণবিবর নামে আখ্যায়িত অঞ্চলের সীমাকে বলে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পূর্ব দিগন্ত"
+        },
+        {
+          "letter": "B",
+          "text": "পশ্চিম দিগন্ত"
+        },
+        {
+          "letter": "C",
+          "text": "আদিগন্ত"
+        },
+        {
+          "letter": "D",
+          "text": "ঘটনা দিগন্ত"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঘটনা দিগন্ত।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2616",
+      "questionText": "অতিশক্তিশালী অ্যান্টিবায়ােটিক দ্বারা রােগ নিরাময় ব্যবস্থাকে কি বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেডিওথেরাপি"
+        },
+        {
+          "letter": "B",
+          "text": "আলট্রাসনােগ্রাফি"
+        },
+        {
+          "letter": "C",
+          "text": "কেমােথরাপি"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোথেরাপি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কেমােথরাপি।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2617",
+      "questionText": "জোয়ার-ভাটার তেজকটাল কখন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অমাবস্যায়"
+        },
+        {
+          "letter": "B",
+          "text": "একাদশীতে"
+        },
+        {
+          "letter": "C",
+          "text": "অষ্টমীতে"
+        },
+        {
+          "letter": "D",
+          "text": "পঞ্চমীতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অমাবস্যায়।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

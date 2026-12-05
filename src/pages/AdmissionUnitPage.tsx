@@ -186,12 +186,110 @@ function DuKaPatternSection() {
   );
 }
 
+function EngineeringPatternSection({ unitSlug }: { unitSlug: 'ruet' | 'cuet' | 'kuet' }) {
+  const { t } = useLanguage();
+  const content = {
+    ruet: {
+      verifiedBn: 'ধরন যাচাইকৃত ✓ — RUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.ruet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার ও সংবাদ প্রতিবেদন থেকে নেওয়া।',
+      verifiedEn: 'Pattern verified ✓ — per the RUET Admission Circular 2025–26 (admission.ruet.ac.bd). All information below comes from that circular and news reports.',
+      patternBn: 'ক গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৪০০ নম্বরের MCQ — গণিত ১২০, পদার্থবিজ্ঞান ১২০, রসায়ন ১২০, ইংরেজি ৪০; সময় ২ ঘণ্টা ৩০ মিনিট (সকাল ৯:৩০ – ১২:০০)। খ গ্রুপ (স্থাপত্যসহ): একই ৪০০ নম্বর + অতিরিক্ত ২০০ নম্বরের মুক্তহস্ত অঙ্কন ও দৃষ্টি-স্থানিক বুদ্ধিমত্তা পরীক্ষা (১২:১৫ – ১:১৫), মোট ৬০০ নম্বর। ভুল উত্তরে প্রশ্নের নম্বরের ২৫% কাটা যায়।',
+      patternEn: 'Group Ka (Engineering & Urban and Regional Planning): 400-mark MCQ — Mathematics 120, Physics 120, Chemistry 120, English 40; 2 hours 30 minutes (9:30 AM – 12:00 PM). Group Kha (with Architecture): the same 400 marks + an extra 200-mark freehand drawing and visual–spatial intelligence test (12:15 – 1:15 PM), 600 marks in total. 25% of a question’s marks are deducted per wrong answer.',
+      datesBn: 'অনলাইন আবেদন: ২ – ১৩ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ২২ জানুয়ারি ২০২৬। আসন: ১,২৩৫টি (সাধারণ ১,২৩০ + সংরক্ষিত ৫)।',
+      datesEn: 'Online application: 2 – 13 December 2025. Admission test: 22 January 2026. Seats: 1,235 (1,230 general + 5 reserved).',
+    },
+    cuet: {
+      verifiedBn: 'ধরন যাচাইকৃত ✓ — CUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admissioncuet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+      verifiedEn: 'Pattern verified ✓ — per the CUET Admission Circular 2025–26 (admissioncuet.ac.bd). All information below comes from that circular.',
+      patternBn: 'A গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৫০০ নম্বরের MCQ — গণিত ১৫০, পদার্থবিজ্ঞান ১৫০, রসায়ন ১৫০, ইংরেজি ৫০; সময় সকাল ১০:০০ – ১২:৩০। B গ্রুপ (স্থাপত্যসহ): একই ৫০০ নম্বর + অতিরিক্ত ২০০ নম্বরের মুক্তহস্ত অঙ্কন পরীক্ষা, মোট ৭০০ নম্বর।',
+      patternEn: 'Group A (Engineering & Urban and Regional Planning): 500-mark MCQ — Mathematics 150, Physics 150, Chemistry 150, English 50; 10:00 AM – 12:30 PM. Group B (with Architecture): the same 500 marks + an extra 200-mark freehand drawing test, 700 marks in total.',
+      datesBn: 'অনলাইন আবেদন: ১৫ – ৩১ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ১৭ জানুয়ারি ২০২৬। আসন: ৯৩১টি (সাধারণ ৯২০ + সংরক্ষিত ১১)।',
+      datesEn: 'Online application: 15 – 31 December 2025. Admission test: 17 January 2026. Seats: 931 (920 general + 11 reserved).',
+    },
+    kuet: {
+      verifiedBn: 'ধরন যাচাইকৃত ✓ — KUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.kuet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+      verifiedEn: 'Pattern verified ✓ — per the KUET Admission Circular 2025–26 (admission.kuet.ac.bd). All information below comes from that circular.',
+      patternBn: 'ক গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৫০০ নম্বরের MCQ — গণিত ১৫০, পদার্থবিজ্ঞান ১৫০, রসায়ন ১৫০, ইংরেজি ৫০; সময় ৩ ঘণ্টা (সকাল ৯:৩০ – ১২:৩০)। খ গ্রুপ (স্থাপত্যসহ): একই ৫০০ নম্বর + অতিরিক্ত ১০০ নম্বরের মুক্তহস্ত অঙ্কন পরীক্ষা (১২:৪৫ – ১:৪৫), মোট ৬০০ নম্বর। ভুল উত্তরে ০.২৫ নম্বর কাটা যায়।',
+      patternEn: 'Group Ka (Engineering & Urban and Regional Planning): 500-mark MCQ — Mathematics 150, Physics 150, Chemistry 150, English 50; 3 hours (9:30 AM – 12:30 PM). Group Kha (with Architecture): the same 500 marks + an extra 100-mark freehand drawing test (12:45 – 1:45 PM), 600 marks in total. 0.25 mark is deducted per wrong answer.',
+      datesBn: 'অনলাইন আবেদন: ৩ – ১৩ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ১৫ জানুয়ারি ২০২৬। আসন: ১,০৬৫টি (৫টি সংরক্ষিতসহ)।',
+      datesEn: 'Online application: 3 – 13 December 2025. Admission test: 15 January 2026. Seats: 1,065 (including 5 reserved).',
+    },
+  }[unitSlug];
+  return (
+    <div>
+      <AlertBox tone="ok">
+        {t({ bn: content.verifiedBn, en: content.verifiedEn })}
+      </AlertBox>
+
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 20 }}>
+        {t({ bn: 'পরীক্ষার ধরন', en: 'Exam pattern' })}
+      </h2>
+      <Card>
+        <p style={{ margin: '0 0 8px', lineHeight: 1.8 }}>
+          {t({ bn: content.patternBn, en: content.patternEn })}
+        </p>
+        <p style={{ margin: 0, lineHeight: 1.8 }}>
+          {t({ bn: content.datesBn, en: content.datesEn })}
+        </p>
+      </Card>
+
+      <AlertBox tone="info" >
+        <span style={{ lineHeight: 1.8 }}>
+          {t({
+            bn: '২০২৬–২৭ শিক্ষাবর্ষের বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি — প্রকাশিত হলে এখানে জানানো হবে। উপরের তথ্য ২০২৫–২৬ শিক্ষাবর্ষের।',
+            en: 'The 2026–27 session circular is not published yet — it will be added here when it is out. The information above is for the 2025–26 session.',
+          })}
+        </span>
+      </AlertBox>
+    </div>
+  );
+}
+
+// CKRUET — the old combined-test route is kept as a short
+// explainer page (5 Dec 2026, owner decision, option ক): the
+// combined test no longer runs; students must apply to RUET,
+// CUET and KUET separately. It is NOT a unit profile.
+function CkruetExplainer() {
+  const { t } = useLanguage();
+  return (
+    <PageShell titleBn="CKRUET ভর্তি পরীক্ষা" titleEn="CKRUET Admission Test" wide className="ev-admission-theme">
+      <AlertBox tone="info">
+        {t({
+          bn: 'CKRUET সম্মিলিত ভর্তি পরীক্ষা ২০২৫–২৬ শিক্ষাবর্ষ থেকে আর হয় না — RUET, CUET ও KUET এখন আলাদা আলাদা পরীক্ষা নেয়। প্রতিটি বিশ্ববিদ্যালয়ে আলাদাভাবে আবেদন করতে হয়।',
+          en: 'The combined CKRUET admission test no longer runs from the 2025–26 session — RUET, CUET and KUET now hold separate tests. You must apply to each university separately.',
+        })}
+      </AlertBox>
+      <p style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <LinkButton to="/admissions/engineering/ruet" variant="primary">
+          {t({ bn: 'RUET ভর্তি পরীক্ষা', en: 'RUET Admission Test' })}
+        </LinkButton>
+        <LinkButton to="/admissions/engineering/cuet" variant="primary">
+          {t({ bn: 'CUET ভর্তি পরীক্ষা', en: 'CUET Admission Test' })}
+        </LinkButton>
+        <LinkButton to="/admissions/engineering/kuet" variant="primary">
+          {t({ bn: 'KUET ভর্তি পরীক্ষা', en: 'KUET Admission Test' })}
+        </LinkButton>
+      </p>
+      <p style={{ marginTop: 20 }}>
+        <Link to="/admissions" style={{ fontWeight: 600 }}>
+          {t({ bn: '← ভর্তি প্রস্তুতিতে ফিরুন', en: '← Back to admission preparation' })}
+        </Link>
+      </p>
+    </PageShell>
+  );
+}
+
 export default function AdmissionUnitPage() {
   const { t } = useLanguage();
   const { institution, unit } = useParams<{ institution: string; unit: string }>();
   const found = institution && unit ? admissionUnitByRoute(institution, unit) : null;
 
   if (!found) {
+    // CKRUET explainer (see above) — the combined test is gone,
+    // but the old URL stays as an honest signpost to the three
+    // separate university pages.
+    if (institution === 'engineering' && unit === 'ckruet') {
+      return <CkruetExplainer />;
+    }
     return (
       <PageShell titleBn="ভর্তি প্রস্তুতি" titleEn="Admission Preparation" wide>
         <AlertBox tone="info">
@@ -212,6 +310,7 @@ export default function AdmissionUnitPage() {
   const { institution: inst, unit: u } = found;
   const isNursing = inst.slug === 'nursing';
   const isDuKa = inst.slug === 'du' && u.slug === 'ka';
+  const isEngineering = inst.slug === 'engineering' && (u.slug === 'ruet' || u.slug === 'cuet' || u.slug === 'kuet');
   const profile = admissionUnitProfile(`${inst.slug}/${u.slug}`);
   return (
     <PageShell
@@ -228,6 +327,8 @@ export default function AdmissionUnitPage() {
         <NursingPatternSection courseSlug={u.slug} />
       ) : isDuKa ? (
         <DuKaPatternSection />
+      ) : isEngineering ? (
+        <EngineeringPatternSection unitSlug={u.slug as 'ruet' | 'cuet' | 'kuet'} />
       ) : null}
 
       {profile?.gpaRule ? (

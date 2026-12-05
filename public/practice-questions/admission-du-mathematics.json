@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 24,
+  "count": 69,
   "questions": [
     {
       "id": "ADMQ-DU141",
@@ -653,6 +653,1221 @@
       "correctLetter": "A",
       "explanation": "aₙ = a + (n−1)d = 2 + 9×3 = 29.",
       "topic": "Math 1st — Series",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-208",
+      "questionText": "tanθ + secθ = x হলে, cosecθ-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x²+1)/(x²−1)"
+        },
+        {
+          "letter": "B",
+          "text": "(x²−1)/(x²+1)"
+        },
+        {
+          "letter": "C",
+          "text": "(1−x²)/(1+x²)"
+        },
+        {
+          "letter": "D",
+          "text": "(1+x²)/(1−x²)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর (x²+1)/(x²−1)। (1+sinθ)/cosθ = x ⇒ (1+sinθ)² / (1−sin²θ) = x² ⇒ (1+sinθ)/(1−sinθ) = x² ⇒ componendo-dividendo করে 1/sinθ = (x²+1)/(x²−1)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-209",
+      "questionText": "lim(x→1) [2x³ − (2k+1)x² + 2x + k]/(x−1) = −6 হলে, k-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "−1/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 3। লিমিট সসীম ও হর শূন্য হয় বলে লবও শূন্য হবে: 2 − (2k+1) + 2 + k = 0 ⇒ 3 − k = 0 ⇒ k = 3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-210",
+      "questionText": "y = x⁻² ln x হলে, d²y/dx² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x⁻⁴lnx − 2x⁻² − 3x⁻⁴"
+        },
+        {
+          "letter": "B",
+          "text": "6x⁻⁴lnx − 5x⁻⁴"
+        },
+        {
+          "letter": "C",
+          "text": "6x⁻⁴lnx − 2x⁻² − 3x⁻⁴"
+        },
+        {
+          "letter": "D",
+          "text": "x⁻⁴lnx − 2x⁻² + 3x⁻⁴"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 6x⁻⁴lnx − 5x⁻⁴। dy/dx = x⁻³(1 − 2lnx); d²y/dx² = −2x⁻⁴ − 3x⁻⁴ + 6x⁻⁴ lnx = 6x⁻⁴lnx − 5x⁻⁴।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-211",
+      "questionText": "∫ dx/(eˣ + e⁻ˣ) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "tan⁻¹(e⁻ˣ)"
+        },
+        {
+          "letter": "B",
+          "text": "tan(e⁻ˣ)"
+        },
+        {
+          "letter": "C",
+          "text": "tan⁻¹(eˣ)"
+        },
+        {
+          "letter": "D",
+          "text": "tan(eˣ)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর tan⁻¹(eˣ)। ∫ eˣdx/(1 + (eˣ)²) = ∫ d(eˣ)/(1 + (eˣ)²) = tan⁻¹(eˣ) + c।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-212",
+      "questionText": "যদি H সর্বোচ্চ উচ্চতা এবং R আনুভূমিক পাল্লা হয়, তবে একটি বস্তুকে ভূমির সাথে 30° কোণে নিক্ষেপ করা হলে নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R = √3 H"
+        },
+        {
+          "letter": "B",
+          "text": "R = 4H"
+        },
+        {
+          "letter": "C",
+          "text": "R = 4√3 H"
+        },
+        {
+          "letter": "D",
+          "text": "R = 3√2 H"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর R = 4√3 H। tanα = 4H/R ⇒ tan30° = 1/√3 = 4H/R ⇒ R = 4√3 H।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-213",
+      "questionText": "7 জন সিনিয়র ও 5 জন গভর্নরের একটি দল থেকে কত উপায়ে 4 জন সিনিয়র ও 3 জন গভর্নরের একটি কমিটি গঠন করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "350"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 350। ⁷C₄ × ⁵C₃ = 35 × 10 = 350।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-214",
+      "questionText": "যদি 2401(7^(−2x)) = 1 হয়, তবে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 2। 7^(−2x) = 1/2401 = 7⁻⁴ ⇒ −2x = −4 ⇒ x = 2।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-215",
+      "questionText": "1/|x+2| > 4 অসমতাটির সমাধান সেট হবে নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "]−9/4, −7/4[, x ≠ −2"
+        },
+        {
+          "letter": "B",
+          "text": "]−7/4, −1/4["
+        },
+        {
+          "letter": "C",
+          "text": "]−9/4, 1/4[, x ≠ −2"
+        },
+        {
+          "letter": "D",
+          "text": "]−7/4, 1/4["
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ]−9/4, −7/4[, x ≠ −2। 1/|x+2| > 4 ⇒ |x+2| < 1/4 (x ≠ −2) ⇒ −9/4 < x < −7/4, x ≠ −2। খোলা ব্যবধান: ]−9/4, −7/4[।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-216",
+      "questionText": "y = 1 + 1/(2+x) বক্ররেখা x-অক্ষকে A বিন্দুতে এবং y-অক্ষকে B বিন্দুতে ছেদ করলে AB সরলরেখার সমীকরণ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x + 2y + 3 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x + 2y − 3 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x − 2y + 3 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x − 2y − 3 = 0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর x − 2y + 3 = 0। A(−3, 0), B(0, 3/2); AB: x/(−3) + y/(3/2) = 1 ⇒ x − 2y + 3 = 0।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-217",
+      "questionText": "cosec10° − 4 sin70° এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "−2"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 2। = (1 − 2·2sin70°sin10°)/sin10° = (1 − 2(cos60° − cos80°))/sin10° = 2cos80°/cos80° = 2 (কারণ sin10° = cos80°)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-218",
+      "questionText": "tanθ + cotθ = 2cosecθ, 0 ≤ θ < π/2 হলে, θ-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/4"
+        },
+        {
+          "letter": "B",
+          "text": "5π/3"
+        },
+        {
+          "letter": "C",
+          "text": "π/6"
+        },
+        {
+          "letter": "D",
+          "text": "π/3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর π/3। 1/(sinθcosθ) = 2/sinθ ⇒ cosθ = 1/2 ⇒ θ = π/3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-219",
+      "questionText": "যদি f(x) = (2x+1)/(x−3) হয়, তবে f⁻¹(x) এর কোডোমেন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ℝ"
+        },
+        {
+          "letter": "B",
+          "text": "(3, ∞)"
+        },
+        {
+          "letter": "C",
+          "text": "(−∞, 3)"
+        },
+        {
+          "letter": "D",
+          "text": "ℝ − {3}"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ℝ − {3}। f এর ডোমেন = ℝ − {3}; f⁻¹ এর কোডোমেন = f এর ডোমেন = ℝ − {3}।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-220",
+      "questionText": "P = aî − 2ĵ + k̂ এবং Q = 2aî − aĵ − 4k̂ পরস্পর লম্ব হলে, a-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1, 2"
+        },
+        {
+          "letter": "B",
+          "text": "−1, 2"
+        },
+        {
+          "letter": "C",
+          "text": "1, −2"
+        },
+        {
+          "letter": "D",
+          "text": "−1, −2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 1, −2। P·Q = 0 ⇒ 2a² + 2a − 4 = 0 ⇒ a² + a − 2 = 0 ⇒ (a−1)(a+2) = 0 ⇒ a = 1, −2।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-221",
+      "questionText": "(0, 2) এবং (−2, 0) বিন্দুগামী সরলরেখা x-অক্ষের ধনাত্মক দিকের সাথে কী কোণ উৎপন্ন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "60°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 45°। ঢাল tanθ = (2−0)/(0+2) = 1 = tan45° ⇒ θ = 45°।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-222",
+      "questionText": "y-অক্ষের সমান্তরাল, এবং 2x − 7y + 11 = 0 ও x + 3y − 8 = 0 রেখাদ্বয়ের ছেদবিন্দু দিয়ে অতিক্রমকারী সরলরেখার সমীকরণ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "13x − 23 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "3x − 7 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "7x − 3 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "23x − 13 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 13x − 23 = 0। রেখাটি y-অক্ষের সমান্তরাল, তাই x = a আকারের। (1)×3 + (2)×7 করলে 13x − 23 = 0।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-118",
+      "questionText": "∫ x dx/√(1 − x²) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-√x+C"
+        },
+        {
+          "letter": "B",
+          "text": "-√(1-x)+C"
+        },
+        {
+          "letter": "C",
+          "text": "√(1-x²)+C"
+        },
+        {
+          "letter": "D",
+          "text": "-√(1-x²)+C"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর -√(1-x²)+C। 1 − x² = t ধরলে ∫x dx/√(1 − x²) = −√(1 − x²) + C।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-119",
+      "questionText": "মুক্তভাবে পড়ন্ত কোনো বস্তু চতুর্থ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "78.4 m"
+        },
+        {
+          "letter": "B",
+          "text": "44.1 m"
+        },
+        {
+          "letter": "C",
+          "text": "39.2 m"
+        },
+        {
+          "letter": "D",
+          "text": "34.3 m"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 34.3 m। n-তম সেকেন্ডে দূরত্ব = g(2n − 1)/2 = 9.8 × 7/2 = 34.3 m।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-120",
+      "questionText": "y² + 4x + 2y − 8 = 0 পরাবৃত্তের শীর্ষবিন্দু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(9/4,-1)"
+        },
+        {
+          "letter": "B",
+          "text": "(-9/4,-1)"
+        },
+        {
+          "letter": "C",
+          "text": "(0,2)"
+        },
+        {
+          "letter": "D",
+          "text": "(2, 0)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর (9/4,-1)। (y + 1)² = −4(x − 9/4) → শীর্ষবিন্দু (9/4, −1)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-121",
+      "questionText": "1-এর একটি জটিল ঘনমূল ω হলে ω¹⁶+ω³²=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "-1"
+        },
+        {
+          "letter": "D",
+          "text": "-2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর -1। ω³ = 1 → ω¹⁶ + ω³² = ω + ω² = −1।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-122",
+      "questionText": "y² = 4x পরাবৃত্ত এবং y = x সরলরেখা দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4/3"
+        },
+        {
+          "letter": "C",
+          "text": "8/3"
+        },
+        {
+          "letter": "D",
+          "text": "5/3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 8/3। ছেদবিন্দু x = 0 ও 4; ক্ষেত্রফল = ∫₀⁴ (2√x − x) dx = 32/3 − 8 = 8/3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-123",
+      "questionText": "(1,1) বিন্দুগামী ও 2x - 3y - 5 = 0 রেখার উপর লম্বরেখার সমীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3x + 2y - 5 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "3x + 2y + 5 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "3x - 2y - 1 = 0"
+        },
+        {
+          "letter": "D",
+          "text": "- 2x + 3y + 1 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 3x + 2y - 5 = 0। লম্বরেখা 3x + 2y + k = 0; (1,1) বসিয়ে k = −5 → 3x + 2y − 5 = 0।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-124",
+      "questionText": "2tan⁻¹(1/3) + tan⁻¹(1/7) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/4"
+        },
+        {
+          "letter": "B",
+          "text": "π/2"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর π/4। 2tan⁻¹(1/3) = tan⁻¹(3/4); tan⁻¹(3/4) + tan⁻¹(1/7) = tan⁻¹(1) = π/4।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-125",
+      "questionText": "নিচের কোনটি sin⁻¹(2/3) এর সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "cot(√5/2)"
+        },
+        {
+          "letter": "B",
+          "text": "cot⁻¹(√5/2)"
+        },
+        {
+          "letter": "C",
+          "text": "tan√5"
+        },
+        {
+          "letter": "D",
+          "text": "tan⁻¹(1/√5)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর cot⁻¹(√5/2)। sinθ = 2/3 হলে cosθ = √5/3, তাই cotθ = √5/2 → θ = cot⁻¹(√5/2)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-126",
+      "questionText": "tan 75° =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1-√3)/(1+√3)"
+        },
+        {
+          "letter": "B",
+          "text": "(√3+1)/(√3-1)"
+        },
+        {
+          "letter": "C",
+          "text": "(√3-1)/(√3+1)"
+        },
+        {
+          "letter": "D",
+          "text": "(1+√3)/(1-√3)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর (√3+1)/(√3-1)। tan75° = tan(45° + 30°) = (1 + 1/√3)/(1 − 1/√3) = (√3 + 1)/(√3 − 1)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-127",
+      "questionText": "16y² − 9x² + 18x + 64y + 199 = 0 দ্বারা নির্দেশিত কণিক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিবৃত্ত"
+        },
+        {
+          "letter": "B",
+          "text": "বৃত্ত"
+        },
+        {
+          "letter": "C",
+          "text": "পরাবৃত্ত"
+        },
+        {
+          "letter": "D",
+          "text": "উপবৃত্ত"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর অধিবৃত্ত। সাজিয়ে পাই 9(x − 1)² − 16(y + 2)² = 144, যা অধিবৃত্ত।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-128",
+      "questionText": "lim(x→−∞) √(x² + x)/(x + 1) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "-∞"
+        },
+        {
+          "letter": "C",
+          "text": "∞"
+        },
+        {
+          "letter": "D",
+          "text": "-1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর -1। x → −∞ হলে √(x²) = |x| = −x। তাই √(x² + x)/(x + 1) = −x·√(1 + 1/x) / (x(1 + 1/x)) = −√(1 + 1/x)/(1 + 1/x) → −1।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-129",
+      "questionText": "k-এর কোন মানের জন্য 2x² − (k + 1)x + k = 0-এর একটি মূল অপর মূলের বিপরীতের তিন গুণের সমান হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 6। মূল α ও 3/α হলে গুণফল 3 = k/2 → k = 6।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-130",
+      "questionText": "y = ln(2 − x) হলে dy/dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/(2-x)"
+        },
+        {
+          "letter": "B",
+          "text": "2/(2-x)"
+        },
+        {
+          "letter": "C",
+          "text": "x/(2-x)"
+        },
+        {
+          "letter": "D",
+          "text": "1/(x-2)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 1/(x-2)। y = ln(2 − x) → dy/dx = −1/(2 − x) = 1/(x − 2)।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-131",
+      "questionText": "r = sinθ বৃত্তের কেন্দ্র ও ব্যাসার্ধ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1/2,0),1/2"
+        },
+        {
+          "letter": "B",
+          "text": "(0,2),1/2"
+        },
+        {
+          "letter": "C",
+          "text": "(0,1/2),2"
+        },
+        {
+          "letter": "D",
+          "text": "(0,1/2),1/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর (0,1/2),1/2। r = sinθ → x² + y² = y → কেন্দ্র (0, 1/2), ব্যাসার্ধ 1/2।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-132",
+      "questionText": "ম্যাট্রিক্স [1 3 2; 2 0 3; 1 −1 P] ব্যতিক্রমী হলে P এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4/3"
+        },
+        {
+          "letter": "B",
+          "text": "3/4"
+        },
+        {
+          "letter": "C",
+          "text": "5/3"
+        },
+        {
+          "letter": "D",
+          "text": "3/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 4/3। নির্ণায়ক = 1(0·P + 3) − 3(2P − 3) + 2(−2 − 0) = 8 − 6P = 0 → P = 4/3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-028",
+      "questionText": "lim(x→0) ln(1 + x)/x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর 1। এটি একটি প্রমিত সীমা; ln(1 + x) ≈ x হওয়ায় মান 1।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-029",
+      "questionText": "একটি ভবনের ছাদ হতে মুক্তভাবে পড়ন্ত একটি বস্তু মাটিতে পড়তে 5 সেকেন্ড সময় নেয়। ভবনের উচ্চতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "245 m"
+        },
+        {
+          "letter": "B",
+          "text": "24.5 m"
+        },
+        {
+          "letter": "C",
+          "text": "122.5 m"
+        },
+        {
+          "letter": "D",
+          "text": "150.5 m"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 122.5 m। h = ½gt² = ½ × 9.8 × 25 = 122.5 m।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-030",
+      "questionText": "f(x) = √(1 − √x) হলে, df/dx = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/(4√x√(1 − √x))"
+        },
+        {
+          "letter": "B",
+          "text": "−1/(2√x√(1 − √x))"
+        },
+        {
+          "letter": "C",
+          "text": "1/(2√x√(1 − √x))"
+        },
+        {
+          "letter": "D",
+          "text": "−1/(4√x√(1 − √x))"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর −1/(4√x√(1 − √x))। শৃঙ্খল নিয়মে df/dx = [1/(2√(1 − √x))] × [−1/(2√x)] = −1/(4√x√(1 − √x))।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-031",
+      "questionText": "নির্ণায়ক |bc ca ab; 1/a 1/b 1/c; a b c| = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "abc"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 0। প্রথম সারি = abc × দ্বিতীয় সারি, তাই দুটি সারি সমানুপাতিক হওয়ায় নির্ণায়কের মান 0।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-032",
+      "questionText": "ω³ = 1 হলে, (1 + ω − ω²)(ω + ω² − 1)(ω² + 1 − ω) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "−8"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর −8। 1 + ω + ω² = 0 ব্যবহার করে গুণনীয়কগুলো −2ω², −2 ও −2ω; গুণফল −8ω³ = −8।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-033",
+      "questionText": "9x² + 25y² = 225 কনিকের নিয়ামকদ্বয়ের মধ্যবর্তী দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25/2"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "15/2"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 25/2। x²/25 + y²/9 = 1; a = 5, e = 4/5; নিয়ামকদ্বয়ের দূরত্ব 2a/e = 10/(4/5) = 25/2।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-034",
+      "questionText": "3x + 7y = 21 এবং 2ax − 3by + 6 = 0 সমীকরণদ্বয় একই সরলরেখা প্রকাশ করলে a এবং b এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a = 1, b = 2"
+        },
+        {
+          "letter": "B",
+          "text": "a = −3/7, b = 2/3"
+        },
+        {
+          "letter": "C",
+          "text": "a = 0, b = 1"
+        },
+        {
+          "letter": "D",
+          "text": "a = 1/2, b = 4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর a = −3/7, b = 2/3। 3/(2a) = 7/(−3b) = −21/6 থেকে a = −3/7 এবং b = 2/3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-035",
+      "questionText": "x² + 3x − 4 = 0 সমীকরণের মূলদ্বয় a, b হলে 1/a + 1/b + ab এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−12/5"
+        },
+        {
+          "letter": "B",
+          "text": "13/4"
+        },
+        {
+          "letter": "C",
+          "text": "12/5"
+        },
+        {
+          "letter": "D",
+          "text": "−13/4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর −13/4। a + b = −3, ab = −4; (a + b)/ab + ab = 3/4 − 4 = −13/4।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-036",
+      "questionText": "sec⁻¹x = cosec⁻¹y হলে, নিচের কোনটি সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² + y² = 1"
+        },
+        {
+          "letter": "B",
+          "text": "1/x² + 1/y² = 1"
+        },
+        {
+          "letter": "C",
+          "text": "1/x + 1/y = π/2"
+        },
+        {
+          "letter": "D",
+          "text": "x + y = π/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 1/x² + 1/y² = 1। উভয়কে θ ধরলে x = secθ, y = cosecθ; তাই 1/x² + 1/y² = cos²θ + sin²θ = 1।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-037",
+      "questionText": "∫₀⁵ f(x) dx = 8 হলে, ∫₋₁⁴ f(x + 1) dx এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর 8। x + 1 = t বসালে সীমা 0 থেকে 5 হয়, তাই মান 8।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-038",
+      "questionText": "y = 2x − x² এবং x-অক্ষ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4/3 square units"
+        },
+        {
+          "letter": "B",
+          "text": "2/3 square units"
+        },
+        {
+          "letter": "C",
+          "text": "8/3 square units"
+        },
+        {
+          "letter": "D",
+          "text": "1 square units"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 4/3 square units। বক্ররেখা x = 0 ও 2 এ x অক্ষ ছেদ করে; ∫₀²(2x − x²)dx = 4 − 8/3 = 4/3।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-039",
+      "questionText": "x² + y² − 4x − 6y + c = 0 বৃত্তটি x অক্ষকে স্পর্শ করলে, c এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর 4। কেন্দ্র (2, 3); x অক্ষ স্পর্শ করলে ব্যাসার্ধ = 3, তাই 4 + 9 − c = 9 ⇒ c = 4।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-040",
+      "questionText": "√14 এককের দুটি সমান বল ১২০° কোণে এক বিন্দুতে কাজ করে। তাদের লব্ধির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2√14"
+        },
+        {
+          "letter": "B",
+          "text": "4√14"
+        },
+        {
+          "letter": "C",
+          "text": "√14"
+        },
+        {
+          "letter": "D",
+          "text": "12√14"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর √14। সমান দুটি বল P এর মধ্যে কোণ 120° হলে R = 2Pcos60° = P = √14।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-041",
+      "questionText": "একটি ত্রিভুজের a, b, c তিনটি বাহুর দৈর্ঘ্য যথাক্রমে 3, 5, 7 হলে, ∠C = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "120°"
+        },
+        {
+          "letter": "B",
+          "text": "cos⁻¹(11/14)"
+        },
+        {
+          "letter": "C",
+          "text": "cos⁻¹(13/14)"
+        },
+        {
+          "letter": "D",
+          "text": "sin⁻¹(11/14)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর 120°। cosC = (9 + 25 − 49)/(2·3·5) = −1/2, তাই C = 120°।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-042",
+      "questionText": "f(x) = 1/√(4 − x²) ফাংশনটির ডোমেন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2 ≤ x ≤ 2"
+        },
+        {
+          "letter": "B",
+          "text": "−2 < x < 2"
+        },
+        {
+          "letter": "C",
+          "text": "0 ≤ x ≤ 2"
+        },
+        {
+          "letter": "D",
+          "text": "−2 ≤ x ≤ 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর −2 < x < 2। হরে বর্গমূল থাকায় 4 − x² > 0 হতে হবে, মানে −2 < x < 2।",
+      "topic": "উচ্চতর গণিত",
       "difficulty": "medium",
       "source": ""
     }

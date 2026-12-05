@@ -56,9 +56,35 @@ describe('admissionUnitProfile', () => {
     expect(du.writtenMarks!.reduce((s, r) => s + r.marks, 0)).toBe(40);
   });
 
-  it('covers 12 of the 13 unit routes — CKRUET has no profile by design', () => {
-    expect(Object.keys(ADMISSION_UNIT_PROFILES).length).toBe(12);
+  it('covers 15 of the 15 unit routes — CKRUET is an explainer page, not a profile', () => {
+    expect(Object.keys(ADMISSION_UNIT_PROFILES).length).toBe(15);
     expect(admissionUnitProfile('engineering/ckruet')).toBeNull();
+  });
+
+  it('RUET / CUET / KUET: verified 2025-26 patterns, marks sum to the totals', () => {
+    const ruet = admissionUnitProfile('engineering/ruet')!;
+    expect(ruet.totalMarks).toBe(400);
+    expect(ruet.timeMinutes).toBe(150);
+    expect(ruet.seats).toBe(1235);
+    expect(ruet.negativeMarking).toBeUndefined();
+    expect(ruet.negativeMarkingNoteBn).toContain('২৫%');
+    expect(ruet.mcqMarks!.reduce((s, r) => s + r.marks, 0)).toBe(400);
+    const cuet = admissionUnitProfile('engineering/cuet')!;
+    expect(cuet.totalMarks).toBe(500);
+    expect(cuet.timeMinutes).toBe(150);
+    expect(cuet.seats).toBe(931);
+    expect(cuet.negativeMarking).toBeUndefined();
+    expect(cuet.mcqMarks!.reduce((s, r) => s + r.marks, 0)).toBe(500);
+    const kuet = admissionUnitProfile('engineering/kuet')!;
+    expect(kuet.totalMarks).toBe(500);
+    expect(kuet.timeMinutes).toBe(180);
+    expect(kuet.seats).toBe(1065);
+    expect(kuet.negativeMarking).toBe(0.25);
+    expect(kuet.mcqMarks!.reduce((s, r) => s + r.marks, 0)).toBe(500);
+    // No cut-marks anywhere — zero verified figures for all three.
+    for (const p of [ruet, cuet, kuet]) {
+      expect(p.cutMarks).toBeUndefined();
+    }
   });
 
   it('DU Ka: division change is allowed (limited seats) — pack-confirmed', () => {

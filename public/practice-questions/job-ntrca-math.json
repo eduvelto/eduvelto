@@ -1,0 +1,3225 @@
+{
+  "slug": "job-ntrca-math",
+  "bank": "job",
+  "kind": "practice",
+  "exam": "ntrca",
+  "examBn": "এনটিআরসিএ",
+  "subject": "math",
+  "subjectBn": "math",
+  "count": 119,
+  "questions": [
+    {
+      "id": "PYQ-NTRCA15-COL-051",
+      "questionText": "৫টি সংখ্যার গড় ৪০. এর সাথে ৩টি সংখ্যা যোগ করা হলো, সংখ্যা তিনটির গড় ২২. সমষ্টিগতভাবে ৮টি সংখ্যার গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩.২"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩.৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৩.২৫"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮টি সংখ্যার মোট = ৫×৪০ + ৩×২২ = ২৬৬; গড় = ২৬৬ ÷ ৮ = ৩৩.২৫।",
+      "topic": "গড়",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-052",
+      "questionText": "দুইটি সংখ্যার অনুপাত ৭ : ৮ এবং তাদের ল.সা.গু ২৮০ হলে সংখ্যা দুইটির গ.সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৫"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংখ্যা দুটি ৭x ও ৮x; ল.সা.গু ৫৬x = ২৮০ হলে x = ৫; গ.সা.গু ৫।",
+      "topic": "ল.সা.গু ও গ.সা.গু",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-053",
+      "questionText": "ঘণ্টায় y মাইল বেগে x মাইল দূরত্ব অতিক্রম করতে কত ঘণ্টা সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x/y ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "y/x ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "xy ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সময় = দূরত্ব ÷ বেগ = x ÷ y = x/y ঘণ্টা।",
+      "topic": "সময় ও দূরত্ব",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-054",
+      "questionText": "১৬ জন শ্রমিক একটি কাজ ৩ ঘন্টায় সম্পন্ন করতে পারে। উক্ত কাজটি সম্পন্ন করতে ৫ জন শ্রমিকের কত সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫/১৬ ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৮/৫ ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮/৫ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট কাজ ১৬ × ৩ = ৪৮ শ্রমিক-ঘণ্টা; ৫ জন শ্রমিকের লাগবে ৪৮ ÷ ৫ = ৪৮/৫ ঘণ্টা।",
+      "topic": "সময় ও কাজ",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-055",
+      "questionText": "(২৫/৪)% হার সুদে কত সময়ে ৯৬ টাকার সুদ ১৮ টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২ বছরে"
+        },
+        {
+          "letter": "B",
+          "text": "৫/২ বছরে"
+        },
+        {
+          "letter": "C",
+          "text": "৩ বছরে"
+        },
+        {
+          "letter": "D",
+          "text": "৪ বছরে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুদ = আসল × হার × সময়; ১৮ = ৯৬ × (২৫/৪০০) × n হলে n = ৩ বছর।",
+      "topic": "সরল মুনাফা",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-056",
+      "questionText": "একটি ঘড়ি ১০% ক্ষতিতে বিক্রয় করা হলো। বিক্রয়মূল্য ৪৫ টাকা বেশি হলে ৫% লাভ হতো। ঘড়িটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩৭৫ টাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১০% ক্ষতি থেকে ৫% লাভের ব্যবধান ১৫%; ১৫% = ৪৫ টাকা হলে ক্রয়মূল্য ৩০০ টাকা।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-057",
+      "questionText": "প্রথম P সংখ্যক বিজোড় সংখ্যার যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P² − 1"
+        },
+        {
+          "letter": "B",
+          "text": "P²"
+        },
+        {
+          "letter": "C",
+          "text": "P² + 1"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রথম P সংখ্যক বিজোড় সংখ্যার যোগফল P²।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-058",
+      "questionText": "x² + y² = 18 এবং xy = 7 হলে (x − y)² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(x − y)² = x² + y² − 2xy = ১৮ − ১৪ = ৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-059",
+      "questionText": "a^(1/2) · a^(1/6) · a^(−1/3) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a³"
+        },
+        {
+          "letter": "B",
+          "text": "a^(1/3)"
+        },
+        {
+          "letter": "C",
+          "text": "a"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "a^(1/2 + 1/6 − 1/3) = a^(1/3)।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-060",
+      "questionText": "x⁻³ − 0.001 = 0 হলে, x² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/100"
+        },
+        {
+          "letter": "B",
+          "text": "1/10"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "100"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x⁻³ = ০.০০১ = ১০⁻³ হলে x = ১০; তাই x² = ১০০।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-061",
+      "questionText": "log₂(64) + log₂(8) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "128"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "log₂(64) = ৬ ও log₂(8) = ৩; যোগফল ৯।",
+      "topic": "লগ",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-062",
+      "questionText": "x + 1/x = 4 হলে x/(x² − 3x + 1) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x + 1/x = ৪ থেকে x² + ১ = ৪x; তখন x² − ৩x + ১ = x, তাই ভাগফল ১।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-063",
+      "questionText": "বৃত্তের ব্যাস তিনগুণ বৃদ্ধি করলে ক্ষেত্রফল কতগুণ বৃদ্ধি পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "16"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যাস ৩ গুণ হলে ব্যাসার্ধও ৩ গুণ; ক্ষেত্রফল বাড়ে ৩² = ৯ গুণ।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-064",
+      "questionText": "√2 / (√6 + 2) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3 + √2"
+        },
+        {
+          "letter": "B",
+          "text": "√3 − √2"
+        },
+        {
+          "letter": "C",
+          "text": "3 − √2"
+        },
+        {
+          "letter": "D",
+          "text": "√3 + 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "√2/(√6 + 2)-কে (√6 − 2) দিয়ে গুণ করলে পাওয়া যায় √3 − √2।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-065",
+      "questionText": "একটি বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য 4√2 একক হলে, ঐ বর্গক্ষেত্রের ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24 বর্গ একক"
+        },
+        {
+          "letter": "B",
+          "text": "4 বর্গ একক"
+        },
+        {
+          "letter": "C",
+          "text": "16 বর্গ একক"
+        },
+        {
+          "letter": "D",
+          "text": "32 বর্গ একক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বর্গের কর্ণ 4√2 হলে বাহু ৪; ক্ষেত্রফল ৪² = ১৬ বর্গ একক।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-066",
+      "questionText": "−4a² + 23a + 6 এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(6 − a)(4a − 1)"
+        },
+        {
+          "letter": "B",
+          "text": "(a − 6)(4a + 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(a − 6)(4a − 1)"
+        },
+        {
+          "letter": "D",
+          "text": "(6 − a)(4a + 1)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "−4a² + 23a + 6 = −(4a + 1)(a − 6) = (6 − a)(4a + 1)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-067",
+      "questionText": "(a + b), a² − b², a³ − b³ এর গ.সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "a − b"
+        },
+        {
+          "letter": "D",
+          "text": "a + b"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তিনটি রাশির মধ্যে কোনো সাধারণ উৎপাদক নেই, তাই গ.সা.গু ১।",
+      "topic": "গ.সা.গু",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-068",
+      "questionText": "(3x)⁰ + 3(x)⁰ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "শূন্য ঘাতের মান ১; (3x)⁰ + 3(x)⁰ = ১ + ৩ = ৪।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-069",
+      "questionText": "২৫৩° কোণকে কী কোণ বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূক্ষ্মকোণ"
+        },
+        {
+          "letter": "B",
+          "text": "স্থূলকোণ"
+        },
+        {
+          "letter": "C",
+          "text": "পূরককোণ"
+        },
+        {
+          "letter": "D",
+          "text": "প্রবৃদ্ধ কোণ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১৮০°-এর বেশি ও ৩৬০°-এর কম কোণকে প্রবৃদ্ধ কোণ বলে; ২৫৩° প্রবৃদ্ধ কোণ।",
+      "topic": "কোণ",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-070",
+      "questionText": "কোনো সমকোণী ত্রিভুজের ভূমি a, উচ্চতা b এবং অতিভুজ c হলে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a² = b² + c²"
+        },
+        {
+          "letter": "B",
+          "text": "b² = c² + a²"
+        },
+        {
+          "letter": "C",
+          "text": "c² = a² + b²"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পিথাগোরাসের উপপাদ্য: অতিভুজ² = ভূমি² + উচ্চতা², অর্থাৎ c² = a² + b²।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-071",
+      "questionText": "সমবাহু ত্রিভুজের প্রত্যেকটি কোণের পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30°"
+        },
+        {
+          "letter": "B",
+          "text": "60°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "180°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সমবাহু ত্রিভুজের প্রতিটি কোণ ৬০°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-072",
+      "questionText": "পিতার বয়স পুত্রের বয়সের ৪ গুণ, ৬ বছর পূর্বে পিতার বয়স পুত্রের বয়সের ১০ গুণ ছিল। পিতা ও পুত্রের বর্তমান বয়সের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ : ১"
+        },
+        {
+          "letter": "B",
+          "text": "১ : ৪"
+        },
+        {
+          "letter": "C",
+          "text": "২ : ৩"
+        },
+        {
+          "letter": "D",
+          "text": "৩ : ২"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পুত্রের বয়স x হলে পিতার ৪x; ৬ বছর আগে ৪x − ৬ = ১০(x − ৬) থেকে x = ৯, অনুপাত ৪:১।",
+      "topic": "বয়স",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-073",
+      "questionText": "দুইটি বৃত্তের ব্যাসার্ধের অনুপাত ৪ : ৫. বৃত্ত দুইটির ক্ষেত্রফলের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ : ২৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৬ : ৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪ : ২৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ : ১৬"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্ষেত্রফলের অনুপাত ব্যাসার্ধের অনুপাতের বর্গ: (৪/৫)² = ১৬:২৫।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-074",
+      "questionText": "3√3 এর 3 ভিত্তিক লগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3"
+        },
+        {
+          "letter": "B",
+          "text": "2/3"
+        },
+        {
+          "letter": "C",
+          "text": "3²"
+        },
+        {
+          "letter": "D",
+          "text": "3/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "3√3 = 3^(3/2), তাই log₃(3√3) = ৩/২।",
+      "topic": "লগ",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-COL-075",
+      "questionText": "আখের রসে চিনি ও পানির অনুপাত 3 : 7 হলে, রসে কী পরিমাণ চিনি আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30%"
+        },
+        {
+          "letter": "B",
+          "text": "40%"
+        },
+        {
+          "letter": "C",
+          "text": "42.86%"
+        },
+        {
+          "letter": "D",
+          "text": "70%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অংশ ৩ + ৭ = ১০; চিনি ৩/১০ = ৩০%।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "15th NTRCA College, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-051",
+      "questionText": "জামিল সাহেব ১০% মুনাফায় ব্যাংকে ৩,০০০ টাকা জমা রাখেন। প্রথম বছরান্তে তার চক্রবৃদ্ধি মূলধন —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩১০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৩২০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩২৫০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৩৩০০ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক বছর পর চক্রবৃদ্ধি মূলধন = ৩০০০ + ৩০০০-এর ১০% = ৩০০০ + ৩০০ = ৩৩০০ টাকা।",
+      "topic": "চক্রবৃদ্ধি মুনাফা",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-052",
+      "questionText": "একজন কমলা বিক্রেতা প্রতিশত কমলা ১২০০ টাকায় কিনে ১৮০০ টাকায় বিক্রি করলেন। তার শতকরা কত লাভ হলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০%"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৬০%"
+        },
+        {
+          "letter": "D",
+          "text": "৪০%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাভ = ১৮০০ − ১২০০ = ৬০০ টাকা; শতকরা লাভ = ৬০০/১২০০ × ১০০ = ৫০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-053",
+      "questionText": "দুইটি ক্রমিক স্বাভাবিক সংখ্যার বর্গের অন্তর ১৭ হলে সংখ্যাদ্বয়ের যোগফল —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্রমিক সংখ্যা n ও n+1 হলে (n+1)² − n² = 2n+1 = ১৭, তাই n = ৮; যোগফল ৮ + ৯ = ১৭।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-054",
+      "questionText": "একটি প্লাটফর্মের দৈর্ঘ্য ২০০ মিটার। ২৫০ মিটার লম্বা একটি ট্রেনকে অতিক্রম করতে যে দূরত্ব অতিক্রম করতে হবে তা হলো —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "২৫০ মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫০ মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫০ মিটার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ট্রেনকে প্ল্যাটফর্ম অতিক্রম করতে নিজের দৈর্ঘ্য + প্ল্যাটফর্মের দৈর্ঘ্য = ২৫০ + ২০০ = ৪৫০ মিটার যেতে হয়।",
+      "topic": "সময় ও দূরত্ব",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-055",
+      "questionText": "একটি বর্গের কর্ণের দৈর্ঘ্য 6√2 একক হলে উহার পরিসীমার অর্ধেক —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 একক"
+        },
+        {
+          "letter": "B",
+          "text": "12 একক"
+        },
+        {
+          "letter": "C",
+          "text": "20 একক"
+        },
+        {
+          "letter": "D",
+          "text": "24 একক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বর্গের কর্ণ = বাহু × √2, তাই বাহু = ৬ একক; পরিসীমা ২৪, এর অর্ধেক ১২ একক।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-056",
+      "questionText": "x² – y², x² + xy + y², x³ – y³ রাশিত্রয়ের ল.সা.গু —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x² − y²)(x² + xy + y²)"
+        },
+        {
+          "letter": "B",
+          "text": "x³ − y³"
+        },
+        {
+          "letter": "C",
+          "text": "x − y"
+        },
+        {
+          "letter": "D",
+          "text": "x + y"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x³ − y³ = (x − y)(x² + xy + y²) এবং x² − y² = (x − y)(x + y); তাই ল.সা.গু (x² − y²)(x² + xy + y²)।",
+      "topic": "ল.সা.গু",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-058",
+      "questionText": "(1/5) logₓ(2187√3) = 1 হলে x এর মান —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3√3"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "1/√3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "(1/5)logₓ(2187√3) = 1 হলে logₓ(2187√3) = 5; x⁵ = 2187√3 = 3^(15/2), তাই x = 3√3।",
+      "topic": "সূচক ও লগ",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-060",
+      "questionText": "4 একক ধারবিশিষ্ট একটি ঘনকের দুইটি কর্ণের সমষ্টি কত একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3"
+        },
+        {
+          "letter": "B",
+          "text": "4√3"
+        },
+        {
+          "letter": "C",
+          "text": "8√3"
+        },
+        {
+          "letter": "D",
+          "text": "16√3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ঘনকের কর্ণ = ধার × √3 = 4√3 একক; দুটি কর্ণের সমষ্টি 8√3 একক।",
+      "topic": "ঘনক",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-061",
+      "questionText": "x − 2 = √3 হলে x⁴ + 1/x⁴ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "196"
+        },
+        {
+          "letter": "B",
+          "text": "194"
+        },
+        {
+          "letter": "C",
+          "text": "192"
+        },
+        {
+          "letter": "D",
+          "text": "198"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x = 2 + √3 হলে 1/x = 2 − √3; x² + 1/x² = ১৪, তাই x⁴ + 1/x⁴ = ১৪² − ২ = ১৯৪।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-062",
+      "questionText": "6 − x − 9/x = 0 হলে x² ÷ (x² − x − 3) এর মান —",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "6 − x − 9/x = 0 থেকে x = ৩ পাওয়া যায়; তখন x² ÷ (x² − x − 3) = ৯ ÷ ৩ = ৩।",
+      "topic": "সমীকরণ",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-063",
+      "questionText": "4 সে.মি., 5 সে.মি. ও 9 সে.মি. বাহুবিশিষ্ট ত্রিভুজের ক্ষেত্রফল কত বর্গ একক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "80"
+        },
+        {
+          "letter": "D",
+          "text": "120"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৪ + ৫ = ৯ হওয়ায় তিনটি বাহু দিয়ে ত্রিভুজ গঠন সম্ভব নয়; ক্ষেত্রফল ০।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-065",
+      "questionText": "(sec θ + tan θ) = 7/5 হলে (sec θ − tan θ) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/7"
+        },
+        {
+          "letter": "B",
+          "text": "3/7"
+        },
+        {
+          "letter": "C",
+          "text": "3/5"
+        },
+        {
+          "letter": "D",
+          "text": "1/5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "sec²θ − tan²θ = ১, তাই (sec θ − tan θ) = ১ ÷ (sec θ + tan θ) = ১ ÷ (৭/৫) = ৫/৭।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-066",
+      "questionText": "একটি আয়তক্ষেত্রের দুইটি সন্নিহিত বাহুর দৈর্ঘ্য যথাক্রমে 9 ও 12 সে.মি.। অন্তর্ভুক্ত কোণ কত হলে আয়তটি আঁকা সম্ভব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90°"
+        },
+        {
+          "letter": "B",
+          "text": "42°"
+        },
+        {
+          "letter": "C",
+          "text": "45°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আয়তক্ষেত্রের প্রতিটি কোণ ৯০°, তাই সন্নিহিত বাহুর অন্তর্ভুক্ত কোণ ৯০° হলে আয়ত আঁকা যায়।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-067",
+      "questionText": "স্বাভাবিক সংখ্যার বর্গের সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n²"
+        },
+        {
+          "letter": "B",
+          "text": "n(n + 1)/2"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "n(n + 1)(2n + 1)/6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রথম n সংখ্যক স্বাভাবিক সংখ্যার বর্গের সমষ্টি n(n+1)(2n+1)/6।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-069",
+      "questionText": "এক গ্লাস গুড়ের শরবতে গুড় ও পানির অনুপাত 4 : 6 হলে গুড়ের পরিমাণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10%"
+        },
+        {
+          "letter": "B",
+          "text": "20%"
+        },
+        {
+          "letter": "C",
+          "text": "30%"
+        },
+        {
+          "letter": "D",
+          "text": "40%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট অংশ ৪ + ৬ = ১০; গুড়ের অংশ ৪/১০ = ৪০%।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-070",
+      "questionText": "∠A ও ∠B পরস্পর পূরক এবং কোণ দুটির অনুপাত 3 : 2 হলে ∠A এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36°"
+        },
+        {
+          "letter": "B",
+          "text": "18°"
+        },
+        {
+          "letter": "C",
+          "text": "54°"
+        },
+        {
+          "letter": "D",
+          "text": "45°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পূরক কোণের যোগফল ৯০°; অনুপাত ৩:২ হলে ∠A = (৩/৫) × ৯০° = ৫৪°।",
+      "topic": "কোণ",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-071",
+      "questionText": "১৫ থেকে ৩০ এর মধ্যে মৌলিক সংখ্যাগুলোর যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৮"
+        },
+        {
+          "letter": "B",
+          "text": "৭৮"
+        },
+        {
+          "letter": "C",
+          "text": "৮৭"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৫ থেকে ৩০-এর মধ্যে মৌলিক সংখ্যা ১৭, ১৯, ২৩, ২৯; যোগফল ৮৮।",
+      "topic": "মৌলিক সংখ্যা",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-072",
+      "questionText": "দুইটি ক্রমিক সংখ্যার বর্গের অন্তর ২৩ হলে সংখ্যাদ্বয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১, ১২"
+        },
+        {
+          "letter": "B",
+          "text": "১০, ১১"
+        },
+        {
+          "letter": "C",
+          "text": "১২, ১৩"
+        },
+        {
+          "letter": "D",
+          "text": "৯, ১০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্রমিক সংখ্যা n ও n+1 হলে (n+1)² − n² = 2n+1 = ২৩, তাই n = ১১; সংখ্যাদ্বয় ১১ ও ১২।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-073",
+      "questionText": "৩৯ সংখ্যাটি নিচের কোন সংখ্যাটির ৬৫%?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০"
+        },
+        {
+          "letter": "B",
+          "text": "৬৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩৯ = সংখ্যাটির ৬৫% হলে সংখ্যাটি = ৩৯ × ১০০ ÷ ৬৫ = ৬০।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-074",
+      "questionText": "৬% বার্ষিক মুনাফায় কত টাকার বার্ষিক মুনাফা ১২০ টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "১০০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "২০০০ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৬% হারে বার্ষিক মুনাফা ১২০ টাকা হলে আসল = ১২০ × ১০০ ÷ ৬ = ২০০০ টাকা।",
+      "topic": "সরল মুনাফা",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA15-SCH-075",
+      "questionText": "একটি ক্রমিক সমানুপাতের ১ম ও ৩য় রাশি যথাক্রমে ৩ ও ১২ হলে মধ্যসমানুপাতিক নির্ণয় কর।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১৫"
+        },
+        {
+          "letter": "C",
+          "text": "১০"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মধ্যসমানুপাতিক = √(৩ × ১২) = √৩৬ = ৬।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "15th NTRCA School, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-051",
+      "questionText": "x/y এর সাথে কত যোগ করলে যোগফল y/x হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x² − y²)/xy"
+        },
+        {
+          "letter": "B",
+          "text": "(2x² − y²)/xy"
+        },
+        {
+          "letter": "C",
+          "text": "(y² − x²)/xy"
+        },
+        {
+          "letter": "D",
+          "text": "(x² − 2y²)/xy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "y/x − x/y = (y² − x²)/xy; তাই যোগ করতে হবে (y² − x²)/xy।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-052",
+      "questionText": "প্রথম ও দ্বিতীয় সংখ্যার গুণফল ৩৫ এবং দ্বিতীয় ও তৃতীয় সংখ্যার গুণফল ৬৩. দ্বিতীয় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রথম × দ্বিতীয় = ৩৫ ও দ্বিতীয় × তৃতীয় = ৬৩; সাধারণ গুণনীয়ক ৭ — দ্বিতীয় সংখ্যা ৭।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-053",
+      "questionText": "x² − 11x + 30 এবং x³ − 4x² − 2x − 15 এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x − 5"
+        },
+        {
+          "letter": "B",
+          "text": "x − 6"
+        },
+        {
+          "letter": "C",
+          "text": "x² + x − 3"
+        },
+        {
+          "letter": "D",
+          "text": "x² − x − 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "x² − 11x + 30 = (x − 5)(x − 6); দ্বিতীয় রাশিতেও (x − 5) আছে, তাই গ.সা.গু x − 5।",
+      "topic": "গ.সা.গু",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-054",
+      "questionText": "একটি সমবাহু ত্রিভুজের পরিসীমা 9 সে.মি. হলে এর উচ্চতা কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3√3/2"
+        },
+        {
+          "letter": "B",
+          "text": "2√3"
+        },
+        {
+          "letter": "C",
+          "text": "4√3"
+        },
+        {
+          "letter": "D",
+          "text": "3√3/4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সমবাহু ত্রিভুজের বাহু ৯ ÷ ৩ = ৩ সে.মি.; উচ্চতা = ৩√3/২ সে.মি.।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-055",
+      "questionText": "a : b = 2 : 3 এবং b : c = 6 : 7 হলে a : c = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 : 6"
+        },
+        {
+          "letter": "B",
+          "text": "3 : 7"
+        },
+        {
+          "letter": "C",
+          "text": "2 : 7"
+        },
+        {
+          "letter": "D",
+          "text": "4 : 7"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "a:b:c = ৪:৬:৭, তাই a:c = ৪:৭।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-056",
+      "questionText": "log√2(16) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(√2)⁸ = ১৬, তাই log√2(16) = ৮।",
+      "topic": "লগ",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-057",
+      "questionText": "টাকায় ৬টি লেবু ক্রয় করে টাকায় ৫টি লেবু বিক্রয় করলে লাভের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫%"
+        },
+        {
+          "letter": "B",
+          "text": "২০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৩০%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতি লেবুর ক্রয়মূল্য ১/৬ ও বিক্রয়মূল্য ১/৫ টাকা; লাভ (১/৩০) ÷ (১/৬) = ২০%।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-058",
+      "questionText": "x² − y(y − 2) − 1 এর উৎপাদক নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x − y − 1)(x − y + 1)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − y + 1)(x + y − 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + y + 1)(x − y − 1)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − y)(x − y + 1)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x² − (y − 1)² = (x − y + 1)(x + y − 1)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-059",
+      "questionText": "একটি সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের পার্থক্য ৬°। ক্ষুদ্রতম কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩২°"
+        },
+        {
+          "letter": "B",
+          "text": "৩৮°"
+        },
+        {
+          "letter": "C",
+          "text": "৪২°"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূক্ষ্মকোণদ্বয়ের যোগফল ৯০° ও পার্থক্য ৬°; ছোট কোণ (৯০ − ৬) ÷ ২ = ৪২°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-060",
+      "questionText": "x⁴ − x² − 1 = 0 হলে x² − 1/x² = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "x⁴ − x² − 1 = 0-কে x² দিয়ে ভাগ করলে x² − 1/x² = ১ পাওয়া যায়।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-061",
+      "questionText": "4(x + y), 10(x − y) এবং 12(x² − y²) এর গসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x − y"
+        },
+        {
+          "letter": "B",
+          "text": "x + y"
+        },
+        {
+          "letter": "C",
+          "text": "12(x² − y²)"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তিনটি রাশির সাংখ্যিক গ.সা.গু ২; চলকের কোনো সাধারণ উৎপাদক নেই।",
+      "topic": "গ.সা.গু",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-062",
+      "questionText": "O কেন্দ্রবিশিষ্ট বৃত্তে OD, AB জ্যা এর উপর লম্ব। AD = 3 সে.মি. হলে AB = কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কেন্দ্র থেকে জ্যায়ের ওপর লম্ব জ্যাকে সমদ্বিখণ্ডিত করে; AB = ২ × ৩ = ৬ সে.মি.।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-063",
+      "questionText": "২৮° কোণের সম্পূরক কোণের অর্ধেক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬০°"
+        },
+        {
+          "letter": "B",
+          "text": "৪০°"
+        },
+        {
+          "letter": "C",
+          "text": "৭৬°"
+        },
+        {
+          "letter": "D",
+          "text": "৩১°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২৮° কোণের সম্পূরক কোণ ১৫২°; এর অর্ধেক ৭৬°।",
+      "topic": "কোণ",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-064",
+      "questionText": "দুটি সংখ্যার বর্গের সমষ্টি 13 এবং গুণফল 6 হলে সংখ্যা দুটির বর্গের অন্তর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(a − b)² = ১৩ − ১২ = ১; (a + b)² = ১৩ + ১২ = ২৫, তাই a² − b² = ১ × ৫ = ৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-065",
+      "questionText": "∛x = ? (x^(1/2) হলে ³√ প্রয়োগে)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x^(1/2)"
+        },
+        {
+          "letter": "B",
+          "text": "x^(1/3)"
+        },
+        {
+          "letter": "C",
+          "text": "x^(2/3)"
+        },
+        {
+          "letter": "D",
+          "text": "x^(3/2)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কোনো রাশির ঘনমূল = x^(1/3)।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-066",
+      "questionText": "একটি ঘনকের প্রতিটি ধার 5 সে.মি. হলে কর্ণের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5√3 সে.মি."
+        },
+        {
+          "letter": "B",
+          "text": "3√5 সে.মি."
+        },
+        {
+          "letter": "C",
+          "text": "5√5 সে.মি."
+        },
+        {
+          "letter": "D",
+          "text": "5√2 সে.মি."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঘনকের কর্ণ = ধার × √3 = 5√3 সে.মি.।",
+      "topic": "ঘনক",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-067",
+      "questionText": "শতকরা বার্ষিক 12 টাকা হার মুনাফায় 500 টাকার কত বছরের সরল মুনাফা 360 টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 বছর"
+        },
+        {
+          "letter": "B",
+          "text": "6 বছর"
+        },
+        {
+          "letter": "C",
+          "text": "3 বছর"
+        },
+        {
+          "letter": "D",
+          "text": "2 বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "I = P × r × n থেকে ৩৬০ = ৫০০ × ০.১২ × n; n = ৬ বছর।",
+      "topic": "সরল মুনাফা",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-068",
+      "questionText": "3 + 6 + 9 + ... ধারাটির কততম পদ 33?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "13"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সমান্তর ধারায় n-তম পদ = ৩ + ৩(n − ১) = ৩৩ হলে n = ১১।",
+      "topic": "ধারা",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-069",
+      "questionText": "একটি কলম 10% লাভে বিক্রয় করা হলো। কলমটির বিক্রয়মূল্য ও ক্রয়মূল্যের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11 : 10"
+        },
+        {
+          "letter": "B",
+          "text": "9 : 10"
+        },
+        {
+          "letter": "C",
+          "text": "10 : 11"
+        },
+        {
+          "letter": "D",
+          "text": "10 : 9"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১০% লাভে বিক্রয়মূল্য : ক্রয়মূল্য = ১১০ : ১০০ = ১১ : ১০।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-070",
+      "questionText": "৩০০০ এর শতকরা ৫ ভাগ অপেক্ষা ৩০০০ এর শতকরা ১০ ভাগ কত বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৬০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩০০০-এর ১০% = ৩০০ ও ৫% = ১৫০; ব্যবধান ১৫০।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-071",
+      "questionText": "f(x) = 2x² + 3x − 1 হলে f(0) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "−1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "f(0) = ২×০ + ৩×০ − ১ = −১।",
+      "topic": "ফাংশন",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-072",
+      "questionText": "2^(x + 1) = 32 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "2^(x+1) = ৩২ = 2⁵ হলে x + ১ = ৫; x = ৪।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-074",
+      "questionText": "ঘণ্টায় ৬০ কিলোমিটার বেগে ১০০ মিটার দীর্ঘ একটি ট্রেনের ৩০০ মিটার দীর্ঘ একটি প্ল্যাটফর্ম অতিক্রম করতে কত সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০ সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "২০ মিনিট"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ মিনিট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৬০ কিমি/ঘণ্টা = ৫০/৩ মি/সে; (১০০ + ৩০০) মিটার যেতে সময় ৪০০ ÷ (৫০/৩) = ২৪ সেকেন্ড।",
+      "topic": "সময় ও দূরত্ব",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA16-L2-075",
+      "questionText": "একটি কোণের মান তার পূরক কোণের মানের অর্ধেকের সমান। কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "45°"
+        },
+        {
+          "letter": "C",
+          "text": "30°"
+        },
+        {
+          "letter": "D",
+          "text": "25°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোণ x হলে x = (৯০ − x)/২; ৩x = ৯০, তাই x = ৩০°।",
+      "topic": "কোণ",
+      "difficulty": "medium",
+      "source": "16th NTRCA School Level-2, 2019"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-076",
+      "questionText": "২১৯৫২ সংখ্যাটিকে কোন ক্ষুদ্রতম সংখ্যা দ্বারা ভাগ করলে ভাগফল পূর্ণবর্গ সংখ্যা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২"
+        },
+        {
+          "letter": "B",
+          "text": "৪"
+        },
+        {
+          "letter": "C",
+          "text": "৭"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২১৯৫২ = ২⁶ × ৭³; ৭ দিয়ে ভাগ করলে ভাগফল ৩১৩৬ = ৫৬² পূর্ণবর্গ হয়।",
+      "topic": "পূর্ণবর্গ সংখ্যা",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-077",
+      "questionText": "৯১, ১০১, ১১৭ এবং ১২৩ এর মধ্যে মৌলিক সংখ্যা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯১"
+        },
+        {
+          "letter": "B",
+          "text": "১০১"
+        },
+        {
+          "letter": "C",
+          "text": "১১৭"
+        },
+        {
+          "letter": "D",
+          "text": "১২৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৯১, ১০১, ১১৭ ও ১২৩-এর মধ্যে মৌলিক সংখ্যা ১০১।",
+      "topic": "মৌলিক সংখ্যা",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-078",
+      "questionText": "x-y = 2 এবং xy = 24 হলে x + y এর মান—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±4"
+        },
+        {
+          "letter": "B",
+          "text": "±5"
+        },
+        {
+          "letter": "C",
+          "text": "±7"
+        },
+        {
+          "letter": "D",
+          "text": "±10"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "(x+y)² = (x−y)² + 4xy = 4 + 96 = 100, তাই x+y = ±10।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-079",
+      "questionText": "∛a = √5 হলে a এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3√5"
+        },
+        {
+          "letter": "B",
+          "text": "5√5"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "∛5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "∛a = √5 হলে a = (√5)³ = 5√5।",
+      "topic": "ঘনমূল",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-080",
+      "questionText": "log_{2√5} 400 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "2√5"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "log_{2√5} 400 = 4, কারণ (2√5)⁴ = 400।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-081",
+      "questionText": "m এর মান কত হলে x² + x − m একটি পূর্ণবর্গ রাশি হবে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "1/4"
+        },
+        {
+          "letter": "C",
+          "text": "−1/2"
+        },
+        {
+          "letter": "D",
+          "text": "−1/4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x² + x + 1/4 = (x + 1/2)², তাই −m = 1/4 অর্থাৎ m = −1/4।",
+      "topic": "পূর্ণবর্গ রাশি",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-082",
+      "questionText": "দুইটি সংখ্যার অনুপাত ৩ : ২ এবং এদের গ.সা.ও. ৪ হলে সংখ্যা দুইটির ল.সা.ও. কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সংখ্যা দুটি ৩×৪ = ১২ ও ২×৪ = ৮; ল.সা.গু. ২৪।",
+      "topic": "গ.সা.গু. ও ল.সা.গু.",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-083",
+      "questionText": "a, b, c ক্রমিক সমানুপাতিক হলে নিচের কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ab = bc"
+        },
+        {
+          "letter": "B",
+          "text": "a^2 = bc"
+        },
+        {
+          "letter": "C",
+          "text": "b^2 = ca"
+        },
+        {
+          "letter": "D",
+          "text": "c^2 = ab"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "a, b, c ক্রমিক সমানুপাতিক হলে b² = ca।",
+      "topic": "ক্রমিক সমানুপাত",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-084",
+      "questionText": "একটি খুটির দৈর্ঘ্য 20 মিটার। এর ছায়ার দৈর্ঘ্য কত মিটার হলে উন্নতি কোণ 45^\\circ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 মি."
+        },
+        {
+          "letter": "B",
+          "text": "25 মি."
+        },
+        {
+          "letter": "C",
+          "text": "30 মি."
+        },
+        {
+          "letter": "D",
+          "text": "40 মি."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "tan 45° = 1, তাই ছায়ার দৈর্ঘ্য = খুঁটির দৈর্ঘ্য = 20 মিটার।",
+      "topic": "উন্নতি কোণ",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-085",
+      "questionText": "একজন মাঝি দাঁড় বেয়ে 15 কি. মি. যেতে এবং সেখান থেকে ফিরে আসতে 4 ঘন্টা সময় লাগে। সে স্রোতের অনুকূলে যতক্ষণে 5 কি. মি. যায়, স্রোতের প্রতিকূলে ততক্ষণে 3 কি. মি. যায়। স্রোতের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "\\frac{1}{2}"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নৌকার বেগ স্রোতের বেগের ৪ গুণ; ১৫ কি.মি. যাতায়াতে ৪ ঘণ্টা হলে স্রোতের বেগ 2 কি.মি./ঘণ্টা।",
+      "topic": "স্রোতের বেগ",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-086",
+      "questionText": "একটি দ্রব্য x% ক্ষতিতে বিক্রয় করলে যে মূল্য পাওয়া যায় 3x% লাভে বিক্রয় করলে তার চেয়ে 18x টাকা বেশি পাওয়া যায়। দ্রব্যটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "400 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "500 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "450 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "540 টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ক্রয়মূল্যের 4x% = 18x টাকা, তাই ক্রয়মূল্য 450 টাকা।",
+      "topic": "ক্রয়মূল্য",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-087",
+      "questionText": "4% হার মুনাফায় কোনো টাকার 2 বছরের সরল মুনাফা ও চক্রবৃদ্ধি মুনাফার পার্থক্য 1 টাকা হলে আসল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "625 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "650 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "600 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "725 টাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পার্থক্য = P×(0.04)² = 1 টাকা হলে আসল P = 625 টাকা।",
+      "topic": "সরল ও চক্রবৃদ্ধি মুনাফা",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-088",
+      "questionText": "একটি আয়তাকার ঘরের মেঝের ক্ষেত্রফল 192 বর্গমিটার। মেঝের দৈর্ঘ্য 4 মিটার কমালে ও প্রস্থ 4 মিটার বাড়ালে ক্ষেত্রফল অপরিবর্তিত থাকে। মেঝের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16 মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "12 মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "8 মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "6 মিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "L−W = 4 ও LW = 192 হলে L = 16 মিটার।",
+      "topic": "আয়তক্ষেত্র",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-089",
+      "questionText": "একটি ত্রিভুজের ভূমি তার উচ্চতার দ্বিগুণ অপেক্ষা 6 cm বেশি। ত্রিভুজটির ক্ষেত্রফল 810 বর্গ cm হলে, এর উচ্চতা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30 cm"
+        },
+        {
+          "letter": "B",
+          "text": "27 cm"
+        },
+        {
+          "letter": "C",
+          "text": "33 cm"
+        },
+        {
+          "letter": "D",
+          "text": "36 cm"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভূমি = 2h+6; (1/2)(2h+6)h = 810 হলে h = 27 cm।",
+      "topic": "ত্রিভুজের ক্ষেত্রফল",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-090",
+      "questionText": "একটি সমদ্বিবাহু ত্রিভুজের সমান বাহু দুইটির প্রত্যেকটি 5 একক এবং ভূমি 6 একক হলে, ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উচ্চতা √(25−9) = 4; ক্ষেত্রফল (1/2)×6×4 = 12।",
+      "topic": "সমদ্বিবাহু ত্রিভুজ",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-091",
+      "questionText": "r ব্যাসার্ধবিশিষ্ট বৃত্তের কোনো চাপ কেন্দ্রে x^\\circ কোণ উৎপন্ন করলে, চাপের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "πrx/180° একক"
+        },
+        {
+          "letter": "B",
+          "text": "rx/180° একক"
+        },
+        {
+          "letter": "C",
+          "text": "rx একক"
+        },
+        {
+          "letter": "D",
+          "text": "πx/180° একক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "চাপের দৈর্ঘ্য = πrx/180° একক।",
+      "topic": "বৃত্তের চাপ",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-092",
+      "questionText": "2sin²θ + 3cosθ − 3 = 0 হলে, θ এর মান কত? যেখানে θ সূক্ষ্মকোণ।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "0°"
+        },
+        {
+          "letter": "C",
+          "text": "30°"
+        },
+        {
+          "letter": "D",
+          "text": "45°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "2sin²θ + 3cosθ − 3 = 0 থেকে cosθ = 1/2, তাই θ = 60° (সূক্ষ্মকোণ)।",
+      "topic": "ত্রিকোণমিতি",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-093",
+      "questionText": "একটি বৃত্তের ক্ষেত্রফল একটি বর্গের ক্ষেত্রফলের সমান হলে তাদের পরিসীমার অনুপাত কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π : 2"
+        },
+        {
+          "letter": "B",
+          "text": "2 : π"
+        },
+        {
+          "letter": "C",
+          "text": "π : 2√π"
+        },
+        {
+          "letter": "D",
+          "text": "2√π : π"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "πr² = a² হলে পরিসীমার অনুপাত 2πr : 4r√π = π : 2√π।",
+      "topic": "বৃত্ত ও বর্গ",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-094",
+      "questionText": "1 ঘন সে.মি. কাঠের ওজন 7 ডেসিগ্রাম। কাঠের ওজন সমআয়তন পানির ওজনের শতকরা কতভাগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 ভাগ"
+        },
+        {
+          "letter": "B",
+          "text": "70 ভাগ"
+        },
+        {
+          "letter": "C",
+          "text": "10 ভাগ"
+        },
+        {
+          "letter": "D",
+          "text": "7 ভাগ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ ঘন সে.মি. পানির ওজন 1 গ্রাম = 10 ডেসিগ্রাম; 7/10 = 70 ভাগ।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-095",
+      "questionText": "একটি ত্রিভুজের দুইটি বাহুর দৈর্ঘ্য যথাক্রমে 26 মিটার, 28 মিটার এবং ক্ষেত্রফল 182 বর্গমিটার হলে, বাহুদ্বয়ের অন্তর্ভুক্ত কোণ নির্ণয় করুন।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "30°"
+        },
+        {
+          "letter": "C",
+          "text": "45°"
+        },
+        {
+          "letter": "D",
+          "text": "90°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(1/2)×26×28×sinθ = 182 হলে sinθ = 1/2, তাই θ = 30°।",
+      "topic": "ত্রিভুজের ক্ষেত্রফল",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-096",
+      "questionText": "একটি ত্রিভুজের তিনটি কোণের অনুপাত 1 : 1 : 2 হলে ত্রিভুজটি কোন ধরনের ত্রিভুজ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমবাহু ত্রিভুজ"
+        },
+        {
+          "letter": "B",
+          "text": "সমদ্বিবাহু ত্রিভুজ"
+        },
+        {
+          "letter": "C",
+          "text": "সমকোণী ত্রিভুজ"
+        },
+        {
+          "letter": "D",
+          "text": "বিষমবাহু ত্রিভুজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোণ তিনটি 45°, 45°, 90° — ত্রিভুজটি সমকোণী।",
+      "topic": "ত্রিভুজের প্রকার",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-097",
+      "questionText": "a⁻ⁿ = 1/aⁿ কোন শর্তে সত্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a = 0"
+        },
+        {
+          "letter": "B",
+          "text": "a ≠ 0"
+        },
+        {
+          "letter": "C",
+          "text": "a > 0"
+        },
+        {
+          "letter": "D",
+          "text": "a < 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "a⁻ⁿ = 1/aⁿ সত্য হয় যখন a ≠ 0।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-098",
+      "questionText": "32/(64)ˣ = 8 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/3"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "32/(64)ˣ = 8 হলে 64ˣ = 4, তাই x = 1/3।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-099",
+      "questionText": "একটি সমবৃত্তভূমিক বেলনের ভূমির ব্যাসার্ধ r এবং উচ্চতা h হলে উহার আয়তন—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "πr²"
+        },
+        {
+          "letter": "B",
+          "text": "2πrh"
+        },
+        {
+          "letter": "C",
+          "text": "2πr(r+h)"
+        },
+        {
+          "letter": "D",
+          "text": "πr²h"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সমবৃত্তভূমিক বেলনের আয়তন πr²h।",
+      "topic": "বেলনের আয়তন",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-COL-100",
+      "questionText": "x − 1/x = 3/2 হলে, x³ − 1/x³ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "36"
+        },
+        {
+          "letter": "B",
+          "text": "63"
+        },
+        {
+          "letter": "C",
+          "text": "36/8"
+        },
+        {
+          "letter": "D",
+          "text": "63/8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x) = 27/8 + 9/2 = 63/8।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "17th NTRCA College, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-052",
+      "questionText": "পাঁচটি ঘণ্টা একত্রে বেজে যথাক্রমে ৩, ৬, ৯, ১২, ১৫ সেকেন্ড অন্তর বাজতে লাগল। কতক্ষণ পর ঘণ্টাগুলো পুনরায় একসাথে বাজবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "৯০ সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "৩ মিনিট"
+        },
+        {
+          "letter": "D",
+          "text": "৫ মিনিট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৩, ৬, ৯, ১২, ১৫-এর ল.সা.গু. ১৮০ সেকেন্ড = ৩ মিনিট।",
+      "topic": "ল.সা.গু.",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-053",
+      "questionText": "যদি ৩ জন পুরুষ বা ৫ জন বালক একটি কাজ ২০ দিনে করতে পারে তবে ৪ জন পুরুষ এবং ১০ জন বালক ঐ কাজটি কত দিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৩ জন পুরুষ = ৫ জন বালক; ৪ জন পুরুষ + ১০ জন বালক = ৪ + ৬ = ১০ জন পুরুষের সমান। ৩ জনের কাজ ২০ দিনে হলে ১০ জনের লাগবে ৩×২০÷১০ = ৬ দিন।",
+      "topic": "ঐকিক নিয়ম",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-054",
+      "questionText": "৮ জন লোক একটি কাজ ১২ দিনে করতে পারে। দুই জন লোক কমিয়ে দিলে কাজটি সম্পন্ন করতে শতকরা কত দিন বেশি লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৩৩⅓"
+        },
+        {
+          "letter": "D",
+          "text": "৬৬⅔"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "৮ জনে ১২ দিনে; ৬ জনে লাগবে ৮×১২÷৬ = ১৬ দিন। বেশি লাগে ৪ দিন, অর্থাৎ ৪÷১২ = ৩৩⅓%।",
+      "topic": "শতকরা",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-055",
+      "questionText": "৫% হারে ৫০০০ টাকার ২ বছরের সরল ও চক্রবৃদ্ধি সুদের পার্থক্য কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০"
+        },
+        {
+          "letter": "B",
+          "text": "১২.৫০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫"
+        },
+        {
+          "letter": "D",
+          "text": "২৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সরল সুদ = ৫০০০×৫%×২ = ৫০০ টাকা; চক্রবৃদ্ধি সুদ = ৫০০০×(১.০৫²−১) = ৫১২.৫০ টাকা; পার্থক্য ১২.৫০ টাকা।",
+      "topic": "সুদ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-056",
+      "questionText": "একটি দ্রব্য বিক্রি করে বিক্রেতার ১০% ক্ষতি হলো। বিক্রয়মূল্য ১৩৫ টাকা বেশি হলে বিক্রেতার ২০% লাভ হতো। দ্রব্যটির ক্রয়মূল্য কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪২০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৪৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্রয়মূল্য x হলে ০.৯x + ১৩৫ = ১.২x; ০.৩x = ১৩৫; x = ৪৫০ টাকা।",
+      "topic": "লাভ-ক্ষতি",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-057",
+      "questionText": "দুইটি বৃত্তের ব্যাসার্ধের অনুপাত ৩:২। বৃত্তদ্বয়ের ক্ষেত্রফলের অনুপাত কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২:৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩:৪"
+        },
+        {
+          "letter": "C",
+          "text": "৪:৯"
+        },
+        {
+          "letter": "D",
+          "text": "৯:৪"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্ষেত্রফলের অনুপাত = ব্যাসার্ধের অনুপাতের বর্গ = ৩²:২² = ৯:৪।",
+      "topic": "বৃত্ত",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-058",
+      "questionText": "৯,৮০০ টাকা ২:৩:৪:৫ অনুপাতে ভাগ করলে বৃহত্তর এবং ক্ষুদ্রতর অংশের পার্থক্য কত টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২,১০০"
+        },
+        {
+          "letter": "B",
+          "text": "২,২০০"
+        },
+        {
+          "letter": "C",
+          "text": "২,০০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩,৫০০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মোট অংশ ২+৩+৪+৫ = ১৪; প্রতি অংশ ৯৮০০÷১৪ = ৭০০ টাকা; বৃহত্তম−ক্ষুদ্রতম = (৫−২)×৭০০ = ২১০০ টাকা।",
+      "topic": "অনুপাত",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-059",
+      "questionText": "log√3³ + log₄2 = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2/5"
+        },
+        {
+          "letter": "B",
+          "text": "5/2"
+        },
+        {
+          "letter": "C",
+          "text": "7/4"
+        },
+        {
+          "letter": "D",
+          "text": "11/2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "log√3 3 = ২ (কারণ (√3)² = ৩) এবং log₄2 = ১/২; যোগফল ২ + ১/২ = ৫/২।",
+      "topic": "লগারিদম",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-060",
+      "questionText": "অর্ধবৃত্তস্থ কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "70°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অর্ধবৃত্তস্থ কোণ সবসময় সমকোণ, অর্থাৎ ৯০°।",
+      "topic": "জ্যামিতি",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-061",
+      "questionText": "(√3 × √5)⁴ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "60"
+        },
+        {
+          "letter": "C",
+          "text": "225"
+        },
+        {
+          "letter": "D",
+          "text": "150"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(√3×√5)⁴ = (√15)⁴ = ১৫² = ২২৫।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-062",
+      "questionText": "যদি a² + 1/a² = 51 হয়, তবে (a − 1/a) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "±9"
+        },
+        {
+          "letter": "B",
+          "text": "±7"
+        },
+        {
+          "letter": "C",
+          "text": "±5"
+        },
+        {
+          "letter": "D",
+          "text": "±3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "(a−1/a)² = a²+1/a²−২ = ৫১−২ = ৪৯; তাই a−1/a = ±৭।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-063",
+      "questionText": "যদি (a/b)^(x−3) = (b/a)^(x−5) হয়, তবে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "(a/b)^(x−3) = (b/a)^(x−5) = (a/b)^(5−x); তাই x−3 = 5−x; x = ৪।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-064",
+      "questionText": "যদি x = y^a, y = z^b এবং z = x^c হয়, তখন abc এর মান হয়—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x = y^a = (z^b)^a = z^(ab) = (x^c)^(ab) = x^(abc); তাই abc = ১।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-065",
+      "questionText": "তিনটি বাহুর দৈর্ঘ্য সেন্টিমিটারে দেওয়া হলো। কোন ক্ষেত্রে ত্রিভুজ অঙ্কন করা সম্ভব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২, ৫ এবং ৮"
+        },
+        {
+          "letter": "B",
+          "text": "৫, ৪ এবং ৯"
+        },
+        {
+          "letter": "C",
+          "text": "৩, ৪ এবং ৫"
+        },
+        {
+          "letter": "D",
+          "text": "সকল ক্ষেত্রে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ত্রিভুজের যে কোনো দুই বাহুর সমষ্টি তৃতীয় বাহু অপেক্ষা বড় হতে হয়; শুধু ৩, ৪, ৫-এই শর্ত মানে (৩+৪ > ৫)।",
+      "topic": "ত্রিভুজ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-066",
+      "questionText": "একটি আয়তাকার ঘরের প্রস্থ তার দৈর্ঘ্যের ২/৩ অংশ। ঘরটির পরিসীমা ৪০ মিটার হলে তার ক্ষেত্রফল কত বর্গমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭২"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "দৈর্ঘ্য x হলে প্রস্থ ২x/৩; পরিসীমা ২(x+২x/৩) = ৪০ → x = ১২, প্রস্থ ৮; ক্ষেত্রফল ১২×৮ = ৯৬ বর্গমিটার।",
+      "topic": "আয়তক্ষেত্র",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-067",
+      "questionText": "যদি 3^a = 81 হয়, তবে a³ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "27"
+        },
+        {
+          "letter": "D",
+          "text": "64"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "3^a = ৮১ = ৩⁴ হলে a = ৪; a³ = ৬৪।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-068",
+      "questionText": "একটি ত্রিভুজের কোণগুলোর অনুপাত হচ্ছে 2:3:4। কোণগুলোর মান হচ্ছে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80°, 120°, 160°"
+        },
+        {
+          "letter": "B",
+          "text": "40°, 60°, 80°"
+        },
+        {
+          "letter": "C",
+          "text": "30°, 45°, 15°"
+        },
+        {
+          "letter": "D",
+          "text": "30°, 50°, 90°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অনুপাতের সমষ্টি ২+৩+৪ = ৯; এক অংশ ১৮০÷৯ = ২০°; কোণগুলো ৪০°, ৬০°, ৮০°।",
+      "topic": "ত্রিভুজ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-069",
+      "questionText": "যদি একটি রম্বসের কর্ণদ্বয় যথাক্রমে 4 সে.মি. এবং 6 সে.মি. হয়, তবে রম্বসের ক্ষেত্রফল কত বর্গ সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "24"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রম্বসের ক্ষেত্রফল = (কর্ণদ্বয়ের গুণফল)÷২ = (৪×৬)÷২ = ১২ বর্গ সে.মি.।",
+      "topic": "রম্বস",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-070",
+      "questionText": "1 − a² + 2ab − b² এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1+a−b)(1−a+b)"
+        },
+        {
+          "letter": "B",
+          "text": "(1+a+b)(1−a+b)"
+        },
+        {
+          "letter": "C",
+          "text": "(1+a+b)(1−a−b)"
+        },
+        {
+          "letter": "D",
+          "text": "(1−a+b)(1−a−b)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "1−a²+2ab−b² = 1−(a−b)² = (1−a+b)(1+a−b)।",
+      "topic": "উৎপাদক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-071",
+      "questionText": "4x² − 20x এর সাথে কত যোগ করলে যোগফল পূর্ণবর্গ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "25"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "4x²−20x+২৫ = (2x−5)² পূর্ণবর্গ; তাই যোগ করতে হবে ২৫।",
+      "topic": "পূর্ণবর্গ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-072",
+      "questionText": "৭০° কোণের সম্পূরক কোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০°"
+        },
+        {
+          "letter": "B",
+          "text": "১১০°"
+        },
+        {
+          "letter": "C",
+          "text": "২২০°"
+        },
+        {
+          "letter": "D",
+          "text": "২৯০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সম্পূরক কোণ = ১৮০°−৭০° = ১১০°।",
+      "topic": "কোণ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-073",
+      "questionText": "ABCD চতুর্ভুজে AB ∥ CD, AC = BD এবং ∠A = 90° হলে, ABCD কোন ধরনের চতুর্ভুজ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সামান্তরিক"
+        },
+        {
+          "letter": "B",
+          "text": "রম্বস"
+        },
+        {
+          "letter": "C",
+          "text": "আয়তক্ষেত্র"
+        },
+        {
+          "letter": "D",
+          "text": "ট্রাপিজিয়াম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "AB∥CD, AC = BD এবং ∠A = ৯০° হলে চতুর্ভুজটি আয়তক্ষেত্র।",
+      "topic": "চতুর্ভুজ",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-074",
+      "questionText": "x³ − 1, x³ + 1, x⁴ + x² + 1 এর ল.সা.গু. কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x¹¹ − 1"
+        },
+        {
+          "letter": "B",
+          "text": "x² − 1"
+        },
+        {
+          "letter": "C",
+          "text": "x⁶ − 1"
+        },
+        {
+          "letter": "D",
+          "text": "x³ − 1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "x³−1 ও x³+1-এর ল.সা.গু. (x³−1)(x³+1) = x⁶−1; x⁴+x²+1 এরও গুণনীয়ক।",
+      "topic": "ল.সা.গু.",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    },
+    {
+      "id": "PYQ-NTRCA17-SCH-075",
+      "questionText": "2^n ÷ 2^(n−1) = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "2^(n+1)"
+        },
+        {
+          "letter": "C",
+          "text": "2^n"
+        },
+        {
+          "letter": "D",
+          "text": "2^(n−1)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "2^n ÷ 2^(n−1) = 2^(n−(n−1)) = 2¹ = ২।",
+      "topic": "সূচক",
+      "difficulty": "medium",
+      "source": "17th NTRCA School, 2022"
+    }
+  ]
+}

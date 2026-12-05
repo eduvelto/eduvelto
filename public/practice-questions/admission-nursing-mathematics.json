@@ -6,7 +6,7 @@
   "examBn": "নার্সিং ভর্তি",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 15,
+  "count": 231,
   "questions": [
     {
       "id": "ADMQ-NUR031",
@@ -412,6 +412,5838 @@
       "topic": "গতি",
       "difficulty": "easy",
       "source": "BNMC Nursing & Midwifery Admission Circular 2025-26 (DGNM/BNMC, 7 Jan 2026) — BSc: 100 MCQ, 75 min, pass 40; Bangla 15, English 20, Math 10, Science 40, GK 15. Diploma: Bangla 20, English 20, Math 10, General Science 30, GK 20. Merit: SSC GPA x 5 + HSC GPA x 5 + MCQ 100 = 150. Negative marking: not stated in the circular."
+    },
+    {
+      "id": "PYQ-NUR-1732",
+      "questionText": "1 রেডিয়ান = কত ডিগ্রি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "75.3°"
+        },
+        {
+          "letter": "B",
+          "text": "57.3°"
+        },
+        {
+          "letter": "C",
+          "text": "45°"
+        },
+        {
+          "letter": "D",
+          "text": "60°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 57.3°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2203",
+      "questionText": "নিচের কোনটি টর্কের মাত্রা সমীকরণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ML-1T1"
+        },
+        {
+          "letter": "B",
+          "text": "ML 2 T -2"
+        },
+        {
+          "letter": "C",
+          "text": "ML-T2"
+        },
+        {
+          "letter": "D",
+          "text": "ML2T-1 ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ML 2 T -2।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2204",
+      "questionText": "একটি চাকার ভর 10.0kg এবং চক্ৰগতির ব্যাসার্ধ 0.5m. এর জড়তার ভ্রামক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.0 kg-m 2"
+        },
+        {
+          "letter": "B",
+          "text": "5.0 kg-m 2"
+        },
+        {
+          "letter": "C",
+          "text": "2.5 kg-m 2"
+        },
+        {
+          "letter": "D",
+          "text": "4.0 kg-m 2 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2.5 kg-m 2।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2205",
+      "questionText": "দুটি ভেক্টর A → = 2i^ + 2j^ এবং B → = 6i^-3j^ হলে এদের মধ্যবর্তী কোণের মান হবে__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "61°"
+        },
+        {
+          "letter": "B",
+          "text": "71°"
+        },
+        {
+          "letter": "C",
+          "text": "800°"
+        },
+        {
+          "letter": "D",
+          "text": "105°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 71°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2206",
+      "questionText": "লােহার ইয়ং এর গুণাংক 20/10 10 Nm -2 এবং ঘনত্ব p = 7800kg m -3 লােহার মধ্য দিয়ে শব্দের বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5062.7 ms -1"
+        },
+        {
+          "letter": "B",
+          "text": "6300 ms -1"
+        },
+        {
+          "letter": "C",
+          "text": "7200 ms -1"
+        },
+        {
+          "letter": "D",
+          "text": "5500 ms -1 ."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5062.7 ms -1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2210",
+      "questionText": "নিচের কোন কোয়ান্টাম সংখ্যার সেট অনুমােদন যােগ্য নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n = 1, 1 = 0, m= 0"
+        },
+        {
+          "letter": "B",
+          "text": "n = 2, 1 = - 1, m = 0"
+        },
+        {
+          "letter": "C",
+          "text": "n = 2, 1 = 2, m = 1"
+        },
+        {
+          "letter": "D",
+          "text": "n = 3, 1 = 1, m = -1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর n = 2, 1 = 2, m = 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2216",
+      "questionText": "100 mL 0.01 M Na 2 C0 3 দ্রবণকে প্রশমিত করার জন্য 0.2M HCl দ্রবণের যে আয়তন প্রয়ােজন হবে__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.0 mL"
+        },
+        {
+          "letter": "B",
+          "text": "10.0 mL."
+        },
+        {
+          "letter": "C",
+          "text": "5.0 mol-! p-1"
+        },
+        {
+          "letter": "D",
+          "text": "2.5mL"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10.0 mL.।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2217",
+      "questionText": "বিক্রিয়ার হার = K [A] ]B] 2 , এ হার সূত্রটির জন্য এর একক কি হবে, যখন ঘনত্বের একক mol/L?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "P -1"
+        },
+        {
+          "letter": "B",
+          "text": "P"
+        },
+        {
+          "letter": "C",
+          "text": "L mol -1 p -1"
+        },
+        {
+          "letter": "D",
+          "text": "L 2 mol -2 p -1 ."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর L 2 mol -2 p -1 .।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1228",
+      "questionText": "7 × (8 + x) = 63 হলে x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1229",
+      "questionText": "12 টি পেন্সিলের দাম 48 টাকা হলে, 8 টি পেন্সিলের দাম কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "6 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "24 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "32 টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 32 টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1230",
+      "questionText": "a + b = 10, a – b = 2 হলে a² – b² = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "64"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "96"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1231",
+      "questionText": "1কিলোমিটার সমান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1000 সেন্টিমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "1000 ডেসিমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "1000 মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "1000 মিলিমিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1000 মিটার।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1232",
+      "questionText": "∛27 = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1233",
+      "questionText": "2, 4 এবং 6 এর ল, সা, গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "12"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 12।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1234",
+      "questionText": "বর্গক্ষেত্রের একটি বাহুর দৈর্ঘ্য 5 cm হলে বর্গক্ষেত্রটির ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30 cm²"
+        },
+        {
+          "letter": "B",
+          "text": "25 cm"
+        },
+        {
+          "letter": "C",
+          "text": "25 cm²"
+        },
+        {
+          "letter": "D",
+          "text": "50 cm²"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 25 cm²।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1235",
+      "questionText": "0, 1, 4 এবং 7 এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1236",
+      "questionText": "১০ জন লোক একটি পুকুর খনন করতে সময় লাগে ১০ দিন, তাহলে ১ জনের জন্য পুকুরটি খনন করতে কত দিন লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "১০০ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "১০ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৫০ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০০ দিন।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1237",
+      "questionText": "0.02×0.02=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.004"
+        },
+        {
+          "letter": "B",
+          "text": "0.002"
+        },
+        {
+          "letter": "C",
+          "text": "0.0004"
+        },
+        {
+          "letter": "D",
+          "text": "0.04"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.0004।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1036",
+      "questionText": "৩৫০ টাকা দরে তিন কেজি মিষ্টি কিনে শতকরা ৪ টাকা হারে ভ্যাট দিলে ভ্যাট দিতে হবে কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪১ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৩৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪২ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪২ টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1037",
+      "questionText": "৩০ : ১০ এর উত্তর রাশির মান ৯০ হলে পূর্ব রাশির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৭০"
+        },
+        {
+          "letter": "B",
+          "text": "২৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০"
+        },
+        {
+          "letter": "D",
+          "text": "৩২০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৭০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1038",
+      "questionText": "1 + 2 + 3 + … + 19 = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180"
+        },
+        {
+          "letter": "B",
+          "text": "150"
+        },
+        {
+          "letter": "C",
+          "text": "170"
+        },
+        {
+          "letter": "D",
+          "text": "190"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 190।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1039",
+      "questionText": "৮০০ টাকায় ক্রয় করে ১০০০ টাকায় বিক্রয় করলে লাভ হয় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮%"
+        },
+        {
+          "letter": "B",
+          "text": "৩০%"
+        },
+        {
+          "letter": "C",
+          "text": "২৫%"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৫%।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1040",
+      "questionText": "x = 2 এবং 5x = y + 4y হলে y + 4y = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "11"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1041",
+      "questionText": "আয়তক্ষেত্রের দৈর্ঘ্য ও প্রস্থ দ্বিগুণ করা হলে ক্ষেত্রফল কত গুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তিনগুণ"
+        },
+        {
+          "letter": "B",
+          "text": "পাঁচগুণ"
+        },
+        {
+          "letter": "C",
+          "text": "চারগুণ"
+        },
+        {
+          "letter": "D",
+          "text": "দ্বিগুণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চারগুণ।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1042",
+      "questionText": "x⁰ = ? (x ≠ 0)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1043",
+      "questionText": "নিচের কোনটি মৌলিক সংখ্যা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮"
+        },
+        {
+          "letter": "B",
+          "text": "৫৩"
+        },
+        {
+          "letter": "C",
+          "text": "৪৯"
+        },
+        {
+          "letter": "D",
+          "text": "৫০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫৩।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1044",
+      "questionText": "আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের ৪ গুণ। দৈর্ঘ্য ৮ ফুট হলে ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫৬"
+        },
+        {
+          "letter": "D",
+          "text": "২৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1045",
+      "questionText": "১০ জন বালকের গড় বয়স ১৫ বছর। একজন বেশি হওয়াতে গড় বয়স ১৬ বছর হলো। ১ জন বালকের বযস কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "২৩ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "২৬ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৬ বছর।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-840",
+      "questionText": "কোন সমকোণী ত্রিভুজের অতিভূজ 13 সেমি ও ভূমি 5 সেমি হলে, ত্রিভুজটির ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 বর্গসেমি"
+        },
+        {
+          "letter": "B",
+          "text": "60 বর্গসেমি"
+        },
+        {
+          "letter": "C",
+          "text": "30 বর্গসেমি"
+        },
+        {
+          "letter": "D",
+          "text": "20 বর্গসেমি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 30 বর্গসেমি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-841",
+      "questionText": "যদি তেলের মূল্য 25% বৃদ্ধি পায়, তবে তেলের ব্যবহার শতকরা কত কমালে তেল বাবদ ব্যয় বৃদ্ধি পাবে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20%"
+        },
+        {
+          "letter": "B",
+          "text": "16%"
+        },
+        {
+          "letter": "C",
+          "text": "24%"
+        },
+        {
+          "letter": "D",
+          "text": "25%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20%।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-842",
+      "questionText": "∆ABC-এ ∠A = 70°, ∠B = 20° হলে ত্রিভুজটি কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূক্ষ্মকোণী"
+        },
+        {
+          "letter": "B",
+          "text": "সমকোণী"
+        },
+        {
+          "letter": "C",
+          "text": "সমবাহু"
+        },
+        {
+          "letter": "D",
+          "text": "সমদ্বিবাহু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সমকোণী।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-843",
+      "questionText": "দুই ব্যক্তি একটি কাজ একত্রে ৮ দিনে করতে পারে। প্রথম ব্যক্তি একা কাজটি ১২ দিনে করতে পারে। দ্বিতীয় ব্যক্তি ঐ কাজটি একা কতদিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30 দিন"
+        },
+        {
+          "letter": "B",
+          "text": "24 দিন"
+        },
+        {
+          "letter": "C",
+          "text": "20 দিন"
+        },
+        {
+          "letter": "D",
+          "text": "10 দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 24 দিন।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-844",
+      "questionText": "4(a + b), 10(a − b) এবং 12(a² − b²) এর গ.সা.গু. কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a + b"
+        },
+        {
+          "letter": "B",
+          "text": "a − b"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "12(a² − b²)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-845",
+      "questionText": "x + 1/x = 4 হলে, x/(x² − 3x + 1) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−1"
+        },
+        {
+          "letter": "B",
+          "text": "½"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-846",
+      "questionText": "দুইটি সংখ্যার যোগফল 12 এবং গুণফল 32 হলে, বড় সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 8।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-847",
+      "questionText": "দুইটি সংখ্যার পার্থক্য 16। যদি ছোট সংখ্যাটি বড়টির 3/5 অংশ হয়, তবে ছোট সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "24"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "33"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 24।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-848",
+      "questionText": "১ থেকে ১০০ পর্যন্ত সংখ্যাসমূহের যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৫০০১"
+        },
+        {
+          "letter": "C",
+          "text": "৫৫০১"
+        },
+        {
+          "letter": "D",
+          "text": "৪৯৯৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫০৫০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-849",
+      "questionText": "মি. রেজা তার সম্পদের 12% স্ত্রীকে, 58% ছেলেকে এবং অবশিষ্ট 3,00,000 টাকা মেয়েকে দিলেন। তার সম্পদের মোট মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20,00,000"
+        },
+        {
+          "letter": "B",
+          "text": "10,00,000"
+        },
+        {
+          "letter": "C",
+          "text": "6,00,000"
+        },
+        {
+          "letter": "D",
+          "text": "9,00,000"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10,00,000।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-647",
+      "questionText": "নিচের কোন ভগ্নাংশটি অসীম দশমিক ভগ্নাংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/5"
+        },
+        {
+          "letter": "B",
+          "text": "1/4"
+        },
+        {
+          "letter": "C",
+          "text": "1/3"
+        },
+        {
+          "letter": "D",
+          "text": "1/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1/3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-648",
+      "questionText": "একই সমতলে দুইটি রশ্মির প্রান্তবিন্দু একই হলে কি তৈরী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিন্দু"
+        },
+        {
+          "letter": "B",
+          "text": "কোণ"
+        },
+        {
+          "letter": "C",
+          "text": "রেখা"
+        },
+        {
+          "letter": "D",
+          "text": "তল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কোণ।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-649",
+      "questionText": "একটি সমকোণী ত্রিভুজের অতিভুজ ৫ সে.মি. ও এক বাহুর দৈর্ঘ্য ৪ সে.মি.। ত্রিভুজটির অপর বাহুর দৈর্ঘ্য কত সে.মি.?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "২"
+        },
+        {
+          "letter": "C",
+          "text": "৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-650",
+      "questionText": "∆ABC এ ∠A = 90° হলে ত্রিভুজটি কী ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমদ্বিবাহু"
+        },
+        {
+          "letter": "B",
+          "text": "বিসমবাহু"
+        },
+        {
+          "letter": "C",
+          "text": "সমকোণী"
+        },
+        {
+          "letter": "D",
+          "text": "সমবাহু"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সমকোণী।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-651",
+      "questionText": "(a + b)² − 2ab = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a + b"
+        },
+        {
+          "letter": "B",
+          "text": "a − b"
+        },
+        {
+          "letter": "C",
+          "text": "a² − b²"
+        },
+        {
+          "letter": "D",
+          "text": "a² + b²"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর a² + b²।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-652",
+      "questionText": "a + 1/a = 3 হলে a² + 1/a² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "7"
+        },
+        {
+          "letter": "C",
+          "text": "9"
+        },
+        {
+          "letter": "D",
+          "text": "11"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 7।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-653",
+      "questionText": "১ থেকে ৫০ পর্যন্ত সংখ্যাগুলোর যোগফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৫০"
+        },
+        {
+          "letter": "B",
+          "text": "১১৭৫"
+        },
+        {
+          "letter": "C",
+          "text": "১১৯০"
+        },
+        {
+          "letter": "D",
+          "text": "১২৭৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১২৭৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-654",
+      "questionText": "পিতা-পুত্রের বয়সের সমষ্টি ৫০ বছর। পিতার বয়স পুত্রের বয়সের ৯ গুন হলে পুত্রের বয়স কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "17"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "15"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-655",
+      "questionText": "ABCD আয়তক্ষেত্রের দৈর্ঘ্য a, প্রস্থ b, কর্ণ d হলে আয়তক্ষেত্রটির ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "bd"
+        },
+        {
+          "letter": "B",
+          "text": "ad"
+        },
+        {
+          "letter": "C",
+          "text": "2ab"
+        },
+        {
+          "letter": "D",
+          "text": "ab"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ab।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-021",
+      "questionText": "a + b = 3 এবং ab = 2 হলে, a² − ab + b² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২১"
+        },
+        {
+          "letter": "B",
+          "text": "৩"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-022",
+      "questionText": "বার্ষিক ৫% মুনাফায় কত টাকা ১২ বছরে সবৃদ্ধিমূল ১২৮০ টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০০"
+        },
+        {
+          "letter": "B",
+          "text": "৮০০"
+        },
+        {
+          "letter": "C",
+          "text": "৮৫০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৮০০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-023",
+      "questionText": "৮,১১,১৭,২৯,৫৩----------- তালিকায় পরবর্তী সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮৩"
+        },
+        {
+          "letter": "B",
+          "text": "১০১"
+        },
+        {
+          "letter": "C",
+          "text": "১০২"
+        },
+        {
+          "letter": "D",
+          "text": "৬৩"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০১।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-024",
+      "questionText": "পাঁচ অংকের ক্ষুদ্রতম ও চার অংকের বৃহত্তম সংখ্যার অন্তর কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "১"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-025",
+      "questionText": "সুমন একটি কাজ ১০ দিনে করতে পারে। রাজন সেই কাজটি ১৫ দিনে করতে পারে। তারা একত্রে কত দিনে কাজটি করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "১৩"
+        },
+        {
+          "letter": "C",
+          "text": "২০"
+        },
+        {
+          "letter": "D",
+          "text": "১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-026",
+      "questionText": "x + 1/x = 3 হলে x² + 1/x² এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-027",
+      "questionText": "নিচের কোনটি a² + ab + ca + bc এর উৎপাদকে বিশ্লেষণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a − b)(a + c)"
+        },
+        {
+          "letter": "B",
+          "text": "(a + b)(a − c)"
+        },
+        {
+          "letter": "C",
+          "text": "(a + b)(a + c)"
+        },
+        {
+          "letter": "D",
+          "text": "(a − b)(a − c)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (a + b)(a + c)।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-028",
+      "questionText": "a² − a − 6 এর উৎপাদকে বিশ্লেষিত রূপ নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a − 3)(a + 2)"
+        },
+        {
+          "letter": "B",
+          "text": "(a + 3)(a + 2)"
+        },
+        {
+          "letter": "C",
+          "text": "(a + 3)(a − 2)"
+        },
+        {
+          "letter": "D",
+          "text": "(a − 3)(a − 2)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (a − 3)(a + 2)।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-029",
+      "questionText": "একটি সংখ্যার ১/৩ অংশ থেকে ১/৪ অংশ বিয়োগ করলে বিয়োগফল ২০ হয়। সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০"
+        },
+        {
+          "letter": "C",
+          "text": "১২০"
+        },
+        {
+          "letter": "D",
+          "text": "২০০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৪০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-030",
+      "questionText": "একটি সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের অন্তর 6° হলে ক্ষুদ্রতম কোণের মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "48°"
+        },
+        {
+          "letter": "B",
+          "text": "42°"
+        },
+        {
+          "letter": "C",
+          "text": "40°"
+        },
+        {
+          "letter": "D",
+          "text": "35°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 42°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-413",
+      "questionText": "x² - 4x + 3 এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x-3) (x + 1)"
+        },
+        {
+          "letter": "B",
+          "text": "(x + 3) (x + 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(x + 3) (x-1)"
+        },
+        {
+          "letter": "D",
+          "text": "(x-3) (x-1)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (x-3) (x-1)।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-414",
+      "questionText": "75 টাকায় একটি জিনিস কিনে 90 টাকায় বিক্রি করলে শতকরা কত টাকা লাভ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "22 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "12 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "18 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "20 টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20 টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-415",
+      "questionText": "ভাইয়ের বয়স 4 বছর 6 মাস ও বোনের বয়স 6 মাস। ভাই ও বোনের বয়সের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 : 1"
+        },
+        {
+          "letter": "B",
+          "text": "8 : 1"
+        },
+        {
+          "letter": "C",
+          "text": "9 : 1"
+        },
+        {
+          "letter": "D",
+          "text": "7 : 1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 9 : 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-416",
+      "questionText": "একটি শার্টের মূল্য 500 টাকা হলে, 30% মূল্যহ্রাসে শার্টটির মূল্য কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "350 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "250 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "200 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "300 টাকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 350 টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-417",
+      "questionText": "20 টি 10 টাকার নোট ও কতটি 100 টাকার নোট মিলে একত্রে 1100 টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 টি"
+        },
+        {
+          "letter": "B",
+          "text": "10 টি"
+        },
+        {
+          "letter": "C",
+          "text": "12 টি"
+        },
+        {
+          "letter": "D",
+          "text": "11 টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 9 টি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-418",
+      "questionText": "12 জন একটি কাজ 9 দিনে শেষ করতে পারে। একই কাজ 18 জন করলে কাজটি কত দিনে শেষ করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7 দিন"
+        },
+        {
+          "letter": "B",
+          "text": "6 দিন"
+        },
+        {
+          "letter": "C",
+          "text": "9 দিন"
+        },
+        {
+          "letter": "D",
+          "text": "৪ দিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6 দিন।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-419",
+      "questionText": "1, 2, 3, ........ n, n টি পদের যোগফল 15 হলে n তম পদ হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-209",
+      "questionText": "সমকোণী ত্রিভুজের বৃহত্তম বাহু সংলগ্ন কোণ দুটির সমষ্টি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০ ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "৯০ ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫ ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ ডিগ্রি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৯০ ডিগ্রি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-219",
+      "questionText": "a = ২, b = ৫ হলে a³ + b³ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩১"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৩"
+        },
+        {
+          "letter": "D",
+          "text": "৪২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৩৩।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-222",
+      "questionText": "২ অঙ্কের একটি সংখ্যার অঙ্কদ্বয়ের সমষ্টি ১৫, গুণফল ৫৬। সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৮"
+        },
+        {
+          "letter": "B",
+          "text": "৬৯"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭৮।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-233",
+      "questionText": "No sooner had Reba reached the station, the train left, গ্যাপে কী বসবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "then"
+        },
+        {
+          "letter": "B",
+          "text": "and"
+        },
+        {
+          "letter": "C",
+          "text": "when"
+        },
+        {
+          "letter": "D",
+          "text": "than"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর than।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-235",
+      "questionText": "রফিক একটি কাজ ১০ দিনে করে, শফিক ১৫ দিনে। একসাথে করলে কত দিনে হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ দিনে"
+        },
+        {
+          "letter": "B",
+          "text": "৬ দিনে"
+        },
+        {
+          "letter": "C",
+          "text": "৯ দিনে"
+        },
+        {
+          "letter": "D",
+          "text": "৭ দিনে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬ দিনে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-239",
+      "questionText": "(y − ১)(y + ২) = (y + ৪)(y − ২) হলে y কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯"
+        },
+        {
+          "letter": "B",
+          "text": "১২"
+        },
+        {
+          "letter": "C",
+          "text": "৬"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-244",
+      "questionText": "একজন পূর্ণবয়স্ক মানুষের নিচের চোয়ালে মোলার দাঁতের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-247",
+      "questionText": "ভর সংখ্যা বলতে কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোটন ও নিউট্রনের সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রন, প্রোটন ও নিউট্রনের সংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "ইলেকট্রন ও প্রোটনের সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "নিউট্রন ও ইলেকট্রনের সংখ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রোটন ও নিউট্রনের সংখ্যা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-256",
+      "questionText": "একটি দ্রব্য ৩৬ টাকায় বিক্রিতে যত ক্ষতি, ৭২ টাকায় বিক্রিতে তার দ্বিগুণ লাভ। ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫৬ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৪০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৫০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৮ টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-258",
+      "questionText": "একটি বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য ৮ মিটার হলে ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ বর্গমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৩২ বর্গমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "৩২ মিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩২ বর্গমিটার।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-262",
+      "questionText": "পিতা ও পুত্রের বয়সের সমষ্টি ৭০ বছর, পিতার বয়স ৫০। পিতা ও পুত্রের বয়সের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ অনুপাত ২"
+        },
+        {
+          "letter": "B",
+          "text": "২ অনুপাত ৫"
+        },
+        {
+          "letter": "C",
+          "text": "৭ অনুপাত ২"
+        },
+        {
+          "letter": "D",
+          "text": "৭ অনুপাত ৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫ অনুপাত ২।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-269",
+      "questionText": "একটি দ্রব্য কিনে ২৫ শতাংশ ক্ষতিতে বিক্রি করলে, বিক্রয় ও ক্রয় মূল্যের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪ অনুপাত ৩"
+        },
+        {
+          "letter": "B",
+          "text": "৩ অনুপাত ৪"
+        },
+        {
+          "letter": "C",
+          "text": "১ অনুপাত ৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪ অনুপাত ৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩ অনুপাত ৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-288",
+      "questionText": "উপবৃত্তি আছে এমন ফুলের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রজনীগন্ধা"
+        },
+        {
+          "letter": "B",
+          "text": "কৃষ্ণচূড়া"
+        },
+        {
+          "letter": "C",
+          "text": "জবা"
+        },
+        {
+          "letter": "D",
+          "text": "গোলাপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জবা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-289",
+      "questionText": "x − y = ২, xy = ২৪ হলে x + y কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-290",
+      "questionText": "দুইটি গতিশীল বস্তুর একটির তুলনায় অপরটির গতিকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপেক্ষিক স্থিতি"
+        },
+        {
+          "letter": "B",
+          "text": "পরম স্থিতি"
+        },
+        {
+          "letter": "C",
+          "text": "আপেক্ষিক গতি"
+        },
+        {
+          "letter": "D",
+          "text": "পরম গতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আপেক্ষিক গতি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-309",
+      "questionText": "একটি সমকোণী ত্রিভুজের বৃহত্তম বাহু সংলগ্ন কোণ দুটির সমষ্টি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০°"
+        },
+        {
+          "letter": "B",
+          "text": "৯০°"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫°"
+        },
+        {
+          "letter": "D",
+          "text": "৬০°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৯০°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-322",
+      "questionText": "দুই অংক বিশিষ্ট একটি সংখ্যার অংকদ্বয়ের সমষ্টি ১৫ এবং তাদের গুণফল ৫৬ হলে সংখ্যাটি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৮"
+        },
+        {
+          "letter": "B",
+          "text": "৬৯"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭৮।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-333",
+      "questionText": "No sooner had Reba reached the station ____ the train left.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "then"
+        },
+        {
+          "letter": "B",
+          "text": "and"
+        },
+        {
+          "letter": "C",
+          "text": "when"
+        },
+        {
+          "letter": "D",
+          "text": "than"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর than।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-335",
+      "questionText": "রফিক একটি কাজ ১০ দিনে করে; শফিক সেই কাজটি করতে পারে ১৫ দিনে। তারা একত্রে সেই কাজটি করে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ দিনে"
+        },
+        {
+          "letter": "B",
+          "text": "৬ দিনে"
+        },
+        {
+          "letter": "C",
+          "text": "৯ দিনে"
+        },
+        {
+          "letter": "D",
+          "text": "৭ দিনে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬ দিনে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-339",
+      "questionText": "(y-1)(y+2) = (y+4)(y-2) হলে, y এর মান হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "12"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-344",
+      "questionText": "একজন পূর্ণবয়স্ক মানুষের নিচের চোয়ালে মোলার দাঁতের সংখ্যা হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-347",
+      "questionText": "‘ভর সংখ্যা’ বলতে বোঝায়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোটন ও নিউট্রনের সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "শুধু নিউট্রনের সংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোটন ও ইলেকট্রনের সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "শুধু প্রোটনের সংখ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর প্রোটন ও নিউট্রনের সংখ্যা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-356",
+      "questionText": "একটি দ্রব্য ৩৬ টাকায় বিক্রি করলে যে ক্ষতি হয়, ৭২ টাকায় বিক্রি হলে তার দ্বিগুণ লাভ হয়। দ্রব্যটির ক্রয়মূল্য হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৮ টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-358",
+      "questionText": "একটি বর্গক্ষেত্রের কর্ণ এর দৈর্ঘ্য ৮ মিটার হলে বর্গক্ষেত্রটির ক্ষেত্রফল হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ বর্গমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "৩২ বর্গমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "৬৪ বর্গমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ বর্গমিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩২ বর্গমিটার।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-362",
+      "questionText": "পিতা ও পুত্রের বয়সের সমষ্টি ৭০ বছর; পিতার বয়স ৫০ হলে পিতা ও পুত্রের বয়সের অনুপাত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫:২"
+        },
+        {
+          "letter": "B",
+          "text": "৪:৩"
+        },
+        {
+          "letter": "C",
+          "text": "২:৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩:৪"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫:২।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-369",
+      "questionText": "একটি দ্রব্য ক্রয় করে ২৫% ক্ষতিতে বিক্রয় করা হলে, বিক্রয় ও ক্রয় মূল্যের অনুপাত হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪:৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩:৪"
+        },
+        {
+          "letter": "C",
+          "text": "২:৩"
+        },
+        {
+          "letter": "D",
+          "text": "৫:৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩:৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-389",
+      "questionText": "x – y = 2 এবং xy = 24 হলে, x + y হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "১৪"
+        },
+        {
+          "letter": "D",
+          "text": "৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-390",
+      "questionText": "দুটি গতিশীল বস্তুর ক্ষেত্রে একটির তুলনায় অপরটির গতিকে বলে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ধ্রুব গতি"
+        },
+        {
+          "letter": "B",
+          "text": "সমান গতি"
+        },
+        {
+          "letter": "C",
+          "text": "আপেক্ষিক গতি"
+        },
+        {
+          "letter": "D",
+          "text": "ত্বরণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর আপেক্ষিক গতি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2473",
+      "questionText": "Which one of the following days has got recognition of UNESCO?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "26th of March"
+        },
+        {
+          "letter": "B",
+          "text": "21th of February"
+        },
+        {
+          "letter": "C",
+          "text": "16th of December"
+        },
+        {
+          "letter": "D",
+          "text": "17th of April"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 21th of February।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2486",
+      "questionText": "N 2 (g) + H 2 (g) = 2NH 3 (g) + Heat__ বিক্রিয়াটির তাপমাত্রা কমালে সাম্যবস্থার ক্ষেত্রে কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাম দিকে"
+        },
+        {
+          "letter": "B",
+          "text": "ডান দিকে"
+        },
+        {
+          "letter": "C",
+          "text": "অপরিবর্তিত থাকবে"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ডান দিকে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2493",
+      "questionText": "বিক্রিয়কের ঘনমাত্রা কমলে সাধারণত বিক্রিয়ার হার কমে । কোন বিক্রিয়া এই ধারা অনুসরণ করে না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Frist-Order reaction"
+        },
+        {
+          "letter": "B",
+          "text": "Zero-Order reaction"
+        },
+        {
+          "letter": "C",
+          "text": "Fractional order"
+        },
+        {
+          "letter": "D",
+          "text": "Second order"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর Zero-Order reaction।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2494",
+      "questionText": "তাপ গতিবিজ্ঞানের কোন সূত্রটি শক্তির নিত্যতা সূত্রের ভিত্তিতে প্রতিষ্ঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ম সূত্র"
+        },
+        {
+          "letter": "B",
+          "text": "২য় সূত্র"
+        },
+        {
+          "letter": "C",
+          "text": "৩য় সুত্র"
+        },
+        {
+          "letter": "D",
+          "text": "কোনােটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১ম সূত্র।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2505",
+      "questionText": "ক্ষমতার মাত্রা সমীকরণ হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ML2T-2"
+        },
+        {
+          "letter": "B",
+          "text": "ML3T-3"
+        },
+        {
+          "letter": "C",
+          "text": "ML2T-3"
+        },
+        {
+          "letter": "D",
+          "text": "M2L2T-2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ML2T-3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2520",
+      "questionText": "একটি দিক পরিবর্তী প্রবাহের শীর্ষমান 50A হলে এর গড় বৰ্গবেগের বর্গমূল এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35.35A"
+        },
+        {
+          "letter": "B",
+          "text": "70.70A"
+        },
+        {
+          "letter": "C",
+          "text": "25.00A"
+        },
+        {
+          "letter": "D",
+          "text": "100.00 A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 35.35A।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2523",
+      "questionText": "ট্রান্সফর্মারের কুণ্ডলীদ্বয়ের তড়িচ্চালক বল তাদের পাকসংখ্যার__",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুটির দ্বিগুণ"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর তিনগুণ"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর চেয়ে বড়"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর সমানুপাতিক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর সমানুপাতিক।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2536",
+      "questionText": "মানবদেহে ক্রোমােজোমের সংখ্যা হলাে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৪২"
+        },
+        {
+          "letter": "C",
+          "text": "৪৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2383",
+      "questionText": "No sooner had I reached the station --- the train left.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "then"
+        },
+        {
+          "letter": "B",
+          "text": "while"
+        },
+        {
+          "letter": "C",
+          "text": "than"
+        },
+        {
+          "letter": "D",
+          "text": "when"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর than।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2414",
+      "questionText": "ম্যাগনেটিক কোয়ান্টাম সংখ্যা নিচের কোনটি নির্দেশ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অরবিটালের কৌণিক অবস্থানের দিক"
+        },
+        {
+          "letter": "B",
+          "text": "ইলেকট্রনের ঘূর্ণনের দিক"
+        },
+        {
+          "letter": "C",
+          "text": "কক্ষপথের আকৃতি"
+        },
+        {
+          "letter": "D",
+          "text": "কক্ষপথের আকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর অরবিটালের কৌণিক অবস্থানের দিক।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2425",
+      "questionText": "NaCl কে H 2 SO 4 এর সাথে উত্তপ্ত করলে নিম্নের সমীকরণ অনুসারে HCl উৎপন্ন হয় । 2NaCl + H 2 SO 4 = Na 2 SO 4 + 2HCl; 100g NaCl হতে কত গ্রাম HCl পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "62.39g"
+        },
+        {
+          "letter": "B",
+          "text": "6.239g"
+        },
+        {
+          "letter": "C",
+          "text": "0.623g"
+        },
+        {
+          "letter": "D",
+          "text": "63.34g"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 62.39g।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2434",
+      "questionText": "A → = i^+j^,B → =k → হলে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A → ও B → পরস্পর সমান্তরাল"
+        },
+        {
+          "letter": "B",
+          "text": "A → ও B → পরস্পর লম্ব"
+        },
+        {
+          "letter": "C",
+          "text": "A → ও B → এর মধ্যবর্তী কোণ 60°"
+        },
+        {
+          "letter": "D",
+          "text": "A → ও B → এর মধ্যবর্তী কোণ 45° ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর A → ও B → পরস্পর লম্ব।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2438",
+      "questionText": "ক্ষমতার মাত্রা সমীকরণ হলাে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ML 2 T -2"
+        },
+        {
+          "letter": "B",
+          "text": "ML 3 T -3"
+        },
+        {
+          "letter": "C",
+          "text": "ML 2 T -3"
+        },
+        {
+          "letter": "D",
+          "text": "M 2 L 2 T -2 ."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ML 2 T -3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2455",
+      "questionText": "একটি দিক পরিবর্তী প্রবাহকের শীর্ষমান 50A হলে এর গড় বর্গ-বেগের বর্গমূল এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "33.35A"
+        },
+        {
+          "letter": "B",
+          "text": "70.70A"
+        },
+        {
+          "letter": "C",
+          "text": "25.00A"
+        },
+        {
+          "letter": "D",
+          "text": "100.00A"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 33.35A।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2457",
+      "questionText": "অবতল দর্পনের অতি নিকটে একটি বস্তু রাখলে বস্তুটির প্রতিবিম্বের আকার দেখা যাবে___",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বস্তুটির সমান"
+        },
+        {
+          "letter": "B",
+          "text": "বস্তুর চেয়ে ছােট"
+        },
+        {
+          "letter": "C",
+          "text": "বস্তুর চেয়ে বড়"
+        },
+        {
+          "letter": "D",
+          "text": "বস্তুর অর্ধেক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বস্তুর চেয়ে বড়।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2274",
+      "questionText": "What time - news on television?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "the"
+        },
+        {
+          "letter": "B",
+          "text": "the broadcast"
+        },
+        {
+          "letter": "C",
+          "text": "is the"
+        },
+        {
+          "letter": "D",
+          "text": "are the"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর is the।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2304",
+      "questionText": "5ml 2N NaOH এবং 2ml 5N NaOH কে একত্রে মিশালে দ্রবণের ঘনমাত্রা হবে—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.5 N"
+        },
+        {
+          "letter": "B",
+          "text": "3.7 N"
+        },
+        {
+          "letter": "C",
+          "text": "2.5 N"
+        },
+        {
+          "letter": "D",
+          "text": "2.86 N"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2.86 N।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2312",
+      "questionText": "নিচের কোন যৌগটি জ্যামিতিক সমানুতা প্রদর্শন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH 2 = CH 2"
+        },
+        {
+          "letter": "B",
+          "text": "CHCI = CHCI"
+        },
+        {
+          "letter": "C",
+          "text": "CH 3 -CH 3"
+        },
+        {
+          "letter": "D",
+          "text": "CH 3 -CHO"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর CHCI = CHCI।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2317",
+      "questionText": "m-এর মান কত হলে 5i^ + 2j^+ 3k^ এবং 15i^ + mj^+9k^ ‘ভেক্টরদ্বয় পরস্পর সমান্তরাল হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2323",
+      "questionText": "সরল ছন্দিত গতি সম্পন্ন একটি কণার গতির সমীকরণ y = 4sin[2π(360t-0.2)]:কণাটির বিস্তার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.2"
+        },
+        {
+          "letter": "B",
+          "text": "360"
+        },
+        {
+          "letter": "C",
+          "text": "2π"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2339",
+      "questionText": "দুটি আধানের মধ্যবর্তী দূরত্ব অর্ধেক হলে, আধানদ্বয়ের মধ্যে ক্রিয়াশীল বল কি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বিগুণহাস পায়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগুণ বৃদ্ধি পায়"
+        },
+        {
+          "letter": "C",
+          "text": "চারগুণ হাস পায়"
+        },
+        {
+          "letter": "D",
+          "text": "চারগুণ বৃদ্ধি পায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর চারগুণ বৃদ্ধি পায়।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2341",
+      "questionText": "একটি যন্ত্রের কর্মদক্ষতা সমান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[নিবেশ কাজ (work input)➗উৎপাদিত কাজ (work output)] × 100%"
+        },
+        {
+          "letter": "B",
+          "text": "(উৎপাদিত কাজ ➗ নিবেশ কাজ) × 100%"
+        },
+        {
+          "letter": "C",
+          "text": "[নিবেশ কাজ ➗(নিবেশ কাজ + উৎপাদিত কাজ)] × 100%"
+        },
+        {
+          "letter": "D",
+          "text": "[উৎপাদিত কাজ ➗(নিবেশ কাজ + উৎপাদিত কাজ)] × 100% ."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (উৎপাদিত কাজ ➗ নিবেশ কাজ) × 100%।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2059",
+      "questionText": "যদি দুটি সরলরেখা পরস্পর ছেদ করে, তাহলে উৎপন্ন বিপ্রতীপ কোণগুলো -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরস্পর সমান"
+        },
+        {
+          "letter": "B",
+          "text": "পরস্পর সমান নয়"
+        },
+        {
+          "letter": "C",
+          "text": "পরস্পর সমকোণ"
+        },
+        {
+          "letter": "D",
+          "text": "ক ও গ উভয়ই"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পরস্পর সমান।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2060",
+      "questionText": "log₂√₅ 400 = x হলে x এর মান কত? (ভিত্তি 2√5)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "400"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "2√5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2061",
+      "questionText": "একটি চাকার ব্যাস 4.2 মিটার। চাকাটি 330 মিটার পথ অতিক্রম করতে কতবার ঘুরবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "32"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 25।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2062",
+      "questionText": "x² − 11x + 30 এবং x³ − 4x² − 2x − 15 এর গ.সা.গু -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x−1)"
+        },
+        {
+          "letter": "B",
+          "text": "(x−2)"
+        },
+        {
+          "letter": "C",
+          "text": "(x+5)"
+        },
+        {
+          "letter": "D",
+          "text": "(x−5)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (x−5)।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2063",
+      "questionText": "a⁴ + 4 এর উৎপাদক কী কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a² + 2a + 2)(a² − 2a + 2)"
+        },
+        {
+          "letter": "B",
+          "text": "(a² + 2a + 2)(a² − 2a − 2)"
+        },
+        {
+          "letter": "C",
+          "text": "(a² − 2a + 2)(a² + 2a − 2)"
+        },
+        {
+          "letter": "D",
+          "text": "(a² − 2a − 2)(a² − 2a + 2)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর (a² + 2a + 2)(a² − 2a + 2)।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2064",
+      "questionText": "x² − 8x − 8y + 16 + y² এর সাথে কত যোগ করলে যোগফলটি পূর্ণবর্গ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2xy"
+        },
+        {
+          "letter": "B",
+          "text": "8xy"
+        },
+        {
+          "letter": "C",
+          "text": "6xy"
+        },
+        {
+          "letter": "D",
+          "text": "2xy"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 2xy।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2065",
+      "questionText": "৩, ৪, ৭, ১১, ১৮, ২৯...... ধারাটির পরবর্তী সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৭"
+        },
+        {
+          "letter": "C",
+          "text": "৫৫"
+        },
+        {
+          "letter": "D",
+          "text": "৬০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৭।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2066",
+      "questionText": "(০.১ × ০.০১ × ০.০০৪) / (০.০২ × ০.০০২) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.১"
+        },
+        {
+          "letter": "B",
+          "text": "০.০১"
+        },
+        {
+          "letter": "C",
+          "text": "০.০২"
+        },
+        {
+          "letter": "D",
+          "text": "০.০০১"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ০.১।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2067",
+      "questionText": "এক দোকানদার ১৫ টাকা ও ২০ টাকা কেজি দরে দু' ধরনের চা কী অনুপাতে মেশালে মিশ্রিত চায়ের দাম প্রতি কেজি ১৬ টাকা ৫০ পয়সা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ : ৭"
+        },
+        {
+          "letter": "B",
+          "text": "৭ : ৩"
+        },
+        {
+          "letter": "C",
+          "text": "৩ : ৭"
+        },
+        {
+          "letter": "D",
+          "text": "৪ : ৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭ : ৩।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2068",
+      "questionText": "দুটি সংখ্যার অনুপাত ৫ : ৬ এবং তাদের গ.সা.গু ৪ হলে সংখ্যা দুটির ল.সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০"
+        },
+        {
+          "letter": "D",
+          "text": "১৮০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১২০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2069",
+      "questionText": "৩/৪, ২/৫, ১/৬ ও ৫/৮ এর মধ্যে কোনটি বৃহত্তম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩/৪"
+        },
+        {
+          "letter": "B",
+          "text": "২/৫"
+        },
+        {
+          "letter": "C",
+          "text": "১/৬"
+        },
+        {
+          "letter": "D",
+          "text": "৫/৮"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩/৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1811",
+      "questionText": "দুইটি বৃত্তের ব্যাসের অনুপাত 3 : 2 হলে, বৃত্ত দুইটির ক্ষেত্রফল অনুপাত কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 : 3"
+        },
+        {
+          "letter": "B",
+          "text": "9 : 4"
+        },
+        {
+          "letter": "C",
+          "text": "4 : 9"
+        },
+        {
+          "letter": "D",
+          "text": "6 : 4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 9 : 4।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1812",
+      "questionText": "কোনো ত্রিভুজের তিনটি বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণ তিনটির সমষ্টি কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180°"
+        },
+        {
+          "letter": "B",
+          "text": "270°"
+        },
+        {
+          "letter": "C",
+          "text": "360°"
+        },
+        {
+          "letter": "D",
+          "text": "540°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 360°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1813",
+      "questionText": "(2ˣ⁺⁴ − 4 × 2ˣ⁺¹) ÷ (2ˣ⁺² ÷ 2) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1814",
+      "questionText": "3/(y + 1) = 4/(y − 2) সমীকরণের সমাধান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3/4"
+        },
+        {
+          "letter": "B",
+          "text": "−10"
+        },
+        {
+          "letter": "C",
+          "text": "4/3"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর −10।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1815",
+      "questionText": "৯ দিয়ে বিভাজ্য ৩ অঙ্কবিশিষ্ট একটি সংখ্যার প্রথম অঙ্ক ৩ এবং তৃতীয় অঙ্ক ৮ হলে মধ্যম অঙ্কটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৮"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1816",
+      "questionText": "a : b = 4 : 7 এবং b : c = 5 : 6 হলে a : b : c হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 : 7 : 6"
+        },
+        {
+          "letter": "B",
+          "text": "20 : 35 : 30"
+        },
+        {
+          "letter": "C",
+          "text": "24 : 42 : 30"
+        },
+        {
+          "letter": "D",
+          "text": "20 : 35 : 42"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20 : 35 : 42।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1817",
+      "questionText": "x + y = 12 ও x − y = 2 হলে xy এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "35"
+        },
+        {
+          "letter": "D",
+          "text": "45"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 35।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1818",
+      "questionText": "a − 1/a = 3 হলে, a⁴ + 1/a⁴ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "109"
+        },
+        {
+          "letter": "B",
+          "text": "119"
+        },
+        {
+          "letter": "C",
+          "text": "129"
+        },
+        {
+          "letter": "D",
+          "text": "116"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 119।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1819",
+      "questionText": "1° সমান কত রেডিয়ান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180/π"
+        },
+        {
+          "letter": "B",
+          "text": "π"
+        },
+        {
+          "letter": "C",
+          "text": "π/180"
+        },
+        {
+          "letter": "D",
+          "text": "2π"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর π/180।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1820",
+      "questionText": "x/(x − 5) + x/(x + 2) = 2 হলে, x = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20/3"
+        },
+        {
+          "letter": "B",
+          "text": "10/3"
+        },
+        {
+          "letter": "C",
+          "text": "−10/3"
+        },
+        {
+          "letter": "D",
+          "text": "−20/3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর −20/3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1821",
+      "questionText": "1 বর্গইঞ্চি সমান কত বর্গ সেন্টিমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.0929"
+        },
+        {
+          "letter": "B",
+          "text": "7.32"
+        },
+        {
+          "letter": "C",
+          "text": "6.45"
+        },
+        {
+          "letter": "D",
+          "text": "64.50"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6.45।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1822",
+      "questionText": "দুইটি সংখ্যার অনুপাত ৫ : ৮। সংখ্যা দুইটির সাথে ২ যোগ করলে অনুপাতটি ২ : ৩ হয়। সংখ্যা দুইটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭ ও ১১"
+        },
+        {
+          "letter": "B",
+          "text": "১২ ও ১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১০ ও ২৪"
+        },
+        {
+          "letter": "D",
+          "text": "১০ ও ১৬"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০ ও ১৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1823",
+      "questionText": "দুইটি ক্রমিক পূর্ণ সংখ্যার বর্গের অন্তর ৪৭ হলে সংখ্যা দুটি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩ ও ২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২১ ও ২২"
+        },
+        {
+          "letter": "C",
+          "text": "২২ ও ২৩"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ ও ২৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৩ ও ২৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1824",
+      "questionText": "দুইটি সংখ্যার গুণফল ১৫৩৬। সংখ্যা দুইটির ল.সা.গু ৯৬ হলে গ.সা.গু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "৩২"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "১২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1825",
+      "questionText": "কোন সংখ্যার ½ অংশের সাথে 6 যোগ করলে যোগফল 24 হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "54"
+        },
+        {
+          "letter": "B",
+          "text": "44"
+        },
+        {
+          "letter": "C",
+          "text": "36"
+        },
+        {
+          "letter": "D",
+          "text": "38"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 36।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1826",
+      "questionText": "২৫ থেকে ৫৫ এর মধ্যে মৌলিক সংখ্যা কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪টি"
+        },
+        {
+          "letter": "B",
+          "text": "৬টি"
+        },
+        {
+          "letter": "C",
+          "text": "৭টি"
+        },
+        {
+          "letter": "D",
+          "text": "৯টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭টি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1827",
+      "questionText": "১/২, ৫/৬, ৩/৪, ৫/১২ এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/4"
+        },
+        {
+          "letter": "B",
+          "text": "5/6"
+        },
+        {
+          "letter": "C",
+          "text": "5/8"
+        },
+        {
+          "letter": "D",
+          "text": "5/12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 5/8।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1828",
+      "questionText": "(0.1 × 0.01 × 0.001) ÷ (0.2 × 0.02 × 0.002) = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/80"
+        },
+        {
+          "letter": "B",
+          "text": "1/800"
+        },
+        {
+          "letter": "C",
+          "text": "1/8000"
+        },
+        {
+          "letter": "D",
+          "text": "1/8"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1/8।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1829",
+      "questionText": "কোন ভগ্নাংশটি ২/৩ থেকে বড়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৩/৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৮/১১"
+        },
+        {
+          "letter": "C",
+          "text": "৩/৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৩/২৭"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৮/১১।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1651",
+      "questionText": "সোনিয়া ও লিনিয়ার বর্তমান বয়সের সমষ্টি ১৬ বছর। চার বছর পরে সোনিয়ার বয়স লিনিয়ার তিনগুণ হলে, সোনিয়ার বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "১৪ বছর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৪ বছর।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1652",
+      "questionText": "৪, ৬, ১০, ১৮ সংখ্যার সিরিজের পঞ্চম সংখ্যাটি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬"
+        },
+        {
+          "letter": "B",
+          "text": "৩৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩২"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1653",
+      "questionText": "রহিম একটি কাজ ৫ দিনে করে, রাজু ঐ কাজটি ১০ দিনে ও কামাল তা ২৫ দিনে করে। তারা একত্রে ঐ কাজটি কত দিনে করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩ দিনে"
+        },
+        {
+          "letter": "B",
+          "text": "৩⅛ দিনে"
+        },
+        {
+          "letter": "C",
+          "text": "২ ১৬/১৭ দিনে"
+        },
+        {
+          "letter": "D",
+          "text": "৩⅕ দিনে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২ ১৬/১৭ দিনে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1654",
+      "questionText": "একটি সমকোণী ত্রিভুজের অতিভুজ ছাড়া অন্য দুটি বাহুর দৈর্ঘ্য যথাক্রমে ০.১ এবং ০.২ মিটার। ত্রিভুজটির ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০ বর্গ সেমি"
+        },
+        {
+          "letter": "B",
+          "text": "০.০১ বর্গ সেমি"
+        },
+        {
+          "letter": "C",
+          "text": "২০০ বর্গ সেমি"
+        },
+        {
+          "letter": "D",
+          "text": "০.০২ বর্গ সেমি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০০ বর্গ সেমি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1655",
+      "questionText": "বার্ষিক শতকরা ১০ টাকা হার সরল সুদে কোনো মূলধন কত বছর পরে সুদে-আসলে দ্বিগুণ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৪০ বছর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০ বছর।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1656",
+      "questionText": "y² = 9x পরাবৃত্তের উপরিস্থিত P বিন্দুর কোটি 12 হলে ঐ বিন্দুর উপকেন্দ্রিক দূরত্ব কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.50"
+        },
+        {
+          "letter": "B",
+          "text": "18.25"
+        },
+        {
+          "letter": "C",
+          "text": "10.50"
+        },
+        {
+          "letter": "D",
+          "text": "20.25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 18.25।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1657",
+      "questionText": "x = −1 + i হলে x³ + 3x² + 3x + 7 এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6 − i"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "9 + 2i"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 6 − i।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1120",
+      "questionText": "a² + b² = 7 এবং ab = 10 হলে (a + b)² কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "18"
+        },
+        {
+          "letter": "B",
+          "text": "70"
+        },
+        {
+          "letter": "C",
+          "text": "27"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 27।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1121",
+      "questionText": "১ মাইলে কত কিলোমিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১.৮"
+        },
+        {
+          "letter": "B",
+          "text": "১.৬"
+        },
+        {
+          "letter": "C",
+          "text": "১.০"
+        },
+        {
+          "letter": "D",
+          "text": "২.০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১.৬।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1122",
+      "questionText": "কোন শ্রেণিতে ২০ জন ছাত্রের বয়সের গড় ১০ বছর। শিক্ষকসহ তাদের বয়সের গড় ১২ বছর হলে উক্ত শিক্ষকের বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫২ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৪২ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৬২ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৩২ বছর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫২ বছর।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1123",
+      "questionText": "একটি ত্রিভুজের দুটি কোণের সমষ্টি 160° হলে, তৃতীয় কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20°"
+        },
+        {
+          "letter": "B",
+          "text": "25°"
+        },
+        {
+          "letter": "C",
+          "text": "40°"
+        },
+        {
+          "letter": "D",
+          "text": "30°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 20°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1124",
+      "questionText": "১ ডজন আম ৩৬ টাকায় ক্রয় করে কত টাকায় বিক্রয় করলে ২৫% লাভ হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৬০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "৪০ টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৫ টাকা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1125",
+      "questionText": "৫% হার সুদে ১০০০ টাকা ১০ বছরে সুদে আসলে কত টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০০"
+        },
+        {
+          "letter": "B",
+          "text": "১২০০"
+        },
+        {
+          "letter": "C",
+          "text": "১৩২০"
+        },
+        {
+          "letter": "D",
+          "text": "১৫০০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৫০০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1126",
+      "questionText": "বৃত্তের সবচেয়ে বড় জ্যা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লম্ব"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যাসার্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাস"
+        },
+        {
+          "letter": "D",
+          "text": "স্পর্শক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ব্যাস।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1127",
+      "questionText": "যদি y − 7 = 12 হয়, তবে y + 19 = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "42"
+        },
+        {
+          "letter": "B",
+          "text": "19"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "38"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 38।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-1128",
+      "questionText": "70° কোণের সম্পূরক কোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "210°"
+        },
+        {
+          "letter": "B",
+          "text": "20°"
+        },
+        {
+          "letter": "C",
+          "text": "110°"
+        },
+        {
+          "letter": "D",
+          "text": "200°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 110°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-931",
+      "questionText": "0.01 এর বর্গমূল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.1"
+        },
+        {
+          "letter": "B",
+          "text": "0.01"
+        },
+        {
+          "letter": "C",
+          "text": "0.2"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 0.1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-932",
+      "questionText": "1, 4, 9, 16, ............ শূন্যস্থানে কোন সংখ্যা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "35"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "40"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 25।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-933",
+      "questionText": "aᵐ ÷ aⁿ = ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "aᵐ⁺ⁿ"
+        },
+        {
+          "letter": "B",
+          "text": "aᵐⁿ"
+        },
+        {
+          "letter": "C",
+          "text": "aᵐ⁻ⁿ"
+        },
+        {
+          "letter": "D",
+          "text": "aⁿ⁻ᵐ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর aᵐ⁻ⁿ।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-934",
+      "questionText": "কোনো বর্গাকার জমির এক বাহুর দৈর্ঘ্য 5 মিটার হলে জমির ক্ষেত্রফল কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "25 বর্গমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "5 বর্গমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "10 বর্গমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "125 বর্গমিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 25 বর্গমিটার।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-935",
+      "questionText": "একটি ঘড়ি 150 টাকায় বিক্রয় করলে 25% ক্ষতি হলো। ঘড়িটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "200"
+        },
+        {
+          "letter": "B",
+          "text": "175"
+        },
+        {
+          "letter": "C",
+          "text": "250"
+        },
+        {
+          "letter": "D",
+          "text": "220"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 200।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-936",
+      "questionText": "1²⁄₅ এবং 1¹⁄₂₀ এর অনুপাত নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8:3"
+        },
+        {
+          "letter": "B",
+          "text": "9:2"
+        },
+        {
+          "letter": "C",
+          "text": "4:3"
+        },
+        {
+          "letter": "D",
+          "text": "7:4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 4:3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-937",
+      "questionText": "কোন সংখ্যার সাথে 2 যোগ করলে তা 12, 18 ও 24 দ্বারা বিভাজ্য হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "89"
+        },
+        {
+          "letter": "B",
+          "text": "170"
+        },
+        {
+          "letter": "C",
+          "text": "70"
+        },
+        {
+          "letter": "D",
+          "text": "142"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 70।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-938",
+      "questionText": "a + b = 5 এবং ab = 12 হলে a² + b² কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 1।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-939",
+      "questionText": "নিচের কোন জ্যামিতিক আকৃতিগুলির প্রত্যেকটি কোণ সমকোণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রম্বস ও সামন্তরিক"
+        },
+        {
+          "letter": "B",
+          "text": "আয়ত ও রম্বস"
+        },
+        {
+          "letter": "C",
+          "text": "বর্গ ও আয়ত"
+        },
+        {
+          "letter": "D",
+          "text": "বর্গ ও রম্বস"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বর্গ ও আয়ত।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-940",
+      "questionText": "বর্তমানে পিতার বয়স পুত্রের বয়সের 6 গুণ। 5 বছর পর তাদের বয়সের সমষ্টি হবে 45 বছর। পিতার বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20"
+        },
+        {
+          "letter": "B",
+          "text": "25"
+        },
+        {
+          "letter": "C",
+          "text": "45"
+        },
+        {
+          "letter": "D",
+          "text": "30"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 30।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-738",
+      "questionText": "ত্রিভুজের তিন কোণের সমষ্টি কত সমকোণ ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩"
+        },
+        {
+          "letter": "B",
+          "text": "১"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "২"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-739",
+      "questionText": "শূন্য থেকে ছোট সকল বাস্তব সংখ্যাকে বলা হয়-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঋণাত্মক সংখ্যা"
+        },
+        {
+          "letter": "B",
+          "text": "অঋণাত্মক সংখ্যা"
+        },
+        {
+          "letter": "C",
+          "text": "ধনাত্মক সংখ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "দশমিক ভগ্নাংশ সংখ্যা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ঋণাত্মক সংখ্যা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-740",
+      "questionText": "পিতা ও পুত্রের বয়সের সমষ্টি 45 বছর। পিতার বয়স পুত্রের বয়সের চেয়ে 25 বছর বেশী। পুত্রের বয়স কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-741",
+      "questionText": "3³ এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "81"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "27"
+        },
+        {
+          "letter": "D",
+          "text": "72"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 27।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-742",
+      "questionText": "০.২ এর বর্গ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.০০৪"
+        },
+        {
+          "letter": "B",
+          "text": "০.০৪"
+        },
+        {
+          "letter": "C",
+          "text": "০.৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪.০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ০.০৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-743",
+      "questionText": "(a + b)(a − b) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(a + b)²"
+        },
+        {
+          "letter": "B",
+          "text": "a² − b²"
+        },
+        {
+          "letter": "C",
+          "text": "(a − b)²"
+        },
+        {
+          "letter": "D",
+          "text": "a² + b²"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর a² − b²।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-744",
+      "questionText": "ত্রিভুজের ক্ষেত্রফল এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "½ × ভূমি × উচ্চতা"
+        },
+        {
+          "letter": "B",
+          "text": "ভূমি × উচ্চতা"
+        },
+        {
+          "letter": "C",
+          "text": "¼ × ভূমি × উচ্চতা"
+        },
+        {
+          "letter": "D",
+          "text": "⅓ × ভূমি × উচ্চতা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ½ × ভূমি × উচ্চতা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-745",
+      "questionText": "এক সমকোণ সমান কত ডিগ্রি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100°"
+        },
+        {
+          "letter": "B",
+          "text": "180°"
+        },
+        {
+          "letter": "C",
+          "text": "90°"
+        },
+        {
+          "letter": "D",
+          "text": "120°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 90°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-746",
+      "questionText": "বৃত্তের দুইটি ভিন্ন বিন্দুর 'সংযোজক রেখাংশ' এর নাম কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাসার্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "কোণ"
+        },
+        {
+          "letter": "C",
+          "text": "জ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "পরিধি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর জ্যা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-747",
+      "questionText": "একটি বই ২০০ টাকায় ক্রয় করা হল। সেই বইটি ২০% লাভে বিক্রয় করলে বইটির বিক্রয়মূল্য কত টাকা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৩০"
+        },
+        {
+          "letter": "B",
+          "text": "২৪০"
+        },
+        {
+          "letter": "C",
+          "text": "২৫০"
+        },
+        {
+          "letter": "D",
+          "text": "২২০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৪০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-481",
+      "questionText": "(a + b)² এর সূত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a² − 2ab + b²"
+        },
+        {
+          "letter": "B",
+          "text": "a² + 2ab + b²"
+        },
+        {
+          "letter": "C",
+          "text": "a² + b²"
+        },
+        {
+          "letter": "D",
+          "text": "(a + b)(a − b)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর a² + 2ab + b²।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-482",
+      "questionText": "নীচের কোনটি অপ্রকৃত ভগ্নাংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩/২"
+        },
+        {
+          "letter": "B",
+          "text": "১/৩"
+        },
+        {
+          "letter": "C",
+          "text": "২/৩"
+        },
+        {
+          "letter": "D",
+          "text": "১/৫"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৩/২।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-483",
+      "questionText": "একটি ত্রিভুজের দুটি অন্তঃস্থ কোণ যথাক্রমে ৩৫° ও ৭৫° হলে, তৃতীয় কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯০°"
+        },
+        {
+          "letter": "B",
+          "text": "৩৫°"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫°"
+        },
+        {
+          "letter": "D",
+          "text": "৭০°"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭০°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-484",
+      "questionText": "ত্রিভুজের তিন বাহুর দৈর্ঘ্যের সমষ্টিকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্রিভুজক্ষেত্র"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষেত্রফল"
+        },
+        {
+          "letter": "C",
+          "text": "উচ্চতা"
+        },
+        {
+          "letter": "D",
+          "text": "পরিসীমা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর পরিসীমা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-485",
+      "questionText": "পিতা ও পুত্রের বর্তমান বয়সের অনুপাত ৯:৩ এবং তাদের বয়সের সমষ্টি ৬০ বছর। পুত্রের বর্তমান বয়স কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৯"
+        },
+        {
+          "letter": "C",
+          "text": "২৫"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-486",
+      "questionText": "x − y = 2 এবং xy = 24 হলে, (x + y) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০"
+        },
+        {
+          "letter": "B",
+          "text": "১০০"
+        },
+        {
+          "letter": "C",
+          "text": "৪৫"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-487",
+      "questionText": "১০% সরল মুনাফায় কোনো মূলধন ২ বছরে সবৃদ্ধিমূল ৭২০ টাকা হলে মূলধন কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৫৮০"
+        },
+        {
+          "letter": "C",
+          "text": "৬০০"
+        },
+        {
+          "letter": "D",
+          "text": "৭০০"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬০০।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-488",
+      "questionText": "(x + 3)(x − 3) = 16 হলে, x এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬"
+        },
+        {
+          "letter": "B",
+          "text": "৯"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-489",
+      "questionText": "বার্ষিক ৫% হারে, ৫০০ টাকার ৩ বছরের সরল মুনাফা কত টাকা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৫"
+        },
+        {
+          "letter": "B",
+          "text": "৫০"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "১৫"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-100",
+      "questionText": "কোনো বৃত্তের অধিচাপের অন্তর্নিহিত কোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমকোণ"
+        },
+        {
+          "letter": "B",
+          "text": "স্থূলকোণ"
+        },
+        {
+          "letter": "C",
+          "text": "সূক্ষ্মকোণ"
+        },
+        {
+          "letter": "D",
+          "text": "পূরককোণ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর সূক্ষ্মকোণ।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-106",
+      "questionText": "ভূ-রেখার অপর নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমান্তরাল রেখা"
+        },
+        {
+          "letter": "B",
+          "text": "ঊর্ধ্ব রেখা"
+        },
+        {
+          "letter": "C",
+          "text": "শয়ন রেখা"
+        },
+        {
+          "letter": "D",
+          "text": "লম্ব রেখা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর শয়ন রেখা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-109",
+      "questionText": "‘জগাখিচুড়ি’ বাগ্‌ধারার সঠিক অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভরপুর"
+        },
+        {
+          "letter": "B",
+          "text": "নষ্ট হওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "বিশৃঙ্খল"
+        },
+        {
+          "letter": "D",
+          "text": "সহজলভ্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর বিশৃঙ্খল।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-115",
+      "questionText": "একটি শ্রেণিকক্ষে প্রতি বেঞ্চে ৬ জন করে বসলে ২টি বেঞ্চ খালি থাকে। প্রতি বেঞ্চে ৫ জন করে বসলে ৬ জনকে দাঁড়িয়ে থাকতে হয়। বেঞ্চের সংখ্যা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১৮"
+        },
+        {
+          "letter": "C",
+          "text": "১৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৮।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-116",
+      "questionText": "দৈনিক ৬ ঘণ্টা পরিশ্রম করে ১০ জন লোক একটি কাজ ৭ দিনে করতে পারে। দৈনিক কত ঘণ্টা পরিশ্রম করলে ঐ কাজ ১৪ জন ৬ দিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪"
+        },
+        {
+          "letter": "B",
+          "text": "৬"
+        },
+        {
+          "letter": "C",
+          "text": "৫"
+        },
+        {
+          "letter": "D",
+          "text": "৭"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-119",
+      "questionText": "আলফা কণার বৈশিষ্ট্য কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভর সংখ্যা দুই"
+        },
+        {
+          "letter": "B",
+          "text": "দুইটি প্রোটন ও দুইটি ইলেকট্রন আছে"
+        },
+        {
+          "letter": "C",
+          "text": "খুব ধীরগতিসম্পন্ন কণা"
+        },
+        {
+          "letter": "D",
+          "text": "ধনাত্মক চার্জিত কণা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ধনাত্মক চার্জিত কণা।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-120",
+      "questionText": "x − y = 2, xy = 24 হলে x + y এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "10"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-144",
+      "questionText": "শব্দের উৎস হতে শ্রোতার দূরত্ব দ্বিগুণ হলে শব্দের তীব্রতা–",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক চতুর্থাংশ হ্রাস পায়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বিগুণ বৃদ্ধি পায়"
+        },
+        {
+          "letter": "C",
+          "text": "চারগুণ বৃদ্ধি পায়"
+        },
+        {
+          "letter": "D",
+          "text": "অর্ধেক হ্রাস পায়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর এক চতুর্থাংশ হ্রাস পায়।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-164",
+      "questionText": "১ ঘন সেমি কাঠের ওজন ৭ ডেসি গ্রাম। তা সমপরিমাণ পানির ওজনের কত ভাগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০%"
+        },
+        {
+          "letter": "B",
+          "text": "৬৬%"
+        },
+        {
+          "letter": "C",
+          "text": "৭৭%"
+        },
+        {
+          "letter": "D",
+          "text": "৬০%"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭০%।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-170",
+      "questionText": "একটি নৌকা দাঁড় বেয়ে স্রোতের অনুকূলে ঘণ্টায় 15 কি.মি. যায় এবং স্রোতের প্রতিকূলে ঘণ্টায় 5 কি.মি. যায়। নৌকাটির বেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8 কি.মি."
+        },
+        {
+          "letter": "B",
+          "text": "5 কি.মি."
+        },
+        {
+          "letter": "C",
+          "text": "12 কি.মি."
+        },
+        {
+          "letter": "D",
+          "text": "10 কি.মি."
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 10 কি.মি.।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-173",
+      "questionText": "একটি খাতা ৩৬ টাকায় বিক্রি করলে যত ক্ষতি হয়, ৭২ টাকায় বিক্রি করলে দ্বিগুণ লাভ হয়। খাতাটির ক্রয়মূল্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০"
+        },
+        {
+          "letter": "B",
+          "text": "৪৬"
+        },
+        {
+          "letter": "C",
+          "text": "৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৪৮।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-187",
+      "questionText": "একটি বর্গের বাহুর দৈর্ঘ্য দ্বিগুণ হলে ক্ষেত্রফল কতগুণ বৃদ্ধি পাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 3।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-196",
+      "questionText": "আরিফ ও মিজানের বয়সের অনুপাত 5 : 3। আরিফের বয়স 20 হলে কত বছর পর তাদের বয়সের অনুপাত 7 : 5 হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর 8।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2583",
+      "questionText": "One-third of our work — finished.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "have been"
+        },
+        {
+          "letter": "B",
+          "text": "had"
+        },
+        {
+          "letter": "C",
+          "text": "has been"
+        },
+        {
+          "letter": "D",
+          "text": "were"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর has been।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2588",
+      "questionText": "Although it cannot be proven, — the expansion of the universe will slow down as it approaches a critical radius.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "presumably"
+        },
+        {
+          "letter": "B",
+          "text": "presumption"
+        },
+        {
+          "letter": "C",
+          "text": "presumed"
+        },
+        {
+          "letter": "D",
+          "text": "presumable"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর presumably।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2593",
+      "questionText": "What do you mean by the word 'Gesture'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "style"
+        },
+        {
+          "letter": "B",
+          "text": "walking"
+        },
+        {
+          "letter": "C",
+          "text": "body movement"
+        },
+        {
+          "letter": "D",
+          "text": "talking"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর body movement।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2601",
+      "questionText": "গ্রিনহাউজ ইফেক্টের পরিণতিতে বাংলাদেশের সবচেয়ে গুরুতর ক্ষতি কি হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃষ্টিপাত কমে যাবে"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তাপ বেড়ে যাবে"
+        },
+        {
+          "letter": "C",
+          "text": "নিম্নভূমি নিমজ্জিত হবে"
+        },
+        {
+          "letter": "D",
+          "text": "সাইক্লোনের প্রবণতা বাড়বে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর নিম্নভূমি নিমজ্জিত হবে।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2613",
+      "questionText": "হৃৎপিণ্ডের গতি নির্ণায়ক যন্ত্র __",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কম্পাস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টেথােস্কোপ"
+        },
+        {
+          "letter": "C",
+          "text": "গ্যালভানােমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "কার্ডিওগ্রাফ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কার্ডিওগ্রাফ।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2619",
+      "questionText": "শব্দের গতি কোন মাধ্যমে সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "বায়বীয়"
+        },
+        {
+          "letter": "C",
+          "text": "কঠিন"
+        },
+        {
+          "letter": "D",
+          "text": "তরল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর কঠিন।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-2622",
+      "questionText": "সূক্ষ্ম সময় মাপার যন্ত্র—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যারােমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ক্রোনােমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "গ্যালভানােমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "ম্যানােমিটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ক্রোনােমিটার।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-572",
+      "questionText": "নিচের কোনটি যৌগিক সংখ্যা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৩"
+        },
+        {
+          "letter": "B",
+          "text": "৬৯"
+        },
+        {
+          "letter": "C",
+          "text": "১১"
+        },
+        {
+          "letter": "D",
+          "text": "৭৯"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৬৯।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-573",
+      "questionText": "৬৫° কোণের পূরক কোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১৫°"
+        },
+        {
+          "letter": "B",
+          "text": "২৫°"
+        },
+        {
+          "letter": "C",
+          "text": "১২৫°"
+        },
+        {
+          "letter": "D",
+          "text": "৬৫°"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৫°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-574",
+      "questionText": "বৃত্তের যে কোন ব্যাস সমান কয়টি অংশে বিভক্ত করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪টি"
+        },
+        {
+          "letter": "B",
+          "text": "২টি"
+        },
+        {
+          "letter": "C",
+          "text": "৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "৫টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২টি।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-575",
+      "questionText": "আরিফ ও আসলামের বর্তমান বয়সের অনুপাত ৫ : ৩। আরিফের বয়স ২৫ বছর হলে আসলামের বয়স কত বছর?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫"
+        },
+        {
+          "letter": "B",
+          "text": "১০"
+        },
+        {
+          "letter": "C",
+          "text": "৭৫"
+        },
+        {
+          "letter": "D",
+          "text": "৩০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ১৫।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-576",
+      "questionText": "৬০ জন ছাত্রের মধ্যে ৪২ জন পাস করলে পাসের হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫০%"
+        },
+        {
+          "letter": "B",
+          "text": "৬০%"
+        },
+        {
+          "letter": "C",
+          "text": "৮০%"
+        },
+        {
+          "letter": "D",
+          "text": "৭০%"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭০%।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-577",
+      "questionText": "একটি কাজ ৮ জন লোক ৩ দিনে করতে পারে। ১ জন লোক ঐ কাজটি কত দিনে করতে পারবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১২"
+        },
+        {
+          "letter": "D",
+          "text": "১০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ২৪।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-NUR-578",
+      "questionText": "একটি ত্রিভুজের দুইটি অন্তঃস্থ কোণ যথাক্রমে ৩৫° ও ৭৫° হলে তৃতীয় কোণটির মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৫°"
+        },
+        {
+          "letter": "B",
+          "text": "৯০°"
+        },
+        {
+          "letter": "C",
+          "text": "৭০°"
+        },
+        {
+          "letter": "D",
+          "text": "৩৫°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ৭০°।",
+      "topic": "গণিত",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

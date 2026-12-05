@@ -6,7 +6,7 @@
   "examBn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
   "subject": "Mathematics",
   "subjectBn": "গণিত",
-  "count": 25,
+  "count": 116,
   "questions": [
     {
       "id": "ADMQ-CU116",
@@ -682,6 +682,2463 @@
       "topic": "সম্ভাবনা",
       "difficulty": "medium",
       "source": "CU admission circular 2025-26 (cu.ac.bd / admission.eis.cu.ac.bd) — 100 MCQ, 1 mark each, -0.25 per wrong answer, pass 40; A unit: Bangla 10, English 15, Physics/Chemistry/Biology/Math any 3 x 25"
+    },
+    {
+      "id": "PYQ-CU-218",
+      "questionText": "বাস্তব সংখ্যায় (x − 1)(x + 2) > 0 অসমতার সমাধান-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−2/3 ≤ x ≤ 1/3"
+        },
+        {
+          "letter": "B",
+          "text": "x > 1 অথবা x < −2"
+        },
+        {
+          "letter": "C",
+          "text": "−1 ≤ x ≤ 3"
+        },
+        {
+          "letter": "D",
+          "text": "−1 < x < 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘x > 1 অথবা x < −2’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-219",
+      "questionText": "6, 5, 3, 2 সংখ্যাগুলোর পরিমিত ব্যবধান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√2.5"
+        },
+        {
+          "letter": "B",
+          "text": "2.5"
+        },
+        {
+          "letter": "C",
+          "text": "√5"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘√2.5’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-220",
+      "questionText": "যদি P(A) = 0.8; P(B) = 0.7 এবং P(A∩B) = 0.14 হয়, তবে P(A|B) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8/7"
+        },
+        {
+          "letter": "B",
+          "text": "1/5"
+        },
+        {
+          "letter": "C",
+          "text": "7/8"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1/5’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-221",
+      "questionText": "(2x² − 1/(4x))¹¹ এর বিস্তৃতিতে x⁷ এর সহগ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−231/8"
+        },
+        {
+          "letter": "B",
+          "text": "231"
+        },
+        {
+          "letter": "C",
+          "text": "231/4"
+        },
+        {
+          "letter": "D",
+          "text": "231/8"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−231/8’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-222",
+      "questionText": "y = 1/√(4 − x) ফাংশনটির ডোমেন ও রেঞ্জ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "−∞ < x ≤ 4; 0 ≤ y < ∞"
+        },
+        {
+          "letter": "B",
+          "text": "−∞ < x < 4; 0 < y < ∞"
+        },
+        {
+          "letter": "C",
+          "text": "−∞ < x < 4; 0 ≤ y < ∞"
+        },
+        {
+          "letter": "D",
+          "text": "−∞ < x ≤ 4; 0 < y < ∞"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘−∞ < x < 4; 0 < y < ∞’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-223",
+      "questionText": "f: x → x + 3 এবং g: x → x² + 3x + 4 হলে gof(0) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "22"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘22’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-224",
+      "questionText": "y = x² − 1 ফাংশনটির Optimal value কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "−1"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘−1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-225",
+      "questionText": "1 + i কোনো দ্বিঘাত সমীকরণের একটি মূল হলে সমীকরণটি হবে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x² − 2x + 2 = 0"
+        },
+        {
+          "letter": "B",
+          "text": "x² − 3x + 3 = 0"
+        },
+        {
+          "letter": "C",
+          "text": "x² + x = 0"
+        },
+        {
+          "letter": "D",
+          "text": "x² − 4x + 4 = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘x² − 2x + 2 = 0’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-226",
+      "questionText": "lim(x→∞) √(x² + 2x)/(−x) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "−1"
+        },
+        {
+          "letter": "C",
+          "text": "−∞"
+        },
+        {
+          "letter": "D",
+          "text": "∞"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘−1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-227",
+      "questionText": "b = 6î + 7ĵ − 6k̂ ভেক্টর বরাবর a = 2î − 2ĵ + k̂ ভেক্টরের উপাংশ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(8/121) b"
+        },
+        {
+          "letter": "B",
+          "text": "−(8/121) b"
+        },
+        {
+          "letter": "C",
+          "text": "(8/121) a"
+        },
+        {
+          "letter": "D",
+          "text": "−(8/121) a"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘−(8/121) b’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-228",
+      "questionText": "যদি x² = 5y² + sin y হয়, তাহলে dy/dx কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2x/(cos y + 10y)"
+        },
+        {
+          "letter": "B",
+          "text": "2x/(sin y + 10y)"
+        },
+        {
+          "letter": "C",
+          "text": "10y/(cos y + 2x)"
+        },
+        {
+          "letter": "D",
+          "text": "5/sin y"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘2x/(cos y + 10y)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-229",
+      "questionText": "(1 + i)²/(1 − i)⁴ জটিল সংখ্যাটির আর্গুমেন্ট হবে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π"
+        },
+        {
+          "letter": "B",
+          "text": "−π"
+        },
+        {
+          "letter": "C",
+          "text": "π/2"
+        },
+        {
+          "letter": "D",
+          "text": "−π/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−π/2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-230",
+      "questionText": "y = x² এবং y = 2x দ্বারা আবদ্ধ এলাকার ক্ষেত্রফল কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 বর্গ একক"
+        },
+        {
+          "letter": "B",
+          "text": "3 বর্গ একক"
+        },
+        {
+          "letter": "C",
+          "text": "4/3 বর্গ একক"
+        },
+        {
+          "letter": "D",
+          "text": "3/4 বর্গ একক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘4/3 বর্গ একক’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-231",
+      "questionText": "16x² − 9y² = 144 একটি অধিবৃত্তের সমীকরণ। অধিবৃত্তটির উৎকেন্দ্রিকতা নিচের কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4/3"
+        },
+        {
+          "letter": "B",
+          "text": "5/3"
+        },
+        {
+          "letter": "C",
+          "text": "7/3"
+        },
+        {
+          "letter": "D",
+          "text": "8/3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘5/3’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-232",
+      "questionText": "দুইটি সমান বলের লব্ধি যদি দ্বিতীয়টির সমান হয়, তবে বলদ্বয়ের অন্তর্ভুক্ত কোণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "60°"
+        },
+        {
+          "letter": "B",
+          "text": "90°"
+        },
+        {
+          "letter": "C",
+          "text": "120°"
+        },
+        {
+          "letter": "D",
+          "text": "180°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘120°’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-233",
+      "questionText": "∫₀¹ x dx/(1 + x⁴) = A হলে, A এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "π/3"
+        },
+        {
+          "letter": "B",
+          "text": "π/4"
+        },
+        {
+          "letter": "C",
+          "text": "π/8"
+        },
+        {
+          "letter": "D",
+          "text": "π/12"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘π/8’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-234",
+      "questionText": "P + Q = [[3, −1], [−4, 2]] এবং P − Q = [[5, 7], [6, −2]] হলে, Q এর মান কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "[[4, 3], [1, 0]]"
+        },
+        {
+          "letter": "B",
+          "text": "[[−1, −4], [−5, 2]]"
+        },
+        {
+          "letter": "C",
+          "text": "[[1, 4], [5, −2]]"
+        },
+        {
+          "letter": "D",
+          "text": "[[−2, −8], [−10, 4]]"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘[[−1, −4], [−5, 2]]’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-235",
+      "questionText": "√5 একক বিশিষ্ট দুইটি সমান বলের অন্তর্ভুক্ত কোণ 120° হলে, এদের লব্ধি কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2√5"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "3√5"
+        },
+        {
+          "letter": "D",
+          "text": "√5"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘√5’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-236",
+      "questionText": "2x³ − 5x + 3 = 0 সমীকরণের মূলগুলো α, β, γ হলে (β+γ)(γ+α)(α+β) এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "−3"
+        },
+        {
+          "letter": "C",
+          "text": "3/2"
+        },
+        {
+          "letter": "D",
+          "text": "−3/2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘3/2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-237",
+      "questionText": "tanθ = 3/4 হলে, (sinθ − cosθ)/(sinθ + cosθ) এর মান কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "1/7"
+        },
+        {
+          "letter": "C",
+          "text": "−1/7"
+        },
+        {
+          "letter": "D",
+          "text": "−7"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘−1/7’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-238",
+      "questionText": "|z − 3| = 1 দ্বারা প্রকাশিত বৃত্তের কেন্দ্র ও ব্যাসার্ধ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(5, 0), 3 একক"
+        },
+        {
+          "letter": "B",
+          "text": "(0, 0), 1 একক"
+        },
+        {
+          "letter": "C",
+          "text": "(3, 0), 1 একক"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘(3, 0), 1 একক’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-239",
+      "questionText": "x − y − 6 = 0 এবং 3x − 8y + 3 = 0 রেখার ছেদবিন্দুগামী যা মূলবিন্দু দিয়ে যায়, এরূপ রেখার সমীকরণ হল –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "x − y"
+        },
+        {
+          "letter": "B",
+          "text": "3x − 8y = 0"
+        },
+        {
+          "letter": "C",
+          "text": "y = mx + c"
+        },
+        {
+          "letter": "D",
+          "text": "7x − 17y = 0"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘7x − 17y = 0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-240",
+      "questionText": "সমপরিমাণ তিনটি বল পরস্পর 120° কোণে কোন বিন্দুতে ক্রিয়া করলে লব্ধি বল হবে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3P"
+        },
+        {
+          "letter": "B",
+          "text": "∞"
+        },
+        {
+          "letter": "C",
+          "text": "0"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘0’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-241",
+      "questionText": "tan²x + sec²x = 3 হলে x-এর মান হবে –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "nπ ± π/4"
+        },
+        {
+          "letter": "B",
+          "text": "π/4"
+        },
+        {
+          "letter": "C",
+          "text": "nπ"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘nπ ± π/4’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-084",
+      "questionText": "নীচের গাণিতিক বক্তব্য দুটো সঠিক কিনা যাচাই করে উত্তর দাও।ক. 10% বাড়ানোর পরে আবার ১% বাড়ানো হলে যা পাওয়া যায় সেটা শুরুতে 15% বাড়ানোর সমতুল্য। খ. একটা বৃত্তের ব্যাসার্ধকে দ্বিগুণ করলে তার ক্ষেত্রফলের সাথে পরিধির যে অনুপাত সেটা দ্বিগুণ হয়।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক ও খ উভয়ই সঠিক"
+        },
+        {
+          "letter": "B",
+          "text": "ক সঠিক, খ ভুল"
+        },
+        {
+          "letter": "C",
+          "text": "খ সঠিক, ক ভুল"
+        },
+        {
+          "letter": "D",
+          "text": "ক ও খ উভয়ই ভুল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘খ সঠিক, ক ভুল’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-085",
+      "questionText": "একটা কাজ সফলভাবে করতে পারার জন্য তোমাকে 5 টাকা দেয়া হল। পরবর্তিতে প্রতিটা সফলভাবে করা কাজের জন্য তার ঠিক আগের কাজের পারিশ্রমিকের দ্বিগুণ করে দেয়া হল। দশম কাজটা সফলভাবে করলে তুমি কত টাকা পাবে।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5120 টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "250 টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "2560 টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "100 টাকা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2560 টাকা’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-086",
+      "questionText": "যদি f(x)=4^x হয়, তবে f(x + 1) - f(x) এর মান কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2f(x)"
+        },
+        {
+          "letter": "B",
+          "text": "4f(x)"
+        },
+        {
+          "letter": "C",
+          "text": "3f(x)"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘3f(x)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-087",
+      "questionText": "y=2x² + e^sinx হলে dy/dt= ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4x"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "1"
+        },
+        {
+          "letter": "D",
+          "text": "4x + cos xe^sinx"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘0’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-088",
+      "questionText": "একটি বর্গের পরিসীমা 20 হলে এর 4 গুণ ক্ষেত্রফল বিশিষ্ট একটি বর্গের পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100"
+        },
+        {
+          "letter": "B",
+          "text": "40"
+        },
+        {
+          "letter": "C",
+          "text": "20"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘40’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-089",
+      "questionText": "e^x এর সাপেক্ষে e^5x এর অন্তরীকরণ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "e^5x"
+        },
+        {
+          "letter": "B",
+          "text": "5e^4x"
+        },
+        {
+          "letter": "C",
+          "text": "e^x"
+        },
+        {
+          "letter": "D",
+          "text": "5e^5x"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘5e^4x’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-090",
+      "questionText": "(4,3) কেন্দ্র ও 7 ব্যাসার্ধ বিশিষ্ট বৃত্তটির পরিধির উপর কোন বিন্দুটি অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(3,3)"
+        },
+        {
+          "letter": "B",
+          "text": "(4,-4)"
+        },
+        {
+          "letter": "C",
+          "text": "(3,4)"
+        },
+        {
+          "letter": "D",
+          "text": "(3,-4)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘(4,-4)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-091",
+      "questionText": "দশমিক বা ডেসিম্যাল সংখ্যা হিসেবে 2²⁰²⁴×5²⁰²⁶ গুণফলটির সবগুলো অঙ্ক বা ডিজিট যোগ করলে কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "7"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘7’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-092",
+      "questionText": "বাস্তব সংখ্যা x এর জন্য secx - tan x = 2 হলে, sec x + tan x =?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.3"
+        },
+        {
+          "letter": "B",
+          "text": "0.4"
+        },
+        {
+          "letter": "C",
+          "text": "0.5"
+        },
+        {
+          "letter": "D",
+          "text": "0.1"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘0.5’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-028",
+      "questionText": "যদি x⃗ = 2i^ + 4j^ - 6k^ , y⃗ =3i^+ 5j^ -7 k^ হয়, তবে y⃗ ভেক্টরের উপর x⃗ ভেক্টরের স্কেলার অভিক্ষেপ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "68/(√83)"
+        },
+        {
+          "letter": "B",
+          "text": "-68/(√83)"
+        },
+        {
+          "letter": "C",
+          "text": "68/83"
+        },
+        {
+          "letter": "D",
+          "text": "-68/83"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘68/(√83)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-029",
+      "questionText": "মূলবিন্দুগামী এবং x- অক্ষের ধনাত্মক দিকের সাথে 60° কোণ উৎপন্নকারী সরলরেখার সমীকরণ-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√3 x - y = 0"
+        },
+        {
+          "letter": "B",
+          "text": "√3 y - x = 0"
+        },
+        {
+          "letter": "C",
+          "text": "y + √3 x = 0"
+        },
+        {
+          "letter": "D",
+          "text": "√3 y + x = 0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√3 x - y = 0’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-030",
+      "questionText": "যদি A এবং B দুটি ঘটনা এবং P(A) = 0.7, P(B) = 0.4 ও P( A ∪ B) = 0.8 হয়, তাহলে P( A ∩ B) মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.3"
+        },
+        {
+          "letter": "B",
+          "text": "1.0"
+        },
+        {
+          "letter": "C",
+          "text": "0.8"
+        },
+        {
+          "letter": "D",
+          "text": "0.1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘0.3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-031",
+      "questionText": "(3x²-1/x)¹⁴ এর বিস্তৃতিতে কততম পদে x¹⁰ পাওয়া যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 তম"
+        },
+        {
+          "letter": "B",
+          "text": "6 তম"
+        },
+        {
+          "letter": "C",
+          "text": "7 তম"
+        },
+        {
+          "letter": "D",
+          "text": "8 তম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এখানে সঠিক উত্তর ‘7 তম’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-032",
+      "questionText": "যদি 5y = x + 50 রেখাটি y²=4ax পরাবৃত্তের একটি স্পর্শক হয়, তবে তার ফোকাস হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(1,0)"
+        },
+        {
+          "letter": "B",
+          "text": "(2,0)"
+        },
+        {
+          "letter": "C",
+          "text": "(5,0)"
+        },
+        {
+          "letter": "D",
+          "text": "(10, 0)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(2,0)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-033",
+      "questionText": "y=1/x হলে y এর 18 তম অন্তরীকরণ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(18!)/x¹⁹"
+        },
+        {
+          "letter": "B",
+          "text": "(19!)/x²⁰"
+        },
+        {
+          "letter": "C",
+          "text": "(18!)/x²⁸"
+        },
+        {
+          "letter": "D",
+          "text": "কোনটিই নয়"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(18!)/x¹⁹’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-034",
+      "questionText": "kx²+8x+(k+2)=0 এর মূলদ্বয়ের যোগফল ও গুণফল সমান হলে k এর মান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10"
+        },
+        {
+          "letter": "B",
+          "text": "- 10"
+        },
+        {
+          "letter": "C",
+          "text": "6"
+        },
+        {
+          "letter": "D",
+          "text": "- 6"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘- 10’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-035",
+      "questionText": "A = [[1 2; 3 4]], B = [[1 4 7; 2 5 6]], C = [[1; 2; 3]] হলে (AB)C ম্যাট্রিক্সের মাত্রা হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 × 1"
+        },
+        {
+          "letter": "B",
+          "text": "2 × 3"
+        },
+        {
+          "letter": "C",
+          "text": "3 × 1"
+        },
+        {
+          "letter": "D",
+          "text": "3 × 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘2 × 1’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-036",
+      "questionText": "x²+y²-6y+5=0 বৃত্তে x = 2 সরলরেখাটি একটি-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাসার্ধ"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যাস"
+        },
+        {
+          "letter": "C",
+          "text": "জ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "স্পর্শক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘স্পর্শক’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-684",
+      "questionText": "২,১,১/২,১/৪ . . . . . . . এই সিরিজটির পরবর্তী সংখ্যা কী। হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/৩"
+        },
+        {
+          "letter": "B",
+          "text": "১/৮"
+        },
+        {
+          "letter": "C",
+          "text": "২/৮"
+        },
+        {
+          "letter": "D",
+          "text": "১/১৬"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘১/৮’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-614",
+      "questionText": "একটি ঘড়িতে যখন ৩ : ১৫ বাজে তখন ঘণ্টা ও মিনিটের কাঁটা কত ডিগ্রি কোণ উৎপন্ন করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭.৫ ডিগ্রি"
+        },
+        {
+          "letter": "B",
+          "text": "১৫ ডিগ্রি"
+        },
+        {
+          "letter": "C",
+          "text": "৩০ ডিগ্রি"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫ ডিগ্রি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘৭.৫ ডিগ্রি’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-386",
+      "questionText": "63 is to 7 as 9 is to ...?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "27"
+        },
+        {
+          "letter": "B",
+          "text": "5"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-387",
+      "questionText": "A sequence is given: 2, 6, 12, 20 …………. Find the next term.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "22"
+        },
+        {
+          "letter": "C",
+          "text": "28"
+        },
+        {
+          "letter": "D",
+          "text": "26"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘30’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-388",
+      "questionText": "In a triangle, two angles are 45° and 55° Find the third angle.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "80°"
+        },
+        {
+          "letter": "B",
+          "text": "20°"
+        },
+        {
+          "letter": "C",
+          "text": "45°"
+        },
+        {
+          "letter": "D",
+          "text": "10°"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘80°’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-389",
+      "questionText": "একটি নির্দিষ্ট কোম্পানীতে মোট কর্মচারীর মধ্যে ২৪০ জন পুরুষ। যদি প্রতি ৮ জন কর্মচারীর মধ্যে ৫ জন পুরুষ কর্মচারী হয়, তাহলে মোট কর্মচারীর সংখ্যা কত হবে? (In a certain company, 240 of the employees are men. What is the total number of employees if 5 out of every 8 employees are men?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০ জন (150)"
+        },
+        {
+          "letter": "B",
+          "text": "৪০০ জন (400)"
+        },
+        {
+          "letter": "C",
+          "text": "২৪০ জন (240)"
+        },
+        {
+          "letter": "D",
+          "text": "৩৮৪ জন (384)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৩৮৪ জন (384)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-390",
+      "questionText": "২ জন কর্মী ৫ দিনে করতে পারে ১টি কাজের অর্ধাংশ। ২ দিনে সম্পূর্ণ কাজটি শেষ করতে কতজন কর্মীর প্রয়োজন?(Two workers can finish half of a job in 5 days. In order to finish the job in 2 days, how many workers are needed?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০ (10)"
+        },
+        {
+          "letter": "B",
+          "text": "৮ (8)"
+        },
+        {
+          "letter": "C",
+          "text": "৫ (5)"
+        },
+        {
+          "letter": "D",
+          "text": "৪ (4)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘১০ (10)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-391",
+      "questionText": "যদি একটি ইটের দৈর্ঘ্য ১০ ইঞ্চি, প্রস্থ ৫ ইঞ্চি, এবং উচ্চতা ৩ ইঞ্চি হয়, তবে ১০ ফুট লম্বা, ৯ ফুট উঁচু, এবং ১০ ইঞ্চি চওড়া একটি দেয়াল করতে কতগুলো ইট লাগবে? (If the length of a brick is 10 inches, width 5 inches, and height 3 inches, then how many bricks are necessary to build a wall of 10 feet long, 9 feet high, and 10 inches in thickness?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮০ (180)"
+        },
+        {
+          "letter": "B",
+          "text": "৩৬০ (360)"
+        },
+        {
+          "letter": "C",
+          "text": "৭২০ (720)"
+        },
+        {
+          "letter": "D",
+          "text": "৮৬৪ (864)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘৮৬৪ (864)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-392",
+      "questionText": "একটি মাঠের দৈর্ঘ্য ও প্রস্থের অনুপাত হলো ৫ : ৩। যদি মাঠের প্রস্থ ৪২ মিটার হয়, তাহলে দৈর্ঘ্য হলো- (Length and width of a field are in the ratio 5 : 3. If the width of the field is 42m, then its length is -)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০মিটার (100m)"
+        },
+        {
+          "letter": "B",
+          "text": "৮০মিটার (80m)"
+        },
+        {
+          "letter": "C",
+          "text": "৫০মিটার (50m)"
+        },
+        {
+          "letter": "D",
+          "text": "৭০ মিটার (70m)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৭০ মিটার (70m)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-393",
+      "questionText": "৪০টি আর্টিকেলের ক্রয় মূল্য X সংখ্যক আর্টিকেলের বিক্রয় মূল্যের সমান। যদি লাভের হার ক্রয়মূল্যের ২৫% হয়, তবে X এর মান হবে-(The purchase price of 40 articles is the same as the selling price of X articles. If the profit is 25% of the purchase price, then the value of X is-)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫ (15 )"
+        },
+        {
+          "letter": "B",
+          "text": "৩২ (32)"
+        },
+        {
+          "letter": "C",
+          "text": "১৮ (18)"
+        },
+        {
+          "letter": "D",
+          "text": "২৫ (25)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৩২ (32)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-394",
+      "questionText": "২০টি সংখ্যার গড় '০'। ঐ সংখ্যা গুলোর মধ্যে সর্বোচ্চ কয়টি সংখ্যা শূণ্যের চাইতে বড় হতে পারে?(The average of 20 numbers is zero. Of them, at the most, how many may be greater than zero?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০ (0)"
+        },
+        {
+          "letter": "B",
+          "text": "১ (1)"
+        },
+        {
+          "letter": "C",
+          "text": "১০ (10)"
+        },
+        {
+          "letter": "D",
+          "text": "১৯ (19)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তরটি হলো ‘১৯ (19)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-395",
+      "questionText": "একজন লোক মূলধনের ১/৩ অংশ ৭% লাভে, ১/৪ অংশ ৮% লাভে, এবং অবশিষ্টাংশ ১০% লাভে বিনিয়োগ করে। যদি লোকটির বার্ষিক লাভ ৫৬১ টাকা হয়, তাহলে মূলধন হবে-(A man invested 1/3 rd of capital at 7%, 1/4 th at 8%, and the rest at 10% profit. If his annual profit is TK 561, then capital is -)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬,৬০০ টাকা (TK 6,600)"
+        },
+        {
+          "letter": "B",
+          "text": "৬,৩০০ টাকা (TK 6,300)"
+        },
+        {
+          "letter": "C",
+          "text": "৬, ৮০০ টাকা (TK 6,800)"
+        },
+        {
+          "letter": "D",
+          "text": "৬,৫০০ টাকা (TK 6,500)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘৬,৬০০ টাকা (TK 6,600)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-396",
+      "questionText": "নির্দিষ্ট সংখ্যক শিক্ষার্থীর মধ্যে ৪৫ জন বাংলায় এবং ৪০ জন ইংরেজীতে পাশ করেছে। ৩৫ জন উভয় বিষয়ে পাশ করেছে এবং ৫ জন উভয় বিষয়ে ফেল করেছে। মোট শিক্ষার্থী সংখ্যা কত ছিল?(Among specific number of students, 45 passed in Bengali and 40 passed in English. 35 passed in both subjects whereas 5 failed in both subjects. What was the total number of students?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ জন (40)"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ জন (50)"
+        },
+        {
+          "letter": "C",
+          "text": "৫৫ জন (55)"
+        },
+        {
+          "letter": "D",
+          "text": "৮৫ জন (85)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৫৫ জন (55)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-397",
+      "questionText": "৫০ টাকা দরে ৪২ লিটার দুধের সাথে ৭০ টাকা দরে ২৮ লিটার দুধ মিশ্রণ করে। মিশ্রিত দুধের গড় দর হবে-(42 litres of milk at TK 50 per litre is mixed with 28 litres of milk at TK 70 per litre. Find out the average price of the mixture-)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬৮ টাকা (TK 68)"
+        },
+        {
+          "letter": "B",
+          "text": "৫৮ টাকা (TK 58)"
+        },
+        {
+          "letter": "C",
+          "text": "৭৮ টাকা (TK 78)"
+        },
+        {
+          "letter": "D",
+          "text": "৫৬ টাকা (TK 56)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৫৮ টাকা (TK 58)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-398",
+      "questionText": "একটি নির্বাচনে ২ প্রার্থীর মধ্যে একজন মোট বৈধ ভোটের ৬৫% পায়। মোট ভোটের ২০% অবৈধ ভোট। যদি মোট ভোটের সংখ্যা ৭,৫০০ হয়, তবে অপর প্রার্থীর বৈধ ভোটের সংখ্যা -(In an election between two candidates, one got 65% of the total valid votes. 20% of the votes were invalid. If the total number of votes was 7,500, the number of valid votes that the other candidate got was -)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২,১০০ (2,100)"
+        },
+        {
+          "letter": "B",
+          "text": "২,৯০০ (2,900)"
+        },
+        {
+          "letter": "C",
+          "text": "৩,০০০ (3,000)"
+        },
+        {
+          "letter": "D",
+          "text": "৩,১০০ (3,100)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘২,১০০ (2,100)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-399",
+      "questionText": "এক ব্যক্তি বাৎসরিক ১২% সরল সুদে ব্যাংক থেকে ঋণ নেয়। তাকে ৩ বছর পর সুদ বাবদ ৭,২০০ টাকা পরিশোধ করতে হয়। তার ঋণকৃত আসল টাকার পরিমানঃ -(A man took loan from a bank at the rate of 12% p.a. simple interest. After 3 years he had to pay TK 7,200 as interest only for the period. The principal amount borrowed by him was -)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২,০০০ (TK 2,000)"
+        },
+        {
+          "letter": "B",
+          "text": "১০,০০০ (TK 10,000)"
+        },
+        {
+          "letter": "C",
+          "text": "১৫,০০০ (TK 15,000)"
+        },
+        {
+          "letter": "D",
+          "text": "২০,০০০ (TK 20,000)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘২০,০০০ (TK 20,000)’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-400",
+      "questionText": "X এবং Y দুইজন দর্জিকে তাদের নিয়োগকর্তা সপ্তাহে মোট ১,১০০ টাকা প্রদান করে। যদি x কে এর ১২০% পরিশোধ করা হয়, তবে কে সাপ্তাহিক কত টাকা প্রদান করা হয়?(Two tailors, X and Y, are paid a total of TK. 1,100 per week by their employer. If X is paid 120% of the sum paid to Y, how much is Y paid per week?)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০০ টাকা (TK 200)"
+        },
+        {
+          "letter": "B",
+          "text": "৫০০ টাকা (TK 500)"
+        },
+        {
+          "letter": "C",
+          "text": "৩০০ টাকা (TK 300)"
+        },
+        {
+          "letter": "D",
+          "text": "৪০০ টাকা (TK 400)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৫০০ টাকা (TK 500)’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-401",
+      "questionText": "A এবং B, ৩ : ২ অনুপাতে ১ টি ব্যবসায় বিনিয়োগ করে। যদি লাভের ৫% দাতব্য খাতে চলে যায়, তবে A এর লাভের পরিমাণ ৮৫৫ টাকা। ব্যবসায়ের মোট লাভের পরিমাণ-(A and B invest in a business in the ratio 3 : 2. If 5% of the total profit goes to charity and A's share is TK 855, Then the total profit is -)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১,৪২৫ টাকা (TK 1,425)"
+        },
+        {
+          "letter": "B",
+          "text": "১,৫০০ টাকা (TK 1,500)"
+        },
+        {
+          "letter": "C",
+          "text": "১,৫৩৭.৫০ টাকা (TK 1,537.50)"
+        },
+        {
+          "letter": "D",
+          "text": "১,৫৭৬ টাকা (TK 1,576)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘১,৫০০ টাকা (TK 1,500)’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-478",
+      "questionText": "(1, 4) এবং (9, 12) বিন্দুদ্বয়ের সংযোজক রেখা যে বিন্দুতে 3 : 5 অনুপাতে অন্তর্বিভক্ত হয় তার স্থানাঙ্ক",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(7, 4)"
+        },
+        {
+          "letter": "B",
+          "text": "(4, 7)"
+        },
+        {
+          "letter": "C",
+          "text": "(5, 8)"
+        },
+        {
+          "letter": "D",
+          "text": "(8, 5)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘(4, 7)’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-479",
+      "questionText": "x²-y²=2অধিবৃত্তের ফোকাসম্বয়ের মধ্যবর্তী দূরত্ব কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4"
+        },
+        {
+          "letter": "B",
+          "text": "4√2"
+        },
+        {
+          "letter": "C",
+          "text": "2"
+        },
+        {
+          "letter": "D",
+          "text": "2√2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘4’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-480",
+      "questionText": "5x² - 5x + 6 = 0 সমীকরণের মূলদ্বয় হবে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাস্তব ও সমান"
+        },
+        {
+          "letter": "B",
+          "text": "বাস্তব ও অসমান"
+        },
+        {
+          "letter": "C",
+          "text": "জটিল ও সমান"
+        },
+        {
+          "letter": "D",
+          "text": "জটিল ও অসমান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘জটিল ও অসমান’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-481",
+      "questionText": "স্থিরাবস্থা হতে সমত্বরণে চলমান একটি কণা 4 সেকেন্ডে 16 মিটার দূরত্ব অতিক্রম করে। পঞ্চম সেকেন্ডে কণাটি কত দূরত্ব অতিক্রম করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9 মিটার"
+        },
+        {
+          "letter": "B",
+          "text": "11 মিটার"
+        },
+        {
+          "letter": "C",
+          "text": "18 মিটার"
+        },
+        {
+          "letter": "D",
+          "text": "22 মিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘9 মিটার’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-482",
+      "questionText": "যদি [[2 x - 3 x - 2; 3 -2 -1; 4 -1 -5]] একটি প্রতিসম ম্যাট্রিক্স হয়, তাহলে x-এর মান হবে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘6’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-483",
+      "questionText": "(2x-1/x)⁸ - এর বিস্তৃতিতে মধ্যপদটি হলো",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8C₄×2⁴"
+        },
+        {
+          "letter": "B",
+          "text": "-8C₄×2⁴×x⁴"
+        },
+        {
+          "letter": "C",
+          "text": "8C₄"
+        },
+        {
+          "letter": "D",
+          "text": "8C₄×2⁵x"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘8C₄×2⁴’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-484",
+      "questionText": "lim(x→0) (cosx-1)/x²=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "-1"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "-1/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘-1/2’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-485",
+      "questionText": "একটি পক্ষপাতহীন ছক্কা নিক্ষেপ করলে মৌলিক সংখ্যা উঠার সম্ভাবনা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/2"
+        },
+        {
+          "letter": "B",
+          "text": "1/6"
+        },
+        {
+          "letter": "C",
+          "text": "1/3"
+        },
+        {
+          "letter": "D",
+          "text": "2/3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1/2’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-486",
+      "questionText": "(sin75°+sin15°)/(sin75°-sin15°)=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "1/2"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "1/(√3)"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘√3’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-487",
+      "questionText": "x²+y²+2kx+8y+c=0 বৃত্তটি উভয় অক্ষকে স্পর্শ করলে -এর মান কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "-4"
+        },
+        {
+          "letter": "D",
+          "text": "-16"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এখানে সঠিক উত্তর ‘16’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-488",
+      "questionText": "y=e^(ln(ln x)) হলে dy/dx এর মান হবে",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/(ln x)"
+        },
+        {
+          "letter": "B",
+          "text": "1/x"
+        },
+        {
+          "letter": "C",
+          "text": "e^(ln(ln x))"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটাই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1/x’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-489",
+      "questionText": "যদি x = t² এবং y = t³ হয় তবে d²y/dx²এর মান",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3/2"
+        },
+        {
+          "letter": "B",
+          "text": "3/4t"
+        },
+        {
+          "letter": "C",
+          "text": "3/2t"
+        },
+        {
+          "letter": "D",
+          "text": "3/4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘3/4t’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-490",
+      "questionText": "একটি আয়াতাকার ঘরের দৈর্ঘ্য বিস্তারের দ্বিগুণ। এর ক্ষেত্রফল ৫১২ বর্গমিটার হলে পরিসীমা কত মিটার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯২"
+        },
+        {
+          "letter": "B",
+          "text": "৯৪"
+        },
+        {
+          "letter": "C",
+          "text": "৯৬"
+        },
+        {
+          "letter": "D",
+          "text": "৯৮"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘৯৬’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-491",
+      "questionText": "৮৮০-এর তিন-চতুর্থাংশের এক-দশমাংশের অর্ধেক কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৫"
+        },
+        {
+          "letter": "B",
+          "text": "৩৩"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘৩৩’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-492",
+      "questionText": "মোহন ও সোহানের বর্তমান বয়সের অনুপাত ২ : ৩ এবং তাদের বয়সের পার্থক্য ১২ বছর। সোহানের বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪"
+        },
+        {
+          "letter": "B",
+          "text": "২৮"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৪২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘৩৬’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-493",
+      "questionText": "হামিদ ফাহিমকে ১১০টি মার্বেল এবং জামালকে ৭৫টি মার্বেল দেওয়ার পর তার কাছে ৩১৫টি মার্বেল ছিল। হামিদ শতকরা কত ভাগ মার্কেল এ দু'জনকে দিয়ে দিয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩০"
+        },
+        {
+          "letter": "B",
+          "text": "৩৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪২"
+        },
+        {
+          "letter": "D",
+          "text": "৪৫"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৩৭’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-494",
+      "questionText": "৩০ মিনিট এক দিনের কত ভগ্নাংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১/১২০"
+        },
+        {
+          "letter": "B",
+          "text": "১/৬০"
+        },
+        {
+          "letter": "C",
+          "text": "১/৪৮"
+        },
+        {
+          "letter": "D",
+          "text": "১/২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তরটি হলো ‘১/৪৮’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-425",
+      "questionText": "৫০ জন ছাত্রের গড় CGPA ৪.৬০ এবং ৪০ জন ছাত্রীর গড় CGPA ৪.৭২। এই ৯০ জন ছাত্র-ছাত্রীর গড় CGPA কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪.৬৬"
+        },
+        {
+          "letter": "B",
+          "text": "৪.৬৫"
+        },
+        {
+          "letter": "C",
+          "text": "৪.৬০"
+        },
+        {
+          "letter": "D",
+          "text": "৪.৬৮"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৪.৬৫’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-426",
+      "questionText": "০.০০১÷০.১×০.১=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০.১"
+        },
+        {
+          "letter": "B",
+          "text": "০.০০১"
+        },
+        {
+          "letter": "C",
+          "text": "০.০০০১"
+        },
+        {
+          "letter": "D",
+          "text": "১.০"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘০.০০১’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-427",
+      "questionText": "পিতা ও পুত্রের বয়সের সমষ্টি ৬০ বছর। ৫ বছর পূর্বে পিতার বয়স পুত্রের বয়সের ৪ গুণ ছিল। পিতার বর্তমান বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪০ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "৪৫ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "৫০ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "৫৫ বছর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এখানে সঠিক উত্তর ‘৪৫ বছর’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-428",
+      "questionText": "একটি দ্রব্য ৩৮০ টাকায় বিক্রয় করায় ২০ টাকা ক্ষতি হলো। ক্ষতির শতকরা হার কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8%"
+        },
+        {
+          "letter": "B",
+          "text": "৫%"
+        },
+        {
+          "letter": "C",
+          "text": "৬%"
+        },
+        {
+          "letter": "D",
+          "text": "৭%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘৫%’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-429",
+      "questionText": "ঢাকা থেকে চট্টগ্রামের দূরত্ব ২৪০ কি. মি.। একটি বাস ঘন্টায় ৬০ কি. মি. গতিতে গিয়ে ঘন্টায় ৪০ কি. মি. গতিতে ফিরে এল। বাসটির গড় গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৮ কি. মি./ঘন্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫০ কি. মি./ঘন্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৫২ কি. মি./ঘন্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৫৪ কি. মি./ঘন্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘৪৮ কি. মি./ঘন্টা’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-430",
+      "questionText": "4 × C(n, 5) = 9 × C(n-1, 5) হলে, n-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘9’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-431",
+      "questionText": "TEXTBOOK শব্দটি থেকে ৪টি অক্ষর কতভাবে নির্বাচন করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "24"
+        },
+        {
+          "letter": "C",
+          "text": "40"
+        },
+        {
+          "letter": "D",
+          "text": "36"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘36’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-432",
+      "questionText": "tan20°+tan25°+tan20°.tan25°=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "√3"
+        },
+        {
+          "letter": "D",
+          "text": "1/(√3)"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-433",
+      "questionText": "(4, 0) বিন্দু হতে x²+y²=9 বৃত্তের উপর অঙ্কিত স্পর্শকের দৈর্ঘ্য কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "√7 একক"
+        },
+        {
+          "letter": "B",
+          "text": "√6 একক"
+        },
+        {
+          "letter": "C",
+          "text": "√17 একক"
+        },
+        {
+          "letter": "D",
+          "text": "√11 একক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘√7 একক’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-434",
+      "questionText": "A =[[1 2; 2 5]], B =[[1 2 4; 2 5 6]] এবং C = [[1; 4; 7]] হলে ABC ম্যাট্রিক্সের মাত্রা হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2 × 3"
+        },
+        {
+          "letter": "B",
+          "text": "2 × 1"
+        },
+        {
+          "letter": "C",
+          "text": "3 × 2"
+        },
+        {
+          "letter": "D",
+          "text": "3 × 1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তরটি হলো ‘2 × 1’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-435",
+      "questionText": "lim(x→0) (e^x²-cosx)/x²=?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "2/3"
+        },
+        {
+          "letter": "D",
+          "text": "3/2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এখানে সঠিক উত্তর ‘3/2’। এই তথ্যটি মনে রাখলে পরীক্ষায় একই ধরনের প্রশ্ন সহজ হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-436",
+      "questionText": "x²+y²+6x+8y-75=0 বৃত্তটির ব্যাসার্ধ হলো -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "9"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "-10"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘10’। প্রশ্নটি মনোযোগ দিয়ে পড়লে এই উত্তরটিই মিলবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-437",
+      "questionText": "k-এর মান কত হলে A=[[k 8; 4 2k]] একটি সিঙ্গুলার ম্যাট্রিক্স হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "-4"
+        },
+        {
+          "letter": "B",
+          "text": "0"
+        },
+        {
+          "letter": "C",
+          "text": "±4"
+        },
+        {
+          "letter": "D",
+          "text": "4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘±4’। উত্তরটি মনে রাখো, একই বিষয়ের প্রশ্নে কাজে লাগবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-CU-438",
+      "questionText": "(4-5x²)^(-1/2) এর বিস্তৃতিতে x² -এর সহগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5/16"
+        },
+        {
+          "letter": "B",
+          "text": "- 5/16"
+        },
+        {
+          "letter": "C",
+          "text": "5/12"
+        },
+        {
+          "letter": "D",
+          "text": "- 5/12"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তরটি হলো ‘5/16’। অপশনগুলো যাচাই করে দেখলে এটিই ঠিক মনে হবে।",
+      "topic": "উচ্চতর গণিত",
+      "difficulty": "medium",
+      "source": ""
     }
   ]
 }

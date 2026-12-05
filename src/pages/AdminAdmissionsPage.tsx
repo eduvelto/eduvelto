@@ -25,7 +25,7 @@ const CATEGORIES: Array<{
 }> = [
   { id: 'university', tab: 'university', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission', subBn: 'ঢাবি, গুচ্ছ, বেসরকারি বিশ্ববিদ্যালয়…', subEn: 'DU, GST, Private University…', color: '#F1EAFB', glyph: '✦' },
   { id: 'medical', tab: 'medical', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission', subBn: 'MBBS, BDS, নার্সিং…', subEn: 'MBBS, BDS, Nursing…', color: '#FDECEC', glyph: '+' },
-  { id: 'engineering', tab: 'engineering', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission', subBn: 'বুয়েট, CKRUET…', subEn: 'BUET, CKRUET…', color: '#E3F2F0', glyph: '⚙' },
+  { id: 'engineering', tab: 'engineering', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission', subBn: 'বুয়েট, RUET, CUET, KUET…', subEn: 'BUET, RUET, CUET, KUET…', color: '#E3F2F0', glyph: '⚙' },
   { id: 'agriculture', tab: 'engineering', bn: 'কৃষি ভর্তি', en: 'Agriculture Admission', subBn: 'কৃষি বিশ্ববিদ্যালয়…', subEn: 'Agriculture University…', color: '#E7F6E7', glyph: '✿' },
   { id: 'other', tab: 'university', bn: 'অন্যান্য ভর্তি', en: 'Other Admission', subBn: 'কলেজ, পলিটেকনিক…', subEn: 'College, Polytechnic…', color: '#F1F1F1', glyph: '▦' },
 ];

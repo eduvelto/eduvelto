@@ -6,7 +6,7 @@
   "examBn": "ব্যাংক",
   "subject": "General Knowledge",
   "subjectBn": "সাধারণ জ্ঞান",
-  "count": 151,
+  "count": 270,
   "questions": [
     {
       "id": "JOBQ-D323",
@@ -2150,6 +2150,2679 @@
       "source": "BSCS Circular 348/2026 — Senior Officer (General), Job ID 26101; Preliminary MCQ syllabus (English 20, Bangla 20, Math 20, Banking 10, Analytical 20, ICT 10), erecruitment.bb.org.bd"
     },
     {
+      "id": "PYQ-BANK22BB-071",
+      "questionText": "Which of the following countries is the closest competitor of Bangladesh in the global RMG business?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "India"
+        },
+        {
+          "letter": "C",
+          "text": "Vietnam"
+        },
+        {
+          "letter": "D",
+          "text": "Cambodia"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্ব পোশাক ব্যবসায় বাংলাদেশের প্রধান প্রতিযোগী ভিয়েতনাম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-072",
+      "questionText": "Which on is the second-highest mountain on the earth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kanchenjunga"
+        },
+        {
+          "letter": "B",
+          "text": "Mount Everest"
+        },
+        {
+          "letter": "C",
+          "text": "K2"
+        },
+        {
+          "letter": "D",
+          "text": "Makalu"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পৃথিবীর দ্বিতীয় সর্বোচ্চ শৃঙ্গ K2।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-073",
+      "questionText": "1 kilogram is equal to ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.20 lbs"
+        },
+        {
+          "letter": "B",
+          "text": "2.50 lbs"
+        },
+        {
+          "letter": "C",
+          "text": "2.21 lbs"
+        },
+        {
+          "letter": "D",
+          "text": "1.50 lbs"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ কিলোগ্রাম ≈ ২.২১ পাউন্ড।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-074",
+      "questionText": "According to the ‘Global Zero Campaign’, all nuclear weapons will be dismantled by?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2025"
+        },
+        {
+          "letter": "B",
+          "text": "2040"
+        },
+        {
+          "letter": "C",
+          "text": "2030"
+        },
+        {
+          "letter": "D",
+          "text": "2050"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Global Zero Campaign অনুযায়ী ২০৩০ সালের মধ্যে সব পারমাণবিক অস্ত্র ধ্বংস করার লক্ষ্য।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-075",
+      "questionText": "What is the name of the currency of Ukraine?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ukrainian ruble"
+        },
+        {
+          "letter": "B",
+          "text": "Ukrainian euro"
+        },
+        {
+          "letter": "C",
+          "text": "Ukrainian hryvnia"
+        },
+        {
+          "letter": "D",
+          "text": "Ukrainian krona"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইউক্রেনের মুদ্রার নাম হ্রিভনিয়া।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-076",
+      "questionText": "How many times has the SAARC summit been held in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সার্ক শীর্ষ সম্মেলন বাংলাদেশে ৩ বার অনুষ্ঠিত হয়েছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-077",
+      "questionText": "Which country/countries are separated by the Radcliffe Line?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "India and Pakistan"
+        },
+        {
+          "letter": "B",
+          "text": "India and Bangladesh"
+        },
+        {
+          "letter": "C",
+          "text": "Pakistan and Bangladesh"
+        },
+        {
+          "letter": "D",
+          "text": "All of the above"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "র‍্যাডক্লিফ লাইন ভারত-পাকিস্তান ও ভারত-বাংলাদেশকে পৃথক করেছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-078",
+      "questionText": "Qatar is located in-?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Southern Asia"
+        },
+        {
+          "letter": "B",
+          "text": "Central Asia"
+        },
+        {
+          "letter": "C",
+          "text": "Western Asia"
+        },
+        {
+          "letter": "D",
+          "text": "Eastern Asia"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কাতার পশ্চিম এশিয়ায় অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-079",
+      "questionText": "The first all-Indian Emperor of ancient India was-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ashoka"
+        },
+        {
+          "letter": "B",
+          "text": "Harshavardhana"
+        },
+        {
+          "letter": "C",
+          "text": "Chandragupta Maurya"
+        },
+        {
+          "letter": "D",
+          "text": "Samudragupta"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "চন্দ্রগুপ্ত মৌর্য ছিলেন প্রাচীন ভারতের প্রথম সর্বভারতীয় সম্রাট।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-080",
+      "questionText": "Which of the following is/are Bretton Woods Institution/Institutions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IMF"
+        },
+        {
+          "letter": "B",
+          "text": "World Bank"
+        },
+        {
+          "letter": "C",
+          "text": "Both a and b"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "IMF ও বিশ্বব্যাংক—দুটোই ব্রেটন উডস প্রতিষ্ঠান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-081",
+      "questionText": "The headquarter of IDA is located in?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Washington, D.C"
+        },
+        {
+          "letter": "B",
+          "text": "New York, USA"
+        },
+        {
+          "letter": "C",
+          "text": "Geneva, Switzerland"
+        },
+        {
+          "letter": "D",
+          "text": "Paris, France"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IDA-র সদর দপ্তর ওয়াশিংটন ডি.সি.-তে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-082",
+      "questionText": "Which of the following is the hardest rock?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Granite"
+        },
+        {
+          "letter": "B",
+          "text": "Marble"
+        },
+        {
+          "letter": "C",
+          "text": "Diamond"
+        },
+        {
+          "letter": "D",
+          "text": "Quartz"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হীরা সবচেয়ে কঠিন শিলা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-083",
+      "questionText": "Which one is the top country in terms of per capita greenhouse gas emission?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "USA"
+        },
+        {
+          "letter": "C",
+          "text": "India"
+        },
+        {
+          "letter": "D",
+          "text": "Russia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাথাপিছু গ্রিনহাউস গ্যাস নির্গমনে শীর্ষে USA।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-084",
+      "questionText": "The first Indigo Revolt was introduced in which district of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Khulna"
+        },
+        {
+          "letter": "B",
+          "text": "Jashore"
+        },
+        {
+          "letter": "C",
+          "text": "Kushtia"
+        },
+        {
+          "letter": "D",
+          "text": "Rajshahi"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রথম নীল বিদ্রোহ যশোর জেলায় হয়েছিল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-085",
+      "questionText": "Who wins Ballon d’Or 2022?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lionel Messi"
+        },
+        {
+          "letter": "B",
+          "text": "Cristiano Ronaldo"
+        },
+        {
+          "letter": "C",
+          "text": "Karim Benzema"
+        },
+        {
+          "letter": "D",
+          "text": "Robert Lewandowski"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২২ সালের ব্যালন ডি’অর জিতেছেন করিম বেনজেমা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-086",
+      "questionText": "Who is not the Captain of the Football World Cup 2022 Team?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kylian Mbappé, Neymar"
+        },
+        {
+          "letter": "B",
+          "text": "Lionel Messi, Cristiano Ronaldo"
+        },
+        {
+          "letter": "C",
+          "text": "Luka Modric, Harry Kane"
+        },
+        {
+          "letter": "D",
+          "text": "Kevin De Bruyne, Mohamed Salah"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মেসি, রোনালদো, মদ্রিচ ও কেইন অধিনায়ক ছিলেন; এমবাপ্পে ও নেইমার অধিনায়ক ছিলেন না।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-087",
+      "questionText": "The Sustainable Development Goals (SDGs) consist of ___ goals.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "16"
+        },
+        {
+          "letter": "C",
+          "text": "17"
+        },
+        {
+          "letter": "D",
+          "text": "18"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "টেকসই উন্নয়ন লক্ষ্য (SDG) মোট ১৭টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-088",
+      "questionText": "The 7th March speech of Bangabandhu, the Father of the Nation, was recognized as part of the world’s documentary heritage by?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UNESCO"
+        },
+        {
+          "letter": "B",
+          "text": "UNICEF"
+        },
+        {
+          "letter": "C",
+          "text": "World Bank"
+        },
+        {
+          "letter": "D",
+          "text": "UNDP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধুর ৭ মার্চের ভাষণকে বিশ্ব প্রামাণ্য ঐতিহ্য হিসেবে স্বীকৃতি দিয়েছে ইউনেস্কো।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-089",
+      "questionText": "The famous Satire ‘Gulliver’s Travel’ was written by?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Charles Dickens"
+        },
+        {
+          "letter": "B",
+          "text": "Jonathan Swift"
+        },
+        {
+          "letter": "C",
+          "text": "Daniel Defoe"
+        },
+        {
+          "letter": "D",
+          "text": "William Shakespeare"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Gulliver’s Travel’ লিখেছেন জোনাথন সুইফট।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22BB-090",
+      "questionText": "COP-27 was held in?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paris, France"
+        },
+        {
+          "letter": "B",
+          "text": "Glasgow, UK"
+        },
+        {
+          "letter": "C",
+          "text": "Sharm el-Sheikh, Egypt"
+        },
+        {
+          "letter": "D",
+          "text": "Dubai, UAE"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "COP-27 অনুষ্ঠিত হয়েছিল মিসরের শার্ম এল-শেখে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Bangladesh Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK24OG-071",
+      "questionText": "BASIS stands for -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangladesh Authority of Software and Information Services"
+        },
+        {
+          "letter": "B",
+          "text": "Bangladesh Association of Software and Information Services"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh Association of Software and Initiation Services"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "BASIS-এর পূর্ণরূপ Bangladesh Association of Software and Information Services।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-072",
+      "questionText": "Which one of the following is true?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangladesh is a lower middle-income country"
+        },
+        {
+          "letter": "B",
+          "text": "Bangladesh is an upper middle-income country"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh is a low-income country"
+        },
+        {
+          "letter": "D",
+          "text": "Bangladesh is a high-income country"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ একটি নিম্ন-মধ্যম আয়ের দেশ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-073",
+      "questionText": "The Mona Lisa portrait was painted by Leonardo da Vinci in the -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15th century"
+        },
+        {
+          "letter": "B",
+          "text": "14th century"
+        },
+        {
+          "letter": "C",
+          "text": "16th century"
+        },
+        {
+          "letter": "D",
+          "text": "17th century"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোনা লিসা আঁকা হয়েছিল ১৬শ শতাব্দীতে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-074",
+      "questionText": "Who wrote the book Politics?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aristotle"
+        },
+        {
+          "letter": "B",
+          "text": "Socrates"
+        },
+        {
+          "letter": "C",
+          "text": "Plato"
+        },
+        {
+          "letter": "D",
+          "text": "Pythagoras"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Politics’ বইটি লিখেছেন অ্যারিস্টটল।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-075",
+      "questionText": "Pythagoras was a Greek -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Philosopher"
+        },
+        {
+          "letter": "B",
+          "text": "Mathematician"
+        },
+        {
+          "letter": "C",
+          "text": "Accountant"
+        },
+        {
+          "letter": "D",
+          "text": "a & b"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পিথাগোরাস গ্রিক দার্শনিক ও গণিতবিদ—দুটোই ছিলেন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-076",
+      "questionText": "What is the name of American-built spacecraft landed in the lunar's southern polar region on February 22, 2024?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apollo 17"
+        },
+        {
+          "letter": "B",
+          "text": "Odysseus"
+        },
+        {
+          "letter": "C",
+          "text": "Chandrayaan-3"
+        },
+        {
+          "letter": "D",
+          "text": "luna-25"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৪ সালের ২২ ফেব্রুয়ারি চাঁদের দক্ষিণ মেরু অঞ্চলে অবতরণ করা মার্কিন মহাকাশযানের নাম Odysseus।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-077",
+      "questionText": "GPT stands for-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "General Pre-trained Transformer"
+        },
+        {
+          "letter": "B",
+          "text": "Generative Program Technology"
+        },
+        {
+          "letter": "C",
+          "text": "Generative Process Technology"
+        },
+        {
+          "letter": "D",
+          "text": "Generative Pre-trained Transformer"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "GPT-এর পূর্ণরূপ Generative Pre-trained Transformer।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-078",
+      "questionText": "The people of Bangladesh bestowed the title of \"Bangabandhu\" on Sheikh Mujibur Rahman on-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "February 23, 1969"
+        },
+        {
+          "letter": "B",
+          "text": "February 20, 1969"
+        },
+        {
+          "letter": "C",
+          "text": "February 22, 1970"
+        },
+        {
+          "letter": "D",
+          "text": "February 23, 1968"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের জনগণ শেখ মুজিবুর রহমানকে ‘বঙ্গবন্ধু’ উপাধি দেয় ১৯৬৯ সালের ২৩ ফেব্রুয়ারি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-079",
+      "questionText": "The poem \"Shadhinota Tumi\" is written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kazi Nazrul Islam"
+        },
+        {
+          "letter": "B",
+          "text": "Ahmed Sofa"
+        },
+        {
+          "letter": "C",
+          "text": "Shamsur Rahman"
+        },
+        {
+          "letter": "D",
+          "text": "Rabindranath Tagore"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘স্বাধীনতা তুমি’ কবিতাটি লিখেছেন শামসুর রাহমান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-080",
+      "questionText": "Who is the fastest woman after winning 100-metre sprint titles of the 44th National Athletics Championship held in January, 2024?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tahmina Rahman"
+        },
+        {
+          "letter": "B",
+          "text": "Sonia Akhtar"
+        },
+        {
+          "letter": "C",
+          "text": "Sharifa Khatun"
+        },
+        {
+          "letter": "D",
+          "text": "Shirin Akhtar"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৪৪তম জাতীয় অ্যাথলেটিকস চ্যাম্পিয়নশিপে ১০০ মিটার স্প্রিন্ট জিতে দ্রুততম নারী হন শিরিন আখতার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-081",
+      "questionText": "New members of BRICS are-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Egypt, Iraq, Saudi Arabia, the United Arab Emirates, and Tunesia"
+        },
+        {
+          "letter": "B",
+          "text": "Egypt, Iran, Saudi Arabia, United Arab Emirates, and Ethiopia"
+        },
+        {
+          "letter": "C",
+          "text": "Malaysia, Iran, Saudi Arabia, the Bahrain, and Ethiopia"
+        },
+        {
+          "letter": "D",
+          "text": "Egypt, Iran, Saudi Arabia, Indonesia, and Ethiopia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্রিকসের নতুন সদস্য মিশর, ইরান, সৌদি আরব, সংযুক্ত আরব আমিরাত ও ইথিওপিয়া।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-082",
+      "questionText": "The first Governor of Bangladesh Bank was-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A.K.N Ahmed"
+        },
+        {
+          "letter": "B",
+          "text": "Mohammad Nurul Islam"
+        },
+        {
+          "letter": "C",
+          "text": "A. N. M. Hamidullah"
+        },
+        {
+          "letter": "D",
+          "text": "Shegufta Bakht Chaudhuri"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ ব্যাংকের প্রথম গভর্নর ছিলেন এ. এন. এম. হামিদুল্লাহ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-083",
+      "questionText": "Which country in South Asia has the highest GDP per capita?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sri Lanka"
+        },
+        {
+          "letter": "B",
+          "text": "Maldives"
+        },
+        {
+          "letter": "C",
+          "text": "India"
+        },
+        {
+          "letter": "D",
+          "text": "Pakistan"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দক্ষিণ এশিয়ায় মাথাপিছু জিডিপি সবচেয়ে বেশি মালদ্বীপের।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-084",
+      "questionText": "The highest literate district in Bangladesh is -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pirojpur"
+        },
+        {
+          "letter": "B",
+          "text": "Bagerhat"
+        },
+        {
+          "letter": "C",
+          "text": "Cumilla"
+        },
+        {
+          "letter": "D",
+          "text": "Barishal"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের সর্বোচ্চ সাক্ষরতার জেলা পিরোজপুর।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-085",
+      "questionText": "Which one of the following is the happiest country among Asian nations as per the recent UN's World Happiness Report 2023?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Taiwan"
+        },
+        {
+          "letter": "B",
+          "text": "Singapore"
+        },
+        {
+          "letter": "C",
+          "text": "United Arab Emirates"
+        },
+        {
+          "letter": "D",
+          "text": "Malaysia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৩ সালের বিশ্ব সুখ প্রতিবেদন অনুযায়ী এশিয়ার সবচেয়ে সুখী দেশ সিঙ্গাপুর।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-086",
+      "questionText": "Who is the author of the book titled 'Porarthoporotar Orthoniti'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rehman Sobhan"
+        },
+        {
+          "letter": "B",
+          "text": "Mohammad Nurul Islam"
+        },
+        {
+          "letter": "C",
+          "text": "Amartya Sen"
+        },
+        {
+          "letter": "D",
+          "text": "Akbar Ali Khan"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘পরার্থপরতার অর্থনীতি’ বইটির লেখক আকবর আলি খান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-087",
+      "questionText": "The Nobel Prize in Literature 2023 is awarded to -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jon Fosse"
+        },
+        {
+          "letter": "B",
+          "text": "Claudia Goldin"
+        },
+        {
+          "letter": "C",
+          "text": "Narges Mohammadi"
+        },
+        {
+          "letter": "D",
+          "text": "Drew Weissman"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২৩ সালে সাহিত্যে নোবেল পুরস্কার পেয়েছেন ইয়ন ফসে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-088",
+      "questionText": "Which one is the highest civilian award in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ekushey Padak"
+        },
+        {
+          "letter": "B",
+          "text": "Swadhinata Puraskar"
+        },
+        {
+          "letter": "C",
+          "text": "Bangla Academy Literary Award"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের সর্বোচ্চ বেসামরিক পুরস্কার স্বাধীনতা পুরস্কার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-089",
+      "questionText": "Who was the designer of the Sears Tower, since renamed Willis Tower, the tallest building in the world from 1973 until 1998?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fazlur Rahman Khan"
+        },
+        {
+          "letter": "B",
+          "text": "Kazi Khaleed Ashraf"
+        },
+        {
+          "letter": "C",
+          "text": "Sheila Sri Prakash"
+        },
+        {
+          "letter": "D",
+          "text": "BV Doshi"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সিয়ার্স টাওয়ারের নকশাকার ছিলেন ফজলুর রহমান খান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24OG-090",
+      "questionText": "Qatar successfully retained its title of AFC Asian Cup 2023 by defeating _____ in the final.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Japan"
+        },
+        {
+          "letter": "B",
+          "text": "Saudi Arabia"
+        },
+        {
+          "letter": "C",
+          "text": "Iran"
+        },
+        {
+          "letter": "D",
+          "text": "Jordan"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কাতার ফাইনালে জর্ডানকে হারিয়ে এএফসি এশিয়ান কাপ ২০২৩-এর শিরোপা ধরে রাখে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Officer (General) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK23SO10-071",
+      "questionText": "Russia launched a special military operation in Ukraine on-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "February 24, 2022"
+        },
+        {
+          "letter": "B",
+          "text": "January 24, 2021"
+        },
+        {
+          "letter": "C",
+          "text": "March 23, 2022"
+        },
+        {
+          "letter": "D",
+          "text": "March 21, 2021"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাশিয়া ইউক্রেনে বিশেষ সামরিক অভিযান শুরু করে ২৪ ফেব্রুয়ারি ২০২২।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-072",
+      "questionText": "Which one of the following is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Queen Elizabeth II died of old age on September 18, 2022 in Scotland."
+        },
+        {
+          "letter": "B",
+          "text": "King Charles III succeeded Queen Elizabeth."
+        },
+        {
+          "letter": "C",
+          "text": "King Charles II succeeded Queen Elizabeth."
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দেওয়া বিবৃতিগুলোর কোনটিই সঠিক নয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-073",
+      "questionText": "Elon Musk has bought Twitter in 2022 with-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USD 42 billion"
+        },
+        {
+          "letter": "B",
+          "text": "USD 34 billion"
+        },
+        {
+          "letter": "C",
+          "text": "USD 44 billion"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইলন মাস্ক ২০২২ সালে ৪৪ বিলিয়ন ডলারে টুইটার কিনেছেন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-074",
+      "questionText": "In 2024, the total number of days is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "365 days"
+        },
+        {
+          "letter": "B",
+          "text": "366 days"
+        },
+        {
+          "letter": "C",
+          "text": "364 days"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৪ সাল অধিবর্ষ, মোট দিন ৩৬৬।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-075",
+      "questionText": "Katalin Kariko and Drew Weissman got the Noble Prize in 2023 in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Economics"
+        },
+        {
+          "letter": "B",
+          "text": "Medicine"
+        },
+        {
+          "letter": "C",
+          "text": "Literature"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কাতালিন কারিকো ও ড্রু ওয়েইসম্যান ২০২৩ সালে চিকিৎসাবিজ্ঞানে নোবেল পুরস্কার পেয়েছেন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-076",
+      "questionText": "Name of the National Professor of Bangladesh is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Prof A K Azad Khan"
+        },
+        {
+          "letter": "B",
+          "text": "Prof. Alamgir Mohammad Sirajuddin"
+        },
+        {
+          "letter": "C",
+          "text": "Professor Mahmud Hassan"
+        },
+        {
+          "letter": "D",
+          "text": "All of them"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উল্লিখিত তিনজনই বাংলাদেশের জাতীয় অধ্যাপক।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-077",
+      "questionText": "The famous book titled 'Jaddapi Amar Guru' was written by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rangalal Sen"
+        },
+        {
+          "letter": "B",
+          "text": "Humayun Ahmed"
+        },
+        {
+          "letter": "C",
+          "text": "Abdur Razzaq"
+        },
+        {
+          "letter": "D",
+          "text": "Ahmed Sofa"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘যদ্যপি আমার গুরু’ বইটি লিখেছেন আহমদ ছফা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-078",
+      "questionText": "The 2023 FIFA Women's World Cup took place from 20 July to 20 August 2023, was jointly hosted by -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Australia and New Zealand"
+        },
+        {
+          "letter": "B",
+          "text": "Australia and France"
+        },
+        {
+          "letter": "C",
+          "text": "France and Germany"
+        },
+        {
+          "letter": "D",
+          "text": "France and New Zealand"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২৩ নারী ফুটবল বিশ্বকাপ যৌথভাবে আয়োজন করে অস্ট্রেলিয়া ও নিউজিল্যান্ড।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-079",
+      "questionText": "The 2023 ICC Cricket World Cup is an international cricket tournament which is hosted by India. This is -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "11th edition of World Cup Cricket"
+        },
+        {
+          "letter": "B",
+          "text": "12th edition of World Cup Cricket"
+        },
+        {
+          "letter": "C",
+          "text": "13th edition of World Cup Cricket"
+        },
+        {
+          "letter": "D",
+          "text": "14th edition of World Cup Cricket"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২৩ ক্রিকেট বিশ্বকাপ ছিল ১৩তম আসর।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-080",
+      "questionText": "The name of Asia's fastest male and female athlete as per Asian Games 2023 is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China's Xie Zhenye and GE Manqi"
+        },
+        {
+          "letter": "B",
+          "text": "China's Xie Zhenye and Sri Lankan Devindya Oshini Gunawardene"
+        },
+        {
+          "letter": "C",
+          "text": "China's Xie Zhenye and Indian Dhanalakshmi"
+        },
+        {
+          "letter": "D",
+          "text": "None of them"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এশিয়ান গেমস ২০২৩ অনুযায়ী এশিয়ার দ্রুততম পুরুষ ও নারী ক্রীড়াবিদ চীনের শিয়ে ঝেনিয়ে ও গে মানছি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-081",
+      "questionText": "One horse power is equal to -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "746 watts"
+        },
+        {
+          "letter": "B",
+          "text": "748 watts"
+        },
+        {
+          "letter": "C",
+          "text": "756 watts"
+        },
+        {
+          "letter": "D",
+          "text": "736 watts"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক অশ্বশক্তি = ৭৪৬ ওয়াট।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-082",
+      "questionText": "Bangladesh became a member of the United Nations in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1972"
+        },
+        {
+          "letter": "B",
+          "text": "1973"
+        },
+        {
+          "letter": "C",
+          "text": "1974"
+        },
+        {
+          "letter": "D",
+          "text": "1976"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ ১৯৭৪ সালে জাতিসংঘের সদস্য হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-083",
+      "questionText": "The world's largest international organization and a successor to the League of Nations is",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UNESCO"
+        },
+        {
+          "letter": "B",
+          "text": "UNO"
+        },
+        {
+          "letter": "C",
+          "text": "UNICEF"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতিসংঘ (UNO) লীগ অব নেশনসের উত্তরসূরি ও বিশ্বের বৃহত্তম আন্তর্জাতিক সংস্থা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-084",
+      "questionText": "The headquarter of the UNESCO is at -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rome"
+        },
+        {
+          "letter": "B",
+          "text": "Geneva"
+        },
+        {
+          "letter": "C",
+          "text": "New York"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইউনেস্কোর সদর দপ্তর প্যারিসে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-085",
+      "questionText": "The 'Matarbari Island' is in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Maheshkhali"
+        },
+        {
+          "letter": "B",
+          "text": "Sandwip"
+        },
+        {
+          "letter": "C",
+          "text": "Khulna"
+        },
+        {
+          "letter": "D",
+          "text": "Barisal"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মাতারবাড়ী দ্বীপ মহেশখালীতে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-086",
+      "questionText": "The instrument used to measure electric current is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ammeter"
+        },
+        {
+          "letter": "B",
+          "text": "Electrometer"
+        },
+        {
+          "letter": "C",
+          "text": "Galvanometer"
+        },
+        {
+          "letter": "D",
+          "text": "spectrometer"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিদ্যুৎ প্রবাহ মাপার যন্ত্র অ্যামিটার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-087",
+      "questionText": "The name of a submersible belonging to U.S. company Ocean Gate has recently missed in the Atlantic Ocean during an expedition to view the shipwreck of the Titanic is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Diane"
+        },
+        {
+          "letter": "B",
+          "text": "Berenice"
+        },
+        {
+          "letter": "C",
+          "text": "Titanic"
+        },
+        {
+          "letter": "D",
+          "text": "The Titan"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "টাইটানিকের ধ্বংসাবশেষ দেখতে গিয়ে নিখোঁজ হওয়া ডুবোজাহাজটির নাম The Titan।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-088",
+      "questionText": "Bangladesh Bank has approved the Digital Bank guideline keeping provision for paid-up capital at-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tk. 500 crore"
+        },
+        {
+          "letter": "B",
+          "text": "Tk. 125 crore"
+        },
+        {
+          "letter": "C",
+          "text": "Tk. 100 crore"
+        },
+        {
+          "letter": "D",
+          "text": "None"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ডিজিটাল ব্যাংক গাইডলাইনে পরিশোধিত মূলধন ১২৫ কোটি টাকা রাখা হয়েছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-089",
+      "questionText": "The 8th five year plan of Bangladesh has been formulated for the period of -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2019 - 2024"
+        },
+        {
+          "letter": "B",
+          "text": "2020 - 2024"
+        },
+        {
+          "letter": "C",
+          "text": "2021 - 2026"
+        },
+        {
+          "letter": "D",
+          "text": "2020 - 2025"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলাদেশের ৮ম পঞ্চবার্ষিক পরিকল্পনা ২০২০–২০২৫ মেয়াদের জন্য।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO10-090",
+      "questionText": "Secured Overnight Financing Rate (SOFR) is a benchmark interest rate for -",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dollar-denominated derivatives"
+        },
+        {
+          "letter": "B",
+          "text": "Dollar-denominated loans"
+        },
+        {
+          "letter": "C",
+          "text": "Dollar-denominated investments"
+        },
+        {
+          "letter": "D",
+          "text": "Both (a) and (b)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "SOFR ডলার-ভিত্তিক ডেরিভেটিভ ও ঋণের জন্য বেঞ্চমার্ক সুদের হার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 10 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK22-061",
+      "questionText": "During Liberation War of Bangladesh, Dhaka was under which sector?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sector 1"
+        },
+        {
+          "letter": "B",
+          "text": "Sector 2"
+        },
+        {
+          "letter": "C",
+          "text": "Sector 3"
+        },
+        {
+          "letter": "D",
+          "text": "Sector 11"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মুক্তিযুদ্ধের সময় ঢাকা ছিল ২ নম্বর সেক্টরের অধীনে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-062",
+      "questionText": "Who is the first Bangladeshi woman to climb the world’s highest peak, Mount Everest?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wasfia Nazreen"
+        },
+        {
+          "letter": "B",
+          "text": "Nishat Mazumder"
+        },
+        {
+          "letter": "C",
+          "text": "Sharmin Akter"
+        },
+        {
+          "letter": "D",
+          "text": "Taslima Nasrin"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিশাত মজুমদার প্রথম বাংলাদেশি নারী হিসেবে এভারেস্ট জয় করেন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-063",
+      "questionText": "Who is the designer of the official logo of the Bangladesh Government?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zainul Abedin"
+        },
+        {
+          "letter": "B",
+          "text": "Quamrul Hassan"
+        },
+        {
+          "letter": "C",
+          "text": "A.N.A. Saha"
+        },
+        {
+          "letter": "D",
+          "text": "SM Sultan"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশ সরকারের অফিসিয়াল লোগোর নকশাকার এ. এন. এ. সাহা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-064",
+      "questionText": "What is the length (in kilometer) of the Padma Bridge?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5.15"
+        },
+        {
+          "letter": "B",
+          "text": "7.15"
+        },
+        {
+          "letter": "C",
+          "text": "6.50"
+        },
+        {
+          "letter": "D",
+          "text": "6.15"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পদ্মা সেতুর দৈর্ঘ্য ৬.১৫ কিলোমিটার।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-065",
+      "questionText": "How many members does the Commonwealth Association have?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "52"
+        },
+        {
+          "letter": "B",
+          "text": "56"
+        },
+        {
+          "letter": "C",
+          "text": "54"
+        },
+        {
+          "letter": "D",
+          "text": "50"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কমনওয়েলথের সদস্য দেশ ৫৪টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-066",
+      "questionText": "The headquarter of the World Bank is located in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "New York"
+        },
+        {
+          "letter": "B",
+          "text": "Washington DC"
+        },
+        {
+          "letter": "C",
+          "text": "London"
+        },
+        {
+          "letter": "D",
+          "text": "Paris"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বব্যাংকের সদর দপ্তর ওয়াশিংটন ডিসিতে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-067",
+      "questionText": "Which one is under ‘Bretton Woods Institutions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WTO"
+        },
+        {
+          "letter": "B",
+          "text": "UNESCO"
+        },
+        {
+          "letter": "C",
+          "text": "IMF"
+        },
+        {
+          "letter": "D",
+          "text": "WHO"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "IMF ব্রেটন উডস প্রতিষ্ঠানগুলোর একটি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-068",
+      "questionText": "How many goals were set in the UN Sustainable Development Goals-2030 Agenda?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "19"
+        },
+        {
+          "letter": "C",
+          "text": "21"
+        },
+        {
+          "letter": "D",
+          "text": "17"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য (SDG) মোট ১৭টি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-069",
+      "questionText": "Which country won the first ICC World Cup?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "West Indies"
+        },
+        {
+          "letter": "B",
+          "text": "England"
+        },
+        {
+          "letter": "C",
+          "text": "Australia"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৭৫ সালে প্রথম ক্রিকেট বিশ্বকাপ জেতে ওয়েস্ট ইন্ডিজ।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-070",
+      "questionText": "What is the 100m world record of Usain Bolt?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.63 Sec"
+        },
+        {
+          "letter": "B",
+          "text": "9.58 Sec"
+        },
+        {
+          "letter": "C",
+          "text": "9.69 Sec"
+        },
+        {
+          "letter": "D",
+          "text": "9.72 Sec"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উসাইন বোল্ট ২০০৯ সালে ৯.৫৮ সেকেন্ডে ১০০ মিটার দৌড়ান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-071",
+      "questionText": "The Olympic Games in 2012 took place in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Beijing"
+        },
+        {
+          "letter": "B",
+          "text": "Rio de Janeiro"
+        },
+        {
+          "letter": "C",
+          "text": "London"
+        },
+        {
+          "letter": "D",
+          "text": "Tokyo"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০১২ সালের অলিম্পিক লন্ডনে অনুষ্ঠিত হয়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-072",
+      "questionText": "Who became the first Bangladeshi to win the professional golf tournament, Asian Tour?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jamal Hossain"
+        },
+        {
+          "letter": "B",
+          "text": "Zamal Hossain Mollah"
+        },
+        {
+          "letter": "C",
+          "text": "Siddikur Rahman"
+        },
+        {
+          "letter": "D",
+          "text": "Dalia Akter"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সিদ্দিকুর রহমান প্রথম বাংলাদেশি হিসেবে এশিয়ান ট্যুর জেতেন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-073",
+      "questionText": "Omicron was first detected first in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "South Africa"
+        },
+        {
+          "letter": "C",
+          "text": "Brazil"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওমিক্রন প্রথম শনাক্ত হয় দক্ষিণ আফ্রিকায়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-074",
+      "questionText": "Which of the following country refused to sign the Bali Declaration over the Rohingya issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Pakistan"
+        },
+        {
+          "letter": "C",
+          "text": "Myanmar"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "রোহিঙ্গা ইস্যুতে বালি ঘোষণায় স্বাক্ষর করতে অস্বীকার করে ভারত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-075",
+      "questionText": "The current vice president of the United States is-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nancy Pelosi"
+        },
+        {
+          "letter": "B",
+          "text": "Hillary Clinton"
+        },
+        {
+          "letter": "C",
+          "text": "Kamala Harris"
+        },
+        {
+          "letter": "D",
+          "text": "Michelle Obama"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তখন যুক্তরাষ্ট্রের ভাইস প্রেসিডেন্ট ছিলেন কমলা হ্যারিস।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-076",
+      "questionText": "At present, which country has the highest inflation rate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zimbabwe"
+        },
+        {
+          "letter": "B",
+          "text": "Argentina"
+        },
+        {
+          "letter": "C",
+          "text": "Venezuela"
+        },
+        {
+          "letter": "D",
+          "text": "Turkey"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "তখন সর্বোচ্চ মুদ্রাস্ফীতির দেশ ছিল ভেনেজুয়েলা।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-077",
+      "questionText": "The most recent state to join United Nations (UN) is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Montenegro"
+        },
+        {
+          "letter": "B",
+          "text": "Kosovo"
+        },
+        {
+          "letter": "C",
+          "text": "South Sudan"
+        },
+        {
+          "letter": "D",
+          "text": "Timor-Leste"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "দক্ষিণ সুদান জাতিসংঘের সর্বশেষ সদস্য রাষ্ট্র।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-078",
+      "questionText": "Rabindranath Tagore received Nobel Prize in –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1911"
+        },
+        {
+          "letter": "B",
+          "text": "1915"
+        },
+        {
+          "letter": "C",
+          "text": "1913"
+        },
+        {
+          "letter": "D",
+          "text": "1921"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে নোবেল পুরস্কার পান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-079",
+      "questionText": "Which blood group is called a universal donor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A positive"
+        },
+        {
+          "letter": "B",
+          "text": "B negative"
+        },
+        {
+          "letter": "C",
+          "text": "O negative"
+        },
+        {
+          "letter": "D",
+          "text": "AB positive"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "O নেগেটিভ রক্ত সবাইকে দেওয়া যায়, তাই একে সার্বজনীন দাতা বলে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK22-080",
+      "questionText": "The smallest bones in the human body is found in the –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Nose"
+        },
+        {
+          "letter": "B",
+          "text": "Fingers"
+        },
+        {
+          "letter": "C",
+          "text": "Ears"
+        },
+        {
+          "letter": "D",
+          "text": "Toes"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মানুষের শরীরের সবচেয়ে ছোট হাড় কানে থাকে (স্টেপিস)।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Officer (General) MCQ, 2022"
+    },
+    {
+      "id": "PYQ-BANK23SO-071",
+      "questionText": "Which country in the world shares its border with the most countries?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Russia"
+        },
+        {
+          "letter": "C",
+          "text": "Brazil"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রাশিয়া সবচেয়ে বেশি দেশের সঙ্গে সীমান্ত ভাগ করে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-072",
+      "questionText": "Which of the following desert is located in Mongolia?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sahara Desert"
+        },
+        {
+          "letter": "B",
+          "text": "Gobi Desert"
+        },
+        {
+          "letter": "C",
+          "text": "Kalahari Desert"
+        },
+        {
+          "letter": "D",
+          "text": "Thar Desert"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গোবি মরুভূমি মঙ্গোলিয়ায় অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-073",
+      "questionText": "Shakib Al Hasan has recently been selected as the best athlete in the history of Bangladesh by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BSPA"
+        },
+        {
+          "letter": "B",
+          "text": "BCB"
+        },
+        {
+          "letter": "C",
+          "text": "BFF"
+        },
+        {
+          "letter": "D",
+          "text": "BOA"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশ স্পোর্টস প্রেস অ্যাসোসিয়েশন (BSPA) সাকিবকে ইতিহাসের সেরা ক্রীড়াবিদ নির্বাচিত করেছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-074",
+      "questionText": "Which of the following has the highest number of green apparel factories in the world?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "China"
+        },
+        {
+          "letter": "B",
+          "text": "Vietnam"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh"
+        },
+        {
+          "letter": "D",
+          "text": "India"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বিশ্বে সবচেয়ে বেশি সবুজ পোশাক কারখানা বাংলাদেশে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-075",
+      "questionText": "A Chronometer is used to measure-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Time"
+        },
+        {
+          "letter": "B",
+          "text": "Distance"
+        },
+        {
+          "letter": "C",
+          "text": "Speed"
+        },
+        {
+          "letter": "D",
+          "text": "Pressure"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্রোনোমিটার সময় মাপার যন্ত্র।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-076",
+      "questionText": "The 7th March speech of Bangabandhu was recognized as part of the world’s documentary heritage by-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UNESCO"
+        },
+        {
+          "letter": "B",
+          "text": "UNICEF"
+        },
+        {
+          "letter": "C",
+          "text": "UNDP"
+        },
+        {
+          "letter": "D",
+          "text": "WHO"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বঙ্গবন্ধুর ৭ মার্চের ভাষণকে বিশ্ব প্রামাণ্য ঐতিহ্য হিসেবে স্বীকৃতি দিয়েছে ইউনেস্কো।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-077",
+      "questionText": "The Nobel Prize for Literature in 2022 has been awarded to-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Annie Ernaux"
+        },
+        {
+          "letter": "B",
+          "text": "Abdulrazak Gurnah"
+        },
+        {
+          "letter": "C",
+          "text": "Kazuo Ishiguro"
+        },
+        {
+          "letter": "D",
+          "text": "Olga Tokarczuk"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "২০২২ সালের সাহিত্যে নোবেল পুরস্কার পেয়েছেন আনি এরনো।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-078",
+      "questionText": "The third largest economy in the world is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Germany"
+        },
+        {
+          "letter": "B",
+          "text": "Japan"
+        },
+        {
+          "letter": "C",
+          "text": "India"
+        },
+        {
+          "letter": "D",
+          "text": "UK"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বের তৃতীয় বৃহত্তম অর্থনীতি জাপান।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-079",
+      "questionText": "Which one is the second-highest mountain on the earth?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kanchenjunga"
+        },
+        {
+          "letter": "B",
+          "text": "K2"
+        },
+        {
+          "letter": "C",
+          "text": "Makalu"
+        },
+        {
+          "letter": "D",
+          "text": "Lhotse"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পৃথিবীর দ্বিতীয় সর্বোচ্চ শৃঙ্গ K2।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-081",
+      "questionText": "What was the capacity of the crane ship to install the span of the Padma Bridge?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3,000 tons"
+        },
+        {
+          "letter": "B",
+          "text": "3,600 tons"
+        },
+        {
+          "letter": "C",
+          "text": "4,000 tons"
+        },
+        {
+          "letter": "D",
+          "text": "2,500 tons"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পদ্মা সেতুর স্প্যান বসানো ক্রেন জাহাজের ধারণক্ষমতা ছিল ৩,৬০০ টন।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-082",
+      "questionText": "What is the extreme poverty rate of Bangladesh as per the Economics index, 2022?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.50%"
+        },
+        {
+          "letter": "B",
+          "text": "10.50%"
+        },
+        {
+          "letter": "C",
+          "text": "11.50%"
+        },
+        {
+          "letter": "D",
+          "text": "12.50%"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২২ সালের অর্থনৈতিক সূচক অনুযায়ী বাংলাদেশে চরম দারিদ্র্যের হার ১০.৫০%।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-083",
+      "questionText": "Who is the founder of ‘SpaceX’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jeff Bezos"
+        },
+        {
+          "letter": "B",
+          "text": "Elon Musk"
+        },
+        {
+          "letter": "C",
+          "text": "Bill Gates"
+        },
+        {
+          "letter": "D",
+          "text": "Richard Branson"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SpaceX-এর প্রতিষ্ঠাতা ইলন মাস্ক।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-084",
+      "questionText": "The southernmost town of the world resides in-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Argentina"
+        },
+        {
+          "letter": "B",
+          "text": "Chile"
+        },
+        {
+          "letter": "C",
+          "text": "New Zealand"
+        },
+        {
+          "letter": "D",
+          "text": "Australia"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বিশ্বের দক্ষিণতম শহর পুয়ের্তো উইলিয়ামস চিলিতে অবস্থিত।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-085",
+      "questionText": "Who is the World’s first wicket keeper to score double century in test cricket?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adam Gilchrist"
+        },
+        {
+          "letter": "B",
+          "text": "MS Dhoni"
+        },
+        {
+          "letter": "C",
+          "text": "Kumar Sangakkara"
+        },
+        {
+          "letter": "D",
+          "text": "Brendon McCullum"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "টেস্ট ক্রিকেটে প্রথম ডাবল সেঞ্চুরি করা উইকেটকিপার অ্যাডাম গিলক্রিস্ট।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-086",
+      "questionText": "Who has written the famous novel ‘Pather Panchali’?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bibhutibhushan Bandyopadhyay"
+        },
+        {
+          "letter": "B",
+          "text": "Sarat Chandra Chattopadhyay"
+        },
+        {
+          "letter": "C",
+          "text": "Bankim Chandra Chattopadhyay"
+        },
+        {
+          "letter": "D",
+          "text": "Rabindranath Tagore"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘পথের পাঁচালী’ উপন্যাসের লেখক বিভূতিভূষণ বন্দ্যোপাধ্যায়।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-087",
+      "questionText": "What is the position of Bangladesh according to World Bank, in the terms of the recipient of remittances in 2021?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5th"
+        },
+        {
+          "letter": "B",
+          "text": "6th"
+        },
+        {
+          "letter": "C",
+          "text": "7th"
+        },
+        {
+          "letter": "D",
+          "text": "8th"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২১ সালে রেমিট্যান্স গ্রহণে বিশ্বব্যাংকের হিসাবে বাংলাদেশের অবস্থান ৭ম।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-088",
+      "questionText": "What is the name of the country where no prime minister has ever served a full term?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pakistan"
+        },
+        {
+          "letter": "B",
+          "text": "Nepal"
+        },
+        {
+          "letter": "C",
+          "text": "Sri Lanka"
+        },
+        {
+          "letter": "D",
+          "text": "Myanmar"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাকিস্তানে কোনো প্রধানমন্ত্রীই পূর্ণ মেয়াদ শেষ করতে পারেননি।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-089",
+      "questionText": "How many districts are touched by the Sundarbans?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "6"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সুন্দরবন খুলনা, সাতক্ষীরা, বাগেরহাট, পটুয়াখালী ও বরগুনা—এই ৫ জেলাকে স্পর্শ করেছে।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
+      "id": "PYQ-BANK23SO-090",
+      "questionText": "The documentary film, based on the liberation war ‘Rupali Shoikot’ was directed by –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alamgir Kabir"
+        },
+        {
+          "letter": "B",
+          "text": "Tareque Masud"
+        },
+        {
+          "letter": "C",
+          "text": "Zahir Raihan"
+        },
+        {
+          "letter": "D",
+          "text": "Tanvir Mokammel"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মুক্তিযুদ্ধভিত্তিক প্রামাণ্যচিত্র ‘রূপালী সৈকত’-এর পরিচালক আলমগীর কবির।",
+      "topic": "general-knowledge",
+      "difficulty": "medium",
+      "source": "Combined 9 Bank Senior Officer MCQ, 2023"
+    },
+    {
       "id": "PYQ-BANK-2024-067",
       "questionText": "When did Pakistan officially recognize Bangladesh?",
       "options": [
@@ -4159,6 +6832,546 @@
         "aiName": "gemini-3.5-flash-lite (eduvelto-ai-proxy)",
         "checkedAt": "2026-11-30T01:18:19.315Z"
       }
+    },
+    {
+      "id": "PYQ-BANK24RC-071",
+      "questionText": "How many countries are playing in the ICC Men’s T20 World Cup 2024?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "16"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "18"
+        },
+        {
+          "letter": "D",
+          "text": "22"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৪ সালের আইসিসি পুরুষ টি-টোয়েন্টি বিশ্বকাপে ২০টি দেশ খেলেছে।",
+      "topic": "খেলাধুলা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-072",
+      "questionText": "The name of the recent cyclone ‘Remal’ has been suggested by Oman and the meaning of Remal.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sand"
+        },
+        {
+          "letter": "B",
+          "text": "Water"
+        },
+        {
+          "letter": "C",
+          "text": "Fire"
+        },
+        {
+          "letter": "D",
+          "text": "Wave"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘রেমাল’ শব্দের অর্থ বালি।",
+      "topic": "সাম্প্রতিক ঘটনা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-073",
+      "questionText": "Which country has recently filed a case against Israel at the International Court of Justice accusing it of genocide?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Egypt"
+        },
+        {
+          "letter": "B",
+          "text": "Qatar"
+        },
+        {
+          "letter": "C",
+          "text": "Iran"
+        },
+        {
+          "letter": "D",
+          "text": "South Africa"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "দক্ষিণ আফ্রিকা আন্তর্জাতিক আদালতে ইসরায়েলের বিরুদ্ধে গণহত্যার মামলা করেছে।",
+      "topic": "সাম্প্রতিক ঘটনা",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-074",
+      "questionText": "Babar Ali from Chittagong has become the …….. Bangladeshi to conquer the highest peak on earth, Mount Everest?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fifth"
+        },
+        {
+          "letter": "B",
+          "text": "Seventh"
+        },
+        {
+          "letter": "C",
+          "text": "Sixth"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাবর আলী ষষ্ঠ বাংলাদেশি হিসেবে এভারেস্ট জয় করেছেন।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-075",
+      "questionText": "What is the Bangladeshi local time zone?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "GMT +6"
+        },
+        {
+          "letter": "B",
+          "text": "GMT +05:30"
+        },
+        {
+          "letter": "C",
+          "text": "GMT +06:30"
+        },
+        {
+          "letter": "D",
+          "text": "GMT +6.5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের স্থানীয় সময় GMT +৬।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-076",
+      "questionText": "Which country first recognized Bangladesh during the liberation war?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "India"
+        },
+        {
+          "letter": "B",
+          "text": "Iraq"
+        },
+        {
+          "letter": "C",
+          "text": "Bhutan"
+        },
+        {
+          "letter": "D",
+          "text": "Nepal"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুক্তিযুদ্ধের সময় ভুটান প্রথম বাংলাদেশকে স্বীকৃতি দেয়।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-077",
+      "questionText": "In which country was Elon Musk born?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USA"
+        },
+        {
+          "letter": "B",
+          "text": "Canada"
+        },
+        {
+          "letter": "C",
+          "text": "South Africa"
+        },
+        {
+          "letter": "D",
+          "text": "Spain"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইলন মাস্ক দক্ষিণ আফ্রিকায় জন্মগ্রহণ করেন।",
+      "topic": "আন্তর্জাতিক ব্যক্তিত্ব",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-078",
+      "questionText": "The name of the designer of the National Martyrs Memorial (Jatiyo Srity Shoudho) of Bangladesh, Saver is –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Kazi Khaled Ashraf"
+        },
+        {
+          "letter": "B",
+          "text": "Syed Maimul Hossain"
+        },
+        {
+          "letter": "C",
+          "text": "Rafiq Azam"
+        },
+        {
+          "letter": "D",
+          "text": "None of them"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জাতীয় স্মৃতিসৌধের নকশা করেন সৈয়দ মাইনুল হোসেন।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-079",
+      "questionText": "LGED stands for –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Legal Government Engineering Department"
+        },
+        {
+          "letter": "B",
+          "text": "Local Government Enquiry Department"
+        },
+        {
+          "letter": "C",
+          "text": "Local Government Engineering Department"
+        },
+        {
+          "letter": "D",
+          "text": "Local Government Engineer Department"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "LGED = Local Government Engineering Department।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-080",
+      "questionText": "The Nobel Peace Prize is presented annually in which country?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sweden"
+        },
+        {
+          "letter": "B",
+          "text": "Norway"
+        },
+        {
+          "letter": "C",
+          "text": "Switzerland"
+        },
+        {
+          "letter": "D",
+          "text": "United States"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নোবেল শান্তি পুরস্কার প্রতিবছর নরওয়েতে দেওয়া হয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-081",
+      "questionText": "Bangladesh Bank provides –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fiscal policy"
+        },
+        {
+          "letter": "B",
+          "text": "Monetary policy"
+        },
+        {
+          "letter": "C",
+          "text": "Tax policy"
+        },
+        {
+          "letter": "D",
+          "text": "Revenue policy"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশ ব্যাংক মুদ্রানীতি প্রণয়ন করে।",
+      "topic": "ব্যাংকিং",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-082",
+      "questionText": "Who was known as a `Sabyasachi’ writer in Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Syed Shamsul Haque"
+        },
+        {
+          "letter": "B",
+          "text": "Humayan Azad"
+        },
+        {
+          "letter": "C",
+          "text": "Humayan Ahmad"
+        },
+        {
+          "letter": "D",
+          "text": "Ahmed Sofa"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘সব্যসাচী’ লেখক হিসেবে পরিচিত সৈয়দ শামসুল হক।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-083",
+      "questionText": "Which film won the Best Actor award at the 76th Cannes Film Festival held in 2023?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Song Kang-ho for Broker"
+        },
+        {
+          "letter": "B",
+          "text": "Brendan Fraser for The Whale"
+        },
+        {
+          "letter": "C",
+          "text": "Vincent Lindon for Titane"
+        },
+        {
+          "letter": "D",
+          "text": "Austin Butler for Elvis"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উৎসের উত্তর অনুযায়ী ৭৬তম কান চলচ্চিত্র উৎসবে সেরা অভিনেতার পুরস্কার পান সং কাং-হো (Broker)।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-084",
+      "questionText": "21st February was declared to be International Mother Language Day on 17 November 1999 by –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UNESCO"
+        },
+        {
+          "letter": "B",
+          "text": "UNDP"
+        },
+        {
+          "letter": "C",
+          "text": "United Nations"
+        },
+        {
+          "letter": "D",
+          "text": "UNEP"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১৯৯৯ সালের ১৭ নভেম্বর ইউনেস্কো ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করে।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-085",
+      "questionText": "COP stands for-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Committee of Parties"
+        },
+        {
+          "letter": "B",
+          "text": "Conference of Public"
+        },
+        {
+          "letter": "C",
+          "text": "Conference of the Parties"
+        },
+        {
+          "letter": "D",
+          "text": "Committee of Population"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "COP = Conference of the Parties।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-086",
+      "questionText": "What is the highest law of Bangladesh?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Constitution of the People’s Republic of Bangladesh"
+        },
+        {
+          "letter": "B",
+          "text": "The President (Remuneration and Privileges) Act, 1975f"
+        },
+        {
+          "letter": "C",
+          "text": "The Supreme Court Act (RSC, 1985, c. S-26)"
+        },
+        {
+          "letter": "D",
+          "text": "None of these"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের সর্বোচ্চ আইন গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান।",
+      "topic": "বাংলাদেশের সংবিধান",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-087",
+      "questionText": "Which Bangladeshi scientist discovered the ‘Panchabrigi’ new method of rice cultivation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dr. Satter Mondol"
+        },
+        {
+          "letter": "B",
+          "text": "Dr. Shakila Salam"
+        },
+        {
+          "letter": "C",
+          "text": "D: A B M Arif Hasan Khan Robin"
+        },
+        {
+          "letter": "D",
+          "text": "Dr Abed Chowdhury"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "‘পঞ্চব্রীহি’ ধান চাষ পদ্ধতি আবিষ্কার করেন ড. আবেদ চৌধুরী।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-088",
+      "questionText": "Masud Rana is a fictional character created in 1966 by the writer –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Qazi Anwar Hussain"
+        },
+        {
+          "letter": "B",
+          "text": "Monica Ali"
+        },
+        {
+          "letter": "C",
+          "text": "Rudra Mohammad Shahidulladh"
+        },
+        {
+          "letter": "D",
+          "text": "Anisul Hoque"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "মাসুদ রানা চরিত্রের স্রষ্টা কাজী আনোয়ার হোসেন।",
+      "topic": "বাংলা সাহিত্য",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-089",
+      "questionText": "Stop Genocide is a 1971 documentary film by Bangladesh filmmaker –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Zahir Raihan"
+        },
+        {
+          "letter": "B",
+          "text": "Shahidullah Kaiser"
+        },
+        {
+          "letter": "C",
+          "text": "Shamsur Rahman"
+        },
+        {
+          "letter": "D",
+          "text": "Jibanananda Das"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘স্টপ জেনোসাইড’ প্রামাণ্যচিত্রটি জহির রায়হানের।",
+      "topic": "বাংলাদেশের ইতিহাস",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
+    },
+    {
+      "id": "PYQ-BANK24RC-090",
+      "questionText": "Bangabandhu Sheikh Mujib Safari Park, commonly known as Sheikh Mujib Safari Park, is a safari park in",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dulahazra, Cox’sbazar"
+        },
+        {
+          "letter": "B",
+          "text": "Nujhum Dweep, Hatiya Upazila"
+        },
+        {
+          "letter": "C",
+          "text": "Gazipur, Dhaka"
+        },
+        {
+          "letter": "D",
+          "text": "Sandwip, Chattogram"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বঙ্গবন্ধু শেখ মুজিব সাফারি পার্ক গাজীপুরে অবস্থিত।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "Janata Bank Officer (RC) MCQ, 2024"
     }
   ]
 }

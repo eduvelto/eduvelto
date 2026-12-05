@@ -88,6 +88,14 @@ export interface AdmissionUnitProfile {
    * undefined = unverified (field omitted).
    */
   negativeMarking?: number | null;
+  /**
+   * Rate-based negative marking that cannot be expressed as a flat
+   * number (RUET 2025-26: 25% of the question's marks per wrong
+   * answer). Shown in the FAQ and the pattern section instead of
+   * the flat-number stat; never both at once.
+   */
+  negativeMarkingNoteBn?: string;
+  negativeMarkingNoteEn?: string;
   passMark?: number;
   /** Second-time (2nd Time) candidates allowed. */
   secondTime?: boolean;
@@ -415,13 +423,117 @@ export const ADMISSION_UNIT_PROFILES: Record<string, AdmissionUnitProfile> = {
     sourceBn: 'BUET ভর্তি তথ্য ২০২৫–২৬ (eduboardresults.com, universityadmissionbd.com, open-exam-prep.com) — মোট নম্বর ও সময় নিয়ে সূত্রগুলোতে মতভেদ আছে, তাই ওই দুটি ক্ষেত্র দেখানো হয়নি।',
     sourceEn: 'BUET admission information 2025–26 (eduboardresults.com, universityadmissionbd.com, open-exam-prep.com) — sources disagree on total marks and duration, so those two fields are not shown.',
   },
-  // CKRUET — NO profile by design (research pack 5 Dec 2026): no
-  // combined CKRUET test ran in 2025-26 — RUET (400 written), CUET
-  // (500 MCQ) and KUET (500 MCQ) each ran their own test. The
-  // KUET-only bank SHOW-DOC must NOT be presented as the CKRUET
-  // pattern. The page keeps the full "not verified" notice; the
-  // route needs a product decision (split into three university
-  // pages, or mark as discontinued).
+  // CKRUET — split 5 Dec 2026 (owner decision, option ক): no
+  // combined CKRUET test ran in 2025-26 — RUET, CUET and KUET
+  // each ran their own test. The old /admissions/engineering/
+  // ckruet route stays as a short explainer page linking to the
+  // three (see AdmissionUnitPage), NOT as a unit profile — so
+  // admissionUnitProfile('engineering/ckruet') is still null.
+  // RUET — circular 2025-26 (admission.ruet.ac.bd) + news
+  // reports (digibanglatech.news, eduboardresults.com,
+  // gstadmissions.com — all agreeing on dates, marks split and
+  // the 25% rule). Ka 400 MCQ (Math/Physics/Chem 120 each,
+  // English 40), 2h 30m, test 22 Jan 2026; Kha +200 drawing.
+  // Seats 1,235 (1,230 general + 5 reserved). Pass mark: NOT
+  // found in any circular summary — OMITTED. Cut-marks: none
+  // verified — omitted. 2nd Time: not verified — omitted.
+  'engineering/ruet': {
+    key: 'engineering/ruet',
+    seats: 1235,
+    seatsSession: '২০২৫–২৬',
+    totalMarks: 400,
+    timeMinutes: 150,
+    negativeMarkingNoteBn: 'ভুল উত্তরে প্রশ্নের নম্বরের ২৫% কাটা যায়।',
+    negativeMarkingNoteEn: '25% of the question’s marks are deducted per wrong answer.',
+    divisionChange: false,
+    eligibilityNoteBn: 'এসএসসি GPA ন্যূনতম ৪.০০ (২০২২/২০২৩ সালে পাস) ও এইচএসসি ২০২৫ — গণিত, পদার্থবিজ্ঞান ও রসায়নে মোট GP ন্যূনতম ১৪.০০ লাগে।',
+    eligibilityNoteEn: 'SSC GPA at least 4.00 (passed 2022/2023) and HSC 2025 — combined GP of at least 14.00 in Mathematics, Physics and Chemistry.',
+    subjectExtras: {
+      Physics: { typicalQuestions: 20 },
+      Chemistry: { typicalQuestions: 20 },
+      Mathematics: { typicalQuestions: 20 },
+      English: { typicalQuestions: 20 },
+    },
+    mcqMarks: [
+      { bn: 'গণিত', en: 'Mathematics', marks: 120 },
+      { bn: 'পদার্থবিজ্ঞান', en: 'Physics', marks: 120 },
+      { bn: 'রসায়ন', en: 'Chemistry', marks: 120 },
+      { bn: 'ইংরেজি', en: 'English', marks: 40 },
+    ],
+    examFilter: 'Engineering',
+    sourceBn: 'RUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.ruet.ac.bd) ও সংবাদ প্রতিবেদন (digibanglatech.news, eduboardresults.com)।',
+    sourceEn: 'RUET Admission Circular 2025–26 (admission.ruet.ac.bd) and news reports (digibanglatech.news, eduboardresults.com).',
+  },
+  // CUET — circular 2025-26 (admissioncuet.ac.bd) + circular
+  // summaries (eduboardresults.com, admissionwar.com,
+  // resultamar.com, resultbangladesh.com — all agreeing on
+  // dates, the 500-mark MCQ split and the seat total). Group A
+  // 500 MCQ (Math/Physics/Chem 150 each, English 50), test 17
+  // Jan 2026; Group B +200 freehand drawing, total 700. Seats
+  // 931 = 920 general + 11 reserved. Negative marking: NOT
+  // found in any circular summary — OMITTED. Pass mark: NOT
+  // found — OMITTED. Cut-marks: none verified — omitted.
+  // 2nd Time: not verified — omitted. The tentative 23 Jan 2027
+  // test date for 2026-27 is UNVERIFIED — never published.
+  'engineering/cuet': {
+    key: 'engineering/cuet',
+    seats: 931,
+    seatsSession: '২০২৫–২৬',
+    totalMarks: 500,
+    timeMinutes: 150,
+    divisionChange: false,
+    eligibilityNoteBn: 'এসএসসি GPA ন্যূনতম ৪.০০ (২০২২/২০২৩ সালে পাস) ও এইচএসসি ২০২৫ — গণিত, পদার্থবিজ্ঞান ও রসায়নে GPA ১৪ এবং ইংরেজিতে GPA ৩.৫০ লাগে।',
+    eligibilityNoteEn: 'SSC GPA at least 4.00 (passed 2022/2023) and HSC 2025 — GPA 14 in Mathematics, Physics and Chemistry, and GPA 3.50 in English.',
+    subjectExtras: {
+      Mathematics: { typicalQuestions: 15 },
+      Physics: { typicalQuestions: 15 },
+      Chemistry: { typicalQuestions: 15 },
+      English: { typicalQuestions: 5 },
+    },
+    mcqMarks: [
+      { bn: 'গণিত', en: 'Mathematics', marks: 150 },
+      { bn: 'পদার্থবিজ্ঞান', en: 'Physics', marks: 150 },
+      { bn: 'রসায়ন', en: 'Chemistry', marks: 150 },
+      { bn: 'ইংরেজি', en: 'English', marks: 50 },
+    ],
+    examFilter: 'Engineering',
+    sourceBn: 'CUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admissioncuet.ac.bd) ও সার্কুলার-ভিত্তিক তথ্য (eduboardresults.com, admissionwar.com, resultamar.com)।',
+    sourceEn: 'CUET Admission Circular 2025–26 (admissioncuet.ac.bd) and circular-based information (eduboardresults.com, admissionwar.com, resultamar.com).',
+  },
+  // KUET — circular 2025-26 (admission.kuet.ac.bd) + circular
+  // summaries (gstadmissions.com, allresultbd.com,
+  // universityadmissionbd.com — all agreeing on dates, the
+  // 500-mark MCQ split and the 0.25 flat deduction). Ka 500 MCQ
+  // (Math/Physics/Chem 150 each, English 50), 3 hours, test 15
+  // Jan 2026; Kha +100 freehand drawing, total 600. Seats
+  // 1,065 (5 reserved). Eligibility rule: NOT verified from
+  // the sources checked — OMITTED. Pass mark: NOT found —
+  // OMITTED. Cut-marks: none verified — omitted. 2nd Time:
+  // not verified — omitted.
+  'engineering/kuet': {
+    key: 'engineering/kuet',
+    seats: 1065,
+    seatsSession: '২০২৫–২৬',
+    totalMarks: 500,
+    timeMinutes: 180,
+    negativeMarking: 0.25,
+    divisionChange: false,
+    subjectExtras: {
+      Mathematics: { typicalQuestions: 25 },
+      Physics: { typicalQuestions: 25 },
+      Chemistry: { typicalQuestions: 25 },
+      English: { typicalQuestions: 25 },
+    },
+    mcqMarks: [
+      { bn: 'গণিত', en: 'Mathematics', marks: 150 },
+      { bn: 'পদার্থবিজ্ঞান', en: 'Physics', marks: 150 },
+      { bn: 'রসায়ন', en: 'Chemistry', marks: 150 },
+      { bn: 'ইংরেজি', en: 'English', marks: 50 },
+    ],
+    examFilter: 'Engineering',
+    sourceBn: 'KUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.kuet.ac.bd) ও সার্কুলার-ভিত্তিক তথ্য (gstadmissions.com, allresultbd.com, universityadmissionbd.com)।',
+    sourceEn: 'KUET Admission Circular 2025–26 (admission.kuet.ac.bd) and circular-based information (gstadmissions.com, allresultbd.com, universityadmissionbd.com).',
+  },
   // GST A — GST cluster circular 2025-26 (admissionnotice.com copy)
   // + GST bank SHOW-DOC v2. GPA minima verified; the GPA-marks
   // formula is CONTESTED (SHOW-DOC claims GPA 20 / merit 120, but

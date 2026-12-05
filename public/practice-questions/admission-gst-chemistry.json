@@ -6,7 +6,7 @@
   "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
   "subject": "Chemistry",
   "subjectBn": "রসায়ন",
-  "count": 25,
+  "count": 164,
   "questions": [
     {
       "id": "ADMQ-GST026",
@@ -680,6 +680,3759 @@
       "correctLetter": "B",
       "explanation": "CH₃COOH is ethanoic acid (acetic acid).",
       "topic": "Chemistry 2nd — Organic",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-529",
+      "questionText": "হাইড্রোজেন পারমাণবিক বর্ণালীর প্যাশ্চেন সিরিজের জন্য কোনটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "n = 1, n = 2,3, ..."
+        },
+        {
+          "letter": "B",
+          "text": "n = 2, n = 3,4 1 2 1 2"
+        },
+        {
+          "letter": "C",
+          "text": "n =3, n = 4,5, ...."
+        },
+        {
+          "letter": "D",
+          "text": "n = 3, n = 1,2, .... 1 2 1 2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘n =3, n = 4,5, ....’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-530",
+      "questionText": "কোনটিতে অন্তঃআণবিক হাইড্রোজেন বন্ধন তৈরি হয় না-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্যালিসাইলিক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "2-নাইট্রোফেনল"
+        },
+        {
+          "letter": "C",
+          "text": "4-নাইট্রোফেনল"
+        },
+        {
+          "letter": "D",
+          "text": "2-ক্লোরোফেনল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘4-নাইট্রোফেনল’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-531",
+      "questionText": "কোনটি আলোক সক্রিয় যৌগ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(CH ) CHCl"
+        },
+        {
+          "letter": "B",
+          "text": "CH CH(Cl)CH CH 3 2 3 2 3"
+        },
+        {
+          "letter": "C",
+          "text": "CH CH CH Cl"
+        },
+        {
+          "letter": "D",
+          "text": "ClCH CH CH Cl 3 2 2 2 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘CH CH(Cl)CH CH 3 2 3 2 3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-532",
+      "questionText": "H S এ H–S–H বন্ধন কোণের মান কত? 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "180°"
+        },
+        {
+          "letter": "B",
+          "text": "104.5°"
+        },
+        {
+          "letter": "C",
+          "text": "92.1°"
+        },
+        {
+          "letter": "D",
+          "text": "109.5°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘92.1°’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-533",
+      "questionText": "কোনটি উভধর্মী অক্সাইড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Al O"
+        },
+        {
+          "letter": "B",
+          "text": "N O"
+        },
+        {
+          "letter": "C",
+          "text": "Na O"
+        },
+        {
+          "letter": "D",
+          "text": "H O 2 3 2 5 2 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Al O’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-534",
+      "questionText": "HPO 2–এর অনুবন্ধী ক্ষার কোনটি? 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H PO –"
+        },
+        {
+          "letter": "B",
+          "text": "PO 3–"
+        },
+        {
+          "letter": "C",
+          "text": "HPO 2–"
+        },
+        {
+          "letter": "D",
+          "text": "H PO – 2 4 4 3 2 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘PO 3–’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-535",
+      "questionText": "0.1M অ্যাসিটিক এসিড দ্রবণের সাথে সমপরিমাণ 0.1M সোডিয়াম অ্যাসিটেট দ্রবণ মিশ্রিত করলে মিশ্রণের pH কত হবে? (k = 1.0 × 10–5) a",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "6"
+        },
+        {
+          "letter": "C",
+          "text": "8"
+        },
+        {
+          "letter": "D",
+          "text": "9"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘5’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-536",
+      "questionText": "একটি প্রথম ক্রম বিক্রিয়ার ঘনমাত্রা 60 s এ 2.0 mol/L থেকে 1.0 mol? L এ নেমে আসে। বিক্রিয়কের ঘনমাত্রা 0.5 mol/L থেকে 0.125 mol/L এ নেমে আসতে কত s সময় লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15"
+        },
+        {
+          "letter": "B",
+          "text": "30"
+        },
+        {
+          "letter": "C",
+          "text": "60"
+        },
+        {
+          "letter": "D",
+          "text": "120 60 s, 0.125 1 (1)2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘120 60 s, 0.125 1 (1)2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-537",
+      "questionText": "কোনটি সর্বাধিক তড়িৎ ঋণাত্মকতা নির্দশে করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1s22s22p5"
+        },
+        {
+          "letter": "B",
+          "text": "1s22s22p63s1"
+        },
+        {
+          "letter": "C",
+          "text": "1s22s22p4"
+        },
+        {
+          "letter": "D",
+          "text": "1s22s22p63s22p5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1s22s22p5’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-538",
+      "questionText": "9.65 A তড়িৎ 4000 s ধরে CuSO দ্রবণের ভিতর দিয়ে প্রবাহিত করা হলে 4 ক্যাথোডে কত g Cu জমা হবে? (Cuএর পারমাণবিক ভর 63.5)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9.65"
+        },
+        {
+          "letter": "B",
+          "text": "6.35"
+        },
+        {
+          "letter": "C",
+          "text": "12.70"
+        },
+        {
+          "letter": "D",
+          "text": "3.65"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘12.70’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-539",
+      "questionText": "Mg(OH) এর দ্রাব্যতা গুণাঙ্ক 2.0 × 10−11। দ্রবণের pH 10 হলে তাতে 2 Mg2+এর ঘনমাত্রা কত mol/L?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.0×10–3"
+        },
+        {
+          "letter": "B",
+          "text": "2.0×10–19"
+        },
+        {
+          "letter": "C",
+          "text": "2.0×10–2"
+        },
+        {
+          "letter": "D",
+          "text": "2.0×10–7"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2.0×10–3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-540",
+      "questionText": "CH = CH এ কার্বন পরমাণুর sp2সংকরিত এবং অসংকরিত অরবিটালদ্বয়ের 2 2 মধ্যবর্তী কোণের মান কত ডিগ্রী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "90"
+        },
+        {
+          "letter": "B",
+          "text": "120"
+        },
+        {
+          "letter": "C",
+          "text": "109.5"
+        },
+        {
+          "letter": "D",
+          "text": "180"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘90’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-541",
+      "questionText": "কোন একটি লবণের দ্রবণে BaClদ্রবণ যোগ করলে সাদা অধঃক্ষেপ পড়ল যা 2 HClএ দ্রবীভূত হল না। লবণটি শিখা পরীক্ষায় সোনালী হলুদ বর্ণ প্রদর্শন (aq) করল। সম্ভাব্য লবণটি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CuSO"
+        },
+        {
+          "letter": "B",
+          "text": "Na SO"
+        },
+        {
+          "letter": "C",
+          "text": "NaNO"
+        },
+        {
+          "letter": "D",
+          "text": "Cu(NO ) 4 2 4 3 3 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Na SO’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-542",
+      "questionText": "কোন যৌগটির স্ফুটনাঙ্ক সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C H OH"
+        },
+        {
+          "letter": "B",
+          "text": "(C H ) O"
+        },
+        {
+          "letter": "C",
+          "text": "C H OOCCH"
+        },
+        {
+          "letter": "D",
+          "text": "C H CHO 4 9 2 5 2 2 5 3 3 7"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘(C H ) O’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-543",
+      "questionText": "সর্বাধিক স্থিতিশীল কার্বোক্যাটায়ন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH CH CH CH"
+        },
+        {
+          "letter": "B",
+          "text": "(CH ) CH 3 2 2 2 3 2"
+        },
+        {
+          "letter": "C",
+          "text": "CH CCHCH CH"
+        },
+        {
+          "letter": "D",
+          "text": "(CH ) CCH CH 3 2 3 3 2 2 3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(CH ) CCH CH 3 2 3 3 2 2 3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-544",
+      "questionText": "নিচের কোন অ্যালকাইল হ্যালাইডটি S 2 বিক্রিয়ার ক্ষেত্রে সর্বাপেক্ষা সক্রিয় হবে? N",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH CH CH CH Br"
+        },
+        {
+          "letter": "B",
+          "text": "(CH ) CHBr"
+        },
+        {
+          "letter": "C",
+          "text": "3 2 2 2 3 2 CH C(CH ) Br"
+        },
+        {
+          "letter": "D",
+          "text": "CH CH CH(CH )Br 3 3 2 3 2 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘CH CH CH CH Br’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-545",
+      "questionText": "একটি অ্যালকিনকে ওজোনোলাইসিস করে এক অণু প্রোপানোন ও এক অণু ইথান্যাল পাওয়া গেল। অ্যালকিনটি কি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2-মিথাইলবিউট-1-ইন"
+        },
+        {
+          "letter": "B",
+          "text": "2-বিউটিন"
+        },
+        {
+          "letter": "C",
+          "text": "3-মিথাইলবিউট-1-ইন"
+        },
+        {
+          "letter": "D",
+          "text": "2-মিথাইলবিউট-2-ইন O O || ||"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘2-মিথাইলবিউট-2-ইন O O || ||’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-546",
+      "questionText": "MnOএর উপস্থিতির KClOকে উত্তপ্ত করলে অক্সিজেন উৎপন্ন হয়। 2 3 উৎপাদিত অক্সিজেনের পরিমাণ 96g হলে এ বিক্রিয়ার উৎপাদিত KCl (M = 74.6) এর পরিমাণ কত g?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "74.6"
+        },
+        {
+          "letter": "B",
+          "text": "223.8"
+        },
+        {
+          "letter": "C",
+          "text": "37.3"
+        },
+        {
+          "letter": "D",
+          "text": "149.2 ⇌"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘149.2 ⇌’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-484",
+      "questionText": "বজ্রপাতের সময় বৃষ্টির ফলে মাটিতে কোন মূলকের পরিমাণ বৃদ্ধি পায়? –",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO 2−"
+        },
+        {
+          "letter": "B",
+          "text": "Cl−"
+        },
+        {
+          "letter": "C",
+          "text": "NO"
+        },
+        {
+          "letter": "D",
+          "text": "OH− 4 3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘NO’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-485",
+      "questionText": "R−CO−R → R−CH −R রাসায়নিক পরিবর্তনটির জন্য কোন বিকারকটি প্রয়োজন? 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H SO"
+        },
+        {
+          "letter": "B",
+          "text": "NaBH"
+        },
+        {
+          "letter": "C",
+          "text": "K Cr O"
+        },
+        {
+          "letter": "D",
+          "text": "Zn/Hg, HCl 2 4 4 2 2 7 R–CO–R Zn/Hg"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Zn/Hg, HCl 2 4 4 2 2 7 R–CO–R Zn/Hg’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-486",
+      "questionText": "BCl এর বন্ধন কোন কত? 3",
+      "options": [
+        {
+          "letter": "A",
+          "text": "104.50°"
+        },
+        {
+          "letter": "B",
+          "text": "107°"
+        },
+        {
+          "letter": "C",
+          "text": "120°"
+        },
+        {
+          "letter": "D",
+          "text": "180°"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘120°’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-487",
+      "questionText": "পরমাণুতে অরবিটালের ধারণা পাওয়া যায় কোনটি থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বোর পরমাণু মডেল"
+        },
+        {
+          "letter": "B",
+          "text": "রাদারফোর্ড পরমাণু মডেল"
+        },
+        {
+          "letter": "C",
+          "text": "কোয়ান্টাম বলবিদ্যা"
+        },
+        {
+          "letter": "D",
+          "text": "আউফবাউ নীতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘কোয়ান্টাম বলবিদ্যা’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-488",
+      "questionText": "অক্সিজেনের জারণ সংখ্যা − হবে কোনটিতে? 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Na O"
+        },
+        {
+          "letter": "B",
+          "text": "H O"
+        },
+        {
+          "letter": "C",
+          "text": "K O"
+        },
+        {
+          "letter": "D",
+          "text": "KO 2 2 2 2 2 2 x = – 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘KO 2 2 2 2 2 2 x = – 1’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-489",
+      "questionText": "নেস্‌লার দ্রবণ দ্বারা কোন ক্যাটায়ন সনাক্ত করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cu2+"
+        },
+        {
+          "letter": "B",
+          "text": "NH +"
+        },
+        {
+          "letter": "C",
+          "text": "Al3+"
+        },
+        {
+          "letter": "D",
+          "text": "Na+ 4"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH +’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-490",
+      "questionText": "CH CH −C−CH −C−OCH CH এস্টারটিতে কোন হাইড্রোজেনগুলো 3 2 2 2 3 বেশি অম্লীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "4 1 2 3 4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘3’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-491",
+      "questionText": "অনার্দর AlCl এর উপস্থিতিতে বেনজিনের সাথে বেনজোয়িল ক্লোরাইডের 3 বিক্রিয়ায় কোনটি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেনজালডিহাইড"
+        },
+        {
+          "letter": "B",
+          "text": "বেনজোয়িক এসিড"
+        },
+        {
+          "letter": "C",
+          "text": "বেনজোফেনন"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাসিটোফেনন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘বেনজোফেনন’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-492",
+      "questionText": "CH OH অণুতে কার্বনের কোন ধরনের হাইব্রিডাইজেশন বিদ্যমান? 3",
+      "options": [
+        {
+          "letter": "A",
+          "text": "sp"
+        },
+        {
+          "letter": "B",
+          "text": "sp2"
+        },
+        {
+          "letter": "C",
+          "text": "sp3d2"
+        },
+        {
+          "letter": "D",
+          "text": "sp3 H অণুতে কার্বনের 4টি σ-বন্ধন থাকায় sp3 σ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘sp3 H অণুতে কার্বনের 4টি σ-বন্ধন থাকায় sp3 σ’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-493",
+      "questionText": "কোনগুলো অপধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Si, Ge, As"
+        },
+        {
+          "letter": "B",
+          "text": "Na, K, Rb"
+        },
+        {
+          "letter": "C",
+          "text": "Mg, Al, Sb"
+        },
+        {
+          "letter": "D",
+          "text": "B, Fe, Ni"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Si, Ge, As’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-494",
+      "questionText": "C H O এর কয়টি সমাণু সম্ভব? 3 8",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘3’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-495",
+      "questionText": "আদর্শ পানির DO এর পরিসীমা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0-3 mg L−1"
+        },
+        {
+          "letter": "B",
+          "text": "4-8 mg L−1"
+        },
+        {
+          "letter": "C",
+          "text": "9-12 mg L−1"
+        },
+        {
+          "letter": "D",
+          "text": "13-16 mg L−1"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4-8 mg L−1’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-496",
+      "questionText": "N (g) + 3H (g) ⇌ 2NH (g), Δ H = −92.4 Kj/mol বিক্রিয়ায় NH 2 2 3 3 এ উৎপাদন কমাবে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাপের বৃদ্ধি"
+        },
+        {
+          "letter": "B",
+          "text": "তাপমাত্রার বৃদ্ধি"
+        },
+        {
+          "letter": "C",
+          "text": "N যোগ করলে"
+        },
+        {
+          "letter": "D",
+          "text": "H যোগ করলে 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘তাপমাত্রার বৃদ্ধি’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-497",
+      "questionText": "প্রাকৃতিক রাবারের মনোমার কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোপাইলিন"
+        },
+        {
+          "letter": "B",
+          "text": "বিউটাডাইন"
+        },
+        {
+          "letter": "C",
+          "text": "স্টাইরিন"
+        },
+        {
+          "letter": "D",
+          "text": "আইসোপ্রিন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘আইসোপ্রিন’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-498",
+      "questionText": "1-Butene-3-yne জৈব যৌগে σ এবং π বন্ধনের সংখ্যা যথাক্রমে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5σ এবং 5π"
+        },
+        {
+          "letter": "B",
+          "text": "7σ এবং 3π"
+        },
+        {
+          "letter": "C",
+          "text": "8σ এবং 2π"
+        },
+        {
+          "letter": "D",
+          "text": "6σ এবং 4π H H σবন্ধন সংখ্যা→ 7 σ σ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘7σ এবং 3π’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-499",
+      "questionText": "অ্যামিনের ক্ষারকত্বের সঠিক ক্রম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R NH > RNH > R N > NH > C H NH 2 2 3 3 6 5 2"
+        },
+        {
+          "letter": "B",
+          "text": "C H NH > NH > R N > RNH > R NH 6 5 2 3 3 2 2"
+        },
+        {
+          "letter": "C",
+          "text": "NH > C H NH > R NH > R > RNH 3 6 5 2 2 3 2"
+        },
+        {
+          "letter": "D",
+          "text": "C H NH > NH > RNH > R NH > R N 6 5 2 3 2 2 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘R NH > RNH > R N > NH > C H NH 2 2 3 3 6 5 2’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-500",
+      "questionText": "বিজোড় ইলেকট্রনযুক্ত অণু কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NO"
+        },
+        {
+          "letter": "B",
+          "text": "O"
+        },
+        {
+          "letter": "C",
+          "text": "CO"
+        },
+        {
+          "letter": "D",
+          "text": "H 2 2 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘NO’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-501",
+      "questionText": "অ্যালকাইল হ্যালাইডে S 1 বিক্রিয়ার সক্রিয়তার ক্রম কোনটি? N",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(CH ) CX > (CH ) CHX > CH CH X 3 3 3 2 3 2"
+        },
+        {
+          "letter": "B",
+          "text": "CH CH X > (CH ) CHX > (CH ) CX 2 2 3 2 3 3"
+        },
+        {
+          "letter": "C",
+          "text": "(CH ) CX > CH CH X > (CH ) CHX 3 3 3 2 3 2"
+        },
+        {
+          "letter": "D",
+          "text": "(CH ) CHX > (CH ) CX > CH CH X 3 2 3 3 3 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘(CH ) CX > (CH ) CHX > CH CH X 3 3 3 2 3 2’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-502",
+      "questionText": "কোন বিক্রিয়ার সাম্যাবস্থায় K = K ? p C",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PCl ⇌ PCl + Cl"
+        },
+        {
+          "letter": "B",
+          "text": "2SO + O ⇌ 2SO 5 3 2 2 2 3"
+        },
+        {
+          "letter": "C",
+          "text": "N + 3H ⇌ 2NH"
+        },
+        {
+          "letter": "D",
+          "text": "H + I ⇌ 2Hl 2 2 3 2 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘H + I ⇌ 2Hl 2 2 3 2 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-503",
+      "questionText": "CH −CH = CH−CH −CH −OH যৌগটির IUPAC নাম কি? 3 2 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেন্ট-3-ইন-1-অল"
+        },
+        {
+          "letter": "B",
+          "text": "পেন্ট-5-অল-3-ইন"
+        },
+        {
+          "letter": "C",
+          "text": "পেন্ট-4-ইন-1-অল"
+        },
+        {
+          "letter": "D",
+          "text": "5-পেন্টানল 5 4 3 2 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘পেন্ট-3-ইন-1-অল’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-504",
+      "questionText": "কোনটি ক্ষারীয় বাফার দ্রবণ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaOH + CH COOH"
+        },
+        {
+          "letter": "B",
+          "text": "NH OH + NH Cl 3 4 4"
+        },
+        {
+          "letter": "C",
+          "text": "NaOH + HCl"
+        },
+        {
+          "letter": "D",
+          "text": "NH OH + CH COONa 4 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘NH OH + NH Cl 3 4 4’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-505",
+      "questionText": "লবণ সেতুতে তড়িৎ বিশ্লেষ্যরূপে ব্যবহৃত হয় কোনগুলো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "KCl, CaCl , NH Cl"
+        },
+        {
+          "letter": "B",
+          "text": "KCl, KNO , Na SO 2 4 3 2 4"
+        },
+        {
+          "letter": "C",
+          "text": "KCl, NH Cl, Na CO"
+        },
+        {
+          "letter": "D",
+          "text": "KCl, NH Cl, NaNO 4 2 3 4 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘KCl, KNO , Na SO 2 4 3 2 4’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-506",
+      "questionText": "বরফের মধ্যে কি কি বন্ধন থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আয়নিক ও সমযোজী"
+        },
+        {
+          "letter": "B",
+          "text": "আয়নিক ও ভ্যানডার ওয়ালস"
+        },
+        {
+          "letter": "C",
+          "text": "সমযোজী ও হাইড্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন ও সন্নিবেশ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সমযোজী ও হাইড্রোজেন’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-507",
+      "questionText": "কোন সেলটি পরিবেশ বান্ধব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুয়েল সেল"
+        },
+        {
+          "letter": "B",
+          "text": "লেড স্টোরেজ ব্যাটারি"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যাডমিয়াম ব্যাটারি"
+        },
+        {
+          "letter": "D",
+          "text": "লিথিয়াম-আয়ন ব্যাটারি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ফুয়েল সেল’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-508",
+      "questionText": "1.008g H এ অণুর সংখ্যা কত? 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.0115 × 1023"
+        },
+        {
+          "letter": "B",
+          "text": "6.023 × 1023"
+        },
+        {
+          "letter": "C",
+          "text": "12.046 × 1023"
+        },
+        {
+          "letter": "D",
+          "text": "24.092 × 1023 W = X WN"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘3.0115 × 1023’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-435",
+      "questionText": "আধুনিক পর্যায় সারণীতে মৌলসমূহের ভৌত ও রাসায়নিক ধর্ম পর্যায়ক্রমে নিম্নের কোনটির সংখ্যার ভিত্তিতে আবর্ততি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নিউট্রন"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোটন"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোটন ও নিউট্রন"
+        },
+        {
+          "letter": "D",
+          "text": "ইলেকট্রন ও নিউট্রন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘প্রোটন’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-436",
+      "questionText": "বেনজিনের নাইট্রেশনের জন্য কোন নাইট্রেটিং এজেন্টের দরকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NO"
+        },
+        {
+          "letter": "B",
+          "text": "NO + 2 2"
+        },
+        {
+          "letter": "C",
+          "text": "NO −"
+        },
+        {
+          "letter": "D",
+          "text": "NO 2 • 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘NO + 2 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-437",
+      "questionText": "27°C তাপমাত্রায় He গ্যাসের RMS বেগ কত? (R = গ্যাস ধ্রুবক)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "15 R"
+        },
+        {
+          "letter": "B",
+          "text": "4.5 R"
+        },
+        {
+          "letter": "C",
+          "text": "30 R/2"
+        },
+        {
+          "letter": "D",
+          "text": "9 R/2 3RT"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘15 R’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-438",
+      "questionText": "কোন মূলকটি বেনজিন চক্রের বিক্রিয়ায় মেটা নির্দশেক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "− NH"
+        },
+        {
+          "letter": "B",
+          "text": "− NO 2 2"
+        },
+        {
+          "letter": "C",
+          "text": "− Cl"
+        },
+        {
+          "letter": "D",
+          "text": "− CH 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘− NO 2 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-439",
+      "questionText": "কোনটি ফেরোম্যাগনেটিক ধাতু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ni"
+        },
+        {
+          "letter": "B",
+          "text": "Ag"
+        },
+        {
+          "letter": "C",
+          "text": "Au"
+        },
+        {
+          "letter": "D",
+          "text": "Cu"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Ni’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-440",
+      "questionText": "Al মৌলের 3p1 ইলেকট্রনটির কোয়ান্টাম সংখ্যার সেট (n, l, m) কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(3, 1,1)"
+        },
+        {
+          "letter": "B",
+          "text": "(2, 0, 1)"
+        },
+        {
+          "letter": "C",
+          "text": "(3, 0, 0)"
+        },
+        {
+          "letter": "D",
+          "text": "(2, 1, 0)"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘(3, 1,1)’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-441",
+      "questionText": "27°C তাপমাত্রায় A(g) ⇌ 2B(g) বিক্রিয়াটির K এর মান 8.314 × 102 p Pa হলে K এর মান কত mol/m3? c",
+      "options": [
+        {
+          "letter": "A",
+          "text": "8.314"
+        },
+        {
+          "letter": "B",
+          "text": "3.70"
+        },
+        {
+          "letter": "C",
+          "text": "1/30"
+        },
+        {
+          "letter": "D",
+          "text": "1/3 ⇌ Δn = 2 − 1 = 1"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1/3 ⇌ Δn = 2 − 1 = 1’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-442",
+      "questionText": "CH –CH –CH=CH–CCH এর IUPAC নাম কী? 3 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হেক্স-৩-ইন-১-আইন"
+        },
+        {
+          "letter": "B",
+          "text": "হেক্স-১-আইন-৩-ইন"
+        },
+        {
+          "letter": "C",
+          "text": "হেক্সিন-১-আইন"
+        },
+        {
+          "letter": "D",
+          "text": "১-হেক্সিনাইন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘হেক্স-৩-ইন-১-আইন’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-443",
+      "questionText": "কোনটি অম্লধর্মী অক্সাইড নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO"
+        },
+        {
+          "letter": "B",
+          "text": "NO"
+        },
+        {
+          "letter": "C",
+          "text": "N O"
+        },
+        {
+          "letter": "D",
+          "text": "N O 2 2 2 5 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘N O 2 2 2 5 2’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-444",
+      "questionText": "Zn2+(aq)/Zn(s) এবং Cu2+ (aq)/Cu(s) তড়িৎদ্বার দুটির বিজারণ বিভব যথাক্রমে – 0.74V এবং +0.34V হলে তড়িৎদ্বার দুটি দিয়ে তৈরি কোষের বিভব কত V?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "– 1.08"
+        },
+        {
+          "letter": "B",
+          "text": "– 0.04"
+        },
+        {
+          "letter": "C",
+          "text": "+ 1.08"
+        },
+        {
+          "letter": "D",
+          "text": "+0.04"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘+ 1.08’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-445",
+      "questionText": "কোনটির ইলেকট্রন আসক্তি সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F"
+        },
+        {
+          "letter": "B",
+          "text": "Cl"
+        },
+        {
+          "letter": "C",
+          "text": "Br"
+        },
+        {
+          "letter": "D",
+          "text": "I"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Cl’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-446",
+      "questionText": "একটি বিক্রিয়া 10 ও 30 ঘন্টায় যথাক্রমে 50% ও 87.5% সম্পন্ন হলে এটি কোন ক্রম বিক্রিয়া অনুসরণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শূন্য"
+        },
+        {
+          "letter": "B",
+          "text": "১ম"
+        },
+        {
+          "letter": "C",
+          "text": "২য়"
+        },
+        {
+          "letter": "D",
+          "text": "৩য় = 2.303 ( a )"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘১ম’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-447",
+      "questionText": "He+ এর ১ম ও ২য় শক্তিস্তরের শক্তির পার্থক্য কত eV?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "3.4"
+        },
+        {
+          "letter": "B",
+          "text": "10.2"
+        },
+        {
+          "letter": "C",
+          "text": "40.8"
+        },
+        {
+          "letter": "D",
+          "text": "91.8 z2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘40.8’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-448",
+      "questionText": "কোন যৌগকে NaOH সহযোগে উত্তপ্ত করার পর তাতে HCl যোগ করলে সাদা ধোঁয়া উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C H CONH"
+        },
+        {
+          "letter": "B",
+          "text": "C H N Cl 6 5 2 6 5 2"
+        },
+        {
+          "letter": "C",
+          "text": "C H NH"
+        },
+        {
+          "letter": "D",
+          "text": "C H NO 6 5 2 6 5 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘C H CONH’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-449",
+      "questionText": "0.4M CH COOH ও 0.4M CH COONa মিশ্রণের জলীয় দ্রবণের pH 3 3 কত? (K = 1.0 × 10–5) a",
+      "options": [
+        {
+          "letter": "A",
+          "text": "9"
+        },
+        {
+          "letter": "B",
+          "text": "8"
+        },
+        {
+          "letter": "C",
+          "text": "5"
+        },
+        {
+          "letter": "D",
+          "text": "4 pH = pKa + log [salt] ] + log [salt]"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘5’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-450",
+      "questionText": "1/2 মোল Cu কে Cu²⁺ এ জারিত করতে কত ফ্যারাডে চার্জের প্রয়োজন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0"
+        },
+        {
+          "letter": "B",
+          "text": "1"
+        },
+        {
+          "letter": "C",
+          "text": "1/2"
+        },
+        {
+          "letter": "D",
+          "text": "2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-451",
+      "questionText": "Sc অবস্থান্তর মৌল নয়, কারণ এর সুস্থিত আয়নের d অরবিটালগুলো ---।",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পরিপূর্ণ"
+        },
+        {
+          "letter": "B",
+          "text": "অর্ধ পরিপূর্ণ"
+        },
+        {
+          "letter": "C",
+          "text": "আংশিক পরিপূর্ণ"
+        },
+        {
+          "letter": "D",
+          "text": "খালি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘খালি’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-452",
+      "questionText": "কোন যৌগটি সবচেয়ে বেশি পোলার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH"
+        },
+        {
+          "letter": "B",
+          "text": "CCl"
+        },
+        {
+          "letter": "C",
+          "text": "CH Cl"
+        },
+        {
+          "letter": "D",
+          "text": "CHCl 4 4 2 2 3"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘CH Cl’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-453",
+      "questionText": "pH এর মান 9-10 হলে ফেনল্‌পথ্যালিন নির্দশেক কোন বর্ণ ধারণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হলুদ"
+        },
+        {
+          "letter": "B",
+          "text": "বেগুনি"
+        },
+        {
+          "letter": "C",
+          "text": "নীল"
+        },
+        {
+          "letter": "D",
+          "text": "গোলাপি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘গোলাপি’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-454",
+      "questionText": "প্রোপিন ও বেয়ার বিকারকের মধ্যে বিক্রিয়ায় কী উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রোপানল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রোপান্যাল"
+        },
+        {
+          "letter": "C",
+          "text": "প্রোপাইলিন গ্লাইকল"
+        },
+        {
+          "letter": "D",
+          "text": "প্রোপাইন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘প্রোপাইলিন গ্লাইকল’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-455",
+      "questionText": "HCC–HC=CH–CH –C–CH –C–OCH যৌগটিতে কতটি কার্যকরী 2 2 3 মূলক আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5"
+        },
+        {
+          "letter": "B",
+          "text": "4"
+        },
+        {
+          "letter": "C",
+          "text": "3"
+        },
+        {
+          "letter": "D",
+          "text": "2 O O || ||"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-456",
+      "questionText": "(CH ) Cl + H O → (CH ) OH বিক্রিয়াটি কোন কৌশলে সংঘটিত হয়? 3 3 2 3 3",
+      "options": [
+        {
+          "letter": "A",
+          "text": "S 1"
+        },
+        {
+          "letter": "B",
+          "text": "S 2"
+        },
+        {
+          "letter": "C",
+          "text": "E2"
+        },
+        {
+          "letter": "D",
+          "text": "E1cB N N 1"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘S 1’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-457",
+      "questionText": "MRI প্রযুক্তিতে কোন বর্ণালীমিতিক পদ্ধতি প্রয়োগ করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "UV"
+        },
+        {
+          "letter": "B",
+          "text": "IR"
+        },
+        {
+          "letter": "C",
+          "text": "Raman"
+        },
+        {
+          "letter": "D",
+          "text": "NMR"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NMR’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-458",
+      "questionText": "AlCl –এর আকার কেমন হবে? 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমতলীয় বর্গাকার"
+        },
+        {
+          "letter": "B",
+          "text": "ত্রিভুজীয় পিরামিড"
+        },
+        {
+          "letter": "C",
+          "text": "চতুস্তলকীয়"
+        },
+        {
+          "letter": "D",
+          "text": "বর্গাকার পিরামিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘চতুস্তলকীয়’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-459",
+      "questionText": "কোন এসিডটির অনুবন্ধী ক্ষারক সবচেয়ে দুর্বল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH COOH"
+        },
+        {
+          "letter": "B",
+          "text": "ClCH COOH 3 2"
+        },
+        {
+          "letter": "C",
+          "text": "Cl CHCOOH"
+        },
+        {
+          "letter": "D",
+          "text": "Cl CCOOH 2 3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Cl CCOOH 2 3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-026",
+      "questionText": "25°C তাপমাত্রায় প্রদত্ত কোষটির কোষ বিভব কত হবে? Ni (s)/ Ni2+ (0.1 M) || Ag+ (0.1 M)/Ag (s) যখন, E0 = − 0.25 Ni2+/Ni V; E0 = + 0.80 V Ag+/Ag",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.712 V"
+        },
+        {
+          "letter": "B",
+          "text": "1.050 V"
+        },
+        {
+          "letter": "C",
+          "text": "1.062 V"
+        },
+        {
+          "letter": "D",
+          "text": "0.80 V – 2.303RT [Ni2+] 0"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘1.050 V’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-027",
+      "questionText": "কোন যৌগটি হ্যালোফর্ম বিক্রিয়া প্রদর্শন করবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH −CO−OH"
+        },
+        {
+          "letter": "B",
+          "text": "CH −CO−H 3 3"
+        },
+        {
+          "letter": "C",
+          "text": "CH −CO−NH"
+        },
+        {
+          "letter": "D",
+          "text": "CH −CO−Cl 3 2 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘CH −CO−H 3 3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-028",
+      "questionText": "স্থির তাপমাত্রায় 30 cm (Hg) চাপে 200 cm3হাইড্রোজেন গ্যাস এবং 40 cm(Hg) চাপে 300 cm3নাইট্রোজেন গ্যাসকে 400 cm3আয়তনের শূন্য ফ্লাস্কে রাখা হলে মিশ্রণের মোট চাপ কত হবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "40 cm (Hg)"
+        },
+        {
+          "letter": "B",
+          "text": "30 cm (Hg)"
+        },
+        {
+          "letter": "C",
+          "text": "35 cm (Hg)"
+        },
+        {
+          "letter": "D",
+          "text": "45 cm (Hg)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘45 cm (Hg)’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-029",
+      "questionText": "Fe(III) লবণের 4.2 × 10−3 mol/L ঘনমাত্রা 50 mL দ্রবণের সাথে 1.5 × 10−4 mol/L ঘনমাত্রা 30 mL NaOH দ্রবণ যোগ করলে Fe(OH) এরআয়নিক গুণফল- 3",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্রাব্যতা গুণফল অপেক্ষা কম হবে"
+        },
+        {
+          "letter": "B",
+          "text": "দ্রাব্যতা গুণফল অপেক্ষা বেশী হবে"
+        },
+        {
+          "letter": "C",
+          "text": "দ্রাব্যতা গুণফলের সমান হবে"
+        },
+        {
+          "letter": "D",
+          "text": "কোন পরিবর্তন হবে না"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘দ্রাব্যতা গুণফল অপেক্ষা বেশী হবে’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-030",
+      "questionText": "একটি জৈব যৌগ ব্রোমিন পানিকে বর্ণহীন করে এবং ওজোনোলাইসিস বিক্রিয়ায় সমমোলার প্রোপান্যাল ও মিথান্যাল উৎপন্ন করে। যৌগটি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH −CH −CH = CH"
+        },
+        {
+          "letter": "B",
+          "text": "CH −C(CH ) = CH 3 2 2 3 3 2"
+        },
+        {
+          "letter": "C",
+          "text": "CH −CH = CH−CH"
+        },
+        {
+          "letter": "D",
+          "text": "CH −CH −C CH 3 3 3 2 H O H O 3 C C"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘CH −CH −CH = CH’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-031",
+      "questionText": "জ্যামিতিক সমাণুতা প্রদর্শন করতে পারে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH = CHCl"
+        },
+        {
+          "letter": "B",
+          "text": "CH −CH = CHCl 2 3"
+        },
+        {
+          "letter": "C",
+          "text": "CH = CCl"
+        },
+        {
+          "letter": "D",
+          "text": "CH −CH −CH = CH 2 2 3 2 2 a a"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘CH −CH = CHCl 2 3’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-032",
+      "questionText": "হুন্ডের নিয়ম অনুযায়ী কোন ইলেকট্রন বিন্যাসটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1s22s22p 2p 1p 0"
+        },
+        {
+          "letter": "B",
+          "text": "1s22s22p 0p 1p 2 x y z x y z"
+        },
+        {
+          "letter": "C",
+          "text": "1s22s22p 1p 2p 0"
+        },
+        {
+          "letter": "D",
+          "text": "1s22s22p 1p 1p 1 x y z x y z"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘1s22s22p 1p 1p 1 x y z x y z’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-033",
+      "questionText": "25°C তাপমাত্রায় N O (g) ⇌ 2NO (g) বিক্রিয়াটির সাম্যধ্রুবক, K = 2 4 2 p 0.008 atm এবং N O এর আংশিক চাপ 0.8 atm হলে বিক্রিয়াটিতে NO 2 4 2 এর আংশিক চাপ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "6.4 × 10−3 atm"
+        },
+        {
+          "letter": "B",
+          "text": "8.0 × 10−2 atm"
+        },
+        {
+          "letter": "C",
+          "text": "6.4 × 10−4 atm"
+        },
+        {
+          "letter": "D",
+          "text": "4.0 × 10−2 atm (P )2 NO2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘8.0 × 10−2 atm’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-034",
+      "questionText": "AClএর জ্যামিতিক আকৃতি কোনটি? („A‟ এর পারমাণবিক সংখ্যা 15) 5",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অষ্টতলকীয়"
+        },
+        {
+          "letter": "B",
+          "text": "চতুস্তলকীয়"
+        },
+        {
+          "letter": "C",
+          "text": "ত্রিকোণীয় দ্বি-পিরামিড"
+        },
+        {
+          "letter": "D",
+          "text": "বর্গাকার পিরামিড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘ত্রিকোণীয় দ্বি-পিরামিড’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-035",
+      "questionText": "কোনটি নিউক্লিওফাইল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BF"
+        },
+        {
+          "letter": "B",
+          "text": "NO +"
+        },
+        {
+          "letter": "C",
+          "text": "NH"
+        },
+        {
+          "letter": "D",
+          "text": "AlCl 3 2 3 3 .."
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-036",
+      "questionText": "Fe(s) + H SO (l) = FeSO (l) + H (g) সমীকরণ অনুযায়ী 27°C 2 4 4 2 তাপমাত্রায় 1.0 atm চাপে 200 L হাইড্রোজেন গ্যাস প্রস্তুত করতে কি পরিমাণ লোহার প্রয়োজন হবে? [Fe = 56, S = 32]",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.52 g"
+        },
+        {
+          "letter": "B",
+          "text": "4.55 kg"
+        },
+        {
+          "letter": "C",
+          "text": "452 g"
+        },
+        {
+          "letter": "D",
+          "text": "455 g"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘455 g’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-037",
+      "questionText": "সমআয়তনের 0.1 M অ্যাসিটিক অ্যাসিড ও 0.1 M সোডিয়াম অ্যাসিটেট মেশালে দ্রবণটির pH কত হবে? [K = 1.0 × 10−5] a",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5.0"
+        },
+        {
+          "letter": "B",
+          "text": "4.0"
+        },
+        {
+          "letter": "C",
+          "text": "6.0"
+        },
+        {
+          "letter": "D",
+          "text": "5.5 n CH COONa"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘5.0’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-038",
+      "questionText": "কোন নদীর 1L পানিতে ক্লোরাইড (Cl−) আয়নের পরিমাণ নির্ণয়ের টাইট্রেশনের সমাপ্তি বিন্দুতে 3.0 mL 0.01 M Ag+আয়ন প্রয়োজন হয়। নদীর পানিতে ক্লোরাইড (Cl−) আয়নের ঘনমাত্রা কত ppm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1.065"
+        },
+        {
+          "letter": "B",
+          "text": "10.65"
+        },
+        {
+          "letter": "C",
+          "text": "3.55"
+        },
+        {
+          "letter": "D",
+          "text": "1.185"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘1.065’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-039",
+      "questionText": "25°C তাপমাত্রায় 0.01 M ঘনমাত্রার জলীয় দ্রবণে অ্যাসিটিক এসিড 4.2% বিয়োজিত হলে দ্রবণে হাইড্রোজেন আয়নের ঘনমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.2 × 10−4 M"
+        },
+        {
+          "letter": "B",
+          "text": "4.2 × 10−3 M"
+        },
+        {
+          "letter": "C",
+          "text": "2.0 M"
+        },
+        {
+          "letter": "D",
+          "text": "2.0 × 10−4 M"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘4.2 × 10−4 M’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-040",
+      "questionText": "একটি মৌলের ইলেকট্রন বিন্যাস ........... 4s24p64d104f35s25p66s2হলে পর্যায় সারণীতে তার অবস্থান হবে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ষ্ঠ পর্যায়, ২য় গ্রুপ"
+        },
+        {
+          "letter": "B",
+          "text": "৫ম পর্যায়, ৬ষ্ঠ গ্রুপ"
+        },
+        {
+          "letter": "C",
+          "text": "৪র্থ পর্যায়, ৩য় গ্রুপ"
+        },
+        {
+          "letter": "D",
+          "text": "৬ষ্ঠ পর্যায়, ৩য় গ্রুপ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘৬ষ্ঠ পর্যায়, ৩য় গ্রুপ’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-041",
+      "questionText": "কোন আয়নটির আকার সবচেয়ে ছোট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F−"
+        },
+        {
+          "letter": "B",
+          "text": "O2−"
+        },
+        {
+          "letter": "C",
+          "text": "N3−"
+        },
+        {
+          "letter": "D",
+          "text": "Na+ – 2 2 6 2– 2 2 6"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Na+ – 2 2 6 2– 2 2 6’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-042",
+      "questionText": "প্রাকৃতিক খাদ্যসংরক্ষক হিসাবে ব্যবহৃত হয় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SO"
+        },
+        {
+          "letter": "B",
+          "text": "NaCl"
+        },
+        {
+          "letter": "C",
+          "text": "NaNO"
+        },
+        {
+          "letter": "D",
+          "text": "Na CO 2 3 2 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘NaCl’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-043",
+      "questionText": "কোন কপার সালফেট দ্রবণে প্লাটিনাম তড়িৎদ্বারের সাহায্যে 1 ঘণ্টা যাবত 1.25 A বিদ্যুৎ চালনা করলে ক্যাথোডে কতগুলো কপার পরমাণু জমা পড়বে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "14.04 × 1021"
+        },
+        {
+          "letter": "B",
+          "text": "1.404 × 1021"
+        },
+        {
+          "letter": "C",
+          "text": "14.04 × 1022"
+        },
+        {
+          "letter": "D",
+          "text": "1.404 × 1020 2–"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘14.04 × 1021’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-044",
+      "questionText": "কোন যৌগটির বন্ধন কোণ সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NCl"
+        },
+        {
+          "letter": "B",
+          "text": "PH"
+        },
+        {
+          "letter": "C",
+          "text": "H O"
+        },
+        {
+          "letter": "D",
+          "text": "H S 3 3 2 2"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘H S 3 3 2 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-045",
+      "questionText": "কোনটি ব্রনস্টেড-লাউরী এসিড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OH−"
+        },
+        {
+          "letter": "B",
+          "text": "PH"
+        },
+        {
+          "letter": "C",
+          "text": "CO 2−"
+        },
+        {
+          "letter": "D",
+          "text": "NH + 3 3 4"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH + 3 3 4’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-046",
+      "questionText": "IUPAC পদ্ধতিতে CH −CH(CH )−CH −C(CH ) 3 3 2 3 (OH)−CH −CH যৌগটির নাম কী? 2 3",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2, 4-ডাইমিথাইল হেক্সানল-4"
+        },
+        {
+          "letter": "B",
+          "text": "3, 5-ডাইমিথাইল হেক্সানল-3"
+        },
+        {
+          "letter": "C",
+          "text": "2-ইথাইল-5-মিথাইল পেন্টানল-2"
+        },
+        {
+          "letter": "D",
+          "text": "2-বিউটাইল বিউটানল-2 CH CH 3 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘3, 5-ডাইমিথাইল হেক্সানল-3’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-047",
+      "questionText": "হাইড্রোজেনের পারমাণবিক বর্ণালীর লাইমেন সিরিজে রেখা সৃষ্টিকারী চতুর্থ শক্তিস্তর থেকে আগত ইলেকট্রনের বিকিরিত শক্তির তরঙ্গ সংখ্যা কত হবে?[R = 10.97 × 106 m−1] H",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.056655 × 106m−1"
+        },
+        {
+          "letter": "B",
+          "text": "10.284375 × 10−6m−1"
+        },
+        {
+          "letter": "C",
+          "text": "10.284375 × 106m−1"
+        },
+        {
+          "letter": "D",
+          "text": "10.284375 × 105m−1 1 ( 1 1 )"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘10.284375 × 106m−1’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-048",
+      "questionText": "কোন অরবিটালটি অসম্ভব?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2p"
+        },
+        {
+          "letter": "B",
+          "text": "3d"
+        },
+        {
+          "letter": "C",
+          "text": "4f"
+        },
+        {
+          "letter": "D",
+          "text": "3f"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘3f’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-049",
+      "questionText": "কোনটি আইসোইলেকট্রনিক সেট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ca2+, K+, Cl, S2−"
+        },
+        {
+          "letter": "B",
+          "text": "Cr2+, Fe3+, Mn2+, Co3+"
+        },
+        {
+          "letter": "C",
+          "text": "N2−, Ne−, Mg2+, Al4+"
+        },
+        {
+          "letter": "D",
+          "text": "F−, Na+, O2−, C4−"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘F−, Na+, O2−, C4−’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-050",
+      "questionText": "কোন্ আয়নটির আকার সবচেয়ে ছোট?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "F⁻"
+        },
+        {
+          "letter": "B",
+          "text": "O²⁻"
+        },
+        {
+          "letter": "C",
+          "text": "N³⁻"
+        },
+        {
+          "letter": "D",
+          "text": "Na⁺"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘Na⁺’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-176",
+      "questionText": "CuSO + KI —→ Cu I + I + K SO এই বিক্রিয়ার বিজারক কোনটি? 4 2 2 2 2 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cu2+"
+        },
+        {
+          "letter": "B",
+          "text": "I"
+        },
+        {
+          "letter": "C",
+          "text": "I–"
+        },
+        {
+          "letter": "D",
+          "text": "K+ 2"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘I–’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-177",
+      "questionText": "কোনটি সবচেয়ে দুর্বল এসিড?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HCOOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH COOH"
+        },
+        {
+          "letter": "C",
+          "text": "ClCH COOH"
+        },
+        {
+          "letter": "D",
+          "text": "Cl CHCOOH 3 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘CH COOH’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-178",
+      "questionText": "কোন যৌগটির স্ফুটনাঙ্ক সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C H"
+        },
+        {
+          "letter": "B",
+          "text": "C H OH"
+        },
+        {
+          "letter": "C",
+          "text": "CH –O–CH"
+        },
+        {
+          "letter": "D",
+          "text": "CH OH 2 6 2 5 3 3 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘C H OH’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-179",
+      "questionText": "ক্যালোমেল এর সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HgCl"
+        },
+        {
+          "letter": "B",
+          "text": "Hg Cl 2 2 2"
+        },
+        {
+          "letter": "C",
+          "text": "CuCl"
+        },
+        {
+          "letter": "D",
+          "text": "Cu Cl 2 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘Hg Cl 2 2 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-180",
+      "questionText": "উল্লেখিত ইলেক্ট্রন বিন্যাস সম্পন্ন কোন মৌলটির ব্যাসার্ধ সবচেয়ে বেশি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1s22s1"
+        },
+        {
+          "letter": "B",
+          "text": "1s22s2"
+        },
+        {
+          "letter": "C",
+          "text": "1s22s22p1"
+        },
+        {
+          "letter": "D",
+          "text": "1s22s22p3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1s22s1’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-181",
+      "questionText": "4.0 g CH এবং 24.0 g O গ্যাসের মিশ্রণে CH এর মোল ভগ্নাংশ কত? 4 2 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.25"
+        },
+        {
+          "letter": "B",
+          "text": "0.33"
+        },
+        {
+          "letter": "C",
+          "text": "0.50"
+        },
+        {
+          "letter": "D",
+          "text": "0.75 (w) 4 n M 16 CH4"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘0.25’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-182",
+      "questionText": "কোনটি শিখা পরীক্ষার বর্ণ দেখায় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "K+"
+        },
+        {
+          "letter": "B",
+          "text": "Ca2+"
+        },
+        {
+          "letter": "C",
+          "text": "Cu2+"
+        },
+        {
+          "letter": "D",
+          "text": "Mg2+"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Mg2+’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-183",
+      "questionText": "যে যৌগে দুটি কাইরাল কার্বন আছে-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২-হাইড্রোক্সিপ্রোপানয়িক এসিড"
+        },
+        {
+          "letter": "B",
+          "text": "২-মিথাইলপ্রোপান-২-অল"
+        },
+        {
+          "letter": "C",
+          "text": "বিউটান-২,৩-ডাইঅল"
+        },
+        {
+          "letter": "D",
+          "text": "বিউটান-২-অল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘বিউটান-২,৩-ডাইঅল’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-184",
+      "questionText": "কোনটি পোলার অণু?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO"
+        },
+        {
+          "letter": "B",
+          "text": "BF"
+        },
+        {
+          "letter": "C",
+          "text": "NH"
+        },
+        {
+          "letter": "D",
+          "text": "CCl 2 3 3 4"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-185",
+      "questionText": "কোন যৌগটি কার্বলি অ্যামিন বিক্রিয়া দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C H NH"
+        },
+        {
+          "letter": "B",
+          "text": "(CH ) NH"
+        },
+        {
+          "letter": "C",
+          "text": "(CH ) N"
+        },
+        {
+          "letter": "D",
+          "text": "C H NH(CH ) 2 5 2 3 2 3 3 6 5 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘C H NH’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-186",
+      "questionText": "পানিতে অস্থায়ী খরতার জন্য কোন যৌগটি দায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FeSO"
+        },
+        {
+          "letter": "B",
+          "text": "Mg (HCO )"
+        },
+        {
+          "letter": "C",
+          "text": "NaCl"
+        },
+        {
+          "letter": "D",
+          "text": "CaCl 4 3 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Mg (HCO )’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-187",
+      "questionText": "নিচের কোনটি যৌগটি অ্যামোনিয়াক্যাল সিলভার নাইট্রেট দ্রবণের সঙ্গে সাদা অধঃক্ষেপ দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH –CH –CH=CH"
+        },
+        {
+          "letter": "B",
+          "text": "CH –CH –CCH 3 2 2 3 2"
+        },
+        {
+          "letter": "C",
+          "text": "CH CC–CH"
+        },
+        {
+          "letter": "D",
+          "text": "CH –CH –CH –CH 3 3 3 2 2 3"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘CH –CH –CCH 3 2 2 3 2’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-188",
+      "questionText": "একই তাপমাত্রা ও চাপে কত গ্রাম H S এর আয়তন 56.0 g N এর আয়তনের সমান হবে? 2 2",
+      "options": [
+        {
+          "letter": "A",
+          "text": "56.0 L"
+        },
+        {
+          "letter": "B",
+          "text": "68.0 L"
+        },
+        {
+          "letter": "C",
+          "text": "28.0 L"
+        },
+        {
+          "letter": "D",
+          "text": "34.0 L"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘68.0 L’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-189",
+      "questionText": "কোন যৌগটি আয়োডোফর্ম বিক্রিয়া দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH COOH"
+        },
+        {
+          "letter": "B",
+          "text": "CH CH(OH)CH 3 3 3"
+        },
+        {
+          "letter": "C",
+          "text": "CH CONH"
+        },
+        {
+          "letter": "D",
+          "text": "CH CH CHO 3 2 3 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘CH CH(OH)CH 3 3 3’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-190",
+      "questionText": "CH Br + C H Br + Na ——————→ R। 'R' কি? 3 6 5",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C H –CH Na"
+        },
+        {
+          "letter": "B",
+          "text": "C H –CH"
+        },
+        {
+          "letter": "C",
+          "text": "C H =CH"
+        },
+        {
+          "letter": "D",
+          "text": "C H 6 5 2 6 5 3 6 5 2 6 12"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘C H –CH’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-191",
+      "questionText": "কোন গ্যাসদ্বয়ের ব্যাপন হার সমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N ,CO"
+        },
+        {
+          "letter": "B",
+          "text": "C H ,O"
+        },
+        {
+          "letter": "C",
+          "text": "N ,O"
+        },
+        {
+          "letter": "D",
+          "text": "CO,O 2 2 4 2 2 2 2"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘N ,CO’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-192",
+      "questionText": "কোনটি জারক নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MnO"
+        },
+        {
+          "letter": "B",
+          "text": "CO"
+        },
+        {
+          "letter": "C",
+          "text": "I"
+        },
+        {
+          "letter": "D",
+          "text": "H O 2 2 2 2"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘CO’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-193",
+      "questionText": "NH + এর আকৃতি কোনটি? 4",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিরামিড"
+        },
+        {
+          "letter": "B",
+          "text": "টেট্রাহেড্রাল"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রাইগোনাল বাইপিরামিড"
+        },
+        {
+          "letter": "D",
+          "text": "স্কয়ার প্ল্যানার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘টেট্রাহেড্রাল’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-194",
+      "questionText": "ফেনলিক-OH গ্রুপ নির্ণয় করতে কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FeCl"
+        },
+        {
+          "letter": "B",
+          "text": "Na"
+        },
+        {
+          "letter": "C",
+          "text": "Zn + HCl"
+        },
+        {
+          "letter": "D",
+          "text": "NaHCO 3 3"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘FeCl’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-195",
+      "questionText": "অ্যালডিহাইড + ফেহলিং দ্রবণ —→ লাল অধঃক্ষেপ; বিক্রিয়াটি হলো-",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যুত বিক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "রেডক্স বিক্রিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "বিমুক্তকরণ বিক্রিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "প্রতিস্থাপন বিক্রিয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘রেডক্স বিক্রিয়া’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-196",
+      "questionText": "দ্রবণের [H+] = 1.0 × 10–4 M হলে, pOH কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4.0"
+        },
+        {
+          "letter": "B",
+          "text": "6.0"
+        },
+        {
+          "letter": "C",
+          "text": "10.0"
+        },
+        {
+          "letter": "D",
+          "text": "14.0"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘10.0’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-197",
+      "questionText": "ব্রাইনকে তড়িৎ বিশ্লেষণ করলে কি উৎপন্ন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NaCl"
+        },
+        {
+          "letter": "B",
+          "text": "NaO"
+        },
+        {
+          "letter": "C",
+          "text": "NaHCO"
+        },
+        {
+          "letter": "D",
+          "text": "NaOH 3"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘NaOH 3’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-198",
+      "questionText": "কোন মৌলটিতে সর্বোচ্চ সংখ্যক অযুগ্ম ইলেকট্রন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "B",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্রোমিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "কপার −"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ক্রোমিয়াম’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-199",
+      "questionText": "কোন যৌগটি কেন্দ্রাকর্ষী প্রতিস্থাপন বিক্রিয়া দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথাইল ক্লোরাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ক্লোরোবেনজিন"
+        },
+        {
+          "letter": "C",
+          "text": "ইথিন"
+        },
+        {
+          "letter": "D",
+          "text": "ইথান্যাল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘ইথাইল ক্লোরাইড’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-297",
+      "questionText": "কোন অণুর শূন্য ডাইপোল মোমেন্ট আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NH₃"
+        },
+        {
+          "letter": "B",
+          "text": "H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "BF₃"
+        },
+        {
+          "letter": "D",
+          "text": "SO₂"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘BF₃’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-298",
+      "questionText": "অম্লীয় KMnO₄ এবং H₂C₂O₄ এর বিক্রিয়ায় কোনটি স্বপ্রভাবক হিসাবে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MnO₄⁻"
+        },
+        {
+          "letter": "B",
+          "text": "K⁺"
+        },
+        {
+          "letter": "C",
+          "text": "Mn²⁺"
+        },
+        {
+          "letter": "D",
+          "text": "C₂O₄²⁻"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘Mn²⁺’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-299",
+      "questionText": "কোন আয়নের আয়নিক ব্যাসার্ধ সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mg²⁺"
+        },
+        {
+          "letter": "B",
+          "text": "Al³⁺"
+        },
+        {
+          "letter": "C",
+          "text": "P³⁻"
+        },
+        {
+          "letter": "D",
+          "text": "S²⁻"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Al³⁺’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-300",
+      "questionText": "C₄H₉⁺ আয়নটি কয়টি আইসোমারিক আয়ন দেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2"
+        },
+        {
+          "letter": "B",
+          "text": "3"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘4’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-301",
+      "questionText": "3H₂(g) + N₂(g) ⇌ 2NH₃(g), এই তাপোৎপাদী বিক্রিয়ায় নিচের কোন পরিবর্তনে সাম্যাবস্থা ডানদিকে যাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তাপ বৃদ্ধি করলে"
+        },
+        {
+          "letter": "B",
+          "text": "চাপ কমলে"
+        },
+        {
+          "letter": "C",
+          "text": "NH₃ যোগ করলে"
+        },
+        {
+          "letter": "D",
+          "text": "HCl যোগ করলে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘HCl যোগ করলে’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-302",
+      "questionText": "কোনটি গ্রীন দ্রাবক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CHCl₃(l)"
+        },
+        {
+          "letter": "B",
+          "text": "CH₂Cl₂(l)"
+        },
+        {
+          "letter": "C",
+          "text": "CCl₄(l)"
+        },
+        {
+          "letter": "D",
+          "text": "CO₂(l)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘CO₂(l)’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-303",
+      "questionText": "কোন গ্যাসটি সবচেয়ে সহজে তরলীকরণ করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "N₂"
+        },
+        {
+          "letter": "B",
+          "text": "O₂"
+        },
+        {
+          "letter": "C",
+          "text": "CH₄"
+        },
+        {
+          "letter": "D",
+          "text": "NH₃"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘NH₃’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-304",
+      "questionText": "K_IP এবং K_SP যথাক্রমে আয়নিক গুণফল এবং দ্রাব্যতা গুণফল হলে অধঃক্ষেপণের জন্য কোন সম্পর্কটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "K_IP < K_SP"
+        },
+        {
+          "letter": "B",
+          "text": "K_IP > K_SP"
+        },
+        {
+          "letter": "C",
+          "text": "K_IP = K_SP"
+        },
+        {
+          "letter": "D",
+          "text": "কোনোটিই নয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সঠিক উত্তর ‘K_IP > K_SP’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-305",
+      "questionText": "কোন মৌলের দ্বিতীয় আয়নীকরণ শক্তি সর্বোচ্চ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mg"
+        },
+        {
+          "letter": "B",
+          "text": "Al"
+        },
+        {
+          "letter": "C",
+          "text": "K"
+        },
+        {
+          "letter": "D",
+          "text": "Ca"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘K’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-306",
+      "questionText": "[Cu(NH₃)₄]²⁺ আয়নে Cu²⁺ এবং NH₃ এর মধ্যে কোন বন্ধন বিদ্যমান?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমযোজী বন্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "আয়নিক বন্ধন"
+        },
+        {
+          "letter": "C",
+          "text": "সন্নিবেশ বন্ধন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন বন্ধন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘সন্নিবেশ বন্ধন’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-307",
+      "questionText": "নিচের কোন বিক্রিয়ার মাধ্যমে প্রোপানোনকে প্রোপেনে পরিবর্তন করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যানিজারো বিক্রিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যালডল ঘনীভবন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্লিমেনশন বিজারণ"
+        },
+        {
+          "letter": "D",
+          "text": "উর্টজ বিক্রিয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘ক্লিমেনশন বিজারণ’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-308",
+      "questionText": "কোন পরীক্ষা মিথানল ও ইথানলের মধ্যে পার্থক্য করতে পারে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আয়োডোফর্ম"
+        },
+        {
+          "letter": "B",
+          "text": "কার্বিল-অ্যামিন"
+        },
+        {
+          "letter": "C",
+          "text": "বেয়ার"
+        },
+        {
+          "letter": "D",
+          "text": "লুকাস বিকারক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘আয়োডোফর্ম’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-309",
+      "questionText": "যদি A এর ব্যাপনহার B এর ব্যাপনহারের 5 গুণ হয়, A এবং B এর ঘনত্বের অনুপাত কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1/25"
+        },
+        {
+          "letter": "B",
+          "text": "1/5"
+        },
+        {
+          "letter": "C",
+          "text": "25"
+        },
+        {
+          "letter": "D",
+          "text": "5"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘1/25’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-310",
+      "questionText": "কোন যৌগটি সবচেয়ে বেশি অম্লীয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্যারা-নাইট্রোফেনল"
+        },
+        {
+          "letter": "B",
+          "text": "ফেনল"
+        },
+        {
+          "letter": "C",
+          "text": "ইথানল"
+        },
+        {
+          "letter": "D",
+          "text": "মিথানল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘প্যারা-নাইট্রোফেনল’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-311",
+      "questionText": "কোন আয়নটির জলীয় দ্রবণ বর্ণহীন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cu²⁺"
+        },
+        {
+          "letter": "B",
+          "text": "Ni²⁺"
+        },
+        {
+          "letter": "C",
+          "text": "Fe³⁺"
+        },
+        {
+          "letter": "D",
+          "text": "Sc³⁺"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Sc³⁺’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-312",
+      "questionText": "নিচের কোন মিশ্রণ বাফার দ্রবণ তৈরি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "20 mL 0.1M CH₃COOH + 10 mL 0.1M NaOH"
+        },
+        {
+          "letter": "B",
+          "text": "10 mL 0.1M CH₃COOH + 20 mL 0.1M NaOH"
+        },
+        {
+          "letter": "C",
+          "text": "20 mL 0.1M CH₃COOH + 20 mL 0.1M NaOH"
+        },
+        {
+          "letter": "D",
+          "text": "সবগুলো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সঠিক উত্তর ‘20 mL 0.1M CH₃COOH + 10 mL 0.1M NaOH’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-313",
+      "questionText": "কোনটি ন্যানোকণা নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গ্রাফাইট"
+        },
+        {
+          "letter": "B",
+          "text": "গ্রাফিন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ন্যানোটিউব"
+        },
+        {
+          "letter": "D",
+          "text": "ফুলারিন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘গ্রাফাইট’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-314",
+      "questionText": "হ্যালোজেনের ভৌত অবস্থা পরিবর্তনের জন্য কোনটি দায়ী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সমযোজী বন্ধন"
+        },
+        {
+          "letter": "B",
+          "text": "সন্নিবেশ বন্ধন"
+        },
+        {
+          "letter": "C",
+          "text": "হাইড্রোজেন বন্ধন"
+        },
+        {
+          "letter": "D",
+          "text": "ভ্যান্ডারওয়াল বন্ধন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘ভ্যান্ডারওয়াল বন্ধন’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-315",
+      "questionText": "কোনটি জারক ও বিজারক উভয়রূপে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "H₂S"
+        },
+        {
+          "letter": "B",
+          "text": "KI"
+        },
+        {
+          "letter": "C",
+          "text": "SO₂"
+        },
+        {
+          "letter": "D",
+          "text": "H₂SO₄"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘SO₂’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-316",
+      "questionText": "40 mL 0.1 M Fe²⁺ এর জলীয় দ্রবণকে টাইট্রেশন করতে 0.1 M KMnO₄ এর জলীয় দ্রবণের আয়তন কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4 mL"
+        },
+        {
+          "letter": "B",
+          "text": "5 mL"
+        },
+        {
+          "letter": "C",
+          "text": "8 mL"
+        },
+        {
+          "letter": "D",
+          "text": "10 mL"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সঠিক উত্তর ‘8 mL’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-317",
+      "questionText": "কোন যৌগে আয়নিক, সমযোজী এবং সন্নিবেশ বন্ধন আছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₄"
+        },
+        {
+          "letter": "B",
+          "text": "CS₂"
+        },
+        {
+          "letter": "C",
+          "text": "KBF₄"
+        },
+        {
+          "letter": "D",
+          "text": "KCN"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘KBF₄’। রসায়ন ভালো করে পড়লে এমন প্রশ্নে ভুল হয় না।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-GSTA-318",
+      "questionText": "কোন যৌগটিতে CH₃–X বন্ধন এনথালপি সবচেয়ে কম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CH₃–F"
+        },
+        {
+          "letter": "B",
+          "text": "CH₃–Cl"
+        },
+        {
+          "letter": "C",
+          "text": "CH₃–Br"
+        },
+        {
+          "letter": "D",
+          "text": "CH₃–I"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সঠিক উত্তর ‘CH₃–I’। রসায়ন অংশের ধারণা থেকে উত্তরটি পাওয়া যায়।",
+      "topic": "রসায়ন",
       "difficulty": "medium",
       "source": ""
     }

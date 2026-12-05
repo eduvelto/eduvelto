@@ -138,6 +138,23 @@ export default function AdmissionsIndexPage() {
                 }))}
               />
             </div>
+            {inst.slug === 'engineering' ? (
+              <p style={{ margin: '10px 0 0', lineHeight: 1.8, fontSize: 14, color: 'var(--ink-soft)' }}>
+                {t({
+                  bn: 'CKRUET সম্মিলিত ভর্তি পরীক্ষা ২০২৫–২৬ থেকে আর হয় না — ',
+                  en: 'The combined CKRUET admission test no longer runs from 2025–26 — ',
+                })}
+                <Link to="/admissions/engineering/ruet" style={{ fontWeight: 600 }}>RUET</Link>
+                {', '}
+                <Link to="/admissions/engineering/cuet" style={{ fontWeight: 600 }}>CUET</Link>
+                {t({ bn: ' ও ', en: ' and ' })}
+                <Link to="/admissions/engineering/kuet" style={{ fontWeight: 600 }}>KUET</Link>
+                {t({
+                  bn: ' আলাদা পরীক্ষা নেয়।',
+                  en: ' hold separate tests.',
+                })}
+              </p>
+            ) : null}
           </Card>
         ))}
         {LATER_INSTITUTIONS.map((inst) => (
