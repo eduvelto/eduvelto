@@ -5668,6 +5668,14 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // id={product.id}, and the Primary landing links /bn/store#p10).
     // Description is the product's own line in the page language;
     // the name stays English on both languages, like the page.
+    // Merchant listings (5 Dec 2026, GSC live test — all 26 blocks
+    // invalid without an image): image + brand + sku. The store
+    // has NO per-product images — the cards are text-only
+    // (StorePage renders no product <img>) — so every Product
+    // uses the site og-image, verified live 200 (56,237 B,
+    // image/jpeg) at https://eduvelto.com/og-image.jpg. Never
+    // invent a per-product image URL; if real product images are
+    // added later, point image at the product's own file instead.
     for (const product of STORE_PRODUCTS) {
       jsonLd.push({
         '@context': 'https://schema.org',
@@ -5675,6 +5683,9 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         name: product.nameEn,
         description: lang === 'bn' ? product.lineBn : product.lineEn,
         url: `${canonical}#${product.id}`,
+        image: OG_IMAGE_URL,
+        brand: { '@type': 'Brand', name: 'Eduvelto' },
+        sku: product.id,
         offers: {
           '@type': 'Offer',
           url: `${canonical}#${product.id}`,

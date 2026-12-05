@@ -2722,6 +2722,13 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(p['name']).toBe(product.nameEn);
         expect(p['description']).toBe(lang === 'bn' ? product.lineBn : product.lineEn);
         expect(p['url']).toBe(`${SITE_URL}/${lang}/store#${product.id}`);
+        // Merchant listings (5 Dec 2026, GSC live test): every
+        // Product needs an image (the one required field), a
+        // brand and a sku. No per-product images exist — the
+        // cards are text-only — so all 26 use the site og-image.
+        expect(p['image']).toBe(OG_IMAGE_URL);
+        expect(p['brand']).toEqual({ '@type': 'Brand', name: 'Eduvelto' });
+        expect(p['sku']).toBe(product.id);
         const offer = p['offers'] as Record<string, unknown>;
         expect(offer['@type']).toBe('Offer');
         expect(offer['priceCurrency']).toBe('BDT');
