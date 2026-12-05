@@ -114,8 +114,12 @@ export function VideoToJpgTool() {
   }
 
   function downloadAllFrames(): void {
+    // Click all frame anchors synchronously inside this user-gesture handler:
+    // a setTimeout stagger loses the gesture, and browsers then block the
+    // downloads as non-gesture "automatic downloads" (verified live 5 Dec 2026
+    // — the staggered version downloaded zero frames in headless Chrome).
     frames.forEach((_, i) => {
-      window.setTimeout(() => frameAnchors.current[i]?.click(), i * 400);
+      frameAnchors.current[i]?.click();
     });
   }
 
