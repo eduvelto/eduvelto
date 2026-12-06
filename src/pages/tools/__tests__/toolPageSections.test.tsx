@@ -256,6 +256,17 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).toContain('/bn/guides/pdf-to-word-guide');
     expect(html).toContain('PDF থেকে Word করার নিয়ম');
   });
+
+  it('real image-to-pdf meta links the Image to PDF guide (6 Dec 2026, PDF guides)', async () => {
+    const meta = toolMetaFull('image-to-pdf');
+    expect(meta).toBeDefined();
+    expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'image-to-pdf-guide']);
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolGuideCards, { meta: meta as FullToolMeta }),
+    );
+    expect(html).toContain('/bn/guides/image-to-pdf-guide');
+    expect(html).toContain('ছবি থেকে PDF বানানোর নিয়ম');
+  });
 });
 
 describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {

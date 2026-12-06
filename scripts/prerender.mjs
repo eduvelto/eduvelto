@@ -260,6 +260,8 @@ export const PRERENDER_STATIC_PATHS = [
   '/guides/pdf-split-guide',
   // PDF guides (owner order 6 Dec 2026): PDF to Word guide.
   '/guides/pdf-to-word-guide',
+  // PDF guides (owner order 6 Dec 2026): Image to PDF guide.
+  '/guides/image-to-pdf-guide',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',

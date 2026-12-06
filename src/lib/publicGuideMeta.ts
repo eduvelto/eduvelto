@@ -1433,6 +1433,34 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
+  // PDF guides (owner order 6 Dec 2026): Image to PDF guide — image
+  // behaviour from ImageToPdfTool + textPdf.ts buildImagesPdf (A4 /
+  // Letter / Same-as-image, fit/fill/original, margin 0–50 mm default
+  // 13 mm, 10 MB per image, images.pdf).
+  {
+    slug: 'image-to-pdf-guide',
+    path: '/guides/image-to-pdf-guide',
+    titleBn: 'ছবি থেকে PDF বানানোর নিয়ম',
+    titleEn: 'How to Turn Images into a PDF',
+    crumbBn: 'ছবি থেকে PDF',
+    category: 'pdf',
+    descriptionBn:
+      'ছবি থেকে PDF বানানোর নিয়ম — পাতার আকার, ছবি বসানো, মার্জিন আর images.pdf ডাউনলোড।',
+    descriptionEn:
+      'How to turn images into a PDF — page size, fit, margin and the images.pdf download.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
+      { to: '/tools/image-to-pdf', bn: 'ছবি থেকে পিডিএফ', en: 'Image to PDF' },
+      { to: '/tools/pdf-to-jpg', bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' },
+      { to: '/tools/ocr-pdf', bn: 'ওসিআর পিডিএফ', en: 'OCR PDF' },
+      { to: '/tools/pdf-compressor', bn: 'PDF কম্প্রেসর', en: 'PDF Compressor' },
+      { to: '/guides/pdf-to-word-guide', bn: 'PDF থেকে Word করার নিয়ম', en: 'How to Convert PDF to Word' },
+      { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
   {
     slug: 'cv-writing-freshers-guide',
     path: '/guides/cv-writing-freshers-guide',

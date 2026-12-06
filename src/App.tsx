@@ -1465,6 +1465,9 @@ export default function App() {
         {/* PDF guides (owner order 6 Dec 2026): PDF to Word guide — text
             extraction from PdfToWordTool. */}
         <Route path="guides/pdf-to-word-guide" element={<PublicGuidePage guide="pdf-to-word-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): Image to PDF guide —
+            image behaviour from ImageToPdfTool + buildImagesPdf. */}
+        <Route path="guides/image-to-pdf-guide" element={<PublicGuidePage guide="image-to-pdf-guide" />} />
         <Route path="guides/cv-writing-freshers-guide" element={<PublicGuidePage guide="cv-writing-freshers-guide" />} />
         <Route path="guides/cover-letter-writing-guide" element={<PublicGuidePage guide="cover-letter-writing-guide" />} />
         <Route path="guides/typing-speed-improve-guide" element={<PublicGuidePage guide="typing-speed-improve-guide" />} />
