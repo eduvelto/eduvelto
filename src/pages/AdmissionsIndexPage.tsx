@@ -127,13 +127,18 @@ export default function AdmissionsIndexPage() {
                   en: unit.en,
                   descBn: `বিষয়: ${unit.subjectsBn.join(' • ')}`,
                   descEn: `Subjects: ${unit.subjectsEn.join(' • ')}`,
+                  // Hub status lines (7 Dec 2026, coordinator #8): a
+                  // VERIFIED unit carries NO status line at all — the
+                  // pattern speaks for itself, no verification label.
+                  // An UNVERIFIED unit keeps the honest notice so nobody
+                  // mistakes its pattern for circular-checked.
                   metaBn:
                     unit.patternStatus === 'verified'
-                      ? 'ধরন যাচাইকৃত ✓ — অফিসিয়াল সার্কুলার অনুযায়ী'
+                      ? undefined
                       : 'ধরন এখনো যাচাই হয়নি',
                   metaEn:
                     unit.patternStatus === 'verified'
-                      ? 'Pattern verified ✓ — per the official circular'
+                      ? undefined
                       : 'Pattern not verified yet',
                 }))}
               />

@@ -45,10 +45,12 @@ function NursingPatternSection({ courseSlug }: { courseSlug: string }) {
   if (!course || !mock) return null;
   return (
     <div>
-      <AlertBox tone="ok">
+      {/* Source line (7 Dec 2026, coordinator #8): no verification
+          label — the circular is named as the source, nothing more. */}
+      <AlertBox tone="info">
         {t({
-          bn: 'ধরন যাচাইকৃত ✓ — BNMC নার্সিং ও মিডওয়াইফারি ভর্তি বিজ্ঞপ্তি ২০২৫-২৬ (৭ জানুয়ারি ২০২৬) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
-          en: 'Pattern verified ✓ — per the BNMC Nursing & Midwifery Admission Circular 2025-26 (7 Jan 2026). All information below comes from that circular.',
+          bn: 'BNMC নার্সিং ও মিডওয়াইফারি ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (৭ জানুয়ারি ২০২৬) অনুযায়ী — নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+          en: 'Per the BNMC Nursing & Midwifery Admission Circular 2025-26 (7 Jan 2026) — all information below comes from that circular.',
         })}
       </AlertBox>
 
@@ -143,10 +145,12 @@ function DuKaPatternSection() {
   const { t } = useLanguage();
   return (
     <div>
-      <AlertBox tone="ok">
+      {/* Source line (7 Dec 2026, coordinator #8): no verification
+          label — the circular is named as the source, nothing more. */}
+      <AlertBox tone="info">
         {t({
-          bn: 'ধরন যাচাইকৃত ✓ — ঢাকা বিশ্ববিদ্যালয় বিজ্ঞান ইউনিট (ক ইউনিট) ভর্তি পরীক্ষা ২০২৫–২৬ অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
-          en: 'Pattern verified ✓ — per the University of Dhaka Science Unit (Ka Unit) admission test 2025–26. All information below comes from that circular.',
+          bn: 'ঢাকা বিশ্ববিদ্যালয় বিজ্ঞান ইউনিট (ক ইউনিট) ভর্তি পরীক্ষা ২০২৫–২৬ অনুযায়ী — নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+          en: 'Per the University of Dhaka Science Unit (Ka Unit) admission test 2025-26 — all information below comes from that circular.',
         })}
       </AlertBox>
 
@@ -190,24 +194,24 @@ function EngineeringPatternSection({ unitSlug }: { unitSlug: 'ruet' | 'cuet' | '
   const { t } = useLanguage();
   const content = {
     ruet: {
-      verifiedBn: 'ধরন যাচাইকৃত ✓ — RUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.ruet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার ও সংবাদ প্রতিবেদন থেকে নেওয়া।',
-      verifiedEn: 'Pattern verified ✓ — per the RUET Admission Circular 2025–26 (admission.ruet.ac.bd). All information below comes from that circular and news reports.',
+      sourceBn: 'RUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.ruet.ac.bd) অনুযায়ী — নিচের সব তথ্য ওই সার্কুলার ও সংবাদ প্রতিবেদন থেকে নেওয়া।',
+      sourceEn: 'Per the RUET Admission Circular 2025-26 (admission.ruet.ac.bd) — all information below comes from that circular and news reports.',
       patternBn: 'ক গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৪০০ নম্বরের MCQ — গণিত ১২০, পদার্থবিজ্ঞান ১২০, রসায়ন ১২০, ইংরেজি ৪০; সময় ২ ঘণ্টা ৩০ মিনিট (সকাল ৯:৩০ – ১২:০০)। খ গ্রুপ (স্থাপত্যসহ): একই ৪০০ নম্বর + অতিরিক্ত ২০০ নম্বরের মুক্তহস্ত অঙ্কন ও দৃষ্টি-স্থানিক বুদ্ধিমত্তা পরীক্ষা (১২:১৫ – ১:১৫), মোট ৬০০ নম্বর। ভুল উত্তরে প্রশ্নের নম্বরের ২৫% কাটা যায়।',
       patternEn: 'Group Ka (Engineering & Urban and Regional Planning): 400-mark MCQ — Mathematics 120, Physics 120, Chemistry 120, English 40; 2 hours 30 minutes (9:30 AM – 12:00 PM). Group Kha (with Architecture): the same 400 marks + an extra 200-mark freehand drawing and visual–spatial intelligence test (12:15 – 1:15 PM), 600 marks in total. 25% of a question’s marks are deducted per wrong answer.',
       datesBn: 'অনলাইন আবেদন: ২ – ১৩ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ২২ জানুয়ারি ২০২৬। আসন: ১,২৩৫টি (সাধারণ ১,২৩০ + সংরক্ষিত ৫)।',
       datesEn: 'Online application: 2 – 13 December 2025. Admission test: 22 January 2026. Seats: 1,235 (1,230 general + 5 reserved).',
     },
     cuet: {
-      verifiedBn: 'ধরন যাচাইকৃত ✓ — CUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admissioncuet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
-      verifiedEn: 'Pattern verified ✓ — per the CUET Admission Circular 2025–26 (admissioncuet.ac.bd). All information below comes from that circular.',
+      sourceBn: 'CUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admissioncuet.ac.bd) অনুযায়ী — নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+      sourceEn: 'Per the CUET Admission Circular 2025-26 (admissioncuet.ac.bd) — all information below comes from that circular.',
       patternBn: 'A গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৫০০ নম্বরের MCQ — গণিত ১৫০, পদার্থবিজ্ঞান ১৫০, রসায়ন ১৫০, ইংরেজি ৫০; সময় সকাল ১০:০০ – ১২:৩০। B গ্রুপ (স্থাপত্যসহ): একই ৫০০ নম্বর + অতিরিক্ত ২০০ নম্বরের মুক্তহস্ত অঙ্কন পরীক্ষা, মোট ৭০০ নম্বর।',
       patternEn: 'Group A (Engineering & Urban and Regional Planning): 500-mark MCQ — Mathematics 150, Physics 150, Chemistry 150, English 50; 10:00 AM – 12:30 PM. Group B (with Architecture): the same 500 marks + an extra 200-mark freehand drawing test, 700 marks in total.',
       datesBn: 'অনলাইন আবেদন: ১৫ – ৩১ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ১৭ জানুয়ারি ২০২৬। আসন: ৯৩১টি (সাধারণ ৯২০ + সংরক্ষিত ১১)।',
       datesEn: 'Online application: 15 – 31 December 2025. Admission test: 17 January 2026. Seats: 931 (920 general + 11 reserved).',
     },
     kuet: {
-      verifiedBn: 'ধরন যাচাইকৃত ✓ — KUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.kuet.ac.bd) অনুযায়ী। নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
-      verifiedEn: 'Pattern verified ✓ — per the KUET Admission Circular 2025–26 (admission.kuet.ac.bd). All information below comes from that circular.',
+      sourceBn: 'KUET ভর্তি বিজ্ঞপ্তি ২০২৫–২৬ (admission.kuet.ac.bd) অনুযায়ী — নিচের সব তথ্য ওই সার্কুলার থেকে নেওয়া।',
+      sourceEn: 'Per the KUET Admission Circular 2025-26 (admission.kuet.ac.bd) — all information below comes from that circular.',
       patternBn: 'ক গ্রুপ (প্রকৌশল ও নগর-অঞ্চল পরিকল্পনা): ৫০০ নম্বরের MCQ — গণিত ১৫০, পদার্থবিজ্ঞান ১৫০, রসায়ন ১৫০, ইংরেজি ৫০; সময় ৩ ঘণ্টা (সকাল ৯:৩০ – ১২:৩০)। খ গ্রুপ (স্থাপত্যসহ): একই ৫০০ নম্বর + অতিরিক্ত ১০০ নম্বরের মুক্তহস্ত অঙ্কন পরীক্ষা (১২:৪৫ – ১:৪৫), মোট ৬০০ নম্বর। ভুল উত্তরে ০.২৫ নম্বর কাটা যায়।',
       patternEn: 'Group Ka (Engineering & Urban and Regional Planning): 500-mark MCQ — Mathematics 150, Physics 150, Chemistry 150, English 50; 3 hours (9:30 AM – 12:30 PM). Group Kha (with Architecture): the same 500 marks + an extra 100-mark freehand drawing test (12:45 – 1:45 PM), 600 marks in total. 0.25 mark is deducted per wrong answer.',
       datesBn: 'অনলাইন আবেদন: ৩ – ১৩ ডিসেম্বর ২০২৫। ভর্তি পরীক্ষা: ১৫ জানুয়ারি ২০২৬। আসন: ১,০৬৫টি (৫টি সংরক্ষিতসহ)।',
@@ -216,8 +220,10 @@ function EngineeringPatternSection({ unitSlug }: { unitSlug: 'ruet' | 'cuet' | '
   }[unitSlug];
   return (
     <div>
-      <AlertBox tone="ok">
-        {t({ bn: content.verifiedBn, en: content.verifiedEn })}
+      {/* Source line (7 Dec 2026, coordinator #8): no verification
+          label — the circular is named as the source, nothing more. */}
+      <AlertBox tone="info">
+        {t({ bn: content.sourceBn, en: content.sourceEn })}
       </AlertBox>
 
       <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 20 }}>
