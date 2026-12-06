@@ -1462,6 +1462,9 @@ export default function App() {
         {/* PDF guides (owner order 6 Dec 2026): PDF split guide — split
             behaviour from PdfSplitterTool. */}
         <Route path="guides/pdf-split-guide" element={<PublicGuidePage guide="pdf-split-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF to Word guide — text
+            extraction from PdfToWordTool. */}
+        <Route path="guides/pdf-to-word-guide" element={<PublicGuidePage guide="pdf-to-word-guide" />} />
         <Route path="guides/cv-writing-freshers-guide" element={<PublicGuidePage guide="cv-writing-freshers-guide" />} />
         <Route path="guides/cover-letter-writing-guide" element={<PublicGuidePage guide="cover-letter-writing-guide" />} />
         <Route path="guides/typing-speed-improve-guide" element={<PublicGuidePage guide="typing-speed-improve-guide" />} />

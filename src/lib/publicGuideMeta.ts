@@ -1406,6 +1406,33 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
+  // PDF guides (owner order 6 Dec 2026): PDF to Word guide — text
+  // extraction from PdfToWordTool (10 MB / 50 pages, text-only, fonts,
+  // <basename>.docx, scanned PDF refused, password-protected rejected).
+  {
+    slug: 'pdf-to-word-guide',
+    path: '/guides/pdf-to-word-guide',
+    titleBn: 'PDF থেকে Word করার নিয়ম',
+    titleEn: 'How to Convert PDF to Word',
+    crumbBn: 'PDF থেকে Word',
+    category: 'pdf',
+    descriptionBn:
+      'PDF-এর লেখা Word (.docx) ফাইলে রূপান্তরের নিয়ম — বাংলা ও ইংরেজি ফন্ট বাছাই, অনুচ্ছেদ ও পাতার বিরতি আর সীমা।',
+    descriptionEn:
+      'How to convert a PDF into a Word (.docx) file — Bangla and English fonts, page breaks and limits.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
+      { to: '/tools/pdf-to-word', bn: 'পিডিএফ থেকে ওয়ার্ড', en: 'PDF to Word' },
+      { to: '/tools/ocr-pdf', bn: 'ওসিআর পিডিএফ', en: 'OCR PDF' },
+      { to: '/tools/pdf-to-jpg', bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' },
+      { to: '/tools/pdf-compressor', bn: 'PDF কম্প্রেসর', en: 'PDF Compressor' },
+      { to: '/guides/pdf-split-guide', bn: 'PDF ভাগ করার নিয়ম', en: 'How to Split a PDF File' },
+      { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
   {
     slug: 'cv-writing-freshers-guide',
     path: '/guides/cv-writing-freshers-guide',

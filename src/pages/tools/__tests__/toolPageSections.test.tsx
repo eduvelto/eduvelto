@@ -245,6 +245,17 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).toContain('src="/tool-shots/pdf-merger-howto.png"');
     expect(html).toContain('ফাইল লোড করা PDF Merger');
   });
+
+  it('real pdf-to-word meta links the PDF to Word guide (6 Dec 2026, PDF guides)', async () => {
+    const meta = toolMetaFull('pdf-to-word');
+    expect(meta).toBeDefined();
+    expect(meta?.guideSlugs).toEqual(['pdf-to-word-guide']);
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolGuideCards, { meta: meta as FullToolMeta }),
+    );
+    expect(html).toContain('/bn/guides/pdf-to-word-guide');
+    expect(html).toContain('PDF থেকে Word করার নিয়ম');
+  });
 });
 
 describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
