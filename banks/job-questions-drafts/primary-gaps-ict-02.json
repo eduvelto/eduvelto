@@ -1,0 +1,578 @@
+[
+  {
+    "id": "JOBQ-S193",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারে লেখা টাইপ করার জন্য কোন ডিভাইস ব্যবহৃত হয়?",
+    "options": [
+      "কীবোর্ড",
+      "মনিটর",
+      "প্রিন্টার",
+      "স্পিকার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "কীবোর্ড",
+    "explanation": "লেখা টাইপ করার জন্য কীবোর্ড ব্যবহৃত হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R332; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S194",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি উদ্বায়ী মেমোরি?",
+    "options": [
+      "র‍্যাম",
+      "রম",
+      "হার্ড ডিস্ক",
+      "পেনড্রাইভ"
+    ],
+    "correct_index": 0,
+    "correct_answer": "র‍্যাম",
+    "explanation": "র‍্যাম উদ্বায়ী মেমোরি; বিদ্যুৎ গেলে এর তথ্য মুছে যায়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R333; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S195",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি অনুদ্বায়ী মেমোরি?",
+    "options": [
+      "র‍্যাম",
+      "ক্যাশে",
+      "রম",
+      "রেজিস্টার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "রম",
+    "explanation": "রম অনুদ্বায়ী মেমোরি; বিদ্যুৎ গেলেও এর তথ্য থাকে।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R338; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S196",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি অ্যাপ্লিকেশন সফটওয়্যার?",
+    "options": [
+      "MS Word",
+      "উইন্ডোজ",
+      "লিনাক্স",
+      "অ্যান্ড্রয়েড"
+    ],
+    "correct_index": 0,
+    "correct_answer": "MS Word",
+    "explanation": "এমএস ওয়ার্ড অ্যাপ্লিকেশন সফটওয়্যার; বাকিগুলো অপারেটিং সিস্টেম।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R343; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S197",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি সিস্টেম সফটওয়্যারের উদাহরণ?",
+    "options": [
+      "MS PowerPoint",
+      "অপারেটিং সিস্টেম",
+      "অ্যাডোবি ফটোশপ",
+      "ওয়েব ব্রাউজার"
+    ],
+    "correct_index": 1,
+    "correct_answer": "অপারেটিং সিস্টেম",
+    "explanation": "অপারেটিং সিস্টেম সিস্টেম সফটওয়্যার; বাকিগুলো অ্যাপ্লিকেশন সফটওয়্যার।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R344; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S198",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি একটি ওয়েব ব্রাউজার?",
+    "options": [
+      "গুগল ক্রোম",
+      "MS Word",
+      "উইন্ডোজ",
+      "লিনাক্স"
+    ],
+    "correct_index": 0,
+    "correct_answer": "গুগল ক্রোম",
+    "explanation": "গুগল ক্রোম একটি ওয়েব ব্রাউজার।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R345; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S199",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটার বিজ্ঞানের জনক কে?",
+    "options": [
+      "অ্যালান টুরিং",
+      "চার্লস ব্যাবেজ",
+      "বিল গেটস",
+      "জন ভন নিউম্যান"
+    ],
+    "correct_index": 0,
+    "correct_answer": "অ্যালান টুরিং",
+    "explanation": "অ্যালান টুরিংকে কম্পিউটার বিজ্ঞানের জনক বলা হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R360; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S200",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "প্রথম ইলেকট্রনিক কম্পিউটার 'এনিয়াক' তৈরি হয় কত সালে?",
+    "options": [
+      "১৯৪০",
+      "১৯৪৫",
+      "১৯৫০",
+      "১৯৬০"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১৯৪৫",
+    "explanation": "এনিয়াক কম্পিউটার ১৯৪৫ সালে তৈরি সম্পন্ন হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R362; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S201",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি অ্যান্টিভাইরাস সফটওয়্যার?",
+    "options": [
+      "অ্যাভাস্ট",
+      "MS Word",
+      "গুগল ক্রোম",
+      "উইন্ডোজ মিডিয়া প্লেয়ার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "অ্যাভাস্ট",
+    "explanation": "অ্যাভাস্ট একটি অ্যান্টিভাইরাস সফটওয়্যার।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R364; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S202",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারের আউটপুট পর্দায় দেখায় কোন ডিভাইস?",
+    "options": [
+      "মনিটর",
+      "কীবোর্ড",
+      "মাউস",
+      "স্ক্যানার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "মনিটর",
+    "explanation": "মনিটর কম্পিউটারের আউটপুট পর্দায় দেখায়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R401; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S203",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারের কোন অংশকে এর 'মস্তিষ্ক' বলা হয়?",
+    "options": [
+      "CPU",
+      "RAM",
+      "হার্ড ডিস্ক",
+      "মনিটর"
+    ],
+    "correct_index": 0,
+    "correct_answer": "CPU",
+    "explanation": "সিপিইউ কম্পিউটারের সব প্রক্রিয়াকরণ করে বলে একে মস্তিষ্ক বলা হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R402; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S204",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারের পর্দায় কার্সর নাড়াতে কোন ডিভাইস ব্যবহৃত হয়?",
+    "options": [
+      "মাউস",
+      "প্রিন্টার",
+      "স্পিকার",
+      "মনিটর"
+    ],
+    "correct_index": 0,
+    "correct_answer": "মাউস",
+    "explanation": "মাউস দিয়ে পর্দার কার্সর নাড়ানো হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R403; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S205",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ইন্টারনেটে ওয়েবপেজ পাঠাতে কোন প্রোটোকল ব্যবহৃত হয়?",
+    "options": [
+      "HTTP",
+      "FTP",
+      "SMTP",
+      "TCP"
+    ],
+    "correct_index": 0,
+    "correct_answer": "HTTP",
+    "explanation": "ওয়েবপেজ পাঠাতে HTTP ব্যবহৃত হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R411; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S206",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়েবসাইটের ঠিকানাকে কী বলা হয়?",
+    "options": [
+      "URL",
+      "ইউজারনেম",
+      "পাসওয়ার্ড",
+      "ফাইলের নাম"
+    ],
+    "correct_index": 0,
+    "correct_answer": "URL",
+    "explanation": "ওয়েবসাইটের ঠিকানাকে URL বলা হয়।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R412; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S207",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "সহজে বদলানো যায় না এমনভাবে নথি ভাগ করে নিতে কোন ফাইল ধরন ব্যবহৃত হয়?",
+    "options": [
+      "PDF",
+      "DOCX",
+      "XLSX",
+      "MP3"
+    ],
+    "correct_index": 0,
+    "correct_answer": "PDF",
+    "explanation": "PDF সব কম্পিউটারে একই দেখায় এবং সহজে বদলানো যায় না।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question JOBQ-R415; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S208",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের টাইপিং গতি বাংলা ও ইংরেজিতে কত?",
+    "options": [
+      "বাংলা ২৫ ও ইংরেজি ৩০ শব্দ/মিনিট",
+      "বাংলা ৩০ ও ইংরেজি ৪০ শব্দ/মিনিট",
+      "বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট",
+      "বাংলা ৪৫ ও ইংরেজি ৭০ শব্দ/মিনিট"
+    ],
+    "correct_index": 2,
+    "correct_answer": "বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট",
+    "explanation": "এই পদের টাইপিং গতি বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট।",
+    "source_status": "translation",
+    "source_detail": "Bangla translation of live question NEW-G1120-OFFICE-004; DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-02.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Bangla translation of a live English question; key re-checked by reading 6 Dec 2026 (coordinator #7).",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  }
+]
