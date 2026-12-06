@@ -219,7 +219,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).not.toContain('tool-shots');
   });
 
-  it('real pdf-merger meta carries topics, carried-over lists, 1 labelled how-to image and 2 guides', async () => {
+  it('real pdf-merger meta carries topics, carried-over lists, 1 labelled how-to image and 3 guides', async () => {
     const meta = toolBySlug('pdf-merger');
     expect(meta).toBeDefined();
     expect(meta?.topicsBn).toContain('বুকমার্ক');
@@ -235,7 +235,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
       captionBn: 'ফাইল লোড করা PDF Merger: নিচের ধাপগুলো এই পর্দা অনুযায়ী।',
       captionEn: 'Merge PDF with a file loaded: the steps below follow this screen.',
     });
-    expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'pdf-compress-guide']);
+    expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'pdf-compress-guide', 'pdf-merge-guide']);
     const html = await renderWithLang('bn', (mod) =>
       React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
     );

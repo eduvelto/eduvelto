@@ -254,6 +254,8 @@ export const PRERENDER_STATIC_PATHS = [
   // compress+resize, percentage, BMR/TDEE, digital signature) —
   // same explicit-route pattern.
   '/guides/pdf-compress-guide',
+  // PDF guides (owner order 6 Dec 2026): PDF merge guide.
+  '/guides/pdf-merge-guide',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',

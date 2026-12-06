@@ -1,6 +1,6 @@
 // Eduvelto — GuidesHubPage PDF section (6 Dec 2026, guides-hub item).
 //
-// The hub lists the two PDF guides under their own "পিডিএফ গাইড"
+// The hub lists the three PDF guides under their own "পিডিএফ গাইড"
 // heading, before the general tool guides — the Bangla PDF guide
 // hub's first section. Renders with renderToString in plain node
 // (no jsdom), the same pattern as toolGuideRender.test.tsx.
@@ -33,20 +33,22 @@ function renderHub(lang: 'bn' | 'en'): string {
 }
 
 describe('GuidesHubPage PDF section', () => {
-  it('lists the two PDF guides under a PDF heading (bn)', () => {
+  it('lists the three PDF guides under a PDF heading (bn)', () => {
     const html = renderHub('bn');
     expect(html).toContain('পিডিএফ গাইড');
     expect(html).toContain('নিরাপদে PDF ব্যবহারের নিয়ম');
     expect(html).toContain('PDF ফাইল ছোট করার নিয়ম');
+    expect(html).toContain('PDF ফাইল একত্র করার নিয়ম');
     // PDF section comes before the general tool-guides section.
     expect(html.indexOf('পিডিএফ গাইড')).toBeLessThan(html.indexOf('টুল ব্যবহারের গাইড'));
   });
 
-  it('lists the two PDF guides under a PDF heading (en)', () => {
+  it('lists the three PDF guides under a PDF heading (en)', () => {
     const html = renderHub('en');
     expect(html).toContain('PDF Guides');
     expect(html).toContain('Safe PDF Usage Rules');
     expect(html).toContain('How to Compress a PDF File');
+    expect(html).toContain('How to Merge PDF Files');
     expect(html.indexOf('PDF Guides')).toBeLessThan(html.indexOf('Tool Guides'));
   });
 

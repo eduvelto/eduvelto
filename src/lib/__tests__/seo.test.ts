@@ -1672,7 +1672,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     }
   });
 
-  it('/learn hub emits an ItemList of its 77 guides + 2 lessons + the practice hub', () => {
+  it('/learn hub emits an ItemList of its 78 guides + 2 lessons + the practice hub', () => {
     const seo = resolveRouteSeo('/learn')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual([
@@ -1744,6 +1744,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
       `${SITE_URL}/bn/guides/qr-code-image-tools-guide`,
       `${SITE_URL}/bn/guides/negative-sentences-class-3`,
       `${SITE_URL}/bn/guides/pdf-compress-guide`,
+      `${SITE_URL}/bn/guides/pdf-merge-guide`,
       `${SITE_URL}/bn/guides/cv-writing-freshers-guide`,
       `${SITE_URL}/bn/guides/cover-letter-writing-guide`,
       `${SITE_URL}/bn/guides/typing-speed-improve-guide`,
@@ -1865,8 +1866,8 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     }
   });
 
-  it('all 77 guides resolve with Article JSON-LD and wording matching their review state', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(77);
+  it('all 78 guides resolve with Article JSON-LD and wording matching their review state', () => {
+    expect(PUBLIC_GUIDES).toHaveLength(78);
     // 28 Nov 2026 (SEO/meta batch): published guides carry the
     // owner-ordered editorial badge, so the meta matches the badge
     // — except the guides whose metadata records review-needed
@@ -1899,7 +1900,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
       expect(article['headline']).toBe(seo!.title);
       expect(article['inLanguage']).toBe('bn');
       // Phase 2 (25 Nov 2026) + trust/content batch (28 Nov 2026):
-      // the 36 Study Guides are free and
+      // the 37 Study Guides are free and
       // carry their own updatedAt as datePublished/dateModified;
       // the 41 older guides keep 2026-11-24 and no dateModified.
       expect(article['isAccessibleForFree']).toBe(true);
@@ -1913,7 +1914,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     expect(draftCount).toBe(2);
   });
 
-  it('/guides hub emits an ItemList of its 36 Study Guides', () => {
+  it('/guides hub emits an ItemList of its 37 Study Guides', () => {
     const seo = resolveRouteSeo('/guides')!;
     const list = (seo.jsonLd as Array<Record<string, unknown>>).find(
       (o) => o['@type'] === 'ItemList',
@@ -1925,7 +1926,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
         (g) => `${SITE_URL}/bn${g.path}`,
       ),
     );
-    expect(items).toHaveLength(36);
+    expect(items).toHaveLength(37);
   });
 
 describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers, 1 Dec 2026)', () => {

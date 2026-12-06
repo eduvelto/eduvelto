@@ -1,7 +1,7 @@
 // Eduvelto — Study Guides hub (Phase 2, 25 Nov 2026; PDF section
 // added 6 Dec 2026, PrintxPDF guides-hub item).
 //
-// /guides — the list page for the 36 long-form bilingual guides in
+// /guides — the list page for the 37 long-form bilingual guides in
 // src/lib/publicGuides.ts (PHASE2_GUIDES). Same static data, same
 // detail component (PublicGuidePage) as the 41 /learn guides — this
 // hub is only a filtered view, not a parallel system. Static data

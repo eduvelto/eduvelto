@@ -1353,6 +1353,33 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
+  // PDF guides (owner order 6 Dec 2026): PDF merge guide — merged
+  // behaviour from PdfMergerTool (25 files, 50 MB each, page ranges,
+  // rotation, eduvelto-merged.pdf).
+  {
+    slug: 'pdf-merge-guide',
+    path: '/guides/pdf-merge-guide',
+    titleBn: 'PDF ফাইল একত্র করার নিয়ম',
+    titleEn: 'How to Merge PDF Files',
+    crumbBn: 'PDF একত্র করা',
+    category: 'pdf',
+    descriptionBn:
+      'কয়েকটি PDF ফাইল একত্র করে একটি PDF বানানোর নিয়ম — ফাইলের ক্রম, পাতা বাছাই, ঘোরানো আর মান ধরে রাখার উপায়।',
+    descriptionEn:
+      'How to combine several PDF files into one — file order, page ranges, rotation and keeping quality.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
+      { to: '/tools/pdf-merger', bn: 'PDF একত্র করা', en: 'PDF Merger' },
+      { to: '/tools/pdf-splitter', bn: 'PDF ভাগ করা', en: 'PDF Splitter' },
+      { to: '/tools/pdf-compressor', bn: 'PDF কম্প্রেসর', en: 'PDF Compressor' },
+      { to: '/tools/pdf-page-reorder', bn: 'PDF পাতা সাজানো', en: 'PDF Page Reorder' },
+      { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides/pdf-compress-guide', bn: 'PDF ফাইল ছোট করার নিয়ম', en: 'How to Compress a PDF File' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
   {
     slug: 'cv-writing-freshers-guide',
     path: '/guides/cv-writing-freshers-guide',
