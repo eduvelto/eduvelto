@@ -8,7 +8,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import { ButtonRow } from './toolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
@@ -271,33 +271,6 @@ export function RemoveAiMetadataTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PNG, JPG, WebP, GIF বা BMP ছবি ছাড়ুন — একসাথে একাধিক চলবে।', en: 'Drop PNG, JPG, WebP, GIF or BMP images — several at once.' })}</li>
-          <li>{t({ bn: 'PNG, JPG বা WebP বাছুন — স্বচ্ছ ছবির জন্য PNG বা WebP রাখুন, সাধারণ ছবির জন্য JPG নিন।', en: 'Choose PNG, JPG or WebP — keep PNG or WebP for transparent images, JPG for ordinary photos.' })}</li>
-          <li>{t({ bn: 'মেটাডেটা মুছুন চাপুন — ব্রাউজার দৃশ্যমান পিক্সেল দিয়ে নতুন ফাইল বানাবে, লুকানো তথ্য পেছনে ফেলে রেখে।', en: 'Press Remove metadata — the browser builds a fresh file from the visible pixels, leaving the hidden records behind.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'ছবিতে চোখে না-দেখা অনেক তথ্য লুকিয়ে থাকতে পারে। EXIF-এ থাকে ক্যামেরার মডেল, তোলার সময়, ঘোরানো অবস্থা, এমনকি জিপিএস অবস্থান। IPTC ও XMP-তে থাকে শিরোনাম, লেখক, কীওয়ার্ড, সম্পাদনার ইতিহাস ও সফটওয়্যারের নাম। কিছু ছবির টুল C2PA বা Content Credentials নামে একটি উৎস-রেকর্ডও জুড়ে দেয়, যাতে ছবিটি কীভাবে তৈরি বা সম্পাদিত হয়েছে তা লেখা থাকে। এই টুল ছবিটি নতুন করে আঁকে — দৃশ্যমান পিক্সেলটুকুই নতুন ফাইলে যায়, লুকানো ব্লকগুলো যায় না। আসল ফাইল অপরিবর্তিত থাকে।', en: 'A photo can carry a lot of information you cannot see. EXIF can hold the camera model, capture time, rotation and even GPS location. IPTC and XMP can hold titles, authors, keywords, edit history and software details. Some image tools also attach a C2PA or Content Credentials provenance record, noting how the picture was made or edited. This tool redraws the photo — only the visible pixels go into the new file, the hidden blocks do not. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি চ্যাটজিপিটি, ক্লড বা জেমিনির মেটাডেটা মুছে ফেলে?', en: 'Does it remove ChatGPT, Claude or Gemini metadata?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ব্রাউজারে ডিকোড করার পরও টিকে থাকা সাধারণ EXIF, IPTC, XMP ও C2PA রেকর্ড মুছে যায়। তবে পিক্সেলের ভেতরে চোখে দেখা লেবেল বা ফাইলের বাইরে রাখা তথ্য মুছবে না — সেটার নিশ্চয়তা দেওয়া যায় না, কারণ প্রতিটি সেবার নিয়ম আলাদা।', en: 'It removes the common EXIF, IPTC, XMP and C2PA records that survive browser decoding. It cannot promise to remove a label visible in the pixels, or metadata stored outside the image file — every provider works differently.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'চোখে দেখা ওয়াটারমার্ক বা এআই লেবেল কি মুছবে?', en: 'Will it remove a visible watermark or AI label?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — এই টুল শুধু মেটাডেটামুক্ত ফাইল বানায়। দৃশ্যমান পিক্সেল বদলায় না, তাই ছবির গায়ে লেখা ওয়াটারমার্ক বা লেবেল থেকেই যাবে।', en: 'No. This tool only makes a metadata-free file. It does not alter visible pixels, so watermarks, text or labels baked into the image stay.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার ছবি কি আপলোড হয়?', en: 'Are my images uploaded?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — ছবি আপনার ব্রাউজারেই ডিকোড ও নতুন করে সংরক্ষণ করা হয়। কোথাও পাঠানো হয় না।', en: 'No. The image is decoded and saved again in your browser. Nothing is sent to a server.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছবির মান কি কমে যাবে?', en: 'Does it keep image quality?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'PNG আউটপুটে ডিকোড করা পিক্সেল হুবহু থাকে। JPG ও WebP চাপ দেওয়া ফরম্যাট, তাই সামান্য মানের আপস হতে পারে — প্রতিটি পিক্সেল ধরে রাখতে চাইলে PNG বাছুন।', en: 'PNG output keeps the decoded pixels exactly. JPG and WebP are compressed formats, so they can make subtle quality trade-offs. Choose PNG when retaining every decoded pixel matters most.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

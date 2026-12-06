@@ -58,10 +58,13 @@ describe('FileTypeDetectorTool rendered HTML', () => {
     expect(html).toContain('প্রতিটি ফাইলের প্রথম ৬৪ বাইট হেক্সে দেখান');
     expect(html).toContain('নমুনা ফাইল দিয়ে চেষ্টা করুন');
     expect(html).toContain('ফাইলগুলো চিহ্নিত করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('কোন কোন ফরম্যাট চেনে?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('কোন কোন ফরম্যাট চেনে?');
   });
 
   it('empty state shows no result table and no result', async () => {
@@ -78,9 +81,12 @@ describe('FileTypeDetectorTool rendered HTML', () => {
     expect(html).toContain('Identify what a file really is');
     expect(html).toContain('Set your options');
     expect(html).toContain('Identify the files');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('ফাইলগুলো চিহ্নিত করুন');
   });
 });

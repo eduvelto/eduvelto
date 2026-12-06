@@ -10,7 +10,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   BASE64_MAX_CHARS, decodeBase64ToBytes, detectImageFormat, extractDataUrl, imageFileName,
@@ -239,29 +239,6 @@ export function Base64ToImageTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'লেখাটি বসান — অথবা “উদাহরণ দিয়ে চেষ্টা করুন” চাপুন, ছোট একটি লাল বৃত্ত দেখতে পাবেন।', en: 'Paste the text — or press Try an example to see a small red circle.' })}</li>
-          <li>{t({ bn: 'ইচ্ছে হলে ফাইলের নাম দিন — সঠিক এক্সটেনশন আপনার জন্য যোগ করে দেওয়া হবে।', en: 'Name the file if you like — the right extension is added for you.' })}</li>
-          <li>{t({ bn: 'ছবি ডিকোড করুন চাপুন — প্রিভিউ দেখে ফাইলটি সংরক্ষণ করুন।', en: 'Press Decode image to preview it, then save the file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'স্টাইলশিট, ইমেইল বা API উত্তরে ছবি অনেক সময় Base64 লেখা হিসেবে গুঁজে রাখা হয়। এই টুল সেই লেখাটি ডিকোড করে আসল ছবির ফাইলটি ফিরিয়ে দেয় — যাতে প্রিভিউ দেখা যায়, সম্পাদনা করা যায়, বা সাধারণ ফাইল হিসেবে সংরক্ষণ করা যায়। data URL-এর লেবেল নয়, ফাইলের বাইটই আসল ফরম্যাট বলে দেয়। ডিকোড এই ট্যাবেই হয় — বসানো লেখা কোথাও পাঠানো হয় না। উল্টো কাজটি (ছবি থেকে Base64) করে Image to Base64 টুল।', en: 'Images are often embedded as Base64 text in a stylesheet, an email or an API response. This tool decodes that text back into the image file, so you can preview it, edit it, or save it as a normal file. The real format is read from the bytes, not from the label in the data URL. Decoding happens in this tab — the text you paste is never sent anywhere. The reverse direction (image to Base64) is the Image to Base64 tool.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '“বাইটগুলো ছবি নয়” বলছে কেন?', en: 'Why does it say the bytes are not an image?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'লেখাটি ঠিকভাবে ডিকোড হয়েছে, কিন্তু ফলটি চেনা কোনো ছবির ফরম্যাট নয়। এটি PDF, ফন্ট বা সাধারণ লেখা হতে পারে, যা Base64-এ মোড়ানো হয়েছিল।', en: 'The text decoded correctly but the result is not a recognised image format. It may be a PDF, a font or plain text that was Base64 encoded.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'data URL-এ JPEG লেখা, কিন্তু আসলে PNG হলে কী হবে?', en: 'What if the data URL says JPEG but it is a PNG?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'এই টুল বাইটের কথাই শোনে — PNG হিসেবেই সংরক্ষণ হবে, সঠিক এক্সটেনশনসহ।', en: 'The tool trusts the bytes and saves it as PNG with the right extension.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'উল্টোদিকে যাওয়া যায়?', en: 'Can I go the other way?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — Image to Base64 টুল ছবিকে data URL হিসেবে এনকোড করে।', en: 'Yes, the Image to Base64 tool encodes a picture as a data URL.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

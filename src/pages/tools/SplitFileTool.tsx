@@ -11,7 +11,7 @@ import { useState, type CSSProperties } from 'react';
 import JSZip from 'jszip';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { parsePartSizeMB, splitPlan, SPLIT_MAX_PARTS, type SplitPlan } from '../../lib/tools/splitFile';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
@@ -253,29 +253,6 @@ export function SplitFileTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলটি ড্রপ জোনে ছাড়ুন — একবারে একটি।', en: 'Drop the file into Split File. One file at a time.' })}</li>
-          <li>{t({ bn: 'অংশের আকার বেছে নিন — মেগাবাইটে। সর্বোচ্চ ৯৯৯টি অংশ করা যায়।', en: 'Choose the part size. In megabytes. Up to 999 parts can be made.' })}</li>
-          <li>{t({ bn: 'ভাগ করে ডাউনলোড করুন — অংশগুলো একটি একটি করে, বা সবগুলো একসাথে ZIP হিসেবে।', en: 'Split and download. Download the parts one by one or all together as a ZIP.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'ফাইলটি পরপর টুকরোয় কাটা হয় — কিছু যোগ হয় না, কিছু বাদ যায় না। সঠিক ক্রমে আবার জোড়া দিলে অংশগুলো হুবহু আসল ফাইলের মতো হয়ে যায়। প্রতিটি অংশের নামে আসল নামের সঙ্গে .001, .002 বসে — এই নিয়মটাই বেশিরভাগ জোড়া দেওয়ার টুল চেনে। ৬০ MB-এর ভিডিও ২৫ MB সীমার ইমেইল দিয়ে পাঠাতে হলে এভাবেই ১০ MB করে ছয়টি অংশে ভাগ করা যায়।', en: 'Split File cuts a large file into numbered parts of the size you choose, such as 10 MB each, to get past email or upload limits. Parts are named file.001, file.002 and so on, and can be joined again here or with one command. The file is cut into consecutive pieces with nothing added or removed. Put back together in order, the parts are identical to the original.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অংশগুলো আবার জোড়া দেব কীভাবে?', en: 'How do I join the parts?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Join Files টুল ব্যবহার করুন। Windows-এ copy /b "name.001"+"name.002" "name" কমান্ড, আর Mac বা Linux-এ cat name.0* > name কমান্ড দিয়েও করা যায়।', en: 'Use Join Files. Or on Windows run copy /b "name.001"+"name.002" "name", and on Mac or Linux run cat name.0* > name.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অংশ পাওয়া ব্যক্তি কি একটি অংশ একা খুলতে পারবে?', en: 'Can the person receiving the parts open one on its own?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। একটি অংশ শুধু ফাইলের একটি টুকরো। আগে সব অংশ জোড়া দিতে হয়।', en: 'No. A single part is only a slice of the file. All parts must be joined first.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অংশগুলো কি চাপা (কমপ্রেস) করা হয়?', en: 'Are the parts compressed?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। অংশগুলোর আকার যোগ করলে হুবহু আসল ফাইলের আকারই হয়।', en: 'No. Their sizes add up exactly to the original.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

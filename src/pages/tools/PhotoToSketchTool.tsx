@@ -9,7 +9,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, ButtonRow } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
@@ -252,29 +252,6 @@ export function PhotoToSketchTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ছবি ছাড়ুন — পরিষ্কার, ভালো আলোর ছবি, যার কিনারা স্পষ্ট, সেগুলোই ভালো স্কেচ দেয়।', en: 'Add photos — clear, well-lit photos with distinct edges give the best drawings.' })}</li>
-          <li>{t({ bn: 'লাইনের নরমতা ও গাঢ়ত্ব ঠিক করুন।', en: 'Set line softness and darkness.' })}</li>
-          <li>{t({ bn: 'স্কেচ বানান চাপুন — ফলাফল PNG হিসেবে সংরক্ষণ করুন।', en: 'Press Make the sketch and save the results as PNG.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'স্কেচ বানানোর কৌশলটি ডার্করুমের পুরোনো কায়দা: ধূসর ছবিটিকে তারই উল্টো ও ঝাপসা কপি দিয়ে উজ্জ্বল করা হয়। সমতল জায়গা কাগজের মতো সাদা হয়ে যায়, শুধু কিনারাগুলো পেন্সিলের লাইনের মতো থেকে যায়। ফলাফল ধূসর — পেন্সিলের আঁকার মতোই। কার্ড, পোস্টার ও রং করার পাতার লাইন-আঁকা ছবি বানাতে, বা একই রূপে অনেক ছবি সাজাতে এটি কাজে আসে। ছবি ডিকোড ও সম্পাদনা — সবই এই ব্রাউজার ট্যাবেই হয়।', en: 'The sketch is made with a classic darkroom-style trick: the grey photo is brightened by a blurred negative of itself. Flat areas turn white like paper and only edges remain as pencil-like lines. The result is greyscale, like a pencil drawing. It makes line-drawing style images for cards, posters and colouring pages, and applies the same look to a whole set of pictures. Decoding and editing all happen in this browser tab.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি হাতে আঁকা, নাকি এআই দিয়ে তৈরি?', en: 'Is it hand-drawn or AI generated?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কোনোটিই নয় — এটি একটি নির্দিষ্ট ছবি-ফিল্টার, তাই একই ছবি ও সেটিংসে সবসময় একই স্কেচ হবে।', en: 'Neither. It is a fixed image filter, so the same photo and settings always give the same sketch.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার স্কেচ প্রায় ফাঁকা এলো কেন?', en: 'Why is my sketch almost blank?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কম কনট্রাস্টের ছবির কিনারা দুর্বল হয়। গাঢ়ত্ব বাড়ান, অথবা আগে ইমেজ ফিল্টার দিয়ে কনট্রাস্ট বাড়িয়ে নিন।', en: 'Low-contrast photos have weak edges. Raise the darkness, or increase contrast first with the Image Filters tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'রং ধরে রাখা যায়?', en: 'Can I keep the colours?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — ফলাফল ধূসর হয়, পেন্সিলের আঁকার মতো।', en: 'No. The result is greyscale, like a pencil drawing.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

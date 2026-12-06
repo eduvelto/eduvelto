@@ -9,7 +9,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, CopyButton } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { hexDump, parseStartOffset, HEX_VIEW_BYTES, type HexDumpResult } from '../../lib/tools/hexViewer';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
@@ -231,29 +231,6 @@ export function HexViewerTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলটি ড্রপ জোনে ছাড়ুন — যেকোনো ধরন, যেকোনো আকার।', en: 'Drop a file into Hex Viewer. Any type and any size.' })}</li>
-          <li>{t({ bn: 'কোথা থেকে শুরু করবেন ঠিক করুন — শুরুতে 0 রাখুন, অথবা এগিয়ে যেতে চাইলে একটি সংখ্যা দিন।', en: 'Choose where to start. Leave Start at byte as 0 for the beginning, or enter a position to jump ahead.' })}</li>
-          <li>{t({ bn: '“বাইটগুলো দেখান” চাপুন — ডাম্প কপি করুন বা টেক্সট ফাইল হিসেবে ডাউনলোড করুন।', en: 'Press Show the bytes. Copy the dump or download it as a text file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'প্রথম কলামটি হলো লাইনের প্রথম বাইটের অবস্থান — ফাইলের শুরু থেকে হেক্সে গোনা। 00000010 মানে ১৬ নম্বর বাইট। মাঝখানে প্রতিটি বাইট দুটি হেক্স অঙ্কে দেখানো হয়, আটটি করে দুই দলে ভাগ করা। ডানদিকে একই বাইটগুলো পড়া যায় এমন অক্ষর হিসেবে দেখা যায় — ছাপা যায় না এমন বাইটের জায়গায় একটি ডট বসে। এই বিন্যাসেই ফাইলের হেডার, সংস্করণ নম্বর আর ফ্ল্যাগগুলো দেখা যায়, আর নিজের প্রোগ্রাম ঠিক কোন বাইটগুলো লিখেছে তাও যাচাই করা যায় — এমনকি বাইট-অর্ডার চিহ্নের মতো অদৃশ্য বাইটগুলোও।', en: 'The first column is the position of the line\u2019s first byte, counted from the start of the file in hexadecimal. 00000010 is byte 16. The middle shows each byte as two hex digits, split into two groups of eight. The right column shows printable bytes as characters and everything else as a dot. This layout shows the signature bytes, version numbers and flags that decide how a file is read, and confirms exactly which bytes your program wrote, including invisible ones such as a byte order mark.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'শুধু ৬৪ KB কেন?', en: 'Why only 64 KB?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ডাম্প দেখানো বাইটের প্রায় চার গুণ বড় হয় — ৬৪ KB-ই ৪,০০০ লাইনের বেশি হয়ে যায়। বড় ফাইলে ঘুরতে শুরুর অবস্থান বদলান, অথবা আগের/পরের ৬৪ KB বোতাম ব্যবহার করুন।', en: 'A dump is about four times the size of the bytes it shows, so 64 KB already makes over 4,000 lines. Change the start position to move through a larger file, or use the previous/next 64 KB buttons.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'বাইটগুলো সম্পাদনা করা যায়?', en: 'Can I edit the bytes?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। এটি শুধু দেখার টুল — আপনার ফাইল কখনো বদলায় না।', en: 'No. This is a viewer. It never changes your file.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'বিন্যাসটি কি hexdump -C-এর মতো?', en: 'Is the layout the same as hexdump -C?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — একই বিন্যাস: অফসেট, আটটি করে দুই দলে ষোলো বাইট, আর অক্ষরগুলো দুটি দাগের মাঝখানে।', en: 'Yes, it follows the same layout: offset, sixteen bytes in two groups of eight, and the characters between bars.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

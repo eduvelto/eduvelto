@@ -9,7 +9,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import { visuallyHiddenStyle } from './toolPageShell';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
@@ -360,33 +360,6 @@ export function PdfImageStamperTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলটি আর ছবিটি (PNG বা JPG) ছাড়ুন বা বেছে নিন।', en: 'Drop the PDF file and the image (PNG or JPG), or choose them.' })}</li>
-          <li>{t({ bn: 'অবস্থান, প্রস্থ, স্বচ্ছতা ও কিনারা থেকে দূরত্ব ঠিক করুন; চাইলে পাতা বাছুন।', en: 'Set the position, width, opacity and distance from the edge; choose pages if you like.' })}</li>
-          <li>{t({ bn: 'চালান — ছবি বেছে নেওয়া পাতায় বসবে, তারপর ডাউনলোড করুন।', en: 'Run it — the image lands on the chosen pages, then download.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'একটি PNG বা JPG ছবি (লোগো, সিল, স্ক্যান করা স্বাক্ষর) বেছে নেওয়া পাতায় বসায় — কোণায়, উপরে/নিচে মাঝখানে, অথবা পাতার মাঝখানে। প্রস্থ মিলিমিটারে দেওয়া হয় (বেশিরভাগ লোগোর জন্য ৩০ মিমি মানায়); উচ্চতা নিজে থেকেই মিলে যায়, ছবি কখনো টেনে বড় করা হয় না। স্বচ্ছ PNG-এর স্বচ্ছতা বজায় থাকে। পাতা ঘোরানো থাকলেও ছবি পর্দায় যেমন দেখায়, তেমন জায়গাতেই বসে। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Places one PNG or JPG image (logo, stamp, scanned signature) on chosen pages — in a corner, top or bottom centre, or the middle of the page. The width is given in millimetres (30 mm suits most logos); the height follows on its own, so the image is never stretched. A transparent PNG keeps its transparency. Even on rotated pages, the image lands where it appears on screen. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'JPG ছবির চারপাশে সাদা বাক্স দেখা যাচ্ছে কেন?', en: 'Why does my JPG show a white box around it?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'JPG-এ স্বচ্ছতা থাকে না — ছবির পেছনে সবসময় সাদা (বা শক্ত) আয়তক্ষেত্র থাকে। স্বচ্ছ পটভূমি চাইলে PNG ব্যবহার করুন।', en: 'JPG has no transparency — the image always carries a solid (usually white) rectangle behind it. Use a PNG if you need a transparent background.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছবি কি যেকোনো জায়গায় টেনে বসানো যায়?', en: 'Can the image be dragged anywhere?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — এখানে শুধু নির্দিষ্ট সাতটি অবস্থান দেওয়া হয়। নিজে টেনে বসাতে চাইলে PDF এডিটর ব্যবহার করুন।', en: 'No — only the seven set positions are offered here. To drag it freely, use the PDF editor.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছবিটি পাতার চেয়ে বড় হলে কী হবে?', en: 'What if the image is larger than the page?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'অনুপাত ঠিক রেখে ছোট করে বসানো হয় — ফলাফলে তা জানিয়ে দেওয়া হয়।', en: 'It is scaled down to fit, keeping its proportions — the result says so.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'মাঝখানে হালকা চিহ্নের মতো বসানো যায়?', en: 'Can it sit in the centre like a faint mark?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — অবস্থান মাঝখানে রেখে স্বচ্ছতা ২০–৩০% করুন।', en: 'Yes — choose the centre position and set the opacity to 20–30%.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

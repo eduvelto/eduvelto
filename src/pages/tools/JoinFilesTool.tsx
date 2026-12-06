@@ -11,7 +11,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { MultiFileDropZone } from './MultiFileDropZone';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { joinPlan, type JoinOrder, type JoinPartInput } from '../../lib/tools/joinFiles';
@@ -228,29 +228,6 @@ export function JoinFilesTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'সব অংশ ড্রপ জোনে ছাড়ুন — যেকোনো ক্রমে যোগ করুন।', en: 'Drop all the parts into Join Files. Add them in any order.' })}</li>
-          <li>{t({ bn: 'ক্রম আর নাম দেখে নিন — নামের ক্রমই ব্যবহৃত হয়, যদি না আপনি যোগ করার ক্রম বেছে নেন। নাম প্রথম অংশ থেকে ঠিক করা হয়।', en: 'Check the order and name. Name order is used unless you choose the order added. The name is worked out from the first part.' })}</li>
-          <li>{t({ bn: '“অংশগুলো জোড়া দিন” চাপুন — হারানো অংশ থাকলে আগেই জানানো হবে — তারপর ফাইলটি সংরক্ষণ করুন।', en: 'Join and download. Press Join the parts and save the file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'অংশগুলো একের পর এক, বাইটে বাইটে, সঠিক ক্রমে বসানো হয়। সাধারণ ভাগ থেকে এলে ফলাফল হুবহু সেই ফাইলটিই হয় যেটি ভাগ করা হয়েছিল। নামের সংখ্যা সংখ্যা হিসেবে তুলনা করা হয় — তাই file.2, file.10-এর আগে আসে, যা শুধু বর্ণমালার ক্রমে ভুল হতো। নম্বর 003 থেকে 005-এ লাফ দিলে কোন অংশটি হারিয়েছে, তা জোড়া দেওয়ার আগেই বলে দেওয়া হয়।', en: 'Join Files puts split parts such as video.mp4.001 and video.mp4.002 back together into the original file. Parts are sorted in natural order, so part 2 comes before part 10, and a missing part is reported before anything is joined. The parts are placed end to end, byte for byte, in order. If they came from a plain split, the result is identical to the file that was split.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ভাগ করা ZIP বা RAR-এর অংশ জোড়া দেওয়া যায়?', en: 'Can it join parts of a split ZIP or RAR archive?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'শুধু সাধারণ বাইট-ভাগ হলে। WinRAR বা 7-Zip-এর বহু-খণ্ড আর্কাইভের নিজস্ব কাঠামো থাকে — সেগুলো সেই প্রোগ্রাম দিয়েই খুলতে হয়।', en: 'Only if they are plain byte splits. Multi-volume archives made by WinRAR or 7-Zip have their own structure and must be opened with those programs.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'জোড়া দেওয়া ফাইলটি ঠিক আছে কি না যাচাই হয়?', en: 'Does it check the joined file is correct?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কোনো নম্বরযুক্ত অংশ হারিয়েছে কি না, তা যাচাই হয়। আসল ফাইলের চেকসাম থাকলে সেটির সঙ্গে মিলিয়ে নিশ্চিত হোন।', en: 'It checks that no numbered part is missing. If you have a checksum for the original, compare it to be sure.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আলাদা আলাদা ফাইল জোড়া দেওয়া যায়?', en: 'Can I join different files together?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — যেকোনো ফাইল শুধু একের পর এক বসানো হয়। তবে ফলাফল তখনই অর্থবহ হয়, যখন ফরম্যাটটি তা মেনে নেয়।', en: 'Yes, any files are simply placed end to end, but the result is only meaningful for formats that allow it.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

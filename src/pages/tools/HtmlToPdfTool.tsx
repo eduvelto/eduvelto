@@ -10,7 +10,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob, pdfStem } from '../../lib/tools/pdfSample';
 import { htmlElementToPdf, sanitizeHtml, type HtmlPdfPageSize } from '../../lib/tools/htmlCanvasToPdf';
@@ -276,33 +276,6 @@ export function HtmlToPdfTool() {
         }}
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(activeHtml) }}
       />
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'HTML ফাইলটি ছাড়ুন, অথবা নিচের বাক্সে HTML কোড লিখুন/আটকান। ফাইল থাকলে সেটাই ব্যবহৃত হবে।', en: 'Drop an HTML file, or paste/write HTML code in the box below. If a file is given, it is used.' })}</li>
-          <li>{t({ bn: 'পাতার আকার বাছুন — A4 বা Letter।', en: 'Choose the page size — A4 or Letter.' })}</li>
-          <li>{t({ bn: 'চালান — লম্বা পাতা নিজে থেকেই ভাগ হয়ে যাবে। তারপর নতুন ট্যাবে খুলে দেখুন বা ডাউনলোড করুন।', en: 'Run it — a long page splits into pages on its own. Then open it in a new tab to check, or download it.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'সংরক্ষিত ওয়েবপাতা (.html/.htm) বা লেখা HTML কোড থেকে ব্রাউজারেই PDF বানায়। লেখার ভেতরের inline স্টাইল থাকে; বাইরের বা ভেতরের স্টাইলশিট আর স্ক্রিপ্ট নিরাপত্তার জন্য বাদ যায়, আর টুলের নিজের সহজ ফন্ট ও ফাঁকা জায়গা ব্যবহৃত হয়। PDF-এর পাতাগুলো ছবি হিসেবে থাকে, তাই লেখা সিলেক্ট করা যায় না আর লিংকে ক্লিক করা যায় না। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Makes a PDF in the browser from a saved web page (.html/.htm) or pasted HTML code. Inline styles are kept; outside or internal stylesheets and scripts are left out for safety, and the tool applies its own simple fonts and spacing. PDF pages are pictures, so text cannot be selected and links cannot be clicked. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্ক্রিপ্ট বা বাইরের স্টাইলশিট কি চলবে?', en: 'Will scripts or outside stylesheets work?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — নিরাপত্তার জন্য স্ক্রিপ্ট, iframe, লিংক করা বা ভেতরের স্টাইলশিট বাদ দেওয়া হয়; সেগুলো কখনোই চালানো হয় না। শুধু inline স্টাইল থাকে।', en: 'No — scripts, iframes, linked or internal stylesheets are left out for safety; they are never run. Only inline styles are kept.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছবি কি আসবে?', en: 'Will images appear?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'data: ছবি সবসময় আসে। দূরের (https://) ছবি আসে শুধু সেই সাইট অনুমতি দিলে; আপেক্ষিক পথের (relative path) ছবি আসে না — কারণ ফাইলের পাশে কোনো ওয়েবসাইট নেই। ছবি না এলে বাকি PDF-টি তবুও তৈরি হয়।', en: 'data: images always appear. Remote (https://) images appear only if that site allows it; relative-path images cannot resolve — there is no website around the file. If an image is missing, the rest of the PDF is still made.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'PDF-এর লেখা কি সিলেক্ট করা যাবে?', en: 'Can the PDF text be selected?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — পাতাগুলো ছবি হিসেবে থাকে। তবে বাংলা ও অন্য ভাষার লেখা এবং ইমোজি ঠিকমতো দেখায়। সিলেক্ট করা যায় এমন লেখা চাইলে Text to PDF টুলটি ব্যবহার করুন।', en: 'No — the pages are pictures. But Bangla and other scripts, and emoji, render correctly. If you need selectable text, use the Text to PDF tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'খুব লম্বা পাতা কী হবে?', en: 'What happens with a very long page?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'পাতা নিজে থেকেই পাতায় পাতায় ভাগ হয়ে যায় — মাঝখানে কাটা লাইন এড়াতে যতটা সম্ভব ভালো জায়গায় ভাঙা হয়।', en: 'The page splits into pages on its own, breaking at as good a place as possible.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

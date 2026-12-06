@@ -11,7 +11,7 @@ import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import JSZip from 'jszip';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { MultiFileDropZone } from './MultiFileDropZone';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
@@ -362,29 +362,6 @@ export function BatchRenameTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলগুলো ড্রপ জোনে ছাড়ুন — নম্বর যোগ করার ক্রম, পুরনো নাম, নাকি ফাইলের তারিখের ক্রমে বসবে, তা বেছে নিন।', en: 'Drop the files into Batch Rename Files. Choose whether numbering follows the order added, the old names or the file dates.' })}</li>
-          <li>{t({ bn: 'প্যাটার্ন লিখুন — যেমন trip-{n:3} বা {date} {name}। খুঁজে বদল বা অক্ষরের ধরন বদলাতে চাইলে যোগ করুন।', en: 'Write the pattern. For example trip-{n:3} or {date} {name}. Add find and replace or a case change if you need them.' })}</li>
-          <li>{t({ bn: 'প্রিভিউ দেখে নিন — পুরনো আর নতুন নাম পাশাপাশি থাকে — তারপর “ফাইলগুলো নতুন নামে সাজান” চাপুন, ZIP ডাউনলোড করুন।', en: 'Preview, then rename. Pick Only preview to check the old and new names, then switch to the ZIP and press Rename the files.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'প্যাটার্নে টোকেন বসানো যায়: {name} পুরনো নাম (এক্সটেনশন ছাড়া), {n} কাউন্টার, {n:3} তিন অঙ্কে সাজানো কাউন্টার (001), {date} ফাইলের তারিখ (YYYY-MM-DD), {ext} পুরনো এক্সটেনশন। খুঁজে বদল প্যাটার্ন বসানোর আগে পুরনো নামের ওপর চলে — সাধারণ লেখা হিসেবে, অথবা টিক দিলে রেগুলার এক্সপ্রেশন হিসেবে। দুটি ফাইলের নতুন নাম এক হয়ে গেলে দ্বিতীয়টিতে (2) যোগ হয় — কিছুই ওভাররাইট হয় না।', en: 'Batch Rename Files renames many files at once using a pattern with the old name, a counter, padded numbers and the file date, plus find and replace and case changes. Preview every new name first, then download the renamed files as one ZIP. If two files would end up with the same name, the second gets (2) added, so nothing is overwritten.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি আমার কম্পিউটারের ফাইলের নাম বদলে দেয়?', en: 'Does it rename the files on my computer?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। ব্রাউজার ডিস্কের ফাইল বদলাতে পারে না। নতুন নামের কপিগুলো একটি ZIP-এ পাবেন — যেখানে খুশি খুলে নিন।', en: 'No. Browsers cannot change files on your disk. You get a ZIP holding renamed copies, which you can extract wherever you like.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোন অক্ষরগুলো বাদ যায়?', en: 'Which characters are removed?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Windows আর macOS নামে যেগুলো মানে না — যেমন / \\ : * ? " < > | — সেগুলো আন্ডারস্কোর হয়ে যায়।', en: 'Characters Windows and macOS do not allow in names, such as / \\ : * ? " < > |, become underscores.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '{date} কোথা থেকে আসে?', en: 'Where does {date} come from?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ব্রাউজার যেমন জানায়, ফাইলের শেষ পরিবর্তনের তারিখ থেকে — ছবির EXIF ডেটা থেকে নয়।', en: 'From the file\u2019s last modified date as your browser reports it, not from photo EXIF data.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

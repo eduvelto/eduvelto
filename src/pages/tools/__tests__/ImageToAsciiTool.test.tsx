@@ -60,10 +60,13 @@ describe('ImageToAsciiTool rendered HTML', () => {
     expect(html).toContain('উল্টো করুন');
     expect(html).toContain('ASCII আর্ট বানান');
     expect(html).toContain('নমুনা ছবি দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('আমার এডিটরে');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('আমার এডিটরে');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -83,9 +86,12 @@ describe('ImageToAsciiTool rendered HTML', () => {
     expect(html).toContain('Width (characters)');
     expect(html).toContain('Character set');
     expect(html).toContain('Make ASCII art');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('ASCII আর্ট বানান');
   });
 });

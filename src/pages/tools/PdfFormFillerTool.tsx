@@ -11,7 +11,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import {
@@ -480,37 +480,6 @@ export function PdfFormFillerTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফর্মের PDF ফাইলটি ছাড়ুন বা বেছে নিন — ঘরগুলো পড়া হবে।', en: 'Drop the form PDF or choose it — the fields will be read.' })}</li>
-          <li>{t({ bn: 'প্রতিটি ঘরে নাম অনুযায়ী উত্তর লিখুন — লেখা, টিক চিহ্ন, তালিকা থেকে বাছাই।', en: 'Write each answer by field name — text, tick boxes, choices from lists.' })}</li>
-          <li>{t({ bn: 'সংরক্ষণ করুন — ঘর চালু রেখে, অথবা ফ্ল্যাট করে পাতায় বসিয়ে। তারপর ডাউনলোড করুন।', en: 'Save it — with the fields still editable, or flattened into the pages. Then download.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'পূরণ করার মতো (অ্যাক্রোফর্ম) ফর্মের ঘরগুলো খুঁজে প্রতিটি ঘরের ধরন অনুযায়ী লেখার জায়গা দেয় — এক লাইনের লেখা, একাধিক লাইনের লেখা, টিক চিহ্ন, একটি-বাছাই দল, তালিকা ও অপশন তালিকা। শুধু পড়ার ঘর ও বোতাম দেখানো হয়, বদলানো যায় না। পূরণ করা লেখা সাধারণ অক্ষরে বসে, তাই ফর্মের নিজের অক্ষরের চেয়ে দেখতে একটু আলাদা হতে পারে — ফ্ল্যাট করলে চেহারা ঠিক হয়ে যায়। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Finds the fields of a fillable (AcroForm) form and gives a matching control for each — single-line text, multi-line text, checkboxes, radio groups, dropdowns and option lists. Read-only fields and buttons are shown but cannot be changed. Filled text uses a plain standard font, so it may look slightly different from the form’s own font — flattening fixes the look. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোনো ঘর না পেলে কী হবে?', en: 'What if no fields are found?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'তখন ফর্মটি স্ক্যান করা, অথবা পুরোনো ধরনের (XFA) সরকারি ফর্ম হতে পারে — এতে পূরণ করার মতো ঘর নেই। যেকোনো জায়গায় লিখতে PDF এডিটর ব্যবহার করুন।', en: 'Then the form is probably scanned, or an older (XFA-style) government form — it has no fillable fields. Use the PDF editor to type anywhere instead.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'পাসওয়ার্ড দেওয়া ফর্ম কি পূরণ করা যায়?', en: 'Can a password-protected form be filled?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — তালাবদ্ধ ফাইলে লিখলে ভাঙা ফাইল তৈরি হতে পারে। আগে আনলক টুল দিয়ে পাসওয়ার্ড খুলে নিন।', en: 'No — writing into a locked file could produce a broken document. Unlock it first with the unlock tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ফ্ল্যাট করা মানে কী?', en: 'What does flattening mean?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'উত্তরগুলো পাতায় স্থায়ীভাবে বসে যায় আর ঘরগুলো মুছে যায় — পরে আর বদলানো যায় না, তবে সব পাঠক একইভাবে দেখতে পায়। তাই পূরণ করার মতো আসল ফাইলটি রেখে দিন।', en: 'The answers are baked into the pages permanently and the fields are removed — they can no longer be changed, but every reader sees them the same way. So keep the fillable original.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্বাক্ষরের ঘর এখানে সই করা যায়?', en: 'Can a signature field be signed here?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — স্বাক্ষরের ঘর দেখানো হয়, কিন্তু সই করা যায় না। সই করতে স্বাক্ষর টুল (PDF সাইনার) ব্যবহার করুন।', en: 'No — signature fields are shown but cannot be signed here. Use the sign tool (PDF signer) to sign.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একাধিক বাছাইয়ের তালিকায় কি একাধিক উত্তর রাখা যায়?', en: 'Can an option list keep several choices?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — এখানে একটি মাত্র উত্তর সংরক্ষণ হয়। একাধিক উত্তর রাখতে চাইলে ফর্মটি ডেস্কটপের PDF প্রোগ্রামে পূরণ করুন।', en: 'No — only one choice is saved here. To keep several choices, fill the form in a desktop PDF program.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

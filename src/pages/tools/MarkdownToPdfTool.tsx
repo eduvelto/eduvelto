@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import { htmlElementToPdf, type HtmlPdfPageSize } from '../../lib/tools/htmlCanvasToPdf';
@@ -244,33 +244,6 @@ export function MarkdownToPdfTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'Markdown লেখা বাক্সে লিখুন বা আটকে দিন — .md ফাইল থাকলে এডিটরে খুলে আটকান।', en: 'Write or paste your Markdown in the box — if you have a .md file, open it in an editor and paste it.' })}</li>
-          <li>{t({ bn: 'পাতার আকার (A4/Letter) আর ফাইলের নাম ঠিক করুন — নিচের প্রিভিউতেই দেখা যাবে PDF কেমন হবে।', en: 'Set the page size (A4/Letter) and the file name — the preview below shows what the PDF will look like.' })}</li>
-          <li>{t({ bn: 'চালান — লম্বা লেখা নিজে থেকেই পাতায় পাতায় ভাগ হয়ে যাবে। তারপর ডাউনলোড করুন।', en: 'Run it — long text splits into pages on its own. Then download it.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'লেখা Markdown (শিরোনাম, তালিকা, টেবিল, উদ্ধৃতি, লিংক, কোড ব্লক) থেকে পরিষ্কার, সুন্দর PDF বানায় — A4 বা Letter পাতায়। PDF-এর পাতাগুলো ছবি হিসেবে থাকে, তাই যেকোনো ভাষা ও ইমোজি ঠিকমতো দেখায়। আসল লেখা অপরিবর্তিত থাকে।', en: 'Turns pasted Markdown (headings, lists, tables, quotes, links, code blocks) into a clean, styled PDF on A4 or Letter pages. The PDF pages are pictures, so any language and emoji render correctly. Your original text stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'PDF-এর লেখা কি সিলেক্ট করা যাবে?', en: 'Can the PDF text be selected?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — পাতাগুলো ছবি হিসেবে থাকে। তবে বাংলা ও ইমোজি ঠিকমতো দেখায়, যা লেখা-ভিত্তিক PDF-এ হয় না। সিলেক্ট করা যায় এমন লেখা চাইলে Text to PDF টুলটি ব্যবহার করুন।', en: 'No — the pages are pictures. But Bangla and emoji render correctly, which text-based PDFs cannot do. If you need selectable text, use the Text to PDF tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোন Markdown জিনিসগুলো কাজ করে?', en: 'Which Markdown features work?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'শিরোনাম (#, ##, ###), মোটা/বাঁকা লেখা, বুলেট ও নম্বর তালিকা, টেবিল, উদ্ধৃতি (>), লিংক, ইনলাইন কোড আর কোড ব্লক (```) — সবই দেখায়।', en: 'Headings (#, ##, ###), bold/italic, bullet and numbered lists, tables, quotes (>), links, inline code and code blocks (```) — all render.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '.md ফাইল কি সরাসরি দেওয়া যায়?', en: 'Can I give a .md file directly?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — ফাইল সরাসরি নেওয়া হয় না। যেকোনো এডিটরে খুলে লেখাটি এখানে আটকে দিন।', en: 'No — files are not taken directly. Open it in any editor and paste the text here.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'খুব লম্বা লেখা কী হবে?', en: 'What happens with very long text?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'লেখা নিজে থেকেই পাতায় পাতায় ভাগ হয়ে যায়। খালি বাক্স থাকলে চালানোর বোতামটি বন্ধ থাকে।', en: 'The text splits into pages on its own. If the box is empty, the run button stays disabled.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

@@ -60,10 +60,13 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).toContain('সবগুলো সাদা-কালো');
     expect(html).toContain('সবগুলো অটো-কনট্রাস্ট');
     expect(html).toContain('PDF হিসেবে সংরক্ষণ করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('বাঁকা বা কোণাকুণি পাতা কি সোজা হবে?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('বাঁকা বা কোণাকুণি পাতা কি সোজা হবে?');
   });
 
   it('empty state shows no filmstrip and no result', async () => {
@@ -85,9 +88,12 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).toContain('All greyscale');
     expect(html).toContain('All auto-contrast');
     expect(html).toContain('Save as PDF');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন');
   });
 });

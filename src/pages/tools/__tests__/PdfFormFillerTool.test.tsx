@@ -58,11 +58,14 @@ describe('PdfFormFillerTool rendered HTML', () => {
     expect(html).toContain('পূরণ করা সংরক্ষণ');
     expect(html).toContain('ফ্ল্যাট করে সংরক্ষণ করুন');
     expect(html).toContain('নমুনা ফর্ম দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('কোনো ঘর না পেলে কী হবে?');
-    expect(html).toContain('ফ্ল্যাট করা মানে কী?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('কোনো ঘর না পেলে কী হবে?');
+    expect(html).not.toContain('ফ্ল্যাট করা মানে কী?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -82,9 +85,12 @@ describe('PdfFormFillerTool rendered HTML', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('Save filled');
     expect(html).toContain('Save flattened');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('প্রতিটি ঘরে উত্তর লিখুন');
   });
 });

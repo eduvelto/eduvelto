@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import {
@@ -420,34 +420,6 @@ export function PdfCropperTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলটি ছাড়ুন বা বেছে নিন।', en: 'Drop your PDF file or choose it.' })}</li>
-          <li>{t({ bn: 'ক্রপের ধরন বাছুন — নিজে থেকে শনাক্ত, কিনারা, নাকি অঞ্চল।', en: 'Choose how to crop — auto-detect, margins, or a region.' })}</li>
-          <li>{t({ bn: 'প্রিভিউতে সোনালি ফ্রেম দেখে নিন — ফ্রেমের ভেতরের অংশটুকুই থাকবে।', en: 'Check the gold frame in the preview — only the part inside the frame will remain.' })}</li>
-          <li>{t({ bn: 'চালান — কোন পাতা ক্রপ হলো আর কোন খালি পাতা ছোঁয়া হয়নি, তা দেখে ডাউনলোড করুন।', en: 'Run it — check which pages were cropped and which blank pages were left alone, then download.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'প্রতিটি পাতার সাদা কিনারা ছেঁটে ফেলে, অথবা শুধু একটি আয়তক্ষেত্র বেছে রাখে। ক্রপ করলে পাতার দেখা যাওয়া ফ্রেমটুকুই বদলায় — কাটা অংশ মুছে যায় না, ফাইলও ছোট হয় না, আর ক্রপ পরে আবার ফিরিয়ে আনা যায়। পাতা ঘোরানো থাকলেও (৯০° বা ২৭০°) কিনারা পর্দায় যেমন দেখায়, তেমনই কাটা হয়। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Trims the white edges off every page, or keeps just one rectangle of it. Cropping only changes the page’s visible frame — the trimmed part is not deleted, the file does not shrink, and the crop can be undone later. Even on rotated pages (90° or 270°), the edges are cut as they appear on screen. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ক্রপ করলে ফাইলের আকার ছোট হয়?', en: 'Does cropping make the file smaller?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — কাটা অংশ লুকানো থাকে, মুছে যায় না, তাই ফাইলের আকার একই থাকে। ছোট ফাইল চাইলে কমপ্রেস টুল ব্যবহার করুন।', en: 'No — the trimmed part is only hidden, not deleted, so the file stays the same size. Use the compress tool if you want a smaller file.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ক্রপ কি গোপন লেখা লুকাতে কাজ করে?', en: 'Does cropping hide private text?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — লুকানো অংশ ফ্রেম ফিরিয়ে আনলেই আবার দেখা যায়। গোপন কিছু সত্যিই মুছতে রিডাক্ট টুল ব্যবহার করুন।', en: 'No — the hidden part comes back as soon as the frame is reset. To truly remove private text, use the redact tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'পুরো পাতাজুড়ে রং বা বর্ডার থাকলে কী হবে?', en: 'What if the whole page has a background or border?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'তখন নিজে থেকে শনাক্ত করার মতো কিছু থাকে না — পুরো পাতাটাই লেখা/ছবি মনে হয়। সে ক্ষেত্রে কিনারা মোডে হাতে পরিমাণ দিয়ে কাটুন।', en: 'Then auto-detect has nothing to trim — the whole page looks like content. Use the margins mode and set the amounts by hand instead.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'খালি পাতা কি ক্রপ হয়?', en: 'Are blank pages cropped?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — নিজে থেকে শনাক্ত মোডে খালি পাতা ছোঁয়া হয় না, আর ফলাফলে কোন পাতাগুলো খালি ছিল তা জানিয়ে দেওয়া হয়।', en: 'No — in auto-detect mode blank pages are left alone, and the result tells you which pages were blank.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

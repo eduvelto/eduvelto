@@ -59,10 +59,13 @@ describe('PdfBatesNumberingTool rendered HTML', () => {
     expect(html).toContain('প্রথম নম্বর');
     expect(html).toContain('SMITH000001');
     expect(html).toContain('নমুনা ফাইল দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('আগের সেটের ধারাবাহিকতা কীভাবে রাখব?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('আগের সেটের ধারাবাহিকতা কীভাবে রাখব?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -81,9 +84,12 @@ describe('PdfBatesNumberingTool rendered HTML', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('Prefix');
     expect(html).toContain('First number');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('বেটস নম্বর বসান');
   });
 });

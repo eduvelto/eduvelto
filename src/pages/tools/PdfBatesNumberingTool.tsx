@@ -9,7 +9,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { visuallyHiddenStyle } from './toolPageShell';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
@@ -397,33 +397,6 @@ export function PdfBatesNumberingTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলগুলো সেটের ক্রমে ছাড়ুন — নম্বর এই ক্রমেই বসবে।', en: 'Drop the PDF files in production order — numbering follows this order.' })}</li>
-          <li>{t({ bn: 'উপসর্গ, প্রথম নম্বর, অঙ্ক ও প্রত্যয় লিখুন; অবস্থান ও অক্ষরের আকার বাছুন।', en: 'Write the prefix, first number, digits and suffix; choose the position and text size.' })}</li>
-          <li>{t({ bn: 'চালান — প্রতিটি ফাইলের প্রথম ও শেষ নম্বর দেখে নিন, তারপর প্রতিটি ফাইল আলাদা করে ডাউনলোড করুন।', en: 'Run it — check the first and last number of each file, then download each file separately.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'আইনি নথি ও প্রমাণের সেটে ধারাবাহিক বেটস নম্বর ছাপে — যেমন SMITH000001। নম্বর ফাইলের তালিকার ক্রমে একটানা চলে: প্রথম ফাইল যেখানে শেষ হয়, পরের ফাইল সেখান থেকেই শুরু করে। ছয়টি অবস্থানের যেকোনোটিতে (সাধারণত নিচে ডানে) বসানো যায়। পাতা ঘোরানো থাকলেও নম্বর পর্দায় যেমন দেখায়, তেমন জায়গাতেই বসে। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Stamps sequential Bates numbers on legal productions and evidence sets — for example SMITH000001. Numbering runs continuously in file-list order: the next file starts where the previous one ended. It can go in any of six positions (usually bottom-right). Even on rotated pages, the number lands where it appears on screen. Your original files stay unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আগের সেটের ধারাবাহিকতা কীভাবে রাখব?', en: 'How do I continue an earlier production?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'প্রথম নম্বরে পরের অব্যবহৃত নম্বরটি বসান — যেমন আগের সেট ১২০-এ শেষ হলে প্রথম নম্বর ১২১ দিন।', en: 'Set the first number to the next unused number — if the earlier set ended at 120, start at 121.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'নম্বর কি পাতার লেখা ঢেকে ফেলতে পারে?', en: 'Can a stamp cover the page text?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — কিনারার লেখা ঢেকে যেতে পারে। তখন আরেকটি কোণা বাছুন, অথবা আগে মার্জিন যোগ করে জায়গা করে নিন।', en: 'Yes — text near the edge can be covered. Choose another corner, or add margins first to make room.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অঙ্ক (digits) মানে কী?', en: 'What do the digits mean?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'নম্বরটি কত অঙ্কের হবে — ৬ অঙ্কে ১ হয় 000001। ১২ পর্যন্ত দেওয়া যায়।', en: 'How many digits the number has — with 6 digits, 1 becomes 000001. Up to 12 is allowed.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ফাইলগুলো একটিই ফাইলে মিশিয়ে নম্বর বসানো যায়?', en: 'Can the files be merged into one before numbering?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — প্রতিটি ফাইল আলাদা থাকে, নম্বর শুধু একটানা চলে। একটিই ফাইল চাইলে আগে PDF মার্জার দিয়ে মিশিয়ে নিন।', en: 'No — each file stays separate; only the numbering continues. To get a single file, merge them first with the PDF merger.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

@@ -9,7 +9,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { decodeBase64ToFile, BASE64_TO_FILE_MAX_CHARS, type DecodedFile } from '../../lib/tools/base64ToFile';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
@@ -219,29 +219,6 @@ export function Base64ToFileTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'লেখাটি বসান — অথবা “উদাহরণ দিয়ে চেষ্টা করুন” চাপুন, ছোট একটি লাল বৃত্ত দেখতে পাবেন।', en: 'Paste the text into Base64 to File. Try the example to decode a small PNG image.' })}</li>
-          <li>{t({ bn: 'ইচ্ছে হলে ফাইলের নাম দিন — খালি রাখলে নাম হবে decoded, আর চেনা এক্সটেনশন যোগ করে দেওয়া হবে।', en: 'Name the file if you like. Leave it empty to call it decoded, with the detected extension added.' })}</li>
-          <li>{t({ bn: '“ফাইল তৈরি করুন” চাপুন — নিচে আকার আর চেনা ধরন দেখে ফাইলটি সংরক্ষণ করুন।', en: 'Make the file and download it. The note shows the size and the detected type.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'API-এর উত্তর, লগ বা ইমেইলের ভেতরে অনেক সময় সংযুক্তি Base64 লেখা হিসেবে গুঁজে থাকে। এই টুল সেই লেখাটি ডিকোড করে আসল ফাইলটি ফিরিয়ে দেয় — যাতে সেটি খোলা যায়, সম্পাদনা করা যায়, বা সাধারণ ফাইল হিসেবে সংরক্ষণ করা যায়। আসল ধরন ডিকোড করা বাইটের সিগনেচার থেকে চেনা হয় — তাই লেখায় কোনো ইঙ্গিত না থাকলেও PDF .pdf হিসেবেই সংরক্ষণ হয়। ছবি হলে প্রিভিউও দেখা যায়। উল্টো কাজটি (ফাইল থেকে Base64) করে File to Base64 টুল।', en: 'Base64 to File decodes Base64 text or a data URL back into the original file and downloads it. The real type is detected from the decoded bytes, so the file gets the right extension even when the text gives no hint. Images are previewed. The reverse direction (file to Base64) is the File to Base64 tool.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '“এই অক্ষরটি Base64 নয়” বলছে কেন?', en: 'Why does it say a character is not Base64?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'লেখায় Base64 বর্ণমালার বাইরের কিছু আছে — অনেক সময় ভুল করে কপি করা উদ্ধৃতি চিহ্ন বা কমা। বার্তায় তার অবস্থান বলে দেওয়া হয়।', en: 'The text contains something outside the Base64 alphabet, often a quote or comma copied by accident. The message gives its position.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ধরন চেনা না গেলে কী হবে?', en: 'What if the type cannot be detected?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ফাইলটি .bin এক্সটেনশন দিয়ে সংরক্ষণ হয়। আপনি কী ধরনের ফাইল তা জানলে নামে সঠিক এক্সটেনশন লিখে দিন।', en: 'The file is saved with a .bin extension. Give it a name with the right extension if you know what it is.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কত বড় লেখা চলবে?', en: 'Is there a size limit?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'পাতায় অনেক লম্বা লেখা বসানোই আসল সীমা — ল্যাপটপে কয়েক কোটি বাইটের লেখাও সাধারণত চলে।', en: 'Pasting very long text into a page is the main limit; tens of megabytes usually work on a laptop.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

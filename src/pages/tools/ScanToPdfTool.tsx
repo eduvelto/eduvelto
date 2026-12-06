@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
@@ -424,33 +424,6 @@ export function ScanToPdfTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ক্যামেরা শুরু করুন (ফোনে পেছনের ক্যামেরা ব্যবহৃত হয়) অথবা পাতার ছবি ছেড়ে দিন — JPG, PNG, WebP বা HEIC।', en: 'Start the camera (the rear camera is used on phones) or drop photos of your pages — JPG, PNG, WebP or HEIC.' })}</li>
-          <li>{t({ bn: 'প্রতিটি পাতা ক্যাপচার করুন — নিচের তালিকায় পাতার নম্বরসহ দেখা যাবে। প্রয়োজনে সাদা-কালো বা অটো-কনট্রাস্ট দিন, তীর চিহ্নে ক্রম বদলান, ভুল পাতা সরান।', en: 'Capture each page — they appear in the list below with page numbers. Add greyscale or auto-contrast if needed, change the order with the arrows, remove a wrong page.' })}</li>
-          <li>{t({ bn: 'পাতার আকার, বসানো আর মার্জিন ঠিক করে "PDF হিসেবে সংরক্ষণ করুন" চাপুন।', en: 'Set the page size, fit and margin, then press "Save as PDF".' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'ফোনের ক্যামেরা বা ওয়েবক্যামকে ডকুমেন্ট স্ক্যানার বানায়: একের পর এক পাতা ক্যাপচার করুন বা আগের তোলা ছবি ছেড়ে দিন, সাজান, পরিষ্কার করুন, একটাই PDF সংরক্ষণ করুন। ছবি থেকে PDF বানানোর কাজটাই এর ভিত্তি — ক্যামেরা আর প্রতিটি পাতা পরিষ্কার করার সুবিধাটুকু নতুন। ক্যামেরা বন্ধ করলে বা পাতা ছাড়লে ক্যামেরা বন্ধ হয়ে যায়। আসল ছবি অপরিবর্তিত থাকে।', en: 'Turns your phone camera or webcam into a document scanner: capture page after page or drop photos you already took, arrange them, clean them up, save one PDF. It builds on the image-to-PDF work — the camera and per-page cleanup are what is new. The camera switches off when you stop it or leave the page. Your original photos stay unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ক্যামেরার অনুমতি না দিলে কী হবে?', en: 'What if camera permission is denied?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কিছুই ভাঙে না — পরিষ্কার বার্তা দেখিয়ে ছবি ছাড়ার জায়গাটিই থাকে। ছবি দিয়ে PDF বানানো যায়, ক্যামেরা ছাড়াই।', en: 'Nothing breaks — a clear message is shown and the photo drop zone stays. You can make the PDF from photos, without a camera.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'বাঁকা বা কোণাকুণি পাতা কি সোজা হবে?', en: 'Will a tilted or angled page be straightened?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — পাতা সোজা করার (perspective correction) সুবিধা এই টুলে নেই। পাতা যতটা সম্ভব সোজা করে, উপর থেকে ছবি তুলুন।', en: 'No — perspective correction is not in this tool. Hold the page as straight as you can and capture from above.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'PDF-এর লেখা কি খোঁজা যাবে?', en: 'Can the PDF text be searched?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — পাতাগুলো ছবি হিসেবে থাকে, তাই লেখা খোঁজা যায় না। লেখা পড়ার জন্য OCR লাগে, যা এই টুলে নেই।', en: 'No — the pages are pictures, so text cannot be searched. Reading the text needs OCR, which this tool does not have.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অটো-কনট্রাস্ট কী করে?', en: 'What does auto-contrast do?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'পাতার সবচেয়ে গাঢ় ১% আর সবচেয়ে হালকা ১% বাদ দিয়ে বাকি আলো-অন্ধকার পুরো পরিসরে ছড়িয়ে দেয় — ফ্যাকাশে স্ক্যান অনেক সময় পরিষ্কার দেখায়।', en: 'It spreads the light and dark of the page across the full range, ignoring the darkest 1% and lightest 1% — a pale scan often looks clearer.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

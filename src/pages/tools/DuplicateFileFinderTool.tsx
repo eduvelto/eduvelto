@@ -12,7 +12,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { MultiFileDropZone } from './MultiFileDropZone';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { duplicatesCsv, findDuplicates, type DuplicateGroup } from '../../lib/tools/duplicateFileFinder';
@@ -201,29 +201,6 @@ export function DuplicateFileFinderTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলগুলো ড্রপ জোনে ছাড়ুন — একটি ফোল্ডারের সব ফাইল একসাথে যোগ করুন।', en: 'Drop the files into Duplicate File Finder. Add a whole folder\u2019s worth at once.' })}</li>
-          <li>{t({ bn: '“ডুপ্লিকেট খুঁজুন” চাপুন — একই আকারের ফাইলগুলোর ফিঙ্গারপ্রিন্ট নিয়ে মেলানো হবে।', en: 'Press Find duplicates. Files of the same size are fingerprinted and compared.' })}</li>
-          <li>{t({ bn: 'গ্রুপগুলো দেখুন — প্রতিটি গ্রুপে একই বিষয়বস্তুর ফাইলগুলো তাদের আকার আর ফিঙ্গারপ্রিন্টসহ থাকে। প্রয়োজনে তালিকাটি CSV হিসেবে ডাউনলোড করুন।', en: 'Review the groups. Each group lists identical files with their size and fingerprint. Download the list as a CSV if you need it.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'একই ছবি, ভিডিও বা ডাউনলোড অনেক সময় নানা নামে কয়েকবার সংরক্ষণ হয়ে যায় — জায়গা খায়, খুঁজে পাওয়া যায় না। এই টুল প্রতিটি ফাইলের SHA-256 ফিঙ্গারপ্রিন্ট হিসাব করে — ফাইলের প্রতিটি বাইট থেকে তৈরি ৬৪ অক্ষরের কোড। ফিঙ্গারপ্রিন্ট মিলে গেলে ফাইল দুটি বাইটে বাইটে এক — “প্রায় এক” নয়, নিশ্চিত এক। তাই কোন কপি মুছবেন, সেটি নিশ্চিন্তে ঠিক করা যায়। ফাইল পড়া আর হ্যাশ করা সব ব্রাউজারেই হয় — কিছুই আপলোড হয় না।', en: 'Duplicate File Finder finds files with exactly the same content, whatever they are called, by comparing SHA-256 fingerprints. Only files of equal size are fingerprinted, so it stays quick. Results are grouped, and nothing leaves your computer. Matching fingerprints mean identical files, not “probably the same”, so you can delete copies with confidence.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি কিছু মুছে দেয়?', en: 'Does it delete anything?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। এটি শুধু জানায়। কোন কপিটি মুছবেন, সেটি আপনার ফাইল ম্যানেজারে ঠিক করুন।', en: 'No. It only reports. You decide which copies to delete in your file manager.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একই রকম দেখতে ছবি কি ধরা পড়ে?', en: 'Does it find similar photos?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। এটি শুধু হুবহু একই কপি খোঁজে। আকার বা মান বদলে আবার সংরক্ষণ করা ছবির বাইট আলাদা — সেগুলো এক গ্রুপে পড়ে না।', en: 'No. It finds exact copies. Resized or re-saved images have different bytes and are not grouped.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কত বড় ফাইল চলবে?', en: 'How large can the files be?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ফিঙ্গারপ্রিন্ট নিতে হলে প্রতিটি ফাইল মেমোরিতে পড়তে হয় — তাই কয়েক গিগাবাইটের ফাইল ব্রাউজারের ট্যাবে বেশি ভারী হতে পারে।', en: 'Each file that needs a fingerprint is read into memory, so very large files, several gigabytes each, may be too much for a browser tab.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

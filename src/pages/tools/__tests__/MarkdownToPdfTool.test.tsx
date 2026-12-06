@@ -59,10 +59,13 @@ describe('MarkdownToPdfTool rendered HTML', () => {
     expect(html).toContain('ফাইলের নাম');
     expect(html).toContain('নমুনা Markdown দিয়ে চেষ্টা করুন');
     expect(html).toContain('PDF বানান');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('কোন Markdown জিনিসগুলো কাজ করে?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('কোন Markdown জিনিসগুলো কাজ করে?');
   });
 
   it('empty state shows no preview and no result', async () => {
@@ -82,9 +85,12 @@ describe('MarkdownToPdfTool rendered HTML', () => {
     expect(html).toContain('File name');
     expect(html).toContain('Try with sample Markdown');
     expect(html).toContain('Make the PDF');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('Markdown লেখা থেকে পরিষ্কার, সুন্দর PDF বানান');
   });
 });

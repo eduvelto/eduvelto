@@ -60,10 +60,13 @@ describe('PdfHeaderFooterTool rendered HTML', () => {
     expect(html).toContain('Page {page} of {total}');
     expect(html).toContain('প্রথম পাতা পরিষ্কার রাখুন');
     expect(html).toContain('নমুনা PDF দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('বাংলা লেখা বসানো যায়?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('বাংলা লেখা বসানো যায়?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -83,9 +86,12 @@ describe('PdfHeaderFooterTool rendered HTML', () => {
     expect(html).toContain('Header text');
     expect(html).toContain('Footer text');
     expect(html).toContain('Leave the first page clean');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('হেডার ও ফুটার বসান');
   });
 });

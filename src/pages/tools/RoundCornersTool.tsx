@@ -9,7 +9,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, ButtonRow } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
@@ -272,29 +272,6 @@ export function RoundCornersTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'একটি বা একাধিক ছবি ছাড়ুন।', en: 'Drop one or more pictures.' })}</li>
-          <li>{t({ bn: 'ব্যাসার্ধ ঠিক করুন — শতাংশ বা পিক্সেল, যেকোনো একভাবে।', en: 'Set the radius — in percent or in pixels.' })}</li>
-          <li>{t({ bn: 'কোণা গোল করুন চাপুন — স্বচ্ছ PNG বা WebP ফাইলগুলো সংরক্ষণ করুন।', en: 'Press Round the corners and save the transparent PNG or WebP files.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'কোণার ব্যাসার্ধ মানে সেই বৃত্তের আকার, যা প্রতিটি কোণাকে গোল করে। শতাংশে দিলে তা ছবির ছোট বাহুর অনুপাতে বদলায়, তাই বিভিন্ন আকারের ছবিতেও একই রকম দেখায়। কোণার পিক্সেলগুলো বক্ররেখা কতটুকু ঢেকেছে, সেই অনুযায়ী আংশিক স্বচ্ছ হয় — তাই কিনারা মসৃণ দেখায়, কাঁটাযুক্ত নয়। অ্যাপ আইকন, কার্ড, স্লাইড ও সোশ্যাল কার্ডে গোল কোণা আধুনিক ইন্টারফেসের সঙ্গে মানায়। ছবি ডিকোড, সম্পাদনা ও সংরক্ষণ — সবই এই ব্রাউজার ট্যাবেই হয়; ব্যক্তিগত বা অপ্রকাশিত ছবি কোনো সার্ভারে যায় না।', en: 'The corner radius is the size of the circle that rounds each corner. In percent it scales with the shorter side of the picture, so a batch of different sizes gets the same look. Corner pixels are partly transparent according to how much of each the curve covers, so edges look smooth, not jagged. Rounded images match modern interfaces, slides and social cards — app icons and cards included. Decoding, editing and saving all happen in this browser tab; private or unreleased pictures never reach a server.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'JPG কেন দেওয়া হয় না?', en: 'Why is JPG not offered?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'JPG স্বচ্ছতা ধরে রাখতে পারে না — গোল কোণাগুলো কোনো রঙে ভরে যেত। PNG ও WebP কোণা পরিষ্কার রাখে।', en: 'JPG cannot store transparency, so the rounded corners would be filled with a colour. PNG and WebP keep them clear.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'পূর্ণ বৃত্ত কীভাবে বানাব?', en: 'How do I make a perfect circle?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'বর্গাকার ছবিতে ৫০% দিন — কোণাগুলো মিলে বৃত্ত হয়ে যাবে। বর্গাকার করে কাটতে চাইলে সার্কেল ক্রপ টুলটি ব্যবহার করুন।', en: 'Use 50% on a square image — the corners meet into a circle. To crop the square for you, use the Circle Crop tool.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোণাগুলো কি সত্যিই স্বচ্ছ, নাকি সাদা?', en: 'Are the corners really transparent or just white?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'সত্যিই স্বচ্ছ — পাতা বা স্লাইডে ছবির পেছনে যা আছে, তা-ই দেখা যাবে। প্রিভিউতে দাবার ছকের মতো পটভূমি দেখানো হয়েছে স্বচ্ছতা বোঝাতে।', en: 'Truly transparent. They show whatever is behind the image on a page or slide. The preview uses a chequered background so you can see the transparency.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

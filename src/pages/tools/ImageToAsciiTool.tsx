@@ -9,7 +9,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, ButtonRow } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import { CopyBtn } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { loadImageFromFile } from '../../lib/tools/imageCanvas';
@@ -259,29 +259,6 @@ export function ImageToAsciiTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ছবি ছাড়ুন — বেশি কনট্রাস্টের ছবি ও সাধারণ আকার সবচেয়ে পরিষ্কার ফল দেয়।', en: 'Add an image — high-contrast pictures and simple shapes give the clearest results.' })}</li>
-          <li>{t({ bn: 'প্রস্থ ও অক্ষরের সেট ঠিক করুন — গাঢ় পটভূমিতে দেখাতে হলে উল্টো (Invert) টিক দিন।', en: 'Set the width and characters — tick Invert if it will be shown light on dark.' })}</li>
-          <li>{t({ bn: 'চালান — লেখাটি কপি করুন বা .txt ফাইল হিসেবে সংরক্ষণ করুন।', en: 'Run it — copy the text or save it as a .txt file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'ASCII আর্টে ছবির প্রতিটি ছোট অংশের উজ্জ্বলতা অনুযায়ী একটি অক্ষর বসে — হালকা জায়গায় ফাঁকা বা বিন্দু, গাঢ় জায়গায় # বা @। অক্ষরগুলো প্রায় দ্বিগুণ লম্বা বলে সারিগুলো অর্ধেক করা হয়, যাতে আর্টটি ছবির অনুপাত ধরে রাখে। স্বচ্ছ পিক্সেল সাদা ধরা হয়, তাই সেখানে ফাঁকা জায়গা আসে। কোডের মন্তব্য, README, টার্মিনাল টুলের লোগো বা চ্যাটে — সাধারণ লেখা যায় এমন যেকোনো জায়গায় এটি বসানো যায়। ছবি ডিকোড ও রূপান্তর — সবই এই ব্রাউজার ট্যাবেই হয়।', en: 'In ASCII art each small cell of the picture is matched to a character by its brightness — light areas get a space or a dot, dark areas get # or @. Rows are halved because characters are about twice as tall as wide, so the art keeps the picture’s proportions. Transparent pixels are treated as white, so they become spaces. It pastes anywhere that accepts plain text — code comments and READMEs, a terminal tool’s logo or banner, chats and posts. Decoding and converting all happen in this browser tab.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার এডিটরে ছবিটা টানা-বাঁকা দেখাচ্ছে কেন?', en: 'Why does it look stretched in my editor?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ASCII আর্টের জন্য মনোস্পেস ফন্ট দরকার — যেখানে প্রতিটি অক্ষর সমান চওড়া। সারিগুলো আগে থেকেই অর্ধেক করা আছে, কারণ অক্ষর প্রায় দ্বিগুণ লম্বা।', en: 'ASCII art needs a monospaced font, where every character is the same width. Rows are already halved to allow for characters being about twice as tall as wide.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এতে কি রং থাকে?', en: 'Does it keep colour?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — এটি সাধারণ লেখা, যাতে রং থাকে না। শুধু উজ্জ্বলতাই ব্যবহার করা হয়।', en: 'No, it produces plain text, which has no colour. Only brightness is used.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্বচ্ছ পিক্সেল কীভাবে ধরা হয়?', en: 'How are transparent pixels treated?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'সাদা হিসেবে — তাই সাধারণ মোডে সেখানে ফাঁকা জায়গা আসে।', en: 'As white, so they become spaces in normal mode.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

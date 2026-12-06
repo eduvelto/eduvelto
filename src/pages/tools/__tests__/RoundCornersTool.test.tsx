@@ -60,10 +60,13 @@ describe('RoundCornersTool rendered HTML', () => {
     expect(html).toContain('আউটপুট ফরম্যাট');
     expect(html).toContain('কোণা গোল করুন');
     expect(html).toContain('নমুনা ছবি দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('JPG কেন দেওয়া হয় না?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('JPG কেন দেওয়া হয় না?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -83,9 +86,12 @@ describe('RoundCornersTool rendered HTML', () => {
     expect(html).toContain('Corner radius');
     expect(html).toContain('Radius unit');
     expect(html).toContain('Round the corners');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('কোণা গোল করুন');
   });
 });

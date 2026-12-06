@@ -10,7 +10,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import {
@@ -346,34 +346,6 @@ export function PdfHeaderFooterTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলটি ছাড়ুন বা বেছে নিন।', en: 'Drop your PDF file or choose it.' })}</li>
-          <li>{t({ bn: 'হেডার ও ফুটারের লেখা লিখুন — কোড দিয়ে পাতার নম্বর, মোট পাতা, তারিখ বা ফাইলের নাম বসান।', en: 'Write the header and footer text — use codes for the page number, page count, date or file name.' })}</li>
-          <li>{t({ bn: 'অবস্থান, অক্ষরের আকার ও রং বাছুন; প্রচ্ছদ থাকলে প্রথম পাতা পরিষ্কার রাখুন।', en: 'Choose the position, text size and colour; leave the first page clean if it is a cover.' })}</li>
-          <li>{t({ bn: 'চালান — প্রতিটি পাতায় লেখা বসবে, তারপর ডাউনলোড করুন।', en: 'Run it — the text lands on every page, then download.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'প্রতিটি পাতার উপরে ও নিচে আসল লেখা বসায় — আগের লেখা আবার আঁকা হয় না। হেডার ও ফুটারে চারটি কোড ব্যবহার করা যায়: {page} পাতার নম্বর, {total} মোট পাতা, {date} আজকের তারিখ, {file} ফাইলের নাম (.pdf ছাড়া)। ফুটারে সাধারণত লেখা হয় Page {page} of {total}। পাতা ঘোরানো থাকলেও লেখা পর্দায় যেমন দেখায়, তেমন জায়গাতেই বসে। আসল ফাইল অপরিবর্তিত থাকে।', en: 'Adds real text to the top and bottom of every page — the original content is not redrawn. Four codes work in the header and footer: {page} page number, {total} page count, {date} today’s date, {file} file name (without .pdf). The footer usually reads Page {page} of {total}. Even on rotated pages, the text lands where it appears on screen. Your original file stays unchanged.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'প্রচ্ছদ পাতায় নম্বর না বসিয়ে ২ নম্বর পাতা থেকে শুরু করা যায়?', en: 'Can numbering start from page 2 without marking the cover?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ — "প্রথম পাতা পরিষ্কার রাখুন" টিক দিন। তখন প্রথম পাতায় কিছু বসে না, আর ২ নম্বর পাতায় নম্বর ২-ই দেখায় (ফাইলের অবস্থান অনুযায়ী)।', en: 'Yes — tick “Leave the first page clean”. The first page gets nothing, and page 2 still shows 2 (the file position).' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আগের ফুটারের উপর লেখা বসলে কী করব?', en: 'What if the new text lands on top of an old footer?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'আরেকটি অবস্থান বা ছোট আকার বেছে আবার চালান — আসল ফাইল অপরিবর্তিত থাকে, তাই বারবার চেষ্টা করা যায়।', en: 'Choose another position or a smaller size and run it again — the original file stays unchanged, so you can retry as often as you like.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'বাংলা লেখা বসানো যায়?', en: 'Can Bangla text be stamped?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — ছাপার অক্ষর শুধু ল্যাটিন অক্ষর লিখতে পারে, বাংলা অক্ষর ? হয়ে যায়। লেখার আগে সতর্কবার্তা দেখানো হয়।', en: 'No — the stamp font can only write Latin letters; Bangla letters become ?. A warning is shown before you run it.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '{date} কোন তারিখ বসায়?', en: 'Which date does {date} stamp?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'আপনার ডিভাইসের আজকের তারিখ — যেমন 6 Dec 2026।', en: 'Today’s date on your device — for example 6 Dec 2026.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

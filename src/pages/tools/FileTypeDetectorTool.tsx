@@ -10,7 +10,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { MultiFileDropZone } from './MultiFileDropZone';
 import { detectFileType, knownFormatCount, type FileTypeResult } from '../../lib/tools/fileTypeDetector';
 import { formatFileSize } from '../../lib/tools/pdfSample';
@@ -267,29 +267,6 @@ export function FileTypeDetectorTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলগুলো ড্রপ জোনে ছাড়ুন — একসাথে যতগুলো খুশি।', en: 'Drop files into the tool. Add as many as you like at once.' })}</li>
-          <li>{t({ bn: '“ফাইলগুলো চিহ্নিত করুন” চাপুন — প্রতিটি ফাইলের আসল ধরন, MIME, আকার আর এক্সটেনশন মিলছে কি না দেখা যাবে।', en: 'Press Identify the files. Each file gets its detected type, MIME type, size and whether its extension fits.' })}</li>
-          <li>{t({ bn: 'আরও কাছ থেকে দেখতে চাইলে বিস্তারিত অপশনে টিক দিন — প্রতিটি ফাইলের প্রথম ৬৪ বাইট হেক্সে দেখা যাবে।', en: 'Look closer if you need to. Tick the details option to see the first 64 bytes in hex for each file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'বেশিরভাগ ফরম্যাটের শুরুতেই একটি নির্দিষ্ট বাইটের ছক থাকে — একে বলে ম্যাজিক বাইট বা ফাইল সিগনেচার। PDF শুরু হয় %PDF- দিয়ে, PNG শুরু হয় 89 50 4E 47 বাইটগুলো দিয়ে। এই ছক পড়লেই নাম বদলে গেলেও আসল ফরম্যাট ধরা পড়ে। DOCX, XLSX, PPTX, EPUB, JAR আর APK ভেতরে আসলে ZIP আর্কাইভ — এই টুল আর্কাইভের ভেতরের তালিকা পড়ে কোনটি কী তা বলে দেয়।', en: 'Most formats begin with a fixed pattern of bytes. A PDF starts with %PDF-, a PNG with the bytes 89 50 4E 47. Reading them reveals the real format even when a file has been renamed. DOCX, XLSX, PPTX, EPUB, JAR and APK files are all ZIP archives inside. The detector reads the archive\u2019s list of contents to tell which one you have.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোন কোন ফরম্যাট চেনে?', en: 'Which formats does it know?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: '৬০টির বেশি — PDF, JPEG, PNG, GIF, WebP, HEIC, AVIF, TIFF, PSD, MP3, WAV, FLAC, MP4, MOV, MKV, WebM, ZIP, RAR, 7z, DOCX, XLSX, EPUB, ফন্ট, Windows, Linux ও macOS প্রোগ্রাম, SQLite, আর UTF-8 বা UTF-16 লেখা।', en: 'Over 60, including PDF, JPEG, PNG, GIF, WebP, HEIC, AVIF, TIFF, PSD, MP3, WAV, FLAC, MP4, MOV, MKV, WebM, ZIP, RAR, 7z, DOCX, XLSX, EPUB, fonts, Windows, Linux and macOS programs, SQLite, and text in UTF-8 or UTF-16.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি বলতে পারে ফাইলটি নিরাপদ কি না?', en: 'Can it say whether a file is safe?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। এটি বলে ফাইলটি আসলে কী ধরনের — তাতে অমিল ধরা পড়ে — কিন্তু ভাইরাস স্ক্যান করে না।', en: 'No. It tells you what kind of file it is, which helps you spot a mismatch, but it does not scan for viruses.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'সাধারণ লেখার ফাইল “চেনা যায়নি” দেখায় কেন?', en: 'Why does a plain text file show as “Unknown”?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কোনো সিগনেচার নেই এমন ফরম্যাট — যেমন পুরনো এনকোডিং বা কাঁচা ডেটা — বাইট দেখে চেনা যায় না। লেখা চেনা যায় যখন সেটি বৈধ UTF-8 হয় বা বাইট-অর্ডার চিহ্ন দিয়ে শুরু হয়।', en: 'Formats with no signature, such as some old encodings or raw data, cannot be recognised from their bytes. Text is identified when it is valid UTF-8 or starts with a byte order mark.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

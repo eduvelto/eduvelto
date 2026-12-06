@@ -58,10 +58,13 @@ describe('Base64ToImageTool rendered HTML', () => {
     expect(html).toContain('ফাইলের নাম');
     expect(html).toContain('ছবি ডিকোড করুন');
     expect(html).toContain('উদাহরণ দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('বাইটগুলো ছবি নয়');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('বাইটগুলো ছবি নয়');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -79,9 +82,12 @@ describe('Base64ToImageTool rendered HTML', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('File name');
     expect(html).toContain('Decode image');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('ছবি ডিকোড করুন');
   });
 });

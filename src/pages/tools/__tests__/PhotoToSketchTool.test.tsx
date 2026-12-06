@@ -59,10 +59,13 @@ describe('PhotoToSketchTool rendered HTML', () => {
     expect(html).toContain('লাইনের গাঢ়ত্ব');
     expect(html).toContain('স্কেচ বানান');
     expect(html).toContain('নমুনা ছবি দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('এটি কি হাতে আঁকা');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('এটি কি হাতে আঁকা');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -82,9 +85,12 @@ describe('PhotoToSketchTool rendered HTML', () => {
     expect(html).toContain('Line softness');
     expect(html).toContain('Line darkness');
     expect(html).toContain('Make the sketch');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('স্কেচ বানান');
   });
 });

@@ -61,10 +61,13 @@ describe('PdfImageStamperTool rendered HTML', () => {
     expect(html).toContain('স্বচ্ছতা');
     expect(html).toContain('নমুনা PDF ও লোগো দিয়ে চেষ্টা করুন');
     expect(html).toContain('ছবি বসান');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('JPG ছবির চারপাশে সাদা বাক্স দেখা যাচ্ছে কেন?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('JPG ছবির চারপাশে সাদা বাক্স দেখা যাচ্ছে কেন?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -83,9 +86,12 @@ describe('PdfImageStamperTool rendered HTML', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('Position');
     expect(html).toContain('Opacity');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('লোগো, সিল বা স্বাক্ষরের ছবি');
   });
 });

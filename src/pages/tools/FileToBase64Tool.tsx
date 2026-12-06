@@ -10,7 +10,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, CopyButton } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   base64OutputSize, bytesToBase64, formatBase64Output, FILE_TO_BASE64_MAX_MB,
@@ -216,29 +216,6 @@ export function FileToBase64Tool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ফাইলটি ড্রপ জোনে ছাড়ুন — যেকোনো ধরন চলবে।', en: 'Drop a file into File to Base64. Any type works.' })}</li>
-          <li>{t({ bn: 'আউটপুট বেছে নিন — শুধু Base64, data URL, CSS url() বা HTML img ট্যাগ। শুধু Base64 চাইলে ৭৬ অক্ষরে লাইন ভাঙা যায়, যেমনটা ইমেইল চায়।', en: 'Choose the output. Plain Base64, a data URL, a CSS url() or an HTML img tag. Plain Base64 can be wrapped at 76 characters, as email expects.' })}</li>
-          <li>{t({ bn: '“Base64-এ রূপান্তর করুন” চাপুন — তারপর কপি করুন বা টেক্সট ফাইল হিসেবে ডাউনলোড করুন।', en: 'Press Encode to Base64, then copy or download the text.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'Base64 হলো বাইনারি ডেটা লেখার একটি উপায় — শুধু ৬৪টি নিরাপদ অক্ষর (A থেকে Z, a থেকে z, 0 থেকে 9, + আর /) দিয়ে। এতে ডেটা প্রায় এক-তৃতীয়াংশ বড় হয়, কিন্তু শুধু লেখা চলে এমন পথে — যেমন JSON, CSS বা ইমেইল — ফাইল পাঠানো যায়। Data URL হলো Base64-এর সামনে data:image/png;base64,-এর মতো একটি উপসর্গ, যা ব্রাউজারকে বলে দেয় ডেটাটি কী — তাই ফাইলের লিংকের জায়গায় এটি বসানো যায়। ছোট ছবি সরাসরি CSS বা HTML-এ গুঁজে দিলে আলাদা অনুরোধ বাঁচে, আর অনেক API সংযুক্তি শুধু JSON-এর ভেতরে Base64 লেখা হিসেবেই নেয়।', en: 'Base64 is a way of writing binary data using only 64 safe characters (A to Z, a to z, 0 to 9, + and /). It makes data about a third larger but lets it travel through text-only channels. A data URL is Base64 with a prefix such as data:image/png;base64, that tells a browser what the data is, so it can be used anywhere a link to a file would go. Embedding a small image straight into CSS or HTML saves a separate request, and many APIs accept attachments only as Base64 strings inside JSON.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ফলাফল ফাইলের চেয়ে বড় কেন?', en: 'Why is the result bigger than the file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Base64 প্রতি তিন বাইটে চারটি অক্ষর ব্যবহার করে — তাই লেখাটি প্রায় ৩৩ শতাংশ বড় হয়।', en: 'Base64 uses four characters for every three bytes, so the text is about 33 percent larger.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'Data URL-এ কোন MIME ধরন বসে?', en: 'Which MIME type goes in the data URL?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ব্রাউজার ফাইলটির জন্য যেটি জানায় সেটি — ব্রাউজার না জানলে ফাইলের প্রথম বাইট থেকে চেনা ধরনটি বসে।', en: 'The type your browser reports for the file, or the type detected from its first bytes if the browser does not know.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আবার ফাইলে ফেরত নেওয়া যায়?', en: 'How do I turn it back into a file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Base64 to File টুল ব্যবহার করুন।', en: 'Use Base64 to File.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }
