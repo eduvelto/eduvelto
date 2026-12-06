@@ -8,7 +8,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { viewCsv, viewerTableToCsv, type CsvViewerResult } from '../../lib/tools/csvViewer';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -202,30 +202,10 @@ export function CsvViewerTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'CSV বসান — ডিলিমিটার নিজে ধরা হয়।', en: 'Paste your CSV into CSV Viewer. The delimiter is detected for you.' })}</li>
-          <li>{t({ bn: 'ভিউ বেছে নিন — টেবিল, কলামের সারাংশ, বা সংখ্যার সারসংক্ষেপ।', en: 'Pick a view. Choose the table, the column summary or the overview with counts.' })}</li>
-          <li>{t({ bn: 'কপি বা ডাউনলোড করুন — যেকোনো ভিউ CSV হিসেবে নেওয়া যায়।', en: 'Copy or download. Any view can be copied or downloaded as a CSV.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা ডেটা পরিষ্কার টেবিলে দেখা যায় — সারি, কলাম, খালি ঘর আর ডুপ্লিকেট সারির সংখ্যাসহ, আর প্রতিটি কলামের সারাংশসহ: কলামটি সংখ্যা, তারিখ, সত্য-মিথ্যা না লেখা, কত ঘর ভরা বা খালি, আর কতগুলো আলাদা মান আছে।', en: 'CSV Viewer shows comma, semicolon or tab separated data as a clean table, with counts of rows, columns, empty cells and duplicate rows, and a per-column summary that guesses each column type and counts distinct values. It runs in your browser.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'ডেটাবেজ বা মেইল টুলে নেওয়ার আগে এক্সপোর্ট যাচাই করুন — খালি কলাম, অসম সারি আর ডুপ্লিকেট আগেই ধরা পড়ে। স্প্রেডশিট লাগে না; ডেটা এই ট্যাবেই পড়া হয়, কোথাও আপলোড হয় না।', en: 'Check an export before importing it. Spot empty columns, ragged rows and duplicates before they cause trouble in a database or a mail tool. No spreadsheet needed. The data is read in this tab and never uploaded.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: '.csv ফাইল কি খোলা যায়?', en: 'Can I open a .csv file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'যেকোনো টেক্সট এডিটরে ফাইলটি খুলে তার ভেতরের লেখা কপি করে এখানে বসান — অথবা উপরের "ফাইল থেকে নিন" বোতামে ফাইলটি বেছে নিন। ভিউয়ার বসানো লেখাই পড়ে।', en: 'Open the file in any text editor, copy its contents and paste them here — or pick the file with the "Load a .csv file" button above. The viewer reads pasted text.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অসম সারি কী?', en: 'What is a ragged row?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'অন্যগুলোর চেয়ে বেশি বা কম ঘরওয়ালা সারি — সাধারণত কোটেশন ছাড়া কমা বা ভাঙা লাইনের কারণে হয়। সারসংক্ষেপে এগুলোর সংখ্যা দেখানো হয়।', en: 'A row with more or fewer fields than the others, usually caused by an unquoted comma or a broken line. The overview counts them.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কলামের ধরন কীভাবে ধরা হয়?', en: 'How does it guess column types?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ভরা প্রতিটি ঘর মিললেই কলামকে পূর্ণ সংখ্যা, সংখ্যা, তারিখ (YYYY-MM-DD) বা সত্য-মিথ্যা বলা হয়। অন্য কিছু হলে তা লেখা।', en: 'A column is called whole numbers, numbers, dates (YYYY-MM-DD) or true or false only when every filled cell fits. Anything else is text.' })}</p>
-        </details>
-      </div>
+      {/* Below-the-fold sections (how-to, about, what it shows,
+        why use it, FAQ, guides line) live in toolsMeta + the
+        shared shell now, not in this component (6 Dec 2026
+        content alignment). */}
     </section>
   );
 }

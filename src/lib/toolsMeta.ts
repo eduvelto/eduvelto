@@ -76,9 +76,18 @@ export interface ToolMeta {
   /** One screenshot per how-to step (6 Dec 2026, owner video
    *  gap-fix): public paths, same order as howToStepsBn/En.
    *  Captured from the tool UI itself (local preview). A step
-   *  without an image renders text-only. */
-  howToImages?: string[];
+   *  without an image renders text-only. An entry may carry a
+   *  caption (6 Dec 2026, csv-viewer gap A: the counterpart
+   *  labels its how-to screenshot); a plain string stays
+   *  caption-less, as before. */
+  howToImages?: HowToImage[];
 }
+
+/** A how-to step screenshot: a plain public path, or a path with
+ *  a bilingual caption shown under the image. */
+export type HowToImage =
+  | string
+  | { src: string; captionBn?: string; captionEn?: string };
 
 /** One FAQ entry for a tool page (ToolPageSections accordion). */
 export interface ToolFaq {
@@ -1928,6 +1937,27 @@ export const TOOLS_META: ToolMeta[] = [
     crumbBn: 'CSV ভিউয়ার',
     crumbEn: 'CSV Viewer',
     relatedSlugs: ['csv-column-extractor', 'csv-remove-duplicates', 'excel-to-json'],
+    // Content mirrored from the PrintxPDF CSV Viewer counterpart
+    // (6 Dec 2026, CONTENT-ALIGNMENT.md gaps A–D): short answer,
+    // what the viewer shows (Table view / Column summary), why use
+    // it, 3 how-to steps, 3 counterpart FAQs. How-to screenshot
+    // PENDING (owner colour correction 6 Dec 08:08: the shared
+    // shell colours are being corrected separately and a shot taken
+    // now would show the orange UI — re-capture from this tool
+    // with the example CSV loaded after the colour fix, then add
+    // the howToImages entry with the counterpart's caption,
+    // Bangla-adapted). No guideSlugs — no matching Eduvelto guide
+    // exists for csv-viewer; the shell's guides line links to the
+    // /bn/guides hub instead.
+    aboutBn: 'কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা ডেটা পরিষ্কার টেবিলে দেখা যায় — সারি, কলাম, খালি ঘর আর ডুপ্লিকেট সারির সংখ্যাসহ, আর প্রতিটি কলামের সারাংশসহ: কলামটির ধরন কী আর কতগুলো আলাদা মান আছে। কাজটি আপনার ব্রাউজারেই হয়।',
+    aboutEn: 'CSV Viewer shows comma, semicolon or tab separated data as a clean table, with counts of rows, columns, empty cells and duplicate rows, and a per-column summary that guesses each column type and counts distinct values. It runs in your browser.',
+    whatItDoesBn: 'টেবিল ভিউ: প্রতিটি সারি স্ক্রল করা যায় এমন টেবিলে দেখা যায়, হেডার উপরে থাকে। পর্দায় প্রথম ৫০০ সারি দেখানো হয়; ডাউনলোডে সব সারি থাকে। কলামের সারাংশ: প্রতিটি কলামের জন্য — দেখতে কেমন (সংখ্যা, তারিখ, সত্য-মিথ্যা না লেখা), কত ঘর ভরা বা খালি, আর কতগুলো আলাদা মান আছে।',
+    whatItDoesEn: 'Table view: every row in a scrollable table with the header on top. The first 500 rows are shown on screen; the download keeps them all. Column summary: for each column — what it looks like (numbers, dates, true or false, text), how many cells are filled or empty, and how many distinct values it holds.',
+    howToStepsBn: ['CSV বসান — ডিলিমিটার নিজে ধরা হয়।', 'ভিউ বেছে নিন — টেবিল, কলামের সারাংশ, বা সংখ্যার সারসংক্ষেপ।', 'কপি বা ডাউনলোড করুন — যেকোনো ভিউ CSV হিসেবে নেওয়া যায়।'],
+    howToStepsEn: ['Paste your CSV into CSV Viewer. The delimiter is detected for you.', 'Pick a view. Choose the table, the column summary or the overview with counts.', 'Copy or download. Any view can be copied or downloaded as a CSV.'],
+    whyBn: ['ডেটাবেজ বা মেইল টুলে নেওয়ার আগে এক্সপোর্ট যাচাই করুন — খালি কলাম, অসম সারি আর ডুপ্লিকেট আগেই ধরা পড়ে, পরে ঝামেলা হয় না।', 'স্প্রেডশিট লাগে না। এক্সেল না খুলে, কোনো বড় অ্যাপের অপেক্ষা না করে যেকোনো কম্পিউটারে CSV পড়া যায়।', 'ব্যক্তিগত। ডেটা এই ট্যাবেই পড়া হয়, কোথাও আপলোড হয় না।'],
+    whyEn: ['Check an export before importing it. Spot empty columns, ragged rows and duplicates before they cause trouble in a database or a mail tool.', 'No spreadsheet needed. Read a CSV on any computer without installing Excel or waiting for a big app to open.', 'Private. The data is read in this tab and never uploaded.'],
+    faqs: [{ qBn: '.csv ফাইল কি খোলা যায়?', qEn: 'Can I open a .csv file?', aBn: 'যেকোনো টেক্সট এডিটরে ফাইলটি খুলে তার ভেতরের লেখা কপি করে এখানে বসান — অথবা উপরের ".csv ফাইল থেকে নিন" বোতামে ফাইলটি বেছে নিন। ভিউয়ার বসানো লেখাই পড়ে।', aEn: 'Open the file in any text editor, copy its contents and paste them here — or pick the file with the "Load a .csv file" button above. The viewer reads pasted text.' }, { qBn: 'অসম সারি কী?', qEn: 'What is a ragged row?', aBn: 'অন্যগুলোর চেয়ে বেশি বা কম ঘরওয়ালা সারি — সাধারণত কোটেশন ছাড়া কমা বা ভাঙা লাইনের কারণে হয়। সারসংক্ষেপে এগুলোর সংখ্যা দেখানো হয়।', aEn: 'A row with more or fewer fields than the others, usually caused by an unquoted comma or a broken line. The overview counts them.' }, { qBn: 'কলামের ধরন কীভাবে ধরা হয়?', qEn: 'How does it guess column types?', aBn: 'ভরা প্রতিটি ঘর মিললেই কলামকে পূর্ণ সংখ্যা, সংখ্যা, তারিখ (YYYY-MM-DD) বা সত্য-মিথ্যা বলা হয়। অন্য কিছু হলে তা লেখা।', aEn: 'A column is called whole numbers, numbers, dates (YYYY-MM-DD) or true or false only when every filled cell fits. Anything else is text.' }],
   },
   {
     slug: 'excel-to-json',

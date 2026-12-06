@@ -57,10 +57,12 @@ describe('CsvViewerTool rendered HTML', () => {
     expect(html).toContain('টেবিলে দেখুন');
     expect(html).toContain('উদাহরণ দিয়ে চেষ্টা করুন');
     expect(html).toContain('.csv ফাইল থেকে নিন');
-    expect(html).toContain('অসম সারি কী?');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
+    // Below-the-fold sections live in toolsMeta + the shared shell
+    // now, not in this component (6 Dec 2026 content alignment).
+    expect(html).not.toContain('অসম সারি কী?');
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -75,9 +77,9 @@ describe('CsvViewerTool rendered HTML', () => {
     expect(html).toContain('CSV Viewer');
     expect(html).toContain('Paste CSV and see it as a clean table');
     expect(html).toContain('View as table');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('টেবিলে দেখুন');
   });
 });

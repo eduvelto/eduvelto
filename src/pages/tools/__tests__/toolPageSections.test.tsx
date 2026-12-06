@@ -287,6 +287,83 @@ describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
   });
 });
 
+describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
+  it('real meta: mirrored sections, 3 visible FAQs, no how-to image yet, no guide slugs', async () => {
+    const meta = toolBySlug('csv-viewer');
+    expect(meta).toBeDefined();
+    expect(meta?.titleEn).toBe('CSV Viewer');
+    expect(meta?.howToStepsBn).toHaveLength(3);
+    expect(meta?.howToStepsEn).toHaveLength(3);
+    expect(meta?.whyBn).toHaveLength(3);
+    expect(meta?.faqs).toHaveLength(3);
+    expect(meta?.faqs?.[0].qEn).toBe('Can I open a .csv file?');
+    // How-to screenshot PENDING (owner colour correction 6 Dec
+    // 08:08: re-capture after the shell colour fix, then add the
+    // howToImages entry with its caption).
+    expect(meta?.howToImages).toBeUndefined();
+    expect(meta?.guideSlugs).toBeUndefined();
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'form' }),
+    );
+    // Short answer + what-it-shows (both counterpart subsections).
+    expect(html).toContain('কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা ডেটা');
+    expect(html).toContain('টেবিল ভিউ');
+    expect(html).toContain('কলামের সারাংশ');
+    expect(html).toContain('প্রথম ৫০০ সারি দেখানো হয়');
+    // Why-use bullets.
+    expect(html).toContain('ডেটাবেজ বা মেইল টুলে নেওয়ার আগে এক্সপোর্ট যাচাই করুন');
+    expect(html).toContain('স্প্রেডশিট লাগে না');
+    expect(html).toContain('ব্যক্তিগত। ডেটা এই ট্যাবেই পড়া হয়');
+    // How-to steps, no screenshot yet.
+    expect(html).toContain('CSV বসান');
+    expect(html).toContain('ভিউ বেছে নিন');
+    expect(html).not.toContain('tool-shots');
+    // FAQ: questions as headings, answers visible inline.
+    expect(html).toContain('.csv ফাইল কি খোলা যায়?');
+    expect(html).toContain('যেকোনো টেক্সট এডিটরে ফাইলটি খুলে');
+    expect(html).toContain('অসম সারি কী?');
+    expect(html).toContain('কলামের ধরন কীভাবে ধরা হয়?');
+    expect(html).toContain('ভরা প্রতিটি ঘর মিললেই কলামকে পূর্ণ সংখ্যা');
+    // Guides-hub line (shell renders it for every tool).
+    expect(html).toContain('দীর্ঘ সংস্করণ খুঁজছেন?');
+    expect(html).toContain('href="/bn/guides"');
+    expect(html).not.toContain('printxpdf.com');
+  });
+
+  it('en: FAQ answers visible, guides line points at /en/guides', async () => {
+    const meta = toolBySlug('csv-viewer');
+    const html = await renderWithLang('en', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'form' }),
+    );
+    expect(html).toContain('Can I open a .csv file?');
+    expect(html).toContain('Open the file in any text editor');
+    expect(html).toContain('What is a ragged row?');
+    expect(html).toContain('How does it guess column types?');
+    expect(html).toContain('Table view');
+    expect(html).toContain('Column summary');
+    expect(html).toContain('Looking for the long version?');
+    expect(html).toContain('href="/en/guides"');
+  });
+
+  it('captioned how-to image renders image + caption under its step (for the pending re-capture)', async () => {
+    const meta: ToolMeta = {
+      ...FULL_META,
+      howToImages: [
+        { src: '/tool-shots/csv-viewer-howto.png', captionBn: 'ফাইল লোড করা CSV ভিউয়ার: নিচের ধাপগুলো এই পর্দা অনুযায়ী।', captionEn: 'CSV Viewer with a file loaded: the steps below follow this screen.' },
+      ],
+    };
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta, kind: 'form' }),
+    );
+    expect(html).toContain('src="/tool-shots/csv-viewer-howto.png"');
+    expect(html).toContain('ফাইল লোড করা CSV ভিউয়ার: নিচের ধাপগুলো এই পর্দা অনুযায়ী।');
+    const htmlEn = await renderWithLang('en', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta, kind: 'form' }),
+    );
+    expect(htmlEn).toContain('CSV Viewer with a file loaded: the steps below follow this screen.');
+  });
+});
+
 describe('ToolGuideCards cap (6 Dec 2026)', () => {
   it('renders at most 4 cards even with 5 matching guide slugs', async () => {
     const meta: ToolMeta = {
