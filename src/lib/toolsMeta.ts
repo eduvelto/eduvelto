@@ -59,7 +59,6 @@ export interface ToolMeta {
   faqs?: ToolFaq[];
   /** Public-guide slugs (/guides/<slug>) with a real matching guide. */
   guideSlugs?: string[];
-}
   /** "Topics covered" tag chips (6 Dec 2026, owner video gap-fix):
    *  per-tool topic labels, shown as chips above the About section. */
   topicsBn?: string[];
@@ -77,6 +76,7 @@ export interface ToolMeta {
    *  Captured from the tool UI itself (local preview). A step
    *  without an image renders text-only. */
   howToImages?: string[];
+}
 
 /** One FAQ entry for a tool page (ToolPageSections accordion). */
 export interface ToolFaq {
