@@ -1,0 +1,57 @@
+// Eduvelto — png-to-jpg content-alignment tests (6 Dec 2026).
+// Asserts the aligned meta from
+// render-check-2026-12-05-printxpdf-build/align-png-to-jpg.md
+// (counterpart: printxpdf.com/tools/png-to-jpg). These tests FAIL
+// until the coordinator applies the fragment to toolsMeta.ts.
+import { describe, expect, it } from 'vitest';
+import { toolBySlug } from '../../toolsMeta';
+
+describe('png-to-jpg aligned meta', () => {
+  const meta = toolBySlug('png-to-jpg');
+
+  it('exists with short answer + split what-it-does', () => {
+    expect(meta).toBeDefined();
+    expect(meta?.aboutBn).toContain('স্বচ্ছ অংশ সাদা হয়ে যায়');
+    expect(meta?.aboutEn).toContain('Transparent areas become white');
+    expect(meta?.whatItDoesBn).toContain('PNG — আপনার কাছে থাকা ফাইল');
+    expect(meta?.whatItDoesBn).toContain('JPG — আপনার দরকারি ফাইল');
+    expect(meta?.whatItDoesEn).toContain('PNG — the file you already have');
+    expect(meta?.whatItDoesEn).toContain('JPG — the file you need');
+  });
+
+  it('has 4 mirrored how-to steps and honest why-use bullets', () => {
+    expect(meta?.howToStepsBn).toHaveLength(4);
+    expect(meta?.howToStepsEn).toHaveLength(4);
+    expect(meta?.howToStepsBn?.[2]).toContain('কোয়ালিটি স্লাইডার');
+    expect(meta?.howToStepsBn?.[3]).toContain('JPG-তে রূপান্তর করুন');
+    expect(meta?.whyBn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.whyEn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
+  });
+
+  it('has 3 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(3);
+    for (const faq of meta?.faqs ?? []) {
+      expect(faq.qBn.length).toBeGreaterThan(0);
+      expect(faq.qEn.length).toBeGreaterThan(0);
+      expect(faq.aBn.length).toBeGreaterThan(0);
+      expect(faq.aEn.length).toBeGreaterThan(0);
+    }
+    expect(meta?.faqs?.[0].qEn).toBe('Are my PNG files uploaded?');
+    expect(meta?.faqs?.[2].aBn).toContain('সাদা হয়ে যায়');
+  });
+
+  it('has topics, no guide slugs, and one captioned how-to image', () => {
+    expect(meta?.topicsBn).toContain('JPG');
+    expect(meta?.topicsEn).toContain('JPG');
+    expect(meta?.guideSlugs).toEqual([]);
+    expect(meta?.howToImages).toHaveLength(1);
+    const image = meta?.howToImages?.[0];
+    expect(typeof image).toBe('object');
+    if (typeof image === 'object') {
+      expect(image.src).toBe('/tool-shots/png-to-jpg-howto.png');
+      expect(image.captionBn).toContain('ফাইল লোড করা PNG to JPG');
+      expect(image.captionEn).toContain('PNG to JPG with a file loaded');
+    }
+  });
+});

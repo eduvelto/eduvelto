@@ -60,10 +60,13 @@ describe('SvgToJpgTool rendered HTML', () => {
     expect(html).toContain('JPG কোয়ালিটি');
     expect(html).toContain('JPG বানান');
     expect(html).toContain('উদাহরণ বসান');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('স্বচ্ছতা JPG-তে কী হয়?');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('স্বচ্ছতা JPG-তে কী হয়?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -82,9 +85,12 @@ describe('SvgToJpgTool rendered HTML', () => {
     expect(html).toContain('Width (pixels)');
     expect(html).toContain('JPG quality');
     expect(html).toContain('Make JPG');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // How-to / About / FAQ live in the shell (toolsMeta) since the
+    // 6 Dec 2026 content alignment — the component must NOT render
+    // its own copies (no duplication).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('JPG বানান');
   });
 });

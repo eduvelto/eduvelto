@@ -9,7 +9,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { HEIC_CONVERT_MAX_MB, convertHeicToPng, heicOutputFileName } from '../../lib/tools/heicConvert';
 import { isHeicFile } from '../../lib/tools/heicToJpg';
@@ -161,29 +161,6 @@ export function HeicToPngTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'HEIC ছবিটি ছাড়ুন — .heic বা .heif ফাইল।', en: 'Drop your HEIC file — a .heic or .heif photo.' })}</li>
-          <li>{t({ bn: 'PNG আউটপুট ঠিক আছে কি না দেখুন — এই পাতায় PNG-ই নির্ধারিত।', en: 'Check the PNG output — PNG is the selected output for this page.' })}</li>
-          <li>{t({ bn: 'PNG-তে রূপান্তর করুন চাপুন — প্রিভিউ দেখে ফাইলটি ডাউনলোড করুন।', en: 'Click Convert to PNG. The preview shows the result, then download the file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'HEIC হলো আইফোনের ছবির ফরম্যাট — ছোট ফাইল, ভালো মান। কিন্তু অনেক ফর্ম, অ্যাপ ও পুরোনো সম্পাদক এটি খুলতে পারে না। PNG সেই ফাইল, যা প্রায় সব জায়গায় খোলে; এটি পিক্সেলের মান হুবহু রাখে এবং স্বচ্ছতা ধরে রাখতে পারে। রূপান্তর আপনার ব্রাউজারেই হয় — ছবি কোনো সার্ভারে পাঠানো হয় না, কোনো অ্যাকাউন্টও লাগে না।', en: 'HEIC is the iPhone photo format — small files, good quality. But many forms, apps and older editors cannot open it. PNG is the file that opens almost everywhere; it keeps exact pixel values and can preserve transparency. The conversion runs in your browser — the photo is not sent to a server, and no account is needed.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার HEIC ফাইল কি আপলোড হয়?', en: 'Are my HEIC files uploaded?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — রূপান্তর আপনার ব্রাউজারেই হয়। ফাইল আপনার ডিভাইসেই থাকে, কোথাও পাঠানো হয় না।', en: 'No. This conversion runs in your browser. The files stay on your device and are not sent anywhere.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একসাথে একাধিক HEIC ফাইল রূপান্তর করা যায়?', en: 'Can I convert more than one HEIC file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'এই পাতায় একটি করে ফাইল রূপান্তর হয় — প্রতিটি ফাইল আলাদা করে ছাড়ুন ও ডাউনলোড করুন।', en: 'This page converts one file at a time — drop and download each file separately.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্বচ্ছতা PNG-তে থাকবে তো?', en: 'What happens to transparency when converting to PNG?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'PNG স্বচ্ছতা ধরে রাখতে পারে — উৎস ছবিতে স্বচ্ছতা থাকলে তা PNG-তেও থাকবে।', en: 'PNG can preserve transparency when the source contains it.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

@@ -6,7 +6,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import { unlockPdf } from '../../lib/tools/pdfUnlocker';
@@ -206,33 +206,10 @@ export function PdfUnlockerTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'লক করা PDF ফাইলটি ছাড়ুন বা বেছে নিন।', en: 'Drop your locked PDF file or choose it.' })}</li>
-          <li>{t({ bn: 'ফাইল খুলতে পাসওয়ার্ড লাগলে তা লিখুন; শুধু ছাপা/কপির বাধা থাকলে ঘর খালি রাখুন।', en: 'Type the password if the file needs one to open; leave it empty if it only blocks printing or copying.' })}</li>
-          <li>{t({ bn: 'আনলক করুন — লক খোলা ফাইলটি ডাউনলোড করুন।', en: 'Unlock it — then download the unlocked file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'নিজের বা খোলার অনুমতি আছে এমন PDF-এর লক খুলে দেয় — খোলার পাসওয়ার্ড থাকলে তা দিতে হয়, আর শুধু ছাপা বা কপির বাধা থাকলে পাসওয়ার্ড ছাড়াই তুলে দেওয়া হয়। পাতা, বুকমার্ক, লিংক ও ফর্মের ঘর — সব আগের মতোই থাকে; শুধু লকটাই যায়। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।', en: 'Removes the lock from a PDF you own or are allowed to open — an open password must be typed in, while printing or copying limits lift without one. Pages, bookmarks, links and form fields all stay as they were; only the lock goes. Everything happens in your browser; the file is never uploaded.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ভুল পাসওয়ার্ড দিলে কী হবে?', en: 'What if I type the wrong password?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'সঙ্গে সঙ্গে ভুল পাসওয়ার্ডের বার্তা আসবে, কিছুই বদলাবে না। সঠিক পাসওয়ার্ড লিখে আবার চেষ্টা করুন।', en: 'You will get a wrong-password message at once and nothing will change. Type the correct password and try again.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'পাসওয়ার্ড না জানলে কি খোলা যাবে?', en: 'Can I unlock a file if I do not know the password?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — অজানা খোলার পাসওয়ার্ড কোনোভাবেই বাইপাস করা যায় না, আর এই টুল আন্দাজে পাসওয়ার্ড চেষ্টা করে না। মজবুত এনক্রিপশন ভাঙা যায় না — এটাই নিরাপত্তার নিয়ম।', en: 'No — an unknown open password can never be bypassed, and this tool never guesses passwords. Strong encryption cannot be broken — that is the point of the protection.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ফাইলটি শুধু ছাপতে বাধা দিলে কী করব?', en: 'What if the file only blocks printing?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'পাসওয়ার্ডের ঘর খালি রেখে আনলক করুন — খুলতে পাসওয়ার্ড না লাগলে বাধা পাসওয়ার্ড ছাড়াই তুলে দেওয়া হয়।', en: 'Unlock it with the password box empty — when no password is needed to open the file, the limits lift without one.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আনলক করলে ফাইলের ভেতর কি বদলায়?', en: 'Does unlocking change anything inside the file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'শুধু লকটাই যায় — পাতা, লেখা, ছবি, বুকমার্ক, লিংক ও ফর্মের ঘর আগের মতোই থাকে।', en: 'Only the lock goes — pages, text, images, bookmarks, links and form fields stay exactly as they were.' })}</p>
-        </details>
-      </div>
+      {/* Below-the-fold sections (how-to, about, what it shows,
+        why use it, FAQ, guides line) live in toolsMeta + the
+        shared shell now, not in this component (6 Dec 2026
+        content alignment). */}
     </section>
   );
 }

@@ -9,7 +9,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import { LoadExampleBtn } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { MAX_IMAGE_FILE_BYTES, looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
@@ -266,30 +266,6 @@ export function SvgToJpgTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'SVG ফাইল ছাড়ুন বা কোড বসান।', en: 'Drop your SVG files or paste the code.' })}</li>
-          <li>{t({ bn: 'JPG আউটপুট ঠিক আছে কি না দেখুন — এই পাতায় JPG-ই নির্ধারিত।', en: 'Check the JPG output — JPG is the selected output for this page.' })}</li>
-          <li>{t({ bn: 'রাস্টার সাইজ ঠিক করুন — স্কেল বা নির্দিষ্ট প্রস্থ লিখুন।', en: 'Set the raster size — choose a scale or enter an exact width in pixels.' })}</li>
-          <li>{t({ bn: 'JPG বানান চাপুন — প্রিভিউ দেখে ফাইলটি ডাউনলোড করুন।', en: 'Click Make JPG. The preview shows the result, then download the file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'SVG ভেক্টর ফাইল — লোগো ও আঁকা ছবির জন্য দারুণ, কিন্তু অনেক ফর্ম, ইমেইল ও অ্যাপ ভেক্টর ফাইল নেয় না। JPG প্রায় সব জায়গায় খোলে, আর কোয়ালিটি বেছে নেওয়া যায় — তবে স্বচ্ছ পিক্সেল ধরে রাখতে পারে না, তাই স্বচ্ছ জায়গাগুলো সাদা হয়ে যায়। স্বচ্ছ পটভূমি দরকার হলে PNG বাছুন। রূপান্তর আপনার ব্রাউজারেই হয় — ফাইল বা কোড কোথাও পাঠানো হয় না।', en: 'SVG files are common in phones, websites, design tools and upload workflows. JPG is the output selected for this page. It opens almost everywhere and has a quality setting, but it cannot store transparent pixels — transparent areas become white. Choose PNG or WebP when the transparent background matters. The conversion runs in your browser; your file or code is never sent anywhere.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার SVG ফাইল কি আপলোড হয়?', en: 'Are my SVG files uploaded?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — রূপান্তর আপনার ব্রাউজারেই হয়। ফাইল আপনার ডিভাইসেই থাকে, কোথাও পাঠানো হয় না।', en: 'No. This conversion runs in your browser. The files stay on your device and are not sent anywhere.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একসাথে একাধিক SVG ফাইল রূপান্তর করা যায়?', en: 'Can I convert more than one SVG file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'এই পাতায় একটি করে ফাইল রূপান্তর হয় — প্রতিটি ফাইল আলাদা করে ছাড়ুন ও ডাউনলোড করুন।', en: 'This page converts one file at a time — drop and download each file separately.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্বচ্ছতা JPG-তে কী হয়?', en: 'What happens to transparency when converting to JPG?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'JPG স্বচ্ছতা ধরে রাখতে পারে না, তাই স্বচ্ছ জায়গাগুলো সাদা হয়ে যায়। স্বচ্ছ পটভূমি দরকার হলে PNG বা WebP বাছুন।', en: 'JPG cannot store transparency, so transparent areas become white. Choose PNG or WebP when the transparent background matters.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

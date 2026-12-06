@@ -219,21 +219,30 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).not.toContain('tool-shots');
   });
 
-  it('real pdf-merger meta carries topics, carried-over lists, 4 step images and 2 guides', async () => {
+  it('real pdf-merger meta carries topics, carried-over lists, 1 labelled how-to image and 2 guides', async () => {
     const meta = toolBySlug('pdf-merger');
     expect(meta).toBeDefined();
     expect(meta?.topicsBn).toContain('বুকমার্ক');
     expect(meta?.topicsEn).toContain('Adobe Acrobat');
     expect(meta?.carriedOverKeptBn?.length).toBeGreaterThan(0);
     expect(meta?.carriedOverLostBn).toContain('বুকমার্ক — পুরো ফাইলের জিনিস, পাতার নয়');
-    expect(meta?.howToImages).toHaveLength(4);
+    // How-to (6 Dec 2026 redo, owner 08:39): ONE clean labelled
+    // screenshot under step 1 (PrintxPDF pattern), not one big shot
+    // per step — the old 4 step PNGs were deleted.
+    expect(meta?.howToImages).toHaveLength(1);
+    expect(meta?.howToImages?.[0]).toEqual({
+      src: '/tool-shots/pdf-merger-howto.png',
+      captionBn: 'ফাইল লোড করা PDF Merger: নিচের ধাপগুলো এই পর্দা অনুযায়ী।',
+      captionEn: 'Merge PDF with a file loaded: the steps below follow this screen.',
+    });
     expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'pdf-compress-guide']);
     const html = await renderWithLang('bn', (mod) =>
       React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
     );
     expect(html).toContain('কী থাকে আর কী থাকে না');
     expect(html).toContain('অ্যাডোবি অ্যাক্রোব্যাট');
-    expect(html).toContain('src="/tool-shots/pdf-merger-step4.png"');
+    expect(html).toContain('src="/tool-shots/pdf-merger-howto.png"');
+    expect(html).toContain('ফাইল লোড করা PDF Merger');
   });
 });
 
@@ -288,7 +297,7 @@ describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
 });
 
 describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
-  it('real meta: mirrored sections, 3 visible FAQs, no how-to image yet, no guide slugs', async () => {
+  it('real meta: mirrored sections, 3 visible FAQs, 1 labelled how-to image, no guide slugs', async () => {
     const meta = toolBySlug('csv-viewer');
     expect(meta).toBeDefined();
     expect(meta?.titleEn).toBe('CSV Viewer');
@@ -297,10 +306,14 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
     expect(meta?.whyBn).toHaveLength(3);
     expect(meta?.faqs).toHaveLength(3);
     expect(meta?.faqs?.[0].qEn).toBe('Can I open a .csv file?');
-    // How-to screenshot PENDING (owner colour correction 6 Dec
-    // 08:08: re-capture after the shell colour fix, then add the
-    // howToImages entry with its caption).
-    expect(meta?.howToImages).toBeUndefined();
+    // How-to screenshot live (6 Dec 2026, clean retake v2 — tool-area
+    // crop, example CSV loaded, no ads/header).
+    expect(meta?.howToImages).toHaveLength(1);
+    expect(meta?.howToImages?.[0]).toEqual({
+      src: '/tool-shots/csv-viewer-howto.png',
+      captionBn: 'ফাইল লোড করা CSV Viewer: নিচের ধাপগুলো এই পর্দা অনুযায়ী।',
+      captionEn: 'CSV Viewer with a file loaded: the steps below follow this screen.',
+    });
     expect(meta?.guideSlugs).toBeUndefined();
     const html = await renderWithLang('bn', (mod) =>
       React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'form' }),
@@ -314,10 +327,11 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
     expect(html).toContain('ডেটাবেজ বা মেইল টুলে নেওয়ার আগে এক্সপোর্ট যাচাই করুন');
     expect(html).toContain('স্প্রেডশিট লাগে না');
     expect(html).toContain('ব্যক্তিগত। ডেটা এই ট্যাবেই পড়া হয়');
-    // How-to steps, no screenshot yet.
+    // How-to steps + the labelled screenshot under step 1.
     expect(html).toContain('CSV বসান');
     expect(html).toContain('ভিউ বেছে নিন');
-    expect(html).not.toContain('tool-shots');
+    expect(html).toContain('src="/tool-shots/csv-viewer-howto.png"');
+    expect(html).toContain('ফাইল লোড করা CSV Viewer');
     // FAQ: questions as headings, answers visible inline.
     expect(html).toContain('.csv ফাইল কি খোলা যায়?');
     expect(html).toContain('যেকোনো টেক্সট এডিটরে ফাইলটি খুলে');
