@@ -2,17 +2,16 @@
 //
 // renderToString runs in plain node (no jsdom): it proves the
 // fallback sections render for a content-less tool, full content
-// renders for a tool with meta fields, the FAQ accordion shows its
-// answer only when open, and guide cards appear only when a real
-// matching public guide exists. The accordion toggle logic itself
-// is covered by the pure faqToggle unit tests (no DOM here).
+// renders for a tool with meta fields, FAQ answers render as
+// visible text under each question (never a collapsed accordion),
+// the "long version" line links to the guides hub, and guide
+// cards appear only when a real matching public guide exists.
 // Related cards are the pre-existing ToolsDetailPage block
 // (icon + name + one-liner); the relatedToolsFor data it renders
 // is asserted below.
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
-import { faqToggle } from '../toolPageShell';
 import type { ToolMeta } from '../../../lib/toolsMeta';
 import { toolBySlug } from '../../../lib/toolsMeta';
 import { relatedToolsFor } from '../../../lib/toolSeo';
@@ -123,6 +122,10 @@ describe('ToolPageSections fallbacks (content-less tool)', () => {
     // No "What does it do?" and no FAQ section without content.
     expect(html).not.toContain('এটি কী করে?');
     expect(html).not.toContain('প্রায়শই জিজ্ঞাসিত প্রশ্ন');
+    // The "long version" line links to OUR guides hub (real route).
+    expect(html).toContain('দীর্ঘ সংস্করণ খুঁজছেন?');
+    expect(html).toContain('href="/bn/guides"');
+    expect(html).not.toContain('printxpdf.com');
   });
 
   it('en: file-kind fallback steps are the file 1-2-3', async () => {
@@ -139,7 +142,7 @@ describe('ToolPageSections fallbacks (content-less tool)', () => {
 });
 
 describe('ToolPageSections full content', () => {
-  it('bn: about, what-it-does, custom steps and FAQ question render; answer closed by default', async () => {
+  it('bn: about, what-it-does, custom steps and FAQ question + visible answer render', async () => {
     const html = await renderWithLang('bn', (mod) =>
       React.createElement(mod.ToolPageSections, { meta: FULL_META, kind: 'file' }),
     );
@@ -155,19 +158,12 @@ describe('ToolPageSections full content', () => {
     expect(html).toContain('মার্জ করুন');
     expect(html).toContain('প্রায়শই জিজ্ঞাসিত প্রশ্ন');
     expect(html).toContain('পাসওয়ার্ড দেওয়া PDF কি চলবে?');
-    // Closed accordion: the answer is not in the DOM.
-    expect(html).not.toContain('পাসওয়ার্ড দেওয়া ফাইল পড়া যায় না।');
-  });
-
-  it('bn: initialOpenFaq opens the first answer', async () => {
-    const html = await renderWithLang('bn', (mod) =>
-      React.createElement(mod.ToolPageSections, {
-        meta: FULL_META,
-        kind: 'file',
-        initialOpenFaq: 0,
-      }),
-    );
+    // Answers are visible inline — no collapsed accordion.
     expect(html).toContain('পাসওয়ার্ড দেওয়া ফাইল পড়া যায় না।');
+    expect(html).not.toContain('aria-expanded');
+    // The "long version" line links to OUR guides hub.
+    expect(html).toContain('দীর্ঘ সংস্করণ খুঁজছেন?');
+    expect(html).toContain('href="/bn/guides"');
   });
 });
 
@@ -241,6 +237,56 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
   });
 });
 
+describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
+  it('real meta: display name PDF Resizer, mirrored sections, 5 visible FAQs, 1 how-to image', async () => {
+    const meta = toolBySlug('pdf-page-resizer');
+    expect(meta).toBeDefined();
+    expect(meta?.titleEn).toBe('PDF Resizer');
+    expect(meta?.titleBn).toBe('পিডিএফ পাতার আকার বদলান');
+    expect(meta?.howToStepsBn).toHaveLength(4);
+    expect(meta?.howToStepsEn).toHaveLength(4);
+    expect(meta?.whyBn).toHaveLength(3);
+    expect(meta?.faqs).toHaveLength(5);
+    expect(meta?.faqs?.[0].qEn).toBe('Will my text be stretched?');
+    expect(meta?.howToImages).toEqual(['/tool-shots/pdf-page-resizer-howto.png']);
+    expect(meta?.carriedOverLostBn).toContain('বুকমার্ক');
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+    );
+    // Short answer + what-it-does (both counterpart subsections).
+    expect(html).toContain('PDF Resizer সব পাতা A4, Letter, A3, A5, Legal, Tabloid');
+    expect(html).toContain('পাতার আকার বনাম লেখা');
+    expect(html).toContain('আসল আকারে রাখুন, মাঝখানে বসান');
+    // Why-use bullets.
+    expect(html).toContain('Letter থেকে A4, আবার A4 থেকে Letter');
+    expect(html).toContain('কিছুই ঝাপসা হয় না');
+    // How-to steps + the screenshot under step 1.
+    expect(html).toContain('নতুন পাতার আকার বাছুন');
+    expect(html).toContain('src="/tool-shots/pdf-page-resizer-howto.png"');
+    // FAQ: questions as headings, answers visible inline.
+    expect(html).toContain('আমার লেখা কি টেনে যাবে?');
+    expect(html).toContain('অনুপাত সবসময় ঠিক থাকে');
+    expect(html).toContain('শুধু কিছু পাতার আকার কি বদলানো যায়?');
+    expect(html).toContain('আকার বদলালে ফাইল কি ছোট হয়?');
+    // Carried-over lists + guides-hub line.
+    expect(html).toContain('কী থাকে আর কী থাকে না');
+    expect(html).toContain('দীর্ঘ সংস্করণ খুঁজছেন?');
+    expect(html).toContain('href="/bn/guides"');
+  });
+
+  it('en: FAQ answers visible, guides line points at /en/guides', async () => {
+    const meta = toolBySlug('pdf-page-resizer');
+    const html = await renderWithLang('en', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+    );
+    expect(html).toContain('Will my text be stretched?');
+    expect(html).toContain('Proportions are always kept');
+    expect(html).toContain('How is this different from cropping?');
+    expect(html).toContain('Looking for the long version?');
+    expect(html).toContain('href="/en/guides"');
+  });
+});
+
 describe('ToolGuideCards cap (6 Dec 2026)', () => {
   it('renders at most 4 cards even with 5 matching guide slugs', async () => {
     const meta: ToolMeta = {
@@ -262,14 +308,6 @@ describe('ToolGuideCards cap (6 Dec 2026)', () => {
     expect(html).toContain('PDF ফাইল ছোট করার নিয়ম');
     // The 5th guide is cut off.
     expect(html).not.toContain('প্রাথমিক সহকারী শিক্ষক');
-  });
-});
-
-describe('faqToggle', () => {
-  it('opens a closed item, closes the open item, switches items', () => {
-    expect(faqToggle(null, 0)).toBe(0);
-    expect(faqToggle(0, 0)).toBeNull();
-    expect(faqToggle(0, 2)).toBe(2);
   });
 });
 

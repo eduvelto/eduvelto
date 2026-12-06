@@ -490,12 +490,33 @@ export const TOOLS_META: ToolMeta[] = [
     slug: 'pdf-page-resizer',
     category: 'pdf',
     titleBn: 'পিডিএফ পাতার আকার বদলান',
-    titleEn: 'Resize PDF Pages',
-    descriptionBn: 'PDF-এর প্রতিটি পাতার আকার বদলান।',
-    descriptionEn: 'Resize every page of a PDF.',
+    titleEn: 'PDF Resizer',
+    descriptionBn: 'সব পাতা A4, Letter, A3, A5, Legal বা নিজের মাপে বদলান। লেখা মানানসই করে বসে, আর কিছুই ছবি হয়ে যায় না বলে লেখা ঝকঝকে থাকে।',
+    descriptionEn: 'Change every page to A4, Letter, A3, A5, Legal or a custom size. Content is scaled to fit and stays sharp.',
     crumbBn: 'পিডিএফ পাতার আকার বদলান',
-    crumbEn: 'Resize PDF Pages',
+    crumbEn: 'PDF Resizer',
     relatedSlugs: ['pdf-margin-adder', 'pdf-n-up', 'pdf-merger'],
+    // Content mirrored from the PrintxPDF Resize PDF counterpart
+    // (6 Dec 2026, CONTENT-ALIGNMENT.md gaps A–D): short answer,
+    // what resizing does (both subsections), why change page size,
+    // 4 how-to steps, 4 counterpart FAQs + 1 kept from the live
+    // page (resizing does not shrink the file), carried-over lists.
+    // How-to screenshot: public/tool-shots/pdf-page-resizer-howto.png
+    // (captured from this tool with a file loaded, local dev server).
+    aboutBn: 'PDF Resizer সব পাতা A4, Letter, A3, A5, Legal, Tabloid বা মিলিমিটারে নিজের মাপে বদলে দেয়। লেখা মানানসই করে বসে, অনুপাত ঠিক থাকে, আর কিছুই ছবি হয়ে যায় না বলে লেখা ঝকঝকে থাকে। কাজটি আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।',
+    aboutEn: 'Resize PDF Pages changes every page to A4, Letter, A3, A5, Legal, Tabloid or a custom size in millimetres. Content is scaled to fit and keeps its proportions, and because nothing is turned into a picture the text stays sharp. It runs in your browser with no upload.',
+    whatItDoesBn: 'পাতার আকার বনাম লেখা: PDF পাতার একটা আকার থাকে — যেমন A4 (২১০ × ২৯৭ মিমি) বা US Letter (৮.৫ × ১১ ইঞ্চি) — আর তার উপর আঁকা লেখা থাকে। আকার বদলানো মানে আপনার বাছা আকারের নতুন পাতা বানিয়ে আগের লেখা তার উপর বসানো। “মানানসই করে, অনুপাত ঠিক রেখে” বাছলে লেখা আঁটে এমনভাবে ছোট বা বড় হয়; Letter আর A4-এর মতো আকারের অনুপাত আলাদা হলে টানার বদলে দুই পাশে হালকা সাদা ব্যান্ড থাকে। Letter থেকে A4-এ লেখা প্রায় ৩% ছোট হয়, A4 থেকে Letter-এ প্রায় ৬%, আর A3-এর আঁকা A4 করলে প্রায় ৭১% হয় — ছোট লেখা পড়া যায় কি না দেখে নিন। আসল আকারে রাখুন, মাঝখানে বসান: অন্য অপশনটি লেখা আসল আকারেই রেখে নতুন পাতার মাঝখানে বসায়। A5 ফ্লায়ার A4 পাতার মাঝখানে বসাতে এটি ব্যবহার করুন। নতুন পাতা লেখার চেয়ে ছোট হলে যা আঁটে না, তার কিনারা কেটে যায়।',
+    whatItDoesEn: 'Page size versus content: a PDF page has a size, such as A4 (210 by 297 mm) or US Letter (8.5 by 11 inches), and the content drawn on it. Resizing makes new pages of the size you pick and places the old content on them. With Scale to fit, keep proportions the content grows or shrinks until it fits; where the shapes differ, as with Letter and A4, a thin white band is left on two sides rather than stretching anything. Letter to A4 shrinks the content by about 3%, A4 to Letter by about 6%, and an A3 drawing to A4 becomes about 71% of its size — check that small labels are still legible. Keep its size, centre it: the other Content option leaves the content at its real size and centres it on the new page. Use it to put an A5 flyer in the middle of an A4 page. If the new page is smaller than the content, the edges that do not fit are cut off.',
+    howToStepsBn: ['PDF Resizer খুলে ফাইল যোগ করুন। কাজটি আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।', 'নতুন পাতার আকার বাছুন। সাধারণ আকার নিন, অথবা নিজের মাপ বেছে প্রস্থ ও উচ্চতা মিলিমিটারে লিখুন (২০ থেকে ৫০০০ মিমি)।', 'পাতার দিক আর লেখা ঠিক করুন। “প্রতিটি পাতার মতো” রাখলে চওড়া পাতা চওড়াই থাকে, লম্বা পাতা লম্বাই থাকে; চাইলে সবসময় লম্বা বা সবসময় চওড়াও করতে পারেন। তারপর “মানানসই করে, অনুপাত ঠিক রেখে” বা “আসল আকারে রাখুন, মাঝখানে বসান” বাছুন।', '“আকার বদলান” চেপে ডাউনলোড করুন। আসল আকারে (১০০%) ছাপুন। বাঁধাইয়ের জন্য পরে আরও সাদা জায়গা চাইলে Add Margins to PDF ব্যবহার করুন।'],
+    howToStepsEn: ['Open Resize PDF Pages and add your file. The work happens in your browser; nothing is uploaded.', 'Choose the New page size. Pick a standard size, or Custom size and type the Width and Height in millimetres (20 to 5000 mm).', 'Set Direction and Content. Match each page keeps landscape pages landscape and portrait pages portrait; you can also force Always portrait or Always landscape. Then choose Scale to fit, keep proportions or Keep its size, centre it.', 'Click Resize and download. Print at actual size. If you want extra white space for binding afterwards, use Add Margins to PDF.'],
+    whyBn: ['Letter থেকে A4, আবার A4 থেকে Letter। উত্তর আমেরিকা আর বাকি বিশ্বের মধ্যে যাওয়া কাগজ ছাপতে গিয়ে কিনারা কেটে যায় বা অদ্ভুত মার্জিন হয়। আগে পাতার আকার বদলে নিলে সমস্যাটা চিরতরে মেটে।', 'জমা দেওয়ার নিয়ম মেলান। আদালত, জার্নাল আর ছাপাখানা প্রায়ই সব পাতা এক আকারে চায়। মিশ্র আকারের স্ক্যান একবারেই এক আকারে আসে।', 'কিছুই ঝাপসা হয় না। পাতা ভেক্টর আঁকা হিসেবে বড়-ছোট হয়, ছবি হয়ে যায় না — তাই লেখা আর রেখার আঁকা ঝকঝকে থাকে, সিলেক্ট করাও যায়।'],
+    whyEn: ['Letter to A4 and back. Documents crossing between North America and the rest of the world print with clipped edges or odd margins. Converting the page size first fixes that for good.', 'Meet a submission rule. Courts, journals and print shops often demand one page size for every page. Mixed-size scans become uniform in one pass.', 'Nothing gets blurry. The pages are scaled as vector drawings, not printed to images, so text and line art stay crisp and selectable.'],
+    faqs: [{ qBn: 'আমার লেখা কি টেনে যাবে?', qEn: 'Will my text be stretched?', aBn: 'না। অনুপাত সবসময় ঠিক থাকে। আগের আর নতুন পাতার আকারের অনুপাত আলাদা হলে লেখা আঁটসাঁট দিক অনুযায়ী বসে মাঝখানে থাকে, তাই টানাটানির বদলে একটু সাদা জায়গা থাকে।', aEn: 'No. Proportions are always kept. When the old and new page shapes differ, the content is scaled to fit the tighter side and centred, so you get a little white space instead of distortion.' }, { qBn: 'আকার বদলের পরও কি লেখা সিলেক্ট করা যাবে?', qEn: 'Is the text still selectable after resizing?', aBn: 'হ্যাঁ। পাতা আসল পাতার ভেক্টর কপি হিসেবে বসে, তাই লেখা আগের মতোই সিলেক্ট করা যায় আর খোঁজাও যায়।', aEn: 'Yes. Pages are placed as vector copies of the originals, so text can still be selected and searched.' }, { qBn: 'শুধু কিছু পাতার আকার কি বদলানো যায়?', qEn: 'Can I resize only some pages?', aBn: 'না — এই টুল পুরো ফাইলের সব পাতার আকারই বদলায়। কয়েকটি পাতা বদলাতে চাইলে PDF Splitter দিয়ে সেগুলো আলাদা করে নিন, আকার বদলে, PDF Merger দিয়ে আবার সঠিক ক্রমে জোড়া দিন।', aEn: 'This tool resizes every page in the file. To change a few, split them out with PDF Splitter, resize them, and put the file back together with PDF Merger.' }, { qBn: 'ক্রপ করার সঙ্গে এর পার্থক্য কী?', qEn: 'How is this different from cropping?', aBn: 'ক্রপ করলে পাতার একটা অংশ লুকিয়ে যায়, কিছুই ছোট-বড় হয় না। আকার বদলালে কাগজের আকার বদলায় আর লেখাও সেই অনুযায়ী বড়-ছোট হয়। সাদা কিনারা ছাঁটতে Crop PDF ব্যবহার করুন।', aEn: 'Cropping hides part of a page without scaling anything. Resizing changes the paper size and scales the content to match. To trim white edges, use Crop PDF.' }, { qBn: 'আকার বদলালে ফাইল কি ছোট হয়?', qEn: 'Does resizing make the file smaller?', aBn: 'না — পাতার আকার বদলায়, ফাইলের আকার নয়। ছোট করতে PDF Compressor ব্যবহার করুন। আসল ফাইল অপরিবর্তিত থাকে।', aEn: 'No — resizing changes the page size, not the file size. To make the file smaller, use PDF Compressor. Your original file stays unchanged.' }],
+    carriedOverKeptBn: ['পাতার লেখা, ছবি ও আঁকা — ভেক্টর হিসেবে বসে, ছবি হয়ে যায় না', 'ঘোরানো পাতা — পাঠকে যেমন দেখায়, সেভাবেই বসে'],
+    carriedOverKeptEn: ['Page text, pictures and drawings — placed as vectors, never turned into pictures', 'Rotated pages — placed as the reader shows them'],
+    carriedOverLostBn: ['ক্লিক করা যায় এমন লিংক — নতুন পাতায় যায় না', 'বুকমার্ক', 'ফর্মের ঘর — আগে ফরম পূরণ করে নিন, তারপর আকার বদলান'],
+    carriedOverLostEn: ['Clickable links — they do not travel to the new pages', 'Bookmarks', 'Fillable form fields — fill in forms first, then resize'],
+    howToImages: ['/tool-shots/pdf-page-resizer-howto.png'],
   },
   {
     slug: 'pdf-margin-adder',
@@ -6797,6 +6818,21 @@ export const TOOLS_META: ToolMeta[] = [
 
 export function toolBySlug(slug: string): ToolMeta | undefined {
   return TOOLS_META.find((t) => t.slug === slug);
+}
+
+/** Slug aliases (6 Dec 2026): alternate names that redirect to the
+ *  canonical tool page (ToolsDetailPage resolves them before the
+ *  toolBySlug lookup). An alias is NOT a tool — it has no meta
+ *  entry, no sitemap entry and no ToolUI of its own. First alias:
+ *  the owner asked "pdf resizer koi" — /bn/tools/pdf-resizer now
+ *  lands on the PDF Resizer (slug pdf-page-resizer). */
+export const TOOL_SLUG_ALIASES: Record<string, string> = {
+  'pdf-resizer': 'pdf-page-resizer',
+};
+
+/** Resolve an alias to its canonical slug (identity for real slugs). */
+export function resolveToolSlug(slug: string): string {
+  return TOOL_SLUG_ALIASES[slug] ?? slug;
 }
 
 export const TOOL_SLUGS: string[] = TOOLS_META.map((t) => t.slug);

@@ -28,7 +28,6 @@
 // numbers, and they are the required step markers.
 
 import type { CSSProperties, ReactNode } from 'react';
-import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { ToolFaq, ToolMeta } from '../../lib/toolsMeta';
 import { PUBLIC_GUIDE_META } from '../../lib/publicGuideMeta';
@@ -347,22 +346,16 @@ const howItemStyle: CSSProperties = {
   color: 'var(--heading)',
 };
 
-const faqButtonStyle: CSSProperties = {
-  width: '100%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: 12,
-  padding: '14px 16px',
-  borderRadius: 12,
-  border: '1px solid var(--line)',
-  background: 'var(--surface)',
-  color: 'var(--heading)',
+/** FAQ question — a heading, always visible (6 Dec 2026,
+ *  content-alignment gap B: the counterpart shows the full
+ *  answers under each question, so the answers are rendered as
+ *  plain text, never behind a collapsed accordion). */
+const faqQuestionStyle: CSSProperties = {
+  margin: '0 0 4px',
   fontSize: 16,
   fontWeight: 700,
   lineHeight: 1.5,
-  textAlign: 'left',
-  cursor: 'pointer',
+  color: 'var(--heading)',
 };
 
 const faqAnswerStyle: CSSProperties = {
@@ -370,7 +363,16 @@ const faqAnswerStyle: CSSProperties = {
   lineHeight: 1.75,
   color: 'var(--muted)',
   margin: 0,
-  padding: '4px 16px 16px',
+};
+
+/** "Looking for the long version?" line (6 Dec 2026,
+ *  content-alignment gap C): links to OUR guides hub
+ *  (/bn/guides, a real route) — never to the reference site. */
+const guidesLineStyle: CSSProperties = {
+  marginTop: 20,
+  fontSize: 15,
+  lineHeight: 1.75,
+  color: 'var(--muted)',
 };
 
 const guideGridStyle: CSSProperties = {
@@ -424,13 +426,6 @@ export function fallbackHowToSteps(kind: 'file' | 'form', lang: string): string[
   return bn
     ? ['মান বসান', 'বিকল্প বাছুন', 'ফলাফল দেখুন']
     : ['Enter the values', 'Choose the options', 'See the result'];
-}
-
-/** Pure FAQ accordion toggle: clicking the open item closes it,
- *  clicking another opens that one. Unit-tested directly (the repo
- *  has no DOM test environment). */
-export function faqToggle(openIndex: number | null, clicked: number): number | null {
-  return openIndex === clicked ? null : clicked;
 }
 
 function Section({
@@ -600,23 +595,21 @@ export function ToolPageNav({
 }
 
 /** Below-the-fold sections for a tool page: About, What does it
- *  do, Why in the browser, How to (step by step), FAQ accordion.
- *  Rendered by ToolsDetailPage below the tool UI. Guide cards live
- *  in ToolGuideCards (rendered after Related tools, per the page
- *  order); the global footer already carries the site's link
+ *  do, Why in the browser, How to (step by step), FAQ (questions
+ *  as headings, answers as visible text — never a collapsed
+ *  accordion), then the "long version" line linking to the guides
+ *  hub. Rendered by ToolsDetailPage below the tool UI. Guide cards
+ *  live in ToolGuideCards (rendered after Related tools, per the
+ *  page order); the global footer already carries the site's link
  *  columns, so no tool-page footer block is rendered here. */
 export function ToolPageSections({
   meta,
   kind,
-  initialOpenFaq = null,
 }: {
   meta: ToolMeta;
   kind: 'file' | 'form';
-  /** Test/SSR hook: which FAQ starts open. Default: all closed. */
-  initialOpenFaq?: number | null;
 }) {
   const { t, lang } = useLanguage();
-  const [openFaq, setOpenFaq] = useState<number | null>(initialOpenFaq);
   const bn = lang === 'bn';
 
   const about = bn
@@ -764,31 +757,27 @@ export function ToolPageSections({
           id="faq"
           title={t({ bn: 'প্রায়শই জিজ্ঞাসিত প্রশ্ন', en: 'Frequently asked questions' })}
         >
-          <div style={{ display: 'grid', gap: 10 }}>
-            {faqs.map((faq, i) => {
-              const open = openFaq === i;
+          <div style={{ display: 'grid', gap: 16 }}>
+            {faqs.map((faq) => {
               const q = bn ? faq.qBn : faq.qEn;
               const a = bn ? faq.aBn : faq.aEn;
               return (
                 <div key={q}>
-                  <button
-                    type="button"
-                    style={faqButtonStyle}
-                    aria-expanded={open}
-                    onClick={() => setOpenFaq(faqToggle(openFaq, i))}
-                  >
-                    <span>{q}</span>
-                    <span aria-hidden="true" style={{ flex: 'none', color: 'var(--amber)', fontSize: 20, lineHeight: 1 }}>
-                      {open ? '−' : '+'}
-                    </span>
-                  </button>
-                  {open ? <p style={faqAnswerStyle}>{a}</p> : null}
+                  <h3 style={faqQuestionStyle}>{q}</h3>
+                  <p style={faqAnswerStyle}>{a}</p>
                 </div>
               );
             })}
           </div>
         </Section>
       ) : null}
+
+      <p style={guidesLineStyle}>
+        {t({ bn: 'দীর্ঘ সংস্করণ খুঁজছেন? ', en: 'Looking for the long version? ' })}
+        <a href={langUrl('/guides', lang)}>
+          {t({ bn: 'গাইডগুলো প্রতিটি কাজ বিস্তারিতভাবে বোঝায়।', en: 'The guides cover each of these jobs in depth.' })}
+        </a>
+      </p>
     </>
   );
 }

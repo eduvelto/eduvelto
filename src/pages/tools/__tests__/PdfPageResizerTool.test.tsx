@@ -51,18 +51,23 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('PdfPageResizerTool rendered HTML', () => {
   it('renders the drop zone + options panel in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('Resize PDF Pages');
-    expect(html).toContain('সব পাতা এক আকারে আনুন');
+    expect(html).toContain('PDF Resizer');
+    expect(html).toContain('সব পাতা A4, Letter, A3, A5, Legal');
     expect(html).toContain('id="pdf-resize-file"');
+    expect(html).toContain('ফাইল দিয়ে শুরু করুন');
+    expect(html).toContain('ফাইল এখানে ছাড়ুন');
+    expect(html).toContain('ফাইল বাছুন');
     expect(html).toContain('নমুনা PDF দিয়ে চেষ্টা করুন');
-    expect(html).toContain('আপনার অপশন ঠিক করুন');
+    expect(html).toContain('সেটিংস ঠিক করুন');
     expect(html).toContain('নতুন পাতার আকার');
     expect(html).toContain('ফাইল সরান');
     expect(html).toContain('আকার বদলান');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সাধারণ প্রশ্ন');
-    expect(html).toContain('Letter PDF A4 করব কীভাবে?');
+    expect(html).toContain('আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে');
+    // Below-the-fold sections live in toolsMeta + the shared shell
+    // now, not in this component (6 Dec 2026 redesign).
+    expect(html).not.toContain('কীভাবে করবেন');
+    expect(html).not.toContain('এই টুল সম্পর্কে');
+    expect(html).not.toContain('সাধারণ প্রশ্ন');
   });
 
   it('empty state shows no download link, no result and no warning', async () => {
@@ -75,13 +80,15 @@ describe('PdfPageResizerTool rendered HTML', () => {
 
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
-    expect(html).toContain('Resize PDF Pages');
+    expect(html).toContain('PDF Resizer');
+    expect(html).toContain('START WITH A FILE');
+    expect(html).toContain('Drop files here');
+    expect(html).toContain('Browse files');
     expect(html).toContain('Set your options');
     expect(html).toContain('New page size');
     expect(html).toContain('Remove files');
     expect(html).toContain('Resize the pages');
-    expect(html).toContain('How to use it');
-    expect(html).toContain('Frequently asked questions');
-    expect(html).not.toContain('সব পাতা এক আকারে আনুন');
+    expect(html).toContain('Your files stay in this browser tab');
+    expect(html).not.toContain('সব পাতা A4, Letter, A3, A5, Legal');
   });
 });

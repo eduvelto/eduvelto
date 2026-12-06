@@ -22,13 +22,13 @@
 // detail page renders it in place of the coming-soon box. Do NOT
 // build Phase-2 tool UIs here; they come in a later step.
 
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import type { ComponentType, CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, LinkButton } from '../components/ui';
-import { toolBySlug } from '../lib/toolsMeta';
+import { resolveToolSlug, toolBySlug } from '../lib/toolsMeta';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolGuideBySlug, toolGuideSectionsBySlug } from '../lib/toolsGuides';
 import { faqPageJsonLd, relatedToolsFor } from '../lib/toolSeo';
@@ -951,6 +951,14 @@ const sectionTitleStyle: CSSProperties = {
 export default function ToolsDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
+  // Slug aliases (6 Dec 2026, TOOL_SLUG_ALIASES): an aliased slug
+  // redirects to its canonical tool URL BEFORE the lookup — the
+  // tool stays findable under the name the owner asked for
+  // (/bn/tools/pdf-resizer → /bn/tools/pdf-page-resizer) without
+  // a second tool, a second meta entry or a sitemap entry.
+  if (slug && resolveToolSlug(slug) !== slug) {
+    return <Navigate to={langUrl(`/tools/${resolveToolSlug(slug)}`, lang)} replace />;
+  }
   const meta = slug ? toolBySlug(slug) : undefined;
 
   if (!meta) {
