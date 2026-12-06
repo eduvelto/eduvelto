@@ -25,6 +25,7 @@ import VERIFICATION_BATCH_05 from '../dictionary/verification-batch-05.json';
 import VERIFICATION_BATCH_07 from '../dictionary/verification-batch-07.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
 import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
+import CEFR_BATCH_02 from '../dictionary/cefr-batch-02.json';
 import {
   CEFR_LEVELS,
   CEFR_LEVEL_COUNTS,
@@ -641,8 +642,10 @@ describe('CEFR levels (Step 2)', () => {
     // Oxford 5000 + CEFR-J 1.5 + Octanove C1/C2; a level is recorded
     // only when two lists agree, or by Oxford precedence on conflict.
     // 929 of 1,000 words carry a level; 71 honestly stay blank.
-    expect(CEFR_RECORD_COUNT).toBe(929);
-    expect(CEFR_LEVEL_COUNTS).toEqual({ A1: 603, A2: 237, B1: 60, B2: 26, C1: 3, C2: 0 });
+    // Merged totals (batch 01 + batch 02, 7 Dec 2026, item H):
+    // 929 + 3,079 = 4,008 records.
+    expect(CEFR_RECORD_COUNT).toBe(4008);
+    expect(CEFR_LEVEL_COUNTS).toEqual({ A1: 816, A2: 722, B1: 624, B2: 1087, C1: 759, C2: 0 });
     const batch = CEFR_BATCH_01 as unknown as CefrRecord[];
     expect(batch.length).toBe(929);
     expect(batch.filter((r) => r.status === 'verified').length).toBe(671);
@@ -666,6 +669,40 @@ describe('CEFR levels (Step 2)', () => {
       }
       expect(cefrRecordFor(record.w)?.level).toBe(record.level);
     }
+  });
+
+  it('batch 02 overlay (7 Dec 2026, item H): 3,079 records for batches 02–06', () => {
+    // Same rule and sources as batch 01 (Oxford + CEFR-J + Octanove);
+    // Oxford from the OUP wordlist page snapshot, CEFR-J + Octanove
+    // from the Hugging Face merged wordlist split by level.
+    // 3,079 of 5,795 words carry a level; 2,716 honestly stay blank.
+    const batch = CEFR_BATCH_02 as unknown as CefrRecord[];
+    expect(batch.length).toBe(3079);
+    expect(batch.filter((r) => r.status === 'verified').length).toBe(1086);
+    expect(batch.filter((r) => r.status === 'oxford-precedence').length).toBe(1993);
+    expect(new Set(batch.map((r) => r.w)).size).toBe(3079);
+    const seed = new Set(DICTIONARY_WORDS.map((e) => e.w));
+    for (const record of batch) {
+      expect(seed.has(record.w)).toBe(true);
+      expect(CEFR_LEVELS).toContain(record.level);
+      expect(record.checkedAt).toBe('2026-12-07');
+      expect(Object.keys(record.sources).sort()).toEqual(['cefrj', 'octanove', 'oxford']);
+      const present = Object.values(record.sources).filter((v): v is CefrLevel => v !== null);
+      expect(present.length).toBeGreaterThanOrEqual(2);
+      if (record.status === 'verified') {
+        expect(present.filter((v) => v === record.level).length).toBeGreaterThanOrEqual(2);
+      } else {
+        expect(record.sources.oxford).toBe(record.level);
+        expect(record.note).toContain('Oxford precedence');
+      }
+      expect(cefrRecordFor(record.w)?.level).toBe(record.level);
+    }
+    // No C2 record can ever be earned (only Octanove lists C2) —
+    // C2 stays blank by the rule, not by omission.
+    expect(batch.filter((r) => r.level === 'C2').length).toBe(0);
+    // Spot-checks from the batch-02 build.
+    expect(cefrRecordFor('abandon')).toMatchObject({ level: 'B2', status: 'oxford-precedence' });
+    expect(cefrRecordFor('mango')).toBeUndefined();
   });
 
   it('spot-checks: verified, precedence, and blank words', () => {

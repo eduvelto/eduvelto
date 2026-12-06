@@ -1,8 +1,17 @@
-// Eduvelto — CEFR levels lookup (Dictionary Gaps Step 2, 1 Dec 2026).
+// Eduvelto — CEFR levels lookup (Dictionary Gaps Step 2, 1 Dec 2026;
+// extended to batches 02–06, 7 Dec 2026, item H).
 //
-// Reads the verified overlay (cefr-batch-01.json). A word with no
-// record has NO CEFR level — the page shows no badge and no level,
-// never a guessed or AI-invented one.
+// Reads the verified overlays (cefr-batch-01.json + cefr-batch-02.json).
+// A word with no record has NO CEFR level — the page shows no badge
+// and no level, never a guessed or AI-invented one.
+// Batch 02 (7 Dec 2026): 3,079 records for batches 02–06 words, same
+// rule and sources. Oxford came from the OUP wordlist page snapshot
+// (dict-expansion-batch06/vocab/origin/Oxford5000.html — the plain
+// oxford-5000.txt carries no levels); CEFR-J + Octanove from the
+// Hugging Face merged wordlist (w3nabil/english-cefr-wordlist,
+// split by level: A1–B2 = CEFR-J, C1–C2 = Octanove). No C2 record
+// can ever be earned: only Octanove lists C2, so two lists can
+// never agree on it — C2 stays blank by the rule, not by omission.
 //
 // HOW A LEVEL WAS EARNED (build: /tmp/cefr-sources/build_cefr.py):
 // Three freely published lists, each verified against its documented
@@ -21,6 +30,7 @@
 // CEFR-J is the second independent list per the brief's "and/or".
 
 import CEFR_BATCH_01 from './dictionary/cefr-batch-01.json';
+import CEFR_BATCH_02 from './dictionary/cefr-batch-02.json';
 
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
@@ -40,7 +50,9 @@ export interface CefrRecord {
 }
 
 const CEFR_MAP: ReadonlyMap<string, CefrRecord> = new Map(
-  (CEFR_BATCH_01 as unknown as CefrRecord[]).map((r) => [r.w.toLowerCase(), r]),
+  (
+    [...CEFR_BATCH_01, ...CEFR_BATCH_02] as unknown as CefrRecord[]
+  ).map((r) => [r.w.toLowerCase(), r]),
 );
 
 /** Verified CEFR record for a word, if one exists. */
