@@ -43,6 +43,7 @@
 // NU 2026–27 circular/dates/fees, no book/coaching names).
 
 import { describe, expect, it } from 'vitest';
+import { isKnownRoute } from '../../../functions/[[path]].js';
 import {
   PHASE2_GUIDES,
   PUBLIC_GUIDES,
@@ -921,5 +922,20 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     const cl = publicGuideBySlug('cover-letter-writing-guide')!;
     expect(cl.bodyBn.join(' ')).toContain('Dear Mr. Rahman');
     expect(cl.bodyEn!.join(' ')).toContain('Dear Mr. Rahman');
+  });
+
+  it('every guide route is known to the Pages Function matcher (parity, 7 Dec 2026, item G)', () => {
+    // The matcher slug sets in functions/[[path]].js (GUIDE_SLUGS +
+    // LEARN_GUIDE_SLUGS) must stay in parity with this data file —
+    // asserted here through isKnownRoute behaviour, not by importing
+    // the (unexported) sets — the verifiedAnswers parity pattern.
+    // Before this test, 13 guides (5 PDF guides + 7 PDF tail guides
+    // + VWB) rendered in browsers but 404ed on direct fetches.
+    for (const g of PUBLIC_GUIDES) {
+      expect(isKnownRoute(`/bn${g.path}`), g.slug).toBe(true);
+      expect(isKnownRoute(`/en${g.path}`), g.slug).toBe(true);
+    }
+    expect(isKnownRoute('/bn/guides/no-such-guide')).toBe(false);
+    expect(isKnownRoute('/en/guides/no-such-guide')).toBe(false);
   });
 });

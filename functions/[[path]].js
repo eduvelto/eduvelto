@@ -155,6 +155,15 @@ const GUIDE_SLUGS = new Set([
   'compound-interest-calculation-guide', 'discount-vat-profit-calculation-guide',
   'image-compress-resize-guide', 'percentage-calculation-guide',
   'bmr-tdee-calorie-guide', 'digital-signature-maker-guide',
+  // PDF tool guides (6 Dec 2026) + tail + VWB (6–7 Dec 2026,
+  // coordinator #7): synced into the matcher 7 Dec 2026
+  // (coordinator #8, item G) — these rendered in browsers but
+  // 404ed on direct fetches (curl/Googlebot) until then.
+  'pdf-merge-guide', 'pdf-split-guide', 'pdf-to-word-guide',
+  'image-to-pdf-guide', 'pdf-to-jpg-guide', 'pdf-rotate-guide',
+  'pdf-remove-pages-guide', 'pdf-watermark-guide', 'pdf-protect-guide',
+  'scan-to-pdf-guide', 'pdf-sign-guide', 'pdf-ocr-guide',
+  'vwb-application-guide',
 ]);
 // verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match
