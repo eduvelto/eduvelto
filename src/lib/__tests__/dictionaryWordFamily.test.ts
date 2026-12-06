@@ -10,6 +10,7 @@
 
 import { describe, expect, it } from 'vitest';
 import WORD_FAMILY_BATCH_01 from '../dictionary/word-family-batch-01.json';
+import WORD_FAMILY_BATCH_02 from '../dictionary/word-family-batch-02.json';
 import {
   VERIFIED_WORD_FAMILY_COUNT,
   wordFamilyRecordFor,
@@ -21,7 +22,9 @@ const SINGLE = /^[a-z][a-z\-]*$/;
 
 describe('dictionaryWordFamily (Step 4, 1 Dec 2026)', () => {
   it('covers 26 verified words with 34 verified forms', () => {
-    expect(VERIFIED_WORD_FAMILY_COUNT).toBe(26);
+    // Merged count (batch 01 + batch 02, 7 Dec 2026, item H):
+    // 26 + 2,087 = 2,113 records.
+    expect(VERIFIED_WORD_FAMILY_COUNT).toBe(2113);
     expect(RECORDS).toHaveLength(26);
     const words = RECORDS.map((r) => r.w.toLowerCase());
     expect(new Set(words).size).toBe(26);
@@ -83,5 +86,53 @@ describe('dictionaryWordFamily (Step 4, 1 Dec 2026)', () => {
   it('looks up case-insensitively', () => {
     expect(wordFamilyRecordFor('TIME')?.forms).toEqual(['timely']);
     expect(wordFamilyRecordFor(' Time ')?.w).toBe('time');
+  });
+});
+
+describe('dictionaryWordFamily — batch 02 (7 Dec 2026, item H)', () => {
+  const RECORDS_02 = WORD_FAMILY_BATCH_02 as unknown as WordFamilyRecord[];
+
+  it('covers 2,087 batches 02–06 words with 2,967 verified forms', () => {
+    expect(RECORDS_02).toHaveLength(2087);
+    const words = RECORDS_02.map((r) => r.w.toLowerCase());
+    expect(new Set(words).size).toBe(2087);
+    const pairs = RECORDS_02.reduce((n, r) => n + r.forms.length, 0);
+    expect(pairs).toBe(2967);
+  });
+
+  it('every form is a genuine single-word derivation, never the word itself', () => {
+    for (const r of RECORDS_02) {
+      expect(r.forms.length).toBeGreaterThan(0);
+      expect(r.forms.length).toBeLessThanOrEqual(10);
+      expect(new Set(r.forms).size).toBe(r.forms.length);
+      for (const f of r.forms) {
+        expect(SINGLE.test(f)).toBe(true);
+        expect(f).not.toBe(r.w.toLowerCase());
+      }
+    }
+  });
+
+  it('every record carries the two-source attribution', () => {
+    for (const r of RECORDS_02) {
+      expect(r.source).toContain('Open English WordNet');
+      expect(r.source).toContain('Wiktionary');
+      expect(r.checkedAt).toBe('2026-12-07');
+    }
+  });
+
+  it('spot-checks known families', () => {
+    expect(wordFamilyRecordFor('abandon')?.forms).toEqual(['abandonment']);
+  });
+
+  it('eyeball drops stay dropped (sense-mismatch + variant spellings)', () => {
+    // Sense-mismatched homographs dropped in the batch-02 eyeball pass
+    // ('bat' and 'hawk' lost their only candidate form, so they have
+    // no record at all — the drop is the absence itself).
+    expect(wordFamilyRecordFor('bat')).toBeUndefined();
+    expect(wordFamilyRecordFor('hawk')).toBeUndefined();
+    expect(wordFamilyRecordFor('rock')?.forms ?? []).not.toContain('rocker');
+    // Variant spellings dropped in favour of the kept form.
+    expect(wordFamilyRecordFor('agony')?.forms ?? []).not.toContain('agonise');
+    expect(wordFamilyRecordFor('agony')?.forms).toContain('agonize');
   });
 });

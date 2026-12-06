@@ -1,8 +1,12 @@
-// Eduvelto — Word Family lookup (Dictionary Gaps Step 4, 1 Dec 2026).
+// Eduvelto — Word Family lookup (Dictionary Gaps Step 4, 1 Dec 2026;
+// extended to batches 02–06, 7 Dec 2026, item H).
 //
-// Reads the verified overlay (word-family-batch-01.json). A word with no
-// record returns undefined — the page then shows the honest "not yet
-// recorded" state. Word-family forms are NEVER invented or guessed.
+// Reads the verified overlays (word-family-batch-01.json +
+// word-family-batch-02.json). A word with no record returns
+// undefined — the page then shows the honest "not yet recorded"
+// state. Word-family forms are NEVER invented or guessed.
+// Batch 02 (7 Dec 2026): 2,087 records for batches 02–06 words,
+// same 2-source rule, every pair eyeballed (65 pairs dropped).
 //
 // A form counts as verified only when TWO independent sources agree:
 // it is a derivational relative in Open English WordNet 2025 (CC-BY)
@@ -13,6 +17,7 @@
 // the rule itself; every shipped pair was also eyeballed.
 
 import WORD_FAMILY_BATCH_01 from './dictionary/word-family-batch-01.json';
+import WORD_FAMILY_BATCH_02 from './dictionary/word-family-batch-02.json';
 
 export interface WordFamilyRecord {
   w: string;
@@ -24,10 +29,9 @@ export interface WordFamilyRecord {
 }
 
 const WORD_FAMILY_MAP: ReadonlyMap<string, WordFamilyRecord> = new Map(
-  (WORD_FAMILY_BATCH_01 as unknown as WordFamilyRecord[]).map((r) => [
-    r.w.toLowerCase(),
-    r,
-  ]),
+  (
+    [...WORD_FAMILY_BATCH_01, ...WORD_FAMILY_BATCH_02] as unknown as WordFamilyRecord[]
+  ).map((r) => [r.w.toLowerCase(), r]),
 );
 
 /** Verified word-family record for a word, if one exists. */
