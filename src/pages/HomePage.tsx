@@ -592,6 +592,7 @@ const GUIDE_CATEGORY_LABELS: Record<PublicGuideCategory, { bn: string; en: strin
   tools: { bn: 'টুলস', en: 'Tools' },
   finance: { bn: 'অর্থ', en: 'Finance' },
   health: { bn: 'স্বাস্থ্য', en: 'Health' },
+  government: { bn: 'সরকারি সুবিধা', en: 'Government Benefits' },
 };
 
 function bnNum(n: number): string {

@@ -273,6 +273,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/guides/scan-to-pdf-guide',
   '/guides/pdf-sign-guide',
   '/guides/pdf-ocr-guide',
+  '/guides/vwb-application-guide',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',

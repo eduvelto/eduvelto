@@ -4205,6 +4205,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'How to extract text from a scanned PDF — text layers, OCR, choosing the language, and .txt download. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'OCR PDF',
   },
+  '/guides/vwb-application-guide': {
+    title: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম | Eduvelto',
+    description:
+      'ভিডব্লিউবি কার্ডের আবেদনের নিয়ম — আবেদনের সময় ১–৩১ ডিসেম্বর ২০২৬, মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; আবেদন শুধু dwavwb.gov.bd, ভিডব্লিউবি অ্যাপ বা ইউনিয়ন ডিজিটাল সেন্টারে। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'ভিডব্লিউবি আবেদন',
+    titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month | Eduvelto',
+    descriptionEn:
+      'How to apply for the VWB card — application window 1–31 December 2026, 30 kg of rice a month for 21 months, age 20–50, NID required; apply only on dwavwb.gov.bd, the VWB app or at a Union Digital Centre. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'VWB Application',
+  },
   '/guides/cv-writing-freshers-guide': {
     title: 'CV লেখার নিয়ম — ফ্রেশারদের জন্য | Eduvelto',
     description:
@@ -5891,12 +5901,18 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'ListItem',
           position: 90,
+          name: lang === 'bn' ? 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম' : 'How to Apply for the VWB Card: 30 kg of Rice a Month',
+          url: `${SITE_URL}/${lang}/guides/vwb-application-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 91,
           name: lang === 'bn' ? 'টেন্স — পাঠ' : 'Tense — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-tense`,
         },
         {
           '@type': 'ListItem',
-          position: 91,
+          position: 92,
           name: lang === 'bn' ? 'প্রিপোজিশন — পাঠ' : 'Preposition — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-preposition`,
         },

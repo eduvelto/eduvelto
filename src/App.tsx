@@ -1492,6 +1492,7 @@ export default function App() {
         {/* PDF guides (owner order 6 Dec 2026): PDF OCR guide —
             text extraction from PdfOcrTool + ocrPdf. */}
         <Route path="guides/pdf-ocr-guide" element={<PublicGuidePage guide="pdf-ocr-guide" />} />
+        <Route path="guides/vwb-application-guide" element={<PublicGuidePage guide="vwb-application-guide" />} />
         <Route path="guides/cv-writing-freshers-guide" element={<PublicGuidePage guide="cv-writing-freshers-guide" />} />
         <Route path="guides/cover-letter-writing-guide" element={<PublicGuidePage guide="cover-letter-writing-guide" />} />
         <Route path="guides/typing-speed-improve-guide" element={<PublicGuidePage guide="typing-speed-improve-guide" />} />

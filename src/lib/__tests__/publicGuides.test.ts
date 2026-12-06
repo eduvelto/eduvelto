@@ -28,6 +28,7 @@
 // PDF to JPG guide at /guides/pdf-to-jpg-guide, 700+ words in
 // Bangla AND English, grounded in PdfToJpgTool's behaviour.
 // EXTENDED 6 Dec 2026, PDF guides tail (owner order): 89 guides —
+// VWB guide added 6 Dec 2026: 90 guides —
 // 7 more PDF guides (rotate, remove pages, watermark, protect,
 // scan to PDF, sign, OCR), each 700+ words in Bangla AND English,
 // grounded in their tools' behaviour.
@@ -54,8 +55,8 @@ import { PUBLIC_GUIDE_META } from '../publicGuideMeta';
 
 describe('public guides — meta/body split (25 Nov 2026, entry-chunk budget)', () => {
   it('meta + bodies cover the same 82 slugs as the joined PUBLIC_GUIDES', () => {
-    expect(PUBLIC_GUIDE_META).toHaveLength(89);
-    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(89);
+    expect(PUBLIC_GUIDE_META).toHaveLength(90);
+    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(90);
     const slugs = PUBLIC_GUIDES.map((g) => g.slug);
     expect(PUBLIC_GUIDE_META.map((m) => m.slug).sort()).toEqual([...slugs].sort());
     expect(Object.keys(PUBLIC_GUIDE_BODIES).sort()).toEqual([...slugs].sort());
@@ -336,10 +337,10 @@ const REAL_ROUTES = new Set([
 
 describe('public guides', () => {
   it('has exactly the 82 guides, with unique slugs, paths and titles', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(89);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(89);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(89);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(89);
+    expect(PUBLIC_GUIDES).toHaveLength(90);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(90);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(90);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(90);
     for (const g of PUBLIC_GUIDES) {
       // Old guides live at /learn/<slug>; Phase 2 Study Guides at /guides/<slug>.
       expect(g.path).toBe(
@@ -361,7 +362,7 @@ describe('public guides', () => {
   });
 
   it('Phase 2 Study Guides are 700+ words in Bangla AND English', () => {
-    expect(PHASE2_GUIDES).toHaveLength(48);
+    expect(PHASE2_GUIDES).toHaveLength(49);
     for (const g of PHASE2_GUIDES) {
       expect(publicGuideWordCount(g), `${g.slug} Bn words`).toBeGreaterThanOrEqual(700);
       expect(publicGuideWordCountEn(g), `${g.slug} En words`).toBeGreaterThanOrEqual(700);
@@ -584,7 +585,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     'bcs-science-ict-preparation',
   ];
 
-  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 14, Tools 10, Finance 3, Health 2', () => {
+  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 14, Tools 10, Finance 3, Health 2, Government 1', () => {
     const counts = new Map<string, number>();
     for (const g of PHASE2_GUIDES) counts.set(g.category!, (counts.get(g.category!) ?? 0) + 1);
     expect(Object.fromEntries(counts)).toEqual({
@@ -598,6 +599,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       tools: 10,
       finance: 3,
       health: 2,
+      government: 1,
     });
   });
 

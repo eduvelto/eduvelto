@@ -14,7 +14,7 @@ import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PHASE2_GUIDES, type PublicGuideCategory } from '../lib/publicGuides';
 
-const CATEGORY_ORDER: PublicGuideCategory[] = ['bcs', 'primary', 'bank', 'ntrca', 'admission', 'nctb', 'pdf', 'tools', 'finance', 'health'];
+const CATEGORY_ORDER: PublicGuideCategory[] = ['bcs', 'primary', 'bank', 'ntrca', 'admission', 'nctb', 'pdf', 'tools', 'finance', 'health', 'government'];
 
 const CATEGORY_BN: Record<PublicGuideCategory, string> = {
   bcs: 'বিসিএস',
@@ -27,6 +27,7 @@ const CATEGORY_BN: Record<PublicGuideCategory, string> = {
   tools: 'টুল ব্যবহারের গাইড',
   finance: 'অর্থ ও হিসাব',
   health: 'স্বাস্থ্য',
+  government: 'সরকারি সুবিধা',
 };
 
 const CATEGORY_EN: Record<PublicGuideCategory, string> = {
@@ -40,6 +41,7 @@ const CATEGORY_EN: Record<PublicGuideCategory, string> = {
   tools: 'Tool Guides',
   finance: 'Money & Calculation',
   health: 'Health',
+  government: 'Government Benefits',
 };
 
 export default function GuidesHubPage() {

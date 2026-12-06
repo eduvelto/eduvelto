@@ -31,7 +31,8 @@ export type PublicGuideCategory =
   | 'pdf'
   | 'tools'
   | 'finance'
-  | 'health';
+  | 'health'
+  | 'government';
 
 /** A public guide WITHOUT its body text. */
 export interface PublicGuideMeta {
@@ -1655,6 +1656,24 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides/pdf-to-word-guide', bn: 'PDF থেকে Word করার নিয়ম', en: 'How to Convert PDF to Word' },
       { to: '/guides/image-to-pdf-guide', bn: 'ছবি থেকে PDF বানানোর নিয়ম', en: 'How to Turn Images into a PDF' },
       { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
+  {
+    slug: 'vwb-application-guide',
+    path: '/guides/vwb-application-guide',
+    titleBn: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম',
+    titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month',
+    crumbBn: 'ভিডব্লিউবি আবেদন',
+    category: 'government',
+    descriptionBn:
+      'ভিডব্লিউবি (আগে ভিজিডি) কার্ডের আবেদনের নিয়ম — আবেদনের সময় ১–৩১ ডিসেম্বর ২০২৬, মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; আবেদন শুধু dwavwb.gov.bd, ভিডব্লিউবি অ্যাপ বা ইউনিয়ন ডিজিটাল সেন্টারে।',
+    descriptionEn:
+      'How to apply for the VWB card (formerly VGD) — application window 1–31 December 2026, 30 kg of rice a month for 21 months, age 20–50, NID required; apply only on dwavwb.gov.bd, the VWB app or at a Union Digital Centre.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
