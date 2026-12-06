@@ -60,6 +60,23 @@ export interface ToolMeta {
   /** Public-guide slugs (/guides/<slug>) with a real matching guide. */
   guideSlugs?: string[];
 }
+  /** "Topics covered" tag chips (6 Dec 2026, owner video gap-fix):
+   *  per-tool topic labels, shown as chips above the About section. */
+  topicsBn?: string[];
+  topicsEn?: string[];
+  /** "What is carried over and what is not" (6 Dec 2026, owner
+   *  video gap-fix): two lists for tools whose output is built
+   *  from copied parts (merger, splitter, …). Kept = travels with
+   *  the output; lost = stays behind. Rendered only when present. */
+  carriedOverKeptBn?: string[];
+  carriedOverKeptEn?: string[];
+  carriedOverLostBn?: string[];
+  carriedOverLostEn?: string[];
+  /** One screenshot per how-to step (6 Dec 2026, owner video
+   *  gap-fix): public paths, same order as howToStepsBn/En.
+   *  Captured from the tool UI itself (local preview). A step
+   *  without an image renders text-only. */
+  howToImages?: string[];
 
 /** One FAQ entry for a tool page (ToolPageSections accordion). */
 export interface ToolFaq {
@@ -90,7 +107,18 @@ export const TOOLS_META: ToolMeta[] = [
     whyBn: ["একটি ফাইল — পাঁচটি নয়: একটাই ফাইল একবার খুলে ক্রমে পড়া যায়।", "ক্রম আপনার হাতে: চালানোর আগেই ফাইল উপর-নিচ করে সাজান।", "মানের কোনো ক্ষতি নেই: পাতা কপি হয়, ছবি হয়ে যায় না — লেখা ঝকঝকে ও খোঁজার মতো থাকে।", "ব্যক্তিগতভাবেই নিরাপদ: চুক্তি, চিকিৎসার কাগজ ও বেতনের হিসাব কখনো ট্যাব ছাড়ে না।", "বিনামূল্যে, সাইন-আপ নেই, ওয়াটারমার্ক নেই।"],
     whyEn: ["One attachment instead of five: a single file is opened once and read in order.", "The order you choose: move files up or down before you run.", "No quality loss: pages are copied, not printed to pictures — text stays sharp and searchable.", "Private by design: contracts, medical records and payroll never leave the tab.", "Free, no sign-up, no watermark."],
     faqs: [{ qBn: "মার্জ করলে মান কি কমে যায়?", qEn: "Does merging PDFs reduce quality?", aBn: "না — পাতাগুলো ফন্ট ও ছবিসহ হুবহু কপি হয়, নতুন করে আঁকা হয় না। লেখা ঝকঝকে ও নির্বাচন করার মতো থাকে। তবে একই ফন্ট কয়েকটি ফাইলে থাকলে কয়েকবারই জমা হয়, তাই ফলাফল একটু বড় হতে পারে।", aEn: "No — pages are copied whole, with their fonts and pictures, never redrawn. Text stays sharp and selectable. But a font stored in several files is carried several times, so the result can be a little larger." }, { qBn: "পাসওয়ার্ড দেওয়া PDF কি মার্জ করা যায়?", qEn: "Can I merge password-protected PDFs?", aBn: "না — পাসওয়ার্ড দেওয়া ফাইল এই টুলটি পড়তেই পারে না। আগে পাসওয়ার্ড সরিয়ে নিন, তারপর মার্জ করুন।", aEn: "No — this tool cannot even read a password-protected file. Remove the password first, then merge." }, { qBn: "কতগুলো ফাইল বা পাতা একসাথে মার্জ করা যায়?", qEn: "Is there a limit on how many files or pages I can merge?", aBn: "হ্যাঁ — একসাথে সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB। এর বেশি হলে কয়েকবারে ভাগ করে মার্জ করুন।", aEn: "Yes — up to 25 files at once, each up to 50 MB. For more, merge in groups." }, { qBn: "বুকমার্ক ও ফর্মের ফিল্ড কি থাকবে?", qEn: "Do bookmarks and form fields survive a merge?", aBn: "না — বুকমার্ক পুরো ফাইলের জিনিস, পাতার নয়, তাই নতুন ফাইলে যায় না। ফর্মের ঘরের চেহারা থাকতে পারে, কিন্তু তাতে আর টাইপ করা যায় না। উত্তরের লেখা দৃশ্যমান রাখতে চাইলে প্রতিটি ফর্ম আগে Flatten PDF দিয়ে ফ্ল্যাট করে নিন।", aEn: "No — bookmarks belong to the whole document, not to a page, so they are not carried over. Form fields may keep their look but can no longer be typed in. To keep the answers visible, flatten each form first with Flatten PDF." }, { qBn: "মার্জের পর পাতার ক্রম কি বদলানো যায়?", qEn: "Can I change the page order after merging?", aBn: "হ্যাঁ — নতুন ফাইলটি PDF Page Reorder-এ খুলুন: প্রতিটি পাতার ছোট ছবি দেখে টেনে সাজান, উল্টানো পাতা সোজা করুন, দরকার নেই এমন পাতা মুছুন, তারপর নতুন করে ডাউনলোড করুন। মার্জ নিজে শুধু পুরো ফাইলের ক্রম ঠিক করে।", aEn: "Yes — open the merged file in PDF Page Reorder: drag pages by their thumbnails, straighten sideways pages, delete what you do not need, then download the rebuilt file. The merge itself only orders whole files." }],
-    guideSlugs: ["safe-pdf-usage-guide"],
+    guideSlugs: ["safe-pdf-usage-guide", "pdf-compress-guide"],
+    topicsBn: ['পিডিএফ', 'পিডিএফ পাতা', 'বুকমার্ক', 'অ্যাডোবি অ্যাক্রোব্যাট', 'ম্যাকওএস প্রিভিউ', 'গুগল ক্রোম'],
+    topicsEn: ['PDF', 'PDF pages', 'Bookmarks', 'Adobe Acrobat', 'macOS Preview', 'Google Chrome'],
+    // Carried-over lists (6 Dec 2026, measured with a pdf-lib probe
+    // on mergePdfs: fresh document + copyPages — title/author
+    // undefined, form fields 0, page Annots [Link, Widget] copied;
+    // bookmarks + AcroForm behaviour stay behind by construction).
+    carriedOverKeptBn: ['পাতার লেখা, ছবি ও আঁকা — হুবহু, নতুন করে আঁকা হয় না', 'পাতার আকার ও ঘোরানো অবস্থা', 'পাতার লিংক — ক্লিক করলে ঠিক জায়গায় যায়', 'ফর্মের ঘরের চেহারা — লেখা উত্তর দেখা যায়, তবে আর টাইপ করা যায় না'],
+    carriedOverKeptEn: ['Page text, pictures and drawings — copied whole, never redrawn', 'Page size and rotation', 'Links on the page — they still go to the right place', 'How a form field looks — a typed answer stays visible, but it can no longer be typed in'],
+    carriedOverLostBn: ['বুকমার্ক — পুরো ফাইলের জিনিস, পাতার নয়', 'ফর্মে টাইপ করার সুবিধা — ঘরগুলো আর পূরণ করা যায় না', 'ফাইলের শিরোনাম ও লেখকের নাম', 'সংযুক্ত ফাইল ও ডিজিটাল স্বাক্ষর'],
+    carriedOverLostEn: ['Bookmarks — they belong to the whole document, not to a page', 'Typing into form fields — the fields can no longer be filled in', 'The file title and author name', 'Attached files and digital signatures'],
+    howToImages: ['/tool-shots/pdf-merger-step1.png', '/tool-shots/pdf-merger-step2.png', '/tool-shots/pdf-merger-step3.png', '/tool-shots/pdf-merger-step4.png'],
   },
   {
     // 28 Nov 2026 (owner-approved duplicate removal): pdf-page-extractor

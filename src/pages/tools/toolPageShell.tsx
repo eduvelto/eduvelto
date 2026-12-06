@@ -436,16 +436,166 @@ export function faqToggle(openIndex: number | null, clicked: number): number | n
 function Section({
   title,
   children,
+  id,
 }: {
   title: string;
   children: ReactNode;
+  /** Anchor target for the "On this page" nav (6 Dec 2026). */
+  id?: string;
 }) {
   return (
-    <section style={sectionCardStyle}>
+    <section id={id} style={{ ...sectionCardStyle, scrollMarginTop: 12 }}>
       <h2 style={sectionTitleStyle}>{title}</h2>
       <div aria-hidden="true" style={sectionBarStyle} />
       {children}
     </section>
+  );
+}
+
+const navStyle: CSSProperties = {
+  background: 'var(--surface)',
+  border: '1px solid var(--line)',
+  borderRadius: 16,
+  padding: '16px 20px',
+  marginTop: 20,
+  boxShadow: 'var(--shadow-sm)',
+};
+
+const navTitleStyle: CSSProperties = {
+  fontSize: 15,
+  fontWeight: 800,
+  color: 'var(--brand-green)',
+  margin: '0 0 10px',
+};
+
+const navListStyle: CSSProperties = {
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 8,
+};
+
+const navChipStyle: CSSProperties = {
+  display: 'inline-block',
+  padding: '7px 12px',
+  borderRadius: 999,
+  border: '1px solid var(--amber)',
+  background: 'var(--amber-soft)',
+  color: 'var(--brand-green)',
+  fontSize: 14,
+  fontWeight: 700,
+  textDecoration: 'none',
+  lineHeight: 1.4,
+};
+
+const topicsStyle: CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 8,
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+};
+
+const topicChipStyle: CSSProperties = {
+  display: 'inline-block',
+  padding: '6px 12px',
+  borderRadius: 999,
+  border: '1px solid var(--line)',
+  background: 'var(--surface)',
+  color: 'var(--heading)',
+  fontSize: 14,
+  fontWeight: 600,
+  lineHeight: 1.4,
+};
+
+const carriedGridStyle: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+  gap: 16,
+};
+
+const carriedTitleStyle: CSSProperties = {
+  fontSize: 16,
+  fontWeight: 700,
+  color: 'var(--brand-green)',
+  margin: '0 0 8px',
+};
+
+const carriedListStyle: CSSProperties = {
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'grid',
+  gap: 8,
+};
+
+const carriedItemStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: 8,
+  fontSize: 15,
+  lineHeight: 1.6,
+  color: 'var(--heading)',
+};
+
+const stepImageStyle: CSSProperties = {
+  display: 'block',
+  maxWidth: '100%',
+  width: 640,
+  marginTop: 10,
+  border: '1px solid var(--line)',
+  borderRadius: 12,
+};
+
+/** "On this page" jump navigation (6 Dec 2026, owner video
+ *  gap-fix): anchor chips to the sections below. Only sections
+ *  that actually render get a chip. */
+export function ToolPageNav({
+  meta,
+}: {
+  meta: ToolMeta;
+}) {
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const items: { id: string; label: string }[] = [
+    { id: 'about', label: t({ bn: 'এই টুলটি সম্পর্কে', en: 'About this tool' }) },
+  ];
+  if (bn ? meta.whatItDoesBn : meta.whatItDoesEn) {
+    items.push({ id: 'what-it-does', label: t({ bn: 'এটি কী করে?', en: 'What does it do?' }) });
+  }
+  if ((bn ? meta.carriedOverKeptBn : meta.carriedOverKeptEn) || (bn ? meta.carriedOverLostBn : meta.carriedOverLostEn)) {
+    items.push({ id: 'carried-over', label: t({ bn: 'কী থাকে, কী থাকে না', en: 'What carries over' }) });
+  }
+  items.push({ id: 'why-browser', label: t({ bn: 'ব্রাউজারেই কেন?', en: 'Why in the browser?' }) });
+  items.push({ id: 'how-to', label: t({ bn: 'ধাপে ধাপে', en: 'How to, step by step' }) });
+  if ((meta.faqs ?? []).length > 0) {
+    items.push({ id: 'faq', label: t({ bn: 'প্রশ্নোত্তর', en: 'FAQ' }) });
+  }
+  if (meta.relatedSlugs.length > 0) {
+    items.push({ id: 'related-tools', label: t({ bn: 'সম্পর্কিত টুলস', en: 'Related tools' }) });
+  }
+  const guides = (meta.guideSlugs ?? [])
+    .map((slug) => PUBLIC_GUIDE_META.find((g) => g.slug === slug))
+    .filter(Boolean);
+  if (guides.length > 0) {
+    items.push({ id: 'guides', label: t({ bn: 'সম্পর্কিত গাইড', en: 'Related guides' }) });
+  }
+  return (
+    <nav aria-label={t({ bn: 'এই পাতায়', en: 'On this page' })} style={navStyle}>
+      <p style={navTitleStyle}>{t({ bn: 'এই পাতায়', en: 'On this page' })}</p>
+      <ul style={navListStyle}>
+        {items.map((item) => (
+          <li key={item.id}>
+            <a href={`#${item.id}`} style={navChipStyle}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -480,20 +630,95 @@ export function ToolPageSections({
   // Per-tool why bullets when the tool has them (mirrored from
   // its reference page); otherwise the universal bullets.
   const why = (bn ? meta.whyBn : meta.whyEn) ?? whyInBrowserBullets(lang);
+  const topics = bn ? meta.topicsBn : meta.topicsEn;
+  const kept = bn ? meta.carriedOverKeptBn : meta.carriedOverKeptEn;
+  const lost = bn ? meta.carriedOverLostBn : meta.carriedOverLostEn;
+  const images = meta.howToImages ?? [];
 
   return (
     <>
-      <Section title={t({ bn: 'এই টুলটি সম্পর্কে', en: 'About this tool' })}>
-        <p style={sectionTextStyle}>{about}</p>
-      </Section>
+      <ToolPageNav meta={meta} />
 
-      {whatItDoes ? (
-        <Section title={t({ bn: 'এটি কী করে?', en: 'What does it do?' })}>
-          <p style={sectionTextStyle}>{whatItDoes}</p>
+      {topics && topics.length > 0 ? (
+        <Section
+          id="topics"
+          title={t({ bn: 'আলোচ্য বিষয়', en: 'Topics covered' })}
+        >
+          <ul style={topicsStyle}>
+            {topics.map((topic) => (
+              <li key={topic} style={topicChipStyle}>
+                {topic}
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
 
       <Section
+        id="about"
+        title={t({ bn: 'এই টুলটি সম্পর্কে', en: 'About this tool' })}
+      >
+        <p style={sectionTextStyle}>{about}</p>
+      </Section>
+
+      {whatItDoes ? (
+        <Section
+          id="what-it-does"
+          title={t({ bn: 'এটি কী করে?', en: 'What does it do?' })}
+        >
+          <p style={sectionTextStyle}>{whatItDoes}</p>
+        </Section>
+      ) : null}
+
+      {kept || lost ? (
+        <Section
+          id="carried-over"
+          title={t({ bn: 'কী থাকে আর কী থাকে না', en: 'What is carried over and what is not' })}
+        >
+          <div style={carriedGridStyle}>
+            {kept && kept.length > 0 ? (
+              <div>
+                <h3 style={carriedTitleStyle}>
+                  {t({ bn: 'যা থাকে', en: 'What carries over' })}
+                </h3>
+                <ul style={carriedListStyle}>
+                  {kept.map((item) => (
+                    <li key={item} style={carriedItemStyle}>
+                      <span aria-hidden="true" style={whyTickStyle}>
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {lost && lost.length > 0 ? (
+              <div>
+                <h3 style={carriedTitleStyle}>
+                  {t({ bn: 'যা থাকে না', en: 'What does not carry over' })}
+                </h3>
+                <ul style={carriedListStyle}>
+                  {lost.map((item) => (
+                    <li key={item} style={carriedItemStyle}>
+                      <span
+                        aria-hidden="true"
+                        style={{ ...whyTickStyle, background: 'var(--amber-soft)', color: '#b3261e' }}
+                      >
+                        ✗
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </Section>
+      ) : null}
+
+      <Section
+        id="why-browser"
         title={t({ bn: 'ব্রাউজারেই কেন করবেন?', en: 'Why do it in the browser?' })}
       >
         <ul style={whyListStyle}>
@@ -509,6 +734,7 @@ export function ToolPageSections({
       </Section>
 
       <Section
+        id="how-to"
         title={t({ bn: 'ধাপে ধাপে কীভাবে করবেন', en: 'How to do it, step by step' })}
       >
         <ol style={howListStyle}>
@@ -517,7 +743,17 @@ export function ToolPageSections({
               <span style={stepNumStyle} aria-hidden="true">
                 {i + 1}
               </span>
-              <span style={{ paddingTop: 4 }}>{step}</span>
+              <span style={{ paddingTop: 4, minWidth: 0 }}>
+                {step}
+                {images[i] ? (
+                  <img
+                    src={images[i]}
+                    alt={step}
+                    loading="lazy"
+                    style={stepImageStyle}
+                  />
+                ) : null}
+              </span>
             </li>
           ))}
         </ol>
@@ -525,6 +761,7 @@ export function ToolPageSections({
 
       {faqs.length > 0 ? (
         <Section
+          id="faq"
           title={t({ bn: 'প্রায়শই জিজ্ঞাসিত প্রশ্ন', en: 'Frequently asked questions' })}
         >
           <div style={{ display: 'grid', gap: 10 }}>
@@ -558,15 +795,17 @@ export function ToolPageSections({
 
 /** Guide cards — ONLY where a real matching Eduvelto public guide
  *  exists (meta.guideSlugs, looked up in PUBLIC_GUIDE_META). No
- *  match → renders nothing. Cards link to /guides/<slug>. */
+ *  match → renders nothing. Cards link to /guides/<slug>.
+ *  At most 4 cards (6 Dec 2026, owner video gap-fix). */
 export function ToolGuideCards({ meta }: { meta: ToolMeta }) {
   const { t, lang } = useLanguage();
   const guides = (meta.guideSlugs ?? [])
     .map((slug) => PUBLIC_GUIDE_META.find((g) => g.slug === slug))
-    .filter((g): g is (typeof PUBLIC_GUIDE_META)[number] => Boolean(g));
+    .filter((g): g is (typeof PUBLIC_GUIDE_META)[number] => Boolean(g))
+    .slice(0, 4);
   if (guides.length === 0) return null;
   return (
-    <section style={sectionCardStyle}>
+    <section id="guides" style={{ ...sectionCardStyle, scrollMarginTop: 12 }}>
       <h2 style={sectionTitleStyle}>
         {t({ bn: 'সম্পর্কিত গাইড', en: 'Related guides' })}
       </h2>

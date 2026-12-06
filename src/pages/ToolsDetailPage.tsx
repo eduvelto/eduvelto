@@ -1069,7 +1069,7 @@ export default function ToolsDetailPage() {
       ) : null}
       <AdSlot placement="in-content-2" />
       {related.length > 0 ? (
-        <>
+        <div id="related-tools" style={{ scrollMarginTop: 12 }}>
           <h2 style={sectionTitleStyle}>{t({ bn: 'সম্পর্কিত টুলস', en: 'Related tools' })}</h2>
           <div style={gridStyle}>
             {related.map((relatedMeta) => {
@@ -1092,7 +1092,7 @@ export default function ToolsDetailPage() {
               );
             })}
           </div>
-        </>
+        </div>
       ) : null}
       {/* Guide cards (6 Dec 2026): only when a real matching
           Eduvelto public guide exists for this tool — otherwise

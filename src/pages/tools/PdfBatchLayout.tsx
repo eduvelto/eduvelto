@@ -22,7 +22,19 @@ const LAYOUT_CSS = `
   .ev-pdf2b-cols{flex-direction:column}
   .ev-pdf2b-drop,.ev-pdf2b-opts{width:100%}
 }
-.ev-pdf2b-zone{border:2px dashed #d9a441;border-radius:16px;padding:30px 18px;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.ev-pdf2b-zone{border:2px dashed #d9a441;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.ev-pdf2b-zone:hover{background:#fdf9ef}
+.ev-pdf2b-zone-drag{background:#faf3dd;border-color:#0a3d2c}
+`;
+
+// The drop-zone rules, self-contained (6 Dec 2026, owner video
+// gap-fix — measured on the live merger page: PdfBatchDropZone
+// renders WITHOUT PdfBatchLayout on some tools, so the zone rules
+// must live here, not only in LAYOUT_CSS. Without them the label
+// falls back to the inline display:flex row and the label/hint
+// overlap side by side).
+const ZONE_CSS = `
+.ev-pdf2b-zone{border:2px dashed #d9a441;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .ev-pdf2b-zone:hover{background:#fdf9ef}
 .ev-pdf2b-zone-drag{background:#faf3dd;border-color:#0a3d2c}
 `;
@@ -180,9 +192,12 @@ export function PdfBatchLayout(props: {
 }
 
 /**
- * Prominent gold-dashed drop zone for one PDF file: click to browse
- * or drag a file onto it. The file input stays in the DOM (with its
- * id) for accessibility and tests; the visible zone is its label.
+ * Prominent gold-dashed drop zone: click to browse or drag files
+ * onto it — the big zone (6 Dec 2026, owner video gap-fix) is the
+ * shared file input for the batch tools: min-height 180px, centred
+ * label + hint, drag-over state. The file input stays in the DOM
+ * (with its id) for accessibility and tests; the visible zone is
+ * its label. Pass multiple for multi-file tools (merger).
  */
 export function PdfBatchDropZone(props: {
   inputId: string;
@@ -191,6 +206,7 @@ export function PdfBatchDropZone(props: {
   hintBn: string;
   hintEn: string;
   accept?: string;
+  multiple?: boolean;
   onFiles: (files: FileList) => void;
   /** Rendered under the dashed zone (file info, sample button). */
   below?: ReactNode;
@@ -199,10 +215,10 @@ export function PdfBatchDropZone(props: {
   const [dragOver, setDragOver] = useState(false);
   return (
     <div>
+      <style>{ZONE_CSS}</style>
       <label
         htmlFor={props.inputId}
         className={dragOver ? 'ev-pdf2b-zone ev-pdf2b-zone-drag' : 'ev-pdf2b-zone'}
-        style={{ display: 'block' }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -217,7 +233,7 @@ export function PdfBatchDropZone(props: {
         <span
           style={{
             display: 'block',
-            fontSize: 17,
+            fontSize: 19,
             fontWeight: 700,
             color: '#0a3d2c',
             marginBottom: 6,
@@ -233,6 +249,7 @@ export function PdfBatchDropZone(props: {
           style={visuallyHiddenStyle}
           type="file"
           accept={props.accept ?? 'application/pdf,.pdf'}
+          multiple={props.multiple ?? false}
           onChange={(e) => {
             if (e.target.files) props.onFiles(e.target.files);
           }}

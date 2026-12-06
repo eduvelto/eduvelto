@@ -60,6 +60,13 @@ const FULL_META: ToolMeta = {
     },
   ],
   guideSlugs: ['safe-pdf-usage-guide'],
+  topicsBn: ['পিডিএফ', 'পিডিএফ পাতা', 'বুকমার্ক'],
+  topicsEn: ['PDF', 'PDF pages', 'Bookmarks'],
+  carriedOverKeptBn: ['পাতার লেখা, ছবি ও আঁকা — হুবহু', 'পাতার লিংক'],
+  carriedOverKeptEn: ['Page text, pictures and drawings — copied whole', 'Links on the page'],
+  carriedOverLostBn: ['বুকমার্ক', 'ফাইলের শিরোনাম'],
+  carriedOverLostEn: ['Bookmarks', 'The file title'],
+  howToImages: ['/tool-shots/pdf-merger-step1.png', '/tool-shots/pdf-merger-step2.png'],
 };
 
 async function renderWithLang(
@@ -161,6 +168,100 @@ describe('ToolPageSections full content', () => {
       }),
     );
     expect(html).toContain('পাসওয়ার্ড দেওয়া ফাইল পড়া যায় না।');
+  });
+});
+
+describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
+  it('bn: on-this-page nav, topics, carried-over lists and step images render for full content', async () => {
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: FULL_META, kind: 'file' }),
+    );
+    // On-this-page nav with anchors to the sections below.
+    expect(html).toContain('এই পাতায়');
+    expect(html).toContain('href="#about"');
+    expect(html).toContain('href="#what-it-does"');
+    expect(html).toContain('href="#carried-over"');
+    expect(html).toContain('href="#why-browser"');
+    expect(html).toContain('href="#how-to"');
+    expect(html).toContain('href="#faq"');
+    expect(html).toContain('href="#related-tools"');
+    expect(html).toContain('href="#guides"');
+    // Sections carry the anchor ids.
+    expect(html).toContain('id="about"');
+    expect(html).toContain('id="carried-over"');
+    expect(html).toContain('id="how-to"');
+    expect(html).toContain('id="faq"');
+    // Topics chips.
+    expect(html).toContain('আলোচ্য বিষয়');
+    expect(html).toContain('পিডিএফ পাতা');
+    expect(html).toContain('বুকমার্ক');
+    // Carried-over section with both lists.
+    expect(html).toContain('কী থাকে আর কী থাকে না');
+    expect(html).toContain('যা থাকে');
+    expect(html).toContain('যা থাকে না');
+    expect(html).toContain('পাতার লিংক');
+    expect(html).toContain('ফাইলের শিরোনাম');
+    // Step screenshots under the first two steps only.
+    expect(html).toContain('src="/tool-shots/pdf-merger-step1.png"');
+    expect(html).toContain('src="/tool-shots/pdf-merger-step2.png"');
+    expect(html).not.toContain('pdf-merger-step3.png');
+  });
+
+  it('bn: bare tool gets the nav without what/faq/carried-over chips, no topics, no images', async () => {
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: BARE_META, kind: 'form' }),
+    );
+    expect(html).toContain('এই পাতায়');
+    expect(html).toContain('href="#about"');
+    expect(html).toContain('href="#why-browser"');
+    expect(html).toContain('href="#how-to"');
+    expect(html).not.toContain('href="#what-it-does"');
+    expect(html).not.toContain('href="#carried-over"');
+    expect(html).not.toContain('href="#faq"');
+    expect(html).not.toContain('আলোচ্য বিষয়');
+    expect(html).not.toContain('কী থাকে আর কী থাকে না');
+    expect(html).not.toContain('tool-shots');
+  });
+
+  it('real pdf-merger meta carries topics, carried-over lists, 4 step images and 2 guides', async () => {
+    const meta = toolBySlug('pdf-merger');
+    expect(meta).toBeDefined();
+    expect(meta?.topicsBn).toContain('বুকমার্ক');
+    expect(meta?.topicsEn).toContain('Adobe Acrobat');
+    expect(meta?.carriedOverKeptBn?.length).toBeGreaterThan(0);
+    expect(meta?.carriedOverLostBn).toContain('বুকমার্ক — পুরো ফাইলের জিনিস, পাতার নয়');
+    expect(meta?.howToImages).toHaveLength(4);
+    expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'pdf-compress-guide']);
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+    );
+    expect(html).toContain('কী থাকে আর কী থাকে না');
+    expect(html).toContain('অ্যাডোবি অ্যাক্রোব্যাট');
+    expect(html).toContain('src="/tool-shots/pdf-merger-step4.png"');
+  });
+});
+
+describe('ToolGuideCards cap (6 Dec 2026)', () => {
+  it('renders at most 4 cards even with 5 matching guide slugs', async () => {
+    const meta: ToolMeta = {
+      ...FULL_META,
+      guideSlugs: [
+        'safe-pdf-usage-guide',
+        'pdf-compress-guide',
+        'bcs-preparation-guide',
+        'bank-job-preparation',
+        'primary-teacher-preparation',
+      ],
+    };
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolGuideCards, { meta }),
+    );
+    // "Read the guide" appears once per card.
+    expect(html.match(/গাইডটি পড়ুন/g)?.length).toBe(4);
+    expect(html).toContain('নিরাপদে PDF ব্যবহারের নিয়ম');
+    expect(html).toContain('PDF ফাইল ছোট করার নিয়ম');
+    // The 5th guide is cut off.
+    expect(html).not.toContain('প্রাথমিক সহকারী শিক্ষক');
   });
 });
 
