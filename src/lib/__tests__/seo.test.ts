@@ -118,6 +118,12 @@ import { CLASS_LEVELS } from '../classLevels';
 import { OPPORTUNITY_SEED } from '../opportunitySeed';
 import { isPublished } from '../opportunities';
 import { PUBLIC_GUIDES } from '../publicGuides';
+import { DICTIONARY_WORDS } from '../dictionary';
+import { THIN_DICTIONARY_WORDS, THIN_DICTIONARY_WORD_COUNT } from '../dictionaryThinWords';
+import { synonymRecordFor } from '../dictionarySynonyms';
+import { cefrRecordFor } from '../dictionaryCefr';
+import { bnExampleRecordFor } from '../dictionaryBnExamples';
+import { wordFamilyRecordFor } from '../dictionaryWordFamily';
 import { STORE_BDT, STORE_PRODUCTS, type StoreProductId } from '../store';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
@@ -2858,5 +2864,59 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
       // serves users in — noindex only removes the sitemap alternate.
       expect(langsForPath('/privacy-policy')).toContain('es');
     }
+  });
+});
+
+describe('resolveRouteSeo — thin dictionary words are noindexed but stay in the sitemap (item H, 7 Dec 2026)', () => {
+  it('a thin word page carries noindex in both languages', () => {
+    // 'abandon' (batch 02) has only IPA — missing synonyms, CEFR,
+    // Bangla example and word family, so it is thin.
+    for (const path of ['/bn/dictionary/abandon', '/en/dictionary/abandon']) {
+      const seo = resolveRouteSeo(path);
+      expect(seo, `no SEO for ${path}`).not.toBeNull();
+      expect(seo!.robots, path).toBe('noindex, nofollow');
+    }
+  });
+
+  it('a non-thin word page stays indexable', () => {
+    // 'be' has IPA + synonyms + CEFR + Bangla example + word family
+    // (4–5 fields) — it is not thin.
+    for (const path of ['/bn/dictionary/be', '/en/dictionary/be']) {
+      const seo = resolveRouteSeo(path);
+      expect(seo, `no SEO for ${path}`).not.toBeNull();
+      expect(seo!.robots, path).toBeUndefined();
+    }
+  });
+
+  it('thin word pages stay in the sitemap (noindex only removes the meta, never the URL)', () => {
+    const xml = readFileSync(
+      fileURLToPath(new URL('../../../public/sitemap.xml', import.meta.url)),
+      'utf8',
+    );
+    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
+    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/be</loc>');
+  });
+
+  it('the generated thin set matches a fresh recomputation from the data (drift guard)', () => {
+    // Recompute thinness independently from the word list + the four
+    // overlay lookups — the committed set must agree exactly. After
+    // any enrichment batch lands, regenerate with
+    // node scripts/generate-dictionary-thin-words.mjs and update the
+    // pinned count below.
+    const recomputed = new Set<string>();
+    for (const w of DICTIONARY_WORDS) {
+      let present = 0;
+      if (typeof w.ipa === 'string' && w.ipa.trim() !== '') present += 1;
+      if (synonymRecordFor(w.w)) present += 1;
+      if (cefrRecordFor(w.w)?.level) present += 1;
+      if (bnExampleRecordFor(w.w)) present += 1;
+      if (wordFamilyRecordFor(w.w)) present += 1;
+      if (5 - present >= 2) recomputed.add(w.w.toLowerCase());
+    }
+    expect([...THIN_DICTIONARY_WORDS].sort()).toEqual([...recomputed].sort());
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(THIN_DICTIONARY_WORDS.size);
+    // Pinned at the 7 Dec 2026 audit (6,748 thin of 6,795) — update
+    // this number whenever an enrichment batch lands.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(6748);
   });
 });

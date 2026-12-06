@@ -54,6 +54,7 @@ import {
 } from './publicAcademicChaptersSlim';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
+import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
@@ -4410,6 +4411,18 @@ function isNoindexedSubjectPage(path: string): boolean {
   return false;
 }
 
+/** True for a dictionary word page that is thin (item H, 7 Dec 2026):
+ *  the word is missing 2+ of IPA / synonyms / CEFR / Bangla example /
+ *  word family (generated set in ./dictionaryThinWords.ts — regenerate
+ *  after every enrichment batch). Thin word pages stay LIVE and stay
+ *  in the sitemap, but carry robots noindex until enrichment lifts
+ *  the word out of the set. Unknown slugs are not in the set, so this
+ *  never noindexes a word that is not a real dictionary entry. */
+function isThinDictionaryWord(path: string): boolean {
+  const m = path.match(/^\/dictionary\/([^/]+)$/);
+  return !!m && THIN_DICTIONARY_WORDS.has(m[1].toLowerCase());
+}
+
 /** Explicit breadcrumb trails for routes whose URL segments are
  *  not page names: crumbsForStatic would render the raw slugs
  *  ('bcs', 'practice', 'learn', 'bcs-english-tense').
@@ -6048,9 +6061,13 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // + 5 Dec 2026 (locale-noindex build): a URL whose language the
     // page is not written in, and a practice chapter with fewer than
     // THIN_PRACTICE_MIN_QUESTIONS questions, are noindexed too.
+    // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
+    // too — it stays in the sitemap (the sitemap builder never
+    // consults robots), only the meta changes.
     ...(NOINDEX_STATIC.has(path) ||
     isNoindexedSubjectPage(path) ||
     thinPractice ||
+    isThinDictionaryWord(path) ||
     !isIndexableLocale(path, lang)
       ? { robots: 'noindex, nofollow' as const }
       : {}),
