@@ -24,6 +24,7 @@ import VERIFICATION_BATCH_04 from '../dictionary/verification-batch-04.json';
 import VERIFICATION_BATCH_05 from '../dictionary/verification-batch-05.json';
 import VERIFICATION_BATCH_07 from '../dictionary/verification-batch-07.json';
 import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
+import SYNONYMS_BATCH_02 from '../dictionary/synonyms-batch-02.json';
 import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
 import CEFR_BATCH_02 from '../dictionary/cefr-batch-02.json';
 import {
@@ -576,13 +577,17 @@ describe('split-safe paths (no whole-DB load)', () => {
 
 describe('synonyms & academic starters', () => {
   it('synonym records exist only in the verified overlay', () => {
-    expect(VERIFIED_SYNONYM_COUNT).toBe((SYNONYMS_BATCH_01 as unknown[]).length);
+    // Merged count (batch 01 + batch 02, 7 Dec 2026, item H):
+    // 427 + 1,751 = 2,178 records.
+    expect(VERIFIED_SYNONYM_COUNT).toBe(2178);
+    expect(VERIFIED_SYNONYM_COUNT).toBe(
+      (SYNONYMS_BATCH_01 as unknown[]).length + (SYNONYMS_BATCH_02 as unknown[]).length,
+    );
     // 'the' has no WordNet entry at all, so it can never gain a record.
     expect(synonymRecordFor('the')).toBeUndefined();
     // Step 1 build (30 Nov 2026, WordNet + Wiktionary 2-source):
     // 427 records — 335 words with verified synonyms, 168 with verified
     // antonyms, 573 words honestly empty.
-    expect(VERIFIED_SYNONYM_COUNT).toBe(427);
     const batch = SYNONYMS_BATCH_01 as unknown as {
       w: string;
       synonyms: string[];
@@ -608,6 +613,42 @@ describe('synonyms & academic starters', () => {
       expect(new Set(record.synonyms).size).toBe(record.synonyms.length);
       expect(new Set(record.antonyms).size).toBe(record.antonyms.length);
     }
+  });
+
+  it('synonyms batch 02 (7 Dec 2026, item H): 1,751 records for batches 02–06', () => {
+    // Same 2-source rule (WordNet + Wiktionary, forward + reverse);
+    // 2,083 verified synonym pairs + 526 antonym pairs;
+    // 4,044 words honestly empty.
+    const batch = SYNONYMS_BATCH_02 as unknown as {
+      w: string;
+      synonyms: string[];
+      antonyms: string[];
+      source: string;
+      checkedAt: string;
+    }[];
+    expect(batch).toHaveLength(1751);
+    expect(batch.filter((r) => r.synonyms.length > 0).length).toBe(1397);
+    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(503);
+    expect(new Set(batch.map((r) => r.w)).size).toBe(1751);
+    const seed = new Set(DICTIONARY_WORDS.map((e) => e.w));
+    for (const record of batch) {
+      expect(seed.has(record.w)).toBe(true);
+      expect(record.source).toContain('WordNet');
+      expect(record.source).toContain('Wiktionary');
+      expect(record.checkedAt).toBe('2026-12-07');
+      expect(record.synonyms.length).toBeLessThanOrEqual(8);
+      expect(record.antonyms.length).toBeLessThanOrEqual(4);
+      expect(record.synonyms.length + record.antonyms.length).toBeGreaterThan(0);
+      expect(synonymRecordFor(record.w)?.w).toBe(record.w);
+      for (const x of [...record.synonyms, ...record.antonyms]) {
+        expect(x).toMatch(/^[a-z][a-z-]*$/);
+        expect(x.toLowerCase()).not.toBe(record.w.toLowerCase());
+      }
+      expect(new Set(record.synonyms).size).toBe(record.synonyms.length);
+      expect(new Set(record.antonyms).size).toBe(record.antonyms.length);
+    }
+    // Spot-check: 'Asian' gains 'asiatic' (WordNet + Wiktionary).
+    expect(synonymRecordFor('asian')?.synonyms).toContain('asiatic');
   });
 
   it('every academic starter word is really in the seed pool', () => {

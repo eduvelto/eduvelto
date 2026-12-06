@@ -2917,6 +2917,8 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     expect(THIN_DICTIONARY_WORD_COUNT).toBe(THIN_DICTIONARY_WORDS.size);
     // Pinned at the 7 Dec 2026 audit (6,748 thin of 6,795) — update
     // this number whenever an enrichment batch lands.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(6748);
+    // 6,205 after the synonyms batch-02 landing (543 words gained
+    // their 4th field: IPA + CEFR + synonyms + word family).
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(6205);
   });
 });
