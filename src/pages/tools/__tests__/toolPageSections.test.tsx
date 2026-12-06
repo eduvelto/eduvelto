@@ -267,6 +267,17 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).toContain('/bn/guides/image-to-pdf-guide');
     expect(html).toContain('ছবি থেকে PDF বানানোর নিয়ম');
   });
+
+  it('real pdf-to-jpg meta links the PDF to JPG guide (6 Dec 2026, PDF guides)', async () => {
+    const meta = toolMetaFull('pdf-to-jpg');
+    expect(meta).toBeDefined();
+    expect(meta?.guideSlugs).toEqual(['pdf-to-jpg-guide']);
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolGuideCards, { meta: meta as FullToolMeta }),
+    );
+    expect(html).toContain('/bn/guides/pdf-to-jpg-guide');
+    expect(html).toContain('PDF-এর পাতা JPG করার নিয়ম');
+  });
 });
 
 describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {

@@ -1461,6 +1461,34 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
+  // PDF guides (owner order 6 Dec 2026): PDF to JPG guide — page
+  // rendering from PdfToJpgTool (10 MB / 50 pages, JPG/PNG, DPI
+  // 72/108/144/216/300 default 108, JPG quality 90%, page ranges,
+  // report-p2.jpg naming, -images.zip).
+  {
+    slug: 'pdf-to-jpg-guide',
+    path: '/guides/pdf-to-jpg-guide',
+    titleBn: 'PDF-এর পাতা JPG করার নিয়ম',
+    titleEn: 'How to Convert PDF Pages to JPG',
+    crumbBn: 'PDF থেকে JPG',
+    category: 'pdf',
+    descriptionBn:
+      'PDF-এর পাতা JPG বা PNG ছবি করার নিয়ম — DPI, কোয়ালিটি, পাতা বাছাই আর ZIP ডাউনলোড।',
+    descriptionEn:
+      'How to turn PDF pages into JPG or PNG pictures — DPI, quality, page ranges and ZIP download.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
+      { to: '/tools/pdf-to-jpg', bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' },
+      { to: '/tools/image-to-pdf', bn: 'ছবি থেকে পিডিএফ', en: 'Image to PDF' },
+      { to: '/tools/pdf-to-word', bn: 'পিডিএফ থেকে ওয়ার্ড', en: 'PDF to Word' },
+      { to: '/tools/ocr-pdf', bn: 'ওসিআর পিডিএফ', en: 'OCR PDF' },
+      { to: '/guides/image-to-pdf-guide', bn: 'ছবি থেকে PDF বানানোর নিয়ম', en: 'How to Turn Images into a PDF' },
+      { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
   {
     slug: 'cv-writing-freshers-guide',
     path: '/guides/cv-writing-freshers-guide',

@@ -799,6 +799,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/guides/image-to-pdf-guide" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/guides/pdf-to-jpg-guide</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/guides/pdf-to-jpg-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/guides/pdf-to-jpg-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/guides/pdf-to-jpg-guide" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/guides/cv-writing-freshers-guide</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/guides/cv-writing-freshers-guide" />
