@@ -5,6 +5,8 @@
 // renders (input + options panel + run button) in bn AND en, and
 // that the empty state shows no bogus result. The conversion logic
 // is covered by the lib tests; this file covers the UI wiring only.
+// Info sections (How-to / About / FAQ) moved to toolsMetaDetails.ts
+// (coordinator #7) — they render via ToolPageSections, not here.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -54,11 +56,9 @@ describe('BorderRadiusTool rendered HTML', () => {
     expect(html).toContain('id="radius-tl"');
     expect(html).toContain('একক');
     expect(html).toContain('CSS কপি করুন');
-    expect(html).toContain('বৃত্ত বানাবো কীভাবে?');
+    expect(html).not.toContain('বৃত্ত বানাবো কীভাবে?');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
     expect(html).toContain('সেটিংস ঠিক করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
   });
 
   it('empty state shows no result', async () => {
@@ -73,11 +73,9 @@ describe('BorderRadiusTool rendered HTML', () => {
     expect(html).toContain('Set each corner in px, % or rem');
     expect(html).toContain('Unit');
     expect(html).toContain('Copy CSS');
-    expect(html).toContain('How do I make a circle?');
+    expect(html).not.toContain('How do I make a circle?');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).toContain('Set your options');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
     expect(html).not.toContain('CSS কপি করুন');
   });
 });

@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildBoxShadow, boxShadowCss } from '../../lib/tools/boxShadow';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -172,30 +172,6 @@ export function BoxShadowTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'স্লাইডার নাড়ান — অফসেট, ব্লার আর স্প্রেড ঠিক করুন; ভেতরে ছায়া চাইলে Inset টিক দিন।', en: 'Open Box Shadow Generator and move the sliders. Set offset, blur and spread, and tick Inset if you want the shadow inside.' })}</li>
-          <li>{t({ bn: 'ছায়ার রং আর স্বচ্ছতা বেছে নিন — হালকা পটভূমিতে ১৫ থেকে ৩০ শতাংশ স্বচ্ছতার গাঢ় রং স্বাভাবিক দেখায়।', en: 'Pick the shadow colour and opacity. A dark colour at 15 to 30 percent opacity looks natural on light backgrounds.' })}</li>
-          <li>{t({ bn: 'CSS কপি করুন — Copy বোতামে box-shadow লাইনটি নিন।', en: 'Copy the CSS. Press Copy to take the box-shadow line.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'অফসেট ছায়াকে ডানে আর নিচে সরায় (ঋণাত্মক মান বামে আর উপরে নেয়)। ব্লার তার কিনারা নরম করে, আর স্প্রেড ব্লার হওয়ার আগে ছায়াটিকে বড় বা ছোট করে। বড় ব্লারের সঙ্গে ছোট ঋণাত্মক স্প্রেড দিলে আধুনিক ইন্টারফেসে দেখা নরম, ভাসমান ভাব আসে।', en: 'The offsets move the shadow right and down (negative values move it left and up). Blur softens its edge, and spread grows or shrinks it before blurring. A negative spread with a large blur gives the soft, lifted look common in modern interfaces.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'ইনসেট ছায়া বাক্সের পেছনে না হয়ে ভেতরে আঁকা হয়, তাই বাক্সটি চাপা মনে হয়। রং আর স্বচ্ছতা মিলে একটি rgba() মান হয়, যা সরাসরি বসানো যায়।', en: 'An inset shadow is drawn inside the box instead of behind it, which makes the box look pressed in. The colour and opacity are combined into one rgba() value ready to paste.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একাধিক ছায়া কি দেওয়া যায়?', en: 'Can I add more than one shadow?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'এই টুল একবারে একটি ছায়া বানায়। স্তরে স্তরে সাজাতে প্রতিটি মান কপি করে একটি box-shadow প্রপার্টিতে কমা দিয়ে জুড়ে দিন।', en: 'This tool makes one shadow at a time. To layer them, copy each value and join them with commas in a single box-shadow property.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছায়া কড়া দেখায় কেন?', en: 'Why does my shadow look harsh?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ব্লার বাড়ান আর স্বচ্ছতা কমান। ছোট ঋণাত্মক স্প্রেডও ছায়াটিকে বাক্সের নিচে গুটিয়ে রাখে।', en: 'Increase the blur and lower the opacity. A small negative spread also keeps the shadow tucked under the box.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'box-shadow কি পেজ ধীর করে?', en: 'Does box-shadow slow a page down?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'সাধারণ ব্যবহারে না। অনেক এলিমেন্টে খুব বড় ব্লার, বিশেষ করে যেগুলো নড়ে বা অ্যানিমেট হয়, ধীর ফোনে আঁকার সময় কিছুটা বাড়াতে পারে।', en: 'Not in normal use. Very large blurs on many elements that move or animate can cost some drawing time on slow phones.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

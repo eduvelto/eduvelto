@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildBorderRadius, borderRadiusCss, type RadiusUnit } from '../../lib/tools/borderRadius';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -128,30 +128,6 @@ export function BorderRadiusTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'একক বেছে নিন — পিক্সেল, শতাংশ বা রেম।', en: 'Choose a unit in Border Radius Generator. Pixels, percent or rem.' })}</li>
-          <li>{t({ bn: 'চারটি কোণা ঠিক করুন — উপরে বাম, উপরে ডান, নিচে ডান, নিচে বাম।', en: 'Set the four corners. Type a value for top left, top right, bottom right and bottom left.' })}</li>
-          <li>{t({ bn: 'CSS কপি করুন — Copy বোতামে border-radius লাইনটি নিন।', en: 'Copy the CSS. Press Copy to take the border-radius line.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'border-radius হলো সেই CSS প্রপার্টি যা বাক্সের কোণাগুলো গোল করে। মানগুলো ঘড়ির কাঁটার দিকে যায়: উপরে বাম, উপরে ডান, নিচে ডান, নিচে বাম। কোণাগুলো মিলে গেলে CSS কম মান লিখতে দেয় — চারটি সমান হলে একটি, জোড়া মিললে দুটি বা তিনটি।', en: 'The CSS property that rounds the corners of a box. Values go clockwise from the top left: top left, top right, bottom right, bottom left. When pairs match, CSS lets you write fewer values.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'পিক্সেলের ব্যাসার্ধ যেকোনো বাক্সে একই থাকে। শতাংশের ব্যাসার্ধ বাক্সের সঙ্গে বদলায় — বর্গক্ষেত্রে ৫০% দিলে বৃত্ত হয়, আয়তক্ষেত্রে উপবৃত্ত। শুধু কিছু কোণা গোল করে ট্যাব, কথার বুদবুদ বা পাতার আকার বানানো যায়।', en: 'A pixel radius stays the same size on any box. A percent radius scales with the box, so 50% on a square makes a circle and on a rectangle makes an ellipse. Make tabs, speech bubbles or leaf shapes by rounding only some corners.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'বৃত্ত বানাবো কীভাবে?', en: 'How do I make a circle?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'বর্গাকার এলিমেন্টে চারটি কোণাই ৫০ শতাংশ করুন।', en: 'Set all four corners to 50 percent on a square element.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্ল্যাশ দিয়ে উপবৃত্তাকার কোণা কি হয়?', en: 'Does it support elliptical corners with a slash?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। এখানে প্রতিটি কোণার একটি ব্যাসার্ধ। উপবৃত্তাকার কোণার জন্য স্ল্যাশের রূপটি, যেমন 40px / 20px, নিজে লিখুন।', en: 'No. Each corner here has one radius. For elliptical corners, write the slash form, such as 40px / 20px, by hand.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'খুব বড় পিক্সেল মান আর বাড়ে না কেন?', en: 'Why does a huge pixel radius stop growing?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'বাক্সে যতটা ধরে তার চেয়ে বড় হলে ব্রাউজার ব্যাসার্ধ কমিয়ে দেয়, তাই খুব বড় মান শেষে পিল বা বৃত্তের আকার নেয়।', en: 'Browsers scale radii down when they are bigger than the box can fit, so a very large value ends up as a pill or circle shape.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildTypeScale, typeScaleToCss, typeScaleToCsv, TYPE_RATIOS } from '../../lib/tools/typeScale';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -158,30 +158,6 @@ export function TypeScaleTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'বেজ সাইজ ঠিক করুন — সাধারণত বডি লেখার সাইজ, যেমন 16px।', en: 'Set the base size in Type Scale Generator. Usually your body text size, such as 16px.' })}</li>
-          <li>{t({ bn: 'অনুপাত বেছে নিন — মাইনর সেকেন্ড (1.067) থেকে গোল্ডেন রেশিও (1.618) পর্যন্ত।', en: 'Pick a ratio. From minor second (1.067) to golden ratio (1.618).' })}</li>
-          <li>{t({ bn: 'স্কেল কপি করুন — টেবিলটি CSV হিসেবে কপি করুন, বা CSS ভেরিয়েবলে বদলে সেগুলো কপি করুন।', en: 'Copy the scale. Copy the table as CSV, or switch to CSS variables and copy those.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'মডুলার স্কেল হলো ফন্ট সাইজের এমন একটি সেট যেখানে প্রতিটি সাইজ আগেরটির সঙ্গে একই অনুপাত গুণ করে হয়। 16px বেজ আর 1.25 অনুপাত হলে পরের সাইজগুলো হয় 20px, 25px আর 31.25px।', en: 'A set of font sizes where each is the one before multiplied by the same ratio. With a 16px base and a 1.25 ratio, the next sizes are 20px, 25px and 31.25px.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: '1.125-এর মতো ছোট অনুপাত ঘন ইন্টারফেসে মানায়। 1.5 বা গোল্ডেন রেশিও (1.618)-এর মতো বড় অনুপাত সম্পাদকীয় পেজের হেডিংয়ে নাটকীয় ভাব দেয়। প্রতিটি সাইজ আপনার রুট ফন্ট সাইজ দিয়ে rem-এও দেওয়া হয়।', en: 'Small ratios such as 1.125 suit dense interfaces. Larger ones such as 1.5 or the golden ratio (1.618) give dramatic headings for editorial pages. Each size is converted with your root font size.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোন অনুপাত বেছে নেব?', en: 'Which ratio should I choose?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'অ্যাপ আর ড্যাশবোর্ডে 1.125 থেকে 1.2। ব্লগ আর মার্কেটিং পেজে 1.25 থেকে 1.333। বড় অনুপাত ফোনে বড় হেডিং আরও বড় করে দেয়।', en: 'For apps and dashboards, 1.125 to 1.2. For blogs and marketing pages, 1.25 to 1.333. Larger ratios make big headings very big on phones.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'সাইজগুলো পূর্ণ সংখ্যা নয় কেন?', en: 'Why are the sizes not whole numbers?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'স্কেল হুবহু গুণ করে। চাইলে গোল করে নিন; rem মানগুলো চার দশমিক পর্যন্ত রাখা হয়।', en: 'A scale multiplies exactly. Round them if you prefer; the rem values are kept to four decimals.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ধাপগুলো কি ফ্লুইড করা যায়?', en: 'Can I make the steps fluid?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। স্কেল থেকে দুটি সাইজ নিয়ে CSS Clamp Generator দিয়ে সেগুলোর মাঝে বাড়ান।', en: 'Yes. Take two sizes from the scale and use the CSS Clamp Generator to grow between them.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

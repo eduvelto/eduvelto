@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildTextShadow, textShadowCss } from '../../lib/tools/textShadow';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -161,30 +161,6 @@ export function TextShadowTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'অফসেট আর ব্লার ঠিক করুন — ডান পাশের স্লাইডার ব্যবহার করুন।', en: 'Open Text Shadow Generator and set the offsets and blur. Use the sliders on the right.' })}</li>
-          <li>{t({ bn: 'ছায়ার রং আর স্বচ্ছতা বেছে নিন — প্রিভিউর লেখা, লেখার রং আর পটভূমি আপনার পেজের সঙ্গে মিলিয়ে বদলান।', en: 'Pick a shadow colour and opacity. Change the preview text, text colour and background to match your page.' })}</li>
-          <li>{t({ bn: 'CSS কপি করুন — Copy বোতামে text-shadow লাইনটি নিন।', en: 'Copy the CSS. Press Copy to take the text-shadow line.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'text-shadow হলো এমন CSS প্রপার্টি যা লেখার পেছনে তার একটি নকল আঁকে — অফসেট দিয়ে সরানো, ব্লার দিয়ে নরম করা। box-shadow-এর মতো এর কোনো স্প্রেড মান নেই।', en: 'A CSS property that draws a copy of the text behind it, moved by an offset and softened by a blur. Unlike box-shadow it has no spread value.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'শূন্য অফসেটে ব্লার দিলে আভা (glow) হয়। অল্প অফসেটে কম ব্লার দিলে পরিষ্কার ড্রপ শ্যাডো হয়, যা ব্যস্ত পটভূমির উপর লেখাকে ভাসিয়ে তোলে।', en: 'Zero offsets with a blur make a glow. A small offset with little blur gives a crisp drop shadow that lifts text off a busy background.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'একাধিক ছায়া কি স্তরে সাজানো যায়?', en: 'Can I stack several shadows?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'এই টুল একটি ছায়া বানায়। মেলাতে প্রতিটি মান কপি করে একটি text-shadow প্রপার্টিতে কমা দিয়ে আলাদা করে লিখুন।', en: 'This tool makes one shadow. To combine, copy each value and separate them with commas in one text-shadow property.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ছায়া কি পড়া সহজ করে?', en: 'Does a shadow help readability?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ছবি আর ব্যস্ত পটভূমিতে পারে। তবে এটি WCAG কনট্রাস্ট হিসাবে গোনা হয় না, তাই লেখা আর পটভূমি কনট্রাস্ট চেকার দিয়ে যাচাই করুন।', en: 'It can on photos and busy backgrounds. It does not count toward the WCAG contrast ratio, so still check the text and background with a contrast checker.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'প্রিভিউতে কোন ফন্ট ব্যবহার হয়?', en: 'Which fonts does the preview use?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'আপনার সিস্টেম ফন্ট, বোল্ডে। ছায়ার মান যেকোনো ফন্টেই একইভাবে কাজ করে।', en: 'Your system font, in bold. The shadow values work the same with any font.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

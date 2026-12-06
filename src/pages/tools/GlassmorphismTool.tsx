@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildGlassCss, glassStyle } from '../../lib/tools/glassmorphism';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -164,30 +164,6 @@ export function GlassmorphismTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'গ্লাসের রং বেছে নিন — সাদা ক্লাসিক পছন্দ; গাঢ় ডিজাইনে রঙিন গ্লাসও মানায়।', en: 'Pick a glass colour in Glassmorphism Generator. White is the classic choice; tinted glass works on dark designs.' })}</li>
-          <li>{t({ bn: 'স্বচ্ছতা, ব্লার আর বর্ডার ঠিক করুন — বেশি ব্লার ব্যস্ত পটভূমি লুকায়; হালকা বর্ডার কিনারায় আলো ধরে।', en: 'Adjust transparency, blur and border. More blur hides busy backgrounds; a faint border catches the light at the edges.' })}</li>
-          <li>{t({ bn: 'CSS কপি করুন — Copy বোতামে পুরো ব্লকটি নিয়ে কার্ডের স্টাইলে বসান।', en: 'Copy the CSS. Press Copy and paste the block into your card style.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'গ্লাসমরফিজম এমন একটি স্টাইল যেখানে কার্ড দেখতে রঙিন পটভূমির উপর রাখা ফ্রস্টেড গ্লাসের মতো লাগে। এর ভিত্তি আধা-স্বচ্ছ ভরাট আর CSS backdrop-filter ব্লার।', en: 'A style where cards look like frosted glass laid over a colourful background. It relies on a semi-transparent fill and the CSS backdrop-filter blur.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'backdrop-filter এলিমেন্টটিকে নয়, তার পেছনে যা আছে সেটিকে ঝাপসা করে। টুলটি পুরোনো Safari-এর জন্য -webkit- প্রিফিক্সসহ লাইনটিও লেখে। পটভূমি, ব্লার, বর্ডার, গোল আর ছায়া — সব এক ব্লকে পাওয়া যায়।', en: 'A CSS property that blurs what is behind an element, not the element itself. The tool also writes the -webkit- prefixed line for older Safari. Background, blur, prefixed blur, border, radius and shadow come in one block.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার পেজে ব্লার দেখা যায় না কেন?', en: 'Why does the blur not show on my page?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কার্ডের পেছনে রঙিন কিছু থাকতে হবে। সমতল পটভূমিতে ফ্রস্টেড গ্লাস শুধু হালকা রঙের মতো দেখায়।', en: 'There must be something colourful behind the card. On a plain background, frosted glass looks like a flat tint.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি সবার জন্য ব্যবহারযোগ্য?', en: 'Is it accessible?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'তখনই, যখন কার্ডের লেখার সঙ্গে তার পেছনের ঝাপসা পটভূমির যথেষ্ট কনট্রাস্ট থাকে। কনট্রাস্ট চেকার দিয়ে যাচাই করুন।', en: 'Only if the text on it has enough contrast against the blurred background behind it. Check with a contrast checker.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'backdrop-filter কি সব জায়গায় চলে?', en: 'Does backdrop-filter work everywhere?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Chrome, Edge, Firefox আর Safari-এর বর্তমান সংস্করণে চলে। পুরোনো ব্রাউজারে শুধু আধা-স্বচ্ছ রংটুকু দেখায়।', en: 'It works in current versions of Chrome, Edge, Firefox and Safari. Older browsers simply show the semi-transparent colour.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

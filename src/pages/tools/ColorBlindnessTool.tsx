@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { simulatePixels, BLINDNESS_TYPES, type BlindnessType } from '../../lib/tools/colorBlindness';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -177,31 +177,6 @@ export function ColorBlindnessTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'ছবি দিন — JPG, PNG, WebP বা GIF ছাড়ুন, যেমন স্ক্রিনশট বা চার্ট।', en: 'Add an image to Color Blindness Simulator. Drop a JPG, PNG, WebP or GIF, such as a screenshot or chart.' })}</li>
-          <li>{t({ bn: 'সবচেয়ে বড় পাশ বেছে নিন — বড় ছবি আগে এই সাইজে ছোট করা হয় যাতে চারটি সংস্করণ দ্রুত বানানো যায়। সব পিক্সেল রাখতে Full size নিন।', en: 'Choose the largest side. Big photos are scaled down to this size first so the four versions are made quickly. Pick Full size to keep every pixel.' })}</li>
-          <li>{t({ bn: 'Simulate চাপুন আর তুলনা করুন — চারটি প্রিভিউ আসবে। যেকোনোটি ডাউনলোড করুন।', en: 'Press Simulate and compare. Four previews appear. Download any of them.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'প্রোটানোপিয়া আর ডিউটেরানোপিয়ায় লাল বা সবুজ শঙ্কু থাকে না — লাল আর সবুজ আলাদা করা কঠিন হয়ে যায়। লাল-সবুজ বর্ণান্ধতা প্রায় ১২ জন পুরুষের মধ্যে ১ জন আর ২০০ জন নারীর মধ্যে ১ জনের থাকে।', en: 'Missing red or green cones. Reds and greens become hard to tell apart. Red-green colour blindness affects roughly 1 in 12 men and 1 in 200 women.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'ট্রাইটানোপিয়ায় নীল শঙ্কু থাকে না — নীল আর সবুজ, আর হলুদ আর গোলাপি গুলিয়ে যায়। অ্যাক্রোমাটোপসিয়ায় কোনো রংই দেখা যায় না, শুধু আলো আর অন্ধকার।', en: 'Tritanopia is missing blue cones, which confuses blues with greens and yellows with pinks. Achromatopsia is seeing no colour at all, only light and dark.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'প্রতিটি পিক্সেল লিনিয়ার আলোতে বদলে Machado, Oliveira আর Fernandes (2009)-এর পূর্ণ-মাত্রার ম্যাট্রিক্স দিয়ে পাঠানো হয়। অ্যাক্রোমাটোপসিয়ায় সাধারণ লুমিন্যান্স ওজন ব্যবহার করা হয়। চার্ট আর মানচিত্র যাচাই করুন — লাল আর সবুজ একরকম দেখালেও কিংবদন্তি বা রঙের স্কেল কাজ করে কি না দেখুন।', en: 'Each pixel is converted to linear light and passed through the full-severity matrices from Machado, Oliveira and Fernandes (2009). Achromatopsia uses the standard luminance weights. Check charts and maps — see whether a legend or colour scale still works when red and green look alike.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটি কি ঠিক বর্ণান্ধ ব্যক্তি যা দেখেন তাই?', en: 'Is this exactly what a colour blind person sees?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'প্রতিটি ধরনের সবচেয়ে শক্ত রূপের কাছাকাছি মডেল। অনেকেরই হালকা রূপ থাকে, তাই ফলাফলকে সবচেয়ে খারাপ অবস্থা ধরে নিন।', en: 'It is a close model of the strongest form of each type. Many people have a milder form, so treat the results as the worst case.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্বচ্ছতা কেমন থাকে?', en: 'What about transparency?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'স্বচ্ছ জায়গাগুলো স্বচ্ছই থাকে; শুধু রংগুলো বদলায়।', en: 'Transparent areas keep their transparency; only the colours are changed.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'অ্যানিমেটেড GIF কি চলে?', en: 'Does it work for animated GIFs?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'শুধু প্রথম ফ্রেমটি ব্যবহার করা হয়, আর আউটপুট হয় স্থির PNG।', en: 'Only the first frame is used, and the output is a still PNG.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

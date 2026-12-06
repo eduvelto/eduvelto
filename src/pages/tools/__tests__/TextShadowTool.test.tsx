@@ -5,6 +5,8 @@
 // renders (input + options panel + run button) in bn AND en, and
 // that the empty state shows no bogus result. The conversion logic
 // is covered by the lib tests; this file covers the UI wiring only.
+// Info sections (How-to / About / FAQ) moved to toolsMetaDetails.ts
+// (coordinator #7) — they render via ToolPageSections, not here.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -54,11 +56,9 @@ describe('TextShadowTool rendered HTML', () => {
     expect(html).toContain('id="textshadow-text"');
     expect(html).toContain('ছায়ার রং');
     expect(html).toContain('CSS কপি করুন');
-    expect(html).toContain('একাধিক ছায়া কি স্তরে সাজানো যায়?');
+    expect(html).not.toContain('একাধিক ছায়া কি স্তরে সাজানো যায়?');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
     expect(html).toContain('সেটিংস ঠিক করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
   });
 
   it('empty state shows no result', async () => {
@@ -73,11 +73,9 @@ describe('TextShadowTool rendered HTML', () => {
     expect(html).toContain('Set the offset, blur, colour and opacity of a text shadow');
     expect(html).toContain('Shadow colour');
     expect(html).toContain('Copy CSS');
-    expect(html).toContain('Can I stack several shadows?');
+    expect(html).not.toContain('Can I stack several shadows?');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).toContain('Set your options');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
     expect(html).not.toContain('CSS কপি করুন');
   });
 });

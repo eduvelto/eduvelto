@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { generateShades, shadesToCss, SHADE_STEPS, type ShadeStep } from '../../lib/tools/colorShades';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -152,30 +152,6 @@ export function ColorShadesTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'বেজ রং বেছে নিন — পিকার থেকে নিন বা হেক্স কোড বসান।', en: 'Pick a base colour in Color Shades Generator. Use the picker or paste a hex code.' })}</li>
-          <li>{t({ bn: 'বেজ রং কোন ধাপে থাকবে তা ঠিক করুন — ৫০০-এ রাখুন, বা হালকা রং হলে নিচে, গাঢ় রং হলে উপরে নিন। ভেরিয়েবলের নাম দিন।', en: 'Choose where it sits. Keep it at 500, or move it lower for a light colour and higher for a dark one. Give the scale a name for the variables.' })}</li>
-          <li>{t({ bn: 'স্কেল কপি করুন — যেকোনো সোয়াচে চাপ দিলে তার হেক্স কপি হয়, বা Copy as CSS দিয়ে এগারোটি ধাপ একসাথে নিন।', en: 'Copy the scale. Click any swatch for its hex code, or press Copy CSS for all eleven.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'টিন্ট হলো সাদার দিকে মেশানো রং, শেড হলো কালোর দিকে মেশানো রং। ডিজাইন সিস্টেমে সাধারণত দুটোরই নম্বর দেওয়া সেট থাকে — ৫০ (প্রায় সাদা) থেকে ৯৫০ (প্রায় কালো)।', en: 'A tint is a colour mixed toward white and a shade is mixed toward black. A design system usually keeps a numbered set of both, from 50 (almost white) to 950 (almost black).' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'OKLCH হালকা-গাঢ় মাপে চোখ যেভাবে দেখে সেভাবে, তাই ধাপগুলো সমান দূরত্বের মনে হয়। টুলটি রংটির আভা (hue) ধরে রাখে, সাদা ও কালোর কাছে রঙিন ভাব কমিয়ে দেয়, আর পর্দায় দেখানো যায় না এমন রংকে সীমার ভেতরে টেনে আনে। বেজ রং বেছে নেওয়া ধাপে হুবহু থাকে, তাই স্কেলে আপনার ব্র্যান্ডের আসল রংটিই থাকে।', en: 'OKLCH measures lightness the way eyes see it, so the steps look evenly spaced. The tool keeps the hue, eases off the colourfulness near white and black, and pulls any colour a screen cannot show back into range. The base sits unchanged at the step you pick, so the brand colour in your scale is the real one.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এগুলো কি Tailwind-এর রংগুলোর মতোই?', en: 'Are these the same as the Tailwind colours?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: '৫০ থেকে ৯৫০ নম্বর আর হালকা-গাঢ়র ধারা একই রকম, কিন্তু এগুলো আপনার রং থেকে বানানো, তাই Tailwind-এর তৈরি প্যালেটের সঙ্গে হুবহু মিলবে না।', en: 'They follow the same 50 to 950 numbering and a similar lightness curve, but they are generated from your colour, so they will not match the built-in Tailwind palette exactly.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'সবচেয়ে হালকা ধাপগুলো ধূসর দেখায় কেন?', en: 'Why do the lightest steps look greyer?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'খুব হালকা আর খুব গাঢ় রং পর্দায় ততটা রঙিন হতে পারে না, তাই টুলটি আভা না বদলে রঙিন ভাব কমিয়ে sRGB সীমার ভেতরে রাখে।', en: 'Very light and very dark colours cannot be as vivid on a screen, so the tool lowers colourfulness there to stay inside the sRGB range rather than shifting the hue.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'Tailwind কনফিগে কি ব্যবহার করা যায়?', en: 'Can I use it for Tailwind config?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। হেক্স কোডগুলো থিমের colours অংশে বসান, বা CSS ভেরিয়েবলগুলো Tailwind 4-এর সঙ্গে সরাসরি ব্যবহার করুন।', en: 'Yes. Copy the hex codes into the colours section of your theme, or use the CSS variables directly with Tailwind 4.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

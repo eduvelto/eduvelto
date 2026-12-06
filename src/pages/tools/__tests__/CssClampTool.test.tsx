@@ -5,6 +5,8 @@
 // renders (input + options panel + run button) in bn AND en, and
 // that the empty state shows no bogus result. The conversion logic
 // is covered by the lib tests; this file covers the UI wiring only.
+// Info sections (How-to / About / FAQ) moved to toolsMetaDetails.ts
+// (coordinator #7) — they render via ToolPageSections, not here.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -54,11 +56,9 @@ describe('CssClampTool rendered HTML', () => {
     expect(html).toContain('id="clamp-minpx"');
     expect(html).toContain('CSS প্রপার্টি');
     expect(html).toContain('CSS কপি করুন');
-    expect(html).toContain('স্ক্রিন বড় হলে সাইজ কি ছোট হতে পারে?');
+    expect(html).not.toContain('স্ক্রিন বড় হলে সাইজ কি ছোট হতে পারে?');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
     expect(html).toContain('সেটিংস ঠিক করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
   });
 
   it('empty state shows no result', async () => {
@@ -73,11 +73,9 @@ describe('CssClampTool rendered HTML', () => {
     expect(html).toContain('Give a smallest and largest size');
     expect(html).toContain('CSS property');
     expect(html).toContain('Copy CSS');
-    expect(html).toContain('Can the size shrink as the screen grows?');
+    expect(html).not.toContain('Can the size shrink as the screen grows?');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).toContain('Set your options');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
     expect(html).not.toContain('CSS কপি করুন');
   });
 });

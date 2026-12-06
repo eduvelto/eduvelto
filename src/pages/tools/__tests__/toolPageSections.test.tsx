@@ -412,6 +412,49 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
   });
 });
 
+describe('design tools meta sections (6 Dec 2026, coordinator #7)', () => {
+  // The 8 design tools' sections moved out of the tool pages' inline
+  // blocks into toolsMetaDetails.ts — one About / How-to / FAQ set
+  // rendered by the shared shell (the inline copies duplicated the
+  // shell fallbacks: two About headings, two How-to headings live).
+  const CASES: Array<{ slug: string; titleEn: string; aboutBn: string; faqBn: string; faqEn: string; whyBn: string }> = [
+    { slug: 'color-shades-generator', titleEn: 'Color Shades Generator', aboutBn: 'টিন্ট হলো সাদার দিকে মেশানো রং', faqBn: 'এগুলো কি Tailwind-এর রংগুলোর মতোই?', faqEn: 'Are these the same as the Tailwind colours?', whyBn: 'এগারোটি ধাপ একসাথে' },
+    { slug: 'box-shadow-generator', titleEn: 'Box Shadow Generator', aboutBn: 'অফসেট ছায়াকে ডানে আর নিচে সরায়', faqBn: 'একাধিক ছায়া কি দেওয়া যায়?', faqEn: 'Can I add more than one shadow?', whyBn: 'স্লাইডার নাড়ালেই ছায়া লাইভ বদলায়' },
+    { slug: 'border-radius-generator', titleEn: 'Border Radius Generator', aboutBn: 'border-radius হলো সেই CSS প্রপার্টি', faqBn: 'বৃত্ত বানাবো কীভাবে?', faqEn: 'How do I make a circle?', whyBn: 'চার কোণা আলাদাভাবে' },
+    { slug: 'text-shadow-generator', titleEn: 'Text Shadow Generator', aboutBn: 'text-shadow হলো এমন CSS প্রপার্টি', faqBn: 'একাধিক ছায়া কি স্তরে সাজানো যায়?', faqEn: 'Can I stack several shadows?', whyBn: 'নিজের লেখায় ছায়া' },
+    { slug: 'css-clamp-generator', titleEn: 'CSS Clamp Generator', aboutBn: 'clamp() একটি CSS ফাংশন', faqBn: 'স্ক্রিন বড় হলে সাইজ কি ছোট হতে পারে?', faqEn: 'Can the size shrink as the screen grows?', whyBn: 'ব্রেকপয়েন্টে লাফ নেই' },
+    { slug: 'type-scale-generator', titleEn: 'Type Scale Generator', aboutBn: 'মডুলার স্কেল হলো ফন্ট সাইজের', faqBn: 'কোন অনুপাত বেছে নেব?', faqEn: 'Which ratio should I choose?', whyBn: 'নয়টি ধাপ একসাথে' },
+    { slug: 'glassmorphism-generator', titleEn: 'Glassmorphism Generator', aboutBn: 'গ্লাসমরফিজম এমন একটি স্টাইল', faqBn: 'আমার পেজে ব্লার দেখা যায় না কেন?', faqEn: 'Why does the blur not show on my page?', whyBn: 'পুরো ব্লক একসাথে' },
+    { slug: 'color-blindness-simulator', titleEn: 'Color Blindness Simulator', aboutBn: 'প্রোটানোপিয়া আর ডিউটেরানোপিয়ায়', faqBn: 'এটি কি ঠিক বর্ণান্ধ ব্যক্তি যা দেখেন তাই?', faqEn: 'Is this exactly what a colour blind person sees?', whyBn: 'চারটি ধরন একসাথে' },
+  ];
+  it.each(CASES)('real meta: $slug carries mirrored sections, 3 steps, 5 why, 3 FAQs, topics, no guides', async ({ slug, titleEn, aboutBn, faqBn, faqEn, whyBn }) => {
+    const meta = toolMetaFull(slug);
+    expect(meta).toBeDefined();
+    expect(meta?.titleEn).toBe(titleEn);
+    expect(meta?.howToStepsBn).toHaveLength(3);
+    expect(meta?.howToStepsEn).toHaveLength(3);
+    expect(meta?.whyBn).toHaveLength(5);
+    expect(meta?.whyEn).toHaveLength(5);
+    expect(meta?.faqs).toHaveLength(3);
+    expect(meta?.topicsBn?.length).toBeGreaterThan(0);
+    expect(meta?.topicsEn?.length).toBeGreaterThan(0);
+    expect(meta?.guideSlugs).toBeUndefined();
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
+    );
+    expect(html).toContain(aboutBn);
+    expect(html).toContain(faqBn);
+    expect(html).toContain(whyBn);
+    expect(html).toContain('প্রায়শই জিজ্ঞাসিত প্রশ্ন');
+    expect(html).toContain('দীর্ঘ সংস্করণ খুঁজছেন?');
+    const htmlEn = await renderWithLang('en', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
+    );
+    expect(htmlEn).toContain(faqEn);
+    expect(htmlEn).toContain('Frequently asked questions');
+  });
+});
+
 describe('ToolGuideCards cap (6 Dec 2026)', () => {
   it('renders at most 4 cards even with 5 matching guide slugs', async () => {
     const meta: FullToolMeta = {

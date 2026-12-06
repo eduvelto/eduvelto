@@ -5,6 +5,8 @@
 // renders (input + options panel + run button) in bn AND en, and
 // that the empty state shows no bogus result. The conversion logic
 // is covered by the lib tests; this file covers the UI wiring only.
+// Info sections (How-to / About / FAQ) moved to toolsMetaDetails.ts
+// (coordinator #7) — they render via ToolPageSections, not here.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -54,11 +56,9 @@ describe('ColorBlindnessTool rendered HTML', () => {
     expect(html).toContain('id="colorblind-input"');
     expect(html).toContain('সবচেয়ে বড় পাশ');
     expect(html).toContain('সিমুলেট করুন');
-    expect(html).toContain('এটি কি ঠিক বর্ণান্ধ ব্যক্তি যা দেখেন তাই?');
+    expect(html).not.toContain('এটি কি ঠিক বর্ণান্ধ ব্যক্তি যা দেখেন তাই?');
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
     expect(html).toContain('সেটিংস ঠিক করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
   });
 
   it('empty state shows no result', async () => {
@@ -73,11 +73,9 @@ describe('ColorBlindnessTool rendered HTML', () => {
     expect(html).toContain('See how an image looks with protanopia');
     expect(html).toContain('Largest side');
     expect(html).toContain('Simulate');
-    expect(html).toContain('Is this exactly what a colour blind person sees?');
+    expect(html).not.toContain('Is this exactly what a colour blind person sees?');
+    expect(html).not.toContain('Frequently asked questions');
     expect(html).toContain('Set your options');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
     expect(html).not.toContain('সিমুলেট করুন');
   });
 });

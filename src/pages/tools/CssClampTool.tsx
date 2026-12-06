@@ -7,7 +7,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
-import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildClamp, clampSizeAt, type ClampResult } from '../../lib/tools/cssClamp';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -152,30 +152,6 @@ export function CssClampTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'সাইজ দিন — পিক্সেলে সবচেয়ে ছোট আর সবচেয়ে বড় সাইজ।', en: 'Enter the sizes in CSS Clamp Generator. The smallest and largest size in pixels.' })}</li>
-          <li>{t({ bn: 'স্ক্রিন প্রস্থ দিন — প্রতিটি সাইজ কোন ভিউপোর্ট প্রস্থে প্রযোজ্য, আর আপনার রুট ফন্ট সাইজ।', en: 'Enter the screen widths. The viewport width where each size applies, and your root font size.' })}</li>
-          <li>{t({ bn: 'CSS লাইন কপি করুন — CSS সারির Copy বোতাম ব্যবহার করুন। ফাঁকা জায়গা বা অন্য মানের জন্য প্রপার্টির নাম বদলান।', en: 'Copy the CSS line. Use the Copy button on the CSS row. Change the property name for spacing or other values.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'clamp() একটি CSS ফাংশন যার তিনটি অংশ: সর্বনিম্ন, পছন্দের মান আর সর্বোচ্চ। ব্রাউজার পছন্দের মানটি ব্যবহার করে, কিন্তু কখনো সর্বনিম্নের নিচে বা সর্বোচ্চের উপরে যায় না।', en: 'A CSS function with three parts: a minimum, a preferred value and a maximum. The browser uses the preferred value but never goes below the minimum or above the maximum.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'পছন্দের মান rem আর vw মেশালে লেখা ব্রেকপয়েন্টে লাফ না দিয়ে স্ক্রিনের প্রস্থের সঙ্গে মসৃণভাবে বাড়ে। টুলটি আপনার জন্য ঢাল আর শুরুর বিন্দু হিসাব করে দেয়। rem অংশ পাঠকের ব্রাউজারের লেখার সাইজ মেনে চলে, যা শুধু vw মানত না।', en: 'When the preferred value mixes rem and vw, text grows smoothly with the screen width instead of jumping at breakpoints. The tool works out the slope and starting point for you. The rem parts respect the reader\'s browser text size, which vw alone would ignore.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'স্ক্রিন বড় হলে সাইজ কি ছোট হতে পারে?', en: 'Can the size shrink as the screen grows?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। সবচেয়ে বড় সাইজ সবচেয়ে ছোটটির চেয়ে ছোট করুন, টুলটি প্রস্থের সঙ্গে কমে এমন একটি clamp() লিখে দেবে।', en: 'Yes. Make the largest size smaller than the smallest and the tool writes a clamp() that decreases with width.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ফন্ট ছাড়াও কি ফাঁকা জায়গায় কাজ করে?', en: 'Does it work for spacing as well as fonts?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। CSS প্রপার্টি বদলে padding, gap বা যেকোনো দৈর্ঘ্যের প্রপার্টি নিন।', en: 'Yes. Change the CSS property to padding, gap or any length property.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'কোন ব্রাউজারে clamp() চলে?', en: 'Which browsers support clamp()?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'Chrome, Edge, Firefox আর Safari-এর সব বর্তমান সংস্করণে।', en: 'All current versions of Chrome, Edge, Firefox and Safari.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }
