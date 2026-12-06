@@ -457,6 +457,21 @@ import { UrlParserTool } from './tools/UrlParserTool';
 import { CurlToFetchTool } from './tools/CurlToFetchTool';
 import { GitignoreGeneratorTool } from './tools/GitignoreGeneratorTool';
 import { UnicodeInspectorTool } from './tools/UnicodeInspectorTool';
+// PrintxPDF data batch (6 Dec 2026, overnight build): 14 tools.
+import { CsvViewerTool } from './tools/CsvViewerTool';
+import { ExcelToJsonTool } from './tools/ExcelToJsonTool';
+import { JsonToYamlTool } from './tools/JsonToYamlTool';
+import { YamlToJsonTool } from './tools/YamlToJsonTool';
+import { JsonToXmlTool } from './tools/JsonToXmlTool';
+import { XmlToJsonTool } from './tools/XmlToJsonTool';
+import { CsvRemoveDuplicatesTool } from './tools/CsvRemoveDuplicatesTool';
+import { CsvColumnExtractorTool } from './tools/CsvColumnExtractorTool';
+import { CsvToSqlTool } from './tools/CsvToSqlTool';
+import { CsvToMarkdownTableTool } from './tools/CsvToMarkdownTableTool';
+import { JsonToTypescriptTool } from './tools/JsonToTypescriptTool';
+import { MockDataGeneratorTool } from './tools/MockDataGeneratorTool';
+import { JsonDiffTool } from './tools/JsonDiffTool';
+import { CsvToPdfTool } from './tools/CsvToPdfTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -898,6 +913,21 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'curl-to-fetch': CurlToFetchTool,
   'gitignore-generator': GitignoreGeneratorTool,
   'unicode-inspector': UnicodeInspectorTool,
+  // PrintxPDF data batch (6 Dec 2026, overnight build).
+  'csv-viewer': CsvViewerTool,
+  'excel-to-json': ExcelToJsonTool,
+  'json-to-yaml': JsonToYamlTool,
+  'yaml-to-json': YamlToJsonTool,
+  'json-to-xml': JsonToXmlTool,
+  'xml-to-json': XmlToJsonTool,
+  'csv-remove-duplicates': CsvRemoveDuplicatesTool,
+  'csv-column-extractor': CsvColumnExtractorTool,
+  'csv-to-sql': CsvToSqlTool,
+  'csv-to-markdown-table': CsvToMarkdownTableTool,
+  'json-to-typescript': JsonToTypescriptTool,
+  'mock-data-generator': MockDataGeneratorTool,
+  'json-diff': JsonDiffTool,
+  'csv-to-pdf': CsvToPdfTool,
 };
 
 const gridStyle: CSSProperties = {

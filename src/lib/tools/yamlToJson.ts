@@ -1,0 +1,21 @@
+// Eduvelto — YAML to JSON logic (Data batch, 6 Dec 2026, PrintxPDF
+// replication). Thin wrapper over the shared yamlData parser: YAML
+// maps, lists, nesting, comments, quoted strings, block text and
+// inline [lists] and {maps} become JSON. Problems are reported with
+// their line number; yes/no stay strings under YAML 1.2 core rules.
+
+import { parseYaml, YamlParseError } from './yamlData';
+
+export type YamlToJsonIndent = 2 | 4 | 0;
+
+export function convertYamlToJson(text: string, indent: YamlToJsonIndent = 2): string {
+  if (text.trim() === '') throw new Error('Empty input — paste some YAML first.');
+  let parsed: unknown;
+  try {
+    parsed = parseYaml(text);
+  } catch (err) {
+    if (err instanceof YamlParseError) throw err;
+    throw new Error(err instanceof Error ? err.message : 'Invalid YAML.');
+  }
+  return indent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
+}

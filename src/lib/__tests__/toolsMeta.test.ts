@@ -21,6 +21,7 @@ const ALLOWED_CATEGORIES = new Set([
   'teacher',
   'text',
   'developer',
+  'data',
   'utility',
   'video',
 ]);
@@ -30,19 +31,20 @@ function wordCount(text: string): number {
 }
 
 describe('TOOLS_META', () => {
-  it('has exactly 403 handwritten slugs plus every generated spec', () => {
-    // 403 handwritten (3 Dec 2026: 316 + 3 missing world-top tools
+  it('has exactly 417 handwritten slugs plus every generated spec', () => {
+    // 417 handwritten (3 Dec 2026: 316 + 3 missing world-top tools
     // batch 2 — zip maker, audio converter, daily horoscope — + 18 pi7
     // image tools, 5 Dec 2026 + calendar-maker, 5 Dec 2026 + 10 PDF
     // batch-1 tools, 5 Dec 2026 + 8 PDF batch-2 tools, 6 Dec 2026
     // + 5 step-5 tools + 4 canvas editors, 6 Dec 2026 + 8 final PDF
     // tools (convert trio + edit quintet), 6 Dec 2026 + 8 image tools,
     // 6 Dec 2026 + 9 files tools, 6 Dec 2026 + 6 text tools,
-    // 6 Dec 2026 + 7 developer tools, 6 Dec 2026) + the spec-driven
+    // 6 Dec 2026 + 7 developer tools, 6 Dec 2026 + 14 data tools,
+    // 6 Dec 2026) + the spec-driven
     // tools from the tools-generator — the count grows with
     // GENERATED_TOOL_SPECS, so a future batch needs no test edit. A dropped
-    // handwritten slug still fails here (403 is the handwritten baseline).
-    expect(TOOLS_META.length).toBe(403 + GENERATED_TOOL_SPECS.length);
+    // handwritten slug still fails here (417 is the handwritten baseline).
+    expect(TOOLS_META.length).toBe(417 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {
