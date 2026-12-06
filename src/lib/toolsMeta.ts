@@ -2133,7 +2133,8 @@ export const TOOLS_META: ToolMeta[] = [
   },
   // PrintxPDF design batch (6 Dec 2026) — scope change 6 Dec 07:05:
   // only placeholder-image-generator is wired (general utility); the
-  // other 8 design tools are CSS/designer-only, skipped-by-scope.
+  // Design batch (6 Dec 2026 wrap-up): the other 8 design tools, wired
+  // after the owner reversed the skipped-by-scope call.
   {
     slug: 'placeholder-image-generator',
     category: 'design',
@@ -2144,6 +2145,102 @@ export const TOOLS_META: ToolMeta[] = [
     crumbBn: 'প্লেসহোল্ডার ছবি জেনারেটর',
     crumbEn: 'Placeholder Image Generator',
     relatedSlugs: ['image-compressor', 'webp-converter', 'image-resizer'],
+    
+  },
+  {
+    slug: 'color-shades-generator',
+    category: 'design',
+    titleBn: 'কালার শেড জেনারেটর',
+    titleEn: 'Color Shades Generator',
+    descriptionBn: 'একটা বেজ রং থেকে ৫০–৯৫০ ধাপের শেড বানান — Tailwind-স্টাইল ভেরিয়েবলসহ, CSS কপি করে নিন।',
+    descriptionEn: 'Build 50–950 shade steps from one base colour, with Tailwind-style variables — copy the CSS.',
+    crumbBn: 'কালার শেড জেনারেটর',
+    crumbEn: 'Color Shades Generator',
+    relatedSlugs: ['color-converter', 'css-gradient-generator', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'box-shadow-generator',
+    category: 'design',
+    titleBn: 'বক্স শ্যাডো জেনারেটর',
+    titleEn: 'Box Shadow Generator',
+    descriptionBn: 'স্লাইডারে ছায়ার অফসেট, ব্লার আর ছড়ানো ঠিক করে box-shadow CSS বানান — লাইভ প্রিভিউসহ।',
+    descriptionEn: 'Tune shadow offset, blur and spread with sliders and copy the box-shadow CSS — with a live preview.',
+    crumbBn: 'বক্স শ্যাডো জেনারেটর',
+    crumbEn: 'Box Shadow Generator',
+    relatedSlugs: ['css-gradient-generator', 'border-radius-generator', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'border-radius-generator',
+    category: 'design',
+    titleBn: 'বর্ডার রেডিয়াস জেনারেটর',
+    titleEn: 'Border Radius Generator',
+    descriptionBn: 'চার কোণের গোলাকার ভাব ঠিক করে border-radius CSS বানান — px, % বা rem-এ, লাইভ প্রিভিউসহ।',
+    descriptionEn: 'Set each corner’s roundness and copy the border-radius CSS — in px, % or rem, with a live preview.',
+    crumbBn: 'বর্ডার রেডিয়াস জেনারেটর',
+    crumbEn: 'Border Radius Generator',
+    relatedSlugs: ['box-shadow-generator', 'css-clamp-generator', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'text-shadow-generator',
+    category: 'design',
+    titleBn: 'টেক্সট শ্যাডো জেনারেটর',
+    titleEn: 'Text Shadow Generator',
+    descriptionBn: 'নিজের লেখায় ছায়া বসিয়ে text-shadow CSS বানান — অফসেট, ব্লার আর রং ঠিক করে।',
+    descriptionEn: 'Add a shadow to your own text and copy the text-shadow CSS — set offset, blur and colours.',
+    crumbBn: 'টেক্সট শ্যাডো জেনারেটর',
+    crumbEn: 'Text Shadow Generator',
+    relatedSlugs: ['box-shadow-generator', 'fancy-text-generator', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'css-clamp-generator',
+    category: 'design',
+    titleBn: 'CSS ক্ল্যাম্প জেনারেটর',
+    titleEn: 'CSS Clamp Generator',
+    descriptionBn: 'ফ্লুইড সাইজের clamp() লাইন বানান — ছোট-বড় সাইজ আর ভিউপোর্ট দিয়ে, লাইভ প্রিভিউসহ।',
+    descriptionEn: 'Build a fluid-size clamp() line from min/max sizes and viewports — with a live preview.',
+    crumbBn: 'CSS ক্ল্যাম্প জেনারেটর',
+    crumbEn: 'CSS Clamp Generator',
+    relatedSlugs: ['type-scale-generator', 'px-to-rem-converter', 'border-radius-generator'],
+    
+  },
+  {
+    slug: 'type-scale-generator',
+    category: 'design',
+    titleBn: 'টাইপ স্কেল জেনারেটর',
+    titleEn: 'Type Scale Generator',
+    descriptionBn: 'বেজ সাইজ আর রেশিও থেকে টাইপ স্কেল বানান — টেবিল বা CSS ভেরিয়েবল হিসেবে নিন।',
+    descriptionEn: 'Build a type scale from a base size and ratio — take it as a table or CSS variables.',
+    crumbBn: 'টাইপ স্কেল জেনারেটর',
+    crumbEn: 'Type Scale Generator',
+    relatedSlugs: ['css-clamp-generator', 'px-to-rem-converter', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'glassmorphism-generator',
+    category: 'design',
+    titleBn: 'গ্লাসমরফিজম জেনারেটর',
+    titleEn: 'Glassmorphism Generator',
+    descriptionBn: 'ফ্রস্টেড গ্লাস কার্ডের CSS বানান — রং, অস্বচ্ছতা, ব্লার আর বর্ডার ঠিক করে।',
+    descriptionEn: 'Build frosted-glass card CSS — set colour, opacity, blur and border.',
+    crumbBn: 'গ্লাসমরফিজম জেনারেটর',
+    crumbEn: 'Glassmorphism Generator',
+    relatedSlugs: ['box-shadow-generator', 'border-radius-generator', 'placeholder-image-generator'],
+    
+  },
+  {
+    slug: 'color-blindness-simulator',
+    category: 'design',
+    titleBn: 'কালার ব্লাইন্ডনেস সিমুলেটর',
+    titleEn: 'Color Blindness Simulator',
+    descriptionBn: 'ছবি আপলোড করে দেখুন বর্ণান্ধতায় সেটা কেমন দেখায় — চার রকমের প্রিভিউসহ।',
+    descriptionEn: 'Upload an image and see how it looks with colour blindness — with four previews.',
+    crumbBn: 'কালার ব্লাইন্ডনেস সিমুলেটর',
+    crumbEn: 'Color Blindness Simulator',
+    relatedSlugs: ['image-compressor', 'image-filter', 'placeholder-image-generator'],
     
   },
   // ---- 10. Daily Life, Islamic & Utility Tools ----
