@@ -4091,6 +4091,17 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'How to combine several PDF files into one — file order, page ranges, rotation and keeping quality. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'Merge PDFs',
   },
+  // PDF guides (owner order 6 Dec 2026): PDF split guide.
+  '/guides/pdf-split-guide': {
+    title: 'PDF ভাগ করার নিয়ম | Eduvelto',
+    description:
+      'একটি PDF থেকে দরকারি পাতা আলাদা করে PDF বানানোর নিয়ম — পাতার পরিসর, প্রতি N পাতা, প্রতি পাতা আলাদা আর ZIP ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'PDF ভাগ করা',
+    titleEn: 'How to Split a PDF File | Eduvelto',
+    descriptionEn:
+      'How to split a PDF into smaller files — page ranges, every N pages, one file per page, and ZIP download. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Split a PDF',
+  },
   '/guides/cv-writing-freshers-guide': {
     title: 'CV লেখার নিয়ম — ফ্রেশারদের জন্য | Eduvelto',
     description:
@@ -5229,7 +5240,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // 2026: 56 guides; trust/content batch, 28 Nov 2026: 66 guides;
     // eleventh guide, 28 Nov 2026: 67 guides; finish batches A + B,
     // 28 Nov 2026: 77 guides):
-    // the hub lists the 78 public guides, the two real lessons and
+    // the hub lists the 79 public guides, the two real lessons and
     // the BCS English practice hub — the same links the page renders,
     // in the same order.
     jsonLd.push({
@@ -5654,72 +5665,78 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'ListItem',
           position: 70,
+          name: lang === 'bn' ? 'PDF ভাগ করার নিয়ম' : 'How to Split a PDF File',
+          url: `${SITE_URL}/${lang}/guides/pdf-split-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 71,
           name: lang === 'bn' ? 'CV লেখার নিয়ম — ফ্রেশারদের জন্য' : 'How to Write a CV — For Freshers',
           url: `${SITE_URL}/${lang}/guides/cv-writing-freshers-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 71,
+          position: 72,
           name: lang === 'bn' ? 'Cover Letter লেখার নিয়ম' : 'How to Write a Cover Letter',
           url: `${SITE_URL}/${lang}/guides/cover-letter-writing-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 72,
+          position: 73,
           name: lang === 'bn' ? 'টাইপিং স্পিড বাড়ানোর উপায়' : 'How to Increase Your Typing Speed',
           url: `${SITE_URL}/${lang}/guides/typing-speed-improve-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 73,
+          position: 74,
           name: lang === 'bn' ? 'চক্রবৃদ্ধি সুদ হিসাবের নিয়ম' : 'How to Calculate Compound Interest',
           url: `${SITE_URL}/${lang}/guides/compound-interest-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 74,
+          position: 75,
           name: lang === 'bn' ? 'ছাড় ও ভ্যাট হিসাবের নিয়ম — দাম, লাভ ও মার্জিন' : 'Discount & VAT Calculation Rules — Price, Profit & Margin',
           url: `${SITE_URL}/${lang}/guides/discount-vat-profit-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 75,
+          position: 76,
           name: lang === 'bn' ? 'ছবি ছোট ও resize করার নিয়ম — কম্প্রেস ও আকার বদলানো' : 'How to Compress & Resize Images — Smaller Files, Right Size',
           url: `${SITE_URL}/${lang}/guides/image-compress-resize-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 76,
+          position: 77,
           name: lang === 'bn' ? 'শতকরা হিসাবের নিয়ম — শতাংশ, দশমিক ও ভগ্নাংশ' : 'Percentage Calculation Rules — Percent, Decimal & Fraction',
           url: `${SITE_URL}/${lang}/guides/percentage-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 77,
+          position: 78,
           name: lang === 'bn' ? 'BMR/TDEE — দিনে কত ক্যালরি দরকার' : 'BMR/TDEE — How Many Calories You Need in a Day',
           url: `${SITE_URL}/${lang}/guides/bmr-tdee-calorie-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 78,
+          position: 79,
           name: lang === 'bn' ? 'ডিজিটাল স্বাক্ষর বানানো ও ব্যবহারের নিয়ম' : 'How to Make & Use a Digital Signature',
           url: `${SITE_URL}/${lang}/guides/digital-signature-maker-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 79,
+          position: 80,
           name: lang === 'bn' ? 'টেন্স — পাঠ' : 'Tense — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-tense`,
         },
         {
           '@type': 'ListItem',
-          position: 80,
+          position: 81,
           name: lang === 'bn' ? 'প্রিপোজিশন — পাঠ' : 'Preposition — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-preposition`,
         },
         {
           '@type': 'ListItem',
-          position: 81,
+          position: 82,
           name: lang === 'bn' ? 'বিসিএস ইংরেজি অনুশীলন' : 'BCS English Practice',
           url: `${SITE_URL}/${lang}/jobs/bcs/practice/english`,
         },

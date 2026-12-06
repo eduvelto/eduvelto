@@ -1380,6 +1380,32 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
+  // PDF guides (owner order 6 Dec 2026): PDF split guide — split
+  // behaviour from PdfSplitterTool (4 modes, page ranges, ZIP, split-pages.pdf).
+  {
+    slug: 'pdf-split-guide',
+    path: '/guides/pdf-split-guide',
+    titleBn: 'PDF ভাগ করার নিয়ম',
+    titleEn: 'How to Split a PDF File',
+    crumbBn: 'PDF ভাগ করা',
+    category: 'pdf',
+    descriptionBn:
+      'একটি PDF থেকে দরকারি পাতা আলাদা করে PDF বানানোর নিয়ম — পাতার পরিসর, প্রতি N পাতা, প্রতি পাতা আলাদা আর ZIP ডাউনলোড।',
+    descriptionEn:
+      'How to split a PDF into smaller files — page ranges, every N pages, one file per page, and ZIP download.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-06',
+    needsReview: [],
+    links: [
+      { to: '/tools/pdf-splitter', bn: 'PDF ভাগ করা', en: 'PDF Splitter' },
+      { to: '/tools/pdf-merger', bn: 'PDF একত্র করা', en: 'PDF Merger' },
+      { to: '/tools/pdf-page-remover', bn: 'পিডিএফ পাতা রিমুভার', en: 'PDF Page Remover' },
+      { to: '/tools/pdf-compressor', bn: 'PDF কম্প্রেসর', en: 'PDF Compressor' },
+      { to: '/guides/pdf-merge-guide', bn: 'PDF ফাইল একত্র করার নিয়ম', en: 'How to Merge PDF Files' },
+      { to: '/guides/safe-pdf-usage-guide', bn: 'নিরাপদে PDF ব্যবহারের নিয়ম', en: 'Safe PDF Usage Rules' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
   {
     slug: 'cv-writing-freshers-guide',
     path: '/guides/cv-writing-freshers-guide',

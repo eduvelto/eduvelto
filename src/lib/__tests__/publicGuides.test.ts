@@ -16,11 +16,13 @@
 // B (6–10): discount/VAT, image compress+resize, percentage,
 // BMR/TDEE, digital signature.
 //
-// EXTENDED 6 Dec 2026, PDF guides (owner order): 78 guides —
+// EXTENDED 6 Dec 2026, PDF guides (owner order): 79 guides —
 // PDF merge guide at /guides/pdf-merge-guide, 700+ words in
-// Bangla AND English, grounded in PdfMergerTool's behaviour.
+// Bangla AND English, grounded in PdfMergerTool's behaviour;
+// PDF split guide at /guides/pdf-split-guide, 700+ words in
+// Bangla AND English, grounded in PdfSplitterTool's behaviour.
 //
-// The 78 guides are static public data, so the tests guard what
+// The 79 guides are static public data, so the tests guard what
 // matters most: exactly 35 guides with unique slugs/paths, 400–700
 // words each (pinned to the content pack's counts), every internal
 // link pointing at a real route, the draft status never claimed as
@@ -41,9 +43,9 @@ import { PUBLIC_GUIDE_BODIES } from '../publicGuideBodies';
 import { PUBLIC_GUIDE_META } from '../publicGuideMeta';
 
 describe('public guides — meta/body split (25 Nov 2026, entry-chunk budget)', () => {
-  it('meta + bodies cover the same 78 slugs as the joined PUBLIC_GUIDES', () => {
-    expect(PUBLIC_GUIDE_META).toHaveLength(78);
-    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(78);
+  it('meta + bodies cover the same 79 slugs as the joined PUBLIC_GUIDES', () => {
+    expect(PUBLIC_GUIDE_META).toHaveLength(79);
+    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(79);
     const slugs = PUBLIC_GUIDES.map((g) => g.slug);
     expect(PUBLIC_GUIDE_META.map((m) => m.slug).sort()).toEqual([...slugs].sort());
     expect(Object.keys(PUBLIC_GUIDE_BODIES).sort()).toEqual([...slugs].sort());
@@ -244,6 +246,8 @@ const REAL_ROUTES = new Set([
   '/guides/pdf-compress-guide',
   // PDF guides (owner order 6 Dec 2026): PDF merge guide.
   '/guides/pdf-merge-guide',
+  // PDF guides (owner order 6 Dec 2026): PDF split guide.
+  '/guides/pdf-split-guide',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',
@@ -268,6 +272,7 @@ const REAL_ROUTES = new Set([
   '/tools/pdf-merger',
   '/tools/pdf-compressor',
   '/tools/pdf-page-reorder',
+  '/tools/pdf-page-remover',
   '/tools/image-to-pdf',
   '/tools/loan-emi-calculator',
   '/tools/mortgage-calculator',
@@ -299,11 +304,11 @@ const REAL_ROUTES = new Set([
 ]);
 
 describe('public guides', () => {
-  it('has exactly the 78 guides, with unique slugs, paths and titles', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(78);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(78);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(78);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(78);
+  it('has exactly the 79 guides, with unique slugs, paths and titles', () => {
+    expect(PUBLIC_GUIDES).toHaveLength(79);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(79);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(79);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(79);
     for (const g of PUBLIC_GUIDES) {
       // Old guides live at /learn/<slug>; Phase 2 Study Guides at /guides/<slug>.
       expect(g.path).toBe(
@@ -325,7 +330,7 @@ describe('public guides', () => {
   });
 
   it('Phase 2 Study Guides are 700+ words in Bangla AND English', () => {
-    expect(PHASE2_GUIDES).toHaveLength(37);
+    expect(PHASE2_GUIDES).toHaveLength(38);
     for (const g of PHASE2_GUIDES) {
       expect(publicGuideWordCount(g), `${g.slug} Bn words`).toBeGreaterThanOrEqual(700);
       expect(publicGuideWordCountEn(g), `${g.slug} En words`).toBeGreaterThanOrEqual(700);
@@ -548,7 +553,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     'bcs-science-ict-preparation',
   ];
 
-  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 3, Tools 10, Finance 3, Health 2', () => {
+  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 4, Tools 10, Finance 3, Health 2', () => {
     const counts = new Map<string, number>();
     for (const g of PHASE2_GUIDES) counts.set(g.category!, (counts.get(g.category!) ?? 0) + 1);
     expect(Object.fromEntries(counts)).toEqual({
@@ -558,18 +563,19 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       ntrca: 2,
       admission: 4,
       nctb: 3,
-      pdf: 3,
+      pdf: 4,
       tools: 10,
       finance: 3,
       health: 2,
     });
   });
 
-  it('PDF category (6 Dec 2026, guides-hub item): the three PDF guides sit in their own category, not tools', () => {
+  it('PDF category (6 Dec 2026, guides-hub item): the four PDF guides sit in their own category, not tools', () => {
     const pdfGuides = PHASE2_GUIDES.filter((g) => g.category === 'pdf');
     expect(pdfGuides.map((g) => g.slug).sort()).toEqual([
       'pdf-compress-guide',
       'pdf-merge-guide',
+      'pdf-split-guide',
       'safe-pdf-usage-guide',
     ]);
     for (const g of pdfGuides) {
