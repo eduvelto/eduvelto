@@ -3,9 +3,9 @@
 // align-image-compressor.md: the entry had NO below-the-fold
 // sections at all — this asserts the full new set exists.
 import { describe, expect, it } from 'vitest';
-import { TOOLS_META } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
-const meta = TOOLS_META.find((m) => m.slug === 'image-compressor');
+const meta = toolMetaFull('image-compressor');
 
 describe('align-image-compressor', () => {
   it('has the aligned meta entry', () => {

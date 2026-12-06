@@ -17,6 +17,8 @@
     "generate:verified-chunks": "node scripts/generate-verified-question-chunks.mjs",
     "generate:practice-chunks": "node scripts/generate-practice-question-chunks.mjs",
     "generate:academic-map": "node scripts/generate-academic-map.mjs",
+    "generate:va-slim": "node scripts/generate-va-slim.mjs",
+    "generate:academic-chapters-slim": "node scripts/generate-academic-chapters-slim.mjs",
     "build:pages": "npm run generate:verified-chunks && npm run generate:practice-chunks && npm run generate:academic-map && npm run build && npm run prerender:slices && node scripts/check-dist-size.mjs",
     "backup": "node scripts/backup-firestore.mjs",
     "audit": "node scripts/audit-site.mjs"

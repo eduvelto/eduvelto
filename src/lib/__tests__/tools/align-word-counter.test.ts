@@ -5,9 +5,9 @@
 // No matching Eduvelto guide exists, so guideSlugs stays empty and
 // the shell's guides line links to the /bn/guides hub instead.
 import { describe, expect, it } from 'vitest';
-import { TOOLS_META } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
-const entry = TOOLS_META.find((m) => m.slug === 'word-counter');
+const entry = toolMetaFull('word-counter');
 
 describe('word-counter aligned meta', () => {
   it('exists', () => {

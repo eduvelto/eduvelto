@@ -29,7 +29,8 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import type { HowToImage, ToolFaq, ToolMeta } from '../../lib/toolsMeta';
+import type { HowToImage, ToolFaq } from '../../lib/toolsMeta';
+import type { FullToolMeta } from '../../lib/toolsMetaDetails';
 import { PUBLIC_GUIDE_META } from '../../lib/publicGuideMeta';
 import { langUrl } from '../../lib/langRouting';
 
@@ -261,7 +262,9 @@ export function ToolPageHeader({
 // single accent — no dark page background, no oversized display
 // type, no orange, nothing copied from their cards.
 //
-// Content comes from the OPTIONAL fields on ToolMeta (toolsMeta.ts).
+// Content comes from the OPTIONAL fields on FullToolMeta
+// (toolsMetaDetails.ts — the heavy half, split out of toolsMeta.ts
+// 6 Dec 2026 so the first-paint bundle stays slim).
 // Fallbacks when a tool has no content yet: About = the tool
 // description; why-in-browser = the universal bullets below;
 // how-to = the shell's 1-2-3 steps; FAQ and guide cards are
@@ -581,7 +584,7 @@ function howToImageCaption(image: HowToImage, bn: boolean): string | undefined {
 export function ToolPageNav({
   meta,
 }: {
-  meta: ToolMeta;
+  meta: FullToolMeta;
 }) {
   const { t, lang } = useLanguage();
   const bn = lang === 'bn';
@@ -636,7 +639,7 @@ export function ToolPageSections({
   meta,
   kind,
 }: {
-  meta: ToolMeta;
+  meta: FullToolMeta;
   kind: 'file' | 'form';
 }) {
   const { t, lang } = useLanguage();
@@ -823,7 +826,7 @@ export function ToolPageSections({
  *  exists (meta.guideSlugs, looked up in PUBLIC_GUIDE_META). No
  *  match → renders nothing. Cards link to /guides/<slug>.
  *  At most 4 cards (6 Dec 2026, owner video gap-fix). */
-export function ToolGuideCards({ meta }: { meta: ToolMeta }) {
+export function ToolGuideCards({ meta }: { meta: FullToolMeta }) {
   const { t, lang } = useLanguage();
   const guides = (meta.guideSlugs ?? [])
     .map((slug) => PUBLIC_GUIDE_META.find((g) => g.slug === slug))

@@ -3,9 +3,9 @@
 // align-pdf-compressor.md: distinct what-it-does subsections, the
 // how-to screenshot entry, guide slugs, carried-over lists, topics.
 import { describe, expect, it } from 'vitest';
-import { TOOLS_META } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
-const meta = TOOLS_META.find((m) => m.slug === 'pdf-compressor');
+const meta = toolMetaFull('pdf-compressor');
 
 describe('align-pdf-compressor', () => {
   it('has the aligned meta entry', () => {

@@ -5,9 +5,9 @@
 // guide card and the single how-to screenshot. The copy claims
 // PNG + SVG only (no A4 PDF export) — matching the tool.
 import { describe, expect, it } from 'vitest';
-import { TOOLS_META } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
-const entry = TOOLS_META.find((m) => m.slug === 'qr-code-generator');
+const entry = toolMetaFull('qr-code-generator');
 
 describe('qr-code-generator aligned meta', () => {
   it('exists', () => {

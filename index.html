@@ -92,9 +92,16 @@
          is real and stands. The AdSlot loader's double-load guard
          (loadAdsenseScript returns early if a pagead2 adsbygoogle.js
          script already exists) prevents double-loading — do not remove
-         the runtime loader. -->
+         the runtime loader.
+         6 Dec 2026 — PERFORMANCE (owner: the site loads too slowly):
+         the static tag is REMOVED — it downloaded adsbygoogle.js on
+         every page before first paint, competing with the app bundle.
+         The library now loads deferred from src/main.tsx, after the
+         page's load event (idle callback) — same verification load,
+         only later — or earlier via the gated AdSlot loader when a
+         real slot mounts. The meta tag above stays, Auto ads stays
+         OFF, ADS_MASTER_ENABLED gating is unchanged. -->
     <meta name="google-adsense-account" content="ca-pub-6571267788512484" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6571267788512484" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="root">

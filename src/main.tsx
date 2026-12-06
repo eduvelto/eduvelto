@@ -8,6 +8,7 @@ import { AuthProvider } from './lib/auth';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './lib/theme';
 import { isNativeApp } from './lib/isNativeApp';
+import { ADSENSE_CLIENT_ID } from './lib/ads';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Service worker registration is BROWSER-ONLY (app audit, 24 Nov 2026,
@@ -30,6 +31,56 @@ if (!isNativeApp()) {
       registerSW({ immediate: true });
     })
     .catch(() => undefined);
+}
+
+// AdSense library — DEFERRED (6 Dec 2026, performance work). The
+// static <script> in index.html used to load adsbygoogle.js on every
+// page before first paint, competing with the app bundle for
+// bandwidth and main-thread time. It now loads only after the page's
+// load event (idle callback, 2s timeout), or earlier when an AdSlot
+// mounts with state 'ad' via the gated loader in AdSlot.tsx —
+// whichever comes first. The google-adsense-account meta tag stays
+// in index.html; Auto ads stays OFF; ADS_MASTER_ENABLED gating is
+// unchanged (this injection is the same ungated verification load
+// the static tag used to do, only later). The double-load guard
+// mirrors AdSlot's loadAdsenseScript, so the two paths never load
+// the library twice.
+function injectDeferredAdsense(): void {
+  if (typeof document === 'undefined') return;
+  if (
+    document.querySelector(
+      'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
+    )
+  ) {
+    return;
+  }
+  // The static tag hardcoded this publisher ID; the build env
+  // (VITE_ADSENSE_CLIENT_ID) is the primary source — fall back to
+  // the hardcoded ID so the verification load still happens if the
+  // env is ever unset.
+  const clientId = ADSENSE_CLIENT_ID || 'ca-pub-6571267788512484';
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
+  script.crossOrigin = 'anonymous';
+  document.head.appendChild(script);
+}
+
+if (typeof window !== 'undefined') {
+  const scheduleDeferredAdsense = (): void => {
+    const idle = (
+      window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
+      }
+    ).requestIdleCallback;
+    if (idle) idle(injectDeferredAdsense, { timeout: 2000 });
+    else setTimeout(injectDeferredAdsense, 1500);
+  };
+  if (document.readyState === 'complete') {
+    scheduleDeferredAdsense();
+  } else {
+    window.addEventListener('load', scheduleDeferredAdsense);
+  }
 }
 
 // hydrateRoot evaluation (Phase 2b, 25 Nov 2026 — DECIDED: keep

@@ -30,7 +30,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, LinkButton } from '../components/ui';
-import { resolveToolSlug, toolBySlug } from '../lib/toolsMeta';
+import { resolveToolSlug } from '../lib/toolsMeta';
+import { toolMetaFull } from '../lib/toolsMetaDetails';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolGuideBySlug, toolGuideSectionsBySlug } from '../lib/toolsGuides';
 import { faqPageJsonLd, relatedToolsFor } from '../lib/toolSeo';
@@ -107,7 +108,10 @@ export default function ToolsDetailPage() {
   if (slug && resolveToolSlug(slug) !== slug) {
     return <Navigate to={langUrl(`/tools/${resolveToolSlug(slug)}`, lang)} replace />;
   }
-  const meta = slug ? toolBySlug(slug) : undefined;
+  // Full meta (6 Dec 2026, performance split): the slim registry
+  // entry plus the page-section details from toolsMetaDetails.ts.
+  // The slim toolBySlug alone would lose About / How-to / FAQ.
+  const meta = slug ? toolMetaFull(slug) : undefined;
 
   if (!meta) {
     return (

@@ -6,9 +6,9 @@
 // could not be fetched (SPA shell only), so the copy is mirrored
 // from this tool's own UI + the sibling QR generator counterpart.
 import { describe, expect, it } from 'vitest';
-import { TOOLS_META } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
-const entry = TOOLS_META.find((m) => m.slug === 'qr-code-reader');
+const entry = toolMetaFull('qr-code-reader');
 
 describe('qr-code-reader aligned meta', () => {
   it('exists', () => {

@@ -51,10 +51,10 @@ import { PUBLIC_GUIDE_META } from './publicGuideMeta';
 import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from './langRouting';
 import {
   publicAcademicChaptersFor,
-} from './publicAcademic';
+} from './publicAcademicChaptersSlim';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
-import { verifiedAnswerBySlug } from './verifiedAnswers';
+import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
@@ -4694,7 +4694,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     } else {
       const vaMatch = path.match(/^\/verified-answers\/([^/]+)$/);
       if (vaMatch) {
-        const ans = verifiedAnswerBySlug(vaMatch[1]);
+        // Slim lookup (6 Dec 2026, performance split): seo.ts needs
+        // only the question, first answer paragraph, source and date —
+        // the full bodies stay in verifiedAnswers.ts (lazy routes).
+        const ans = verifiedAnswerSlimBySlug(vaMatch[1]);
         if (ans) {
           entry = {
             title: `${ans.questionBn} | Eduvelto`,

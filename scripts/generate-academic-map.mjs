@@ -51,7 +51,7 @@ const JOB_FAMILIES = {
 };
 
 const questions = [];
-for (const f of readdirSync(libDir).filter((x) => x.startsWith('publicAcademic') && !x.startsWith('publicAcademicCq') && x.endsWith('.ts') && x !== 'publicAcademic.ts')) {
+for (const f of readdirSync(libDir).filter((x) => x.startsWith('publicAcademic') && !x.startsWith('publicAcademicCq') && x.endsWith('.ts') && x !== 'publicAcademic.ts' && x !== 'publicAcademicChaptersSlim.ts')) {
   const txt = readFileSync(join(libDir, f), 'utf8');
   for (const m of txt.matchAll(PAT)) {
     questions.push({ id: m[1], classId: m[2], subjectId: m[3], chapterId: m[4] });

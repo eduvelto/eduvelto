@@ -4,10 +4,10 @@
 // (counterpart: printxpdf.com/tools/svg-to-jpg). These tests FAIL
 // until the coordinator applies the fragment to toolsMeta.ts.
 import { describe, expect, it } from 'vitest';
-import { toolBySlug } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
 describe('svg-to-jpg aligned meta', () => {
-  const meta = toolBySlug('svg-to-jpg');
+  const meta = toolMetaFull('svg-to-jpg');
 
   it('exists with short answer + split what-it-does', () => {
     expect(meta).toBeDefined();

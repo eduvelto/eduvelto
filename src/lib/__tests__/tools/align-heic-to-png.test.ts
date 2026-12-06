@@ -4,10 +4,10 @@
 // (counterpart: printxpdf.com/tools/heic-to-png). These tests FAIL
 // until the coordinator applies the fragment to toolsMeta.ts.
 import { describe, expect, it } from 'vitest';
-import { toolBySlug } from '../../toolsMeta';
+import { toolMetaFull } from '../../toolsMetaDetails';
 
 describe('heic-to-png aligned meta', () => {
-  const meta = toolBySlug('heic-to-png');
+  const meta = toolMetaFull('heic-to-png');
 
   it('exists with short answer + split what-it-does', () => {
     expect(meta).toBeDefined();

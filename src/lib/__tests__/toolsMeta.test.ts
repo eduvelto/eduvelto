@@ -248,3 +248,69 @@ describe('TOOLS_GUIDES (second batch)', () => {
     },
   );
 });
+
+describe('toolsMeta performance split (6 Dec 2026)', () => {
+  // The heavy page-section fields live in toolsMetaDetails.ts, NOT in
+  // the first-paint registry (toolsMeta.ts). These guards stop the
+  // ~1 MB of prose from creeping back into the index chunk: a
+  // regression here means the homepage bundle grows again.
+  const HEAVY_FIELDS = [
+    'aboutBn',
+    'aboutEn',
+    'whatItDoesBn',
+    'whatItDoesEn',
+    'howToStepsBn',
+    'howToStepsEn',
+    'whyBn',
+    'whyEn',
+    'faqs',
+    'guideSlugs',
+    'topicsBn',
+    'topicsEn',
+    'carriedOverKeptBn',
+    'carriedOverKeptEn',
+    'carriedOverLostBn',
+    'carriedOverLostEn',
+    'howToImages',
+  ] as const;
+
+  it('keeps the slim registry free of heavy page-section fields', async () => {
+    const { TOOLS_META: slim } = await import('../toolsMeta');
+    for (const entry of slim) {
+      for (const field of HEAVY_FIELDS) {
+        expect(entry, `${entry.slug} must not carry ${field} in toolsMeta.ts`).not.toHaveProperty(field);
+      }
+    }
+  });
+
+  it('every details record resolves to a real tool and carries content', async () => {
+    const { TOOL_DETAILS } = await import('../toolsMetaDetails');
+    const { TOOLS_META: slim } = await import('../toolsMeta');
+    const slugs = new Set(slim.map((t) => t.slug));
+    const records = Object.entries(TOOL_DETAILS);
+    expect(records.length).toBeGreaterThan(0);
+    for (const [slug, details] of records) {
+      expect(slugs.has(slug), `TOOL_DETAILS has unknown slug ${slug}`).toBe(true);
+      const keys = Object.keys(details).filter((k) =>
+        (HEAVY_FIELDS as readonly string[]).includes(k),
+      );
+      expect(keys.length, `${slug} details record is empty`).toBeGreaterThan(0);
+    }
+  });
+
+  it('toolMetaFull merges slim + details without losing slim fields', async () => {
+    const { toolMetaFull } = await import('../toolsMetaDetails');
+    const { TOOLS_META: slim } = await import('../toolsMeta');
+    for (const entry of slim) {
+      const full = toolMetaFull(entry.slug);
+      expect(full).toBeDefined();
+      expect(full?.slug).toBe(entry.slug);
+      expect(full?.titleBn).toBe(entry.titleBn);
+      expect(full?.descriptionEn).toBe(entry.descriptionEn);
+      expect(full?.relatedSlugs).toEqual(entry.relatedSlugs);
+    }
+    // A tool with section content keeps it through the merge.
+    expect(toolMetaFull('pdf-merger')?.aboutBn).toContain('PDF');
+    expect(toolMetaFull('pdf-merger')?.faqs?.length).toBeGreaterThan(0);
+  });
+});

@@ -14,6 +14,7 @@ import { renderToString } from 'react-dom/server';
 import React from 'react';
 import type { ToolMeta } from '../../../lib/toolsMeta';
 import { toolBySlug } from '../../../lib/toolsMeta';
+import { toolMetaFull, type FullToolMeta } from '../../../lib/toolsMetaDetails';
 import { relatedToolsFor } from '../../../lib/toolSeo';
 
 // LanguageProvider reads the signed-in user's profile language, so
@@ -22,7 +23,7 @@ vi.mock('../../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
 }));
 
-const BARE_META: ToolMeta = {
+const BARE_META: FullToolMeta = {
   slug: 'word-counter',
   category: 'text',
   titleBn: 'শব্দ গণনা',
@@ -34,7 +35,7 @@ const BARE_META: ToolMeta = {
   relatedSlugs: ['character-counter'],
 };
 
-const FULL_META: ToolMeta = {
+const FULL_META: FullToolMeta = {
   ...BARE_META,
   slug: 'pdf-merger',
   category: 'pdf',
@@ -220,7 +221,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
   });
 
   it('real pdf-merger meta carries topics, carried-over lists, 1 labelled how-to image and 3 guides', async () => {
-    const meta = toolBySlug('pdf-merger');
+    const meta = toolMetaFull('pdf-merger');
     expect(meta).toBeDefined();
     expect(meta?.topicsBn).toContain('বুকমার্ক');
     expect(meta?.topicsEn).toContain('Adobe Acrobat');
@@ -237,7 +238,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     });
     expect(meta?.guideSlugs).toEqual(['safe-pdf-usage-guide', 'pdf-compress-guide', 'pdf-merge-guide']);
     const html = await renderWithLang('bn', (mod) =>
-      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'file' }),
     );
     expect(html).toContain('কী থাকে আর কী থাকে না');
     expect(html).toContain('অ্যাডোবি অ্যাক্রোব্যাট');
@@ -248,7 +249,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
 
 describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
   it('real meta: display name PDF Resizer, mirrored sections, 5 visible FAQs, 1 how-to image', async () => {
-    const meta = toolBySlug('pdf-page-resizer');
+    const meta = toolMetaFull('pdf-page-resizer');
     expect(meta).toBeDefined();
     expect(meta?.titleEn).toBe('PDF Resizer');
     expect(meta?.titleBn).toBe('পিডিএফ পাতার আকার বদলান');
@@ -260,7 +261,7 @@ describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
     expect(meta?.howToImages).toEqual(['/tool-shots/pdf-page-resizer-howto.png']);
     expect(meta?.carriedOverLostBn).toContain('বুকমার্ক');
     const html = await renderWithLang('bn', (mod) =>
-      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'file' }),
     );
     // Short answer + what-it-does (both counterpart subsections).
     expect(html).toContain('PDF Resizer সব পাতা A4, Letter, A3, A5, Legal, Tabloid');
@@ -284,9 +285,9 @@ describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
   });
 
   it('en: FAQ answers visible, guides line points at /en/guides', async () => {
-    const meta = toolBySlug('pdf-page-resizer');
+    const meta = toolMetaFull('pdf-page-resizer');
     const html = await renderWithLang('en', (mod) =>
-      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'file' }),
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'file' }),
     );
     expect(html).toContain('Will my text be stretched?');
     expect(html).toContain('Proportions are always kept');
@@ -298,7 +299,7 @@ describe('pdf-page-resizer meta sections (6 Dec 2026 redesign)', () => {
 
 describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
   it('real meta: mirrored sections, 3 visible FAQs, 1 labelled how-to image, no guide slugs', async () => {
-    const meta = toolBySlug('csv-viewer');
+    const meta = toolMetaFull('csv-viewer');
     expect(meta).toBeDefined();
     expect(meta?.titleEn).toBe('CSV Viewer');
     expect(meta?.howToStepsBn).toHaveLength(3);
@@ -316,7 +317,7 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
     });
     expect(meta?.guideSlugs).toBeUndefined();
     const html = await renderWithLang('bn', (mod) =>
-      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'form' }),
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
     );
     // Short answer + what-it-shows (both counterpart subsections).
     expect(html).toContain('কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা ডেটা');
@@ -345,9 +346,9 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
   });
 
   it('en: FAQ answers visible, guides line points at /en/guides', async () => {
-    const meta = toolBySlug('csv-viewer');
+    const meta = toolMetaFull('csv-viewer');
     const html = await renderWithLang('en', (mod) =>
-      React.createElement(mod.ToolPageSections, { meta: meta as ToolMeta, kind: 'form' }),
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
     );
     expect(html).toContain('Can I open a .csv file?');
     expect(html).toContain('Open the file in any text editor');
@@ -360,7 +361,7 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
   });
 
   it('captioned how-to image renders image + caption under its step (for the pending re-capture)', async () => {
-    const meta: ToolMeta = {
+    const meta: FullToolMeta = {
       ...FULL_META,
       howToImages: [
         { src: '/tool-shots/csv-viewer-howto.png', captionBn: 'ফাইল লোড করা CSV ভিউয়ার: নিচের ধাপগুলো এই পর্দা অনুযায়ী।', captionEn: 'CSV Viewer with a file loaded: the steps below follow this screen.' },
@@ -380,7 +381,7 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
 
 describe('ToolGuideCards cap (6 Dec 2026)', () => {
   it('renders at most 4 cards even with 5 matching guide slugs', async () => {
-    const meta: ToolMeta = {
+    const meta: FullToolMeta = {
       ...FULL_META,
       guideSlugs: [
         'safe-pdf-usage-guide',

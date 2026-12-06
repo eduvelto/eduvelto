@@ -84,7 +84,10 @@ describe('PRERENDER_STATIC_PATHS', () => {
         f.startsWith('publicAcademic') &&
         !f.startsWith('publicAcademicCq') &&
         f.endsWith('.ts') &&
-        f !== 'publicAcademic.ts',
+        f !== 'publicAcademic.ts' &&
+        // Derived chapters lookup (6 Dec 2026, performance split) —
+        // not a pool file; its chapters are already in the files above.
+        f !== 'publicAcademicChaptersSlim.ts',
     );
     const academicSource = academicFiles
       .map((f) => readFileSync(join(process.cwd(), 'src', 'lib', f), 'utf8'))
@@ -689,7 +692,10 @@ describe('getAcademicPracticePaths — Education Hub (26 Nov 2026)', () => {
           f.startsWith('publicAcademic') &&
           !f.startsWith('publicAcademicCq') &&
           f.endsWith('.ts') &&
-          f !== 'publicAcademic.ts',
+          f !== 'publicAcademic.ts' &&
+          // Derived chapters lookup (6 Dec 2026, performance split) —
+          // not a pool file; its chapters are already in the files above.
+          f !== 'publicAcademicChaptersSlim.ts',
       )
       .sort();
     expect(files).toHaveLength(35);

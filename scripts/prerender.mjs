@@ -2084,7 +2084,10 @@ async function main() {
           f.startsWith('publicAcademic') &&
           !f.startsWith('publicAcademicCq') &&
           f.endsWith('.ts') &&
-          f !== 'publicAcademic.ts',
+          f !== 'publicAcademic.ts' &&
+          // Derived chapters lookup (6 Dec 2026, performance split) —
+          // not a pool file; its chapters are already in the files above.
+          f !== 'publicAcademicChaptersSlim.ts',
       )
       .sort();
     const academicSource = academicFiles
