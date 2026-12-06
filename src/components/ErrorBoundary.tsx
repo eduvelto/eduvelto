@@ -14,12 +14,57 @@
 // - Errors are logged to console only. There is no error-reporting
 //   endpoint on the platform (no Sentry, no logging endpoint) — do not
 //   invent one, and do not POST errors to Firestore from an error path.
+// - NOINDEX STAMP (6 Dec 2026, item B): Google once indexed this
+//   fallback's text ("কিছু একটা ভুল হয়েছে / Something went wrong") as
+//   the /about snippet, after a transient render failure. A crash page
+//   must never be indexable content, so componentDidCatch stamps
+//   <meta name="robots" content="noindex"> + a neutral title, and the
+//   retry clears it again (RouteSeo re-sets the per-route title on the
+//   next render). The stamp is plain DOM, no providers/hooks — it works
+//   even when a provider is what crashed.
 // - This boundary does NOT catch errors during SSR renderToString
 //   (verified with the repo's React version: renderToString throws out
 //   of the boundary). The prerender script's per-URL catch is the SSR
 //   safety net; do not wrap src/entry-server.tsx expecting help there.
 
 import React, { type ReactNode } from 'react';
+
+/** Stash for a pre-existing robots meta we overwrite while the fallback shows. */
+let previousRobotsContent: string | null = null;
+let stampedMeta: HTMLMetaElement | null = null;
+
+/** Mark the crash page noindex so a crawler never stores the fallback text as a snippet. Exported for tests. */
+export function stampErrorNoIndex(): void {
+  if (typeof document === 'undefined') return;
+  const head = document.head;
+  if (!head) return;
+  const existing = head.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+  if (existing && existing !== stampedMeta) {
+    if (previousRobotsContent === null) previousRobotsContent = existing.getAttribute('content');
+    existing.setAttribute('content', 'noindex');
+  } else if (!stampedMeta) {
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'robots');
+    meta.setAttribute('content', 'noindex');
+    head.appendChild(meta);
+    stampedMeta = meta;
+  }
+  document.title = 'Eduvelto';
+}
+
+/** Undo the noindex stamp when the user retries (RouteSeo re-sets the real title). Exported for tests. */
+export function clearErrorNoIndex(): void {
+  if (typeof document === 'undefined') return;
+  if (stampedMeta) {
+    stampedMeta.remove();
+    stampedMeta = null;
+  } else if (previousRobotsContent !== null) {
+    const existing = document.head?.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (existing) existing.setAttribute('content', previousRobotsContent);
+    previousRobotsContent = null;
+  }
+  document.title = 'Eduvelto';
+}
 
 export interface ErrorBoundaryProps {
   children: ReactNode;
@@ -104,9 +149,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
     // Console only — there is no error-reporting endpoint on this platform.
     console.error('Eduvelto ErrorBoundary caught a render error:', error, info.componentStack);
+    // Never let a crawler index the crash text as the page's snippet (item B).
+    stampErrorNoIndex();
   }
 
   private handleRetry = (): void => {
+    clearErrorNoIndex();
     this.setState({ hasError: false, error: null });
   };
 
