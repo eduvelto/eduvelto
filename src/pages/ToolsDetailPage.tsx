@@ -473,6 +473,23 @@ import { MockDataGeneratorTool } from './tools/MockDataGeneratorTool';
 import { JsonDiffTool } from './tools/JsonDiffTool';
 import { CsvToPdfTool } from './tools/CsvToPdfTool';
 import { PlaceholderImageTool } from './tools/PlaceholderImageTool';
+// PrintxPDF business/privacy/social/calc batch (6 Dec 2026, overnight build): 16 tools.
+import { QuoteGeneratorTool } from './tools/QuoteGeneratorTool';
+import { PurchaseOrderGeneratorTool } from './tools/PurchaseOrderGeneratorTool';
+import { PackingSlipGeneratorTool } from './tools/PackingSlipGeneratorTool';
+import { CreditNoteGeneratorTool } from './tools/CreditNoteGeneratorTool';
+import { TimesheetInvoiceTool } from './tools/TimesheetInvoiceTool';
+import { AddDaysToDateTool } from './tools/AddDaysToDateTool';
+import { PassphraseGeneratorTool } from './tools/PassphraseGeneratorTool';
+import { EncryptTextTool } from './tools/EncryptTextTool';
+import { DecryptTextTool } from './tools/DecryptTextTool';
+import { TextRedactorTool } from './tools/TextRedactorTool';
+import { TotpGeneratorTool } from './tools/TotpGeneratorTool';
+import { InstagramLineBreaksTool } from './tools/InstagramLineBreaksTool';
+import { ThreadSplitterTool } from './tools/ThreadSplitterTool';
+import { UrlCleanerTool } from './tools/UrlCleanerTool';
+import { UtmBuilderTool } from './tools/UtmBuilderTool';
+import { OgImageMakerTool } from './tools/OgImageMakerTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -930,6 +947,23 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'json-diff': JsonDiffTool,
   'csv-to-pdf': CsvToPdfTool,
   'placeholder-image-generator': PlaceholderImageTool,
+  // PrintxPDF business/privacy/social/calc batch (6 Dec 2026, overnight build).
+  'quote-generator': QuoteGeneratorTool,
+  'purchase-order-generator': PurchaseOrderGeneratorTool,
+  'packing-slip-generator': PackingSlipGeneratorTool,
+  'credit-note-generator': CreditNoteGeneratorTool,
+  'timesheet-invoice': TimesheetInvoiceTool,
+  'add-days-to-date': AddDaysToDateTool,
+  'passphrase-generator': PassphraseGeneratorTool,
+  'encrypt-text': EncryptTextTool,
+  'decrypt-text': DecryptTextTool,
+  'text-redactor': TextRedactorTool,
+  'totp-generator': TotpGeneratorTool,
+  'instagram-line-breaks': InstagramLineBreaksTool,
+  'thread-splitter': ThreadSplitterTool,
+  'url-cleaner': UrlCleanerTool,
+  'utm-builder': UtmBuilderTool,
+  'og-image-maker': OgImageMakerTool,
 };
 
 const gridStyle: CSSProperties = {
