@@ -1,11 +1,14 @@
 // Eduvelto — server-rendered HTML evidence for PdfMergerTool
-// (6 Dec 2026, owner video gap-fix).
+// (6 Dec 2026, owner PrintxPDF design redo — supersedes the
+// 06:52 gap-fix look).
 //
 // renderToString runs in plain node (no jsdom): it proves the
-// rebuilt tool renders the BIG dashed drop zone (drag-and-drop +
-// click, "Drop files here or click to choose"), the "Set your
-// options" panel beside it, the "Remove files" button always
-// visible next to the big Merge button, and that the empty state
+// rebuilt tool renders the two step cards — (1) START WITH A
+// FILE drop-zone card (upload icon, "Drop files here", PDF chip,
+// orange Browse files button) and (2) the "Set your options"
+// card with the big peach "Run Merge PDF" button and the
+// monospace privacy note — the "Remove files" button always
+// visible next to the Run button, and that the empty state
 // shows no result and no download. The merge logic itself is
 // covered by the mergePdfs lib tests; this file covers the UI
 // wiring only.
@@ -51,17 +54,21 @@ async function renderTool(storedLang?: string): Promise<string> {
   }
 }
 
-describe('PdfMergerTool rendered HTML (video gap-fix)', () => {
-  it('renders the big drop zone and the options panel side by side in Bangla', async () => {
+describe('PdfMergerTool rendered HTML (PrintxPDF design)', () => {
+  it('renders the two step cards side by side in Bangla', async () => {
     const html = await renderTool();
     expect(html).toContain('PDF Merger');
-    expect(html).toContain('ফাইলগুলো এখানে ছাড়ুন বা ক্লিক করে বাছুন');
+    expect(html).toContain('ফাইল দিয়ে শুরু করুন');
+    expect(html).toContain('ফাইল এখানে ছাড়ুন');
+    expect(html).toContain('অথবা ক্লিক করে আপনার কম্পিউটার থেকে ফাইল বাছুন');
+    expect(html).toContain('ফাইল বাছুন');
     expect(html).toContain('দুই বা ততোধিক PDF');
     expect(html).toContain('সেটিংস ঠিক করুন');
-    expect(html).toContain('মার্জ করুন');
+    expect(html).toContain('Run Merge PDF');
+    expect(html).toContain('আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে');
   });
 
-  it('Remove files is always visible next to the Merge button, even with no files', async () => {
+  it('Remove files is always visible next to the Run button, even with no files', async () => {
     const html = await renderTool();
     expect(html).toContain('সব ফাইল সরান');
     expect(html).toContain('disabled');
@@ -77,10 +84,14 @@ describe('PdfMergerTool rendered HTML (video gap-fix)', () => {
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
     expect(html).toContain('PDF Merger');
-    expect(html).toContain('Drop files here or click to choose');
+    expect(html).toContain('START WITH A FILE');
+    expect(html).toContain('Drop files here');
+    expect(html).toContain('or click to choose a file from your computer');
+    expect(html).toContain('Browse files');
     expect(html).toContain('Set your options');
     expect(html).toContain('Remove files');
-    expect(html).toContain('Merge');
-    expect(html).not.toContain('ফাইলগুলো এখানে ছাড়ুন');
+    expect(html).toContain('Run Merge PDF');
+    expect(html).toContain('Your files stay in this browser tab and are never uploaded');
+    expect(html).not.toContain('ফাইল এখানে ছাড়ুন');
   });
 });

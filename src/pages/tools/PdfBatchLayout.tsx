@@ -1,20 +1,36 @@
-// Eduvelto — side-by-side tool layout for the PDF batch (6 Dec 2026,
-// slice 2b). STRUCTURE ONLY follows PrintxPDF's Merge PDF page
-// (drop zone left, "Set your options" panel right, stacked on
-// mobile); the VISUAL design is Eduvelto's own — white cards on the
-// warm-cream page, dark green #0a3d2c text, gold #d9a441 as the single
-// accent. No dark-green page background, no orange buttons, no orange
-// accents. The Run button is GOLD with dark-green text.
+// Eduvelto — shared tool shell (PrintxPDF tool-page design,
+// owner order 6 Dec 2026 06:57 — SUPERSEDES the 6 Dec 00:04
+// "own design" rule and the 00:05 "no orange" lock FOR TOOL
+// PAGES: the tool pages use PrintxPDF's own design itself —
+// numbered step cards side by side (1 START WITH A FILE drop
+// zone + 2 Set your options), dashed-border drop zone, orange
+// Browse files button, peach Run button, monospace privacy note.
+// Colours measured from the owner's reference frames
+// (render-check-2026-12-06-video-compare/px_001.png):
+// orange #ff7a44 (badges, Browse button), peach #ffd8cb (Run
+// button). Site header/footer brand colours are untouched.
 //
-// Used by the four slice-2b tools (blank-page-remover,
-// grayscale-converter, image-extractor, pdf-to-markdown). The Batch 0
-// shell (ToolsDetailPage) still renders the H1, trust badges and the
-// 1-2-3 steps strip above this layout.
+// Used by ~30+ tools (PdfBatchLayout and/or PdfBatchDropZone).
+// Component API (props) is unchanged — other tools keep working
+// as-is; the only addition is the optional `typeChip` on the
+// drop zone. The Batch 0 shell (ToolsDetailPage) still renders
+// the H1, trust badges and the 1-2-3 steps strip above this
+// layout. Below the cards, the Short answer / What-it-does /
+// carried-over / Why-in-browser / How-to / FAQ / Related tools /
+// guide sections live in toolPageShell.tsx (gap-fix, 6 Dec).
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { visuallyHiddenStyle } from './toolPageShell';
 
-const LAYOUT_CSS = `
+/** Orange accent, measured from the reference frames. */
+export const TOOL_ORANGE = '#ff7a44';
+/** Peach Run-button background, measured from the reference frames. */
+export const TOOL_PEACH = '#ffd8cb';
+/** Dark orange text on the peach Run button. */
+export const TOOL_ORANGE_TEXT = '#c2410c';
+
+/** Two-column shell: drop zone left, options right, stacked ≤860px. */
+export const COLUMNS_CSS = `
 .ev-pdf2b-cols{display:flex;gap:20px;align-items:flex-start}
 .ev-pdf2b-drop{flex:1.15 1 0;min-width:0}
 .ev-pdf2b-opts{flex:1 1 0;min-width:0}
@@ -22,9 +38,6 @@ const LAYOUT_CSS = `
   .ev-pdf2b-cols{flex-direction:column}
   .ev-pdf2b-drop,.ev-pdf2b-opts{width:100%}
 }
-.ev-pdf2b-zone{border:2px dashed #d9a441;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
-.ev-pdf2b-zone:hover{background:#fdf9ef}
-.ev-pdf2b-zone-drag{background:#faf3dd;border-color:#0a3d2c}
 `;
 
 // The drop-zone rules, self-contained (6 Dec 2026, owner video
@@ -34,40 +47,91 @@ const LAYOUT_CSS = `
 // falls back to the inline display:flex row and the label/hint
 // overlap side by side).
 const ZONE_CSS = `
-.ev-pdf2b-zone{border:2px dashed #d9a441;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.ev-pdf2b-zone{border:2px dashed #d9cfc2;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .ev-pdf2b-zone:hover{background:#fdf9ef}
-.ev-pdf2b-zone-drag{background:#faf3dd;border-color:#0a3d2c}
+.ev-pdf2b-zone-drag{background:#fff1e8;border-color:#ff7a44}
 `;
 
-const optionsPanelStyle: CSSProperties = {
-  background: '#ffffff',
-  border: '1px solid var(--line)',
-  borderRadius: 16,
-  padding: '20px 18px',
-  boxShadow: 'var(--shadow-sm)',
+// LAYOUT_CSS keeps the zone rules too: MultiFileDropZone renders
+// the same .ev-pdf2b-zone class but injects no <style> of its
+// own, so it is styled only when this block is on the page.
+const LAYOUT_CSS = COLUMNS_CSS + ZONE_CSS;
+
+/** Numbered step badge (orange circle, white number). */
+const stepBadgeStyle: CSSProperties = {
+  flex: '0 0 auto',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: 28,
+  height: 28,
+  borderRadius: '50%',
+  background: TOOL_ORANGE,
+  color: '#ffffff',
+  fontSize: 15,
+  fontWeight: 800,
+  lineHeight: 1,
 };
 
-const optionsTitleStyle: CSSProperties = {
-  margin: '0 0 14px',
+const stepHeaderStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  margin: '2px 0 14px',
+};
+
+const stepTitleStyle: CSSProperties = {
+  margin: 0,
   fontSize: 17,
   fontWeight: 700,
   color: '#0a3d2c',
 };
 
-const runButtonStyle: CSSProperties = {
+/** Step header shared by the drop-zone card (1) and the options
+ * card (2): orange number badge + card title. */
+export function ToolStepHeader(props: { step: string; titleBn: string; titleEn: string }) {
+  const { t } = useLanguage();
+  return (
+    <div style={stepHeaderStyle}>
+      <span style={stepBadgeStyle} aria-hidden="true">
+        {props.step}
+      </span>
+      <h3 style={stepTitleStyle}>{t({ bn: props.titleBn, en: props.titleEn })}</h3>
+    </div>
+  );
+}
+
+/** White card that wraps a step's content (drop zone / options). */
+export const toolCardStyle: CSSProperties = {
+  background: '#ffffff',
+  border: '1px solid var(--line)',
+  borderRadius: 16,
+  padding: '16px',
+  boxShadow: 'var(--shadow-sm)',
+};
+
+/** Options panel card (same white card, slightly more padding). */
+export const optionsCardStyle: CSSProperties = {
+  ...toolCardStyle,
+  padding: '20px 18px',
+};
+
+/** Big peach Run button (the reference design's Run button). */
+export const peachRunButtonStyle: CSSProperties = {
   width: '100%',
   minHeight: 48,
   padding: '0 18px',
   borderRadius: 10,
   border: 'none',
-  background: '#d9a441',
-  color: '#0a3d2c',
+  background: TOOL_PEACH,
+  color: TOOL_ORANGE_TEXT,
   fontSize: 16,
-  fontWeight: 700,
+  fontWeight: 800,
   cursor: 'pointer',
 };
 
-const removeButtonStyle: CSSProperties = {
+/** Plain bordered button beside the Run button (Remove files). */
+export const ghostButtonStyle: CSSProperties = {
   minHeight: 44,
   padding: '0 16px',
   borderRadius: 10,
@@ -79,11 +143,41 @@ const removeButtonStyle: CSSProperties = {
   cursor: 'pointer',
 };
 
-const noteStyle: CSSProperties = {
+/** Privacy note under the Run button — monospace, as in the
+ * reference design ("Your files stay in this browser tab and are
+ * never uploaded"). */
+export const privacyNoteStyle: CSSProperties = {
   margin: '10px 0 0',
   fontSize: 13,
   lineHeight: 1.6,
   color: 'var(--muted)',
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+};
+
+const browseButtonStyle: CSSProperties = {
+  display: 'inline-block',
+  marginTop: 14,
+  minHeight: 44,
+  padding: '11px 22px',
+  borderRadius: 10,
+  border: 'none',
+  background: TOOL_ORANGE,
+  color: '#ffffff',
+  fontSize: 15,
+  fontWeight: 700,
+  cursor: 'pointer',
+};
+
+const fileTypeChipStyle: CSSProperties = {
+  display: 'inline-block',
+  marginTop: 12,
+  padding: '2px 10px',
+  borderRadius: 999,
+  border: '1px solid var(--line)',
+  background: '#ffffff',
+  fontSize: 13,
+  fontWeight: 700,
+  color: '#0a3d2c',
 };
 
 /** Shared "About / How-to / FAQ" section styles for the batch-2b tools. */
@@ -159,20 +253,18 @@ export function PdfBatchLayout(props: {
       <style>{LAYOUT_CSS}</style>
       <div className="ev-pdf2b-cols">
         <div className="ev-pdf2b-drop">{props.dropZone}</div>
-        <div className="ev-pdf2b-opts" style={optionsPanelStyle}>
-          <h3 style={optionsTitleStyle}>
-            {t({ bn: 'সেটিংস ঠিক করুন', en: 'Set your options' })}
-          </h3>
+        <div className="ev-pdf2b-opts" style={optionsCardStyle}>
+          <ToolStepHeader step="2" titleBn="সেটিংস ঠিক করুন" titleEn="Set your options" />
           {props.options}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
             {props.hasFile ? (
-              <button type="button" style={removeButtonStyle} onClick={props.onRemoveFiles}>
+              <button type="button" style={ghostButtonStyle} onClick={props.onRemoveFiles}>
                 {t({ bn: 'ফাইল সরান', en: 'Remove files' })}
               </button>
             ) : null}
             <button
               type="button"
-              style={{ ...runButtonStyle, flex: 1, opacity: runDisabled || busy ? 0.55 : 1 }}
+              style={{ ...peachRunButtonStyle, flex: 1, opacity: runDisabled || busy ? 0.55 : 1 }}
               onClick={props.onRun}
               disabled={runDisabled || busy}
             >
@@ -182,7 +274,7 @@ export function PdfBatchLayout(props: {
             </button>
           </div>
           {props.noteBn || props.noteEn ? (
-            <p style={noteStyle}>{t({ bn: props.noteBn ?? '', en: props.noteEn ?? '' })}</p>
+            <p style={privacyNoteStyle}>{t({ bn: props.noteBn ?? '', en: props.noteEn ?? '' })}</p>
           ) : null}
         </div>
       </div>
@@ -192,12 +284,14 @@ export function PdfBatchLayout(props: {
 }
 
 /**
- * Prominent gold-dashed drop zone: click to browse or drag files
- * onto it — the big zone (6 Dec 2026, owner video gap-fix) is the
- * shared file input for the batch tools: min-height 180px, centred
- * label + hint, drag-over state. The file input stays in the DOM
+ * Step-1 card: "START WITH A FILE" — big dashed drop zone with an
+ * upload icon, headline, hint, file-type chip and an orange
+ * "Browse files" button; drag-and-drop + click, multi-file where
+ * the tool passes `multiple`. The file input stays in the DOM
  * (with its id) for accessibility and tests; the visible zone is
- * its label. Pass multiple for multi-file tools (merger).
+ * its label, so the whole zone (including the Browse button, a
+ * styled span) opens the file picker on click. Pass `typeChip`
+ * for the file-type pill (e.g. "PDF" on the merger).
  */
 export function PdfBatchDropZone(props: {
   inputId: string;
@@ -207,6 +301,8 @@ export function PdfBatchDropZone(props: {
   hintEn: string;
   accept?: string;
   multiple?: boolean;
+  /** File-type pill shown between the hint and Browse files. */
+  typeChip?: string;
   onFiles: (files: FileList) => void;
   /** Rendered under the dashed zone (file info, sample button). */
   below?: ReactNode;
@@ -216,45 +312,66 @@ export function PdfBatchDropZone(props: {
   return (
     <div>
       <style>{ZONE_CSS}</style>
-      <label
-        htmlFor={props.inputId}
-        className={dragOver ? 'ev-pdf2b-zone ev-pdf2b-zone-drag' : 'ev-pdf2b-zone'}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragOver(true);
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragOver(false);
-          if (e.dataTransfer.files.length > 0) props.onFiles(e.dataTransfer.files);
-        }}
-      >
-        <span
-          style={{
-            display: 'block',
-            fontSize: 19,
-            fontWeight: 700,
-            color: '#0a3d2c',
-            marginBottom: 6,
+      <div style={toolCardStyle}>
+        <ToolStepHeader step="1" titleBn="ফাইল দিয়ে শুরু করুন" titleEn="START WITH A FILE" />
+        <label
+          htmlFor={props.inputId}
+          className={dragOver ? 'ev-pdf2b-zone ev-pdf2b-zone-drag' : 'ev-pdf2b-zone'}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            if (e.dataTransfer.files.length > 0) props.onFiles(e.dataTransfer.files);
           }}
         >
-          {t({ bn: props.labelBn, en: props.labelEn })}
-        </span>
-        <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
-          {t({ bn: props.hintBn, en: props.hintEn })}
-        </span>
-        <input
-          id={props.inputId}
-          style={visuallyHiddenStyle}
-          type="file"
-          accept={props.accept ?? 'application/pdf,.pdf'}
-          multiple={props.multiple ?? false}
-          onChange={(e) => {
-            if (e.target.files) props.onFiles(e.target.files);
-          }}
-        />
-      </label>
+          <svg
+            width="44"
+            height="44"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={TOOL_ORANGE}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            style={{ marginBottom: 10 }}
+          >
+            <path d="M12 16V4" />
+            <path d="M6 10l6-6 6 6" />
+            <path d="M4 20h16" />
+          </svg>
+          <span
+            style={{
+              display: 'block',
+              fontSize: 19,
+              fontWeight: 700,
+              color: '#0a3d2c',
+              marginBottom: 6,
+            }}
+          >
+            {t({ bn: props.labelBn, en: props.labelEn })}
+          </span>
+          <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
+            {t({ bn: props.hintBn, en: props.hintEn })}
+          </span>
+          {props.typeChip ? <span style={fileTypeChipStyle}>{props.typeChip}</span> : null}
+          <span style={browseButtonStyle}>{t({ bn: 'ফাইল বাছুন', en: 'Browse files' })}</span>
+          <input
+            id={props.inputId}
+            style={visuallyHiddenStyle}
+            type="file"
+            accept={props.accept ?? 'application/pdf,.pdf'}
+            multiple={props.multiple ?? false}
+            onChange={(e) => {
+              if (e.target.files) props.onFiles(e.target.files);
+            }}
+          />
+        </label>
+      </div>
       {props.below}
     </div>
   );

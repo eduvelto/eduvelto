@@ -1,18 +1,20 @@
 // Eduvelto — PDF Merger tool UI (landed 27 Nov 2026, A-tools;
-// restructured 6 Dec 2026: side-by-side layout — drop zone LEFT,
-// "Set your options" panel RIGHT, Eduvelto's own premium look:
-// white cards on warm cream, dark green headings, gold as the
-// single accent. No reference-site styling is copied.
-// 6 Dec 2026 (owner video gap-fix): the picker is now the shared
-// BIG dashed drop zone (PdfBatchDropZone, drag-and-drop + click)
-// and "Remove files" sits beside the big Merge button, always
-// visible (disabled when empty).
+// restructured 6 Dec 2026 to the owner's PrintxPDF tool-page
+// design (06:57 order): two cards side by side — (1) START WITH
+// A FILE drop-zone card with the orange Browse files button,
+// (2) Set your options card with the big peach "Run Merge PDF"
+// button and the monospace privacy note. The 6 Dec 06:52
+// gap-fix version (gold accents, own design) is superseded.
+// Below the cards, the Short answer / What-it-does /
+// carried-over / Why-in-browser / How-to (with screenshots) /
+// FAQ / Related tools / guide sections live in toolPageShell.tsx
+// + toolsMeta.ts (7 gap items, 6 Dec 05:33) — unchanged here.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: mergePdfs() + getPdfPageCount() + parsePageSelection in src/lib/tools/pdfPageOps.ts (pdf-lib, dynamic import). 100% in-browser; nothing is uploaded.
 import {useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, inputStyle, cardStyle, noteStyle } from './toolUi';
-import { PdfBatchDropZone } from './PdfBatchLayout';
+import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, peachRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 
@@ -21,62 +23,6 @@ const errorStyle: CSSProperties = {
   marginTop: 14,
   color: '#b3261e',
   fontSize: 14,
-};
-
-// Side-by-side tool layout: the drop zone (left) and the options
-// panel (right) sit next to each other on wide screens and stack
-// on narrow ones (flex-wrap, no media query needed).
-const layoutStyle: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 16,
-  alignItems: 'flex-start',
-  marginTop: 16,
-};
-
-const dropZoneStyle: CSSProperties = {
-  flex: '1 1 420px',
-  minWidth: 0,
-};
-
-const optionsPanelStyle: CSSProperties = {
-  flex: '1 1 300px',
-  minWidth: 0,
-  border: '1px solid var(--line)',
-  borderRadius: 16,
-  background: 'var(--surface)',
-  padding: '20px 18px',
-};
-
-const optionsTitleStyle: CSSProperties = {
-  fontSize: 18,
-  fontWeight: 700,
-  color: 'var(--brand-green)',
-  margin: '0 0 4px',
-};
-
-const goldRunStyle: CSSProperties = {
-  flex: 1,
-  minHeight: 48,
-  padding: '0 22px',
-  borderRadius: 10,
-  border: 'none',
-  background: 'var(--amber)',
-  color: '#142b3b',
-  fontSize: 16,
-  fontWeight: 800,
-  cursor: 'pointer',
-};
-
-const ghostButtonStyle: CSSProperties = {
-  minHeight: 44,
-  padding: '0 16px',
-  borderRadius: 10,
-  border: '1px solid var(--line)',
-  background: 'var(--surface)',
-  color: 'var(--heading)',
-  fontWeight: 600,
-  cursor: 'pointer',
 };
 
 function downloadBlob(filename: string, blob: Blob): void {
@@ -208,19 +154,23 @@ export function PdfMergerTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="পিডিএফ মার্জার" titleEn="PDF Merger" descBn="একাধিক PDF একত্র করে একটি PDF বানান — ক্রম বদলে, পাতা বেছে ও ঘুরিয়ে।" descEn="Combine several PDFs into one — reorder, pick pages and rotate." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
-      <div style={layoutStyle}>
-        {/* Big drop zone — LEFT (6 Dec 2026, owner video gap-fix:
-            the old small file input is replaced by the shared big
-            dashed zone: drag-and-drop + click, same prominence as
-            the reference page, Eduvelto's own design). */}
-        <div style={dropZoneStyle}>
+      {/* Two step cards side by side (stacked ≤860px via the shared
+          .ev-pdf2b-cols CSS): (1) START WITH A FILE drop zone,
+          (2) Set your options. */}
+      <style>{COLUMNS_CSS}</style>
+      <div className="ev-pdf2b-cols" style={{ marginTop: 16 }}>
+        {/* Big drop zone — LEFT (shared PdfBatchDropZone: upload
+            icon, "Drop files here", file-type chip, orange
+            Browse files button; drag-and-drop + click). */}
+        <div className="ev-pdf2b-drop">
           <PdfBatchDropZone
             inputId="pm-files"
             multiple
-            labelBn="ফাইলগুলো এখানে ছাড়ুন বা ক্লিক করে বাছুন"
-            labelEn="Drop files here or click to choose"
-            hintBn="দুই বা ততোধিক PDF — একসাথে সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB"
-            hintEn="Two or more PDFs — up to 25 at once, each up to 50 MB"
+            typeChip="PDF"
+            labelBn="ফাইল এখানে ছাড়ুন"
+            labelEn="Drop files here"
+            hintBn="অথবা ক্লিক করে আপনার কম্পিউটার থেকে ফাইল বাছুন"
+            hintEn="or click to choose a file from your computer"
             onFiles={(files) => void handleFiles(files)}
             below={
               entries.length > 0 ? (
@@ -250,9 +200,9 @@ export function PdfMergerTool() {
           />
         </div>
         {/* Options panel — RIGHT */}
-        <div style={optionsPanelStyle}>
-          <h3 style={optionsTitleStyle}>{t({ bn: 'সেটিংস ঠিক করুন', en: 'Set your options' })}</h3>
-          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম।', en: 'The order you set is the order in the final PDF.' })}</p>
+        <div className="ev-pdf2b-opts" style={optionsCardStyle}>
+          <ToolStepHeader step="2" titleBn="সেটিংস ঠিক করুন" titleEn="Set your options" />
+          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। দুই বা ততোধিক PDF — একসাথে সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB।', en: 'The order you set is the order in the final PDF. Two or more PDFs — up to 25 at once, each up to 50 MB.' })}</p>
           {entries.length > 0 ? (
             <>
               <Tiles items={[
@@ -281,11 +231,12 @@ export function PdfMergerTool() {
             >
               {t({ bn: 'সব ফাইল সরান', en: 'Remove files' })}
             </button>
-            <button type="button" style={{ ...goldRunStyle, opacity: busy || entries.length < 2 ? 0.55 : 1 }} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
-              {busy ? t({ bn: 'মার্জ হচ্ছে…', en: 'Merging…' }) : t({ bn: 'মার্জ করুন', en: 'Merge' })}
+            <button type="button" style={{ ...peachRunButtonStyle, flex: 1, opacity: busy || entries.length < 2 ? 0.55 : 1 }} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
+              {busy ? t({ bn: 'মার্জ হচ্ছে…', en: 'Merging…' }) : 'Run Merge PDF'}
             </button>
           </div>
           <p style={{ ...noteStyle, margin: '10px 0 0' }}>{t({ bn: 'মার্জ করতে অন্তত ২টি PDF ফাইল লাগবে। পাসওয়ার্ড দেওয়া PDF মার্জ হয় না।', en: 'Merging needs at least 2 PDF files. Password-protected PDFs cannot be merged.' })}</p>
+          <p style={privacyNoteStyle}>{t({ bn: 'আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে — কোথাও আপলোড হয় না।', en: 'Your files stay in this browser tab and are never uploaded.' })}</p>
         </div>
       </div>
       {done ? <p style={noteStyle} role="status">{done}</p> : null}
