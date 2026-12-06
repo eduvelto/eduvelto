@@ -1233,6 +1233,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'mock-data-generator': 'sparkles',
   'json-diff': 'diffDocs',
   'csv-to-pdf': 'doc',
+  'placeholder-image-generator': 'imageCompress',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',
@@ -1420,6 +1421,7 @@ export const CATEGORY_ICON: Record<ToolCategory, ToolIconName> = {
   text: 'translate',
   developer: 'code',
   data: 'tableGrid',
+  design: 'palette',
   utility: 'clock',
   video: 'filmMusic',
 };

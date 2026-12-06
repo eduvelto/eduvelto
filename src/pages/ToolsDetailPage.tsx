@@ -472,6 +472,7 @@ import { JsonToTypescriptTool } from './tools/JsonToTypescriptTool';
 import { MockDataGeneratorTool } from './tools/MockDataGeneratorTool';
 import { JsonDiffTool } from './tools/JsonDiffTool';
 import { CsvToPdfTool } from './tools/CsvToPdfTool';
+import { PlaceholderImageTool } from './tools/PlaceholderImageTool';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
@@ -928,6 +929,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'mock-data-generator': MockDataGeneratorTool,
   'json-diff': JsonDiffTool,
   'csv-to-pdf': CsvToPdfTool,
+  'placeholder-image-generator': PlaceholderImageTool,
 };
 
 const gridStyle: CSSProperties = {

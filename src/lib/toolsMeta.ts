@@ -27,6 +27,7 @@ export type ToolCategory =
   | 'text'
   | 'developer'
   | 'data'
+  | 'design'
   | 'utility'
   | 'video';
 
@@ -2049,6 +2050,20 @@ export const TOOLS_META: ToolMeta[] = [
     crumbBn: 'CSV থেকে PDF',
     crumbEn: 'CSV to PDF',
     relatedSlugs: ['csv-viewer', 'excel-to-json', 'csv-to-markdown-table'],
+  },
+  // PrintxPDF design batch (6 Dec 2026) — scope change 6 Dec 07:05:
+  // only placeholder-image-generator is wired (general utility); the
+  // other 8 design tools are CSS/designer-only, skipped-by-scope.
+  {
+    slug: 'placeholder-image-generator',
+    category: 'design',
+    titleBn: 'প্লেসহোল্ডার ছবি জেনারেটর',
+    titleEn: 'Placeholder Image Generator',
+    descriptionBn: 'যেকোনো সাইজের প্লেসহোল্ডার ছবি বানান — নিজের রং আর লেখা দিয়ে, PNG, JPG বা SVG হিসেবে।',
+    descriptionEn: 'Make a placeholder image of any size with your own colours and text, as PNG, JPG or SVG.',
+    crumbBn: 'প্লেসহোল্ডার ছবি জেনারেটর',
+    crumbEn: 'Placeholder Image Generator',
+    relatedSlugs: ['image-compressor', 'webp-converter', 'image-resizer'],
   },
   // ---- 10. Daily Life, Islamic & Utility Tools ----
   {
@@ -6812,6 +6827,7 @@ export const TOOL_CATEGORY_META: ToolCategoryMeta[] = [
   { key: 'text', titleBn: 'লেখা, ভাষা ও রচনা', titleEn: 'Text, Language & Writing', blurbBn: 'বিজয়-ইউনিকোড, গণনা আর লেখার টুল', blurbEn: 'Bijoy–Unicode, counters and writing tools' },
   { key: 'developer', titleBn: 'ডেভেলপার ও ওয়েব', titleEn: 'Developer & Web', blurbBn: 'জেসন, কালার আর ওয়েবের ছোট কাজ', blurbEn: 'JSON, colours and small web jobs' },
   { key: 'data', titleBn: 'ডেটা ও ফাইল রূপান্তর', titleEn: 'Data & File Conversion', blurbBn: 'সিএসভি, জেসন, এক্সেল আর ডেটার রূপান্তর', blurbEn: 'CSV, JSON, Excel and data conversion' },
+  { key: 'design', titleBn: 'ডিজাইন ও ছবি', titleEn: 'Design & Images', blurbBn: 'প্লেসহোল্ডার ছবি আর ডিজাইনের ছোট কাজ', blurbEn: 'Placeholder images and small design jobs' },
   { key: 'utility', titleBn: 'দৈনন্দিন জীবন ও ইউটিলিটি', titleEn: 'Daily Life & Utility', blurbBn: 'নামাজের সময়, জরুরি নম্বর আর দৈনন্দিন হিসাব', blurbEn: 'Prayer times, emergency numbers and daily helpers' },
   { key: 'video', titleBn: 'ভিডিও ও মিউজিক', titleEn: 'Video & Music', blurbBn: 'ভিডিও ছোট করা, কাটা আর অডিও বের করা', blurbEn: 'Compress, trim and extract audio from video' },
 ];
