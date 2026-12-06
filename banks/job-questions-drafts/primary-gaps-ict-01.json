@@ -1,0 +1,38 @@
+[
+  {
+    "id": "JOBQ-S192",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ইন্টারনেটের প্রথম সার্চ ইঞ্জিন কোনটি?",
+    "options": [
+      "আর্চি",
+      "গুগল",
+      "ইয়াহু",
+      "বিং"
+    ],
+    "correct_index": 0,
+    "correct_answer": "আর্চি",
+    "explanation": "আর্চি (১৯৯০) ইন্টারনেটের প্রথম সার্চ ইঞ্জিন।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool; key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  }
+]

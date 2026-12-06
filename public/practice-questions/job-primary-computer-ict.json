@@ -6,8 +6,35 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "computer-ict",
   "subjectBn": "computer-ict",
-  "count": 1,
+  "count": 2,
   "questions": [
+    {
+      "id": "JOBQ-S192",
+      "questionText": "ইন্টারনেটের প্রথম সার্চ ইঞ্জিন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্চি"
+        },
+        {
+          "letter": "B",
+          "text": "গুগল"
+        },
+        {
+          "letter": "C",
+          "text": "ইয়াহু"
+        },
+        {
+          "letter": "D",
+          "text": "বিং"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আর্চি (১৯৯০) ইন্টারনেটের প্রথম সার্চ ইঞ্জিন।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
     {
       "id": "PYQ-PRIMARY-2023-070",
       "questionText": "নিচের কোনটি একই সাথে ইনপুট আউটপুট হিসেবে কাজ করে?",

@@ -6,8 +6,872 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "Mathematics and Daily Science",
   "subjectBn": "গণিত ও দৈনন্দিন বিজ্ঞান",
-  "count": 74,
+  "count": 106,
   "questions": [
+    {
+      "id": "JOBQ-S130",
+      "questionText": "৩৮ + ৭৪ = কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১১২"
+        },
+        {
+          "letter": "B",
+          "text": "১১৭"
+        },
+        {
+          "letter": "C",
+          "text": "১২২"
+        },
+        {
+          "letter": "D",
+          "text": "১০৭"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "৩৮ + ৭৪ = ১১২।",
+      "topic": "সরলীকরণ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S135",
+      "questionText": "একজন লোক ৫ কিমি/ঘণ্টা বেগে হাঁটে ও ১০ কিমি/ঘণ্টা বেগে দৌড়ায়। সে ৩ ঘণ্টায় ২০ কিমি যায়। কত কিমি দৌড়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৫ কিমি"
+        },
+        {
+          "letter": "B",
+          "text": "১০ কিমি"
+        },
+        {
+          "letter": "C",
+          "text": "১২ কিমি"
+        },
+        {
+          "letter": "D",
+          "text": "১৫ কিমি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দৌড়ের সময় ১ ঘণ্টা; দূরত্ব ১০ × ১ = ১০ কিমি।",
+      "topic": "গতি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S154",
+      "questionText": "৪ জন ছেলের গড় বয়স ১৫ বছর। ৪৫ বছর বয়সী একজন শিক্ষক যোগ দিলে নতুন গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "২০ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "২১ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোট = ৪ × ১৫ + ৪৫ = ১০৫; গড় = ১০৫ ÷ ৫ = ২১ বছর।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S155",
+      "questionText": "২০০ মিটার লম্বা একটি ট্রেন ১০ সেকেন্ডে একটি খুঁটি অতিক্রম করে। গতিবেগ কত কিমি/ঘণ্টা?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫৪ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৭২ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৯০ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গতিবেগ = ২০০/১০ = ২০ মি/সে = ৭২ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S158",
+      "questionText": "১২ ও ১৮-এর লসাগু কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৮"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "৩৬"
+        },
+        {
+          "letter": "D",
+          "text": "৭২"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১২ = ২ × ২ × ৩; ১৮ = ২ × ৩ × ৩; লসাগু ৩৬।",
+      "topic": "লসাগু",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S163",
+      "questionText": "৫০ ও ১০০ এর মধ্যবর্তী বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যাদ্বয়ের গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭৭"
+        },
+        {
+          "letter": "C",
+          "text": "৭৪"
+        },
+        {
+          "letter": "D",
+          "text": "৭৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "৫০ ও ১০০-এর মধ্যে ক্ষুদ্রতম মৌলিক সংখ্যা ৫৩ ও বৃহত্তম ৯৭; গড় (৫৩ + ৯৭) ÷ ২ = ৭৫।",
+      "topic": "সংখ্যা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S164",
+      "questionText": "৯০০০ টাকার ৪% হারে ৩ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৭২০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৯০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১০৮০ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুদ = ৯০০০ × ৪/১০০ × ৩ = ১০৮০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S165",
+      "questionText": "১৬, ৩২, ৪৮, ৬৪-এর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৪৬"
+        },
+        {
+          "letter": "B",
+          "text": "৫২"
+        },
+        {
+          "letter": "C",
+          "text": "৩৪"
+        },
+        {
+          "letter": "D",
+          "text": "৪০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোট ১৬০ ÷ ৪ = ৪০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S166",
+      "questionText": "x² − ৩৬-এর উৎপাদক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "(x + ৬)(x + ৬)"
+        },
+        {
+          "letter": "B",
+          "text": "(x − ৬)(x − ৬)"
+        },
+        {
+          "letter": "C",
+          "text": "(x − ৭)(x + ৭)"
+        },
+        {
+          "letter": "D",
+          "text": "(x − ৬)(x + ৬)"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "x² − ৩৬ = x² − ৬² = (x − ৬)(x + ৬)।",
+      "topic": "বীজগণিত",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S168",
+      "questionText": "5x + ৭ = ৩২ হলে x-এর মান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬"
+        },
+        {
+          "letter": "B",
+          "text": "৭"
+        },
+        {
+          "letter": "C",
+          "text": "৪"
+        },
+        {
+          "letter": "D",
+          "text": "৫"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "5x = ২৫; x = ৫।",
+      "topic": "বীজগণিত",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S169",
+      "questionText": "৫০০০ টাকার ১০% হারে ২ বছরের সরল সুদ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০০ টাকা"
+        },
+        {
+          "letter": "B",
+          "text": "৫০০ টাকা"
+        },
+        {
+          "letter": "C",
+          "text": "৮০০ টাকা"
+        },
+        {
+          "letter": "D",
+          "text": "১০০০ টাকা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সুদ = আসল × হার × সময় ÷ ১০০ = ৫০০০ × ১০ × ২ ÷ ১০০ = ১০০০ টাকা।",
+      "topic": "সরল সুদ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S170",
+      "questionText": "৮, ১৪, ২০, ২৬, ৩২ সংখ্যাগুলোর গড় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২২"
+        },
+        {
+          "letter": "B",
+          "text": "২৪"
+        },
+        {
+          "letter": "C",
+          "text": "১৮"
+        },
+        {
+          "letter": "D",
+          "text": "২০"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যোগফল ১০০; গড় = ১০০/৫ = ২০।",
+      "topic": "গড়",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S171",
+      "questionText": "একটি গাড়ি ৬ ঘণ্টায় ৩৬০ কিমি গেলে গতিবেগ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "B",
+          "text": "৫৫ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "৫০ কিমি/ঘণ্টা"
+        },
+        {
+          "letter": "D",
+          "text": "৬০ কিমি/ঘণ্টা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গতিবেগ = ৩৬০ ÷ ৬ = ৬০ কিমি/ঘণ্টা।",
+      "topic": "গতি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S173",
+      "questionText": "ঋতু পরিবর্তন হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবীর বার্ষিক গতি ও অক্ষের হেলানো অবস্থার জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "চাঁদের গতির জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "বাতাসের জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "সমুদ্রের জন্য"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পৃথিবীর বার্ষিক গতি ও হেলানো অক্ষের কারণে ঋতু বদলায়।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S174",
+      "questionText": "আমিষ জাতীয় খাদ্যের প্রধান কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শক্তি দেওয়া"
+        },
+        {
+          "letter": "B",
+          "text": "দেহের বৃদ্ধি ও ক্ষয়পূরণ করা"
+        },
+        {
+          "letter": "C",
+          "text": "রোগ প্রতিরোধ করা"
+        },
+        {
+          "letter": "D",
+          "text": "হাড় মজবুত করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আমিষ দেহের বৃদ্ধি ঘটায় ও ক্ষয়পূরণ করে।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S175",
+      "questionText": "উদ্ভিদের কোন অংশ মাটি থেকে পানি শোষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাতা"
+        },
+        {
+          "letter": "B",
+          "text": "ফুল"
+        },
+        {
+          "letter": "C",
+          "text": "মূল"
+        },
+        {
+          "letter": "D",
+          "text": "কাণ্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মূল মাটি থেকে পানি ও খনিজ লবণ শোষণ করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S176",
+      "questionText": "উদ্ভিদের ভালো বৃদ্ধির জন্য মাটিতে কী থাকা দরকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধু পানি"
+        },
+        {
+          "letter": "B",
+          "text": "শুধু বালি"
+        },
+        {
+          "letter": "C",
+          "text": "শুধু পাথর"
+        },
+        {
+          "letter": "D",
+          "text": "পুষ্টি উপাদান"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মাটিতে পুষ্টি উপাদান থাকলে উদ্ভিদ ভালোভাবে বাড়ে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S177",
+      "questionText": "একজন সুস্থ প্রাপ্তবয়স্ক মানুষের স্বাভাবিক রক্তচাপ কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১২০/৮০"
+        },
+        {
+          "letter": "B",
+          "text": "১৪০/৯০"
+        },
+        {
+          "letter": "C",
+          "text": "৮০/১২০"
+        },
+        {
+          "letter": "D",
+          "text": "১০০/৬০"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "সুস্থ প্রাপ্তবয়স্ক মানুষের স্বাভাবিক রক্তচাপ ১২০/৮০ মিমি পারদচাপ।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S178",
+      "questionText": "আয়নায় প্রতিবিম্ব তৈরি হয় কীভাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলোর প্রতিসরণে"
+        },
+        {
+          "letter": "B",
+          "text": "আলোর প্রতিফলনে"
+        },
+        {
+          "letter": "C",
+          "text": "আলোর শোষণে"
+        },
+        {
+          "letter": "D",
+          "text": "আলোর বিক্ষেপণে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আলো আয়নায় পড়ে ফিরে আসে, তাই প্রতিবিম্ব দেখা যায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S179",
+      "questionText": "ওজোন স্তর আমাদের কী থেকে রক্ষা করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃষ্টি থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "ঠান্ডা থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্যের অতিবেগুনি রশ্মি থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "বাতাস থেকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ওজোন স্তর সূর্যের ক্ষতিকর অতিবেগুনি রশ্মি আটকে দেয়।",
+      "topic": "বায়ুমণ্ডল",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S180",
+      "questionText": "চলন্ত বস্তু একসময় থেমে যায় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাধ্যাকর্ষণ বলের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "চুম্বক বলের জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "তাপের জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "ঘর্ষণ বলের জন্য"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ঘর্ষণ বল চলন্ত বস্তুর গতিকে বাধা দিয়ে থামিয়ে দেয়।",
+      "topic": "দৈনন্দিন বিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S181",
+      "questionText": "তাপমাত্রা মাপার যন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "থার্মোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিটার"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যানিমোমিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তাপমাত্রা মাপা হয় থার্মোমিটার দিয়ে।",
+      "topic": "তাপমাত্রা",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S182",
+      "questionText": "কোন পানি পান করা নিরাপদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নদীর পানি"
+        },
+        {
+          "letter": "B",
+          "text": "ফোটানো পানি"
+        },
+        {
+          "letter": "C",
+          "text": "পুকুরের পানি"
+        },
+        {
+          "letter": "D",
+          "text": "নোংরা পানি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফোটানো পানিতে জীবাণু মরে যায়, তাই তা পান করা নিরাপদ।",
+      "topic": "পরিবেশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S183",
+      "questionText": "খাদ্য হজম শুরু হয় মানবদেহের কোথায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পাকস্থলীতে"
+        },
+        {
+          "letter": "B",
+          "text": "ক্ষুদ্রান্ত্রে"
+        },
+        {
+          "letter": "C",
+          "text": "মুখে"
+        },
+        {
+          "letter": "D",
+          "text": "যকৃতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুখে লালার সঙ্গে মিশে খাদ্য হজম শুরু হয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S184",
+      "questionText": "চাঁদের আলো আসলে কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চাঁদের নিজের আলো"
+        },
+        {
+          "letter": "B",
+          "text": "পৃথিবীর আলো"
+        },
+        {
+          "letter": "C",
+          "text": "তারার আলো"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যের আলোর প্রতিফলন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চাঁদের নিজের আলো নেই; সূর্যের আলো চাঁদে প্রতিফলিত হয়।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S185",
+      "questionText": "দূরের তারা দেখার জন্য কোন যন্ত্র ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টেলিস্কোপ"
+        },
+        {
+          "letter": "B",
+          "text": "মাইক্রোস্কোপ"
+        },
+        {
+          "letter": "C",
+          "text": "থার্মোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যারোমিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "টেলিস্কোপ দিয়ে দূরের বস্তু বড় করে দেখা যায়; মাইক্রোস্কোপ ছোট বস্তু দেখার যন্ত্র।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S186",
+      "questionText": "চুম্বক কোন ধাতুকে আকর্ষণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তামা"
+        },
+        {
+          "letter": "B",
+          "text": "লোহা"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যালুমিনিয়াম"
+        },
+        {
+          "letter": "D",
+          "text": "কাঠ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চুম্বক লোহাকে আকর্ষণ করে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S187",
+      "questionText": "গাছ থেকে আপেল মাটিতে পড়ে কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাতাসের জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "চুম্বকের জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "পৃথিবীর মাধ্যাকর্ষণ বলের জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "আলোর জন্য"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পৃথিবীর মাধ্যাকর্ষণ বল সব বস্তুকে নিজের দিকে টানে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S188",
+      "questionText": "চুম্বকের দুই প্রান্তকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কেন্দ্র"
+        },
+        {
+          "letter": "B",
+          "text": "প্রান্ত"
+        },
+        {
+          "letter": "C",
+          "text": "শীর্ষ"
+        },
+        {
+          "letter": "D",
+          "text": "মেরু"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চুম্বকের দুই প্রান্তকে উত্তর মেরু ও দক্ষিণ মেরু বলে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S189",
+      "questionText": "নিচের কোন খাবারে আয়রন সবচেয়ে বেশি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কলিজা"
+        },
+        {
+          "letter": "B",
+          "text": "ভাত"
+        },
+        {
+          "letter": "C",
+          "text": "আলু"
+        },
+        {
+          "letter": "D",
+          "text": "কলা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কলিজায় প্রচুর আয়রন থাকে, যা রক্ত তৈরিতে সাহায্য করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S190",
+      "questionText": "চোখের কোন অংশে আলো পড়ে প্রতিবিম্ব তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্নিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "রেটিনা"
+        },
+        {
+          "letter": "C",
+          "text": "আইরিস"
+        },
+        {
+          "letter": "D",
+          "text": "লেন্স"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "চোখের রেটিনায় আলো পড়ে প্রতিবিম্ব তৈরি হয়, যা মস্তিষ্কে পৌঁছায়।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S191",
+      "questionText": "পানিতে লবণ মেশালে কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লবণ ভেসে ওঠে"
+        },
+        {
+          "letter": "B",
+          "text": "লবণ শক্ত হয়"
+        },
+        {
+          "letter": "C",
+          "text": "লবণ দ্রবীভূত হয়"
+        },
+        {
+          "letter": "D",
+          "text": "পানি জমে যায়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লবণ পানিতে দ্রবীভূত হয়ে মিশে যায়।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
     {
       "id": "JOBQ-P061",
       "questionText": "৩২০-এর ১৫% কত?",

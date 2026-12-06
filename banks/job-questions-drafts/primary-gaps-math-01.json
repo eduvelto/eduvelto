@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "JOBQ-S001",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "১০০০ মিলিলিটার = কত লিটার?",
+    "options": [
+      "১ লিটার",
+      "১০ লিটার",
+      "১০০ লিটার",
+      "০.১ লিটার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "১ লিটার",
+    "explanation": "১ লিটার = ১০০০ মিলিলিটার।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S002",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "৫০ − ২৩ = কত?",
+    "options": [
+      "২৭",
+      "২৩",
+      "৩৩",
+      "১৭"
+    ],
+    "correct_index": 0,
+    "correct_answer": "২৭",
+    "explanation": "৫০ − ২৩ = ২৭।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S010",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Statistics",
+    "difficulty": "medium",
+    "question": "3, 7, 9-এর মধ্যক কত?",
+    "options": [
+      "7",
+      "3",
+      "6",
+      "9"
+    ],
+    "correct_index": 0,
+    "correct_answer": "7",
+    "explanation": "সাজানো তথ্যের মাঝের মান 7।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S011",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Simple interest",
+    "difficulty": "easy",
+    "question": "৫০০ টাকার বার্ষিক ১০% হারে ৩ বছরের সরল সুদ কত?",
+    "options": [
+      "১৫০",
+      "৫০",
+      "২৫০",
+      "৩৫০"
+    ],
+    "correct_index": 0,
+    "correct_answer": "১৫০",
+    "explanation": "সুদ = (৫০০ × ১০ × ৩) ÷ ১০০ = ১৫০ টাকা।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S019",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Age",
+    "difficulty": "medium",
+    "question": "A-এর বর্তমান বয়স B-এর দ্বিগুণ। ৫ বছর পর A হবে B-এর ১.৫ গুণ। B-এর বর্তমান বয়স কত?",
+    "options": [
+      "৫ বছর",
+      "১০ বছর",
+      "১৫ বছর",
+      "২০ বছর"
+    ],
+    "correct_index": 0,
+    "correct_answer": "৫ বছর",
+    "explanation": "A = ২B; ২B+৫ = ১.৫(B+৫); B = ৫ বছর।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S031",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Number System",
+    "difficulty": "easy",
+    "question": "এক ডজন = কতটি?",
+    "options": [
+      "১০টি",
+      "১২টি",
+      "২০টি",
+      "২৪টি"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১২টি",
+    "explanation": "এক ডজন মানে ১২টি।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S032",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Profit and loss",
+    "difficulty": "easy",
+    "question": "একটি কলম ৫০ টাকায় কিনে ৬০ টাকায় বিক্রি করলে লাভ কত?",
+    "options": [
+      "৫ টাকা",
+      "১০ টাকা",
+      "১৫ টাকা",
+      "২০ টাকা"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১০ টাকা",
+    "explanation": "লাভ = বিক্রয়মূল্য − ক্রয়মূল্য = ৬০ − ৫০ = ১০ টাকা।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S033",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Number System",
+    "difficulty": "easy",
+    "question": "১ থেকে ২০ পর্যন্ত মৌলিক সংখ্যা কয়টি?",
+    "options": [
+      "৭টি",
+      "৮টি",
+      "৯টি",
+      "১০টি"
+    ],
+    "correct_index": 1,
+    "correct_answer": "৮টি",
+    "explanation": "মৌলিক সংখ্যাগুলো হলো ২, ৩, ৫, ৭, ১১, ১৩, ১৭ ও ১৯ — মোট ৮টি।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S034",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "১২ + ১৮ = কত?",
+    "options": [
+      "২৮",
+      "৩০",
+      "৩২",
+      "২৬"
+    ],
+    "correct_index": 1,
+    "correct_answer": "৩০",
+    "explanation": "১২ + ১৮ = ৩০।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S035",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "১৫-এর বর্গ কত?",
+    "options": [
+      "২১৫",
+      "২২৫",
+      "২৩৫",
+      "২৫৫"
+    ],
+    "correct_index": 1,
+    "correct_answer": "২২৫",
+    "explanation": "১৫ × ১৫ = ২২৫।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S036",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Series",
+    "difficulty": "medium",
+    "question": "২, ৪, ৬, ৮, ... — ধারার পরের সংখ্যা কোনটি?",
+    "options": [
+      "৯",
+      "১০",
+      "১২",
+      "১৪"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১০",
+    "explanation": "প্রতিবার ২ করে বাড়ছে, তাই ৮-এর পরের সংখ্যা ১০।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S037",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Percentage",
+    "difficulty": "easy",
+    "question": "২০০ টাকার ১০% কত?",
+    "options": [
+      "১০ টাকা",
+      "২০ টাকা",
+      "৩০ টাকা",
+      "২৫ টাকা"
+    ],
+    "correct_index": 1,
+    "correct_answer": "২০ টাকা",
+    "explanation": "২০০ × ১০ ÷ ১০০ = ২০ টাকা।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S038",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Percentage",
+    "difficulty": "easy",
+    "question": "৩/৪-কে শতকরায় প্রকাশ করলে কত হয়?",
+    "options": [
+      "৭০%",
+      "৭৫%",
+      "৮০%",
+      "৬০%"
+    ],
+    "correct_index": 1,
+    "correct_answer": "৭৫%",
+    "explanation": "৩/৪ = ০.৭৫ = ৭৫%।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S039",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "LCM and HCF",
+    "difficulty": "easy",
+    "question": "৪ ও ৬-এর লসাগু কত?",
+    "options": [
+      "১০",
+      "১২",
+      "২৪",
+      "৮"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১২",
+    "explanation": "৪ ও ৬ উভয়ের গুণিতক এমন ছোট সংখ্যা ১২, তাই লসাগু ১২।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S040",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Simple interest",
+    "difficulty": "easy",
+    "question": "৫০০ টাকার ২ বছরে ১০% হারে সরল সুদ কত?",
+    "options": [
+      "৫০ টাকা",
+      "১০০ টাকা",
+      "১৫০ টাকা",
+      "২০০ টাকা"
+    ],
+    "correct_index": 1,
+    "correct_answer": "১০০ টাকা",
+    "explanation": "সরল সুদ = ৫০০ × ১০ ÷ ১০০ × ২ = ১০০ টাকা।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S041",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "৭ × ৮ = কত?",
+    "options": [
+      "৫৪",
+      "৫৬",
+      "৪৮",
+      "৬৪"
+    ],
+    "correct_index": 1,
+    "correct_answer": "৫৬",
+    "explanation": "৭ × ৮ = ৫৬।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S044",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Statistics",
+    "difficulty": "medium",
+    "question": "2, 3, 3, 4, 5-এর প্রচুরক কত?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "correct_index": 1,
+    "correct_answer": "3",
+    "explanation": "প্রচুরক = সবচেয়ে বেশিবার আসা মান = 3।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S060",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Mensuration",
+    "difficulty": "easy",
+    "question": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১০ মিটার ও প্রস্থ ৬ মিটার হলে ক্ষেত্রফল কত?",
+    "options": [
+      "১৬ বর্গমিটার",
+      "৩০ বর্গমিটার",
+      "৬০ বর্গমিটার",
+      "৩২ বর্গমিটার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "৬০ বর্গমিটার",
+    "explanation": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ১০ × ৬ = ৬০ বর্গমিটার।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S061",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Speed and Distance",
+    "difficulty": "medium",
+    "question": "একটি ট্রেন ঘণ্টায় ৬০ কিলোমিটার বেগে ২ ঘণ্টায় কত দূর যায়?",
+    "options": [
+      "১০০ কিলোমিটার",
+      "১১০ কিলোমিটার",
+      "১২০ কিলোমিটার",
+      "১৩০ কিলোমিটার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "১২০ কিলোমিটার",
+    "explanation": "দূরত্ব = বেগ × সময় = ৬০ × ২ = ১২০ কিলোমিটার।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S062",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Mensuration",
+    "difficulty": "easy",
+    "question": "বর্গক্ষেত্রের এক বাহু ৫ মিটার হলে পরিসীমা কত?",
+    "options": [
+      "১০ মিটার",
+      "১৫ মিটার",
+      "২০ মিটার",
+      "২৫ মিটার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "২০ মিটার",
+    "explanation": "পরিসীমা = ৪ × বাহু = ৪ × ৫ = ২০ মিটার।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S063",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "LCM and HCF",
+    "difficulty": "easy",
+    "question": "১২ ও ১৮-এর গসাগু কত?",
+    "options": [
+      "৩",
+      "৪",
+      "৬",
+      "৯"
+    ],
+    "correct_index": 2,
+    "correct_answer": "৬",
+    "explanation": "১২ ও ১৮ উভয়কে ভাগ করা যায় এমন বড় সংখ্যা ৬, তাই গসাগু ৬।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S064",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "question": "১৪৪ ÷ ১২ = কত?",
+    "options": [
+      "১০",
+      "১১",
+      "১২",
+      "১৪"
+    ],
+    "correct_index": 2,
+    "correct_answer": "১২",
+    "explanation": "১২ × ১২ = ১৪৪, তাই ১৪৪ ÷ ১২ = ১২।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S065",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Ratio and Proportion",
+    "difficulty": "easy",
+    "question": "৩ : ৫ অনুপাতের প্রথম সংখ্যাটি ১২ হলে দ্বিতীয় সংখ্যাটি কত?",
+    "options": [
+      "১৫",
+      "১৮",
+      "২০",
+      "২৫"
+    ],
+    "correct_index": 2,
+    "correct_answer": "২০",
+    "explanation": "৩ ভাগ = ১২ হলে ১ ভাগ = ৪; তাই ৫ ভাগ = ২০।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S066",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Average",
+    "difficulty": "easy",
+    "question": "৫, ১০ ও ১৫-এর গড় কত?",
+    "options": [
+      "৮",
+      "৯",
+      "১০",
+      "১২"
+    ],
+    "correct_index": 2,
+    "correct_answer": "১০",
+    "explanation": "গড় = (৫ + ১০ + ১৫) ÷ ৩ = ৩০ ÷ ৩ = ১০।",
+    "source_status": "new-writing",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the Primary bank; key verified by recomputation and reading in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S068",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Average",
+    "difficulty": "easy",
+    "question": "১ থেকে ১১ পর্যন্ত ক্রমিক স্বাভাবিক সংখ্যার গড় কত?",
+    "options": [
+      "৪",
+      "৫",
+      "৬",
+      "৭"
+    ],
+    "correct_index": 2,
+    "correct_answer": "৬",
+    "explanation": "গড় = (১ + ১১) ÷ ২ = ৬।",
+    "source_status": "previous-year",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Sourced from a previous-year question; key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": true,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S076",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Combinations",
+    "difficulty": "medium",
+    "question": "What is the value of 7C3?",
+    "options": [
+      "21",
+      "42",
+      "35",
+      "210"
+    ],
+    "correct_index": 2,
+    "correct_answer": "35",
+    "explanation": "7C3 = 7×6×5/(3×2×1) = 35।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S079",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Age",
+    "difficulty": "medium",
+    "question": "বাবার বয়স ৩০ বছর ও ছেলের বয়স ৫ বছর। কত বছর পর বাবার বয়স ছেলের বয়সের ৩ গুণ হবে?",
+    "options": [
+      "৫ বছর",
+      "১০ বছর",
+      "৭.৫ বছর",
+      "১৫ বছর"
+    ],
+    "correct_index": 2,
+    "correct_answer": "৭.৫ বছর",
+    "explanation": "৩০+x = ৩(৫+x); x = ৭.৫ বছর।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S093",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Ratio and Proportion",
+    "difficulty": "medium",
+    "question": "একটি ত্রিভুজের বাহুগুলোর অনুপাত 1:2√2:3 হলে এর বৃহত্তম কোণটির মান কত?",
+    "options": [
+      "30°",
+      "60°",
+      "80°",
+      "90°"
+    ],
+    "correct_index": 3,
+    "correct_answer": "90°",
+    "explanation": "বাহুগুলোর বর্গের যোগফল ১² + (২√২)² = ৯ = ৩², তাই পিথাগোরাসের উপপাদ্য অনুযায়ী বৃহত্তম কোণ ৯০°।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S101",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Combinations",
+    "difficulty": "medium",
+    "question": "A committee of 3 is to be formed from 7 men and 5 women such that it contains exactly 2 men and 1 woman. In how many ways can this be done?",
+    "options": [
+      "55",
+      "70",
+      "210",
+      "105"
+    ],
+    "correct_index": 3,
+    "correct_answer": "105",
+    "explanation": "7C2 × 5C1 = 21×5 = 105।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S108",
+    "exam_canonical": "primary",
+    "subject_canonical": "Mathematics",
+    "subject_slug": "mathematics",
+    "topic": "Coordinate Geometry",
+    "difficulty": "medium",
+    "question": "The equation of the line through (2, 3) perpendicular to x + 2y = 5 is —",
+    "options": [
+      "2x + y = 7",
+      "x − 2y = 1",
+      "x + 2y = 8",
+      "2x − y = 1"
+    ],
+    "correct_index": 3,
+    "correct_answer": "2x − y = 1",
+    "explanation": "প্রদত্ত রেখার ঢাল −1/2, তাই লম্ব রেখার ঢাল 2; y−3 = 2(x−2) ⇒ 2x−y = 1।",
+    "source_status": "live-bank",
+    "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "mathematics"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-math-01.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Curated from the live question bank (shared core across banks); key verified in the 5 Dec 2026 gaps build.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  }
+]
