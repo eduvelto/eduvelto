@@ -73,6 +73,11 @@ import { VideoTrimmerTool } from './tools/VideoTrimmerTool';
 import { VideoFormatConverterTool } from './tools/VideoFormatConverterTool';
 import { VideoToAudioTool } from './tools/VideoToAudioTool';
 import { MusicPlayerTool } from './tools/MusicPlayerTool';
+import { AudioTrimmerTool } from './tools/AudioTrimmerTool';
+import { AudioVolumeBoosterTool } from './tools/AudioVolumeBoosterTool';
+import { AudioSpeedChangerTool } from './tools/AudioSpeedChangerTool';
+import { NoiseGeneratorTool } from './tools/NoiseGeneratorTool';
+import { VideoToGifTool } from './tools/VideoToGifTool';
 import { LabTestResultCheckerTool } from './tools/LabTestResultCheckerTool';
 import { PdfToJpgTool } from './tools/PdfToJpgTool';
 import { PdfToWordTool } from './tools/PdfToWordTool';
@@ -538,6 +543,12 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'video-format-converter': VideoFormatConverterTool,
   'video-to-audio-converter': VideoToAudioTool,
   'music-player': MusicPlayerTool,
+  // Media batch, wired 6 Dec 2026 (coordinator).
+  'audio-trimmer': AudioTrimmerTool,
+  'audio-volume-booster': AudioVolumeBoosterTool,
+  'audio-speed-changer': AudioSpeedChangerTool,
+  'noise-generator': NoiseGeneratorTool,
+  'video-to-gif': VideoToGifTool,
   // Lab Test Result Checker, wired 27 Nov 2026 (141st tool).
   'lab-test-result-checker': LabTestResultCheckerTool,
   'pdf-to-jpg': PdfToJpgTool,

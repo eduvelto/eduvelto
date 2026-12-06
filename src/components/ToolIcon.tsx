@@ -1130,6 +1130,12 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'video-format-converter': 'filmConvert',
   'video-to-audio-converter': 'filmMusic',
   'music-player': 'musicNote',
+  // Media batch (5, 6 Dec 2026) — existing glyphs only.
+  'audio-trimmer': 'scissors',
+  'audio-volume-booster': 'speaker',
+  'audio-speed-changer': 'gauge',
+  'noise-generator': 'soundWaves',
+  'video-to-gif': 'filmConvert',
   // AI tools batch (4, 28 Nov 2026, global batch item 2) — existing
   // glyphs only: a document for the PDF summariser, sparkles for the
   // AI grammar tool, a calculator for the math solver, the CV glyph

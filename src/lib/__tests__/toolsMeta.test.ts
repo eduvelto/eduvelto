@@ -47,12 +47,14 @@ describe('TOOLS_META', () => {
     // 6 Dec 2026 + 7 developer tools, 6 Dec 2026 + 14 data tools,
     // 6 Dec 2026 + 1 design tool (placeholder-image-generator, scope
     // change 6 Dec 2026 — the other 8 design tools are skipped-by-scope)
-    // + 16 business/privacy/social/calc tools, 6 Dec 2026
+    // + 16 business/privacy/social/calc tools, 6 Dec 2026 + 5 media
+    // tools (audio-trimmer, audio-volume-booster, audio-speed-changer,
+    // noise-generator, video-to-gif), 6 Dec 2026
     // + the spec-driven
     // tools from the tools-generator — the count grows with
     // GENERATED_TOOL_SPECS, so a future batch needs no test edit. A dropped
-    // handwritten slug still fails here (434 is the handwritten baseline).
-    expect(TOOLS_META.length).toBe(434 + GENERATED_TOOL_SPECS.length);
+    // handwritten slug still fails here (439 is the handwritten baseline).
+    expect(TOOLS_META.length).toBe(439 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {
