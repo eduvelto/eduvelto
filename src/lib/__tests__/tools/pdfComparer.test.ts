@@ -14,10 +14,12 @@ import {
   comparePdfs,
   diffPixels,
   padToSize,
+  toRealImageData,
   validateTolerance,
   DIFF_CHANGED_RGB,
   type ImageDataLike,
 } from '../../tools/pdfComparer';
+import type { PdfCanvas, PdfDomDeps } from '../../tools/pdfToJpg';
 import { fakeRenderDeps } from './pdfRenderFakeDeps';
 
 function imageData(width: number, height: number, fill: (x: number, y: number) => [number, number, number]): ImageDataLike {
@@ -164,4 +166,89 @@ describe('comparePdfs (pipeline, fake canvas)', () => {
       /two non-empty/,
     );
   }, 60000);
+});
+
+describe('putImageData real-ImageData regression (6 Dec 2026)', () => {
+  // The browser's putImageData type-checks its first argument: a
+  // plain { data, width, height } object throws
+  // "parameter 1 is not of type 'ImageData'" on EVERY Run, with any
+  // input (reproduced with the tool's own samples and two uploaded
+  // PDFs). The Node fake canvas accepts anything, so the plain
+  // fakeRenderDeps never caught it — this strict fake enforces the
+  // browser check, so comparePdfs must build a real ImageData via
+  // ctx.createImageData before painting the diff.
+  class StrictImageData {
+    readonly data: Uint8ClampedArray;
+    readonly width: number;
+    readonly height: number;
+    constructor(width: number, height: number) {
+      this.width = width;
+      this.height = height;
+      this.data = new Uint8ClampedArray(width * height * 4);
+    }
+  }
+
+  function strictRenderDeps(): PdfDomDeps {
+    const base = fakeRenderDeps();
+    return {
+      createCanvas: (width: number, height: number) => {
+        const canvas = base.createCanvas(width, height);
+        const realCtx = canvas.getContext('2d') as unknown as Record<
+          string | symbol,
+          unknown
+        >;
+        const strictCtx = new Proxy(realCtx, {
+          get: (target, prop) => {
+            if (prop === 'createImageData') {
+              return (w: number, h: number) => new StrictImageData(w, h);
+            }
+            if (prop === 'putImageData') {
+              return (image: unknown) => {
+                if (!(image instanceof StrictImageData)) {
+                  throw new TypeError(
+                    "Failed to execute 'putImageData' on 'CanvasRenderingContext2D': parameter 1 is not of type 'ImageData'",
+                  );
+                }
+              };
+            }
+            const value = target[prop];
+            return typeof value === 'function'
+              ? (value as (...args: unknown[]) => unknown).bind(target)
+              : value;
+          },
+        });
+        return {
+          ...canvas,
+          getContext: () => strictCtx,
+        } as unknown as PdfCanvas;
+      },
+    };
+  }
+
+  it('comparePdfs paints the diff through a real ImageData (strict fake)', async () => {
+    const a = await makePdf(1, 'Strict A');
+    const b = await makePdf(1, 'Strict B');
+    const result = await comparePdfs(a, b, { deps: strictRenderDeps() });
+    expect(result.pageCount).toBe(1);
+    expect(result.pages[0].diffJpeg.size).toBeGreaterThan(0);
+  }, 60000);
+
+  it('toRealImageData copies pixels into the created ImageData', () => {
+    const ctx = {
+      createImageData: (w: number, h: number) => new StrictImageData(w, h),
+    } as unknown as CanvasRenderingContext2D;
+    const src = imageData(2, 1, () => [10, 20, 30]);
+    const out = toRealImageData(ctx, src);
+    expect(out).toBeInstanceOf(StrictImageData);
+    expect(out.width).toBe(2);
+    expect(out.data[0]).toBe(10);
+    expect(out.data[1]).toBe(20);
+    expect(out.data[2]).toBe(30);
+  });
+
+  it('toRealImageData falls back to the plain buffer without createImageData', () => {
+    const ctx = {} as unknown as CanvasRenderingContext2D;
+    const src = imageData(2, 1, () => [10, 20, 30]);
+    expect(toRealImageData(ctx, src)).toBe(src);
+  });
 });

@@ -194,6 +194,39 @@ export function blankImageData(width: number, height: number): ImageDataLike {
 }
 
 /**
+ * Wrap a plain `{ data, width, height }` pixel buffer in a REAL
+ * `ImageData` for `putImageData`, via the context's own
+ * `createImageData` (same pattern as pdfImageExtractor's
+ * `makeImageData`). A real browser `putImageData` type-checks its
+ * first argument: passing the plain object `diffPixels` returns
+ * throws `TypeError: ... parameter 1 is not of type 'ImageData'`
+ * on EVERY Run, with any input — which is how this shipped
+ * (6 Dec 2026: reproduced with the tool's own samples and two
+ * different uploaded PDFs; the Node fake canvas accepts anything,
+ * so the tests never caught it). Falls back to the plain buffer
+ * when the context offers no `createImageData` (Node fake canvas).
+ */
+export function toRealImageData(
+  ctx: CanvasRenderingContext2D,
+  image: ImageDataLike,
+): ImageDataLike {
+  try {
+    const created = (
+      ctx as unknown as {
+        createImageData?: (w: number, h: number) => ImageDataLike;
+      }
+    ).createImageData?.(image.width, image.height);
+    if (created && created.data instanceof Uint8ClampedArray) {
+      created.data.set(image.data);
+      return created;
+    }
+  } catch {
+    // Fall through to the plain buffer.
+  }
+  return image;
+}
+
+/**
  * Compare two PDFs page by page.
  *
  * @throws on empty/non-PDF input, password-protected PDFs, files
@@ -278,10 +311,12 @@ export async function comparePdfs(
     const { percentDifferent, diff } = diffPixels(normA, normB, tolerance);
 
     // Diff picture: paint the diff pixels onto a canvas and JPEG it.
+    // putImageData needs a REAL ImageData (see toRealImageData) —
+    // the plain object diffPixels returns crashes every Run here.
     const diffCanvas = deps.createCanvas(width, height);
     const diffCtx = diffCanvas.getContext('2d');
     if (!diffCtx) throw new Error('Could not get a 2d canvas context for the diff page');
-    diffCtx.putImageData(diff as unknown as ImageData, 0, 0);
+    diffCtx.putImageData(toRealImageData(diffCtx, diff) as unknown as ImageData, 0, 0);
     const diffJpegBytes = await canvasToJpegBytes(diffCanvas, PDF_COMPARE_JPEG_QUALITY);
     const diffJpeg = new Blob([diffJpegBytes as BlobPart], { type: 'image/jpeg' });
 
