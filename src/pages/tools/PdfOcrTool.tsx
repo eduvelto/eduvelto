@@ -8,7 +8,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, CopyButton, noteStyle } from './toolUi';
-import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ocrPdf, ocrTextFileName, OCR_LANGUAGES, type OcrLanguage, type OcrPdfResult } from '../../lib/tools/pdfOcr';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -285,33 +285,6 @@ export function PdfOcrTool() {
           </div>
         ) : null}
       </PdfBatchLayout>
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলটি ছাড়ুন বা বেছে নিন।', en: 'Drop your PDF file or choose it.' })}</li>
-          <li>{t({ bn: 'পাতার লেখার ভাষা বাছুন।', en: 'Choose the language of the text in the pages.' })}</li>
-          <li>{t({ bn: 'লেখা বের করুন — লেখার স্তর থাকা পাতা সরাসরি আসবে, স্ক্যান করা পাতা ছবি থেকে পড়া হবে। ফলাফল কপি করুন বা .txt ফাইল ডাউনলোড করুন।', en: 'Extract the text — pages with a text layer come straight out, scanned pages are read from the picture. Copy the result or download it as a .txt file.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'স্ক্যান করা PDF-কে আবার লেখায় ফেরায়। যে পাতায় লেখার স্তর আছে, তার লেখা হুবহু নেওয়া হয় — দ্রুত ও নিখুঁত। যে পাতায় স্তর নেই, সেটি ছবি হিসেবে দেখে অক্ষর চেনা হয়। ছক বা জটিল সাজানো পাতা সাধারণ লাইনে আসে, ছক হিসেবে নয়। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।', en: 'Turns a scanned PDF back into text. Pages with a text layer give their exact text — fast and precise. Pages without one are read from the picture, letter by letter. Tables and complex layouts come across as plain lines, not tables. Everything happens in your browser; the file is never uploaded.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'লেখার স্তর থাকা পাতায় OCR চলে কি?', en: 'Does OCR run on pages that already have a text layer?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — সেই পাতার লেখা সরাসরি নেওয়া হয়। OCR শুধু সেই পাতায় চলে যেখানে কোনো লেখা পাওয়া যায়নি।', en: 'No — those pages give their text directly. OCR runs only on pages where no text was found.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'প্রথমবার চালাতে ইন্টারনেট লাগবে কেন?', en: 'Why does the first run need internet?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'অক্ষর চেনার ভাষার ডেটা প্রথমবার নামাতে হয় — একবার নামলে আপনার ডিভাইসেই থাকে। আপনার ফাইল কখনো আপলোড হয় না।', en: 'The language data for recognising letters downloads the first time — after that it stays on your device. Your file is never uploaded.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'হাতের লেখা কি পড়া যাবে?', en: 'Can it read handwriting?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'ভালোভাবে নয় — ছাপা, পরিষ্কার লেখাই সবচেয়ে ভালো পড়া যায়। হাতের লেখা, ঝাপসা ছবি বা বাঁকা লেখায় ভুল হতে পারে।', en: 'Not well — clear printed text reads best. Handwriting, blurry photos or skewed text can give errors.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'লম্বা ফাইলে কত সময় লাগবে?', en: 'How long does a long file take?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'OCR করা প্রতিটি পাতায় কয়েক সেকেন্ড লাগে — লেখার স্তর থাকা পাতা সঙ্গে সঙ্গে হয়। লম্বা স্ক্যান করা ফাইলে তাই একটু সময় দিন।', en: 'Each OCR page takes a few seconds — pages with a text layer are instant. So give a long scanned file a little time.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }

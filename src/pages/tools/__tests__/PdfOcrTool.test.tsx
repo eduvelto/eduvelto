@@ -61,10 +61,10 @@ describe('PdfOcrTool rendered HTML', () => {
     expect(html).toContain('ইংরেজি + বাংলা');
     expect(html).toContain('স্ক্যান করা নমুনা PDF দিয়ে চেষ্টা করুন');
     expect(html).toContain('লেখা বের করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('লেখার স্তর থাকা পাতায় OCR চলে কি?');
+    // Sections moved to toolsMetaDetails (6 Dec 2026, coordinator #7):
+    // the inline About/How-to/FAQ duplicated the shell fallbacks.
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('লেখার স্তর থাকা পাতায় OCR চলে কি?');
   });
 
   it('empty state shows no result textarea and no download', async () => {
@@ -83,9 +83,11 @@ describe('PdfOcrTool rendered HTML', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('English');
     expect(html).toContain('Bangla');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // Sections moved to toolsMetaDetails (6 Dec 2026, coordinator #7).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
+    expect(html).not.toContain('Does OCR run on pages that already have a text layer?');
     expect(html).not.toContain('স্ক্যান করা PDF-এর ছবির পাতা থেকে লেখা পড়ুন');
   });
 });

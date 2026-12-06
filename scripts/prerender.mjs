@@ -264,6 +264,15 @@ export const PRERENDER_STATIC_PATHS = [
   '/guides/image-to-pdf-guide',
   // PDF guides (owner order 6 Dec 2026): PDF to JPG guide.
   '/guides/pdf-to-jpg-guide',
+  // PDF guides tail (owner order 6 Dec 2026): rotate, remove pages,
+  // watermark, protect, scan to PDF, sign, OCR.
+  '/guides/pdf-rotate-guide',
+  '/guides/pdf-remove-pages-guide',
+  '/guides/pdf-watermark-guide',
+  '/guides/pdf-protect-guide',
+  '/guides/scan-to-pdf-guide',
+  '/guides/pdf-sign-guide',
+  '/guides/pdf-ocr-guide',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',

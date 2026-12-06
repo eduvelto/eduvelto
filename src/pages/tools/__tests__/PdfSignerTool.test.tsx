@@ -55,12 +55,12 @@ describe('PdfSignerTool rendered HTML', () => {
     expect(html).toContain('আঁকা, টাইপ করা বা আপলোড করা স্বাক্ষর যেকোনো পাতায় বসান');
     expect(html).toContain('id="pdf-sign-file"');
     expect(html).toContain('নমুনা PDF দিয়ে চেষ্টা করুন');
-    expect(html).toContain('কীভাবে করবেন');
-    expect(html).toContain('এই টুল সম্পর্কে');
-    expect(html).toContain('সচরাচর জিজ্ঞাসা');
-    expect(html).toContain('এটা কি ডিজিটাল স্বাক্ষর?');
-    expect(html).toContain('JPG স্বাক্ষরে সাদা ব্যাকগ্রাউন্ড কেন থাকে?');
-    expect(html).toContain('সংরক্ষিত স্বাক্ষর কোথায় থাকে?');
+    // Sections moved to toolsMetaDetails (6 Dec 2026, coordinator #7):
+    // the inline About/How-to/FAQ duplicated the shell fallbacks.
+    expect(html).not.toContain('সচরাচর জিজ্ঞাসা');
+    expect(html).not.toContain('এটা কি ডিজিটাল স্বাক্ষর?');
+    expect(html).not.toContain('JPG স্বাক্ষরে সাদা ব্যাকগ্রাউন্ড কেন থাকে?');
+    expect(html).not.toContain('সংরক্ষিত স্বাক্ষর কোথায় থাকে?');
   });
 
   it('empty state shows no download link and no result', async () => {
@@ -76,9 +76,11 @@ describe('PdfSignerTool rendered HTML', () => {
     const html = await renderTool('en');
     expect(html).toContain('Sign PDF');
     expect(html).toContain('Draw, type or upload a signature');
-    expect(html).toContain('How to do it');
-    expect(html).toContain('About this tool');
-    expect(html).toContain('Frequently asked questions');
+    // Sections moved to toolsMetaDetails (6 Dec 2026, coordinator #7).
+    expect(html).not.toContain('How to do it');
+    expect(html).not.toContain('About this tool');
+    expect(html).not.toContain('Frequently asked questions');
+    expect(html).not.toContain('Is this a digital signature?');
     expect(html).not.toContain('আঁকা, টাইপ করা বা আপলোড করা স্বাক্ষর');
   });
 });

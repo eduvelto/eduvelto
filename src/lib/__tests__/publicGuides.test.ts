@@ -27,6 +27,10 @@
 // Bangla AND English, grounded in ImageToPdfTool + buildImagesPdf;
 // PDF to JPG guide at /guides/pdf-to-jpg-guide, 700+ words in
 // Bangla AND English, grounded in PdfToJpgTool's behaviour.
+// EXTENDED 6 Dec 2026, PDF guides tail (owner order): 89 guides —
+// 7 more PDF guides (rotate, remove pages, watermark, protect,
+// scan to PDF, sign, OCR), each 700+ words in Bangla AND English,
+// grounded in their tools' behaviour.
 //
 // The 82 guides are static public data, so the tests guard what
 // matters most: exactly 35 guides with unique slugs/paths, 400–700
@@ -50,8 +54,8 @@ import { PUBLIC_GUIDE_META } from '../publicGuideMeta';
 
 describe('public guides — meta/body split (25 Nov 2026, entry-chunk budget)', () => {
   it('meta + bodies cover the same 82 slugs as the joined PUBLIC_GUIDES', () => {
-    expect(PUBLIC_GUIDE_META).toHaveLength(82);
-    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(82);
+    expect(PUBLIC_GUIDE_META).toHaveLength(89);
+    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(89);
     const slugs = PUBLIC_GUIDES.map((g) => g.slug);
     expect(PUBLIC_GUIDE_META.map((m) => m.slug).sort()).toEqual([...slugs].sort());
     expect(Object.keys(PUBLIC_GUIDE_BODIES).sort()).toEqual([...slugs].sort());
@@ -260,6 +264,18 @@ const REAL_ROUTES = new Set([
   '/guides/image-to-pdf-guide',
   // PDF guides (owner order 6 Dec 2026): PDF to JPG guide.
   '/guides/pdf-to-jpg-guide',
+  // PDF guides tail (owner order 6 Dec 2026): 7 new guide paths +
+  // the live tool routes the new articles link to.
+  '/guides/pdf-rotate-guide',
+  '/guides/pdf-remove-pages-guide',
+  '/guides/pdf-watermark-guide',
+  '/guides/pdf-protect-guide',
+  '/guides/scan-to-pdf-guide',
+  '/guides/pdf-sign-guide',
+  '/guides/pdf-ocr-guide',
+  '/tools/pdf-rotate',
+  '/tools/scan-to-pdf',
+  '/tools/pdf-signer',
   '/guides/cv-writing-freshers-guide',
   '/guides/cover-letter-writing-guide',
   '/guides/typing-speed-improve-guide',
@@ -320,10 +336,10 @@ const REAL_ROUTES = new Set([
 
 describe('public guides', () => {
   it('has exactly the 82 guides, with unique slugs, paths and titles', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(82);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(82);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(82);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(82);
+    expect(PUBLIC_GUIDES).toHaveLength(89);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(89);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(89);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(89);
     for (const g of PUBLIC_GUIDES) {
       // Old guides live at /learn/<slug>; Phase 2 Study Guides at /guides/<slug>.
       expect(g.path).toBe(
@@ -345,7 +361,7 @@ describe('public guides', () => {
   });
 
   it('Phase 2 Study Guides are 700+ words in Bangla AND English', () => {
-    expect(PHASE2_GUIDES).toHaveLength(41);
+    expect(PHASE2_GUIDES).toHaveLength(48);
     for (const g of PHASE2_GUIDES) {
       expect(publicGuideWordCount(g), `${g.slug} Bn words`).toBeGreaterThanOrEqual(700);
       expect(publicGuideWordCountEn(g), `${g.slug} En words`).toBeGreaterThanOrEqual(700);
@@ -568,7 +584,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     'bcs-science-ict-preparation',
   ];
 
-  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 7, Tools 10, Finance 3, Health 2', () => {
+  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 14, Tools 10, Finance 3, Health 2', () => {
     const counts = new Map<string, number>();
     for (const g of PHASE2_GUIDES) counts.set(g.category!, (counts.get(g.category!) ?? 0) + 1);
     expect(Object.fromEntries(counts)).toEqual({
@@ -578,23 +594,30 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       ntrca: 2,
       admission: 4,
       nctb: 3,
-      pdf: 7,
+      pdf: 14,
       tools: 10,
       finance: 3,
       health: 2,
     });
   });
 
-  it('PDF category (6 Dec 2026, guides-hub item): the seven PDF guides sit in their own category, not tools', () => {
+  it('PDF category (6 Dec 2026, guides-hub item): the fourteen PDF guides sit in their own category, not tools', () => {
     const pdfGuides = PHASE2_GUIDES.filter((g) => g.category === 'pdf');
     expect(pdfGuides.map((g) => g.slug).sort()).toEqual([
       'image-to-pdf-guide',
       'pdf-compress-guide',
       'pdf-merge-guide',
+      'pdf-ocr-guide',
+      'pdf-protect-guide',
+      'pdf-remove-pages-guide',
+      'pdf-rotate-guide',
+      'pdf-sign-guide',
       'pdf-split-guide',
       'pdf-to-jpg-guide',
       'pdf-to-word-guide',
+      'pdf-watermark-guide',
       'safe-pdf-usage-guide',
+      'scan-to-pdf-guide',
     ]);
     for (const g of pdfGuides) {
       expect(g.path.startsWith('/guides/')).toBe(true);

@@ -4135,6 +4135,76 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'How to turn PDF pages into JPG or PNG pictures — DPI, quality, page ranges and ZIP download. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'PDF to JPG',
   },
+  '/guides/pdf-rotate-guide': {
+    title: 'PDF-এর পাতা ঘোরানোর নিয়ম | Eduvelto',
+    description:
+      'PDF-এর পাতা ৯০°/১৮০°/২৭০° ঘোরানোর নিয়ম — সব পাতা একসাথে, বাছা পাতা আলাদা করে, আর আসল ফাইল অপরিবর্তিত রাখা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'PDF ঘোরানো',
+    titleEn: 'How to Rotate PDF Pages | Eduvelto',
+    descriptionEn:
+      'How to rotate PDF pages by 90°/180°/270° — all pages at once, selected pages on their own, and keep the original file unchanged. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'PDF Rotate',
+  },
+  '/guides/pdf-remove-pages-guide': {
+    title: 'PDF থেকে পাতা সরানোর নিয়ম | Eduvelto',
+    description:
+      'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF বানানোর নিয়ম — টিক দিয়ে পাতা বাছা, কমপক্ষে একটি পাতা রাখা, আর আসল ফাইল অপরিবর্তিত রাখা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'পাতা সরানো',
+    titleEn: 'How to Remove Pages from a PDF | Eduvelto',
+    descriptionEn:
+      'How to remove unwanted pages from a PDF and save a new file — tick the pages to drop, keep at least one page, and leave the original unchanged. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Remove Pages',
+  },
+  '/guides/pdf-watermark-guide': {
+    title: 'PDF-এ ওয়াটারমার্ক বসানোর নিয়ম | Eduvelto',
+    description:
+      'PDF-এর পাতায় নাম বা লেখা ওয়াটারমার্ক বসানোর নিয়ম — অবস্থান, রং, অস্বচ্ছতা আর বাছা পাতা। বাংলা লেখার সীমাটিও জানুন। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'ওয়াটারমার্ক',
+    titleEn: 'How to Add a Watermark to a PDF | Eduvelto',
+    descriptionEn:
+      'How to put a name or text watermark on PDF pages — position, colour, opacity and chosen pages. Includes the Bangla-text limit. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Watermark',
+  },
+  '/guides/pdf-protect-guide': {
+    title: 'PDF-এ পাসওয়ার্ড দেওয়ার নিয়ম | Eduvelto',
+    description:
+      'PDF ফাইলে পাসওয়ার্ড বসানোর নিয়ম — AES-256 সুরক্ষা, খোলার ও মালিকের পাসওয়ার্ড, আর সুরক্ষা যাচাই। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'পাসওয়ার্ড',
+    titleEn: 'How to Password-Protect a PDF | Eduvelto',
+    descriptionEn:
+      'How to password-protect a PDF — AES-256 encryption, open and owner passwords, and verifying the protection. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Password',
+  },
+  '/guides/scan-to-pdf-guide': {
+    title: 'স্ক্যান করে PDF বানানোর নিয়ম | Eduvelto',
+    description:
+      'ফোনের ক্যামেরা বা ছবি দিয়ে স্ক্যান করে PDF বানানোর নিয়ম — পাতা সাজানো, সাদা-কালো ও অটো-কনট্রাস্ট, আর পাতার আকার। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'স্ক্যান থেকে PDF',
+    titleEn: 'How to Scan to PDF | Eduvelto',
+    descriptionEn:
+      'How to scan pages with a phone camera or photos into a PDF — arranging pages, greyscale and auto-contrast, and page size. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Scan to PDF',
+  },
+  '/guides/pdf-sign-guide': {
+    title: 'PDF-এ স্বাক্ষর করার নিয়ম | Eduvelto',
+    description:
+      'PDF-এ স্বাক্ষর করার নিয়ম — আঁকা, টাইপ করা বা আপলোড করা স্বাক্ষর, পাতায় বসানো, তারিখ যোগ করা। এটি ডিজিটাল স্বাক্ষর নয়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'PDF স্বাক্ষর',
+    titleEn: 'How to Sign a PDF | Eduvelto',
+    descriptionEn:
+      'How to sign a PDF — drawn, typed or uploaded signatures, placing them on a page, adding a date. It is not a digital signature. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'Sign PDF',
+  },
+  '/guides/pdf-ocr-guide': {
+    title: 'PDF থেকে লেখা বের করার নিয়ম (OCR) | Eduvelto',
+    description:
+      'স্ক্যান করা PDF থেকে লেখা বের করার নিয়ম — লেখার স্তর, OCR, ভাষা বাছাই, আর .txt ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+    crumb: 'OCR PDF',
+    titleEn: 'How to Extract Text from a PDF (OCR) | Eduvelto',
+    descriptionEn:
+      'How to extract text from a scanned PDF — text layers, OCR, choosing the language, and .txt download. Verified: Eduvelto Education & Research Team.',
+    crumbEn: 'OCR PDF',
+  },
   '/guides/cv-writing-freshers-guide': {
     title: 'CV লেখার নিয়ম — ফ্রেশারদের জন্য | Eduvelto',
     description:
@@ -5725,72 +5795,114 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'ListItem',
           position: 74,
+          name: lang === 'bn' ? 'PDF-এর পাতা ঘোরানোর নিয়ম' : 'How to Rotate PDF Pages',
+          url: `${SITE_URL}/${lang}/guides/pdf-rotate-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 75,
+          name: lang === 'bn' ? 'PDF থেকে পাতা সরানোর নিয়ম' : 'How to Remove Pages from a PDF',
+          url: `${SITE_URL}/${lang}/guides/pdf-remove-pages-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 76,
+          name: lang === 'bn' ? 'PDF-এ ওয়াটারমার্ক বসানোর নিয়ম' : 'How to Add a Watermark to a PDF',
+          url: `${SITE_URL}/${lang}/guides/pdf-watermark-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 77,
+          name: lang === 'bn' ? 'PDF-এ পাসওয়ার্ড দেওয়ার নিয়ম' : 'How to Password-Protect a PDF',
+          url: `${SITE_URL}/${lang}/guides/pdf-protect-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 78,
+          name: lang === 'bn' ? 'স্ক্যান করে PDF বানানোর নিয়ম' : 'How to Scan to PDF',
+          url: `${SITE_URL}/${lang}/guides/scan-to-pdf-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 79,
+          name: lang === 'bn' ? 'PDF-এ স্বাক্ষর করার নিয়ম' : 'How to Sign a PDF',
+          url: `${SITE_URL}/${lang}/guides/pdf-sign-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 80,
+          name: lang === 'bn' ? 'PDF থেকে লেখা বের করার নিয়ম (OCR)' : 'How to Extract Text from a PDF (OCR)',
+          url: `${SITE_URL}/${lang}/guides/pdf-ocr-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 81,
           name: lang === 'bn' ? 'CV লেখার নিয়ম — ফ্রেশারদের জন্য' : 'How to Write a CV — For Freshers',
           url: `${SITE_URL}/${lang}/guides/cv-writing-freshers-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 75,
+          position: 82,
           name: lang === 'bn' ? 'Cover Letter লেখার নিয়ম' : 'How to Write a Cover Letter',
           url: `${SITE_URL}/${lang}/guides/cover-letter-writing-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 76,
+          position: 83,
           name: lang === 'bn' ? 'টাইপিং স্পিড বাড়ানোর উপায়' : 'How to Increase Your Typing Speed',
           url: `${SITE_URL}/${lang}/guides/typing-speed-improve-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 77,
+          position: 84,
           name: lang === 'bn' ? 'চক্রবৃদ্ধি সুদ হিসাবের নিয়ম' : 'How to Calculate Compound Interest',
           url: `${SITE_URL}/${lang}/guides/compound-interest-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 78,
+          position: 85,
           name: lang === 'bn' ? 'ছাড় ও ভ্যাট হিসাবের নিয়ম — দাম, লাভ ও মার্জিন' : 'Discount & VAT Calculation Rules — Price, Profit & Margin',
           url: `${SITE_URL}/${lang}/guides/discount-vat-profit-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 79,
+          position: 86,
           name: lang === 'bn' ? 'ছবি ছোট ও resize করার নিয়ম — কম্প্রেস ও আকার বদলানো' : 'How to Compress & Resize Images — Smaller Files, Right Size',
           url: `${SITE_URL}/${lang}/guides/image-compress-resize-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 80,
+          position: 87,
           name: lang === 'bn' ? 'শতকরা হিসাবের নিয়ম — শতাংশ, দশমিক ও ভগ্নাংশ' : 'Percentage Calculation Rules — Percent, Decimal & Fraction',
           url: `${SITE_URL}/${lang}/guides/percentage-calculation-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 81,
+          position: 88,
           name: lang === 'bn' ? 'BMR/TDEE — দিনে কত ক্যালরি দরকার' : 'BMR/TDEE — How Many Calories You Need in a Day',
           url: `${SITE_URL}/${lang}/guides/bmr-tdee-calorie-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 82,
+          position: 89,
           name: lang === 'bn' ? 'ডিজিটাল স্বাক্ষর বানানো ও ব্যবহারের নিয়ম' : 'How to Make & Use a Digital Signature',
           url: `${SITE_URL}/${lang}/guides/digital-signature-maker-guide`,
         },
         {
           '@type': 'ListItem',
-          position: 83,
+          position: 90,
           name: lang === 'bn' ? 'টেন্স — পাঠ' : 'Tense — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-tense`,
         },
         {
           '@type': 'ListItem',
-          position: 84,
+          position: 91,
           name: lang === 'bn' ? 'প্রিপোজিশন — পাঠ' : 'Preposition — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-preposition`,
         },
         {
           '@type': 'ListItem',
-          position: 85,
+          position: 92,
           name: lang === 'bn' ? 'বিসিএস ইংরেজি অনুশীলন' : 'BCS English Practice',
           url: `${SITE_URL}/${lang}/jobs/bcs/practice/english`,
         },

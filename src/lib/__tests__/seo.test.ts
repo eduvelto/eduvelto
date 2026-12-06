@@ -1675,7 +1675,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     }
   });
 
-  it('/learn hub emits an ItemList of its 82 guides + 2 lessons + the practice hub', () => {
+  it('/learn hub emits an ItemList of its 89 guides + 2 lessons + the practice hub', () => {
     const seo = resolveRouteSeo('/learn')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual([
@@ -1752,6 +1752,13 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
       `${SITE_URL}/bn/guides/pdf-to-word-guide`,
       `${SITE_URL}/bn/guides/image-to-pdf-guide`,
       `${SITE_URL}/bn/guides/pdf-to-jpg-guide`,
+      `${SITE_URL}/bn/guides/pdf-rotate-guide`,
+      `${SITE_URL}/bn/guides/pdf-remove-pages-guide`,
+      `${SITE_URL}/bn/guides/pdf-watermark-guide`,
+      `${SITE_URL}/bn/guides/pdf-protect-guide`,
+      `${SITE_URL}/bn/guides/scan-to-pdf-guide`,
+      `${SITE_URL}/bn/guides/pdf-sign-guide`,
+      `${SITE_URL}/bn/guides/pdf-ocr-guide`,
       `${SITE_URL}/bn/guides/cv-writing-freshers-guide`,
       `${SITE_URL}/bn/guides/cover-letter-writing-guide`,
       `${SITE_URL}/bn/guides/typing-speed-improve-guide`,
@@ -1873,8 +1880,8 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     }
   });
 
-  it('all 82 guides resolve with Article JSON-LD and wording matching their review state', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(82);
+  it('all 89 guides resolve with Article JSON-LD and wording matching their review state', () => {
+    expect(PUBLIC_GUIDES).toHaveLength(89);
     // 28 Nov 2026 (SEO/meta batch): published guides carry the
     // owner-ordered editorial badge, so the meta matches the badge
     // — except the guides whose metadata records review-needed
@@ -1921,7 +1928,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     expect(draftCount).toBe(2);
   });
 
-  it('/guides hub emits an ItemList of its 41 Study Guides', () => {
+  it('/guides hub emits an ItemList of its 48 Study Guides', () => {
     const seo = resolveRouteSeo('/guides')!;
     const list = (seo.jsonLd as Array<Record<string, unknown>>).find(
       (o) => o['@type'] === 'ItemList',
@@ -1933,7 +1940,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
         (g) => `${SITE_URL}/bn${g.path}`,
       ),
     );
-    expect(items).toHaveLength(41);
+    expect(items).toHaveLength(48);
   });
 
 describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers, 1 Dec 2026)', () => {

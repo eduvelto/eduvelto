@@ -1471,6 +1471,27 @@ export default function App() {
         {/* PDF guides (owner order 6 Dec 2026): PDF to JPG guide — page
             rendering from PdfToJpgTool. */}
         <Route path="guides/pdf-to-jpg-guide" element={<PublicGuidePage guide="pdf-to-jpg-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF rotate guide — page
+            rotation from PdfRotateTool + rotatePdfPages. */}
+        <Route path="guides/pdf-rotate-guide" element={<PublicGuidePage guide="pdf-rotate-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF remove-pages guide —
+            page removal from PdfPageRemoverTool + removePdfPages. */}
+        <Route path="guides/pdf-remove-pages-guide" element={<PublicGuidePage guide="pdf-remove-pages-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF watermark guide —
+            stamping from PdfWatermarkTool + stampPdfWatermark. */}
+        <Route path="guides/pdf-watermark-guide" element={<PublicGuidePage guide="pdf-watermark-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF protect guide —
+            AES-256 protection from PdfPasswordProtectorTool (QPDF). */}
+        <Route path="guides/pdf-protect-guide" element={<PublicGuidePage guide="pdf-protect-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): Scan to PDF guide —
+            camera capture + cleanup from ScanToPdfTool. */}
+        <Route path="guides/scan-to-pdf-guide" element={<PublicGuidePage guide="scan-to-pdf-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF sign guide —
+            visible signatures from PdfSignerTool + signPdf. */}
+        <Route path="guides/pdf-sign-guide" element={<PublicGuidePage guide="pdf-sign-guide" />} />
+        {/* PDF guides (owner order 6 Dec 2026): PDF OCR guide —
+            text extraction from PdfOcrTool + ocrPdf. */}
+        <Route path="guides/pdf-ocr-guide" element={<PublicGuidePage guide="pdf-ocr-guide" />} />
         <Route path="guides/cv-writing-freshers-guide" element={<PublicGuidePage guide="cv-writing-freshers-guide" />} />
         <Route path="guides/cover-letter-writing-guide" element={<PublicGuidePage guide="cover-letter-writing-guide" />} />
         <Route path="guides/typing-speed-improve-guide" element={<PublicGuidePage guide="typing-speed-improve-guide" />} />

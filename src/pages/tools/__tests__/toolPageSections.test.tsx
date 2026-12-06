@@ -455,6 +455,72 @@ describe('design tools meta sections (6 Dec 2026, coordinator #7)', () => {
   });
 });
 
+describe('P1 static pages meta sections (6 Dec 2026, coordinator #7)', () => {
+  // The 10 P1 older tools' sections live in toolsMetaDetails.ts — content
+  // grounded in each tool's component/lib (Bijoy, Bangla date, SSC/HSC GPA,
+  // NU CGPA, govt job age, BCS marks, Zakat, prayer times, bKash/Nagad).
+  const CASES: Array<{ slug: string; titleEn: string; aboutBn: string; faqBn: string; faqEn: string; whyBn: string; guide?: string }> = [
+    { slug: 'bijoy-to-unicode-converter', titleEn: 'Bijoy to Unicode Converter', aboutBn: 'পুরনো বিজয় ফন্টের বাংলা লেখা ইউনিকোড বাংলায়', faqBn: 'বিজয় লেখা কীভাবে চিনবো?', faqEn: 'How do I recognise Bijoy text?', whyBn: 'টাইপের সাথে সাথে ফল' },
+    { slug: 'unicode-to-bijoy-converter', titleEn: 'Unicode to Bijoy Converter', aboutBn: 'ইউনিকোড বাংলা লেখা বিজয় ফন্টের লেখায়', faqBn: 'কখন ইউনিকোড থেকে বিজয়ে বদলাতে হয়?', faqEn: 'When do I need Unicode to Bijoy?', whyBn: 'টাইপের সাথে সাথে ফল' },
+    { slug: 'bangla-date-converter', titleEn: 'Bangla Date Converter', aboutBn: 'ইংরেজি তারিখ ↔ বাংলা তারিখ (বঙ্গাব্দ)', faqBn: 'পশ্চিমবঙ্গের পঞ্জিকার তারিখ আলাদা কেন?', faqEn: 'Why do West Bengal panjika dates differ?', whyBn: 'সরকারি সংশোধিত ক্যালেন্ডার' },
+    { slug: 'ssc-hsc-gpa-calculator', titleEn: 'SSC/HSC GPA Calculator', aboutBn: 'বিষয়ভিত্তিক গ্রেড দিয়ে এসএসসি বা এইচএসসি জিপিএ', faqBn: 'চতুর্থ বিষয়ের অতিরিক্ত কীভাবে ধরা হয়?', faqEn: 'How is the fourth-subject extra counted?', whyBn: 'সরকারি সূত্রেই হিসাব', guide: 'ssc-hsc-gpa-calculation-guide' },
+    { slug: 'nu-cgpa-calculator', titleEn: 'NU CGPA Calculator', aboutBn: 'জাতীয় বিশ্ববিদ্যালয়ের ৪.০০ স্কেলে সিজিপিএ', faqBn: 'সিজিপিএ কোন স্কেলে বের হয়?', faqEn: 'Which scale is the CGPA on?', whyBn: 'ক্রেডিট-ওজনযুক্ত হিসাব', guide: 'nu-cgpa-calculation-guide' },
+    { slug: 'govt-job-age-calculator', titleEn: 'Govt Job Age Calculator', aboutBn: 'জন্মতারিখ দিয়ে সরকারি চাকরির আবেদনের বয়স', faqBn: '৩২ বছর মানে ঠিক কতদিন পর্যন্ত যোগ্য?', faqEn: 'How long exactly does a 32-year limit last?', whyBn: 'সীমা বদলানো যায়', guide: 'govt-job-age-calculation-guide' },
+    { slug: 'bcs-marks-calculator', titleEn: 'BCS Marks Calculator', aboutBn: 'বিসিএস পরীক্ষার বিষয়ভিত্তিক নম্বর যোগ করে', faqBn: 'ভুল উত্তরে কত নম্বর কাটা যায়?', faqEn: 'How much is cut for a wrong answer?', whyBn: 'পুরো কাঠামো এক পাতায়' },
+    { slug: 'zakat-calculator', titleEn: 'Zakat Calculator', aboutBn: 'নগদ টাকা, সোনা-রুপা ও ব্যবসার পণ্যের উপর যাকাতের', faqBn: 'সোনা-রুপার দাম কেন আমাকে বসাতে হয়?', faqEn: 'Why must I enter the gold and silver prices?', whyBn: 'দাম আপনিই বসান' },
+    { slug: 'prayer-times', titleEn: 'Prayer Times', aboutBn: 'আপনার অবস্থান অনুযায়ী নামাজের সময় হিসাব করুন', faqBn: 'ইন্টারনেট ছাড়া কি চলে?', faqEn: 'Does it work without the internet?', whyBn: 'ইন্টারনেট ছাড়াই চলে' },
+    { slug: 'bkash-nagad-calculator', titleEn: 'bKash-Nagad Cash Out Calculator', aboutBn: 'বিকাশ / নগদ ক্যাশ আউট চার্জ হিসাব করুন', faqBn: 'হার কি এখানে আপডেট থাকে?', faqEn: 'Is the rate kept up to date here?', whyBn: 'হার বদলানো যায়' },
+  ];
+  it.each(CASES)('real meta: $slug carries mirrored sections, 3 steps, 5 why, 3 FAQs, topics', async ({ slug, titleEn, aboutBn, faqBn, faqEn, whyBn, guide }) => {
+    const meta = toolMetaFull(slug);
+    expect(meta).toBeDefined();
+    expect(meta?.titleEn).toBe(titleEn);
+    expect(meta?.howToStepsBn).toHaveLength(3);
+    expect(meta?.howToStepsEn).toHaveLength(3);
+    expect(meta?.whyBn).toHaveLength(5);
+    expect(meta?.whyEn).toHaveLength(5);
+    expect(meta?.faqs).toHaveLength(3);
+    expect(meta?.topicsBn?.length).toBeGreaterThan(0);
+    expect(meta?.topicsEn?.length).toBeGreaterThan(0);
+    if (guide) expect(meta?.guideSlugs).toContain(guide);
+    else expect(meta?.guideSlugs).toBeUndefined();
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
+    );
+    expect(html).toContain(aboutBn);
+    expect(html).toContain(faqBn);
+    expect(html).toContain(whyBn);
+    expect(html).toContain('প্রায়শই জিজ্ঞাসিত প্রশ্ন');
+    const htmlEn = await renderWithLang('en', (mod) =>
+      React.createElement(mod.ToolPageSections, { meta: meta as FullToolMeta, kind: 'form' }),
+    );
+    expect(htmlEn).toContain(faqEn);
+    expect(htmlEn).toContain('Frequently asked questions');
+  });
+});
+
+describe('PDF guides tail: tool guideSlugs (6 Dec 2026, coordinator #7)', () => {
+  const CASES: Array<{ slug: string; guide: string; titleBn: string }> = [
+    { slug: 'pdf-rotate', guide: 'pdf-rotate-guide', titleBn: 'PDF-এর পাতা ঘোরানোর নিয়ম' },
+    { slug: 'pdf-page-remover', guide: 'pdf-remove-pages-guide', titleBn: 'PDF থেকে পাতা সরানোর নিয়ম' },
+    { slug: 'pdf-watermark', guide: 'pdf-watermark-guide', titleBn: 'PDF-এ ওয়াটারমার্ক বসানোর নিয়ম' },
+    { slug: 'pdf-password-protector', guide: 'pdf-protect-guide', titleBn: 'PDF-এ পাসওয়ার্ড দেওয়ার নিয়ম' },
+    { slug: 'scan-to-pdf', guide: 'scan-to-pdf-guide', titleBn: 'স্ক্যান করে PDF বানানোর নিয়ম' },
+    { slug: 'pdf-signer', guide: 'pdf-sign-guide', titleBn: 'PDF-এ স্বাক্ষর করার নিয়ম' },
+    { slug: 'ocr-pdf', guide: 'pdf-ocr-guide', titleBn: 'PDF থেকে লেখা বের করার নিয়ম (OCR)' },
+  ];
+  it.each(CASES)('$slug links its guide $guide and the card renders', async ({ slug, guide, titleBn }) => {
+    const meta = toolMetaFull(slug);
+    expect(meta).toBeDefined();
+    expect(meta?.guideSlugs).toContain(guide);
+    const html = await renderWithLang('bn', (mod) =>
+      React.createElement(mod.ToolGuideCards, { meta: meta as FullToolMeta }),
+    );
+    expect(html).toContain(titleBn);
+    expect(html).toContain(`/bn/guides/${guide}`);
+  });
+});
+
 describe('ToolGuideCards cap (6 Dec 2026)', () => {
   it('renders at most 4 cards even with 5 matching guide slugs', async () => {
     const meta: FullToolMeta = {

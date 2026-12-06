@@ -18,7 +18,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
-import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
+import { PdfBatchDropZone } from './PdfBatchLayout';
 import { PdfCanvasEditor, type StampImage } from './PdfCanvasEditor';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
@@ -465,39 +465,6 @@ export function PdfSignerTool() {
           <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'signed'), resultBlob)} />
         </div>
       ) : null}
-      <div style={infoSectionStyle}>
-        <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
-        <ol style={infoListStyle}>
-          <li>{t({ bn: 'PDF ফাইলটি ছাড়ুন — প্রথম পাতা দেখা যাবে, তীর চিহ্নে স্বাক্ষরের পাতায় যান।', en: 'Drop your PDF — the first page appears; use the arrows to reach the page to sign.' })}</li>
-          <li>{t({ bn: 'স্বাক্ষর তৈরি করুন — প্যাডে আঁকুন, নাম টাইপ করুন, বা হাতে লেখা স্বাক্ষরের ছবি আপলোড করুন। চাইলে সংরক্ষণ করে পরে আবার ব্যবহার করুন।', en: 'Create your signature — draw on the pad, type your name, or upload a photo of a handwritten signature. Save it to reuse later.' })}</li>
-          <li>{t({ bn: 'পাতায় ক্লিক করে স্বাক্ষর বসান — টেনে সরান, কোণের হাতলে ছোট-বড় করুন, পাশের প্যানেল থেকে মুছুন। একাধিক পাতায় বসানো যায়।', en: 'Click the page to place the signature — drag to move, pull the corner handle to resize, delete it from the side panel. You can place it on several pages.' })}</li>
-          <li>{t({ bn: '"আজকের তারিখ বসান" চাপলে তারিখ নিচে ডানদিকে বসে — টেনে স্বাক্ষরের পাশে নিয়ে যান।', en: 'Press "Insert today’s date" and the date drops near the bottom-right — drag it next to the signature.' })}</li>
-          <li>{t({ bn: 'স্বাক্ষর করে ডাউনলোড চাপুন — বোতামে দেখা যাবে কয়টি জিনিস বসানো হয়েছে।', en: 'Press Sign & download — the button shows how many items were placed.' })}</li>
-        </ol>
-        <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'এটি চোখে দেখা ইলেকট্রনিক স্বাক্ষর — পাতায় ছবি হিসেবে বসে। সার্টিফিকেটভিত্তিক ডিজিটাল স্বাক্ষর নয়, তাই ফাইল বদলালে ধরা পড়ার সিল দেয় না, আর আঁকা স্বাক্ষর দৃঢ়প্রতিজ্ঞ কেউ মুছেও ফেলতে পারে। স্বচ্ছ ব্যাকগ্রাউন্ডের PNG সবচেয়ে পরিষ্কার দেখায়; JPG-এ সাদা ব্যাকগ্রাউন্ড থেকে যায়। ঘোরানো পাতায়ও স্বাক্ষর ঠিক জায়গায় বসে।', en: 'This is a visible electronic signature — it sits on the page as an image. It is not a certificate-based digital signature, so it carries no seal that catches later changes, and a determined editor can remove a drawn signature. A transparent PNG looks cleanest; a JPG keeps its solid white background. Signatures land in the right place even on rotated pages.' })}</p>
-        <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'এটা কি ডিজিটাল স্বাক্ষর?', en: 'Is this a digital signature?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — এটি চোখে দেখা ইলেকট্রনিক স্বাক্ষর। সার্টিফিকেটভিত্তিক ডিজিটাল স্বাক্ষরের মতো জালিয়াতি-প্রমাণ সিল এতে নেই।', en: 'No — this is a visible electronic signature. It has no tamper-proof seal like a certificate-based digital signature.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'JPG স্বাক্ষরে সাদা ব্যাকগ্রাউন্ড কেন থাকে?', en: 'Why does a JPG signature keep a white background?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'JPG-এ স্বচ্ছতা থাকে না, তাই ছবির সাদা অংশ সাদা বাক্স হিসেবে বসে। স্বচ্ছ PNG ব্যবহার করলে এই সমস্যা হয় না।', en: 'JPG has no transparency, so the white part of the photo sits as a white box. A transparent PNG avoids this.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'সংরক্ষিত স্বাক্ষর কোথায় থাকে?', en: 'Where do saved signatures live?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'শুধু এই ব্রাউজারেই থাকে — কোনো অ্যাকাউন্টের সঙ্গে জোড়া নয়, কোথাও আপলোড হয় না। চাইলে যেকোনো সময় মুছে ফেলতে পারেন।', en: 'Only in this browser — not tied to any account, never uploaded. You can delete them any time.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'তারিখ কোন রূপে বসে?', en: 'What format is the date in?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'আজকের তারিখ পুরো লেখা রূপে বসে (যেমন 6 December 2026)। তারিখটি একটি লেখা-জিনিস হিসেবে বসে — টেনে সরানো ও মোছা যায়।', en: 'Today’s date is stamped in full written form (e.g. 6 December 2026). It is placed as a text item — you can drag it or delete it.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'পাসওয়ার্ড দেওয়া ফাইলে কি স্বাক্ষর করা যাবে?', en: 'Can I sign a password-protected file?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — আগে আনলক করতে হবে। পাসওয়ার্ড জানা থাকলে আনলক টুল ব্যবহার করুন।', en: 'No — unlock it first. If you know the password, use the unlock tool.' })}</p>
-        </details>
-      </div>
     </section>
   );
 }
