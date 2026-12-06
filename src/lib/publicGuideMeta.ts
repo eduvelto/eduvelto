@@ -28,6 +28,7 @@ export type PublicGuideCategory =
   | 'ntrca'
   | 'admission'
   | 'nctb'
+  | 'pdf'
   | 'tools'
   | 'finance'
   | 'health';
@@ -1182,7 +1183,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     titleBn: 'নিরাপদে PDF ব্যবহারের নিয়ম — পাসওয়ার্ড, ভাগ করা ও চাপা',
     titleEn: 'Safe PDF Usage Rules — Passwords, Splitting & Compressing',
     crumbBn: 'নিরাপদ PDF',
-    category: 'tools',
+    category: 'pdf',
     descriptionBn:
       'PDF ফাইল নিরাপদে ব্যবহারের নিয়ম — AES-২৫৬ পাসওয়ার্ড সুরক্ষা, ফাইল ভাগ করা, একত্র করা ও আকার কমানো।',
     descriptionEn:
@@ -1335,7 +1336,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     titleBn: 'PDF ফাইল ছোট করার নিয়ম',
     titleEn: 'How to Compress a PDF File',
     crumbBn: 'PDF ছোট করা',
-    category: 'tools',
+    category: 'pdf',
     descriptionBn:
       'PDF ফাইলের আকার ছোট করার নিয়ম — কম্প্রেসের মাত্রা, ছবি চাপা, লক্ষ্য আকার ও মান ধরে রাখার উপায়।',
     descriptionEn:

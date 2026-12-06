@@ -588,6 +588,7 @@ const GUIDE_CATEGORY_LABELS: Record<PublicGuideCategory, { bn: string; en: strin
   ntrca: { bn: 'NTRCA', en: 'NTRCA' },
   admission: { bn: 'ভর্তি', en: 'Admission' },
   nctb: { bn: 'NCTB', en: 'NCTB' },
+  pdf: { bn: 'পিডিএফ', en: 'PDF' },
   tools: { bn: 'টুলস', en: 'Tools' },
   finance: { bn: 'অর্থ', en: 'Finance' },
   health: { bn: 'স্বাস্থ্য', en: 'Health' },

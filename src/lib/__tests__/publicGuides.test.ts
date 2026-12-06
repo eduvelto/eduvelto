@@ -541,7 +541,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     'bcs-science-ict-preparation',
   ];
 
-  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, Tools 12, Finance 3, Health 2', () => {
+  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 2, Tools 10, Finance 3, Health 2', () => {
     const counts = new Map<string, number>();
     for (const g of PHASE2_GUIDES) counts.set(g.category!, (counts.get(g.category!) ?? 0) + 1);
     expect(Object.fromEntries(counts)).toEqual({
@@ -551,10 +551,23 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       ntrca: 2,
       admission: 4,
       nctb: 3,
-      tools: 12,
+      pdf: 2,
+      tools: 10,
       finance: 3,
       health: 2,
     });
+  });
+
+  it('PDF category (6 Dec 2026, guides-hub item): the two PDF guides sit in their own category, not tools', () => {
+    const pdfGuides = PHASE2_GUIDES.filter((g) => g.category === 'pdf');
+    expect(pdfGuides.map((g) => g.slug).sort()).toEqual([
+      'pdf-compress-guide',
+      'safe-pdf-usage-guide',
+    ]);
+    for (const g of pdfGuides) {
+      expect(g.path.startsWith('/guides/')).toBe(true);
+      expect(g.descriptionBn!.length).toBeGreaterThan(40);
+    }
   });
 
   it('every new article carries category, both-language copy, read time, updatedAt and a needsReview list', () => {
