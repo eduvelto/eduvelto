@@ -1021,7 +1021,16 @@ export default function ToolsDetailPage() {
   const displayName = toolDisplayName(meta);
 
   return (
-    <PageShell titleBn={displayName} titleEn={displayName} hideTitle>
+    // Full-width tool pages (owner 6 Dec 08:10: "oder moto korte
+    // mane size o oder moto" — PrintxPDF's tool area spans nearly
+    // the full viewport). maxWidth 1240 is the site's established
+    // wide-page width (GuidesHubPage, Job* pages): at a 1280px
+    // desktop viewport the tool area spans 1240px + 16px side
+    // padding; at 390px mobile it spans the screen minus the
+    // 16px padding. Tool pages ONLY — the 404 branch below keeps
+    // the default 720px reading width, and no other page family
+    // is touched.
+    <PageShell titleBn={displayName} titleEn={displayName} hideTitle wide maxWidth={1240}>
       <Breadcrumb
         items={[
           { label: t({ bn: 'টুলস', en: 'Tools' }), to: '/tools' },
@@ -1125,7 +1134,7 @@ export default function ToolsDetailPage() {
                   <strong style={{ display: 'block', fontSize: 16 }}>
                     {toolDisplayName(relatedMeta)}
                   </strong>
-                  <span style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 8 }}>
+                  <span style={{ display: 'block', color: 'var(--heading)', fontSize: 14, marginTop: 8 }}>
                     {t({ bn: relatedMeta.descriptionBn, en: rel.description })}
                   </span>
                 </Link>

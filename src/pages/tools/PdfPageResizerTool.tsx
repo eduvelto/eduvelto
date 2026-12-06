@@ -1,10 +1,12 @@
 // Eduvelto — PDF Resizer tool UI (live as slug pdf-page-resizer;
 // restructured 6 Dec 2026 to the owner's PrintxPDF tool-page
 // design (06:57 order): two cards side by side — (1) START WITH
-// A FILE drop-zone card with the orange Browse files button,
-// (2) Set your options card with the big peach "Resize" button
+// A FILE drop-zone card with the dark-green Browse files button,
+// (2) Set your options card with the big gold "Resize" button
 // and the monospace privacy note. The 6 Dec printToolLayout
 // version (gold accents, own design) is superseded.
+// Colours: Eduvelto brand per the 6 Dec 08:08 correction —
+// the 06:57 orange/peach is gone, the gold Run pattern is back.
 // Below the cards, the Short answer / What-it-does /
 // carried-over / Why-in-browser / How-to (with screenshot) /
 // FAQ / Related tools / guide sections live in toolPageShell.tsx
@@ -18,7 +20,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
-import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, peachRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
+import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   resizePdfPages,
@@ -203,7 +205,7 @@ export function PdfPageResizerTool() {
       <style>{COLUMNS_CSS}</style>
       <div className="ev-pdf2b-cols" style={{ marginTop: 16 }}>
         {/* Big drop zone — LEFT (shared PdfBatchDropZone: upload
-            icon, "Drop files here", file-type chip, orange
+            icon, "Drop files here", file-type chip, dark-green
             Browse files button; drag-and-drop + click). The key
             remounts the zone when the file is removed, so picking
             the same file again still fires onChange. */}
@@ -288,7 +290,7 @@ export function PdfPageResizerTool() {
             >
               {t({ bn: 'ফাইল সরান', en: 'Remove files' })}
             </button>
-            <button type="button" style={{ ...peachRunButtonStyle, flex: 1, opacity: !file || busy ? 0.55 : 1 }} onClick={() => void handleRun()} disabled={!file || busy}>
+            <button type="button" style={{ ...goldRunButtonStyle, flex: 1, opacity: !file || busy ? 0.55 : 1 }} onClick={() => void handleRun()} disabled={!file || busy}>
               {busy ? t({ bn: 'আকার বদলানো হচ্ছে…', en: 'Resizing…' }) : t({ bn: 'আকার বদলান', en: 'Resize the pages' })}
             </button>
           </div>

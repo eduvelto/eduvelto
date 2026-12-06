@@ -52,13 +52,13 @@ export const resultStyle: CSSProperties = {
 export const formulaStyle: CSSProperties = {
   margin: '10px 0 0',
   fontSize: 13,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
 };
 
 export const noteStyle: CSSProperties = {
   margin: '10px 0 0',
   fontSize: 13,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
 };
 
 export const errorStyle: CSSProperties = {
@@ -133,7 +133,7 @@ export function ToolHero({
       <h2 id={id} style={visuallyHiddenStyle}>
         {toolDisplayName({ titleEn })}
       </h2>
-      <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+      <p style={{ color: 'var(--heading)', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
         {t({ bn: descBn, en: descEn })}
       </p>
     </div>
@@ -145,7 +145,7 @@ export function Tiles({ items }: { items: { label: string; value: string }[] }) 
     <div style={tilesStyle}>
       {items.map((item) => (
         <div key={item.label} style={tileStyle}>
-          <div style={{ fontSize: 12, color: 'var(--muted)' }}>{item.label}</div>
+          <div style={{ fontSize: 12, color: 'var(--heading)' }}>{item.label}</div>
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--heading)' }}>{item.value}</div>
         </div>
       ))}

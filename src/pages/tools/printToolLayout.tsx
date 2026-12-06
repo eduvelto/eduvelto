@@ -5,7 +5,7 @@
 // left, "Set your options" panel on the right on desktop; stacked
 // vertically on mobile (flex-wrap does the stacking — no media
 // query needed). The VISUAL design is Eduvelto's own: warm-cream
-// page, white cards, dark green #0a3d2c, gold #d9a441 as the single
+// page, theme-aware cards, dark green #0a3d2c, gold #d9a441 as the single
 // accent. No orange anywhere, no dark-green page background, no
 // PrintxPDF visual copy. The Run button is GOLD with dark-green
 // text, not orange.
@@ -35,7 +35,10 @@ export const printDropZoneStyle: CSSProperties = {
   flex: 1,
   border: '2px dashed #d9a441',
   borderRadius: 14,
-  background: '#ffffff',
+  // Theme-aware surface (6 Dec 2026, colour-correction follow-up):
+  // a hardcoded white zone would make dark-mode theme-token text
+  // inside it vanish. Light var(--surface) IS #ffffff.
+  background: 'var(--surface)',
   padding: '20px 18px',
   display: 'flex',
   flexDirection: 'column',
@@ -44,7 +47,7 @@ export const printDropZoneStyle: CSSProperties = {
 
 export const printDropZoneActiveStyle: CSSProperties = {
   ...printDropZoneStyle,
-  background: '#fdf8ec',
+  background: 'var(--amber-soft)',
   borderStyle: 'solid',
 };
 
@@ -52,7 +55,7 @@ export const printDropZoneActiveStyle: CSSProperties = {
 export const printOptionsPanelStyle: CSSProperties = {
   flex: '1 1 320px',
   minWidth: 0,
-  background: '#ffffff',
+  background: 'var(--surface)',
   border: '1px solid var(--line)',
   borderRadius: 14,
   padding: '18px 16px',
@@ -68,7 +71,7 @@ export const printOptionsTitleStyle: CSSProperties = {
   borderBottom: '2px solid #d9a441',
   fontSize: 17,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
 };
 
 /** One option row inside the panel. */
@@ -125,12 +128,14 @@ export const goldRunButtonDisabledStyle: CSSProperties = {
   cursor: 'not-allowed',
 };
 
-/** Small note directly under the Run button. */
+/** Small note directly under the Run button. --heading (owner
+ * 6 Dec 08:08: no faint grey text) — the panel is theme-aware,
+ * so it reads in both themes. */
 export const printRunNoteStyle: CSSProperties = {
   margin: '8px 0 0',
   fontSize: 13,
   lineHeight: 1.6,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   textAlign: 'center',
 };
 
@@ -159,7 +164,7 @@ export const printInfoTitleStyle: CSSProperties = {
   margin: '0 0 10px',
   fontSize: 16,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
 };
 
 export const printStepsStyle: CSSProperties = {
@@ -188,7 +193,7 @@ export const printAboutListStyle: CSSProperties = {
 export const printFaqStyle: CSSProperties = {
   border: '1px solid var(--line)',
   borderRadius: 10,
-  background: '#ffffff',
+  background: 'var(--surface)',
   padding: '10px 12px',
   marginBottom: 8,
 };
@@ -205,5 +210,6 @@ export const printFaqBodyStyle: CSSProperties = {
   margin: '8px 0 0',
   fontSize: 14,
   lineHeight: 1.8,
-  color: 'var(--muted)',
+  // --heading — the FAQ card is theme-aware (printFaqStyle).
+  color: 'var(--heading)',
 };

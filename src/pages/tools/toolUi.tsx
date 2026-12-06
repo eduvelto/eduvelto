@@ -79,7 +79,9 @@ export const activeButtonStyle: CSSProperties = {
 export const noteStyle: CSSProperties = {
   margin: '10px 0 0',
   fontSize: 13,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08 ("likha golar colour kuv patla"): --heading,
+  // not --muted — 14.60:1 light / 11.64:1 dark on tool surfaces.
+  color: 'var(--heading)',
 };
 
 export const tilesStyle: CSSProperties = {
@@ -106,7 +108,8 @@ export const tileValueStyle: CSSProperties = {
 
 export const tileLabelStyle: CSSProperties = {
   fontSize: 12,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08: --heading, not --muted.
+  color: 'var(--heading)',
   marginTop: 2,
 };
 
@@ -126,7 +129,10 @@ const heroTitleStyle: CSSProperties = {
 };
 
 const heroDescStyle: CSSProperties = {
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08: the lead description under the headline is
+  // --heading, not --muted — 12.93:1 on the cream page bg (light),
+  // 14.00:1 on the dark page bg.
+  color: 'var(--heading)',
   fontSize: 15,
   lineHeight: 1.7,
   margin: 0,

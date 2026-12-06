@@ -1,10 +1,12 @@
 // Eduvelto — PDF Merger tool UI (landed 27 Nov 2026, A-tools;
 // restructured 6 Dec 2026 to the owner's PrintxPDF tool-page
 // design (06:57 order): two cards side by side — (1) START WITH
-// A FILE drop-zone card with the orange Browse files button,
-// (2) Set your options card with the big peach "Run Merge PDF"
+// A FILE drop-zone card with the dark-green Browse files button,
+// (2) Set your options card with the big gold "Run Merge PDF"
 // button and the monospace privacy note. The 6 Dec 06:52
 // gap-fix version (gold accents, own design) is superseded.
+// Colours: Eduvelto brand per the 6 Dec 08:08 correction —
+// the 06:57 orange/peach is gone, the gold Run pattern is back.
 // Below the cards, the Short answer / What-it-does /
 // carried-over / Why-in-browser / How-to (with screenshots) /
 // FAQ / Related tools / guide sections live in toolPageShell.tsx
@@ -14,7 +16,7 @@
 import {useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, inputStyle, cardStyle, noteStyle } from './toolUi';
-import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, peachRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
+import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 
@@ -160,7 +162,7 @@ export function PdfMergerTool() {
       <style>{COLUMNS_CSS}</style>
       <div className="ev-pdf2b-cols" style={{ marginTop: 16 }}>
         {/* Big drop zone — LEFT (shared PdfBatchDropZone: upload
-            icon, "Drop files here", file-type chip, orange
+            icon, "Drop files here", file-type chip, dark-green
             Browse files button; drag-and-drop + click). */}
         <div className="ev-pdf2b-drop">
           <PdfBatchDropZone
@@ -231,7 +233,7 @@ export function PdfMergerTool() {
             >
               {t({ bn: 'সব ফাইল সরান', en: 'Remove files' })}
             </button>
-            <button type="button" style={{ ...peachRunButtonStyle, flex: 1, opacity: busy || entries.length < 2 ? 0.55 : 1 }} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
+            <button type="button" style={{ ...goldRunButtonStyle, flex: 1, opacity: busy || entries.length < 2 ? 0.55 : 1 }} onClick={() => void handleMerge()} disabled={busy || entries.length < 2}>
               {busy ? t({ bn: 'মার্জ হচ্ছে…', en: 'Merging…' }) : 'Run Merge PDF'}
             </button>
           </div>

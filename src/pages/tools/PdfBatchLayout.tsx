@@ -1,14 +1,27 @@
 // Eduvelto — shared tool shell (PrintxPDF tool-page design,
-// owner order 6 Dec 2026 06:57 — SUPERSEDES the 6 Dec 00:04
-// "own design" rule and the 00:05 "no orange" lock FOR TOOL
-// PAGES: the tool pages use PrintxPDF's own design itself —
-// numbered step cards side by side (1 START WITH A FILE drop
-// zone + 2 Set your options), dashed-border drop zone, orange
-// Browse files button, peach Run button, monospace privacy note.
-// Colours measured from the owner's reference frames
-// (render-check-2026-12-06-video-compare/px_001.png):
-// orange #ff7a44 (badges, Browse button), peach #ffd8cb (Run
-// button). Site header/footer brand colours are untouched.
+// owner order 6 Dec 2026 06:57, CORRECTED 6 Dec 08:08).
+//
+// The 06:57 order was for the PrintxPDF LAYOUT ONLY — never the
+// orange ("ami amar browser ar colour rakhte bolcilam, colour
+// change korte bolinai"). Colours are Eduvelto's own: dark green
+// #0a3d2c (badges, Browse button), gold #d9a441 (Run button,
+// drag border) with dark-green text. This RESTORES the 6 Dec
+// 00:05 "no orange" lock, now applied to the new layout. NO
+// orange anywhere on tool pages.
+//
+// Layout (kept from the reference design): numbered step cards
+// side by side (1 START WITH A FILE drop zone + 2 Set your
+// options), dashed-border drop zone, Browse files + Run buttons,
+// monospace privacy note. Site header/footer brand colours are
+// untouched.
+//
+// The cards use the theme-aware surface (var(--surface): white
+// in light, dark navy in dark mode) — NEVER a hardcoded white:
+// every tool's option text (toolUi noteStyle etc.) uses theme
+// tokens, so a hardcoded-white card would make dark-mode text
+// vanish (caught on the dark screenshot, 6 Dec). Solid fills
+// (badges, Browse, Run) keep the prescribed brand hexes — they
+// are the same in both themes.
 //
 // Used by ~30+ tools (PdfBatchLayout and/or PdfBatchDropZone).
 // Component API (props) is unchanged — other tools keep working
@@ -22,12 +35,12 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { visuallyHiddenStyle } from './toolPageShell';
 
-/** Orange accent, measured from the reference frames. */
-export const TOOL_ORANGE = '#ff7a44';
-/** Peach Run-button background, measured from the reference frames. */
-export const TOOL_PEACH = '#ffd8cb';
-/** Dark orange text on the peach Run button. */
-export const TOOL_ORANGE_TEXT = '#c2410c';
+/** Dark-green accent (Eduvelto brand) — step badges, Browse button, upload icon. */
+export const TOOL_GREEN = '#0a3d2c';
+/** Gold Run-button background (Eduvelto brand) — the old gold Run pattern. */
+export const TOOL_GOLD = '#d9a441';
+/** Dark-green text on the gold Run button (5.44:1 on #d9a441). */
+export const TOOL_GOLD_TEXT = '#0a3d2c';
 
 /** Two-column shell: drop zone left, options right, stacked ≤860px. */
 export const COLUMNS_CSS = `
@@ -47,9 +60,11 @@ export const COLUMNS_CSS = `
 // falls back to the inline display:flex row and the label/hint
 // overlap side by side).
 const ZONE_CSS = `
-.ev-pdf2b-zone{border:2px dashed #d9cfc2;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#ffffff;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.ev-pdf2b-zone{border:2px dashed #d9cfc2;border-radius:16px;padding:40px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--surface);cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .ev-pdf2b-zone:hover{background:#fdf9ef}
-.ev-pdf2b-zone-drag{background:#fff1e8;border-color:#ff7a44}
+.ev-pdf2b-zone-drag{background:#fdf8ec;border-color:#d9a441}
+html[data-theme="dark"] .ev-pdf2b-zone:hover{background:var(--surface-muted)}
+html[data-theme="dark"] .ev-pdf2b-zone-drag{background:var(--amber-soft);border-color:var(--amber)}
 `;
 
 // LAYOUT_CSS keeps the zone rules too: MultiFileDropZone renders
@@ -57,7 +72,7 @@ const ZONE_CSS = `
 // own, so it is styled only when this block is on the page.
 const LAYOUT_CSS = COLUMNS_CSS + ZONE_CSS;
 
-/** Numbered step badge (orange circle, white number). */
+/** Numbered step badge (dark-green circle, white number). */
 const stepBadgeStyle: CSSProperties = {
   flex: '0 0 auto',
   display: 'inline-flex',
@@ -66,7 +81,7 @@ const stepBadgeStyle: CSSProperties = {
   width: 28,
   height: 28,
   borderRadius: '50%',
-  background: TOOL_ORANGE,
+  background: TOOL_GREEN,
   color: '#ffffff',
   fontSize: 15,
   fontWeight: 800,
@@ -84,11 +99,11 @@ const stepTitleStyle: CSSProperties = {
   margin: 0,
   fontSize: 17,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
 };
 
 /** Step header shared by the drop-zone card (1) and the options
- * card (2): orange number badge + card title. */
+ * card (2): dark-green number badge + card title. */
 export function ToolStepHeader(props: { step: string; titleBn: string; titleEn: string }) {
   const { t } = useLanguage();
   return (
@@ -101,9 +116,11 @@ export function ToolStepHeader(props: { step: string; titleBn: string; titleEn: 
   );
 }
 
-/** White card that wraps a step's content (drop zone / options). */
+/** White card that wraps a step's content (drop zone / options).
+ * Theme-aware surface (see the header note) — light #ffffff,
+ * dark navy — so theme-token body text stays readable. */
 export const toolCardStyle: CSSProperties = {
-  background: '#ffffff',
+  background: 'var(--surface)',
   border: '1px solid var(--line)',
   borderRadius: 16,
   padding: '16px',
@@ -116,15 +133,16 @@ export const optionsCardStyle: CSSProperties = {
   padding: '20px 18px',
 };
 
-/** Big peach Run button (the reference design's Run button). */
-export const peachRunButtonStyle: CSSProperties = {
+/** Big gold Run button (the old gold Run pattern: gold bg,
+ * dark-green text, 5.44:1). */
+export const goldRunButtonStyle: CSSProperties = {
   width: '100%',
   minHeight: 48,
   padding: '0 18px',
   borderRadius: 10,
   border: 'none',
-  background: TOOL_PEACH,
-  color: TOOL_ORANGE_TEXT,
+  background: TOOL_GOLD,
+  color: TOOL_GOLD_TEXT,
   fontSize: 16,
   fontWeight: 800,
   cursor: 'pointer',
@@ -136,8 +154,8 @@ export const ghostButtonStyle: CSSProperties = {
   padding: '0 16px',
   borderRadius: 10,
   border: '1px solid var(--line)',
-  background: '#ffffff',
-  color: '#0a3d2c',
+  background: 'var(--surface)',
+  color: 'var(--brand-green)',
   fontSize: 15,
   fontWeight: 600,
   cursor: 'pointer',
@@ -145,12 +163,13 @@ export const ghostButtonStyle: CSSProperties = {
 
 /** Privacy note under the Run button — monospace, as in the
  * reference design ("Your files stay in this browser tab and are
- * never uploaded"). */
+ * never uploaded"). Theme token --heading: the card is
+ * theme-aware, so it reads 14.60:1 (light) / 11.64:1 (dark). */
 export const privacyNoteStyle: CSSProperties = {
   margin: '10px 0 0',
   fontSize: 13,
   lineHeight: 1.6,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 };
 
@@ -161,7 +180,7 @@ const browseButtonStyle: CSSProperties = {
   padding: '11px 22px',
   borderRadius: 10,
   border: 'none',
-  background: TOOL_ORANGE,
+  background: TOOL_GREEN,
   color: '#ffffff',
   fontSize: 15,
   fontWeight: 700,
@@ -174,10 +193,10 @@ const fileTypeChipStyle: CSSProperties = {
   padding: '2px 10px',
   borderRadius: 999,
   border: '1px solid var(--line)',
-  background: '#ffffff',
+  background: 'var(--surface)',
   fontSize: 13,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
 };
 
 /** Shared "About / How-to / FAQ" section styles for the batch-2b tools. */
@@ -191,7 +210,7 @@ export const infoTitleStyle: CSSProperties = {
   margin: '18px 0 8px',
   fontSize: 16,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
 };
 
 export const infoTextStyle: CSSProperties = {
@@ -212,7 +231,7 @@ export const infoListStyle: CSSProperties = {
 export const faqSummaryStyle: CSSProperties = {
   fontSize: 15,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--brand-green)',
   cursor: 'pointer',
   padding: '6px 0',
 };
@@ -264,7 +283,7 @@ export function PdfBatchLayout(props: {
             ) : null}
             <button
               type="button"
-              style={{ ...peachRunButtonStyle, flex: 1, opacity: runDisabled || busy ? 0.55 : 1 }}
+              style={{ ...goldRunButtonStyle, flex: 1, opacity: runDisabled || busy ? 0.55 : 1 }}
               onClick={props.onRun}
               disabled={runDisabled || busy}
             >
@@ -285,7 +304,7 @@ export function PdfBatchLayout(props: {
 
 /**
  * Step-1 card: "START WITH A FILE" — big dashed drop zone with an
- * upload icon, headline, hint, file-type chip and an orange
+ * upload icon, headline, hint, file-type chip and a dark-green
  * "Browse files" button; drag-and-drop + click, multi-file where
  * the tool passes `multiple`. The file input stays in the DOM
  * (with its id) for accessibility and tests; the visible zone is
@@ -333,7 +352,7 @@ export function PdfBatchDropZone(props: {
             height="44"
             viewBox="0 0 24 24"
             fill="none"
-            stroke={TOOL_ORANGE}
+            stroke="var(--brand-green)"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -349,13 +368,13 @@ export function PdfBatchDropZone(props: {
               display: 'block',
               fontSize: 19,
               fontWeight: 700,
-              color: '#0a3d2c',
+              color: 'var(--brand-green)',
               marginBottom: 6,
             }}
           >
             {t({ bn: props.labelBn, en: props.labelEn })}
           </span>
-          <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
+          <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--heading)' }}>
             {t({ bn: props.hintBn, en: props.hintEn })}
           </span>
           {props.typeChip ? <span style={fileTypeChipStyle}>{props.typeChip}</span> : null}

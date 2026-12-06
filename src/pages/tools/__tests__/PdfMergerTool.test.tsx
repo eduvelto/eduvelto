@@ -5,8 +5,8 @@
 // renderToString runs in plain node (no jsdom): it proves the
 // rebuilt tool renders the two step cards — (1) START WITH A
 // FILE drop-zone card (upload icon, "Drop files here", PDF chip,
-// orange Browse files button) and (2) the "Set your options"
-// card with the big peach "Run Merge PDF" button and the
+// dark-green Browse files button) and (2) the "Set your options"
+// card with the big gold "Run Merge PDF" button and the
 // monospace privacy note — the "Remove files" button always
 // visible next to the Run button, and that the empty state
 // shows no result and no download. The merge logic itself is

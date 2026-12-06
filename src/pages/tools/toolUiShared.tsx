@@ -60,7 +60,7 @@ export const heroTitleStyle: CSSProperties = {
 };
 
 export const heroDescStyle: CSSProperties = {
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   fontSize: 15,
   lineHeight: 1.7,
   margin: 0,
@@ -98,7 +98,7 @@ export const headlineStyle: CSSProperties = {
 export const headlineLabelStyle: CSSProperties = {
   fontSize: 13,
   fontWeight: 600,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   margin: 0,
 };
 
@@ -119,7 +119,7 @@ export const tileStyle: CSSProperties = {
 
 export const tileLabelStyle: CSSProperties = {
   fontSize: 12,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   margin: '0 0 4px',
 };
 
@@ -132,14 +132,14 @@ export const tileValueStyle: CSSProperties = {
 
 export const tileSubStyle: CSSProperties = {
   fontSize: 12,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
   margin: '4px 0 0',
 };
 
 export const noteStyle: CSSProperties = {
   margin: '12px 0 0',
   fontSize: 13,
-  color: 'var(--muted)',
+  color: 'var(--heading)',
 };
 
 export const errorStyle: CSSProperties = {

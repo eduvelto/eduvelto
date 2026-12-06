@@ -29,7 +29,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import type { ToolFaq, ToolMeta } from '../../lib/toolsMeta';
+import type { HowToImage, ToolFaq, ToolMeta } from '../../lib/toolsMeta';
 import { PUBLIC_GUIDE_META } from '../../lib/publicGuideMeta';
 import { langUrl } from '../../lib/langRouting';
 
@@ -110,9 +110,13 @@ const goldBarStyle: CSSProperties = {
 const descStyle: CSSProperties = {
   fontSize: 16,
   lineHeight: 1.7,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08 ("likha golar colour kuv patla"): body text
+  // is --heading, never --muted — 14.60:1 on the white header card
+  // (light), 11.64:1 on the dark surface. No max-width cap: the
+  // header card is full-width (owner 6 Dec 08:10), so the
+  // description spans the card like the reference design.
+  color: 'var(--heading)',
   margin: '14px 0 0',
-  maxWidth: 640,
 };
 
 const badgesStyle: CSSProperties = {
@@ -293,7 +297,9 @@ const sectionBarStyle: CSSProperties = {
 const sectionTextStyle: CSSProperties = {
   fontSize: 16,
   lineHeight: 1.75,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08: --heading, not --muted (14.60:1 light /
+  // 11.64:1 dark on the section card).
+  color: 'var(--heading)',
   margin: 0,
 };
 
@@ -361,7 +367,8 @@ const faqQuestionStyle: CSSProperties = {
 const faqAnswerStyle: CSSProperties = {
   fontSize: 15,
   lineHeight: 1.75,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08: --heading, not --muted.
+  color: 'var(--heading)',
   margin: 0,
 };
 
@@ -372,7 +379,8 @@ const guidesLineStyle: CSSProperties = {
   marginTop: 20,
   fontSize: 15,
   lineHeight: 1.75,
-  color: 'var(--muted)',
+  // Owner 6 Dec 08:08: --heading, not --muted.
+  color: 'var(--heading)',
 };
 
 const guideGridStyle: CSSProperties = {
@@ -544,6 +552,28 @@ const stepImageStyle: CSSProperties = {
   border: '1px solid var(--line)',
   borderRadius: 12,
 };
+
+/** How-to screenshot caption (6 Dec 2026, csv-viewer gap A):
+ *  the counterpart labels its screenshot; the caption is dark
+ *  body text (owner 6 Dec 08:08: no faint grey text on tool
+ *  pages, contrast ≥ 4.5:1), never var(--muted) at small size. */
+const stepImageCaptionStyle: CSSProperties = {
+  margin: '6px 0 0',
+  fontSize: 14,
+  lineHeight: 1.6,
+  color: 'var(--heading)',
+};
+
+/** Normalise a how-to image entry: a plain path, or a path with
+ *  a bilingual caption. */
+function howToImageSrc(image: HowToImage): string {
+  return typeof image === 'string' ? image : image.src;
+}
+
+function howToImageCaption(image: HowToImage, bn: boolean): string | undefined {
+  if (typeof image === 'string') return undefined;
+  return bn ? image.captionBn : image.captionEn;
+}
 
 /** "On this page" jump navigation (6 Dec 2026, owner video
  *  gap-fix): anchor chips to the sections below. Only sections
@@ -739,12 +769,19 @@ export function ToolPageSections({
               <span style={{ paddingTop: 4, minWidth: 0 }}>
                 {step}
                 {images[i] ? (
-                  <img
-                    src={images[i]}
-                    alt={step}
-                    loading="lazy"
-                    style={stepImageStyle}
-                  />
+                  <>
+                    <img
+                      src={howToImageSrc(images[i])}
+                      alt={step}
+                      loading="lazy"
+                      style={stepImageStyle}
+                    />
+                    {howToImageCaption(images[i], bn) ? (
+                      <p style={stepImageCaptionStyle}>
+                        {howToImageCaption(images[i], bn)}
+                      </p>
+                    ) : null}
+                  </>
                 ) : null}
               </span>
             </li>
@@ -815,7 +852,7 @@ export function ToolGuideCards({ meta }: { meta: ToolMeta }) {
               </strong>
               {desc ? (
                 <span
-                  style={{ display: 'block', color: 'var(--muted)', fontSize: 14, lineHeight: 1.6, marginTop: 8 }}
+                  style={{ display: 'block', color: 'var(--heading)', fontSize: 14, lineHeight: 1.6, marginTop: 8 }}
                 >
                   {desc}
                 </span>
