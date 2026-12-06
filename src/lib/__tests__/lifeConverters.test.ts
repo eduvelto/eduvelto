@@ -22,8 +22,8 @@ describe('convertCurrency', () => {
   });
 
   it('converts between two foreign currencies via BDT', () => {
-    // 100 USD → EUR = 100 × 124.42 / 136.35
-    expect(convertCurrency(100, 'USD', 'EUR')).toBeCloseTo(91.25, 1);
+    // 100 USD → EUR = 100 × 124.76 / 134.89
+    expect(convertCurrency(100, 'USD', 'EUR')).toBeCloseTo(92.49, 1);
   });
 
   it('same currency is identity', () => {
@@ -41,7 +41,7 @@ describe('convertCurrency', () => {
       expect(SUPPORTED_CURRENCIES).toContain(code);
       expect(CURRENCY_RATES_BDT[code]).toBeGreaterThan(0);
     }
-    expect(CURRENCY_RATES_AS_OF).toBe('2026-11-23');
+    expect(CURRENCY_RATES_AS_OF).toBe('2026-12-04');
   });
 });
 

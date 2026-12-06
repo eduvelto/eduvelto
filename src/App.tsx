@@ -181,7 +181,6 @@ const SportsHubPage = lazy(() => import('./pages/SportsHubPage'));
 const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 const GamesHubPage = lazy(() => import('./pages/GamesHubPage'));
 const WordleGamePage = lazy(() => import('./pages/games/WordleGamePage'));
-const CircleGamePage = lazy(() => import('./pages/games/CircleGamePage'));
 const AmarJibonGamePage = lazy(() => import('./pages/games/AmarJibonGamePage'));
 const Game2048Page = lazy(() => import('./pages/games/Game2048Page'));
 const SudokuGamePage = lazy(() => import('./pages/games/SudokuGamePage'));
@@ -1358,10 +1357,13 @@ export default function App() {
             variance scoring) + Infinite Alchemy + Human Benchmark
             4-in-1 + Spend $100 Billion (see src/lib/games.ts).
             The old text-story /games/life 301s to /games/amar-jibon
-            (server + client, 2 Dec 2026). */}
+            (server + client, 2 Dec 2026). The duplicate old
+            least-squares /games/circle 301s to /games/perfect-circle
+            (server + client, 7 Dec 2026, coordinator #8) — the old
+            page was removed. */}
         <Route path="games" element={<GamesHubPage />} />
         <Route path="games/wordle" element={<WordleGamePage />} />
-        <Route path="games/circle" element={<CircleGamePage />} />
+        <Route path="games/circle" element={<Navigate to="../games/perfect-circle" replace />} />
         <Route path="games/amar-jibon" element={<AmarJibonGamePage />} />
         <Route path="games/life" element={<Navigate to="../games/amar-jibon" replace />} />
         <Route path="games/2048" element={<Game2048Page />} />

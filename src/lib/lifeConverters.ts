@@ -3,37 +3,35 @@
 // Unit conversions are exact constant-based conversions, computed
 // client-side. Currency conversion uses a STATIC indicative rates table
 // (BDT per 1 unit), verified against public mid-market sources on
-// 23 Nov 2026 — it is NOT a live rate feed. The page must show the
+// 4 Dec 2026 — it is NOT a live rate feed. The page must show the
 // as-of date and the indicative-rate disclaimer next to any result.
 //
-// Sources (23 Nov 2026): travelx.xitbd.com/currency,
-// exchangerates.org.uk (Bangladesh Taka table), forexinvestors.com
-// (BDT exchange rates), Finnhub USD/BDT + SAR/BDT.
+// Sources (4 Dec 2026): floatrates.com/currency/bdt (full BDT table,
+// last updated 4 Dec 2026 23:59 GMT). Cross-checked 6 Dec 2026:
+// USD/BDT 124.74 (ExchangeRate-API via rateflow) and EUR/BDT 134.85
+// (Finnhub, 6 Dec 18:25 UTC) — both within 0.1% of the table values.
+//
+// Previous snapshot: 23 Nov 2026 (USD 124.42, EUR 136.35, GBP 162.91).
+// The INR row is unchanged at 1.34; JPY moved 0.7836 → 0.7755.
 
 /** As-of date of the static rates table (ISO). */
-export const CURRENCY_RATES_AS_OF = '2026-11-23';
+export const CURRENCY_RATES_AS_OF = '2026-12-04';
 
-/** BDT per 1 unit of the currency (mid-market, indicative).
- * Audit m11 (24 Nov 2026): the INR and JPY rows were re-checked
- * against 23 Nov 2026 cross-rates and are correct as written —
- * USD/INR ≈ 92.92 gives INR = 124.42 / 92.92 ≈ 1.339 → 1.34, and
- * USD/JPY ≈ 159.0 gives JPY = 124.42 / 159.0 ≈ 0.7825 vs 0.7836
- * (+0.14%). No rate changed. (The audit's claimed USD/INR 88.8
- * was a stale ~31 Oct 2025 figure, not 23 Nov 2026.) */
+/** BDT per 1 unit of the currency (mid-market, indicative). */
 export const CURRENCY_RATES_BDT: Record<string, number> = {
   BDT: 1,
-  USD: 124.42,
-  EUR: 136.35,
-  GBP: 162.91,
+  USD: 124.76,
+  EUR: 134.89,
+  GBP: 161.63,
   INR: 1.34,
-  SAR: 33.2,
-  AED: 33.87,
-  MYR: 30.24,
-  SGD: 96.4,
-  AUD: 82.46,
-  CAD: 86.71,
-  CNY: 18.65,
-  JPY: 0.7836,
+  SAR: 33.26,
+  AED: 33.97,
+  MYR: 29.79,
+  SGD: 96.29,
+  AUD: 82.16,
+  CAD: 87.54,
+  CNY: 18.71,
+  JPY: 0.7755,
 };
 
 export const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_RATES_BDT);

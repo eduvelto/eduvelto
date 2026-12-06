@@ -1,19 +1,19 @@
 // Eduvelto Games — Brain Games hub (2 Dec 2026, owner order).
 //
-// Wordle + Draw a Perfect Circle (least-squares) + "আমার জীবন"
-// visual idle-tycoon life simulator (rebuilt 2 Dec from the AI
-// Mode code — canvas town, per-second + offline income, 100 levels)
-// + 2048 + Sudoku + Reaction Time + Math Duel — plus the 2 Dec
-// AI-code batch: Draw a Perfect Circle (variance scoring, NEW page
-// /games/perfect-circle — the older /games/circle game stays live
-// untouched) + Infinite Alchemy + Human Benchmark 4-in-1 + Spend
-// $100 Billion (see src/lib/perfectCircle.ts, alchemy.ts,
-// humanBenchmark.ts, spendBillion.ts, gameStreak.ts) + the 2 Dec
-// no-code batch from the turn-8 blueprints: Suika + Password Game
-// + Higher or Lower + Map Pin + Runner + Color Blind (see
-// src/lib/suika.ts, passwordGame.ts, higherLower.ts, mapPin.ts,
-// runner.ts, colorBlind.ts, gameSounds.ts). No login to play;
-// streaks and best scores live in localStorage; shareable result
+// Wordle + "আমার জীবন" visual idle-tycoon life simulator (rebuilt
+// 2 Dec from the AI Mode code — canvas town, per-second + offline
+// income, 100 levels) + 2048 + Sudoku + Reaction Time + Math Duel —
+// plus the 2 Dec AI-code batch: Draw a Perfect Circle (variance
+// scoring, /games/perfect-circle) + Infinite Alchemy + Human Benchmark
+// 4-in-1 + Spend $100 Billion (see src/lib/perfectCircle.ts,
+// alchemy.ts, humanBenchmark.ts, spendBillion.ts, gameStreak.ts) +
+// the 2 Dec no-code batch from the turn-8 blueprints: Suika +
+// Password Game + Higher or Lower + Map Pin + Runner + Color Blind
+// (see src/lib/suika.ts, passwordGame.ts, higherLower.ts, mapPin.ts,
+// runner.ts, colorBlind.ts, gameSounds.ts). The duplicate old
+// least-squares /games/circle game was removed 7 Dec 2026
+// (coordinator #8) — it 301s to /games/perfect-circle. No login to
+// play; streaks and best scores live in localStorage; shareable result
 // cards via the Web Share API with a clipboard fallback.
 // No Firestore, no paid API, no rules change.
 //
@@ -26,7 +26,6 @@
 
 export type GameId =
   | 'wordle'
-  | 'circle'
   | 'amar-jibon'
   | 'game2048'
   | 'sudoku'
@@ -80,20 +79,6 @@ export const GAMES: readonly GameInfo[] = [
     tag: 'DAILY',
     tagBn: 'দৈনিক',
     bg: 'linear-gradient(135deg, #fce7f3, #f9a8d4)',
-  },
-  {
-    id: 'circle',
-    slug: 'circle',
-    path: '/games/circle',
-    icon: '⭕',
-    nameBn: 'নিখুঁত বৃত্ত আঁকুন',
-    nameEn: 'Draw a Perfect Circle',
-    descBn: 'মাউস বা আঙুলে বৃত্ত আঁকুন — কতটা নিখুঁত হলো, স্কোর দেখুন।',
-    descEn: 'Draw a circle with mouse or finger — see how perfect it is.',
-    cat: 'viral',
-    tag: 'VIRAL HIT',
-    tagBn: 'ভাইরাল',
-    bg: 'linear-gradient(135deg, #e0f2fe, #7dd3fc)',
   },
   {
     id: 'amar-jibon',
@@ -166,10 +151,9 @@ export const GAMES: readonly GameInfo[] = [
     bg: 'linear-gradient(135deg, #f3e8ff, #d8b4fe)',
   },
   {
-    // AI Mode code, turn 15 (2 Dec 2026): variance-based scoring —
-    // a DIFFERENT formula from the older least-squares /games/circle
-    // game, which stays live untouched. The hub lists THIS card
-    // (the AI Hub catalog has one circle card).
+    // AI Mode code, turn 15 (2 Dec 2026): variance-based scoring.
+    // The old least-squares /games/circle game was removed 7 Dec 2026
+    // (coordinator #8) — it 301s here. The hub lists THIS card only.
     id: 'perfect-circle',
     slug: 'perfect-circle',
     path: '/games/perfect-circle',
@@ -476,167 +460,6 @@ export function wordleShareText(opts: {
   const streakLine =
     lang === 'bn' ? `🔥 ধারাবাহিক: ${toBnDigits(streak)}` : `🔥 Streak: ${streak}`;
   return `${head}\n\n${grid}\n\n${streakLine}\neduvelto.com/games/wordle`;
-}
-
-// ---------------------------------------------------------------------------
-// Draw a Perfect Circle
-// ---------------------------------------------------------------------------
-
-export interface CirclePoint {
-  x: number;
-  y: number;
-}
-
-export interface FittedCircle {
-  cx: number;
-  cy: number;
-  r: number;
-}
-
-export interface CircleScore {
-  /** 0–100. */
-  score: number;
-  circle: FittedCircle;
-  /** Mean radial error in the same units as the points. */
-  meanError: number;
-  points: number;
-}
-
-/**
- * Algebraic circle fit (Kasa method): least squares over
- * x² + y² + Dx + Ey + F = 0. Returns null for degenerate input
- * (too few points, or all points on a line).
- */
-export function fitCircle(points: readonly CirclePoint[]): FittedCircle | null {
-  if (points.length < 8) return null;
-  let sx = 0;
-  let sy = 0;
-  let sxx = 0;
-  let syy = 0;
-  let sxy = 0;
-  let sxz = 0;
-  let syz = 0;
-  let sz = 0;
-  const n = points.length;
-  for (const p of points) {
-    const z = p.x * p.x + p.y * p.y;
-    sx += p.x;
-    sy += p.y;
-    sxx += p.x * p.x;
-    syy += p.y * p.y;
-    sxy += p.x * p.y;
-    sxz += p.x * z;
-    syz += p.y * z;
-    sz += z;
-  }
-  // Solve the 3x3 system by Cramer's rule.
-  const a11 = sxx;
-  const a12 = sxy;
-  const a13 = sx;
-  const a21 = sxy;
-  const a22 = syy;
-  const a23 = sy;
-  const a31 = sx;
-  const a32 = sy;
-  const a33 = n;
-  const b1 = -sxz;
-  const b2 = -syz;
-  const b3 = -sz;
-  const det =
-    a11 * (a22 * a33 - a23 * a32) - a12 * (a21 * a33 - a23 * a31) + a13 * (a21 * a32 - a22 * a31);
-  if (Math.abs(det) < 1e-9) return null;
-  const detD =
-    b1 * (a22 * a33 - a23 * a32) - a12 * (b2 * a33 - a23 * b3) + a13 * (b2 * a32 - a22 * b3);
-  const detE =
-    a11 * (b2 * a33 - a23 * b3) - b1 * (a21 * a33 - a23 * a31) + a13 * (a21 * b3 - b2 * a31);
-  const detF =
-    a11 * (a22 * b3 - b2 * a32) - a12 * (a21 * b3 - b2 * a31) + b1 * (a21 * a32 - a22 * a31);
-  const d = detD / det;
-  const e = detE / det;
-  const f = detF / det;
-  const cx = -d / 2;
-  const cy = -e / 2;
-  const rSquared = (d * d + e * e) / 4 - f;
-  if (!(rSquared > 0)) return null;
-  return { cx, cy, r: Math.sqrt(rSquared) };
-}
-
-/**
- * Score a drawn stroke: mean radial deviation from the fitted
- * circle, as a fraction of the radius, mapped to 0–100. A
- * perfect circle scores 100; a straight line cannot be fitted
- * (null) and scores 0. Needs a real stroke — at least 24 points
- * spanning 80px in both axes — otherwise null (too small to judge).
- */
-export function scoreCircle(points: readonly CirclePoint[]): CircleScore | null {
-  if (points.length < 24) return null;
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (const p of points) {
-    if (p.x < minX) minX = p.x;
-    if (p.x > maxX) maxX = p.x;
-    if (p.y < minY) minY = p.y;
-    if (p.y > maxY) maxY = p.y;
-  }
-  if (maxX - minX < 80 || maxY - minY < 80) return null;
-  const circle = fitCircle(points);
-  if (!circle || circle.r < 20) return null;
-  // A straight line fits a circle of absurd radius (or nothing at
-  // all). A real drawn circle has r ≈ half its span — reject any
-  // fit far larger than the stroke itself.
-  const span = Math.max(maxX - minX, maxY - minY);
-  if (circle.r > 2 * span) return null;
-  let err = 0;
-  for (const p of points) {
-    const d = Math.hypot(p.x - circle.cx, p.y - circle.cy);
-    err += Math.abs(d - circle.r);
-  }
-  const meanError = err / points.length;
-  const ratio = meanError / circle.r;
-  // 0 error → 100; 25% mean error → 0. Linear in between.
-  const score = Math.max(0, Math.min(100, Math.round(100 * (1 - ratio / 0.25))));
-  return { score, circle, meanError, points: points.length };
-}
-
-export function circleScoreLabel(score: number, lang: 'bn' | 'en'): string {
-  if (lang === 'bn') {
-    if (score >= 95) return 'নিখুঁত! 🎯';
-    if (score >= 85) return 'দারুণ! 🌟';
-    if (score >= 70) return 'ভালো হয়েছে! 👍';
-    if (score >= 50) return 'মোটামুটি — আরেকটু চেষ্টা!';
-    return 'আবার চেষ্টা করুন 💪';
-  }
-  if (score >= 95) return 'Perfect! 🎯';
-  if (score >= 85) return 'Excellent! 🌟';
-  if (score >= 70) return 'Well done! 👍';
-  if (score >= 50) return 'Not bad — try again!';
-  return 'Try again 💪';
-}
-
-export interface CircleStats {
-  played: number;
-  best: number;
-}
-
-export const CIRCLE_STATS_KEY = 'eduvelto-games-circle-v1';
-
-export function loadCircleStats(): CircleStats {
-  return loadJson<CircleStats>(CIRCLE_STATS_KEY, { played: 0, best: 0 });
-}
-
-export function recordCircleScore(stats: CircleStats, score: number): CircleStats {
-  const next: CircleStats = { played: stats.played + 1, best: Math.max(stats.best, score) };
-  saveJson(CIRCLE_STATS_KEY, next);
-  return next;
-}
-
-export function circleShareText(score: number, best: number, lang: 'bn' | 'en'): string {
-  if (lang === 'bn') {
-    return `⭕ Eduvelto নিখুঁত বৃত্ত — আমার স্কোর ${toBnDigits(score)}/১০০!\n${circleScoreLabel(score, 'bn')}\nসেরা: ${toBnDigits(best)}/১০০\nআপনিও চেষ্টা করুন: eduvelto.com/games/circle`;
-  }
-  return `⭕ Eduvelto Perfect Circle — I scored ${score}/100!\n${circleScoreLabel(score, 'en')}\nBest: ${best}/100\nTry it: eduvelto.com/games/circle`;
 }
 
 // ---------------------------------------------------------------------------

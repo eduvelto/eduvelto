@@ -2,11 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   canMove2048,
-  circleScoreLabel,
-  circleShareText,
   emptyWordleStats,
   evaluateGuess,
-  fitCircle,
   game2048ShareText,
   gameBySlug,
   GAMES,
@@ -20,43 +17,21 @@ import {
   newGame2048,
   reactionAverage,
   reactionShareText,
-  recordCircleScore,
   record2048Best,
   record2048Start,
   recordMathDuelGame,
   recordReactionGame,
   recordWordleResult,
-  scoreCircle,
   slideLine2048,
   spawnTile2048,
   wordleShareText,
-  type CirclePoint,
 } from '../games';
 import { isKnownRoute } from '../../../functions/[[path]].js';
 
-function circlePoints(
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-  count = 120,
-  noise = 0,
-): CirclePoint[] {
-  const pts: CirclePoint[] = [];
-  for (let i = 0; i < count; i++) {
-    const a = (2 * Math.PI * i) / count;
-    const nx = noise === 0 ? 0 : (Math.sin(i * 12.9898) * 43758.5453) % 1 * noise;
-    const ny = noise === 0 ? 0 : (Math.cos(i * 78.233) * 12543.21) % 1 * noise;
-    pts.push({ x: cx + rx * Math.cos(a) + nx, y: cy + ry * Math.sin(a) + ny });
-  }
-  return pts;
-}
-
 describe('game registry', () => {
-  it('lists exactly the seventeen built games, with real routes', () => {
+  it('lists exactly the sixteen built games, with real routes', () => {
     expect(GAMES.map((g) => g.slug)).toEqual([
       'wordle',
-      'circle',
       'amar-jibon',
       '2048',
       'sudoku',
@@ -85,7 +60,6 @@ describe('game registry', () => {
       expect(g.bg).toContain('linear-gradient');
     }
     expect(gameBySlug('wordle')?.id).toBe('wordle');
-    expect(gameBySlug('circle')?.id).toBe('circle');
     expect(gameBySlug('amar-jibon')?.id).toBe('amar-jibon');
     expect(gameBySlug('2048')?.id).toBe('game2048');
     expect(gameBySlug('sudoku')?.id).toBe('sudoku');
@@ -203,61 +177,12 @@ describe('wordleShareText', () => {
   });
 });
 
-describe('fitCircle / scoreCircle', () => {
-  it('fits a perfect circle and scores it near 100', () => {
-    const pts = circlePoints(160, 160, 100, 100);
-    const fitted = fitCircle(pts);
-    expect(fitted).not.toBeNull();
-    expect(Math.abs((fitted as { cx: number }).cx - 160)).toBeLessThan(1);
-    expect(Math.abs((fitted as { r: number }).r - 100)).toBeLessThan(1);
-    const scored = scoreCircle(pts);
-    expect(scored).not.toBeNull();
-    expect((scored as { score: number }).score).toBeGreaterThanOrEqual(99);
-  });
-
-  it('scores a slightly wobbly circle high, an ellipse lower', () => {
-    const wobbly = scoreCircle(circlePoints(160, 160, 100, 100, 120, 2));
-    expect(wobbly).not.toBeNull();
-    expect((wobbly as { score: number }).score).toBeGreaterThanOrEqual(90);
-    const ellipse = scoreCircle(circlePoints(160, 160, 100, 55));
-    expect(ellipse).not.toBeNull();
-    expect((ellipse as { score: number }).score).toBeLessThan(70);
-  });
-
-  it('rejects degenerate strokes', () => {
-    expect(scoreCircle([])).toBeNull();
-    expect(scoreCircle(circlePoints(160, 160, 100, 100, 10))).toBeNull();
-    // A straight line cannot be a circle.
-    const line: CirclePoint[] = Array.from({ length: 60 }, (_, i) => ({ x: 40 + i * 3, y: 160 }));
-    expect(scoreCircle(line)).toBeNull();
-    // A tiny doodle is too small to judge.
-    expect(scoreCircle(circlePoints(160, 160, 20, 20))).toBeNull();
-  });
-
-  it('labels scores in both languages', () => {
-    expect(circleScoreLabel(98, 'bn')).toContain('নিখুঁত');
-    expect(circleScoreLabel(98, 'en')).toContain('Perfect');
-    expect(circleScoreLabel(10, 'bn')).toContain('আবার');
-    expect(circleShareText(88, 92, 'en')).toContain('88/100');
-    expect(circleShareText(88, 92, 'bn')).toContain('৮৮/১০০');
-  });
-
-  it('tracks the best score', () => {
-    let s = recordCircleScore({ played: 0, best: 0 }, 70);
-    s = recordCircleScore(s, 60);
-    expect(s.played).toBe(2);
-    expect(s.best).toBe(70);
-    s = recordCircleScore(s, 95);
-    expect(s.best).toBe(95);
-  });
-});
-
 describe('games routes (matcher parity)', () => {
   it('knows the hub and all seven games, in both languages', () => {
     expect(isKnownRoute('/bn/games')).toBe(true);
     expect(isKnownRoute('/en/games')).toBe(true);
     expect(isKnownRoute('/bn/games/wordle')).toBe(true);
-    expect(isKnownRoute('/en/games/circle')).toBe(true);
+    expect(isKnownRoute('/en/games/perfect-circle')).toBe(true);
     expect(isKnownRoute('/bn/games/amar-jibon')).toBe(true);
     expect(isKnownRoute('/en/games/2048')).toBe(true);
     expect(isKnownRoute('/bn/games/sudoku')).toBe(true);
@@ -265,9 +190,11 @@ describe('games routes (matcher parity)', () => {
     expect(isKnownRoute('/bn/games/math-duel')).toBe(true);
   });
 
-  it('404s unknown game shapes — including the removed /games/life', () => {
+  it('404s unknown game shapes — including the removed /games/life and /games/circle', () => {
     expect(isKnownRoute('/bn/games/nope')).toBe(false);
     expect(isKnownRoute('/bn/games/life')).toBe(false);
+    expect(isKnownRoute('/bn/games/circle')).toBe(false);
+    expect(isKnownRoute('/en/games/circle')).toBe(false);
     expect(isKnownRoute('/en/games/life')).toBe(false);
     expect(isKnownRoute('/bn/games/wordle/x')).toBe(false);
     expect(isKnownRoute('/bn/games/circle/extra')).toBe(false);

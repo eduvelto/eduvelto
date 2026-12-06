@@ -9,10 +9,11 @@
 // readable fragments + the code's own CSS classes (.card-banner,
 // .tag-pill, .saved-stat, .card-body, .card-footer).
 //
-// The hub lists the NEW Perfect Circle card (/games/perfect-circle,
-// AI variance scoring); the older least-squares /games/circle game
-// stays live at its own URL but is not listed. Only games that
-// exist are listed — never a dead link. The AI code's standalone
+// The hub lists the Perfect Circle card (/games/perfect-circle,
+// AI variance scoring) — the only circle game. The duplicate old
+// least-squares /games/circle game was removed 7 Dec 2026
+// (coordinator #8) and 301s to /games/perfect-circle. Only games
+// that exist are listed — never a dead link. The AI code's standalone
 // navbar is NOT duplicated — the site header already provides it;
 // the streak pill lives in the hub content instead.
 
@@ -86,10 +87,9 @@ const FILTERS: { id: GameCategory | 'all'; icon: string; labelEn: string; labelB
   { id: 'puzzle', icon: '🧩', labelEn: 'Classic Puzzles', labelBn: 'ক্লাসিক ধাঁধা' },
 ];
 
-// The older least-squares circle game stays live at /games/circle
-// but the hub lists the new AI-code card only (one circle card,
-// as in the AI Hub catalog).
-const HUB_GAMES: readonly GameInfo[] = GAMES.filter((g) => g.id !== 'circle');
+// One circle card in the hub (Perfect Circle); the duplicate old
+// /games/circle game was removed 7 Dec 2026 (coordinator #8).
+const HUB_GAMES: readonly GameInfo[] = GAMES;
 
 /** Saved-stat badge for one game, read live from localStorage (client only). */
 function gameStat(g: GameInfo, lang: 'bn' | 'en'): string {

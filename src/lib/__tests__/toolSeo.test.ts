@@ -107,4 +107,15 @@ describe('relatedToolsFor', () => {
       .map((m) => m!.slug);
     expect(related.slice(0, curatedSame.length).map((m) => m.slug)).toEqual(curatedSame);
   });
+
+  it('ranks the same-category fill by title/description overlap (7 Dec 2026)', () => {
+    // Registry order alone never surfaced these in the top 5; the
+    // token-overlap ranking does.
+    const tax = relatedToolsFor(toolBySlug('income-tax-calculator')!, 5).map((m) => m.slug);
+    expect(tax).toContain('income-tax-rebate-calculator');
+    expect(tax).toContain('vehicle-tax-calculator');
+    const bmi = relatedToolsFor(toolBySlug('bmi-calculator')!, 5).map((m) => m.slug);
+    expect(bmi).toContain('lean-body-mass-calculator');
+    expect(bmi).not.toContain('pregnancy-due-date-calculator');
+  });
 });

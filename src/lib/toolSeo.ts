@@ -13,8 +13,11 @@
 //   seo.ts deliberately does NOT import toolsGuides (heavy prose must
 //   not download on first paint), so the FAQPage cannot live there.
 // - relatedToolsFor: 5 related tools for a tool page — same-category
-//   first (curated relatedSlugs first within the category), then
-//   cross-category fill from the curated list, then registry order.
+//   first (curated relatedSlugs first within the category), the rest
+//   of the same category ranked by title/description token overlap
+//   with the current tool (7 Dec 2026, coordinator #8 — was raw
+//   registry order), then cross-category fill from the curated list,
+//   then registry order.
 //   The video category has only 5 members, so its tools get 4
 //   same-category + 1 cross-category fill; every other tool gets 5
 //   same-category.
@@ -92,7 +95,67 @@ export function faqPageJsonLd(
  * (the brief's requirement), curated relatedSlugs first within each
  * tier, never the tool itself, never a duplicate. Always returns
  * `count` items while the registry holds enough tools.
+ *
+ * Factory-level relevance (7 Dec 2026, coordinator #8): the
+ * same-category fill (step 2) used to come in raw registry order, so
+ * a finance tool could list five unrelated finance tools before a
+ * genuinely related one. The fill is now ranked by title/description
+ * token overlap with the current tool (title words count double),
+ * registry order as the tiebreak. Curated slugs still come first,
+ * and the same-category count guarantee is unchanged.
  */
+
+/** Generic words that carry no relevance signal (EN + BN). */
+const RELEVANCE_STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'to', 'of', 'in', 'on', 'for', 'with',
+  'from', 'by', 'your', 'you', 'this', 'that', 'it', 'is', 'are', 'be',
+  'free', 'online', 'tool', 'tools', 'use', 'using', 'easily', 'quickly',
+  'best', 'make', 'create', 'convert', 'calculator', 'converter',
+  'generator', 'checker', 'maker', 'pdf', 'image', 'text', 'file', 'files',
+  'করুন', 'এবং', 'থেকে', 'দিয়ে', 'জন্য', 'হয়', 'হবে', 'একটি', 'এই', 'সেই',
+  'করে', 'করা', 'আপনার', 'আপনি', 'সহজে', 'বিনামূল্যে', 'অনলাইন', 'টুল',
+]);
+
+/** Lowercased word tokens of a string, stopwords and 1-letter tokens dropped. */
+function tokenize(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((tok) => tok.length >= 2 && !RELEVANCE_STOPWORDS.has(tok));
+}
+
+/**
+ * Per-token weights for a tool: title words 2, description words 1.
+ * Memoised per slug — relatedToolsFor runs once per tool page, and the
+ * test suite calls it for every registry entry.
+ */
+const TOKEN_WEIGHTS_CACHE = new Map<string, Map<string, number>>();
+
+function tokenWeights(meta: ToolMeta): Map<string, number> {
+  const cached = TOKEN_WEIGHTS_CACHE.get(meta.slug);
+  if (cached) return cached;
+  const weights = new Map<string, number>();
+  const add = (text: string, w: number): void => {
+    for (const tok of tokenize(text)) {
+      weights.set(tok, Math.max(weights.get(tok) ?? 0, w));
+    }
+  };
+  add(`${meta.titleEn} ${meta.titleBn}`, 2);
+  add(`${meta.descriptionEn} ${meta.descriptionBn}`, 1);
+  TOKEN_WEIGHTS_CACHE.set(meta.slug, weights);
+  return weights;
+}
+
+/** Shared-token score between two tools (title words count on both sides). */
+function relevanceScore(a: Map<string, number>, b: Map<string, number>): number {
+  let score = 0;
+  for (const [tok, w] of a) {
+    const wb = b.get(tok);
+    if (wb !== undefined) score += w + wb;
+  }
+  return score;
+}
+
 export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
   const picked: ToolMeta[] = [];
   const seen = new Set<string>([meta.slug]);
@@ -107,8 +170,18 @@ export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
     .filter((m): m is ToolMeta => Boolean(m));
   // 1. curated slugs that share the category.
   for (const m of curated) if (m.category === meta.category) push(m);
-  // 2. other same-category tools, registry order.
-  for (const m of TOOLS_META) if (m.category === meta.category) push(m);
+  // 2. other same-category tools, most-relevant first (title/description
+  // token overlap), registry order as tiebreak.
+  const selfTokens = tokenWeights(meta);
+  const sameCategory = TOOLS_META.map((m, idx) => ({ m, idx }))
+    .filter(({ m }) => m.category === meta.category && !seen.has(m.slug))
+    .sort((a, b) => {
+      const diff =
+        relevanceScore(selfTokens, tokenWeights(b.m)) -
+        relevanceScore(selfTokens, tokenWeights(a.m));
+      return diff !== 0 ? diff : a.idx - b.idx;
+    });
+  for (const { m } of sameCategory) push(m);
   // 3. curated cross-category slugs.
   for (const m of curated) push(m);
   // 4. anything else, registry order.

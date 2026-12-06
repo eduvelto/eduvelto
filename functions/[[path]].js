@@ -502,13 +502,15 @@ function isKnownLangPrefixed(rest) {
       if (rest.length === 1) return true;
       return rest.length === 4 && b === 'match' && (c === 'cricket' || c === 'soccer');
     case 'games':
-      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/circle/
+      // Eduvelto Games (2 Dec 2026): hub (1) + wordle/
       // amar-jibon/2048/sudoku/reaction/math-duel/perfect-circle/
       // infinite-alchemy/human-benchmark/spend-billionaire-money/
       // suika/password-game/higher-or-lower/map-pin/runner/
       // color-blind (2). Unknown slugs must 404. (/games/life
-      // 301s to /games/amar-jibon — see TOOL_REDIRECTS above.)
-      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'circle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind'));
+      // 301s to /games/amar-jibon — see TOOL_REDIRECTS above.
+      // /games/circle 301s to /games/perfect-circle — 7 Dec 2026,
+      // coordinator #8: the duplicate old circle game was removed.)
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind'));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -725,6 +727,12 @@ export async function onRequest(context) {
     '/games/life': '/bn/games/amar-jibon',
     '/bn/games/life': '/bn/games/amar-jibon',
     '/en/games/life': '/en/games/amar-jibon',
+    // 7 Dec 2026 (coordinator #8): the duplicate old least-squares
+    // /games/circle game was removed — it 301s to the kept
+    // /games/perfect-circle (bare + both languages).
+    '/games/circle': '/bn/games/perfect-circle',
+    '/bn/games/circle': '/bn/games/perfect-circle',
+    '/en/games/circle': '/en/games/perfect-circle',
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (TOOL_REDIRECTS[cleanPath]) {

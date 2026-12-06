@@ -1,23 +1,24 @@
 // Eduvelto — Text to PDF tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/textPdf.ts (jsPDF, lazy).
-// HONEST LIMIT (same precedent as Certificate Maker): jsPDF has NO
-// Bangla glyphs. Bangla typed here shows correctly ON SCREEN, but the
-// PDF itself is English/Latin only — Bangla letters become '?' there.
-// The UI states this plainly and reports how many letters change.
+// BANGLA (7 Dec 2026, coordinator #8): Bangla lines now render
+// correctly — they are drawn on a canvas (the browser shapes Bangla)
+// and embedded as pictures in the PDF. English/Latin lines stay real
+// text. The UI states this plainly: Bangla lines look right, but
+// their text cannot be selected or copied.
 
 import { useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { buildTextPdf, sanitizeForPdf, TEXT_PDF_PAGE_SIZES, type TextPdfFont, type TextPdfPageSize } from '../../lib/tools/textPdf';
+import { buildTextPdf, hasNonLatin1, TEXT_PDF_PAGE_SIZES, type TextPdfFont, type TextPdfPageSize } from '../../lib/tools/textPdf';
 import {
   cardStyle, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
   noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
-const EXAMPLE_EN = 'Eduvelto — Free Education for Bangladesh\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean A4 PDF, right in your browser.\n\nTip: use English letters for the PDF. Bangla shows on screen, but the PDF font cannot draw Bangla letters.';
+const EXAMPLE_EN = 'Eduvelto — Free Education for Bangladesh\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean A4 PDF, right in your browser.\n\nTip: Bangla lines come out as pictures in the PDF — they look right, but you cannot select that text. English lines stay real text.';
 
 export function TextToPdfTool() {
   const { t, lang } = useLanguage();
@@ -34,12 +35,11 @@ export function TextToPdfTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
-  const [replaced, setReplaced] = useState(0);
+  const [hadBanglaBuild, setHadBanglaBuild] = useState(false);
 
   const stats = useMemo(() => {
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    const check = sanitizeForPdf(text + title);
-    return { words, chars: text.length, replaced: check.replaced, hadBangla: check.hadBangla };
+    return { words, chars: text.length, hadBangla: hasNonLatin1(text + title) };
   }, [text, title]);
 
   async function handleBuild(): Promise<void> {
@@ -56,7 +56,7 @@ export function TextToPdfTool() {
         pageNumbers,
       });
       setResultBytes(blob.size);
-      setReplaced(stats.replaced);
+      setHadBanglaBuild(stats.hadBangla);
       setResultUrl(URL.createObjectURL(blob));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'failed');
@@ -134,10 +134,10 @@ export function TextToPdfTool() {
         {t({ bn: 'অক্ষর: ', en: 'Characters: ' })}{stats.chars}
       </p>
       {stats.hadBangla ? (
-        <p style={{ ...noteStyle, color: '#8a5a00' }} role="alert">
+        <p style={{ ...noteStyle, color: '#8a5a00' }} role="status">
           {t({
-            bn: `সতর্কতা: PDF-এর ফন্টে বাংলা অক্ষর নেই — আপনার লেখার ${stats.replaced}টি বাংলা অক্ষর PDF-এ "?" হয়ে যাবে। বাংলা পর্দায় ঠিকই দেখাচ্ছে, কিন্তু PDF-এ ইংরেজি লেখাই পুরোপুরি আসবে।`,
-            en: `Note: the PDF font has no Bangla letters — ${stats.replaced} Bangla character(s) in your text will become "?" in the PDF. Bangla shows fine on screen, but only English text comes out fully in the PDF.`,
+            bn: 'নোট: বাংলা লাইনগুলো PDF-এ ছবি হিসেবে যাবে — দেখতে ঠিক থাকবে, তবে সেই লাইনের লেখা নির্বাচন বা কপি করা যাবে না। ইংরেজি লাইন আসল লেখাই থাকবে।',
+            en: 'Note: Bangla lines go into the PDF as pictures — they look right, but that text cannot be selected or copied. English lines stay real text.',
           })}
         </p>
       ) : null}
@@ -161,8 +161,8 @@ export function TextToPdfTool() {
             <Tile label={t({ bn: 'অক্ষর', en: 'Characters' })} value={stats.chars} />
             <Tile label={t({ bn: 'পিডিএফের আকার', en: 'PDF size' })} value={`${(resultBytes / 1024).toFixed(1)} KB`} />
           </div>
-          {replaced > 0 ? (
-            <p style={noteStyle}>{t({ bn: `PDF-এ ${replaced}টি অক্ষর "?" হয়েছে (বাংলা ফন্ট নেই বলে)।`, en: `${replaced} character(s) became "?" in the PDF (no Bangla font).` })}</p>
+          {hadBanglaBuild ? (
+            <p style={noteStyle}>{t({ bn: 'বাংলা লাইনগুলো ছবি হিসেবে গেছে — দেখতে ঠিক আছে, তবে সেই লাইনের লেখা নির্বাচন করা যায় না।', en: 'Bangla lines went in as pictures — they look right, but that text cannot be selected.' })}</p>
           ) : null}
           <a ref={downloadRef} href={resultUrl} download={downloadName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}

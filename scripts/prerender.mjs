@@ -841,14 +841,15 @@ export const PRERENDER_STATIC_PATHS = [
   '/services/bhata-allowance',
   '/services/visa-check',
   '/services/mouza-map-deed',
-  // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life Sim
+  // Eduvelto Games (2 Dec 2026): hub + Wordle + Life Sim
   // (visual idle tycoon) + 2048 + Sudoku + Reaction + Math Duel +
   // Perfect Circle (AI variance scoring) + Infinite Alchemy +
   // Human Benchmark + Spend $100 Billion.
   // All are static pages; the Pages Function matcher knows them.
+  // The duplicate old /games/circle was removed 7 Dec 2026
+  // (coordinator #8) — it 301s to /games/perfect-circle.
   '/games',
   '/games/wordle',
-  '/games/circle',
   '/games/amar-jibon',
   '/games/2048',
   '/games/sudoku',

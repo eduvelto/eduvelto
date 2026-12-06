@@ -6,10 +6,12 @@ import {
   buildTextPdf,
   clampMarginMm,
   fitImageToPage,
+  hasNonLatin1,
   mmToPt,
   placeImageOnPage,
   sanitizeForPdf,
   splitTextToLines,
+  wrapLineByWidth,
 } from '../../tools/textPdf';
 
 describe('sanitizeForPdf', () => {
@@ -22,6 +24,25 @@ describe('sanitizeForPdf', () => {
     expect(out.replaced).toBe(3);
     expect(out.hadBangla).toBe(true);
     expect(out.clean).toBe('??? Eduvelto');
+  });
+});
+
+describe('hasNonLatin1 / wrapLineByWidth (Bangla image lines, 7 Dec 2026)', () => {
+  it('flags Bangla and other non-Latin text, not Latin text', () => {
+    expect(hasNonLatin1('Hello 2026!')).toBe(false);
+    expect(hasNonLatin1('আমি Eduvelto')).toBe(true);
+    expect(hasNonLatin1('Hello — world')).toBe(true);
+  });
+
+  it('wraps by pixel width with an injected measure', () => {
+    const measure = (s: string) => s.length; // 1 px per character
+    expect(wrapLineByWidth('one two three', 7, measure)).toEqual(['one two', 'three']);
+    expect(wrapLineByWidth('abcdefghij', 4, measure)).toEqual(['abcd', 'efgh', 'ij']);
+    expect(wrapLineByWidth('   ', 10, measure)).toEqual(['']);
+  });
+
+  it('rejects a non-positive max width', () => {
+    expect(() => wrapLineByWidth('x', 0, (s) => s.length)).toThrow(/positive/);
   });
 });
 
@@ -95,6 +116,10 @@ describe('buildTextPdf', () => {
   it('rejects a bad font and a bad page size', async () => {
     await expect(buildTextPdf('x', { font: 'comic' as never })).rejects.toThrow(/helvetica, times or courier/);
     await expect(buildTextPdf('x', { pageSize: 'b5' as never })).rejects.toThrow(/pageSize must be/);
+  });
+
+  it('Bangla lines need a browser canvas — node has none, so the build fails clearly', async () => {
+    await expect(buildTextPdf('আমি Eduvelto')).rejects.toThrow(/browser canvas/);
   });
 });
 

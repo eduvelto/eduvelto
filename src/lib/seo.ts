@@ -1226,16 +1226,6 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Eduvelto Wordle — guess the 5-letter word in 6 tries. Words come from the Eduvelto dictionary. A new word every day.',
     crumbEn: 'Wordle',
   },
-  '/games/circle': {
-    title: 'নিখুঁত বৃত্ত আঁকুন — মজার খেলা | Eduvelto Games',
-    description:
-      'নিখুঁত বৃত্ত আঁকুন — মাউস বা আঙুলে বৃত্ত এঁকে স্কোর দেখুন। কতটা নিখুঁত হলো?',
-    crumb: 'নিখুঁত বৃত্ত',
-    titleEn: 'Draw a Perfect Circle — Fun Game | Eduvelto Games',
-    descriptionEn:
-      'Draw a Perfect Circle — draw a circle with mouse or finger and see your score. How perfect is it?',
-    crumbEn: 'Perfect Circle',
-  },
   '/games/amar-jibon': {
     title: 'আমার জীবন: শূন্য থেকে শিখরে | Eduvelto Games',
     description:

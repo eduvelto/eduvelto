@@ -2,15 +2,27 @@
  * Text to PDF + Images to PDF — jsPDF engine (Batch 3, 27 Nov 2026).
  *
  * jsPDF is loaded with a dynamic `import()` INSIDE the build function
- * only. HONEST LIMIT (same precedent as Certificate Maker): jsPDF has
- * NO Bangla glyphs — Bangla (and any non-Latin-1) characters cannot be
- * rendered into the PDF. The UI shows the text on screen in full, and
- * the PDF contains the English/Latin text only; non-Latin characters
- * are replaced with '?' and the count is reported. Nothing is silently
- * dropped.
+ * only. BANGLA (7 Dec 2026, coordinator #8): jsPDF's built-in fonts
+ * have NO Bangla glyphs, and jsPDF cannot shape Indic scripts even
+ * with an embedded font — it has no complex-script shaping, so
+ * conjuncts would break apart and vowel signs would land wrong. So a
+ * line that contains any non-Latin-1 character is drawn on an
+ * offscreen canvas — the browser shapes Bangla correctly — and
+ * embedded in the PDF as a PNG image. Latin-only lines stay real
+ * jsPDF text (selectable, searchable, tiny file). The UI says this
+ * plainly: Bangla lines look right but cannot be selected or copied.
  */
 
-/** Replace every non-Latin-1 character with '?'. Returns the cleaned text + how many were replaced. Pure. */
+/** True when the text has any character outside Latin-1 (Bangla, Arabic, emoji, …). Pure. */
+export function hasNonLatin1(text: string): boolean {
+  return /[^\x00-\xFF]/.test(text);
+}
+
+/**
+ * Replace every non-Latin-1 character with '?'. Returns the cleaned text + how many were replaced.
+ * Kept for character stats (the UI used to show this count) — the builder no longer replaces:
+ * non-Latin lines now go to canvas images instead. Pure.
+ */
 export function sanitizeForPdf(text: string): { clean: string; replaced: number; hadBangla: boolean } {
   let replaced = 0;
   let hadBangla = false;
@@ -53,6 +65,108 @@ export function splitTextToLines(text: string, maxChars: number): string[] {
   return lines;
 }
 
+/** Bangla-capable font stack for canvas image lines — the site's own body stack (index.css). */
+const CANVAS_FONT_FAMILY = `'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+/** Canvas render scale: 2x keeps image lines crisp in print. */
+const CANVAS_SCALE = 2;
+
+/**
+ * Wrap one line into lines that fit `maxWidthPx`, measured by `measure`
+ * (a canvas measureText wrapper in the browser; any width function in
+ * tests). Words longer than the width are hard-split by character. Pure.
+ */
+export function wrapLineByWidth(
+  text: string,
+  maxWidthPx: number,
+  measure: (s: string) => number,
+): string[] {
+  if (!Number.isFinite(maxWidthPx) || maxWidthPx <= 0) {
+    throw new Error(`maxWidthPx must be a positive number, got ${maxWidthPx}`);
+  }
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [''];
+  const lines: string[] = [];
+  let current = '';
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (measure(next) <= maxWidthPx) {
+      current = next;
+      continue;
+    }
+    if (current) {
+      lines.push(current);
+      current = '';
+    }
+    if (measure(word) <= maxWidthPx) {
+      current = word;
+      continue;
+    }
+    // Over-long word: hard-split by character.
+    let chunk = '';
+    for (const ch of word) {
+      if (chunk && measure(chunk + ch) > maxWidthPx) {
+        lines.push(chunk);
+        chunk = ch;
+      } else {
+        chunk += ch;
+      }
+    }
+    if (chunk) current = chunk;
+  }
+  if (current) lines.push(current);
+  return lines.length > 0 ? lines : [''];
+}
+
+/** Best-effort: make sure the Bangla webfonts are loaded before canvas measure/draw. */
+async function ensureBanglaFont(): Promise<void> {
+  try {
+    if (typeof document !== 'undefined' && document.fonts) {
+      await document.fonts.load('16px "Hind Siliguri"');
+      await document.fonts.load('16px "Noto Sans Bengali"');
+    }
+  } catch {
+    // Fall back to the next family in the stack — the line still draws.
+  }
+}
+
+interface LineImage {
+  dataUrl: string;
+  widthPt: number;
+  heightPt: number;
+}
+
+/**
+ * Draw one line on an offscreen canvas and return it as a PNG sized in
+ * points. Browser-only: throws a clear error without a DOM/canvas.
+ * The canvas is 1.5x the font size tall, matching the PDF line height.
+ */
+function renderLineImage(line: string, fontSizePt: number): LineImage {
+  if (typeof document === 'undefined') {
+    throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
+  }
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Bangla lines need a browser canvas — 2d context unavailable.');
+  }
+  const fontPx = fontSizePt * CANVAS_SCALE;
+  const heightPx = Math.ceil(fontPx * 1.5);
+  ctx.font = `${fontPx}px ${CANVAS_FONT_FAMILY}`;
+  const widthPx = Math.max(1, Math.ceil(ctx.measureText(line).width));
+  canvas.width = widthPx;
+  canvas.height = Math.max(1, heightPx);
+  // Resizing resets the context state — set the font again.
+  ctx.font = `${fontPx}px ${CANVAS_FONT_FAMILY}`;
+  ctx.fillStyle = '#000000';
+  ctx.textBaseline = 'top';
+  ctx.fillText(line, 0, 0);
+  return {
+    dataUrl: canvas.toDataURL('image/png'),
+    widthPt: widthPx / CANVAS_SCALE,
+    heightPt: heightPx / CANVAS_SCALE,
+  };
+}
+
 export type TextPdfFont = 'helvetica' | 'times' | 'courier';
 export type TextPdfPageSize = 'a4' | 'letter' | 'a3' | 'a5' | 'legal' | 'tabloid';
 
@@ -91,7 +205,7 @@ export function clampMarginMm(mm: number): number {
   return Math.min(60, Math.max(5, mm));
 }
 
-/** Build a PDF from plain text (Latin only — see sanitizeForPdf). */
+/** Build a PDF from plain text (Latin lines as real text, non-Latin lines as canvas images — see header). */
 export async function buildTextPdf(text: string, options: TextPdfOptions = {}): Promise<Blob> {
   if (typeof text !== 'string' || text.trim() === '') {
     throw new Error('Text must not be empty');
@@ -110,7 +224,6 @@ export async function buildTextPdf(text: string, options: TextPdfOptions = {}): 
       `pageSize must be one of a4, letter, a3, a5, legal, tabloid, got "${options.pageSize}"`,
     );
   }
-  const { clean } = sanitizeForPdf(text);
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: [size.width, size.height] });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -121,22 +234,76 @@ export async function buildTextPdf(text: string, options: TextPdfOptions = {}): 
   // fixed-width and wider, Times a little narrower than Helvetica.
   const charWidth = font === 'courier' ? 0.6 : font === 'times' ? 0.5 : 0.55;
   const maxChars = Math.max(20, Math.floor((pageWidth - margin * 2) / (fontSize * charWidth)));
+  const availWidth = pageWidth - margin * 2;
+  // Image lines need a pixel measure — created lazily, only when the
+  // text actually has non-Latin lines (Latin-only builds never touch
+  // the DOM, so they keep working in node tests). One measure per font
+  // size: the canvas font is set at creation time.
+  const measures = new Map<number, (s: string) => number>();
+  const measureFor = (fontSizePt: number): ((s: string) => number) => {
+    const cached = measures.get(fontSizePt);
+    if (cached) return cached;
+    if (typeof document === 'undefined') {
+      throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
+    }
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('Bangla lines need a browser canvas — 2d context unavailable.');
+    }
+    ctx.font = `${fontSizePt * CANVAS_SCALE}px ${CANVAS_FONT_FAMILY}`;
+    const measure = (s: string) => ctx.measureText(s).width / CANVAS_SCALE;
+    measures.set(fontSizePt, measure);
+    return measure;
+  };
+  const needsImages = hasNonLatin1(text) || (options.title !== undefined && hasNonLatin1(options.title));
+  if (needsImages) await ensureBanglaFont();
+  const drawLine = (line: string, y: number): void => {
+    if (hasNonLatin1(line)) {
+      const img = renderLineImage(line, fontSize);
+      // y is the text baseline; the image spans roughly y - fontSize .. y + fontSize / 2.
+      doc.addImage(img.dataUrl, 'PNG', margin, y - fontSize, img.widthPt, img.heightPt);
+    } else {
+      doc.text(line, margin, y);
+    }
+  };
   doc.setFont(font);
   let y = margin;
   if (options.title) {
-    const { clean: title } = sanitizeForPdf(options.title);
+    const title = options.title;
     doc.setFontSize(18);
-    doc.text(title || 'Document', margin, y);
-    y += 30;
+    if (hasNonLatin1(title)) {
+      const titleMeasure = measureFor(18);
+      for (const line of wrapLineByWidth(title, availWidth, titleMeasure)) {
+        if (y + 27 > pageHeight - margin) {
+          doc.addPage();
+          y = margin;
+        }
+        const img = renderLineImage(line, 18);
+        doc.addImage(img.dataUrl, 'PNG', margin, y - 18, img.widthPt, img.heightPt);
+        y += 27;
+      }
+    } else {
+      doc.text(title || 'Document', margin, y);
+      y += 30;
+    }
   }
   doc.setFontSize(fontSize);
-  for (const line of splitTextToLines(clean, maxChars)) {
-    if (y + lineHeight > pageHeight - margin) {
-      doc.addPage();
-      y = margin;
+  for (const raw of text.split('\n')) {
+    const lines =
+      raw.trim() === ''
+        ? ['']
+        : hasNonLatin1(raw)
+          ? wrapLineByWidth(raw, availWidth, measureFor(fontSize))
+          : splitTextToLines(raw, maxChars);
+    for (const line of lines) {
+      if (y + lineHeight > pageHeight - margin) {
+        doc.addPage();
+        y = margin;
+      }
+      if (line) drawLine(line, y);
+      y += lineHeight;
     }
-    if (line) doc.text(line, margin, y);
-    y += lineHeight;
   }
   if (options.pageNumbers === true) {
     const total = doc.getNumberOfPages();

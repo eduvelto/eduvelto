@@ -108,10 +108,9 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/sports', '/bn/sports'],
     ['/sports/match/cricket/2627153', '/bn/sports/match/cricket/2627153'],
     ['/sports/match/soccer/2426842', '/bn/sports/match/soccer/2426842'],
-    // Eduvelto Games (2 Dec 2026): hub + Wordle + Circle + Life + 2048 + Sudoku + Reaction + Math Duel.
+    // Eduvelto Games (2 Dec 2026): hub + Wordle + Life + 2048 + Sudoku + Reaction + Math Duel.
     ['/games', '/bn/games'],
     ['/games/wordle', '/bn/games/wordle'],
-    ['/games/circle', '/bn/games/circle'],
     ['/games/amar-jibon', '/bn/games/amar-jibon'],
     ['/games/2048', '/bn/games/2048'],
     ['/games/sudoku', '/bn/games/sudoku'],
@@ -287,6 +286,24 @@ describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec
     const res = await onRequest(mockContext('https://eduvelto.com/bn/games/life?x=1'));
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/games/amar-jibon?x=1');
+  });
+});
+
+describe('removed /games/circle 301s to /games/perfect-circle (duplicate removal, 7 Dec 2026)', () => {
+  it.each([
+    ['/games/circle', '/bn/games/perfect-circle'],
+    ['/bn/games/circle', '/bn/games/perfect-circle'],
+    ['/en/games/circle', '/en/games/perfect-circle'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('preserves the query string on the circle redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn/games/circle?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/games/perfect-circle?x=1');
   });
 });
 
