@@ -161,8 +161,17 @@ describe('EmbedToolPage', () => {
   it('renders the tool for a known slug, noindex + canonical to the tool page', () => {
     mockLangState.lang = 'bn';
     const { html, meta, link } = renderEmbedPage('/embed/age-calculator');
-    // AgeCalculatorTool's own label — the real tool UI, not a placeholder.
-    expect(html).toContain('জন্মতারিখ');
+    // Code-split 6 Dec 2026: ToolUI is React.lazy, so renderToString
+    // renders the Suspense loading fallback, NOT the real tool UI
+    // (same documented precedent as HomePage in src/App.tsx:41-45).
+    // The fallback carries the tool name + "লোড হচ্ছে…"; the real
+    // tool UI is verified on the live client-hydrated page
+    // (Playwright), not in SSR output.
+    expect(html).toContain('Age Calculator');
+    expect(html).toContain('লোড হচ্ছে…');
+    // 'জন্মতারিখ' is in the meta description itself (rendered above
+    // the tool), so the UI-only pin is the tool's as-of label.
+    expect(html).not.toContain('কোন তারিখ পর্যন্ত');
     expect(html).toContain('Powered by Eduvelto.com');
     expect(html).toContain('href="https://eduvelto.com"');
     // No page chrome: no breadcrumb / share / guide markers.
@@ -174,7 +183,13 @@ describe('EmbedToolPage', () => {
   it('renders the tool in English with ?lang=en', () => {
     mockLangState.lang = 'en';
     const { html, link } = renderEmbedPage('/embed/age-calculator?lang=en');
-    expect(html).toContain('Date of birth');
+    // Code-split 6 Dec 2026: SSR renders the lazy fallback (see the
+    // bn test above) — the tool name is English in both languages.
+    expect(html).toContain('Age Calculator');
+    expect(html).toContain('লোড হচ্ছে…');
+    // 'Date of birth' is in the meta description itself, so the
+    // UI-only pin is the tool's as-of label.
+    expect(html).not.toContain('Age as of (default: today)');
     expect(html).toContain('Powered by Eduvelto.com');
     expect(link).toContain('https://eduvelto.com/en/tools/age-calculator');
   });

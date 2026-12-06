@@ -13,7 +13,7 @@
 //   cover-letter-builder, which render full hub pages, not a single
 //   tool component) → minimal not-found, robots noindex.
 // - Known embeddable slug → the tool component, imported from the
-//   single registry in ToolsDetailPage.tsx (never duplicated here).
+//   single registry in ./tools/toolComponents.ts (never duplicated here).
 // - Embed pages are always robots "noindex, nofollow" with canonical
 //   pointing at the real tool page — they duplicate the tool pages and
 //   must NOT be indexed.
@@ -21,13 +21,13 @@
 //   embed URL itself carries no lang prefix, keeping it short for
 //   backlinks. SSR-safe: no window/document access at render time.
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SeoHead } from '../components/SeoHead';
 import { toolBySlug } from '../lib/toolsMeta';
 import { SITE_URL } from '../lib/langRouting';
-import { TOOL_COMPONENTS } from './ToolsDetailPage';
+import { TOOL_COMPONENTS } from './tools/toolComponents';
 import { toolDisplayName } from './tools/toolPageShell';
 
 export default function EmbedToolPage() {
@@ -126,7 +126,18 @@ export default function EmbedToolPage() {
           {description}
         </p>
         <div className="ev-tool-shell">
-          <ToolUI />
+          {/* Code-split 6 Dec 2026: lazy ToolUI renders the loading
+              fallback in SSR/prerender; the live client shows the
+              real tool UI (verified by Playwright, not curl). */}
+          <Suspense
+            fallback={
+              <p style={{ fontSize: 16, lineHeight: 1.7, margin: '24px 0', textAlign: 'center' }}>
+                {toolDisplayName(meta)} লোড হচ্ছে…
+              </p>
+            }
+          >
+            <ToolUI />
+          </Suspense>
         </div>
         <footer
           style={{

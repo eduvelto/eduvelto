@@ -262,8 +262,12 @@ describe('wiring (source + meta)', () => {
   });
 
   it('the tool component is wired into the detail-page slug map', () => {
-    const detailSrc = readFileSync(resolve(__dirname, '../../../pages/ToolsDetailPage.tsx'), 'utf8');
-    expect(detailSrc).toContain("'calendar-maker': CalendarMakerTool");
+    // Code-split 6 Dec 2026: the slug map lives in
+    // src/pages/tools/toolComponents.ts (one lazy entry per slug),
+    // no longer inline in ToolsDetailPage.tsx.
+    const detailSrc = readFileSync(resolve(__dirname, '../../../pages/tools/toolComponents.ts'), 'utf8');
+    expect(detailSrc).toContain("'calendar-maker': lazy(");
+    expect(detailSrc).toContain('CalendarMakerTool');
   });
 
   it('the tool has an icon mapping (no silent fallback)', () => {

@@ -92,7 +92,12 @@ describe('tool slug aliases', () => {
     mockLangState.lang = 'bn';
     const html = renderTool('/bn/tools/pdf-page-resizer');
     expect(html).toContain('PDF Resizer');
-    expect(html).toContain('ফাইল দিয়ে শুরু করুন');
+    // Code-split 6 Dec 2026: the tool UI is React.lazy, so SSR
+    // renders the loading fallback, not the tool's own step text
+    // ('ফাইল দিয়ে শুরু করুন' is tool-UI-only; the live client
+    // shows it after hydration — verified by Playwright).
+    expect(html).toContain('লোড হচ্ছে…');
+    expect(html).not.toContain('ফাইল দিয়ে শুরু করুন');
     expect(html).not.toContain('পাতা পাওয়া যায়নি');
   });
 

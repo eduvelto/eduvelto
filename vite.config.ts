@@ -52,10 +52,10 @@ export default defineConfig(({ isSsrBuild }) => ({
       // imported, so it grows ~0.3–0.5 MB per 8–9-tool batch and
       // reached 5.36 MB, failing the Cloudflare build (Workbox
       // refuses to precache above the limit). 8 MiB buys headroom
-      // for the remaining PrintxPDF batches. DURABLE FIX OWED:
-      // code-split ToolsDetailPage (dynamic import() per tool slug)
-      // so the chunk stops growing with every batch — do it before
-      // the chunk approaches 8 MiB.
+      // for the remaining PrintxPDF batches. DURABLE FIX DONE
+      // 6 Dec 2026: ToolsDetailPage code-split (one React.lazy
+      // entry per tool slug in src/pages/tools/toolComponents.ts)
+      // so the chunk stops growing with every batch.
       injectManifest: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         // Precache glob (27 Nov 2026, A-tools ONNX): workbox-build's
