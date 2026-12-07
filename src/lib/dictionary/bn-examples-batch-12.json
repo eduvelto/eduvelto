@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "দয়া করে আমাকে বাড়ি যাওয়ার অনুমতি দিন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please allow me to go home.",
+    "status": "ai-translated",
+    "w": "allow"
+  },
+  {
+    "bn": "কুকুরটি চোরকে আক্রমণ করতে পারে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The dog may attack a thief.",
+    "status": "ai-translated",
+    "w": "attack"
+  },
+  {
+    "bn": "দয়া করে আমার জন্য এই ব্যাগটি বহন করুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please carry this bag for me.",
+    "status": "ai-translated",
+    "w": "carry"
+  },
+  {
+    "bn": "দয়া করে বলটি ধরুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Catch the ball, please.",
+    "status": "ai-translated",
+    "w": "catch"
+  },
+  {
+    "bn": "শিশুটি দুধের জন্য কাঁদছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The baby cries for milk.",
+    "status": "ai-translated",
+    "w": "cry"
+  },
+  {
+    "bn": "সৈনিকেরা আমাদের দেশ রক্ষা করেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Soldiers defend our country.",
+    "status": "ai-translated",
+    "w": "defend"
+  },
+  {
+    "bn": "ঝড়টি অনেক ঘরবাড়ি ধ্বংস করে দিয়েছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The storm destroyed many houses.",
+    "status": "ai-translated",
+    "w": "destroy"
+  },
+  {
+    "bn": "তিনি শেখার একটি নতুন উপায় আবিষ্কার করেছেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "He discovered a new way to learn.",
+    "status": "ai-translated",
+    "w": "discover"
+  },
+  {
+    "bn": "দয়া করে চুপচাপ ঘরে প্রবেশ করুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please enter the room quietly.",
+    "status": "ai-translated",
+    "w": "enter"
+  },
+  {
+    "bn": "শরৎকালে পাতা ঝরে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The leaves fall in autumn.",
+    "status": "ai-translated",
+    "w": "fall"
+  },
+  {
+    "bn": "বন্ধুদের সাথে ঝগড়া কোরো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not fight with your friends.",
+    "status": "ai-translated",
+    "w": "fight"
+  },
+  {
+    "bn": "কুকুরটিকে মারধর করো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not hit the dog.",
+    "status": "ai-translated",
+    "w": "hit"
+  },
+  {
+    "bn": "চর্চা আপনার ইংরেজি উন্নত করবে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Practice will improve your English.",
+    "status": "ai-translated",
+    "w": "improve"
+  },
+  {
+    "bn": "বলে লাথি মেরে গোলপোস্টে পাঠান।",
+    "checkedAt": "2026-12-07",
+    "ex": "Kick the ball into the goal.",
+    "status": "ai-translated",
+    "w": "kick"
+  },
+  {
+    "bn": "বাচ্চাগুলো মজার গল্প শুনে হাসছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The children laugh at the funny story.",
+    "status": "ai-translated",
+    "w": "laugh"
+  },
+  {
+    "bn": "তোমার টিকিটটি হারিয়ে ফেলো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not lose your ticket.",
+    "status": "ai-translated",
+    "w": "lose"
+  },
+  {
+    "bn": "দড়িটি জোরে টানুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Pull the rope hard.",
+    "status": "ai-translated",
+    "w": "pull"
+  },
+  {
+    "bn": "দরজাটি খুলতে এটি ঠেলুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Push the door to open it.",
+    "status": "ai-translated",
+    "w": "push"
+  },
+  {
+    "bn": "আমরা নয়টায় স্কুলে পৌঁছাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We reach school at nine.",
+    "status": "ai-translated",
+    "w": "reach"
+  },
+  {
+    "bn": "সূর্য সকালে ওঠে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The sun rises in the morning.",
+    "status": "ai-translated",
+    "w": "rise"
+  },
+  {
+    "bn": "আমি আমার হারিয়ে যাওয়া কলমটি খুঁজছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I search for my lost pen.",
+    "status": "ai-translated",
+    "w": "search"
+  },
+  {
+    "bn": "শ্রেণিকক্ষে চিৎকার কোরো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not shout in the class.",
+    "status": "ai-translated",
+    "w": "shout"
+  },
+  {
+    "bn": "আমি বাগানের ফুলের গন্ধ পাচ্ছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I smell the flowers in the garden.",
+    "status": "ai-translated",
+    "w": "smell"
+  },
+  {
+    "bn": "এই আমটি চেখে দেখ, এটি মিষ্টি।",
+    "checkedAt": "2026-12-07",
+    "ex": "Taste this mango, it is sweet.",
+    "status": "ai-translated",
+    "w": "taste"
+  },
+  {
+    "bn": "আমাদের দল ম্যাচটি জিতবে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Our team will win the match.",
+    "status": "ai-translated",
+    "w": "win"
+  }
+]
