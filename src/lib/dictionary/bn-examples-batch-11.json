@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি আপনার মতামতের সাথে একমত।",
+    "checkedAt": "2026-12-07",
+    "ex": "I agree with your idea.",
+    "status": "ai-translated",
+    "w": "agree"
+  },
+  {
+    "bn": "প্রকৃতির সৌন্দর্য অপার।",
+    "checkedAt": "2026-12-07",
+    "ex": "The beauty of nature is great.",
+    "status": "ai-translated",
+    "w": "beauty"
+  },
+  {
+    "bn": "তুমি যা বলছ, আমি তা বিশ্বাস করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I believe what you say.",
+    "status": "ai-translated",
+    "w": "believe"
+  },
+  {
+    "bn": "শেলফ থেকে একটি বই বেছে নাও।",
+    "checkedAt": "2026-12-07",
+    "ex": "Choose one book from the shelf.",
+    "status": "ai-translated",
+    "w": "choose"
+  },
+  {
+    "bn": "সে একটি বড় কোম্পানিতে কাজ করে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He works in a big company.",
+    "status": "ai-translated",
+    "w": "company"
+  },
+  {
+    "bn": "সত্য কথা বলতে সাহস লাগে।",
+    "checkedAt": "2026-12-07",
+    "ex": "It takes courage to speak the truth.",
+    "status": "ai-translated",
+    "w": "courage"
+  },
+  {
+    "bn": "ধান আমাদের প্রধান ফসল।",
+    "checkedAt": "2026-12-07",
+    "ex": "Rice is our main crop.",
+    "status": "ai-translated",
+    "w": "crop"
+  },
+  {
+    "bn": "বিপদের কাছে যেও না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not go near the danger.",
+    "status": "ai-translated",
+    "w": "danger"
+  },
+  {
+    "bn": "দয়া করে ঠিক কর কী খাবে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please decide what to eat.",
+    "status": "ai-translated",
+    "w": "decide"
+  },
+  {
+    "bn": "দশ লাইনে আপনার গ্রামের বর্ণনা দিন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Describe your village in ten lines.",
+    "status": "ai-translated",
+    "w": "describe"
+  },
+  {
+    "bn": "বাবা-মাকে সাহায্য করা আমার দায়িত্ব।",
+    "checkedAt": "2026-12-07",
+    "ex": "It is my duty to help my parents.",
+    "status": "ai-translated",
+    "w": "duty"
+  },
+  {
+    "bn": "কলকারখানায় অনেক শ্রমিক কাজ করে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Many workers work in the factory.",
+    "status": "ai-translated",
+    "w": "factory"
+  },
+  {
+    "bn": "কৃষকরা মাঠে কাজ করে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The farmers work in the field.",
+    "status": "ai-translated",
+    "w": "field"
+  },
+  {
+    "bn": "বন্যাটি অনেক বাড়িঘর ক্ষতিগ্রস্ত করেছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The flood damaged many houses.",
+    "status": "ai-translated",
+    "w": "flood"
+  },
+  {
+    "bn": "সরকার স্কুল নির্মাণ করে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The government builds schools.",
+    "status": "ai-translated",
+    "w": "government"
+  },
+  {
+    "bn": "সততাই সর্বোৎকৃষ্ট পন্থা।",
+    "checkedAt": "2026-12-07",
+    "ex": "Honesty is the best policy.",
+    "status": "ai-translated",
+    "w": "honesty"
+  },
+  {
+    "bn": "শরৎকালে পাতা ঝরে পড়ে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The leaves fall in autumn.",
+    "status": "ai-translated",
+    "w": "leaf"
+  },
+  {
+    "bn": "তোমার মন শান্ত ও পরিষ্কার রাখো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Keep your mind calm and clear.",
+    "status": "ai-translated",
+    "w": "mind"
+  },
+  {
+    "bn": "আমি প্রতিদিন পরীক্ষার জন্য প্রস্তুতি নিই।",
+    "checkedAt": "2026-12-07",
+    "ex": "I prepare for the exam every day.",
+    "status": "ai-translated",
+    "w": "prepare"
+  },
+  {
+    "bn": "সে মিথ্যা বলতে অস্বীকার করেছিল।",
+    "checkedAt": "2026-12-07",
+    "ex": "He refused to tell a lie.",
+    "status": "ai-translated",
+    "w": "refuse"
+  },
+  {
+    "bn": "মাটিতে বীজগুলো রাখো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Put the seeds in the soil.",
+    "status": "ai-translated",
+    "w": "seed"
+  },
+  {
+    "bn": "হাসপাতালটি ভালো সেবা দেয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The hospital gives good service.",
+    "status": "ai-translated",
+    "w": "service"
+  },
+  {
+    "bn": "মাটি ধানের জন্য ভালো।",
+    "checkedAt": "2026-12-07",
+    "ex": "The soil is good for rice.",
+    "status": "ai-translated",
+    "w": "soil"
+  },
+  {
+    "bn": "গরম চা থেকে বাষ্প উঠছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Steam comes from the hot tea.",
+    "status": "ai-translated",
+    "w": "steam"
+  },
+  {
+    "bn": "আমি আপনাকে এই বইটি পড়ার পরামর্শ দিচ্ছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I suggest you read this book.",
+    "status": "ai-translated",
+    "w": "suggest"
+  }
+]
