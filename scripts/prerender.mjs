@@ -1156,8 +1156,16 @@ export function getPracticeGroupPaths(source) {
 
 /** Prerender cap for dictionary word pages (owner decision, 7 Dec 2026
  *  — top-rank push: cap raised from 5,000 to 6,795, i.e. ALL words):
- *  every word page in data-file order gets prerendered HTML + a
- *  sitemap entry. Keep in sync with DICTIONARY_PRERENDER_LIMIT in
+ *  every word page in data-file order gets a SITEMAP entry. What gets
+ *  prerendered HTML is narrower since coordinator #13 (7 Dec 2026):
+ *  only COMPLETE words (not in the thin set — see getThinDictionarySlugs)
+ *  are rendered, because prerendering all 6,795 words costs 13,590
+ *  files and pushed dist to 21,387 files — over Cloudflare Pages'
+ *  20,000-file free-plan limit — and the 3,398-word prerender slices
+ *  OOM-killed the Cloudflare build (deployment 8519c301). Thin word
+ *  pages stay live + sitemapped with robots noindex and render
+ *  client-side (Functions matcher serves the shell for any
+ *  /dictionary/<word>). Keep in sync with DICTIONARY_PRERENDER_LIMIT in
  *  src/lib/dictionary.ts — the sitemap-drift test asserts the two agree. */
 export const DICTIONARY_PRERENDER_LIMIT = 6795;
 
@@ -1191,6 +1199,37 @@ export function getDictionaryWordPaths(wordsJson) {
     paths.push(`/dictionary/${slug}`);
   }
   return paths;
+}
+
+/** Thin dictionary slugs (coordinator #13, 7 Dec 2026): the URL slugs
+ *  of the words in src/lib/dictionaryThinWords.ts (generated — never
+ *  hand-edit; missing >= 2 of IPA / synonyms / CEFR / Bangla example /
+ *  word family). Takes the GENERATED TS SOURCE and parses only the
+ *  `new Set([...])` block — the header comment carries quoted numbers
+ *  (by-missing counts) that must NOT be read as words. The slug formula
+ *  is identical to getDictionaryWordPaths above (the thin set stores
+ *  lowercase words, e.g. "ice cream", while paths carry slugs, e.g.
+ *  "ice-cream"), so a thin slug here matches exactly the slug a word
+ *  page renders under. The client (isThinDictionaryWord in
+ *  src/lib/seo.ts) reads the same set, so the two can never disagree
+ *  about which words are thin. */
+export function getThinDictionarySlugs(thinWordsSource) {
+  const start = thinWordsSource.indexOf('new Set([');
+  const end = start === -1 ? -1 : thinWordsSource.indexOf(']);', start);
+  if (start === -1 || end === -1) throw new Error('dictionaryThinWords.ts: could not find the THIN_DICTIONARY_WORDS Set block.');
+  const block = thinWordsSource.slice(start, end);
+  const slugs = new Set();
+  for (const m of block.matchAll(/"([^"]+)"/g)) {
+    const slug = String(m[1])
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    if (slug) slugs.add(slug);
+  }
+  return slugs;
 }
 
 /** Converter pair URLs for the sitemap ONLY (28 Nov 2026, owner
@@ -2169,10 +2208,14 @@ async function main() {
   // Batch 04 expansion, 1 Dec 2026) ---
   // Derived from the word batch JSONs — ALL 6,795 word pages
   // (DICTIONARY_PRERENDER_LIMIT, owner decision 7 Dec 2026) join the
-  // static-pages loop below, so they are prerendered + sitemapped like
-  // every other public page. A future batch adds its pages by adding
-  // its file to this list — no prerender-list edit per word.
+  // sitemap. Only COMPLETE words are RENDERED (coordinator #13,
+  // 7 Dec 2026 — Cloudflare 20,000-file limit + slice OOM, see the
+  // DICTIONARY_PRERENDER_LIMIT comment): thin words are sitemap-only
+  // and render client-side with robots noindex. A future batch adds
+  // its pages by adding its file to this list — no prerender-list
+  // edit per word.
   let dictionaryWordPaths = [];
+  let thinDictionarySlugs = new Set();
   try {
     const wordsJson = [
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8')),
@@ -2184,6 +2227,9 @@ async function main() {
     ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);
+    thinDictionarySlugs = getThinDictionarySlugs(readFileSync(join(root, 'src/lib/dictionaryThinWords.ts'), 'utf8'));
+    const completeCount = dictionaryWordPaths.filter((p) => !thinDictionarySlugs.has(p.slice('/dictionary/'.length))).length;
+    console.log(`Dictionary prerender: ${completeCount} complete word pages rendered, ${dictionaryWordPaths.length - completeCount} thin word pages sitemap-only (client-rendered, noindex)`);
   } catch (err) {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
@@ -2277,10 +2323,13 @@ async function main() {
   // staticPaths = PRERENDER_STATIC_PATHS + the derived Academic
   // practice paths (hub + subjects + chapters) + the derived tool
   // paths (hub + tools) + the derived dictionary word paths
-  // (1,000 word pages, 30 Nov 2026) + the derived practice-group
-  // paths (Question SEO Phase B, 4 Dec 2026). Converter pair paths
-  // are NOT in staticPaths — they are sitemap-only and never
-  // prerendered.
+  // (6,795 word pages) + the derived practice-group paths (Question
+  // SEO Phase B, 4 Dec 2026). Converter pair paths are NOT in
+  // staticPaths — they are sitemap-only and never prerendered.
+  // Thin dictionary word pages are likewise sitemap-only since
+  // coordinator #13 (7 Dec 2026): they are skipped in the render
+  // branch below (Cloudflare 20,000-file limit + slice OOM) but keep
+  // their sitemap entry — they render client-side with robots noindex.
   // Phased 8-language rollout (28 Nov 2026): PHASED_BARE_PATHS
   // (homepage, tools hub, /free-quiz, /about, /support, /contact +
   // the top-20 tool pages) render in all 8 PHASED_LANGS; everything
@@ -2292,8 +2341,12 @@ async function main() {
     if (langs.length > LANGS.length) phasedStatic += 1;
     // Slice runs render only their pages; the sitemap entry below is
     // pushed for EVERY path, so each slice run still writes the full
-    // sitemap.
-    if (inSlice(si)) {
+    // sitemap. Thin dictionary word pages are never rendered
+    // (coordinator #13, 7 Dec 2026 — Cloudflare file limit + slice
+    // OOM): they keep their sitemap entry and render client-side.
+    const isThinDictionaryPath =
+      barePath.startsWith('/dictionary/') && thinDictionarySlugs.has(barePath.slice('/dictionary/'.length));
+    if (inSlice(si) && !isThinDictionaryPath) {
       for (const lang of langs) {
         const url = withLangPrefix(barePath, lang);
         // Phase 2b: hub payloads. /books + /library carry page 1 (50

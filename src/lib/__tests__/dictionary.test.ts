@@ -154,21 +154,38 @@ describe('dictionary lib — lookup and routes', () => {
     expect(routes).toContain('/dictionary/are');
   });
 
-  it('prerenders all 6,795 word routes (owner decision, 7 Dec 2026 — top-rank push)', () => {
+  it('prerenders only the COMPLETE word routes — thin words are sitemap-only (coordinator #13, 7 Dec 2026)', () => {
+    // Cap raised to all words 7 Dec 2026 (top-rank push), but
+    // prerendering all 6,795 costs 13,590 files (dist 21,387 — over
+    // Cloudflare Pages' 20,000-file limit) and the 3,398-word slices
+    // OOM-killed the Cloudflare build (deployment 8519c301). So only
+    // complete words (not thin) get prerendered HTML; thin words stay
+    // live + sitemapped + client-rendered with robots noindex.
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
     const routes = dictionaryRoutes();
     const prerendered = dictionaryPrerenderRoutes();
-    expect(prerendered).toHaveLength(6795);
-    expect(prerendered).toEqual(routes);
-    // The old 5,000 cap cut off at the 13th NGSL word ('color' in,
-    // 'complicate' out); with the cap raised to all words, the 14th
-    // NGSL word is prerendered too.
-    expect(prerendered).toContain('/dictionary/color');
-    expect(prerendered).toContain('/dictionary/complicate');
-    // The three unshadowed word pages are inside the cap.
-    expect(prerendered).toContain('/dictionary/academic');
-    expect(prerendered).toContain('/dictionary/specialized');
-    expect(prerendered).toContain('/dictionary/submit');
+    // 609 complete words at the 7 Dec 2026 thin count (6,186 thin of
+    // 6,795); the number grows as enrichment batches lift words out
+    // of the thin set — update this (and prerender.test.ts) when it
+    // moves. The render split must match the prerender script exactly.
+    expect(prerendered).toHaveLength(609);
+    expect(new Set(prerendered).size).toBe(prerendered.length);
+    for (const route of prerendered) expect(routes).toContain(route);
+    // Complete words (4–5 of the 5 enrichment fields) are rendered.
+    expect(prerendered).toContain('/dictionary/abandon');
+    expect(prerendered).toContain('/dictionary/be');
+    expect(prerendered).toContain('/dictionary/have');
+    // Thin words (missing >= 2 fields) are NOT rendered — they stay
+    // sitemap-only. The old cap examples (color, complicate) and the
+    // unshadowed word pages (academic, specialized, submit) are all
+    // thin, so none of them is prerendered any more.
+    expect(prerendered).not.toContain('/dictionary/color');
+    expect(prerendered).not.toContain('/dictionary/complicate');
+    expect(prerendered).not.toContain('/dictionary/academic');
+    expect(prerendered).not.toContain('/dictionary/specialized');
+    expect(prerendered).not.toContain('/dictionary/submit');
+    expect(prerendered).not.toContain('/dictionary/book');
+    expect(prerendered).not.toContain('/dictionary/the');
   });
 
   it('neighbours are the adjacent entries in file order', () => {

@@ -29,6 +29,7 @@ import {
   getAcademicPracticePaths,
   DICTIONARY_PRERENDER_LIMIT,
   getDictionaryWordPaths,
+  getThinDictionarySlugs,
   getGuidePaths,
   getGuideSlugs,
   getPracticeGroupPaths,
@@ -931,5 +932,53 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
   it('prerender cap agrees with the app constant (6,795, owner decision 7 Dec 2026)', () => {
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(TS_DICTIONARY_PRERENDER_LIMIT);
+  });
+
+  it('thin words are sitemap-only: getThinDictionarySlugs parses the generated thin set (coordinator #13, 7 Dec 2026)', () => {
+    // Cloudflare Pages allows 20,000 files per deployment and the
+    // 3,398-word prerender slices OOM-killed the build at the 6,795
+    // cap (deployment 8519c301) — so only COMPLETE words are rendered
+    // and thin words stay sitemap-only + client-rendered. The render
+    // split below must match dictionaryPrerenderRoutes() exactly.
+    const thinSource = readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8');
+    const thinSlugs = getThinDictionarySlugs(thinSource);
+    // The header's by-missing counts ("0".."5") are NOT words — the
+    // parser reads only the Set block.
+    expect(thinSlugs.size).toBe(6186);
+    expect(thinSlugs.has('color')).toBe(true);
+    expect(thinSlugs.has('book')).toBe(true);
+    expect(thinSlugs.has('the')).toBe(true);
+    expect(thinSlugs.has('abandon')).toBe(false);
+    expect(thinSlugs.has('be')).toBe(false);
+    const wordsJson = [
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-03.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8'),
+      ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8'),
+      ),
+    ];
+    const allPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
+    const rendered = allPaths.filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length)));
+    // 609 complete words at the 7 Dec 2026 thin count; the number
+    // grows as enrichment batches lift words out of the thin set —
+    // update this (and dictionary.test.ts) when it moves.
+    expect(rendered).toHaveLength(609);
+    expect(rendered).toContain('/dictionary/abandon');
+    expect(rendered).toContain('/dictionary/be');
+    expect(rendered).not.toContain('/dictionary/color');
+    expect(rendered).not.toContain('/dictionary/book');
   });
 });

@@ -29,6 +29,7 @@ import WORDS_BATCH_03 from './dictionary/words-batch-03.json';
 import WORDS_BATCH_04 from './dictionary/words-batch-04.json';
 import WORDS_BATCH_05 from './dictionary/words-batch-05.json';
 import WORDS_BATCH_06 from './dictionary/words-batch-06.json';
+import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 
 export interface DictionaryWord {
   /** The English word (lowercase, URL-safe). */
@@ -58,14 +59,18 @@ export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
 /** Exact word count the data files must hold (guarded by dictionary.test.ts). */
 export const DICTIONARY_WORD_COUNT = 6795;
 
-/** How many of the most frequent word pages get prerendered HTML +
- *  a sitemap entry (owner decision, 7 Dec 2026 — top-rank push: cap
- *  raised from 5,000 to 6,795, i.e. ALL words). Cloudflare Pages
- *  allows 20,000 files per deployment; every word page costs 2 files
- *  (bn + en), so 6,795 words = 13,590 files. All 6,795 word pages in
- *  data-file order are prerendered + sitemapped. Keep in sync with
- *  the cap in scripts/prerender.mjs main() — the sitemap-drift test
- *  asserts the two agree. */
+/** How many of the most frequent word pages are CONSIDERED for prerender
+ *  + sitemap (owner decision, 7 Dec 2026 — top-rank push: cap raised
+ *  from 5,000 to 6,795, i.e. ALL words). Cloudflare Pages allows 20,000
+ *  files per deployment; every word page costs 2 files (bn + en), so
+ *  6,795 words = 13,590 files — over the limit alongside the rest of
+ *  the site (21,387 files at the cap raise, which failed the Cloudflare
+ *  build — coordinator #13, 7 Dec 2026). So only COMPLETE words (not in
+ *  THIN_DICTIONARY_WORDS) get prerendered HTML — 609 words, 1,218 files.
+ *  ALL 6,795 words still get a sitemap entry, and thin word pages stay
+ *  live + render client-side with robots noindex (see isThinDictionaryWord
+ *  in seo.ts). Keep in sync with the cap in scripts/prerender.mjs main() —
+ *  the sitemap-drift test asserts the two agree. */
 export const DICTIONARY_PRERENDER_LIMIT = 6795;
 
 /** Index/browse path (under the /:lang prefix). */
@@ -123,18 +128,28 @@ export function dictionaryWordPath(word: string): string {
 }
 
 /** Every word-page path (6,795) — every word the SPA can serve.
- *  The prerender + sitemap use only the first
- *  DICTIONARY_PRERENDER_LIMIT of these (see dictionaryPrerenderRoutes). */
+ *  The sitemap lists the first DICTIONARY_PRERENDER_LIMIT of these;
+ *  the prerender renders only the complete (non-thin) ones among them
+ *  (see dictionaryPrerenderRoutes). */
 export function dictionaryRoutes(): string[] {
   return DICTIONARY_WORDS.map((entry) => dictionaryWordPath(entry.w));
 }
 
-/** The word-page paths that get prerendered HTML + a sitemap entry:
- *  the first DICTIONARY_PRERENDER_LIMIT routes in data-file order
- *  (the most frequent words). The rest are SPA-served (see
- *  DICTIONARY_PRERENDER_LIMIT). */
+/** The word-page paths that get prerendered HTML: the first
+ *  DICTIONARY_PRERENDER_LIMIT routes in data-file order (the most
+ *  frequent words) MINUS thin words (missing >= 2 of the 5 enrichment
+ *  fields — see THIN_DICTIONARY_WORDS). Thin word pages are NOT
+ *  prerendered (Cloudflare Pages 20,000-file limit + prerender-slice
+ *  heap — coordinator #13, 7 Dec 2026): they stay live, keep their
+ *  sitemap entry, render client-side, and carry robots noindex until
+ *  enrichment lifts them out of the thin set. 609 routes at the 7 Dec
+ *  2026 thin count (6,186 thin of 6,795); the count grows as batches
+ *  land — update dictionary.test.ts when it moves. */
 export function dictionaryPrerenderRoutes(): string[] {
-  return dictionaryRoutes().slice(0, DICTIONARY_PRERENDER_LIMIT);
+  const thinSlugs = new Set([...THIN_DICTIONARY_WORDS].map((w) => dictionarySlug(w)));
+  return dictionaryRoutes()
+    .slice(0, DICTIONARY_PRERENDER_LIMIT)
+    .filter((route) => !thinSlugs.has(route.slice('/dictionary/'.length)));
 }
 
 /** Neighbour entries in data-file order, for the prev/next links on
