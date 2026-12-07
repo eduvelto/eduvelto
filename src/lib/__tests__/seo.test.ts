@@ -2944,6 +2944,8 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // their 4th field: IPA + CEFR + synonyms + word family).
     // 6,186 after the 7 Dec 2026 cap-raise batches: IPA +309 and
     // Bangla-examples batch-02 (+25) lifted 19 words out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(6186);
+    // 6,161 after the 7 Dec 2026 ranking-push Bangla-examples
+    // batch-03 (+25) lifted 25 words out of thin.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(6161);
   });
 });
