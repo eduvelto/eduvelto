@@ -11,7 +11,7 @@ import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, 
 import { formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { resizeImage } from '../../lib/tools/imageResizer';
-import { planUpscaleSteps } from '../../lib/tools/increaseImageSize';
+import { planUpscaleSteps, refineUpscaleScale } from '../../lib/tools/increaseImageSize';
 
 const TARGET_CHIPS = [100, 200, 500];
 
@@ -68,29 +68,80 @@ export function IncreaseImageSizeTool() {
       }
       const isPng = file.type === 'image/png';
       const outputType = isPng ? 'image/png' : 'image/jpeg';
-      let lastBlob: Blob | null = null;
-      let lastW = img.naturalWidth;
-      let lastH = img.naturalHeight;
-      let reached = false;
-      for (const scale of plan.steps) {
+      // Measure-and-adjust (7 Dec 2026): the scale² estimate is only a
+      // starting ladder — every decision uses MEASURED bytes. Track the
+      // best attempt below the target and the closest one above it, then
+      // refine between them so the delivered size lands close to the
+      // target instead of overshooting by 21–185% (measured).
+      const encodeAt = async (scale: number, quality = 0.95) => {
         const w = Math.round(img.naturalWidth * scale);
         const h = Math.round(img.naturalHeight * scale);
         const blob = await resizeImage(
           file,
-          { width: w, height: h, lockAspectRatio: false, outputType, quality: 0.95 },
+          { width: w, height: h, lockAspectRatio: false, outputType, quality },
           realImageDeps(),
         );
-        lastBlob = blob;
-        lastW = w;
-        lastH = h;
-        if (blob.size / 1024 >= target) {
-          reached = true;
+        return { blob, width: w, height: h, kb: blob.size / 1024 };
+      };
+      let below: { scale: number; kb: number } = { scale: 1, kb: currentKb };
+      let above: { scale: number; kb: number; blob: Blob; width: number; height: number } | null = null;
+      let lastBlob: Blob | null = null;
+      let lastW = img.naturalWidth;
+      let lastH = img.naturalHeight;
+      for (const scale of plan.steps) {
+        const attempt = await encodeAt(scale);
+        lastBlob = attempt.blob;
+        lastW = attempt.width;
+        lastH = attempt.height;
+        if (attempt.kb >= target) {
+          above = { scale, ...attempt };
           break;
         }
+        below = { scale, kb: attempt.kb };
       }
-      if (!lastBlob) throw new Error('no encode');
-      setResultInfo({ width: lastW, height: lastH, size: lastBlob.size, original: false, reached });
-      setResultUrl(URL.createObjectURL(lastBlob));
+      // Refine: up to 3 encodes between the best below-target and the
+      // closest above-target scale; stop once within 5% above target.
+      for (let round = 0; round < 3 && above !== null; round += 1) {
+        if (above.kb <= target * 1.05) break;
+        const scale = refineUpscaleScale(below.scale, below.kb, above.scale, above.kb, target);
+        const attempt = await encodeAt(scale);
+        lastBlob = attempt.blob;
+        lastW = attempt.width;
+        lastH = attempt.height;
+        if (attempt.kb >= target) above = { scale, ...attempt };
+        else below = { scale, kb: attempt.kb };
+      }
+      // Quality refine (JPEG only): when even the best scale still
+      // lands far above the target — a noisy photo re-encoded at q=0.95
+      // can be ~2× the source size at 1.0x, so scale alone cannot reach
+      // the target — step the quality down at the best scale to
+      // approach the target from above instead. PNG has no quality
+      // lever, so this phase is skipped for PNG.
+      if (above !== null && above.kb > target * 1.05 && outputType === 'image/jpeg') {
+        let loQ = 0.5;
+        let hiQ = 0.95;
+        for (let round = 0; round < 4; round += 1) {
+          if (above.kb <= target * 1.05) break;
+          const q = Math.round(((loQ + hiQ) / 2) * 100) / 100;
+          const attempt = await encodeAt(above.scale, q);
+          lastBlob = attempt.blob;
+          lastW = attempt.width;
+          lastH = attempt.height;
+          if (attempt.kb >= target) {
+            if (attempt.kb < above.kb) above = { scale: above.scale, ...attempt };
+            hiQ = q;
+          } else {
+            loQ = q;
+          }
+        }
+      }
+      // Deliver the closest attempt at/above the target; if none reached
+      // it, deliver the largest attempt and say so honestly.
+      const delivered =
+        above ?? (lastBlob ? { blob: lastBlob, width: lastW, height: lastH } : null);
+      if (!delivered) throw new Error('no encode');
+      setResultInfo({ width: delivered.width, height: delivered.height, size: delivered.blob.size, original: false, reached: above !== null });
+      setResultUrl(URL.createObjectURL(delivered.blob));
     } catch {
       setError('failed');
     } finally {

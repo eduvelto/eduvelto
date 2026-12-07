@@ -2,8 +2,12 @@
 //
 // Plans the stepwise upscale ladder (1.25x, 1.5x, 2x, 3x). Encoded size
 // grows roughly with pixel count, so the estimate for a scale is
-// currentKb × scale². Honest note carried by the UI: upscaling adds
-// pixels, not detail.
+// currentKb × scale² — but the estimate is WRONG by 27–110% on real
+// photos (measured 7 Dec 2026: the re-encode at q=0.95 restores detail
+// the source had discarded, so real bytes grow ~1.3× faster than
+// scale²). The estimate is therefore only a STARTING ladder — every
+// stop/refine decision must use MEASURED bytes (see refineUpscaleScale).
+// Honest note carried by the UI: upscaling adds pixels, not detail.
 
 export const UPSCALE_STEPS = [1.25, 1.5, 2, 3] as const;
 
@@ -41,4 +45,60 @@ export function planUpscaleSteps(currentKb: number, targetKb: number): UpscalePl
     }
   }
   return { alreadyMet: false, steps, reached, estimatedKb: Math.round(estimatedKb * 10) / 10 };
+}
+
+/**
+ * Next scale to try when `loScale` measured BELOW the target and
+ * `hiScale` measured ABOVE it (measure-and-adjust, 7 Dec 2026).
+ *
+ * Size grows roughly as scale^α; α is fitted from the two measured
+ * points (clamped to [0.5, 4]) and the scale that would land exactly
+ * on the target is solved from it. Falls back to the geometric mean
+ * when the points are degenerate. The result always lies strictly
+ * between the two scales, so every refinement encode makes progress.
+ *
+ * Pure. Hand-checks: lo 1.0 @ 50 KB, hi 1.25 @ 136 KB, target 100 KB
+ * → α = ln(136/50)/ln(1.25) ≈ 4.5 → clamped 4 → 1.0 × 2^(1/4) ≈ 1.19.
+ */
+export function refineUpscaleScale(
+  loScale: number,
+  loKb: number,
+  hiScale: number,
+  hiKb: number,
+  targetKb: number,
+): number {
+  // Strictly-between helper: a refinement scale must always lie
+  // between the two measured scales, or the encode makes no progress
+  // (a 2-decimal clamp inverts when the interval is narrower than
+  // the 2% margins — measured 7 Dec 2026: it returned 0.99, a
+  // downscale, inside an Increase tool).
+  const between = (value: number): number | null => {
+    const rounded = Math.round(value * 1000) / 1000;
+    return rounded > loScale && rounded < hiScale ? rounded : null;
+  };
+  if (
+    !Number.isFinite(loScale) ||
+    !Number.isFinite(hiScale) ||
+    !Number.isFinite(loKb) ||
+    !Number.isFinite(hiKb) ||
+    !Number.isFinite(targetKb) ||
+    loScale <= 0 ||
+    hiScale <= loScale ||
+    loKb <= 0 ||
+    hiKb <= loKb ||
+    targetKb <= loKb ||
+    targetKb > hiKb
+  ) {
+    return between(Math.sqrt(loScale * hiScale)) ?? Math.round(((loScale + hiScale) / 2) * 1000) / 1000;
+  }
+  const alpha = Math.min(
+    4,
+    Math.max(0.5, Math.log(hiKb / loKb) / Math.log(hiScale / loScale)),
+  );
+  const solved = loScale * Math.pow(targetKb / loKb, 1 / alpha);
+  return (
+    between(solved) ??
+    between(Math.sqrt(loScale * hiScale)) ??
+    Math.round(((loScale + hiScale) / 2) * 1000) / 1000
+  );
 }

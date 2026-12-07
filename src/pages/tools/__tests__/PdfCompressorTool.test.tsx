@@ -23,7 +23,7 @@ vi.mock('../../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
 }));
 
-async function renderTool(storedLang?: string, initialTargetEnabled = false): Promise<string> {
+async function renderTool(storedLang?: string, initialTargetEnabled = false, initialFineTune = false): Promise<string> {
   const store: Record<string, string> = {};
   if (storedLang) store['eduvelto-language'] = storedLang;
   (globalThis as unknown as { window: unknown }).window = {
@@ -52,7 +52,7 @@ async function renderTool(storedLang?: string, initialTargetEnabled = false): Pr
     // value, while JSX checks the same component fine.
     return renderToString(
       <LanguageProvider>
-        <PdfCompressorTool initialTargetEnabled={initialTargetEnabled} />
+        <PdfCompressorTool initialTargetEnabled={initialTargetEnabled} initialFineTune={initialFineTune} />
       </LanguageProvider>,
     );
   } finally {
@@ -69,19 +69,17 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('id="pdf-compress-file"');
     expect(html).toContain('ছোট করুন');
     expect(html).toContain('আপলোড হয় না');
-    // Customizable options (owner order, 27 Nov 2026): presets, level,
-    // image quality, DPI and target-size mode render with the form.
-    // Defaults are Balanced / Web (quality 70, DPI 150).
-    expect(html).toContain('প্রিসেট');
+    // Option cut (P2-1, 7 Dec 2026): the everyday view is 3 levels +
+    // target size. Defaults are Light / Print (quality 85, DPI 300 —
+    // owner order 7 Dec 2026; the old Balanced/Web 70/150 is stale).
     expect(html).toContain('কমপ্রেশন লেভেল');
-    expect(html).toContain('id="pdf-compress-quality"');
-    expect(html).toContain('id="pdf-compress-dpi"');
+    expect(html).toContain('হালকা');
+    expect(html).toContain('মাঝারি');
+    expect(html).toContain('শক্তিশালী');
+    expect(html).toContain('ফাইন-টিউন');
     // Target size is ALWAYS visible at the top (5 Dec 2026, pi7
     // model): preset chips + the number/unit inputs render in the
     // default state — the old "Custom size" chip that hid them is gone.
-    expect(html).toContain('ইমেইল (সবচেয়ে ছোট)');
-    expect(html).toContain('ওয়েব');
-    expect(html).toContain('প্রিন্ট মান');
     expect(html).not.toContain('কাস্টম সাইজ');
     expect(html).toContain('লক্ষ্য আকার');
     expect(html).toContain('id="pdf-compress-target"');
@@ -89,12 +87,31 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('২০০ KB');
     expect(html).toContain('৫০০ KB');
     expect(html).toContain('লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে');
-    // Advanced options render with the form.
+    // Presets, the Lossless level, the quality/DPI sliders and the
+    // advanced options live behind Fine-tune — not in the default view.
+    expect(html).not.toContain('প্রিসেট');
+    expect(html).not.toContain('id="pdf-compress-quality"');
+    expect(html).not.toContain('id="pdf-compress-dpi"');
+    expect(html).not.toContain('উন্নত অপশন');
+    expect(html).not.toContain('মেটাডেটা মুছুন');
+    expect(html).not.toContain('সাদা-কালো');
+    expect(html).not.toContain('কোনো ক্ষতি ছাড়া');
+  });
+
+  it('renders presets, Lossless, sliders and advanced options with Fine-tune open', async () => {
+    const html = await renderTool(undefined, false, true);
+    expect(html).toContain('প্রিসেট');
+    expect(html).toContain('id="pdf-compress-quality"');
+    expect(html).toContain('id="pdf-compress-dpi"');
+    expect(html).toContain('ইমেইল (সবচেয়ে ছোট)');
+    expect(html).toContain('ওয়েব');
+    expect(html).toContain('প্রিন্ট মান');
     expect(html).toContain('উন্নত অপশন');
     expect(html).toContain('মেটাডেটা মুছুন');
     expect(html).toContain('সাদা-কালো');
-    expect(html).toContain('value="70"');
-    expect(html).toContain('value="150"');
+    // Defaults are Light / Print (quality 85, DPI 300).
+    expect(html).toContain('value="85"');
+    expect(html).toContain('value="300"');
     // Lossless level (6 Dec 2026, Alignment 1A): the fourth level chip.
     expect(html).toContain('কোনো ক্ষতি ছাড়া');
     expect(html).toContain('মাঝারি');
@@ -133,25 +150,28 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('Compress PDF');
     expect(html).toContain('PDF file');
     expect(html).not.toContain('পিডিএফ ছোট করুন');
-    expect(html).toContain('Presets');
+    // Option cut (P2-1): presets, sliders and advanced options live
+    // behind Fine-tune — the default view is 3 levels + target size.
+    expect(html).not.toContain('Presets');
     expect(html).toContain('Compression level');
-    expect(html).toContain('Image quality');
-    expect(html).toContain('Max image resolution');
+    expect(html).toContain('Fine-tune');
+    expect(html).not.toContain('Image quality');
+    expect(html).not.toContain('Max image resolution');
     // Target size is always visible (5 Dec 2026, pi7 model) — the
     // old "Custom size" chip that hid it is gone.
-    expect(html).toContain('Email (smallest)');
-    expect(html).toContain('Web');
-    expect(html).toContain('Print quality');
+    expect(html).not.toContain('Email (smallest)');
+    expect(html).not.toContain('Print quality');
     expect(html).not.toContain('Custom size');
     expect(html).toContain('Target size');
     expect(html).toContain('id="pdf-compress-target"');
     expect(html).toContain('No target');
     expect(html).toContain('200 KB');
-    expect(html).toContain('Advanced options');
-    expect(html).toContain('Strip metadata');
-    expect(html).toContain('grayscale');
-    // Lossless level (6 Dec 2026, Alignment 1A).
-    expect(html).toContain('Lossless');
+    expect(html).not.toContain('Advanced options');
+    expect(html).not.toContain('Strip metadata');
+    expect(html).not.toContain('grayscale');
+    // Lossless level (6 Dec 2026, Alignment 1A) lives behind
+    // Fine-tune now (P2-1) — not in the default view.
+    expect(html).not.toContain('Lossless');
     expect(html).toContain('Balanced');
   });
 });

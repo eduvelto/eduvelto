@@ -20,9 +20,8 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  computeResizeDimensions,
   IMAGE_RESIZE_PRESETS,
-  resizeImage,
+  resizeImageDetailed,
   type ImageResizePresetName,
 } from '../../lib/tools/imageResizer';
 import {
@@ -148,15 +147,26 @@ export function ImageResizerTool() {
   const [width, setWidth] = useState('300');
   const [height, setHeight] = useState('300');
   const [lockAspect, setLockAspect] = useState(true);
+  const [dontEnlarge, setDontEnlarge] = useState(true);
+  const [targetEnabled, setTargetEnabled] = useState(false);
+  const [targetKb, setTargetKb] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultDims, setResultDims] = useState<{ width: number; height: number } | null>(null);
+  const [resultTargetMet, setResultTargetMet] = useState<boolean | null>(null);
+  const [resultTargetKb, setResultTargetKb] = useState<number | null>(null);
+  const [resultDeliveredOriginal, setResultDeliveredOriginal] = useState(false);
+  const [resultSize, setResultSize] = useState<number | null>(null);
 
   function handleFileChange(next: File | null): void {
     setResultUrl(null);
     setResultDims(null);
+    setResultTargetMet(null);
+    setResultTargetKb(null);
+    setResultDeliveredOriginal(false);
+    setResultSize(null);
     setError(null);
     if (!next) {
       setFile(null);
@@ -195,34 +205,34 @@ export function ImageResizerTool() {
     setError(null);
     setResultUrl(null);
     setResultDims(null);
+    setResultTargetMet(null);
+    setResultTargetKb(null);
+    setResultDeliveredOriginal(false);
+    setResultSize(null);
     try {
-      // Capture the source size while loading, so the shown result
-      // dimensions are computed from the same numbers the resize used.
-      let sourceWidth = 0;
-      let sourceHeight = 0;
-      const deps = realImageDeps();
-      const capturingDeps: ImageDomDeps = {
-        ...deps,
-        loadImage: async (blob: Blob) => {
-          const loaded = await deps.loadImage!(blob);
-          sourceWidth = loaded.naturalWidth;
-          sourceHeight = loaded.naturalHeight;
-          return loaded;
-        },
-      };
-      const blob = await resizeImage(
+      const targetKbValue = Number(targetKb);
+      const targetBytes =
+        targetEnabled && Number.isFinite(targetKbValue) && targetKbValue > 0
+          ? Math.floor(targetKbValue * 1024)
+          : null;
+      const result = await resizeImageDetailed(
         file,
-        { width: targetWidth, height: targetHeight, lockAspectRatio: lockAspect },
-        capturingDeps,
-      );
-      setResultDims(
-        computeResizeDimensions(sourceWidth, sourceHeight, {
+        {
           width: targetWidth,
           height: targetHeight,
           lockAspectRatio: lockAspect,
-        }),
+          targetBytes: targetBytes ?? undefined,
+          dontEnlarge,
+          neverBigger: true,
+        },
+        realImageDeps(),
       );
-      setResultUrl(URL.createObjectURL(blob));
+      setResultDims({ width: result.width, height: result.height });
+      setResultTargetMet(result.targetMet);
+      setResultTargetKb(targetBytes === null ? null : targetKbValue);
+      setResultDeliveredOriginal(result.deliveredOriginal);
+      setResultSize(result.blob.size);
+      setResultUrl(URL.createObjectURL(result.blob));
     } catch {
       setError('failed');
     } finally {
@@ -311,6 +321,38 @@ export function ImageResizerTool() {
           </label>
         </div>
       </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 14 }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
+          <input
+            type="checkbox"
+            checked={dontEnlarge}
+            onChange={(e) => setDontEnlarge(e.target.checked)}
+          />
+          {t({ bn: 'ছোট ছবি বড় করবেন না', en: 'Don’t enlarge small images' })}
+        </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
+          <input
+            type="checkbox"
+            checked={targetEnabled}
+            onChange={(e) => setTargetEnabled(e.target.checked)}
+          />
+          {t({ bn: 'লক্ষ্য আকার (KB)', en: 'Target size (KB)' })}
+        </label>
+        {targetEnabled ? (
+          <input
+            id="img-resize-target"
+            style={{ ...inputStyle, width: 140 }}
+            type="number"
+            min="1"
+            step="1"
+            inputMode="numeric"
+            value={targetKb}
+            onChange={(e) => setTargetKb(e.target.value)}
+            placeholder="100"
+            aria-label={t({ bn: 'লক্ষ্য আকার (KB)', en: 'Target size (KB)' })}
+          />
+        ) : null}
+      </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleResize()} loading={busy} disabled={!file}>
           {t({ bn: 'আকার বদলান', en: 'Resize image' })}
@@ -337,8 +379,35 @@ export function ImageResizerTool() {
               {t({ bn: 'ফলাফলের আকার: ', en: 'Result size: ' })}
               {resultDims.width}×{resultDims.height}
               {t({ bn: ' পিক্সেল', en: ' px' })}
+              {resultSize !== null
+                ? ` · ${(resultSize / 1024).toFixed(1)} KB`
+                : null}
             </strong>
           </p>
+          {resultDeliveredOriginal ? (
+            <p style={{ margin: '0 0 6px', fontSize: 14, color: 'var(--muted)' }}>
+              {t({
+                bn: 'ছোট করলে ফাইলটি বড় হয়ে যেত, তাই আসল ফাইলটিই দেওয়া হয়েছে।',
+                en: 'Resizing would have made the file bigger, so the original file was delivered instead.',
+              })}
+            </p>
+          ) : null}
+          {resultTargetMet === true && resultTargetKb !== null ? (
+            <p style={{ margin: '0 0 6px', fontSize: 14, color: 'var(--muted)' }}>
+              {t({
+                bn: `লক্ষ্য আকার ${resultTargetKb} KB অর্জিত হয়েছে।`,
+                en: `Target size ${resultTargetKb} KB reached.`,
+              })}
+            </p>
+          ) : null}
+          {resultTargetMet === false && resultTargetKb !== null ? (
+            <p style={{ margin: '0 0 6px', fontSize: 14, color: 'var(--muted)' }}>
+              {t({
+                bn: `লক্ষ্য আকার ${resultTargetKb} KB-এর নিচে নামানো যায়নি — এটাই সবচেয়ে ছোট সংস্করণ।`,
+                en: `Could not reach the ${resultTargetKb} KB target — this is the smallest version.`,
+              })}
+            </p>
+          ) : null}
           {lockAspect ? (
             <p style={{ margin: '0 0 6px', fontSize: 14, color: 'var(--muted)' }}>
               {t({
@@ -348,7 +417,7 @@ export function ImageResizerTool() {
             </p>
           ) : null}
           <img src={resultUrl} alt={t({ bn: 'আকার বদলানো ছবির প্রিভিউ', en: 'Preview of the resized image' })} style={previewStyle} />
-          <a ref={downloadRef} href={resultUrl} download="resized.jpg" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={resultDeliveredOriginal && file ? file.name : 'resized.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B3 (27 Nov 2026): this image download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>

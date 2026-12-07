@@ -3,9 +3,14 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // The video never leaves the device: frames are drawn to a canvas and
 // re-recorded with MediaRecorder 100% in the browser. The output is
-// honestly WebM (MediaRecorder's native format) — never labelled MP4.
+// WebM by default, or MP4 where the browser supports MP4 recording
+// (Chromium; Firefox falls back to WebM) — always labelled honestly.
 // SD (480p) is free; HD (720p) goes through the existing
 // RewardedAdButton placeholder (Unlock disabled until AdSense approves).
+// Audio is kept (7 Dec 2026): the source audio is recorded alongside
+// the canvas video. An optional target size (MB) picks the bitrate from
+// the target and the duration; when the re-encode would be bigger than
+// the input, the ORIGINAL file is delivered untouched.
 // Real-browser encode check still owed before ship (Node has no
 // MediaRecorder).
 
@@ -17,12 +22,14 @@ import {
   compressVideo,
   buildCompressedFilename,
   selectPreset,
+  type VideoOutputFormat,
   type VideoQuality,
 } from '../../lib/tools/videoCompressor';
 import {
   assertVideoFile,
   formatBytes,
   isMediaRecorderSupported,
+  isMp4RecordingSupported,
   MAX_VIDEO_FILE_BYTES,
 } from '../../lib/tools/videoCommon';
 
@@ -158,7 +165,10 @@ const copyButtonStyle: CSSProperties = {
   fontSize: 14,
 };
 
-/** Real browser video loading: resolve the actual <video> element. */
+/** Real browser video loading: resolve the actual <video> element.
+ * The blob URL is NOT revoked on metadata — the element still has to
+ * fetch the rest of the file progressively (revoking stalls playback
+ * at readyState 2); compressVideo revokes it after the recording. */
 function loadRealVideo(file: Blob): Promise<HTMLVideoElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -167,7 +177,6 @@ function loadRealVideo(file: Blob): Promise<HTMLVideoElement> {
     video.muted = true;
     video.playsInline = true;
     video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
       resolve(video);
     };
     video.onerror = () => {
@@ -183,6 +192,9 @@ export function VideoCompressorTool() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [quality, setQuality] = useState<VideoQuality>('sd');
+  const [targetMb, setTargetMb] = useState('');
+  const [format, setFormat] = useState<VideoOutputFormat>('webm');
+  const [mp4Supported] = useState(() => isMp4RecordingSupported());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -191,14 +203,17 @@ export function VideoCompressorTool() {
   const [newBytes, setNewBytes] = useState(0);
   const [savedPercent, setSavedPercent] = useState(0);
   const [resultDims, setResultDims] = useState<{ width: number; height: number } | null>(null);
+  const [resultFormat, setResultFormat] = useState('WebM');
+  const [deliveredOriginal, setDeliveredOriginal] = useState(false);
+  const [audioKept, setAudioKept] = useState(true);
   const [copied, setCopied] = useState(false);
 
   async function copySummary(): Promise<void> {
     if (!resultDims) return;
     const summary =
       savedPercent > 0
-        ? `${t({ bn: 'আগে: ', en: 'Before: ' })}${formatBytes(originalBytes)} → ${t({ bn: 'পরে: ', en: 'After: ' })}${formatBytes(newBytes)} (${t({ bn: 'সাশ্রয়: ', en: 'Saved: ' })}${savedPercent}%, WebM ${resultDims.width}×${resultDims.height})`
-        : `${t({ bn: 'আগে: ', en: 'Before: ' })}${formatBytes(originalBytes)} → ${t({ bn: 'পরে: ', en: 'After: ' })}${formatBytes(newBytes)} (WebM ${resultDims.width}×${resultDims.height})`;
+        ? `${t({ bn: 'আগে: ', en: 'Before: ' })}${formatBytes(originalBytes)} → ${t({ bn: 'পরে: ', en: 'After: ' })}${formatBytes(newBytes)} (${t({ bn: 'সাশ্রয়: ', en: 'Saved: ' })}${savedPercent}%, ${resultFormat} ${resultDims.width}×${resultDims.height})`
+        : `${t({ bn: 'আগে: ', en: 'Before: ' })}${formatBytes(originalBytes)} → ${t({ bn: 'পরে: ', en: 'After: ' })}${formatBytes(newBytes)} (${resultFormat} ${resultDims.width}×${resultDims.height})`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
@@ -239,12 +254,30 @@ export function VideoCompressorTool() {
     setResultUrl(null);
     setResultDims(null);
     try {
-      const result = await compressVideo(file, quality, { loadVideo: loadRealVideo });
+      const targetMbNum = Number(targetMb);
+      const targetBytes =
+        targetMb.trim() !== '' && Number.isFinite(targetMbNum) && targetMbNum > 0
+          ? Math.round(targetMbNum * 1024 * 1024)
+          : null;
+      const result = await compressVideo(
+        file,
+        { quality, targetBytes, format },
+        { loadVideo: loadRealVideo },
+      );
       setOriginalBytes(result.originalBytes);
       setNewBytes(result.newBytes);
       setSavedPercent(result.savedPercent);
       setResultDims({ width: result.width, height: result.height });
-      setResultName(buildCompressedFilename(file.name, quality));
+      setDeliveredOriginal(result.deliveredOriginal);
+      setAudioKept(result.audioKept);
+      setResultFormat(
+        result.deliveredOriginal
+          ? (file.name.split('.').pop() ?? 'video').toUpperCase()
+          : result.format.toUpperCase(),
+      );
+      setResultName(
+        result.deliveredOriginal ? file.name : buildCompressedFilename(file.name, quality, result.format),
+      );
       setResultUrl(URL.createObjectURL(result.blob));
     } catch {
       setError('failed');
@@ -261,8 +294,8 @@ export function VideoCompressorTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'ভিডিও ছোট করে WebM-এ রূপান্তর করুন। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না। আউটপুট WebM ফাইল হবে।',
-            en: 'Shrink a video and convert it to WebM. The video stays on your device and is never uploaded. The output is a WebM file.',
+            bn: 'ভিডিও ছোট করে WebM বা MP4-এ রূপান্তর করুন। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
+            en: 'Shrink a video and convert it to WebM or MP4. The video stays on your device and is never uploaded.',
           })}
         </p>
         <span style={trustChipStyle}>
@@ -332,6 +365,62 @@ export function VideoCompressorTool() {
           {' Mbps'}
         </p>
       </fieldset>
+      <fieldset style={{ border: '1px solid var(--line)', borderRadius: 8, marginTop: 14, padding: '12px' }}>
+        <legend style={{ fontSize: 14, fontWeight: 600, color: 'var(--heading)' }}>
+          {t({ bn: 'আউটপুট ধরন', en: 'Output format' })}
+        </legend>
+        <label style={{ display: 'block', fontSize: 15, color: 'var(--heading)', marginBottom: 8 }}>
+          <input
+            type="radio"
+            name="video-format"
+            value="webm"
+            checked={format === 'webm'}
+            onChange={() => setFormat('webm')}
+          />{' '}
+          WebM
+        </label>
+        {mp4Supported ? (
+          <label style={{ display: 'block', fontSize: 15, color: 'var(--heading)' }}>
+            <input
+              type="radio"
+              name="video-format"
+              value="mp4"
+              checked={format === 'mp4'}
+              onChange={() => setFormat('mp4')}
+            />{' '}
+            MP4
+          </label>
+        ) : (
+          <p style={noteStyle}>
+            {t({
+              bn: 'MP4 এই ব্রাউজারে রেকর্ড করা যায় না — Chrome-এ MP4 পাবেন।',
+              en: 'MP4 cannot be recorded in this browser — use Chrome for MP4.',
+            })}
+          </p>
+        )}
+      </fieldset>
+      <div style={{ marginTop: 14 }}>
+        <label style={labelStyle} htmlFor="video-compress-target">
+          {t({ bn: 'লক্ষ্য আকার — MB (ঐচ্ছিক)', en: 'Target size — MB (optional)' })}
+        </label>
+        <input
+          id="video-compress-target"
+          style={inputStyle}
+          type="number"
+          min="1"
+          step="1"
+          inputMode="decimal"
+          placeholder={t({ bn: 'যেমন: 16 (WhatsApp-এর জন্য)', en: 'e.g. 16 (for WhatsApp)' })}
+          value={targetMb}
+          onChange={(e) => setTargetMb(e.target.value)}
+        />
+        <p style={noteStyle}>
+          {t({
+            bn: 'লক্ষ্য দিলে বিটরেট ভিডিওর দৈর্ঘ্য থেকে হিসাব করা হয়, যাতে ফাইলটি ওই আকারের মধ্যে থাকে। খালি রাখলে SD/HD-র নির্দিষ্ট বিটরেট ব্যবহার হয়।',
+            en: 'With a target, the bitrate is computed from the video length so the file lands within that size. Leave it empty to use the SD/HD fixed bitrate.',
+          })}
+        </p>
+      </div>
       <p style={noteStyle}>
         {t({
           bn: 'কোথায় পাঠাবেন? WhatsApp-এ সাধারণত 16 MB-এর নিচে, Discord-এ 20 MB-এর নিচে আর ইমেইলে 25 MB-এর নিচে রাখতে হয় — ছোট করার পর ফলাফলে আকার দেখে নিন। ছবি নরম মনে হলে আসল ভিডিওটি আবার ছোট করুন, ছোট করা ফাইলটি আর ছোট করবেন না।',
@@ -383,12 +472,17 @@ export function VideoCompressorTool() {
             </div>
             <div style={statTileStyle}>
               <p style={statLabelStyle}>{t({ bn: 'ধরন', en: 'Format' })}</p>
-              <p style={statValueStyle}>WebM</p>
+              <p style={statValueStyle}>{resultFormat}</p>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
             <a href={resultUrl} download={resultName} style={{ ...downloadStyle, marginTop: 0 }}>
-              {t({ bn: 'ছোট ভিডিও ডাউনলোড করুন (WebM)', en: 'Download the compressed video (WebM)' })}
+              {deliveredOriginal
+                ? t({ bn: 'আসল ভিডিও ডাউনলোড করুন', en: 'Download the original video' })
+                : t({
+                    bn: `ছোট ভিডিও ডাউনলোড করুন (${resultFormat})`,
+                    en: `Download the compressed video (${resultFormat})`,
+                  })}
             </a>
             <button
               type="button"
@@ -402,11 +496,24 @@ export function VideoCompressorTool() {
             </button>
           </div>
           <p style={noteStyle}>
-            {t({
-              bn: 'কতটা ছোট হবে তা ভিডিওর ওপর নির্ভর করে — কোনো নির্দিষ্ট হার দেওয়ার প্রতিশ্রুতি দেওয়া হয় না।',
-              en: 'How much smaller it gets depends on the video — no fixed saving is promised.',
-            })}
+            {deliveredOriginal
+              ? t({
+                  bn: 'ছোট করলে ফাইলটি বড় হয়ে যেত, তাই আসল ফাইলটাই দেওয়া হলো — এটাই সবচেয়ে ছোট সংস্করণ।',
+                  en: 'Compressing would have made the file bigger, so the original file is delivered — it is already the smallest version.',
+                })
+              : t({
+                  bn: 'কতটা ছোট হবে তা ভিডিওর ওপর নির্ভর করে — কোনো নির্দিষ্ট হার দেওয়ার প্রতিশ্রুতি দেওয়া হয় না।',
+                  en: 'How much smaller it gets depends on the video — no fixed saving is promised.',
+                })}
           </p>
+          {!audioKept && !deliveredOriginal ? (
+            <p style={noteStyle}>
+              {t({
+                bn: 'এই ব্রাউজারে শব্দসহ চালানো যায়নি, তাই এই ফাইলে শব্দ নেই — শব্দসহ করতে Chrome-এ আবার চেষ্টা করুন।',
+                en: 'This browser could not play the video with sound, so this file has no audio — try again in Chrome to keep the sound.',
+              })}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </section>

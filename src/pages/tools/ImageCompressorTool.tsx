@@ -145,8 +145,6 @@ export function realImageDeps(): ImageDomDeps {
 export function ImageCompressorTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
-  const [quality, setQuality] = useState('0.8');
-  const [maxDimension, setMaxDimension] = useState('1920');
   const [outputType, setOutputType] = useState<'image/jpeg' | 'image/webp' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -169,9 +167,6 @@ export function ImageCompressorTool() {
     setTargetValue(String(value));
     setTargetUnit(unit);
     setTargetEnabled(true);
-    // Target mode starts at the best quality and only steps down as
-    // far as the target forces (quality-preserving ladder).
-    setQuality('0.95');
   }
 
   function clearTarget(): void {
@@ -217,11 +212,16 @@ export function ImageCompressorTool() {
         targetEnabled && Number.isFinite(value) && value > 0
           ? Math.floor(value * (targetUnit === 'MB' ? 1024 * 1024 : 1024))
           : null;
+      // Option cut (P2-1, 7 Dec 2026): target KB + format only. The
+      // quality slider and max-dimension input are gone — target mode
+      // starts at the best quality (0.95) and steps down only as far
+      // as the target forces; no-target mode uses the old defaults
+      // (0.8, 1920 px), which are also the lib defaults.
       const result = await compressImage(
         file,
         {
-          quality: Number(quality),
-          maxDimension: Number(maxDimension),
+          quality: target === null ? 0.8 : 0.95,
+          maxDimension: 1920,
           outputType,
           targetBytes: target,
         },
@@ -240,8 +240,6 @@ export function ImageCompressorTool() {
       setBusy(false);
     }
   }
-
-  const qualityNum = Number(quality);
 
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="image-compressor-title">
@@ -332,39 +330,6 @@ export function ImageCompressorTool() {
             type="file"
             accept="image/*"
             onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
-          />
-        </div>
-        <div>
-          <label style={labelStyle} htmlFor="img-compress-quality">
-            {t({ bn: 'মান (quality): ', en: 'Quality: ' })}
-            {Number.isFinite(qualityNum) ? Math.round(qualityNum * 100) : '—'}%
-          </label>
-          <input
-            id="img-compress-quality"
-            style={{ ...inputStyle, padding: '10px 12px' }}
-            type="range"
-            min="0.1"
-            max="1"
-            step="0.05"
-            value={quality}
-            onChange={(e) => setQuality(e.target.value)}
-          />
-        </div>
-        <div>
-          <label style={labelStyle} htmlFor="img-compress-maxdim">
-            {t({ bn: 'সবচেয়ে বড় দিক (পিক্সেল)', en: 'Longest side (pixels)' })}
-          </label>
-          <input
-            id="img-compress-maxdim"
-            style={inputStyle}
-            type="number"
-            min="1"
-            max="8000"
-            step="1"
-            inputMode="numeric"
-            value={maxDimension}
-            onChange={(e) => setMaxDimension(e.target.value)}
-            placeholder="1920"
           />
         </div>
         <div>

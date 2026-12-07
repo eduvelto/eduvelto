@@ -16,6 +16,28 @@ export const MAX_AUDIO_FILE_BYTES = 200 * 1024 * 1024;
 /** The MIME type MediaRecorder produces in every modern browser. */
 export const WEBM_MIME_TYPE = 'video/webm' as const;
 
+/**
+ * The MP4 MIME type for MediaRecorder — supported in Chromium (verified
+ * 7 Dec 2026: a real canvas recording produced a genuine MP4,
+ * `ftypisom`), NOT in Firefox. Specific profiles (`avc1.42E01E,
+ * mp4a.40.2`) report false — use the bare type and let the browser
+ * pick the codec. Always gate on `MediaRecorder.isTypeSupported`.
+ */
+export const MP4_MIME_TYPE = 'video/mp4' as const;
+
+/** True when this browser can record MP4 with MediaRecorder (Chromium; not Firefox). */
+export function isMp4RecordingSupported(): boolean {
+  try {
+    return (
+      typeof MediaRecorder !== 'undefined' &&
+      typeof MediaRecorder.isTypeSupported === 'function' &&
+      MediaRecorder.isTypeSupported(MP4_MIME_TYPE)
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** Throw unless the file is a non-empty video file within the size limit. */
 export function assertVideoFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
@@ -83,6 +105,12 @@ export function formatSeconds(totalSeconds: number): string {
 export function buildWebmFilename(originalName: string, suffix: string): string {
   const base = originalName.replace(/\.[^.]*$/, '') || 'video';
   return `${base}${suffix}.webm`;
+}
+
+/** Output filename for an MP4 result: "my video.webm" + "-sd" -> "my video-sd.mp4". */
+export function buildMp4Filename(originalName: string, suffix: string): string {
+  const base = originalName.replace(/\.[^.]*$/, '') || 'video';
+  return `${base}${suffix}.mp4`;
 }
 
 /** Output filename for a WAV result: "my video.mp4" -> "my video.wav". */

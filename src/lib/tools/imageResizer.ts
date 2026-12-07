@@ -20,6 +20,7 @@ import {
   type ImageDomDeps,
   type MinimalCanvas,
 } from './imageCompressor';
+import { effectiveTargetBytes } from './targetSize';
 
 export interface ResizeOptions {
   /** Target width in px. */
@@ -36,6 +37,46 @@ export interface ResizeOptions {
   outputType?: 'image/jpeg' | 'image/webp' | 'image/png';
   /** JPEG/WebP quality 0–1 (default 0.9). Ignored for PNG output. */
   quality?: number;
+  /**
+   * Optional target file size in bytes (7 Dec 2026, P1-2): when set,
+   * the tool steps quality (then dimensions) down until the output
+   * fits, aiming 2 KB under the named target (shared helper).
+   * Off when unset or invalid (<= 0).
+   */
+  targetBytes?: number;
+  /**
+   * When true, the result is never larger (in px) than the source —
+   * a 200x200 photo asked for 600x600 stays 200x200 instead of being
+   * upscaled into a bigger, blurrier file. Default false (the pure
+   * helper and the upscaler keep their exact-size contract); the
+   * Resizer page passes true. Pure: capping is per side, so the
+   * aspect ratio of the computed size is kept.
+   */
+  dontEnlarge?: boolean;
+  /**
+   * When true, the delivered file is never bigger (in bytes) than the
+   * source — the original file is delivered instead, byte-for-byte.
+   * Default false (the upscaler's whole point is a bigger file);
+   * the Resizer page passes true.
+   */
+  neverBigger?: boolean;
+}
+
+/** Result of a resize with the guards applied (7 Dec 2026, P1-2). */
+export interface ResizeResult {
+  /** The delivered file (the original, when deliveredOriginal). */
+  blob: Blob;
+  /** Delivered pixel dimensions (source dims when the original was delivered). */
+  width: number;
+  height: number;
+  /** JPEG/WebP quality the delivered encode used (1 for a delivered original). */
+  quality: number;
+  /** How many canvas encodes ran (1 when no target is set). */
+  attempts: number;
+  /** Target-size outcome: null when no target was set. */
+  targetMet: boolean | null;
+  /** True when the never-bigger guard delivered the original file. */
+  deliveredOriginal: boolean;
 }
 
 /** Built-in size presets (width x height, px). */
@@ -60,7 +101,8 @@ export type ImageResizePresetName = keyof typeof IMAGE_RESIZE_PRESETS;
  *
  * Hand-checks: 800x600 -> {width 400} = 400x300; 800x600 -> {width 400,
  * height 400, lock} = 400x300 (fits inside); 800x600 -> {width 400,
- * height 400} = 400x400 (exact stretch).
+ * height 400} = 400x400 (exact stretch). dontEnlarge caps each side at
+ * the source: 200x200 -> {width 600, height 600, dontEnlarge} = 200x200.
  */
 export function computeResizeDimensions(
   sourceWidth: number,
@@ -70,7 +112,7 @@ export function computeResizeDimensions(
   if (!Number.isFinite(sourceWidth) || sourceWidth <= 0 || !Number.isFinite(sourceHeight) || sourceHeight <= 0) {
     throw new Error(`Image dimensions must be positive numbers, got ${sourceWidth}x${sourceHeight}`);
   }
-  const { width, height, lockAspectRatio = false } = options;
+  const { width, height, lockAspectRatio = false, dontEnlarge = false } = options;
   if (width !== undefined && (!Number.isFinite(width) || width <= 0)) {
     throw new Error(`width must be a positive number, got ${width}`);
   }
@@ -80,38 +122,59 @@ export function computeResizeDimensions(
   if (width === undefined && height === undefined) {
     throw new Error('resize needs a target width, a target height, or both');
   }
+  let result: { width: number; height: number };
   if (width !== undefined && height === undefined) {
-    return { width: Math.round(width), height: Math.round((sourceHeight * width) / sourceWidth) };
+    result = { width: Math.round(width), height: Math.round((sourceHeight * width) / sourceWidth) };
+  } else if (height !== undefined && width === undefined) {
+    result = { width: Math.round((sourceWidth * height) / sourceHeight), height: Math.round(height) };
+  } else {
+    // Both given (TS: width/height are defined here).
+    const targetWidth = width as number;
+    const targetHeight = height as number;
+    if (!lockAspectRatio) {
+      result = { width: Math.round(targetWidth), height: Math.round(targetHeight) };
+    } else {
+      const scale = Math.min(targetWidth / sourceWidth, targetHeight / sourceHeight);
+      result = {
+        width: Math.round(sourceWidth * scale),
+        height: Math.round(sourceHeight * scale),
+      };
+    }
   }
-  if (height !== undefined && width === undefined) {
-    return { width: Math.round((sourceWidth * height) / sourceHeight), height: Math.round(height) };
+  // Don't-enlarge guard (opt-in): never deliver more px than the source.
+  if (dontEnlarge) {
+    result = {
+      width: Math.min(result.width, sourceWidth),
+      height: Math.min(result.height, sourceHeight),
+    };
   }
-  // Both given (TS: width/height are defined here).
-  const targetWidth = width as number;
-  const targetHeight = height as number;
-  if (!lockAspectRatio) {
-    return { width: Math.round(targetWidth), height: Math.round(targetHeight) };
-  }
-  const scale = Math.min(targetWidth / sourceWidth, targetHeight / sourceHeight);
-  return {
-    width: Math.round(sourceWidth * scale),
-    height: Math.round(sourceHeight * scale),
-  };
+  return result;
 }
 
 /**
- * Resize an image via canvas.
+ * Resize an image via canvas, with the P1-2 guards.
+ *
+ * - targetBytes: optional target file size — the tool binary-searches
+ *   quality (JPEG/WebP, [0.3, start]) then steps dimensions down
+ *   (x0.75 of the current size, up to 3 steps) until the output fits
+ *   2 KB under the named target. First fit wins (best quality that
+ *   fits); when nothing fits, the smallest attempt is delivered and
+ *   targetMet is false. PNG has no quality to search, so it steps
+ *   dimensions only.
+ * - dontEnlarge: never deliver more px than the source.
+ * - neverBigger: never deliver more bytes than the source — the
+ *   original file is delivered instead, byte-for-byte.
  *
  * @param file the source image (File/Blob).
  * @param options target size, or a preset name ('teletalkPhoto' |
  *   'teletalkSignature' | 'passport').
- * @returns a Blob of the resized image.
+ * @returns the resize result (blob + guards + target outcome).
  */
-export async function resizeImage(
+export async function resizeImageDetailed(
   file: Blob,
   options: ResizeOptions | ImageResizePresetName,
   deps: ImageDomDeps = {},
-): Promise<Blob> {
+): Promise<ResizeResult> {
   assertImageFile(file);
   const opts: ResizeOptions =
     typeof options === 'string' ? { ...IMAGE_RESIZE_PRESETS[options] } : options;
@@ -123,6 +186,10 @@ export async function resizeImage(
   if (outputType !== 'image/jpeg' && outputType !== 'image/webp' && outputType !== 'image/png') {
     throw new Error(`outputType must be image/jpeg, image/webp or image/png, got ${outputType}`);
   }
+  const targetBytes =
+    opts.targetBytes !== undefined && Number.isFinite(opts.targetBytes) && opts.targetBytes > 0
+      ? Math.floor(opts.targetBytes)
+      : null;
 
   const loadImage =
     deps.loadImage ??
@@ -155,17 +222,131 @@ export async function resizeImage(
     });
 
   const img = await loadImage(file);
-  const { width, height } = computeResizeDimensions(img.naturalWidth, img.naturalHeight, opts);
-  const canvas = createCanvas(width, height);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
-  ctx.drawImage(img, 0, 0, width, height);
-  return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (result) =>
-        result ? resolve(result) : reject(new Error('Canvas export failed for this image')),
-      outputType,
-      quality,
-    );
-  });
+  const sourceWidth = img.naturalWidth;
+  const sourceHeight = img.naturalHeight;
+  const dims = computeResizeDimensions(sourceWidth, sourceHeight, opts);
+
+  let attempts = 0;
+  const encodeAt = async (
+    width: number,
+    height: number,
+    q: number,
+  ): Promise<Blob> => {
+    attempts += 1;
+    const canvas = createCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
+    ctx.drawImage(img, 0, 0, width, height);
+    return new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (result) =>
+          result ? resolve(result) : reject(new Error('Canvas export failed for this image')),
+        outputType,
+        q,
+      );
+    });
+  };
+
+  // Best attempt so far (smallest blob); the fallback when no fit is found.
+  let best: { blob: Blob; width: number; height: number; quality: number } | null = null;
+  const consider = (blob: Blob, width: number, height: number, q: number): void => {
+    if (!best || blob.size < best.blob.size) best = { blob, width, height, quality: q };
+  };
+
+  let targetMet: boolean | null = null;
+  if (targetBytes === null) {
+    const blob = await encodeAt(dims.width, dims.height, quality);
+    consider(blob, dims.width, dims.height, quality);
+  } else {
+    const effective = effectiveTargetBytes(targetBytes);
+    targetMet = false;
+    // Quality search at one size: binary-search [0.3, start] (5 steps),
+    // keeping the BEST (highest-quality) encode that fits the target.
+    const searchQualityAtBest = async (
+      width: number,
+      height: number,
+    ): Promise<{ blob: Blob; quality: number } | null> => {
+      if (outputType === 'image/png') {
+        const blob = await encodeAt(width, height, quality);
+        consider(blob, width, height, quality);
+        return blob.size <= effective ? { blob, quality } : null;
+      }
+      let low = 0.3;
+      let high = Math.min(0.95, quality);
+      let fit: { blob: Blob; quality: number } | null = null;
+      for (let i = 0; i < 5; i += 1) {
+        const q = (low + high) / 2;
+        const blob = await encodeAt(width, height, q);
+        consider(blob, width, height, q);
+        if (blob.size <= effective) {
+          fit = { blob, quality: q };
+          low = q;
+        } else {
+          high = q;
+        }
+      }
+      return fit;
+    };
+    // First try: requested dimensions, start quality.
+    const first = await encodeAt(dims.width, dims.height, quality);
+    consider(first, dims.width, dims.height, quality);
+    if (first.size <= effective) {
+      targetMet = true;
+    } else {
+      // Then quality, then smaller dimensions (x0.75 of current, up to 3 steps).
+      let width = dims.width;
+      let height = dims.height;
+      for (let step = 0; step <= 3 && !targetMet; step += 1) {
+        const fit = await searchQualityAtBest(width, height);
+        if (fit) {
+          targetMet = true;
+          best = { blob: fit.blob, width, height, quality: fit.quality };
+          break;
+        }
+        width = Math.max(1, Math.round(width * 0.75));
+        height = Math.max(1, Math.round(height * 0.75));
+      }
+    }
+  }
+
+  if (!best) throw new Error('Could not resize this image — no encode succeeded');
+  // Never-bigger guard: the original beats any bigger re-encode.
+  if (opts.neverBigger === true && best.blob.size > file.size) {
+    return {
+      blob: file,
+      width: sourceWidth,
+      height: sourceHeight,
+      quality: 1,
+      attempts,
+      targetMet,
+      deliveredOriginal: true,
+    };
+  }
+  return {
+    blob: best.blob,
+    width: best.width,
+    height: best.height,
+    quality: best.quality,
+    attempts,
+    targetMet,
+    deliveredOriginal: false,
+  };
+}
+
+/**
+ * Resize an image via canvas.
+ *
+ * @param file the source image (File/Blob).
+ * @param options target size, or a preset name ('teletalkPhoto' |
+ *   'teletalkSignature' | 'passport').
+ * @returns a Blob of the resized image (the original file, when the
+ *   never-bigger guard fires — see resizeImageDetailed for the detail).
+ */
+export async function resizeImage(
+  file: Blob,
+  options: ResizeOptions | ImageResizePresetName,
+  deps: ImageDomDeps = {},
+): Promise<Blob> {
+  const result = await resizeImageDetailed(file, options, deps);
+  return result.blob;
 }

@@ -92,10 +92,11 @@ function isPdfFile(file: File): boolean {
 }
 
 export function PdfCompressorTool({
-  // Optional entry point (used by tests to render the target-visible
-  // state): the UI itself toggles this via the "Custom size" chip.
+  // Optional entry points (used by tests to render the target-visible
+  // / fine-tune-open states): the UI itself toggles these.
   initialTargetEnabled = false,
-}: { initialTargetEnabled?: boolean } = {}) {
+  initialFineTune = false,
+}: { initialTargetEnabled?: boolean; initialFineTune?: boolean } = {}) {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -105,12 +106,13 @@ export function PdfCompressorTool({
   const [originalBytes, setOriginalBytes] = useState(0);
   const [newBytes, setNewBytes] = useState(0);
   const [savedPercent, setSavedPercent] = useState(0);
-  // Customizable options (owner order, 27 Nov 2026). Defaults = the
-  // pre-existing behaviour: Balanced level / Web preset.
-  const [level, setLevel] = useState<PdfCompressionLevel>('balanced');
-  const [quality, setQuality] = useState(70);
-  const [maxDpi, setMaxDpi] = useState(150);
-  const [preset, setPreset] = useState<PdfCompressPreset | 'custom'>('web');
+  // Customizable options (owner order, 27 Nov 2026). Defaults = Light
+  // level / Print preset (7 Dec 2026, owner order: Pi7-like, quality
+  // first — the old Balanced/Web default visibly degraded images).
+  const [level, setLevel] = useState<PdfCompressionLevel>('light');
+  const [quality, setQuality] = useState(85);
+  const [maxDpi, setMaxDpi] = useState(300);
+  const [preset, setPreset] = useState<PdfCompressPreset | 'custom'>('print');
   const [targetEnabled, setTargetEnabled] = useState(initialTargetEnabled);
   const [targetValue, setTargetValue] = useState('');
   const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('MB');
@@ -118,6 +120,10 @@ export function PdfCompressorTool({
   const [targetBytes, setTargetBytes] = useState<number | null>(null);
   const [imagesProcessed, setImagesProcessed] = useState(0);
   const [imagesSkipped, setImagesSkipped] = useState(0);
+  // Fine-tune (7 Dec 2026, P2-1 option cut): presets, the Lossless
+  // level, the quality/DPI sliders and the advanced options live
+  // behind this toggle — the everyday view is 3 levels + target size.
+  const [fineTune, setFineTune] = useState(initialFineTune);
   // Advanced options (5 Dec 2026, pi7 model, owner order).
   const [stripMetadata, setStripMetadata] = useState(false);
   const [grayscale, setGrayscale] = useState(false);
@@ -301,7 +307,54 @@ export function PdfCompressorTool({
           })}
         </p>
       </div>
-      {/* Customizable options (owner order, 27 Nov 2026). Defaults = Balanced / Web. */}
+      {/* Compression level (P2-1, 7 Dec 2026): the everyday view is
+          3 levels + target size. Presets, the Lossless level, the
+          quality/DPI sliders and the advanced options live behind the
+          Fine-tune toggle below. Defaults = Light / Print (quality
+          first, Pi7-like — owner order 7 Dec 2026). */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 16 }}>
+        <div>
+          <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
+            {t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}>
+            {(['light', 'balanced', 'strong'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                style={chipStyle(level === l)}
+                aria-pressed={level === l}
+                onClick={() => applyLevel(l)}
+              >
+                {t({ bn: PDF_COMPRESSION_LEVELS[l].labelBn, en: PDF_COMPRESSION_LEVELS[l].labelEn })}
+              </button>
+            ))}
+          </div>
+          <p style={noteStyle}>
+            {level === 'lossless'
+              ? t({ bn: 'কোনো ক্ষতি ছাড়া: ফাইলটি শুধু আবার সংরক্ষণ করা হয় — কোনো ছবি নতুন করে কোড করা হয় না, তাই মান একদম একই থাকে ও লেখা বাছাই করা যায়। আকার খুব সামান্যই কমতে পারে।', en: 'Lossless: the file is only re-saved — no image is re-encoded, so quality stays exactly the same and text stays selectable. Size may drop only a little.' })
+              : level === 'light'
+              ? t({ bn: 'হালকা: ছবির মান প্রায় একই থাকে, আকার কম কমে — ডিফল্ট।', en: 'Light: image quality stays near-original, size drops a little — the default.' })
+              : level === 'strong'
+                ? t({ bn: 'শক্তিশালী: ছবি ছোট ও নিম্নমানের হয়, আকার সবচেয়ে বেশি কমে।', en: 'Strong: images get smaller and lower quality, size drops the most.' })
+                : t({ bn: 'মাঝারি: মান ও আকারের ভারসাম্য।', en: 'Balanced: a balance of quality and size.' })}
+          </p>
+        </div>
+      </div>
+      <div style={{ marginTop: 14 }}>
+        <button
+          type="button"
+          style={chipStyle(fineTune)}
+          aria-pressed={fineTune}
+          aria-expanded={fineTune}
+          onClick={() => setFineTune((v) => !v)}
+        >
+          {t({ bn: 'ফাইন-টিউন', en: 'Fine-tune' })}
+        </button>
+      </div>
+      {fineTune ? (
+        <>
+      {/* Presets (email/web/print map to Strong/Balanced/Light). */}
       <div style={{ marginTop: 16 }}>
         <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
           {t({ bn: 'প্রিসেট', en: 'Presets' })}
@@ -328,29 +381,20 @@ export function PdfCompressorTool({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 16 }}>
         <div>
           <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
-            {t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}
+            {t({ bn: 'কোনো ক্ষতি ছাড়া', en: 'Lossless' })}
           </p>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'কমপ্রেশন লেভেল', en: 'Compression level' })}>
-            {(['lossless', 'light', 'balanced', 'strong'] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                style={chipStyle(level === l)}
-                aria-pressed={level === l}
-                onClick={() => applyLevel(l)}
-              >
-                {t({ bn: PDF_COMPRESSION_LEVELS[l].labelBn, en: PDF_COMPRESSION_LEVELS[l].labelEn })}
-              </button>
-            ))}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'কোনো ক্ষতি ছাড়া', en: 'Lossless' })}>
+            <button
+              type="button"
+              style={chipStyle(level === 'lossless')}
+              aria-pressed={level === 'lossless'}
+              onClick={() => applyLevel('lossless')}
+            >
+              {t({ bn: PDF_COMPRESSION_LEVELS.lossless.labelBn, en: PDF_COMPRESSION_LEVELS.lossless.labelEn })}
+            </button>
           </div>
           <p style={noteStyle}>
-            {level === 'lossless'
-              ? t({ bn: 'কোনো ক্ষতি ছাড়া: ফাইলটি শুধু আবার সংরক্ষণ করা হয় — কোনো ছবি নতুন করে কোড করা হয় না, তাই মান একদম একই থাকে ও লেখা বাছাই করা যায়। আকার খুব সামান্যই কমতে পারে।', en: 'Lossless: the file is only re-saved — no image is re-encoded, so quality stays exactly the same and text stays selectable. Size may drop only a little.' })
-              : level === 'light'
-              ? t({ bn: 'হালকা: ছবির মান প্রায় একই থাকে, আকার কম কমে।', en: 'Light: image quality stays near-original, size drops a little.' })
-              : level === 'strong'
-                ? t({ bn: 'শক্তিশালী: ছবি ছোট ও নিম্নমানের হয়, আকার সবচেয়ে বেশি কমে।', en: 'Strong: images get smaller and lower quality, size drops the most.' })
-                : t({ bn: 'মাঝারি: মান ও আকারের ভারসাম্য — ডিফল্ট।', en: 'Balanced: a balance of quality and size — the default.' })}
+            {t({ bn: 'ফাইলটি শুধু আবার সংরক্ষণ করা হয় — কোনো ছবি নতুন করে কোড করা হয় না।', en: 'The file is only re-saved — no image is re-encoded.' })}
           </p>
         </div>
         <div>
@@ -428,6 +472,8 @@ export function PdfCompressorTool({
           </span>
         </label>
       </div>
+        </>
+      ) : null}
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleCompress()} loading={busy} disabled={!file}>
           {t({ bn: 'ছোট করুন', en: 'Compress PDF' })}

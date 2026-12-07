@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   resizeImage,
+  resizeImageDetailed,
   computeResizeDimensions,
   IMAGE_RESIZE_PRESETS,
 } from '../../tools/imageResizer';
@@ -92,6 +93,130 @@ describe('computeResizeDimensions', () => {
     expect(() => computeResizeDimensions(800, 600, { width: 0 })).toThrow(/positive number/);
     expect(() => computeResizeDimensions(800, 600, { height: -10 })).toThrow(/positive number/);
     expect(() => computeResizeDimensions(0, 600, { width: 100 })).toThrow(/positive numbers/);
+  });
+
+  it('dontEnlarge caps the result at the source size (P1-2)', () => {
+    expect(
+      computeResizeDimensions(200, 200, { width: 600, height: 600, dontEnlarge: true }),
+    ).toEqual({ width: 200, height: 200 });
+    expect(
+      computeResizeDimensions(200, 200, { width: 600, dontEnlarge: true }),
+    ).toEqual({ width: 200, height: 200 });
+    expect(
+      computeResizeDimensions(800, 600, { width: 1200, height: 1200, lockAspectRatio: true, dontEnlarge: true }),
+    ).toEqual({ width: 800, height: 600 });
+    // Off by default: the exact-size contract is unchanged.
+    expect(computeResizeDimensions(200, 200, { width: 600, height: 600 })).toEqual({
+      width: 600,
+      height: 600,
+    });
+    // A downscale is unaffected by the guard.
+    expect(
+      computeResizeDimensions(800, 600, { width: 400, height: 400, dontEnlarge: true }),
+    ).toEqual({ width: 400, height: 400 });
+  });
+});
+
+/** Fake deps whose encode size depends on canvas area x quality (P1-2 target tests). */
+function fakeDepsSized(imageWidth: number, imageHeight: number): ImageDomDeps {
+  const fakeImg = {
+    naturalWidth: imageWidth,
+    naturalHeight: imageHeight,
+  } as unknown as HTMLImageElement;
+  return {
+    loadImage: () => Promise.resolve(fakeImg),
+    createCanvas: (width: number, height: number): MinimalCanvas => ({
+      width,
+      height,
+      getContext: () => ({ drawImage: () => {} }),
+      toBlob: (callback: (blob: Blob | null) => void, _type?: string, quality?: number) => {
+        const q = typeof quality === 'number' ? quality : 0.9;
+        const size = Math.max(1, Math.round((width * height * q) / 100));
+        callback(new Blob([new Uint8Array(size)], { type: 'image/jpeg' }));
+      },
+    }),
+  };
+}
+
+describe('resizeImageDetailed (P1-2 guards)', () => {
+  it('target mode lands just under the target by binary-searching quality', async () => {
+    const deps = fakeDepsSized(800, 600);
+    // 400x300 at q0.9 = 1080 B; target 1024 B (effective 1004 B).
+    const result = await resizeImageDetailed(makeImageFile(100000), {
+      width: 400,
+      height: 300,
+      targetBytes: 1024,
+    }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.blob.size).toBeLessThanOrEqual(1004);
+    expect(result.blob.size).toBe(990); // best fit: q0.825 at 400x300
+    expect(result.width).toBe(400);
+    expect(result.height).toBe(300);
+    expect(result.attempts).toBe(6); // 1 first + 5 search steps
+    expect(result.deliveredOriginal).toBe(false);
+  });
+
+  it('target mode reports honestly when the target is unreachable', async () => {
+    const deps = fakeDepsSized(800, 600);
+    // Even the floor (169x127 at the lowest tried quality, 68 B) is above a 10 B target.
+    const result = await resizeImageDetailed(makeImageFile(100000), {
+      width: 400,
+      height: 300,
+      targetBytes: 10,
+    }, deps);
+    expect(result.targetMet).toBe(false);
+    expect(result.blob.size).toBe(68); // smallest attempt delivered
+    expect(result.attempts).toBe(21); // 1 first + 4 sizes x 5 search steps
+  });
+
+  it('never-bigger guard delivers the original file byte-for-byte', async () => {
+    // Fixed 2000 B encodes, source is 1000 B.
+    const fakeImg = { naturalWidth: 800, naturalHeight: 600 } as unknown as HTMLImageElement;
+    const deps: ImageDomDeps = {
+      loadImage: () => Promise.resolve(fakeImg),
+      createCanvas: (width: number, height: number): MinimalCanvas => ({
+        width,
+        height,
+        getContext: () => ({ drawImage: () => {} }),
+        toBlob: (callback: (blob: Blob | null) => void) => {
+          callback(new Blob([new Uint8Array(2000)], { type: 'image/jpeg' }));
+        },
+      }),
+    };
+    const file = makeImageFile(1000);
+    const result = await resizeImageDetailed(file, {
+      width: 400,
+      height: 300,
+      neverBigger: true,
+    }, deps);
+    expect(result.deliveredOriginal).toBe(true);
+    expect(result.blob).toBe(file);
+    expect(result.blob.size).toBe(1000);
+    expect(result.width).toBe(800);
+    expect(result.height).toBe(600);
+    // Guard off by default: the bigger re-encode is delivered.
+    const plain = await resizeImageDetailed(file, { width: 400, height: 300 }, deps);
+    expect(plain.deliveredOriginal).toBe(false);
+    expect(plain.blob.size).toBe(2000);
+  });
+
+  it('dontEnlarge never upscales the canvas (P1-2)', async () => {
+    const deps = fakeDepsSized(200, 200);
+    const result = await resizeImageDetailed(makeImageFile(1000), {
+      width: 600,
+      height: 600,
+      lockAspectRatio: true,
+      dontEnlarge: true,
+    }, deps);
+    expect(result.width).toBe(200);
+    expect(result.height).toBe(200);
+  });
+
+  it('resizeImage still returns just the Blob (other pages rely on it)', async () => {
+    const deps = fakeDepsSized(800, 600);
+    const blob = await resizeImage(makeImageFile(1000), { width: 400, height: 300 }, deps);
+    expect(blob).toBeInstanceOf(Blob);
+    expect(blob.size).toBe(1080); // 400x300 at q0.9
   });
 });
 

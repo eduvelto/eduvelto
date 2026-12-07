@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 }
 
 describe('VideoCompressorTool rendered HTML', () => {
-  it('renders the form in Bangla with SD selected and WebM labelled honestly', async () => {
+  it('renders the form in Bangla with SD selected and the output format labelled honestly', async () => {
     const html = await renderTool();
     expect(html).toContain('ভিডিও ছোট করুন');
     expect(html).toContain('ভিডিও ফাইল');
@@ -58,7 +58,12 @@ describe('VideoCompressorTool rendered HTML', () => {
     expect(html).toContain('SD — 480p, ফ্রি');
     expect(html).toContain('HD — 720p');
     expect(html).toContain('WebM');
-    expect(html).not.toContain('MP4');
+    // MP4 is offered as an option (P2-2) but Node has no MediaRecorder,
+    // so no MP4 radio is rendered here — only the honest "not in this
+    // browser" note.
+    expect(html).toContain('MP4');
+    expect(html).not.toContain('value="mp4"');
+    expect(html).toContain('MP4 এই ব্রাউজারে রেকর্ড করা যায় না');
     expect(html).toContain('সর্বোচ্চ ফাইল সাইজ');
     expect(html).toContain('200 MB');
   });

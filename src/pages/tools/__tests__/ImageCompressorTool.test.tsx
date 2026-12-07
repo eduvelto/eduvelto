@@ -52,22 +52,21 @@ async function renderTool(storedLang?: string): Promise<string> {
 }
 
 describe('ImageCompressorTool rendered HTML', () => {
-  it('renders the form in Bangla with quality 80% and max 1920 defaults', async () => {
+  it('renders the form in Bangla with target KB + format only (P2-1 option cut)', async () => {
     const html = await renderTool();
     expect(html).toContain('ছবি ছোট করুন');
     expect(html).toContain('ছবির ফাইল');
-    expect(html).toContain('মান (quality)');
-    // renderToString splits "80%" across JSX expressions ("80<!-- -->%"),
-    // so pin the slider value instead of the joined label text.
-    expect(html).toContain('value="0.8"');
-    expect(html).toContain('সবচেয়ে বড় দিক');
     expect(html).toContain('id="img-compress-file"');
-    expect(html).toContain('id="img-compress-quality"');
-    expect(html).toContain('id="img-compress-maxdim"');
-    expect(html).toContain('value="1920"');
     expect(html).toContain('আউটপুট ধরন');
     expect(html).toContain('ছোট করুন');
     expect(html).toContain('আপলোড হয় না');
+    // The quality slider and max-dimension input are gone (P2-1):
+    // target mode starts at the best quality, no-target mode uses the
+    // old defaults (0.8, 1920 px) — the lib defaults.
+    expect(html).not.toContain('মান (quality)');
+    expect(html).not.toContain('id="img-compress-quality"');
+    expect(html).not.toContain('সবচেয়ে বড় দিক');
+    expect(html).not.toContain('id="img-compress-maxdim"');
     // Target size is always visible (5 Dec 2026, pi7 model):
     // preset chips + the number/unit inputs render by default.
     expect(html).toContain('লক্ষ্য আকার');
@@ -91,8 +90,8 @@ describe('ImageCompressorTool rendered HTML', () => {
     const html = await renderTool('en');
     expect(html).toContain('Compress image');
     expect(html).toContain('Image file');
-    expect(html).toContain('Quality:');
-    expect(html).toContain('Longest side');
+    expect(html).not.toContain('Quality:');
+    expect(html).not.toContain('Longest side');
     expect(html).toContain('Output format');
     expect(html).not.toContain('ছবি ছোট করুন');
     expect(html).toContain('Target size');

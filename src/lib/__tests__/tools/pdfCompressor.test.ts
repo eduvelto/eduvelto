@@ -15,6 +15,7 @@ import {
   maxImageEdgePx,
   presetSettings,
   resolveCompressSettings,
+  targetLadderSteps,
   targetQualitySteps,
 } from '../../tools/pdfCompressor';
 
@@ -70,10 +71,10 @@ describe('compressPdf', () => {
     ).rejects.toThrow(/Could not read this file as a PDF/);
   });
 
-  it('default is Balanced, one attempt, no target, no images touched (node has no canvas)', async () => {
+  it('default is Light, one attempt, no target, no images touched (node has no canvas)', async () => {
     const pdf = await makePdf(3);
     const result = await compressPdf(pdf);
-    expect(result.level).toBe('balanced');
+    expect(result.level).toBe('light');
     expect(result.attempts).toBe(1);
     expect(result.targetMet).toBeNull();
     expect(result.targetBytes).toBeNull();
@@ -152,7 +153,7 @@ describe('compression levels and presets (pure)', () => {
     expect(PDF_COMPRESSION_LEVELS.strong).toEqual(
       expect.objectContaining({ imageQuality: 0.5, maxDpi: 72 }),
     );
-    expect(DEFAULT_COMPRESS_SETTINGS.level).toBe('balanced');
+    expect(DEFAULT_COMPRESS_SETTINGS.level).toBe('light');
   });
 
   it('presets map to levels: email=strong, web=balanced, print=light', () => {
@@ -203,6 +204,28 @@ describe('compression levels and presets (pure)', () => {
     expect(targetQualitySteps(0.85)).toEqual([0.85, 0.8, 0.7, 0.6, 0.5, 0.4]);
     expect(targetQualitySteps(0.5)).toEqual([0.5, 0.4, 0.3, 0.2, 0.1]);
     expect(targetQualitySteps(0.1)).toEqual([0.1]);
+  });
+
+  it('targetLadderSteps steps DPI down alongside quality (P1-1)', () => {
+    expect(targetLadderSteps(0.85, 300)).toEqual([
+      { imageQuality: 0.85, maxDpi: 300 },
+      { imageQuality: 0.8, maxDpi: 300 },
+      { imageQuality: 0.7, maxDpi: 150 },
+      { imageQuality: 0.6, maxDpi: 150 },
+      { imageQuality: 0.5, maxDpi: 72 },
+      { imageQuality: 0.4, maxDpi: 72 },
+    ]);
+    expect(targetLadderSteps(0.7, 150)).toEqual([
+      { imageQuality: 0.7, maxDpi: 150 },
+      { imageQuality: 0.6, maxDpi: 150 },
+      { imageQuality: 0.5, maxDpi: 72 },
+      { imageQuality: 0.4, maxDpi: 72 },
+      { imageQuality: 0.3, maxDpi: 72 },
+      { imageQuality: 0.2, maxDpi: 72 },
+    ]);
+    // DPI never rises above the start DPI, even at the top rung.
+    expect(targetLadderSteps(0.85, 200)[0]).toEqual({ imageQuality: 0.85, maxDpi: 200 });
+    expect(targetLadderSteps(0.85, 200)[2]).toEqual({ imageQuality: 0.7, maxDpi: 150 });
   });
 
   it('stripMetadata clears title/author and keeps the PDF readable', async () => {

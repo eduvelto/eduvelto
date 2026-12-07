@@ -211,36 +211,66 @@ describe('imageTargetQualitySteps', () => {
 describe('compressImage target-size mode', () => {
   it('hits the target at the best quality that fits (1920x1440, target 2000 B)', async () => {
     const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
-    // Ladder from 0.95: 2626, 2488, 2350, 2211, 1935 — hits at 0.7.
+    // Binary search converges on q0.69 (1908 B) — just under the
+    // effective target (2000 - 40 margin = 1960).
     const result = await compressImage(makeImageFile(5000), { targetBytes: 2000 }, deps);
     expect(result.targetMet).toBe(true);
     expect(result.targetBytes).toBe(2000);
-    expect(result.newBytes).toBe(1935);
+    expect(result.newBytes).toBe(1908);
     expect(result.attempts).toBe(5);
-    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.95, 0.9, 0.85, 0.8, 0.7]);
+    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.63, 0.79, 0.71, 0.67, 0.69]);
   });
 
-  it('steps dimensions down when quality alone cannot reach the target (target 1500 B)', async () => {
-    const { deps } = fakeDepsSized(4000, 3000);
-    // Quality ladder at 1920x1440 bottoms out at 1658 (q0.6); the
-    // 0.75x step (1440x1080, q0.7) gives 1089 and hits.
-    const result = await compressImage(makeImageFile(5000), { targetBytes: 1500 }, deps);
+  it('steps dimensions down when no quality fits at the current size (target 800 B)', async () => {
+    const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
+    // Even q0.3 at 1920x1440 is 829 > 784 (effective target); the
+    // 0.75x step (1440x1080) binary-searches to q0.49 with 762.
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 800 }, deps);
     expect(result.targetMet).toBe(true);
-    expect(result.newBytes).toBe(1089);
+    expect(result.newBytes).toBe(762);
     expect(result.width).toBe(1440);
     expect(result.height).toBe(1080);
-    expect(result.attempts).toBe(7);
+    expect(result.attempts).toBe(10);
+    expect(toBlobArgs.map((a) => a.quality)).toEqual([
+      0.63, 0.47, 0.39, 0.35, 0.32, 0.63, 0.47, 0.55, 0.51, 0.49,
+    ]);
+  });
+
+  it('uses the 0.625x step when it is the size that fits (target 400 B)', async () => {
+    const { deps } = fakeDepsSized(4000, 3000);
+    // 1440x1080 bottoms out at 467 (q0.3) > 392; the 0.625x step
+    // (1200x900) fits at q0.35 with 378. Without this step the 100 KB
+    // ask on a real photo landed at 45 KB (45% of target).
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 400 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(378);
+    expect(result.width).toBe(1200);
+    expect(result.height).toBe(900);
+    expect(result.attempts).toBe(15);
+  });
+
+  it('steps dimensions from the CURRENT size, not maxDimension (small image, target 150 B)', async () => {
+    // 900x600 image: the old 0.75x step was computed from maxDimension
+    // 1920, so it re-encoded the SAME 900x600 and never fit (69 KB in
+    // the report). The new step is 675x450 and fits at q0.47.
+    const { deps } = fakeDepsSized(900, 600);
+    const result = await compressImage(makeImageFile(1000), { targetBytes: 150 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(143);
+    expect(result.width).toBe(675);
+    expect(result.height).toBe(450);
+    expect(result.attempts).toBe(10);
   });
 
   it('reports targetMet false and delivers the smallest attempt when unreachable (target 100 B)', async () => {
     const { deps } = fakeDepsSized(4000, 3000);
-    // Smallest attempt is the 0.5x step (960x720, q0.7) at 484 B.
+    // Smallest attempt is the 0.5x step (960x720, q0.32) at 221 B.
     const result = await compressImage(makeImageFile(5000), { targetBytes: 100 }, deps);
     expect(result.targetMet).toBe(false);
-    expect(result.newBytes).toBe(484);
+    expect(result.newBytes).toBe(221);
     expect(result.width).toBe(960);
     expect(result.height).toBe(720);
-    expect(result.attempts).toBe(8);
+    expect(result.attempts).toBe(20);
   });
 
   it('delivers the original untouched when it already fits the target', async () => {

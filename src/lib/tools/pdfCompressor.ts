@@ -16,9 +16,10 @@
  *
  * Target-size mode (5 Dec 2026, pi7-model rebuild, owner order):
  * the user names the KB they need and the tool steps the JPEG quality
- * down in fine steps from the chosen quality (best quality first —
- * the ladder only goes as low as the target forces), so the delivered
- * file is the best-quality version that fits the target. Advanced
+ * AND the DPI down in fine steps from the chosen settings (best
+ * quality first — the ladder only goes as low as the target forces),
+ * so the delivered file is the best-quality version that fits the
+ * target (aimed 2 KB under it, Pi7 safety margin). Advanced
  * options: strip metadata (info dict + page thumbnails) and convert
  * embedded images to grayscale. NOT built (not feasible in-browser
  * with pdf-lib): removing embedded fonts (un-embedding breaks text
@@ -58,6 +59,8 @@
  * storage, no DOM — except the canvas image pass, which is guarded.
  */
 
+import { effectiveTargetBytes } from './targetSize';
+
 export type PdfCompressionLevel = 'lossless' | 'light' | 'balanced' | 'strong';
 export type PdfCompressPreset = 'email' | 'web' | 'print';
 
@@ -93,11 +96,11 @@ export const PDF_COMPRESS_PRESETS: Record<
   print: { level: 'light', imageQuality: 0.85, maxDpi: 300, labelBn: 'প্রিন্ট মান', labelEn: 'Print quality' },
 };
 
-/** Default settings — the pre-existing behaviour (Balanced / Web). */
+/** Default settings — Light / Print (7 Dec 2026, owner order: Pi7-like, quality first). The old Balanced default (0.7 / 150 DPI) visibly degraded images; Light keeps print quality (0.85 / 300 DPI) while still shrinking the file. */
 export const DEFAULT_COMPRESS_SETTINGS: PdfCompressSettings = {
-  level: 'balanced',
-  imageQuality: PDF_COMPRESSION_LEVELS.balanced.imageQuality,
-  maxDpi: PDF_COMPRESSION_LEVELS.balanced.maxDpi,
+  level: 'light',
+  imageQuality: PDF_COMPRESSION_LEVELS.light.imageQuality,
+  maxDpi: PDF_COMPRESSION_LEVELS.light.maxDpi,
 };
 
 export function clampQuality(q: number): number {
@@ -115,7 +118,7 @@ export function clampDpi(dpi: number): number {
  * Manual overrides win; everything is clamped to sane ranges.
  */
 export function resolveCompressSettings(
-  level: PdfCompressionLevel = 'balanced',
+  level: PdfCompressionLevel = 'light',
   overrides: { imageQuality?: number; maxDpi?: number } = {},
 ): PdfCompressSettings {
   const base = PDF_COMPRESSION_LEVELS[level] ?? PDF_COMPRESSION_LEVELS.balanced;
@@ -147,6 +150,30 @@ export function targetQualitySteps(startQuality: number): number[] {
     if (steps.length >= 6) break;
   }
   return steps;
+}
+
+/**
+ * Target-size ladder (7 Dec 2026, P1-1): quality AND DPI step down
+ * together. Quality alone cannot reach tight targets — the images
+ * stay large even at q0.1 when they are still 300 DPI, and DPI is
+ * the bigger lever (a 300 DPI photo has ~17x the pixels of a 72 DPI
+ * one). DPI follows the level thresholds: above 0.7 keeps the start
+ * DPI (Light), 0.6–0.7 drops to 150 (Balanced), 0.5 and below drops
+ * to 72 (Strong); DPI never rises above the start DPI. Pure.
+ * Hand-check (0.85, 300): (0.85,300) (0.8,300) (0.7,150) (0.6,150)
+ * (0.5,72) (0.4,72). Hand-check (0.7, 150): (0.7,150) (0.6,150)
+ * (0.5,72) (0.4,72) (0.3,72) (0.2,72).
+ */
+export function targetLadderSteps(
+  startQuality: number,
+  startDpi: number,
+): Array<{ imageQuality: number; maxDpi: number }> {
+  const start = clampDpi(startDpi);
+  return targetQualitySteps(startQuality).map((imageQuality) => ({
+    imageQuality,
+    maxDpi:
+      imageQuality > 0.7 ? start : imageQuality > 0.5 ? Math.min(start, 150) : Math.min(start, 72),
+  }));
 }
 
 export interface PdfCompressOptions {
@@ -563,7 +590,7 @@ async function compressOnce(
  * plain re-save only — no image is re-encoded, so quality and
  * selectable text are untouched.
  *
- * Default = Balanced (the pre-existing behaviour). Never returns a
+ * Default = Light (quality first, Pi7-like — owner order 7 Dec 2026). Never returns a
  * file bigger than the input — when nothing saves, the ORIGINAL blob
  * is returned with savedPercent 0.
  *
@@ -574,7 +601,7 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
     throw new Error('compressPdf needs a non-empty PDF file');
   }
   const originalBytes = pdf.size;
-  const settings = resolveCompressSettings(options.level ?? 'balanced', {
+  const settings = resolveCompressSettings(options.level ?? 'light', {
     imageQuality: options.imageQuality,
     maxDpi: options.maxDpi,
   });
@@ -595,22 +622,30 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
 
   const qualities =
     settings.level === 'lossless'
-      ? [1] // Lossless: one plain re-save; no quality ladder to walk.
+      ? [{ imageQuality: 1, maxDpi: settings.maxDpi }] // Lossless: one plain re-save; no ladder to walk.
       : targetBytes === null
-        ? [settings.imageQuality]
-        : targetQualitySteps(settings.imageQuality);
+        ? [{ imageQuality: settings.imageQuality, maxDpi: settings.maxDpi }]
+        : targetLadderSteps(settings.imageQuality, settings.maxDpi);
   const advanced: AdvancedCompressOptions = {
     stripMetadata: options.stripMetadata === true,
     grayscale: options.grayscale === true,
     lossless: settings.level === 'lossless',
   };
+  // Aim 2 KB under the named target (Pi7 safety margin, shared
+  // helper); targetMet is still reported against the named target.
+  const effectiveTarget = targetBytes === null ? null : effectiveTargetBytes(targetBytes);
   let best: CompressOnceResult | null = null;
   let attempts = 0;
-  for (const quality of qualities) {
+  for (const step of qualities) {
     attempts += 1;
-    const attempt = await compressOnce(pdfBytes, { ...settings, imageQuality: quality }, pdfLib, advanced);
+    const attempt = await compressOnce(
+      pdfBytes,
+      { ...settings, imageQuality: step.imageQuality, maxDpi: step.maxDpi },
+      pdfLib,
+      advanced,
+    );
     if (!best || attempt.blob.size < best.blob.size) best = attempt;
-    if (targetBytes !== null && attempt.blob.size <= targetBytes) break;
+    if (effectiveTarget !== null && attempt.blob.size <= effectiveTarget) break;
   }
   const winner = best as CompressOnceResult;
   const targetMet = targetBytes === null ? null : winner.blob.size <= targetBytes;
