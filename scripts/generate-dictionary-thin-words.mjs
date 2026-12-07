@@ -55,7 +55,7 @@ export function computeThinWords() {
   const cefr = new Set(
     cefrRows.filter((r) => typeof r?.level === 'string').map((r) => r.w.toLowerCase()),
   );
-  const bnEx = wordsWith(['bn-examples-batch-01.json', 'bn-examples-batch-02.json', 'bn-examples-batch-03.json', 'bn-examples-batch-04.json', 'bn-examples-batch-05.json', 'bn-examples-batch-06.json', 'bn-examples-batch-07.json', 'bn-examples-batch-08.json', 'bn-examples-batch-09.json', 'bn-examples-batch-10.json', 'bn-examples-batch-11.json', 'bn-examples-batch-12.json', 'bn-examples-batch-13.json', 'bn-examples-batch-14.json', 'bn-examples-batch-15.json']);
+  const bnEx = wordsWith(['bn-examples-batch-01.json', 'bn-examples-batch-02.json', 'bn-examples-batch-03.json', 'bn-examples-batch-04.json', 'bn-examples-batch-05.json', 'bn-examples-batch-06.json', 'bn-examples-batch-07.json', 'bn-examples-batch-08.json', 'bn-examples-batch-09.json', 'bn-examples-batch-10.json', 'bn-examples-batch-11.json', 'bn-examples-batch-12.json', 'bn-examples-batch-13.json', 'bn-examples-batch-14.json', 'bn-examples-batch-15.json', 'bn-examples-batch-16.json']);
   const fam = wordsWith(['word-family-batch-01.json', 'word-family-batch-02.json']);
 
   const thin = [];

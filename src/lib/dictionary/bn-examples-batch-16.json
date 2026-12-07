@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি নিশ্চিত যে সে আসবে।",
+    "checkedAt": "2026-12-07",
+    "ex": "I am certain he will come.",
+    "status": "ai-translated",
+    "w": "certain"
+  },
+  {
+    "bn": "পানি স্বচ্ছ এবং পরিষ্কার।",
+    "checkedAt": "2026-12-07",
+    "ex": "The water is clear and clean.",
+    "status": "ai-translated",
+    "w": "clear"
+  },
+  {
+    "bn": "আপনার উত্তরটি সঠিক।",
+    "checkedAt": "2026-12-07",
+    "ex": "Your answer is correct.",
+    "status": "ai-translated",
+    "w": "correct"
+  },
+  {
+    "bn": "আজ তাপমাত্রা ৩০ ডিগ্রি।",
+    "checkedAt": "2026-12-07",
+    "ex": "The temperature is 30 degrees today.",
+    "status": "ai-translated",
+    "w": "degree"
+  },
+  {
+    "bn": "দাম এখন দ্বিগুণ।",
+    "checkedAt": "2026-12-07",
+    "ex": "The price is double now.",
+    "status": "ai-translated",
+    "w": "double"
+  },
+  {
+    "bn": "এটি চূড়ান্ত পরীক্ষা।",
+    "checkedAt": "2026-12-07",
+    "ex": "This is the final exam.",
+    "status": "ai-translated",
+    "w": "final"
+  },
+  {
+    "bn": "সে একটি বিদেশি ভাষা শেখে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He learns a foreign language.",
+    "status": "ai-translated",
+    "w": "foreign"
+  },
+  {
+    "bn": "মানবদেহের বিশ্রাম প্রয়োজন।",
+    "checkedAt": "2026-12-07",
+    "ex": "The human body needs rest.",
+    "status": "ai-translated",
+    "w": "human"
+  },
+  {
+    "bn": "ডানা ছাড়া ওড়া অসম্ভব।",
+    "checkedAt": "2026-12-07",
+    "ex": "It is impossible to fly without wings.",
+    "status": "ai-translated",
+    "w": "impossible"
+  },
+  {
+    "bn": "এটি একটি বড় সমস্যা।",
+    "checkedAt": "2026-12-07",
+    "ex": "This is a major problem.",
+    "status": "ai-translated",
+    "w": "major"
+  },
+  {
+    "bn": "পড়ালেখা মানসিক স্বাস্থ্যের জন্য ভালো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Reading is good for mental health.",
+    "status": "ai-translated",
+    "w": "mental"
+  },
+  {
+    "bn": "এটি কেবল একটি ছোট ভুল।",
+    "checkedAt": "2026-12-07",
+    "ex": "It is only a minor mistake.",
+    "status": "ai-translated",
+    "w": "minor"
+  },
+  {
+    "bn": "ঢাকা একটি আধুনিক শহর।",
+    "checkedAt": "2026-12-07",
+    "ex": "Dhaka is a modern city.",
+    "status": "ai-translated",
+    "w": "modern"
+  },
+  {
+    "bn": "দয়া করে এক মুহূর্ত অপেক্ষা করুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Wait a moment, please.",
+    "status": "ai-translated",
+    "w": "moment"
+  },
+  {
+    "bn": "সবসময় সত্য কথা বলো; এটি একটি নৈতিক কর্তব্য।",
+    "checkedAt": "2026-12-07",
+    "ex": "Always speak the truth; it is a moral duty.",
+    "status": "ai-translated",
+    "w": "moral"
+  },
+  {
+    "bn": "বনটি একটি প্রাকৃতিক স্থান।",
+    "checkedAt": "2026-12-07",
+    "ex": "The forest is a natural place.",
+    "status": "ai-translated",
+    "w": "natural"
+  },
+  {
+    "bn": "আমরা দুপুরে খাবার খাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We eat lunch at noon.",
+    "status": "ai-translated",
+    "w": "noon"
+  },
+  {
+    "bn": "শারীরিক ব্যায়াম আমাদের সুস্থ রাখে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Physical exercise keeps us healthy.",
+    "status": "ai-translated",
+    "w": "physical"
+  },
+  {
+    "bn": "তিনি প্রতিদিন রাজনৈতিক খবর পড়েন।",
+    "checkedAt": "2026-12-07",
+    "ex": "He reads political news every day.",
+    "status": "ai-translated",
+    "w": "political"
+  },
+  {
+    "bn": "এটি একটি বেসরকারি স্কুল।",
+    "checkedAt": "2026-12-07",
+    "ex": "This is a private school.",
+    "status": "ai-translated",
+    "w": "private"
+  },
+  {
+    "bn": "ঈদ একটি ধর্মীয় উৎসব।",
+    "checkedAt": "2026-12-07",
+    "ex": "Eid is a religious festival.",
+    "status": "ai-translated",
+    "w": "religious"
+  },
+  {
+    "bn": "আমার একটি মাত্র কলম আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "I have a single pen.",
+    "status": "ai-translated",
+    "w": "single"
+  },
+  {
+    "bn": "আমাদের অনেক সামাজিক দায়িত্ব রয়েছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "We have many social duties.",
+    "status": "ai-translated",
+    "w": "social"
+  },
+  {
+    "bn": "শুক্রবার আমাদের সাপ্তাহিক ছুটির দিন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Friday is our weekly holiday.",
+    "status": "ai-translated",
+    "w": "weekly"
+  },
+  {
+    "bn": "উত্তরটি ভুল।",
+    "checkedAt": "2026-12-07",
+    "ex": "The answer is wrong.",
+    "status": "ai-translated",
+    "w": "wrong"
+  }
+]

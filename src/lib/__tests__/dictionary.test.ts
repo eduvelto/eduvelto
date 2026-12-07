@@ -164,14 +164,14 @@ describe('dictionary lib — lookup and routes', () => {
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
     const routes = dictionaryRoutes();
     const prerendered = dictionaryPrerenderRoutes();
-    // 934 complete words at the 7 Dec 2026 thin count (5,861 thin of
+    // 959 complete words at the 7 Dec 2026 thin count (5,836 thin of
     // 6,795) after the ranking-push Bangla-examples batch-03 (+25),
     // batch-04 (+25), batch-05 (+25), batch-06 (+25), batch-07 (+25),
-    // batch-08 (+25), batch-09 (+25), batch-10 (+25), batch-11 (+25), batch-12 (+25), batch-13 (+25), batch-14 (+25) and batch-15 (+25) lifted 325 words
+    // batch-08 (+25), batch-09 (+25), batch-10 (+25), batch-11 (+25), batch-12 (+25), batch-13 (+25), batch-14 (+25), batch-15 (+25) and batch-16 (+25) lifted 350 words
     // out of the thin set; the number grows as enrichment batches lift words
     // out of the thin set — update this (and prerender.test.ts) when it
     // moves. The render split must match the prerender script exactly.
-    expect(prerendered).toHaveLength(934);
+    expect(prerendered).toHaveLength(959);
     expect(new Set(prerendered).size).toBe(prerendered.length);
     for (const route of prerendered) expect(routes).toContain(route);
     // Complete words (4–5 of the 5 enrichment fields) are rendered.
@@ -217,6 +217,9 @@ describe('dictionary lib — lookup and routes', () => {
     // Batch-15 words (ranking push batch 13, 7 Dec 2026) left the thin set.
     expect(prerendered).toContain('/dictionary/tuesday');
     expect(prerendered).toContain('/dictionary/free');
+    // Batch-16 words (ranking push batch 14, 7 Dec 2026) left the thin set.
+    expect(prerendered).toContain('/dictionary/certain');
+    expect(prerendered).toContain('/dictionary/natural');
     // Thin words (missing >= 2 fields) are NOT rendered — they stay
     // sitemap-only. The old cap examples (color, complicate) and the
     // unshadowed word pages (academic, specialized, submit) are all
