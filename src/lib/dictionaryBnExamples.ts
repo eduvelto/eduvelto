@@ -18,7 +18,8 @@
 // ranking push batch 17; batch-20 added 7 Dec 2026,
 // ranking push batch 18; batch-21 added 7 Dec 2026,
 // ranking push batch 19; batch-22 added 7 Dec 2026,
-// ranking push batch 20).
+// ranking push batch 20; batch-23 added 7 Dec 2026,
+// ranking push batch 21).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
 // + bn-examples-batch-03.json + bn-examples-batch-04.json
@@ -30,8 +31,9 @@
 // + bn-examples-batch-15.json + bn-examples-batch-16.json
 // + bn-examples-batch-17.json + bn-examples-batch-18.json
 // + bn-examples-batch-19.json + bn-examples-batch-20.json
-// + bn-examples-batch-21.json + bn-examples-batch-22.json).
-// They cover ONLY the 625 words below — one Bangla translation per word,
+// + bn-examples-batch-21.json + bn-examples-batch-22.json
+// + bn-examples-batch-23.json).
+// They cover ONLY the 650 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -123,6 +125,12 @@
 // 3 corrected by the verifier — see
 // render-check-2026-12-07-ranking-dictionary-batch20/). Adding the example
 // lifts each of the 25 out of the thin set (missing 2 -> missing 1).
+// Batch 23: the next 25 most frequent words-batch-01 words missing exactly 2
+// enrichment fields incl. the Bangla example (7 Dec 2026, ranking push
+// batch 21; Gemini proxy, 5 calls of 5 words, all 200; 23 verified clean,
+// 2 corrected by the verifier — see
+// render-check-2026-12-07-ranking-dictionary-batch21/). Adding the example
+// lifts each of the 25 out of the thin set (missing 2 -> missing 1).
 // NOTE (batch-02): only 'abandon' of its 25 is in the verified-words set
 // so far; the other 24 translations were verified against their seed
 // example by the agent — status stays 'ai-translated', never presented as
@@ -134,6 +142,8 @@
 // (bn-examples-batch-21, 7 Dec 2026, ranking push batch 19).
 // 'ballet', 'battlefield' and 'beer' of batch-22's 25 ARE in the verified-words set
 // (bn-examples-batch-22, 7 Dec 2026, ranking push batch 20).
+// 'betray' and 'brave' of batch-23's 25 ARE in the verified-words set
+// (bn-examples-batch-23, 7 Dec 2026, ranking push batch 21).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -163,6 +173,7 @@ import BN_EXAMPLES_BATCH_19 from './dictionary/bn-examples-batch-19.json';
 import BN_EXAMPLES_BATCH_20 from './dictionary/bn-examples-batch-20.json';
 import BN_EXAMPLES_BATCH_21 from './dictionary/bn-examples-batch-21.json';
 import BN_EXAMPLES_BATCH_22 from './dictionary/bn-examples-batch-22.json';
+import BN_EXAMPLES_BATCH_23 from './dictionary/bn-examples-batch-23.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -200,6 +211,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_20 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_21 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_22 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_23 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
