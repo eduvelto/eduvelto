@@ -1,0 +1,1926 @@
+[
+ {
+  "id": "JOBQ-S209",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "মানবদেহে রক্ত সঞ্চালনের কাজ করে কোন অঙ্গ?",
+  "options": [
+   "যকৃৎ",
+   "হৃৎপিণ্ড",
+   "ফুসফুস",
+   "বৃক্ক"
+  ],
+  "correct_index": 1,
+  "correct_answer": "হৃৎপিণ্ড",
+  "explanation": "হৃৎপিণ্ড পাম্পের মতো কাজ করে সারা দেহে রক্ত পৌঁছে দেয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S210",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "মানবদেহের সবচেয়ে বড় অস্থি কোনটি?",
+  "options": [
+   "ফিমার",
+   "হিউমেরাস",
+   "টিবিয়া",
+   "মেরুদণ্ডের কশেরুকা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "ফিমার",
+  "explanation": "ঊরুর হাড় ফিমার মানবদেহের সবচেয়ে বড় ও শক্ত অস্থি।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S211",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "medium",
+  "question": "মানবদেহের সবচেয়ে ছোট হাড় কোনটি?",
+  "options": [
+   "ম্যালিয়াস",
+   "ইনকাস",
+   "স্টেপিস",
+   "কণ্ঠাস্থি"
+  ],
+  "correct_index": 2,
+  "correct_answer": "স্টেপিস",
+  "explanation": "কানের ভেতরের স্টেপিস হাড় মানবদেহের সবচেয়ে ছোট হাড়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S212",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা কত?",
+  "options": [
+   "৯৬° ফারেনহাইট",
+   "৯৮.৪° ফারেনহাইট",
+   "১০০° ফারেনহাইট",
+   "১০২° ফারেনহাইট"
+  ],
+  "correct_index": 1,
+  "correct_answer": "৯৮.৪° ফারেনহাইট",
+  "explanation": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা ৯৮.৪° ফারেনহাইট বা ৩৭° সেলসিয়াস।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S213",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "ফুসফুসের প্রধান কাজ কী?",
+  "options": [
+   "রক্ত তৈরি করা",
+   "দেহের তাপ নিয়ন্ত্রণ করা",
+   "খাদ্য হজম করা",
+   "অক্সিজেন গ্রহণ ও কার্বন ডাই-অক্সাইড ত্যাগ করা"
+  ],
+  "correct_index": 3,
+  "correct_answer": "অক্সিজেন গ্রহণ ও কার্বন ডাই-অক্সাইড ত্যাগ করা",
+  "explanation": "ফুসফুস শ্বাস-প্রশ্বাসের মাধ্যমে বাতাস থেকে অক্সিজেন নেয় ও কার্বন ডাই-অক্সাইড ছাড়ে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S214",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "বৃক্কের প্রধান কাজ কী?",
+  "options": [
+   "রক্ত থেকে বর্জ্য ছেঁকে প্রস্রাব তৈরি করা",
+   "খাদ্য হজম করা",
+   "হরমোন তৈরি করা",
+   "রক্ত সঞ্চালন করা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "রক্ত থেকে বর্জ্য ছেঁকে প্রস্রাব তৈরি করা",
+  "explanation": "বৃক্ক রক্ত থেকে বর্জ্য পদার্থ ছেঁকে প্রস্রাব তৈরি করে দেহ থেকে বের করে দেয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S215",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "প্রাপ্তবয়স্ক মানুষের মুখে কয়টি স্থায়ী দাঁত থাকে?",
+  "options": [
+   "২৮টি",
+   "৩০টি",
+   "৩২টি",
+   "৩৪টি"
+  ],
+  "correct_index": 2,
+  "correct_answer": "৩২টি",
+  "explanation": "প্রাপ্তবয়স্ক মানুষের মুখে স্থায়ী দাঁত থাকে ৩২টি।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S216",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "দেহের ভারসাম্য রক্ষা করে মস্তিষ্কের কোন অংশ?",
+  "options": [
+   "গুরুমস্তিষ্ক",
+   "মেডুলা অবলংগাটা",
+   "থ্যালামাস",
+   "লঘুমস্তিষ্ক"
+  ],
+  "correct_index": 3,
+  "correct_answer": "লঘুমস্তিষ্ক",
+  "explanation": "লঘুমস্তিষ্ক দেহের ভারসাম্য ও চলাফেরার সমন্বয় রক্ষা করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S217",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "medium",
+  "question": "রক্তচাপ মাপার যন্ত্রের নাম কী?",
+  "options": [
+   "ব্যারোমিটার",
+   "থার্মোমিটার",
+   "স্ফিগমোম্যানোমিটার",
+   "স্টেথোস্কোপ"
+  ],
+  "correct_index": 2,
+  "correct_answer": "স্ফিগমোম্যানোমিটার",
+  "explanation": "স্ফিগমোম্যানোমিটার দিয়ে রক্তচাপ মাপা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S218",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মানবদেহ",
+  "difficulty": "easy",
+  "question": "মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?",
+  "options": [
+   "ত্বক",
+   "যকৃৎ",
+   "হৃৎপিণ্ড",
+   "ফুসফুস"
+  ],
+  "correct_index": 0,
+  "correct_answer": "ত্বক",
+  "explanation": "ত্বক মানবদেহের সবচেয়ে বড় অঙ্গ; এটি দেহকে বাইরের আঘাত থেকে রক্ষা করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S219",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "সালোকসংশ্লেষণে উদ্ভিদকে সাহায্য করে কোন রঞ্জক পদার্থ?",
+  "options": [
+   "জ্যান্থোফিল",
+   "অ্যান্থোসায়ানিন",
+   "ক্যারোটিন",
+   "ক্লোরোফিল"
+  ],
+  "correct_index": 3,
+  "correct_answer": "ক্লোরোফিল",
+  "explanation": "পাতার সবুজ রঞ্জক ক্লোরোফিল সূর্যের আলো শোষণ করে সালোকসংশ্লেষণে সাহায্য করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S220",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "উদ্ভিদের কোন অংশে খাদ্য তৈরি হয়?",
+  "options": [
+   "ফুলে",
+   "মূলে",
+   "কাণ্ডে",
+   "পাতায়"
+  ],
+  "correct_index": 3,
+  "correct_answer": "পাতায়",
+  "explanation": "উদ্ভিদের পাতায় ক্লোরোফিল থাকে, তাই পাতাতেই সালোকসংশ্লেষণে খাদ্য তৈরি হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S221",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "বীজ থেকে নতুন চারা গজানোর প্রক্রিয়াকে কী বলে?",
+  "options": [
+   "অঙ্কুরোদগম",
+   "সালোকসংশ্লেষণ",
+   "পরাগায়ণ",
+   "শ্বসন"
+  ],
+  "correct_index": 0,
+  "correct_answer": "অঙ্কুরোদগম",
+  "explanation": "উপযুক্ত পরিবেশে বীজ থেকে নতুন চারা গজানোকে অঙ্কুরোদগম বলে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S222",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "ফুলের কোন অংশ থেকে ফল তৈরি হয়?",
+  "options": [
+   "পুংকেশর থেকে",
+   "বৃতি থেকে",
+   "পাপড়ি থেকে",
+   "গর্ভাশয় থেকে"
+  ],
+  "correct_index": 3,
+  "correct_answer": "গর্ভাশয় থেকে",
+  "explanation": "ফুলের গর্ভাশয় নিষেকের পর বড় হয়ে ফলে পরিণত হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S223",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "নিচের কোন উদ্ভিদে ফুল হয় না?",
+  "options": [
+   "আম",
+   "ধান",
+   "জবা",
+   "ফার্ন"
+  ],
+  "correct_index": 3,
+  "correct_answer": "ফার্ন",
+  "explanation": "ফার্ন অপুষ্পক উদ্ভিদ; এতে ফুল হয় না, রেণু দিয়ে বংশবিস্তার করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S224",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "উদ্ভিদ শ্বসনের সময় কোন গ্যাস ত্যাগ করে?",
+  "options": [
+   "কার্বন ডাই-অক্সাইড",
+   "অক্সিজেন",
+   "নাইট্রোজেন",
+   "হাইড্রোজেন"
+  ],
+  "correct_index": 0,
+  "correct_answer": "কার্বন ডাই-অক্সাইড",
+  "explanation": "শ্বসনের সময় উদ্ভিদ অক্সিজেন গ্রহণ করে ও কার্বন ডাই-অক্সাইড ত্যাগ করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S225",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "ক্যাকটাস প্রধানত কোথায় জন্মায়?",
+  "options": [
+   "জলাভূমিতে",
+   "মরুভূমিতে",
+   "পাহাড়ে",
+   "বনে"
+  ],
+  "correct_index": 1,
+  "correct_answer": "মরুভূমিতে",
+  "explanation": "ক্যাকটাস শুষ্ক মরুভূমির উদ্ভিদ; এর কাঁটা পরিবর্তিত পাতা।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S226",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "উদ্ভিদবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "পরাগায়ণ কাকে বলে?",
+  "options": [
+   "বীজ থেকে চারা গজানোকে",
+   "পাতায় খাদ্য তৈরি হওয়াকে",
+   "পরাগরেণু গর্ভমুণ্ডে পৌঁছানোকে",
+   "ফল পাকাকে"
+  ],
+  "correct_index": 2,
+  "correct_answer": "পরাগরেণু গর্ভমুণ্ডে পৌঁছানোকে",
+  "explanation": "ফুলের পরাগরেণু একই বা অন্য ফুলের গর্ভমুণ্ডে পৌঁছানোকে পরাগায়ণ বলে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S227",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "শূন্য মাধ্যমে আলোর গতিবেগ প্রায় কত?",
+  "options": [
+   "৩,০০০ কিমি/সেকেন্ড",
+   "৩০,০০০ কিমি/সেকেন্ড",
+   "৩,০০,০০০ কিমি/সেকেন্ড",
+   "৩০,০০,০০০ কিমি/সেকেন্ড"
+  ],
+  "correct_index": 2,
+  "correct_answer": "৩,০০,০০০ কিমি/সেকেন্ড",
+  "explanation": "শূন্য মাধ্যমে আলোর গতিবেগ প্রায় ৩ লক্ষ কিলোমিটার প্রতি সেকেন্ড।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S228",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "বাতাসে শব্দের গতিবেগ প্রায় কত?",
+  "options": [
+   "১৫০ মিটার/সেকেন্ড",
+   "৩৪৩ মিটার/সেকেন্ড",
+   "১৫০০ মিটার/সেকেন্ড",
+   "৩০০০ মিটার/সেকেন্ড"
+  ],
+  "correct_index": 1,
+  "correct_answer": "৩৪৩ মিটার/সেকেন্ড",
+  "explanation": "সাধারণ তাপমাত্রায় বাতাসে শব্দের গতিবেগ প্রায় ৩৪৩ মিটার প্রতি সেকেন্ড।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S229",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "বিদ্যুৎপ্রবাহ মাপার যন্ত্র কোনটি?",
+  "options": [
+   "ভোল্টমিটার",
+   "ব্যারোমিটার",
+   "অ্যামিটার",
+   "থার্মোমিটার"
+  ],
+  "correct_index": 2,
+  "correct_answer": "অ্যামিটার",
+  "explanation": "অ্যামিটার দিয়ে বর্তনীতে বিদ্যুৎপ্রবাহ মাপা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S230",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "বৈদ্যুতিক বাল্বের ভেতরে কোন গ্যাস ভরা থাকে?",
+  "options": [
+   "আর্গন",
+   "অক্সিজেন",
+   "কার্বন ডাই-অক্সাইড",
+   "হাইড্রোজেন"
+  ],
+  "correct_index": 0,
+  "correct_answer": "আর্গন",
+  "explanation": "বাল্বের ভেতরে নিষ্ক্রিয় গ্যাস আর্গন ভরা থাকে, যাতে ফিলামেন্ট পুড়ে না যায়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S231",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "medium",
+  "question": "পানির ঘনত্ব সবচেয়ে বেশি হয় কত ডিগ্রি সেলসিয়াস তাপমাত্রায়?",
+  "options": [
+   "০° সেলসিয়াস",
+   "৪° সেলসিয়াস",
+   "১০° সেলসিয়াস",
+   "১০০° সেলসিয়াস"
+  ],
+  "correct_index": 1,
+  "correct_answer": "৪° সেলসিয়াস",
+  "explanation": "৪° সেলসিয়াস তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি থাকে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S232",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "সূর্যের আলো পৃথিবীতে পৌঁছাতে প্রায় কত সময় লাগে?",
+  "options": [
+   "প্রায় ১ মিনিট",
+   "প্রায় ১ ঘণ্টা",
+   "প্রায় ৮ মিনিট",
+   "প্রায় ১ দিন"
+  ],
+  "correct_index": 2,
+  "correct_answer": "প্রায় ৮ মিনিট",
+  "explanation": "সূর্য থেকে আলো পৃথিবীতে আসতে প্রায় ৮ মিনিট ২০ সেকেন্ড সময় লাগে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S233",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "রংধনু সৃষ্টি হয় কীভাবে?",
+  "options": [
+   "আলোর প্রতিসরণ ও বিচ্ছুরণে",
+   "আলোর প্রতিফলনে",
+   "আলোর শোষণে",
+   "চাঁদের আলোতে"
+  ],
+  "correct_index": 0,
+  "correct_answer": "আলোর প্রতিসরণ ও বিচ্ছুরণে",
+  "explanation": "বৃষ্টির ফোঁটায় সূর্যের আলো প্রতিসরিত হয়ে সাত রঙে ভেঙে গেলে রংধনু দেখা যায়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S234",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পদার্থবিজ্ঞান",
+  "difficulty": "easy",
+  "question": "তাপের এসআই একক কোনটি?",
+  "options": [
+   "ক্যালরি",
+   "ওয়াট",
+   "নিউটন",
+   "জুল"
+  ],
+  "correct_index": 3,
+  "correct_answer": "জুল",
+  "explanation": "তাপ এক ধরনের শক্তি, তাই তাপের এসআই একক জুল।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S235",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "easy",
+  "question": "পানির রাসায়নিক সংকেত কোনটি?",
+  "options": [
+   "CO₂",
+   "H₂O",
+   "O₂",
+   "NaCl"
+  ],
+  "correct_index": 1,
+  "correct_answer": "H₂O",
+  "explanation": "পানির এক অণুতে দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু থাকে, তাই সংকেত H₂O।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S236",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "easy",
+  "question": "খাবার লবণের রাসায়নিক নাম কী?",
+  "options": [
+   "সোডিয়াম ক্লোরাইড",
+   "পটাশিয়াম ক্লোরাইড",
+   "ক্যালসিয়াম কার্বনেট",
+   "সোডিয়াম বাইকার্বনেট"
+  ],
+  "correct_index": 0,
+  "correct_answer": "সোডিয়াম ক্লোরাইড",
+  "explanation": "খাবার লবণ সোডিয়াম ও ক্লোরিনের যৌগ, এর রাসায়নিক নাম সোডিয়াম ক্লোরাইড।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S237",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "easy",
+  "question": "অ্যাসিড জাতীয় পদার্থের স্বাদ কেমন হয়?",
+  "options": [
+   "মিষ্টি",
+   "তেতো",
+   "লবণাক্ত",
+   "টক"
+  ],
+  "correct_index": 3,
+  "correct_answer": "টক",
+  "explanation": "লেবুর রসের মতো অ্যাসিড জাতীয় পদার্থের স্বাদ টক হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S238",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "medium",
+  "question": "সাবান তৈরিতে ব্যবহৃত ক্ষার কোনটি?",
+  "options": [
+   "সোডিয়াম হাইড্রক্সাইড",
+   "হাইড্রোক্লোরিক অ্যাসিড",
+   "ক্যালসিয়াম কার্বনেট",
+   "সোডিয়াম ক্লোরাইড"
+  ],
+  "correct_index": 0,
+  "correct_answer": "সোডিয়াম হাইড্রক্সাইড",
+  "explanation": "তেল বা চর্বির সঙ্গে সোডিয়াম হাইড্রক্সাইড মিশিয়ে সাবান তৈরি করা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S239",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "medium",
+  "question": "বেকিং সোডার রাসায়নিক নাম কী?",
+  "options": [
+   "সোডিয়াম কার্বনেট",
+   "সোডিয়াম বাইকার্বনেট",
+   "ক্যালসিয়াম কার্বনেট",
+   "সোডিয়াম ক্লোরাইড"
+  ],
+  "correct_index": 1,
+  "correct_answer": "সোডিয়াম বাইকার্বনেট",
+  "explanation": "বেকিং সোডার রাসায়নিক নাম সোডিয়াম বাইকার্বনেট।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S240",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "রসায়ন",
+  "difficulty": "easy",
+  "question": "লোহায় মরিচা ধরে কেন?",
+  "options": [
+   "সূর্যের আলোতে",
+   "ঠান্ডায়",
+   "অক্সিজেন ও পানির সংস্পর্শে",
+   "মাটির নিচে থাকলে"
+  ],
+  "correct_index": 2,
+  "correct_answer": "অক্সিজেন ও পানির সংস্পর্শে",
+  "explanation": "লোহা বাতাসের অক্সিজেন ও পানির সংস্পর্শে এসে জারিত হয়ে মরিচা ধরে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S241",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মহাকাশ",
+  "difficulty": "easy",
+  "question": "সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?",
+  "options": [
+   "শুক্র",
+   "বুধ",
+   "পৃথিবী",
+   "মঙ্গল"
+  ],
+  "correct_index": 1,
+  "correct_answer": "বুধ",
+  "explanation": "সৌরজগতে সূর্যের সবচেয়ে কাছের গ্রহ বুধ।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S242",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মহাকাশ",
+  "difficulty": "easy",
+  "question": "সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?",
+  "options": [
+   "শনি",
+   "মঙ্গল",
+   "নেপচুন",
+   "বৃহস্পতি"
+  ],
+  "correct_index": 3,
+  "correct_answer": "বৃহস্পতি",
+  "explanation": "বৃহস্পতি সৌরজগতের সবচেয়ে বড় গ্রহ।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S243",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মহাকাশ",
+  "difficulty": "easy",
+  "question": "পৃথিবী সূর্যের চারদিকে একবার ঘুরতে কত সময় নেয়?",
+  "options": [
+   "৩৬৫ দিন",
+   "৩০ দিন",
+   "২৮ দিন",
+   "২৪ ঘণ্টা"
+  ],
+  "correct_index": 0,
+  "correct_answer": "৩৬৫ দিন",
+  "explanation": "পৃথিবী সূর্যের চারদিকে একবার ঘুরতে প্রায় ৩৬৫ দিন সময় নেয়, তাই এক বছর হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S244",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মহাকাশ",
+  "difficulty": "easy",
+  "question": "দিন-রাত হয় কেন?",
+  "options": [
+   "পৃথিবীর বার্ষিক গতির জন্য",
+   "পৃথিবীর আহ্নিক গতির জন্য",
+   "চাঁদের গতির জন্য",
+   "সূর্যের গতির জন্য"
+  ],
+  "correct_index": 1,
+  "correct_answer": "পৃথিবীর আহ্নিক গতির জন্য",
+  "explanation": "পৃথিবী নিজ অক্ষের চারদিকে ঘোরে বলে দিন-রাত হয়; একে আহ্নিক গতি বলে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S245",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "মহাকাশ",
+  "difficulty": "easy",
+  "question": "কোন গ্রহকে লাল গ্রহ বলা হয়?",
+  "options": [
+   "বুধ",
+   "শুক্র",
+   "মঙ্গল",
+   "বৃহস্পতি"
+  ],
+  "correct_index": 2,
+  "correct_answer": "মঙ্গল",
+  "explanation": "মঙ্গল গ্রহের মাটি লালচে বলে একে লাল গ্রহ বলা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S246",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পরিবেশ",
+  "difficulty": "easy",
+  "question": "বায়ু দূষণের প্রধান কারণ কী?",
+  "options": [
+   "গাছ লাগানো",
+   "বৃষ্টি",
+   "সূর্যের আলো",
+   "যানবাহন ও কলকারখানার ধোঁয়া"
+  ],
+  "correct_index": 3,
+  "correct_answer": "যানবাহন ও কলকারখানার ধোঁয়া",
+  "explanation": "যানবাহন ও কলকারখানা থেকে বের হওয়া ধোঁয়া বায়ু দূষণের প্রধান কারণ।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S247",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পরিবেশ",
+  "difficulty": "easy",
+  "question": "গাছ লাগানো পরিবেশের জন্য কেন জরুরি?",
+  "options": [
+   "গাছ ছায়া দেয় বলে",
+   "গাছ অক্সিজেন দেয় ও পরিবেশের ভারসাম্য রক্ষা করে",
+   "গাছে ফল ধরে বলে",
+   "গাছ কাঠ দেয় বলে"
+  ],
+  "correct_index": 1,
+  "correct_answer": "গাছ অক্সিজেন দেয় ও পরিবেশের ভারসাম্য রক্ষা করে",
+  "explanation": "গাছ অক্সিজেন ছাড়ে, কার্বন ডাই-অক্সাইড শোষণ করে ও পরিবেশের ভারসাম্য রক্ষা করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S248",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পরিবেশ",
+  "difficulty": "easy",
+  "question": "প্লাস্টিক পরিবেশের জন্য ক্ষতিকর কেন?",
+  "options": [
+   "প্লাস্টিক হালকা বলে",
+   "প্লাস্টিক রঙিন বলে",
+   "প্লাস্টিক সহজে পচে না বলে",
+   "প্লাস্টিক সস্তা বলে"
+  ],
+  "correct_index": 2,
+  "correct_answer": "প্লাস্টিক সহজে পচে না বলে",
+  "explanation": "প্লাস্টিক মাটিতে সহজে পচে না বলে মাটি ও পরিবেশ দূষিত হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S249",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পরিবেশ",
+  "difficulty": "easy",
+  "question": "মেঘ তৈরি হয় কীভাবে?",
+  "options": [
+   "পানি বাষ্পীভূত হয়ে ঘনীভূত হলে",
+   "বাতাস গরম হলে",
+   "সূর্য ডুবলে",
+   "বৃষ্টি হলে"
+  ],
+  "correct_index": 0,
+  "correct_answer": "পানি বাষ্পীভূত হয়ে ঘনীভূত হলে",
+  "explanation": "জলাশয়ের পানি বাষ্প হয়ে উপরে উঠে ঠান্ডায় ঘনীভূত হয়ে মেঘ তৈরি করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S250",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পুষ্টি",
+  "difficulty": "easy",
+  "question": "কোন ভিটামিনের অভাবে বেরিবেরি রোগ হয়?",
+  "options": [
+   "ভিটামিন এ",
+   "ভিটামিন সি",
+   "ভিটামিন ডি",
+   "ভিটামিন বি১"
+  ],
+  "correct_index": 3,
+  "correct_answer": "ভিটামিন বি১",
+  "explanation": "ভিটামিন বি১-এর অভাবে বেরিবেরি রোগ হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S251",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পুষ্টি",
+  "difficulty": "easy",
+  "question": "দুধে প্রচুর পরিমাণে কী থাকে?",
+  "options": [
+   "লোহা",
+   "ক্যালসিয়াম",
+   "ভিটামিন সি",
+   "আয়োডিন"
+  ],
+  "correct_index": 1,
+  "correct_answer": "ক্যালসিয়াম",
+  "explanation": "দুধে প্রচুর ক্যালসিয়াম থাকে, যা হাড় ও দাঁত মজবুত করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S252",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পুষ্টি",
+  "difficulty": "easy",
+  "question": "শর্করা জাতীয় খাদ্যের প্রধান কাজ কী?",
+  "options": [
+   "দেহের বৃদ্ধি ঘটানো",
+   "রোগ প্রতিরোধ করা",
+   "দেহে শক্তি সরবরাহ করা",
+   "হাড় মজবুত করা"
+  ],
+  "correct_index": 2,
+  "correct_answer": "দেহে শক্তি সরবরাহ করা",
+  "explanation": "ভাত, রুটির মতো শর্করা জাতীয় খাদ্য দেহে শক্তি জোগায়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S253",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পুষ্টি",
+  "difficulty": "easy",
+  "question": "কোন ফলে ভিটামিন সি সবচেয়ে বেশি থাকে?",
+  "options": [
+   "আমলকীতে",
+   "কলায়",
+   "আপেলে",
+   "আঙুরে"
+  ],
+  "correct_index": 0,
+  "correct_answer": "আমলকীতে",
+  "explanation": "আমলকীতে ভিটামিন সি সবচেয়ে বেশি থাকে; লেবুর চেয়েও অনেক বেশি।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S254",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "পুষ্টি",
+  "difficulty": "easy",
+  "question": "আয়োডিনের অভাবে কোন রোগ হয়?",
+  "options": [
+   "রিকেট",
+   "স্কার্ভি",
+   "রাতকানা",
+   "গলগণ্ড"
+  ],
+  "correct_index": 3,
+  "correct_answer": "গলগণ্ড",
+  "explanation": "আয়োডিনের অভাবে থাইরয়েড গ্রন্থি ফুলে গলগণ্ড রোগ হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S255",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "বায়ুমণ্ডল",
+  "difficulty": "easy",
+  "question": "বাতাসে নাইট্রোজেনের পরিমাণ প্রায় কত?",
+  "options": [
+   "প্রায় ২১%",
+   "প্রায় ৫০%",
+   "প্রায় ৭৮%",
+   "প্রায় ৯০%"
+  ],
+  "correct_index": 2,
+  "correct_answer": "প্রায় ৭৮%",
+  "explanation": "বাতাসে নাইট্রোজেন প্রায় ৭৮% ও অক্সিজেন প্রায় ২১% থাকে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S256",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "বায়ুমণ্ডল",
+  "difficulty": "medium",
+  "question": "বায়ুমণ্ডলের কোন স্তরে আমরা বাস করি?",
+  "options": [
+   "স্ট্র্যাটোস্ফিয়ারে",
+   "ট্রপোস্ফিয়ারে",
+   "মেসোস্ফিয়ারে",
+   "আয়নোস্ফিয়ারে"
+  ],
+  "correct_index": 1,
+  "correct_answer": "ট্রপোস্ফিয়ারে",
+  "explanation": "বায়ুমণ্ডলের সবচেয়ে নিচের স্তর ট্রপোস্ফিয়ার; আমরা এই স্তরেই বাস করি।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S257",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "বায়ুমণ্ডল",
+  "difficulty": "easy",
+  "question": "বাতাসের চাপ মাপার যন্ত্র কোনটি?",
+  "options": [
+   "ব্যারোমিটার",
+   "থার্মোমিটার",
+   "অ্যামিটার",
+   "হাইগ্রোমিটার"
+  ],
+  "correct_index": 0,
+  "correct_answer": "ব্যারোমিটার",
+  "explanation": "ব্যারোমিটার দিয়ে বাতাসের চাপ মাপা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S258",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "প্রাণীজগৎ",
+  "difficulty": "easy",
+  "question": "কোন প্রাণীকে মরুভূমির জাহাজ বলা হয়?",
+  "options": [
+   "ঘোড়াকে",
+   "হাতিকে",
+   "গাধাকে",
+   "উটকে"
+  ],
+  "correct_index": 3,
+  "correct_answer": "উটকে",
+  "explanation": "উট মরুভূমিতে ভার বয়ে চলে বলে একে মরুভূমির জাহাজ বলা হয়।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S259",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "প্রাণীজগৎ",
+  "difficulty": "easy",
+  "question": "কোন প্রাণী ত্বক দিয়ে শ্বাস নেয়?",
+  "options": [
+   "মাছ",
+   "ব্যাঙ",
+   "সাপ",
+   "পাখি"
+  ],
+  "correct_index": 1,
+  "correct_answer": "ব্যাঙ",
+  "explanation": "ব্যাঙ ত্বক দিয়েও শ্বাস নিতে পারে, তাই ভেজা পরিবেশে বেঁচে থাকে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ },
+ {
+  "id": "JOBQ-S260",
+  "exam_canonical": "primary",
+  "subject_canonical": "Mathematics and Daily Science",
+  "subject_slug": "mathematics-daily-science",
+  "topic": "প্রাণীজগৎ",
+  "difficulty": "easy",
+  "question": "মৌমাছি মধু সংগ্রহ করে কোথা থেকে?",
+  "options": [
+   "গাছের পাতা থেকে",
+   "মাটি থেকে",
+   "ফুলের মধু থেকে",
+   "ফল থেকে"
+  ],
+  "correct_index": 2,
+  "correct_answer": "ফুলের মধু থেকে",
+  "explanation": "মৌমাছি ফুলের মধু সংগ্রহ করে মৌচাকে জমিয়ে মধু তৈরি করে।",
+  "source_status": "new-writing",
+  "source_detail": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+  "tags": [
+   "primary",
+   "mathematics",
+   "daily-science"
+  ],
+  "source_stream": "primary",
+  "source_file": "primary-gaps-science-02.json",
+  "applies_to": [
+   "primary"
+  ],
+  "review_verdict": "NEEDS-REVIEW",
+  "review_reason": "Newly written for the Primary Science +52 top-up; key verified by hand-reading against standard Class 6-10 general-science facts (coordinator #9, 7 Dec 2026).",
+  "review_batch": null,
+  "shuffle_required": false,
+  "is_previous_year": false,
+  "exam_year": null
+ }
+]

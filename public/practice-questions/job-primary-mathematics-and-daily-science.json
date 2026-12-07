@@ -6,7 +6,7 @@
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "Mathematics and Daily Science",
   "subjectBn": "গণিত ও দৈনন্দিন বিজ্ঞান",
-  "count": 106,
+  "count": 158,
   "questions": [
     {
       "id": "JOBQ-S130",
@@ -869,6 +869,1410 @@
       "correctLetter": "C",
       "explanation": "লবণ পানিতে দ্রবীভূত হয়ে মিশে যায়।",
       "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S209",
+      "questionText": "মানবদেহে রক্ত সঞ্চালনের কাজ করে কোন অঙ্গ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "যকৃৎ"
+        },
+        {
+          "letter": "B",
+          "text": "হৃৎপিণ্ড"
+        },
+        {
+          "letter": "C",
+          "text": "ফুসফুস"
+        },
+        {
+          "letter": "D",
+          "text": "বৃক্ক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হৃৎপিণ্ড পাম্পের মতো কাজ করে সারা দেহে রক্ত পৌঁছে দেয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S210",
+      "questionText": "মানবদেহের সবচেয়ে বড় অস্থি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফিমার"
+        },
+        {
+          "letter": "B",
+          "text": "হিউমেরাস"
+        },
+        {
+          "letter": "C",
+          "text": "টিবিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "মেরুদণ্ডের কশেরুকা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ঊরুর হাড় ফিমার মানবদেহের সবচেয়ে বড় ও শক্ত অস্থি।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S211",
+      "questionText": "মানবদেহের সবচেয়ে ছোট হাড় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ম্যালিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "ইনকাস"
+        },
+        {
+          "letter": "C",
+          "text": "স্টেপিস"
+        },
+        {
+          "letter": "D",
+          "text": "কণ্ঠাস্থি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কানের ভেতরের স্টেপিস হাড় মানবদেহের সবচেয়ে ছোট হাড়।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S212",
+      "questionText": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯৬° ফারেনহাইট"
+        },
+        {
+          "letter": "B",
+          "text": "৯৮.৪° ফারেনহাইট"
+        },
+        {
+          "letter": "C",
+          "text": "১০০° ফারেনহাইট"
+        },
+        {
+          "letter": "D",
+          "text": "১০২° ফারেনহাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা ৯৮.৪° ফারেনহাইট বা ৩৭° সেলসিয়াস।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S213",
+      "questionText": "ফুসফুসের প্রধান কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রক্ত তৈরি করা"
+        },
+        {
+          "letter": "B",
+          "text": "দেহের তাপ নিয়ন্ত্রণ করা"
+        },
+        {
+          "letter": "C",
+          "text": "খাদ্য হজম করা"
+        },
+        {
+          "letter": "D",
+          "text": "অক্সিজেন গ্রহণ ও কার্বন ডাই-অক্সাইড ত্যাগ করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফুসফুস শ্বাস-প্রশ্বাসের মাধ্যমে বাতাস থেকে অক্সিজেন নেয় ও কার্বন ডাই-অক্সাইড ছাড়ে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S214",
+      "questionText": "বৃক্কের প্রধান কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রক্ত থেকে বর্জ্য ছেঁকে প্রস্রাব তৈরি করা"
+        },
+        {
+          "letter": "B",
+          "text": "খাদ্য হজম করা"
+        },
+        {
+          "letter": "C",
+          "text": "হরমোন তৈরি করা"
+        },
+        {
+          "letter": "D",
+          "text": "রক্ত সঞ্চালন করা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বৃক্ক রক্ত থেকে বর্জ্য পদার্থ ছেঁকে প্রস্রাব তৈরি করে দেহ থেকে বের করে দেয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S215",
+      "questionText": "প্রাপ্তবয়স্ক মানুষের মুখে কয়টি স্থায়ী দাঁত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৮টি"
+        },
+        {
+          "letter": "B",
+          "text": "৩০টি"
+        },
+        {
+          "letter": "C",
+          "text": "৩২টি"
+        },
+        {
+          "letter": "D",
+          "text": "৩৪টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রাপ্তবয়স্ক মানুষের মুখে স্থায়ী দাঁত থাকে ৩২টি।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S216",
+      "questionText": "দেহের ভারসাম্য রক্ষা করে মস্তিষ্কের কোন অংশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গুরুমস্তিষ্ক"
+        },
+        {
+          "letter": "B",
+          "text": "মেডুলা অবলংগাটা"
+        },
+        {
+          "letter": "C",
+          "text": "থ্যালামাস"
+        },
+        {
+          "letter": "D",
+          "text": "লঘুমস্তিষ্ক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লঘুমস্তিষ্ক দেহের ভারসাম্য ও চলাফেরার সমন্বয় রক্ষা করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S217",
+      "questionText": "রক্তচাপ মাপার যন্ত্রের নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "থার্মোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "স্ফিগমোম্যানোমিটার"
+        },
+        {
+          "letter": "D",
+          "text": "স্টেথোস্কোপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্ফিগমোম্যানোমিটার দিয়ে রক্তচাপ মাপা হয়।",
+      "topic": "মানবদেহ",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S218",
+      "questionText": "মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ত্বক"
+        },
+        {
+          "letter": "B",
+          "text": "যকৃৎ"
+        },
+        {
+          "letter": "C",
+          "text": "হৃৎপিণ্ড"
+        },
+        {
+          "letter": "D",
+          "text": "ফুসফুস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ত্বক মানবদেহের সবচেয়ে বড় অঙ্গ; এটি দেহকে বাইরের আঘাত থেকে রক্ষা করে।",
+      "topic": "মানবদেহ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S219",
+      "questionText": "সালোকসংশ্লেষণে উদ্ভিদকে সাহায্য করে কোন রঞ্জক পদার্থ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জ্যান্থোফিল"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যান্থোসায়ানিন"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যারোটিন"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লোরোফিল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "পাতার সবুজ রঞ্জক ক্লোরোফিল সূর্যের আলো শোষণ করে সালোকসংশ্লেষণে সাহায্য করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S220",
+      "questionText": "উদ্ভিদের কোন অংশে খাদ্য তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুলে"
+        },
+        {
+          "letter": "B",
+          "text": "মূলে"
+        },
+        {
+          "letter": "C",
+          "text": "কাণ্ডে"
+        },
+        {
+          "letter": "D",
+          "text": "পাতায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উদ্ভিদের পাতায় ক্লোরোফিল থাকে, তাই পাতাতেই সালোকসংশ্লেষণে খাদ্য তৈরি হয়।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S221",
+      "questionText": "বীজ থেকে নতুন চারা গজানোর প্রক্রিয়াকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অঙ্কুরোদগম"
+        },
+        {
+          "letter": "B",
+          "text": "সালোকসংশ্লেষণ"
+        },
+        {
+          "letter": "C",
+          "text": "পরাগায়ণ"
+        },
+        {
+          "letter": "D",
+          "text": "শ্বসন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উপযুক্ত পরিবেশে বীজ থেকে নতুন চারা গজানোকে অঙ্কুরোদগম বলে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S222",
+      "questionText": "ফুলের কোন অংশ থেকে ফল তৈরি হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুংকেশর থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "বৃতি থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "পাপড়ি থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "গর্ভাশয় থেকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফুলের গর্ভাশয় নিষেকের পর বড় হয়ে ফলে পরিণত হয়।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S223",
+      "questionText": "নিচের কোন উদ্ভিদে ফুল হয় না?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আম"
+        },
+        {
+          "letter": "B",
+          "text": "ধান"
+        },
+        {
+          "letter": "C",
+          "text": "জবা"
+        },
+        {
+          "letter": "D",
+          "text": "ফার্ন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ফার্ন অপুষ্পক উদ্ভিদ; এতে ফুল হয় না, রেণু দিয়ে বংশবিস্তার করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S224",
+      "questionText": "উদ্ভিদ শ্বসনের সময় কোন গ্যাস ত্যাগ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "শ্বসনের সময় উদ্ভিদ অক্সিজেন গ্রহণ করে ও কার্বন ডাই-অক্সাইড ত্যাগ করে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S225",
+      "questionText": "ক্যাকটাস প্রধানত কোথায় জন্মায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জলাভূমিতে"
+        },
+        {
+          "letter": "B",
+          "text": "মরুভূমিতে"
+        },
+        {
+          "letter": "C",
+          "text": "পাহাড়ে"
+        },
+        {
+          "letter": "D",
+          "text": "বনে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ক্যাকটাস শুষ্ক মরুভূমির উদ্ভিদ; এর কাঁটা পরিবর্তিত পাতা।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S226",
+      "questionText": "পরাগায়ণ কাকে বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বীজ থেকে চারা গজানোকে"
+        },
+        {
+          "letter": "B",
+          "text": "পাতায় খাদ্য তৈরি হওয়াকে"
+        },
+        {
+          "letter": "C",
+          "text": "পরাগরেণু গর্ভমুণ্ডে পৌঁছানোকে"
+        },
+        {
+          "letter": "D",
+          "text": "ফল পাকাকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফুলের পরাগরেণু একই বা অন্য ফুলের গর্ভমুণ্ডে পৌঁছানোকে পরাগায়ণ বলে।",
+      "topic": "উদ্ভিদবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S227",
+      "questionText": "শূন্য মাধ্যমে আলোর গতিবেগ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩,০০০ কিমি/সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "৩০,০০০ কিমি/সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "৩,০০,০০০ কিমি/সেকেন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "৩০,০০,০০০ কিমি/সেকেন্ড"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "শূন্য মাধ্যমে আলোর গতিবেগ প্রায় ৩ লক্ষ কিলোমিটার প্রতি সেকেন্ড।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S228",
+      "questionText": "বাতাসে শব্দের গতিবেগ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫০ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "B",
+          "text": "৩৪৩ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "C",
+          "text": "১৫০০ মিটার/সেকেন্ড"
+        },
+        {
+          "letter": "D",
+          "text": "৩০০০ মিটার/সেকেন্ড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সাধারণ তাপমাত্রায় বাতাসে শব্দের গতিবেগ প্রায় ৩৪৩ মিটার প্রতি সেকেন্ড।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S229",
+      "questionText": "বিদ্যুৎপ্রবাহ মাপার যন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভোল্টমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিটার"
+        },
+        {
+          "letter": "D",
+          "text": "থার্মোমিটার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অ্যামিটার দিয়ে বর্তনীতে বিদ্যুৎপ্রবাহ মাপা হয়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S230",
+      "questionText": "বৈদ্যুতিক বাল্বের ভেতরে কোন গ্যাস ভরা থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আর্গন"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "C",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাল্বের ভেতরে নিষ্ক্রিয় গ্যাস আর্গন ভরা থাকে, যাতে ফিলামেন্ট পুড়ে না যায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S231",
+      "questionText": "পানির ঘনত্ব সবচেয়ে বেশি হয় কত ডিগ্রি সেলসিয়াস তাপমাত্রায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০° সেলসিয়াস"
+        },
+        {
+          "letter": "B",
+          "text": "৪° সেলসিয়াস"
+        },
+        {
+          "letter": "C",
+          "text": "১০° সেলসিয়াস"
+        },
+        {
+          "letter": "D",
+          "text": "১০০° সেলসিয়াস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "৪° সেলসিয়াস তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি থাকে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S232",
+      "questionText": "সূর্যের আলো পৃথিবীতে পৌঁছাতে প্রায় কত সময় লাগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রায় ১ মিনিট"
+        },
+        {
+          "letter": "B",
+          "text": "প্রায় ১ ঘণ্টা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রায় ৮ মিনিট"
+        },
+        {
+          "letter": "D",
+          "text": "প্রায় ১ দিন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সূর্য থেকে আলো পৃথিবীতে আসতে প্রায় ৮ মিনিট ২০ সেকেন্ড সময় লাগে।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S233",
+      "questionText": "রংধনু সৃষ্টি হয় কীভাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আলোর প্রতিসরণ ও বিচ্ছুরণে"
+        },
+        {
+          "letter": "B",
+          "text": "আলোর প্রতিফলনে"
+        },
+        {
+          "letter": "C",
+          "text": "আলোর শোষণে"
+        },
+        {
+          "letter": "D",
+          "text": "চাঁদের আলোতে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বৃষ্টির ফোঁটায় সূর্যের আলো প্রতিসরিত হয়ে সাত রঙে ভেঙে গেলে রংধনু দেখা যায়।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S234",
+      "questionText": "তাপের এসআই একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালরি"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াট"
+        },
+        {
+          "letter": "C",
+          "text": "নিউটন"
+        },
+        {
+          "letter": "D",
+          "text": "জুল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "তাপ এক ধরনের শক্তি, তাই তাপের এসআই একক জুল।",
+      "topic": "পদার্থবিজ্ঞান",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S235",
+      "questionText": "পানির রাসায়নিক সংকেত কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CO₂"
+        },
+        {
+          "letter": "B",
+          "text": "H₂O"
+        },
+        {
+          "letter": "C",
+          "text": "O₂"
+        },
+        {
+          "letter": "D",
+          "text": "NaCl"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পানির এক অণুতে দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু থাকে, তাই সংকেত H₂O।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S236",
+      "questionText": "খাবার লবণের রাসায়নিক নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম ক্লোরাইড"
+        },
+        {
+          "letter": "B",
+          "text": "পটাশিয়াম ক্লোরাইড"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম বাইকার্বনেট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "খাবার লবণ সোডিয়াম ও ক্লোরিনের যৌগ, এর রাসায়নিক নাম সোডিয়াম ক্লোরাইড।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S237",
+      "questionText": "অ্যাসিড জাতীয় পদার্থের স্বাদ কেমন হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিষ্টি"
+        },
+        {
+          "letter": "B",
+          "text": "তেতো"
+        },
+        {
+          "letter": "C",
+          "text": "লবণাক্ত"
+        },
+        {
+          "letter": "D",
+          "text": "টক"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "লেবুর রসের মতো অ্যাসিড জাতীয় পদার্থের স্বাদ টক হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S238",
+      "questionText": "সাবান তৈরিতে ব্যবহৃত ক্ষার কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম হাইড্রক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "হাইড্রোক্লোরিক অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম ক্লোরাইড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "তেল বা চর্বির সঙ্গে সোডিয়াম হাইড্রক্সাইড মিশিয়ে সাবান তৈরি করা হয়।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S239",
+      "questionText": "বেকিং সোডার রাসায়নিক নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সোডিয়াম কার্বনেট"
+        },
+        {
+          "letter": "B",
+          "text": "সোডিয়াম বাইকার্বনেট"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যালসিয়াম কার্বনেট"
+        },
+        {
+          "letter": "D",
+          "text": "সোডিয়াম ক্লোরাইড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বেকিং সোডার রাসায়নিক নাম সোডিয়াম বাইকার্বনেট।",
+      "topic": "রসায়ন",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S240",
+      "questionText": "লোহায় মরিচা ধরে কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সূর্যের আলোতে"
+        },
+        {
+          "letter": "B",
+          "text": "ঠান্ডায়"
+        },
+        {
+          "letter": "C",
+          "text": "অক্সিজেন ও পানির সংস্পর্শে"
+        },
+        {
+          "letter": "D",
+          "text": "মাটির নিচে থাকলে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "লোহা বাতাসের অক্সিজেন ও পানির সংস্পর্শে এসে জারিত হয়ে মরিচা ধরে।",
+      "topic": "রসায়ন",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S241",
+      "questionText": "সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুক্র"
+        },
+        {
+          "letter": "B",
+          "text": "বুধ"
+        },
+        {
+          "letter": "C",
+          "text": "পৃথিবী"
+        },
+        {
+          "letter": "D",
+          "text": "মঙ্গল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সৌরজগতে সূর্যের সবচেয়ে কাছের গ্রহ বুধ।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S242",
+      "questionText": "সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শনি"
+        },
+        {
+          "letter": "B",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "C",
+          "text": "নেপচুন"
+        },
+        {
+          "letter": "D",
+          "text": "বৃহস্পতি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বৃহস্পতি সৌরজগতের সবচেয়ে বড় গ্রহ।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S243",
+      "questionText": "পৃথিবী সূর্যের চারদিকে একবার ঘুরতে কত সময় নেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৩৬৫ দিন"
+        },
+        {
+          "letter": "B",
+          "text": "৩০ দিন"
+        },
+        {
+          "letter": "C",
+          "text": "২৮ দিন"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ ঘণ্টা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পৃথিবী সূর্যের চারদিকে একবার ঘুরতে প্রায় ৩৬৫ দিন সময় নেয়, তাই এক বছর হয়।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S244",
+      "questionText": "দিন-রাত হয় কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পৃথিবীর বার্ষিক গতির জন্য"
+        },
+        {
+          "letter": "B",
+          "text": "পৃথিবীর আহ্নিক গতির জন্য"
+        },
+        {
+          "letter": "C",
+          "text": "চাঁদের গতির জন্য"
+        },
+        {
+          "letter": "D",
+          "text": "সূর্যের গতির জন্য"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পৃথিবী নিজ অক্ষের চারদিকে ঘোরে বলে দিন-রাত হয়; একে আহ্নিক গতি বলে।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S245",
+      "questionText": "কোন গ্রহকে লাল গ্রহ বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বুধ"
+        },
+        {
+          "letter": "B",
+          "text": "শুক্র"
+        },
+        {
+          "letter": "C",
+          "text": "মঙ্গল"
+        },
+        {
+          "letter": "D",
+          "text": "বৃহস্পতি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মঙ্গল গ্রহের মাটি লালচে বলে একে লাল গ্রহ বলা হয়।",
+      "topic": "মহাকাশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S246",
+      "questionText": "বায়ু দূষণের প্রধান কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাছ লাগানো"
+        },
+        {
+          "letter": "B",
+          "text": "বৃষ্টি"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্যের আলো"
+        },
+        {
+          "letter": "D",
+          "text": "যানবাহন ও কলকারখানার ধোঁয়া"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "যানবাহন ও কলকারখানা থেকে বের হওয়া ধোঁয়া বায়ু দূষণের প্রধান কারণ।",
+      "topic": "পরিবেশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S247",
+      "questionText": "গাছ লাগানো পরিবেশের জন্য কেন জরুরি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাছ ছায়া দেয় বলে"
+        },
+        {
+          "letter": "B",
+          "text": "গাছ অক্সিজেন দেয় ও পরিবেশের ভারসাম্য রক্ষা করে"
+        },
+        {
+          "letter": "C",
+          "text": "গাছে ফল ধরে বলে"
+        },
+        {
+          "letter": "D",
+          "text": "গাছ কাঠ দেয় বলে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "গাছ অক্সিজেন ছাড়ে, কার্বন ডাই-অক্সাইড শোষণ করে ও পরিবেশের ভারসাম্য রক্ষা করে।",
+      "topic": "পরিবেশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S248",
+      "questionText": "প্লাস্টিক পরিবেশের জন্য ক্ষতিকর কেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লাস্টিক হালকা বলে"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাস্টিক রঙিন বলে"
+        },
+        {
+          "letter": "C",
+          "text": "প্লাস্টিক সহজে পচে না বলে"
+        },
+        {
+          "letter": "D",
+          "text": "প্লাস্টিক সস্তা বলে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্লাস্টিক মাটিতে সহজে পচে না বলে মাটি ও পরিবেশ দূষিত হয়।",
+      "topic": "পরিবেশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S249",
+      "questionText": "মেঘ তৈরি হয় কীভাবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পানি বাষ্পীভূত হয়ে ঘনীভূত হলে"
+        },
+        {
+          "letter": "B",
+          "text": "বাতাস গরম হলে"
+        },
+        {
+          "letter": "C",
+          "text": "সূর্য ডুবলে"
+        },
+        {
+          "letter": "D",
+          "text": "বৃষ্টি হলে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "জলাশয়ের পানি বাষ্প হয়ে উপরে উঠে ঠান্ডায় ঘনীভূত হয়ে মেঘ তৈরি করে।",
+      "topic": "পরিবেশ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S250",
+      "questionText": "কোন ভিটামিনের অভাবে বেরিবেরি রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিটামিন এ"
+        },
+        {
+          "letter": "B",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন ডি"
+        },
+        {
+          "letter": "D",
+          "text": "ভিটামিন বি১"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভিটামিন বি১-এর অভাবে বেরিবেরি রোগ হয়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S251",
+      "questionText": "দুধে প্রচুর পরিমাণে কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লোহা"
+        },
+        {
+          "letter": "B",
+          "text": "ক্যালসিয়াম"
+        },
+        {
+          "letter": "C",
+          "text": "ভিটামিন সি"
+        },
+        {
+          "letter": "D",
+          "text": "আয়োডিন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দুধে প্রচুর ক্যালসিয়াম থাকে, যা হাড় ও দাঁত মজবুত করে।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S252",
+      "questionText": "শর্করা জাতীয় খাদ্যের প্রধান কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দেহের বৃদ্ধি ঘটানো"
+        },
+        {
+          "letter": "B",
+          "text": "রোগ প্রতিরোধ করা"
+        },
+        {
+          "letter": "C",
+          "text": "দেহে শক্তি সরবরাহ করা"
+        },
+        {
+          "letter": "D",
+          "text": "হাড় মজবুত করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ভাত, রুটির মতো শর্করা জাতীয় খাদ্য দেহে শক্তি জোগায়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S253",
+      "questionText": "কোন ফলে ভিটামিন সি সবচেয়ে বেশি থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আমলকীতে"
+        },
+        {
+          "letter": "B",
+          "text": "কলায়"
+        },
+        {
+          "letter": "C",
+          "text": "আপেলে"
+        },
+        {
+          "letter": "D",
+          "text": "আঙুরে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "আমলকীতে ভিটামিন সি সবচেয়ে বেশি থাকে; লেবুর চেয়েও অনেক বেশি।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S254",
+      "questionText": "আয়োডিনের অভাবে কোন রোগ হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রিকেট"
+        },
+        {
+          "letter": "B",
+          "text": "স্কার্ভি"
+        },
+        {
+          "letter": "C",
+          "text": "রাতকানা"
+        },
+        {
+          "letter": "D",
+          "text": "গলগণ্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "আয়োডিনের অভাবে থাইরয়েড গ্রন্থি ফুলে গলগণ্ড রোগ হয়।",
+      "topic": "পুষ্টি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S255",
+      "questionText": "বাতাসে নাইট্রোজেনের পরিমাণ প্রায় কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রায় ২১%"
+        },
+        {
+          "letter": "B",
+          "text": "প্রায় ৫০%"
+        },
+        {
+          "letter": "C",
+          "text": "প্রায় ৭৮%"
+        },
+        {
+          "letter": "D",
+          "text": "প্রায় ৯০%"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাতাসে নাইট্রোজেন প্রায় ৭৮% ও অক্সিজেন প্রায় ২১% থাকে।",
+      "topic": "বায়ুমণ্ডল",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S256",
+      "questionText": "বায়ুমণ্ডলের কোন স্তরে আমরা বাস করি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ট্র্যাটোস্ফিয়ারে"
+        },
+        {
+          "letter": "B",
+          "text": "ট্রপোস্ফিয়ারে"
+        },
+        {
+          "letter": "C",
+          "text": "মেসোস্ফিয়ারে"
+        },
+        {
+          "letter": "D",
+          "text": "আয়নোস্ফিয়ারে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বায়ুমণ্ডলের সবচেয়ে নিচের স্তর ট্রপোস্ফিয়ার; আমরা এই স্তরেই বাস করি।",
+      "topic": "বায়ুমণ্ডল",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S257",
+      "questionText": "বাতাসের চাপ মাপার যন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যারোমিটার"
+        },
+        {
+          "letter": "B",
+          "text": "থার্মোমিটার"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যামিটার"
+        },
+        {
+          "letter": "D",
+          "text": "হাইগ্রোমিটার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ব্যারোমিটার দিয়ে বাতাসের চাপ মাপা হয়।",
+      "topic": "বায়ুমণ্ডল",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S258",
+      "questionText": "কোন প্রাণীকে মরুভূমির জাহাজ বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঘোড়াকে"
+        },
+        {
+          "letter": "B",
+          "text": "হাতিকে"
+        },
+        {
+          "letter": "C",
+          "text": "গাধাকে"
+        },
+        {
+          "letter": "D",
+          "text": "উটকে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "উট মরুভূমিতে ভার বয়ে চলে বলে একে মরুভূমির জাহাজ বলা হয়।",
+      "topic": "প্রাণীজগৎ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S259",
+      "questionText": "কোন প্রাণী ত্বক দিয়ে শ্বাস নেয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাছ"
+        },
+        {
+          "letter": "B",
+          "text": "ব্যাঙ"
+        },
+        {
+          "letter": "C",
+          "text": "সাপ"
+        },
+        {
+          "letter": "D",
+          "text": "পাখি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যাঙ ত্বক দিয়েও শ্বাস নিতে পারে, তাই ভেজা পরিবেশে বেঁচে থাকে।",
+      "topic": "প্রাণীজগৎ",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S260",
+      "questionText": "মৌমাছি মধু সংগ্রহ করে কোথা থেকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গাছের পাতা থেকে"
+        },
+        {
+          "letter": "B",
+          "text": "মাটি থেকে"
+        },
+        {
+          "letter": "C",
+          "text": "ফুলের মধু থেকে"
+        },
+        {
+          "letter": "D",
+          "text": "ফল থেকে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মৌমাছি ফুলের মধু সংগ্রহ করে মৌচাকে জমিয়ে মধু তৈরি করে।",
+      "topic": "প্রাণীজগৎ",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
     },
