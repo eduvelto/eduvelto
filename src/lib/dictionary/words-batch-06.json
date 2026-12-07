@@ -645,7 +645,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "বার্নার্ড",
-"ex": "Bernard is a common first name."
+"ex": "Bernard is a common first name.",
+"ipa": "/ˈbɜːnəd/"
 },
 {
 "w": "Betty",
@@ -866,7 +867,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "ব্রায়ান",
-"ex": "Brian is a common first name."
+"ex": "Brian is a common first name.",
+"ipa": "/ˈbɹaɪ.ən/"
 },
 {
 "w": "brigade",
@@ -1032,7 +1034,8 @@
 "pos": "n",
 "def": "A city in England.",
 "bn": "ক্যান্টারবেরি",
-"ex": "Canterbury is a city in England."
+"ex": "Canterbury is a city in England.",
+"ipa": "/ˈkæntəɹbəɹi/"
 },
 {
 "w": "caravan",
@@ -1343,7 +1346,8 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "ক্লেয়ার",
-"ex": "Claire is a common first name."
+"ex": "Claire is a common first name.",
+"ipa": "/ˈklɛə/"
 },
 {
 "w": "Clare",
@@ -1413,7 +1417,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "ক্লাইভ",
-"ex": "Clive is a common first name."
+"ex": "Clive is a common first name.",
+"ipa": "/ˈklaɪv/"
 },
 {
 "w": "closer",
@@ -1459,7 +1464,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "কলিন",
-"ex": "Colin is a common first name."
+"ex": "Colin is a common first name.",
+"ipa": "/ˈkɒlɪn/"
 },
 {
 "w": "colitis",
@@ -1655,7 +1661,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "ক্রেগ",
-"ex": "Craig is a common first name."
+"ex": "Craig is a common first name.",
+"ipa": "/ˈkɹeɪ̯ɡ/"
 },
 {
 "w": "creditor",
@@ -1717,7 +1724,8 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "ডারউইন",
-"ex": "Darwin is a surname."
+"ex": "Darwin is a surname.",
+"ipa": "/ˈdɑːwɪn/"
 },
 {
 "w": "datum",
@@ -1732,7 +1740,8 @@
 "pos": "n",
 "def": "A male given name, short for David.",
 "bn": "ডেভ",
-"ex": "Dave is short for David."
+"ex": "Dave is short for David.",
+"ipa": "/deɪv/"
 },
 {
 "w": "David",
@@ -2933,7 +2942,8 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "হ্যামিলটন",
-"ex": "Hamilton is a surname."
+"ex": "Hamilton is a surname.",
+"ipa": "/ˈhæməltən/"
 },
 {
 "w": "Hampshire",
@@ -3052,7 +3062,8 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "হেলেন",
-"ex": "Helen is a common first name."
+"ex": "Helen is a common first name.",
+"ipa": "/ˈhɛlən/"
 },
 {
 "w": "hemisphere",
@@ -3067,7 +3078,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "হেনরি",
-"ex": "Henry is a common first name."
+"ex": "Henry is a common first name.",
+"ipa": "/ˈhɛn.ɹi/"
 },
 {
 "w": "Herbert",
@@ -3130,7 +3142,8 @@
 "pos": "n",
 "def": "A country in Western Europe, also called the Netherlands.",
 "bn": "হল্যান্ড",
-"ex": "Holland is a country in Western Europe."
+"ex": "Holland is a country in Western Europe.",
+"ipa": "/ˈhɒ.lənd/"
 },
 {
 "w": "holly",
@@ -3508,7 +3521,8 @@
 "pos": "n",
 "def": "A male given name, short for James.",
 "bn": "জিম",
-"ex": "Jim is short for James."
+"ex": "Jim is short for James.",
+"ipa": "/d͡ʒɪm/"
 },
 {
 "w": "jimmy",
@@ -3571,7 +3585,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "জোনাথন",
-"ex": "Jonathan is a common first name."
+"ex": "Jonathan is a common first name.",
+"ipa": "/ˈd͡ʒɒnəθən/"
 },
 {
 "w": "Jones",
@@ -3674,7 +3689,8 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "কেলি",
-"ex": "Kelly is a surname."
+"ex": "Kelly is a surname.",
+"ipa": "/ˈkɛli/"
 },
 {
 "w": "ken",
@@ -4127,7 +4143,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "লুই",
-"ex": "Louis is a common first name."
+"ex": "Louis is a common first name.",
+"ipa": "/ˈluː.i/"
 },
 {
 "w": "Louise",
@@ -4157,7 +4174,8 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "লুসি",
-"ex": "Lucy is a common first name."
+"ex": "Lucy is a common first name.",
+"ipa": "/ˈluːsi/"
 },
 {
 "w": "Luke",
@@ -4757,14 +4775,16 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "নেলসন",
-"ex": "Nelson is a surname."
+"ex": "Nelson is a surname.",
+"ipa": "/ˈnɛlsən/"
 },
 {
 "w": "Netherlands",
 "pos": "n",
 "def": "A country in Western Europe.",
 "bn": "নেদারল্যাণ্ডস",
-"ex": "The Netherlands is a country in Western Europe."
+"ex": "The Netherlands is a country in Western Europe.",
+"ipa": "/ˈnɛðələndz/"
 },
 {
 "w": "Newcastle",
@@ -5163,7 +5183,8 @@
 "pos": "n",
 "def": "A male given name.",
 "bn": "ফিলিপ",
-"ex": "Philip is a common first name."
+"ex": "Philip is a common first name.",
+"ipa": "/ˈfɪlɪp/"
 },
 {
 "w": "Phillips",
@@ -5364,7 +5385,8 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "র‌্যাচেল",
-"ex": "This powder is the finest face powder extant"
+"ex": "This powder is the finest face powder extant",
+"ipa": "/ˈɹeɪ.tʃəl/"
 },
 {
 "w": "RAF",
@@ -5426,7 +5448,8 @@
 "pos": "n",
 "def": "A musical instrument like a flute.",
 "bn": "রেকর্ডার",
-"ex": "Recorders are made in various sizes, from the high soprano or descant recorder to the low bass recorder"
+"ex": "Recorders are made in various sizes, from the high soprano or descant recorder to the low bass recorder",
+"ipa": "/ɹiˈkɔː.də/"
 },
 {
 "w": "reduced",
@@ -5716,7 +5739,8 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "রস",
-"ex": "Ross is a surname."
+"ex": "Ross is a surname.",
+"ipa": "/ɹɔs/"
 },
 {
 "w": "rover",
@@ -6856,7 +6880,8 @@
 "pos": "n",
 "def": "Initialism of United Kingdom.",
 "bn": "যুক্তরাজ্য",
-"ex": "He lives in the UK."
+"ex": "He lives in the UK.",
+"ipa": "/juːˈkeɪ/"
 },
 {
 "w": "ulcer",
@@ -6879,7 +6904,8 @@
 "pos": "n",
 "def": "an organization of independent states formed in 1945 to promote international peace and security",
 "bn": "জাতিসংঘ",
-"ex": "The UN was formed in 1945."
+"ex": "The UN was formed in 1945.",
+"ipa": "/juːˈɛn/"
 },
 {
 "w": "unaware",

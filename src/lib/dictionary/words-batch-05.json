@@ -35,14 +35,16 @@
 "pos": "n",
 "def": "a native or inhabitant of Africa",
 "bn": "আফ্রিকান",
-"ex": "She has African roots."
+"ex": "She has African roots.",
+"ipa": "/ˈæf.ɹɪ.kən/"
 },
 {
 "w": "African-American",
 "pos": "n",
 "def": "a person with African ancestry, ‘Negro’ and ‘Negroid’ are archaic and pejorative today",
 "bn": "আফ্রিকান-আমেরিকান",
-"ex": "She is an African-American writer."
+"ex": "She is an African-American writer.",
+"ipa": "/ˈæ.fɹɪ.kən əˈmɛɹ.ɪ.kən/"
 },
 {
 "w": "aisle",
@@ -57,7 +59,8 @@
 "pos": "adj",
 "def": "declared but not proved",
 "bn": "তথাকথিত",
-"ex": "alleged abuses of housing benefits"
+"ex": "alleged abuses of housing benefits",
+"ipa": "/əˈlɛdʒd/"
 },
 {
 "w": "alley",
@@ -88,7 +91,8 @@
 "pos": "n",
 "def": "a native or inhabitant of the United States",
 "bn": "আমেরিকান",
-"ex": "Q: What kinds of cheese do you have? A: We have American, Swiss, cheddar, provolone, or wiz"
+"ex": "Q: What kinds of cheese do you have? A: We have American, Swiss, cheddar, provolone, or wiz",
+"ipa": "/əˈmɛɹɪkən/"
 },
 {
 "w": "android",
@@ -110,14 +114,16 @@
 "pos": "n",
 "def": "a member of a Semitic people originally from the Arabian peninsula and surrounding territories who speaks Arabic and who inhabits much of the Middle East and northern Africa",
 "bn": "আরবদেশের অধিবাসী",
-"ex": "He is an Arab from Egypt."
+"ex": "He is an Arab from Egypt.",
+"ipa": "/ˈæɹəb/"
 },
 {
 "w": "Asian",
 "pos": "n",
 "def": "a native or inhabitant of Asia",
 "bn": "এশিয়ান",
-"ex": "Were there Taliban beheading people? I didn't tell my parents, but I flinched if an Asian-looking man came close"
+"ex": "Were there Taliban beheading people? I didn't tell my parents, but I flinched if an Asian-looking man came close",
+"ipa": "/ˈeɪʒən/"
 },
 {
 "w": "ass",
@@ -196,7 +202,8 @@
 "pos": "n",
 "def": "engaging in the business of keeping money for savings and checking accounts or for exchange or for issuing loans and credit etc.",
 "bn": "ব্যাংকিং",
-"ex": "She became an analyst in banking after graduation, choosing that career path over sales and trading"
+"ex": "She became an analyst in banking after graduation, choosing that career path over sales and trading",
+"ipa": "/ˈbæŋkɪŋ/"
 },
 {
 "w": "bankruptcy",
@@ -227,7 +234,8 @@
 "pos": "n",
 "def": "a supporter who accepts something as true",
 "bn": "বিশ্বাসী",
-"ex": "She's a believer in life after death."
+"ex": "She's a believer in life after death.",
+"ipa": "/bɪˈlivɚ/"
 },
 {
 "w": "belly",
@@ -274,7 +282,8 @@
 "pos": "n",
 "def": "the people of Great Britain",
 "bn": "ব্রিটিশ",
-"ex": "British food is famous for fish and chips."
+"ex": "British food is famous for fish and chips.",
+"ipa": "/ˈbɹɪtɪʃ/"
 },
 {
 "w": "bull",
@@ -369,7 +378,8 @@
 "pos": "n",
 "def": "a native or inhabitant of Canada",
 "bn": "কানাডীয়",
-"ex": "Even the Canadians have gone to war against them! They never go to war against anybody!"
+"ex": "Even the Canadians have gone to war against them! They never go to war against anybody!",
+"ipa": "/kəˈneɪ.di.ən/"
 },
 {
 "w": "candy",
@@ -447,7 +457,8 @@
 "pos": "n",
 "def": "any of the Sino-Tibetan languages spoken in China; regarded as dialects of a single language (even though they are mutually unintelligible) because they share an ideographic writing system",
 "bn": "চীনা",
-"ex": "The Chinese have an incredible history"
+"ex": "The Chinese have an incredible history",
+"ipa": "/t͡ʃaɪˈniːz/"
 },
 {
 "w": "cholesterol",
@@ -462,21 +473,24 @@
 "pos": "adj",
 "def": "relating to or characteristic of Christianity",
 "bn": "খ্রিস্টীয়",
-"ex": "Christian rites"
+"ex": "Christian rites",
+"ipa": "/ˈkɹɪʃt͡ʃən/"
 },
 {
 "w": "Christianity",
 "pos": "n",
 "def": "a monotheistic system of beliefs and practices based on the Old Testament and the teachings of Jesus as embodied in the New Testament and emphasizing the role of Jesus as savior",
 "bn": "খ্রিস্টধর্ম",
-"ex": "for a thousand years the Roman Catholic Church was the principal church of Christendom"
+"ex": "for a thousand years the Roman Catholic Church was the principal church of Christendom",
+"ipa": "/ˌkɹɪstiˈænɪti/"
 },
 {
 "w": "Christmas",
 "pos": "n",
 "def": "period extending from Dec. 24 to Jan. 6",
 "bn": "বড়োদিনের উৎসব",
-"ex": "Do you celebrate Christmas?"
+"ex": "Do you celebrate Christmas?",
+"ipa": "/ˈkɹɪsməs/"
 },
 {
 "w": "chronicle",
@@ -602,7 +616,8 @@
 "pos": "n",
 "def": "an army unit usually consisting of two or more divisions and their support",
 "bn": "সেনাবাহিনী",
-"ex": "White House press corps"
+"ex": "White House press corps",
+"ipa": "/kɔː/"
 },
 {
 "w": "couch",
@@ -703,7 +718,8 @@
 "pos": "v",
 "def": "Relying on something",
 "bn": "নির্ভর করে",
-"ex": "Depending on the weather, we may go tomorrow."
+"ex": "Depending on the weather, we may go tomorrow.",
+"ipa": "/dɪˈpɛn.dɪŋ/"
 },
 {
 "w": "dessert",
@@ -758,7 +774,8 @@
 "pos": "n",
 "def": "The part of a living being that carries genetic information.",
 "bn": "ডিএনএ",
-"ex": "DNA is the king of molecules"
+"ex": "DNA is the king of molecules",
+"ipa": "/ˌdiːɛnˈeɪ/"
 },
 {
 "w": "doc",
@@ -853,7 +870,8 @@
 "pos": "n",
 "def": "The branch of mechanics that is concerned with the effects of forces on the motion of objects.",
 "bn": "গতিবিদ্যা",
-"ex": "The changing dynamics in international politics led to such an outcome"
+"ex": "The changing dynamics in international politics led to such an outcome",
+"ipa": "/daɪˈnæmɪks/"
 },
 {
 "w": "e-mail",
@@ -884,7 +902,8 @@
 "pos": "interj",
 "def": "Used to ask for confirmation or to express surprise",
 "bn": "তাই না",
-"ex": "It's cold today, eh?"
+"ex": "It's cold today, eh?",
+"ipa": "/eɪ/"
 },
 {
 "w": "eighth",
@@ -915,7 +934,8 @@
 "pos": "adj",
 "def": "coming to maturity",
 "bn": "বহির্গামী",
-"ex": "New technologies are emerging every year."
+"ex": "New technologies are emerging every year.",
+"ipa": "/ɪˈmɜːd͡ʒɪŋ/"
 },
 {
 "w": "enroll",
@@ -938,7 +958,8 @@
 "pos": "adj",
 "def": "That is an estimate",
 "bn": "আনুমানিক",
-"ex": "The estimated cost is 500 taka."
+"ex": "The estimated cost is 500 taka.",
+"ipa": "/ˈɛstəˌmeɪtɪd/"
 },
 {
 "w": "et",
@@ -961,7 +982,8 @@
 "pos": "n",
 "def": "a native or inhabitant of Europe",
 "bn": "ইওরোপীয়",
-"ex": "European cities are very old."
+"ex": "European cities are very old.",
+"ipa": "/ˌjʊɹ.əˈpi.ən/"
 },
 {
 "w": "existing",
@@ -1008,7 +1030,8 @@
 "pos": "adj",
 "def": "(comparative of ‘few’ used with count nouns) quantifier meaning a smaller number of",
 "bn": "কম",
-"ex": "fewer birds came this year"
+"ex": "fewer birds came this year",
+"ipa": "/ˈfjuː.ɚ/"
 },
 {
 "w": "fighter",
@@ -1047,7 +1070,8 @@
 "pos": "n",
 "def": "a person who accepts the leadership of another",
 "bn": "শিষ্য",
-"ex": "I have over 50 followers on Twitter, but all my tweets only get 10 likes."
+"ex": "I have over 50 followers on Twitter, but all my tweets only get 10 likes.",
+"ipa": "/ˈfɒləʊə(ɹ)/"
 },
 {
 "w": "forehead",
@@ -1166,7 +1190,8 @@
 "pos": "n",
 "def": "the younger of two major political parties in the United States; GOP is an acronym for grand old party",
 "bn": "রিপাবলিকান পার্টি",
-"ex": "The GOP won the election."
+"ex": "The GOP won the election.",
+"ipa": "/ˌdʒi oʊ ˈpi/"
 },
 {
 "w": "gosh",
@@ -1245,14 +1270,16 @@
 "pos": "n",
 "def": "the evening before All Saints' Day; often devoted to pranks played by young people",
 "bn": "হ্যালোইন",
-"ex": "They all get dressed up in scary costumes at Halloween"
+"ex": "They all get dressed up in scary costumes at Halloween",
+"ipa": "/ˌha.ləˈwiːn/"
 },
 {
 "w": "hallway",
 "pos": "n",
 "def": "A corridor in a building that connects rooms.",
 "bn": "করিডর",
-"ex": "the elevators were at the end of the hall"
+"ex": "the elevators were at the end of the hall",
+"ipa": "/ˈhɔːlweɪ/"
 },
 {
 "w": "hammer",
@@ -1290,7 +1317,8 @@
 "pos": "n",
 "def": "an American whose first language is Spanish",
 "bn": "স্পেইনদেশীয়",
-"ex": "Many Hispanic families live in Texas."
+"ex": "Many Hispanic families live in Texas.",
+"ipa": "/hɪˈspænɪk/"
 },
 {
 "w": "hmm",
@@ -1377,7 +1405,8 @@
 "pos": "adj",
 "def": "of or relating to or characteristic of India or the East Indies or their peoples or languages or cultures",
 "bn": "ভারতীয়",
-"ex": "Native American religions"
+"ex": "Native American religions",
+"ipa": "/ˈɪn.dɪ.ən/"
 },
 {
 "w": "insane",
@@ -1407,70 +1436,80 @@
 "pos": "n",
 "def": "a table computer from Apple Inc",
 "bn": "আইপ্যাড",
-"ex": "He was watching a movie on his iPad"
+"ex": "He was watching a movie on his iPad",
+"ipa": "/ˈaɪpæd/"
 },
 {
 "w": "iPhone",
 "pos": "n",
 "def": "a smartphone designed and marketed by Apple Inc.",
 "bn": "আইফোন",
-"ex": "His mom bought him an IPhone for his 11th birthday"
+"ex": "His mom bought him an IPhone for his 11th birthday",
+"ipa": "/ˈaɪˌfoʊ̯n/"
 },
 {
 "w": "Iranian",
 "pos": "n",
 "def": "a native or inhabitant of Iran",
 "bn": "ইরানী",
-"ex": "the majority of Irani are Persian Shiite Muslims"
+"ex": "the majority of Irani are Persian Shiite Muslims",
+"ipa": "/ɪˈɹeɪni.ən/"
 },
 {
 "w": "Iraqi",
 "pos": "n",
 "def": "a native or inhabitant of Iraq",
 "bn": "ইরাকী",
-"ex": "the majority of Iraqi are Arab Shiite Muslims although Sunni Muslims control the government"
+"ex": "the majority of Iraqi are Arab Shiite Muslims although Sunni Muslims control the government",
+"ipa": "/ɪˈɹɑːki/"
 },
 {
 "w": "Irish",
 "pos": "n",
 "def": "people of Ireland or of Irish extraction",
 "bn": "আইরিশ",
-"ex": "Irish is the first official and national language of Ireland"
+"ex": "Irish is the first official and national language of Ireland",
+"ipa": "/ˈaɪɹɪʃ/"
 },
 {
 "w": "Islam",
 "pos": "n",
 "def": "the civilization of Muslims collectively which is governed by the Muslim religion",
 "bn": "ইসলাম",
-"ex": "Islam is predominant in northern Africa, the Middle East, Pakistan, and Indonesia"
+"ex": "Islam is predominant in northern Africa, the Middle East, Pakistan, and Indonesia",
+"ipa": "/ˈɪs.lɑːm/"
 },
 {
 "w": "Islamic",
 "pos": "adj",
 "def": "of or relating to or supporting Islamism",
 "bn": "ইসলামি",
-"ex": "Islamic art"
+"ex": "Islamic art",
+"ipa": "/ɪsˈlɑːmɪk/"
 },
 {
 "w": "Israeli",
 "pos": "n",
 "def": "a native or inhabitant of Israel",
 "bn": "ইজরায়েলী",
-"ex": "She is an Israeli scientist."
+"ex": "She is an Israeli scientist.",
+"ipa": "/ɪzˈɹeɪli/"
 },
 {
 "w": "Italian",
 "pos": "n",
 "def": "a native or inhabitant of Italy",
 "bn": "ইতালিয়",
-"ex": "The tour group asked their questions in Italian, and their tour guide translated"
+"ex": "The tour group asked their questions in Italian, and their tour guide translated",
+"ipa": "/ɪˈtæl.jən/"
 },
 {
 "w": "Japanese",
 "pos": "n",
 "def": "a native or inhabitant of Japan",
 "bn": "জাপানী",
-"ex": "I’ve been studying Japanese for three years, and I still can’t order pizza in Tokyo!"
+"ex": "I’ve been studying Japanese for three years, and I still can’t order pizza in Tokyo!",
+"ipa": "/ˌdʒæp.əˈniːz/"
 },
 {
 "w": "jar",
@@ -1501,14 +1540,16 @@
 "pos": "n",
 "def": "Collectively, personal ornamentation such as rings, necklaces, brooches and bracelets, made of precious metals and sometimes set with gemstones.",
 "bn": "জহরত",
-"ex": "She had more jewellery ornamented about her than any three ladies needed."
+"ex": "She had more jewellery ornamented about her than any three ladies needed.",
+"ipa": "/ˈd͡ʒuː(ə)lɹi/"
 },
 {
 "w": "Jewish",
 "pos": "adj",
 "def": "of or relating to Jews or their culture or religion",
 "bn": "ইহুদি",
-"ex": "He is Jewish"
+"ex": "He is Jewish",
+"ipa": "/ˈd͡ʒuː.ɪʃ/"
 },
 {
 "w": "jungle",
@@ -1563,14 +1604,16 @@
 "pos": "n",
 "def": "a native or inhabitant of Korea who speaks the Korean language",
 "bn": "কোরিয়ান",
-"ex": "Korean food is very popular."
+"ex": "Korean food is very popular.",
+"ipa": "/kəˈɹi.ən/"
 },
 {
 "w": "Latin",
 "pos": "n",
 "def": "any dialect of the language of ancient Rome",
 "bn": "প্রাচীন রোমের ভাষা",
-"ex": "This appears incontestably from the manner in which the Latins wrote Greek words and names"
+"ex": "This appears incontestably from the manner in which the Latins wrote Greek words and names",
+"ipa": "/ˈlæt.ɪn/"
 },
 {
 "w": "laundry",
@@ -1640,7 +1683,8 @@
 "pos": "n",
 "def": "A type of storage compartment with a lock, usually used to store clothing, equipment, or books.",
 "bn": "জিনিসপত্র রাখার জন্য ড্রয়ার",
-"ex": "The student placed her books in her locker when she arrived at school."
+"ex": "The student placed her books in her locker when she arrived at school.",
+"ipa": "/ˈlɒk.ə(ɹ)/"
 },
 {
 "w": "longtime",
@@ -1694,7 +1738,8 @@
 "pos": "n",
 "def": "Cosmetics; colorants and other substances applied to the skin to alter its appearance.",
 "bn": "মেকআপ",
-"ex": "She is wearing a lot of makeup."
+"ex": "She is wearing a lot of makeup.",
+"ipa": "/ˈmeɪkʌp/"
 },
 {
 "w": "mama",
@@ -1733,7 +1778,8 @@
 "pos": "n",
 "def": "a native or inhabitant of Mexico",
 "bn": "মেক্সিকান",
-"ex": "Painala was in the Mexican province of Coatzacualco: she was accordingly able to speak Mexican"
+"ex": "Painala was in the Mexican province of Coatzacualco: she was accordingly able to speak Mexican",
+"ipa": "/ˈmɛksɪk(ə)n/"
 },
 {
 "w": "mm",
@@ -1762,7 +1808,8 @@
 "pos": "n",
 "def": "informal terms for a mother",
 "bn": "মা",
-"ex": "Mommy, can I have some water?"
+"ex": "Mommy, can I have some water?",
+"ipa": "/ˈmɒm.i/"
 },
 {
 "w": "murderer",
@@ -1777,7 +1824,8 @@
 "pos": "n",
 "def": "a believer in or follower of Islam",
 "bn": "মুসলিম",
-"ex": "Muslims invented the concept of zero, which is a foundation for the numbering system used throughout the world"
+"ex": "Muslims invented the concept of zero, which is a foundation for the numbering system used throughout the world",
+"ipa": "/ˈmʊz.lɪm/"
 },
 {
 "w": "narrator",
@@ -1807,14 +1855,16 @@
 "pos": "n",
 "def": "The compass point halfway between north and east, specifically 45°, abbreviated as NE.",
 "bn": "উত্তরপূর্বকোণ",
-"ex": "The task of discussing priority concerns for this region is complicated by the fact that there are essentially two rural northeasts"
+"ex": "The task of discussing priority concerns for this region is complicated by the fact that there are essentially two rural northeasts",
+"ipa": "/noːθˈɪjst/"
 },
 {
 "w": "northwest",
 "pos": "n",
 "def": "The compass point halfway between north and west, bearing 315°, abbreviated as NW.",
 "bn": "বায়ুকোণ",
-"ex": "The wind came from the northwest."
+"ex": "The wind came from the northwest.",
+"ipa": "/nɔɹθˈwɛst/"
 },
 {
 "w": "oak",
@@ -1845,7 +1895,8 @@
 "pos": "adj",
 "def": "of or relating to the Olympic Games",
 "bn": "অলিম্পিক ক্রীড়ানুষ্ঠান-সংক্রান্ত",
-"ex": "Olympic winners"
+"ex": "Olympic winners",
+"ipa": "/əˈlɪmpɪk/"
 },
 {
 "w": "Olympics",
@@ -1907,7 +1958,8 @@
 "pos": "n",
 "def": "a descendant of the Arabs who inhabited Palestine",
 "bn": "ফিলিস্তিনিয়",
-"ex": "He is a Palestinian doctor."
+"ex": "He is a Palestinian doctor.",
+"ipa": "/pæl.əˈstɪn.i.ən/"
 },
 {
 "w": "pant",
@@ -1922,7 +1974,8 @@
 "pos": "n",
 "def": "a small digital computer based on a microprocessor and designed to be used by one person at a time",
 "bn": "পিসি",
-"ex": "I’d like another piece of pie."
+"ex": "I’d like another piece of pie.",
+"ipa": "/ˌpiː ˈsiː/"
 },
 {
 "w": "peanut",
@@ -1961,7 +2014,8 @@
 "pos": "n",
 "def": "a light truck with an open body and low sides and a tailboard",
 "bn": "পিক",
-"ex": "At lunch we had a game of pickup hockey."
+"ex": "At lunch we had a game of pickup hockey.",
+"ipa": "/ˈpɪkʌp/"
 },
 {
 "w": "pie",
@@ -2102,7 +2156,8 @@
 "pos": "n",
 "def": "One who, or that which, provides a service, commodity, or the means for subsistence.",
 "bn": "প্রদানকারী",
-"ex": "The provider gives internet to our home."
+"ex": "The provider gives internet to our home.",
+"ipa": "/pɹəˈvaɪ.də(ɹ)/"
 },
 {
 "w": "publicly",
@@ -2125,7 +2180,8 @@
 "pos": "n",
 "def": "An offensive back whose primary job is to pass the ball in a play.",
 "bn": "পরিকল্পনা করা",
-"ex": "quarterback is the most important position on the team"
+"ex": "quarterback is the most important position on the team",
+"ipa": "/ˈkwɔːtəbak/"
 },
 {
 "w": "railroad",
@@ -2211,14 +2267,16 @@
 "pos": "n",
 "def": "A defendant, especially in a case instituted by a petition or in appellate and divorce proceedings.",
 "bn": "উত্তরদাতা",
-"ex": "The respondent answered all the questions."
+"ex": "The respondent answered all the questions.",
+"ipa": "/ɹɪˈspɒn.dənt/"
 },
 {
 "w": "retailer",
 "pos": "n",
 "def": "a merchant who sells goods at retail",
 "bn": "খুচরা বিক্রেতা",
-"ex": "The retailer sells clothes in the market."
+"ex": "The retailer sells clothes in the market.",
+"ipa": "/ˈɹiteɪlɚ/"
 },
 {
 "w": "rider",
@@ -2273,7 +2331,8 @@
 "pos": "n",
 "def": "a native or inhabitant of Russia",
 "bn": "রাশিয়ার অধিবাসী",
-"ex": "Ok, I do think I am starting to get used to it, but you have to admit, if youve"
+"ex": "Ok, I do think I am starting to get used to it, but you have to admit, if youve",
+"ipa": "/ˈɹʌʃ(ə)n/"
 },
 {
 "w": "safely",
@@ -2352,7 +2411,8 @@
 "pos": "adv",
 "def": "By means of sexual intercourse.",
 "bn": "যৌন বিচারে",
-"ex": "A parrot is a sexually reproducing organism."
+"ex": "A parrot is a sexually reproducing organism.",
+"ipa": "/ˈsɛksjʊəli/"
 },
 {
 "w": "shared",
@@ -2461,7 +2521,8 @@
 "pos": "n",
 "def": "The direction of the cardinal compass point halfway between south and east, specifically 135°, abbreviated as SE.",
 "bn": "দক্ষিণ - পূর্ব",
-"ex": "The wind blew from the southeast."
+"ex": "The wind blew from the southeast.",
+"ipa": "/ˌsaʊθˈist/"
 },
 {
 "w": "southwest",
@@ -2588,7 +2649,8 @@
 "pos": "n",
 "def": "a native or inhabitant of Syria",
 "bn": "সিরিয়",
-"ex": "Many Syrian families moved to Europe."
+"ex": "Many Syrian families moved to Europe.",
+"ipa": "/ˈsɪɹ.i.ən/"
 },
 {
 "w": "tab",
@@ -2635,7 +2697,8 @@
 "pos": "n",
 "def": "A small spoon used to stir the contents of a cup or glass.",
 "bn": "চা চামচ",
-"ex": "Add a teaspoon of sugar."
+"ex": "Add a teaspoon of sugar.",
+"ipa": "/ˈtiːˌspuːn/"
 },
 {
 "w": "teen",
@@ -2682,7 +2745,8 @@
 "pos": "pron",
 "def": "You (old-fashioned; used to address one person)",
 "bn": "তুমি",
-"ex": "Thou shalt not steal."
+"ex": "Thou shalt not steal.",
+"ipa": "/ðaʊ/"
 },
 {
 "w": "throne",
@@ -2777,14 +2841,16 @@
 "pos": "interj",
 "def": "Yes; an expression of agreement",
 "bn": "হ্যাঁ",
-"ex": "Uh-huh, that's right."
+"ex": "Uh-huh, that's right.",
+"ipa": "/ʌˈhʌ/"
 },
 {
 "w": "um",
 "pos": "interj",
 "def": "Used when you are thinking or not sure what to say",
 "bn": "উম",
-"ex": "Um, I need more time."
+"ex": "Um, I need more time.",
+"ipa": "/ʌm/"
 },
 {
 "w": "unbelievable",
@@ -2807,7 +2873,8 @@
 "pos": "adj",
 "def": "Not identified; having an unknown or unnamed identity.",
 "bn": "অসনাক্ত",
-"ex": "a poem by an unknown author"
+"ex": "a poem by an unknown author",
+"ipa": "/ˌʌnaɪˈdɛntɪfaɪd/"
 },
 {
 "w": "vaccine",
