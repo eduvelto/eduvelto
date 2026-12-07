@@ -154,18 +154,17 @@ describe('dictionary lib — lookup and routes', () => {
     expect(routes).toContain('/dictionary/are');
   });
 
-  it('prerenders only the first 5,000 word routes (owner decision, 1 Dec 2026)', () => {
-    expect(DICTIONARY_PRERENDER_LIMIT).toBe(5000);
+  it('prerenders all 6,795 word routes (owner decision, 7 Dec 2026 — top-rank push)', () => {
+    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
     const routes = dictionaryRoutes();
     const prerendered = dictionaryPrerenderRoutes();
-    expect(prerendered).toHaveLength(5000);
-    expect(prerendered).toEqual(routes.slice(0, 5000));
-    // The first 13 NGSL words fill the cap (1,000 + 3,987 + 13 = 5,000):
-    // 'color' is the 13th NGSL word, so it is prerendered; 'complicate'
-    // is the 14th, so it is SPA-served only (search + browse still find it).
+    expect(prerendered).toHaveLength(6795);
+    expect(prerendered).toEqual(routes);
+    // The old 5,000 cap cut off at the 13th NGSL word ('color' in,
+    // 'complicate' out); with the cap raised to all words, the 14th
+    // NGSL word is prerendered too.
     expect(prerendered).toContain('/dictionary/color');
-    expect(prerendered).not.toContain('/dictionary/complicate');
-    expect(routes).toContain('/dictionary/complicate');
+    expect(prerendered).toContain('/dictionary/complicate');
     // The three unshadowed word pages are inside the cap.
     expect(prerendered).toContain('/dictionary/academic');
     expect(prerendered).toContain('/dictionary/specialized');

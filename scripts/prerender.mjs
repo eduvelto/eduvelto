@@ -1154,14 +1154,12 @@ export function getPracticeGroupPaths(source) {
   return paths;
 }
 
-/** Prerender cap for dictionary word pages (owner decision, 1 Dec 2026
- *  — file-limit approach (a)): only the FIRST 5,000 word pages in
- *  data-file order (the most frequent words) get prerendered HTML +
- *  a sitemap entry. The rest are served by the SPA shell (every
- *  /dictionary/<slug> is a known route in functions/[[path]].js, so
- *  they serve 200). Keep in sync with DICTIONARY_PRERENDER_LIMIT in
+/** Prerender cap for dictionary word pages (owner decision, 7 Dec 2026
+ *  — top-rank push: cap raised from 5,000 to 6,795, i.e. ALL words):
+ *  every word page in data-file order gets prerendered HTML + a
+ *  sitemap entry. Keep in sync with DICTIONARY_PRERENDER_LIMIT in
  *  src/lib/dictionary.ts — the sitemap-drift test asserts the two agree. */
-export const DICTIONARY_PRERENDER_LIMIT = 5000;
+export const DICTIONARY_PRERENDER_LIMIT = 6795;
 
 /** Dictionary word-page paths (World Dictionary, 30 Nov 2026):
  *  one `/dictionary/<slug>` per entry in the word batch JSON
@@ -2169,12 +2167,10 @@ async function main() {
   // --- Dictionary word paths (World Dictionary, 30 Nov 2026;
   // Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026;
   // Batch 04 expansion, 1 Dec 2026) ---
-  // Derived from the word batch JSONs — the FIRST 5,000 word pages
-  // (DICTIONARY_PRERENDER_LIMIT, owner decision 1 Dec 2026) join the
+  // Derived from the word batch JSONs — ALL 6,795 word pages
+  // (DICTIONARY_PRERENDER_LIMIT, owner decision 7 Dec 2026) join the
   // static-pages loop below, so they are prerendered + sitemapped like
-  // every other public page. The remaining word pages are SPA-served
-  // (client routing + lazily loaded data holds all words) and stay out
-  // of the sitemap by design. A future batch adds its pages by adding
+  // every other public page. A future batch adds its pages by adding
   // its file to this list — no prerender-list edit per word.
   let dictionaryWordPaths = [];
   try {

@@ -960,8 +960,8 @@ describe('resolveRouteSeo — public routes', () => {
       ),
     );
     // World Dictionary (30 Nov 2026; Batch 02 + Batch 03, 1 Dec 2026):
-    // the FIRST 5,000 word pages (prerender cap, owner decision
-    // 1 Dec 2026) are derived from the word batch JSONs the same way
+    // ALL 6,795 word pages (prerender cap, owner decision
+    // 7 Dec 2026) are derived from the word batch JSONs the same way
     // prerender.mjs derives them — the committed sitemap must list
     // exactly them, and no SPA-only word page.
     const wordsJson = [

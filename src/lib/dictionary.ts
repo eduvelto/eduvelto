@@ -59,19 +59,14 @@ export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
 export const DICTIONARY_WORD_COUNT = 6795;
 
 /** How many of the most frequent word pages get prerendered HTML +
- *  a sitemap entry (owner decision, 1 Dec 2026 — file-limit approach
- *  (a)). Cloudflare Pages allows 20,000 files per deployment; every
- *  word page costs 2 files (bn + en). The dictionary grows past 5,000
- *  words, so only the FIRST 5,000 words in data-file order — batch 01
- *  (Oxford 3000 top 1,000), batch 02 (Oxford 5000 words 1001–5000),
- *  then the first 13 NGSL words — are prerendered. The remaining word
- *  pages are served by the SPA shell (client-side routing + the lazily
- *  loaded word data, which holds ALL words) and are reachable by search
- *  and browse; the Pages Functions matcher treats every
- *  /dictionary/<slug> as a known route, so they serve 200, never 404.
- *  Keep in sync with the cap in scripts/prerender.mjs main() — the
- *  sitemap-drift test asserts the two agree. */
-export const DICTIONARY_PRERENDER_LIMIT = 5000;
+ *  a sitemap entry (owner decision, 7 Dec 2026 — top-rank push: cap
+ *  raised from 5,000 to 6,795, i.e. ALL words). Cloudflare Pages
+ *  allows 20,000 files per deployment; every word page costs 2 files
+ *  (bn + en), so 6,795 words = 13,590 files. All 6,795 word pages in
+ *  data-file order are prerendered + sitemapped. Keep in sync with
+ *  the cap in scripts/prerender.mjs main() — the sitemap-drift test
+ *  asserts the two agree. */
+export const DICTIONARY_PRERENDER_LIMIT = 6795;
 
 /** Index/browse path (under the /:lang prefix). */
 export const DICTIONARY_INDEX_PATH = '/dictionary';
@@ -127,7 +122,7 @@ export function dictionaryWordPath(word: string): string {
   return `/dictionary/${dictionarySlug(word)}`;
 }
 
-/** Every word-page path (5,858) — every word the SPA can serve.
+/** Every word-page path (6,795) — every word the SPA can serve.
  *  The prerender + sitemap use only the first
  *  DICTIONARY_PRERENDER_LIMIT of these (see dictionaryPrerenderRoutes). */
 export function dictionaryRoutes(): string[] {

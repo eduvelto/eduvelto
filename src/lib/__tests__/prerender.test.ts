@@ -101,8 +101,8 @@ describe('PRERENDER_STATIC_PATHS', () => {
       // same way prerender.mjs derives them.
       ...getPracticeGroupPaths(practiceGroupSource),
       // World Dictionary (30 Nov 2026; Batch 02 + Batch 03 + Batch 04, 1 Dec 2026):
-      // the FIRST 5,000 word pages (prerender cap, owner decision
-      // 1 Dec 2026) are derived from the word batch JSONs the same way
+      // ALL 6,795 word pages (prerender cap, owner decision
+      // 7 Dec 2026) are derived from the word batch JSONs the same way
       // prerender.mjs derives them — the committed sitemap must list
       // exactly them, and no SPA-only word page.
       ...getDictionaryWordPaths([
@@ -926,8 +926,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     for (const p of paths) expect(p).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it('prerender cap agrees with the app constant (5,000, owner decision 1 Dec 2026)', () => {
-    expect(DICTIONARY_PRERENDER_LIMIT).toBe(5000);
+  it('prerender cap agrees with the app constant (6,795, owner decision 7 Dec 2026)', () => {
+    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(TS_DICTIONARY_PRERENDER_LIMIT);
   });
 });
