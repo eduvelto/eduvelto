@@ -1,11 +1,12 @@
 // Eduvelto — Bangla translations of dictionary example sentences
 // (Dictionary Gaps Step 3, 1 Dec 2026; batch-02 added 7 Dec 2026;
 // batch-03 added 7 Dec 2026, ranking push; batch-04 added 7 Dec 2026,
-// ranking push batch 2).
+// ranking push batch 2; batch-05 added 7 Dec 2026, ranking push batch 3).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
-// + bn-examples-batch-03.json + bn-examples-batch-04.json).
-// They cover ONLY the 175 words below — one Bangla translation per word,
+// + bn-examples-batch-03.json + bn-examples-batch-04.json
+// + bn-examples-batch-05.json).
+// They cover ONLY the 200 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -25,10 +26,16 @@
 // 4 corrected by the verifier — see
 // render-check-2026-12-07-ranking-dictionary-batch2/). Adding the example
 // lifts each of the 25 out of the thin set (missing 2 -> missing 1).
+// Batch 05: the next 25 most frequent words-batch-01 words missing exactly 2
+// enrichment fields incl. the Bangla example (7 Dec 2026, ranking push
+// batch 3; Gemini proxy, 5 calls of 5 words, all 200; 23 verified clean,
+// 2 corrected by the verifier — see
+// render-check-2026-12-07-ranking-dictionary-batch3/). Adding the example
+// lifts each of the 25 out of the thin set (missing 2 -> missing 1).
 // NOTE (batch-02): only 'abandon' of its 25 is in the verified-words set
 // so far; the other 24 translations were verified against their seed
 // example by the agent — status stays 'ai-translated', never presented as
-// human-verified. None of batch-03's or batch-04's 25 is in the verified-words set.
+// human-verified. None of batch-03's, batch-04's or batch-05's 25 is in the verified-words set.
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -40,6 +47,7 @@ import BN_EXAMPLES_BATCH_01 from './dictionary/bn-examples-batch-01.json';
 import BN_EXAMPLES_BATCH_02 from './dictionary/bn-examples-batch-02.json';
 import BN_EXAMPLES_BATCH_03 from './dictionary/bn-examples-batch-03.json';
 import BN_EXAMPLES_BATCH_04 from './dictionary/bn-examples-batch-04.json';
+import BN_EXAMPLES_BATCH_05 from './dictionary/bn-examples-batch-05.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -59,6 +67,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_02 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_03 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_04 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_05 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 

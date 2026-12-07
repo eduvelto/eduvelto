@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "দয়া করে সব প্রশ্নের উত্তর দিন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please answer all the questions.",
+    "status": "ai-translated",
+    "w": "answer"
+  },
+  {
+    "bn": "আমি প্রতিদিন সকালে দুধ পান করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I drink milk every morning.",
+    "status": "ai-translated",
+    "w": "drink"
+  },
+  {
+    "bn": "আমরা দুপুরের খাবারে ভাত ও মাছ খাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We eat rice and fish for lunch.",
+    "status": "ai-translated",
+    "w": "eat"
+  },
+  {
+    "bn": "আমরা ছুটি খুব উপভোগ করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We enjoy the holiday very much.",
+    "status": "ai-translated",
+    "w": "enjoy"
+  },
+  {
+    "bn": "আমার পরিবার খুব সুখী।",
+    "checkedAt": "2026-12-07",
+    "ex": "My family is very happy.",
+    "status": "ai-translated",
+    "w": "family"
+  },
+  {
+    "bn": "খেলাধুলার আগে তোমার হোমওয়ার্ক শেষ করো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Finish your homework before you play.",
+    "status": "ai-translated",
+    "w": "finish"
+  },
+  {
+    "bn": "আপনার ছাতাটি ভুলবেন না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not forget your umbrella.",
+    "status": "ai-translated",
+    "w": "forget"
+  },
+  {
+    "bn": "রহিম আমার সেরা বন্ধু।",
+    "checkedAt": "2026-12-07",
+    "ex": "Rahim is my best friend.",
+    "status": "ai-translated",
+    "w": "friend"
+  },
+  {
+    "bn": "গতকাল কী ঘটেছিল?",
+    "checkedAt": "2026-12-07",
+    "ex": "What happened yesterday?",
+    "status": "ai-translated",
+    "w": "happen"
+  },
+  {
+    "bn": "আমরা একটি ছোট গ্রামে বাস করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We live in a small village.",
+    "status": "ai-translated",
+    "w": "live"
+  },
+  {
+    "bn": "আমি আমার মাকে খুব ভালোবাসি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I love my mother very much.",
+    "status": "ai-translated",
+    "w": "love"
+  },
+  {
+    "bn": "আমার মা খুব ভালো খাবার রান্না করেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "My mother cooks very good food.",
+    "status": "ai-translated",
+    "w": "mother"
+  },
+  {
+    "bn": "তোমার নাম কী?",
+    "checkedAt": "2026-12-07",
+    "ex": "What is your name?",
+    "status": "ai-translated",
+    "w": "name"
+  },
+  {
+    "bn": "আমার স্কুলের প্রথম দিনটি মনে আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "I remember my first day at school.",
+    "status": "ai-translated",
+    "w": "remember"
+  },
+  {
+    "bn": "দয়া করে বসো এবং শোনো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please sit down and listen.",
+    "status": "ai-translated",
+    "w": "sit"
+  },
+  {
+    "bn": "সে বাংলা এবং ইংরেজি বলতে পারে।",
+    "checkedAt": "2026-12-07",
+    "ex": "She speaks Bangla and English.",
+    "status": "ai-translated",
+    "w": "speak"
+  },
+  {
+    "bn": "খেলাটি চারটায় শুরু হয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The match starts at four.",
+    "status": "ai-translated",
+    "w": "start"
+  },
+  {
+    "bn": "দয়া করে এখন কথা বলা বন্ধ করুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please stop talking now.",
+    "status": "ai-translated",
+    "w": "stop"
+  },
+  {
+    "bn": "শ্রেণিকক্ষে কথা বলো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not talk in the class.",
+    "status": "ai-translated",
+    "w": "talk"
+  },
+  {
+    "bn": "আমরা বাসে করে শহরে যাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We travel by bus to the city.",
+    "status": "ai-translated",
+    "w": "travel"
+  },
+  {
+    "bn": "আজ কাজটি শেষ করার চেষ্টা করো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Try to finish the work today.",
+    "status": "ai-translated",
+    "w": "try"
+  },
+  {
+    "bn": "আমি এখন পাঠটি বুঝতে পেরেছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I understand the lesson now.",
+    "status": "ai-translated",
+    "w": "understand"
+  },
+  {
+    "bn": "আমরা প্রতি সপ্তাহে আমাদের দাদীর সাথে দেখা করতে যাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We visit our grandmother every week.",
+    "status": "ai-translated",
+    "w": "visit"
+  },
+  {
+    "bn": "দয়া করে এখানে আমার জন্য অপেক্ষা করো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please wait for me here.",
+    "status": "ai-translated",
+    "w": "wait"
+  },
+  {
+    "bn": "আমরা প্রতিদিন রাতে খবর দেখি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We watch the news every night.",
+    "status": "ai-translated",
+    "w": "watch"
+  }
+]
