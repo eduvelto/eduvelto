@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি নবম শ্রেণীতে পড়ি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I am in class nine.",
+    "status": "ai-translated",
+    "w": "class"
+  },
+  {
+    "bn": "ডাক্তার আমাকে ওষুধ দেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "The doctor gives me medicine.",
+    "status": "ai-translated",
+    "w": "doctor"
+  },
+  {
+    "bn": "সে পড়িয়ে টাকা উপার্জন করে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He earns money by teaching.",
+    "status": "ai-translated",
+    "w": "earn"
+  },
+  {
+    "bn": "ব্যর্থতাকে ভয় পেও না; আবার চেষ্টা করো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not fear failure; try again.",
+    "status": "ai-translated",
+    "w": "failure"
+  },
+  {
+    "bn": "স্বাধীনতা আমাদের কাছে খুবই প্রিয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "Freedom is very dear to us.",
+    "status": "ai-translated",
+    "w": "freedom"
+  },
+  {
+    "bn": "আমি ইতিহাসের বই পড়তে পছন্দ করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I like reading history books.",
+    "status": "ai-translated",
+    "w": "history"
+  },
+  {
+    "bn": "একটি ভালো দিনের আশা রয়েছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "There is hope for a better day.",
+    "status": "ai-translated",
+    "w": "hope"
+  },
+  {
+    "bn": "রাজা একটি বড় রাজপ্রাসাদে বাস করেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "The king lives in a big palace.",
+    "status": "ai-translated",
+    "w": "king"
+  },
+  {
+    "bn": "বাংলা আমাদের মাতৃভাষা।",
+    "checkedAt": "2026-12-07",
+    "ex": "Bangla is our mother language.",
+    "status": "ai-translated",
+    "w": "language"
+  },
+  {
+    "bn": "সে আমাদের দলের নেতা।",
+    "checkedAt": "2026-12-07",
+    "ex": "He is the leader of our team.",
+    "status": "ai-translated",
+    "w": "leader"
+  },
+  {
+    "bn": "দয়া করে আমাকে আপনার বইটি ধার দিন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please lend me your book.",
+    "status": "ai-translated",
+    "w": "lend"
+  },
+  {
+    "bn": "মিথ্যা বলো না।",
+    "checkedAt": "2026-12-07",
+    "ex": "Do not tell a lie.",
+    "status": "ai-translated",
+    "w": "lie"
+  },
+  {
+    "bn": "আমি ইংরেজিতে পূর্ণ নম্বর পেয়েছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I got full marks in English.",
+    "status": "ai-translated",
+    "w": "mark"
+  },
+  {
+    "bn": "গণিত আমার প্রিয় বিষয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "Mathematics is my favourite subject.",
+    "status": "ai-translated",
+    "w": "mathematics"
+  },
+  {
+    "bn": "আমরা সবাই বিশ্বে শান্তি চাই।",
+    "checkedAt": "2026-12-07",
+    "ex": "We all want peace in the world.",
+    "status": "ai-translated",
+    "w": "peace"
+  },
+  {
+    "bn": "সে একজন ভালো ফুটবল খেলোয়াড়।",
+    "checkedAt": "2026-12-07",
+    "ex": "He is a good football player.",
+    "status": "ai-translated",
+    "w": "player"
+  },
+  {
+    "bn": "সে পরীক্ষায় প্রথম পুরস্কার জিতেছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "She won first prize in the exam.",
+    "status": "ai-translated",
+    "w": "prize"
+  },
+  {
+    "bn": "সে গতকাল দৌড় প্রতিযোগিতায় জিতেছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He won the race yesterday.",
+    "status": "ai-translated",
+    "w": "race"
+  },
+  {
+    "bn": "ইংরেজি আমার প্রিয় বিষয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "English is my favourite subject.",
+    "status": "ai-translated",
+    "w": "subject"
+  },
+  {
+    "bn": "কঠোর পরিশ্রম সাফল্য নিয়ে আসে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Hard work brings success.",
+    "status": "ai-translated",
+    "w": "success"
+  },
+  {
+    "bn": "আজ আমাদের একটি ছোট পরীক্ষা আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "We have a small test today.",
+    "status": "ai-translated",
+    "w": "test"
+  },
+  {
+    "bn": "সবসময় সত্য কথা বলো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Always speak the truth.",
+    "status": "ai-translated",
+    "w": "truth"
+  },
+  {
+    "bn": "যুদ্ধ অনেক দুর্ভোগ নিয়ে আসে।",
+    "checkedAt": "2026-12-07",
+    "ex": "War brings great suffering.",
+    "status": "ai-translated",
+    "w": "war"
+  },
+  {
+    "bn": "বিজয়ী একটি স্বর্ণপদক পায়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The winner gets a gold medal.",
+    "status": "ai-translated",
+    "w": "winner"
+  },
+  {
+    "bn": "লেখকটি অনেক গল্প লেখেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "The writer writes many stories.",
+    "status": "ai-translated",
+    "w": "writer"
+  }
+]
