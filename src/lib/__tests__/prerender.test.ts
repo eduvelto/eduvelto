@@ -944,7 +944,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     const thinSlugs = getThinDictionarySlugs(thinSource);
     // The header's by-missing counts ("0".."5") are NOT words — the
     // parser reads only the Set block.
-    expect(thinSlugs.size).toBe(5811);
+    expect(thinSlugs.size).toBe(5786);
     expect(thinSlugs.has('color')).toBe(true);
     expect(thinSlugs.has('book')).toBe(true);
     expect(thinSlugs.has('the')).toBe(true);
@@ -972,12 +972,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     ];
     const allPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     const rendered = allPaths.filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length)));
-    // 984 complete words at the 7 Dec 2026 thin count (5,811 thin after
+    // 1009 complete words at the 7 Dec 2026 thin count (5,786 thin after
     // the ranking-push Bangla-examples batch-03, batch-04, batch-05,
-    // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16 and batch-17 each lifted 25 words); the number grows as enrichment
+    // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16, batch-17 and batch-18 each lifted 25 words); the number grows as enrichment
     // batches lift words out of the thin set — update this (and
     // dictionary.test.ts) when it moves.
-    expect(rendered).toHaveLength(984);
+    expect(rendered).toHaveLength(1009);
     expect(rendered).toContain('/dictionary/abandon');
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).not.toContain('/dictionary/color');
