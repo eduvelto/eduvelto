@@ -55,7 +55,7 @@ export function computeThinWords() {
   const cefr = new Set(
     cefrRows.filter((r) => typeof r?.level === 'string').map((r) => r.w.toLowerCase()),
   );
-  const bnEx = wordsWith(['bn-examples-batch-01.json']);
+  const bnEx = wordsWith(['bn-examples-batch-01.json', 'bn-examples-batch-02.json']);
   const fam = wordsWith(['word-family-batch-01.json', 'word-family-batch-02.json']);
 
   const thin = [];

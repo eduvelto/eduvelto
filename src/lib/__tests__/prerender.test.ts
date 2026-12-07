@@ -110,6 +110,8 @@ describe('PRERENDER_STATIC_PATHS', () => {
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-03.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8')),
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8')),
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8')),
       ]).slice(0, DICTIONARY_PRERENDER_LIMIT),
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
