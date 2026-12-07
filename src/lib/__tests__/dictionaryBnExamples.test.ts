@@ -1,17 +1,19 @@
 // Eduvelto — Bangla example translations tests (Dictionary Gaps Step 3,
-// 1 Dec 2026).
+// 1 Dec 2026; batch-02 added 7 Dec 2026).
 //
-// Pins the bn-examples overlay: exactly the 100 verified words from
-// batches 01–02 (the Step-3 scope), one record each, whose English
-// example matches the seed exactly, with a non-empty Bangla translation
-// carrying the honest 'ai-translated' status. The 304 batch-03 verified
-// words (1 Dec 2026) have NO Bangla-example record yet — that is a
-// known gap, not a silent omission: the page must show no translation,
-// never an invented one.
+// Pins the bn-examples overlay: exactly the 125 covered words (batch-01's
+// 100 verified words + batch-02's first 25 words-batch-02 words), one
+// record each, whose English example matches the seed exactly, with a
+// non-empty Bangla translation carrying the honest 'ai-translated' status.
+// The remaining 397 verified words have NO Bangla-example record yet —
+// that is a known gap, not a silent omission: the page must show no
+// translation, never an invented one.
 
 import { describe, expect, it } from 'vitest';
 import BN_EXAMPLES_BATCH_01 from '../dictionary/bn-examples-batch-01.json';
+import BN_EXAMPLES_BATCH_02 from '../dictionary/bn-examples-batch-02.json';
 import WORDS_BATCH_01 from '../dictionary/words-batch-01.json';
+import WORDS_BATCH_02 from '../dictionary/words-batch-02.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
 import VERIFICATION_BATCH_02 from '../dictionary/verification-batch-02.json';
 import {
@@ -29,41 +31,51 @@ const STEP3_VERIFIED_WORDS = [
   ...(VERIFICATION_BATCH_02 as unknown as { w: string }[]).map((r) => r.w.toLowerCase()),
 ];
 
-const RECORDS = BN_EXAMPLES_BATCH_01 as unknown as BnExampleRecord[];
-const SEED_EXAMPLES = new Map(
-  (WORDS_BATCH_01 as unknown as { w: string; ex?: string }[]).map((w) => [
-    w.w.toLowerCase(),
-    w.ex ?? '',
-  ]),
-);
+const RECORDS = [
+  ...(BN_EXAMPLES_BATCH_01 as unknown as BnExampleRecord[]),
+  ...(BN_EXAMPLES_BATCH_02 as unknown as BnExampleRecord[]),
+];
+const BATCH_01_RECORDS = BN_EXAMPLES_BATCH_01 as unknown as BnExampleRecord[];
+const BATCH_02_RECORDS = BN_EXAMPLES_BATCH_02 as unknown as BnExampleRecord[];
+const BATCH02_WORDS = BATCH_02_RECORDS.map((r) => r.w.toLowerCase());
+const SEED_EXAMPLES = new Map<string, string>([
+  ...(WORDS_BATCH_01 as unknown as { w: string; ex?: string }[]).map(
+    (w): [string, string] => [w.w.toLowerCase(), w.ex ?? ''],
+  ),
+  ...(WORDS_BATCH_02 as unknown as { w: string; ex?: string }[]).map(
+    (w): [string, string] => [w.w.toLowerCase(), w.ex ?? ''],
+  ),
+]);
 
-describe('dictionaryBnExamples (Step 3, 1 Dec 2026)', () => {
-  it('covers exactly the 100 verified words, one record each', () => {
-    expect(BN_EXAMPLE_RECORD_COUNT).toBe(100);
-    expect(RECORDS).toHaveLength(100);
+describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026)', () => {
+  it('covers exactly the 125 covered words, one record each', () => {
+    expect(BN_EXAMPLE_RECORD_COUNT).toBe(125);
+    expect(RECORDS).toHaveLength(125);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(100);
+    expect(new Set(words).size).toBe(125);
     expect(new Set(words)).toEqual(
-      new Set(STEP3_VERIFIED_WORDS.map((w) => w.toLowerCase())),
+      new Set([...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS].map((w) => w.toLowerCase())),
     );
-    for (const w of STEP3_VERIFIED_WORDS) {
+    for (const w of [...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS]) {
       expect(bnExampleRecordFor(w)).toBeDefined();
     }
   });
 
-  it('the 398 batch-03 + batch-04 + batch-05 + batch-06 + batch-07 verified words have no record yet (known gap)', () => {
+  it('the 397 remaining verified words have no record yet (known gap)', () => {
     // Batch 03 verified 304 batch-02 words, batch 04 verified 9
     // batch-03 words, batch 05 verified 28 batch-04 words, batch 06
     // verified 34 batch-05 COCA words and batch 07 verified 23
     // batch-06 BNC words on 1 Dec 2026; their Bangla
-    // example translations are not recorded yet. The page must show no
+    // example translations are not recorded yet — except 'abandon',
+    // the only one of the 25 batch-02 words that was in the verified
+    // set (bn-examples-batch-02, 7 Dec 2026). The page must show no
     // translation for them, never an invented one.
     expect(VERIFIED_WORDS).toHaveLength(498);
-    const batch03Words = VERIFIED_WORDS.filter(
-      (w) => !STEP3_VERIFIED_WORDS.includes(w),
+    const remainingWords = VERIFIED_WORDS.filter(
+      (w) => !STEP3_VERIFIED_WORDS.includes(w) && !BATCH02_WORDS.includes(w),
     );
-    expect(batch03Words).toHaveLength(398);
-    for (const w of batch03Words) {
+    expect(remainingWords).toHaveLength(397);
+    for (const w of remainingWords) {
       expect(bnExampleRecordFor(w)).toBeUndefined();
     }
   });
@@ -80,11 +92,12 @@ describe('dictionaryBnExamples (Step 3, 1 Dec 2026)', () => {
       expect(r.bn.trim().length).toBeGreaterThan(0);
       expect(r.bn).toMatch(/[\u0980-\u09FF]/);
       expect(r.status).toBe('ai-translated');
-      expect(r.checkedAt).toBe('2026-12-01');
     }
+    for (const r of BATCH_01_RECORDS) expect(r.checkedAt).toBe('2026-12-01');
+    for (const r of BATCH_02_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
   });
 
-  it('returns undefined for words outside the verified 100', () => {
+  it('returns undefined for words outside the covered 125', () => {
     expect(bnExampleRecordFor('elephant')).toBeUndefined();
     expect(bnExampleRecordFor('book')).toBeUndefined();
     expect(bnExampleRecordFor('happy')).toBeUndefined();
