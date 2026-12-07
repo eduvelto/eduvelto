@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি সাঁতার কাটতে সক্ষম।",
+    "checkedAt": "2026-12-07",
+    "ex": "I am able to swim.",
+    "status": "ai-translated",
+    "w": "able"
+  },
+  {
+    "bn": "আপনার বয়স কত?",
+    "checkedAt": "2026-12-07",
+    "ex": "What is your age?",
+    "status": "ai-translated",
+    "w": "age"
+  },
+  {
+    "bn": "এটি আমার পড়া সেরা বই।",
+    "checkedAt": "2026-12-07",
+    "ex": "This is the best book I have read.",
+    "status": "ai-translated",
+    "w": "best"
+  },
+  {
+    "bn": "ঢাকা একটি বড় শহর।",
+    "checkedAt": "2026-12-07",
+    "ex": "Dhaka is a big city.",
+    "status": "ai-translated",
+    "w": "big"
+  },
+  {
+    "bn": "আমরা একটি শিশুর জন্ম উদযাপন করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We celebrate the birth of a child.",
+    "status": "ai-translated",
+    "w": "birth"
+  },
+  {
+    "bn": "আজ আমি ব্যস্ত আছি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I am busy today.",
+    "status": "ai-translated",
+    "w": "busy"
+  },
+  {
+    "bn": "ভাত এখানে একটি সাধারণ খাবার।",
+    "checkedAt": "2026-12-07",
+    "ex": "Rice is a common food here.",
+    "status": "ai-translated",
+    "w": "common"
+  },
+  {
+    "bn": "মৃত্যু প্রতিটি জীবন্ত প্রাণীর জন্যই আসে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Death comes to every living thing.",
+    "status": "ai-translated",
+    "w": "death"
+  },
+  {
+    "bn": "এই বইটি সবার জন্য বিনামূল্যে।",
+    "checkedAt": "2026-12-07",
+    "ex": "This book is free for all.",
+    "status": "ai-translated",
+    "w": "free"
+  },
+  {
+    "bn": "শুক্রবার আমাদের সাপ্তাহিক ছুটি।",
+    "checkedAt": "2026-12-07",
+    "ex": "Friday is our weekly holiday.",
+    "status": "ai-translated",
+    "w": "friday"
+  },
+  {
+    "bn": "আগামীকাল একটি ছুটি।",
+    "checkedAt": "2026-12-07",
+    "ex": "Tomorrow is a holiday.",
+    "status": "ai-translated",
+    "w": "holiday"
+  },
+  {
+    "bn": "ইংরেজি একটি গুরুত্বপূর্ণ বিষয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "English is an important subject.",
+    "status": "ai-translated",
+    "w": "important"
+  },
+  {
+    "bn": "বিয়ে একটি আনন্দের ঘটনা।",
+    "checkedAt": "2026-12-07",
+    "ex": "Marriage is a happy event.",
+    "status": "ai-translated",
+    "w": "marriage"
+  },
+  {
+    "bn": "জীবনের জন্য পানি প্রয়োজনীয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "Water is necessary for life.",
+    "status": "ai-translated",
+    "w": "necessary"
+  },
+  {
+    "bn": "ফুটবল একটি জনপ্রিয় খেলা।",
+    "checkedAt": "2026-12-07",
+    "ex": "Football is a popular game.",
+    "status": "ai-translated",
+    "w": "popular"
+  },
+  {
+    "bn": "আমাকে দ্রুত একটি উত্তর দাও।",
+    "checkedAt": "2026-12-07",
+    "ex": "Give me a quick answer.",
+    "status": "ai-translated",
+    "w": "quick"
+  },
+  {
+    "bn": "তুমি কি পরীক্ষার জন্য প্রস্তুত?",
+    "checkedAt": "2026-12-07",
+    "ex": "Are you ready for the exam?",
+    "status": "ai-translated",
+    "w": "ready"
+  },
+  {
+    "bn": "এখানে রাস্তা পার হওয়া নিরাপদ।",
+    "checkedAt": "2026-12-07",
+    "ex": "It is safe to cross the road here.",
+    "status": "ai-translated",
+    "w": "safe"
+  },
+  {
+    "bn": "শনিবার স্কুল খোলে।",
+    "checkedAt": "2026-12-07",
+    "ex": "School opens on Saturday.",
+    "status": "ai-translated",
+    "w": "saturday"
+  },
+  {
+    "bn": "গল্প দুটি একইরকম।",
+    "checkedAt": "2026-12-07",
+    "ex": "The two stories are similar.",
+    "status": "ai-translated",
+    "w": "similar"
+  },
+  {
+    "bn": "উত্তরটি নিয়ে কি তুমি নিশ্চিত?",
+    "checkedAt": "2026-12-07",
+    "ex": "Are you sure about the answer?",
+    "status": "ai-translated",
+    "w": "sure"
+  },
+  {
+    "bn": "আমরা মঙ্গলবার ফুটবল খেলি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We play football on Tuesday.",
+    "status": "ai-translated",
+    "w": "tuesday"
+  },
+  {
+    "bn": "আমরা গতকাল একটি বিয়েতে গিয়েছিলাম।",
+    "checkedAt": "2026-12-07",
+    "ex": "We went to a wedding yesterday.",
+    "status": "ai-translated",
+    "w": "wedding"
+  },
+  {
+    "bn": "পরীক্ষাটি বুধবার।",
+    "checkedAt": "2026-12-07",
+    "ex": "The exam is on Wednesday.",
+    "status": "ai-translated",
+    "w": "wednesday"
+  },
+  {
+    "bn": "সে একটি ছোট ছেলে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He is a young boy.",
+    "status": "ai-translated",
+    "w": "young"
+  }
+]

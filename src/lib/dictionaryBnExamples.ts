@@ -10,7 +10,8 @@
 // ranking push batch 9; batch-12 added 7 Dec 2026,
 // ranking push batch 10; batch-13 added 7 Dec 2026,
 // ranking push batch 11; batch-14 added 7 Dec 2026,
-// ranking push batch 12).
+// ranking push batch 12; batch-15 added 7 Dec 2026,
+// ranking push batch 13).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
 // + bn-examples-batch-03.json + bn-examples-batch-04.json
@@ -18,8 +19,9 @@
 // + bn-examples-batch-07.json + bn-examples-batch-08.json
 // + bn-examples-batch-09.json + bn-examples-batch-10.json
 // + bn-examples-batch-11.json + bn-examples-batch-12.json
-// + bn-examples-batch-13.json + bn-examples-batch-14.json).
-// They cover ONLY the 425 words below — one Bangla translation per word,
+// + bn-examples-batch-13.json + bn-examples-batch-14.json
+// + bn-examples-batch-15.json).
+// They cover ONLY the 450 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -85,7 +87,7 @@
 // so far; the other 24 translations were verified against their seed
 // example by the agent — status stays 'ai-translated', never presented as
 // human-verified. None of batch-03's, batch-04's, batch-05's, batch-06's,
-// batch-07's, batch-08's, batch-09's, batch-10's, batch-11's, batch-12's, batch-13's or batch-14's 25 is in the verified-words set.
+// batch-07's, batch-08's, batch-09's, batch-10's, batch-11's, batch-12's, batch-13's, batch-14's or batch-15's 25 is in the verified-words set.
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -107,6 +109,7 @@ import BN_EXAMPLES_BATCH_11 from './dictionary/bn-examples-batch-11.json';
 import BN_EXAMPLES_BATCH_12 from './dictionary/bn-examples-batch-12.json';
 import BN_EXAMPLES_BATCH_13 from './dictionary/bn-examples-batch-13.json';
 import BN_EXAMPLES_BATCH_14 from './dictionary/bn-examples-batch-14.json';
+import BN_EXAMPLES_BATCH_15 from './dictionary/bn-examples-batch-15.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -136,6 +139,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_12 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_13 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_14 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_15 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
