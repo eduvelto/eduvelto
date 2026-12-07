@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "কুকুরটি একটি হাড় খাচ্ছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The dog eats a bone.",
+    "status": "ai-translated",
+    "w": "bone"
+  },
+  {
+    "bn": "আমি কি আপনার কলমটি ধার নিতে পারি?",
+    "checkedAt": "2026-12-07",
+    "ex": "May I borrow your pen?",
+    "status": "ai-translated",
+    "w": "borrow"
+  },
+  {
+    "bn": "আমরা আমাদের মস্তিষ্ক দিয়ে চিন্তা করি।",
+    "checkedAt": "2026-12-07",
+    "ex": "We think with our brain.",
+    "status": "ai-translated",
+    "w": "brain"
+  },
+  {
+    "bn": "আমি বাজার থেকে বই কিনি।",
+    "checkedAt": "2026-12-07",
+    "ex": "I buy books from the market.",
+    "status": "ai-translated",
+    "w": "buy"
+  },
+  {
+    "bn": "তার বুকে ব্যথা আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "He has pain in his chest.",
+    "status": "ai-translated",
+    "w": "chest"
+  },
+  {
+    "bn": "ছেলেটি গাছে ওঠে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The boy climbs the tree.",
+    "status": "ai-translated",
+    "w": "climb"
+  },
+  {
+    "bn": "গরুটি আমাদের দুধ দেয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The cow gives us milk.",
+    "status": "ai-translated",
+    "w": "cow"
+  },
+  {
+    "bn": "কুকুরটি আমাদের বাড়ি পাহারা দেয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The dog guards our house.",
+    "status": "ai-translated",
+    "w": "dog"
+  },
+  {
+    "bn": "আমার বাবা গাড়ি চালিয়ে কাজে যান।",
+    "checkedAt": "2026-12-07",
+    "ex": "My father drives a car to work.",
+    "status": "ai-translated",
+    "w": "drive"
+  },
+  {
+    "bn": "শহরটি এখান থেকে দূরে।",
+    "checkedAt": "2026-12-07",
+    "ex": "The town is far from here.",
+    "status": "ai-translated",
+    "w": "far"
+  },
+  {
+    "bn": "আমার প্রতিটি হাতে পাঁচটি করে আঙুল আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "I have five fingers on each hand.",
+    "status": "ai-translated",
+    "w": "finger"
+  },
+  {
+    "bn": "পাখিরা আকাশে ওড়ে।",
+    "checkedAt": "2026-12-07",
+    "ex": "Birds fly in the sky.",
+    "status": "ai-translated",
+    "w": "fly"
+  },
+  {
+    "bn": "ঘুমানোর আগে তোমার পা ধুয়ে নাও।",
+    "checkedAt": "2026-12-07",
+    "ex": "Wash your feet before you sleep.",
+    "status": "ai-translated",
+    "w": "foot"
+  },
+  {
+    "bn": "ক্লাসের সামনে বসো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Sit in the front of the class.",
+    "status": "ai-translated",
+    "w": "front"
+  },
+  {
+    "bn": "আমরা দৌড়ালে হৃৎপিণ্ড দ্রুত স্পন্দিত হয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The heart beats fast when we run.",
+    "status": "ai-translated",
+    "w": "heart"
+  },
+  {
+    "bn": "ঘোড়াটি খুব দ্রুত দৌড়ায়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The horse runs very fast.",
+    "status": "ai-translated",
+    "w": "horse"
+  },
+  {
+    "bn": "ব্যাঙটি পানিতে লাফ দেয়।",
+    "checkedAt": "2026-12-07",
+    "ex": "The frog jumps into the water.",
+    "status": "ai-translated",
+    "w": "jump"
+  },
+  {
+    "bn": "মোড়ে বাঁ দিকে ঘুরুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Turn left at the corner.",
+    "status": "ai-translated",
+    "w": "left"
+  },
+  {
+    "bn": "টেবিলটি খুব নিচু।",
+    "checkedAt": "2026-12-07",
+    "ex": "The table is very low.",
+    "status": "ai-translated",
+    "w": "low"
+  },
+  {
+    "bn": "ঘরের মাঝখানে বসো।",
+    "checkedAt": "2026-12-07",
+    "ex": "Sit in the middle of the room.",
+    "status": "ai-translated",
+    "w": "middle"
+  },
+  {
+    "bn": "আমার বাড়িটি স্কুলের কাছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "My house is near the school.",
+    "status": "ai-translated",
+    "w": "near"
+  },
+  {
+    "bn": "সে তার গলায় একটি চেইন পরে আছে।",
+    "checkedAt": "2026-12-07",
+    "ex": "She wears a chain around her neck.",
+    "status": "ai-translated",
+    "w": "neck"
+  },
+  {
+    "bn": "দয়া করে টিকিটের মূল্য পরিশোধ করুন।",
+    "checkedAt": "2026-12-07",
+    "ex": "Please pay for the ticket.",
+    "status": "ai-translated",
+    "w": "pay"
+  },
+  {
+    "bn": "কৃষক বাজারে চাল বিক্রি করেন।",
+    "checkedAt": "2026-12-07",
+    "ex": "The farmer sells rice in the market.",
+    "status": "ai-translated",
+    "w": "sell"
+  },
+  {
+    "bn": "রাস্তার এই পাশে দাঁড়াও।",
+    "checkedAt": "2026-12-07",
+    "ex": "Stand on this side of the road.",
+    "status": "ai-translated",
+    "w": "side"
+  }
+]
