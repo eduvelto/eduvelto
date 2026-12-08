@@ -1380,6 +1380,17 @@ export const TOOLS_META: ToolMeta[] = [
     relatedSlugs: ['assignment-cover-generator', 'exam-seat-plan-generator', 'printable-paper-generator'],
   },
   {
+    slug: 'testimonial-certificate-maker',
+    category: 'teacher',
+    titleBn: 'প্রত্যয়নপত্র মেকার',
+    titleEn: 'Testimonial Certificate Maker',
+    descriptionBn: 'স্কুলের প্রত্যয়নপত্র বানান — স্কুল, ছাত্র ও নম্বরের তথ্য লিখে প্রিন্ট করুন।',
+    descriptionEn: 'Make a school testimonial certificate — enter the school, student and grade details, then print it.',
+    crumbBn: 'প্রত্যয়নপত্র মেকার',
+    crumbEn: 'Testimonial Certificate Maker',
+    relatedSlugs: ['certificate-maker', 'assignment-cover-generator', 'printable-paper-generator'],
+  },
+  {
     slug: 'assignment-cover-generator',
     category: 'teacher',
     titleBn: 'অ্যাসাইনমেন্ট কভার জেনারেটর',

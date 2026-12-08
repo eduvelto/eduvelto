@@ -51,6 +51,10 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'budget-planner': lazy(() => import('./BudgetPlannerTool').then((m) => ({ default: m.BudgetPlannerTool }))),
   'emergency-numbers': lazy(() => import('./EmergencyNumbersTool').then((m) => ({ default: m.EmergencyNumbersTool }))),
   'certificate-maker': lazy(() => import('./CertificateMakerTool').then((m) => ({ default: m.CertificateMakerTool }))),
+  // Testimonial certificate maker, wired 8 Dec 2026 (owner order):
+  // school প্রত্যয়নপত্র like the approved sample (govt seal, grade
+  // table, print-ready) — a different tool from certificate-maker.
+  'testimonial-certificate-maker': lazy(() => import('./TestimonialCertificateTool').then((m) => ({ default: m.TestimonialCertificateTool }))),
   'background-remover': lazy(() => import('./BackgroundRemoverTool').then((m) => ({ default: m.BackgroundRemoverTool }))),
   'video-compressor': lazy(() => import('./VideoCompressorTool').then((m) => ({ default: m.VideoCompressorTool }))),
   'video-trimmer': lazy(() => import('./VideoTrimmerTool').then((m) => ({ default: m.VideoTrimmerTool }))),

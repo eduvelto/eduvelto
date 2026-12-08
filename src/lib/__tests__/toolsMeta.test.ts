@@ -53,8 +53,9 @@ describe('TOOLS_META', () => {
     // + the spec-driven
     // tools from the tools-generator — the count grows with
     // GENERATED_TOOL_SPECS, so a future batch needs no test edit. A dropped
-    // handwritten slug still fails here (447 is the handwritten baseline).
-    expect(TOOLS_META.length).toBe(447 + GENERATED_TOOL_SPECS.length);
+    // handwritten slug still fails here (448 is the handwritten baseline).
+    // 8 Dec 2026: +1 testimonial-certificate-maker (school প্রত্যয়নপত্র).
+    expect(TOOLS_META.length).toBe(448 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {

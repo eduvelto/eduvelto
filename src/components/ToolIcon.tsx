@@ -987,6 +987,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'quiz-stopwatch-timer': 'stopwatch',
   'random-student-group-maker': 'users',
   'certificate-maker': 'certificate',
+  'testimonial-certificate-maker': 'certificate',
   'assignment-cover-generator': 'bookStar',
   'percentage-converter': 'convert',
   'random-name-picker': 'users',
