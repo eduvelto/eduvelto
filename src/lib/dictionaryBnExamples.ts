@@ -207,6 +207,12 @@
 // checked before running vitest, via the Python glob over
 // src/lib/dictionary/verification-batch-0N.json; the
 // remaining-verified-words count drops 354 -> 353.
+// 'excitement', 'exile', 'experiment' and 'explanation' of batch-39's
+// 25 ARE in the verified-words set (bn-examples-batch-39, 8 Dec 2026,
+// ranking push batch 37) — checked before running vitest, via the
+// Python glob over src/lib/dictionary/verification-batch-0N.json; the
+// remaining-verified-words count drops 353 -> 349 (the largest overlap
+// yet — four words in one batch).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -252,6 +258,7 @@ import BN_EXAMPLES_BATCH_35 from './dictionary/bn-examples-batch-35.json';
 import BN_EXAMPLES_BATCH_36 from './dictionary/bn-examples-batch-36.json';
 import BN_EXAMPLES_BATCH_37 from './dictionary/bn-examples-batch-37.json';
 import BN_EXAMPLES_BATCH_38 from './dictionary/bn-examples-batch-38.json';
+import BN_EXAMPLES_BATCH_39 from './dictionary/bn-examples-batch-39.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -305,6 +312,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_36 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_37 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_38 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_39 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
