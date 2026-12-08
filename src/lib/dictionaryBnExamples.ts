@@ -23,7 +23,8 @@
 // ranking push batch 22; batch-25 added 7 Dec 2026,
 // ranking push batch 23; batch-26 added 7 Dec 2026,
 // ranking push batch 24; batch-27 added 7 Dec 2026,
-// ranking push batch 25).
+// ranking push batch 25; batch-28 added 7 Dec 2026,
+// ranking push batch 26).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
 // + bn-examples-batch-03.json + bn-examples-batch-04.json
@@ -38,8 +39,8 @@
 // + bn-examples-batch-21.json + bn-examples-batch-22.json
 // + bn-examples-batch-23.json + bn-examples-batch-24.json
 // + bn-examples-batch-25.json + bn-examples-batch-26.json
-// + bn-examples-batch-27.json).
-// They cover ONLY the 750 words below — one Bangla translation per word,
+// + bn-examples-batch-27.json + bn-examples-batch-28.json).
+// They cover ONLY the 775 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -165,6 +166,8 @@
 // (bn-examples-batch-26, 7 Dec 2026, ranking push batch 24).
 // 'colleague', 'command' and 'companion' of batch-27's 25 ARE in the verified-words set
 // (bn-examples-batch-27, 7 Dec 2026, ranking push batch 25).
+// 'comparison', 'composition' and 'concept' of batch-28's 25 ARE in the verified-words set
+// (bn-examples-batch-28, 7 Dec 2026, ranking push batch 26).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -199,6 +202,7 @@ import BN_EXAMPLES_BATCH_24 from './dictionary/bn-examples-batch-24.json';
 import BN_EXAMPLES_BATCH_25 from './dictionary/bn-examples-batch-25.json';
 import BN_EXAMPLES_BATCH_26 from './dictionary/bn-examples-batch-26.json';
 import BN_EXAMPLES_BATCH_27 from './dictionary/bn-examples-batch-27.json';
+import BN_EXAMPLES_BATCH_28 from './dictionary/bn-examples-batch-28.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -241,6 +245,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_25 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_26 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_27 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_28 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
