@@ -3067,6 +3067,8 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // batch-52 (+25) lifted 25 more words out of thin.
     // 4,911 after the 8 Dec 2026 ranking-push Bangla-examples
     // batch-53 (+25) lifted 25 more words out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(4911);
+    // 4,886 after the 8 Dec 2026 ranking-push Bangla-examples
+    // batch-54 (+25) lifted 25 more words out of thin.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(4886);
   });
 });
