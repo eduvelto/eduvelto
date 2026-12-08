@@ -27,7 +27,8 @@
 // ranking push batch 26; batch-29 added 7 Dec 2026,
 // ranking push batch 27; batch-30 added 7 Dec 2026,
 // ranking push batch 28; batch-31 added 8 Dec 2026,
-// ranking push batch 29).
+// ranking push batch 29; batch-32 added 8 Dec 2026,
+// ranking push batch 30).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
 // + bn-examples-batch-03.json + bn-examples-batch-04.json
@@ -44,8 +45,9 @@
 // + bn-examples-batch-25.json + bn-examples-batch-26.json
 // + bn-examples-batch-27.json + bn-examples-batch-28.json
 // + bn-examples-batch-29.json + bn-examples-batch-30.json
-// + bn-examples-batch-31.json).
-// They cover ONLY the 850 words below — one Bangla translation per word,
+// + bn-examples-batch-31.json
+// + bn-examples-batch-32.json).
+// They cover ONLY the 875 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -179,6 +181,8 @@
 // (bn-examples-batch-30, 7 Dec 2026, ranking push batch 28).
 // 'cross' and 'culture' of batch-31's 25 ARE in the verified-words set
 // (bn-examples-batch-31, 8 Dec 2026, ranking push batch 29).
+// 'dead' of batch-32's 25 IS in the verified-words set
+// (bn-examples-batch-32, 8 Dec 2026, ranking push batch 30).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -217,6 +221,7 @@ import BN_EXAMPLES_BATCH_28 from './dictionary/bn-examples-batch-28.json';
 import BN_EXAMPLES_BATCH_29 from './dictionary/bn-examples-batch-29.json';
 import BN_EXAMPLES_BATCH_30 from './dictionary/bn-examples-batch-30.json';
 import BN_EXAMPLES_BATCH_31 from './dictionary/bn-examples-batch-31.json';
+import BN_EXAMPLES_BATCH_32 from './dictionary/bn-examples-batch-32.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -263,6 +268,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_29 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_30 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_31 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_32 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
