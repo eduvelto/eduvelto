@@ -447,7 +447,12 @@ export async function markdownToPdf(markdown: string, options: MarkdownPdfOption
         drawRow(table.header.map((h) => flattenInlineTokens(h.tokens)), true);
         doc.setDrawColor(RULE_COLOR);
         doc.setLineWidth(0.75);
-        doc.line(margin, y, margin + availWidth, y);
+        // The header rule belongs in the gap between the header text and
+        // the first data row. After drawRow, y is one lineHeight past the
+        // header baseline; drawing the rule at y (the old code) put it at
+        // the first data row's cap height, striking through its glyphs.
+        // Half a lineHeight up (fontSize * 0.75) lands in the gap.
+        doc.line(margin, y - fontSize * 0.75, margin + availWidth, y - fontSize * 0.75);
         y += 4;
         for (const row of table.rows) {
           drawRow(row.map((c) => flattenInlineTokens(c.tokens)), false);
