@@ -379,13 +379,14 @@ export function TestimonialCertificateTool() {
         <div style={certStyle}>
           <div style={certInnerBorderStyle} aria-hidden="true" />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <p style={{ margin: 0, fontSize: '1.71cqw', fontWeight: 700 }}>
+            <p style={{ margin: 0, fontSize: '1.71cqw', fontWeight: 700, lineHeight: 1.2 }}>
               ক্রমিক সংখ্যা : {form.serial}
             </p>
             <table
               style={{
                 borderCollapse: 'collapse',
                 fontSize: '1.57cqw',
+                lineHeight: 1.25,
                 textAlign: 'center',
                 background: '#f7f3e8',
               }}
@@ -414,11 +415,11 @@ export function TestimonialCertificateTool() {
               </tbody>
             </table>
           </div>
-          <div style={{ textAlign: 'center', marginTop: '-1.8cqw' }}>
+          <div style={{ textAlign: 'center', marginTop: '-1.8cqw', lineHeight: 0 }}>
             <img
               src="/govt-seal-bangladesh.png"
               alt="বাংলাদেশ সরকারের সিল"
-              style={{ width: '8.5cqw', height: 'auto', display: 'inline-block' }}
+              style={{ width: '8.5cqw', height: 'auto', display: 'block', margin: '0 auto' }}
             />
           </div>
           {level.lines.map((line) => (
@@ -431,14 +432,15 @@ export function TestimonialCertificateTool() {
               ...certCenterStyle,
               fontSize: '3.71cqw',
               fontWeight: 700,
-              marginTop: '0.7cqw',
+              lineHeight: 1.2,
+              marginTop: '0.5cqw',
               textDecoration: 'underline',
               textUnderlineOffset: '0.45cqw',
             }}
           >
             প্রত্যয়নপত্র
           </p>
-          <p style={{ ...certCenterStyle, fontSize: '2.86cqw', fontWeight: 700, marginTop: '0.85cqw' }}>
+          <p style={{ ...certCenterStyle, fontSize: '2.86cqw', fontWeight: 700, lineHeight: 1.2, marginTop: '0.6cqw' }}>
             {form.schoolName}
           </p>
           <p style={{ ...certCenterStyle, fontSize: '2.14cqw', lineHeight: 1.35 }}>
@@ -447,7 +449,7 @@ export function TestimonialCertificateTool() {
           <p style={{ ...certCenterStyle, fontSize: '2.14cqw', lineHeight: 1.35 }}>
             বিদ্যালয় প্রতিষ্ঠার সন : {form.estYear} খ্রিঃ
           </p>
-          <p style={{ fontSize: '2.14cqw', lineHeight: 1.55, margin: '1.3cqw 0 0', textAlign: 'justify' }}>
+          <p style={{ fontSize: '2.14cqw', lineHeight: 1.5, margin: '1cqw 0 0', textAlign: 'justify' }}>
             এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম : <span style={valueStyle}>{form.studentName}</span>
             {'  '}পিতা : <span style={valueStyle}>{form.fatherName}</span>
             {'  '}মাতা : <span style={valueStyle}>{form.motherName}</span>
@@ -458,7 +460,7 @@ export function TestimonialCertificateTool() {
             {form.examType} অংশগ্রহণ করে {form.promotedClass} শ্রেণিতে উত্তীর্ণ হয়েছে। তার শিখনের অর্জিত মাত্রা{' '}
             <span style={valueStyle}>{form.grade}</span>।
           </p>
-          <p style={{ fontSize: '2.14cqw', lineHeight: 1.55, margin: '0.7cqw 0 0' }}>
+          <p style={{ fontSize: '2.14cqw', lineHeight: 1.5, margin: '0.5cqw 0 0' }}>
             আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।
           </p>
           {showWatermark ? (
@@ -483,17 +485,17 @@ export function TestimonialCertificateTool() {
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              marginTop: '2cqw',
+              marginTop: '1.5cqw',
               padding: '0 4cqw',
             }}
           >
             <div style={{ textAlign: 'center' }}>
-              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700 }}>
+              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700, lineHeight: 1.2 }}>
                 {form.sigLeft}
               </div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700 }}>
+              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700, lineHeight: 1.2 }}>
                 {form.sigRight}
               </div>
             </div>
