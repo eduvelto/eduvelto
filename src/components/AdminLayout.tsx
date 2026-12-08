@@ -39,6 +39,7 @@ const NAV_SECTIONS: NavSection[] = [
       // Content screen; Question Bank has no admin screen yet, so it
       // is honestly marked Soon instead of linking out.
       { to: '/admin/content', bn: 'পাঠ ও কোর্স', en: 'Lessons & Courses' },
+      { to: '/admin/library/review', bn: 'লাইব্রেরি পর্যালোচনা', en: 'Library Review' },
       { bn: 'প্রশ্নব্যাংক', en: 'Question Bank', soon: true },
       { bn: 'আগের বছরের প্রশ্ন', en: 'Previous Questions', soon: true },
       { bn: 'মডেল টেস্ট', en: 'Model Tests', soon: true },

@@ -73,6 +73,7 @@ const JobWrittenIndexPage = lazy(() => import('./pages/JobWrittenIndexPage'));
 const JobWrittenQuestionPage = lazy(() => import('./pages/JobWrittenQuestionPage'));
 const JobModelTestPage = lazy(() => import('./pages/JobModelTestPage'));
 const AdminJobQuestionsPage = lazy(() => import('./pages/AdminJobQuestionsPage'));
+const AdminLibraryReviewPage = lazy(() => import('./pages/AdminLibraryReviewPage'));
 const AdminJobWrittenPage = lazy(() => import('./pages/AdminJobWrittenPage'));
 const AdminJobPreviousPage = lazy(() => import('./pages/AdminJobPreviousPage'));
 const AdminJobApprovalsPage = lazy(() => import('./pages/AdminJobApprovalsPage'));
@@ -1719,6 +1720,7 @@ export default function App() {
               previous-question + approval + schedule + results +
               subjects + exams admin (§5). */}
           <Route path="jobs/questions" element={<AdminJobQuestionsPage />} />
+          <Route path="library/review" element={<AdminLibraryReviewPage />} />
           <Route path="jobs/written" element={<AdminJobWrittenPage />} />
           <Route path="jobs/previous" element={<AdminJobPreviousPage />} />
           <Route path="jobs/approvals" element={<AdminJobApprovalsPage />} />
