@@ -70,7 +70,7 @@ const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'l
   { to: '/dictionary/word-of-the-day', bn: 'আজকের শব্দ', en: 'Word of the Day', icon: '⭐', status: 'live' },
   { to: '/dictionary/my-history', bn: 'শব্দের ইতিহাস', en: 'Word History', icon: '🕘', status: 'live' },
   { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer', icon: '🔍', status: 'live' },
-  { to: '/dictionary/vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', icon: '📝', status: 'live' },
+  { to: '/dictionary/my-vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary', icon: '📝', status: 'live' },
   { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word', icon: '➕', status: 'live' },
 ];
 
@@ -482,7 +482,7 @@ export default function DictionaryHubPage() {
           <Link to={langUrl('/dictionary/pronunciation', lang)}>
             {t({ bn: 'উচ্চারণ শুনুন', en: 'Listen to Pronunciation' })}
           </Link>
-          <Link to={langUrl('/dictionary/vocabulary', lang)}>
+          <Link to={langUrl('/dictionary/my-vocabulary', lang)}>
             {t({ bn: 'শব্দভাণ্ডার গড়ুন', en: 'Build Your Vocabulary' })}
           </Link>
           <Link to={langUrl('/english-course', lang)}>

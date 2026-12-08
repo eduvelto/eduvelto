@@ -153,8 +153,11 @@ export default function Footer() {
           <p className="ev-footer-heading">{t({ bn: 'শিখুন', en: 'Learn' })}</p>
           <Link to="/directory">{t({ bn: 'শিক্ষা নির্দেশিকা', en: 'Directory' })}</Link>
           <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Library' })}</Link>
+          <Link to="/dictionary">{t({ bn: 'ডিকশনারি', en: 'Dictionary' })}</Link>
           <Link to="/admissions">{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
+          <Link to="/jobs">{t({ bn: 'চাকরি', en: 'Jobs' })}</Link>
           <Link to="/opportunities">{t({ bn: 'সুযোগ হাব', en: 'Opportunity Hub' })}</Link>
+          <Link to="/tools">{t({ bn: 'টুলস', en: 'Tools' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>

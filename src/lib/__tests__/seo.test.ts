@@ -52,7 +52,8 @@
  *      title/description/canonical; resolveRouteSeo still returns
  *      null for unknown slugs. /founder resolves since Phase 2
  *      (25 Nov 2026) — its SEO moved into SeoHead data.
- *  (14) every sitemap <url> carries a <lastmod> (audit SEO-007).
+ *  (14) no sitemap <url> carries a <lastmod> (F7, 8 Dec 2026 — the
+ *      build date was a false per-page signal; none is emitted).
  *  (15) forbidden-claim sweep over every sitemap URL + all 23 job +
  *      9 NU subject pages: no "#1" claim; practice/mock mentions
  *      carry "এখনো চালু হয়নি"; no live "প্রশ্নব্যাংক" / "AI শিক্ষক";
@@ -84,10 +85,13 @@ import { fileURLToPath } from 'node:url';
 import {
   DICTIONARY_PRERENDER_LIMIT,
   PRERENDER_STATIC_PATHS,
+  buildRobotsTxt,
   canonicalUrl,
   getAcademicPracticePaths,
+  getConvertPairPaths,
   getDictionaryWordPaths,
   getPracticeGroupPaths,
+  getThinDictionarySlugs,
   getToolPaths,
   indexableLangsForPath,
   langsForPath,
@@ -1003,17 +1007,41 @@ describe('resolveRouteSeo — public routes', () => {
       ),
     ];
     const practiceGroupSource = readFileSync(`${libDir}/practiceGroupSeo.ts`, 'utf8');
+    // F1 (8 Dec 2026): the committed sitemap must NOT list noindexed
+    // pages. Filter thin dictionary words (same set prerender.mjs
+    // uses) and thin practice chapters (< 3 questions, derived from
+    // publicAcademicChaptersSlim.ts the same way prerender.mjs does,
+    // including the class-9 -> class-10 and class-11 -> class-12
+    // mirrors) out of the expected list.
+    const thinSlugs = getThinDictionarySlugs(readFileSync(`${libDir}/dictionaryThinWords.ts`, 'utf8'));
+    const thinPracticePaths = new Set<string>();
+    const slimSource = readFileSync(`${libDir}/publicAcademicChaptersSlim.ts`, 'utf8');
+    for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
+      const [, chapterId, classId, subjectId, count] = m;
+      if (Number(count) < 3) {
+        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
+      }
+    }
+    // F5 (8 Dec 2026): convert pair pages join the sitemap now that
+    // they have real SEO — derived from lifeConverters.ts the same
+    // way prerender.mjs derives them.
+    const convertPairPaths = getConvertPairPaths(readFileSync(`${libDir}/lifeConverters.ts`, 'utf8'));
     const expected = [
       ...new Set([
         ...PRERENDER_STATIC_PATHS,
-        ...getAcademicPracticePaths(academicSource),
+        ...getAcademicPracticePaths(academicSource).filter((p) => !thinPracticePaths.has(p)),
         ...getToolPaths(toolsSource),
-        ...getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT),
+        ...getDictionaryWordPaths(wordsJson)
+          .slice(0, DICTIONARY_PRERENDER_LIMIT)
+          .filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length))),
         // Question SEO Phase B (4 Dec 2026): one sitemap loc per
         // practice group, derived from the committed table the same
         // way prerender.mjs derives them.
         ...getPracticeGroupPaths(practiceGroupSource),
         ...books.map((b) => `/books/${b.id}`),
+        ...convertPairPaths,
       ]),
     ].map((p) => canonicalUrl(p, 'bn'));
     expect(locs.sort()).toEqual(expected.sort());
@@ -1365,51 +1393,48 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     expect(resolveRouteSeo('/jobs/primary')).toBeNull();
   });
 
-  it('every sitemap <url> has a <lastmod> (audit SEO-007)', () => {
+  it('no sitemap <url> carries a <lastmod> (F7, 8 Dec 2026)', () => {
+    // F7: the prerender used to stamp EVERY sitemap URL with the build
+    // date, so every build rewrote all lastmods to "today" — a false
+    // per-page signal. Real per-URL dates do not exist in the data,
+    // so buildSitemapXml emits no <lastmod> at all.
     const xml = readFileSync(
       fileURLToPath(new URL('../../../public/sitemap.xml', import.meta.url)),
       'utf8',
     );
     const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    // One <url> block per <loc> (2,629 in the prerender-generated
-    // sitemap, 28 Nov 2026) — the old SITEMAP_URLS count (283 after the
-    // 30 Nov 2026 Honours deletion) is the
-    // SEO route list, not the sitemap, since the sitemap went
-    // prerender-generated.
     expect(blocks.length).toBe(locs.length);
+    expect(xml).not.toContain('<lastmod>');
     for (const block of blocks) {
-      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
-      expect(block, `no <lastmod> for ${loc}`).toContain('<lastmod>');
-      // lastmod is the sitemap's revision date for that URL: 2026-11-23
-      // for the 23 Nov revision, 2026-11-24 for URLs added by the
-      // 24 Nov 2026 homepage redesign, 2026-11-25 for URLs added or
-      // changed by the 25 Nov 2026 Phase 2 build, 2026-11-26 for URLs
-      // added by the 26 Nov 2026 Day 1 audit fix, 2026-11-27 for URLs
-      // added by the 27 Nov 2026 100-tools batch 2, 2026-11-28 for
-      // URLs added by the 28 Nov 2026 trust/content batch, 2026-11-29
-      // for URLs added by the 29 Nov 2026 Gumroad digital-products
-      // page, 2026-11-30 for URLs regenerated by the 30 Nov 2026 Honours
-      // deletion, 2026-12-01 for URLs added by the 1 Dec 2026 dictionary
-      // batch-02 expansion, 2026-12-02 for URLs added by the 2 Dec 2026 News batch-02
-      // expansion + homepage News section, 2026-12-03 for URLs added by the 3 Dec 2026
-      // tools batch-03 expansion (24 tools, 360 → 384). 2026-12-04
-      // for URLs rebuilt by the 4 Dec 2026 store updates (14 banks
-      // listed + Primary landing page removed). 2026-12-05 for URLs
-      // rebuilt by the 5 Dec 2026 job-template build. 2026-12-06 for URLs
-      // added by the 6 Dec 2026 PDF batch-4 expansion (8 tools).
-      // 2026-12-07 for URLs rebuilt by the 7 Dec 2026 dictionary cap
-      // raise (5,000 -> 6,795 prerendered word pages) + IPA batch + 
-      // Bangla-examples batch-02.
-      // (Was a single pinned date before this revision added
-      // new URLs.) NOTE: the prerender stamps EVERY sitemap URL with the build date, so after
-      // any rebuild all lastmods read the latest date — the list tracks the latest build date.
-      // 2026-12-08 for URLs rebuilt by the 8 Dec 2026 dictionary
-      // Bangla-examples batch-25 build (ranking push batch 23).
-      expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08']).toContain(
-        block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
-      );
+      expect(block).not.toContain('<lastmod>');
     }
+  });
+
+  it('committed public/robots.txt equals buildRobotsTxt() exactly (F4, 8 Dec 2026)', () => {
+    // The committed copy used to contradict the generated file (it
+    // Disallow:ed /books/ and missed /app/ + /bn/search). The live
+    // file is whichever the build serves, so the committed copy must
+    // be byte-identical to the generator output.
+    const committed = readFileSync(
+      fileURLToPath(new URL('../../../public/robots.txt', import.meta.url)),
+      'utf8',
+    );
+    expect(committed).toBe(buildRobotsTxt());
+    expect(committed).not.toContain('Disallow: /books/');
+  });
+
+  it('/convert/:pair resolves pair SEO; unknown pairs resolve to null (F5, 8 Dec 2026)', () => {
+    const kgLb = resolveRouteSeo('/convert/kg-to-lb')!;
+    expect(kgLb).not.toBeNull();
+    expect(kgLb.title).toBe('কিলোগ্রাম থেকে পাউন্ড | Eduvelto');
+    expect(resolveRouteSeo('/convert/kg-to-lb', 'en')!.title).toBe('Kilogram to Pound | Eduvelto');
+    expect(kgLb.canonical).toBe('https://eduvelto.com/bn/convert/kg-to-lb');
+    // Same-unit, currency (no live rate source) and malformed pairs
+    // are not registry pairs — they fall back to the noindex home SEO.
+    expect(resolveRouteSeo('/convert/kg-to-kg')).toBeNull();
+    expect(resolveRouteSeo('/convert/usd-to-bdt')).toBeNull();
+    expect(resolveRouteSeo('/convert/not-a-pair')).toBeNull();
   });
 
   it('forbidden-claim sweep over every sitemap URL + all 23 job + 9 NU subject pages + 8 noindexed pages', () => {

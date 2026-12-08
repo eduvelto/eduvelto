@@ -151,20 +151,25 @@ export const PHASED_BARE_PATHS: readonly string[] = [
   '/tools/age-calculator',
 ];
 
-/** Languages a bare path is advertised in: all 8 when phased, else
- *  bn/en only (matching langsForPath() in scripts/prerender.mjs). */
+/** Languages a bare path is advertised in: only INDEXABLE languages
+ *  (F8, 8 Dec 2026). Phased pages render in all 8 languages, but
+ *  hi/ar/pt/fr/id are noindexed by isIndexableLocale (src/lib/seo.ts)
+ *  — advertising them as alternates contradicts the sitemap, which
+ *  lists bn/en only. Must mirror indexableLangsForPath
+ *  (scripts/prerender.mjs:948-966) exactly: bn everywhere, en except
+ *  the Bangla-only pages, es only for /privacy-policy. */
 export function langsForBarePath(barePath: string): readonly SupportedLang[] {
   const clean = barePath.replace(/\/+$/, '') || '/';
-  return PHASED_BARE_PATHS.includes(clean)
-    ? SUPPORTED_LANGS
-    : (['bn', 'en'] as const);
+  if (clean === '/privacy-policy') return ['bn', 'en', 'es'] as const;
+  return ['bn', 'en'] as const;
 }
 
 /** Reciprocal hreflang set for a page, scoped to the languages the
- *  page actually exists in as static content (phased → all 8,
- *  otherwise bn/en + x-default → bn). This is what SeoHead emits —
- *  it must agree with the sitemap, which scopes alternates the same
- *  way. Accepts a bare path or an absolute canonical URL. */
+ *  page actually exists in as static content (indexable locales
+ *  only — bn/en, plus es for /privacy-policy — otherwise bn/en +
+ *  x-default → bn). This is what SeoHead emits — it must agree
+ *  with the sitemap, which scopes alternates the same way. Accepts
+ *  a bare path or an absolute canonical URL. */
 export function hreflangUrlsForPage(
   pathOrCanonical: string,
   _lang: SupportedLang,

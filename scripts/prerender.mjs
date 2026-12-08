@@ -386,7 +386,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/dictionary/synonyms',
   '/dictionary/idioms',
   '/dictionary/academic-dictionary',
-  '/dictionary/vocabulary',
+  '/dictionary/my-vocabulary',
   '/dictionary/my-history',
   '/dictionary/word-of-the-day',
   '/dictionary/voice-search',
@@ -1943,7 +1943,10 @@ export function rewriteInternalHrefs(html, lang) {
  *  (entries carrying all 8 language keys) get all 8 alternates; the
  *  rest keep bn/en. x-default always points at the Bangla URL. */
 export function buildSitemapXml(urls) {
-  const today = new Date().toISOString().slice(0, 10);
+  // F7 (8 Dec 2026): no <lastmod> — the build date stamped every URL
+  // with "today", a false per-page signal (every build rewrote all
+  // lastmods). Real per-URL dates do not exist in the data, so none
+  // is emitted rather than an invented one.
   const entries = urls
     .map((u) => {
       const langs = PHASED_LANGS.filter((l) => typeof u[l] === 'string');
@@ -1951,7 +1954,7 @@ export function buildSitemapXml(urls) {
         .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${u[l]}" />\n`)
         .join('');
       return (
-        `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n` +
+        `  <url>\n    <loc>${u.loc}</loc>\n` +
         alternates +
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${u.bn}" />\n  </url>`
       );
@@ -2156,6 +2159,27 @@ async function main() {
     console.warn(`WARN: could not derive Academic practice paths: ${err.message}`);
   }
 
+  // F1 (8 Dec 2026): thin practice chapters (< 3 questions, same rule
+  // as THIN_PRACTICE_MIN_QUESTIONS in src/lib/seo.ts:4377) leave the
+  // sitemap. questionCount lives only in publicAcademicChaptersSlim.ts.
+  // Path shape mirrors getAcademicPracticePaths, including its class
+  // mirrors (class-9 -> class-10, class-11 -> class-12).
+  const thinPracticePaths = new Set();
+  try {
+    const slimSource = readFileSync(join(root, 'src/lib/publicAcademicChaptersSlim.ts'), 'utf8');
+    for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
+      const [, chapterId, classId, subjectId, count] = m;
+      if (Number(count) < 3) {
+        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
+      }
+    }
+    console.log(`Thin practice chapters (sitemap-excluded): ${thinPracticePaths.size} paths`);
+  } catch (err) {
+    console.warn(`WARN: could not derive thin practice paths: ${err.message}`);
+  }
+
   // --- Tool paths (100-tools project, 26 Nov 2026) ---
   // Derived from the toolsMeta source of truth (src/lib/toolsMeta.ts)
   // — hub + one path per tool. They join the static-pages loop below,
@@ -2211,9 +2235,10 @@ async function main() {
   // Batch 04 expansion, 1 Dec 2026) ---
   // Derived from the word batch JSONs — ALL 6,795 word pages
   // (DICTIONARY_PRERENDER_LIMIT, owner decision 7 Dec 2026) join the
-  // sitemap. Only COMPLETE words are RENDERED (coordinator #13,
+  // static-paths loop. Only COMPLETE words are RENDERED (coordinator #13,
   // 7 Dec 2026 — Cloudflare 20,000-file limit + slice OOM, see the
-  // DICTIONARY_PRERENDER_LIMIT comment): thin words are sitemap-only
+  // DICTIONARY_PRERENDER_LIMIT comment) and only complete words join
+  // the sitemap (F1, 8 Dec 2026): thin words are NOT in the sitemap
   // and render client-side with robots noindex. A future batch adds
   // its pages by adding its file to this list — no prerender-list
   // edit per word.
@@ -2232,7 +2257,7 @@ async function main() {
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);
     thinDictionarySlugs = getThinDictionarySlugs(readFileSync(join(root, 'src/lib/dictionaryThinWords.ts'), 'utf8'));
     const completeCount = dictionaryWordPaths.filter((p) => !thinDictionarySlugs.has(p.slice('/dictionary/'.length))).length;
-    console.log(`Dictionary prerender: ${completeCount} complete word pages rendered, ${dictionaryWordPaths.length - completeCount} thin word pages sitemap-only (client-rendered, noindex)`);
+    console.log(`Dictionary prerender: ${completeCount} complete word pages rendered, ${dictionaryWordPaths.length - completeCount} thin word pages not in sitemap (client-rendered, noindex)`);
   } catch (err) {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
@@ -2265,9 +2290,10 @@ async function main() {
   // same collision 'history' had before its tab moved to
   // /dictionary/my-history). Batch 03 moved those three tabs too
   // (/dictionary/academic-dictionary, /dictionary/specialized-dictionaries,
-  // /dictionary/submit-word), so no word is shadowed any more — but the
-  // sitemap must list each URL once, so dedupe by loc here as a safety
-  // net anyway.
+  // /dictionary/submit-word). 'vocabulary' was the remaining collision —
+  // its tab moved to /dictionary/my-vocabulary (F2, 8 Dec 2026) — so
+  // no word is shadowed any more — but the sitemap must list each URL
+  // once, so dedupe by loc here as a safety net anyway.
   const seenSitemapLocs = new Set();
   const pushSitemapUrl = (entry) => {
     if (seenSitemapLocs.has(entry.loc)) return;
@@ -2328,11 +2354,14 @@ async function main() {
   // paths (hub + tools) + the derived dictionary word paths
   // (6,795 word pages) + the derived practice-group paths (Question
   // SEO Phase B, 4 Dec 2026). Converter pair paths are NOT in
-  // staticPaths — they are sitemap-only and never prerendered.
-  // Thin dictionary word pages are likewise sitemap-only since
+  // staticPaths — they are sitemap-only and never prerendered (F5,
+  // 8 Dec 2026: pushed to the sitemap directly, below).
+  // Thin dictionary word pages are likewise never rendered since
   // coordinator #13 (7 Dec 2026): they are skipped in the render
-  // branch below (Cloudflare 20,000-file limit + slice OOM) but keep
-  // their sitemap entry — they render client-side with robots noindex.
+  // branch below (Cloudflare 20,000-file limit + slice OOM) — and
+  // since F1 (8 Dec 2026) they leave the sitemap too (a noindexed
+  // page must not be submitted). They render client-side with robots
+  // noindex.
   // Phased 8-language rollout (28 Nov 2026): PHASED_BARE_PATHS
   // (homepage, tools hub, /free-quiz, /about, /support, /contact +
   // the top-20 tool pages) render in all 8 PHASED_LANGS; everything
@@ -2346,7 +2375,9 @@ async function main() {
     // pushed for EVERY path, so each slice run still writes the full
     // sitemap. Thin dictionary word pages are never rendered
     // (coordinator #13, 7 Dec 2026 — Cloudflare file limit + slice
-    // OOM): they keep their sitemap entry and render client-side.
+    // OOM): they keep their noindex meta and render client-side, but
+    // they leave the sitemap (F1, 8 Dec 2026 — a noindexed page must
+    // not be submitted).
     const isThinDictionaryPath =
       barePath.startsWith('/dictionary/') && thinDictionarySlugs.has(barePath.slice('/dictionary/'.length));
     if (inSlice(si) && !isThinDictionaryPath) {
@@ -2372,9 +2403,29 @@ async function main() {
     // a noindexed locale (mixed language, or a Bangla-only body on
     // an English URL) must not be advertised. The <loc> stays the
     // Bangla canonical either way, so the <loc> count does not change.
-    const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
-    for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
-    pushSitemapUrl(sitemapEntry);
+    // F1 (8 Dec 2026): a noindexed page must not be submitted in the
+    // sitemap. Thin dictionary words (isThinDictionaryPath, computed
+    // above) and thin practice chapters (< 3 questions) stay live and
+    // keep their noindex meta — they simply leave the sitemap, and
+    // re-enter automatically when enrichment lifts them out of the
+    // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
+    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath)) {
+      const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
+      for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
+      pushSitemapUrl(sitemapEntry);
+    }
+  }
+
+  // F5 (8 Dec 2026): convert pair pages join the sitemap ONLY now that
+  // they have real SEO (the /convert/:pair branch in src/lib/seo.ts).
+  // They are NOT prerendered — one dynamic route serves them
+  // client-side — so this adds sitemap entries without adding files.
+  for (const pairPath of convertPairPaths) {
+    pushSitemapUrl({
+      loc: canonicalUrl(pairPath, 'bn'),
+      bn: canonicalUrl(pairPath, 'bn'),
+      en: canonicalUrl(pairPath, 'en'),
+    });
   }
 
   // --- Book pages (both langs) ---

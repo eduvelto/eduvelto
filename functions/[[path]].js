@@ -600,6 +600,11 @@ export async function onRequest(context) {
     '/privacy': '/bn/privacy-policy',
     '/bn/privacy': '/bn/privacy-policy',
     '/en/privacy': '/en/privacy-policy',
+    // F2 (8 Dec 2026): the /dictionary/vocabulary hub tab moved to
+    // /dictionary/my-vocabulary — the old URL is now the word page.
+    '/dictionary/vocabulary': '/bn/dictionary/my-vocabulary',
+    '/bn/dictionary/vocabulary': '/bn/dictionary/my-vocabulary',
+    '/en/dictionary/vocabulary': '/en/dictionary/my-vocabulary',
     // 4 Dec 2026 (owner order "landing page ar dorkar nai"): the
     // Primary 720 landing page is removed — no landing pages anymore,
     // everything lives together in the store. The old URL 301s to the
@@ -744,6 +749,22 @@ export async function onRequest(context) {
     '/en/games/circle': '/en/games/perfect-circle',
   };
   const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  // F6 (8 Dec 2026): trailing-slash duplicates — /bn/tools/weather and
+  // /bn/tools/weather/ both serve 200 today. Extensionless URLs with a
+  // trailing slash (except root) 301 to the clean path, query preserved.
+  // Placed HERE (not at the top of onRequest, as first drafted): the
+  // early-return draft 301ed /pricing/ to /pricing, which then 301ed
+  // again to /bn/pricing — a 2-hop chain — and broke the /s/ no-code
+  // 404 (it 301ed to /s first). This version returns ONLY when no
+  // later block would redirect the clean path itself: bare paths fall
+  // through to TOOL_REDIRECTS / the bare-redirect block (which use
+  // cleanPath), so they still get a SINGLE 301 to their final target.
+  if (path.length > 1 && path.endsWith('/') && !/\.[a-zA-Z0-9]+$/.test(cleanPath)) {
+    const firstSeg = cleanPath.split('/').filter(Boolean)[0];
+    if (SUPPORTED_LANGS.has(firstSeg) && !TOOL_REDIRECTS[cleanPath]) {
+      return Response.redirect(new URL(`${cleanPath}${url.search}`, url), 301);
+    }
+  }
   if (TOOL_REDIRECTS[cleanPath]) {
     // Fragment targets (e.g. /bn/store#p10): a query string must go
     // BEFORE the fragment, or it becomes part of the fragment and is
@@ -777,8 +798,9 @@ export async function onRequest(context) {
   // of live sections 301 to /bn/... — these sections exist only under
   // /:lang in the client router, so without this they 404 to search
   // engines while the SPA client-side redirect renders the page for
-  // users. Query preserved. Only the enumerated sections redirect;
-  // unknown bare paths still fall through to the 404 branch below, and
+  // users. Query preserved. The enumerated sections redirect, plus the
+  // 11 BARE_WILDCARD_FAMILIES below (F3, 8 Dec 2026); unknown bare
+  // paths still fall through to the 404 branch below, and
   // isKnownRoute/isKnownBare are untouched. /whatsapp → /bn/whatsapp
   // (the branded redirect page; the firebase.json wa.me 302 does not
   // fire on Pages). Shapes mirror the matcher: dictionary max 2
@@ -852,6 +874,13 @@ export async function onRequest(context) {
           bareTarget = `/bn${cleanPath}`;
         }
       }
+    } else if (BARE_WILDCARD_FAMILIES.has(bareFirst)) {
+      // F3 (8 Dec 2026): the 11 LegacyRedirect families served 200 +
+      // shell at bare URLs. isKnownBare already treats any depth under
+      // these families as known, and the client LegacyRedirect maps
+      // them to /bn/..., so redirect every bare path under them to
+      // /bn/... (query preserved by the shared redirect below).
+      bareTarget = `/bn${cleanPath}`;
     } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
       bareTarget = `/bn${cleanPath}`;
     }

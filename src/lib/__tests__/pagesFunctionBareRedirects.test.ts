@@ -58,6 +58,20 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     // Batch 6: Academy lesson routes 301 to their matching Speak unit.
     ['/english-course/level-1/lesson/greetings', '/english-course/speak/unit/greetings'],
     ['/english-course/level-2/lesson/present-continuous', '/english-course/speak/unit/present-continuous'],
+    // F3 (8 Dec 2026): the 11 LegacyRedirect families serve 200 +
+    // shell at bare URLs without this branch — every bare path under
+    // them now 301s to /bn/...
+    ['/jobs/bcs', '/bn/jobs/bcs'],
+    ['/tools/weather', '/bn/tools/weather'],
+    ['/learn/bcs-english-tense', '/bn/learn/bcs-english-tense'],
+    ['/class/class-6-8', '/bn/class/class-6-8'],
+    ['/admissions', '/bn/admissions'],
+    ['/opportunities', '/bn/opportunities'],
+    ['/library', '/bn/library'],
+    ['/books', '/bn/books'],
+    ['/lessons', '/bn/lessons'],
+    ['/health', '/bn/health'],
+    ['/life', '/bn/life'],
     ['/english-course/level-2/lesson/future-plans', '/english-course/speak/unit/plans-and-future'],
     ['/english-course/level-1/lesson/alphabet-sounds', '/english-course/speak/unit/alphabet-sounds'],
     // Batch 6: unknown Academy lesson slugs 404 (see the 404 list below).
@@ -449,5 +463,48 @@ describe('short links /s/<code> 301 to the static map (mission, 8 Dec 2026)', ()
   it('/s/<code> is NOT a known route (no SPA shell with 200)', () => {
     expect(isKnownRoute('/s/tools')).toBe(false);
     expect(isKnownRoute('/s/qp')).toBe(false);
+  });
+});
+
+describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () => {
+  it.each([
+    ['/bn/tools/weather/', '/bn/tools/weather'],
+    ['/bn/dictionary/abandon/', '/bn/dictionary/abandon'],
+    ['/bn/jobs/bcs/', '/bn/jobs/bcs'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('preserves the query string on the trailing-slash redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn/tools/weather/?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/tools/weather?x=1');
+  });
+
+  it('asset paths with a trailing slash are not redirected', async () => {
+    // The extension check runs on the slash-stripped path, so a real
+    // asset URL is untouched by F6 (it 404s in this mock, like any
+    // unknown asset path — the point is it is NOT a 301).
+    const res = await onRequest(mockContext('https://eduvelto.com/assets/app.js/'));
+    expect(res.status).not.toBe(301);
+  });
+});
+
+describe('/dictionary/vocabulary tab moved to /dictionary/my-vocabulary (F2, 8 Dec 2026)', () => {
+  it.each([
+    ['/dictionary/vocabulary', '/bn/dictionary/my-vocabulary'],
+    ['/bn/dictionary/vocabulary', '/bn/dictionary/my-vocabulary'],
+    ['/en/dictionary/vocabulary', '/en/dictionary/my-vocabulary'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('the new tab route is a known route', () => {
+    expect(isKnownRoute('/bn/dictionary/my-vocabulary')).toBe(true);
+    expect(isKnownRoute('/en/dictionary/my-vocabulary')).toBe(true);
   });
 });

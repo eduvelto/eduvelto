@@ -140,8 +140,8 @@ export function dictionaryRoutes(): string[] {
  *  frequent words) MINUS thin words (missing >= 2 of the 5 enrichment
  *  fields — see THIN_DICTIONARY_WORDS). Thin word pages are NOT
  *  prerendered (Cloudflare Pages 20,000-file limit + prerender-slice
- *  heap — coordinator #13, 7 Dec 2026): they stay live, keep their
- *  sitemap entry, render client-side, and carry robots noindex until
+ *  heap — coordinator #13, 7 Dec 2026): they stay live, stay out of
+ *  the sitemap, render client-side, and carry robots noindex until
  *  enrichment lifts them out of the thin set. 609 routes at the 7 Dec
  *  2026 thin count (6,186 thin of 6,795); the count grows as batches
  *  land — update dictionary.test.ts when it moves. */

@@ -55,8 +55,9 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
   // so emitting hreflang to those URLs would point Google at
   // redirects. Omit the alternates for bare canonicals only.
   // Otherwise the alternates are scoped to the languages the page
-  // actually exists in as static content (phased → all 8, else
-  // bn/en) — see hreflangUrlsForPage; the sitemap scopes the same way.
+  // actually exists in as static content (indexable locales only —
+  // bn/en, plus es for /privacy-policy) — see hreflangUrlsForPage;
+  // the sitemap scopes the same way.
   const isBareCanonical = stripLangPrefix(new URL(canonical).pathname).lang === null;
   const hreflang = isBareCanonical ? null : hreflangUrlsForPage(canonical, lang);
   const ogLocale = ogLocaleForLang(lang);
@@ -110,7 +111,8 @@ export function seoHeadData(props: SeoHeadProps) {
   // Same bare-canonical rule as <SeoHead /> above: no hreflang
   // alternates for app routes whose canonical is the bare URL.
   // Otherwise the alternates are scoped to the page's real static
-  // languages (phased → all 8, else bn/en) — see hreflangUrlsForPage.
+  // languages (indexable locales only — bn/en, plus es for
+  // /privacy-policy) — see hreflangUrlsForPage.
   const isBareCanonical = stripLangPrefix(new URL(props.canonical).pathname).lang === null;
   const hreflang = isBareCanonical ? null : hreflangUrlsForPage(props.canonical, props.lang);
   return {

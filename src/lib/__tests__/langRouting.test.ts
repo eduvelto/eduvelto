@@ -100,13 +100,22 @@ describe('withLangPrefix / canonicalUrl / hreflangUrls', () => {
 });
 
 describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-canonical fix)', () => {
-  it('phased pages advertise all 8 languages', () => {
-    expect([...langsForBarePath('/')]).toEqual([...SUPPORTED_LANGS]);
-    expect([...langsForBarePath('/tools/bmi-calculator')]).toEqual([...SUPPORTED_LANGS]);
-    expect([...langsForBarePath('/free-quiz')]).toEqual([...SUPPORTED_LANGS]);
+  it('phased pages advertise only indexable locales (F8, 8 Dec 2026)', () => {
+    // hi/ar/pt/fr/id are noindexed by isIndexableLocale, so they must
+    // not be advertised as alternates — the sitemap lists bn/en only.
+    expect([...langsForBarePath('/')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/tools/bmi-calculator')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/free-quiz')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/privacy-policy')]).toEqual(['bn', 'en', 'es']);
     const h = hreflangUrlsForPage('/tools/bmi-calculator', 'bn');
-    expect(h.hi).toBe('https://eduvelto.com/hi/tools/bmi-calculator');
+    expect('hi' in h).toBe(false);
+    expect('ar' in h).toBe(false);
+    expect(h.bn).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
+    expect(h.en).toBe('https://eduvelto.com/en/tools/bmi-calculator');
     expect(h.xDefault).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
+    const hp = hreflangUrlsForPage('/privacy-policy', 'bn');
+    expect(hp.es).toBe('https://eduvelto.com/es/privacy-policy');
+    expect(hp.xDefault).toBe('https://eduvelto.com/bn/privacy-policy');
   });
 
   it('non-phased pages advertise bn/en only, x-default -> bn', () => {

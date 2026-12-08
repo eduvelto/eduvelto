@@ -28,6 +28,7 @@ import {
   fetchChaptersFromRest,
   getAcademicPracticePaths,
   DICTIONARY_PRERENDER_LIMIT,
+  getConvertPairPaths,
   getDictionaryWordPaths,
   getThinDictionarySlugs,
   getGuidePaths,
@@ -93,9 +94,24 @@ describe('PRERENDER_STATIC_PATHS', () => {
     const academicSource = academicFiles
       .map((f) => readFileSync(join(process.cwd(), 'src', 'lib', f), 'utf8'))
       .join('\n');
+    // F1 (8 Dec 2026): the sitemap must NOT list noindexed pages.
+    // Thin practice chapters (< 3 questions, derived from
+    // publicAcademicChaptersSlim.ts the same way prerender.mjs does)
+    // and thin dictionary words leave the expected set.
+    const thinPracticePaths = new Set<string>();
+    const slimSource = readFileSync(join(process.cwd(), 'src', 'lib', 'publicAcademicChaptersSlim.ts'), 'utf8');
+    for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
+      const [, chapterId, classId, subjectId, count] = m;
+      if (Number(count) < 3) {
+        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
+      }
+    }
+    const thinSlugs = getThinDictionarySlugs(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8'));
     const prerendered = new Set([
       ...PRERENDER_STATIC_PATHS,
-      ...getAcademicPracticePaths(academicSource),
+      ...getAcademicPracticePaths(academicSource).filter((p) => !thinPracticePaths.has(p)),
       ...getToolPaths(toolsSource),
       // Question SEO Phase B (4 Dec 2026): one prerendered + sitemapped
       // page per practice group, derived from the committed table the
@@ -104,8 +120,9 @@ describe('PRERENDER_STATIC_PATHS', () => {
       // World Dictionary (30 Nov 2026; Batch 02 + Batch 03 + Batch 04, 1 Dec 2026):
       // ALL 6,795 word pages (prerender cap, owner decision
       // 7 Dec 2026) are derived from the word batch JSONs the same way
-      // prerender.mjs derives them — the committed sitemap must list
-      // exactly them, and no SPA-only word page.
+      // prerender.mjs derives them — but since F1 (8 Dec 2026) only
+      // COMPLETE words are sitemapped; thin words stay live with
+      // noindex and render client-side.
       ...getDictionaryWordPaths([
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-01.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-02.json'), 'utf8')),
@@ -113,7 +130,12 @@ describe('PRERENDER_STATIC_PATHS', () => {
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8')),
-      ]).slice(0, DICTIONARY_PRERENDER_LIMIT),
+      ])
+        .slice(0, DICTIONARY_PRERENDER_LIMIT)
+        .filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length))),
+      // F5 (8 Dec 2026): convert pair pages join the sitemap now that
+      // they have real SEO — sitemap-only, never prerendered.
+      ...getConvertPairPaths(readFileSync(join(process.cwd(), 'src', 'lib', 'lifeConverters.ts'), 'utf8')),
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));

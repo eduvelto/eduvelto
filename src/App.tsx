@@ -905,7 +905,7 @@ export default function App() {
         <Route path="dictionary/synonyms" element={<DictionarySynonymsPage />} />
         <Route path="dictionary/idioms" element={<DictionaryIdiomsPage />} />
         <Route path="dictionary/academic-dictionary" element={<DictionaryAcademicPage />} />
-        <Route path="dictionary/vocabulary" element={<DictionaryVocabularyPage />} />
+        <Route path="dictionary/my-vocabulary" element={<DictionaryVocabularyPage />} />
         <Route path="dictionary/my-history" element={<DictionaryHistoryPage />} />
         <Route path="dictionary/word-of-the-day" element={<DictionaryWordOfDayPage />} />
         <Route path="dictionary/voice-search" element={<DictionaryVoiceSearchPage />} />

@@ -6,15 +6,10 @@
 // this page reads the :pair param.
 //
 // SEO: renders <SeoHead /> directly (the BookPage pattern) —
-// RouteSeo has no entry for /convert/:slug, so it falls back to
-// the home title + `noindex, nofollow`. The page's own SeoHead is
-// nested deeper, so its title/description/canonical win in
-// react-helmet-async — BUT the fallback's robots tag would survive
-// (our SeoHead emits no robots tag of its own), noindexing all 244
-// pair pages in the browser AND in the prerendered HTML. Hence
-// robots="index, follow" here: the explicit default, which
-// overrides the fallback tag. A seo.ts entry for /convert/:slug
-// (like /tools/:slug) would make this workaround unnecessary.
+// RouteSeo carries a /convert/:pair entry in seo.ts (F5, 8 Dec
+// 2026), so the page gets real pair SEO and no noindex fallback.
+// (Before F5 the page forced robots="index, follow" here because
+// RouteSeo had no convert entry; that workaround is removed.)
 //
 // SSR-safe: only default state at render time — no window /
 // document / localStorage (useNotFoundMeta touches document only
@@ -289,7 +284,6 @@ export default function ConvertPairPage() {
         description={description}
         canonical={canonical}
         lang={lang}
-        robots="index, follow"
         jsonLd={[breadcrumbJsonLd]}
       />
       <Breadcrumb

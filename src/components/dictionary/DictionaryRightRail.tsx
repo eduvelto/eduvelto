@@ -142,7 +142,7 @@ function VocabularySummaryCard() {
           en: `Learned: ${learnedCount} · due today: ${dueCount}`,
         })}
       </p>
-      <Link to={langUrl('/dictionary/vocabulary', lang)} className="ev-dict-btn ev-dict-btn-primary" style={{ display: 'inline-block', textDecoration: 'none' }}>
+      <Link to={langUrl('/dictionary/my-vocabulary', lang)} className="ev-dict-btn ev-dict-btn-primary" style={{ display: 'inline-block', textDecoration: 'none' }}>
         {t({ bn: 'আমার তালিকায় যান →', en: 'Go to my list →' })}
       </Link>
     </div>
@@ -219,7 +219,7 @@ export function DictionaryRightRail() {
 
       <RailCard
         title={t({ bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' })}
-        viewAll={{ to: langUrl('/dictionary/vocabulary', lang), label: t({ bn: 'সব দেখুন →', en: 'View all →' }) }}
+        viewAll={{ to: langUrl('/dictionary/my-vocabulary', lang), label: t({ bn: 'সব দেখুন →', en: 'View all →' }) }}
       >
         <VocabularySummaryCard />
       </RailCard>
@@ -235,7 +235,7 @@ export function DictionaryRightRail() {
       <RailCard title={t({ bn: 'শেখার অনুশীলন', en: 'Practice & Learning' })}>
         <ul className="ev-dict-rail-list">
           <li>
-            <Link to={langUrl('/dictionary/vocabulary', lang)}>
+            <Link to={langUrl('/dictionary/my-vocabulary', lang)}>
               {t({ bn: 'অর্থ কুইজ ও বানান অনুশীলন', en: 'Meaning quiz & spelling practice' })}
             </Link>
           </li>

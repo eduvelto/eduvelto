@@ -54,6 +54,7 @@ import {
 } from './publicAcademicChaptersSlim';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
+import { CATEGORY_LABELS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
 import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
@@ -1794,7 +1795,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn: 'Academic English words — essential words for study and exams. Completely free. Eduvelto.',
     crumbEn: 'Academic Dictionary',
   },
-  '/dictionary/vocabulary': {
+  '/dictionary/my-vocabulary': {
     title: 'আমার শব্দভাণ্ডার | Eduvelto',
     description: 'আপনার সংরক্ষিত শব্দ — তালিকা, ফ্ল্যাশকার্ড ও পুনরাবৃত্তি অনুশীলন। Eduvelto।',
     crumb: 'আমার শব্দভাণ্ডার',
@@ -4404,10 +4405,11 @@ export function isIndexableLocale(path: string, lang: SupportedLang): boolean {
  *  to index — it stays live for students but carries noindex until
  *  more questions land or it is consolidated into its subject hub.
  *  (Measured: 751 of 936 academic chapters hold <3 questions; 291
- *  hold exactly 1. The pages stay in the sitemap — removing them
- *  would drop the sitemap <loc> count by ~751 — and Google reports
- *  a sitemap-listed noindex URL as a warning, not an error. The
- *  follow-up is consolidation, which removes them properly.) */
+ *  hold exactly 1. The pages leave the sitemap while thin and
+ *  re-enter when they gain questions or are consolidated into their
+ *  subject hub. (Google reports a sitemap-listed noindex URL as a
+ *  warning, not an error — but a noindexed page must not be
+ *  submitted at all, F1, 8 Dec 2026.) */
 export const THIN_PRACTICE_MIN_QUESTIONS = 3;
 
 const NOINDEX_STATIC = new Set([
@@ -4448,10 +4450,10 @@ function isNoindexedSubjectPage(path: string): boolean {
 /** True for a dictionary word page that is thin (item H, 7 Dec 2026):
  *  the word is missing 2+ of IPA / synonyms / CEFR / Bangla example /
  *  word family (generated set in ./dictionaryThinWords.ts — regenerate
- *  after every enrichment batch). Thin word pages stay LIVE and stay
- *  in the sitemap, but carry robots noindex until enrichment lifts
- *  the word out of the set. Unknown slugs are not in the set, so this
- *  never noindexes a word that is not a real dictionary entry. */
+ *  after every enrichment batch). Thin word pages stay LIVE, carry
+ *  robots noindex, and stay out of the sitemap until enrichment
+ *  lifts the word out of the set. Unknown slugs are not in the set,
+ *  so this never noindexes a word that is not a real dictionary entry. */
 function isThinDictionaryWord(path: string): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
   return !!m && THIN_DICTIONARY_WORDS.has(m[1].toLowerCase());
@@ -5169,6 +5171,37 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         crumbs = lang === 'bn' ? ['অভিধান', word] : ['Dictionary', word];
       } else {
         return null;
+      }
+    }
+  }
+  if (!entry) {
+    // /convert/:pair — converter pair pages (8 Dec 2026, F5). Dynamic
+    // SEO from the convertPairs registry: an unknown pair resolves to
+    // null and falls back to the noindex home SEO — an unknown pair
+    // must never look indexable. Currency pairs are never in the
+    // registry (no live rate source), so they can never resolve here.
+    // Aliased slugs never reach this branch with the alias: the page
+    // redirects them to the canonical pair.slug first
+    // (ConvertPairPage.tsx), so the canonical built from `path`
+    // below is always the canonical slug.
+    const convertMatch = path.match(/^\/convert\/([^/]+)$/);
+    if (convertMatch) {
+      const resolved = resolveConvertPairSlug(convertMatch[1]);
+      if (!resolved) return null;
+      const { pair } = resolved;
+      const fromDef = findUnitDef(pair.category, pair.from);
+      const toDef = findUnitDef(pair.category, pair.to);
+      if (fromDef && toDef) {
+        const label = CATEGORY_LABELS[pair.category];
+        entry = {
+          title: `${fromDef.bn} থেকে ${toDef.bn} | Eduvelto`,
+          description: `${fromDef.bn} থেকে ${toDef.bn} রূপান্তর করুন — বিনামূল্যের কনভার্টার। Eduvelto।`,
+          crumb: `${fromDef.bn} থেকে ${toDef.bn}`,
+          titleEn: `${fromDef.en} to ${toDef.en} | Eduvelto`,
+          descriptionEn: `Convert ${fromDef.en} to ${toDef.en} — free online converter. Eduvelto.`,
+          crumbEn: `${fromDef.en} to ${toDef.en}`,
+        };
+        crumbs = lang === 'bn' ? ['দৈনন্দিন জীবন', label.bn] : ['Everyday Life', label.en];
       }
     }
   }
@@ -6096,8 +6129,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // page is not written in, and a practice chapter with fewer than
     // THIN_PRACTICE_MIN_QUESTIONS questions, are noindexed too.
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
-    // too — it stays in the sitemap (the sitemap builder never
-    // consults robots), only the meta changes.
+    // too — the sitemap builder excludes it (F1), only the meta changes.
     ...(NOINDEX_STATIC.has(path) ||
     isNoindexedSubjectPage(path) ||
     thinPractice ||
