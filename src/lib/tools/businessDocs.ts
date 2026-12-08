@@ -365,7 +365,8 @@ export async function buildBusinessDocPdfBytes(input: DocPdfInput): Promise<Uint
     if (t.bold) {
       doc.setDrawColor(10, 61, 44);
       doc.setLineWidth(1);
-      doc.line(pageWidth - margin - 200, y - 4, pageWidth - margin, y - 4);
+      // Rule above the bold total row. jsPDF text y is the BASELINE and 10pt glyphs reach ~7pt above it, so the old y - 4 struck through the total's own text (verified on the timesheet-invoice 300-DPI print render). y - 10 sits in the gap between the previous row's descenders (y - 14) and this row's cap-top (y - 7).
+      doc.line(pageWidth - margin - 200, y - 10, pageWidth - margin, y - 10);
     }
     doc.text(safe(t.label), pageWidth - margin - 120, y, { align: 'right' });
     doc.text(safe(t.value), pageWidth - margin, y, { align: 'right' });
