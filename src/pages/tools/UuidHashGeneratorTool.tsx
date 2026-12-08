@@ -67,8 +67,8 @@ export function UuidHashGeneratorTool() {
         {uuids.length > 0 ? (
           <ul style={{ margin: '12px 0 0', padding: 0, listStyle: 'none' }}>
             {uuids.map((id) => (
-              <li key={id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 8, padding: '10px 12px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 10 }}>
-                <code style={{ wordBreak: 'break-all' }}>{id}</code>
+              <li key={id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 8, padding: '10px 12px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 10, minWidth: 0 }}>
+                <code style={{ wordBreak: 'break-all', minWidth: 0 }}>{id}</code>
                 <CopyButton text={id} />
               </li>
             ))}

@@ -18,6 +18,7 @@ const sectionTitleStyle: CSSProperties = {
 const bodyStyle: CSSProperties = {
   fontSize: 16,
   lineHeight: 1.75,
+  overflowWrap: 'anywhere',
 };
 
 const faqQuestionStyle: CSSProperties = {

@@ -2,22 +2,22 @@
  *
  * Palette (proposed brand colours, directive §2 — REPLACES the 20 Nov navy/gold
  * palette and the old "NO GREEN" rule; Emerald Teal is now the primary accent):
- *   Deep Forest Navy #142B3B · Warm Ivory #F4F1E9 · Emerald Teal #168C82
- *   Muted Amber #D9A441 · Primary Text #202B33 · Secondary Text #68747B
+ *   Deep Forest Navy #142B3B · Warm Ivory #F4F1E9 · Emerald Teal #12766E
+ *   Muted Amber #D9A441 · Primary Text #202B33 · Secondary Text #57616A
  *   White Surface #FFFFFF · Soft Border #E5E8E5.
  *
  * Contrast refinements (measured with WCAG relative-luminance math, 21 Nov 2026 —
  * the directive says to refine exact usage/contrast after the first preview):
- *   - Brand teal #168C82 as white-text-on-teal is only 4.11:1 (AA large/UI only),
- *     so interactive white-on-teal uses TEAL DEEP #12766E (5.47:1, AA normal).
- *     Teal text on white also uses teal-deep. Plain #168C82 is kept for icons,
- *     large display text and decorative accents only.
+ *   - Brand teal #12766E (TEAL DEEP): white-on-teal is 5.47:1 (AA normal),
+ *     so interactive white-on-teal and teal text on white both use it.
+ *     The deep teal is kept for icons, large display text and
+ *     decorative accents.
  *   - Muted Amber #D9A441 on white is 2.25:1 — NEVER amber text on white.
  *     Amber is used only on dark surfaces (6.49:1 on forest navy) or as a
  *     background with dark forest text (6.49:1). Amber text on light surfaces
  *     uses AMBER DEEP #8A6100 (5.56:1 on white).
- *   - Muted #68747B on warm ivory is 4.25:1 (AA large only), so text sitting
- *     directly on ivory uses MUTED IVORY #57616A (5.61:1 on ivory).
+ *   - Muted #57616A (MUTED IVORY) on warm ivory is 5.61:1 (AA normal),
+ *     so text sitting directly on ivory uses it.
  *   - Focus ring: teal-deep on light surfaces, amber on dark surfaces.
  * Semantic colours: success = teal-deep, warning = amber (dark text),
  * error = #B00020 (7.33:1 on white).

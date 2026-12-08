@@ -97,6 +97,7 @@ export const tileStyle: CSSProperties = {
   borderRadius: 10,
   padding: '10px 12px',
   boxShadow: 'var(--shadow-sm)',
+  minWidth: 0,
 };
 
 export const tileValueStyle: CSSProperties = {
@@ -104,6 +105,7 @@ export const tileValueStyle: CSSProperties = {
   fontWeight: 700,
   color: 'var(--heading)',
   wordBreak: 'break-word',
+  overflowWrap: 'anywhere',
 };
 
 export const tileLabelStyle: CSSProperties = {

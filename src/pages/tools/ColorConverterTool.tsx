@@ -19,9 +19,28 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// WCAG relative luminance (same formula as the contrast-ratio-checker spec).
+function luminance({ r, g, b }: { r: number; g: number; b: number }): number {
+  const linear = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+// Swatch label: white or deep forest #142b3b, whichever contrasts better
+// against the swatch colour (white wins for the default #12766e at 5.47:1).
+function swatchTextColor(rgb: { r: number; g: number; b: number }): string {
+  const l = luminance(rgb);
+  const whiteContrast = 1.05 / (l + 0.05);
+  const darkL = luminance({ r: 0x14, g: 0x2b, b: 0x3b });
+  const darkContrast = (l + 0.05) / (darkL + 0.05);
+  return whiteContrast >= darkContrast ? '#ffffff' : '#142b3b';
+}
+
 export function ColorConverterTool() {
   const { t } = useLanguage();
-  const [input, setInput] = useState('#0d9488');
+  const [input, setInput] = useState('#12766e');
   const color = useMemo(() => convertColor(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
@@ -29,7 +48,7 @@ export function ColorConverterTool() {
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 220px' }}>
           <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl())', en: 'Enter a colour (HEX / rgb() / hsl())' })}</label>
-          <input id="cc-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="#0d9488" />
+          <input id="cc-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="#12766e" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cc-picker">{t({ bn: 'বেছে নিন', en: 'Pick' })}</label>
@@ -38,7 +57,7 @@ export function ColorConverterTool() {
       </div>
       {color ? (
         <>
-          <div style={{ marginTop: 16, height: 90, borderRadius: 12, background: color.hex, border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontWeight: 700, textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>
+          <div style={{ marginTop: 16, height: 90, borderRadius: 12, background: color.hex, border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: swatchTextColor(color.rgb), fontWeight: 700 }}>
             {color.hex}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 12 }}>
@@ -57,7 +76,7 @@ export function ColorConverterTool() {
           </div>
         </>
       ) : (
-        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #0d9488, rgb(13, 148, 136) বা hsl(174, 84%, 31%)।', en: 'Could not read that colour. Examples: #0d9488, rgb(13, 148, 136) or hsl(174, 84%, 31%).' })}</div>
+        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #12766e, rgb(18, 118, 110) বা hsl(175, 74%, 27%)।', en: 'Could not read that colour. Examples: #12766e, rgb(18, 118, 110) or hsl(175, 74%, 27%).' })}</div>
       )}
       <ButtonRow>
         <ExampleButton onLoad={() => setInput('#f59e0b')} />
