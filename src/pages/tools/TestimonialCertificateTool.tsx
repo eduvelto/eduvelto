@@ -148,7 +148,7 @@ const certStyle: CSSProperties = {
   background: '#f7f3e8',
   color: '#1e1e1e',
   border: '0.45cqw solid #7a5a2e',
-  padding: '3.2cqw 4.2cqw',
+  padding: '2.3cqw 4.2cqw',
   overflow: 'hidden',
   fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', sans-serif",
 };
@@ -168,7 +168,7 @@ const certCenterStyle: CSSProperties = {
 const valueStyle: CSSProperties = {
   fontWeight: 700,
   textDecoration: 'underline',
-  textUnderlineOffset: '0.35cqw',
+  textUnderlineOffset: '0.25cqw',
 };
 
 /** Print rules: only the certificate prints, on one A4 landscape page. */
@@ -379,26 +379,26 @@ export function TestimonialCertificateTool() {
         <div style={certStyle}>
           <div style={certInnerBorderStyle} aria-hidden="true" />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <p style={{ margin: 0, fontSize: '2.1cqw', fontWeight: 700 }}>
+            <p style={{ margin: 0, fontSize: '1.71cqw', fontWeight: 700 }}>
               ক্রমিক সংখ্যা : {form.serial}
             </p>
             <table
               style={{
                 borderCollapse: 'collapse',
-                fontSize: '1.9cqw',
+                fontSize: '1.57cqw',
                 textAlign: 'center',
                 background: '#f7f3e8',
               }}
             >
               <thead>
                 <tr>
-                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw', background: '#e8dec4' }}>
+                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw', background: '#e8dec4' }}>
                     নম্বর
                   </th>
-                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw', background: '#e8dec4' }}>
+                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw', background: '#e8dec4' }}>
                     গ্রেড
                   </th>
-                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw', background: '#e8dec4' }}>
+                  <th style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw', background: '#e8dec4' }}>
                     শিখনের অর্জিত মাত্রা
                   </th>
                 </tr>
@@ -406,48 +406,48 @@ export function TestimonialCertificateTool() {
               <tbody>
                 {grades.map((row, i) => (
                   <tr key={i}>
-                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw' }}>{row.range}</td>
-                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw', fontWeight: 700 }}>{row.grade}</td>
-                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.4cqw 1cqw' }}>{row.label}</td>
+                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw' }}>{row.range}</td>
+                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw', fontWeight: 700 }}>{row.grade}</td>
+                    <td style={{ border: '0.15cqw solid #7a5a2e', padding: '0.28cqw 0.7cqw' }}>{row.label}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div style={{ textAlign: 'center', marginTop: '-2.5cqw' }}>
+          <div style={{ textAlign: 'center', marginTop: '-1.8cqw' }}>
             <img
               src="/govt-seal-bangladesh.png"
               alt="বাংলাদেশ সরকারের সিল"
-              style={{ width: '11cqw', height: 'auto', display: 'inline-block' }}
+              style={{ width: '8.5cqw', height: 'auto', display: 'inline-block' }}
             />
           </div>
           {level.lines.map((line) => (
-            <p key={line} style={{ ...certCenterStyle, fontSize: '2.6cqw', fontWeight: 700, lineHeight: 1.5 }}>
+            <p key={line} style={{ ...certCenterStyle, fontSize: '2.14cqw', fontWeight: 700, lineHeight: 1.35 }}>
               {line}
             </p>
           ))}
           <p
             style={{
               ...certCenterStyle,
-              fontSize: '4.6cqw',
+              fontSize: '3.71cqw',
               fontWeight: 700,
-              marginTop: '1cqw',
+              marginTop: '0.7cqw',
               textDecoration: 'underline',
-              textUnderlineOffset: '0.6cqw',
+              textUnderlineOffset: '0.45cqw',
             }}
           >
             প্রত্যয়নপত্র
           </p>
-          <p style={{ ...certCenterStyle, fontSize: '3.5cqw', fontWeight: 700, marginTop: '1.2cqw' }}>
+          <p style={{ ...certCenterStyle, fontSize: '2.86cqw', fontWeight: 700, marginTop: '0.85cqw' }}>
             {form.schoolName}
           </p>
-          <p style={{ ...certCenterStyle, fontSize: '2.6cqw', lineHeight: 1.5 }}>
+          <p style={{ ...certCenterStyle, fontSize: '2.14cqw', lineHeight: 1.35 }}>
             উপজেলাঃ {form.upazila}, জেলাঃ {form.district}
           </p>
-          <p style={{ ...certCenterStyle, fontSize: '2.6cqw', lineHeight: 1.5 }}>
+          <p style={{ ...certCenterStyle, fontSize: '2.14cqw', lineHeight: 1.35 }}>
             বিদ্যালয় প্রতিষ্ঠার সন : {form.estYear} খ্রিঃ
           </p>
-          <p style={{ fontSize: '2.6cqw', lineHeight: 1.75, margin: '1.6cqw 0 0', textAlign: 'justify' }}>
+          <p style={{ fontSize: '2.14cqw', lineHeight: 1.55, margin: '1.3cqw 0 0', textAlign: 'justify' }}>
             এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম : <span style={valueStyle}>{form.studentName}</span>
             {'  '}পিতা : <span style={valueStyle}>{form.fatherName}</span>
             {'  '}মাতা : <span style={valueStyle}>{form.motherName}</span>
@@ -458,7 +458,7 @@ export function TestimonialCertificateTool() {
             {form.examType} অংশগ্রহণ করে {form.promotedClass} শ্রেণিতে উত্তীর্ণ হয়েছে। তার শিখনের অর্জিত মাত্রা{' '}
             <span style={valueStyle}>{form.grade}</span>।
           </p>
-          <p style={{ fontSize: '2.6cqw', lineHeight: 1.75, margin: '1cqw 0 0' }}>
+          <p style={{ fontSize: '2.14cqw', lineHeight: 1.55, margin: '0.7cqw 0 0' }}>
             আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।
           </p>
           {showWatermark ? (
@@ -469,7 +469,7 @@ export function TestimonialCertificateTool() {
                 left: '50%',
                 top: '52%',
                 transform: 'translate(-50%, -50%) rotate(-18deg)',
-                fontSize: '10cqw',
+                fontSize: '7.86cqw',
                 fontWeight: 700,
                 color: 'rgba(150, 130, 90, 0.28)',
                 pointerEvents: 'none',
@@ -483,17 +483,17 @@ export function TestimonialCertificateTool() {
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              marginTop: '4.5cqw',
+              marginTop: '2cqw',
               padding: '0 4cqw',
             }}
           >
             <div style={{ textAlign: 'center' }}>
-              <div style={{ width: '20cqw', borderTop: '0.2cqw solid #1e1e1e', paddingTop: '0.8cqw', fontSize: '2.1cqw', fontWeight: 700 }}>
+              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700 }}>
                 {form.sigLeft}
               </div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ width: '20cqw', borderTop: '0.2cqw solid #1e1e1e', paddingTop: '0.8cqw', fontSize: '2.1cqw', fontWeight: 700 }}>
+              <div style={{ width: '18cqw', borderTop: '0.15cqw solid #1e1e1e', paddingTop: '0.6cqw', fontSize: '1.71cqw', fontWeight: 700 }}>
                 {form.sigRight}
               </div>
             </div>
