@@ -1,20 +1,18 @@
 // Eduvelto — Markdown to PDF tool UI (PDF batch 4, 6 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: marked (markdownToHtml in src/lib/tools/markdownToPdf.ts)
-// renders the Markdown into a styled preview; the preview element is
-// captured to PDF with htmlElementToPdf() (html2canvas + jsPDF).
-// Output pages are pictures — text is NOT selectable and links are NOT
-// clickable — but Bangla and emoji render correctly, which is this
-// tool's advantage over the text-based text-to-pdf. 100% in-browser;
-// nothing is uploaded.
+// renders the Markdown into a styled preview for on-screen display;
+// the PDF is built by the hybrid text builder (markdownToPdf in the
+// same file): Latin text is real jsPDF text (selectable, searchable),
+// Bangla lines are canvas PNG lines that look right but cannot be
+// selected or copied. 100% in-browser; nothing is uploaded.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
-import { htmlElementToPdf, type HtmlPdfPageSize } from '../../lib/tools/htmlCanvasToPdf';
-import { MARKDOWN_PREVIEW_CSS, SAMPLE_MARKDOWN, markdownPdfFileName, markdownToHtml } from '../../lib/tools/markdownToPdf';
+import { MARKDOWN_PREVIEW_CSS, SAMPLE_MARKDOWN, markdownPdfFileName, markdownToHtml, markdownToPdf, type MarkdownPdfPageSize } from '../../lib/tools/markdownToPdf';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -87,7 +85,7 @@ export function MarkdownToPdfTool() {
   const [markdown, setMarkdown] = useState('');
   const [html, setHtml] = useState('');
   const [fileName, setFileName] = useState('document');
-  const [pageSize, setPageSize] = useState<HtmlPdfPageSize>('a4');
+  const [pageSize, setPageSize] = useState<MarkdownPdfPageSize>('a4');
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -132,26 +130,17 @@ export function MarkdownToPdfTool() {
   }
 
   async function handleConvert(): Promise<void> {
-    if (!hasInput || !previewRef.current) return;
+    if (!hasInput) return;
     clearResults();
     setBusy(true);
     try {
-      const blob = await htmlElementToPdf(previewRef.current, {
-        pageSize,
-        onProgress: (doneCount, total) =>
-          setProgress(
-            t({
-              bn: `পাতা বানানো হচ্ছে… ${doneCount} / ${total}`,
-              en: `Making pages… ${doneCount} / ${total}`,
-            }),
-          ),
-      });
+      const blob = await markdownToPdf(markdown, { pageSize });
       setProgress('');
       setResultBlob(blob);
       setDone(
         t({
-          bn: 'PDF তৈরি হয়েছে — নিচের প্রিভিউটিই পাতায় পাতায় গেছে। বিনামূল্যে ডাউনলোড করুন।',
-          en: 'Your PDF is ready — the preview below is what went onto the pages. Download it free.',
+          bn: 'PDF তৈরি হয়েছে — লাতিন লেখা সিলেক্ট করা যায়; বাংলা লাইনগুলো ঠিকমতো দেখায়। বিনামূল্যে ডাউনলোড করুন।',
+          en: 'Your PDF is ready — Latin text is selectable; Bangla lines render correctly. Download it free.',
         }),
       );
     } catch {
@@ -176,8 +165,8 @@ export function MarkdownToPdfTool() {
         runLabelEn="Make the PDF"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Making…"
-        noteBn="PDF-এর পাতাগুলো ছবি হিসেবে থাকে — তাই লেখা সিলেক্ট করা যায় না, লিংকে ক্লিক করা যায় না। বাংলা ও ইমোজি ঠিকমতো দেখায়।"
-        noteEn="PDF pages are pictures — so text cannot be selected and links cannot be clicked. Bangla and emoji render correctly."
+        noteBn="লাতিন লেখা সিলেক্ট করা যায়; বাংলা লাইনগুলো দেখতে ঠিক থাকে কিন্তু সিলেক্ট বা কপি করা যায় না।"
+        noteEn="Latin text is selectable; Bangla lines look right but cannot be selected or copied."
         dropZone={
           <div>
             <textarea

@@ -15,9 +15,15 @@ import {
 import {
   MARKDOWN_PREVIEW_CSS,
   SAMPLE_MARKDOWN,
+  flattenInlineTokens,
+  headingSizeForDepth,
   markdownPdfFileName,
   markdownToHtml,
+  markdownToPdf,
+  splitRunIntoPieces,
+  wrapRuns,
 } from '../../tools/markdownToPdf';
+import { lexer } from 'marked';
 import {
   SCAN_MAX_EDGE,
   applyAutoContrast,
@@ -244,5 +250,92 @@ describe('scan cleanup pixel passes', () => {
     const before = Array.from(img.data);
     applyScanCleanup(img, {});
     expect(Array.from(img.data)).toEqual(before);
+  });
+});
+
+describe('markdownToPdf builder', () => {
+  it('flattenInlineTokens keeps bold, italic, code and link runs', () => {
+    const para = (md: string) => {
+      const toks = lexer(md);
+      const p = toks[0] as { tokens?: Parameters<typeof flattenInlineTokens>[0] };
+      return flattenInlineTokens(p.tokens);
+    };
+    expect(para('**bold**')).toEqual([{ text: 'bold', bold: true }]);
+    expect(para('*em*')).toEqual([{ text: 'em', italic: true }]);
+    expect(para('`code`')).toEqual([{ text: 'code', code: true }]);
+    expect(para('[Eduvelto](https://eduvelto.com)')).toEqual([
+      { text: 'Eduvelto', link: 'https://eduvelto.com' },
+    ]);
+    // Nested strong+em yields one run with both styles.
+    expect(para('**bold _both_**')).toEqual([
+      { text: 'bold ', bold: true },
+      { text: 'both', bold: true, italic: true },
+    ]);
+    // Images are never embedded — their alt text is kept in brackets.
+    expect(para('![alt text](https://example.com/y.png)')).toEqual([{ text: '[alt text]' }]);
+  });
+
+  it('headingSizeForDepth mirrors the preview CSS sizes', () => {
+    expect(headingSizeForDepth(1)).toBe(26);
+    expect(headingSizeForDepth(2)).toBe(21);
+    expect(headingSizeForDepth(3)).toBe(18);
+    expect(headingSizeForDepth(4)).toBe(16);
+    expect(headingSizeForDepth(6)).toBe(16);
+  });
+
+  it('splitRunIntoPieces keeps whitespace as its own pieces', () => {
+    expect(splitRunIntoPieces('hello world')).toEqual(['hello', ' ', 'world']);
+    expect(splitRunIntoPieces('a  b')).toEqual(['a', '  ', 'b']);
+  });
+
+  it('wrapRuns wraps words, hard-splits over-long words, drops leading whitespace', () => {
+    const measure = (s: string) => s.length * 5;
+    // 'hello' (25) + ' ' (5) = 30 fits; 'world' (25) wraps.
+    const wrapped = wrapRuns([{ text: 'hello world' }], 30, measure);
+    expect(wrapped.length).toBe(2);
+    expect(wrapped[0].map((r) => r.text).join('')).toBe('hello ');
+    expect(wrapped[1].map((r) => r.text).join('')).toBe('world');
+    // One 10-char word at width 20 (4 chars/line) hard-splits.
+    const split = wrapRuns([{ text: 'abcdefghij' }], 20, measure);
+    expect(split.map((line) => line.map((r) => r.text).join(''))).toEqual(['abcd', 'efgh', 'ij']);
+    // Whitespace that caused the break is dropped at the new line start.
+    const dropped = wrapRuns([{ text: 'aaaa bbbb' }], 20, measure);
+    expect(dropped.map((line) => line.map((r) => r.text).join(''))).toEqual(['aaaa', 'bbbb']);
+  });
+
+  it('markdownToPdf builds selectable Latin text in node', async () => {
+    const blob = await markdownToPdf(
+      '# Hello World\n\nSome body text here.\n\n- item one\n- item two\n\n| A | B |\n| --- | --- |\n| AlphaCell | 2 |\n',
+    );
+    expect(blob.type).toBe('application/pdf');
+    expect(blob.size).toBeGreaterThan(0);
+    const bytes = Buffer.from(await blob.arrayBuffer()).toString('latin1');
+    // wrapRuns splits lines into word pieces and each piece is drawn
+    // as its own jsPDF text call, so multi-word strings are NOT
+    // contiguous in the bytes — assert the words separately.
+    expect(bytes).toContain('Hello');
+    expect(bytes).toContain('World');
+    expect(bytes).toContain('item');
+    expect(bytes).toContain('one');
+    expect(bytes).toContain('AlphaCell');
+  });
+
+  it('markdownToPdf rejects empty input and a bad pageSize', async () => {
+    await expect(markdownToPdf('')).rejects.toThrow();
+    await expect(markdownToPdf('   ')).rejects.toThrow();
+    await expect(markdownToPdf('# Hi', { pageSize: 'nope' as never })).rejects.toThrow();
+  });
+
+  it('markdownToPdf with Bangla input in node throws the clear canvas error', async () => {
+    await expect(markdownToPdf('# বাংলা শিরোনাম\n\nসাধারণ লেখা')).rejects.toThrow(
+      'Bangla lines need a browser canvas',
+    );
+  });
+
+  it('markdownToPdf multi-page: a 200-line input produces several pages', async () => {
+    const long = Array.from({ length: 200 }, (_, i) => `Line number ${i + 1} of the long document.`).join('\n\n');
+    const blob = await markdownToPdf(long);
+    const bytes = Buffer.from(await blob.arrayBuffer()).toString('latin1');
+    expect((bytes.match(/\/Type \/Page/g) ?? []).length).toBeGreaterThanOrEqual(2);
   });
 });

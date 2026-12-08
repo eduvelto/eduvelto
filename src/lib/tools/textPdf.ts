@@ -118,7 +118,7 @@ export function wrapLineByWidth(
 }
 
 /** Best-effort: make sure the Bangla webfonts are loaded before canvas measure/draw. */
-async function ensureBanglaFont(): Promise<void> {
+export async function ensureBanglaFont(): Promise<void> {
   try {
     if (typeof document !== 'undefined' && document.fonts) {
       await document.fonts.load('16px "Hind Siliguri"');
@@ -140,7 +140,7 @@ interface LineImage {
  * points. Browser-only: throws a clear error without a DOM/canvas.
  * The canvas is 1.5x the font size tall, matching the PDF line height.
  */
-function renderLineImage(line: string, fontSizePt: number): LineImage {
+export function renderLineImage(line: string, fontSizePt: number): LineImage {
   if (typeof document === 'undefined') {
     throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
   }
@@ -169,6 +169,25 @@ function renderLineImage(line: string, fontSizePt: number): LineImage {
 
 export type TextPdfFont = 'helvetica' | 'times' | 'courier';
 export type TextPdfPageSize = 'a4' | 'letter' | 'a3' | 'a5' | 'legal' | 'tabloid';
+
+/**
+ * Create a canvas-based text measurer for a font size (mission, 8 Dec 2026 —
+ * extracted from the `measureFor` closure in buildTextPdf so the Markdown
+ * builder can wrap Bangla lines the same way). Browser-only: throws the
+ * same clear error without a DOM/canvas.
+ */
+export function createCanvasMeasure(sizePt: number): (s: string) => number {
+  if (typeof document === 'undefined') {
+    throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
+  }
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Bangla lines need a browser canvas — 2d context unavailable.');
+  }
+  ctx.font = `${sizePt * CANVAS_SCALE}px ${CANVAS_FONT_FAMILY}`;
+  return (s: string) => ctx.measureText(s).width / CANVAS_SCALE;
+}
 
 /** Page sizes in points (1 pt = 1/72 inch), portrait. */
 export const TEXT_PDF_PAGE_SIZES: Record<TextPdfPageSize, { width: number; height: number; labelBn: string; labelEn: string }> = {
