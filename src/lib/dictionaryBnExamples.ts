@@ -195,6 +195,8 @@
 // (bn-examples-batch-34, 8 Dec 2026, ranking push batch 32).
 // 'dish' and 'district' of batch-35's 25 ARE in the verified-words set
 // (bn-examples-batch-35, 8 Dec 2026, ranking push batch 33).
+// 'draft' and 'editor' of batch-36's 25 ARE in the verified-words set
+// (bn-examples-batch-36, 8 Dec 2026, ranking push batch 34).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -237,6 +239,7 @@ import BN_EXAMPLES_BATCH_32 from './dictionary/bn-examples-batch-32.json';
 import BN_EXAMPLES_BATCH_33 from './dictionary/bn-examples-batch-33.json';
 import BN_EXAMPLES_BATCH_34 from './dictionary/bn-examples-batch-34.json';
 import BN_EXAMPLES_BATCH_35 from './dictionary/bn-examples-batch-35.json';
+import BN_EXAMPLES_BATCH_36 from './dictionary/bn-examples-batch-36.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -287,6 +290,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_33 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_34 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_35 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_36 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
