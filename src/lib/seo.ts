@@ -1126,6 +1126,40 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Eduvelto’s information is educational only — it is not professional advice. Verify important information against official sources.',
     crumbEn: 'Disclaimer',
   },
+  // Mission (8 Dec 2026): the three missing static pages — copyright
+  // policy, FAQ, accessibility statement. Each has a real page +
+  // footer link, following the privacy-policy entry shape (bn/en only;
+  // the drafts carry no Spanish translation).
+  '/copyright-policy': {
+    title: 'কপিরাইট নীতি | Eduvelto',
+    description:
+      'Eduvelto-র কনটেন্টের মালিকানা, স্টোরের PDF ব্যবহারের নিয়ম আর কপিরাইট সমস্যা জানানোর উপায়।',
+    crumb: 'কপিরাইট নীতি',
+    titleEn: 'Copyright Policy | Eduvelto',
+    descriptionEn:
+      'Who owns Eduvelto content, the rules for store PDFs, and how to report a copyright problem.',
+    crumbEn: 'Copyright Policy',
+  },
+  '/faq': {
+    title: 'সচরাচর প্রশ্ন | Eduvelto',
+    description:
+      'Eduvelto সম্পর্কে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর — ফ্রি সুবিধা, প্রশ্নপত্র, স্টোর ও লাইব্রেরি।',
+    crumb: 'সচরাচর প্রশ্ন',
+    titleEn: 'Frequently Asked Questions | Eduvelto',
+    descriptionEn:
+      'Answers to the most-asked questions about Eduvelto — free features, question papers, store and library.',
+    crumbEn: 'FAQ',
+  },
+  '/accessibility': {
+    title: 'অ্যাক্সেসিবিলিটি বিবৃতি | Eduvelto',
+    description:
+      'Eduvelto সাইটটি সবার ব্যবহারের জন্য কী করে, কী এখনো সীমিত, আর সমস্যা জানাবেন কীভাবে।',
+    crumb: 'অ্যাক্সেসিবিলিটি',
+    titleEn: 'Accessibility Statement | Eduvelto',
+    descriptionEn:
+      'What Eduvelto does to make the site usable for everyone, what is still limited, and how to report a problem.',
+    crumbEn: 'Accessibility',
+  },
   '/health': {
     title: 'স্বাস্থ্য — সচেতনতামূলক তথ্য | Eduvelto',
     description:

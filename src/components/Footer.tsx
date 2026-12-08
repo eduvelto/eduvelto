@@ -169,6 +169,9 @@ export default function Footer() {
           <Link to="/content-accuracy">{t({ bn: 'বিষয়বস্তুর নির্ভুলতা', en: 'Content Accuracy' })}</Link>
           <Link to="/certificate-policy">{t({ bn: 'সার্টিফিকেট নীতি', en: 'Certificate Policy' })}</Link>
           <Link to="/disclaimer">{t({ bn: 'দায়বর্জন', en: 'Disclaimer' })}</Link>
+          <Link to="/copyright-policy">{t({ bn: 'কপিরাইট নীতি', en: 'Copyright Policy' })}</Link>
+          <Link to="/faq">{t({ bn: 'সচরাচর প্রশ্ন', en: 'FAQ' })}</Link>
+          <Link to="/accessibility">{t({ bn: 'অ্যাক্সেসিবিলিটি', en: 'Accessibility' })}</Link>
           <Link to="/contact">{t({ bn: 'যোগাযোগ', en: 'Contact' })}</Link>
           <Link to="/support">{t({ bn: 'Eduvelto-কে সহায়তা করুন', en: 'Support Eduvelto' })}</Link>
           <Link to="/install">{t({ bn: 'অ্যাপ ইনস্টল / আপডেট', en: 'Install / update app' })}</Link>

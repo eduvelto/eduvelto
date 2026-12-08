@@ -204,6 +204,9 @@ const EditorialPolicyPage = lazy(() => import('./pages/EditorialPolicyPage'));
 const ContentAccuracyPage = lazy(() => import('./pages/ContentAccuracyPage'));
 const CertificatePolicyPage = lazy(() => import('./pages/CertificatePolicyPage'));
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
+const CopyrightPolicyPage = lazy(() => import('./pages/CopyrightPolicyPage'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 const OpportunityHubPage = lazy(() => import('./pages/OpportunityHubPage'));
 const OpportunityDetailPage = lazy(() => import('./pages/OpportunityDetailPage'));
 const OpportunityCvBuilderPage = lazy(() => import('./pages/OpportunityCvBuilderPage'));
@@ -1581,6 +1584,9 @@ export default function App() {
         <Route path="content-accuracy" element={<ContentAccuracyPage />} />
         <Route path="certificate-policy" element={<CertificatePolicyPage />} />
         <Route path="disclaimer" element={<DisclaimerPage />} />
+        <Route path="copyright-policy" element={<CopyrightPolicyPage />} />
+        <Route path="faq" element={<FaqPage />} />
+        <Route path="accessibility" element={<AccessibilityPage />} />
         {/* Locale-prefixed exam/progress/routine/social (25 Nov 2026):
             these four pages were top-level routes only (/exam, /progress,
             /routine, /social), so /bn/exam etc. fell through to the
