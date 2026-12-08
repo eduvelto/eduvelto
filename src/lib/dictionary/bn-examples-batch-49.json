@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "‘ফিনিশড আপ’ বাক্যে ‘আপ’ হলো একটি ইনটেনসিফায়ার।",
+    "checkedAt": "2026-12-08",
+    "ex": "‘up’ in ‘finished up’ is an intensifier",
+    "status": "ai-translated",
+    "w": "intensive"
+  },
+  {
+    "bn": "বিভিন্ন ওষুধের পারস্পরিক মিথস্ক্রিয়া সম্পর্কে সতর্ক থাকুন।",
+    "checkedAt": "2026-12-08",
+    "ex": "Be aware of interactions between different medications.",
+    "status": "ai-translated",
+    "w": "interaction"
+  },
+  {
+    "bn": "নাটকটি দেখতে যাওয়ার ব্যাপারে আমি ভীষণ আগ্রহী।",
+    "checkedAt": "2026-12-08",
+    "ex": "I'm very interested in going to see that play.",
+    "status": "ai-translated",
+    "w": "interested"
+  },
+  {
+    "bn": "দ্বিতীয় বিশ্বযুদ্ধে যুক্তরাষ্ট্র কেন আরও আগে হস্তক্ষেপ করেনি?",
+    "checkedAt": "2026-12-08",
+    "ex": "Why did the U.S. not intervene earlier in WW II?",
+    "status": "ai-translated",
+    "w": "interfere"
+  },
+  {
+    "bn": "বিথোভেনের পান্ডুলিপিটি দেখে মনে হয় এটি এক প্রচণ্ড অভ্যন্তরীণ যুদ্ধের রক্তাক্ত দলিল।",
+    "checkedAt": "2026-12-08",
+    "ex": "Beethoven's manuscript looks like a bloody record of a tremendous inner battle",
+    "status": "ai-translated",
+    "w": "internal"
+  },
+  {
+    "bn": "এই চিঠিতে আপনি কী বার্তা দেখতে পাচ্ছেন?",
+    "checkedAt": "2026-12-08",
+    "ex": "What message do you see in this letter?",
+    "status": "ai-translated",
+    "w": "interpret"
+  },
+  {
+    "bn": "ভাষ্যকারেরা পবিত্র শাস্ত্রের একই অংশের বিভিন্ন ব্যাখ্যা দিয়ে থাকেন।",
+    "checkedAt": "2026-12-08",
+    "ex": "Commentators give various interpretations of the same passage of Scripture.",
+    "status": "ai-translated",
+    "w": "interpretation"
+  },
+  {
+    "bn": "প্রতিবেদকটি সাক্ষীকে একটি সাক্ষাৎকার দিলেন।",
+    "checkedAt": "2026-12-08",
+    "ex": "The reporter gave the witness an interview.",
+    "status": "ai-translated",
+    "w": "interview"
+  },
+  {
+    "bn": "মাত্র কয়েকজন ঘনিষ্ঠ বন্ধু তাঁর লেখা পড়েছিল।",
+    "checkedAt": "2026-12-08",
+    "ex": "Only a couple of intimates had ever read his writing.",
+    "status": "ai-translated",
+    "w": "intimate"
+  },
+  {
+    "bn": "একটি নতুন ওয়ার্ড প্রসেসর আনা হয়েছিল।",
+    "checkedAt": "2026-12-08",
+    "ex": "A new word processor was introduced",
+    "status": "ai-translated",
+    "w": "introduce"
+  },
+  {
+    "bn": "এই নতুন সহকর্মী আমার অধিকারে হস্তক্ষেপ করে।",
+    "checkedAt": "2026-12-08",
+    "ex": "This new colleague invades my territory",
+    "status": "ai-translated",
+    "w": "invade"
+  },
+  {
+    "bn": "পর্যটকদের উপচেপড়া ভিড়।",
+    "checkedAt": "2026-12-08",
+    "ex": "an invasion of tourists",
+    "status": "ai-translated",
+    "w": "invasion"
+  },
+  {
+    "bn": "আমার আশঙ্কা, কোনো চোর আসেনি। এটি সম্পূর্ণ গৃহপরিচারিকার বানিয়ে বলা কথা।",
+    "checkedAt": "2026-12-08",
+    "ex": "I'm afraid there was no burglar. It was all the housekeeper's invention.",
+    "status": "ai-translated",
+    "w": "invention"
+  },
+  {
+    "bn": "পুঙ্খানুপুঙ্খ তদন্ত সত্ত্বেও হামলার অপরাধী অজ্ঞাত রয়ে গেছে।",
+    "checkedAt": "2026-12-08",
+    "ex": "Despite thorough investigation, the perpetrator of the attacks remains unknown.",
+    "status": "ai-translated",
+    "w": "investigation"
+  },
+  {
+    "bn": "আমাদের পার্টির জন্য পঞ্চাশটি আমন্ত্রণপত্র প্রিন্ট করতে হবে।",
+    "checkedAt": "2026-12-08",
+    "ex": "We need to print off fifty invitations for the party.",
+    "status": "ai-translated",
+    "w": "invitation"
+  },
+  {
+    "bn": "সে তাকে বাঁচাবে এমন আইনের সাহায্য নিল।",
+    "checkedAt": "2026-12-08",
+    "ex": "He invoked the law that would save him",
+    "status": "ai-translated",
+    "w": "invoke"
+  },
+  {
+    "bn": "গ্রীষ্মকালের মাঝখানে তুষারঝড় হওয়াটা এক ব্যঙ্গাত্মক ব্যাপার।",
+    "checkedAt": "2026-12-08",
+    "ex": "It's ironic to have a blizzard in the middle of the summer.",
+    "status": "ai-translated",
+    "w": "ironic"
+  },
+  {
+    "bn": "একটি অপ্রাসঙ্গিক মন্তব্য।",
+    "checkedAt": "2026-12-08",
+    "ex": "an irrelevant comment",
+    "status": "ai-translated",
+    "w": "irrelevant"
+  },
+  {
+    "bn": "তারা রাজনৈতিক বন্দীদের অন্য বন্দীদের থেকে আলাদা করে রেখেছিল।",
+    "checkedAt": "2026-12-08",
+    "ex": "They isolated the political prisoners from the other inmates",
+    "status": "ai-translated",
+    "w": "isolate"
+  },
+  {
+    "bn": "সামাজিক দূরত্ব বজায় রাখা হলো সামাজিক বিচ্ছিন্নতা, যা নির্যাতন এবং অন্যান্য যুদ্ধাপরাধের সমতুল্য একটি মানবাধিকার লঙ্ঘন।",
+    "checkedAt": "2026-12-08",
+    "ex": "Social distancing is social isolation, which is a human rights violation on par with torture and other war crimes.",
+    "status": "ai-translated",
+    "w": "isolation"
+  },
+  {
+    "bn": "কোষাগার থেকে নির্দেশিকা জারির বিষয়টি কেন্দ্রীয় ব্যাংকের সাম্প্রতিক মুদ্রা প্রকাশের ঘটনাকে ত্বরান্বিত করেছে।",
+    "checkedAt": "2026-12-08",
+    "ex": "The issue of the directive from the treasury prompted the central bank's most recent issue of currency.",
+    "status": "ai-translated",
+    "w": "issue"
+  },
+  {
+    "bn": "ছোট জিনিস নাড়াচাড়া করার জন্য চিমটি দারুণ উপযোগী।",
+    "checkedAt": "2026-12-08",
+    "ex": "Tweezers are great for manipulating small items.",
+    "status": "ai-translated",
+    "w": "item"
+  },
+  {
+    "bn": "এসব ছাইপাশ জিনিসপত্র এখানে ছড়িয়ে-ছিটিয়ে আছে কেন?",
+    "checkedAt": "2026-12-08",
+    "ex": "What is all this jazz lying around?",
+    "status": "ai-translated",
+    "w": "jazz"
+  },
+  {
+    "bn": "একটি জেট প্লেন।",
+    "checkedAt": "2026-12-08",
+    "ex": "a jet plane",
+    "status": "ai-translated",
+    "w": "jet"
+  },
+  {
+    "bn": "যেকোনো তিনজন নারীর প্রয়োজন হতে পারে, তার চেয়েও বেশি গহনা দিয়ে তিনি নিজেকে সাজিয়েছিলেন।",
+    "checkedAt": "2026-12-08",
+    "ex": "She had more jewellery ornamented about her than any three ladies needed.",
+    "status": "ai-translated",
+    "w": "jewellery"
+  }
+]
