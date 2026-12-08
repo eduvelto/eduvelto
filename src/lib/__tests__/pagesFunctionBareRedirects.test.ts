@@ -382,3 +382,72 @@ describe('practice-group pages — matcher parity (Question SEO Phase B, 4 Dec 2
     expect(isKnownRoute('/bn/admissions/national-university/science')).toBe(true);
   });
 });
+
+describe('short links /s/<code> 301 to the static map (mission, 8 Dec 2026)', () => {
+  // The map lives in public/short-links.json; the mock serves the same
+  // 14 codes so the branch is exercised without a live asset fetch.
+  const SHORT_MAP: Record<string, string> = {
+    about: '/bn/about',
+    admission: '/bn/admissions',
+    answers: '/bn/verified-answers',
+    cert: '/bn/tools/testimonial-certificate-maker',
+    contact: '/bn/contact',
+    dict: '/bn/dictionary',
+    install: '/bn/install',
+    jobs: '/bn/jobs',
+    library: '/bn/library',
+    news: '/bn/news',
+    qp: '/bn/question-paper-generator',
+    speak: '/bn/speak',
+    store: '/bn/store',
+    tools: '/bn/tools',
+  };
+  function shortMockContext(url: string) {
+    return {
+      request: { url, headers: { get: () => '' }, cf: {} },
+      env: {
+        ASSETS: {
+          fetch: async (u: URL) => {
+            if (String(u).endsWith('/short-links.json')) {
+              return new Response(JSON.stringify(SHORT_MAP), { status: 200 });
+            }
+            if (String(u).endsWith('/index.html')) {
+              return new Response('<html>shell</html>', { status: 200 });
+            }
+            return new Response('not found', { status: 404 });
+          },
+        },
+      },
+    } as any;
+  }
+  it.each([
+    ['/s/tools', '/bn/tools'],
+    ['/s/admission', '/bn/admissions'],
+    ['/s/qp', '/bn/question-paper-generator'],
+    ['/s/cert', '/bn/tools/testimonial-certificate-maker'],
+  ])('%s 301s to %s', async (from, target) => {
+    const res = await onRequest(shortMockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(target);
+  });
+
+  it('unknown code falls through to the 404 branch', async () => {
+    const res = await onRequest(shortMockContext('https://eduvelto.com/s/unknown-code'));
+    expect(res.status).toBe(404);
+  });
+
+  it('/s/ with no code 404s', async () => {
+    const res = await onRequest(shortMockContext('https://eduvelto.com/s/'));
+    expect(res.status).toBe(404);
+  });
+
+  it('multi-segment /s/a/b 404s', async () => {
+    const res = await onRequest(shortMockContext('https://eduvelto.com/s/a/b'));
+    expect(res.status).toBe(404);
+  });
+
+  it('/s/<code> is NOT a known route (no SPA shell with 200)', () => {
+    expect(isKnownRoute('/s/tools')).toBe(false);
+    expect(isKnownRoute('/s/qp')).toBe(false);
+  });
+});

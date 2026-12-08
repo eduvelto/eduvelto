@@ -753,6 +753,26 @@ export async function onRequest(context) {
     const targetUrl = hashIdx === -1 ? `${target}${url.search}` : `${target.slice(0, hashIdx)}${url.search}${target.slice(hashIdx)}`;
     return Response.redirect(new URL(targetUrl, url), 301);
   }
+  // Short links (mission, 8 Dec 2026): /s/<code> → target from the
+  // static map (public/short-links.json). One source of truth: the JSON
+  // file. Unknown code falls through to the 404 below. /s/ itself and
+  // multi-segment paths fall through too. /s/<code> is NOT in
+  // isKnownRoute (would serve the SPA shell with 200 — the 30 Nov bug).
+  if (cleanPath.startsWith('/s/')) {
+    const code = cleanPath.slice(3);
+    if (/^[A-Za-z0-9_-]+$/.test(code) && !code.includes('/')) {
+      try {
+        const mapRes = await context.env.ASSETS.fetch(new URL('/short-links.json', url));
+        if (mapRes.ok) {
+          const map = await mapRes.json();
+          const target = map[code];
+          if (typeof target === 'string' && target.startsWith('/')) {
+            return new Response(null, { status: 301, headers: { Location: target } });
+          }
+        }
+      } catch { /* fall through to 404 */ }
+    }
+  }
   // 1 Dec 2026 (Day-2 core fixes, M-AUDIT-2): bare (locale-less) URLs
   // of live sections 301 to /bn/... — these sections exist only under
   // /:lang in the client router, so without this they 404 to search
