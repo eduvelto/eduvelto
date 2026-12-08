@@ -8,7 +8,7 @@ import { PERIODIC_TABLE, type ElementCategory, type ElementInfo } from '../../li
 
 const CATEGORY_COLORS: Record<ElementCategory, string> = {
   alkali: '#f28b82',
-  'alkaline-earth': '#fbbc04',
+  'alkaline-earth': '#d9a441',
   transition: '#a7c4fc',
   'post-transition': '#bdc1c6',
   metalloid: '#81c995',

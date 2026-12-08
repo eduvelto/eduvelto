@@ -123,9 +123,9 @@ export const NOT_WIRED: SourceBadge = { kind: 'not-wired' };
 // — so until Decision D3 (a `backupRuns` collection) ships, the section
 // shows these dated facts. Update the date + values when a newer run is
 // verified; if they age past 7 days the UI adds "snapshot stale".
-// Grounded in runs/2026-12-04-20261204-142758/summary.txt (verified 5 Dec
-// 2026: 2,716 docs, 22,217,565 bytes, verify metadata-ok, download-sha-ok,
-// decrypt-check-ok; previous success 2026-12-03 14:27, 2,713 docs). The
+// Grounded in runs/2026-12-08-20261208-150547/summary.txt (verified 8 Dec
+// 2026: 3,241 docs, 95,691,995 bytes, verify metadata-ok, download-sha-ok,
+// decrypt-check-ok; previous success 2026-12-07 14:42, 3,239 docs). The
 // doc count fell from ~7,100 to ~2,700 on 30 Nov 2026 because the owner
 // deleted the Honours library that day (4,430 docs removed) — the drop
 // is real, not a backup failure. No failures occurred between the 3 Dec
@@ -136,21 +136,21 @@ export const NOT_WIRED: SourceBadge = { kind: 'not-wired' };
 // previousSuccess*, and set checkedBn/checkedEn to the verify date.
 // ---------------------------------------------------------------------------
 export const LAST_VERIFIED_BACKUP = {
-  lastSuccessAtDhaka: '2026-12-04 14:27',
-  lastSuccessDocs: 2716,
-  lastSuccessBytes: 22_217_565,
+  lastSuccessAtDhaka: '2026-12-08 15:07',
+  lastSuccessDocs: 3241,
+  lastSuccessBytes: 95_691_995,
   lastSuccessVerify: 'metadata-ok, download-sha-ok, decrypt-check-ok',
-  lastSuccessDriveFolderId: '1Nay6ZecDycEP730IDanQn88OGw22a65q',
+  lastSuccessDriveFolderId: '1AI38Pm_W-0jDhfgNnNw4k3T5jTbXBSxO',
   /** Failures since the previous success, newest first. (Typed, not
    *  `as const`-narrowed: an empty list must still index as a failure
    *  row or undefined — a bare `[]` becomes `readonly []` and breaks
    *  the UI's `failuresSince[0]` read.) */
   failuresSince: [] as { atDhaka: string; error: string }[],
-  previousSuccessAtDhaka: '2026-12-03 14:27',
-  previousSuccessDocs: 2713,
+  previousSuccessAtDhaka: '2026-12-07 14:42',
+  previousSuccessDocs: 3239,
   restoreTested: false,
-  checkedBn: '৪ ডিসেম্বর ২০২৬ যাচাই করা',
-  checkedEn: 'verified 4 Dec 2026',
+  checkedBn: '৮ ডিসেম্বর ২০২৬ যাচাই করা',
+  checkedEn: 'verified 8 Dec 2026',
 } as const;
 
 /** Stale rule (SPEC §1.5): daily 14:30 Dhaka schedule + retry window. */

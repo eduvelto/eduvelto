@@ -46,12 +46,12 @@ export function ScientificCalculatorTool() {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8, marginTop: 12 }}>
         {BUTTONS.map((b) => (
-          <button key={b} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, fontFamily: 'monospace' }}
+          <button key={b} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, fontFamily: 'monospace', padding: '10px 4px', minWidth: 0 }}
             onClick={() => setExpr((prev) => prev + b)}>
             {b}
           </button>
         ))}
-        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, padding: '10px 4px', minWidth: 0 }}
           onClick={() => setExpr((prev) => prev.slice(0, -1))}>⌫</button>
       </div>
       {value !== null ? (

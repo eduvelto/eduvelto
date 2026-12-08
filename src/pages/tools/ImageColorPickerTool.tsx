@@ -16,7 +16,7 @@ import {
 
 interface Picked { r: number; g: number; b: number; x: number; y: number; }
 
-const PRESET_HEX = ['#0b7285', '#14532d', '#f59e0b', '#dc2626', '#2563eb', '#7c3aed', '#db2777', '#111827', '#ffffff', '#f8fafc'];
+const PRESET_HEX = ['#0b7285', '#14532d', '#d9a441', '#dc2626', '#2563eb', '#7c3aed', '#db2777', '#111827', '#ffffff', '#f8fafc'];
 
 export function ImageColorPickerTool() {
   const { t, lang } = useLanguage();

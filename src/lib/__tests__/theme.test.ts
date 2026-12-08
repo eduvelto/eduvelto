@@ -76,7 +76,7 @@ describe('dark-mode CSS contract', () => {
   });
 
   it('defines the --muted token dark enough to read on dark surfaces (5 Dec 2026 parent dark audit: #555/#666/#888 on #1a2b38 were 1.95–4.1:1)', () => {
-    expect(css).toContain('--muted: #68747b;');
+    expect(css).toContain('--muted: #57616a;');
     expect(css).toContain('--muted: #9fb0ba;');
     expect(css).toContain('--ink-soft: #b9c6cf;');
   });

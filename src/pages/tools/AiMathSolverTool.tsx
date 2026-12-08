@@ -23,7 +23,7 @@ const errorStyle: React.CSSProperties = { color: '#b3261e', fontSize: 14, margin
 
 const warningStyle: React.CSSProperties = {
   background: '#fff8e1',
-  border: '1px solid #e6a700',
+  border: '1px solid var(--amber)',
   borderRadius: 8,
   padding: '10px 12px',
   fontSize: 14,

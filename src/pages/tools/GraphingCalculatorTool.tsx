@@ -11,7 +11,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolSection, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle, errorStyle } from './eduToolUi';
 import { parseFunction, formatTableValue, type FnOfX } from '../../lib/tools/graphing';
 
-const FN_COLORS = ['#0d7a5f', '#b45309', '#166534'];
+const FN_COLORS = ['#0d7a5f', '#8a6100', '#166534'];
 const FN_COLOR_NAMES = ['teal', 'amber', 'forest'];
 
 interface View {
