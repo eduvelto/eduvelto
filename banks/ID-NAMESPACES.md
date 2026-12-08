@@ -19,12 +19,13 @@ ID collisions **0**; importer dry-run 10621 valid / 422 rejected, 0 prefix rejec
 | `JOBQ-M###` | B — Ministries depth | `job-questions-drafts/ministries/*depth*.json` | M001–M150 | done |
 | `JOBQ-L###` | B — Grade 11–20 depth | `job-questions-drafts/grade11-20/*depth*.json` | L291–L441 (150) | done |
 | `JOBQ-R###` | E — recurring / high-frequency topics | `job-questions-drafts/recurring-*.json` | R001–R400 | done |
+| `JOBQ-S###` | S — Primary ICT gaps (mission 8 Dec 2026) | `job-questions-drafts/primary-gaps-ict-*.json` | S303–S484 (182) | done |
 | `JOBQ-G###` | G — BCS Bangla/English/Math/Mental | `job-questions-drafts/bcs-g-*.json` | G001–G1000 | done |
 | `JOBQ-H###` | H — BCS GK/Science/ICT/Geography/Constitution/Ethics | `job-questions-drafts/bcs-h-*.json` | H001–H1078 | done (1078) |
 | `JOBQ-I###` | I — Bank + Primary expansion | `job-questions-drafts/bank-i-*.json`, `primary-i-*.json` | I001–I1000 | done |
 | `JOBQ-J###` | J — NTRCA + ministries + 11–20 expansion | `job-questions-drafts/ntrca/ntrca-j-*.json`, `ministries/ministries-j-*.json` | J001–J1000 (1000 on disk; parent confirmation of "finished" pending) | drafting/finishing |
 
-Free Job letters (as of 26 Nov): A, B, C, E, F, K, O, Q, S, T, U, V, W, X, Y, Z.
+Free Job letters (as of 8 Dec 2026): A, B, C, E, F, K, O, Q, T, U, V, W, X, Y, Z. (S claimed 8 Dec 2026 for Primary ICT gaps, S303–S484.)
 **Do NOT use K for a Job prefix without asking the keeper** — "Worker K" is the
 Admission DU/GST/RU worker (ADMQ family), so the letter K is confusing in Job
 context even though `JOBQ-K###` strings would not collide with `ADMQ-*`.

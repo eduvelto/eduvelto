@@ -86,9 +86,9 @@ export interface PracticeManifest {
  * 4 Dec 2026: PYQ-parse batch 2 — 17th NTRCA School (97) + College (98)
  * — Job 11,522 → 11,717. */
 export const PRACTICE_LIVE = {
-  job: 11890,
+  job: 12072,
   admission: 11948,
-  total: 23838,
+  total: 24020,
   jobGroups: 65,
   admissionGroups: 67,
 } as const;

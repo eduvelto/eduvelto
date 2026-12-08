@@ -1,0 +1,2198 @@
+[
+  {
+    "id": "JOBQ-S364",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "medium",
+    "question": "গুগল ডকস কী ধরনের সফটওয়্যার?",
+    "options": [
+      "অনলাইন ওয়ার্ড প্রসেসর",
+      "অপারেটিং সিস্টেম",
+      "অ্যান্টিভাইরাস",
+      "ভিডিও প্লেয়ার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "অনলাইন ওয়ার্ড প্রসেসর",
+    "explanation": "গুগল ডকস ইন্টারনেটে চলে এমন একটি অনলাইন ওয়ার্ড প্রসেসর।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S365",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারে নতুন সফটওয়্যার বসানোকে কী বলে?",
+    "options": [
+      "আনইনস্টল করা",
+      "ইনস্টল করা",
+      "ডিলিট করা",
+      "কপি করা"
+    ],
+    "correct_index": 1,
+    "correct_answer": "ইনস্টল করা",
+    "explanation": "কম্পিউটারে নতুন সফটওয়্যার বসানোকে ইনস্টল করা বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S366",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "সফটওয়্যারের নতুন সংস্করণ বসানোকে কী বলে?",
+    "options": [
+      "ইনস্টল করা",
+      "ডিলিট করা",
+      "আপডেট করা",
+      "ফরম্যাট করা"
+    ],
+    "correct_index": 2,
+    "correct_answer": "আপডেট করা",
+    "explanation": "সফটওয়্যারের নতুন সংস্করণ বসানোকে আপডেট করা বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S367",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারে তথ্য সংরক্ষণের একককে কী বলে?",
+    "options": [
+      "ফোল্ডার",
+      "ডেস্কটপ",
+      "উইন্ডো",
+      "ফাইল"
+    ],
+    "correct_index": 3,
+    "correct_answer": "ফাইল",
+    "explanation": "কম্পিউটারে তথ্য ফাইল আকারে সংরক্ষিত থাকে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S368",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "একই ধরনের অনেক ফাইল একসাথে গুছিয়ে রাখতে কী ব্যবহার করা হয়?",
+    "options": [
+      "ফোল্ডার",
+      "ফাইল",
+      "আইকন",
+      "টাস্কবার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "ফোল্ডার",
+    "explanation": "ফোল্ডারে একই ধরনের ফাইল একসাথে গুছিয়ে রাখা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S369",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ফাইলের নামের শেষে থাকা .docx বা .jpg অংশকে কী বলে?",
+    "options": [
+      "ফাইলের নাম",
+      "ফোল্ডারের নাম",
+      "ফাইল এক্সটেনশন",
+      "ফাইলের আকার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "ফাইল এক্সটেনশন",
+    "explanation": "ফাইল এক্সটেনশন দেখে ফাইলটি কোন ধরনের তা বোঝা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S370",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".docx এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ওয়ার্ড ডকুমেন্ট",
+      "ছবির ফাইল",
+      "ভিডিও ফাইল",
+      "অডিও ফাইল"
+    ],
+    "correct_index": 0,
+    "correct_answer": "ওয়ার্ড ডকুমেন্ট",
+    "explanation": ".docx এক্সটেনশন MS Word ডকুমেন্টের।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S371",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".xlsx এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ওয়ার্ড ডকুমেন্ট",
+      "ছবির ফাইল",
+      "এক্সেল স্প্রেডশিট",
+      "ভিডিও ফাইল"
+    ],
+    "correct_index": 2,
+    "correct_answer": "এক্সেল স্প্রেডশিট",
+    "explanation": ".xlsx এক্সটেনশন MS Excel স্প্রেডশিটের।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S372",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".pptx এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ওয়ার্ড ডকুমেন্ট",
+      "পাওয়ারপয়েন্ট উপস্থাপনা",
+      "অডিও ফাইল",
+      "ছবির ফাইল"
+    ],
+    "correct_index": 1,
+    "correct_answer": "পাওয়ারপয়েন্ট উপস্থাপনা",
+    "explanation": ".pptx এক্সটেনশন MS PowerPoint উপস্থাপনার।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S373",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".jpg এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ভিডিও ফাইল",
+      "অডিও ফাইল",
+      "ছবির ফাইল",
+      "ওয়ার্ড ডকুমেন্ট"
+    ],
+    "correct_index": 2,
+    "correct_answer": "ছবির ফাইল",
+    "explanation": ".jpg এক্সটেনশন ছবির ফাইলের।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S374",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".mp3 এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ভিডিও ফাইল",
+      "ছবির ফাইল",
+      "অডিও ফাইল",
+      "ওয়ার্ড ডকুমেন্ট"
+    ],
+    "correct_index": 2,
+    "correct_answer": "অডিও ফাইল",
+    "explanation": ".mp3 এক্সটেনশন অডিও (গান বা শব্দের) ফাইলের।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S375",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".mp4 এক্সটেনশনের ফাইল কোন ধরনের?",
+    "options": [
+      "ভিডিও ফাইল",
+      "অডিও ফাইল",
+      "ছবির ফাইল",
+      "ওয়ার্ড ডকুমেন্ট"
+    ],
+    "correct_index": 0,
+    "correct_answer": "ভিডিও ফাইল",
+    "explanation": ".mp4 এক্সটেনশন ভিডিও ফাইলের।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S376",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কোনো লেখা বা ফাইল কপি করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+V",
+      "Ctrl+C",
+      "Ctrl+X",
+      "Ctrl+Z"
+    ],
+    "correct_index": 1,
+    "correct_answer": "Ctrl+C",
+    "explanation": "Ctrl+C চাপলে নির্বাচিত লেখা বা ফাইল কপি হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S377",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কপি করা লেখা বা ফাইল অন্য জায়গায় বসাতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+V",
+      "Ctrl+C",
+      "Ctrl+X",
+      "Ctrl+S"
+    ],
+    "correct_index": 0,
+    "correct_answer": "Ctrl+V",
+    "explanation": "Ctrl+V চাপলে কপি করা লেখা বা ফাইল বসানো (পেস্ট) হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S378",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারে কাজ সংরক্ষণ (সেভ) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+S",
+      "Ctrl+P",
+      "Ctrl+C",
+      "Ctrl+Z"
+    ],
+    "correct_index": 0,
+    "correct_answer": "Ctrl+S",
+    "explanation": "Ctrl+S চাপলে চলমান কাজটি সংরক্ষিত হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S379",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "সর্বশেষ কাজটি বাতিল (আনডু) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+Z",
+      "Ctrl+Y",
+      "Ctrl+S",
+      "Ctrl+X"
+    ],
+    "correct_index": 0,
+    "correct_answer": "Ctrl+Z",
+    "explanation": "Ctrl+Z চাপলে সর্বশেষ কাজটি বাতিল হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S380",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কোনো ফাইল এক জায়গা থেকে কেটে অন্য জায়গায় নিতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+C",
+      "Ctrl+V",
+      "Ctrl+Z",
+      "Ctrl+X"
+    ],
+    "correct_index": 3,
+    "correct_answer": "Ctrl+X",
+    "explanation": "Ctrl+X চাপলে ফাইল কাট হয়; পরে Ctrl+V দিয়ে অন্য জায়গায় বসানো যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S381",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "অনেকগুলো ফাইল একসাথে ছোট করে পাঠাতে সাধারণত কী করা হয়?",
+    "options": [
+      "প্রিন্ট করা",
+      "ফরম্যাট করা",
+      "জিপ করা",
+      "ডিলিট করা"
+    ],
+    "correct_index": 2,
+    "correct_answer": "জিপ করা",
+    "explanation": "জিপ (কমপ্রেস) করলে অনেক ফাইল একসাথে ছোট হয়ে যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S382",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কম্পিউটারে কোনো ফাইল খুঁজে পেতে কী ব্যবহার করা হয়?",
+    "options": [
+      "প্রিন্ট",
+      "কপি",
+      "পেস্ট",
+      "সার্চ"
+    ],
+    "correct_index": 3,
+    "correct_answer": "সার্চ",
+    "explanation": "সার্চ দিয়ে নাম লিখে কম্পিউটারের যেকোনো ফাইল খুঁজে পাওয়া যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S383",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "WWW-এর পূর্ণরূপ কী?",
+    "options": [
+      "World Wide Window",
+      "Web World Wide",
+      "World Wide Web",
+      "World Web Wide"
+    ],
+    "correct_index": 2,
+    "correct_answer": "World Wide Web",
+    "explanation": "WWW-এর পূর্ণরূপ World Wide Web।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S384",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ইন্টারনেট সেবা দেয় এমন প্রতিষ্ঠানকে কী বলে?",
+    "options": [
+      "ওয়েবসাইট",
+      "আইএসপি",
+      "ব্রাউজার",
+      "সার্ভার"
+    ],
+    "correct_index": 1,
+    "correct_answer": "আইএসপি",
+    "explanation": "আইএসপি (Internet Service Provider) গ্রাহকদের ইন্টারনেট সেবা দেয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S385",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ISP-এর পূর্ণরূপ কী?",
+    "options": [
+      "Internet System Program",
+      "Internet Service Provider",
+      "International Service Provider",
+      "Internet Server Protocol"
+    ],
+    "correct_index": 1,
+    "correct_answer": "Internet Service Provider",
+    "explanation": "ISP-এর পূর্ণরূপ Internet Service Provider।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S386",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "তার ছাড়া ইন্টারনেট ব্যবহারের প্রযুক্তি কোনটি?",
+    "options": [
+      "ইথারনেট কেবল",
+      "ডায়াল আপ",
+      "Wi-Fi",
+      "ফাইবার কেবল"
+    ],
+    "correct_index": 2,
+    "correct_answer": "Wi-Fi",
+    "explanation": "Wi-Fi তার ছাড়া ইন্টারনেট ব্যবহারের প্রযুক্তি।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S387",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "Wi-Fi-এর পূর্ণরূপ কী?",
+    "options": [
+      "Wireless Fidelity",
+      "Wire Fidelity",
+      "Wireless File",
+      "Wide Fidelity"
+    ],
+    "correct_index": 0,
+    "correct_answer": "Wireless Fidelity",
+    "explanation": "Wi-Fi-এর পূর্ণরূপ Wireless Fidelity।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S388",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "medium",
+    "question": "ই-মেইল ঠিকানায় @ চিহ্নের কাজ কী?",
+    "options": [
+      "ঠিকানা গোপন করা",
+      "ঠিকানা ছোট করা",
+      "ব্যবহারকারীর নাম ও ডোমেইন আলাদা করা",
+      "ঠিকানা মুছে দেওয়া"
+    ],
+    "correct_index": 2,
+    "correct_answer": "ব্যবহারকারীর নাম ও ডোমেইন আলাদা করা",
+    "explanation": "ই-মেইল ঠিকানায় @ চিহ্নের আগে ব্যবহারকারীর নাম ও পরে ডোমেইন থাকে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S389",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ই-মেইল পাঠাতে প্রথমে কী জানা দরকার?",
+    "options": [
+      "প্রাপকের ফোন নম্বর",
+      "প্রাপকের ই-মেইল ঠিকানা",
+      "প্রাপকের বাড়ির ঠিকানা",
+      "প্রাপকের জন্ম তারিখ"
+    ],
+    "correct_index": 1,
+    "correct_answer": "প্রাপকের ই-মেইল ঠিকানা",
+    "explanation": "ই-মেইল পাঠাতে প্রাপকের ই-মেইল ঠিকানা জানা দরকার।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S390",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ই-মেইলের সাথে পাঠানো ফাইলকে কী বলে?",
+    "options": [
+      "ইনবক্স",
+      "স্প্যাম",
+      "ড্রাফট",
+      "অ্যাটাচমেন্ট"
+    ],
+    "correct_index": 3,
+    "correct_answer": "অ্যাটাচমেন্ট",
+    "explanation": "ই-মেইলের সাথে পাঠানো ফাইলকে অ্যাটাচমেন্ট বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S391",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ই-মেইলে CC-এর পূর্ণরূপ কী?",
+    "options": [
+      "Common Copy",
+      "Computer Copy",
+      "Carbon Copy",
+      "Central Copy"
+    ],
+    "correct_index": 2,
+    "correct_answer": "Carbon Copy",
+    "explanation": "ই-মেইলে CC-এর পূর্ণরূপ Carbon Copy; এতে অনুলিপি পাঠানো হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S392",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "অবাঞ্ছিত ও অপ্রয়োজনীয় ই-মেইলকে কী বলে?",
+    "options": [
+      "ইনবক্স",
+      "স্প্যাম",
+      "ড্রাফট",
+      "আর্কাইভ"
+    ],
+    "correct_index": 1,
+    "correct_answer": "স্প্যাম",
+    "explanation": "অবাঞ্ছিত ই-মেইলকে স্প্যাম বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S393",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ইন্টারনেট থেকে কোনো ফাইল নিজের কম্পিউটারে নেওয়াকে কী বলে?",
+    "options": [
+      "আপলোড",
+      "ডাউনলোড",
+      "ইনস্টল",
+      "আপডেট"
+    ],
+    "correct_index": 1,
+    "correct_answer": "ডাউনলোড",
+    "explanation": "ইন্টারনেট থেকে ফাইল নিজের কম্পিউটারে নেওয়াকে ডাউনলোড বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S394",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিজের কম্পিউটার থেকে কোনো ফাইল ইন্টারনেটে পাঠানোকে কী বলে?",
+    "options": [
+      "ডাউনলোড",
+      "আপলোড",
+      "ইনস্টল",
+      "ডিলিট"
+    ],
+    "correct_index": 1,
+    "correct_answer": "আপলোড",
+    "explanation": "নিজের কম্পিউটার থেকে ফাইল ইন্টারনেটে পাঠানোকে আপলোড বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S395",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়েবসাইটের প্রথম পাতাকে কী বলে?",
+    "options": [
+      "লিংক",
+      "হোমপেজ",
+      "ব্রাউজার",
+      "সার্ভার"
+    ],
+    "correct_index": 1,
+    "correct_answer": "হোমপেজ",
+    "explanation": "ওয়েবসাইটের প্রথম পাতাকে হোমপেজ বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S396",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়েবপাতায় ক্লিক করলে অন্য পাতায় নিয়ে যায় এমন সংযোগকে কী বলে?",
+    "options": [
+      "হোমপেজ",
+      "ব্রাউজার",
+      "হাইপারলিংক",
+      "ডোমেইন"
+    ],
+    "correct_index": 2,
+    "correct_answer": "হাইপারলিংক",
+    "explanation": "হাইপারলিংকে ক্লিক করলে অন্য ওয়েবপাতায় যাওয়া যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S397",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি একটি সার্চ ইঞ্জিন?",
+    "options": [
+      "ফেসবুক",
+      "ইউটিউব",
+      "গুগল",
+      "হোয়াটসঅ্যাপ"
+    ],
+    "correct_index": 2,
+    "correct_answer": "গুগল",
+    "explanation": "গুগল একটি সার্চ ইঞ্জিন; এতে লিখে ইন্টারনেটে তথ্য খোঁজা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S398",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "নিচের কোনটি ওয়েব ব্রাউজার নয়?",
+    "options": [
+      "ফায়ারফক্স",
+      "MS Word",
+      "সাফারি",
+      "এজ"
+    ],
+    "correct_index": 1,
+    "correct_answer": "MS Word",
+    "explanation": "ফায়ারফক্স, সাফারি ও এজ ব্রাউজার; MS Word একটি ওয়ার্ড প্রসেসর।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S399",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "মোজিলা ফায়ারফক্স কী?",
+    "options": [
+      "অপারেটিং সিস্টেম",
+      "অ্যান্টিভাইরাস",
+      "ওয়ার্ড প্রসেসর",
+      "ওয়েব ব্রাউজার"
+    ],
+    "correct_index": 3,
+    "correct_answer": "ওয়েব ব্রাউজার",
+    "explanation": "মোজিলা ফায়ারফক্স একটি ওয়েব ব্রাউজার।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S400",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".com দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+    "options": [
+      "শিক্ষাপ্রতিষ্ঠান",
+      "বাণিজ্যিক",
+      "সরকারি",
+      "সামরিক"
+    ],
+    "correct_index": 1,
+    "correct_answer": "বাণিজ্যিক",
+    "explanation": ".com ডোমেইন সাধারণত বাণিজ্যিক ওয়েবসাইটে ব্যবহৃত হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S401",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".edu দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+    "options": [
+      "বাণিজ্যিক",
+      "শিক্ষাপ্রতিষ্ঠান",
+      "সরকারি",
+      "ব্যক্তিগত"
+    ],
+    "correct_index": 1,
+    "correct_answer": "শিক্ষাপ্রতিষ্ঠান",
+    "explanation": ".edu ডোমেইন সাধারণত শিক্ষাপ্রতিষ্ঠানের ওয়েবসাইটে ব্যবহৃত হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S402",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": ".gov দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+    "options": [
+      "বাণিজ্যিক",
+      "শিক্ষাপ্রতিষ্ঠান",
+      "ব্যক্তিগত",
+      "সরকারি"
+    ],
+    "correct_index": 3,
+    "correct_answer": "সরকারি",
+    "explanation": ".gov ডোমেইন সরকারি ওয়েবসাইটে ব্যবহৃত হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S403",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "বাংলাদেশের ওয়েবসাইটের ঠিকানার শেষে সাধারণত কী থাকে?",
+    "options": [
+      ".bd",
+      ".in",
+      ".pk",
+      ".np"
+    ],
+    "correct_index": 0,
+    "correct_answer": ".bd",
+    "explanation": "বাংলাদেশের ওয়েবসাইটের ডোমেইনের শেষে .bd থাকে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S404",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "HTTPS-এ S অক্ষরটি কী বোঝায়?",
+    "options": [
+      "দ্রুত সংযোগ",
+      "বড় সংযোগ",
+      "বিনা মূল্যের সংযোগ",
+      "নিরাপদ সংযোগ"
+    ],
+    "correct_index": 3,
+    "correct_answer": "নিরাপদ সংযোগ",
+    "explanation": "HTTPS-এর S মানে Secure; এতে তথ্য নিরাপদে পাঠানো হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S405",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "অনলাইনে ভিডিও দেখার জনপ্রিয় মাধ্যম কোনটি?",
+    "options": [
+      "MS Word",
+      "ইউটিউব",
+      "MS Excel",
+      "পেইন্ট"
+    ],
+    "correct_index": 1,
+    "correct_answer": "ইউটিউব",
+    "explanation": "ইউটিউব অনলাইনে ভিডিও দেখার জনপ্রিয় মাধ্যম।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S406",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "medium",
+    "question": "একটি অফিসের ভেতরে কম্পিউটারগুলো যুক্ত করে যে ছোট নেটওয়ার্ক তৈরি হয় তাকে কী বলে?",
+    "options": [
+      "WAN",
+      "LAN",
+      "MAN",
+      "ইন্টারনেট"
+    ],
+    "correct_index": 1,
+    "correct_answer": "LAN",
+    "explanation": "LAN (Local Area Network) ছোট এলাকার কম্পিউটারগুলোকে যুক্ত করে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S407",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "সারা বিশ্বের কম্পিউটারগুলোকে যুক্ত করা নেটওয়ার্ককে কী বলে?",
+    "options": [
+      "ইন্টারনেট",
+      "LAN",
+      "ইনট্রানেট",
+      "ব্লুটুথ"
+    ],
+    "correct_index": 0,
+    "correct_answer": "ইন্টারনেট",
+    "explanation": "ইন্টারনেট সারা বিশ্বের কম্পিউটারগুলোকে যুক্ত করা নেটওয়ার্ক।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S408",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "রাউটারের কাজ কী?",
+    "options": [
+      "একাধিক ডিভাইসকে ইন্টারনেটে যুক্ত করা",
+      "কাগজ ছাপানো",
+      "ছবি তোলা",
+      "গান বাজানো"
+    ],
+    "correct_index": 0,
+    "correct_answer": "একাধিক ডিভাইসকে ইন্টারনেটে যুক্ত করা",
+    "explanation": "রাউটার একাধিক ডিভাইসকে একই ইন্টারনেট সংযোগে যুক্ত করে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S409",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "মোবাইল ফোন থেকে অন্য ডিভাইসে ইন্টারনেট ভাগ করে দেওয়াকে কী বলে?",
+    "options": [
+      "ব্লুটুথ",
+      "ওয়াই-ফাই কল",
+      "এয়ারপ্লেন মোড",
+      "হটস্পট"
+    ],
+    "correct_index": 3,
+    "correct_answer": "হটস্পট",
+    "explanation": "হটস্পট চালু করলে মোবাইলের ইন্টারনেট অন্য ডিভাইসে ব্যবহার করা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S410",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কাছাকাছি দুটি ডিভাইসের মধ্যে তার ছাড়া তথ্য আদান-প্রদানের প্রযুক্তি কোনটি?",
+    "options": [
+      "ইথারনেট",
+      "ফাইবার",
+      "ব্লুটুথ",
+      "স্যাটেলাইট"
+    ],
+    "correct_index": 2,
+    "correct_answer": "ব্লুটুথ",
+    "explanation": "ব্লুটুথ দিয়ে কাছাকাছি ডিভাইসের মধ্যে তার ছাড়া তথ্য পাঠানো যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S411",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ইন্টারনেটের মাধ্যমে কেনাকাটা করাকে কী বলে?",
+    "options": [
+      "ই-কমার্স",
+      "ই-মেইল",
+      "ই-বুক",
+      "ই-লার্নিং"
+    ],
+    "correct_index": 0,
+    "correct_answer": "ই-কমার্স",
+    "explanation": "ইন্টারনেটের মাধ্যমে কেনাকাটা করাকে ই-কমার্স বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S412",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "দূরে থাকা সহকর্মীর সাথে ভিডিও কলে কথা বলতে কোনটি ব্যবহার করা যায়?",
+    "options": [
+      "MS Word",
+      "MS Excel",
+      "জুম",
+      "পেইন্ট"
+    ],
+    "correct_index": 2,
+    "correct_answer": "জুম",
+    "explanation": "জুম ভিডিও কলের একটি জনপ্রিয় মাধ্যম।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S413",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "পাঠানো ই-মেইলগুলো সাধারণত কোন বাক্সে সংরক্ষিত থাকে?",
+    "options": [
+      "ইনবক্সে",
+      "স্প্যামে",
+      "সেন্ট বক্সে",
+      "ড্রাফটে"
+    ],
+    "correct_index": 2,
+    "correct_answer": "সেন্ট বক্সে",
+    "explanation": "পাঠানো ই-মেইল সেন্ট (প্রেরিত) বাক্সে সংরক্ষিত থাকে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S414",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "বাংলাদেশে মোবাইল ফোনে টাকা পাঠানোর জনপ্রিয় সেবা কোনটি?",
+    "options": [
+      "বিকাশ",
+      "MS Word",
+      "গুগল ক্রোম",
+      "পেইন্ট"
+    ],
+    "correct_index": 0,
+    "correct_answer": "বিকাশ",
+    "explanation": "বিকাশ বাংলাদেশে মোবাইল ফোনে টাকা পাঠানোর জনপ্রিয় সেবা।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S415",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "এক্সেলে সারি ও কলামের মিলনস্থলকে কী বলে?",
+    "options": [
+      "সেল",
+      "স্লাইড",
+      "পেজ",
+      "ফোল্ডার"
+    ],
+    "correct_index": 0,
+    "correct_answer": "সেল",
+    "explanation": "এক্সেলে সারি ও কলামের মিলনস্থলকে সেল বলে; সেলে তথ্য লেখা হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S416",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "এক্সেলে হিসাবের সূত্র কী দিয়ে শুরু হয়?",
+    "options": [
+      "+ চিহ্ন দিয়ে",
+      "# চিহ্ন দিয়ে",
+      "@ চিহ্ন দিয়ে",
+      "= চিহ্ন দিয়ে"
+    ],
+    "correct_index": 3,
+    "correct_answer": "= চিহ্ন দিয়ে",
+    "explanation": "এক্সেলে সব সূত্র = চিহ্ন দিয়ে শুরু হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S417",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "এক্সেলে কয়েকটি সংখ্যা যোগ করতে কোন ফাংশন ব্যবহৃত হয়?",
+    "options": [
+      "SUM",
+      "AVERAGE",
+      "COUNT",
+      "MAX"
+    ],
+    "correct_index": 0,
+    "correct_answer": "SUM",
+    "explanation": "এক্সেলে সংখ্যা যোগ করতে SUM ফাংশন ব্যবহৃত হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S418",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "এক্সেলের একটি পাতাকে কী বলে?",
+    "options": [
+      "স্লাইড",
+      "ডকুমেন্ট",
+      "ওয়ার্কশিট",
+      "ফোল্ডার"
+    ],
+    "correct_index": 2,
+    "correct_answer": "ওয়ার্কশিট",
+    "explanation": "এক্সেলের একটি পাতাকে ওয়ার্কশিট বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S419",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "পাওয়ারপয়েন্ট উপস্থাপনার একটি পাতাকে কী বলে?",
+    "options": [
+      "স্লাইড",
+      "সেল",
+      "পেজ",
+      "শিট"
+    ],
+    "correct_index": 0,
+    "correct_answer": "স্লাইড",
+    "explanation": "পাওয়ারপয়েন্টের একটি পাতাকে স্লাইড বলে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S420",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়ার্ডে লেখা মোটা (বোল্ড) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+I",
+      "Ctrl+B",
+      "Ctrl+U",
+      "Ctrl+S"
+    ],
+    "correct_index": 1,
+    "correct_answer": "Ctrl+B",
+    "explanation": "Ctrl+B চাপলে নির্বাচিত লেখা মোটা (বোল্ড) হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S421",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়ার্ডে লেখা বাঁকা (ইটালিক) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+B",
+      "Ctrl+U",
+      "Ctrl+S",
+      "Ctrl+I"
+    ],
+    "correct_index": 3,
+    "correct_answer": "Ctrl+I",
+    "explanation": "Ctrl+I চাপলে নির্বাচিত লেখা বাঁকা (ইটালিক) হয়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S422",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়ার্ডে লেখার নিচে দাগ দিতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+    "options": [
+      "Ctrl+B",
+      "Ctrl+I",
+      "Ctrl+S",
+      "Ctrl+U"
+    ],
+    "correct_index": 3,
+    "correct_answer": "Ctrl+U",
+    "explanation": "Ctrl+U চাপলে নির্বাচিত লেখার নিচে দাগ পড়ে।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S423",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "কাগজে ছাপানোর আগে লেখা কেমন দেখাবে তা দেখতে কোনটি ব্যবহার করা হয়?",
+    "options": [
+      "স্পেল চেক",
+      "জুম",
+      "প্রিন্ট প্রিভিউ",
+      "কপি"
+    ],
+    "correct_index": 2,
+    "correct_answer": "প্রিন্ট প্রিভিউ",
+    "explanation": "প্রিন্ট প্রিভিউতে ছাপানোর আগে কাগজে লেখা কেমন দেখাবে তা দেখা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  },
+  {
+    "id": "JOBQ-S424",
+    "exam_canonical": "primary",
+    "subject_canonical": "computer-ict",
+    "subject_slug": "computer-ict",
+    "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+    "difficulty": "easy",
+    "question": "ওয়ার্ডে লেখার বানান যাচাই করতে কোনটি ব্যবহার করা হয়?",
+    "options": [
+      "স্পেল চেক",
+      "প্রিন্ট প্রিভিউ",
+      "জুম",
+      "কপি"
+    ],
+    "correct_index": 0,
+    "correct_answer": "স্পেল চেক",
+    "explanation": "স্পেল চেক দিয়ে লেখার বানান ভুল ধরা যায়।",
+    "source_status": "new-writing",
+    "source_detail": "General computer-literacy practice for primary-teacher candidates (ICT is not a DPE primary written subject); DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "syllabus_source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10",
+    "tags": [
+      "primary",
+      "computer-ict"
+    ],
+    "source_stream": "primary",
+    "source_file": "primary-gaps-ict-04.json",
+    "applies_to": [
+      "primary"
+    ],
+    "review_verdict": "NEEDS-REVIEW",
+    "review_reason": "Newly written for the v2 pool (mission 2026-12-08); general computer-literacy practice question, key verified at writing; needs teacher review.",
+    "review_batch": null,
+    "shuffle_required": false,
+    "is_previous_year": false,
+    "exam_year": null
+  }
+]

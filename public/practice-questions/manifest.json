@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T04:13:04.592Z",
+  "generatedAt": "2026-12-08T16:53:26.440Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 11890,
+  "jobTotal": 12072,
   "admissionTotal": 11948,
-  "total": 23838,
+  "total": 24020,
   "jobGroups": 65,
   "admissionGroups": 67,
   "aiCheckedTotal": 3118,
@@ -714,7 +714,7 @@
       "exam": "bank",
       "examBn": "ব্যাংক",
       "subject": "computer-ict",
-      "subjectBn": "computer-ict",
+      "subjectBn": "কম্পিউটার ও আইসিটি",
       "count": 36,
       "file": "job-bank-computer-ict.json"
     },
@@ -1204,8 +1204,8 @@
       "exam": "primary",
       "examBn": "প্রাথমিক শিক্ষক",
       "subject": "computer-ict",
-      "subjectBn": "computer-ict",
-      "count": 18,
+      "subjectBn": "কম্পিউটার ও আইসিটি",
+      "count": 200,
       "file": "job-primary-computer-ict.json"
     },
     {

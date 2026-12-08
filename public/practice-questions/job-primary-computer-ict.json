@@ -5,8 +5,8 @@
   "exam": "primary",
   "examBn": "প্রাথমিক শিক্ষক",
   "subject": "computer-ict",
-  "subjectBn": "computer-ict",
-  "count": 18,
+  "subjectBn": "কম্পিউটার ও আইসিটি",
+  "count": 200,
   "questions": [
     {
       "id": "JOBQ-S192",
@@ -463,6 +463,4920 @@
       ],
       "correctLetter": "C",
       "explanation": "এই পদের টাইপিং গতি বাংলা ২০ ও ইংরেজি ২০ শব্দ/মিনিট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S303",
+      "questionText": "ছবি বা ছাপা কাগজ কম্পিউটারে ঢোকাতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "স্পিকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্ক্যানার ছবি বা ছাপা কাগজকে কম্পিউটারের তথ্যে বদলে দেয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S304",
+      "questionText": "ছাপা লেখাকে কম্পিউটারে সম্পাদনাযোগ্য লেখায় বদলাতে কোন প্রযুক্তি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওএমআর"
+        },
+        {
+          "letter": "B",
+          "text": "বারকোড"
+        },
+        {
+          "letter": "C",
+          "text": "ব্লুটুথ"
+        },
+        {
+          "letter": "D",
+          "text": "ওসিআর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ওসিআর (Optical Character Recognition) ছাপা লেখা পড়ে কম্পিউটারে লেখায় বদলায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S305",
+      "questionText": "পরীক্ষার উত্তরপত্রে ভরাট করা বৃত্ত যাচাই করতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওসিআর"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "প্লটার"
+        },
+        {
+          "letter": "D",
+          "text": "ওএমআর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ওএমআর (Optical Mark Recognition) ভরাট করা বৃত্ত বা চিহ্ন পড়তে পারে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S306",
+      "questionText": "দোকানে পণ্যের দাম জানতে কোন ডিভাইস দিয়ে পণ্যের গায়ের কোড পড়া হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "বারকোড রিডার"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোফোন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বারকোড রিডার পণ্যের গায়ের বারকোড পড়ে দাম ও তথ্য দেখায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S307",
+      "questionText": "ভিডিও কলে নিজের ছবি পাঠাতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইক্রোফোন"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়েবক্যাম"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিন্টার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওয়েবক্যাম ভিডিও কলে ছবি ধারণ করে পাঠায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S308",
+      "questionText": "কম্পিউটারে কথা রেকর্ড করতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "B",
+          "text": "মাইক্রোফোন"
+        },
+        {
+          "letter": "C",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিন্টার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাইক্রোফোন শব্দ ধারণ করে কম্পিউটারে পাঠায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S309",
+      "questionText": "কম্পিউটারে বাজানো গান শুনতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইক্রোফোন"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "কীবোর্ড"
+        },
+        {
+          "letter": "D",
+          "text": "স্পিকার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্পিকার কম্পিউটারের শব্দ বাইরে শোনায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S310",
+      "questionText": "ক্লাসে সবাইকে বড় পর্দায় ছবি দেখাতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "D",
+          "text": "প্রজেক্টর"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রজেক্টর কম্পিউটারের ছবি বড় পর্দায় ফেলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S311",
+      "questionText": "ল্যাপটপে মাউসের বদলে সাধারণত কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জয়স্টিক"
+        },
+        {
+          "letter": "B",
+          "text": "টাচপ্যাড"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "প্লটার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ল্যাপটপের টাচপ্যাড আঙুলের স্পর্শে কার্সর নাড়ায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S312",
+      "questionText": "কম্পিউটারে গেম খেলতে সাধারণত কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "B",
+          "text": "জয়স্টিক"
+        },
+        {
+          "letter": "C",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোফোন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "জয়স্টিক দিয়ে গেমে চরিত্র বা যান নিয়ন্ত্রণ করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S313",
+      "questionText": "বড় আকারের নকশা বা মানচিত্র ছাপাতে কোন ডিভাইস ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্লটার"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়েবক্যাম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "প্লটার বড় আকারের নকশা ও মানচিত্র ছাপাতে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S314",
+      "questionText": "বিদ্যুৎ চলে গেলে কম্পিউটার কিছুক্ষণ চালু রাখে কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাদারবোর্ড"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "D",
+          "text": "ইউপিএস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ইউপিএস (Uninterruptible Power Supply) বিদ্যুৎ গেলে কিছুক্ষণ ব্যাকআপ দেয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S315",
+      "questionText": "কম্পিউটারের সব অংশ যে প্রধান বোর্ডের সাথে যুক্ত থাকে তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কীবোর্ড"
+        },
+        {
+          "letter": "B",
+          "text": "মাদারবোর্ড"
+        },
+        {
+          "letter": "C",
+          "text": "হার্ড ডিস্ক"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাদারবোর্ডের সাথে সিপিইউ, র‍্যামসহ কম্পিউটারের সব অংশ যুক্ত থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S316",
+      "questionText": "CPU-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Central Program Unit"
+        },
+        {
+          "letter": "B",
+          "text": "Computer Processing Unit"
+        },
+        {
+          "letter": "C",
+          "text": "Central Power Unit"
+        },
+        {
+          "letter": "D",
+          "text": "Central Processing Unit"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "CPU-এর পূর্ণরূপ Central Processing Unit।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S317",
+      "questionText": "CPU-এর কোন অংশ গাণিতিক হিসাব ও যুক্তির কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এএলইউ"
+        },
+        {
+          "letter": "B",
+          "text": "কন্ট্রোল ইউনিট"
+        },
+        {
+          "letter": "C",
+          "text": "র‍্যাম"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ড ডিস্ক"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এএলইউ (Arithmetic Logic Unit) গাণিতিক হিসাব ও যুক্তির কাজ করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S318",
+      "questionText": "CPU-এর কোন অংশ সব নির্দেশনা নিয়ন্ত্রণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এএলইউ"
+        },
+        {
+          "letter": "B",
+          "text": "র‍্যাম"
+        },
+        {
+          "letter": "C",
+          "text": "কন্ট্রোল ইউনিট"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কন্ট্রোল ইউনিট কম্পিউটারের সব কাজের নির্দেশনা নিয়ন্ত্রণ করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S319",
+      "questionText": "RAM-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Read Access Memory"
+        },
+        {
+          "letter": "B",
+          "text": "Rapid Access Memory"
+        },
+        {
+          "letter": "C",
+          "text": "Random Access Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Random Action Memory"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "RAM-এর পূর্ণরূপ Random Access Memory।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S320",
+      "questionText": "ROM-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Random Only Memory"
+        },
+        {
+          "letter": "B",
+          "text": "Read Open Memory"
+        },
+        {
+          "letter": "C",
+          "text": "Read Only Memory"
+        },
+        {
+          "letter": "D",
+          "text": "Rapid Only Memory"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ROM-এর পূর্ণরূপ Read Only Memory।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S321",
+      "questionText": "হার্ড ডিস্কের চেয়ে দ্রুত কাজ করে কোন সংরক্ষণ মাধ্যম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিডি"
+        },
+        {
+          "letter": "B",
+          "text": "ডিভিডি"
+        },
+        {
+          "letter": "C",
+          "text": "ফ্লপি ডিস্ক"
+        },
+        {
+          "letter": "D",
+          "text": "এসএসডি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এসএসডি (Solid State Drive) হার্ড ডিস্কের চেয়ে দ্রুত তথ্য পড়ে ও লেখে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S322",
+      "questionText": "SSD-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Solid State Drive"
+        },
+        {
+          "letter": "B",
+          "text": "Super Speed Drive"
+        },
+        {
+          "letter": "C",
+          "text": "System State Drive"
+        },
+        {
+          "letter": "D",
+          "text": "Solid Storage Disk"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "SSD-এর পূর্ণরূপ Solid State Drive।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S323",
+      "questionText": "পেনড্রাইভ কোন ধরনের মেমোরি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রধান মেমোরি"
+        },
+        {
+          "letter": "B",
+          "text": "সহায়ক মেমোরি"
+        },
+        {
+          "letter": "C",
+          "text": "ক্যাশে মেমোরি"
+        },
+        {
+          "letter": "D",
+          "text": "রেজিস্টার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পেনড্রাইভ সহায়ক (সেকেন্ডারি) মেমোরি; এতে তথ্য স্থায়ীভাবে থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S324",
+      "questionText": "CD-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Computer Disc"
+        },
+        {
+          "letter": "B",
+          "text": "Common Disc"
+        },
+        {
+          "letter": "C",
+          "text": "Compact Disc"
+        },
+        {
+          "letter": "D",
+          "text": "Central Disc"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "CD-এর পূর্ণরূপ Compact Disc।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S325",
+      "questionText": "DVD-এর প্রধান সুবিধা CD-এর তুলনায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বেশি ধারণক্ষমতা"
+        },
+        {
+          "letter": "B",
+          "text": "কম দাম"
+        },
+        {
+          "letter": "C",
+          "text": "ছোট আকার"
+        },
+        {
+          "letter": "D",
+          "text": "বেশি ওজন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "DVD-তে CD-এর চেয়ে অনেক বেশি তথ্য ধারণ করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S326",
+      "questionText": "মোবাইল ফোনে ছবি ও গান রাখার জায়গা বাড়াতে সাধারণত কোনটি ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিডি"
+        },
+        {
+          "letter": "B",
+          "text": "প্লটার"
+        },
+        {
+          "letter": "C",
+          "text": "মেমোরি কার্ড"
+        },
+        {
+          "letter": "D",
+          "text": "জয়স্টিক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মেমোরি কার্ড মোবাইল ফোন ও ক্যামেরায় বাড়তি জায়গা দেয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S327",
+      "questionText": "কম্পিউটারে ছবি ও ভিডিও প্রক্রিয়াকরণের কাজ মূলত কোনটি করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাউন্ড কার্ড"
+        },
+        {
+          "letter": "B",
+          "text": "নেটওয়ার্ক কার্ড"
+        },
+        {
+          "letter": "C",
+          "text": "মাদারবোর্ড"
+        },
+        {
+          "letter": "D",
+          "text": "গ্রাফিক্স কার্ড"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "গ্রাফিক্স কার্ড (GPU) ছবি ও ভিডিও প্রক্রিয়াকরণের কাজ করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S328",
+      "questionText": "কীবোর্ডে F1 থেকে F12 পর্যন্ত কীগুলোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নম্বর কী"
+        },
+        {
+          "letter": "B",
+          "text": "ফাংশন কী"
+        },
+        {
+          "letter": "C",
+          "text": "অক্ষর কী"
+        },
+        {
+          "letter": "D",
+          "text": "নিয়ন্ত্রণ কী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "F1 থেকে F12 পর্যন্ত কীগুলোকে ফাংশন কী বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S329",
+      "questionText": "কীবোর্ডের সবচেয়ে বড় কী কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "শিফট"
+        },
+        {
+          "letter": "C",
+          "text": "ট্যাব"
+        },
+        {
+          "letter": "D",
+          "text": "স্পেসবার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্পেসবার কীবোর্ডের সবচেয়ে বড় কী; এতে শব্দের মাঝে ফাঁকা জায়গা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S330",
+      "questionText": "বড় হাতের অক্ষরে লিখতে কীবোর্ডের কোন কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Num Lock"
+        },
+        {
+          "letter": "B",
+          "text": "Esc"
+        },
+        {
+          "letter": "C",
+          "text": "Caps Lock"
+        },
+        {
+          "letter": "D",
+          "text": "Tab"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Caps Lock চালু থাকলে অক্ষর বড় হাতের হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S331",
+      "questionText": "টাইপ করার সময় বাম দিকের অক্ষর মুছতে কোন কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Backspace"
+        },
+        {
+          "letter": "B",
+          "text": "Enter"
+        },
+        {
+          "letter": "C",
+          "text": "Shift"
+        },
+        {
+          "letter": "D",
+          "text": "Tab"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Backspace চাপলে কার্সরের বাম দিকের অক্ষর মুছে যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S332",
+      "questionText": "কম্পিউটার বন্ধ না করে আবার চালু করাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রিস্টার্ট"
+        },
+        {
+          "letter": "B",
+          "text": "শাট ডাউন"
+        },
+        {
+          "letter": "C",
+          "text": "লগ আউট"
+        },
+        {
+          "letter": "D",
+          "text": "স্লিপ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রিস্টার্ট করলে কম্পিউটার বন্ধ হয়ে আবার চালু হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S333",
+      "questionText": "কম্পিউটারের তথ্যের ক্ষুদ্রতম একক কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাইট"
+        },
+        {
+          "letter": "B",
+          "text": "কিলোবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "মেগাবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "বিট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিট কম্পিউটারের ক্ষুদ্রতম তথ্য একক; এর মান ০ অথবা ১।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S334",
+      "questionText": "১ বাইটে কয়টি বিট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৮টি"
+        },
+        {
+          "letter": "B",
+          "text": "৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "১৬টি"
+        },
+        {
+          "letter": "D",
+          "text": "৩২টি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "১ বাইট সমান ৮ বিট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S335",
+      "questionText": "১ কিলোবাইটে কয়টি বাইট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০টি"
+        },
+        {
+          "letter": "B",
+          "text": "১০২৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫১২টি"
+        },
+        {
+          "letter": "D",
+          "text": "২০৪৮টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ কিলোবাইট সমান ১০২৪ বাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S336",
+      "questionText": "১ মেগাবাইটে কয়টি কিলোবাইট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫১২টি"
+        },
+        {
+          "letter": "C",
+          "text": "১০০০টি"
+        },
+        {
+          "letter": "D",
+          "text": "১০২৪টি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১ মেগাবাইট সমান ১০২৪ কিলোবাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S337",
+      "questionText": "১ গিগাবাইটে কয়টি মেগাবাইট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০টি"
+        },
+        {
+          "letter": "B",
+          "text": "৫১২টি"
+        },
+        {
+          "letter": "C",
+          "text": "১০২৪টি"
+        },
+        {
+          "letter": "D",
+          "text": "১০০০টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "১ গিগাবাইট সমান ১০২৪ মেগাবাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S338",
+      "questionText": "তথ্য ধারণক্ষমতার এককগুলো ছোট থেকে বড় সাজালে কোন ক্রমটি সঠিক?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MB < KB < GB < TB"
+        },
+        {
+          "letter": "B",
+          "text": "GB < MB < KB < TB"
+        },
+        {
+          "letter": "C",
+          "text": "KB < MB < GB < TB"
+        },
+        {
+          "letter": "D",
+          "text": "TB < GB < MB < KB"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ছোট থেকে বড় ক্রম: কিলোবাইট, মেগাবাইট, গিগাবাইট, টেরাবাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S339",
+      "questionText": "কম্পিউটার ভেতরে ভেতরে কোন সংখ্যা পদ্ধতিতে কাজ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দশমিক"
+        },
+        {
+          "letter": "B",
+          "text": "বাইনারি"
+        },
+        {
+          "letter": "C",
+          "text": "অক্টাল"
+        },
+        {
+          "letter": "D",
+          "text": "রোমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কম্পিউটার বাইনারি পদ্ধতিতে (০ ও ১ দিয়ে) কাজ করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S340",
+      "questionText": "১ টেরাবাইটে কয়টি গিগাবাইট থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১০০টি"
+        },
+        {
+          "letter": "B",
+          "text": "১০২৪টি"
+        },
+        {
+          "letter": "C",
+          "text": "৫১২টি"
+        },
+        {
+          "letter": "D",
+          "text": "২০৪৮টি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "১ টেরাবাইট সমান ১০২৪ গিগাবাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S341",
+      "questionText": "ASCII-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "American System Code for Internet Information"
+        },
+        {
+          "letter": "B",
+          "text": "American Standard Code for Information Interchange"
+        },
+        {
+          "letter": "C",
+          "text": "Asian Standard Code for Information Interchange"
+        },
+        {
+          "letter": "D",
+          "text": "American Standard Computer for Information Input"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ASCII-এর পূর্ণরূপ American Standard Code for Information Interchange।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S342",
+      "questionText": "নিচের কোন এককটি সবচেয়ে বড়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গিগাবাইট"
+        },
+        {
+          "letter": "B",
+          "text": "মেগাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "টেরাবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "কিলোবাইট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "টেরাবাইট গিগাবাইট, মেগাবাইট ও কিলোবাইটের চেয়ে বড় একক।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S343",
+      "questionText": "হার্ড ডিস্কের ধারণক্ষমতা সাধারণত কোন এককে মাপা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মেগাহার্টজ"
+        },
+        {
+          "letter": "B",
+          "text": "গিগাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "D",
+          "text": "ইঞ্চি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "হার্ড ডিস্কের ধারণক্ষমতা গিগাবাইট বা টেরাবাইটে মাপা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S344",
+      "questionText": "একটি সাধারণ ছবির ফাইলের আকার সাধারণত কোন এককে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গিগাবাইট"
+        },
+        {
+          "letter": "B",
+          "text": "কিলোবাইট বা মেগাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "টেরাবাইট"
+        },
+        {
+          "letter": "D",
+          "text": "পেটাবাইট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "একটি ছবির ফাইল সাধারণত কয়েক কিলোবাইট থেকে কয়েক মেগাবাইট হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S345",
+      "questionText": "কম্পিউটারে সব তথ্য শেষ পর্যন্ত কী আকারে সংরক্ষিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "০ ও ১"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষর"
+        },
+        {
+          "letter": "C",
+          "text": "ছবি"
+        },
+        {
+          "letter": "D",
+          "text": "শব্দ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কম্পিউটারে সব তথ্য শেষ পর্যন্ত ০ ও ১ (বাইনারি) আকারে থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S346",
+      "questionText": "১০২৪ বাইট সমান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১ মেগাবাইট"
+        },
+        {
+          "letter": "B",
+          "text": "১ গিগাবাইট"
+        },
+        {
+          "letter": "C",
+          "text": "১ বাইট"
+        },
+        {
+          "letter": "D",
+          "text": "১ কিলোবাইট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "১০২৪ বাইট সমান ১ কিলোবাইট।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S347",
+      "questionText": "উইন্ডোজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাপ্লিকেশন সফটওয়্যার"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যান্টিভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়েব ব্রাউজার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উইন্ডোজ একটি অপারেটিং সিস্টেম; এটি কম্পিউটারের সব কাজ পরিচালনা করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S348",
+      "questionText": "নিচের কোনটি একটি অপারেটিং সিস্টেম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিনাক্স"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "গুগল ক্রোম"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লিনাক্স একটি অপারেটিং সিস্টেম; বাকিগুলো অ্যাপ্লিকেশন সফটওয়্যার বা ব্রাউজার।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S349",
+      "questionText": "অ্যান্ড্রয়েড কী ধরনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মোবাইল ফোনের অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "B",
+          "text": "কম্পিউটার গেম"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়েব ব্রাউজার"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যান্টিভাইরাস"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অ্যান্ড্রয়েড মোবাইল ফোনের একটি অপারেটিং সিস্টেম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S350",
+      "questionText": "iOS কোন কোম্পানির মোবাইল অপারেটিং সিস্টেম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাইক্রোসফট"
+        },
+        {
+          "letter": "B",
+          "text": "গুগল"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যাপল"
+        },
+        {
+          "letter": "D",
+          "text": "স্যামসাং"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "iOS অ্যাপল কোম্পানির আইফোনের অপারেটিং সিস্টেম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S351",
+      "questionText": "উইন্ডোজ অপারেটিং সিস্টেম কোন কোম্পানির তৈরি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাপল"
+        },
+        {
+          "letter": "B",
+          "text": "গুগল"
+        },
+        {
+          "letter": "C",
+          "text": "মাইক্রোসফট"
+        },
+        {
+          "letter": "D",
+          "text": "আইবিএম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "উইন্ডোজ মাইক্রোসফট কোম্পানির তৈরি অপারেটিং সিস্টেম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S352",
+      "questionText": "macOS কোন কোম্পানির কম্পিউটারের অপারেটিং সিস্টেম?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাপল"
+        },
+        {
+          "letter": "B",
+          "text": "মাইক্রোসফট"
+        },
+        {
+          "letter": "C",
+          "text": "গুগল"
+        },
+        {
+          "letter": "D",
+          "text": "ডেল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "macOS অ্যাপল কোম্পানির ম্যাক কম্পিউটারের অপারেটিং সিস্টেম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S353",
+      "questionText": "বিনা মূল্যে ব্যবহার করা যায় এবং যে কেউ পরিবর্তন করতে পারে এমন সফটওয়্যারকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শেয়ারওয়্যার"
+        },
+        {
+          "letter": "B",
+          "text": "ওপেন সোর্স সফটওয়্যার"
+        },
+        {
+          "letter": "C",
+          "text": "ট্রায়াল সফটওয়্যার"
+        },
+        {
+          "letter": "D",
+          "text": "ভাইরাস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওপেন সোর্স সফটওয়্যার বিনা মূল্যে ব্যবহার ও পরিবর্তন করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S354",
+      "questionText": "শিক্ষার্থীদের নম্বর হিসাব করে ফলাফল সাজাতে কোন সফটওয়্যারটি সবচেয়ে উপযোগী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "C",
+          "text": "পেইন্ট"
+        },
+        {
+          "letter": "D",
+          "text": "MS Excel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "MS Excel হিসাব-নিকাশ ও নম্বর সাজানোর কাজে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S355",
+      "questionText": "ক্লাসে পাঠ বোঝাতে স্লাইড তৈরি করতে কোন সফটওয়্যার ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "C",
+          "text": "নোটপ্যাড"
+        },
+        {
+          "letter": "D",
+          "text": "MS PowerPoint"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "MS PowerPoint দিয়ে স্লাইড তৈরি করে উপস্থাপনা দেওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S356",
+      "questionText": "পরীক্ষার প্রশ্নপত্র টাইপ করে সাজাতে কোন সফটওয়্যারটি সবচেয়ে উপযোগী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "B",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "C",
+          "text": "MS Word"
+        },
+        {
+          "letter": "D",
+          "text": "পেইন্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "MS Word লেখালেখি ও প্রশ্নপত্র টাইপের কাজে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S357",
+      "questionText": "কম্পিউটার চালু হলে প্রথমে যে পর্দা দেখা যায় তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেস্কটপ"
+        },
+        {
+          "letter": "B",
+          "text": "টাস্কবার"
+        },
+        {
+          "letter": "C",
+          "text": "উইন্ডো"
+        },
+        {
+          "letter": "D",
+          "text": "আইকন"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কম্পিউটার চালু হলে প্রথমে ডেস্কটপ পর্দা দেখা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S358",
+      "questionText": "ডেস্কটপের নিচে থাকা লম্বা বারটিকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "টাইটেল বার"
+        },
+        {
+          "letter": "B",
+          "text": "মেনু বার"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্রল বার"
+        },
+        {
+          "letter": "D",
+          "text": "টাস্কবার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ডেস্কটপের নিচের লম্বা বারটিকে টাস্কবার বলে; এতে চালু প্রোগ্রাম দেখা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S359",
+      "questionText": "কম্পিউটার থেকে মুছে ফেলা ফাইল প্রথমে কোথায় যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাই ডকুমেন্টস"
+        },
+        {
+          "letter": "B",
+          "text": "ডেস্কটপ"
+        },
+        {
+          "letter": "C",
+          "text": "রিসাইকেল বিন"
+        },
+        {
+          "letter": "D",
+          "text": "কন্ট্রোল প্যানেল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মুছে ফেলা ফাইল প্রথমে রিসাইকেল বিনে যায়; সেখান থেকে ফিরিয়েও আনা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S360",
+      "questionText": "রিসাইকেল বিন খালি করলে মুছে ফেলা ফাইলের কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেস্কটপে ফিরে আসে"
+        },
+        {
+          "letter": "B",
+          "text": "স্থায়ীভাবে মুছে যায়"
+        },
+        {
+          "letter": "C",
+          "text": "আবার তৈরি হয়"
+        },
+        {
+          "letter": "D",
+          "text": "হার্ড ডিস্কে লুকিয়ে থাকে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "রিসাইকেল বিন খালি করলে ফাইল স্থায়ীভাবে মুছে যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S361",
+      "questionText": "কম্পিউটারের হার্ডওয়্যার চালাতে যে বিশেষ সফটওয়্যার লাগে তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রাউজার"
+        },
+        {
+          "letter": "B",
+          "text": "ড্রাইভার"
+        },
+        {
+          "letter": "C",
+          "text": "কম্পাইলার"
+        },
+        {
+          "letter": "D",
+          "text": "এডিটর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ড্রাইভার সফটওয়্যার হার্ডওয়্যারকে অপারেটিং সিস্টেমের সাথে কাজ করতে সাহায্য করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S362",
+      "questionText": "কম্পিউটারের গতি বাড়াতে ও অপ্রয়োজনীয় ফাইল পরিষ্কার করতে যে সফটওয়্যার ব্যবহৃত হয় তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইউটিলিটি সফটওয়্যার"
+        },
+        {
+          "letter": "B",
+          "text": "গেম"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়েব ব্রাউজার"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়ার্ড প্রসেসর"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইউটিলিটি সফটওয়্যার কম্পিউটার রক্ষণাবেক্ষণ ও পরিষ্কারের কাজে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S363",
+      "questionText": "প্রোগ্রামিং ভাষায় লেখা কোডকে কম্পিউটারের ভাষায় বদলায় কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্রাউজার"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "কম্পাইলার"
+        },
+        {
+          "letter": "D",
+          "text": "ড্রাইভার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কম্পাইলার প্রোগ্রামিং ভাষার কোডকে কম্পিউটারের বোধগম্য ভাষায় বদলায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S364",
+      "questionText": "গুগল ডকস কী ধরনের সফটওয়্যার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অনলাইন ওয়ার্ড প্রসেসর"
+        },
+        {
+          "letter": "B",
+          "text": "অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "C",
+          "text": "অ্যান্টিভাইরাস"
+        },
+        {
+          "letter": "D",
+          "text": "ভিডিও প্লেয়ার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "গুগল ডকস ইন্টারনেটে চলে এমন একটি অনলাইন ওয়ার্ড প্রসেসর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S365",
+      "questionText": "কম্পিউটারে নতুন সফটওয়্যার বসানোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আনইনস্টল করা"
+        },
+        {
+          "letter": "B",
+          "text": "ইনস্টল করা"
+        },
+        {
+          "letter": "C",
+          "text": "ডিলিট করা"
+        },
+        {
+          "letter": "D",
+          "text": "কপি করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কম্পিউটারে নতুন সফটওয়্যার বসানোকে ইনস্টল করা বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S366",
+      "questionText": "সফটওয়্যারের নতুন সংস্করণ বসানোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনস্টল করা"
+        },
+        {
+          "letter": "B",
+          "text": "ডিলিট করা"
+        },
+        {
+          "letter": "C",
+          "text": "আপডেট করা"
+        },
+        {
+          "letter": "D",
+          "text": "ফরম্যাট করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "সফটওয়্যারের নতুন সংস্করণ বসানোকে আপডেট করা বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S367",
+      "questionText": "কম্পিউটারে তথ্য সংরক্ষণের একককে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফোল্ডার"
+        },
+        {
+          "letter": "B",
+          "text": "ডেস্কটপ"
+        },
+        {
+          "letter": "C",
+          "text": "উইন্ডো"
+        },
+        {
+          "letter": "D",
+          "text": "ফাইল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "কম্পিউটারে তথ্য ফাইল আকারে সংরক্ষিত থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S368",
+      "questionText": "একই ধরনের অনেক ফাইল একসাথে গুছিয়ে রাখতে কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফোল্ডার"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "আইকন"
+        },
+        {
+          "letter": "D",
+          "text": "টাস্কবার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ফোল্ডারে একই ধরনের ফাইল একসাথে গুছিয়ে রাখা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S369",
+      "questionText": "ফাইলের নামের শেষে থাকা .docx বা .jpg অংশকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফাইলের নাম"
+        },
+        {
+          "letter": "B",
+          "text": "ফোল্ডারের নাম"
+        },
+        {
+          "letter": "C",
+          "text": "ফাইল এক্সটেনশন"
+        },
+        {
+          "letter": "D",
+          "text": "ফাইলের আকার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ফাইল এক্সটেনশন দেখে ফাইলটি কোন ধরনের তা বোঝা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S370",
+      "questionText": ".docx এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ছবির ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "ভিডিও ফাইল"
+        },
+        {
+          "letter": "D",
+          "text": "অডিও ফাইল"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": ".docx এক্সটেনশন MS Word ডকুমেন্টের।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S371",
+      "questionText": ".xlsx এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        },
+        {
+          "letter": "B",
+          "text": "ছবির ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "এক্সেল স্প্রেডশিট"
+        },
+        {
+          "letter": "D",
+          "text": "ভিডিও ফাইল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": ".xlsx এক্সটেনশন MS Excel স্প্রেডশিটের।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S372",
+      "questionText": ".pptx এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        },
+        {
+          "letter": "B",
+          "text": "পাওয়ারপয়েন্ট উপস্থাপনা"
+        },
+        {
+          "letter": "C",
+          "text": "অডিও ফাইল"
+        },
+        {
+          "letter": "D",
+          "text": "ছবির ফাইল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": ".pptx এক্সটেনশন MS PowerPoint উপস্থাপনার।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S373",
+      "questionText": ".jpg এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিডিও ফাইল"
+        },
+        {
+          "letter": "B",
+          "text": "অডিও ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "ছবির ফাইল"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": ".jpg এক্সটেনশন ছবির ফাইলের।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S374",
+      "questionText": ".mp3 এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিডিও ফাইল"
+        },
+        {
+          "letter": "B",
+          "text": "ছবির ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "অডিও ফাইল"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": ".mp3 এক্সটেনশন অডিও (গান বা শব্দের) ফাইলের।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S375",
+      "questionText": ".mp4 এক্সটেনশনের ফাইল কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভিডিও ফাইল"
+        },
+        {
+          "letter": "B",
+          "text": "অডিও ফাইল"
+        },
+        {
+          "letter": "C",
+          "text": "ছবির ফাইল"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়ার্ড ডকুমেন্ট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": ".mp4 এক্সটেনশন ভিডিও ফাইলের।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S376",
+      "questionText": "কোনো লেখা বা ফাইল কপি করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+V"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+Z"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl+C চাপলে নির্বাচিত লেখা বা ফাইল কপি হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S377",
+      "questionText": "কপি করা লেখা বা ফাইল অন্য জায়গায় বসাতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+V"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+C"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+X"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+S"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl+V চাপলে কপি করা লেখা বা ফাইল বসানো (পেস্ট) হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S378",
+      "questionText": "কম্পিউটারে কাজ সংরক্ষণ (সেভ) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+S"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+P"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+C"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+Z"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl+S চাপলে চলমান কাজটি সংরক্ষিত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S379",
+      "questionText": "সর্বশেষ কাজটি বাতিল (আনডু) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+Z"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+Y"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+S"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+X"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Ctrl+Z চাপলে সর্বশেষ কাজটি বাতিল হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S380",
+      "questionText": "কোনো ফাইল এক জায়গা থেকে কেটে অন্য জায়গায় নিতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+C"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+V"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+Z"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+X"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Ctrl+X চাপলে ফাইল কাট হয়; পরে Ctrl+V দিয়ে অন্য জায়গায় বসানো যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S381",
+      "questionText": "অনেকগুলো ফাইল একসাথে ছোট করে পাঠাতে সাধারণত কী করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্ট করা"
+        },
+        {
+          "letter": "B",
+          "text": "ফরম্যাট করা"
+        },
+        {
+          "letter": "C",
+          "text": "জিপ করা"
+        },
+        {
+          "letter": "D",
+          "text": "ডিলিট করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জিপ (কমপ্রেস) করলে অনেক ফাইল একসাথে ছোট হয়ে যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S382",
+      "questionText": "কম্পিউটারে কোনো ফাইল খুঁজে পেতে কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্ট"
+        },
+        {
+          "letter": "B",
+          "text": "কপি"
+        },
+        {
+          "letter": "C",
+          "text": "পেস্ট"
+        },
+        {
+          "letter": "D",
+          "text": "সার্চ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "সার্চ দিয়ে নাম লিখে কম্পিউটারের যেকোনো ফাইল খুঁজে পাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S383",
+      "questionText": "WWW-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "World Wide Window"
+        },
+        {
+          "letter": "B",
+          "text": "Web World Wide"
+        },
+        {
+          "letter": "C",
+          "text": "World Wide Web"
+        },
+        {
+          "letter": "D",
+          "text": "World Web Wide"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "WWW-এর পূর্ণরূপ World Wide Web।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S384",
+      "questionText": "ইন্টারনেট সেবা দেয় এমন প্রতিষ্ঠানকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়েবসাইট"
+        },
+        {
+          "letter": "B",
+          "text": "আইএসপি"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রাউজার"
+        },
+        {
+          "letter": "D",
+          "text": "সার্ভার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আইএসপি (Internet Service Provider) গ্রাহকদের ইন্টারনেট সেবা দেয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S385",
+      "questionText": "ISP-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Internet System Program"
+        },
+        {
+          "letter": "B",
+          "text": "Internet Service Provider"
+        },
+        {
+          "letter": "C",
+          "text": "International Service Provider"
+        },
+        {
+          "letter": "D",
+          "text": "Internet Server Protocol"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ISP-এর পূর্ণরূপ Internet Service Provider।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S386",
+      "questionText": "তার ছাড়া ইন্টারনেট ব্যবহারের প্রযুক্তি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথারনেট কেবল"
+        },
+        {
+          "letter": "B",
+          "text": "ডায়াল আপ"
+        },
+        {
+          "letter": "C",
+          "text": "Wi-Fi"
+        },
+        {
+          "letter": "D",
+          "text": "ফাইবার কেবল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Wi-Fi তার ছাড়া ইন্টারনেট ব্যবহারের প্রযুক্তি।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S387",
+      "questionText": "Wi-Fi-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wireless Fidelity"
+        },
+        {
+          "letter": "B",
+          "text": "Wire Fidelity"
+        },
+        {
+          "letter": "C",
+          "text": "Wireless File"
+        },
+        {
+          "letter": "D",
+          "text": "Wide Fidelity"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Wi-Fi-এর পূর্ণরূপ Wireless Fidelity।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S388",
+      "questionText": "ই-মেইল ঠিকানায় @ চিহ্নের কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ঠিকানা গোপন করা"
+        },
+        {
+          "letter": "B",
+          "text": "ঠিকানা ছোট করা"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যবহারকারীর নাম ও ডোমেইন আলাদা করা"
+        },
+        {
+          "letter": "D",
+          "text": "ঠিকানা মুছে দেওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ই-মেইল ঠিকানায় @ চিহ্নের আগে ব্যবহারকারীর নাম ও পরে ডোমেইন থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S389",
+      "questionText": "ই-মেইল পাঠাতে প্রথমে কী জানা দরকার?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রাপকের ফোন নম্বর"
+        },
+        {
+          "letter": "B",
+          "text": "প্রাপকের ই-মেইল ঠিকানা"
+        },
+        {
+          "letter": "C",
+          "text": "প্রাপকের বাড়ির ঠিকানা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রাপকের জন্ম তারিখ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ই-মেইল পাঠাতে প্রাপকের ই-মেইল ঠিকানা জানা দরকার।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S390",
+      "questionText": "ই-মেইলের সাথে পাঠানো ফাইলকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনবক্স"
+        },
+        {
+          "letter": "B",
+          "text": "স্প্যাম"
+        },
+        {
+          "letter": "C",
+          "text": "ড্রাফট"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাটাচমেন্ট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ই-মেইলের সাথে পাঠানো ফাইলকে অ্যাটাচমেন্ট বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S391",
+      "questionText": "ই-মেইলে CC-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Common Copy"
+        },
+        {
+          "letter": "B",
+          "text": "Computer Copy"
+        },
+        {
+          "letter": "C",
+          "text": "Carbon Copy"
+        },
+        {
+          "letter": "D",
+          "text": "Central Copy"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ই-মেইলে CC-এর পূর্ণরূপ Carbon Copy; এতে অনুলিপি পাঠানো হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S392",
+      "questionText": "অবাঞ্ছিত ও অপ্রয়োজনীয় ই-মেইলকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনবক্স"
+        },
+        {
+          "letter": "B",
+          "text": "স্প্যাম"
+        },
+        {
+          "letter": "C",
+          "text": "ড্রাফট"
+        },
+        {
+          "letter": "D",
+          "text": "আর্কাইভ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অবাঞ্ছিত ই-মেইলকে স্প্যাম বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S393",
+      "questionText": "ইন্টারনেট থেকে কোনো ফাইল নিজের কম্পিউটারে নেওয়াকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "আপলোড"
+        },
+        {
+          "letter": "B",
+          "text": "ডাউনলোড"
+        },
+        {
+          "letter": "C",
+          "text": "ইনস্টল"
+        },
+        {
+          "letter": "D",
+          "text": "আপডেট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইন্টারনেট থেকে ফাইল নিজের কম্পিউটারে নেওয়াকে ডাউনলোড বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S394",
+      "questionText": "নিজের কম্পিউটার থেকে কোনো ফাইল ইন্টারনেটে পাঠানোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাউনলোড"
+        },
+        {
+          "letter": "B",
+          "text": "আপলোড"
+        },
+        {
+          "letter": "C",
+          "text": "ইনস্টল"
+        },
+        {
+          "letter": "D",
+          "text": "ডিলিট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "নিজের কম্পিউটার থেকে ফাইল ইন্টারনেটে পাঠানোকে আপলোড বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S395",
+      "questionText": "ওয়েবসাইটের প্রথম পাতাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "লিংক"
+        },
+        {
+          "letter": "B",
+          "text": "হোমপেজ"
+        },
+        {
+          "letter": "C",
+          "text": "ব্রাউজার"
+        },
+        {
+          "letter": "D",
+          "text": "সার্ভার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ওয়েবসাইটের প্রথম পাতাকে হোমপেজ বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S396",
+      "questionText": "ওয়েবপাতায় ক্লিক করলে অন্য পাতায় নিয়ে যায় এমন সংযোগকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হোমপেজ"
+        },
+        {
+          "letter": "B",
+          "text": "ব্রাউজার"
+        },
+        {
+          "letter": "C",
+          "text": "হাইপারলিংক"
+        },
+        {
+          "letter": "D",
+          "text": "ডোমেইন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "হাইপারলিংকে ক্লিক করলে অন্য ওয়েবপাতায় যাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S397",
+      "questionText": "নিচের কোনটি একটি সার্চ ইঞ্জিন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফেসবুক"
+        },
+        {
+          "letter": "B",
+          "text": "ইউটিউব"
+        },
+        {
+          "letter": "C",
+          "text": "গুগল"
+        },
+        {
+          "letter": "D",
+          "text": "হোয়াটসঅ্যাপ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "গুগল একটি সার্চ ইঞ্জিন; এতে লিখে ইন্টারনেটে তথ্য খোঁজা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S398",
+      "questionText": "নিচের কোনটি ওয়েব ব্রাউজার নয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফায়ারফক্স"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "সাফারি"
+        },
+        {
+          "letter": "D",
+          "text": "এজ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফায়ারফক্স, সাফারি ও এজ ব্রাউজার; MS Word একটি ওয়ার্ড প্রসেসর।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S399",
+      "questionText": "মোজিলা ফায়ারফক্স কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যান্টিভাইরাস"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়ার্ড প্রসেসর"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়েব ব্রাউজার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মোজিলা ফায়ারফক্স একটি ওয়েব ব্রাউজার।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S400",
+      "questionText": ".com দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শিক্ষাপ্রতিষ্ঠান"
+        },
+        {
+          "letter": "B",
+          "text": "বাণিজ্যিক"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি"
+        },
+        {
+          "letter": "D",
+          "text": "সামরিক"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": ".com ডোমেইন সাধারণত বাণিজ্যিক ওয়েবসাইটে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S401",
+      "questionText": ".edu দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাণিজ্যিক"
+        },
+        {
+          "letter": "B",
+          "text": "শিক্ষাপ্রতিষ্ঠান"
+        },
+        {
+          "letter": "C",
+          "text": "সরকারি"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যক্তিগত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": ".edu ডোমেইন সাধারণত শিক্ষাপ্রতিষ্ঠানের ওয়েবসাইটে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S402",
+      "questionText": ".gov দিয়ে শেষ হওয়া ওয়েবসাইট সাধারণত কোন ধরনের?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাণিজ্যিক"
+        },
+        {
+          "letter": "B",
+          "text": "শিক্ষাপ্রতিষ্ঠান"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যক্তিগত"
+        },
+        {
+          "letter": "D",
+          "text": "সরকারি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": ".gov ডোমেইন সরকারি ওয়েবসাইটে ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S403",
+      "questionText": "বাংলাদেশের ওয়েবসাইটের ঠিকানার শেষে সাধারণত কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": ".bd"
+        },
+        {
+          "letter": "B",
+          "text": ".in"
+        },
+        {
+          "letter": "C",
+          "text": ".pk"
+        },
+        {
+          "letter": "D",
+          "text": ".np"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বাংলাদেশের ওয়েবসাইটের ডোমেইনের শেষে .bd থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S404",
+      "questionText": "HTTPS-এ S অক্ষরটি কী বোঝায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্রুত সংযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "বড় সংযোগ"
+        },
+        {
+          "letter": "C",
+          "text": "বিনা মূল্যের সংযোগ"
+        },
+        {
+          "letter": "D",
+          "text": "নিরাপদ সংযোগ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "HTTPS-এর S মানে Secure; এতে তথ্য নিরাপদে পাঠানো হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S405",
+      "questionText": "অনলাইনে ভিডিও দেখার জনপ্রিয় মাধ্যম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "ইউটিউব"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "পেইন্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ইউটিউব অনলাইনে ভিডিও দেখার জনপ্রিয় মাধ্যম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S406",
+      "questionText": "একটি অফিসের ভেতরে কম্পিউটারগুলো যুক্ত করে যে ছোট নেটওয়ার্ক তৈরি হয় তাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WAN"
+        },
+        {
+          "letter": "B",
+          "text": "LAN"
+        },
+        {
+          "letter": "C",
+          "text": "MAN"
+        },
+        {
+          "letter": "D",
+          "text": "ইন্টারনেট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "LAN (Local Area Network) ছোট এলাকার কম্পিউটারগুলোকে যুক্ত করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S407",
+      "questionText": "সারা বিশ্বের কম্পিউটারগুলোকে যুক্ত করা নেটওয়ার্ককে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইন্টারনেট"
+        },
+        {
+          "letter": "B",
+          "text": "LAN"
+        },
+        {
+          "letter": "C",
+          "text": "ইনট্রানেট"
+        },
+        {
+          "letter": "D",
+          "text": "ব্লুটুথ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইন্টারনেট সারা বিশ্বের কম্পিউটারগুলোকে যুক্ত করা নেটওয়ার্ক।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S408",
+      "questionText": "রাউটারের কাজ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "একাধিক ডিভাইসকে ইন্টারনেটে যুক্ত করা"
+        },
+        {
+          "letter": "B",
+          "text": "কাগজ ছাপানো"
+        },
+        {
+          "letter": "C",
+          "text": "ছবি তোলা"
+        },
+        {
+          "letter": "D",
+          "text": "গান বাজানো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রাউটার একাধিক ডিভাইসকে একই ইন্টারনেট সংযোগে যুক্ত করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S409",
+      "questionText": "মোবাইল ফোন থেকে অন্য ডিভাইসে ইন্টারনেট ভাগ করে দেওয়াকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্লুটুথ"
+        },
+        {
+          "letter": "B",
+          "text": "ওয়াই-ফাই কল"
+        },
+        {
+          "letter": "C",
+          "text": "এয়ারপ্লেন মোড"
+        },
+        {
+          "letter": "D",
+          "text": "হটস্পট"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হটস্পট চালু করলে মোবাইলের ইন্টারনেট অন্য ডিভাইসে ব্যবহার করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S410",
+      "questionText": "কাছাকাছি দুটি ডিভাইসের মধ্যে তার ছাড়া তথ্য আদান-প্রদানের প্রযুক্তি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইথারনেট"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইবার"
+        },
+        {
+          "letter": "C",
+          "text": "ব্লুটুথ"
+        },
+        {
+          "letter": "D",
+          "text": "স্যাটেলাইট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ব্লুটুথ দিয়ে কাছাকাছি ডিভাইসের মধ্যে তার ছাড়া তথ্য পাঠানো যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S411",
+      "questionText": "ইন্টারনেটের মাধ্যমে কেনাকাটা করাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ই-কমার্স"
+        },
+        {
+          "letter": "B",
+          "text": "ই-মেইল"
+        },
+        {
+          "letter": "C",
+          "text": "ই-বুক"
+        },
+        {
+          "letter": "D",
+          "text": "ই-লার্নিং"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ইন্টারনেটের মাধ্যমে কেনাকাটা করাকে ই-কমার্স বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S412",
+      "questionText": "দূরে থাকা সহকর্মীর সাথে ভিডিও কলে কথা বলতে কোনটি ব্যবহার করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "C",
+          "text": "জুম"
+        },
+        {
+          "letter": "D",
+          "text": "পেইন্ট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জুম ভিডিও কলের একটি জনপ্রিয় মাধ্যম।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S413",
+      "questionText": "পাঠানো ই-মেইলগুলো সাধারণত কোন বাক্সে সংরক্ষিত থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইনবক্সে"
+        },
+        {
+          "letter": "B",
+          "text": "স্প্যামে"
+        },
+        {
+          "letter": "C",
+          "text": "সেন্ট বক্সে"
+        },
+        {
+          "letter": "D",
+          "text": "ড্রাফটে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পাঠানো ই-মেইল সেন্ট (প্রেরিত) বাক্সে সংরক্ষিত থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S414",
+      "questionText": "বাংলাদেশে মোবাইল ফোনে টাকা পাঠানোর জনপ্রিয় সেবা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিকাশ"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "গুগল ক্রোম"
+        },
+        {
+          "letter": "D",
+          "text": "পেইন্ট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "বিকাশ বাংলাদেশে মোবাইল ফোনে টাকা পাঠানোর জনপ্রিয় সেবা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S415",
+      "questionText": "এক্সেলে সারি ও কলামের মিলনস্থলকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সেল"
+        },
+        {
+          "letter": "B",
+          "text": "স্লাইড"
+        },
+        {
+          "letter": "C",
+          "text": "পেজ"
+        },
+        {
+          "letter": "D",
+          "text": "ফোল্ডার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক্সেলে সারি ও কলামের মিলনস্থলকে সেল বলে; সেলে তথ্য লেখা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S416",
+      "questionText": "এক্সেলে হিসাবের সূত্র কী দিয়ে শুরু হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "+ চিহ্ন দিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "# চিহ্ন দিয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "@ চিহ্ন দিয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "= চিহ্ন দিয়ে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক্সেলে সব সূত্র = চিহ্ন দিয়ে শুরু হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S417",
+      "questionText": "এক্সেলে কয়েকটি সংখ্যা যোগ করতে কোন ফাংশন ব্যবহৃত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SUM"
+        },
+        {
+          "letter": "B",
+          "text": "AVERAGE"
+        },
+        {
+          "letter": "C",
+          "text": "COUNT"
+        },
+        {
+          "letter": "D",
+          "text": "MAX"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক্সেলে সংখ্যা যোগ করতে SUM ফাংশন ব্যবহৃত হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S418",
+      "questionText": "এক্সেলের একটি পাতাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্লাইড"
+        },
+        {
+          "letter": "B",
+          "text": "ডকুমেন্ট"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়ার্কশিট"
+        },
+        {
+          "letter": "D",
+          "text": "ফোল্ডার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "এক্সেলের একটি পাতাকে ওয়ার্কশিট বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S419",
+      "questionText": "পাওয়ারপয়েন্ট উপস্থাপনার একটি পাতাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্লাইড"
+        },
+        {
+          "letter": "B",
+          "text": "সেল"
+        },
+        {
+          "letter": "C",
+          "text": "পেজ"
+        },
+        {
+          "letter": "D",
+          "text": "শিট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাওয়ারপয়েন্টের একটি পাতাকে স্লাইড বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S420",
+      "questionText": "ওয়ার্ডে লেখা মোটা (বোল্ড) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+I"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+B"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+U"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+S"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Ctrl+B চাপলে নির্বাচিত লেখা মোটা (বোল্ড) হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S421",
+      "questionText": "ওয়ার্ডে লেখা বাঁকা (ইটালিক) করতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+B"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+U"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+S"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+I"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Ctrl+I চাপলে নির্বাচিত লেখা বাঁকা (ইটালিক) হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S422",
+      "questionText": "ওয়ার্ডে লেখার নিচে দাগ দিতে কোন শর্টকাট কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ctrl+B"
+        },
+        {
+          "letter": "B",
+          "text": "Ctrl+I"
+        },
+        {
+          "letter": "C",
+          "text": "Ctrl+S"
+        },
+        {
+          "letter": "D",
+          "text": "Ctrl+U"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Ctrl+U চাপলে নির্বাচিত লেখার নিচে দাগ পড়ে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S423",
+      "questionText": "কাগজে ছাপানোর আগে লেখা কেমন দেখাবে তা দেখতে কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পেল চেক"
+        },
+        {
+          "letter": "B",
+          "text": "জুম"
+        },
+        {
+          "letter": "C",
+          "text": "প্রিন্ট প্রিভিউ"
+        },
+        {
+          "letter": "D",
+          "text": "কপি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "প্রিন্ট প্রিভিউতে ছাপানোর আগে কাগজে লেখা কেমন দেখাবে তা দেখা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S424",
+      "questionText": "ওয়ার্ডে লেখার বানান যাচাই করতে কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পেল চেক"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্ট প্রিভিউ"
+        },
+        {
+          "letter": "C",
+          "text": "জুম"
+        },
+        {
+          "letter": "D",
+          "text": "কপি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "স্পেল চেক দিয়ে লেখার বানান ভুল ধরা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S425",
+      "questionText": "এক্সেলে কলামগুলোকে কী দিয়ে চিহ্নিত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংখ্যা দিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "চিহ্ন দিয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "রং দিয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "অক্ষর দিয়ে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "এক্সেলে কলাম অক্ষর (A, B, C) দিয়ে চিহ্নিত করা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S426",
+      "questionText": "এক্সেলে সারিগুলোকে কী দিয়ে চিহ্নিত করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সংখ্যা দিয়ে"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষর দিয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "চিহ্ন দিয়ে"
+        },
+        {
+          "letter": "D",
+          "text": "রং দিয়ে"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "এক্সেলে সারি সংখ্যা (1, 2, 3) দিয়ে চিহ্নিত করা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S427",
+      "questionText": "শক্তিশালী পাসওয়ার্ডে সাধারণত কী থাকে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধু নিজের নাম"
+        },
+        {
+          "letter": "B",
+          "text": "অক্ষর, সংখ্যা ও চিহ্নের মিশ্রণ"
+        },
+        {
+          "letter": "C",
+          "text": "শুধু জন্ম তারিখ"
+        },
+        {
+          "letter": "D",
+          "text": "শুধু ১২৩৪"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "শক্তিশালী পাসওয়ার্ডে অক্ষর, সংখ্যা ও চিহ্নের মিশ্রণ থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S428",
+      "questionText": "নিজের পাসওয়ার্ড অন্য কাউকে দেওয়া কি উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্যাঁ, সবাইকে দেওয়া উচিত"
+        },
+        {
+          "letter": "B",
+          "text": "হ্যাঁ, বন্ধুকে দেওয়া উচিত"
+        },
+        {
+          "letter": "C",
+          "text": "না, দেওয়া উচিত নয়"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যাঁ, ফোনে চাইলে দেওয়া উচিত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পাসওয়ার্ড গোপন রাখতে হয়; কাউকে দিলে অ্যাকাউন্টের নিরাপত্তা নষ্ট হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S429",
+      "questionText": "কম্পিউটার ভাইরাস কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্ষতিকর সফটওয়্যার"
+        },
+        {
+          "letter": "B",
+          "text": "দরকারি সফটওয়্যার"
+        },
+        {
+          "letter": "C",
+          "text": "অপারেটিং সিস্টেম"
+        },
+        {
+          "letter": "D",
+          "text": "ওয়েব ব্রাউজার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কম্পিউটার ভাইরাস ক্ষতিকর সফটওয়্যার; এটি কম্পিউটারের ক্ষতি করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S430",
+      "questionText": "ভাইরাস থেকে কম্পিউটার রক্ষা করতে কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ওয়ার্ড প্রসেসর"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যান্টিভাইরাস সফটওয়্যার"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়েব ব্রাউজার"
+        },
+        {
+          "letter": "D",
+          "text": "মিডিয়া প্লেয়ার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যান্টিভাইরাস সফটওয়্যার ভাইরাস শনাক্ত করে ও দূর করে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S431",
+      "questionText": "অ্যান্টিভাইরাস সফটওয়্যার নিয়মিত কী করতে হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডিলিট করতে হয়"
+        },
+        {
+          "letter": "B",
+          "text": "বন্ধ রাখতে হয়"
+        },
+        {
+          "letter": "C",
+          "text": "আপডেট করতে হয়"
+        },
+        {
+          "letter": "D",
+          "text": "লুকিয়ে রাখতে হয়"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "নতুন ভাইরাস থেকে রক্ষা পেতে অ্যান্টিভাইরাস নিয়মিত আপডেট করতে হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S432",
+      "questionText": "ভুয়া ই-মেইল বা লিংকে ক্লিক করিয়ে তথ্য চুরির চেষ্টাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্প্যাম"
+        },
+        {
+          "letter": "B",
+          "text": "ফিশিং"
+        },
+        {
+          "letter": "C",
+          "text": "ব্যাকআপ"
+        },
+        {
+          "letter": "D",
+          "text": "আপলোড"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফিশিংয়ে ভুয়া বার্তা বা লিংক দিয়ে পাসওয়ার্ড ও তথ্য চুরির চেষ্টা করা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S433",
+      "questionText": "অপরিচিত কোনো লিংকে ক্লিক করার আগে কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সঙ্গে সঙ্গে ক্লিক করা"
+        },
+        {
+          "letter": "B",
+          "text": "লিংকটি যাচাই করা"
+        },
+        {
+          "letter": "C",
+          "text": "সবাইকে পাঠিয়ে দেওয়া"
+        },
+        {
+          "letter": "D",
+          "text": "পাসওয়ার্ড লিখে দেওয়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপরিচিত লিংক যাচাই না করে ক্লিক করলে অ্যাকাউন্ট ও তথ্য ঝুঁকিতে পড়ে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S434",
+      "questionText": "গুরুত্বপূর্ণ ফাইল হারিয়ে গেলে ফিরে পেতে আগে থেকে কী করে রাখা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাকআপ রাখা"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইল লুকিয়ে রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "ফাইল মুছে ফেলা"
+        },
+        {
+          "letter": "D",
+          "text": "কম্পিউটার বন্ধ রাখা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ব্যাকআপ থাকলে গুরুত্বপূর্ণ ফাইল হারিয়ে গেলেও ফিরে পাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S435",
+      "questionText": "ব্যাকআপ রাখার মূল কারণ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কম্পিউটার দ্রুত করা"
+        },
+        {
+          "letter": "B",
+          "text": "ফাইল হারালে ফিরে পাওয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ইন্টারনেট দ্রুত করা"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর বড় করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ব্যাকআপের মূল কারণ হলো ফাইল হারিয়ে গেলে বা নষ্ট হলে তা ফিরে পাওয়া।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S436",
+      "questionText": "ইন্টারনেট থেকে অননুমোদিত প্রবেশ ঠেকাতে কী ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "ফায়ারওয়াল"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "স্পিকার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ফায়ারওয়াল অননুমোদিত প্রবেশ ঠেকিয়ে নেটওয়ার্ক নিরাপদ রাখে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S437",
+      "questionText": "পাসওয়ার্ডের পাশাপাশি মোবাইলে পাঠানো কোড দিয়ে অ্যাকাউন্ট যাচাই করাকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সিঙ্গেল সাইন-অন"
+        },
+        {
+          "letter": "B",
+          "text": "অটো লগইন"
+        },
+        {
+          "letter": "C",
+          "text": "টু-ফ্যাক্টর অথেনটিকেশন"
+        },
+        {
+          "letter": "D",
+          "text": "গেস্ট লগইন"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "টু-ফ্যাক্টর অথেনটিকেশনে পাসওয়ার্ডের সাথে মোবাইলের কোডও মেলাতে হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S438",
+      "questionText": "অনলাইন লেনদেনের সময় মোবাইলে পাঠানো এককালীন কোডকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পিন"
+        },
+        {
+          "letter": "B",
+          "text": "পাসওয়ার্ড"
+        },
+        {
+          "letter": "C",
+          "text": "ইউজারনেম"
+        },
+        {
+          "letter": "D",
+          "text": "ওটিপি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ওটিপি (One Time Password) একবার ব্যবহারের জন্য পাঠানো গোপন কোড।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S439",
+      "questionText": "OTP-এর পূর্ণরূপ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One Time Password"
+        },
+        {
+          "letter": "B",
+          "text": "One Time Program"
+        },
+        {
+          "letter": "C",
+          "text": "Online Transfer Password"
+        },
+        {
+          "letter": "D",
+          "text": "Only Time Password"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "OTP-এর পূর্ণরূপ One Time Password।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S440",
+      "questionText": "পাবলিক ওয়াই-ফাই ব্যবহার করে ব্যাংকের লেনদেন করা কি নিরাপদ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "না, এতে তথ্য চুরির ঝুঁকি থাকে"
+        },
+        {
+          "letter": "B",
+          "text": "হ্যাঁ, সম্পূর্ণ নিরাপদ"
+        },
+        {
+          "letter": "C",
+          "text": "হ্যাঁ, সবসময় নিরাপদ"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যাঁ, পাসওয়ার্ড ছাড়াই নিরাপদ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পাবলিক ওয়াই-ফাইয়ে তথ্য চুরির ঝুঁকি থাকে, তাই ব্যাংক লেনদেন করা উচিত নয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S441",
+      "questionText": "অন্যের কম্পিউটারে নিজের অ্যাকাউন্ট ব্যবহারের পর কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যাকাউন্ট খোলা রাখা"
+        },
+        {
+          "letter": "B",
+          "text": "লগআউট করা"
+        },
+        {
+          "letter": "C",
+          "text": "পাসওয়ার্ড লিখে রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "ব্রাউজার বন্ধ না করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অন্যের কম্পিউটারে কাজ শেষে লগআউট করলে অ্যাকাউন্ট নিরাপদ থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S442",
+      "questionText": "অন্যের লেখা বা ছবি অনুমতি ছাড়া নিজের নামে ব্যবহার করা কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ব্যাকআপ"
+        },
+        {
+          "letter": "B",
+          "text": "আপলোড"
+        },
+        {
+          "letter": "C",
+          "text": "ডাউনলোড"
+        },
+        {
+          "letter": "D",
+          "text": "কপিরাইট লঙ্ঘন"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অন্যের লেখা বা ছবি অনুমতি ছাড়া ব্যবহার করা কপিরাইট লঙ্ঘন।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S443",
+      "questionText": "কম্পিউটারের ক্ষতি করে এমন সব ধরনের ক্ষতিকর সফটওয়্যারকে একসাথে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্রিওয়্যার"
+        },
+        {
+          "letter": "B",
+          "text": "ম্যালওয়্যার"
+        },
+        {
+          "letter": "C",
+          "text": "শেয়ারওয়্যার"
+        },
+        {
+          "letter": "D",
+          "text": "ওপেন সোর্স"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভাইরাসসহ কম্পিউটারের ক্ষতি করে এমন সব সফটওয়্যারকে ম্যালওয়্যার বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S444",
+      "questionText": "সন্দেহজনক ই-মেইলের সাথে আসা ফাইল খোলা কি উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হ্যাঁ, সঙ্গে সঙ্গে খোলা উচিত"
+        },
+        {
+          "letter": "B",
+          "text": "না, খোলা উচিত নয়"
+        },
+        {
+          "letter": "C",
+          "text": "হ্যাঁ, সবাইকে পাঠানো উচিত"
+        },
+        {
+          "letter": "D",
+          "text": "হ্যাঁ, পাসওয়ার্ড দিয়ে খোলা উচিত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সন্দেহজনক ই-মেইলের ফাইলে ভাইরাস থাকতে পারে, তাই তা খোলা উচিত নয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S445",
+      "questionText": "বাজারের হিসাব লিখে মাসের খরচের যোগফল বের করতে কোন সফটওয়্যারটি সবচেয়ে উপযোগী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "C",
+          "text": "পেইন্ট"
+        },
+        {
+          "letter": "D",
+          "text": "MS Excel"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "MS Excelে দৈনন্দিন হিসাব লিখে যোগফল বের করা সহজ।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S446",
+      "questionText": "দূরে থাকা অভিভাবককে লিখিত বার্তা পাঠাতে কোনটি ব্যবহার করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ই-মেইল"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "পেনড্রাইভ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ই-মেইলে দ্রুত ও বিনা খরচে লিখিত বার্তা পাঠানো যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S447",
+      "questionText": "স্কুলের বার্ষিক অনুষ্ঠানের ছবি সাজিয়ে দেখাতে কোনটি ব্যবহার করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS PowerPoint"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "নোটপ্যাড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "MS PowerPointে ছবি সাজিয়ে স্লাইড উপস্থাপনা তৈরি করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S448",
+      "questionText": "কম্পিউটারে আঁকা ছবি কাগজে পেতে কোন ডিভাইস লাগবে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "B",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "C",
+          "text": "মনিটর"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিন্টার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "প্রিন্টার দিয়ে কম্পিউটারের ছবি ও লেখা কাগজে ছাপানো যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S449",
+      "questionText": "কম্পিউটারের পর্দায় কিছু দেখা না গেলে প্রথমে কী পরীক্ষা করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনিটরের সংযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টারের কালি"
+        },
+        {
+          "letter": "C",
+          "text": "কীবোর্ডের ব্যাটারি"
+        },
+        {
+          "letter": "D",
+          "text": "স্পিকারের তার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পর্দায় কিছু না দেখা গেলে প্রথমে মনিটরের বিদ্যুৎ ও কেবল সংযোগ পরীক্ষা করা উচিত।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S450",
+      "questionText": "কম্পিউটারে তোলা ছবি দূরে থাকা বন্ধুকে পাঠাতে কোন মাধ্যমটি ব্যবহার করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "হোয়াটসঅ্যাপ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "হোয়াটসঅ্যাপে ছবি দ্রুত বন্ধুকে পাঠানো যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S451",
+      "questionText": "দূরে থাকা সহকর্মীর সাথে মুখোমুখি কথা বলতে কোনটি ব্যবহার করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "পেনড্রাইভ"
+        },
+        {
+          "letter": "D",
+          "text": "ভিডিও কল"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ভিডিও কলে দূরে থাকা মানুষের সাথে মুখোমুখি কথা বলা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S452",
+      "questionText": "মোবাইলে তোলা ছবি হারিয়ে না যায় সেজন্য কোথায় রাখা ভালো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শুধু মেমোরি কার্ডে"
+        },
+        {
+          "letter": "B",
+          "text": "কাগজে ছাপিয়ে"
+        },
+        {
+          "letter": "C",
+          "text": "ফোনের স্ক্রিনে"
+        },
+        {
+          "letter": "D",
+          "text": "ক্লাউড স্টোরেজে"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ক্লাউড স্টোরেজে ছবি রাখলে ফোন হারালেও ছবি ফিরে পাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S453",
+      "questionText": "কম্পিউটারে নতুন ছবি আঁকতে কোন সফটওয়্যার ব্যবহার করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পেইন্ট"
+        },
+        {
+          "letter": "B",
+          "text": "MS Word"
+        },
+        {
+          "letter": "C",
+          "text": "MS Excel"
+        },
+        {
+          "letter": "D",
+          "text": "নোটপ্যাড"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "পেইন্ট দিয়ে কম্পিউটারে ছবি আঁকা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S454",
+      "questionText": "ইন্টারনেটে কোনো বিষয়ে জানতে প্রথমে কী করবেন?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার চালু করবেন"
+        },
+        {
+          "letter": "B",
+          "text": "সার্চ ইঞ্জিনে খুঁজবেন"
+        },
+        {
+          "letter": "C",
+          "text": "কম্পিউটার বন্ধ করবেন"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর বদলাবেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সার্চ ইঞ্জিনে লিখে খুঁজলে ইন্টারনেটে যেকোনো বিষয়ে তথ্য পাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S455",
+      "questionText": "অনলাইনে ট্রেনের টিকিট কাটতে কোনটি লাগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইন্টারনেট ও মোবাইল ব্যাংকিং"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার ও স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "শুধু পেনড্রাইভ"
+        },
+        {
+          "letter": "D",
+          "text": "শুধু স্পিকার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনলাইনে টিকিট কাটতে ইন্টারনেট সংযোগ ও মোবাইল ব্যাংকিং বা কার্ড লাগে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S456",
+      "questionText": "স্কুলের নোটিশ সব অভিভাবককে দ্রুত জানাতে কোন উপায়টি সবচেয়ে ভালো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাকে চিঠি পাঠানো"
+        },
+        {
+          "letter": "B",
+          "text": "নোটিশ প্রিন্ট করে রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "মোবাইলে বার্তা পাঠানো"
+        },
+        {
+          "letter": "D",
+          "text": "নোটিশ মুছে ফেলা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মোবাইলে বার্তা পাঠালে সব অভিভাবক দ্রুত নোটিশ পান।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S457",
+      "questionText": "কম্পিউটার হঠাৎ ধীরগতিতে চললে প্রথমে কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মনিটর বদলানো"
+        },
+        {
+          "letter": "B",
+          "text": "অপ্রয়োজনীয় প্রোগ্রাম বন্ধ করা"
+        },
+        {
+          "letter": "C",
+          "text": "কীবোর্ড বদলানো"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিন্টার চালু করা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অপ্রয়োজনীয় প্রোগ্রাম বন্ধ করলে কম্পিউটার আবার দ্রুত চলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S458",
+      "questionText": "কম্পিউটারে বাংলা লিখতে কোনটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "C",
+          "text": "স্পিকার"
+        },
+        {
+          "letter": "D",
+          "text": "বাংলা টাইপিং সফটওয়্যার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বাংলা টাইপিং সফটওয়্যার (যেমন অভ্র বা বিজয়) দিয়ে কম্পিউটারে বাংলা লেখা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S459",
+      "questionText": "অনলাইনে পরীক্ষার ফলাফল দেখতে কী লাগে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইন্টারনেট সংযোগ"
+        },
+        {
+          "letter": "B",
+          "text": "প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "পেনড্রাইভ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনলাইনে ফলাফল দেখতে ইন্টারনেট সংযোগ ও রোল নম্বর লাগে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S460",
+      "questionText": "কম্পিউটারে কাজ করার সময় লেখা হারানো ঠেকাতে নিয়মিত কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মাঝে মাঝে সেভ করা"
+        },
+        {
+          "letter": "B",
+          "text": "মনিটর বন্ধ রাখা"
+        },
+        {
+          "letter": "C",
+          "text": "কীবোর্ড খুলে রাখা"
+        },
+        {
+          "letter": "D",
+          "text": "প্রিন্টার চালু রাখা"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কাজের মাঝে মাঝে সেভ করলে হঠাৎ সমস্যা হলেও লেখা হারায় না।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S461",
+      "questionText": "ইউনিয়ন ডিজিটাল সেন্টারে কোন ধরনের সেবা পাওয়া যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিদ্যুৎ উৎপাদন"
+        },
+        {
+          "letter": "B",
+          "text": "রাস্তা নির্মাণ"
+        },
+        {
+          "letter": "C",
+          "text": "অনলাইন সরকারি সেবা"
+        },
+        {
+          "letter": "D",
+          "text": "ব্যাংক ঋণ দেওয়া"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইউনিয়ন ডিজিটাল সেন্টারে জন্ম নিবন্ধনসহ নানা অনলাইন সরকারি সেবা পাওয়া যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S462",
+      "questionText": "ইউনিয়ন ডিজিটাল সেন্টার সাধারণত কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেলা শহরে"
+        },
+        {
+          "letter": "B",
+          "text": "বিভাগীয় শহরে"
+        },
+        {
+          "letter": "C",
+          "text": "ইউনিয়ন পরিষদে"
+        },
+        {
+          "letter": "D",
+          "text": "রাজধানীতে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইউনিয়ন ডিজিটাল সেন্টার ইউনিয়ন পরিষদ ভবনে অবস্থিত থাকে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S463",
+      "questionText": "বাংলাদেশে মোবাইলে টাকা পাঠাতে কোন সেবাটি ব্যবহার করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MS Word"
+        },
+        {
+          "letter": "B",
+          "text": "গুগল ক্রোম"
+        },
+        {
+          "letter": "C",
+          "text": "পেইন্ট"
+        },
+        {
+          "letter": "D",
+          "text": "নগদ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "নগদ বাংলাদেশে মোবাইলে টাকা পাঠানোর একটি জনপ্রিয় সেবা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S464",
+      "questionText": "কম্পিউটারে কাজ শেষে সঠিকভাবে বন্ধ করতে কী করা উচিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সরাসরি সুইচ বন্ধ করা"
+        },
+        {
+          "letter": "B",
+          "text": "প্লাগ খুলে ফেলা"
+        },
+        {
+          "letter": "C",
+          "text": "স্টার্ট মেনু থেকে শাট ডাউন করা"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর বন্ধ করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্টার্ট মেনু থেকে শাট ডাউন করলে কম্পিউটার সঠিকভাবে বন্ধ হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S465",
+      "questionText": "কম্পিউটারের জনক কাকে বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অ্যালান টুরিং"
+        },
+        {
+          "letter": "B",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "C",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "D",
+          "text": "চার্লস ব্যাবেজ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "চার্লস ব্যাবেজকে কম্পিউটারের জনক বলা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S466",
+      "questionText": "বিশ্বের প্রথম প্রোগ্রামার কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "চার্লস ব্যাবেজ"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যাডা লাভলেস"
+        },
+        {
+          "letter": "C",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "D",
+          "text": "টিম বার্নার্স-লি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "অ্যাডা লাভলেসকে বিশ্বের প্রথম প্রোগ্রামার বলা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S467",
+      "questionText": "ওয়ার্ল্ড ওয়াইড ওয়েবের জনক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "C",
+          "text": "মার্ক জাকারবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "টিম বার্নার্স-লি"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "টিম বার্নার্স-লি ওয়ার্ল্ড ওয়াইড ওয়েব তৈরি করেন।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S468",
+      "questionText": "মাইক্রোসফট কোম্পানির প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "B",
+          "text": "ল্যারি পেজ"
+        },
+        {
+          "letter": "C",
+          "text": "জেফ বেজোস"
+        },
+        {
+          "letter": "D",
+          "text": "বিল গেটস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "বিল গেটস মাইক্রোসফট কোম্পানির প্রতিষ্ঠাতা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S469",
+      "questionText": "অ্যাপল কোম্পানির সহ-প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "B",
+          "text": "মার্ক জাকারবার্গ"
+        },
+        {
+          "letter": "C",
+          "text": "সুন্দর পিচাই"
+        },
+        {
+          "letter": "D",
+          "text": "স্টিভ জবস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্টিভ জবস অ্যাপল কোম্পানির সহ-প্রতিষ্ঠাতা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S470",
+      "questionText": "ফেসবুকের প্রতিষ্ঠাতা কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "C",
+          "text": "মার্ক জাকারবার্গ"
+        },
+        {
+          "letter": "D",
+          "text": "ল্যারি পেজ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মার্ক জাকারবার্গ ফেসবুকের প্রতিষ্ঠাতা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S471",
+      "questionText": "গুগলের প্রতিষ্ঠাতাদের একজন কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বিল গেটস"
+        },
+        {
+          "letter": "B",
+          "text": "স্টিভ জবস"
+        },
+        {
+          "letter": "C",
+          "text": "ল্যারি পেজ"
+        },
+        {
+          "letter": "D",
+          "text": "টিম বার্নার্স-লি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ল্যারি পেজ গুগলের একজন প্রতিষ্ঠাতা।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S472",
+      "questionText": "গণনার কাজে ব্যবহৃত প্রাচীন যন্ত্র কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ক্যালকুলেটর"
+        },
+        {
+          "letter": "B",
+          "text": "কম্পিউটার"
+        },
+        {
+          "letter": "C",
+          "text": "টাইপরাইটার"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যাবাকাস"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "অ্যাবাকাস গণনার কাজে ব্যবহৃত প্রাচীন যন্ত্র।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S473",
+      "questionText": "কম্পিউটারের প্রথম প্রজন্মে কোন যন্ত্রাংশ ব্যবহৃত হতো?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ট্রানজিস্টর"
+        },
+        {
+          "letter": "B",
+          "text": "ভ্যাকুয়াম টিউব"
+        },
+        {
+          "letter": "C",
+          "text": "আইসি চিপ"
+        },
+        {
+          "letter": "D",
+          "text": "মাইক্রোপ্রসেসর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কম্পিউটারের প্রথম প্রজন্মে ভ্যাকুয়াম টিউব ব্যবহৃত হতো।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S474",
+      "questionText": "স্মার্ট বাংলাদেশ গড়ার লক্ষ্য কোন সালের মধ্যে নির্ধারণ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০২১ সাল"
+        },
+        {
+          "letter": "B",
+          "text": "২০৩০ সাল"
+        },
+        {
+          "letter": "C",
+          "text": "২০৪১ সাল"
+        },
+        {
+          "letter": "D",
+          "text": "২০৫০ সাল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "স্মার্ট বাংলাদেশ গড়ার লক্ষ্য ২০৪১ সালের মধ্যে নির্ধারণ করা হয়েছে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S475",
+      "questionText": "বাংলাদেশে তথ্যপ্রযুক্তির প্রসারে পরিচিত কর্মসূচি কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সবুজ বাংলাদেশ"
+        },
+        {
+          "letter": "B",
+          "text": "সোনার বাংলা"
+        },
+        {
+          "letter": "C",
+          "text": "ডিজিটাল মুদ্রা"
+        },
+        {
+          "letter": "D",
+          "text": "ডিজিটাল বাংলাদেশ"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ডিজিটাল বাংলাদেশ কর্মসূচির মাধ্যমে দেশে তথ্যপ্রযুক্তির প্রসার ঘটেছে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S476",
+      "questionText": "কম্পিউটার শব্দের অর্থ কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "গণনাকারী যন্ত্র"
+        },
+        {
+          "letter": "B",
+          "text": "লেখার যন্ত্র"
+        },
+        {
+          "letter": "C",
+          "text": "ছবি আঁকার যন্ত্র"
+        },
+        {
+          "letter": "D",
+          "text": "গান শোনার যন্ত্র"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "কম্পিউটার শব্দের অর্থ গণনাকারী যন্ত্র।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S477",
+      "questionText": "মাউসের ডান বোতামে ক্লিক করলে সাধারণত কী হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফাইল মুছে যায়"
+        },
+        {
+          "letter": "B",
+          "text": "অপশনের তালিকা খোলে"
+        },
+        {
+          "letter": "C",
+          "text": "কম্পিউটার বন্ধ হয়"
+        },
+        {
+          "letter": "D",
+          "text": "মনিটর বন্ধ হয়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মাউসের ডান বোতামে ক্লিক করলে একটি অপশনের তালিকা (মেনু) খোলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S478",
+      "questionText": "মাউস দিয়ে কোনো কিছু টেনে এক জায়গা থেকে অন্য জায়গায় সরানোকে কী বলে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডাবল ক্লিক"
+        },
+        {
+          "letter": "B",
+          "text": "রাইট ক্লিক"
+        },
+        {
+          "letter": "C",
+          "text": "ড্র্যাগ অ্যান্ড ড্রপ"
+        },
+        {
+          "letter": "D",
+          "text": "স্ক্রল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "মাউস দিয়ে টেনে সরানোকে ড্র্যাগ অ্যান্ড ড্রপ বলে।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S479",
+      "questionText": "মাউসের মাঝের চাকা দিয়ে কী করা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফাইল মুছে ফেলা"
+        },
+        {
+          "letter": "B",
+          "text": "কম্পিউটার বন্ধ করা"
+        },
+        {
+          "letter": "C",
+          "text": "ছবি তোলা"
+        },
+        {
+          "letter": "D",
+          "text": "পাতা ওপরে-নিচে করা"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "মাউসের মাঝের চাকা (স্ক্রল) দিয়ে পাতা ওপরে-নিচে করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S480",
+      "questionText": "ল্যাপটপ ও ডেস্কটপ কম্পিউটারের মূল পার্থক্য কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ল্যাপটপে মনিটর নেই"
+        },
+        {
+          "letter": "B",
+          "text": "ডেস্কটপে কীবোর্ড নেই"
+        },
+        {
+          "letter": "C",
+          "text": "ল্যাপটপে ইন্টারনেট চলে না"
+        },
+        {
+          "letter": "D",
+          "text": "ল্যাপটপ সহজে বহন করা যায়"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "ল্যাপটপের সব অংশ একসাথে থাকে বলে এটি সহজে বহন করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S481",
+      "questionText": "ট্যাবলেট কী ধরনের ডিভাইস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "স্পর্শে চালানো যায় এমন বহনযোগ্য কম্পিউটার"
+        },
+        {
+          "letter": "B",
+          "text": "বড় প্রিন্টার"
+        },
+        {
+          "letter": "C",
+          "text": "স্থির মনিটর"
+        },
+        {
+          "letter": "D",
+          "text": "ভারী সার্ভার"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ট্যাবলেট স্পর্শে চালানো যায় এমন ছোট বহনযোগ্য কম্পিউটার।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S482",
+      "questionText": "স্মার্টফোনকে কী বলা যায়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সাধারণ প্রিন্টার"
+        },
+        {
+          "letter": "B",
+          "text": "বড় মনিটর"
+        },
+        {
+          "letter": "C",
+          "text": "ভারী স্ক্যানার"
+        },
+        {
+          "letter": "D",
+          "text": "হাতে ধরা ছোট কম্পিউটার"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "স্মার্টফোনে কম্পিউটারের মতো ইন্টারনেট, অ্যাপ ও নানা কাজ করা যায়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "easy",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S483",
+      "questionText": "কম্পিউটারের পর্দার ছবির স্বচ্ছতা কী দিয়ে মাপা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রেজোলিউশন"
+        },
+        {
+          "letter": "B",
+          "text": "বাইট"
+        },
+        {
+          "letter": "C",
+          "text": "ভোল্ট"
+        },
+        {
+          "letter": "D",
+          "text": "হার্টজ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রেজোলিউশন দিয়ে পর্দার ছবির স্বচ্ছতা মাপা হয়।",
+      "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "difficulty": "medium",
+      "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
+    },
+    {
+      "id": "JOBQ-S484",
+      "questionText": "কম্পিউটারের পর্দায় লেখা ছোট দেখালে তা বড় করে পড়তে কী করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রিন্ট করা"
+        },
+        {
+          "letter": "B",
+          "text": "কপি করা"
+        },
+        {
+          "letter": "C",
+          "text": "জুম করা"
+        },
+        {
+          "letter": "D",
+          "text": "ডিলিট করা"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জুম করলে পর্দার লেখা ও ছবি বড় করে দেখা যায়।",
       "topic": "কম্পিউটার ও তথ্যপ্রযুক্তি",
       "difficulty": "easy",
       "source": "DPE — Government Primary School Teacher Recruitment Rules 2025, Schedule 2 (dpe.gov.bd); written 90 marks: Bangla 25, English 25, Mathematics & Daily Science 20, General Knowledge 20; viva 10"
