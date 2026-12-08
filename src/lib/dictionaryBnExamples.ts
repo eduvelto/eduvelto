@@ -20,7 +20,8 @@
 // ranking push batch 19; batch-22 added 7 Dec 2026,
 // ranking push batch 20; batch-23 added 7 Dec 2026,
 // ranking push batch 21; batch-24 added 7 Dec 2026,
-// ranking push batch 22).
+// ranking push batch 22; batch-25 added 7 Dec 2026,
+// ranking push batch 23).
 //
 // Reads the overlays (bn-examples-batch-01.json + bn-examples-batch-02.json
 // + bn-examples-batch-03.json + bn-examples-batch-04.json
@@ -33,8 +34,9 @@
 // + bn-examples-batch-17.json + bn-examples-batch-18.json
 // + bn-examples-batch-19.json + bn-examples-batch-20.json
 // + bn-examples-batch-21.json + bn-examples-batch-22.json
-// + bn-examples-batch-23.json + bn-examples-batch-24.json).
-// They cover ONLY the 675 words below — one Bangla translation per word,
+// + bn-examples-batch-23.json + bn-examples-batch-24.json
+// + bn-examples-batch-25.json).
+// They cover ONLY the 700 words below — one Bangla translation per word,
 // for that word's single seed English example. A word with no record has
 // NO Bangla example translation — the page shows no translation, never
 // a guessed or invented one.
@@ -154,6 +156,8 @@
 // 'bride', 'broadcast', 'bureaucracy', 'canal', 'capitalism', 'carbon'
 // and 'carpet' of batch-24's 25 ARE in the verified-words set
 // (bn-examples-batch-24, 7 Dec 2026, ranking push batch 22).
+// 'cash', 'castle' and 'cell' of batch-25's 25 ARE in the verified-words set
+// (bn-examples-batch-25, 7 Dec 2026, ranking push batch 23).
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -185,6 +189,7 @@ import BN_EXAMPLES_BATCH_21 from './dictionary/bn-examples-batch-21.json';
 import BN_EXAMPLES_BATCH_22 from './dictionary/bn-examples-batch-22.json';
 import BN_EXAMPLES_BATCH_23 from './dictionary/bn-examples-batch-23.json';
 import BN_EXAMPLES_BATCH_24 from './dictionary/bn-examples-batch-24.json';
+import BN_EXAMPLES_BATCH_25 from './dictionary/bn-examples-batch-25.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -224,6 +229,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_22 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_23 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_24 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_25 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 

@@ -1404,7 +1404,9 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       // (Was a single pinned date before this revision added
       // new URLs.) NOTE: the prerender stamps EVERY sitemap URL with the build date, so after
       // any rebuild all lastmods read the latest date — the list tracks the latest build date.
-      expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07']).toContain(
+      // 2026-12-08 for URLs rebuilt by the 8 Dec 2026 dictionary
+      // Bangla-examples batch-25 build (ranking push batch 23).
+      expect(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08']).toContain(
         block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
       );
     }
@@ -2988,6 +2990,6 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // batch-23 (+25) lifted 25 more words out of thin.
     // 5,636 after the 7 Dec 2026 ranking-push Bangla-examples
     // batch-24 (+25) lifted 25 more words out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(5636);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(5611);
   });
 });
