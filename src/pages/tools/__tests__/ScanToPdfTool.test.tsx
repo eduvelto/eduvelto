@@ -51,14 +51,18 @@ async function renderTool(storedLang?: string): Promise<string> {
 describe('ScanToPdfTool rendered HTML', () => {
   it('renders the camera panel, photo drop zone and options panel in Bangla', async () => {
     const html = await renderTool();
-    expect(html).toContain('Scan to PDF');
+    // The hero headline is the English display name in both locales
+    // (unified-shell display-name rule in toolUi.tsx); the Bangla
+    // title "ডক স্ক্যানার" lives in toolsMeta and the page shell.
+    expect(html).toContain('Doc Scanner');
     expect(html).toContain('ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন');
     expect(html).toContain('ক্যামেরা শুরু করুন');
     expect(html).toContain('id="scan-pdf-files"');
     expect(html).toContain('সেটিংস ঠিক করুন');
     expect(html).toContain('ছবির আকারের মতো');
     expect(html).toContain('সবগুলো সাদা-কালো');
-    expect(html).toContain('সবগুলো অটো-কনট্রাস্ট');
+    expect(html).toContain('সবগুলো অটো এনহ্যান্স');
+    expect(html).toContain('সবগুলো ৯০° ঘোরান');
     expect(html).toContain('PDF হিসেবে সংরক্ষণ করুন');
     // How-to / About / FAQ live in the shell (toolsMeta) since the
     // 6 Dec 2026 content alignment — the component must NOT render
@@ -80,13 +84,14 @@ describe('ScanToPdfTool rendered HTML', () => {
 
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
-    expect(html).toContain('Scan to PDF');
+    expect(html).toContain('Doc Scanner');
     expect(html).toContain('Turn your phone camera or webcam into a scanner');
     expect(html).toContain('Start camera');
     expect(html).toContain('Set your options');
     expect(html).toContain('Fit image');
-    expect(html).toContain('All greyscale');
-    expect(html).toContain('All auto-contrast');
+    expect(html).toContain('All B&amp;W');
+    expect(html).toContain('All Auto Enhance');
+    expect(html).toContain('Rotate all 90°');
     expect(html).toContain('Save as PDF');
     // How-to / About / FAQ live in the shell (toolsMeta) since the
     // 6 Dec 2026 content alignment — the component must NOT render

@@ -4205,11 +4205,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     title: 'স্ক্যান করে PDF বানানোর নিয়ম | Eduvelto',
     description:
       'ফোনের ক্যামেরা বা ছবি দিয়ে স্ক্যান করে PDF বানানোর নিয়ম — পাতা সাজানো, সাদা-কালো ও অটো-কনট্রাস্ট, আর পাতার আকার। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
-    crumb: 'স্ক্যান থেকে PDF',
+    crumb: 'ডক স্ক্যানার',
     titleEn: 'How to Scan to PDF | Eduvelto',
     descriptionEn:
       'How to scan pages with a phone camera or photos into a PDF — arranging pages, greyscale and auto-contrast, and page size. Verified: Eduvelto Education & Research Team.',
-    crumbEn: 'Scan to PDF',
+    crumbEn: 'Doc Scanner',
   },
   '/guides/pdf-sign-guide': {
     title: 'PDF-এ স্বাক্ষর করার নিয়ম | Eduvelto',

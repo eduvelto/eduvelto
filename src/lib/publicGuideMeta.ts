@@ -1592,7 +1592,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     path: '/guides/scan-to-pdf-guide',
     titleBn: 'স্ক্যান করে PDF বানানোর নিয়ম',
     titleEn: 'How to Scan to PDF',
-    crumbBn: 'স্ক্যান থেকে PDF',
+    crumbBn: 'ডক স্ক্যানার',
     category: 'pdf',
     descriptionBn:
       'ফোনের ক্যামেরা বা ছবি দিয়ে স্ক্যান করে PDF বানানোর নিয়ম — পাতা সাজানো, সাদা-কালো ও অটো-কনট্রাস্ট, আর পাতার আকার।',
@@ -1602,7 +1602,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     updatedAt: '2026-12-06',
     needsReview: [],
     links: [
-      { to: '/tools/scan-to-pdf', bn: 'স্ক্যান থেকে PDF', en: 'Scan to PDF' },
+      { to: '/tools/scan-to-pdf', bn: 'ডক স্ক্যানার', en: 'Doc Scanner' },
       { to: '/tools/image-to-pdf', bn: 'ছবি থেকে পিডিএফ', en: 'Image to PDF' },
       { to: '/tools/ocr-pdf', bn: 'ওসিআর পিডিএফ', en: 'OCR PDF' },
       { to: '/guides/image-to-pdf-guide', bn: 'ছবি থেকে PDF বানানোর নিয়ম', en: 'How to Turn Images into a PDF' },

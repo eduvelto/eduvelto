@@ -1,14 +1,16 @@
-// Eduvelto — Scan to PDF tool UI (PDF batch 4, 6 Dec 2026).
+// Eduvelto — Doc Scanner tool UI (PDF batch 4, 6 Dec 2026; P11 upgrade 9 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Camera capture via getUserMedia (rear camera on phones) and/or
-// dropped photos (JPG/PNG/WebP/HEIC), per-page greyscale + auto-
-// contrast cleanup, reorder/delete, then assembly with buildImagesPdf()
-// from textPdf.ts (image-to-pdf's engine — page size, fit and margin
-// are reused, not duplicated). No perspective/straightening correction
-// and no OCR: output pages are pictures, text is not searchable.
-// The camera is switched off on Stop and on leaving the page.
+// dropped photos (JPG/PNG/WebP/HEIC), per-page rotate / crop / erase /
+// filters / brightness / contrast, reorder/delete, then assembly with
+// buildImagesPdf() from textPdf.ts (image-to-pdf's engine — page size,
+// fit and margin are reused, not duplicated). No perspective/
+// straightening correction and no OCR: output pages are pictures, text
+// is not searchable. The camera is switched off on Stop and on leaving
+// the page. Edits are non-destructive — the original photo is never
+// changed, and pages can still be edited after the first export.
 // 100% in-browser; nothing is uploaded.
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
@@ -17,7 +19,17 @@ import { downloadBlob } from '../../lib/tools/pdfSample';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import { convertHeicToJpg, isHeicFile } from '../../lib/tools/heicToJpg';
-import { capCaptureSize, processScanImage, SCAN_MAX_EDGE, type ScanCleanupOptions } from '../../lib/tools/scanToPdf';
+import {
+  DEFAULT_SCAN_EDIT,
+  capCaptureSize,
+  normalizeRotation,
+  processScanImage,
+  renderWorkingView,
+  SCAN_MAX_EDGE,
+  type EraseStroke,
+  type ScanEditState,
+  type ScanFilter,
+} from '../../lib/tools/scanToPdf';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -73,14 +85,322 @@ const inputStyle: CSSProperties = {
   boxSizing: 'border-box',
 };
 
+const editorPanelStyle: CSSProperties = {
+  marginTop: 14,
+  padding: '16px',
+  borderRadius: 12,
+  border: '1px solid var(--line)',
+  background: 'var(--surface)',
+};
+
 interface ScanPage extends PdfImageInput {
   id: string;
   name: string;
-  grayscale: boolean;
-  autoContrast: boolean;
+  edit: ScanEditState;
 }
 
 let pageSeq = 0;
+
+function freshEdit(): ScanEditState {
+  return { ...DEFAULT_SCAN_EDIT, erase: [] };
+}
+
+/** One per-page editor: crop (drag a rectangle) or erase (white-out brush). */
+function ScanPageEditor(props: {
+  page: ScanPage;
+  onDone: (patch: Partial<ScanEditState>) => void;
+  onCancel: () => void;
+}) {
+  const { page, onDone, onCancel } = props;
+  const { t } = useLanguage();
+  const [mode, setMode] = useState<'crop' | 'erase'>('crop');
+  const [crop, setCrop] = useState(page.edit.crop);
+  const [strokes, setStrokes] = useState<EraseStroke[]>(page.edit.erase);
+  const [brush, setBrush] = useState(0.04);
+  const [trim, setTrim] = useState(page.edit.trimWhiteMargin);
+  const [view, setView] = useState<{ dataUrl: string; width: number; height: number } | null>(null);
+  const [viewBusy, setViewBusy] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const baseRef = useRef<HTMLImageElement | null>(null);
+  const viewImgRef = useRef<HTMLImageElement | null>(null);
+  const dragRef = useRef<{ start: { x: number; y: number }; current: { x: number; y: number } } | null>(null);
+  const strokeRef = useRef<EraseStroke | null>(null);
+
+  // Load the original photo once (crop mode shows it unrotated).
+  useEffect(() => {
+    let alive = true;
+    const img = new Image();
+    img.onload = () => {
+      if (!alive) return;
+      baseRef.current = img;
+      drawRef.current?.();
+    };
+    img.src = page.dataUrl;
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page.dataUrl]);
+
+  // Erase mode shows the cropped + rotated working view.
+  useEffect(() => {
+    if (mode !== 'erase') return;
+    let alive = true;
+    setViewBusy(true);
+    void renderWorkingView(page.dataUrl, {
+      ...page.edit,
+      crop,
+      trimWhiteMargin: trim,
+      erase: [],
+      filter: 'original',
+      brightness: 0,
+      contrast: 0,
+      sharpen: false,
+      shadowRemoval: false,
+    })
+      .then((v) => {
+        if (!alive) return;
+        setView(v);
+        setViewBusy(false);
+        const img = new Image();
+        img.onload = () => {
+          if (!alive) return;
+          viewImgRef.current = img;
+          drawRef.current?.();
+        };
+        img.src = v.dataUrl;
+      })
+      .catch(() => {
+        if (alive) setViewBusy(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [mode, crop, trim, page]);
+
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const base = mode === 'crop' ? baseRef.current : viewImgRef.current;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    if (!base) return;
+    ctx.drawImage(base, 0, 0, w, h);
+    if (mode === 'crop') {
+      const rect = dragRef.current
+        ? {
+            x: Math.min(dragRef.current.start.x, dragRef.current.current.x),
+            y: Math.min(dragRef.current.start.y, dragRef.current.current.y),
+            w: Math.abs(dragRef.current.current.x - dragRef.current.start.x),
+            h: Math.abs(dragRef.current.current.y - dragRef.current.start.y),
+          }
+        : crop;
+      if (rect) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(10, 61, 44, 0.45)';
+        ctx.fillRect(0, 0, w, rect.y * h);
+        ctx.fillRect(0, (rect.y + rect.h) * h, w, h - (rect.y + rect.h) * h);
+        ctx.fillRect(0, rect.y * h, rect.x * w, rect.h * h);
+        ctx.fillRect((rect.x + rect.w) * w, rect.y * h, w - (rect.x + rect.w) * w, rect.h * h);
+        ctx.strokeStyle = '#d9a441';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rect.x * w, rect.y * h, rect.w * w, rect.h * h);
+        ctx.restore();
+      }
+    } else {
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const paint = (s: EraseStroke) => {
+        if (s.points.length === 0) return;
+        const r = Math.max(1, (s.size * w) / 2);
+        ctx.lineWidth = Math.max(2, s.size * w);
+        ctx.beginPath();
+        ctx.moveTo(s.points[0].x * w, s.points[0].y * h);
+        for (const p of s.points.slice(1)) ctx.lineTo(p.x * w, p.y * h);
+        ctx.stroke();
+        for (const p of s.points) {
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+      for (const s of strokes) paint(s);
+      if (strokeRef.current) paint(strokeRef.current);
+      ctx.restore();
+    }
+  }, [mode, crop, strokes]);
+
+  const drawRef = useRef(draw);
+  drawRef.current = draw;
+
+  useEffect(() => {
+    draw();
+  }, [draw, view]);
+
+  const displayW = 560;
+  const aspectSource = mode === 'erase' && view ? view : page;
+  const displayH = Math.max(1, Math.round((displayW * aspectSource.height) / aspectSource.width));
+
+  function pointerPos(e: React.PointerEvent<HTMLCanvasElement>): { x: number; y: number } {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return {
+      x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+      y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)),
+    };
+  }
+
+  function onPointerDown(e: React.PointerEvent<HTMLCanvasElement>): void {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const pos = pointerPos(e);
+    if (mode === 'crop') {
+      dragRef.current = { start: pos, current: pos };
+    } else {
+      strokeRef.current = { points: [pos], size: brush };
+    }
+    draw();
+  }
+
+  function onPointerMove(e: React.PointerEvent<HTMLCanvasElement>): void {
+    const pos = pointerPos(e);
+    if (mode === 'crop' && dragRef.current) {
+      dragRef.current.current = pos;
+      draw();
+    } else if (mode === 'erase' && strokeRef.current) {
+      const last = strokeRef.current.points[strokeRef.current.points.length - 1];
+      if (Math.abs(pos.x - last.x) + Math.abs(pos.y - last.y) > 0.002) {
+        strokeRef.current.points.push(pos);
+        draw();
+      }
+    }
+  }
+
+  function onPointerUp(): void {
+    if (mode === 'crop' && dragRef.current) {
+      const { start, current } = dragRef.current;
+      dragRef.current = null;
+      const w = Math.abs(current.x - start.x);
+      const h = Math.abs(current.y - start.y);
+      if (w > 0.02 && h > 0.02) {
+        setCrop({ x: Math.min(start.x, current.x), y: Math.min(start.y, current.y), w, h });
+      }
+      draw();
+    } else if (mode === 'erase' && strokeRef.current) {
+      const done = strokeRef.current;
+      strokeRef.current = null;
+      if (done.points.length > 0) setStrokes((prev) => [...prev, done]);
+      draw();
+    }
+  }
+
+  function applyPreset(aspect: number | null): void {
+    if (aspect === null) {
+      setCrop(null);
+      return;
+    }
+    const imgAspect = page.height / page.width;
+    let rectH = 0.9;
+    let rectW = 0.9 * aspect * imgAspect;
+    if (rectW > 0.9) {
+      rectW = 0.9;
+      rectH = 0.9 / (aspect * imgAspect);
+    }
+    setCrop({ x: (1 - rectW) / 2, y: (1 - rectH) / 2, w: rectW, h: rectH });
+  }
+
+  return (
+    <div style={editorPanelStyle}>
+      <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>
+        {t({ bn: `পাতা সম্পাদনা করুন`, en: `Edit page` })}
+      </p>
+      <ButtonRow>
+        <button
+          type="button"
+          style={{ ...smallButtonStyle, background: mode === 'crop' ? '#0a3d2c' : 'var(--surface)', color: mode === 'crop' ? '#ffffff' : 'var(--heading)' }}
+          onClick={() => setMode('crop')}
+        >
+          {t({ bn: 'ক্রপ করুন', en: 'Crop' })}
+        </button>
+        <button
+          type="button"
+          style={{ ...smallButtonStyle, background: mode === 'erase' ? '#0a3d2c' : 'var(--surface)', color: mode === 'erase' ? '#ffffff' : 'var(--heading)' }}
+          onClick={() => setMode('erase')}
+        >
+          {t({ bn: 'মুছে ফেলুন', en: 'Erase' })}
+        </button>
+      </ButtonRow>
+      {mode === 'crop' ? (
+        <div style={{ marginTop: 10 }}>
+          <p style={noteStyle}>{t({ bn: 'ছবির উপর টেনে ক্রপ করুন, বা নিচের অনুপাত বাছুন।', en: 'Drag on the photo to crop, or pick a ratio below.' })}</p>
+          <ButtonRow>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(null)}>{t({ bn: 'মুক্ত', en: 'Free' })}</button>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(1)}>{t({ bn: 'বর্গাকার', en: 'Square' })}</button>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(4 / 3)}>4:3</button>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(3 / 4)}>3:4</button>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(1 / 1.414)}>A4</button>
+            <button type="button" style={smallButtonStyle} onClick={() => setCrop(null)}>{t({ bn: 'ক্রপ মুছুন', en: 'Clear crop' })}</button>
+          </ButtonRow>
+          <label style={{ ...optionRowStyle, marginTop: 4 }}>
+            <input type="checkbox" checked={trim} onChange={(e) => setTrim(e.target.checked)} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+            <span>{t({ bn: 'সাদা মার্জিন ছাঁটুন (খালি কিনারা কাটা হবে)', en: 'Trim white margins (cuts empty edges)' })}</span>
+          </label>
+        </div>
+      ) : (
+        <div style={{ marginTop: 10 }}>
+          <p style={noteStyle}>{t({ bn: 'মুছতে চাওয়া জায়গার উপর ব্রাশ টানুন — সাদা হয়ে যাবে।', en: 'Drag the brush over what to remove — it turns white.' })}</p>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <label style={{ fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+              {t({ bn: 'ব্রাশ', en: 'Brush' })}
+              <select
+                style={{ ...inputStyle, width: 'auto', minHeight: 40 }}
+                value={brush}
+                onChange={(e) => setBrush(Number(e.target.value))}
+                aria-label={t({ bn: 'ব্রাশের আকার', en: 'Brush size' })}
+              >
+                <option value={0.02}>{t({ bn: 'ছোট', en: 'Small' })}</option>
+                <option value={0.04}>{t({ bn: 'মাঝারি', en: 'Medium' })}</option>
+                <option value={0.08}>{t({ bn: 'বড়', en: 'Large' })}</option>
+              </select>
+            </label>
+            <button type="button" style={smallButtonStyle} disabled={strokes.length === 0} onClick={() => setStrokes((prev) => prev.slice(0, -1))}>
+              {t({ bn: 'পূর্বাবস্থায়', en: 'Undo' })}
+            </button>
+          </div>
+        </div>
+      )}
+      <div style={{ marginTop: 12, maxWidth: displayW }}>
+        {mode === 'erase' && viewBusy ? <p style={noteStyle}>{t({ bn: 'তৈরি হচ্ছে…', en: 'Preparing…' })}</p> : null}
+        <canvas
+          ref={canvasRef}
+          width={displayW}
+          height={displayH}
+          style={{ display: 'block', width: '100%', height: 'auto', border: '1px solid var(--line)', borderRadius: 8, touchAction: 'none', cursor: 'crosshair' }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+        />
+      </div>
+      <ButtonRow>
+        <button
+          type="button"
+          style={{ ...smallButtonStyle, background: '#0a3d2c', color: '#ffffff' }}
+          onClick={() => onDone({ crop, erase: strokes, trimWhiteMargin: trim })}
+        >
+          {t({ bn: 'সম্পন্ন', en: 'Done' })}
+        </button>
+        <button type="button" style={smallButtonStyle} onClick={onCancel}>
+          {t({ bn: 'বাতিল', en: 'Cancel' })}
+        </button>
+      </ButtonRow>
+    </div>
+  );
+}
 
 export function ScanToPdfTool() {
   const { t, lang } = useLanguage();
@@ -95,6 +415,7 @@ export function ScanToPdfTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -107,6 +428,12 @@ export function ScanToPdfTool() {
 
   // Privacy: always release the camera when the page is left.
   useEffect(() => () => stopCamera(), []);
+
+  /** A page changed — the old "PDF ready" download must not stay. */
+  function clearResult(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
 
   async function startCamera(): Promise<void> {
     setCameraError(null);
@@ -149,12 +476,10 @@ export function ScanToPdfTool() {
         width: size.width,
         height: size.height,
         name: t({ bn: `ক্যাপচার ${prev.length + 1}`, en: `Capture ${prev.length + 1}` }),
-        grayscale: false,
-        autoContrast: false,
+        edit: freshEdit(),
       },
     ]);
-    setDone(null);
-    setResultBlob(null);
+    clearResult();
   }
 
   /** Read one dropped photo into a ScanPage (HEIC converted, other non-JPEG/PNG re-encoded, capped at 2400 px). */
@@ -181,7 +506,7 @@ export function ScanToPdfTool() {
     // Cap long edges at 2400 px through a canvas pass.
     const capped = capCaptureSize(dims.width, dims.height);
     if (capped.width !== dims.width || capped.height !== dims.height) {
-      const processed = await processScanImage(dataUrl, {});
+      const processed = await processScanImage(dataUrl, freshEdit());
       dataUrl = processed.dataUrl;
       dims = { width: processed.width, height: processed.height };
     }
@@ -192,8 +517,7 @@ export function ScanToPdfTool() {
       width: dims.width,
       height: dims.height,
       name: file.name,
-      grayscale: false,
-      autoContrast: false,
+      edit: freshEdit(),
     };
   }
 
@@ -215,8 +539,7 @@ export function ScanToPdfTool() {
     }
     if (added.length > 0) {
       setPages((prev) => [...prev, ...added]);
-      setDone(null);
-      setResultBlob(null);
+      clearResult();
     }
   }
 
@@ -228,18 +551,49 @@ export function ScanToPdfTool() {
       [next[index], next[j]] = [next[j], next[index]];
       return next;
     });
+    clearResult();
   }
 
-  function setCleanup(index: number, patch: Partial<ScanCleanupOptions>): void {
-    setPages((prev) => prev.map((p, i) => (i === index ? { ...p, ...patch } : p)));
+  function removePage(index: number): void {
+    setPages((prev) => prev.filter((_, j) => j !== index));
+    setEditingId((prev) => (prev === pages[index]?.id ? null : prev));
+    clearResult();
   }
 
-  function setAllCleanup(patch: Partial<ScanCleanupOptions>): void {
-    setPages((prev) => prev.map((p) => ({ ...p, ...patch })));
+  function setEdit(index: number, patch: Partial<ScanEditState>): void {
+    setPages((prev) => prev.map((p, i) => (i === index ? { ...p, edit: { ...p.edit, ...patch } } : p)));
+    clearResult();
+  }
+
+  function setAllEdit(patch: Partial<ScanEditState>): void {
+    setPages((prev) => prev.map((p) => ({ ...p, edit: { ...p.edit, ...patch } })));
+    clearResult();
+  }
+
+  function rotatePage(index: number): void {
+    setPages((prev) =>
+      prev.map((p, i) =>
+        i === index ? { ...p, edit: { ...p.edit, rotation: normalizeRotation(p.edit.rotation + 90) } } : p,
+      ),
+    );
+    clearResult();
+  }
+
+  function rotateAll(): void {
+    setPages((prev) =>
+      prev.map((p) => ({ ...p, edit: { ...p.edit, rotation: normalizeRotation(p.edit.rotation + 90) } })),
+    );
+    clearResult();
+  }
+
+  function resetAll(): void {
+    setPages((prev) => prev.map((p) => ({ ...p, edit: freshEdit() })));
+    clearResult();
   }
 
   function removeFiles(): void {
     setPages([]);
+    setEditingId(null);
     setError(null);
     setDone(null);
     setProgress('');
@@ -263,11 +617,7 @@ export function ScanToPdfTool() {
             en: `Preparing pages… ${i + 1} / ${pages.length}`,
           }),
         );
-        if (page.grayscale || page.autoContrast) {
-          inputs.push(await processScanImage(page.dataUrl, { grayscale: page.grayscale, autoContrast: page.autoContrast }));
-        } else {
-          inputs.push({ dataUrl: page.dataUrl, width: page.width, height: page.height });
-        }
+        inputs.push(await processScanImage(page.dataUrl, page.edit));
       }
       setProgress('');
       const blob = await buildImagesPdf(inputs, {
@@ -290,9 +640,11 @@ export function ScanToPdfTool() {
     }
   }
 
+  const editingPage = editingId ? pages.find((p) => p.id === editingId) ?? null : null;
+
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="স্ক্যান থেকে PDF" titleEn="Scan to PDF" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন, অথবা ছবি ছেড়ে দিন — সাজিয়ে, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: capture page after page, or drop photos — arrange them, clean them up, save one PDF." />
+      <ToolHero titleBn="ডক স্ক্যানার" titleEn="Doc Scanner" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন, অথবা ছবি ছেড়ে দিন — ঘোরান, কেটে নিন, মুছে ফেলুন, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: capture page after page, or drop photos — rotate, crop, erase, clean up, save one PDF." />
       <PdfBatchLayout
         hasFile={pages.length > 0}
         onRemoveFiles={removeFiles}
@@ -373,17 +725,20 @@ export function ScanToPdfTool() {
             <input id="scan-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
             <p style={optionGroupTitleStyle}>{t({ bn: 'সব পাতায় একসাথে', en: 'Apply to all pages' })}</p>
             <ButtonRow>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllCleanup({ grayscale: true })}>
-                {t({ bn: 'সবগুলো সাদা-কালো', en: 'All greyscale' })}
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'bw' })}>
+                {t({ bn: 'সবগুলো সাদা-কালো', en: 'All B&W' })}
               </button>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllCleanup({ autoContrast: true })}>
-                {t({ bn: 'সবগুলো অটো-কনট্রাস্ট', en: 'All auto-contrast' })}
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'auto' })}>
+                {t({ bn: 'সবগুলো অটো এনহ্যান্স', en: 'All Auto Enhance' })}
               </button>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllCleanup({ grayscale: false, autoContrast: false })}>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={rotateAll}>
+                {t({ bn: 'সবগুলো ৯০° ঘোরান', en: 'Rotate all 90°' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={resetAll}>
                 {t({ bn: 'রিসেট', en: 'Reset' })}
               </button>
             </ButtonRow>
-            <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা সোজা করা যায় না — পাতা যতটা সম্ভব সোজা করে ছবি তুলুন।', en: 'Pages cannot be straightened — hold each page as straight as you can when capturing.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'উল্টো বা কাত হয়ে থাকা পাতা ঘোরানো যায়; বাঁকা পাতা সোজা করা যায় না — পাতা যতটা সম্ভব সোজা করে ছবি তুলুন।', en: 'Upside-down or sideways pages can be rotated; a tilted page cannot be straightened — hold each page as straight as you can when capturing.' })}</p>
           </div>
         }
       >
@@ -391,26 +746,92 @@ export function ScanToPdfTool() {
         {progress ? <p style={noteStyle} role="status">{progress}</p> : null}
         {pages.length > 0 ? (
           <div style={{ marginTop: 14 }}>
-            <p style={noteStyle}>{t({ bn: 'প্রতিটি ছবি PDF-এর এক পাতা হবে। তীর চিহ্ন দিয়ে ক্রম বদলান, প্রতিটি পাতায় সাদা-কালো বা অটো-কনট্রাস্ট দিতে পারেন।', en: 'Each photo becomes one PDF page. Use the arrows to change the order; set greyscale or auto-contrast per page.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'প্রতিটি ছবি PDF-এর এক পাতা হবে। ঘোরান, ফিল্টার দিন, সম্পাদনা দিয়ে ক্রপ বা মুছে ফেলুন, তীর চিহ্ন দিয়ে ক্রম বদলান।', en: 'Each photo becomes one PDF page. Rotate it, pick a filter, use Edit to crop or erase, and use the arrows to change the order.' })}</p>
             <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8 }}>
-              {pages.map((page, i) => (
-                <li key={page.id} style={{ display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', background: 'var(--surface)', flexWrap: 'wrap' }}>
-                  <img src={page.dataUrl} alt={page.name} style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 6, filter: page.grayscale ? 'grayscale(1)' : undefined }} />
-                  <span style={{ fontSize: 14, flex: 1, minWidth: 120, wordBreak: 'break-word' }}>{t({ bn: `পাতা ${i + 1}`, en: `Page ${i + 1}` })} · {page.name} · {page.width}×{page.height}</span>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={page.grayscale} onChange={(e) => setCleanup(i, { grayscale: e.target.checked })} style={{ accentColor: '#0a3d2c' }} />
-                    {t({ bn: 'সাদা-কালো', en: 'Greyscale' })}
-                  </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={page.autoContrast} onChange={(e) => setCleanup(i, { autoContrast: e.target.checked })} style={{ accentColor: '#0a3d2c' }} />
-                    {t({ bn: 'অটো-কনট্রাস্ট', en: 'Auto-contrast' })}
-                  </label>
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↑</button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === pages.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↓</button>
-                  <button type="button" onClick={() => setPages((prev) => prev.filter((_, j) => j !== i))} aria-label={t({ bn: 'সরান', en: 'Remove' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>✕</button>
-                </li>
-              ))}
+              {pages.map((page, i) => {
+                const thumbFilter = [
+                  page.edit.filter === 'grayscale' || page.edit.filter === 'bw' ? 'grayscale(1)' : '',
+                  page.edit.filter === 'magic' ? 'saturate(1.5)' : '',
+                  page.edit.filter === 'auto' ? 'contrast(1.15)' : '',
+                  `brightness(${(100 + page.edit.brightness) / 100})`,
+                  `contrast(${(100 + page.edit.contrast) / 100})`,
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return (
+                  <li key={page.id} style={{ display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', background: 'var(--surface)', flexWrap: 'wrap' }}>
+                    <img
+                      src={page.dataUrl}
+                      alt={page.name}
+                      style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 6, transform: page.edit.rotation !== 0 ? `rotate(${page.edit.rotation}deg)` : undefined, filter: thumbFilter || undefined }}
+                    />
+                    <span style={{ fontSize: 14, flex: 1, minWidth: 120, wordBreak: 'break-word' }}>
+                      {t({ bn: `পাতা ${i + 1}`, en: `Page ${i + 1}` })} · {page.name} · {page.width}×{page.height}
+                      {page.edit.rotation !== 0 ? ` · ${page.edit.rotation}°` : ''}
+                    </span>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
+                      {t({ bn: 'ফিল্টার', en: 'Filter' })}
+                      <select
+                        style={{ ...inputStyle, width: 'auto', minHeight: 36, fontSize: 13 }}
+                        value={page.edit.filter}
+                        onChange={(e) => setEdit(i, { filter: e.target.value as ScanFilter })}
+                        aria-label={t({ bn: 'ফিল্টার', en: 'Filter' })}
+                      >
+                        <option value="original">{t({ bn: 'আসল', en: 'Original' })}</option>
+                        <option value="auto">{t({ bn: 'অটো এনহ্যান্স', en: 'Auto Enhance' })}</option>
+                        <option value="magic">{t({ bn: 'ম্যাজিক কালার', en: 'Magic Color' })}</option>
+                        <option value="bw">{t({ bn: 'সাদা-কালো', en: 'Black & White' })}</option>
+                        <option value="grayscale">{t({ bn: 'ধূসর', en: 'Grayscale' })}</option>
+                      </select>
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
+                      {t({ bn: 'উজ্জ্বলতা', en: 'Brightness' })} {page.edit.brightness}
+                      <input
+                        type="range"
+                        min={-100}
+                        max={100}
+                        value={page.edit.brightness}
+                        onChange={(e) => setEdit(i, { brightness: Number(e.target.value) })}
+                        aria-label={t({ bn: 'উজ্জ্বলতা', en: 'Brightness' })}
+                        style={{ width: 80, accentColor: '#0a3d2c' }}
+                      />
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
+                      {t({ bn: 'কনট্রাস্ট', en: 'Contrast' })} {page.edit.contrast}
+                      <input
+                        type="range"
+                        min={-100}
+                        max={100}
+                        value={page.edit.contrast}
+                        onChange={(e) => setEdit(i, { contrast: Number(e.target.value) })}
+                        aria-label={t({ bn: 'কনট্রাস্ট', en: 'Contrast' })}
+                        style={{ width: 80, accentColor: '#0a3d2c' }}
+                      />
+                    </label>
+                    <button type="button" onClick={() => rotatePage(i)} aria-label={t({ bn: '৯০° ঘোরান', en: 'Rotate 90°' })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      {t({ bn: '⟳ ৯০° ঘোরান', en: '⟳ Rotate 90°' })}
+                    </button>
+                    <button type="button" onClick={() => setEditingId(page.id)} aria-label={t({ bn: 'পাতা সম্পাদনা করুন', en: 'Edit page' })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      {t({ bn: 'সম্পাদনা', en: 'Edit' })}
+                    </button>
+                    <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↑</button>
+                    <button type="button" onClick={() => move(i, 1)} disabled={i === pages.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↓</button>
+                    <button type="button" onClick={() => removePage(i)} aria-label={t({ bn: 'সরান', en: 'Remove' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>✕</button>
+                  </li>
+                );
+              })}
             </ol>
+            {editingPage ? (
+              <ScanPageEditor
+                page={editingPage}
+                onDone={(patch) => {
+                  const idx = pages.findIndex((p) => p.id === editingPage.id);
+                  if (idx >= 0) setEdit(idx, patch);
+                  setEditingId(null);
+                }}
+                onCancel={() => setEditingId(null)}
+              />
+            ) : null}
           </div>
         ) : null}
         {done ? (

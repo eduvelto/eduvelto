@@ -27,9 +27,18 @@ import { lexer } from 'marked';
 import {
   SCAN_MAX_EDGE,
   applyAutoContrast,
+  applyBrightnessContrast,
+  applyOtsuThreshold,
+  applySaturationBoost,
   applyScanCleanup,
+  applyShadowRemoval,
+  applySharpen,
   capCaptureSize,
+  contentBoundingBox,
   contrastStretchLevels,
+  normalizeRotation,
+  otsuThreshold,
+  rotatedSize,
   scanLuminance,
 } from '../../tools/scanToPdf';
 import type { ImageDataLike } from '../../tools/pdfRender';
@@ -250,6 +259,138 @@ describe('scan cleanup pixel passes', () => {
     const before = Array.from(img.data);
     applyScanCleanup(img, {});
     expect(Array.from(img.data)).toEqual(before);
+  });
+});
+
+describe('doc scanner edit helpers', () => {
+  it('normalizeRotation snaps to 90° steps and wraps', () => {
+    expect(normalizeRotation(0)).toBe(0);
+    expect(normalizeRotation(90)).toBe(90);
+    expect(normalizeRotation(180)).toBe(180);
+    expect(normalizeRotation(270)).toBe(270);
+    expect(normalizeRotation(360)).toBe(0);
+    expect(normalizeRotation(450)).toBe(90);
+    expect(normalizeRotation(-90)).toBe(270);
+    expect(normalizeRotation(720)).toBe(0);
+    expect(normalizeRotation(30)).toBe(0);
+    expect(normalizeRotation(50)).toBe(90);
+  });
+
+  it('rotatedSize swaps dimensions on 90°/270° only', () => {
+    expect(rotatedSize(100, 50, 0)).toEqual({ width: 100, height: 50 });
+    expect(rotatedSize(100, 50, 90)).toEqual({ width: 50, height: 100 });
+    expect(rotatedSize(100, 50, 180)).toEqual({ width: 100, height: 50 });
+    expect(rotatedSize(100, 50, 270)).toEqual({ width: 50, height: 100 });
+  });
+
+  it('applyBrightnessContrast is the identity at 0/0 and shifts with brightness', () => {
+    const flat = fakeImageData(2, 1, () => [100, 150, 200]);
+    applyBrightnessContrast(flat, 0, 0);
+    expect(Array.from(flat.data.slice(0, 3))).toEqual([100, 150, 200]);
+    const brighter = fakeImageData(1, 1, () => [100, 100, 100]);
+    applyBrightnessContrast(brighter, 100, 0);
+    expect(brighter.data[0]).toBe(227);
+    const darker = fakeImageData(1, 1, () => [100, 100, 100]);
+    applyBrightnessContrast(darker, -100, 0);
+    expect(darker.data[0]).toBe(0);
+    const half = fakeImageData(1, 1, () => [100, 100, 100]);
+    applyBrightnessContrast(half, 50, 0);
+    expect(half.data[0]).toBe(164);
+  });
+
+  it('applyBrightnessContrast with positive contrast darkens darks and blows highlights', () => {
+    const img = fakeImageData(3, 1, (x) => [[100, 100, 100], [150, 150, 150], [200, 200, 200]][x] as [number, number, number]);
+    applyBrightnessContrast(img, 0, 50);
+    expect(img.data[0]).toBeLessThan(60);
+    expect(img.data[4]).toBeGreaterThan(180);
+    expect(img.data[8]).toBe(255);
+  });
+
+  it('applySaturationBoost leaves grey alone and pushes colour away from grey', () => {
+    const grey = fakeImageData(1, 1, () => [128, 128, 128]);
+    applySaturationBoost(grey);
+    expect(Array.from(grey.data.slice(0, 3))).toEqual([128, 128, 128]);
+    const colour = fakeImageData(1, 1, () => [200, 100, 50]);
+    applySaturationBoost(colour);
+    expect(colour.data[0]).toBeGreaterThan(200);
+    expect(colour.data[1]).toBeLessThan(100);
+    expect(colour.data[2]).toBeLessThan(50);
+  });
+
+  it('otsuThreshold separates a two-tone page and applyOtsuThreshold binarises it', () => {
+    const img = fakeImageData(10, 1, (x) => (x < 5 ? [40, 40, 40] : [220, 220, 220]));
+    expect(otsuThreshold(img)).toBe(40);
+    applyOtsuThreshold(img);
+    for (let x = 0; x < 5; x += 1) {
+      expect(img.data[x * 4]).toBe(0);
+    }
+    for (let x = 5; x < 10; x += 1) {
+      expect(img.data[x * 4]).toBe(255);
+    }
+  });
+
+  it('applySharpen leaves a flat image alone and lifts a bright centre', () => {
+    const flat = fakeImageData(4, 4, () => [120, 120, 120]);
+    applySharpen(flat);
+    expect(flat.data[0]).toBe(120);
+    expect(flat.data[20]).toBe(120);
+    const dot = fakeImageData(3, 3, (x, y) => (x === 1 && y === 1 ? [200, 200, 200] : [100, 100, 100]));
+    applySharpen(dot);
+    expect(dot.data[16]).toBe(255);
+    expect(dot.data[0]).toBe(100);
+  });
+
+  it('contentBoundingBox finds the ink rect and returns null for a blank page', () => {
+    const page = fakeImageData(5, 5, (x, y) =>
+      x >= 1 && x <= 3 && y >= 1 && y <= 2 ? [0, 0, 0] : [255, 255, 255],
+    );
+    expect(contentBoundingBox(page)).toEqual({ x: 1, y: 1, w: 3, h: 2 });
+    const blank = fakeImageData(4, 4, () => [255, 255, 255]);
+    expect(contentBoundingBox(blank)).toBeNull();
+  });
+
+  it('applyShadowRemoval flattens uneven paper to white and keeps ink black', () => {
+    const img = fakeImageData(50, 10, (x, y) => {
+      if ((x === 5 && y === 5) || (x === 30 && y === 5)) return [0, 0, 0];
+      return x < 25 ? [100, 100, 100] : [200, 200, 200];
+    });
+    applyShadowRemoval(img);
+    expect(img.data[0]).toBe(255);
+    expect(img.data[(49 * 4)]).toBe(255);
+    expect(img.data[(5 * 50 + 5) * 4]).toBe(0);
+    expect(img.data[(5 * 50 + 30) * 4]).toBe(0);
+  });
+
+  it('applyScanCleanup filter bw binarises, magic boosts colour, auto stretches', () => {
+    const bw = fakeImageData(10, 1, (x) => (x < 5 ? [40, 40, 40] : [220, 220, 220]));
+    applyScanCleanup(bw, { filter: 'bw' });
+    expect(bw.data[0]).toBe(0);
+    expect(bw.data[36]).toBe(255);
+    const magic = fakeImageData(1, 1, () => [200, 100, 50]);
+    applyScanCleanup(magic, { filter: 'magic' });
+    expect(magic.data[0]).toBeGreaterThan(200);
+    expect(magic.data[2]).toBeLessThan(50);
+    const auto = fakeImageData(51, 1, (x) => [100 + x, 100 + x, 100 + x]);
+    applyScanCleanup(auto, { filter: 'auto' });
+    expect(auto.data[0]).toBe(0);
+    expect(auto.data[200]).toBe(255);
+    const grey = fakeImageData(1, 1, () => [200, 100, 50]);
+    applyScanCleanup(grey, { filter: 'grayscale' });
+    expect(grey.data[0]).toBe(grey.data[1]);
+    expect(grey.data[1]).toBe(grey.data[2]);
+  });
+
+  it('applyScanCleanup brightness, sharpen and shadowRemoval passes run', () => {
+    const bright = fakeImageData(1, 1, () => [100, 100, 100]);
+    applyScanCleanup(bright, { brightness: 50 });
+    expect(bright.data[0]).toBe(164);
+    const flat = fakeImageData(4, 4, () => [120, 120, 120]);
+    applyScanCleanup(flat, { sharpen: true });
+    expect(flat.data[0]).toBe(120);
+    const shaded = fakeImageData(50, 10, (x) => (x < 25 ? [100, 100, 100] : [200, 200, 200]));
+    applyScanCleanup(shaded, { shadowRemoval: true });
+    expect(shaded.data[0]).toBe(255);
+    expect(shaded.data[49 * 4]).toBe(255);
   });
 });
 

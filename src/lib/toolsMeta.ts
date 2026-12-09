@@ -529,12 +529,12 @@ export const TOOLS_META: ToolMeta[] = [
   {
     slug: 'scan-to-pdf',
     category: 'pdf',
-    titleBn: 'স্ক্যান থেকে পিডিএফ',
-    titleEn: 'Scan to PDF',
+    titleBn: 'ডক স্ক্যানার',
+    titleEn: 'Doc Scanner',
     descriptionBn: 'ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার ছবি তুলে, সাজিয়ে ও পরিষ্কার করে একটাই PDF বানান।',
     descriptionEn: 'Use your phone camera or webcam as a scanner — snap pages, tidy them up, and save one PDF.',
-    crumbBn: 'স্ক্যান থেকে পিডিএফ',
-    crumbEn: 'Scan to PDF',
+    crumbBn: 'ডক স্ক্যানার',
+    crumbEn: 'Doc Scanner',
     relatedSlugs: ['image-to-pdf', 'pdf-reader', 'ocr-pdf'],
     
   },
