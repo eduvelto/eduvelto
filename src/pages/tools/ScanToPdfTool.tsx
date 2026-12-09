@@ -4,11 +4,12 @@
 // dropped photos (JPG/PNG/WebP/HEIC), per-page rotate / crop / erase /
 // filters / brightness / contrast, reorder/delete, then assembly with
 // buildImagesPdf() from textPdf.ts (image-to-pdf's engine — page size,
-// fit and margin are reused, not duplicated). No perspective/
-// straightening correction and no OCR: output pages are pictures, text
-// is not searchable. The camera is switched off on Stop and on leaving
-// the page. Edits are non-destructive — the original photo is never
-// changed, and pages can still be edited after the first export.
+// fit and margin are reused, not duplicated). v2 Phase 1 adds smart
+// scan: the camera finds the document edges and straightens the page
+// (perspective warp, stored as edit.quad); no OCR yet: output pages are
+// pictures, text is not searchable. The camera is switched off on Stop
+// and on leaving the page. Edits are non-destructive — the original
+// photo is never changed, and pages can still be edited after the first export.
 // 100% in-browser; nothing is uploaded.
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -16,6 +17,8 @@ import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import type { ImageDataLike } from '../../lib/tools/pdfRender';
+import { detectDocumentQuad, type VisionQuad } from '../../lib/tools/scanVision';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import { convertHeicToJpg, isHeicFile } from '../../lib/tools/heicToJpg';
@@ -115,6 +118,9 @@ function ScanPageEditor(props: {
   const { t } = useLanguage();
   const [mode, setMode] = useState<'crop' | 'erase'>('crop');
   const [crop, setCrop] = useState(page.edit.crop);
+  const [quad, setQuad] = useState(page.edit.quad);
+  const [detectBusy, setDetectBusy] = useState(false);
+  const [detectError, setDetectError] = useState<string | null>(null);
   const [strokes, setStrokes] = useState<EraseStroke[]>(page.edit.erase);
   const [brush, setBrush] = useState(0.04);
   const [trim, setTrim] = useState(page.edit.trimWhiteMargin);
@@ -289,6 +295,7 @@ function ScanPageEditor(props: {
       const h = Math.abs(current.y - start.y);
       if (w > 0.02 && h > 0.02) {
         setCrop({ x: Math.min(start.x, current.x), y: Math.min(start.y, current.y), w, h });
+        setQuad(null);
       }
       draw();
     } else if (mode === 'erase' && strokeRef.current) {
@@ -312,6 +319,41 @@ function ScanPageEditor(props: {
       rectH = 0.9 / (aspect * imgAspect);
     }
     setCrop({ x: (1 - rectW) / 2, y: (1 - rectH) / 2, w: rectW, h: rectH });
+    setQuad(null);
+  }
+
+  /** Smart crop (v2 Phase 1): find the document outline in the original photo. */
+  async function detectQuad(): Promise<void> {
+    if (detectBusy) return;
+    setDetectBusy(true);
+    setDetectError(null);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('unreadable'));
+        im.src = page.dataUrl;
+      });
+      const scale = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('no canvas');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const found = detectDocumentQuad(imageData as unknown as ImageDataLike);
+      if (found) {
+        setQuad(found);
+        setCrop(null);
+      } else {
+        setDetectError(t({ bn: 'ডকুমেন্টের কিনারা পাওয়া যায়নি — হাতে ক্রপ করুন।', en: 'No document edges found — crop by hand.' }));
+      }
+    } catch {
+      setDetectError(t({ bn: 'শনাক্ত করা যায়নি — হাতে ক্রপ করুন।', en: 'Could not detect — crop by hand.' }));
+    } finally {
+      setDetectBusy(false);
+    }
   }
 
   return (
@@ -346,6 +388,18 @@ function ScanPageEditor(props: {
             <button type="button" style={smallButtonStyle} onClick={() => applyPreset(1 / 1.414)}>A4</button>
             <button type="button" style={smallButtonStyle} onClick={() => setCrop(null)}>{t({ bn: 'ক্রপ মুছুন', en: 'Clear crop' })}</button>
           </ButtonRow>
+          <ButtonRow>
+            <button type="button" style={smallButtonStyle} disabled={detectBusy} onClick={() => void detectQuad()}>
+              {detectBusy ? t({ bn: 'খুঁজছি…', en: 'Detecting…' }) : t({ bn: 'স্বয়ংক্রিয় ক্রপ', en: 'Auto crop' })}
+            </button>
+            {quad ? (
+              <button type="button" style={smallButtonStyle} onClick={() => setQuad(null)}>
+                {t({ bn: 'স্মার্ট ক্রপ মুছুন', en: 'Clear smart crop' })}
+              </button>
+            ) : null}
+          </ButtonRow>
+          {quad ? <p style={noteStyle}>{t({ bn: 'স্মার্ট ক্রপ প্রয়োগ করা হয়েছে — পাতা সোজা করা হয়েছে।', en: 'Smart crop applied — the page is straightened.' })}</p> : null}
+          {detectError ? <p style={errorStyle} role="alert">{detectError}</p> : null}
           <label style={{ ...optionRowStyle, marginTop: 4 }}>
             <input type="checkbox" checked={trim} onChange={(e) => setTrim(e.target.checked)} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
             <span>{t({ bn: 'সাদা মার্জিন ছাঁটুন (খালি কিনারা কাটা হবে)', en: 'Trim white margins (cuts empty edges)' })}</span>
@@ -390,7 +444,7 @@ function ScanPageEditor(props: {
         <button
           type="button"
           style={{ ...smallButtonStyle, background: '#0a3d2c', color: '#ffffff' }}
-          onClick={() => onDone({ crop, erase: strokes, trimWhiteMargin: trim })}
+          onClick={() => onDone({ crop: quad ? null : crop, quad, erase: strokes, trimWhiteMargin: trim })}
         >
           {t({ bn: 'সম্পন্ন', en: 'Done' })}
         </button>
@@ -416,18 +470,167 @@ export function ScanToPdfTool() {
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [autoCapture, setAutoCapture] = useState(true);
+  const [quadDetected, setQuadDetected] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const overlayRef = useRef<HTMLCanvasElement | null>(null);
+  const visionRef = useRef<VisionQuad | null>(null);
+  const stableRef = useRef<{ quad: VisionQuad | null; count: number }>({ quad: null, count: 0 });
+  const cooldownRef = useRef(0);
+  const autoCaptureRef = useRef(true);
+  const quadDetectedRef = useRef(false);
+
+  function toggleAutoCapture(checked: boolean): void {
+    setAutoCapture(checked);
+    autoCaptureRef.current = checked;
+  }
 
   function stopCamera(): void {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
+    const overlay = overlayRef.current;
+    if (overlay) {
+      const ctx = overlay.getContext('2d');
+      ctx?.clearRect(0, 0, overlay.width, overlay.height);
+    }
+    visionRef.current = null;
+    stableRef.current = { quad: null, count: 0 };
+    if (quadDetectedRef.current) {
+      quadDetectedRef.current = false;
+      setQuadDetected(false);
+    }
     setCameraOn(false);
   }
 
   // Privacy: always release the camera when the page is left.
   useEffect(() => () => stopCamera(), []);
+
+  // Smart scan (v2 Phase 1): live quad detection over the viewfinder.
+  // Runs ~7 fps on a downscaled frame; a quad that holds still for ~1 s
+  // triggers auto-capture (with a 2 s cooldown). Detection must never
+  // break the camera — errors are swallowed and retried next frame.
+  useEffect(() => {
+    if (!cameraOn) return;
+    let raf = 0;
+    let lastRun = 0;
+    let alive = true;
+    const offscreen = document.createElement('canvas');
+    const drawOverlay = (quad: VisionQuad | null, locked: boolean): void => {
+      const canvas = overlayRef.current;
+      const video = videoRef.current;
+      if (!canvas || !video) return;
+      const cw = video.clientWidth;
+      const ch = video.clientHeight;
+      if (cw === 0 || ch === 0) return;
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!quad) return;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (vw === 0 || vh === 0) return;
+      const scale = Math.min(cw / vw, ch / vh);
+      const ox = (cw - vw * scale) / 2;
+      const oy = (ch - vh * scale) / 2;
+      const pts = [quad.tl, quad.tr, quad.br, quad.bl].map((p) => ({
+        x: ox + p.x * vw * scale,
+        y: oy + p.y * vh * scale,
+      }));
+      ctx.save();
+      ctx.strokeStyle = locked ? '#ffffff' : '#d9a441';
+      ctx.lineWidth = locked ? 4 : 3;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = '#d9a441';
+      for (const p of pts) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+    const detectFrame = (): void => {
+      const video = videoRef.current;
+      if (!video || video.videoWidth === 0 || video.readyState < 2) return;
+      const scale = Math.min(1, 480 / Math.max(video.videoWidth, video.videoHeight));
+      offscreen.width = Math.max(1, Math.round(video.videoWidth * scale));
+      offscreen.height = Math.max(1, Math.round(video.videoHeight * scale));
+      const ctx = offscreen.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(video, 0, 0, offscreen.width, offscreen.height);
+      const imageData = ctx.getImageData(0, 0, offscreen.width, offscreen.height);
+      const found = detectDocumentQuad(imageData as unknown as ImageDataLike);
+      const now = Date.now();
+      if (found) {
+        visionRef.current = found;
+        const prev = stableRef.current.quad;
+        const drift = prev
+          ? Math.max(
+              Math.abs(found.tl.x - prev.tl.x),
+              Math.abs(found.tl.y - prev.tl.y),
+              Math.abs(found.tr.x - prev.tr.x),
+              Math.abs(found.tr.y - prev.tr.y),
+              Math.abs(found.br.x - prev.br.x),
+              Math.abs(found.br.y - prev.br.y),
+              Math.abs(found.bl.x - prev.bl.x),
+              Math.abs(found.bl.y - prev.bl.y),
+            )
+          : 1;
+        stableRef.current = { quad: found, count: drift < 0.02 ? stableRef.current.count + 1 : 1 };
+        const locked = stableRef.current.count >= 6;
+        drawOverlay(found, locked);
+        if (!quadDetectedRef.current) {
+          quadDetectedRef.current = true;
+          setQuadDetected(true);
+        }
+        if (locked && autoCaptureRef.current && now >= cooldownRef.current) {
+          cooldownRef.current = now + 2000;
+          stableRef.current = { quad: found, count: 0 };
+          capturePage(found);
+        }
+      } else {
+        visionRef.current = null;
+        stableRef.current = { quad: null, count: 0 };
+        drawOverlay(null, false);
+        if (quadDetectedRef.current) {
+          quadDetectedRef.current = false;
+          setQuadDetected(false);
+        }
+      }
+    };
+    const tick = (t: number): void => {
+      if (!alive) return;
+      if (t - lastRun > 150) {
+        lastRun = t;
+        try {
+          detectFrame();
+        } catch {
+          // Detection must never break the camera.
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      visionRef.current = null;
+      stableRef.current = { quad: null, count: 0 };
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraOn]);
 
   /** A page changed — the old "PDF ready" download must not stay. */
   function clearResult(): void {
@@ -457,9 +660,10 @@ export function ScanToPdfTool() {
     }
   }
 
-  function capturePage(): void {
+  function capturePage(quad?: VisionQuad | null): void {
     const video = videoRef.current;
     if (!video || video.videoWidth === 0) return;
+    const found = quad ?? visionRef.current;
     const size = capCaptureSize(video.videoWidth, video.videoHeight);
     const canvas = document.createElement('canvas');
     canvas.width = size.width;
@@ -476,7 +680,7 @@ export function ScanToPdfTool() {
         width: size.width,
         height: size.height,
         name: t({ bn: `ক্যাপচার ${prev.length + 1}`, en: `Capture ${prev.length + 1}` }),
-        edit: freshEdit(),
+        edit: { ...freshEdit(), quad: found ?? null },
       },
     ]);
     clearResult();
@@ -644,7 +848,7 @@ export function ScanToPdfTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="ডক স্ক্যানার" titleEn="Doc Scanner" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন, অথবা ছবি ছেড়ে দিন — ঘোরান, কেটে নিন, মুছে ফেলুন, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: capture page after page, or drop photos — rotate, crop, erase, clean up, save one PDF." />
+      <ToolHero titleBn="ডক স্ক্যানার" titleEn="Doc Scanner" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন — ক্যামেরা কিনারা খুঁজে পাতা সোজা করে দেয়, অথবা ছবি ছেড়ে দিন — ঘোরান, কেটে নিন, মুছে ফেলুন, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: the camera finds the edges and straightens each page, or drop photos — rotate, crop, erase, clean up, save one PDF." />
       <PdfBatchLayout
         hasFile={pages.length > 0}
         onRemoveFiles={removeFiles}
@@ -659,9 +863,12 @@ export function ScanToPdfTool() {
         noteEn={`Captures are capped at ${SCAN_MAX_EDGE} px on the longest edge. The camera switches off when you stop it or leave the page.`}
         dropZone={
           <div>
-            <div style={{ border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden', background: '#000000' }}>
+            <div style={{ position: 'relative', border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden', background: '#000000' }}>
               {cameraOn ? (
-                <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: 360, objectFit: 'contain' }} />
+                <>
+                  <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: 360, objectFit: 'contain' }} />
+                  <canvas ref={overlayRef} aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+                </>
               ) : (
                 <div style={{ padding: '30px 18px', textAlign: 'center', color: '#ffffff', fontSize: 15, lineHeight: 1.7 }}>
                   {t({ bn: 'ক্যামেরা বন্ধ আছে — শুরু করলে এখানে পাতা দেখা যাবে।', en: 'Camera is off — start it to see your page here.' })}
@@ -671,7 +878,7 @@ export function ScanToPdfTool() {
             <ButtonRow>
               {cameraOn ? (
                 <>
-                  <button type="button" style={smallButtonStyle} onClick={capturePage}>
+                  <button type="button" style={smallButtonStyle} onClick={() => capturePage()}>
                     {t({ bn: 'পাতা ক্যাপচার করুন', en: 'Capture page' })}
                   </button>
                   <button type="button" style={smallButtonStyle} onClick={stopCamera}>
@@ -685,6 +892,15 @@ export function ScanToPdfTool() {
               )}
             </ButtonRow>
             {cameraError ? <p style={errorStyle} role="alert">{cameraError}</p> : null}
+            {cameraOn ? (
+              <p style={noteStyle}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                  <input type="checkbox" checked={autoCapture} onChange={(e) => toggleAutoCapture(e.target.checked)} style={{ accentColor: '#0a3d2c' }} />
+                  {t({ bn: 'অটো ক্যাপচার — কিনারা স্থির হলে নিজে থেকে তুলবে', en: 'Auto capture — snaps when the edges hold still' })}
+                </label>
+                {quadDetected ? <span> · {t({ bn: 'কিনারা পাওয়া গেছে', en: 'Edges found' })}</span> : null}
+              </p>
+            ) : null}
             <div style={{ marginTop: 14 }}>
               <PdfBatchDropZone
                 inputId="scan-pdf-files"
@@ -693,6 +909,7 @@ export function ScanToPdfTool() {
                 hintBn="JPG / PNG / WebP / HEIC — একাধিক ছবি বাছা যায়। ক্যামেরা না থাকলেও ছবি দিয়ে PDF বানানো যায়।"
                 hintEn="JPG / PNG / WebP / HEIC — you can pick several. Photos work even without a camera."
                 accept="image/*,.heic,.heif"
+                multiple
                 onFiles={(files) => void handleFiles(files)}
               />
             </div>
@@ -738,7 +955,7 @@ export function ScanToPdfTool() {
                 {t({ bn: 'রিসেট', en: 'Reset' })}
               </button>
             </ButtonRow>
-            <p style={noteStyle}>{t({ bn: 'উল্টো বা কাত হয়ে থাকা পাতা ঘোরানো যায়; বাঁকা পাতা সোজা করা যায় না — পাতা যতটা সম্ভব সোজা করে ছবি তুলুন।', en: 'Upside-down or sideways pages can be rotated; a tilted page cannot be straightened — hold each page as straight as you can when capturing.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা: ক্যামেরা কিনারা খুঁজে পেলে স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়; না পেলে সম্পাদনায় "স্বয়ংক্রিয় ক্রপ" চাপুন বা হাতে ক্রপ করুন।', en: 'Tilted pages: when the camera finds the edges, smart crop straightens them automatically; otherwise press "Auto crop" in Edit or crop by hand.' })}</p>
           </div>
         }
       >
@@ -768,6 +985,7 @@ export function ScanToPdfTool() {
                     <span style={{ fontSize: 14, flex: 1, minWidth: 120, wordBreak: 'break-word' }}>
                       {t({ bn: `পাতা ${i + 1}`, en: `Page ${i + 1}` })} · {page.name} · {page.width}×{page.height}
                       {page.edit.rotation !== 0 ? ` · ${page.edit.rotation}°` : ''}
+                      {page.edit.quad ? ` · ${t({ bn: 'স্মার্ট ক্রপ', en: 'Smart crop' })}` : ''}
                     </span>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
                       {t({ bn: 'ফিল্টার', en: 'Filter' })}

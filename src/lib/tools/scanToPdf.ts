@@ -4,9 +4,9 @@
 // buildImagesPdf() from textPdf.ts (image-to-pdf's engine: page size,
 // fit and margin options) — nothing is duplicated. This file holds only
 // what Doc Scanner adds: the 2400 px capture cap, the per-page edit
-// state (rotation, crop, erase, filters, brightness/contrast) and the
-// single render pipeline (crop → trim → rotate → erase → enhance)
-// that turns an edit state into a finished page image.
+// state (rotation, crop, erase, filters, brightness/contrast, smart-crop
+// quad) and the single render pipeline (warp → crop → trim → rotate →
+// erase → enhance) that turns an edit state into a finished page image.
 //
 // Honest scope (per spec §2.8): NO perspective/straightening correction
 // (that is the excluded document-scanner's job) and output pages are
@@ -16,6 +16,7 @@
 import type { ImageDataLike } from './pdfRender';
 import { applyGrayscale } from './pdfRender';
 import type { PdfImageInput } from './textPdf';
+import { quadOutputSize, warpQuadToImageData, type VisionQuad } from './scanVision';
 
 /** Longest edge of a capture, in pixels (PrintxPDF limit; ~200 DPI on A4). */
 export const SCAN_MAX_EDGE = 2400;
@@ -387,6 +388,13 @@ export interface ScanEditState {
   sharpen: boolean;
   /** Shadow-removal pass (illumination flatten). */
   shadowRemoval: boolean;
+  /**
+   * Smart-crop quad (v2 Phase 1): perspective warp of the document
+   * outline, normalised 0..1 corners in the ORIGINAL image. Null = no
+   * warp. Mutually exclusive with `crop`: setting a quad clears the
+   * manual crop (the warp IS the crop).
+   */
+  quad: VisionQuad | null;
 }
 
 export const DEFAULT_SCAN_EDIT: ScanEditState = {
@@ -399,6 +407,7 @@ export const DEFAULT_SCAN_EDIT: ScanEditState = {
   trimWhiteMargin: false,
   sharpen: false,
   shadowRemoval: false,
+  quad: null,
 };
 
 export interface ScanCleanupOptions {
@@ -498,7 +507,7 @@ export function applyEraseStrokes(
 }
 
 /**
- * The geometric stages of the pipeline (crop → trim → rotate),
+ * The geometric stages of the pipeline (warp → crop → trim → rotate),
  * shared by the export pass and the erase editor's working view.
  * Returns the working canvas. Browser-only.
  */
@@ -515,6 +524,19 @@ async function buildWorkingCanvas(
   let stageW = size.width;
   let stageH = size.height;
   stage.ctx.drawImage(img, 0, 0, size.width, size.height);
+
+  // 0. Smart-crop warp (v2 Phase 1): rectify the detected document
+  // outline first; the warp IS the crop, so a quad clears any manual crop.
+  if (edit.quad) {
+    const imageData = stage.ctx.getImageData(0, 0, stageW, stageH) as unknown as ImageDataLike;
+    const outSize = quadOutputSize(edit.quad, stageW, stageH);
+    const warped = warpQuadToImageData(imageData, edit.quad, outSize.width, outSize.height);
+    const next = makeCanvas(outSize.width, outSize.height);
+    next.ctx.putImageData(new ImageData(new Uint8ClampedArray(warped.data), outSize.width, outSize.height), 0, 0);
+    stage = next;
+    stageW = outSize.width;
+    stageH = outSize.height;
+  }
 
   // 1. Crop (original normalised coordinates).
   if (edit.crop) {
@@ -572,7 +594,7 @@ export async function renderWorkingView(
 }
 
 /**
- * The full render pipeline for one page — crop → trim → rotate →
+ * The full render pipeline for one page — warp → crop → trim → rotate →
  * erase → enhance — in one canvas pass, returning a JPEG data URL +
  * its dimensions for buildImagesPdf(). Browser-only.
  */

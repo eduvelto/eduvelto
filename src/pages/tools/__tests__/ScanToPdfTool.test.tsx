@@ -64,6 +64,10 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).toContain('সবগুলো অটো এনহ্যান্স');
     expect(html).toContain('সবগুলো ৯০° ঘোরান');
     expect(html).toContain('PDF হিসেবে সংরক্ষণ করুন');
+    // v2 Phase 1: the tilted-page note now promises smart crop, and the
+    // file picker accepts several photos at once.
+    expect(html).toContain('স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়');
+    expect(html).toContain('multiple');
     // How-to / About / FAQ live in the shell (toolsMeta) since the
     // 6 Dec 2026 content alignment — the component must NOT render
     // its own copies (no duplication).
@@ -93,6 +97,7 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).toContain('All Auto Enhance');
     expect(html).toContain('Rotate all 90°');
     expect(html).toContain('Save as PDF');
+    expect(html).toContain('smart crop straightens them automatically');
     // How-to / About / FAQ live in the shell (toolsMeta) since the
     // 6 Dec 2026 content alignment — the component must NOT render
     // its own copies (no duplication).

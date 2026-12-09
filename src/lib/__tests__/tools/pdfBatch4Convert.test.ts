@@ -26,6 +26,7 @@ import {
 import { lexer } from 'marked';
 import {
   SCAN_MAX_EDGE,
+  DEFAULT_SCAN_EDIT,
   applyAutoContrast,
   applyBrightnessContrast,
   applyOtsuThreshold,
@@ -263,6 +264,13 @@ describe('scan cleanup pixel passes', () => {
 });
 
 describe('doc scanner edit helpers', () => {
+  it('default edit state has no smart-crop quad (v2 Phase 1)', () => {
+    expect(DEFAULT_SCAN_EDIT.quad).toBeNull();
+    expect(DEFAULT_SCAN_EDIT.rotation).toBe(0);
+    expect(DEFAULT_SCAN_EDIT.filter).toBe('original');
+    expect(DEFAULT_SCAN_EDIT.erase).toEqual([]);
+  });
+
   it('normalizeRotation snaps to 90° steps and wraps', () => {
     expect(normalizeRotation(0)).toBe(0);
     expect(normalizeRotation(90)).toBe(90);
