@@ -2,6 +2,7 @@ import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import { firebaseConfig, isFirebaseConfigured } from './firebase-config';
 
 // Single Firebase app instance. If the owner has not pasted the real config
@@ -15,6 +16,38 @@ let storage: FirebaseStorage | null = null;
 
 if (isFirebaseConfigured) {
   app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+  // Firebase App Check (8 Dec 2026, mission task 9): attestation via
+  // reCAPTCHA v3. Defence-in-depth ONLY — authorization still comes from
+  // Firebase Auth + Firestore/Storage rules (see
+  // team/SECURITY_LIMITATIONS.md:65). The site key is PUBLIC-BY-DESIGN
+  // (like the Firebase apiKey) but it is NEVER hardcoded: it comes from
+  // the build-time env var VITE_RECAPTCHA_SITE_KEY (Cloudflare Pages →
+  // Settings → Environment variables for production; local .env for
+  // dev). The SECRET key is never used anywhere in this repo — Firebase
+  // manages it server-side; Muse never needs it.
+  // Skipped entirely in emulator mode (emulators do not enforce App
+  // Check) and when no site key is set: the app must keep working and
+  // fail safely instead of crashing. In local dev (vite dev,
+  // import.meta.env.DEV — false in production builds, so this branch
+  // can never run in production) use the App Check debug provider: the
+  // debug token printed in the browser console must be registered once
+  // in the Firebase console → App Check → Manage debug tokens.
+  const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+  const useEmulators = import.meta.env.VITE_USE_FIREBASE_EMULATORS === '1';
+  if (!useEmulators && recaptchaSiteKey) {
+    if (import.meta.env.DEV) {
+      (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    }
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } else if (!useEmulators && typeof console !== 'undefined') {
+    console.warn(
+      '[Eduvelto] App Check is OFF: VITE_RECAPTCHA_SITE_KEY is not set. ' +
+        'The app still works (Auth + rules enforce access); set the site key to enable attestation.',
+    );
+  }
   auth = getAuth(app);
   db = getFirestore(app);
   // Firebase Storage (29 Nov 2026, Digital Store complaints): buyers
