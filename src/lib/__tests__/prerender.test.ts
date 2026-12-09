@@ -46,7 +46,7 @@ import {
   rewriteInternalHrefs,
   safeJsonForInlineScript,
 } from '../../../scripts/prerender.mjs';
-import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../classLevels';
+import { CLASS_LEVELS, booksForClass, classFilterFromParam, matchesClassFilter, subjectsForClass } from '../classLevels';
 import { PRACTICE_GROUPS } from '../practiceGroupSeo';
 import { TOOLS_META } from '../toolsMeta';
 import { DICTIONARY_PRERENDER_LIMIT as TS_DICTIONARY_PRERENDER_LIMIT } from '../dictionary';
@@ -1022,5 +1022,76 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).not.toContain('/dictionary/color');
     expect(rendered).not.toContain('/dictionary/book');
+  });
+});
+
+describe('NCTB textbook payload + summary (Dec 2026)', () => {
+  const nctbDoc = {
+    id: 'nctb-c6-bangla-anandapath',
+    title: 'আনন্দপাঠ',
+    subject: 'বাংলা',
+    classLevel: 'Class 6',
+    board: 'Board of Intermediate and Secondary Education',
+    program: 'বাংলা',
+    department: 'বাংলা',
+    paperCode: 'NCTB-C6-BANGLA-ANANDAPATH',
+    sourceType: 'nctb-official',
+    sourceUrl: 'https://nctb.gov.bd/textbooks/class-6/anandapath.pdf',
+  };
+  const nctbBook = { ...nctbDoc, educationType: 'Class 8' };
+
+  it('normalizeBooksFixture carries sourceType/sourceUrl (and leaves them undefined when absent)', () => {
+    const { books } = normalizeBooksFixture([nctbDoc, { id: 'x', title: 'X' }]);
+    expect(books.find((b) => b.id === nctbDoc.id)?.sourceType).toBe('nctb-official');
+    expect(books.find((b) => b.id === nctbDoc.id)?.sourceUrl).toBe(
+      'https://nctb.gov.bd/textbooks/class-6/anandapath.pdf',
+    );
+    expect(books.find((b) => b.id === 'x')?.sourceType).toBeUndefined();
+  });
+
+  it('parseFirestoreRestDoc carries sourceType/sourceUrl', () => {
+    const doc = {
+      name: 'projects/eduvelto/databases/(default)/documents/books/nctb-c6-bangla-anandapath',
+      fields: {
+        title: { stringValue: 'আনন্দপাঠ' },
+        sourceType: { stringValue: 'nctb-official' },
+        sourceUrl: { stringValue: 'https://nctb.gov.bd/textbooks/class-6/anandapath.pdf' },
+      },
+    };
+    const parsed = parseFirestoreRestDoc(doc);
+    expect(parsed.sourceType).toBe('nctb-official');
+    expect(parsed.sourceUrl).toBe('https://nctb.gov.bd/textbooks/class-6/anandapath.pdf');
+  });
+
+  it('prerender-mirror buildBookSummary matches the TS one for NCTB books (bn + en)', () => {
+    for (const lang of ['bn', 'en'] as const) {
+      const mirror = buildBookSummary(nctbBook, lang);
+      const ts = buildBookSummaryTs(nctbBook, lang);
+      expect(mirror).toBe(ts);
+      expect(mirror).toContain('NCTB');
+      expect(mirror).not.toContain('সম্পূর্ণ ফ্রিতে পড়ুন');
+      expect(mirror).not.toContain('completely free in the Eduvelto digital library');
+    }
+  });
+
+  it('booksForClass returns Class 6/7 books under class-6-8 (and Class 8 still returns)', () => {
+    const def = CLASS_LEVELS.find((d) => d.slug === 'class-6-8');
+    expect(def).toBeDefined();
+    if (!def) throw new Error('class-6-8 def missing');
+    const c6 = { ...nctbBook, classLevel: 'Class 6' } as unknown as Book;
+    const c7 = { ...nctbBook, id: 'nctb-c7-x', classLevel: 'Class 7' } as unknown as Book;
+    const c8 = { ...nctbBook, id: 'ssc-x', classLevel: 'Class 8' } as unknown as Book;
+    const ssc = { ...nctbBook, id: 'ssc-y', educationType: 'SSC', classLevel: 'SSC' } as unknown as Book;
+    const got = booksForClass([c6, c7, c8, ssc], def);
+    expect(got.map((b) => b.id)).toEqual(['nctb-c6-bangla-anandapath', 'nctb-c7-x', 'ssc-x']);
+  });
+
+  it('matchesClassFilter / classFilterFromParam round-trip for level:class-6-8 and raw ?class=Class 6', () => {
+    expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 6' }, 'level:class-6-8')).toBe(true);
+    expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 7' }, 'level:class-6-8')).toBe(true);
+    expect(matchesClassFilter({ educationType: 'SSC', classLevel: 'SSC' }, 'level:class-6-8')).toBe(false);
+    expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 6' }, 'Class 6')).toBe(true);
+    expect(classFilterFromParam('level:class-6-8')).toBe('level:class-6-8');
+    expect(classFilterFromParam('Class 6')).toBe('Class 6');
   });
 });

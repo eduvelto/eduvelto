@@ -39,6 +39,7 @@ import { AlertBox, Button, Card, Chip, SkeletonCards } from '../components/ui';
 import AdSlot from '../components/AdSlot';
 import {
   getAllPublishedDirectoryCached,
+  isNctbBook,
   listPublishedBooksPage,
   listPublishedBooksPageById,
   sortBooks,
@@ -434,6 +435,7 @@ export default function LibraryPage() {
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                      {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
                       <Chip>{b.department}</Chip>
                       <Chip tone="outline">{b.classLevel}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
@@ -464,6 +466,7 @@ export default function LibraryPage() {
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                      {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
                       <Chip>{b.department}</Chip>
                       <Chip tone="outline">{b.classLevel}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}

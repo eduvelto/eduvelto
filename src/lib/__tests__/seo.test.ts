@@ -3072,3 +3072,42 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     expect(THIN_DICTIONARY_WORD_COUNT).toBe(4886);
   });
 });
+
+describe('NCTB textbook SEO (Dec 2026)', () => {
+  const nctbBook = {
+    id: 'nctb-c6-bangla-anandapath',
+    title: 'আনন্দপাঠ',
+    subject: 'বাংলা',
+    classLevel: 'Class 6',
+    board: 'Board of Intermediate and Secondary Education',
+    program: 'বাংলা',
+    department: 'বাংলা',
+    paperCode: 'NCTB-C6-BANGLA-ANANDAPATH',
+    sourceType: 'nctb-official',
+  };
+
+  it('buildBookSummary never says "read free in the library" for an NCTB book', () => {
+    const bn = buildBookSummary(nctbBook, 'bn');
+    expect(bn).toContain('NCTB');
+    expect(bn).toContain('NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন');
+    expect(bn).not.toContain('সম্পূর্ণ ফ্রিতে পড়ুন');
+    const en = buildBookSummary(nctbBook, 'en');
+    expect(en).toContain('cannot be read on Eduvelto');
+    expect(en).not.toContain('completely free in the Eduvelto digital library');
+  });
+
+  it('bookSeoData description is the NCTB variant', () => {
+    const bn = bookSeoData(nctbBook, 'bn');
+    expect(bn.description).toContain('NCTB পাঠ্যবই');
+    expect(bn.description).not.toContain('সম্পূর্ণ ফ্রি');
+    const en = bookSeoData(nctbBook, 'en');
+    expect(en.description).toContain('NCTB textbook');
+    expect(en.description).not.toContain('completely free');
+  });
+
+  it('a question-bank book keeps the existing summary/description', () => {
+    const qb = { ...nctbBook, id: 'ssc-x', sourceType: 'original-eduvelto' };
+    expect(buildBookSummary(qb, 'bn')).toContain('সম্পূর্ণ ফ্রিতে পড়ুন');
+    expect(bookSeoData(qb, 'bn').description).toContain('সম্পূর্ণ ফ্রি');
+  });
+});

@@ -53,6 +53,11 @@ export interface PayloadBook {
   credit?: number | null;
   marks?: number | null;
   hasPdf?: boolean;
+  // NCTB textbook listing (Dec 2026): carried so a prerendered/direct
+  // load shows the official-download card. Optional — older payloads
+  // without them hydrate to '' (see hydrateBook).
+  sourceType?: string;
+  sourceUrl?: string;
 }
 
 /** A chapter as carried in the payload: the full Chapter shape
@@ -285,8 +290,8 @@ export function hydrateBook(p: PayloadBook): Book {
     department: p.department ?? '',
     departments: [],
     subject: p.subject ?? '',
-    sourceType: '',
-    sourceUrl: '',
+    sourceType: p.sourceType ?? '',
+    sourceUrl: p.sourceUrl ?? '',
     language: '',
     bilingual: p.bilingual ?? false,
     questionCount: p.questionCount ?? 0,

@@ -29,6 +29,8 @@ export type PrerenderBook = {
   credit?: number;
   marks?: number;
   hasPdf?: boolean;
+  sourceType?: string;
+  sourceUrl?: string;
 };
 
 export type PrerenderChapter = {

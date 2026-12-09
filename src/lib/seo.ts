@@ -6197,6 +6197,9 @@ export type BookSeoDoc = {
   paperCode?: string;
   chapterCount?: number;
   questionCount?: number;
+  /** 'nctb-official' for NCTB textbook listings (metadata only — the
+   *  official PDF lives on nctb.gov.bd). Absent on question banks. */
+  sourceType?: string;
 };
 
 export function bookSeoData(
@@ -6212,9 +6215,13 @@ export function bookSeoData(
   if (book.program) parts.push(book.program);
   if (book.paperCode) parts.push(`Code ${book.paperCode}`);
   const description =
-    lang === 'bn'
-      ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — সম্পূর্ণ ফ্রি।`
-      : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — completely free.`;
+    book.sourceType === 'nctb-official'
+      ? lang === 'bn'
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}NCTB পাঠ্যবই — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}An NCTB textbook — download the official PDF free from NCTB’s website.`
+      : lang === 'bn'
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — সম্পূর্ণ ফ্রি।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — completely free.`;
   const canonical = canonicalUrl(path, lang);
   const jsonLd: unknown[] = [
     ORGANIZATION_JSON_LD,
@@ -6264,6 +6271,18 @@ export function buildBookSummary(book: BookSeoDoc, lang: SupportedLang = 'bn'): 
   if (book.program) facts.push(book.program);
   if (book.department && book.department !== book.subject) facts.push(book.department);
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${book.paperCode}` : `Code ${book.paperCode}`);
+  // NCTB textbook listing (Dec 2026): never "read free in the library" —
+  // the book cannot be read on Eduvelto; the official PDF is downloaded
+  // free from NCTB's website. Keep in sync with the plain-JS mirror in
+  // scripts/prerender.mjs (buildBookSummary).
+  if (book.sourceType === 'nctb-official') {
+    if (lang === 'bn') {
+      const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
+      return `${lead}এই NCTB পাঠ্যবইটি Eduvelto-তে পড়া যায় না — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`;
+    }
+    const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
+    return `${lead}This NCTB textbook cannot be read on Eduvelto — download the official PDF free from NCTB’s website.`;
+  }
   // No chapter/question counts (owner no-numbers rule, 1 Dec 2026).
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;

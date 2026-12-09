@@ -650,6 +650,11 @@ async function writeBook(book, log) {
     classLevel: book.yearLabel, department: book.department, departments: book.departments,
     subject: book.department, paperCode: book.code, paperTitle: book.title,
     bookId: book.bookId, title: book.title,
+    // Dec 2026 (NCTB listing §1.2a): directory docs carry sourceType so
+    // Library search cards can show the NCTB badge. Question packs are
+    // always 'original-eduvelto' (see the book doc at :596); NCTB
+    // directory docs are written by scripts/import-nctb-metadata.mjs.
+    sourceType: 'original-eduvelto',
     stream: cascade.stream, level: cascade.level, group: cascade.group,
     reviewStatus: 'Under Review', createdAt: now, updatedAt: now,
   };

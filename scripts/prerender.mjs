@@ -1346,6 +1346,10 @@ export function normalizeBooksFixture(data) {
       // direct loads never show the viewer (client-side nav worked
       // because the live fetch path picks it up in content.ts toBook).
       hasPdf: typeof doc.hasPdf === 'boolean' ? doc.hasPdf : undefined,
+      // Dec 2026 (NCTB listing): the official-download card needs
+      // sourceType/sourceUrl on direct loads too — same trap as hasPdf.
+      sourceType: typeof doc.sourceType === 'string' ? doc.sourceType : undefined,
+      sourceUrl: typeof doc.sourceUrl === 'string' ? doc.sourceUrl : undefined,
     });
   }
   books.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -1395,6 +1399,10 @@ export function parseFirestoreRestDoc(doc) {
     // REST loader must also carry hasPdf or toPayloadBook can never
     // see it on the production (Firestore) path.
     hasPdf: restBool(fields, 'hasPdf'),
+    // Dec 2026 (NCTB listing): same trap as hasPdf — the official-
+    // download card needs sourceType/sourceUrl on the live path too.
+    sourceType: restString(fields, 'sourceType'),
+    sourceUrl: restString(fields, 'sourceUrl'),
   };
 }
 
@@ -1715,6 +1723,18 @@ export function buildBookSummary(book, lang) {
   if (book.program) facts.push(book.program);
   if (book.department && book.department !== book.subject) facts.push(book.department);
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${book.paperCode}` : `Code ${book.paperCode}`);
+  // Dec 2026 (NCTB listing): mirror of the TS branch in src/lib/seo.ts
+  // buildBookSummary — keep both in sync. Never "read free in the
+  // library" for an NCTB book: the official PDF is downloaded free
+  // from NCTB's website.
+  if (book.sourceType === 'nctb-official') {
+    if (lang === 'bn') {
+      const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
+      return `${lead}এই NCTB পাঠ্যবইটি Eduvelto-তে পড়া যায় না — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`;
+    }
+    const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
+    return `${lead}This NCTB textbook cannot be read on Eduvelto — download the official PDF free from NCTB’s website.`;
+  }
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
     return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।`;
@@ -1833,6 +1853,10 @@ export function toPayloadBook(book) {
     // viewer on any of the 170 books (client-side nav worked because
     // the live fetch path carries it via content.ts toBook).
     hasPdf: book.hasPdf ?? false,
+    // Dec 2026 (NCTB listing): the official-download card needs these
+    // on direct loads too — same trap as hasPdf.
+    sourceType: book.sourceType,
+    sourceUrl: book.sourceUrl,
   };
 }
 

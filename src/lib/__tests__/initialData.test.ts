@@ -345,3 +345,40 @@ describe('prerender-built payloads pass the reader (shared shape)', () => {
     expect(mod.readHomePayload()).toBeNull();
   });
 });
+
+describe('hydrateBook carries NCTB sourceType/sourceUrl (Dec 2026)', () => {
+  it('a payload built from an NCTB doc hydrates to a Book carrying them', async () => {
+    const { books } = normalizeBooksFixture([
+      {
+        id: 'nctb-c6-bangla-anandapath',
+        title: 'আনন্দপাঠ',
+        subject: 'বাংলা',
+        classLevel: 'Class 6',
+        sourceType: 'nctb-official',
+        sourceUrl: 'https://nctb.gov.bd/textbooks/class-6/anandapath.pdf',
+      },
+    ]);
+    const book = books[0];
+    expect(book).toBeDefined();
+    if (!book) throw new Error('fixture book missing');
+    const payload = buildBookPayload('/bn/books/nctb-c6-bangla-anandapath', book, []);
+    setupDom({ pathname: '/bn/books/nctb-c6-bangla-anandapath', jsonText: JSON.stringify(payload) });
+    const mod = await loadReader();
+    const got = mod.takeBookInitialData('nctb-c6-bangla-anandapath');
+    expect(got?.book.sourceType).toBe('nctb-official');
+    expect(got?.book.sourceUrl).toBe('https://nctb.gov.bd/textbooks/class-6/anandapath.pdf');
+  });
+
+  it('a payload without them hydrates to empty strings (old payloads keep working)', async () => {
+    const { books } = normalizeBooksFixture([{ id: 'x-1', title: 'X' }]);
+    const book = books[0];
+    expect(book).toBeDefined();
+    if (!book) throw new Error('fixture book missing');
+    const payload = buildBookPayload('/bn/books/x-1', book, []);
+    setupDom({ pathname: '/bn/books/x-1', jsonText: JSON.stringify(payload) });
+    const mod = await loadReader();
+    const got = mod.takeBookInitialData('x-1');
+    expect(got?.book.sourceType).toBe('');
+    expect(got?.book.sourceUrl).toBe('');
+  });
+});

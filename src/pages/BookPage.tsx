@@ -7,7 +7,7 @@ import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import AdSlot from '../components/AdSlot';
 import { AlertBox, Card, Chip, Skeleton, SkeletonCards } from '../components/ui';
-import { getPublishedBook, listPublishedChapters, type Book, type Chapter } from '../lib/content';
+import { getPublishedBook, listPublishedChapters, isNctbBook, type Book, type Chapter } from '../lib/content';
 import { takeBookInitialData } from '../lib/initialData';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -118,6 +118,7 @@ export default function BookPage() {
         <>
           <Card style={{ marginBottom: 24, borderTop: '4px solid #D9A441' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {isNctbBook(book) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
               <Chip>{book.department}</Chip>
               <Chip tone="outline">{book.classLevel}</Chip>
               <Chip tone="outline">{t({ bn: `কোড ${book.paperCode}`, en: `Code ${book.paperCode}` })}</Chip>
@@ -133,6 +134,22 @@ export default function BookPage() {
             <p style={{ margin: '12px 0 0', fontSize: 15, lineHeight: 1.7 }}>
               {buildBookSummary(book, lang)}
             </p>
+            {isNctbBook(book) ? (
+              <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
+                <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
+                  {t({ bn: 'অফিসিয়াল NCTB PDF', en: 'Official NCTB PDF' })}
+                </p>
+                <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7 }}>
+                  {t({
+                    bn: 'এই পাঠ্যবইটি Eduvelto-তে পড়া যায় না — PDF ফাইলটি অনেক বড়। NCTB-র অফিসিয়াল ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।',
+                    en: 'This textbook cannot be read inside Eduvelto — the PDF file is too large. Download it free from NCTB’s official website.',
+                  })}
+                </p>
+                <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+                  {t({ bn: 'nctb.gov.bd থেকে ডাউনলোড করুন ↗', en: 'Download from nctb.gov.bd ↗' })}
+                </a>
+              </Card>
+            ) : null}
           </Card>
           {/* Library pilot (4 Dec 2026): free last-moment section
               (topic-wise) then the read-only book PDF viewer — both
@@ -146,6 +163,19 @@ export default function BookPage() {
           {/* 28 Nov 2026 (completeness audit): the "Buy Printed
               Hardcopy" affiliate slot is hidden — it only ever showed
               a "coming soon" placeholder (no affiliate URL set). */}
+          {/* NCTB textbook (Dec 2026): an NCTB book never has lessons
+              on Eduvelto — the "no lessons yet" / sign-in-to-read
+              messages would both be false, so the whole Lessons
+              section is replaced by one honest line. */}
+          {isNctbBook(book) ? (
+            <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 15 }}>
+              {t({
+                bn: 'এই বইয়ের কোনো পাঠ Eduvelto-তে নেই — উপরের অফিসিয়াল লিংক থেকে PDF ডাউনলোড করে পড়ুন।',
+                en: 'This book has no lessons on Eduvelto — download the PDF from the official link above to read it.',
+              })}
+            </p>
+          ) : (
+            <>
           <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '0 0 12px' }}>
             {t({ bn: 'পাঠসমূহ', en: 'Lessons' })}
           </h2>
@@ -207,6 +237,8 @@ export default function BookPage() {
               </p>
             </Card>
           ) : null}
+            </>
+          )}
         </>
       ) : null}
     </PageShell>

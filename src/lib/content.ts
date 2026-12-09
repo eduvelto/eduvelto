@@ -126,6 +126,12 @@ export interface DirectoryRow {
   bookId: string;
   title: string;
   reviewStatus: string;
+  /** Source of the book: 'original-eduvelto' for question banks,
+   *  'nctb-official' for NCTB textbook listings (metadata only — the
+   *  official PDF lives on nctb.gov.bd). Added Dec 2026 for the NCTB
+   *  listing (§1.2a); absent on older directory docs, which render
+   *  exactly as before (no badge). */
+  sourceType?: string;
   /** Cascading-filter fields — loader-stored, optional; see Book.stream. */
   stream?: 'general' | 'madrasa' | 'technical' | 'higher';
   level?: string;
@@ -162,6 +168,15 @@ function toBook(id: string, d: Record<string, unknown>): Book {
     level: typeof d.level === 'string' ? d.level : undefined,
     group: typeof d.group === 'string' ? d.group : undefined,
   };
+}
+
+/** NCTB textbook listing: metadata only, no embedded PDF — the
+ *  official PDF lives on nctb.gov.bd and is reached via sourceUrl.
+ *  The only other live sourceType value is 'original-eduvelto'
+ *  (question banks). */
+export const NCTB_SOURCE_TYPE = 'nctb-official';
+export function isNctbBook(book: { sourceType?: string }): boolean {
+  return book.sourceType === NCTB_SOURCE_TYPE;
 }
 
 function toChapter(id: string, d: Record<string, unknown>): Chapter {
@@ -211,6 +226,7 @@ function toDirectoryRow(id: string, d: Record<string, unknown>): DirectoryRow {
     bookId: (d.bookId as string) ?? '',
     title: (d.title as string) ?? '',
     reviewStatus: (d.reviewStatus as string) ?? '',
+    sourceType: typeof d.sourceType === 'string' ? d.sourceType : undefined,
     stream: typeof d.stream === 'string' ? (d.stream as DirectoryRow['stream']) : undefined,
     level: typeof d.level === 'string' ? d.level : undefined,
     group: typeof d.group === 'string' ? d.group : undefined,

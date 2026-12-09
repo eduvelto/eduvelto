@@ -12,9 +12,11 @@
 // HONESTY: the level definitions carry the LIVE mapping (educationType +
 // classLevel values) used to filter books/quizzes. Class 6–8 now has 12
 // Class 8 books in the library (imported Dec 2026), so its `educationType`
-// is 'Class 8' and its dashboard shows those books. Classes 6–7 still have
-// no books — the level filter matches only classLevel 'Class 8', never
-// fake books, subjects, chapters or progress. Counts are always computed
+// is 'Class 8' and its dashboard shows those books. Classes 6–7 are real
+// classLevel values too (NCTB textbooks, Dec 2026) — the level filter
+// matches 'Class 6', 'Class 7' and 'Class 8'; there are no NCTB books in
+// the database yet, so the level shows the existing honest empty state
+// until the official list arrives. Counts are always computed
 // from the live fetched books, never hard-coded.
 // (Classes 1–5 were removed from the platform 27 Nov 2026, owner order —
 // see git history. The green #15803D accent belonged to that level.)
@@ -62,7 +64,12 @@ export const CLASS_LEVELS: ClassLevelDef[] = [
     accentSoft: '#E7EDFC',
     accentDeep: '#1E3A8A',
     educationType: 'Class 8',
-    classLevels: ['Class 8'],
+    // NCTB textbooks (Dec 2026): Classes 6–7 are real classLevel values
+    // now; Class 8 question banks keep classLevel 'Class 8'. The level
+    // filter maps a multi-value level to educationType only, so all three
+    // classes list together under শ্রেণি ৬–৮; dashboards pick them up via
+    // booksForClass with no other change.
+    classLevels: ['Class 6', 'Class 7', 'Class 8'],
   },
   {
     slug: 'class-9-10',
