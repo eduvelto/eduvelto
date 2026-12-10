@@ -12,6 +12,7 @@
 // photo is never changed, and pages can still be edited after the first export.
 // 100% in-browser; nothing is uploaded.
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { isNativeApp, nativeScanToFiles } from '../../lib/appNativeScanner';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -139,6 +140,56 @@ interface ScanPage extends PdfImageInput {
 }
 
 let pageSeq = 0;
+
+/** v0.2.6 — shared scan session (app only). The scanner page and the
+ *  dedicated camera route (/app/scan/camera) are separate routes, so
+ *  each mounts its own ScanToPdfTool — but the owner wants the pages
+ *  captured on the camera page to still be there when he comes back
+ *  to the scanner. The session holds the pages in memory (plus a
+ *  best-effort sessionStorage copy, so a reload keeps them too) and
+ *  any instance with shareSession=true hydrates from it on mount and
+ *  writes back on every change + on unmount. The website tool never
+ *  opts in, so its behaviour is untouched. */
+let scanSessionPages: ScanPage[] = [];
+const SCAN_SESSION_KEY = 'eduvelto-scan-session-v026';
+export function getScanSessionPages(): ScanPage[] {
+  return [...scanSessionPages];
+}
+export function setScanSessionPages(pages: ScanPage[]): void {
+  scanSessionPages = [...pages];
+  try {
+    if (typeof window === 'undefined') return;
+    const raw = JSON.stringify(scanSessionPages);
+    if (raw.length < 4_000_000) window.sessionStorage.setItem(SCAN_SESSION_KEY, raw);
+    else window.sessionStorage.removeItem(SCAN_SESSION_KEY);
+  } catch {
+    // Storage full/unavailable — memory still holds the pages.
+  }
+}
+export function clearScanSessionPages(): void {
+  scanSessionPages = [];
+  try {
+    if (typeof window !== 'undefined') window.sessionStorage.removeItem(SCAN_SESSION_KEY);
+  } catch {
+    // Ignore — memory is already cleared.
+  }
+}
+function loadScanSessionPages(): ScanPage[] {
+  if (scanSessionPages.length > 0) return [...scanSessionPages];
+  try {
+    if (typeof window === 'undefined') return [];
+    const raw = window.sessionStorage.getItem(SCAN_SESSION_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as ScanPage[];
+    if (!Array.isArray(parsed)) return [];
+    scanSessionPages = parsed.filter(
+      (p) => p && typeof p.id === 'string' && typeof p.dataUrl === 'string',
+    );
+    return [...scanSessionPages];
+  } catch {
+    return [];
+  }
+}
 
 /** Largest corner drift between two normalised quads (0..~1.4). Pure —
  *  shared by the stability check and the v0.2.5 auto-capture re-arm. */
@@ -522,9 +573,48 @@ export function ScanToPdfTool({
    * (the app page carries its own header), shorter viewfinder, so the
    * auto-capture row, filmstrip and Done button fit a 390×844 phone. */
   compact = false,
-}: { autoStartCamera?: boolean; compact?: boolean } = {}) {
+  /** v0.2.6 (owner 10 Dec 16:58): the camera must open on a SEPARATE
+   *  page, like the native camera — NOT embedded inside the scanner
+   *  page. With hideCamera the scanner page shows no viewfinder at
+   *  all, only the entry points: the native ML Kit scanner (primary,
+   *  its own full-screen native screen) and the "Open camera" link to
+   *  the dedicated full-screen camera route (cameraLink). The website
+   *  tool never passes this — its embedded camera is unchanged. */
+  hideCamera = false,
+  /** v0.2.6: the dedicated camera route renders only the capture UI
+   *  (taller viewfinder, capture/stop, filmstrip, Done) — no export
+   *  options; Done returns to the scanner via onDoneCapture. */
+  cameraOnly = false,
+  /** v0.2.6: share captured pages with the other app scan route
+   *  through the module session (see above). App only. */
+  shareSession = false,
+  /** v0.2.6: path of the dedicated camera route (hideCamera mode). */
+  cameraLink,
+  /** v0.2.6: cameraOnly Done action — returns to the scanner page. */
+  onDoneCapture,
+}: {
+  autoStartCamera?: boolean;
+  compact?: boolean;
+  hideCamera?: boolean;
+  cameraOnly?: boolean;
+  shareSession?: boolean;
+  cameraLink?: string;
+  onDoneCapture?: () => void;
+} = {}) {
   const { t, lang } = useLanguage();
-  const [pages, setPages] = useState<ScanPage[]>([]);
+  // v0.2.6: app scan routes hydrate from the shared session (pages
+  // captured on the camera route are already here when the scanner
+  // page mounts). pageSeq is bumped past any hydrated id so new
+  // captures never reuse an id from the other route's instance.
+  const [pages, setPages] = useState<ScanPage[]>(() => {
+    if (!shareSession) return [];
+    const saved = loadScanSessionPages();
+    for (const p of saved) {
+      const m = /-(\d+)$/.exec(p.id);
+      if (m) pageSeq = Math.max(pageSeq, Number(m[1]));
+    }
+    return saved;
+  });
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [nativeBusy, setNativeBusy] = useState(false);
@@ -602,9 +692,12 @@ export function ScanToPdfTool({
 
   // v0.2.4: keep the toast's page-number mirror in sync (capturePage
   // reads this ref because the vision loop holds a stale closure).
+  // v0.2.6: and write the pages back to the shared session, so the
+  // other app scan route picks them up (deletes included).
   useEffect(() => {
     pagesCountRef.current = pages.length;
-  }, [pages]);
+    if (shareSession) setScanSessionPages(pages);
+  }, [pages, shareSession]);
 
   // v0.2.4: the "Page N saved" toast dismisses itself after ~2 s.
   useEffect(() => {
@@ -1029,11 +1122,13 @@ export function ScanToPdfTool({
     setReviewMode(true);
   }
 
-  /** Back to the camera to keep scanning more pages. */
+  /** Back to the camera to keep scanning more pages. v0.2.6: on the
+   *  scanner page (hideCamera) there is no embedded camera to return
+   *  to — review just closes back to the scanner's entry panel. */
   function exitReview(): void {
     setEditingId(null);
     setReviewMode(false);
-    void startCamera();
+    if (!hideCamera) void startCamera();
   }
 
   /** Tapping a filmstrip thumbnail opens that page for review/edit. */
@@ -1190,12 +1285,44 @@ export function ScanToPdfTool({
   // v0.2.4 — capture screen (camera + filmstrip + Done) vs review
   // screen (pages list + editor/export in the camera's place).
   // v0.2.4 — capture screen (camera + filmstrip + Done).
+  // v0.2.6: hideCamera (scanner page) shows NO viewfinder — only the
+  // entry panel (native scanner + Open camera link). The camera lives
+  // on its own route; this instance never starts the web camera.
   const captureBlock = (
           <div>
+            {hideCamera ? (
+              <div style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '18px 16px', background: 'var(--surface)' }}>
+                <p style={{ margin: '0 0 4px', fontSize: 16, fontWeight: 800 }}>
+                  {t({ bn: 'পাতা স্ক্যান করুন', en: 'Scan a page' })}
+                </p>
+                <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: 'var(--muted, #64748b)' }}>
+                  {t({ bn: 'ক্যামেরা নিজের পাতায় খুলবে — ফোনের ক্যামেরা অ্যাপের মতো। একের পর এক পাতা স্ক্যান করুন, তারপর এখানে ফিরে PDF বানান।', en: 'The camera opens on its own screen — like your phone’s camera app. Scan page after page, then come back here to make the PDF.' })}
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {isNativeApp() ? (
+                    <button type="button" style={{ ...doneButtonStyle, minHeight: 48, textAlign: 'center' }} onClick={() => void scanWithNativeCamera()} disabled={nativeBusy}>
+                      {nativeBusy
+                        ? t({ bn: 'স্ক্যানার খুলছে…', en: 'Opening scanner…' })
+                        : t({ bn: 'নেটিভ স্ক্যানার দিয়ে স্ক্যান করুন', en: 'Scan with native scanner' })}
+                    </button>
+                  ) : null}
+                  {cameraLink ? (
+                    <Link to={cameraLink} style={{ ...smallButtonStyle, minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+                      {t({ bn: 'ক্যামেরা খুলুন', en: 'Open camera' })}
+                    </Link>
+                  ) : null}
+                </div>
+                {captureToast ? (
+                  <div key={`toast-${captureToast.key}`} className="ev-scan-toast" role="status" style={{ position: 'static', marginTop: 12 }}>
+                    {captureToast.message}
+                  </div>
+                ) : null}
+              </div>
+            ) : (
             <div style={{ position: 'relative', border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden', background: '#000000' }}>
               {cameraOn ? (
                 <>
-                  <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: compact ? 300 : 360, objectFit: 'contain' }} />
+                  <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: cameraOnly ? 560 : compact ? 300 : 360, objectFit: 'contain' }} />
                   <canvas ref={overlayRef} aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
                 </>
               ) : (
@@ -1210,6 +1337,8 @@ export function ScanToPdfTool({
                 </div>
               ) : null}
             </div>
+            )}
+            {hideCamera ? null : (
             <ButtonRow>
               {cameraOn ? (
                 <>
@@ -1235,6 +1364,7 @@ export function ScanToPdfTool({
                 </>
               )}
             </ButtonRow>
+            )}
             {cameraError ? <p style={errorStyle} role="alert">{cameraError}</p> : null}
             {cameraOn ? (
               <p style={noteStyle}>
@@ -1251,7 +1381,11 @@ export function ScanToPdfTool({
                   <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>
                     {t({ bn: `${pages.length} পাতা · একটি PDF`, en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} · one PDF` })}
                   </p>
-                  <button type="button" style={doneButtonStyle} onClick={enterReview}>
+                  {/* v0.2.6: on the dedicated camera route, Done returns to
+                      the scanner page (pages travel via the shared
+                      session) instead of opening review here — the
+                      review/export step lives on the scanner page. */}
+                  <button type="button" style={doneButtonStyle} onClick={cameraOnly && onDoneCapture ? onDoneCapture : enterReview}>
                     {t({ bn: `সম্পন্ন (${pages.length} পাতা)`, en: `Done (${pages.length} ${pages.length === 1 ? 'page' : 'pages'})` })}
                   </button>
                 </div>
@@ -1306,7 +1440,9 @@ export function ScanToPdfTool({
     <div ref={reviewRef}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <button type="button" style={smallButtonStyle} onClick={exitReview}>
-          {t({ bn: '← ক্যামেরায় ফিরুন', en: '← Back to camera' })}
+          {hideCamera
+            ? t({ bn: '← স্ক্যানারে ফিরুন', en: '← Back to scanner' })
+            : t({ bn: '← ক্যামেরায় ফিরুন', en: '← Back to camera' })}
         </button>
         <span style={{ fontSize: 14, fontWeight: 700 }}>
           {t({ bn: `${pages.length} পাতা · একটি PDF`, en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} · one PDF` })}
@@ -1319,6 +1455,23 @@ export function ScanToPdfTool({
       )}
     </div>
   );
+
+  // v0.2.6: the dedicated camera route is capture-only — the
+  // viewfinder + filmstrip + Done, no options column and no export
+  // step (Done returns to the scanner page, where review/export
+  // live). Review (via a thumbnail tap) still works here, with its
+  // own pages list + editor.
+  if (cameraOnly) {
+    return (
+      <section className="ev-card" style={{ marginTop: 12, padding: '12px' }}>
+        <style>{SCAN_CAPTURE_CSS}</style>
+        {reviewMode ? reviewBlock : captureBlock}
+        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {progress ? <p style={noteStyle} role="status">{progress}</p> : null}
+        {!reviewMode ? pagesList : null}
+      </section>
+    );
+  }
 
   return (
     <section className="ev-card" style={compact ? { marginTop: 12, padding: '12px' } : { marginTop: 16, padding: '18px 16px' }}>

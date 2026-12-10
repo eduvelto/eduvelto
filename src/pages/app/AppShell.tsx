@@ -43,6 +43,7 @@ function prefetchAppChunks(): void {
   const warm = (p: Promise<unknown>) => p.catch(() => undefined);
   void warm(import('./AppDictionaryPage'));
   void warm(import('./AppScannerPage'));
+  void warm(import('./AppScanCameraPage'));
   void warm(import('./AppToolsPage'));
   void warm(import('./AppFilesPage'));
   void warm(import('./AppStudioPage'));

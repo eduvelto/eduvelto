@@ -89,9 +89,15 @@ export default function AppScannerPage() {
           same camera/quad/PDF pipeline, app purple/blue presentation.
           v0.2.4 compact: no website hero, shorter viewfinder, filmstrip
           + Done on the camera screen — everything fits a 390×844 phone
-          above the bottom nav. */}
+          above the bottom nav.
+          v0.2.6 (owner 10 Dec 16:58): NO embedded viewfinder here any
+          more — the camera must open on a SEPARATE page, like the
+          native camera. hideCamera shows only the entry panel (native
+          ML Kit scanner first, "Open camera" to the dedicated
+          full-screen camera route); captured pages travel back here
+          through the shared scan session. */}
       <div className="app-tool" style={{ marginTop: 14 }}>
-        <ScanToPdfTool autoStartCamera compact />
+        <ScanToPdfTool compact hideCamera shareSession cameraLink="/app/scan/camera" />
       </div>
     </div>
   );

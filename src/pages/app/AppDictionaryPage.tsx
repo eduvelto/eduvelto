@@ -12,6 +12,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { dictionarySlug, dictionaryWordBySlug, type DictionaryWord } from '../../lib/dictionary';
+import SEARCH_INDEX from '../../lib/dictionary/search-index.json';
+import { searchDictionaryIndex, type SearchIndexEntry, type SearchResult } from '../../lib/dictionarySearch';
 import { verifiedWordOfDayForDate } from '../../lib/dictionaryWordOfDay';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
@@ -38,6 +40,8 @@ function speak(word: string, lang: string, slow: boolean): void {
 export default function AppDictionaryPage() {
   const [params] = useSearchParams();
   const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [tab, setTab] = useState<(typeof TABS)[number]>('EN→BN');
   const [entry, setEntry] = useState<DictionaryWord | undefined>(undefined);
   const [notFound, setNotFound] = useState('');
@@ -46,6 +50,49 @@ export default function AppDictionaryPage() {
   const [voiceNote, setVoiceNote] = useState(false);
   const [savedWords, setSavedWords] = useState<string[]>([]);
   const [historyWords, setHistoryWords] = useState<string[]>([]);
+
+  // v0.2.6 (owner 10 Dec 16:58): live prefix suggestions under the
+  // search box — one word per line, word + short Bangla gloss, tap to
+  // open. Debounced 150 ms; exact + prefix matches only, from the
+  // real 6,795-word compact index (same engine as the website
+  // dictionary search). Suggestions stay open while typing and close
+  // on select / submit.
+  useEffect(() => {
+    const q = query.trim();
+    if (q === '') {
+      setDebouncedQuery('');
+      setSuggestOpen(false);
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setDebouncedQuery(q);
+      setSuggestOpen(true);
+    }, 150);
+    return () => window.clearTimeout(id);
+  }, [query]);
+
+  const suggestions: SearchResult[] = useMemo(() => {
+    const q = debouncedQuery.trim().toLowerCase();
+    if (q === '' || tab !== 'EN→BN') return [];
+    const index = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
+    return searchDictionaryIndex(q, index, { limit: 8 }).filter(
+      (r) => r.kind === 'exact' || r.kind === 'prefix',
+    );
+  }, [debouncedQuery, tab]);
+
+  function openSuggestion(word: string): void {
+    setSuggestOpen(false);
+    setDebouncedQuery('');
+    setQuery(word);
+    const found = dictionaryWordBySlug(dictionarySlug(word.toLowerCase()));
+    if (found) {
+      setEntry(found);
+      setNotFound('');
+    } else {
+      setEntry(undefined);
+      setNotFound(word);
+    }
+  }
 
   const wotd = useMemo(() => {
     const word = verifiedWordOfDayForDate(new Date());
@@ -82,6 +129,7 @@ export default function AppDictionaryPage() {
 
   function submitSearch(e: React.FormEvent): void {
     e.preventDefault();
+    setSuggestOpen(false);
     const q = query.trim();
     if (!q) return;
     const found = dictionaryWordBySlug(dictionarySlug(q.toLowerCase()));
@@ -220,6 +268,31 @@ export default function AppDictionaryPage() {
           </svg>
         </Link>
       </form>
+      {/* v0.2.6: live suggestions, one word per line under the box. */}
+      {suggestOpen && suggestions.length > 0 ? (
+        <ul
+          role="listbox"
+          aria-label="Word suggestions"
+          style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, overflow: 'hidden' }}
+        >
+          {suggestions.map(({ entry: hit }) => (
+            <li key={hit.w} style={{ borderBottom: `1px solid ${APP_COLORS.border}` }}>
+              <button
+                type="button"
+                role="option"
+                aria-selected="false"
+                onClick={() => openSuggestion(hit.w)}
+                style={{ display: 'flex', alignItems: 'baseline', gap: 8, width: '100%', padding: '12px 14px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', minHeight: 44 }}
+              >
+                <span style={{ fontSize: 15, fontWeight: 800, color: APP_COLORS.ink, textTransform: 'capitalize' }}>{hit.w}</span>
+                <span style={{ fontSize: 13, color: APP_COLORS.muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {hit.bn.split(';')[0].trim()}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {voiceNote ? <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>Voice search is coming soon.</div> : null}
 
       {/* Tabs — only EN→BN is live; the rest are coming soon */}

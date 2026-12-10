@@ -51,6 +51,7 @@ const ClassIndexPage = lazy(() => import('./pages/ClassIndexPage'));
 const AppShell = lazy(() => import('./pages/app/AppShell'));
 const AppHomePage = lazy(() => import('./pages/app/AppHomePage'));
 const AppScannerPage = lazy(() => import('./pages/app/AppScannerPage'));
+const AppScanCameraPage = lazy(() => import('./pages/app/AppScanCameraPage'));
 const AppDictionaryPage = lazy(() => import('./pages/app/AppDictionaryPage'));
 const AppToolsPage = lazy(() => import('./pages/app/AppToolsPage'));
 const AppToolPage = lazy(() => import('./pages/app/AppToolPage'));
@@ -1843,6 +1844,10 @@ export default function App() {
         <Route path="/app" element={<AppShell />}>
           <Route index element={<AppHomePage />} />
           <Route path="scanner" element={<AppScannerPage />} />
+          {/* v0.2.6 (owner 10 Dec 16:58): the camera opens on its own
+              page, like the native camera — never embedded in the
+              scanner page. */}
+          <Route path="scan/camera" element={<AppScanCameraPage />} />
           <Route path="dictionary" element={<AppDictionaryPage />} />
           <Route path="tools" element={<AppToolsPage />} />
           <Route path="tools/:slug" element={<AppToolPage />} />
