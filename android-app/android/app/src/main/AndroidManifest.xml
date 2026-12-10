@@ -61,6 +61,16 @@
          without it). Declared here so @capacitor/push-notifications can
          request it; on Android 12 and below it is granted at install. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Camera: the app opens on the Doc Scanner (10 Dec 2026), whose
+         capture uses getUserMedia in the WebView. Capacitor requests this
+         at runtime when the scanner opens; the app works fully from the
+         gallery without it. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Camera hardware is optional: devices without a camera can still
+         install and use the gallery/upload path. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <!-- DownloadManager writing to public Downloads needs this only on
          Android 9 and below (scoped storage covers 10+). -->
     <uses-permission

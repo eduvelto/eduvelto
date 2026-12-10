@@ -19,7 +19,12 @@ const config: CapacitorConfig = {
   server: {
     // Load the live production site. The app has no bundled content
     // beyond the www/ fallback page.
-    url: 'https://eduvelto.com',
+    // Start URL is the Doc Scanner (10 Dec 2026, owner order "apps ta
+    // ready kore daw"): the app plan makes Doc Scanner the first/main
+    // section and the app opens straight on it. The site's own header/nav
+    // still reaches Tools / Spoken / Dictionary; Job / Admission / News
+    // stay web-only by the owner's decision and are reachable the same way.
+    url: 'https://eduvelto.com/bn/tools/scan-to-pdf',
     cleartext: false,
     // Stay inside the WebView only on Eduvelto's own hosts; every other
     // link (YouTube, Facebook, LinkedIn, payment pages) opens in the
