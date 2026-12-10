@@ -20,7 +20,11 @@ export const APP_COLORS = {
 
 /** Word-of-the-Day card + centre scan button. */
 export const APP_GRADIENT_MAIN = 'linear-gradient(135deg, #7c3aed, #2563eb)';
-/** Studio card. */
-export const APP_GRADIENT_STUDIO = 'linear-gradient(135deg, #6366f1, #2563eb)';
-/** All Tools card. */
-export const APP_GRADIENT_TOOLS = 'linear-gradient(135deg, #f97316, #ec4899)';
+/** Studio card. Darkened for v0.2.1 (10 Dec 2026): the mockup's indigo
+ *  #6366f1 fails white-text contrast (4.47); #4f46e5 passes at 6.29. */
+export const APP_GRADIENT_STUDIO = 'linear-gradient(135deg, #4f46e5, #2563eb)';
+/** All Tools card. Darkened for v0.2.1 (10 Dec 2026): the mockup's
+ *  orange->pink (#f97316 -> #ec4899) fails white-text contrast (2.80 /
+ *  3.53); the darker ends (#c2410c -> #be185d) pass at 5.18 / 6.04 while
+ *  keeping the same warm orange-to-pink direction. */
+export const APP_GRADIENT_TOOLS = 'linear-gradient(135deg, #c2410c, #be185d)';

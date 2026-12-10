@@ -13,6 +13,7 @@
 // 100% in-browser; nothing is uploaded.
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { isNativeApp, nativeScanToFiles } from '../../lib/appNativeScanner';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -456,11 +457,12 @@ function ScanPageEditor(props: {
   );
 }
 
-export function ScanToPdfTool() {
+export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: boolean } = {}) {
   const { t, lang } = useLanguage();
   const [pages, setPages] = useState<ScanPage[]>([]);
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [nativeBusy, setNativeBusy] = useState(false);
   const [pageSize, setPageSize] = useState<ImagePdfPageSize>('a4');
   const [fit, setFit] = useState<ImagePdfFit>('fit');
   const [marginMm, setMarginMm] = useState('13');
@@ -660,6 +662,42 @@ export function ScanToPdfTool() {
     }
   }
 
+  // Eduvelto app (v0.2.1): the scanner opens with the camera already
+  // on — the owner reported the camera "does not turn on" because the
+  // app waited for a tap on "Start camera". Website use keeps the
+  // manual start (autoStartCamera defaults to false).
+  const autoStartTriedRef = useRef(false);
+  useEffect(() => {
+    if (!autoStartCamera || autoStartTriedRef.current) return;
+    autoStartTriedRef.current = true;
+    void startCamera();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStartCamera]);
+
+  /** Native ML Kit scanner (app only): opens Google's scanner UI with
+   *  automatic edge detection and feeds the pages into this same
+   *  pipeline. Falls back to the web camera when it cannot start. */
+  async function scanWithNativeCamera(): Promise<void> {
+    if (nativeBusy) return;
+    setNativeBusy(true);
+    setCameraError(null);
+    try {
+      const files = await nativeScanToFiles();
+      if (files && files.length > 0) await handleFiles(files);
+    } catch (err) {
+      setCameraError(
+        err instanceof Error
+          ? err.message
+          : t({
+              bn: 'নেটিভ স্ক্যানার চালু হয়নি — ক্যামেরা বোতাম বা ছবি ছাড়ুন।',
+              en: 'The native scanner did not start — use the camera button or drop photos instead.',
+            }),
+      );
+    } finally {
+      setNativeBusy(false);
+    }
+  }
+
   function capturePage(quad?: VisionQuad | null): void {
     const video = videoRef.current;
     if (!video || video.videoWidth === 0) return;
@@ -725,7 +763,7 @@ export function ScanToPdfTool() {
     };
   }
 
-  async function handleFiles(list: FileList | null): Promise<void> {
+  async function handleFiles(list: FileList | File[] | null): Promise<void> {
     if (!list || list.length === 0) return;
     setError(null);
     const added: ScanPage[] = [];
@@ -886,9 +924,18 @@ export function ScanToPdfTool() {
                   </button>
                 </>
               ) : (
-                <button type="button" style={smallButtonStyle} onClick={() => void startCamera()}>
-                  {t({ bn: 'ক্যামেরা শুরু করুন', en: 'Start camera' })}
-                </button>
+                <>
+                  {isNativeApp() ? (
+                    <button type="button" style={smallButtonStyle} onClick={() => void scanWithNativeCamera()} disabled={nativeBusy}>
+                      {nativeBusy
+                        ? t({ bn: 'স্ক্যানার খুলছে…', en: 'Opening scanner…' })
+                        : t({ bn: 'নেটিভ স্ক্যানার দিয়ে স্ক্যান করুন', en: 'Scan with native scanner' })}
+                    </button>
+                  ) : null}
+                  <button type="button" style={smallButtonStyle} onClick={() => void startCamera()}>
+                    {t({ bn: 'ক্যামেরা শুরু করুন', en: 'Start camera' })}
+                  </button>
+                </>
               )}
             </ButtonRow>
             {cameraError ? <p style={errorStyle} role="alert">{cameraError}</p> : null}

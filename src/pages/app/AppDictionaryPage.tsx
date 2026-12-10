@@ -158,7 +158,7 @@ export default function AppDictionaryPage() {
         <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12 }}>
           <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Recent Lookups</div>
           {historyWords.length === 0 ? (
-            <div style={{ fontSize: 13, color: APP_COLORS.muted }}>এখনো কোনো শব্দ খোঁজা হয়নি।</div>
+            <div style={{ fontSize: 13, color: APP_COLORS.muted }}>No recent activity yet.</div>
           ) : (
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {historyWords.map((w) => (
@@ -176,7 +176,7 @@ export default function AppDictionaryPage() {
         <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12 }}>
           <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Saved Words</div>
           {savedWords.length === 0 ? (
-            <div style={{ fontSize: 13, color: APP_COLORS.muted }}>এখনো কোনো শব্দ সেভ করা হয়নি।</div>
+            <div style={{ fontSize: 13, color: APP_COLORS.muted }}>No saved words yet.</div>
           ) : (
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {savedWords.map((w) => (
@@ -220,7 +220,7 @@ export default function AppDictionaryPage() {
           </svg>
         </Link>
       </form>
-      {voiceNote ? <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>ভয়েস সার্চ শীঘ্রই আসছে।</div> : null}
+      {voiceNote ? <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>Voice search is coming soon.</div> : null}
 
       {/* Tabs — only EN→BN is live; the rest are coming soon */}
       <div role="tablist" aria-label="Dictionary directions" style={{ display: 'flex', gap: 8, marginTop: 12, overflowX: 'auto', paddingBottom: 4 }}>
@@ -247,7 +247,7 @@ export default function AppDictionaryPage() {
               }}
             >
               {t}
-              {live ? '' : ' • শীঘ্রই'}
+              {live ? '' : ' • Coming soon'}
             </button>
           );
         })}
@@ -255,12 +255,12 @@ export default function AppDictionaryPage() {
 
       {tab !== 'EN→BN' ? (
         <div style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16, fontSize: 14, color: APP_COLORS.muted }}>
-          {tab} শীঘ্রই আসছে — এখন EN→BN-এ শব্দ খুঁজুন।
+          {tab} is coming soon — search words in EN→BN for now.
         </div>
       ) : notFound ? (
         <div style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16 }}>
-          <div style={{ fontSize: 16, fontWeight: 800 }}>“{notFound}” পাওয়া যায়নি</div>
-          <div style={{ fontSize: 14, color: APP_COLORS.muted, marginTop: 4 }}>বানানটি দেখে আবার চেষ্টা করুন।</div>
+          <div style={{ fontSize: 16, fontWeight: 800 }}>“{notFound}” not found</div>
+          <div style={{ fontSize: 14, color: APP_COLORS.muted, marginTop: 4 }}>Check the spelling and try again.</div>
         </div>
       ) : entry ? (
         <section aria-label="Word card" style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 16, padding: 16 }}>

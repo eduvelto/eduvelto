@@ -30,8 +30,8 @@ export default function AppAiArtPage() {
       </header>
 
       <div style={{ marginTop: 14, background: '#fffbeb', border: `1px solid #fde68a`, borderRadius: 12, padding: 14, fontSize: 13, lineHeight: 1.55, color: '#92400e' }}>
-        <strong>শীঘ্রই আসছে।</strong> AI দিয়ে ছবি বানাতে পেইড API বা ভারী মডেল লাগে — Eduvelto-র বাজেট এখন $0।
-        ফ্রি উপায় পেলেই এই স্ক্রিনেই ছবি বানানো চালু হবে। কোনো ছবি এখানে ভুয়া করে দেখানো হয়নি।
+        <strong>Coming soon.</strong> Making images with AI needs a paid API or a heavy model — Eduvelto's budget is $0 right now.
+        As soon as a free way is found, image generation will start right on this screen. No image here is faked.
       </div>
 
       <form
@@ -73,7 +73,7 @@ export default function AppAiArtPage() {
           type="button"
           disabled
           aria-disabled="true"
-          title="AI ছবি বানানো এখনো চালু হয়নি"
+          title="AI image generation is not on yet"
           style={{ width: '100%', marginTop: 12, background: APP_COLORS.border, color: APP_COLORS.muted, border: 'none', borderRadius: 10, padding: '12px', fontSize: 14, fontWeight: 800, cursor: 'not-allowed', minHeight: 48 }}
         >
           ✨ Generate
@@ -88,8 +88,8 @@ export default function AppAiArtPage() {
         style={{ marginTop: 14, border: `2px dashed ${APP_COLORS.border}`, borderRadius: 16, minHeight: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 20, textAlign: 'center', color: APP_COLORS.muted }}
       >
         <span style={{ fontSize: 32 }} aria-hidden="true">🖼️</span>
-        <span style={{ fontSize: 14, fontWeight: 700 }}>এখানে আপনার AI ছবি আসবে</span>
-        <span style={{ fontSize: 12 }}>Generate চালু হলে প্রম্পট লিখে ছবি বানাতে পারবেন।</span>
+        <span style={{ fontSize: 14, fontWeight: 700 }}>Your AI image will appear here</span>
+        <span style={{ fontSize: 12 }}>Once Generate is on, write a prompt to make an image.</span>
       </div>
 
       <Link

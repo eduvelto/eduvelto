@@ -46,7 +46,7 @@ export default function AppScannerPage() {
               aria-selected={live}
               onClick={() => {
                 if (live) setModeNote('');
-                else setModeNote(`${mode} মোড শীঘ্রই আসছে — এখন Document মোডে স্ক্যান করুন।`);
+                else setModeNote(`${mode} mode is coming soon — scan in Document mode for now.`);
               }}
               style={{
                 flexShrink: 0,
@@ -62,7 +62,7 @@ export default function AppScannerPage() {
               }}
             >
               {mode}
-              {live ? '' : ' • শীঘ্রই'}
+              {live ? '' : ' • Coming soon'}
             </button>
           );
         })}
@@ -72,7 +72,7 @@ export default function AppScannerPage() {
       ) : null}
 
       <div style={{ marginTop: 14 }}>
-        <ScanToPdfTool />
+        <ScanToPdfTool autoStartCamera />
       </div>
     </div>
   );

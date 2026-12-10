@@ -6,7 +6,7 @@
 // yet: Recent Activity lists REAL saved vocabulary words (local, from
 // the dictionary vocab store) and an honest empty state when there are
 // none — never fake files. Trending Templates are real links to the
-// Studio screen, visibly badged "শীঘ্রই আসছে" (templates arrive with
+// Studio screen, visibly badged "Coming soon" (templates arrive with
 // the Studio). The search really works: a dictionary word opens the
 // Dictionary screen; anything else searches the tools.
 // Section names: "Edu Scanner" / "Edu Studio" (owner decision 10 Dec
@@ -164,7 +164,7 @@ export default function AppHomePage() {
 
       {showNotifications ? (
         <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 14, fontSize: 14, color: APP_COLORS.muted }}>
-          এখনো কোনো নোটিফিকেশন নেই।
+          No notifications yet.
         </div>
       ) : null}
 
@@ -225,7 +225,7 @@ export default function AppHomePage() {
         </Link>
       </form>
       {voiceNote ? (
-        <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>ভয়েস সার্চ শীঘ্রই আসছে।</div>
+        <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>Voice search is coming soon.</div>
       ) : null}
 
       {/* Word of the Day — real data from the verified pool */}
@@ -307,7 +307,7 @@ export default function AppHomePage() {
               <div style={{ background: tpl.bg, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 14, minHeight: 96, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: 12, fontWeight: 800, color: tpl.accent }}>Eduvelto</span>
                 <span style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.3 }}>{tpl.title}</span>
-                <span style={{ fontSize: 11, fontWeight: 700, color: APP_COLORS.muted }}>শীঘ্রই আসছে</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: APP_COLORS.blue, background: '#dbeafe', borderRadius: 999, padding: '2px 8px' }}>Coming soon</span>
               </div>
             </Link>
           ))}
@@ -319,12 +319,12 @@ export default function AppHomePage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 style={{ fontSize: 17, fontWeight: 800, margin: 0 }}>Recent Activity</h2>
           <Link to="/app/files" style={{ fontSize: 13, fontWeight: 700, color: APP_COLORS.blue, textDecoration: 'none' }}>
-            সব ফাইল দেখুন &gt;
+            See all files &gt;
           </Link>
         </div>
         {savedWords.length === 0 ? (
           <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16, fontSize: 14, color: APP_COLORS.muted }}>
-            এখনো কোনো ফাইল নেই — প্রথম স্ক্যান করুন অথবা একটি শব্দ সেভ করুন।
+            No files yet — scan your first page or save a word.
             <div style={{ marginTop: 10 }}>
               <Link to="/app/scanner" style={{ display: 'inline-block', background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 700, fontSize: 14, padding: '10px 18px', borderRadius: 10, textDecoration: 'none' }}>
                 Scan Now

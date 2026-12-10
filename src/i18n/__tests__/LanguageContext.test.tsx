@@ -192,4 +192,23 @@ describe('LanguageContext — full-site language (24 Nov 2026 brief)', () => {
     expect(html).toContain('data-lang="en"');
     expect(fake.lastUrl).toBe('');
   });
+
+  it('the Eduvelto app (/app) is English-only even with a stored Bangla choice', async () => {
+    const { html } = await renderProbe(
+      { bn: 'হোম', en: 'Home' },
+      { stored: 'bn', pathname: '/app' },
+    );
+    expect(html).toContain('data-lang="en"');
+    expect(html).toContain('Home');
+    expect(html).not.toContain('হোম');
+  });
+
+  it('the Eduvelto app (/app/scanner) stays English even with ?lang=bn', async () => {
+    const { html } = await renderProbe(
+      { bn: 'হোম', en: 'Home' },
+      { search: '?lang=bn', stored: 'bn', pathname: '/app/scanner' },
+    );
+    expect(html).toContain('data-lang="en"');
+    expect(html).toContain('Home');
+  });
 });

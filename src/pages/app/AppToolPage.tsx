@@ -30,7 +30,7 @@ export default function AppToolPage() {
       <div style={{ padding: '16px' }}>
         <div style={{ background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16 }}>
           <div style={{ fontSize: 16, fontWeight: 800 }}>Tool not found</div>
-          <div style={{ fontSize: 14, color: APP_COLORS.muted, marginTop: 4 }}>“{slug}” — এই টুলটি পাওয়া যায়নি।</div>
+          <div style={{ fontSize: 14, color: APP_COLORS.muted, marginTop: 4 }}>“{slug}” — this tool was not found.</div>
           <Link to="/app/tools" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, fontWeight: 700, color: APP_COLORS.blue, textDecoration: 'none' }}>
             ← Edu Tools
           </Link>
@@ -44,14 +44,14 @@ export default function AppToolPage() {
       <div style={{ padding: '16px' }}>
         <h1 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>{meta.titleEn}</h1>
         <div style={{ marginTop: 12, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.5 }}>এই টুলটি অ্যাপে এখনো আসেনি — ওয়েবসাইটে এটি ব্যবহার করা যাবে।</div>
+          <div style={{ fontSize: 14, lineHeight: 1.5 }}>This tool is not in the app yet — you can use it on the website.</div>
           <a
             href={`https://eduvelto.com/bn/tools/${meta.slug}`}
             target="_blank"
             rel="noreferrer"
             style={{ display: 'inline-block', marginTop: 12, fontSize: 14, fontWeight: 700, color: APP_COLORS.blue, textDecoration: 'none' }}
           >
-            ওয়েবসাইটে খুলুন ↗
+            Open on the website ↗
           </a>
           <div style={{ marginTop: 12 }}>
             <Link to="/app/tools" style={{ fontSize: 14, fontWeight: 700, color: APP_COLORS.blue, textDecoration: 'none' }}>

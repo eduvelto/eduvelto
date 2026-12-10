@@ -16,7 +16,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
 
-const TABS = ['All Files', 'Scanned PDFs', 'Edu Studio Designs', 'Shared'] as const;
+const TABS = ['All Files', 'Scanned PDFs', 'Studio Designs', 'Shared'] as const;
 
 export default function AppFilesPage() {
   const [query, setQuery] = useState('');
@@ -44,7 +44,7 @@ export default function AppFilesPage() {
         </button>
       </header>
       {folderNote ? (
-        <div style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>ফোল্ডার শীঘ্রই আসছে (ডকুমেন্ট লাইব্রেরি সহ)।</div>
+        <div style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>Folders are coming soon (with the Document Library).</div>
       ) : null}
 
       <form
@@ -93,7 +93,7 @@ export default function AppFilesPage() {
       <section aria-label="Folders" style={{ marginTop: 18 }}>
         <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>Folders</h2>
         <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 14, fontSize: 14, color: APP_COLORS.muted }}>
-          ফোল্ডার শীঘ্রই আসছে — ডকুমেন্ট লাইব্রেরি চালু হলে এখানে আপনার ফোল্ডারগুলো দেখাবে।
+          Folders are coming soon — once the Document Library is live, your folders will show here.
         </div>
       </section>
 
@@ -101,7 +101,7 @@ export default function AppFilesPage() {
         <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>Recent Files</h2>
         {shown.length === 0 ? (
           <div style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16, fontSize: 14, color: APP_COLORS.muted }}>
-            এখনো কোনো ফাইল নেই{tab === 'All Files' ? '' : ` — “${tab}”-এ কিছু নেই`}।
+            No files yet{tab === 'All Files' ? '' : ` — nothing in “${tab}” yet`}.
             <div style={{ marginTop: 12 }}>
               <Link to="/app/scanner" style={{ display: 'inline-block', background: 'linear-gradient(135deg, #7c3aed, #2563eb)', color: '#ffffff', fontWeight: 700, fontSize: 14, padding: '10px 18px', borderRadius: 10, textDecoration: 'none' }}>
                 + Upload/Scan

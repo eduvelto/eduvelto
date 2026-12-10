@@ -16,20 +16,20 @@ import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
 
 const TOOLBAR: { key: string; label: string; icon: string; about: string }[] = [
-  { key: 'edit-text', label: 'Edit Text', icon: '✏️', about: 'ক্যানভাসের লেখা বদলান — শিরোনাম, নাম, তারিখ।' },
-  { key: 'font', label: 'Font', icon: '🔤', about: 'বাংলা ও ইংরেজি ফন্ট বেছে নিন — যুক্তাক্ষর ঠিক রেখে।' },
-  { key: 'color', label: 'Color', icon: '🎨', about: 'লেখা ও ব্যাকগ্রাউন্ডের রং বদলান।' },
-  { key: 'bg-remove', label: 'AI BG Remove', icon: '✂️', about: 'ছবির ব্যাকগ্রাউন্ড এক ক্লিকে সরান — ডিভাইসেই।' },
-  { key: 'size', label: 'Size', icon: '📐', about: 'পোস্টার, ব্যানার, কভার — সাইজ বেছে নিন।' },
-  { key: 'opacity', label: 'Opacity', icon: '◐', about: 'লেখা ও ছবির স্বচ্ছতা ঠিক করুন।' },
-  { key: 'layers', label: 'Layers', icon: '🗂️', about: 'লেয়ার সাজান — কোনটা উপরে, কোনটা নিচে।' },
+  { key: 'edit-text', label: 'Edit Text', icon: '✏️', about: 'Change the text on the canvas — title, name, date.' },
+  { key: 'font', label: 'Font', icon: '🔤', about: 'Pick Bangla and English fonts — conjuncts stay correct.' },
+  { key: 'color', label: 'Color', icon: '🎨', about: 'Change the text and background colours.' },
+  { key: 'bg-remove', label: 'AI BG Remove', icon: '✂️', about: 'Remove a photo background in one tap — on-device.' },
+  { key: 'size', label: 'Size', icon: '📐', about: 'Poster, banner, cover — pick the size.' },
+  { key: 'opacity', label: 'Opacity', icon: '◐', about: 'Set the transparency of text and photos.' },
+  { key: 'layers', label: 'Layers', icon: '🗂️', about: 'Arrange the layers — what goes on top, what goes below.' },
 ];
 
 const TABS: { key: string; label: string; about: string }[] = [
-  { key: 'templates', label: 'Templates', about: 'পরীক্ষার নোটিশ, ফেসবুক কভার, জন্মদিনের পোস্টার — তৈরি টেমপ্লেট।' },
-  { key: 'elements', label: 'Elements', about: 'আইকন, আকৃতি, স্টিকার — ডিজাইনে বসান।' },
-  { key: 'text', label: 'Text', about: 'শিরোনাম, সাবটাইটেল, বডি — লেখা যোগ করুন।' },
-  { key: 'uploads', label: 'Uploads', about: 'নিজের ছবি ও লোগো আপলোড করে ব্যবহার করুন।' },
+  { key: 'templates', label: 'Templates', about: 'Exam notices, Facebook covers, birthday posters — ready templates.' },
+  { key: 'elements', label: 'Elements', about: 'Icons, shapes, stickers — place them in your design.' },
+  { key: 'text', label: 'Text', about: 'Title, subtitle, body — add text.' },
+  { key: 'uploads', label: 'Uploads', about: 'Upload your own photos and logo to use.' },
 ];
 
 export default function AppStudioPage() {
@@ -47,7 +47,7 @@ export default function AppStudioPage() {
           type="button"
           disabled
           aria-disabled="true"
-          title="Export আসবে Studio চালু হলে"
+          title="Export will be available when Studio is live"
           style={{ background: APP_COLORS.border, color: APP_COLORS.muted, border: 'none', borderRadius: 10, padding: '10px 16px', fontSize: 13, fontWeight: 800, cursor: 'not-allowed', minHeight: 44 }}
         >
           Export
@@ -73,19 +73,19 @@ export default function AppStudioPage() {
       >
         <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: '#fbbf24' }}>EDUVELTO</div>
         <div style={{ fontSize: 34, fontWeight: 900, color: '#ffffff', lineHeight: 1.1 }}>FEST 2027</div>
-        <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)' }}>শিক্ষা উৎসব • পোস্টার ডিজাইন</div>
-        <div style={{ marginTop: 8, fontSize: 12, fontWeight: 700, color: '#ffffff', background: 'rgba(255,255,255,0.18)', borderRadius: 16, padding: '5px 12px' }}>
-          শীঘ্রই আসছে
+        <div style={{ fontSize: 13, color: '#ffffff' }}>Education Festival • Poster Design</div>
+        <div style={{ marginTop: 8, fontSize: 12, fontWeight: 700, color: '#ffffff', background: 'rgba(0,0,0,0.35)', borderRadius: 16, padding: '5px 12px' }}>
+          Coming soon
         </div>
       </div>
 
       <p style={{ marginTop: 12, fontSize: 14, lineHeight: 1.55, color: APP_COLORS.muted }}>
-        {APP_SECTION_NAMES.studio} দিয়ে পোস্টার ও ব্যানার বানানো যাবে — টেমপ্লেট, লেখা, ছবি, এক্সপোর্ট।
-        প্রথমে আসছে পোস্টার/ব্যানার মেকার। নিচের টুলগুলো দেখে নিন কী কী আসছে:
+        {APP_SECTION_NAMES.studio} lets you make posters and banners — templates, text, photos, export.
+        The poster/banner maker comes first. See below what is coming:
       </p>
 
       {/* Toolbar — each button shows what it will do */}
-      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }} role="toolbar" aria-label="Editor tools">
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingBottom: 4 }} role="toolbar" aria-label="Editor tools">
         {TOOLBAR.map((t) => (
           <button
             key={t.key}
@@ -163,7 +163,7 @@ export default function AppStudioPage() {
 
       <div style={{ marginTop: 16 }}>
         <Link to="/app/ai-art" style={{ display: 'block', background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
-          ✨ AI Art Studio দেখুন
+          ✨ View AI Art Studio
         </Link>
       </div>
     </div>

@@ -88,6 +88,17 @@ export function getStoredLanguage(): Lang | null {
   return readStored() ?? readLangCookie();
 }
 
+/** Eduvelto app routes (/app*) are English-only (owner decision 10 Dec 2026:
+ * world-class/global app, no Bangla in the UI chrome). */
+function isAppPath(): boolean {
+  try {
+    const p = window.location.pathname ?? '';
+    return p === '/app' || p.startsWith('/app/');
+  } catch {
+    return false;
+  }
+}
+
 function readStored(): Lang | null {
   try {
     const v = window.localStorage.getItem(STORAGE_KEY);
@@ -195,6 +206,11 @@ export const LanguageContext = createContext<LanguageState>({
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const { user, profile, saveProfile } = useAuth();
   const [lang, setLangState] = useState<Lang>(() => {
+    // Eduvelto app (/app*) is English-only (owner, 10 Dec 2026) — this
+    // check comes first, before the stored choice, so a stored Bangla
+    // preference never leaks into the app (app routes carry no /:lang
+    // segment).
+    if (isAppPath()) return 'en';
     // Phase 1 (25 Nov 2026): the /:lang URL segment is the source of
     // truth and outranks ?lang (kept for old shared links).
     const fromPath = readPathLang();
@@ -234,6 +250,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // profile (Phase 1). The profile is adopted only on legacy
     // (unprefixed) URLs, e.g. right after sign-in from /login.
     if (parseLangSegment(window.location.pathname)) return;
+    // The app stays English even if the account preference is Bangla.
+    if (isAppPath()) {
+      setLangState((current) => (current === 'en' ? current : 'en'));
+      return;
+    }
     if (profile.language === 'bn' || profile.language === 'en') {
       setLangState((current) => {
         if (current !== profile.language) {
@@ -258,6 +279,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const syncLanguageFromPath = useCallback((next: Lang) => {
+    // The app is English-only; route changes inside /app never switch language.
+    if (isAppPath()) return;
     if (!isSupportedLang(next)) return;
     setLangState((current) => {
       if (current === next) return current;

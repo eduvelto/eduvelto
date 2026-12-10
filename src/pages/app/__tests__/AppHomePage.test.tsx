@@ -78,6 +78,14 @@ describe('AppHomePage rendered HTML', () => {
       expect(html).toContain('300+ Utility Tools');
       expect(html).toContain('Trending Templates');
       expect(html).toContain('Recent Activity');
+      // v0.2.1 (10 Dec 2026): app UI is English-only — the template
+      // "Coming soon" badges and the "See all files" link render in
+      // English, and no Bangla UI chrome remains (dictionary Bangla
+      // meanings are content, not chrome, and are unaffected).
+      expect(html).toContain('Coming soon');
+      expect(html).toContain('See all files');
+      expect(html).not.toContain('শীঘ্রই আসছে');
+      expect(html).not.toContain('সব ফাইল দেখুন');
     } finally {
       unmockWindow();
     }

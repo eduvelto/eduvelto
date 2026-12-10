@@ -63,7 +63,7 @@ const SECTIONS: { key: Exclude<ChipKey, 'all'>; title: string; color: string }[]
   { key: 'pdf', title: 'PDF & Document Tools', color: '#dc2626' },
   { key: 'image', title: 'Image & Media Tools', color: APP_COLORS.blue },
   { key: 'ai', title: 'AI Magic Studio', color: APP_COLORS.violet },
-  { key: 'calc', title: 'Calculators & Utilities', color: '#059669' },
+  { key: 'calc', title: 'Calculators & Utilities', color: '#047857' },
 ];
 
 function categoryIcon(category: ToolCategory, slug: string): string {
@@ -113,7 +113,7 @@ function ToolCard({ tool, color }: { tool: ToolMeta; color: string }) {
         {tool.descriptionEn.length > 52 ? `${tool.descriptionEn.slice(0, 52)}…` : tool.descriptionEn}
       </div>
       <div style={{ display: 'flex', gap: 4, marginTop: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 10, fontWeight: 800, color: '#059669', background: '#ecfdf5', borderRadius: 8, padding: '2px 7px' }}>FREE</span>
+        <span style={{ fontSize: 10, fontWeight: 800, color: '#047857', background: '#ecfdf5', borderRadius: 8, padding: '2px 7px' }}>FREE</span>
         {isAi ? <span style={{ fontSize: 10, fontWeight: 800, color: APP_COLORS.violet, background: '#f5f3ff', borderRadius: 8, padding: '2px 7px' }}>AI</span> : null}
         {isNew ? <span style={{ fontSize: 10, fontWeight: 800, color: '#b45309', background: '#fffbeb', borderRadius: 8, padding: '2px 7px' }}>NEW</span> : null}
       </div>
@@ -144,8 +144,8 @@ export default function AppToolsPage() {
     }
     const section = SECTIONS.find((s) => s.key === chip) ??
       (chip === 'education'
-        ? { key: 'education' as const, title: 'Education Tools', color: '#0891b2' }
-        : { key: 'text' as const, title: 'Text Tools', color: '#4d7c0f' });
+        ? { key: 'education' as const, title: 'Education Tools', color: '#0e7490' }
+        : { key: 'text' as const, title: 'Text Tools', color: '#3f6212' });
     const tools = sectionTools(chip, query);
     return tools.length > 0 ? [{ ...section, tools }] : [];
   }, [chip, query]);
@@ -218,7 +218,7 @@ export default function AppToolsPage() {
 
       {filtered.length === 0 ? (
         <div style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16, fontSize: 14, color: APP_COLORS.muted }}>
-          “{query}” — কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে দেখুন।
+          “{query}” — no tool found. Try something else.
         </div>
       ) : (
         visibleSections.map((section) => (
