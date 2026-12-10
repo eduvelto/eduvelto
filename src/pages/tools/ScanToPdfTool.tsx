@@ -652,15 +652,35 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
         audio: false,
       });
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
+      // The <video> mounts only when cameraOn is true (see the
+      // viewfinder below), so the stream is attached by the
+      // attach-stream effect once the element exists — attaching here
+      // would silently do nothing (videoRef is null while off).
       setCameraOn(true);
     } catch {
       setCameraError(t({ bn: 'ক্যামেরা চালু হয়নি — অনুমতি দেওয়া হয়নি বা ক্যামেরা ব্যস্ত আছে। ছবি ছেড়ে PDF বানাতে পারবেন।', en: 'The camera did not start — permission was not given or the camera is busy. You can still make a PDF from photos.' }));
     }
   }
+
+  // Attach the live stream once the <video> element has mounted
+  // (cameraOn just turned true). Without this, getUserMedia succeeds
+  // but the viewfinder stays black — the owner's v0.2.0 report
+  // ("camera on hoi na"): startCamera ran while videoRef was null.
+  useEffect(() => {
+    if (!cameraOn) return;
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    if (!video || !stream) return;
+    video.srcObject = stream;
+    void video.play().catch(() => {
+      setCameraError(
+        t({
+          bn: 'ক্যামেরা চালু হয়েছে কিন্তু ছবি দেখা যাচ্ছে না — আবার চেষ্টা করুন।',
+          en: 'The camera started but the preview is not showing — please try again.',
+        }),
+      );
+    });
+  }, [cameraOn]);
 
   // Eduvelto app (v0.2.1): the scanner opens with the camera already
   // on — the owner reported the camera "does not turn on" because the
