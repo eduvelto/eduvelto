@@ -98,6 +98,36 @@ const editorPanelStyle: CSSProperties = {
   background: 'var(--surface)',
 };
 
+/** Capture feedback (v0.2.4, owner 10 Dec 2026: a taken picture gave
+ * no sign it had saved — it vanished below the fold). The flash is a
+ * white overlay that fades over the viewfinder on every shot; the
+ * toast is a "Page N saved" pill over the viewfinder, auto-dismissed
+ * after ~2 s; the filmstrip below the camera shows every captured
+ * page at once, with a count and a Done button. Scoped class names,
+ * so the website tool gets the same feedback. */
+const SCAN_CAPTURE_CSS = `
+.ev-scan-flash{position:absolute;inset:0;background:#ffffff;pointer-events:none;z-index:2;animation:ev-scan-flash .45s ease-out forwards}
+@keyframes ev-scan-flash{from{opacity:.85}to{opacity:0}}
+.ev-scan-toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,23,42,.93);color:#ffffff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;pointer-events:none;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.ev-scan-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
+.ev-scan-thumb{flex:0 0 auto;position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000000;cursor:pointer}
+.ev-scan-thumb:focus-visible{outline:3px solid var(--tool-primary, #0a3d2c);outline-offset:2px}
+.ev-scan-thumb-num{position:absolute;left:4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(15,23,42,.85);color:#ffffff;font-size:11px;font-weight:800;line-height:20px;text-align:center}
+`;
+
+const doneButtonStyle: CSSProperties = {
+  minHeight: 44,
+  padding: '0 18px',
+  borderRadius: 10,
+  border: 'none',
+  background: 'var(--tool-accent, #d9a441)',
+  color: 'var(--tool-on-accent, #0a3d2c)',
+  fontSize: 15,
+  fontWeight: 800,
+  cursor: 'pointer',
+  flexShrink: 0,
+};
+
 interface ScanPage extends PdfImageInput {
   id: string;
   name: string;
@@ -458,12 +488,30 @@ function ScanPageEditor(props: {
   );
 }
 
-export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: boolean } = {}) {
+export function ScanToPdfTool({
+  autoStartCamera = false,
+  /** Eduvelto app (v0.2.4): compact capture screen — no website hero
+   * (the app page carries its own header), shorter viewfinder, so the
+   * auto-capture row, filmstrip and Done button fit a 390×844 phone. */
+  compact = false,
+}: { autoStartCamera?: boolean; compact?: boolean } = {}) {
   const { t, lang } = useLanguage();
   const [pages, setPages] = useState<ScanPage[]>([]);
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [nativeBusy, setNativeBusy] = useState(false);
+  /** v0.2.4 capture feedback: "Page N saved" toast + shutter flash. */
+  const [captureToast, setCaptureToast] = useState<{ message: string; key: number } | null>(null);
+  const [flashKey, setFlashKey] = useState(0);
+  /** v0.2.4 review mode: Done ends capture and shows the pages list
+   * (editor/export) in place of the camera, instead of leaving it
+   * buried below the fold. */
+  const [reviewMode, setReviewMode] = useState(false);
+  const reviewRef = useRef<HTMLDivElement | null>(null);
+  /** Mirror of pages.length for the toast number — capturePage runs
+   * from the vision loop's stale closure, so pages.length there is
+   * not reliable; the ref is synced from an effect below. */
+  const pagesCountRef = useRef(0);
   const [pageSize, setPageSize] = useState<ImagePdfPageSize>('a4');
   const [fit, setFit] = useState<ImagePdfFit>('fit');
   const [marginMm, setMarginMm] = useState('13');
@@ -509,6 +557,24 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
 
   // Privacy: always release the camera when the page is left.
   useEffect(() => () => stopCamera(), []);
+
+  // v0.2.4: keep the toast's page-number mirror in sync (capturePage
+  // reads this ref because the vision loop holds a stale closure).
+  useEffect(() => {
+    pagesCountRef.current = pages.length;
+  }, [pages]);
+
+  // v0.2.4: the "Page N saved" toast dismisses itself after ~2 s.
+  useEffect(() => {
+    if (!captureToast) return;
+    const id = window.setTimeout(() => setCaptureToast(null), 2000);
+    return () => window.clearTimeout(id);
+  }, [captureToast]);
+
+  // v0.2.4: entering review mode brings the pages list into view.
+  useEffect(() => {
+    if (reviewMode) reviewRef.current?.scrollIntoView?.({ block: 'start' });
+  }, [reviewMode]);
 
   // Smart scan (v2 Phase 1): live quad detection over the viewfinder.
   // Runs ~7 fps on a downscaled frame; a quad that holds still for ~1 s
@@ -731,6 +797,16 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
     if (!ctx) return;
     ctx.drawImage(video, 0, 0, size.width, size.height);
     pageSeq += 1;
+    // v0.2.4: the shot must be VISIBLE at once — shutter flash over
+    // the viewfinder + "Page N saved" toast (auto-dismiss ~2 s) +
+    // the filmstrip below the camera (rendered from `pages`).
+    const n = pagesCountRef.current + 1;
+    pagesCountRef.current = n;
+    setFlashKey((k) => k + 1);
+    setCaptureToast({
+      key: pageSeq,
+      message: t({ bn: `পাতা ${n} সংরক্ষিত হয়েছে`, en: `Page ${n} saved` }),
+    });
     setPages((prev) => [
       ...prev,
       {
@@ -801,6 +877,16 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
       }
     }
     if (added.length > 0) {
+      const total = pagesCountRef.current + added.length;
+      pagesCountRef.current = total;
+      // v0.2.4: dropped photos confirm too — same toast as a shot.
+      setCaptureToast({
+        key: pageSeq,
+        message:
+          added.length === 1
+            ? t({ bn: `1টি ছবি যোগ হয়েছে — মোট ${total} পাতা`, en: `1 photo added — ${total} ${total === 1 ? 'page' : 'pages'} total` })
+            : t({ bn: `${added.length}টি ছবি যোগ হয়েছে — মোট ${total} পাতা`, en: `${added.length} photos added — ${total} pages total` }),
+      });
       setPages((prev) => [...prev, ...added]);
       clearResult();
     }
@@ -863,6 +949,33 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
     setResultBlob(null);
   }
 
+  /** v0.2.4: Done ends capture — the camera stops and the pages list
+   * (review/edit + export) takes the camera's place, so the user
+   * lands on it instead of hunting below the fold. */
+  function enterReview(): void {
+    if (pages.length === 0) return;
+    stopCamera();
+    setReviewMode(true);
+  }
+
+  /** Back to the camera to keep scanning more pages. */
+  function exitReview(): void {
+    setEditingId(null);
+    setReviewMode(false);
+    void startCamera();
+  }
+
+  /** Tapping a filmstrip thumbnail opens that page for review/edit. */
+  function openPageForEdit(index: number): void {
+    const page = pages[index];
+    if (!page) return;
+    setEditingId(page.id);
+    if (!reviewMode) {
+      stopCamera();
+      setReviewMode(true);
+    }
+  }
+
   async function handleBuild(): Promise<void> {
     if (pages.length === 0) return;
     setBusy(true);
@@ -905,131 +1018,7 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
 
   const editingPage = editingId ? pages.find((p) => p.id === editingId) ?? null : null;
 
-  return (
-    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="ডক স্ক্যানার" titleEn="Doc Scanner" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন — ক্যামেরা কিনারা খুঁজে পাতা সোজা করে দেয়, অথবা ছবি ছেড়ে দিন — ঘোরান, কেটে নিন, মুছে ফেলুন, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: the camera finds the edges and straightens each page, or drop photos — rotate, crop, erase, clean up, save one PDF." />
-      <PdfBatchLayout
-        hasFile={pages.length > 0}
-        onRemoveFiles={removeFiles}
-        onRun={() => void handleBuild()}
-        runDisabled={pages.length === 0}
-        busy={busy}
-        runLabelBn="PDF হিসেবে সংরক্ষণ করুন"
-        runLabelEn="Save as PDF"
-        busyLabelBn="বানানো হচ্ছে…"
-        busyLabelEn="Making…"
-        noteBn={`সবচেয়ে লম্বা দিক সর্বোচ্চ ${SCAN_MAX_EDGE} পিক্সেল রাখা হয়। ক্যামেরা বন্ধ করলে বা পাতা ছাড়লে ক্যামেরা বন্ধ হয়ে যায়।`}
-        noteEn={`Captures are capped at ${SCAN_MAX_EDGE} px on the longest edge. The camera switches off when you stop it or leave the page.`}
-        dropZone={
-          <div>
-            <div style={{ position: 'relative', border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden', background: '#000000' }}>
-              {cameraOn ? (
-                <>
-                  <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: 360, objectFit: 'contain' }} />
-                  <canvas ref={overlayRef} aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
-                </>
-              ) : (
-                <div style={{ padding: '30px 18px', textAlign: 'center', color: '#ffffff', fontSize: 15, lineHeight: 1.7 }}>
-                  {t({ bn: 'ক্যামেরা বন্ধ আছে — শুরু করলে এখানে পাতা দেখা যাবে।', en: 'Camera is off — start it to see your page here.' })}
-                </div>
-              )}
-            </div>
-            <ButtonRow>
-              {cameraOn ? (
-                <>
-                  <button type="button" style={smallButtonStyle} onClick={() => capturePage()}>
-                    {t({ bn: 'পাতা ক্যাপচার করুন', en: 'Capture page' })}
-                  </button>
-                  <button type="button" style={smallButtonStyle} onClick={stopCamera}>
-                    {t({ bn: 'ক্যামেরা বন্ধ করুন', en: 'Stop camera' })}
-                  </button>
-                </>
-              ) : (
-                <>
-                  {isNativeApp() ? (
-                    <button type="button" style={smallButtonStyle} onClick={() => void scanWithNativeCamera()} disabled={nativeBusy}>
-                      {nativeBusy
-                        ? t({ bn: 'স্ক্যানার খুলছে…', en: 'Opening scanner…' })
-                        : t({ bn: 'নেটিভ স্ক্যানার দিয়ে স্ক্যান করুন', en: 'Scan with native scanner' })}
-                    </button>
-                  ) : null}
-                  <button type="button" style={smallButtonStyle} onClick={() => void startCamera()}>
-                    {t({ bn: 'ক্যামেরা শুরু করুন', en: 'Start camera' })}
-                  </button>
-                </>
-              )}
-            </ButtonRow>
-            {cameraError ? <p style={errorStyle} role="alert">{cameraError}</p> : null}
-            {cameraOn ? (
-              <p style={noteStyle}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                  <input type="checkbox" checked={autoCapture} onChange={(e) => toggleAutoCapture(e.target.checked)} style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }} />
-                  {t({ bn: 'অটো ক্যাপচার — কিনারা স্থির হলে নিজে থেকে তুলবে', en: 'Auto capture — snaps when the edges hold still' })}
-                </label>
-                {quadDetected ? <span> · {t({ bn: 'কিনারা পাওয়া গেছে', en: 'Edges found' })}</span> : null}
-              </p>
-            ) : null}
-            <div style={{ marginTop: 14 }}>
-              <PdfBatchDropZone
-                inputId="scan-pdf-files"
-                labelBn="অথবা পাতার ছবি এখানে ছাড়ুন"
-                labelEn="Or drop photos of your pages here"
-                hintBn="JPG / PNG / WebP / HEIC — একাধিক ছবি বাছা যায়। ক্যামেরা না থাকলেও ছবি দিয়ে PDF বানানো যায়।"
-                hintEn="JPG / PNG / WebP / HEIC — you can pick several. Photos work even without a camera."
-                accept="image/*,.heic,.heif"
-                multiple
-                onFiles={(files) => void handleFiles(files)}
-              />
-            </div>
-          </div>
-        }
-        options={
-          <div>
-            <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
-            <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
-              <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
-                <span>A4</span>
-              </label>
-              <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
-                <span>Letter</span>
-              </label>
-              <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="same" checked={pageSize === 'same'} onChange={() => setPageSize('same')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
-                <span>{t({ bn: 'ছবির আকারের মতো', en: 'Fit image' })}</span>
-              </label>
-            </div>
-            <p style={optionGroupTitleStyle}>{t({ bn: 'ছবি বসানো', en: 'Fit' })}</p>
-            <select id="scan-pdf-fit" style={inputStyle} value={fit} onChange={(e) => setFit(e.target.value as ImagePdfFit)} disabled={pageSize === 'same'}>
-              <option value="fit">{t({ bn: 'ভেতরে ফিট করুন', en: 'Fit inside margins' })}</option>
-              <option value="fill">{t({ bn: 'পাতা ভরে দিন', en: 'Fill the page' })}</option>
-              <option value="original">{t({ bn: 'আসল আকারে', en: 'Original size' })}</option>
-            </select>
-            <p style={optionGroupTitleStyle}>{t({ bn: 'মার্জিন (মিমি)', en: 'Margin (mm)' })}</p>
-            <input id="scan-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
-            <p style={optionGroupTitleStyle}>{t({ bn: 'সব পাতায় একসাথে', en: 'Apply to all pages' })}</p>
-            <ButtonRow>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'bw' })}>
-                {t({ bn: 'সবগুলো সাদা-কালো', en: 'All B&W' })}
-              </button>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'auto' })}>
-                {t({ bn: 'সবগুলো অটো এনহ্যান্স', en: 'All Auto Enhance' })}
-              </button>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={rotateAll}>
-                {t({ bn: 'সবগুলো ৯০° ঘোরান', en: 'Rotate all 90°' })}
-              </button>
-              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={resetAll}>
-                {t({ bn: 'রিসেট', en: 'Reset' })}
-              </button>
-            </ButtonRow>
-            <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা: ক্যামেরা কিনারা খুঁজে পেলে স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়; না পেলে সম্পাদনায় "স্বয়ংক্রিয় ক্রপ" চাপুন বা হাতে ক্রপ করুন।', en: 'Tilted pages: when the camera finds the edges, smart crop straightens them automatically; otherwise press "Auto crop" in Edit or crop by hand.' })}</p>
-          </div>
-        }
-      >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
-        {progress ? <p style={noteStyle} role="status">{progress}</p> : null}
-        {pages.length > 0 ? (
+  const pagesList = pages.length > 0 ? (
           <div style={{ marginTop: 14 }}>
             <p style={noteStyle}>{t({ bn: 'প্রতিটি ছবি PDF-এর এক পাতা হবে। ঘোরান, ফিল্টার দিন, সম্পাদনা দিয়ে ক্রপ বা মুছে ফেলুন, তীর চিহ্ন দিয়ে ক্রম বদলান।', en: 'Each photo becomes one PDF page. Rotate it, pick a filter, use Edit to crop or erase, and use the arrows to change the order.' })}</p>
             <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8 }}>
@@ -1121,7 +1110,192 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
               />
             ) : null}
           </div>
-        ) : null}
+  ) : null;
+
+  // v0.2.4 — capture screen (camera + filmstrip + Done) vs review
+  // screen (pages list + editor/export in the camera's place).
+  // v0.2.4 — capture screen (camera + filmstrip + Done).
+  const captureBlock = (
+          <div>
+            <div style={{ position: 'relative', border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden', background: '#000000' }}>
+              {cameraOn ? (
+                <>
+                  <video ref={videoRef} autoPlay playsInline muted style={{ display: 'block', width: '100%', maxHeight: compact ? 300 : 360, objectFit: 'contain' }} />
+                  <canvas ref={overlayRef} aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+                </>
+              ) : (
+                <div style={{ padding: '30px 18px', textAlign: 'center', color: '#ffffff', fontSize: 15, lineHeight: 1.7 }}>
+                  {t({ bn: 'ক্যামেরা বন্ধ আছে — শুরু করলে এখানে পাতা দেখা যাবে।', en: 'Camera is off — start it to see your page here.' })}
+                </div>
+              )}
+              {flashKey > 0 ? <div key={`flash-${flashKey}`} className="ev-scan-flash" aria-hidden="true" /> : null}
+              {captureToast ? (
+                <div key={`toast-${captureToast.key}`} className="ev-scan-toast" role="status">
+                  {captureToast.message}
+                </div>
+              ) : null}
+            </div>
+            <ButtonRow>
+              {cameraOn ? (
+                <>
+                  <button type="button" style={smallButtonStyle} onClick={() => capturePage()}>
+                    {t({ bn: 'পাতা ক্যাপচার করুন', en: 'Capture page' })}
+                  </button>
+                  <button type="button" style={smallButtonStyle} onClick={stopCamera}>
+                    {t({ bn: 'ক্যামেরা বন্ধ করুন', en: 'Stop camera' })}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {isNativeApp() ? (
+                    <button type="button" style={smallButtonStyle} onClick={() => void scanWithNativeCamera()} disabled={nativeBusy}>
+                      {nativeBusy
+                        ? t({ bn: 'স্ক্যানার খুলছে…', en: 'Opening scanner…' })
+                        : t({ bn: 'নেটিভ স্ক্যানার দিয়ে স্ক্যান করুন', en: 'Scan with native scanner' })}
+                    </button>
+                  ) : null}
+                  <button type="button" style={smallButtonStyle} onClick={() => void startCamera()}>
+                    {t({ bn: 'ক্যামেরা শুরু করুন', en: 'Start camera' })}
+                  </button>
+                </>
+              )}
+            </ButtonRow>
+            {cameraError ? <p style={errorStyle} role="alert">{cameraError}</p> : null}
+            {cameraOn ? (
+              <p style={noteStyle}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                  <input type="checkbox" checked={autoCapture} onChange={(e) => toggleAutoCapture(e.target.checked)} style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }} />
+                  {t({ bn: 'অটো ক্যাপচার — কিনারা স্থির হলে নিজে থেকে তুলবে', en: 'Auto capture — snaps when the edges hold still' })}
+                </label>
+                {quadDetected ? <span> · {t({ bn: 'কিনারা পাওয়া গেছে', en: 'Edges found' })}</span> : null}
+              </p>
+            ) : null}
+            {pages.length > 0 ? (
+              <div style={{ marginTop: 12 }} aria-label={t({ bn: 'তোলা পাতা', en: 'Captured pages' })}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>
+                    {t({ bn: `${pages.length} পাতা · একটি PDF`, en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} · one PDF` })}
+                  </p>
+                  <button type="button" style={doneButtonStyle} onClick={enterReview}>
+                    {t({ bn: `সম্পন্ন (${pages.length} পাতা)`, en: `Done (${pages.length} ${pages.length === 1 ? 'page' : 'pages'})` })}
+                  </button>
+                </div>
+                <div className="ev-scan-strip" role="list" aria-label={t({ bn: 'তোলা পাতার থাম্বনেইল', en: 'Captured page thumbnails' })}>
+                  {pages.map((page, i) => (
+                    <button
+                      key={page.id}
+                      type="button"
+                      className="ev-scan-thumb"
+                      onClick={() => openPageForEdit(i)}
+                      aria-label={t({ bn: `পাতা ${i + 1} দেখুন ও সম্পাদনা করুন`, en: `Review and edit page ${i + 1}` })}
+                    >
+                      <img src={page.dataUrl} alt="" style={{ display: 'block', width: 64, height: 64, objectFit: 'cover' }} />
+                      <span className="ev-scan-thumb-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <p style={noteStyle}>{t({ bn: 'থাম্বনেইলে চাপ দিলে সেই পাতা দেখা ও সম্পাদনা করা যাবে।', en: 'Tap a thumbnail to review or edit that page.' })}</p>
+              </div>
+            ) : null}
+            <div style={{ marginTop: 14 }}>
+              <PdfBatchDropZone
+                inputId="scan-pdf-files"
+                labelBn="অথবা পাতার ছবি এখানে ছাড়ুন"
+                labelEn="Or drop photos of your pages here"
+                hintBn="JPG / PNG / WebP / HEIC — একাধিক ছবি বাছা যায়। ক্যামেরা না থাকলেও ছবি দিয়ে PDF বানানো যায়।"
+                hintEn="JPG / PNG / WebP / HEIC — you can pick several. Photos work even without a camera."
+                accept="image/*,.heic,.heif"
+                multiple
+                onFiles={(files) => void handleFiles(files)}
+              />
+            </div>
+          </div>
+  );
+
+  const reviewBlock = (
+    <div ref={reviewRef}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" style={smallButtonStyle} onClick={exitReview}>
+          {t({ bn: '← ক্যামেরায় ফিরুন', en: '← Back to camera' })}
+        </button>
+        <span style={{ fontSize: 14, fontWeight: 700 }}>
+          {t({ bn: `${pages.length} পাতা · একটি PDF`, en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} · one PDF` })}
+        </span>
+      </div>
+      {pagesList ?? (
+        <p style={noteStyle}>
+          {t({ bn: 'এখনো কোনো পাতা নেই — ক্যামেরায় ফিরে ছবি তুলুন।', en: 'No pages yet — go back to the camera and take a photo.' })}
+        </p>
+      )}
+    </div>
+  );
+
+  return (
+    <section className="ev-card" style={compact ? { marginTop: 12, padding: '12px' } : { marginTop: 16, padding: '18px 16px' }}>
+      <style>{SCAN_CAPTURE_CSS}</style>
+      {compact ? null : <ToolHero titleBn="ডক স্ক্যানার" titleEn="Doc Scanner" descBn="ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন — ক্যামেরা কিনারা খুঁজে পাতা সোজা করে দেয়, অথবা ছবি ছেড়ে দিন — ঘোরান, কেটে নিন, মুছে ফেলুন, পরিষ্কার করে একটাই PDF বানান।" descEn="Turn your phone camera or webcam into a scanner: the camera finds the edges and straightens each page, or drop photos — rotate, crop, erase, clean up, save one PDF." />}
+      <PdfBatchLayout
+        hasFile={pages.length > 0}
+        onRemoveFiles={removeFiles}
+        onRun={() => void handleBuild()}
+        runDisabled={pages.length === 0}
+        busy={busy}
+        runLabelBn="PDF হিসেবে সংরক্ষণ করুন"
+        runLabelEn="Save as PDF"
+        busyLabelBn="বানানো হচ্ছে…"
+        busyLabelEn="Making…"
+        noteBn={`সবচেয়ে লম্বা দিক সর্বোচ্চ ${SCAN_MAX_EDGE} পিক্সেল রাখা হয়। ক্যামেরা বন্ধ করলে বা পাতা ছাড়লে ক্যামেরা বন্ধ হয়ে যায়।`}
+        noteEn={`Captures are capped at ${SCAN_MAX_EDGE} px on the longest edge. The camera switches off when you stop it or leave the page.`}
+        dropZone={reviewMode ? reviewBlock : captureBlock}
+        options={
+          <div>
+            <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
+            <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
+              <label style={optionRowStyle}>
+                <input type="radio" name="scan-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <span>A4</span>
+              </label>
+              <label style={optionRowStyle}>
+                <input type="radio" name="scan-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <span>Letter</span>
+              </label>
+              <label style={optionRowStyle}>
+                <input type="radio" name="scan-pdf-size" value="same" checked={pageSize === 'same'} onChange={() => setPageSize('same')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <span>{t({ bn: 'ছবির আকারের মতো', en: 'Fit image' })}</span>
+              </label>
+            </div>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'ছবি বসানো', en: 'Fit' })}</p>
+            <select id="scan-pdf-fit" style={inputStyle} value={fit} onChange={(e) => setFit(e.target.value as ImagePdfFit)} disabled={pageSize === 'same'}>
+              <option value="fit">{t({ bn: 'ভেতরে ফিট করুন', en: 'Fit inside margins' })}</option>
+              <option value="fill">{t({ bn: 'পাতা ভরে দিন', en: 'Fill the page' })}</option>
+              <option value="original">{t({ bn: 'আসল আকারে', en: 'Original size' })}</option>
+            </select>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'মার্জিন (মিমি)', en: 'Margin (mm)' })}</p>
+            <input id="scan-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
+            <p style={optionGroupTitleStyle}>{t({ bn: 'সব পাতায় একসাথে', en: 'Apply to all pages' })}</p>
+            <ButtonRow>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'bw' })}>
+                {t({ bn: 'সবগুলো সাদা-কালো', en: 'All B&W' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'auto' })}>
+                {t({ bn: 'সবগুলো অটো এনহ্যান্স', en: 'All Auto Enhance' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={rotateAll}>
+                {t({ bn: 'সবগুলো ৯০° ঘোরান', en: 'Rotate all 90°' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={resetAll}>
+                {t({ bn: 'রিসেট', en: 'Reset' })}
+              </button>
+            </ButtonRow>
+            <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা: ক্যামেরা কিনারা খুঁজে পেলে স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়; না পেলে সম্পাদনায় "স্বয়ংক্রিয় ক্রপ" চাপুন বা হাতে ক্রপ করুন।', en: 'Tilted pages: when the camera finds the edges, smart crop straightens them automatically; otherwise press "Auto crop" in Edit or crop by hand.' })}</p>
+          </div>
+        }
+      >
+        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {progress ? <p style={noteStyle} role="status">{progress}</p> : null}
+        {!reviewMode ? pagesList : null}
         {done ? (
           <div style={resultStyle} role="status">
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>{done}</p>

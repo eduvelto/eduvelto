@@ -23,7 +23,7 @@ export default function AppScannerPage() {
   const [modeNote, setModeNote] = useState('');
 
   return (
-    <div style={{ padding: '14px 16px 0' }}>
+    <div style={{ padding: '14px 16px 16px' }}>
       <header>
         <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{APP_SECTION_NAMES.scanner}</h1>
         <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '4px 0 0' }}>
@@ -31,11 +31,24 @@ export default function AppScannerPage() {
         </p>
       </header>
 
-      {/* Mode strip — Document is the live mode; the rest are Phase 3/5 */}
+      {/* Mode strip — Document is the live mode; the rest are Phase 3/5.
+          v0.2.4: the row used to cut the last chip mid-word ("Book •
+          C..."). A right-edge fade + end padding makes the scroll
+          boundary look deliberate instead of broken. */}
       <div
         role="tablist"
         aria-label="Scan modes"
-        style={{ display: 'flex', gap: 8, marginTop: 14, overflowX: 'auto', paddingBottom: 4 }}
+        style={{
+          display: 'flex',
+          gap: 8,
+          marginTop: 14,
+          overflowX: 'auto',
+          paddingBottom: 4,
+          paddingRight: 16,
+          scrollbarWidth: 'none',
+          WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent 100%)',
+          maskImage: 'linear-gradient(to right, black 85%, transparent 100%)',
+        }}
       >
         {MODES.map((mode) => {
           const live = mode === 'Document';
@@ -73,9 +86,12 @@ export default function AppScannerPage() {
       ) : null}
 
       {/* The website scanner engine, re-skinned by .app-tool (v0.2.2):
-          same camera/quad/PDF pipeline, app purple/blue presentation. */}
+          same camera/quad/PDF pipeline, app purple/blue presentation.
+          v0.2.4 compact: no website hero, shorter viewfinder, filmstrip
+          + Done on the camera screen — everything fits a 390×844 phone
+          above the bottom nav. */}
       <div className="app-tool" style={{ marginTop: 14 }}>
-        <ScanToPdfTool autoStartCamera />
+        <ScanToPdfTool autoStartCamera compact />
       </div>
     </div>
   );
