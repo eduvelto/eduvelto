@@ -27,6 +27,7 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import AppBottomNav from '../../components/AppBottomNav';
+import { unregisterAppServiceWorker } from '../../lib/appServiceWorker';
 import { APP_COLORS } from './appStyles';
 
 let prefetched = false;
@@ -58,17 +59,15 @@ export default function AppShell() {
     const root = document.documentElement;
     const previous = root.dataset.theme ?? '';
     root.dataset.theme = 'light';
-    // v0.2.3: NO service worker — unregister any worker an older
-    // version installed (the owner's phone already has /app-sw.js
-    // from v0.2.2). No-op when none is registered.
+    // v0.2.3: NO service worker — unregister ONLY the v0.2.2 app
+    // worker (/app-sw.js, scope /app/) if an older version installed
+    // it; the owner's phone already has it. The website's own PWA
+    // worker (sw.js, scope /) is left alone — it is a browser
+    // feature, and in the Capacitor app it never registers
+    // (main.tsx gates it on isNativeApp()).
     try {
       if ('serviceWorker' in navigator) {
-        void navigator.serviceWorker
-          .getRegistrations()
-          .then((regs) => {
-            regs.forEach((r) => void r.unregister().catch(() => undefined));
-          })
-          .catch(() => undefined);
+        void unregisterAppServiceWorker(navigator.serviceWorker).catch(() => undefined);
       }
     } catch {
       // No service worker (older WebView) — the app still works.
