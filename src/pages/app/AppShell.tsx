@@ -16,11 +16,13 @@
 //   route chunks on idle time, so the first bottom-nav tap is
 //   instant instead of a chunk download. The 1.36 MB dictionary
 //   data chunk is prefetched only on a fast connection.
-// - The app shell cache (public/app-sw.js, cache-only, no offline):
-//   hashed /assets/* JS/CSS are cached so repeat opens skip the
-//   download. Navigations stay network-first — offline still shows
-//   the Connection Required screen (owner online-only decision,
-//   23 Nov 2026, stands: this worker never serves the app offline).
+// - NO service worker (v0.2.3): the owner decided 23 Nov 2026 "NO
+//   service worker", and v0.2.2's cache-only worker was the only
+//   network-affecting change when the app got stuck on the Connection
+//   Required screen (its scope /app/ never even controlled the /app
+//   Home page). The shell unregisters any worker an older version
+//   installed, so the owner's phone drops it on next load. Repeat
+//   opens stay fast via the light Home + idle prefetch, not a worker.
 
 import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
@@ -56,9 +58,17 @@ export default function AppShell() {
     const root = document.documentElement;
     const previous = root.dataset.theme ?? '';
     root.dataset.theme = 'light';
+    // v0.2.3: NO service worker — unregister any worker an older
+    // version installed (the owner's phone already has /app-sw.js
+    // from v0.2.2). No-op when none is registered.
     try {
       if ('serviceWorker' in navigator) {
-        void navigator.serviceWorker.register('/app-sw.js', { scope: '/app/' }).catch(() => undefined);
+        void navigator.serviceWorker
+          .getRegistrations()
+          .then((regs) => {
+            regs.forEach((r) => void r.unregister().catch(() => undefined));
+          })
+          .catch(() => undefined);
       }
     } catch {
       // No service worker (older WebView) — the app still works.
