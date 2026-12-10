@@ -299,6 +299,11 @@
 // ranking push batch 54) — checked before running vitest, via the
 // Python glob over src/lib/dictionary/verification-batch-0N.json; the
 // remaining-verified-words count drops 311 -> 309.
+// 'painter', 'paragraph', 'partial' and 'particular' of batch-57's
+// 25 ARE in the verified-words set (bn-examples-batch-57, 10 Dec 2026,
+// ranking push batch 55) — checked before running vitest, via the
+// Python glob over src/lib/dictionary/verification-batch-0N.json; the
+// remaining-verified-words count drops 309 -> 305.
 //
 // HONESTY: every translation here is AI-authored (1 Dec / 7 Dec 2026), NOT
 // human-verified. The page MUST show the "অনুবাদ — মানুষের যাচাই চলছে"
@@ -362,6 +367,7 @@ import BN_EXAMPLES_BATCH_53 from './dictionary/bn-examples-batch-53.json';
 import BN_EXAMPLES_BATCH_54 from './dictionary/bn-examples-batch-54.json';
 import BN_EXAMPLES_BATCH_55 from './dictionary/bn-examples-batch-55.json';
 import BN_EXAMPLES_BATCH_56 from './dictionary/bn-examples-batch-56.json';
+import BN_EXAMPLES_BATCH_57 from './dictionary/bn-examples-batch-57.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -433,6 +439,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_54 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_55 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_56 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_57 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
