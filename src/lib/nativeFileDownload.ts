@@ -38,7 +38,7 @@ export async function downloadBlobInApp(
       path,
       directory: Directory.Cache,
     });
-    await Share.share({ url: uri, dialogTitle: 'PDF সংরক্ষণ করুন' });
+    await Share.share({ url: uri, dialogTitle: 'Save file' });
     return true;
   } catch {
     return false;
@@ -46,7 +46,7 @@ export async function downloadBlobInApp(
 }
 
 function blobToBase64(blob: Blob): Promise<string> {
-  return blob.arrayBuffer().then((buffer) => {
+  return blobToArrayBuffer(blob).then((buffer) => {
     const bytes = new Uint8Array(buffer);
     let binary = '';
     // String.fromCharCode has an argument limit — build in chunks.
@@ -55,5 +55,20 @@ function blobToBase64(blob: Blob): Promise<string> {
       binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
     }
     return btoa(binary);
+  });
+}
+
+/**
+ * Blob → ArrayBuffer. `Blob.arrayBuffer()` is standard in browsers,
+ * but not in every environment (older WebViews, jsdom in tests) —
+ * FileReader is the universal fallback.
+ */
+function blobToArrayBuffer(blob: Blob): Promise<ArrayBuffer> {
+  if (typeof blob.arrayBuffer === 'function') return blob.arrayBuffer();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as ArrayBuffer);
+    reader.onerror = () => reject(reader.error ?? new Error('Could not read file'));
+    reader.readAsArrayBuffer(blob);
   });
 }

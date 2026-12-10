@@ -35,7 +35,7 @@ import { doc, getDocFromServer, type Firestore } from 'firebase/firestore';
 // Single source of truth for the bundled version — keep in step with
 // package.json "version" (both are 0.2.0 today). The next real release
 // bumps BOTH together; the owner publishes it via /admin/app-version.
-export const APP_VERSION = '0.2.6';
+export const APP_VERSION = '0.2.7';
 export const APP_VERSION_DOC = 'appVersion';
 export const DEFAULT_DOWNLOAD_URL = '/install';
 

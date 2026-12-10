@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { generateSeatPlan, parseStudentNames } from '../../lib/tools/examSeatPlan';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   CopyBtn, LoadExampleBtn, PdfBanglaNote, Tiles, ToolSection, errorStyle,
   gridStyle, inputStyle, labelStyle, noteStyle, resultStyle,
@@ -46,7 +47,9 @@ export function ExamSeatPlanTool() {
         y += 7;
         if (y > 280) { doc.addPage(); y = 20; }
       }
-      doc.save('exam-seat-plan.pdf');
+      // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+      // no-op in the app WebView. Route through the app-aware helper.
+      downloadBlob('exam-seat-plan.pdf', doc.output('blob'));
       setDownloaded(true);
     } catch {
       setError('failed');

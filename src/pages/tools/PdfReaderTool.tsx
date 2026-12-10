@@ -13,6 +13,8 @@ import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, info
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { openPdfForRender } from '../../lib/tools/pdfRender';
 import { downloadBlob, makeSamplePdf } from '../../lib/tools/pdfSample';
+import { downloadBlobInApp } from '../../lib/nativeFileDownload';
+import { isNativeApp } from '../../lib/isNativeApp';
 
 const READER_CSS = `
 .ev-reader-main{display:flex;gap:16px;align-items:flex-start}
@@ -238,6 +240,14 @@ export function PdfReaderTool() {
 
   function handlePrint(): void {
     if (!file) return;
+    // v0.2.7 (A1): window.open(blob:) does nothing in the app
+    // WebView — send the PDF through the native share sheet instead
+    // (the user opens/prints it from a PDF viewer). The browser keeps
+    // opening a new tab for printing.
+    if (isNativeApp()) {
+      void downloadBlobInApp(file, file.name);
+      return;
+    }
     if (printUrlRef.current) URL.revokeObjectURL(printUrlRef.current);
     const url = URL.createObjectURL(file);
     printUrlRef.current = url;

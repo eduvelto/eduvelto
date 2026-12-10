@@ -6,10 +6,25 @@
 // one-line Blob download every tool uses. Pure except for the lazy
 // pdf-lib import and the DOM download anchor. 100% in-browser.
 
+import { downloadBlobInApp } from '../nativeFileDownload';
+import { isNativeApp } from '../isNativeApp';
+
 export const PDF_BATCH_MAX_MB = 50;
 
-/** Trigger a browser download of a Blob under the given file name. */
+/**
+ * Trigger a download of a Blob under the given file name.
+ *
+ * v0.2.7 (A1): inside the Capacitor app a WebView cannot download
+ * blob: URLs, so the anchor below would silently do nothing. In-app
+ * the file goes through the native path instead (app cache + system
+ * share sheet); the browser keeps the anchor download. Signature
+ * stays sync void — callers use it fire-and-forget.
+ */
 export function downloadBlob(filename: string, blob: Blob): void {
+  if (isNativeApp()) {
+    void downloadBlobInApp(blob, filename);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

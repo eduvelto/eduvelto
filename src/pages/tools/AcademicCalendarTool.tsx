@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { countAcademicEvents, sortAcademicEvents, type AcademicEvent, type AcademicEventType } from '../../lib/tools/academicCalendar';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   CopyBtn, PdfBanglaNote, Tiles, ToolSection, errorStyle, gridStyle,
   inputStyle, labelStyle, noteStyle, resultStyle,
@@ -58,7 +59,9 @@ export function AcademicCalendarTool() {
         y += 7;
         if (y > 280) { doc.addPage(); y = 20; }
       }
-      doc.save(`academic-calendar-${year}.pdf`);
+      // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+      // no-op in the app WebView. Route through the app-aware helper.
+      downloadBlob(`academic-calendar-${year}.pdf`, doc.output('blob'));
       setDownloaded(true);
     } catch {
       setError('failed');

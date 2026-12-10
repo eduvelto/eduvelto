@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {ToolHero, Tiles, ButtonRow, ExampleButton, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { parseCsv, detectDelimiter } from '../../lib/tools/docConverters';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
 const errorStyle: CSSProperties = {
@@ -17,15 +18,8 @@ const errorStyle: CSSProperties = {
 
 
 
-function downloadBlob(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
+// v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
+// pdfSample (native path: cache + share sheet) — no local copy.
 const SAMPLE_CSV = 'নাম,রোল,নম্বর\nরহিম,1,85\nকরিম,2,90\nসালমা,3,78';
 
 export function CsvToExcelTool() {

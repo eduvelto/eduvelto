@@ -26,6 +26,8 @@ import {
   makeVerificationId,
   type CertificatePayload,
 } from './freeQuiz';
+import { downloadBlobInApp } from './nativeFileDownload';
+import { isNativeApp } from './isNativeApp';
 
 export interface QuizCertificateData {
   recipientName: string;
@@ -1017,11 +1019,19 @@ export async function drawQuizCertificateCanvas(
   return canvas;
 }
 
-/** High-resolution PNG download, client-side only. */
+/** High-resolution PNG download, client-side only.
+ * v0.2.7 (A1): in-app a WebView cannot download data:/blob: URLs —
+ * route through the native path (cache + share sheet) instead. */
 export function downloadCanvasPng(
   canvas: HTMLCanvasElement,
   filename: string,
 ): void {
+  if (isNativeApp()) {
+    canvas.toBlob((blob) => {
+      if (blob) void downloadBlobInApp(blob, filename);
+    }, 'image/png');
+    return;
+  }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
   a.download = filename;
@@ -1069,5 +1079,10 @@ export async function downloadCertificatePdf(
   filename: string,
 ): Promise<void> {
   const doc = await createCertificatePdfDoc(canvas);
+  // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+  // no-op in the app WebView. Route through the native path instead.
+  if (isNativeApp()) {
+    if (await downloadBlobInApp(doc.output('blob'), filename)) return;
+  }
   doc.save(filename);
 }

@@ -19,6 +19,7 @@ import {ToolHero, Tiles, inputStyle, cardStyle, noteStyle } from './toolUi';
 import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
 const errorStyle: CSSProperties = {
@@ -27,15 +28,8 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function downloadBlob(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
+// v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
+// pdfSample (native path: cache + share sheet) — no local copy.
 function fmtBytes(n: number): string {
   if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
   if (n >= 1024) return `${Math.round(n / 1024)} KB`;

@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { stampPdfPageNumbers, getPdfPageCount, latinSafeText, type PageNumberPosition, type PageNumberFormat } from '../../lib/tools/pdfPageOps';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
 const errorStyle: CSSProperties = {
@@ -16,15 +17,8 @@ const errorStyle: CSSProperties = {
 
 
 
-function downloadBlob(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
+// v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
+// pdfSample (native path: cache + share sheet) — no local copy.
 
 const POSITIONS: readonly { id: PageNumberPosition; bn: string; en: string }[] = [
   { id: 'top-left', bn: 'উপরে বামে', en: 'Top left' },

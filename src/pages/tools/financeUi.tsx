@@ -14,6 +14,8 @@ import { useCallback, useState, type CSSProperties, type ReactNode } from 'react
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import type { RewardedAdDuration } from '../../lib/rewardedAd';
+import { downloadBlobInApp } from '../../lib/nativeFileDownload';
+import { isNativeApp } from '../../lib/isNativeApp';
 
 export const inputStyle: CSSProperties = {
   width: '100%',
@@ -220,10 +222,16 @@ export function useCopyText(): {
   return { copied, copyText };
 }
 
-/** Download plain text as a file (the Free Download path of a summary). */
+/** Download plain text as a file (the Free Download path of a summary).
+ * v0.2.7 (A1): in-app a WebView cannot download blob: URLs — route
+ * through the native path (cache + share sheet) instead. */
 export function downloadTextFile(filename: string, text: string): void {
   if (typeof document === 'undefined') return;
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  if (isNativeApp()) {
+    void downloadBlobInApp(blob, filename);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

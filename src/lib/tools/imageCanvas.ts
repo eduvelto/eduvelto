@@ -8,6 +8,9 @@
 
 export type LengthUnit = 'px' | 'cm' | 'mm' | 'in';
 
+import { downloadBlobInApp } from '../nativeFileDownload';
+import { isNativeApp } from '../isNativeApp';
+
 /** Convert a length in the given unit to pixels at the given DPI. Pure. */
 export function unitToPx(value: number, unit: LengthUnit, dpi: number): number {
   if (!Number.isFinite(value) || value <= 0) throw new Error('Size must be above 0');
@@ -310,9 +313,22 @@ export function canvasToBlob(
   });
 }
 
-/** Trigger a browser download for a Blob; returns the object URL for reuse. */
+/**
+ * Trigger a browser download for a Blob; returns the object URL for reuse.
+ *
+ * v0.2.7 (A1): inside the Capacitor app a WebView cannot download
+ * blob: URLs, so the anchor click below would silently do nothing.
+ * In-app the file goes through the native path instead (app cache +
+ * system share sheet) and the anchor click is skipped — the object
+ * URL is still created and returned, because callers may reuse it
+ * (preview). The browser keeps the anchor download.
+ */
 export function downloadBlob(blob: Blob, filename: string): string {
   const url = URL.createObjectURL(blob);
+  if (isNativeApp()) {
+    void downloadBlobInApp(blob, filename);
+    return url;
+  }
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;

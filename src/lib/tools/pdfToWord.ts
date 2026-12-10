@@ -52,6 +52,8 @@
 
 import { unicodeToBijoy } from './bijoy';
 import { baseNameOf, isPdfFile } from './pdfToJpg';
+import { downloadBlobInApp } from '../nativeFileDownload';
+import { isNativeApp } from '../isNativeApp';
 
 export const PDF_TO_WORD_MAX_MB = 10;
 export const PDF_TO_WORD_MAX_PAGES = 50;
@@ -485,8 +487,19 @@ export async function packWordDocument(
  * Trigger a browser download of an already-created blob URL.
  * Click-handler only (needs `document`): creates a temporary anchor,
  * clicks it, and removes it. The caller owns the object URL.
+ *
+ * v0.2.7 (A1): inside the Capacitor app a WebView cannot download
+ * blob: URLs — route through the native path (cache + share sheet)
+ * instead of the anchor click.
  */
 export function triggerBlobDownload(url: string, fileName: string): void {
+  if (isNativeApp()) {
+    void fetch(url)
+      .then((res) => res.blob())
+      .then((blob) => downloadBlobInApp(blob, fileName))
+      .catch(() => undefined);
+    return;
+  }
   const a = document.createElement('a');
   a.href = url;
   a.download = fileName;

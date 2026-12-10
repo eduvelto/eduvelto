@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ROUTINE_DAYS, buildRoutine, formatRoutineHour } from '../../lib/tools/studyRoutine';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   CopyBtn, LoadExampleBtn, PdfBanglaNote, Tiles, ToolSection, errorStyle,
   formulaStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle,
@@ -55,7 +56,9 @@ export function StudyRoutineTool() {
         y += 7;
         if (y > 280) { doc.addPage(); y = 20; }
       }
-      doc.save('study-routine.pdf');
+      // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+      // no-op in the app WebView. Route through the app-aware helper.
+      downloadBlob('study-routine.pdf', doc.output('blob'));
       setDownloaded(true);
     } catch {
       setError('failed');

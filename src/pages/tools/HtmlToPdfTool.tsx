@@ -13,6 +13,8 @@ import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob, pdfStem } from '../../lib/tools/pdfSample';
+import { downloadBlobInApp } from '../../lib/nativeFileDownload';
+import { isNativeApp } from '../../lib/isNativeApp';
 import { htmlElementToPdf, sanitizeHtml, type HtmlPdfPageSize } from '../../lib/tools/htmlCanvasToPdf';
 
 const resultStyle: CSSProperties = {
@@ -242,7 +244,17 @@ export function HtmlToPdfTool() {
                 <button
                   type="button"
                   style={{ minHeight: 44, padding: '0 16px', borderRadius: 10, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--tool-primary, #0a3d2c)', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}
-                  onClick={() => window.open(URL.createObjectURL(resultBlob), '_blank')}
+                  // v0.2.7 (A1): window.open(blob:) does nothing in the
+                  // app WebView — open the PDF through the native share
+                  // sheet instead (the user picks a PDF viewer). The
+                  // browser keeps opening a new tab.
+                  onClick={() => {
+                    if (isNativeApp()) {
+                      void downloadBlobInApp(resultBlob, resultName);
+                    } else {
+                      window.open(URL.createObjectURL(resultBlob), '_blank');
+                    }
+                  }}
                 >
                   {t({ bn: 'নতুন ট্যাবে খুলুন', en: 'Open in a new tab' })}
                 </button>

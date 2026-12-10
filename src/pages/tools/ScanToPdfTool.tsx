@@ -20,6 +20,7 @@ import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import { recordAppScan } from '../../lib/appRecentFiles';
+import { saveScannedDocument } from '../../lib/appDocumentLibrary';
 import type { ImageDataLike } from '../../lib/tools/pdfRender';
 import { detectDocumentQuad, type VisionQuad } from '../../lib/tools/scanVision';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
@@ -211,17 +212,52 @@ function freshEdit(): ScanEditState {
 }
 
 /** One per-page editor: crop (drag a rectangle) or erase (white-out brush). */
+/** ID card aspect ratio (85.6 × 54 mm, ISO/IEC 7810 ID-1) — the
+ *  v0.2.7 ID Card scan-mode crop preset. */
+export const ID_CARD_ASPECT = 1.586;
+
+/**
+ * Centred crop rectangle for an aspect ratio, normalised 0..1.
+ * Pure — shared by applyPreset() and the ID Card mode's initial crop.
+ */
+export function cropRectForAspect(
+  width: number,
+  height: number,
+  aspect: number,
+): { x: number; y: number; w: number; h: number } {
+  const imgAspect = height / width;
+  let rectH = 0.9;
+  let rectW = 0.9 * aspect * imgAspect;
+  if (rectW > 0.9) {
+    rectW = 0.9;
+    rectH = 0.9 / (aspect * imgAspect);
+  }
+  return { x: (1 - rectW) / 2, y: (1 - rectH) / 2, w: rectW, h: rectH };
+}
+
 function ScanPageEditor(props: {
   page: ScanPage;
   onDone: (patch: Partial<ScanEditState>) => void;
   onCancel: () => void;
   /** v0.2.5: delete this page from the editor too (owner 10 Dec 13:36). */
   onDelete: () => void;
+  /**
+   * v0.2.7 (A3): ID Card mode pre-applies this crop aspect when the
+   * page has no crop and no detected quad yet (camera-found edges
+   * always win — they are the card's real outline).
+   */
+  initialCropAspect?: number;
 }) {
-  const { page, onDone, onCancel, onDelete } = props;
+  const { page, onDone, onCancel, onDelete, initialCropAspect } = props;
   const { t } = useLanguage();
   const [mode, setMode] = useState<'crop' | 'erase'>('crop');
-  const [crop, setCrop] = useState(page.edit.crop);
+  const [crop, setCrop] = useState(
+    () =>
+      page.edit.crop ??
+      (page.edit.quad || initialCropAspect === undefined
+        ? null
+        : cropRectForAspect(page.width, page.height, initialCropAspect)),
+  );
   const [quad, setQuad] = useState(page.edit.quad);
   const [detectBusy, setDetectBusy] = useState(false);
   const [detectError, setDetectError] = useState<string | null>(null);
@@ -415,14 +451,7 @@ function ScanPageEditor(props: {
       setCrop(null);
       return;
     }
-    const imgAspect = page.height / page.width;
-    let rectH = 0.9;
-    let rectW = 0.9 * aspect * imgAspect;
-    if (rectW > 0.9) {
-      rectW = 0.9;
-      rectH = 0.9 / (aspect * imgAspect);
-    }
-    setCrop({ x: (1 - rectW) / 2, y: (1 - rectH) / 2, w: rectW, h: rectH });
+    setCrop(cropRectForAspect(page.width, page.height, aspect));
     setQuad(null);
   }
 
@@ -490,6 +519,7 @@ function ScanPageEditor(props: {
             <button type="button" style={smallButtonStyle} onClick={() => applyPreset(4 / 3)}>4:3</button>
             <button type="button" style={smallButtonStyle} onClick={() => applyPreset(3 / 4)}>3:4</button>
             <button type="button" style={smallButtonStyle} onClick={() => applyPreset(1 / 1.414)}>A4</button>
+            <button type="button" style={smallButtonStyle} onClick={() => applyPreset(ID_CARD_ASPECT)}>{t({ bn: 'আইডি কার্ড', en: 'ID Card' })}</button>
             <button type="button" style={smallButtonStyle} onClick={() => setCrop(null)}>{t({ bn: 'ক্রপ মুছুন', en: 'Clear crop' })}</button>
           </ButtonRow>
           <ButtonRow>
@@ -592,6 +622,12 @@ export function ScanToPdfTool({
   cameraLink,
   /** v0.2.6: cameraOnly Done action — returns to the scanner page. */
   onDoneCapture,
+  /**
+   * v0.2.7 (A3): ID Card scan mode — the editor pre-applies this crop
+   * aspect to pages that have no crop/quad yet. The website tool
+   * never passes this.
+   */
+  initialCropAspect,
 }: {
   autoStartCamera?: boolean;
   compact?: boolean;
@@ -600,6 +636,7 @@ export function ScanToPdfTool({
   shareSession?: boolean;
   cameraLink?: string;
   onDoneCapture?: () => void;
+  initialCropAspect?: number;
 } = {}) {
   const { t, lang } = useLanguage();
   // v0.2.6: app scan routes hydrate from the shared session (pages
@@ -1267,6 +1304,7 @@ export function ScanToPdfTool({
             {editingPage ? (
               <ScanPageEditor
                 page={editingPage}
+                initialCropAspect={initialCropAspect}
                 onDone={(patch) => {
                   const idx = pages.findIndex((p) => p.id === editingPage.id);
                   if (idx >= 0) setEdit(idx, patch);
@@ -1548,6 +1586,10 @@ export function ScanToPdfTool({
                     // v0.2.2: the app's Recent Activity lists real exports
                     // only — record this one (no-op outside /app*).
                     recordAppScan('scan.pdf', resultBlob.size);
+                    // v0.2.7 (A2): save the PDF bytes into the on-device
+                    // Document Library (My Files) — fire-and-forget, a
+                    // failed save must never break the export.
+                    void saveScannedDocument('scan.pdf', resultBlob).catch(() => undefined);
                     downloadBlob('scan.pdf', resultBlob);
                   }}
                 />

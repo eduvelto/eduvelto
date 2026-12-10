@@ -17,6 +17,7 @@ import {ToolHero, ButtonRow, inputStyle, cardStyle, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { rotatePdfPages, getPdfPageCount } from '../../lib/tools/pdfPageOps';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -43,15 +44,8 @@ const quickButtonStyle: CSSProperties = {
   fontWeight: 600,
 };
 
-function downloadBlob(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
+// v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
+// pdfSample (native path: cache + share sheet) — no local copy.
 
 export function PdfRotateTool() {
   const { t, lang } = useLanguage();

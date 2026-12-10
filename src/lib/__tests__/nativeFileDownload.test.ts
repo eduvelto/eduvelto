@@ -76,7 +76,7 @@ describe('downloadBlobInApp', () => {
     });
     expect(share).toHaveBeenCalledWith({
       url: 'file:///cache/shared/test.pdf',
-      dialogTitle: 'PDF সংরক্ষণ করুন',
+      dialogTitle: 'Save file',
     });
   });
 

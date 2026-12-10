@@ -40,6 +40,9 @@ import {
   type Sex,
 } from '../../lib/healthTests';
 import RewardedAdButton from '../../components/RewardedAdButton';
+import { downloadBlob } from '../../lib/tools/pdfSample';
+import { downloadBlobInApp } from '../../lib/nativeFileDownload';
+import { isNativeApp } from '../../lib/isNativeApp';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -116,6 +119,12 @@ function persistHistory(entries: LabHistoryEntry[]): void {
 
 function downloadTextFile(filename: string, content: string, mime: string): void {
   const blob = new Blob([content], { type: mime });
+  // v0.2.7 (A1): in-app a WebView cannot download blob: URLs — route
+  // through the native path (cache + share sheet) instead.
+  if (isNativeApp()) {
+    void downloadBlobInApp(blob, filename);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -261,7 +270,9 @@ export function LabTestResultCheckerTool() {
         y += 7;
       }
     }
-    doc.save('eduvelto-doctor-summary.pdf');
+    // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+    // no-op in the app WebView. Route through the app-aware helper.
+    downloadBlob('eduvelto-doctor-summary.pdf', doc.output('blob'));
   }
 
   function handleExportHistory(): void {

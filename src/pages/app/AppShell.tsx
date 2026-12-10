@@ -28,6 +28,7 @@ import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import AppBottomNav from '../../components/AppBottomNav';
 import { unregisterAppServiceWorker } from '../../lib/appServiceWorker';
+import { installAppDownloadInterceptor } from '../../lib/appDownloadInterceptor';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { APP_COLORS } from './appStyles';
 
@@ -81,6 +82,12 @@ export default function AppShell() {
     } catch {
       // No service worker (older WebView) — the app still works.
     }
+    // v0.2.7 (A1): a stock Android WebView cannot download blob: URLs,
+    // so the tools' hidden <a download> anchors silently do nothing
+    // in the APK. One capture-phase listener routes those clicks to
+    // the native save path (cache + share sheet); app-only, and a
+    // failed native attempt leaves the anchor click to run as before.
+    const uninstallDownloads = installAppDownloadInterceptor();
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -94,6 +101,7 @@ export default function AppShell() {
       idleId = window.setTimeout(prefetchAppChunks, 1500);
     }
     return () => {
+      uninstallDownloads();
       if (usedIdle) w.cancelIdleCallback?.(idleId);
       else window.clearTimeout(idleId);
       root.dataset.theme = previous;

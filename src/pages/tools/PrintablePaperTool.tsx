@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { PAPER_TYPES, paperSpec, type PaperType } from '../../lib/tools/printablePaper';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   CopyBtn, Tiles, ToolSection, errorStyle, formulaStyle, gridStyle,
   inputStyle, labelStyle, noteStyle, resultStyle,
@@ -72,7 +73,9 @@ export function PrintablePaperTool() {
           }
         }
       }
-      doc.save(`paper-${spec.type}.pdf`);
+      // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+      // no-op in the app WebView. Route through the app-aware helper.
+      downloadBlob(`paper-${spec.type}.pdf`, doc.output('blob'));
       setDownloaded(true);
     } catch {
       setError('failed');

@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildAssignmentCoverFilename, validateAssignmentCover } from '../../lib/tools/assignmentCover';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import { todayIsoDate } from '../../lib/tools/certificateMaker';
 import {
   LoadExampleBtn, PdfBanglaNote, ToolSection, errorStyle,
@@ -67,7 +68,9 @@ export function AssignmentCoverTool() {
         doc.text(value, 75, y);
         y += 12;
       }
-      doc.save(filename);
+      // v0.2.7 (A1): jsPDF save() is a blob-anchor download — silent
+      // no-op in the app WebView. Route through the app-aware helper.
+      downloadBlob(filename, doc.output('blob'));
       setDownloaded(true);
     } catch {
       setError('failed');

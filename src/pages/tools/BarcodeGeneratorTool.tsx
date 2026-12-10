@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolHero, CopyButton, ButtonRow, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { validateBarcodeValue, ean13CheckDigit, renderBarcode, type BarcodeFormat } from '../../lib/tools/qrBarcode';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
 const errorStyle: CSSProperties = {
@@ -26,15 +27,8 @@ function downloadText(filename: string, text: string, type = 'text/plain'): void
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function downloadBlob(filename: string, blob: Blob): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
+// v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
+// pdfSample (native path: cache + share sheet) — no local copy.
 const FORMATS: readonly { id: BarcodeFormat; bn: string; en: string }[] = [
   { id: 'CODE128', bn: 'CODE128 (সাধারণ)', en: 'CODE128 (general)' },
   { id: 'EAN13', bn: 'EAN-13 (পণ্য/বই)', en: 'EAN-13 (products/books)' },
