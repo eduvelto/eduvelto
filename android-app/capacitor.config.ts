@@ -47,6 +47,21 @@ const config: CapacitorConfig = {
     // Keep the app usable on older phones; Capacitor 8 default is 26+.
     // (minSdkVersion is set in android/variables.gradle if ever needed.)
   },
+  plugins: {
+    // Native splash screen (v0.2.2, owner 10 Dec 10:46 "lood hote smy
+    // laghe kno / sate sate aste hobe" — the app must open at once):
+    // the blue Eduvelto splash shows the instant the app icon is
+    // tapped and auto-hides when the WebView finishes loading the
+    // live /app page. No spinner — the page itself is the progress.
+    // launchAutoHide (default true) hides it on page load, so a slow
+    // network keeps the branding up instead of a black screen.
+    SplashScreen: {
+      launchShowDuration: 0,
+      launchAutoHide: true,
+      backgroundColor: '#2563eb',
+      showSpinner: false,
+    },
+  },
 };
 
 export default config;
