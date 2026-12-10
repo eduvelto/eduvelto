@@ -970,6 +970,7 @@ export function ScanToPdfTool() {
                   page.edit.filter === 'grayscale' || page.edit.filter === 'bw' ? 'grayscale(1)' : '',
                   page.edit.filter === 'magic' ? 'saturate(1.5)' : '',
                   page.edit.filter === 'auto' ? 'contrast(1.15)' : '',
+                  page.edit.filter === 'eco' ? 'brightness(1.1) contrast(0.95)' : '',
                   `brightness(${(100 + page.edit.brightness) / 100})`,
                   `contrast(${(100 + page.edit.contrast) / 100})`,
                 ]
@@ -1000,6 +1001,7 @@ export function ScanToPdfTool() {
                         <option value="magic">{t({ bn: 'ম্যাজিক কালার', en: 'Magic Color' })}</option>
                         <option value="bw">{t({ bn: 'সাদা-কালো', en: 'Black & White' })}</option>
                         <option value="grayscale">{t({ bn: 'ধূসর', en: 'Grayscale' })}</option>
+                        <option value="eco">{t({ bn: 'ইকো প্রিন্ট', en: 'Eco Print' })}</option>
                       </select>
                     </label>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>

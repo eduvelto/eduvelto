@@ -539,6 +539,7 @@ function isKnownBare(segs) {
   const [a, , c] = segs;
   if (BARE_WILDCARD_FAMILIES.has(a)) return true;
   if (a === 'admin' || a === 'ceo') return true; // /admin, /admin/*, /ceo, /ceo/*
+  if (a === 'app') return true; // /app, /app/* — Eduvelto app screens (10 Dec 2026)
   if (BARE_EXACT.has(segs.join('/'))) return true;
   if (a === 'subjects' && segs.length === 2) return true; // /subjects/:subjectId
   if (a === 'quiz') {

@@ -259,6 +259,19 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/sports/a/b')).toBe(false);
     expect(isKnownRoute('/sports')).toBe(false);
   });
+
+  it('isKnownRoute covers the Eduvelto app routes (10 Dec 2026)', () => {
+    expect(isKnownRoute('/app')).toBe(true);
+    expect(isKnownRoute('/app/scanner')).toBe(true);
+    expect(isKnownRoute('/app/dictionary')).toBe(true);
+    expect(isKnownRoute('/app/tools')).toBe(true);
+    expect(isKnownRoute('/app/tools/merge-pdf')).toBe(true);
+    expect(isKnownRoute('/app/files')).toBe(true);
+    expect(isKnownRoute('/app/studio')).toBe(true);
+    expect(isKnownRoute('/app/ai-art')).toBe(true);
+    expect(isKnownRoute('/appx')).toBe(false);
+    expect(isKnownRoute('/application')).toBe(false);
+  });
 });
 
 describe('removed English Course levels 301 to the hub (AdSense fix, 1 Dec 2026)', () => {

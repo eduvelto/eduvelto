@@ -1,0 +1,79 @@
+// Eduvelto app — Scanner screen (owner-sent mockup 2, 10 Dec 2026).
+//
+// "Edu Scanner" header (owner naming decision 10 Dec 06:49) + mode
+// strip + the real P11/Phase-1 scanner engine (ScanToPdfTool: camera
+// with live quad overlay, auto-capture, crop, rotate, erase, filters,
+// multi-page PDF export — no watermark, no login).
+//
+// Honesty: only the Document mode is live today. ID Card / Book /
+// OCR Text / QR-Barcode modes are Phase 5 / Phase 3 work — they are
+// shown as coming soon, never as working modes. The mockup's flash/HD
+// toggles are not faked either: auto-capture lives inside the camera
+// view (the tool's own toggle), and the header keeps only the title.
+
+import { useState } from 'react';
+import { ScanToPdfTool } from '../tools/ScanToPdfTool';
+import { APP_SECTION_NAMES } from './appLabels';
+import { APP_COLORS } from './appStyles';
+
+const MODES = ['ID Card', 'Document', 'Book', 'OCR Text', 'QR/Barcode'];
+
+export default function AppScannerPage() {
+  const [modeNote, setModeNote] = useState('');
+
+  return (
+    <div style={{ padding: '14px 16px 0' }}>
+      <header>
+        <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{APP_SECTION_NAMES.scanner}</h1>
+        <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '4px 0 0' }}>
+          Camera scan • Auto edge detection • PDF export
+        </p>
+      </header>
+
+      {/* Mode strip — Document is the live mode; the rest are Phase 3/5 */}
+      <div
+        role="tablist"
+        aria-label="Scan modes"
+        style={{ display: 'flex', gap: 8, marginTop: 14, overflowX: 'auto', paddingBottom: 4 }}
+      >
+        {MODES.map((mode) => {
+          const live = mode === 'Document';
+          return (
+            <button
+              key={mode}
+              type="button"
+              role="tab"
+              aria-selected={live}
+              onClick={() => {
+                if (live) setModeNote('');
+                else setModeNote(`${mode} মোড শীঘ্রই আসছে — এখন Document মোডে স্ক্যান করুন।`);
+              }}
+              style={{
+                flexShrink: 0,
+                background: live ? APP_COLORS.blue : APP_COLORS.surface,
+                color: live ? '#ffffff' : APP_COLORS.ink,
+                border: `1px solid ${live ? APP_COLORS.blue : APP_COLORS.border}`,
+                borderRadius: 20,
+                padding: '8px 14px',
+                fontSize: 13,
+                fontWeight: 700,
+                cursor: 'pointer',
+                minHeight: 40,
+              }}
+            >
+              {mode}
+              {live ? '' : ' • শীঘ্রই'}
+            </button>
+          );
+        })}
+      </div>
+      {modeNote ? (
+        <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>{modeNote}</div>
+      ) : null}
+
+      <div style={{ marginTop: 14 }}>
+        <ScanToPdfTool />
+      </div>
+    </div>
+  );
+}

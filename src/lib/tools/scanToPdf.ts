@@ -152,6 +152,22 @@ export function applySaturationBoost(imageData: ImageDataLike, amount = 0.5): vo
 }
 
 /**
+ * Eco Print (Gemini f12-camScannerFilters.js, 10 Dec 2026): lighten
+ * every channel (×0.92 + 24) so the page prints lighter and uses less
+ * ink — the fifth filter chip on the owner's Edit-screen mockup (the
+ * P11 set had Original / Auto Enhance / Magic Color / B&W / Grayscale
+ * only). In place. Pure.
+ */
+export function applyEcoPrint(imageData: ImageDataLike): void {
+  const { data } = imageData;
+  for (let i = 0; i < data.length; i += 4) {
+    for (let ch = 0; ch < 3; ch += 1) {
+      data[i + ch] = clampChannel(data[i + ch] * 0.92 + 24);
+    }
+  }
+}
+
+/**
  * Otsu's threshold for the image's luminance histogram: the level
  * that best separates dark ink from light paper. Pure.
  */
@@ -359,7 +375,7 @@ export function rotatedSize(
 }
 
 /** One enhance filter for a page. */
-export type ScanFilter = 'original' | 'auto' | 'magic' | 'bw' | 'grayscale';
+export type ScanFilter = 'original' | 'auto' | 'magic' | 'bw' | 'grayscale' | 'eco';
 
 /** One white-out brush stroke in the working view (cropped + rotated). */
 export interface EraseStroke {
@@ -445,6 +461,7 @@ export function applyScanCleanup(
   else if (filter === 'auto') applyAutoContrast(imageData);
   else if (filter === 'magic') applySaturationBoost(imageData);
   else if (filter === 'bw') applyOtsuThreshold(imageData);
+  else if (filter === 'eco') applyEcoPrint(imageData);
   if (options.grayscale === true) applyGrayscale(imageData);
   if (options.autoContrast === true) applyAutoContrast(imageData);
   if (options.sharpen === true) applySharpen(imageData);

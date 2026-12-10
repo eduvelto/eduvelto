@@ -29,6 +29,7 @@ import {
   DEFAULT_SCAN_EDIT,
   applyAutoContrast,
   applyBrightnessContrast,
+  applyEcoPrint,
   applyOtsuThreshold,
   applySaturationBoost,
   applyScanCleanup,
@@ -260,6 +261,24 @@ describe('scan cleanup pixel passes', () => {
     const before = Array.from(img.data);
     applyScanCleanup(img, {});
     expect(Array.from(img.data)).toEqual(before);
+  });
+
+  it("applyEcoPrint lightens every channel (Gemini f12, 10 Dec 2026)", () => {
+    // f12 ecoPrint: v * 0.92 + 24 per channel; alpha untouched.
+    const img = fakeImageData(2, 1, (x) => (x === 0 ? [100, 100, 100] : [250, 250, 250]));
+    applyEcoPrint(img);
+    expect(img.data[0]).toBe(116); // 100 * 0.92 + 24
+    expect(img.data[4]).toBe(254); // 250 * 0.92 + 24
+    expect(img.data[3]).toBe(255);
+    expect(img.data[7]).toBe(255);
+  });
+
+  it("applyScanCleanup with filter 'eco' applies Eco Print", () => {
+    const img = fakeImageData(1, 1, () => [100, 100, 100]);
+    applyScanCleanup(img, { filter: 'eco' });
+    expect(img.data[0]).toBe(116);
+    expect(img.data[1]).toBe(116);
+    expect(img.data[2]).toBe(116);
   });
 });
 

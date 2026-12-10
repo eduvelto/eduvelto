@@ -45,6 +45,17 @@ import { setupPushNotifications } from './lib/pushNotifications';
 // real homepage content; every other route stays lazy.
 import HomePage from './pages/HomePage';
 const ClassIndexPage = lazy(() => import('./pages/ClassIndexPage'));
+// Eduvelto app (10 Dec 2026, owner-sent mockups): the Android app's
+// own screens — NOT the website's pages/layout. Dedicated /app entry.
+const AppShell = lazy(() => import('./pages/app/AppShell'));
+const AppHomePage = lazy(() => import('./pages/app/AppHomePage'));
+const AppScannerPage = lazy(() => import('./pages/app/AppScannerPage'));
+const AppDictionaryPage = lazy(() => import('./pages/app/AppDictionaryPage'));
+const AppToolsPage = lazy(() => import('./pages/app/AppToolsPage'));
+const AppToolPage = lazy(() => import('./pages/app/AppToolPage'));
+const AppFilesPage = lazy(() => import('./pages/app/AppFilesPage'));
+const AppStudioPage = lazy(() => import('./pages/app/AppStudioPage'));
+const AppAiArtPage = lazy(() => import('./pages/app/AppAiArtPage'));
 const ClassDashboardPage = lazy(() => import('./pages/ClassDashboardPage'));
 const ClassSubjectPage = lazy(() => import('./pages/ClassSubjectPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
@@ -599,7 +610,9 @@ export default function App() {
   // nav) — the public header, footer and BottomNav are hidden there.
   // Growth batch, item 4 (28 Nov 2026): /embed/* pages are chrome-free
   // too (iframe embeds carry only the tool + Powered-by link).
-  const isAdminShell = location.pathname.startsWith('/admin') || location.pathname.startsWith('/ceo') || location.pathname.startsWith('/embed');
+  // Eduvelto app (10 Dec 2026): /app* renders its own app shell
+  // (AppShell + AppBottomNav) — no website header/footer/nav/ads.
+  const isAdminShell = location.pathname.startsWith('/admin') || location.pathname.startsWith('/ceo') || location.pathname.startsWith('/embed') || location.pathname.startsWith('/app');
   return (
     <div
       className="ev-app-shell"
@@ -1790,6 +1803,21 @@ export default function App() {
             outranks the dynamic :lang route, and LangLayout's ?lang=
             stripping never applies here, so ?lang=en survives. */}
         <Route path="/embed/:slug" element={<EmbedToolPage />} />
+        {/* Eduvelto app (10 Dec 2026, owner-sent mockups): the Android
+            app's own screens — Home / Edu Scanner / Dictionary / Tools /
+            Edu Studio / My Files / AI Art. No website chrome (see
+            isAppShell above); no Job/Admission/News here. */}
+        <Route path="/app" element={<AppShell />}>
+          <Route index element={<AppHomePage />} />
+          <Route path="scanner" element={<AppScannerPage />} />
+          <Route path="dictionary" element={<AppDictionaryPage />} />
+          <Route path="tools" element={<AppToolsPage />} />
+          <Route path="tools/:slug" element={<AppToolPage />} />
+          <Route path="files" element={<AppFilesPage />} />
+          <Route path="studio" element={<AppStudioPage />} />
+          <Route path="ai-art" element={<AppAiArtPage />} />
+          <Route path="*" element={<Navigate to="/app" replace />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </Suspense>
@@ -1800,7 +1828,7 @@ export default function App() {
         {isAdminShell ? null : (
           <BottomNav bottomOffsetPx={effectiveBannerReservePx} />
         )}
-        {bannerPlacement ? <AdSlot placement={bannerPlacement} onUnfilled={handleBottomBannerUnfilled} onFilled={handleBottomBannerFilled} /> : null}
+        {bannerPlacement && !isAdminShell ? <AdSlot placement={bannerPlacement} onUnfilled={handleBottomBannerUnfilled} onFilled={handleBottomBannerFilled} /> : null}
         {/* Cookie consent banner (owner order 28 Nov 2026): first
             visit only, LocalStorage-gated inside the component.
             Hidden on /admin* and /ceo* like the Footer/BottomNav. */}
