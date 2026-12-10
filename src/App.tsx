@@ -30,6 +30,7 @@ import { VisitCounter } from './components/VisitCounter';
 import { NuQuestionWorkbenchGuard } from './components/NuQuestionWorkbenchGuard';
 import { T, getStoredLanguage, useLanguage } from './i18n/LanguageContext';
 import { isSupportedLang, legacyRedirectTarget, resolveRootLang } from './lib/langRouting';
+import { isNativeApp } from './lib/isNativeApp';
 import { setupNativeBackButton } from './lib/nativeBackButton';
 import { setupPushNotifications } from './lib/pushNotifications';
 // SCALE (10k users): route-level code splitting. Before this change the
@@ -412,7 +413,13 @@ function RouteLoadingFallback() {
   );
 }
 
-function RootRedirect() {
+export function RootRedirect() {
+  // v0.2.4 (local-assets APK): the bundled app boots at https://localhost/
+  // with no network and no /app prefix — inside the native app the root
+  // IS the app entry, so go straight to /app. Browsers keep the
+  // language-home redirect below. Without this, the local bundle would
+  // first paint the website home and only reach the app afterwards.
+  if (isNativeApp()) return <Navigate to="/app" replace />;
   const location = useLocation();
   const { profile } = useAuth();
   const params = new URLSearchParams(location.search);
