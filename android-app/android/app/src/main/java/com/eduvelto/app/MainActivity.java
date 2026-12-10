@@ -25,8 +25,10 @@ import com.getcapacitor.BridgeActivity;
  *   this code flips them once the site loads.
  * - WebView background white, so there is no dark flash before the live
  *   site paints (the site background is white).
- * - No offline, no service worker: the WebView loads https://eduvelto.com
- *   over the internet on every launch (see capacitor.config.ts).
+ * - No offline, no service worker: the WebView boots from the bundled
+ *   app shell in the APK (see capacitor.config.ts) — first paint needs
+ *   no network, so no offline screen can flash on a working connection.
+ *   Live data still comes from the internet where it needs it.
  */
 public class MainActivity extends BridgeActivity {
 

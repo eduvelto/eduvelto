@@ -2,12 +2,14 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 // Eduvelto Android wrapper — Capacitor / WebView (NOT TWA).
 //
-// Owner decision 23 Nov 2026: NO offline, NO service worker ("offline dite
-// hobe na", "sob online"). A TWA package requires a registered service
-// worker, so TWA is out. This wrapper loads the LIVE site over the
-// internet on every launch; there is no offline cache and no service
-// worker involved. If the device is offline, the WebView shows the
-// network error and the bundled www/index.html fallback explains that
+// Owner decision 23 Nov 2026: NO offline cache, NO service worker
+// ("offline dite hobe na", "sob online"). A TWA package requires a
+// registered service worker, so TWA is out. v0.2.4 (10 Dec 2026):
+// the app SHELL is bundled in the APK (www/index.html + www/assets)
+// so first paint needs no network — that is not an offline cache
+// (nothing is stored from the network, no service worker); live data
+// still comes from the internet. If the bundled shell itself ever
+// fails to load, the bundled www/offline.html fallback explains that
 // internet is required.
 //
 // Package name is permanent: changing it later breaks updates under that
@@ -17,31 +19,40 @@ const config: CapacitorConfig = {
   appName: 'Eduvelto',
   webDir: 'www',
   server: {
-    // Load the live production site. The app has no bundled content
-    // beyond the www/ fallback page.
-    // Start URL is the app's own entry (10 Dec 2026, owner order:
-    // the app must NOT look like the website — "website ar moto kno?").
-    // /app renders the app's own screens (Home / Edu Scanner /
-    // Edu Dictionary / Edu Tools / Edu Studio / Files / AI Art) with
-    // the mockups' design; the website header/footer/nav never render
-    // there. Job / Admission / News stay web-only and are not in the
-    // app at all; Spoken is out of the app by the owner's decision.
-    url: 'https://eduvelto.com/app',
-    cleartext: false,
+    // v0.2.4 (10 Dec 2026, owner: "apps a dukte smy laghe /
+    // protome connection painai bole pore abar duka jai"): the app
+    // shell is BUNDLED in the APK (www/index.html + www/assets from
+    // the web build) — first paint needs NO network at all, so a
+    // transient first-load error can never flash the offline screen.
+    // There is NO server.url any more: the WebView boots from local
+    // assets at https://localhost/ and the web code redirects "/" to
+    // /app when the Capacitor bridge is present (RootRedirect).
+    // Capacitor's local server falls back to index.html for every
+    // extensionless path (html5mode defaults to true), so /app,
+    // /app/scanner etc. all serve the bundled shell and the SPA
+    // router takes it from there.
+    //
+    // Live data still comes from the internet where it needs it
+    // (Firestore lists, version check, auth); those paths fail open
+    // offline (version gate) or show their own empty states — the app
+    // never blocks entry on the network. The bundled shell + tools
+    // work offline; this is NOT an offline cache / service worker
+    // (the owner's 23 Nov "NO service worker" decision still stands:
+    // main.tsx registers sw.js in browsers only, never in the app).
     // Stay inside the WebView only on Eduvelto's own hosts; every other
     // link (YouTube, Facebook, LinkedIn, payment pages) opens in the
     // system browser.
     allowNavigation: ['eduvelto.com', 'www.eduvelto.com'],
-    // Offline routing (audit fix, 24 Nov 2026): when the main-frame load
-    // of https://eduvelto.com fails (no internet), Capacitor's
-    // BridgeWebViewClient routes the error to server.errorPath, served
-    // from the bundled webDir at https://localhost/<errorPath>. Without
-    // this line getErrorUrl() is null and the user sees the stock
-    // Android WebView network-error page instead of our Connection
-    // Required screen. www/index.html IS that screen (Retry +
-    // auto-reconnect); it stores no content offline — the app is
-    // online-only by the owner's 09:55 brief.
-    errorPath: 'index.html',
+    // Offline routing (audit fix, 24 Nov 2026; moved 10 Dec 2026):
+    // when the main-frame load fails, Capacitor's BridgeWebViewClient
+    // routes the error to server.errorPath, served from the bundled
+    // webDir at https://localhost/<errorPath>. With local assets the
+    // main-frame load is a local file and cannot fail on the network,
+    // so this screen is now only a last-resort fallback (e.g. a
+    // damaged bundle) — it can no longer appear on a working
+    // connection. www/offline.html IS that screen (Retry +
+    // auto-reconnect to the live site); it stores no content offline.
+    errorPath: 'offline.html',
   },
   android: {
     // Keep the app usable on older phones; Capacitor 8 default is 26+.
