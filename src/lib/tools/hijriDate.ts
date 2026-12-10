@@ -8,11 +8,12 @@
  * date. The UI says exactly that — never presents the result as
  * the observed date.
  *
- * Verified against the known tabular epoch: 25 Jun 2025 converts
+ * Verified against the known tabular epoch: 27 Jun 2025 converts
  * to 1 Muharram 1447 (the locally observed 1 Muharram 1447 was
- * 26 Jun 2025 — the tabular date runs 1 day early here, inside
- * the ±1 day the UI warns about). Round-trip: gregorian -> hijri
- * -> gregorian returns the same day.
+ * 26 Jun 2025 — the tabular date runs 1 day late here, inside
+ * the ±1 day the UI warns about). Also verified against Wikipedia's
+ * tabular calendar: 1 Dec 2026 = 20 Jumada al-Akhirah 1448.
+ * Round-trip: gregorian -> hijri -> gregorian returns the same day.
  *
  * Pure functions only: no network, no storage, no DOM.
  */
@@ -46,18 +47,32 @@ export function hijriMonthName(month: number, lang: Lang): string {
 }
 
 /**
- * Classic Kuwaiti-algorithm Julian day number for a Gregorian date.
- * (This convention does not equal the astronomical JD; the
- * conversion below is calibrated to it — do not "fix" it.)
+ * Gregorian date -> Julian Day Number (Fliegel–Van Flandern).
+ * This MUST be the true JDN: the Kuwaiti conversion below is calibrated
+ * to it (Wikipedia states JDN 2461376 for 1 Dec 2026).
+ *
+ * The previous formula used Math.floor((month - 14) / 12) for the
+ * month-shift term, which for Mar–Dec gives -1 where the formula needs
+ * truncation toward zero; it returned JDN + 2 and pushed every Hijri
+ * date 1–2 days late — e.g. 1 Dec 2026 came out 22 Jumada al-Akhirah
+ * instead of the tabular 20, and Eid al-Fitr 1447 came out 18 Mar 2026
+ * instead of 20 Mar. Fixed 11 Dec 2026; verified against the canonical
+ * tabular calendar (convertdate / Calendrical Calculations) and
+ * Wikipedia's tabular calendar (1 Dec 2026 = 20 Jumada al-Akhirah 1448;
+ * 1 Ramadan 1447 = 18 Feb 2026, 1 Shawwal 1447 = 20 Mar 2026).
  */
 function gregorianToJulianDay(year: number, month: number, day: number): number {
-  const k = Math.floor((month - 14) / 12);
+  const a = Math.floor((14 - month) / 12);
+  const y = year + 4800 - a;
+  const m = month + 12 * a - 3;
   return (
-    Math.floor((1461 * (year + 4800 + k)) / 4) +
-    Math.floor((367 * (month - 2 - 12 * k)) / 12) -
-    Math.floor((3 * Math.floor((year + 4900 + k) / 100)) / 4) +
-    day -
-    32075
+    day +
+    Math.floor((153 * m + 2) / 5) +
+    365 * y +
+    Math.floor(y / 4) -
+    Math.floor(y / 100) +
+    Math.floor(y / 400) -
+    32045
   );
 }
 

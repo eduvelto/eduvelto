@@ -12,11 +12,17 @@ import {
 } from '../../tools/hijriDate';
 
 describe('gregorianToHijri', () => {
-  it('converts 25 Jun 2025 to 1 Muharram 1447 (tabular; observed was 26 Jun, ±1 day)', () => {
-    const h = gregorianToHijri(2025, 6, 25);
+  it('converts 27 Jun 2025 to 1 Muharram 1447 (tabular; observed was 26 Jun, ±1 day)', () => {
+    const h = gregorianToHijri(2025, 6, 27);
     expect(h).toEqual({ year: 1447, month: 1, day: 1 });
-    // And 26 Jun 2025 is 2 Muharram 1447 in the tabular calendar.
-    expect(gregorianToHijri(2025, 6, 26)).toEqual({ year: 1447, month: 1, day: 2 });
+    // And 26 Jun 2025 is 29 Dhul-Hijjah 1446 in the tabular calendar.
+    expect(gregorianToHijri(2025, 6, 26)).toEqual({ year: 1446, month: 12, day: 29 });
+  });
+
+  it('converts 1 Dec 2026 to 20 Jumada al-Akhirah 1448 (Wikipedia tabular calendar)', () => {
+    expect(gregorianToHijri(2026, 12, 1)).toEqual({ year: 1448, month: 6, day: 20 });
+    expect(gregorianToHijri(2026, 12, 11)).toEqual({ year: 1448, month: 7, day: 1 });
+    expect(gregorianToHijri(2026, 4, 14)).toEqual({ year: 1447, month: 10, day: 26 });
   });
 
   it('converts 27 Nov 2026 into Hijri year 1448', () => {
