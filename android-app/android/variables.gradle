@@ -1,14 +1,14 @@
 ext {
     minSdkVersion = 24
     compileSdkVersion = 36
-    // target 35 (not 36): Android 16 ignores
-    // android:windowOptOutEdgeToEdgeEnforcement for target-36 apps.
-    // Target 35 keeps the opt-out working, so the WebView stays out of
-    // the status/navigation-bar areas and the app looks like the owner's
-    // design reference (white bars, dark icons). APKPure does not require
-    // target 36. Revisit if a Google Play listing is ever pursued
-    // (Play requires the current target API).
-    targetSdkVersion = 35
+    // target 36 (raised 10 Dec 2026 for Google Play: new apps must
+    // target Android 16 / API 36 from 31 Aug 2026). NOTE: Android 16
+    // ignores android:windowOptOutEdgeToEdgeEnforcement for target-36
+    // apps, so the WebView now goes edge-to-edge under the status /
+    // navigation bars — the owner MUST check on his phone that no
+    // content hides under the system bars (was safe at target 35,
+    // where the opt-out kept white bars + dark icons).
+    targetSdkVersion = 36
     androidxActivityVersion = '1.11.0'
     androidxAppCompatVersion = '1.7.1'
     androidxCoordinatorLayoutVersion = '1.3.0'
