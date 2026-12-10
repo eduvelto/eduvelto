@@ -18,6 +18,7 @@ import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { recordAppScan } from '../../lib/appRecentFiles';
 import type { ImageDataLike } from '../../lib/tools/pdfRender';
 import { detectDocumentQuad, type VisionQuad } from '../../lib/tools/scanVision';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
@@ -1126,7 +1127,15 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>{done}</p>
             {resultBlob ? (
               <div style={{ marginTop: 12 }}>
-                <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('scan.pdf', resultBlob)} />
+                <RewardedAdButton
+                  lang={lang}
+                  onFreeDownload={() => {
+                    // v0.2.2: the app's Recent Activity lists real exports
+                    // only — record this one (no-op outside /app*).
+                    recordAppScan('scan.pdf', resultBlob.size);
+                    downloadBlob('scan.pdf', resultBlob);
+                  }}
+                />
               </div>
             ) : null}
           </div>

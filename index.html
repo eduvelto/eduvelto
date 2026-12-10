@@ -112,9 +112,9 @@
            firebase.json is unaffected. 28 Nov 2026 (AdSense-readiness):
            brand only, NO "লোড হচ্ছে…" line — a loading line on the
            very first paint reads as a stuck page on slow connections. -->
-      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0A1F44;color:#F4F1E9;font-family:system-ui,sans-serif;text-align:center;padding:24px">
-        <div style="font-size:28px;font-weight:800;color:#fff">Eduvelto</div>
-        <div style="color:#D9A441;font-size:13px;letter-spacing:2px;margin:6px 0 20px">শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</div>
+      <div id="first-paint-loader" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0A1F44;color:#F4F1E9;font-family:system-ui,sans-serif;text-align:center;padding:24px">
+        <div id="first-paint-brand" style="font-size:28px;font-weight:800;color:#fff">Eduvelto</div>
+        <div id="first-paint-tagline" style="color:#D9A441;font-size:13px;letter-spacing:2px;margin:6px 0 20px">শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</div>
       </div>
     </div>
     <script>
@@ -124,15 +124,32 @@
          CSP NOTE: this inline script is allowed ONLY by its SHA-256
          hash in firebase.json script-src. If you edit even one byte
          of this script (including this comment), recompute the hash
-         and update firebase.json, or the script will be blocked. */
+         and update firebase.json, or the script will be blocked.
+         v0.2.2 (10 Dec 2026): on /app* the app ALWAYS runs light
+         with its own first-paint loader (light background, blue
+         "Eduvelto", no Bangla tagline) — the website's navy/gold
+         loader with the Bangla tagline must never flash in the
+         English-only app. */
       try {
-        var t = localStorage.getItem('eduvelto-theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var isApp = window.location.pathname.indexOf('/app') === 0;
+        var t = 'light';
+        if (!isApp) {
+          t = localStorage.getItem('eduvelto-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
         }
         document.documentElement.dataset.theme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'dark' ? '#0f1b24' : '#142b3b');
+        if (m) m.setAttribute('content', isApp ? '#2563eb' : t === 'dark' ? '#0f1b24' : '#142b3b');
+        if (isApp) {
+          var loader = document.getElementById('first-paint-loader');
+          var brand = document.getElementById('first-paint-brand');
+          var tagline = document.getElementById('first-paint-tagline');
+          if (loader) loader.style.background = '#f8fafc';
+          if (brand) brand.style.color = '#2563eb';
+          if (tagline) tagline.style.display = 'none';
+        }
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }

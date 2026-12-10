@@ -9,7 +9,7 @@
 // colour stop passes against white — so a future palette edit that
 // re-introduces a failing stop breaks the build instead of the app.
 import { describe, expect, it } from 'vitest';
-import { APP_GRADIENT_MAIN, APP_GRADIENT_STUDIO, APP_GRADIENT_TOOLS } from '../appStyles';
+import { APP_GRADIENT_DICTIONARY, APP_GRADIENT_MAIN, APP_GRADIENT_SCANNER, APP_GRADIENT_STUDIO, APP_GRADIENT_TOOLS } from '../appStyles';
 
 function luminance(hex: string): number {
   const c = hex
@@ -37,6 +37,8 @@ describe('app gradients — white text contrast ≥ 4.5:1', () => {
   it.each([
     ['main', APP_GRADIENT_MAIN],
     ['studio', APP_GRADIENT_STUDIO],
+    ['dictionary', APP_GRADIENT_DICTIONARY],
+    ['scanner', APP_GRADIENT_SCANNER],
     ['tools', APP_GRADIENT_TOOLS],
   ])('%s gradient: every stop passes against white', (_name, gradient) => {
     const stops = gradientStops(gradient);
@@ -48,6 +50,7 @@ describe('app gradients — white text contrast ≥ 4.5:1', () => {
 
   it('does not use the failing v0.2.0 stops', () => {
     expect(APP_GRADIENT_STUDIO).not.toContain('#6366f1');
+    expect(APP_GRADIENT_STUDIO).not.toContain('#4f46e5');
     expect(APP_GRADIENT_TOOLS).not.toContain('#f97316');
     expect(APP_GRADIENT_TOOLS).not.toContain('#ec4899');
   });

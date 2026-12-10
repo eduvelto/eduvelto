@@ -79,13 +79,20 @@ describe('AppHomePage rendered HTML', () => {
       expect(html).toContain('Trending Templates');
       expect(html).toContain('Recent Activity');
       // v0.2.1 (10 Dec 2026): app UI is English-only — the template
-      // "Coming soon" badges and the "See all files" link render in
-      // English, and no Bangla UI chrome remains (dictionary Bangla
-      // meanings are content, not chrome, and are unaffected).
+      // "Coming soon" badges render in English, and no Bangla UI
+      // chrome remains (dictionary Bangla meanings are content, not
+      // chrome, and are unaffected).
       expect(html).toContain('Coming soon');
-      expect(html).toContain('See all files');
       expect(html).not.toContain('শীঘ্রই আসছে');
-      expect(html).not.toContain('সব ফাইল দেখুন');
+      // v0.2.2 (10 Dec 2026, mockup exact match): PRO badge next to
+      // "Eduvelto Studio", template titles, and NO "See all files"
+      // link under Recent Activity (the mockup has none).
+      expect(html).toContain('PRO');
+      expect(html).toContain('Eduvelto Studio');
+      expect(html).toContain('Exam Notice Poster');
+      expect(html).toContain('Facebook Cover Design');
+      expect(html).toContain('See All');
+      expect(html).not.toContain('See all files');
     } finally {
       unmockWindow();
     }

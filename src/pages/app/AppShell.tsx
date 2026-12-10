@@ -6,12 +6,82 @@
 // by App.tsx (isAppShell) — this shell is the ONLY chrome the app
 // screens carry. Colours are the mockup palette (appStyles.ts), NOT
 // the website's green/gold.
+//
+// v0.2.2 speed work (owner 10 Dec 10:46 "lood hote smy laghe kno" +
+// 10:49 "ui super fast hote hobe"):
+// - The app ALWAYS runs light theme: the mockups are light, and the
+//   website's dark-mode tokens would restyle tool engines wrongly.
+//   The saved theme is restored when the shell unmounts.
+// - After the Home screen paints, the app prefetches the other
+//   route chunks on idle time, so the first bottom-nav tap is
+//   instant instead of a chunk download. The 1.36 MB dictionary
+//   data chunk is prefetched only on a fast connection.
+// - The app shell cache (public/app-sw.js, cache-only, no offline):
+//   hashed /assets/* JS/CSS are cached so repeat opens skip the
+//   download. Navigations stay network-first — offline still shows
+//   the Connection Required screen (owner online-only decision,
+//   23 Nov 2026, stands: this worker never serves the app offline).
 
+import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import AppBottomNav from '../../components/AppBottomNav';
 import { APP_COLORS } from './appStyles';
 
+let prefetched = false;
+
+function prefetchAppChunks(): void {
+  if (prefetched) return;
+  prefetched = true;
+  const fast =
+    typeof navigator === 'undefined' ||
+    !('connection' in navigator) ||
+    (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType === '4g';
+  const warm = (p: Promise<unknown>) => p.catch(() => undefined);
+  void warm(import('./AppDictionaryPage'));
+  void warm(import('./AppScannerPage'));
+  void warm(import('./AppToolsPage'));
+  void warm(import('./AppFilesPage'));
+  void warm(import('./AppStudioPage'));
+  void warm(import('./AppAiArtPage'));
+  void warm(import('./AppToolPage'));
+  void warm(import('../tools/toolComponents'));
+  // The dictionary data chunk (~1.36 MB) only on a fast connection —
+  // on slow mobile data it waits for the first Dictionary open.
+  if (fast) void warm(import('../../lib/dictionary'));
+}
+
 export default function AppShell() {
+  useEffect(() => {
+    // Force light theme while the app is open; restore on leave.
+    const root = document.documentElement;
+    const previous = root.dataset.theme ?? '';
+    root.dataset.theme = 'light';
+    try {
+      if ('serviceWorker' in navigator) {
+        void navigator.serviceWorker.register('/app-sw.js', { scope: '/app/' }).catch(() => undefined);
+      }
+    } catch {
+      // No service worker (older WebView) — the app still works.
+    }
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId = 0;
+    let usedIdle = false;
+    if (typeof w.requestIdleCallback === 'function') {
+      usedIdle = true;
+      idleId = w.requestIdleCallback(prefetchAppChunks, { timeout: 2000 });
+    } else {
+      idleId = window.setTimeout(prefetchAppChunks, 1500);
+    }
+    return () => {
+      if (usedIdle) w.cancelIdleCallback?.(idleId);
+      else window.clearTimeout(idleId);
+      root.dataset.theme = previous;
+    };
+  }, []);
+
   return (
     <div
       style={{

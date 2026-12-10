@@ -389,6 +389,29 @@ function DashboardRedirect() {
 // OUTSIDE /:lang (client-only / login-gated) and never redirect.
 // ALL real pages stay live — nothing is commented out (Gemini's
 // draft App.tsx commented them all out; that must never happen).
+// v0.2.2: the Suspense fallback is app-aware. On /app* the lazy
+// route chunks load behind the app's own light loader (blue,
+// English) — never the website's navy/gold brand block with the
+// Bangla tagline, which used to flash on every bottom-nav switch.
+function RouteLoadingFallback() {
+  const isApp =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/app');
+  if (isApp) {
+    return (
+      <main style={{ maxWidth: 480, margin: '0 auto', padding: '48px 16px', textAlign: 'center', background: '#f8fafc', minHeight: '100dvh' }}>
+        <div style={{ fontSize: 24, fontWeight: 800, color: '#2563eb' }}>Eduvelto</div>
+        <div style={{ marginTop: 8, fontSize: 14, color: '#64748b' }}>Loading…</div>
+      </main>
+    );
+  }
+  return (
+    <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 16px', textAlign: 'center' }}>
+      <div style={{ fontSize: 24, fontWeight: 800 }}>Eduvelto</div>
+      <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</div>
+    </main>
+  );
+}
+
 function RootRedirect() {
   const location = useLocation();
   const { profile } = useAuth();
@@ -678,8 +701,11 @@ export default function App() {
             prerendered shell for every lazy route (the homepage
             included, while its chunk loads), and a loading line there
             reads as a stuck page. HomePage itself is now eager, so
-            the homepage prerender carries the real content. */}
-        <Suspense fallback={<main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 16px', textAlign: 'center' }}><div style={{ fontSize: 24, fontWeight: 800 }}>Eduvelto</div><div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</div></main>}>
+            the homepage prerender carries the real content.
+            v0.2.2: the fallback is app-aware — on /app* it shows the
+            app's own light loader (blue, English), never the
+            website's navy/gold brand block with the Bangla tagline. */}
+        <Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route path=":lang" element={<LangLayout />}>
