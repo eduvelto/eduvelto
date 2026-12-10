@@ -50,12 +50,28 @@
   <p id="status"><span class="spin"></span>সংযোগ ফিরে এলে নিজে থেকেই খুলে যাবে…</p>
 </main>
 <script>
-  // Auto-reconnect: probe the live site every 5 seconds and re-open it
-  // the moment it answers. The probe is a no-cors fetch (opaque response
-  // = online); nothing is downloaded or stored. The Retry button probes
-  // immediately. No service worker, no offline content — online-only.
+  // Auto-reconnect: probe the LIVE APP (https://eduvelto.com/app) every
+  // 5 seconds and re-open it the moment it answers with a real success.
+  // The probe is a CORS fetch so its status is READABLE — that is the
+  // whole point (v0.2.3 fix, owner 10 Dec 11:26: the app sat on this
+  // screen forever even with 4G+).
+  //
+  // Why CORS, not no-cors: the old probe used mode:'no-cors', which
+  // resolves (opaque) on ANY HTTP status — including 403/404/500. So
+  // when the site answered with an HTTP error, the probe "succeeded",
+  // navigated to https://eduvelto.com/, and Capacitor routed that
+  // failed load straight back to this screen — an endless loop in which
+  // the Retry button looked dead. A CORS fetch only resolves with
+  // res.ok=true when /app really serves (verified 10 Dec 2026: CORS
+  // fetch of /app reads status 200; of a 404 URL it rejects). So:
+  //   res.ok          -> open /app (the app, NOT the website root);
+  //   non-ok / reject -> keep waiting, never navigate into another
+  //                      error screen.
+  // Nothing is downloaded or stored beyond the tiny /app shell the
+  // probe itself fetches. No service worker, no offline content —
+  // online-only by the owner's decision.
   (function () {
-    var SITE = 'https://eduvelto.com/';
+    var APP_URL = 'https://eduvelto.com/app';
     var PROBE_MS = 5000;
     var retryBtn = document.getElementById('retry');
     var statusEl = document.getElementById('status');
@@ -64,6 +80,14 @@
 
     function setStatus(html) { statusEl.innerHTML = html; }
 
+    function waitAgain(msg) {
+      probing = false;
+      retryBtn.disabled = false;
+      retryBtn.textContent = 'আবার চেষ্টা করুন';
+      setStatus('<span class="spin"></span>' + msg);
+      timer = setTimeout(probe, PROBE_MS);
+    }
+
     function probe() {
       if (probing) return;
       probing = true;
@@ -71,19 +95,21 @@
       retryBtn.textContent = 'চেষ্টা করা হচ্ছে…';
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 8000);
-      fetch(SITE, { mode: 'no-cors', cache: 'no-store', signal: controller.signal })
-        .then(function () {
+      fetch(APP_URL, { mode: 'cors', cache: 'no-store', signal: controller.signal })
+        .then(function (res) {
           clearTimeout(timeout);
-          setStatus('সংযোগ ফিরে এসেছে — খুলছে…');
-          window.location.href = SITE;
+          if (res.ok) {
+            setStatus('সংযোগ ফিরে এসেছে — খুলছে…');
+            window.location.href = APP_URL;
+          } else {
+            // The site answered, but with an error — opening it would
+            // land straight back on this screen. Keep waiting.
+            waitAgain('Eduvelto সাইটটি এখন সাড়া দিচ্ছে না — নিজে থেকেই চেষ্টা করা হচ্ছে…');
+          }
         })
         .catch(function () {
           clearTimeout(timeout);
-          probing = false;
-          retryBtn.disabled = false;
-          retryBtn.textContent = 'আবার চেষ্টা করুন';
-          setStatus('<span class="spin"></span>এখনো সংযোগ নেই — নিজে থেকেই চেষ্টা করা হচ্ছে…');
-          timer = setTimeout(probe, PROBE_MS);
+          waitAgain('এখনো সংযোগ নেই — নিজে থেকেই চেষ্টা করা হচ্ছে…');
         });
     }
 
