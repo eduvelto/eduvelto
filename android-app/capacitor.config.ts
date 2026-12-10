@@ -19,12 +19,14 @@ const config: CapacitorConfig = {
   server: {
     // Load the live production site. The app has no bundled content
     // beyond the www/ fallback page.
-    // Start URL is the Doc Scanner (10 Dec 2026, owner order "apps ta
-    // ready kore daw"): the app plan makes Doc Scanner the first/main
-    // section and the app opens straight on it. The site's own header/nav
-    // still reaches Tools / Spoken / Dictionary; Job / Admission / News
-    // stay web-only by the owner's decision and are reachable the same way.
-    url: 'https://eduvelto.com/bn/tools/scan-to-pdf',
+    // Start URL is the app's own entry (10 Dec 2026, owner order:
+    // the app must NOT look like the website — "website ar moto kno?").
+    // /app renders the app's own screens (Home / Edu Scanner /
+    // Edu Dictionary / Edu Tools / Edu Studio / Files / AI Art) with
+    // the mockups' design; the website header/footer/nav never render
+    // there. Job / Admission / News stay web-only and are not in the
+    // app at all; Spoken is out of the app by the owner's decision.
+    url: 'https://eduvelto.com/app',
     cleartext: false,
     // Stay inside the WebView only on Eduvelto's own hosts; every other
     // link (YouTube, Facebook, LinkedIn, payment pages) opens in the
