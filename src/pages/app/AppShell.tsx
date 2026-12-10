@@ -28,6 +28,7 @@ import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import AppBottomNav from '../../components/AppBottomNav';
 import { unregisterAppServiceWorker } from '../../lib/appServiceWorker';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { APP_COLORS } from './appStyles';
 
 let prefetched = false;
@@ -54,7 +55,14 @@ function prefetchAppChunks(): void {
 }
 
 export default function AppShell() {
+  const { enforceAppEnglish } = useLanguage();
   useEffect(() => {
+    // v0.2.5: the app is English-only even when the user arrived by
+    // client-side navigation from the website — the provider already
+    // initialised (from the stored Bangla choice) before this shell
+    // mounted, so force English here. State-only: the website keeps
+    // the owner's Bangla choice when they leave the app.
+    enforceAppEnglish();
     // Force light theme while the app is open; restore on leave.
     const root = document.documentElement;
     const previous = root.dataset.theme ?? '';

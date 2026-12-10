@@ -110,8 +110,12 @@ const SCAN_CAPTURE_CSS = `
 @keyframes ev-scan-flash{from{opacity:.85}to{opacity:0}}
 .ev-scan-toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,23,42,.93);color:#ffffff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;pointer-events:none;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .ev-scan-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
-.ev-scan-thumb{flex:0 0 auto;position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000000;cursor:pointer}
+.ev-scan-thumb{flex:0 0 auto;position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000000}
 .ev-scan-thumb:focus-visible{outline:3px solid var(--tool-primary, #0a3d2c);outline-offset:2px}
+.ev-scan-thumb-open{display:block;padding:0;border:0;background:none;cursor:pointer}
+.ev-scan-thumb-open:focus-visible{outline:3px solid var(--tool-primary, #0a3d2c);outline-offset:-3px}
+.ev-scan-thumb-del{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:999px;border:2px solid #ffffff;background:rgba(15,23,42,.88);color:#ffffff;font-size:15px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ev-scan-thumb-del:focus-visible{outline:3px solid var(--tool-primary, #0a3d2c);outline-offset:2px}
 .ev-scan-thumb-num{position:absolute;left:4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(15,23,42,.85);color:#ffffff;font-size:11px;font-weight:800;line-height:20px;text-align:center}
 `;
 
@@ -136,6 +140,21 @@ interface ScanPage extends PdfImageInput {
 
 let pageSeq = 0;
 
+/** Largest corner drift between two normalised quads (0..~1.4). Pure —
+ *  shared by the stability check and the v0.2.5 auto-capture re-arm. */
+export function quadDrift(a: VisionQuad, b: VisionQuad): number {
+  return Math.max(
+    Math.abs(a.tl.x - b.tl.x),
+    Math.abs(a.tl.y - b.tl.y),
+    Math.abs(a.tr.x - b.tr.x),
+    Math.abs(a.tr.y - b.tr.y),
+    Math.abs(a.br.x - b.br.x),
+    Math.abs(a.br.y - b.br.y),
+    Math.abs(a.bl.x - b.bl.x),
+    Math.abs(a.bl.y - b.bl.y),
+  );
+}
+
 function freshEdit(): ScanEditState {
   return { ...DEFAULT_SCAN_EDIT, erase: [] };
 }
@@ -145,8 +164,10 @@ function ScanPageEditor(props: {
   page: ScanPage;
   onDone: (patch: Partial<ScanEditState>) => void;
   onCancel: () => void;
+  /** v0.2.5: delete this page from the editor too (owner 10 Dec 13:36). */
+  onDelete: () => void;
 }) {
-  const { page, onDone, onCancel } = props;
+  const { page, onDone, onCancel, onDelete } = props;
   const { t } = useLanguage();
   const [mode, setMode] = useState<'crop' | 'erase'>('crop');
   const [crop, setCrop] = useState(page.edit.crop);
@@ -483,6 +504,13 @@ function ScanPageEditor(props: {
         <button type="button" style={smallButtonStyle} onClick={onCancel}>
           {t({ bn: 'বাতিল', en: 'Cancel' })}
         </button>
+        <button
+          type="button"
+          style={{ ...smallButtonStyle, color: '#b3261e', borderColor: '#b3261e' }}
+          onClick={onDelete}
+        >
+          {t({ bn: 'পাতা মুছুন', en: 'Delete page' })}
+        </button>
       </ButtonRow>
     </div>
   );
@@ -531,6 +559,17 @@ export function ScanToPdfTool({
   const cooldownRef = useRef(0);
   const autoCaptureRef = useRef(true);
   const quadDetectedRef = useRef(false);
+  /** v0.2.5 continuous batch: auto-capture is ARMED until a capture,
+   *  then disarmed until the scene changes (a new page is presented).
+   *  Without this, the same held-still page would be captured again
+   *  every ~3 s (2 s cooldown + ~1 s stability) — the owner's
+   *  screenshot showed two identical thumbnails from exactly that.
+   *  `capturedQuadRef` is the quad of the last shot; `lostRef`
+   *  counts consecutive frames with no quad at all (a sustained loss
+   *  means the user moved the phone away / flipped the page). */
+  const armedRef = useRef(true);
+  const capturedQuadRef = useRef<VisionQuad | null>(null);
+  const lostRef = useRef(0);
 
   function toggleAutoCapture(checked: boolean): void {
     setAutoCapture(checked);
@@ -548,6 +587,9 @@ export function ScanToPdfTool({
     }
     visionRef.current = null;
     stableRef.current = { quad: null, count: 0 };
+    armedRef.current = true;
+    capturedQuadRef.current = null;
+    lostRef.current = 0;
     if (quadDetectedRef.current) {
       quadDetectedRef.current = false;
       setQuadDetected(false);
@@ -644,29 +686,31 @@ export function ScanToPdfTool({
       const now = Date.now();
       if (found) {
         visionRef.current = found;
+        lostRef.current = 0;
         const prev = stableRef.current.quad;
-        const drift = prev
-          ? Math.max(
-              Math.abs(found.tl.x - prev.tl.x),
-              Math.abs(found.tl.y - prev.tl.y),
-              Math.abs(found.tr.x - prev.tr.x),
-              Math.abs(found.tr.y - prev.tr.y),
-              Math.abs(found.br.x - prev.br.x),
-              Math.abs(found.br.y - prev.br.y),
-              Math.abs(found.bl.x - prev.bl.x),
-              Math.abs(found.bl.y - prev.bl.y),
-            )
-          : 1;
+        const drift = prev ? quadDrift(found, prev) : 1;
         stableRef.current = { quad: found, count: drift < 0.02 ? stableRef.current.count + 1 : 1 };
+        // v0.2.5 continuous batch: after a capture, auto-capture stays
+        // disarmed until the scene changes — a quad that moved clearly
+        // away from the captured one means a NEW page is presented.
+        // The stability count restarts for the new scene, so frames
+        // that tracked the old page never count toward the next shot.
+        // A manual capture with no quad detected re-arms at once (the
+        // 2 s cooldown still guards the next auto shot).
+        if (!armedRef.current) {
+          const captured = capturedQuadRef.current;
+          if (!captured || quadDrift(found, captured) > 0.08) {
+            armedRef.current = true;
+            stableRef.current = { quad: found, count: 1 };
+          }
+        }
         const locked = stableRef.current.count >= 6;
         drawOverlay(found, locked);
         if (!quadDetectedRef.current) {
           quadDetectedRef.current = true;
           setQuadDetected(true);
         }
-        if (locked && autoCaptureRef.current && now >= cooldownRef.current) {
-          cooldownRef.current = now + 2000;
-          stableRef.current = { quad: found, count: 0 };
+        if (armedRef.current && locked && autoCaptureRef.current && now >= cooldownRef.current) {
           capturePage(found);
         }
       } else {
@@ -676,6 +720,15 @@ export function ScanToPdfTool({
         if (quadDetectedRef.current) {
           quadDetectedRef.current = false;
           setQuadDetected(false);
+        }
+        // v0.2.5: a SUSTAINED loss (the user moved the phone away or
+        // flipped the page) re-arms auto-capture; a single missed
+        // frame does not — detection flicker must never re-capture
+        // the same held-still page.
+        lostRef.current += 1;
+        if (lostRef.current >= 5) {
+          armedRef.current = true;
+          capturedQuadRef.current = null;
         }
       }
     };
@@ -697,6 +750,9 @@ export function ScanToPdfTool({
       cancelAnimationFrame(raf);
       visionRef.current = null;
       stableRef.current = { quad: null, count: 0 };
+      armedRef.current = true;
+      capturedQuadRef.current = null;
+      lostRef.current = 0;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cameraOn]);
@@ -797,6 +853,14 @@ export function ScanToPdfTool({
     if (!ctx) return;
     ctx.drawImage(video, 0, 0, size.width, size.height);
     pageSeq += 1;
+    // v0.2.5: every capture (auto or manual) disarms auto-capture
+    // until the scene changes and starts the 2 s cooldown — the next
+    // auto shot needs a NEW page, never the same held-still one.
+    // Stability restarts too, so the new page must hold still ~1 s.
+    cooldownRef.current = Date.now() + 2000;
+    armedRef.current = false;
+    capturedQuadRef.current = found ?? null;
+    stableRef.current = { quad: found ?? null, count: 0 };
     // v0.2.4: the shot must be VISIBLE at once — shutter flash over
     // the viewfinder + "Page N saved" toast (auto-dismiss ~2 s) +
     // the filmstrip below the camera (rendered from `pages`).
@@ -904,9 +968,14 @@ export function ScanToPdfTool({
   }
 
   function removePage(index: number): void {
-    setPages((prev) => prev.filter((_, j) => j !== index));
-    setEditingId((prev) => (prev === pages[index]?.id ? null : prev));
+    const target = pages[index];
+    const next = pages.filter((_, j) => j !== index);
+    setPages(next);
+    if (editingId && target && editingId === target.id) setEditingId(null);
     clearResult();
+    // v0.2.5: deleting the last page returns cleanly to the camera
+    // with an empty filmstrip — never a stuck empty review screen.
+    if (next.length === 0 && reviewMode) exitReview();
   }
 
   function setEdit(index: number, patch: Partial<ScanEditState>): void {
@@ -947,6 +1016,8 @@ export function ScanToPdfTool({
     setDone(null);
     setProgress('');
     setResultBlob(null);
+    // v0.2.5: same clean return as deleting the last page.
+    if (reviewMode) exitReview();
   }
 
   /** v0.2.4: Done ends capture — the camera stops and the pages list
@@ -1107,6 +1178,10 @@ export function ScanToPdfTool({
                   setEditingId(null);
                 }}
                 onCancel={() => setEditingId(null)}
+                onDelete={() => {
+                  const idx = pages.findIndex((p) => p.id === editingPage.id);
+                  if (idx >= 0) removePage(idx);
+                }}
               />
             ) : null}
           </div>
@@ -1182,18 +1257,31 @@ export function ScanToPdfTool({
                 </div>
                 <div className="ev-scan-strip" role="list" aria-label={t({ bn: 'তোলা পাতার থাম্বনেইল', en: 'Captured page thumbnails' })}>
                   {pages.map((page, i) => (
-                    <button
-                      key={page.id}
-                      type="button"
-                      className="ev-scan-thumb"
-                      onClick={() => openPageForEdit(i)}
-                      aria-label={t({ bn: `পাতা ${i + 1} দেখুন ও সম্পাদনা করুন`, en: `Review and edit page ${i + 1}` })}
-                    >
-                      <img src={page.dataUrl} alt="" style={{ display: 'block', width: 64, height: 64, objectFit: 'cover' }} />
-                      <span className="ev-scan-thumb-num" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                    </button>
+                    // v0.2.5: every photo has a × delete button on its
+                    // corner (owner 10 Dec 13:36). The thumbnail opens
+                    // the page for review/edit; the × removes it at
+                    // once — two separate buttons, never nested.
+                    <span key={page.id} className="ev-scan-thumb" role="listitem">
+                      <button
+                        type="button"
+                        className="ev-scan-thumb-open"
+                        onClick={() => openPageForEdit(i)}
+                        aria-label={t({ bn: `পাতা ${i + 1} দেখুন ও সম্পাদনা করুন`, en: `Review and edit page ${i + 1}` })}
+                      >
+                        <img src={page.dataUrl} alt="" style={{ display: 'block', width: 64, height: 64, objectFit: 'cover' }} />
+                        <span className="ev-scan-thumb-num" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ev-scan-thumb-del"
+                        onClick={() => removePage(i)}
+                        aria-label={t({ bn: `পাতা ${i + 1} মুছুন`, en: `Delete page ${i + 1}` })}
+                      >
+                        ×
+                      </button>
+                    </span>
                   ))}
                 </div>
                 <p style={noteStyle}>{t({ bn: 'থাম্বনেইলে চাপ দিলে সেই পাতা দেখা ও সম্পাদনা করা যাবে।', en: 'Tap a thumbnail to review or edit that page.' })}</p>

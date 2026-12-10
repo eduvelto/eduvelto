@@ -22,6 +22,8 @@ function setupWindow(opts: {
   search?: string;
   stored?: string | null;
   pathname?: string;
+  /** Fake Capacitor bridge (bundled APK) — isNativeApp() reads it. */
+  capacitor?: boolean;
 }): FakeWindow {
   const fake: FakeWindow = { store: {}, lastUrl: '' };
   if (opts.stored) fake.store['eduvelto-language'] = opts.stored;
@@ -43,6 +45,7 @@ function setupWindow(opts: {
         fake.lastUrl = url;
       },
     },
+    ...(opts.capacitor ? { Capacitor: { isNativePlatform: () => true } } : {}),
   };
   (globalThis as unknown as { document: unknown }).document = {
     documentElement: { lang: '' },
@@ -52,7 +55,7 @@ function setupWindow(opts: {
 
 async function renderProbe(
   entry: { bn: string; en: string },
-  opts: { search?: string; stored?: string | null; pathname?: string } = {},
+  opts: { search?: string; stored?: string | null; pathname?: string; capacitor?: boolean } = {},
 ): Promise<{ html: string; fake: FakeWindow }> {
   const fake = setupWindow(opts);
   vi.resetModules();
@@ -210,5 +213,26 @@ describe('LanguageContext — full-site language (24 Nov 2026 brief)', () => {
     );
     expect(html).toContain('data-lang="en"');
     expect(html).toContain('Home');
+  });
+
+  it('the bundled app is English even when the first url is / with a stored Bangla choice (Capacitor bridge present)', async () => {
+    // v0.2.5 (owner 10 Dec 13:36 — the app scanner showed Bangla):
+    // the bundled APK starts at `/` and the RootRedirect moves it to
+    // /app only after this provider already initialised from the
+    // stored Bangla choice. The native app IS the English-only app,
+    // so a present Capacitor bridge forces English at startup.
+    const { html } = await renderProbe(
+      { bn: 'হোম', en: 'Home' },
+      { stored: 'bn', pathname: '/', capacitor: true },
+    );
+    expect(html).toContain('data-lang="en"');
+    expect(html).toContain('Home');
+    expect(html).not.toContain('হোম');
+  });
+
+  it('a browser at / with a stored Bangla choice stays Bangla (no bridge)', async () => {
+    const { html } = await renderProbe({ bn: 'হোম', en: 'Home' }, { stored: 'bn', pathname: '/' });
+    expect(html).toContain('data-lang="bn"');
+    expect(html).toContain('হোম');
   });
 });

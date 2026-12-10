@@ -201,9 +201,12 @@ describe('ScanToPdfTool capture feedback (v0.2.4)', () => {
     try {
       await waitFor(() => Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Capture page'));
       click(Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Capture page') ?? null);
-      await waitFor(() => container.querySelector('.ev-scan-thumb'));
+      await waitFor(() => container.querySelector('.ev-scan-thumb-open'));
 
-      click(container.querySelector('.ev-scan-thumb'));
+      // v0.2.5: the thumbnail is a wrapper span now — the open button
+      // inside it carries the review/edit action (the × delete button
+      // sits beside it, never nested inside it).
+      click(container.querySelector('.ev-scan-thumb-open'));
       await waitFor(() => container.textContent?.includes('Edit page'));
       expect(container.textContent).toContain('Back to camera');
       expect(container.textContent).toContain('Page 1');

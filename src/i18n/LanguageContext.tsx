@@ -44,6 +44,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Lang } from './strings';
 import { useAuth } from '../lib/auth';
+import { isNativeApp } from '../lib/isNativeApp';
 // Spec-09 language architecture (landed 27 Nov 2026): the registry in
 // ./languages is the single source of truth for which language codes
 // exist. Phased 8-language rollout (28 Nov 2026, owner order): the
@@ -184,6 +185,9 @@ export type LanguageState = {
   /** Alias of `lang` (kept for the header toggle + greeting bar). */
   tabLang: Lang;
   setLanguage: (next: Lang) => void;
+  /** Force English without persisting the choice (app shell only —
+   *  see enforceAppEnglish below). */
+  enforceAppEnglish: () => void;
   /** Adopt the language from a /:lang URL navigation (LangLayout).
    *  Sets state + localStorage + cookie — it never rewrites the URL and
    *  never saves the profile (the URL is already the choice). */
@@ -198,6 +202,7 @@ export const LanguageContext = createContext<LanguageState>({
   lang: 'bn',
   tabLang: 'bn',
   setLanguage: () => {},
+  enforceAppEnglish: () => {},
   syncLanguageFromPath: () => {},
   t: (entry) => entry.bn,
   tTab: (entry) => entry.bn,
@@ -210,7 +215,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // check comes first, before the stored choice, so a stored Bangla
     // preference never leaks into the app (app routes carry no /:lang
     // segment).
-    if (isAppPath()) return 'en';
+    //
+    // v0.2.5 (owner 10 Dec 13:36 — the app scanner still showed
+    // Bangla): the check above only works when the FIRST url is
+    // already /app. In the bundled APK the first url is `/` and the
+    // RootRedirect moves it to /app only after this provider already
+    // initialised from the stored Bangla choice — so the app rendered
+    // Bangla. The native app IS the English-only app (its only entry
+    // is /app), so a present Capacitor bridge forces English here
+    // too. Safe in tests: no window.Capacitor → false.
+    if (isAppPath() || isNativeApp()) return 'en';
     // Phase 1 (25 Nov 2026): the /:lang URL segment is the source of
     // truth and outranks ?lang (kept for old shared links).
     const fromPath = readPathLang();
@@ -278,6 +292,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr';
   }, [lang]);
 
+  /** App shell entry (v0.2.5): force English WITHOUT persisting the
+   *  choice — the app is English-only even when the user arrived by
+   *  client-side navigation from the website (the provider already
+   *  initialised, so the state check above never re-ran). State-only:
+   *  localStorage, the cookie and the profile are untouched, so the
+   *  website keeps the owner's Bangla choice when they leave the app.
+   *  The profile effect below already guards the login path the same
+   *  way; this covers the navigation path. */
+  const enforceAppEnglish = useCallback(() => {
+    setLangState((current) => (current === 'en' ? current : 'en'));
+  }, []);
+
   const syncLanguageFromPath = useCallback((next: Lang) => {
     // The app is English-only; route changes inside /app never switch language.
     if (isAppPath()) return;
@@ -332,7 +358,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const tTab = t;
 
   return (
-    <LanguageContext.Provider value={{ lang, tabLang, setLanguage, syncLanguageFromPath, t, tTab }}>
+    <LanguageContext.Provider value={{ lang, tabLang, setLanguage, enforceAppEnglish, syncLanguageFromPath, t, tTab }}>
       {children}
     </LanguageContext.Provider>
   );
