@@ -169,7 +169,7 @@ export function PdfGrayscaleConverterTool() {
                   value={key}
                   checked={quality === key}
                   onChange={() => setQuality(key)}
-                  style={{ accentColor: '#0a3d2c', marginTop: 5 }}
+                  style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                 />
                 <span>{t(GRAYSCALE_LABELS[key])}</span>
               </label>

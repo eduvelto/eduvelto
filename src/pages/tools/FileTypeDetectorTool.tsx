@@ -34,7 +34,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const tableStyle: CSSProperties = {
@@ -61,7 +61,7 @@ const badgeStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-const okBadgeStyle: CSSProperties = { ...badgeStyle, background: '#e3f2e6', color: '#0a3d2c' };
+const okBadgeStyle: CSSProperties = { ...badgeStyle, background: '#e3f2e6', color: 'var(--tool-primary, #0a3d2c)' };
 const warnBadgeStyle: CSSProperties = { ...badgeStyle, background: '#fdf3d7', color: '#8a6d1b' };
 
 const smallButtonStyle: CSSProperties = {

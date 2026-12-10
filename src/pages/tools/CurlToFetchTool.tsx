@@ -26,7 +26,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -52,8 +52,8 @@ const codeStyle: CSSProperties = {
   margin: '8px 0 0',
   padding: 14,
   borderRadius: 10,
-  background: '#0a3d2c',
-  color: '#f4f1e9',
+  background: 'var(--tool-primary, #0a3d2c)',
+  color: 'var(--tool-cream, #f4f1e9)',
   fontSize: 13.5,
   lineHeight: 1.7,
   overflowX: 'auto',

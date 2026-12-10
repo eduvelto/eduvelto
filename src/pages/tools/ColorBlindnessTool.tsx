@@ -13,7 +13,7 @@ import { simulatePixels, BLINDNESS_TYPES, type BlindnessType } from '../../lib/t
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 
@@ -164,7 +164,7 @@ export function ColorBlindnessTool() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
               {BLINDNESS_TYPES.map((type) => (
                 <div key={type} style={{ background: '#ffffff', borderRadius: 12, border: '1px solid var(--line)', padding: 12 }}>
-                  <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700, color: '#0a3d2c' }}>
+                  <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>
                     {t({ bn: TYPE_LABEL[type].bn, en: TYPE_LABEL[type].en })}
                   </p>
                   <img src={results[type]} alt={t({ bn: TYPE_LABEL[type].bn, en: TYPE_LABEL[type].en })} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }} />

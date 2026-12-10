@@ -97,8 +97,8 @@ const toolButtonStyle = (active: boolean, disabled = false): CSSProperties => ({
   padding: '0 12px',
   borderRadius: 8,
   border: '1px solid var(--line)',
-  background: active ? '#d9a441' : '#ffffff',
-  color: '#0a3d2c',
+  background: active ? 'var(--tool-accent, #d9a441)' : '#ffffff',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 14,
   fontWeight: active ? 700 : 600,
   cursor: disabled ? 'not-allowed' : 'pointer',
@@ -111,7 +111,7 @@ const navButtonStyle: CSSProperties = {
   borderRadius: 8,
   border: '1px solid var(--line)',
   background: '#ffffff',
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 14,
   fontWeight: 600,
   cursor: 'pointer',
@@ -121,7 +121,7 @@ const fieldLabelStyle: CSSProperties = {
   display: 'block',
   fontSize: 13,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   margin: '10px 0 4px',
 };
 
@@ -171,7 +171,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [style, setStyle] = useState({
     textSize: 18,
-    color: '#0a3d2c',
+    color: 'var(--tool-primary, #0a3d2c)',
     bold: false,
     lineWidth: 2,
     opacity: 1,
@@ -550,7 +550,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
       y: 36,
       text: formatSignatureDate(new Date()),
       size: 12,
-      color: '#0a3d2c',
+      color: 'var(--tool-primary, #0a3d2c)',
       bold: false,
     });
     commit(addItem(itemsRef.current, currentPage, item));
@@ -686,7 +686,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
         <button type="button" style={navButtonStyle} disabled={currentPage <= 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>
           {t({ bn: '← আগের পাতা', en: '← Previous page' })}
         </button>
-        <span style={{ fontSize: 15, fontWeight: 600, color: '#0a3d2c' }}>
+        <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' }}>
           {t({ bn: `পাতা ${currentPage} / ${pageCount}`, en: `Page ${currentPage} of ${pageCount}` })}
         </span>
         <button type="button" style={navButtonStyle} disabled={currentPage >= pageCount} onClick={() => setCurrentPage((p) => Math.min(pageCount, p + 1))}>
@@ -868,7 +868,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
                   width: 18,
                   height: 18,
                   borderRadius: '50%',
-                  background: '#d9a441',
+                  background: 'var(--tool-accent, #d9a441)',
                   border: '2px solid #ffffff',
                   cursor: 'nwse-resize',
                   touchAction: 'none',
@@ -958,7 +958,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
                       setStyle((s) => ({ ...s, filled: e.target.checked }));
                       if (selected && selected.kind === 'rect') commitSelectedUpdate({ filled: e.target.checked });
                     }}
-                    style={{ accentColor: '#0a3d2c' }}
+                    style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }}
                   />
                   {t({ bn: 'ভরাট আয়তক্ষেত্র', en: 'Filled rectangle' })}
                 </label>
@@ -989,7 +989,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
                     setStyle((s) => ({ ...s, bold: e.target.checked }));
                     if (selected && selected.kind === 'text') commitSelectedUpdate({ bold: e.target.checked });
                   }}
-                  style={{ accentColor: '#0a3d2c' }}
+                  style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }}
                 />
                 {t({ bn: 'মোটা অক্ষর (লেখার জন্য)', en: 'Bold (for text)' })}
               </label>
@@ -1040,7 +1040,7 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
 
           {selected ? (
             <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 12 }}>
-              <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700, color: '#0a3d2c' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>
                 {t({ bn: 'বাছাই করা জিনিস', en: 'Selected item' })}
               </p>
               <button

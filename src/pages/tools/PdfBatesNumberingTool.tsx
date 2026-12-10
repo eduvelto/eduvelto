@@ -40,7 +40,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -237,7 +237,7 @@ export function PdfBatesNumberingTool() {
                 if (e.dataTransfer.files.length > 0) void addFiles(e.dataTransfer.files);
               }}
             >
-              <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: '#0a3d2c', marginBottom: 6 }}>
+              <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)', marginBottom: 6 }}>
                 {t({ bn: 'PDF ফাইলগুলো এখানে ছাড়ুন', en: 'Drop your PDFs here' })}
               </span>
               <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>

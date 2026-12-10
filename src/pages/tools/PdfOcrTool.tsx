@@ -43,7 +43,7 @@ const optionLabelStyle: CSSProperties = {
   display: 'block',
   fontSize: 15,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   margin: '4px 0 6px',
 };
 
@@ -51,8 +51,8 @@ const badgeStyle: CSSProperties = {
   display: 'inline-block',
   padding: '2px 10px',
   borderRadius: 999,
-  background: '#d9a441',
-  color: '#0a3d2c',
+  background: 'var(--tool-accent, #d9a441)',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 13,
   fontWeight: 700,
   marginLeft: 8,

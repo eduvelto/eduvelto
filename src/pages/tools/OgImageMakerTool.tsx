@@ -29,7 +29,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -125,7 +125,7 @@ export function OgImageMakerTool() {
     setLayout('left');
     setBackground('#0a3d2c');
     setTextColor('#ffffff');
-    setAccentColor('#d9a441');
+    setAccentColor('var(--tool-accent, #d9a441)');
   }
 
   function handleRun(): void {

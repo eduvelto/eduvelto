@@ -20,7 +20,7 @@ import {
 } from '../../lib/tools/totpGenerator';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 44, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15, boxSizing: 'border-box', fontFamily: 'monospace' };
 const selectStyle: CSSProperties = { width: '100%', minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
@@ -265,7 +265,7 @@ export function TotpGeneratorTool() {
             </p>
             <p style={codeStyle}>{spacedCode(result.code)}</p>
             <div style={{ height: 8, borderRadius: 4, background: 'var(--surface)', border: '1px solid var(--line)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${countdownPct}%`, background: '#d9a441', transition: 'width 1s linear' }} />
+              <div style={{ height: '100%', width: `${countdownPct}%`, background: 'var(--tool-accent, #d9a441)', transition: 'width 1s linear' }} />
             </div>
             <p style={noteTextStyle}>
               {t({ bn: `${result.secondsRemaining} সেকেন্ড বাকি — তারপর কোড বদলাবে।`, en: `${result.secondsRemaining} seconds left — then the code changes.` })}

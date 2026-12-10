@@ -43,7 +43,7 @@ const optionGroupTitleStyle: CSSProperties = {
   margin: '12px 0 2px',
   fontSize: 14,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const textareaStyle: CSSProperties = {
@@ -220,11 +220,11 @@ export function HtmlToPdfTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="html-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="html-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>A4</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="html-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="html-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>Letter</span>
               </label>
             </div>
@@ -241,7 +241,7 @@ export function HtmlToPdfTool() {
               {resultBlob ? (
                 <button
                   type="button"
-                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 10, border: '1px solid var(--line)', background: '#ffffff', color: '#0a3d2c', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}
+                  style={{ minHeight: 44, padding: '0 16px', borderRadius: 10, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--tool-primary, #0a3d2c)', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}
                   onClick={() => window.open(URL.createObjectURL(resultBlob), '_blank')}
                 >
                   {t({ bn: 'নতুন ট্যাবে খুলুন', en: 'Open in a new tab' })}

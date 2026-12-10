@@ -22,7 +22,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -196,13 +196,13 @@ export function UserAgentParserTool() {
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>{done}</p>
             {result.isBot ? (
-              <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7, fontWeight: 700, color: '#0a3d2c' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>
                 {t({ bn: `এটি একটি বট — ${result.botName ?? ''}।`, en: `This is a bot — ${result.botName ?? ''}.` })}
               </p>
             ) : null}
             {fields.map((f) => (
               <div key={f.label} style={rowStyle}>
-                <span style={{ minWidth: 140, fontWeight: 700, color: '#0a3d2c' }}>{f.label}</span>
+                <span style={{ minWidth: 140, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>{f.label}</span>
                 <span style={{ flex: 1, wordBreak: 'break-all' }}>{f.value}</span>
                 <CopyButton text={f.value} />
               </div>

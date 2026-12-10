@@ -54,7 +54,7 @@ export function TextDiffCheckerTool() {
             <span style={{ color: 'var(--muted)' }}>{t({ bn: 'দুটি লেখা লিখলে পার্থক্য এখানে দেখাবে।', en: 'Type both texts to see the differences here.' })}</span>
           ) : (
             diff.ops.map((op, i) => (
-              <div key={i} style={op.type === 'add' ? { background: '#dcfce7', color: '#14532d' } : op.type === 'remove' ? { background: '#fee2e2', color: '#7f1d1d' } : {}}>
+              <div key={i} style={op.type === 'add' ? { background: '#dcfce7', color: 'var(--tool-primary-strong, #14532d)' } : op.type === 'remove' ? { background: '#fee2e2', color: '#7f1d1d' } : {}}>
                 {op.type === 'add' ? '+ ' : op.type === 'remove' ? '− ' : '  '}{op.text || ' '}
               </div>
             ))

@@ -24,7 +24,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -56,7 +56,7 @@ const tableStyle: CSSProperties = {
 const thStyle: CSSProperties = {
   position: 'sticky',
   top: 0,
-  background: '#0a3d2c',
+  background: 'var(--tool-primary, #0a3d2c)',
   color: '#ffffff',
   textAlign: 'left',
   padding: '10px 12px',
@@ -73,7 +73,7 @@ const tdStyle: CSSProperties = {
 const codeCellStyle: CSSProperties = {
   ...tdStyle,
   fontWeight: 800,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   whiteSpace: 'nowrap',
 };
 

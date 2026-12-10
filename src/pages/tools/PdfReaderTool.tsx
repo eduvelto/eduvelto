@@ -38,7 +38,7 @@ const toolButtonStyle: CSSProperties = {
   borderRadius: 10,
   border: '1px solid var(--line)',
   background: '#ffffff',
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 15,
   fontWeight: 600,
   cursor: 'pointer',
@@ -55,7 +55,7 @@ const thumbStyle: CSSProperties = {
 
 const thumbActiveStyle: CSSProperties = {
   ...thumbStyle,
-  borderColor: '#d9a441',
+  borderColor: 'var(--tool-accent, #d9a441)',
 };
 
 const errorStyle: CSSProperties = {
@@ -275,7 +275,7 @@ export function PdfReaderTool() {
             <button type="button" style={toolButtonStyle} disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
               {t({ bn: '← আগের পাতা', en: '← Previous' })}
             </button>
-            <span style={{ fontSize: 15, fontWeight: 600, color: '#0a3d2c' }}>
+            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' }}>
               {t({ bn: `পাতা ${page} / ${pageCount}`, en: `Page ${page} of ${pageCount}` })}
             </span>
             <button type="button" style={toolButtonStyle} disabled={page >= pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))}>
@@ -284,7 +284,7 @@ export function PdfReaderTool() {
             <button type="button" style={toolButtonStyle} disabled={zoom <= ZOOM_LEVELS[0]} onClick={zoomOut} aria-label={t({ bn: 'ছোট করুন', en: 'Zoom out' })}>
               −
             </button>
-            <span style={{ fontSize: 15, fontWeight: 600, color: '#0a3d2c', minWidth: 52, textAlign: 'center' }}>{zoom}%</span>
+            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)', minWidth: 52, textAlign: 'center' }}>{zoom}%</span>
             <button type="button" style={toolButtonStyle} disabled={zoom >= ZOOM_LEVELS[ZOOM_LEVELS.length - 1]} onClick={zoomIn} aria-label={t({ bn: 'বড় করুন', en: 'Zoom in' })}>
               +
             </button>

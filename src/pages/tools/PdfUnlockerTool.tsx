@@ -43,7 +43,7 @@ const optionLabelStyle: CSSProperties = {
   display: 'block',
   fontSize: 15,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   margin: '4px 0 6px',
 };
 

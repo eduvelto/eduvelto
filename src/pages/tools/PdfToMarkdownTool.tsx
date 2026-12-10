@@ -46,7 +46,7 @@ const optionGroupTitleStyle: CSSProperties = {
   margin: '12px 0 2px',
   fontSize: 14,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const previewStyle: CSSProperties = {
@@ -221,22 +221,22 @@ export function PdfToMarkdownTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'শিরোনাম', en: 'Headings' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'শিরোনাম', en: 'Headings' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-headings" value="detect" checked={headings === 'detect'} onChange={() => setHeadings('detect')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-headings" value="detect" checked={headings === 'detect'} onChange={() => setHeadings('detect')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'অক্ষরের আকার দেখে শিরোনাম বানান', en: 'Detect headings from font size' })}</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-headings" value="plain" checked={headings === 'plain'} onChange={() => setHeadings('plain')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-headings" value="plain" checked={headings === 'plain'} onChange={() => setHeadings('plain')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'শুধু অনুচ্ছেদ (শিরোনাম নয়)', en: 'Plain paragraphs only' })}</span>
               </label>
             </div>
             <p style={optionGroupTitleStyle}>{t({ bn: 'পাতার বিরতি', en: 'Page breaks' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার বিরতি', en: 'Page breaks' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-breaks" value="continuous" checked={pageBreaks === 'continuous'} onChange={() => setPageBreaks('continuous')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-breaks" value="continuous" checked={pageBreaks === 'continuous'} onChange={() => setPageBreaks('continuous')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'একটানা একটি ফাইল', en: 'One continuous document' })}</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-breaks" value="rules" checked={pageBreaks === 'rules'} onChange={() => setPageBreaks('rules')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-breaks" value="rules" checked={pageBreaks === 'rules'} onChange={() => setPageBreaks('rules')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'পাতার মাঝে --- লাইন', en: 'Rule (---) between pages' })}</span>
               </label>
             </div>

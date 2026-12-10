@@ -13,7 +13,7 @@ import { generateShades, shadesToCss, SHADE_STEPS, type ShadeStep } from '../../
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const preStyle: CSSProperties = { margin: '10px 0', padding: '12px', borderRadius: 8, background: '#ffffff', border: '1px solid var(--line)', fontSize: 13, lineHeight: 1.7, overflowX: 'auto', whiteSpace: 'pre' };
@@ -96,7 +96,7 @@ export function ColorShadesTool() {
             {libError ? <p style={errorStyle} role="alert">{libError}</p> : null}
             {shades.length > 0 ? (
               <div style={{ marginTop: 16 }}>
-                <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' }}>
+                <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' }}>
                   {t({ bn: 'স্কেল — যেকোনো সোয়াচে চাপ দিলে তার হেক্স কপি হয়', en: 'Scale — tap any swatch to copy its hex' })}
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, 1fr)', gap: 4 }}>
@@ -117,7 +117,7 @@ export function ColorShadesTool() {
                   ))}
                 </div>
                 {copiedHex ? (
-                  <p style={{ margin: '8px 0 0', fontSize: 13, color: '#0a3d2c' }}>
+                  <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--tool-primary, #0a3d2c)' }}>
                     {t({ bn: `${copiedHex} কপি হয়েছে।`, en: `${copiedHex} copied.` })}
                   </p>
                 ) : null}

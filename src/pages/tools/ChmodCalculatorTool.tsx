@@ -36,7 +36,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -157,11 +157,11 @@ export function ChmodCalculatorTool() {
             <div style={gridStyle} role="group" aria-label={t({ bn: 'অনুমতি', en: 'Permissions' })}>
               <span />
               {ACTION_KEYS.map((a) => (
-                <span key={a} style={{ fontSize: 14, fontWeight: 700, color: '#0a3d2c' }}>{t(actionLabel[a])}</span>
+                <span key={a} style={{ fontSize: 14, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>{t(actionLabel[a])}</span>
               ))}
               {CLASS_KEYS.map((who) => (
                 <Fragment key={who}>
-                  <span style={{ fontSize: 15, fontWeight: 700, color: '#0a3d2c' }}>{t(classLabel[who])}</span>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>{t(classLabel[who])}</span>
                   {ACTION_KEYS.map((a) => (
                     <label key={`${who}-${a}`} style={{ display: 'flex', gap: 6, alignItems: 'center', cursor: 'pointer' }}>
                       <input
@@ -224,10 +224,10 @@ export function ChmodCalculatorTool() {
         {error ? <p style={errorStyle} role="alert">{error}</p> : null}
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 15 }}>
-            {t({ bn: 'অক্টাল সংখ্যা', en: 'Octal number' })}: <strong style={{ fontSize: 22, color: '#0a3d2c' }}>{octal}</strong>
+            {t({ bn: 'অক্টাল সংখ্যা', en: 'Octal number' })}: <strong style={{ fontSize: 22, color: 'var(--tool-primary, #0a3d2c)' }}>{octal}</strong>
           </p>
           <p style={{ margin: '0 0 4px', fontSize: 15 }}>
-            {t({ bn: 'rwx রূপ', en: 'rwx form' })}: <strong style={{ fontSize: 22, color: '#0a3d2c', fontFamily: 'monospace' }}>{rwx}</strong>
+            {t({ bn: 'rwx রূপ', en: 'rwx form' })}: <strong style={{ fontSize: 22, color: 'var(--tool-primary, #0a3d2c)', fontFamily: 'monospace' }}>{rwx}</strong>
           </p>
           <p style={{ margin: '0 0 4px', fontSize: 15, lineHeight: 1.7 }}>{summaryLine('owner')}</p>
           <p style={{ margin: '0 0 4px', fontSize: 15, lineHeight: 1.7 }}>{summaryLine('group')}</p>

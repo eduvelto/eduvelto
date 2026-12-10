@@ -25,7 +25,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -55,7 +55,7 @@ const tableStyle: CSSProperties = {
 };
 
 const thStyle: CSSProperties = {
-  background: '#0a3d2c',
+  background: 'var(--tool-primary, #0a3d2c)',
   color: '#ffffff',
   textAlign: 'left',
   padding: '9px 12px',
@@ -199,7 +199,7 @@ export function UrlParserTool() {
                 <tbody>
                   {partRows().map((row) => (
                     <tr key={row.label}>
-                      <td style={{ ...tdStyle, fontWeight: 700, color: '#0a3d2c', whiteSpace: 'nowrap' }}>{row.label}</td>
+                      <td style={{ ...tdStyle, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)', whiteSpace: 'nowrap' }}>{row.label}</td>
                       <td style={tdStyle}>{row.value}</td>
                     </tr>
                   ))}
@@ -218,7 +218,7 @@ export function UrlParserTool() {
                   <tbody>
                     {result.params.map((p, idx) => (
                       <tr key={`${idx}-${p.name}`}>
-                        <td style={{ ...tdStyle, fontWeight: 700, color: '#0a3d2c' }}>{p.name}</td>
+                        <td style={{ ...tdStyle, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>{p.name}</td>
                         <td style={tdStyle}>{decodeValues ? p.value : encodeURIComponent(p.value)}</td>
                       </tr>
                     ))}

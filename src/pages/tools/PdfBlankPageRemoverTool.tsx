@@ -214,7 +214,7 @@ export function PdfBlankPageRemoverTool() {
                   value={key}
                   checked={sensitivity === key}
                   onChange={() => setSensitivity(key)}
-                  style={{ accentColor: '#0a3d2c', marginTop: 5 }}
+                  style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                 />
                 <span>{t(BLANK_PAGE_LABELS[key])}</span>
               </label>

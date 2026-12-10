@@ -13,7 +13,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { redactText, type RedactKind, type RedactResult, type RedactStyle } from '../../lib/tools/textRedactor';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const textareaStyle: CSSProperties = { width: '100%', minHeight: 150, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 14, fontFamily: 'monospace', lineHeight: 1.6, resize: 'vertical' };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const checkRowStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 15, color: 'var(--heading)' };

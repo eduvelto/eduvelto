@@ -282,7 +282,7 @@ export function PdfImageExtractorTool() {
                         {t({ bn: `পাতা ${img.page} — ${img.width} × ${img.height} পিক্সেল`, en: `Page ${img.page} — ${img.width} × ${img.height} px` })}
                       </div>
                     </div>
-                    <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: '#0a3d2c', cursor: 'pointer', fontWeight: 600 }} onClick={() => downloadBlob(img.name, img.bytes)}>
+                    <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--tool-primary, #0a3d2c)', cursor: 'pointer', fontWeight: 600 }} onClick={() => downloadBlob(img.name, img.bytes)}>
                       {t({ bn: 'ডাউনলোড', en: 'Download' })}
                     </button>
                   </div>

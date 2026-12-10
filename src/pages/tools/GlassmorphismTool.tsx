@@ -13,7 +13,7 @@ import { buildGlassCss, glassStyle } from '../../lib/tools/glassmorphism';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const preStyle: CSSProperties = { margin: '10px 0', padding: '12px', borderRadius: 8, background: '#ffffff', border: '1px solid var(--line)', fontSize: 13, lineHeight: 1.7, overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-all' };
@@ -106,10 +106,10 @@ export function GlassmorphismTool() {
           <div>
             <div style={sceneStyle}>
               <div style={{ ...style, padding: '28px 24px', maxWidth: 260, textAlign: 'center' }}>
-                <p style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 700, color: '#0a3d2c' }}>
+                <p style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>
                   {t({ bn: 'ফ্রস্টেড গ্লাস কার্ড', en: 'Frosted glass card' })}
                 </p>
-                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#0a3d2c' }}>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--tool-primary, #0a3d2c)' }}>
                   {t({ bn: 'পেছনের রং ঝাপসা হয়ে ভেসে ওঠে।', en: 'The colours behind blur into view.' })}
                 </p>
               </div>

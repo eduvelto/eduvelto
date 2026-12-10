@@ -38,7 +38,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -238,7 +238,7 @@ export function PdfImageStamperTool() {
                   if (e.dataTransfer.files.length > 0) handleImageFiles(e.dataTransfer.files);
                 }}
               >
-                <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: '#0a3d2c', marginBottom: 6 }}>
+                <span style={{ display: 'block', fontSize: 17, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)', marginBottom: 6 }}>
                   {t({ bn: 'ছবি এখানে ছাড়ুন (PNG বা JPG)', en: 'Drop your image here (PNG or JPG)' })}
                 </span>
                 <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
@@ -305,7 +305,7 @@ export function PdfImageStamperTool() {
             </label>
             <input
               id="stamp-opacity"
-              style={{ width: '100%', accentColor: '#0a3d2c' }}
+              style={{ width: '100%', accentColor: 'var(--tool-primary, #0a3d2c)' }}
               type="range"
               min={10}
               max={100}

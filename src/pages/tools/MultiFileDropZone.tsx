@@ -11,7 +11,7 @@ const zoneLabelStyle: CSSProperties = {
   display: 'block',
   fontSize: 17,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   marginBottom: 6,
 };
 

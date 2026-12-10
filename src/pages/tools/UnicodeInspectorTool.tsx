@@ -25,7 +25,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -65,7 +65,7 @@ const tableStyle: CSSProperties = {
 const thStyle: CSSProperties = {
   position: 'sticky',
   top: 0,
-  background: '#0a3d2c',
+  background: 'var(--tool-primary, #0a3d2c)',
   color: '#ffffff',
   textAlign: 'left',
   padding: '9px 12px',
@@ -235,7 +235,7 @@ export function UnicodeInspectorTool() {
                     <tr key={c.index}>
                       <td style={tdStyle}>{c.index + 1}</td>
                       <td style={{ ...tdStyle, fontSize: 18, textAlign: 'center' }}>{c.isInvisible ? '·' : c.char}</td>
-                      <td style={{ ...tdStyle, fontWeight: 700, color: '#0a3d2c' }}>{c.codePointHex}</td>
+                      <td style={{ ...tdStyle, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>{c.codePointHex}</td>
                       <td style={tdStyle}>
                         {t(KIND_LABEL[c.kind] ?? { bn: c.kind, en: c.kind })}
                         {c.name ? ` — ${c.name}` : ''}

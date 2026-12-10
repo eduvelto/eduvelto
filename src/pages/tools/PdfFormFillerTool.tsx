@@ -61,8 +61,8 @@ const badgeStyle: CSSProperties = {
   display: 'inline-block',
   padding: '2px 8px',
   borderRadius: 20,
-  background: '#f4f1e9',
-  color: '#0a3d2c',
+  background: 'var(--tool-cream, #f4f1e9)',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 12,
   fontWeight: 700,
 };
@@ -75,7 +75,7 @@ const secondaryButtonStyle: CSSProperties = {
   borderRadius: 10,
   border: '1px solid #d9a441',
   background: '#ffffff',
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 16,
   fontWeight: 700,
   cursor: 'pointer',
@@ -280,7 +280,7 @@ export function PdfFormFillerTool() {
     return (
       <div key={field.name} style={fieldCardStyle}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-          <strong style={{ fontSize: 15, color: '#0a3d2c', wordBreak: 'break-all' }}>{field.name}</strong>
+          <strong style={{ fontSize: 15, color: 'var(--tool-primary, #0a3d2c)', wordBreak: 'break-all' }}>{field.name}</strong>
           <span style={badgeStyle}>{t(label)}</span>
         </div>
         {field.type === 'text' ? (
@@ -310,7 +310,7 @@ export function PdfFormFillerTool() {
               checked={(values[field.name] as boolean) ?? false}
               disabled={field.readOnly}
               onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.checked }))}
-              style={{ accentColor: '#0a3d2c', width: 18, height: 18 }}
+              style={{ accentColor: 'var(--tool-primary, #0a3d2c)', width: 18, height: 18 }}
             />
             {t({ bn: 'টিক দিন', en: 'Tick this box' })}
           </label>
@@ -326,7 +326,7 @@ export function PdfFormFillerTool() {
                   checked={(values[field.name] as string) === option}
                   disabled={field.readOnly}
                   onChange={() => setValues((v) => ({ ...v, [field.name]: option }))}
-                  style={{ accentColor: '#0a3d2c' }}
+                  style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }}
                 />
                 {option}
               </label>

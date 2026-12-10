@@ -13,12 +13,12 @@ import { buildTypeScale, typeScaleToCss, typeScaleToCsv, TYPE_RATIOS } from '../
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const preStyle: CSSProperties = { margin: '10px 0', padding: '12px', borderRadius: 8, background: '#ffffff', border: '1px solid var(--line)', fontSize: 13, lineHeight: 1.7, overflowX: 'auto', whiteSpace: 'pre' };
 const tableStyle: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: 14, background: '#ffffff' };
-const thStyle: CSSProperties = { background: '#0a3d2c', color: '#ffffff', textAlign: 'left', padding: '8px 10px', fontWeight: 700 };
+const thStyle: CSSProperties = { background: 'var(--tool-primary, #0a3d2c)', color: '#ffffff', textAlign: 'left', padding: '8px 10px', fontWeight: 700 };
 const tdStyle: CSSProperties = { padding: '7px 10px', borderTop: '1px solid var(--line)', verticalAlign: 'middle', lineHeight: 1.5 };
 
 type OutputMode = 'table' | 'css';
@@ -88,7 +88,7 @@ export function TypeScaleTool() {
                   <tbody>
                     {steps.map((s) => (
                       <tr key={s.step}>
-                        <td style={{ ...tdStyle, fontWeight: 700, color: '#0a3d2c', fontFamily: 'monospace' }}>{s.name}</td>
+                        <td style={{ ...tdStyle, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)', fontFamily: 'monospace' }}>{s.name}</td>
                         <td style={tdStyle}>{s.px}</td>
                         <td style={tdStyle}>{s.rem}</td>
                         <td style={{ ...tdStyle, fontSize: Math.min(s.px, 40), lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 140 }}>

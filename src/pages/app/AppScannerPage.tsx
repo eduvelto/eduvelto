@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { ScanToPdfTool } from '../tools/ScanToPdfTool';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
+import './appTool.css';
 
 const MODES = ['ID Card', 'Document', 'Book', 'OCR Text', 'QR/Barcode'];
 
@@ -71,7 +72,9 @@ export default function AppScannerPage() {
         <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>{modeNote}</div>
       ) : null}
 
-      <div style={{ marginTop: 14 }}>
+      {/* The website scanner engine, re-skinned by .app-tool (v0.2.2):
+          same camera/quad/PDF pipeline, app purple/blue presentation. */}
+      <div className="app-tool" style={{ marginTop: 14 }}>
         <ScanToPdfTool autoStartCamera />
       </div>
     </div>

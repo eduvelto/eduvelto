@@ -28,7 +28,7 @@ export function CssGradientGeneratorTool() {
   const { t } = useLanguage();
   const [type, setType] = useState<'linear' | 'radial'>('linear');
   const [angle, setAngle] = useState(135);
-  const [stops, setStops] = useState<GradientStop[]>([{ color: '#14532d', position: 0 }, { color: '#0d9488', position: 100 }]);
+  const [stops, setStops] = useState<GradientStop[]>([{ color: 'var(--tool-primary-strong, #14532d)', position: 0 }, { color: '#0d9488', position: 100 }]);
   const [shadowBlur, setShadowBlur] = useState(12);
   const [shadowY, setShadowY] = useState(4);
   const css = useMemo(() => buildGradientCss({ type, angle, stops }), [type, angle, stops]);

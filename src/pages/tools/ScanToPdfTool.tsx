@@ -63,7 +63,7 @@ const optionGroupTitleStyle: CSSProperties = {
   margin: '12px 0 2px',
   fontSize: 14,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const smallButtonStyle: CSSProperties = {
@@ -365,14 +365,14 @@ function ScanPageEditor(props: {
       <ButtonRow>
         <button
           type="button"
-          style={{ ...smallButtonStyle, background: mode === 'crop' ? '#0a3d2c' : 'var(--surface)', color: mode === 'crop' ? '#ffffff' : 'var(--heading)' }}
+          style={{ ...smallButtonStyle, background: mode === 'crop' ? 'var(--tool-primary, #0a3d2c)' : 'var(--surface)', color: mode === 'crop' ? '#ffffff' : 'var(--heading)' }}
           onClick={() => setMode('crop')}
         >
           {t({ bn: 'ক্রপ করুন', en: 'Crop' })}
         </button>
         <button
           type="button"
-          style={{ ...smallButtonStyle, background: mode === 'erase' ? '#0a3d2c' : 'var(--surface)', color: mode === 'erase' ? '#ffffff' : 'var(--heading)' }}
+          style={{ ...smallButtonStyle, background: mode === 'erase' ? 'var(--tool-primary, #0a3d2c)' : 'var(--surface)', color: mode === 'erase' ? '#ffffff' : 'var(--heading)' }}
           onClick={() => setMode('erase')}
         >
           {t({ bn: 'মুছে ফেলুন', en: 'Erase' })}
@@ -402,7 +402,7 @@ function ScanPageEditor(props: {
           {quad ? <p style={noteStyle}>{t({ bn: 'স্মার্ট ক্রপ প্রয়োগ করা হয়েছে — পাতা সোজা করা হয়েছে।', en: 'Smart crop applied — the page is straightened.' })}</p> : null}
           {detectError ? <p style={errorStyle} role="alert">{detectError}</p> : null}
           <label style={{ ...optionRowStyle, marginTop: 4 }}>
-            <input type="checkbox" checked={trim} onChange={(e) => setTrim(e.target.checked)} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+            <input type="checkbox" checked={trim} onChange={(e) => setTrim(e.target.checked)} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
             <span>{t({ bn: 'সাদা মার্জিন ছাঁটুন (খালি কিনারা কাটা হবে)', en: 'Trim white margins (cuts empty edges)' })}</span>
           </label>
         </div>
@@ -444,7 +444,7 @@ function ScanPageEditor(props: {
       <ButtonRow>
         <button
           type="button"
-          style={{ ...smallButtonStyle, background: '#0a3d2c', color: '#ffffff' }}
+          style={{ ...smallButtonStyle, background: 'var(--tool-primary, #0a3d2c)', color: '#ffffff' }}
           onClick={() => onDone({ crop: quad ? null : crop, quad, erase: strokes, trimWhiteMargin: trim })}
         >
           {t({ bn: 'সম্পন্ন', en: 'Done' })}
@@ -962,7 +962,7 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
             {cameraOn ? (
               <p style={noteStyle}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                  <input type="checkbox" checked={autoCapture} onChange={(e) => toggleAutoCapture(e.target.checked)} style={{ accentColor: '#0a3d2c' }} />
+                  <input type="checkbox" checked={autoCapture} onChange={(e) => toggleAutoCapture(e.target.checked)} style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }} />
                   {t({ bn: 'অটো ক্যাপচার — কিনারা স্থির হলে নিজে থেকে তুলবে', en: 'Auto capture — snaps when the edges hold still' })}
                 </label>
                 {quadDetected ? <span> · {t({ bn: 'কিনারা পাওয়া গেছে', en: 'Edges found' })}</span> : null}
@@ -987,15 +987,15 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="scan-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>A4</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="scan-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>Letter</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="scan-pdf-size" value="same" checked={pageSize === 'same'} onChange={() => setPageSize('same')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="scan-pdf-size" value="same" checked={pageSize === 'same'} onChange={() => setPageSize('same')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'ছবির আকারের মতো', en: 'Fit image' })}</span>
               </label>
             </div>
@@ -1080,7 +1080,7 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
                         value={page.edit.brightness}
                         onChange={(e) => setEdit(i, { brightness: Number(e.target.value) })}
                         aria-label={t({ bn: 'উজ্জ্বলতা', en: 'Brightness' })}
-                        style={{ width: 80, accentColor: '#0a3d2c' }}
+                        style={{ width: 80, accentColor: 'var(--tool-primary, #0a3d2c)' }}
                       />
                     </label>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
@@ -1092,7 +1092,7 @@ export function ScanToPdfTool({ autoStartCamera = false }: { autoStartCamera?: b
                         value={page.edit.contrast}
                         onChange={(e) => setEdit(i, { contrast: Number(e.target.value) })}
                         aria-label={t({ bn: 'কনট্রাস্ট', en: 'Contrast' })}
-                        style={{ width: 80, accentColor: '#0a3d2c' }}
+                        style={{ width: 80, accentColor: 'var(--tool-primary, #0a3d2c)' }}
                       />
                     </label>
                     <button type="button" onClick={() => rotatePage(i)} aria-label={t({ bn: '৯০° ঘোরান', en: 'Rotate 90°' })} style={{ ...smallButtonStyle, minHeight: 36 }}>

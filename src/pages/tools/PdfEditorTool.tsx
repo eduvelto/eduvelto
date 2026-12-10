@@ -175,7 +175,7 @@ export function PdfEditorTool() {
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
-              style={{ minHeight: 48, padding: '0 18px', borderRadius: 10, border: 'none', background: '#d9a441', color: '#0a3d2c', fontSize: 16, fontWeight: 700, cursor: itemCount === 0 || busy ? 'not-allowed' : 'pointer', opacity: itemCount === 0 || busy ? 0.55 : 1, width: '100%' }}
+              style={{ minHeight: 48, padding: '0 18px', borderRadius: 10, border: 'none', background: 'var(--tool-accent, #d9a441)', color: 'var(--tool-primary, #0a3d2c)', fontSize: 16, fontWeight: 700, cursor: itemCount === 0 || busy ? 'not-allowed' : 'pointer', opacity: itemCount === 0 || busy ? 0.55 : 1, width: '100%' }}
               disabled={itemCount === 0 || busy}
               onClick={() => void handleSave()}
             >

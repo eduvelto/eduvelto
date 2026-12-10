@@ -65,8 +65,8 @@ const tabButtonStyle = (active: boolean): CSSProperties => ({
   padding: '0 14px',
   borderRadius: 8,
   border: '1px solid var(--line)',
-  background: active ? '#d9a441' : '#ffffff',
-  color: '#0a3d2c',
+  background: active ? 'var(--tool-accent, #d9a441)' : '#ffffff',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 14,
   fontWeight: active ? 700 : 600,
   cursor: 'pointer',
@@ -78,7 +78,7 @@ const smallButtonStyle: CSSProperties = {
   borderRadius: 8,
   border: '1px solid var(--line)',
   background: '#ffffff',
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 14,
   fontWeight: 600,
   cursor: 'pointer',
@@ -329,7 +329,7 @@ export function PdfSignerTool() {
 
           {/* Signature creator */}
           <div style={cardStyle}>
-            <h3 style={{ margin: '0 0 12px', fontSize: 16, fontWeight: 700, color: '#0a3d2c' }}>
+            <h3 style={{ margin: '0 0 12px', fontSize: 16, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)' }}>
               {t({ bn: 'স্বাক্ষর তৈরি করুন', en: 'Create your signature' })}
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
@@ -352,14 +352,14 @@ export function PdfSignerTool() {
                 />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
                   <button type="button" style={smallButtonStyle} onClick={clearDrawPad}>{t({ bn: 'মুছে আবার আঁকুন', en: 'Clear and redraw' })}</button>
-                  <button type="button" style={{ ...smallButtonStyle, background: '#d9a441', borderColor: '#d9a441', fontWeight: 700 }} onClick={useDrawnSignature}>{t({ bn: 'এই স্বাক্ষর ব্যবহার করুন', en: 'Use this signature' })}</button>
+                  <button type="button" style={{ ...smallButtonStyle, background: 'var(--tool-accent, #d9a441)', borderColor: 'var(--tool-accent, #d9a441)', fontWeight: 700 }} onClick={useDrawnSignature}>{t({ bn: 'এই স্বাক্ষর ব্যবহার করুন', en: 'Use this signature' })}</button>
                 </div>
                 <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--muted)' }}>{t({ bn: 'মাউস, আঙুল বা স্টাইলাস দিয়ে আঁকুন।', en: 'Draw with a mouse, finger or stylus.' })}</p>
               </div>
             ) : null}
             {tab === 'type' ? (
               <div>
-                <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#0a3d2c', marginBottom: 6 }} htmlFor="pdf-sign-name">
+                <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)', marginBottom: 6 }} htmlFor="pdf-sign-name">
                   {t({ bn: 'আপনার নাম লিখুন', en: 'Type your name' })}
                 </label>
                 <input
@@ -372,7 +372,7 @@ export function PdfSignerTool() {
                 />
                 <canvas ref={typeCanvasRef} width={320} height={120} style={{ display: 'block', width: '100%', maxWidth: 420, marginTop: 10, border: '1px solid var(--line)', borderRadius: 8, background: '#ffffff' }} />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-                  <button type="button" style={{ ...smallButtonStyle, background: '#d9a441', borderColor: '#d9a441', fontWeight: 700 }} disabled={!typedName.trim()} onClick={useTypedSignature}>{t({ bn: 'এই স্বাক্ষর ব্যবহার করুন', en: 'Use this signature' })}</button>
+                  <button type="button" style={{ ...smallButtonStyle, background: 'var(--tool-accent, #d9a441)', borderColor: 'var(--tool-accent, #d9a441)', fontWeight: 700 }} disabled={!typedName.trim()} onClick={useTypedSignature}>{t({ bn: 'এই স্বাক্ষর ব্যবহার করুন', en: 'Use this signature' })}</button>
                 </div>
               </div>
             ) : null}
@@ -442,7 +442,7 @@ export function PdfSignerTool() {
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
-              style={{ minHeight: 48, padding: '0 18px', borderRadius: 10, border: 'none', background: '#d9a441', color: '#0a3d2c', fontSize: 16, fontWeight: 700, cursor: itemCount === 0 || busy ? 'not-allowed' : 'pointer', opacity: itemCount === 0 || busy ? 0.55 : 1, width: '100%' }}
+              style={{ minHeight: 48, padding: '0 18px', borderRadius: 10, border: 'none', background: 'var(--tool-accent, #d9a441)', color: 'var(--tool-primary, #0a3d2c)', fontSize: 16, fontWeight: 700, cursor: itemCount === 0 || busy ? 'not-allowed' : 'pointer', opacity: itemCount === 0 || busy ? 0.55 : 1, width: '100%' }}
               disabled={itemCount === 0 || busy}
               onClick={() => void handleSave()}
             >

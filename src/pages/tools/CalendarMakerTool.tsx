@@ -46,9 +46,9 @@ import {
 } from '../../lib/tools/calendarMaker';
 import { generateQrDataUrl } from '../../lib/tools/qrBarcode';
 
-const GREEN = '#0a3d2c';
-const GOLD = '#d9a441';
-const CREAM = '#f4f1e9';
+const GREEN = 'var(--tool-primary, #0a3d2c)';
+const GOLD = 'var(--tool-accent, #d9a441)';
+const CREAM = 'var(--tool-cream, #f4f1e9)';
 
 const sectionGridStyle: CSSProperties = {
   display: 'grid',

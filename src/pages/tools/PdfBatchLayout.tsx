@@ -35,12 +35,17 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { visuallyHiddenStyle } from './toolPageShell';
 
-/** Dark-green accent (Eduvelto brand) — step badges, Browse button, upload icon. */
-export const TOOL_GREEN = '#0a3d2c';
-/** Gold Run-button background (Eduvelto brand) — the old gold Run pattern. */
-export const TOOL_GOLD = '#d9a441';
-/** Dark-green text on the gold Run button (5.44:1 on #d9a441). */
-export const TOOL_GOLD_TEXT = '#0a3d2c';
+/** Dark-green accent (Eduvelto brand) — step badges, Browse button, upload icon.
+ * v0.2.2 (10 Dec 2026): a CSS variable so the SAME engine renders
+ * app-blue inside /app (.app-tool defines --tool-primary) and stays
+ * brand-green on the website (fallback = the original hex). */
+export const TOOL_GREEN = 'var(--tool-primary, #0a3d2c)';
+/** Gold Run-button background (Eduvelto brand) — the old gold Run pattern.
+ * v0.2.2: var() so the app gets its violet accent instead. */
+export const TOOL_GOLD = 'var(--tool-accent, #d9a441)';
+/** Dark-green text on the gold Run button (5.44:1 on #d9a441).
+ * v0.2.2: var() so the app gets white text on its violet Run button. */
+export const TOOL_GOLD_TEXT = 'var(--tool-on-accent, #0a3d2c)';
 
 /** Two-column shell: drop zone left, options right, stacked ≤860px. */
 export const COLUMNS_CSS = `

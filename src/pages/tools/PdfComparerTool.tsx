@@ -42,7 +42,7 @@ const navButtonStyle: CSSProperties = {
   borderRadius: 10,
   border: '1px solid var(--line)',
   background: '#ffffff',
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 15,
   fontWeight: 600,
   cursor: 'pointer',
@@ -52,8 +52,8 @@ const badgeStyle: CSSProperties = {
   display: 'inline-block',
   padding: '4px 12px',
   borderRadius: 999,
-  background: '#d9a441',
-  color: '#0a3d2c',
+  background: 'var(--tool-accent, #d9a441)',
+  color: 'var(--tool-primary, #0a3d2c)',
   fontSize: 14,
   fontWeight: 700,
 };
@@ -220,7 +220,7 @@ export function PdfComparerTool() {
         }
         options={
           <div>
-            <label style={{ display: 'block', fontSize: 15, fontWeight: 600, color: '#0a3d2c', margin: '4px 0 6px' }} htmlFor="pdf-compare-tolerance">
+            <label style={{ display: 'block', fontSize: 15, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)', margin: '4px 0 6px' }} htmlFor="pdf-compare-tolerance">
               {t({ bn: `সহনশীলতা: ${tolerance}`, en: `Tolerance: ${tolerance}` })}
             </label>
             <input
@@ -231,7 +231,7 @@ export function PdfComparerTool() {
               step={1}
               value={tolerance}
               onChange={(e) => setTolerance(Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#0a3d2c' }}
+              style={{ width: '100%', accentColor: 'var(--tool-primary, #0a3d2c)' }}
             />
             <p style={noteStyle}>
               {t({ bn: 'একটি বিন্দু কতটা আলাদা হলে বদলানো ধরা হবে। ঝাপসা প্রান্তের শব্দ এড়াতে বাড়ান, হালকা বদল ধরতে কমান।', en: 'How different a dot must be to count as changed. Raise it to ignore fuzzy-edge noise, lower it to catch faint changes.' })}
@@ -245,7 +245,7 @@ export function PdfComparerTool() {
                     value={key}
                     checked={view === key}
                     onChange={() => setView(key)}
-                    style={{ accentColor: '#0a3d2c', marginTop: 5 }}
+                    style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                   />
                   <span>{t(VIEW_LABELS[key])}</span>
                 </label>
@@ -267,7 +267,7 @@ export function PdfComparerTool() {
               <button type="button" style={navButtonStyle} disabled={pageIndex === 0} onClick={() => setPageIndex((i) => Math.max(0, i - 1))}>
                 {t({ bn: '← আগের পাতা', en: '← Previous page' })}
               </button>
-              <span style={{ fontSize: 15, fontWeight: 600, color: '#0a3d2c' }}>
+              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' }}>
                 {t({ bn: `পাতা ${currentPage.pageNumber} / ${result.pageCount}`, en: `Page ${currentPage.pageNumber} of ${result.pageCount}` })}
               </span>
               <button type="button" style={navButtonStyle} disabled={pageIndex >= result.pageCount - 1} onClick={() => setPageIndex((i) => Math.min(result.pageCount - 1, i + 1))}>

@@ -41,7 +41,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const inputStyle: CSSProperties = {
@@ -310,7 +310,7 @@ export function PdfHeaderFooterTool() {
                 type="checkbox"
                 checked={skipFirst}
                 onChange={(e) => setSkipFirst(e.target.checked)}
-                style={{ accentColor: '#0a3d2c', marginTop: 5 }}
+                style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
               />
               <span>{t({ bn: 'প্রথম পাতা পরিষ্কার রাখুন (প্রচ্ছদ)', en: 'Leave the first page clean (cover page)' })}</span>
             </label>

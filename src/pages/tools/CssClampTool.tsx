@@ -13,7 +13,7 @@ import { buildClamp, clampSizeAt, type ClampResult } from '../../lib/tools/cssCl
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: '#0a3d2c' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
 const inputStyle: CSSProperties = { width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const preStyle: CSSProperties = { margin: '10px 0', padding: '12px', borderRadius: 8, background: '#ffffff', border: '1px solid var(--line)', fontSize: 13, lineHeight: 1.7, overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-all' };
@@ -86,7 +86,7 @@ export function CssClampTool() {
         dropZone={
           <div>
             <div style={{ borderRadius: 16, border: '1px solid var(--line)', background: '#ffffff', padding: '28px 18px', textAlign: 'center', overflow: 'hidden' }}>
-              <p style={{ margin: 0, fontSize: previewSize, lineHeight: 1.3, fontWeight: 700, color: '#0a3d2c', wordBreak: 'break-word' }}>
+              <p style={{ margin: 0, fontSize: previewSize, lineHeight: 1.3, fontWeight: 700, color: 'var(--tool-primary, #0a3d2c)', wordBreak: 'break-word' }}>
                 {t({ bn: 'ফ্লুইড লেখা', en: 'Fluid type' })}
               </p>
               <p style={{ margin: '10px 0 0', fontSize: 14, color: 'var(--muted)' }}>

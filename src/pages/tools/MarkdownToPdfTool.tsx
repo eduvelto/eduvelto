@@ -42,7 +42,7 @@ const optionGroupTitleStyle: CSSProperties = {
   margin: '12px 0 2px',
   fontSize: 14,
   fontWeight: 700,
-  color: '#0a3d2c',
+  color: 'var(--tool-primary, #0a3d2c)',
 };
 
 const textareaStyle: CSSProperties = {
@@ -193,11 +193,11 @@ export function MarkdownToPdfTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>A4</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: '#0a3d2c', marginTop: 5 }} />
+                <input type="radio" name="md-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>Letter</span>
               </label>
             </div>
