@@ -25,8 +25,10 @@ import { QPG_VERIFIED_POOL, type QpgQuestion } from './questionPaper';
 /** Cache version — bump when the cached chapter-question shape
  *  changes. v2 (26 Nov 2026): the pool gained CQ questions (new
  *  optional stimulus/parts/marks fields); a v1 cache would serve
- *  MCQ-only chapters. */
-export const QPG_CACHE_VERSION = 'v2';
+ *  MCQ-only chapters. v3 (11 Dec 2026): difficulty tags wired
+ *  through + 46th BCS PYQ chapters; a v2 cache would serve
+ *  'unspecified' difficulty for Academic chapters. */
+export const QPG_CACHE_VERSION = 'v3';
 const QPG_CACHE_VERSION_KEY = 'eduvelto-qpg-cache-version';
 const QPG_CACHE_PREFIX = `eduvelto-qpg-cache:${QPG_CACHE_VERSION}:`;
 

@@ -90,6 +90,7 @@ import {
   type QpgPaperSetup,
   type QpgPrimaryTerm,
   type QpgQuestion,
+  type QpgDifficulty,
   type QpgQuestionNature,
   type QpgQuestionSource,
   type QpgQuestionType,
@@ -269,6 +270,10 @@ export default function QuestionPaperGeneratorPage() {
   const [natureFilter, setNatureFilter] = useState<QpgQuestionNature | 'any'>(
     restoredDraft?.natureFilter ?? 'any',
   );
+  // Difficulty filter (11 Dec 2026): Academic questions carry real
+  // easy/medium/hard tags; untagged (BCS batch/PYQ) are excluded
+  // when a specific level is chosen — never guessed.
+  const [difficultyFilter, setDifficultyFilter] = useState<QpgDifficulty>('all');
   // All verified questions of the chosen chapters are selected by
   // default (pattern 3: one-click generation); the teacher tunes by
   // unchecking individual questions. The effect below re-selects
@@ -495,10 +500,7 @@ export default function QuestionPaperGeneratorPage() {
           topicIds,
           exerciseIds,
           type: qType,
-          // Pattern 3: no pre-generation difficulty control — the
-          // verified pool carries no difficulty tags yet, so 'all'
-          // is the only honest value (see selectQpgQuestions).
-          difficulty: 'all',
+          difficulty: difficultyFilter,
           // Request exactly what the chapters hold: the teacher's
           // picks are the per-question checkboxes (selectedIds).
           // Requesting an arbitrary large number here would print
@@ -510,7 +512,7 @@ export default function QuestionPaperGeneratorPage() {
         },
         cachedPool,
       ),
-    [chapterIds, topicIds, exerciseIds, qType, cachedPool, sourceFilter, cognitiveFilter, natureFilter],
+    [chapterIds, topicIds, exerciseIds, qType, cachedPool, sourceFilter, cognitiveFilter, natureFilter, difficultyFilter],
   );
   const availableQuestions = selection.questions;
   // Pattern 3 — one-click generation: whenever the available list
@@ -2514,7 +2516,8 @@ export default function QuestionPaperGeneratorPage() {
             <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
               এক ক্লিকে পরিচিত কাঠামো বসান, অথবা নিজে সংখ্যা ঠিক করুন। প্রশ্ন আসবে বেছে নেওয়া
               অধ্যায়ের আসল প্রশ্নব্যাংক থেকে — ঘাটতি থাকলে জানানো হবে, প্রশ্ন বানানো হবে না।
-              কাঠিন্য (সহজ/মাঝারি/কঠিন) অনুযায়ী বাছাই এখনো নেই, কারণ প্রশ্নে কাঠিন্যের ট্যাগ নেই।
+              কাঠিন্য অনুযায়ী বাছাই: একাডেমিক প্রশ্নে সহজ/মাঝারি/কঠিন ট্যাগ আছে;
+              ট্যাগ ছাড়া প্রশ্ন (BCS ব্যাচ/PYQ) নির্দিষ্ট স্তর বাছলে বাদ যাবে।
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
               {QPG_PRESETS.map((preset) => (
@@ -2531,6 +2534,20 @@ export default function QuestionPaperGeneratorPage() {
                 প্রশ্ন খুঁজে বাছুন
               </Button>
             </div>
+            <label style={{ fontSize: 13, display: 'block', marginBottom: 12 }}>
+              কাঠিন্য স্তর
+              <select
+                value={difficultyFilter}
+                onChange={(e) => setDifficultyFilter(e.target.value as QpgDifficulty)}
+                style={fieldStyle()}
+                aria-label="কাঠিন্য স্তর"
+              >
+                <option value="all">সবগুলো</option>
+                <option value="easy">সহজ</option>
+                <option value="medium">মাঝারি</option>
+                <option value="hard">কঠিন</option>
+              </select>
+            </label>
             <div className="qpg-grid2">
               <label style={{ fontSize: 13 }}>
                 MCQ সংখ্যা (দেওয়া হবে)

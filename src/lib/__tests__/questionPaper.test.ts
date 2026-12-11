@@ -29,9 +29,9 @@ import {
 } from '../questionPaper';
 
 describe('verified pool (MVP content)', () => {
-  it('holds the 35 owner-verified BCS English questions + 1,866 verified Academic MCQ (Classes 6–12, thirty-five subjects) + 359 reviewed CQ (Classes 9–12)', () => {
-    expect(QPG_VERIFIED_POOL).toHaveLength(2260);
-    expect(new Set(QPG_VERIFIED_POOL.map((q) => q.id)).size).toBe(2260);
+  it('holds 35 BCS English + 173 verified 46th BCS PYQ + 1,866 Academic MCQ + 359 CQ (PYQ wired 11 Dec 2026)', () => {
+    expect(QPG_VERIFIED_POOL).toHaveLength(2433);
+    expect(new Set(QPG_VERIFIED_POOL.map((q) => q.id)).size).toBe(2433);
     expect(QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID)).toHaveLength(35);
     expect(QPG_VERIFIED_POOL.filter((q) => q.chapterId.startsWith('acad-') && q.type === 'mcq')).toHaveLength(1866);
     expect(QPG_VERIFIED_POOL.filter((q) => q.type === 'cq')).toHaveLength(359);
@@ -41,7 +41,7 @@ describe('verified pool (MVP content)', () => {
     for (const q of QPG_VERIFIED_POOL) {
       expect(q.verified).toBe(true);
       expect(['mcq', 'cq']).toContain(q.type);
-      expect(q.chapterId === QPG_VERIFIED_CHAPTER_ID || q.chapterId.startsWith('acad-')).toBe(true);
+      expect(q.chapterId === QPG_VERIFIED_CHAPTER_ID || q.chapterId.startsWith('acad-') || q.chapterId.startsWith('bcs46-')).toBe(true);
       if (q.type === 'mcq') {
         expect(q.options).toHaveLength(4);
         expect(['A', 'B', 'C', 'D']).toContain(q.correctLetter);
@@ -75,10 +75,10 @@ describe('verified pool (MVP content)', () => {
     expect(qpgChaptersFor('general', 'class-11', 'math')).toEqual([]);
     expect(qpgChaptersFor('general', 'class-12', 'math')).toEqual([]);
     expect(qpgChaptersFor('madrasah', 'dakhil', 'arabic')).toEqual([]);
-    expect(qpgChaptersFor('general', 'bcs-english', 'english')).toHaveLength(1);
+    expect(qpgChaptersFor('general', 'bcs-english', 'english')).toHaveLength(2); // Batch-1 + 46th PYQ
     // Legacy id: pre-rename (30 Nov 2026) drafts/prefills carrying
     // 'honours' still resolve to the same BCS English chapter.
-    expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(1);
+    expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(2);
     // Academic (26 Nov 2026): one chapter per NCTB unit / lesson with verified questions.
     // Classes 3–5 were removed from the platform 27 Nov 2026
     // (owner order) — their chapters are honestly empty now.
@@ -266,17 +266,16 @@ describe('Track 3 — verified exam patterns only', () => {
     expect(nu?.negativeMarking).toBeNull();
   });
 
-  it('no full mock is possible today — 35 verified vs 200/100/90 needed', () => {
+  it('no full mock yet — BCS has 208 verified total but subjects below pattern marks', () => {
     for (const t of qpgModelTests()) {
       expect(t.fullMockPossible).toBe(false);
-      expect(t.totalVerifiedAvailable).toBeLessThan(t.questionCount);
     }
     const bcs = qpgModelTests().find((t) => t.examSlug === 'bcs');
-    expect(bcs?.totalVerifiedAvailable).toBe(35);
+    expect(bcs?.totalVerifiedAvailable).toBe(208);
   });
 
-  it('only BCS English has verified questions; other exams/subjects have zero', () => {
-    expect(qpgModelSectionQuestions('bcs', 'English Language & Literature')).toHaveLength(35);
+  it('BCS subjects have verified PYQ+batch questions; other exams have zero', () => {
+    expect(qpgModelSectionQuestions('bcs', 'English Language & Literature')).toHaveLength(66);
     expect(qpgModelSectionQuestions('bank', 'English')).toHaveLength(0);
     expect(qpgModelSectionQuestions('primary-teacher', 'English')).toHaveLength(0);
     expect(qpgModelSectionQuestions('nu-admission', 'English')).toHaveLength(0);

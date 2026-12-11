@@ -139,10 +139,20 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
     { id: 'psychology', nameBn: 'মনোবিজ্ঞান', nameEn: 'Psychology' },
     { id: 'statistics', nameBn: 'পরিসংখ্যান', nameEn: 'Statistics' },
   ],
+  // BCS track subjects = the 10 verified 46th BCS PYQ subjects
+  // (wired 11 Dec 2026) + Batch-1 English. 'math' is the legacy id
+  // for Mathematical Reasoning (saved drafts keep working).
   'bcs-english': [
-    { id: 'english', nameBn: 'English', nameEn: 'English' },
-    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
+    { id: 'bangla', nameBn: 'বাংলা ভাষা ও সাহিত্য', nameEn: 'Bangla Language & Literature' },
+    { id: 'english', nameBn: 'ইংরেজি ভাষা ও সাহিত্য', nameEn: 'English Language & Literature' },
+    { id: 'bangladesh-affairs', nameBn: 'বাংলাদেশ বিষয়াবলি', nameEn: 'Bangladesh Affairs' },
+    { id: 'international-affairs', nameBn: 'আন্তর্জাতিক বিষয়াবলি', nameEn: 'International Affairs' },
+    { id: 'geography', nameBn: 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', nameEn: 'Geography, Environment & Disaster Management' },
+    { id: 'general-science', nameBn: 'সাধারণ বিজ্ঞান', nameEn: 'General Science' },
+    { id: 'ict', nameBn: 'কম্পিউটার ও তথ্যপ্রযুক্তি', nameEn: 'Computer & ICT' },
+    { id: 'math', nameBn: 'গাণিতিক যুক্তি', nameEn: 'Mathematical Reasoning' },
+    { id: 'mental-ability', nameBn: 'মানসিক দক্ষতা', nameEn: 'Mental Ability' },
+    { id: 'ethics', nameBn: 'নৈতিকতা, মূল্যবোধ ও সুশাসন', nameEn: 'Ethics, Values & Good Governance' },
   ],
 };
 

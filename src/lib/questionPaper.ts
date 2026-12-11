@@ -74,6 +74,11 @@ import {
   PUBLIC_ACADEMIC_CQ_QUESTIONS,
   type PublicAcademicCqQuestion,
 } from './publicAcademicCq';
+import {
+  PUBLIC_BCS_PYQ_QUESTIONS,
+  PUBLIC_BCS_PYQ_SUBJECTS,
+  type PublicBcsPyqQuestion,
+} from './publicBcsPyq';
 import { JOB_RULES_CONFIGS } from './jobExams';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
@@ -147,7 +152,9 @@ export type QpgQuestionSource =
   | 'multiple-schools'
   | 'textbook'
   | 'guide'
-  | 'teacher-custom';
+  | 'teacher-custom'
+  /** Verified previous-year exam questions (46th BCS PYQ, wired 11 Dec 2026). */
+  | 'pyq';
 
 /** Cognitive level (Bloom-style, Bangla-first). */
 export type QpgCognitiveLevel =
@@ -161,9 +168,11 @@ export type QpgCognitiveLevel =
 /** Question nature. */
 export type QpgQuestionNature = 'unspecified' | 'mathematical' | 'theoretical';
 
-/** Difficulty is a filter AND a paper-level label. The verified pool
- *  carries no difficulty tags yet, so a specific difficulty filter
- *  honestly returns zero (see selectQuestions). */
+/** Difficulty is a filter AND a paper-level label. Academic MCQ/CQ
+ *  carry real easy/medium/hard tags in their pool files (wired
+ *  through 11 Dec 2026 — previously stripped to 'unspecified');
+ *  BCS batch/PYQ questions are untagged ('unspecified') and are
+ *  excluded when a specific difficulty is chosen. */
 export type QpgDifficulty = 'all' | 'easy' | 'medium' | 'hard';
 
 // Pricing lives in ./qpgPricing (split 5 Dec 2026 — see that file):
@@ -285,8 +294,8 @@ export interface QpgQuestion {
   topicNameBn: string;
   topicNameEn: string;
   type: QpgQuestionType;
-  /** 'unspecified' — the verified batch carries no difficulty tags. */
-  difficulty: 'unspecified';
+  /** Real tag for Academic questions; 'unspecified' for BCS batch/PYQ. */
+  difficulty: 'easy' | 'medium' | 'hard' | 'unspecified';
   /** Only verified, error-free questions are ever in this pool. */
   verified: true;
   /** Source — the BCS batch is a verified practice batch, NOT a board
@@ -420,9 +429,8 @@ function toQpgQuestion(q: PublicBcsQuestion): QpgQuestion {
 }
 
 /** Map one Academic practice question (NCTB unit) to the pool shape.
- *  The Academic easy/medium difficulty lives in the Academic pool file
- *  (the practice UI shows it); the QPG pool type carries 'unspecified'
- *  until verified questions carry difficulty tags the QPG filters on.
+ *  Difficulty passes through from the Academic pool file (real
+ *  easy/medium/hard tags, wired 11 Dec 2026).
  *  Source is 'practice-batch' (29 Nov 2026): the Academic pool is NOT
  *  owner-verified — only the BCS English batch keeps 'verified-batch'. */
 function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
@@ -434,7 +442,7 @@ function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
     topicNameBn: q.topicId,
     topicNameEn: q.topicId,
     type: 'mcq',
-    difficulty: 'unspecified',
+    difficulty: q.difficulty,
     verified: true,
     source: 'practice-batch',
     cognitiveLevel: 'unspecified',
@@ -451,9 +459,8 @@ function toQpgAcademicQuestion(q: PublicAcademicQuestion): QpgQuestion {
  *  CQ is chapter-level (topicId 'cq') with a stimulus + 4 parts
  *  (marks 1/2/3/4 = 10). questionText IS the stimulus so search /
  *  list / report flows keep working; options / correctLetter stay
- *  undefined (a CQ has neither). The Academic easy/medium difficulty
- *  lives in the CQ pool file; the QPG pool type carries 'unspecified'
- *  until verified questions carry difficulty tags the QPG filters on.
+ *  undefined (a CQ has neither). Difficulty passes through from the
+ *  CQ pool file (real tags, wired 11 Dec 2026).
  *  Source is 'practice-batch' (29 Nov 2026) — see toQpgAcademicQuestion. */
 function toQpgCqQuestion(q: PublicAcademicCqQuestion): QpgQuestion {
   return {
@@ -464,7 +471,7 @@ function toQpgCqQuestion(q: PublicAcademicCqQuestion): QpgQuestion {
     topicNameBn: 'সৃজনশীল (CQ)',
     topicNameEn: 'Creative (CQ)',
     type: 'cq',
-    difficulty: 'unspecified',
+    difficulty: q.difficulty,
     verified: true,
     source: 'practice-batch',
     cognitiveLevel: 'unspecified',
@@ -486,13 +493,43 @@ function toQpgCqQuestion(q: PublicAcademicCqQuestion): QpgQuestion {
 /** The whole verified pool: 35 BCS English MCQs + 1,842 Academic
  *  (Classes 6–12, thirty-five subjects) MCQs + 359 Academic CQs
  *  (Classes 9–12, thirty-five subjects — 190 Class 9-10 + 169 Class
- *  11-12; CQ-1112-020 HELD, excluded) = 2,236. One bank — the Question
+ *  11-12; CQ-1112-020 HELD, excluded) + 173 verified 46th BCS PYQs
+ *  (10 subjects, wired 11 Dec 2026) = 2,433. One bank — the Question
  *  Maker and the Education Hub chapter practice draw from this same
  *  pool, so a question verified once appears in both places. BCS
  *  exam accounting counts ONLY the BCS chapter (see
  *  verifiedAvailableFor / qpgModelSectionQuestions). */
+/** Chapter id for one 46th BCS PYQ subject unit. */
+export function qpgBcsPyqChapterId(subject: string): string {
+  return `bcs46-${subject}`;
+}
+
+function toQpgPyqQuestion(q: PublicBcsPyqQuestion): QpgQuestion {
+  const subj = PUBLIC_BCS_PYQ_SUBJECTS.find((x) => x.subject === q.subject);
+  return {
+    id: q.id,
+    chapterId: qpgBcsPyqChapterId(q.subject),
+    chapterNameBn: `৪৬তম BCS প্রিলিমিনারি — ${subj?.nameBn ?? q.subject}`,
+    topicId: q.topic,
+    topicNameBn: q.topic,
+    topicNameEn: q.topic,
+    type: 'mcq',
+    difficulty: 'unspecified',
+    verified: true,
+    source: 'pyq',
+    cognitiveLevel: 'unspecified',
+    nature: 'unspecified',
+    questionText: q.questionText,
+    options: q.options,
+    correctLetter: q.correctLetter,
+    explanation: q.explanation,
+    sourceNote: `46th BCS Preliminary PYQ (verified, paper Q${q.paperQno})`,
+  };
+}
+
 export const QPG_VERIFIED_POOL: QpgQuestion[] = [
   ...PUBLIC_BCS_ENGLISH_QUESTIONS.map(toQpgQuestion),
+  ...PUBLIC_BCS_PYQ_QUESTIONS.map(toQpgPyqQuestion),
   ...PUBLIC_ACADEMIC_QUESTIONS.map(toQpgAcademicQuestion),
   ...PUBLIC_ACADEMIC_CQ_QUESTIONS.map(toQpgCqQuestion),
 ];
@@ -528,8 +565,39 @@ export function qpgVerifiedChapter(): QpgChapter {
  *  class/subject returns [] — the UI shows the honest empty state
  *  ("এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি"), never filler. */
 export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: string): QpgChapter[] {
-  if (stream === 'general' && normalizeQpgClassId(classId) === 'bcs-english' && subjectId === 'english') {
-    return [qpgVerifiedChapter()];
+  if (stream === 'general' && normalizeQpgClassId(classId) === 'bcs-english') {
+    // BCS track: Batch-1 English chapter + one verified 46th BCS PYQ
+    // chapter per subject (wired 11 Dec 2026). 'math' is the legacy
+    // taxonomy id for the PYQ 'mathematics' subject.
+    const pyqSubject = subjectId === 'math' ? 'mathematics' : subjectId;
+    const subj = PUBLIC_BCS_PYQ_SUBJECTS.find((x) => x.subject === pyqSubject);
+    const chapters: QpgChapter[] = [];
+    if (subjectId === 'english') chapters.push(qpgVerifiedChapter());
+    if (subj) {
+      const qs = QPG_VERIFIED_POOL.filter(
+        (q) => q.chapterId === qpgBcsPyqChapterId(subj.subject),
+      );
+      const topicCounts = new Map<string, number>();
+      for (const q of qs) topicCounts.set(q.topicId, (topicCounts.get(q.topicId) ?? 0) + 1);
+      chapters.push({
+        id: qpgBcsPyqChapterId(subj.subject),
+        stream: 'general',
+        classId: 'bcs-english',
+        subjectId,
+        nameBn: `৪৬তম BCS প্রিলিমিনারি — ${subj.nameBn}`,
+        nameEn: `46th BCS Preliminary — ${subj.nameEn}`,
+        sourceNoteBn: '৪৬তম BCS প্রিলিমিনারি পরীক্ষার যাচাইকৃত বিগত প্রশ্ন (PYQ)।',
+        sourceNoteEn: 'Verified 46th BCS Preliminary previous-year questions (PYQ).',
+        topics: [...topicCounts.entries()].map(([id, count]) => ({
+          id,
+          nameBn: id,
+          nameEn: id,
+          verifiedCount: count,
+        })),
+        verifiedCount: qs.length,
+      });
+    }
+    return chapters;
   }
   if (stream === 'general') {
     return qpgAcademicChaptersFor(classId, subjectId);
@@ -697,6 +765,13 @@ export const QPG_SOURCE_OPTIONS: Array<{
     disabledReasonBn: '',
   },
   {
+    id: 'pyq',
+    nameBn: 'বিগত পরীক্ষার প্রশ্ন (PYQ)',
+    nameEn: 'Previous-year questions (PYQ)',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
     id: 'board',
     nameBn: 'বোর্ড প্রশ্ন',
     nameEn: 'Board Question',
@@ -857,15 +932,18 @@ export function selectQpgQuestions(
     filtered = [];
   }
   if (sel.difficulty !== 'all') {
-    // Verified questions carry no difficulty tags yet; filtering by a
-    // guessed difficulty would be inventing metadata.
-    reasonsBn.push(
-      'অনুশীলন প্রশ্নে কাঠিন্য স্তর (সহজ/মাঝারি/কঠিন) এখনো ট্যাগ করা হয়নি — আপাতত "সবগুলো" বেছে নিন।',
-    );
-    reasonsEn.push(
-      'Practice questions are not difficulty-tagged yet — please keep "All" for now.',
-    );
-    filtered = [];
+    // Real tags (Academic pool, wired 11 Dec 2026). Untagged
+    // questions (BCS batch/PYQ) are excluded — never guessed.
+    const before = filtered.length;
+    filtered = filtered.filter((q) => q.difficulty === sel.difficulty);
+    if (filtered.length === 0 && before > 0) {
+      reasonsBn.push(
+        'বেছে নেওয়া অধ্যায়ে এই কাঠিন্য স্তরের ট্যাগ করা প্রশ্ন নেই — "সবগুলো" বেছে নিন।',
+      );
+      reasonsEn.push(
+        'No difficulty-tagged questions at this level in the selected chapters — please keep "All".',
+      );
+    }
   }
   const available = filtered.length;
   const requested = Math.max(0, Math.floor(sel.count));
@@ -1470,12 +1548,7 @@ export interface QpgModelTest {
  *  counts only under BCS English, never under Bank / Primary / NTRCA
  *  / NU English (reusing it there would mislabel its verification). */
 function verifiedAvailableFor(examSlug: string, subjectNameEn: string): number {
-  if (examSlug === 'bcs' && subjectNameEn === 'English Language & Literature') {
-    // BCS only: Academic (Classes 3–8) questions are verified for their
-    // NCTB units, NOT for BCS — they must never inflate the BCS count.
-    return QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID).length;
-  }
-  return 0;
+  return qpgModelSectionQuestions(examSlug, subjectNameEn).length;
 }
 
 function modelTestFromRules(
@@ -1504,7 +1577,10 @@ function modelTestFromRules(
     subjects,
     patternSourceBn: cfg.patternSource,
     patternStatus,
-    fullMockPossible: totalVerifiedAvailable >= (cfg.questionCount ?? Number.POSITIVE_INFINITY),
+    // Per-subject, not just total (11 Dec 2026): 208 verified BCS
+    // questions exist but several subjects are below pattern marks,
+    // so a true full mock is still not possible.
+    fullMockPossible: subjects.every((x) => x.verifiedAvailable >= x.marks),
     totalVerifiedAvailable,
   };
 }
@@ -1544,11 +1620,23 @@ export function qpgModelTests(): QpgModelTest[] {
 
 /** Questions available for one model-test subject section today. */
 export function qpgModelSectionQuestions(examSlug: string, subjectNameEn: string): QpgQuestion[] {
-  if (examSlug === 'bcs' && subjectNameEn === 'English Language & Literature') {
-    // BCS only — Academic questions are not BCS questions.
-    return QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
+  if (examSlug !== 'bcs') return [];
+  // BCS only — Academic questions are not BCS questions. Sources:
+  // Batch-1 English (35) + verified 46th BCS PYQs per subject
+  // (wired 11 Dec 2026; matched by the pattern's subject name).
+  const pyq = PUBLIC_BCS_PYQ_SUBJECTS.find(
+    (x) => x.rulesSubjectNameEn === subjectNameEn,
+  );
+  const out: QpgQuestion[] = [];
+  if (subjectNameEn === 'English Language & Literature') {
+    out.push(...QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID));
   }
-  return [];
+  if (pyq) {
+    out.push(
+      ...QPG_VERIFIED_POOL.filter((q) => q.chapterId === qpgBcsPyqChapterId(pyq.subject)),
+    );
+  }
+  return out;
 }
 
 /** Track 3 scope, PENDING (Turn 32): Medical / University admission
