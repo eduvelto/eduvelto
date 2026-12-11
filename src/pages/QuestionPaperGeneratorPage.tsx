@@ -120,6 +120,7 @@ import {
 import { loadVerifiedChapterQuestions } from '../lib/questionPaperCache';
 import { isQpgLibraryChapterId, loadQpgLibraryQuestions } from '../lib/qpgLibrary';
 import { isQpgPrimaryChapterId, loadQpgPrimaryQuestions } from '../lib/qpgPrimary';
+import { isQpgSecondaryChapterId, loadQpgSecondaryQuestions } from '../lib/qpgSecondary';
 import {
   isQpgPracticeChapterId,
   loadQpgPracticePool,
@@ -540,7 +541,8 @@ export default function QuestionPaperGeneratorPage() {
       chapterIds
         .filter(
           (id) =>
-            !isQpgLibraryChapterId(id) && !isQpgPracticeChapterId(id) && !isQpgPrimaryChapterId(id),
+            !isQpgLibraryChapterId(id) && !isQpgPracticeChapterId(id) && !isQpgPrimaryChapterId(id)
+            && !isQpgSecondaryChapterId(id),
         )
         .flatMap((id) =>
           loadVerifiedChapterQuestions({ stream, classId, subjectId, chapterId: id }),
@@ -644,9 +646,41 @@ export default function QuestionPaperGeneratorPage() {
       cancelled = true;
     };
   }, [primaryChapterKey]);
+  // Secondary CQ/depth pools (batch 4, 11 Dec 2026): Classes 6–7 CQ,
+  // SSC/HSC CQ depth + MCQ top-up, reviewed drafts, lazy chunks.
+  const [secondaryPool, setSecondaryPool] = useState<QpgQuestion[]>([]);
+  const [secondaryLoading, setSecondaryLoading] = useState(false);
+  const [secondaryError, setSecondaryError] = useState('');
+  const secondaryChapterKey = chapterIds.filter(isQpgSecondaryChapterId).join(',');
+  useEffect(() => {
+    if (!secondaryChapterKey) {
+      setSecondaryPool([]);
+      setSecondaryError('');
+      return;
+    }
+    let cancelled = false;
+    setSecondaryLoading(true);
+    loadQpgSecondaryQuestions(secondaryChapterKey.split(','))
+      .then((qs) => {
+        if (cancelled) return;
+        setSecondaryPool(qs);
+        setSecondaryError('');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSecondaryPool([]);
+        setSecondaryError('মাধ্যমিক অনুশীলন প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setSecondaryLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [secondaryChapterKey]);
   const selectionPool = useMemo(
-    () => [...cachedPool, ...libraryPool, ...practiceChapterPool, ...primaryPool],
-    [cachedPool, libraryPool, practiceChapterPool, primaryPool],
+    () => [...cachedPool, ...libraryPool, ...practiceChapterPool, ...primaryPool, ...secondaryPool],
+    [cachedPool, libraryPool, practiceChapterPool, primaryPool, secondaryPool],
   );
   const selection = useMemo(
     () =>
@@ -2200,6 +2234,10 @@ export default function QuestionPaperGeneratorPage() {
                     <AlertBox tone="info">প্রাথমিক অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox>
                   ) : null}
                   {primaryError ? <AlertBox tone="error">{primaryError}</AlertBox> : null}
+                  {secondaryLoading ? (
+                    <AlertBox tone="info">মাধ্যমিক অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox>
+                  ) : null}
+                  {secondaryError ? <AlertBox tone="error">{secondaryError}</AlertBox> : null}
                   {chapters.map((ch) => (
                     <div
                       key={ch.id}

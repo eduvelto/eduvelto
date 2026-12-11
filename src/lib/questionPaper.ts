@@ -83,6 +83,7 @@ import { JOB_RULES_CONFIGS } from './jobExams';
 import { qpgLibraryChaptersFor } from './qpgLibrary';
 import { qpgPracticeChaptersFor } from './qpgPractice';
 import { qpgPrimaryChaptersFor } from './qpgPrimary';
+import { qpgSecondaryChaptersFor } from './qpgSecondary';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
 /** Question types a teacher picks per chapter. */
@@ -167,7 +168,11 @@ export type QpgQuestionSource =
   /** Primary original practice questions (batch 3, 11 Dec 2026) —
    *  Class 1–5 + Ebtedayi, authored from NCTB syllabus themes,
    *  never board/verified. */
-  | 'primary-practice';
+  | 'primary-practice'
+  /** Secondary CQ/depth practice questions (batch 4, 11 Dec 2026) —
+   *  Classes 6–7 CQ, SSC/HSC CQ depth + MCQ top-up, reviewed drafts,
+   *  authored from NCTB syllabus themes, never board/verified. */
+  | 'secondary-practice';
 
 /** Cognitive level (Bloom-style, Bangla-first). */
 export type QpgCognitiveLevel =
@@ -631,12 +636,14 @@ export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: st
       ...qpgLibraryChaptersFor(stream, classId, subjectId),
       ...qpgPracticeChaptersFor(stream, classId, subjectId),
       ...qpgPrimaryChaptersFor(stream, classId, subjectId),
+      ...qpgSecondaryChaptersFor(stream, classId, subjectId),
     ];
   }
   if (stream === 'madrasah') {
     return [
       ...qpgLibraryChaptersFor(stream, classId, subjectId),
       ...qpgPrimaryChaptersFor(stream, normalizeQpgClassId(classId), subjectId),
+      ...qpgSecondaryChaptersFor(stream, classId, subjectId),
     ];
   }
   if (stream === 'technical') {
@@ -822,6 +829,13 @@ export const QPG_SOURCE_OPTIONS: Array<{
     id: 'primary-practice',
     nameBn: 'প্রাথমিক অনুশীলন প্রশ্ন',
     nameEn: 'Primary practice questions',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
+    id: 'secondary-practice',
+    nameBn: 'মাধ্যমিক অনুশীলন প্রশ্ন (সৃজনশীল)',
+    nameEn: 'Secondary practice questions (CQ)',
     disabled: false,
     disabledReasonBn: '',
   },

@@ -1,0 +1,230 @@
+{
+  "stream": "general",
+  "classId": "class-6",
+  "subjectId": "english",
+  "subjectBn": "ইংরেজি",
+  "chapters": [
+    {
+      "id": "ch1",
+      "nameBn": "Lesson 1: Going to a New School",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "easy",
+          "stimulus": "Arif joined a new school in the town. On the first day he could not find his classroom and felt nervous. A senior student, Rina, showed him the way and introduced him to his class teacher. By the end of the week, Arif had made two friends and joined the football team.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "Where did Arif join?",
+              "answerOutline": "A new school in the town."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why did Arif feel nervous on the first day?",
+              "answerOutline": "He was in a new place and could not find his classroom."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How did Rina help Arif? Explain with reference to the passage.",
+              "answerOutline": "She showed him the way to his classroom and introduced him to his class teacher, which reduced his nervousness."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Do you think helping newcomers is important in a school? Give reasons.",
+              "answerOutline": "Yes—builds confidence, friendship and a friendly environment; prevents loneliness; reasoned opinion with examples."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "nameBn": "Lesson 7: Holding Hands",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "During the school picnic, little Sami was afraid to cross a narrow bridge over a stream. His friend Nabil held his hand and walked slowly beside him. On the other side, Sami smiled and said, 'Together, it was easy.' Later, Sami helped a younger student climb the stairs.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What was Sami afraid of?",
+              "answerOutline": "Crossing a narrow bridge over a stream."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "How did Nabil help Sami?",
+              "answerOutline": "He held Sami's hand and walked slowly beside him across the bridge."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "What change do you notice in Sami after crossing the bridge?",
+              "answerOutline": "He became confident and later helped a younger student—kindness passed on."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Analyse the idea that helping others makes us stronger.",
+              "answerOutline": "Support removes fear, builds trust and confidence, and inspires others to help; examples from passage and life."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "nameBn": "Lesson 9: Health is Wealth",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Mita used to skip breakfast and play games on her phone late at night. She often felt tired in class. Her teacher advised her to eat a balanced breakfast, sleep early and walk every morning. Within a month, Mita felt fresh and her class results improved.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What bad habits did Mita have?",
+              "answerOutline": "Skipping breakfast and playing games on her phone late at night."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why did Mita feel tired in class?",
+              "answerOutline": "Lack of proper food and sleep made her weak and sleepy."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "What advice did the teacher give, and what was its result?",
+              "answerOutline": "Balanced breakfast, early sleep, morning walk; result: freshness and better results."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Evaluate the saying 'Health is wealth' in the light of the passage.",
+              "answerOutline": "Money cannot buy energy/concentration; good health enables study and work; reasoned evaluation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "nameBn": "Lesson 8: Grocery Shopping",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "easy",
+          "stimulus": "Rahim went to the market with a list from his mother: rice, lentils, eggs and vegetables. He checked the prices at two shops and bought vegetables from the cheaper one. He counted the change carefully and returned the remaining money to his mother.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What was on Rahim's shopping list?",
+              "answerOutline": "Rice, lentils, eggs and vegetables."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why did Rahim check prices at two shops?",
+              "answerOutline": "To compare prices and buy at a cheaper rate, saving money."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "What good habits of Rahim are shown in the passage?",
+              "answerOutline": "Making a list, comparing prices, counting change, returning remaining money—responsible shopping."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Discuss how a shopping list helps a family save money and time.",
+              "answerOutline": "Avoids unnecessary buying, prevents forgetting, helps budget; counterpoint if list not followed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "nameBn": "Lesson 5: Thanks for Your Work",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Every morning, cleaner Karim sweeps the school yard before students arrive. One day, the students of class six made a card for him and thanked him in the assembly. Karim smiled with tears in his eyes and said, 'No one thanked me before.'",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What does Karim do every morning?",
+              "answerOutline": "He sweeps the school yard before students arrive."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why was Karim emotional?",
+              "answerOutline": "Students thanked him for the first time; his work was recognised."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How did the students show respect for Karim's work?",
+              "answerOutline": "They made a card and thanked him publicly in the assembly."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Why should we respect all kinds of work? Analyse.",
+              "answerOutline": "Every job serves society; dignity of labour; respect motivates workers; examples."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "nameBn": "Lesson 13: Our Pride",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Bangladesh is a land of rivers, green fields and brave people. In 1971, people from all walks of life fought for independence. Today, Bangladeshi students, farmers, workers and athletes carry the country's name to the world through their hard work.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What is Bangladesh described as in the passage?",
+              "answerOutline": "A land of rivers, green fields and brave people."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Who fought for independence in 1971?",
+              "answerOutline": "People from all walks of life."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How do people today carry the country's name to the world?",
+              "answerOutline": "Through hard work of students, farmers, workers and athletes in different fields."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "What can you do to make your country proud? Give a reasoned answer.",
+              "answerOutline": "Study honestly, keep environment clean, help others, uphold honesty; realistic personal plan."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

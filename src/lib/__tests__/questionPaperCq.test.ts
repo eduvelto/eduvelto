@@ -19,12 +19,16 @@ import {
   selectQpgQuestions,
 } from '../questionPaper';
 
-/** Total CQ across every subject of a class (sums the per-chapter cq counts). */
+/** Total ACADEMIC CQ across every subject of a class (sums the
+ *  per-chapter cq counts of academic chapters only — library Class 8
+ *  CQ and batch-4 secondary-practice CQ are separate pools). */
 const cqTotalForClass = (classId: string) =>
   qpgSubjectsFor('general', classId).reduce(
     (sum, s) =>
       sum +
-      qpgChaptersFor('general', classId, s.id).reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0),
+      qpgChaptersFor('general', classId, s.id)
+        .filter((c) => c.id.startsWith('acad-'))
+        .reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0),
     0,
   );
 
@@ -73,8 +77,10 @@ describe('CQ pool (reviewed, Classes 9–12)', () => {
 
 describe('CQ chapter mapping', () => {
   it('CQ-only chapters appear with verifiedCount 0 and a CQ count; merged chapters carry a cq topic', () => {
-    // Class 9 Math: 1 CQ-only chapter + 11 merged chapters (12 CQ).
-    const ch9mat = qpgChaptersFor('general', 'class-9', 'math');
+    // Class 9 Math (academic chapters): 1 CQ-only chapter + 11 merged
+    // chapters (12 CQ). Batch-4 secondary-practice chapters excluded.
+    const ch9mat = qpgChaptersFor('general', 'class-9', 'math')
+      .filter((c) => c.id.startsWith('acad-'));
     const cqOnly = ch9mat.filter((c) => c.verifiedCount === 0 && (c.cqVerifiedCount ?? 0) > 0);
     expect(cqOnly.length).toBe(1);
     for (const c of cqOnly) {

@@ -1,0 +1,230 @@
+{
+  "stream": "general",
+  "classId": "class-9",
+  "subjectId": "english-1st",
+  "subjectBn": "English ১ম পত্র",
+  "chapters": [
+    {
+      "id": "ch1",
+      "nameBn": "Reading — Good citizens",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Rafi saw an elderly woman struggling to cross a busy road. He stopped, helped her cross safely, and then reminded his friends not to throw litter on the street. His teacher said that small responsible actions make a community better.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What did Rafi do for the elderly woman?",
+              "answerOutline": "He helped her cross the busy road safely."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why are small responsible actions important for a community?",
+              "answerOutline": "They keep public places clean and safe, build trust, and encourage others to behave responsibly."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How does Rafi show the qualities of a good citizen in the passage?",
+              "answerOutline": "He helps a person in need, cares about cleanliness, and influences his friends positively—showing kindness, responsibility and civic sense."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Evaluate the statement: ‘A good citizen is made by daily habits, not by big speeches.’",
+              "answerOutline": "Discuss helping others, obeying rules, keeping surroundings clean, respecting rights and participating in community life; conclude that consistent habits create real civic character."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "nameBn": "Reading — Environment",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Students of a school planted trees around their playground and started separating plastic waste from other garbage. Within a year, the schoolyard became greener and cleaner, and birds began to visit the trees.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What two actions did the students take?",
+              "answerOutline": "They planted trees and separated plastic waste from other garbage."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why is separating plastic waste useful?",
+              "answerOutline": "Plastic does not decompose easily; separating it helps recycling and reduces soil and water pollution."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "Explain how the students' actions improved their school environment.",
+              "answerOutline": "Trees gave shade and shelter for birds and improved air; waste separation kept the yard clean and reduced pollution."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "‘Protecting the environment begins at home and school.’ Justify with examples.",
+              "answerOutline": "Saving water and electricity, planting trees, reducing plastic, reusing materials and keeping surroundings clean; small local actions together create large impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "nameBn": "Reading — Education",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "Mina could not attend school regularly because she had to help at home. A local learning centre offered evening classes, and with her teacher's support she caught up with her lessons and passed her examinations with good results.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "Why could Mina not attend school regularly?",
+              "answerOutline": "She had to help with work at home."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "How did the learning centre help her?",
+              "answerOutline": "It offered evening classes that fitted her schedule, and her teacher supported her to catch up."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "What does Mina's story show about access to education?",
+              "answerOutline": "Flexible opportunities and teacher support can remove barriers and help disadvantaged learners succeed."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Evaluate how education can change a person's life, using the passage and your own ideas.",
+              "answerOutline": "Knowledge, skills, confidence, better jobs, health awareness and social participation; conclude education empowers individuals and society."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "nameBn": "Reading — Media",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "hard",
+          "stimulus": "Before sharing a news item on social media, Tanvir checked whether it came from a reliable source. He found that the headline was misleading and the photo was from an old event, so he did not share it and informed his friends.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What did Tanvir check before sharing the news?",
+              "answerOutline": "Whether it came from a reliable source; he also noticed the misleading headline and old photo."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why can misleading news be harmful?",
+              "answerOutline": "It spreads false beliefs, creates panic or conflict, and damages trust in real information."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How does Tanvir demonstrate responsible use of media?",
+              "answerOutline": "He verifies source, headline and photo, refuses to spread false news, and warns others."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Discuss ways students can avoid spreading misinformation online.",
+              "answerOutline": "Check source and date, compare reliable outlets, read beyond headlines, verify images, think before sharing, and report false content."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "nameBn": "Reading — Festivals",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "During the village fair, people of different communities set up stalls, shared traditional food and enjoyed folk songs together. Children learned about local crafts from elderly artisans, and everyone returned home with a sense of unity.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "What activities took place at the village fair?",
+              "answerOutline": "Stalls, sharing traditional food, folk songs, and children learning local crafts."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why are festivals important for preserving culture?",
+              "answerOutline": "They pass songs, food, crafts and customs to the next generation and keep traditions alive."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "Explain how the fair promoted unity in the passage.",
+              "answerOutline": "People of different communities participated together, shared food and music, and interacted respectfully, strengthening social bonds."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "Evaluate the role of festivals in modern society.",
+              "answerOutline": "Cultural identity, social harmony, local economy and joy, balanced against commercialisation and waste; conclude with responsible celebration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "nameBn": "Reading — Health",
+      "questions": [
+        {
+          "type": "cq",
+          "difficulty": "medium",
+          "stimulus": "After falling ill frequently, Sakib began washing his hands before eating, drinking safe water and playing outdoors every afternoon. He also reduced fast food and slept early. Within a few months he felt stronger and missed fewer classes.",
+          "parts": [
+            {
+              "label": "ক",
+              "marks": 1,
+              "question": "Name two healthy habits Sakib adopted.",
+              "answerOutline": "Any two: handwashing, safe water, outdoor play, less fast food, early sleep."
+            },
+            {
+              "label": "খ",
+              "marks": 2,
+              "question": "Why is handwashing before eating important?",
+              "answerOutline": "It removes germs that cause diarrhoea and other infections."
+            },
+            {
+              "label": "গ",
+              "marks": 3,
+              "question": "How did Sakib's lifestyle changes improve his health?",
+              "answerOutline": "Hygiene reduced infection, exercise and sleep strengthened his body, and better food improved nutrition, so he missed fewer classes."
+            },
+            {
+              "label": "ঘ",
+              "marks": 4,
+              "question": "‘Prevention is better than cure.’ Discuss with reference to the passage.",
+              "answerOutline": "Healthy habits prevent disease more cheaply and effectively than treatment; include hygiene, balanced diet, exercise, vaccination and regular check-ups."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
