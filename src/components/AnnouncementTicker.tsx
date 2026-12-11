@@ -35,7 +35,7 @@
 // English translation and no attribution. The Arabic string was
 // supplied by the owner 25 Nov 10:03; copy character for character,
 // NEVER retype from memory and never pick a different ayat.
-// Respectful display (standing rule): SLOW marquee (480s loop —
+// Respectful display (standing rule): SLOW marquee (840s loop —
 // see the timing note below), no flashing, no fast movement, pause
 // on hover; the Arabic letters/harakat are never distorted — the
 // marquee moves the track with a rigid translateX only (no skew,
@@ -49,16 +49,15 @@
 // automatically. The Lab Test Checker joined the ticker at the
 // 27 Nov deploy (owner lifted the MBBS-review gate 12:13).
 //
-// LOOP TIMING — the loop is 480s per copy, NOT the old 80s. The
-// old 80s covered 16 items (~600 bn chars, ~74px/s). The 140
-// tool titles add ~2,860 bn chars (total ~3,460), so the same
-// reading pace needs 80s x (3,460/601) = ~461s, plus per-item
-// padding/separator width = ~488s; 480s keeps the original pace
-// (same px/s, each item readable as long as before). Slowing by
-// item COUNT instead (80s x 156/16 = 780s) would halve the pace
-// for no reason — the tool titles are much shorter than the old
-// feature lines (avg 20 chars vs 38). The CSS animation duration
-// and the tests below pin 480s; change all three together.
+// LOOP TIMING — the loop is 840s per copy. Owner 11 Dec 2026:
+// "scroll banner ta r akto slow koro, besi speed hoiye gache"
+// — so 480s -> 840s (1.75x slower, ~74px/s -> ~42px/s), a calm
+// readable pace; the 4-copy seamless loop is unchanged.
+// History: 80s covered 16 items (~600 bn chars, ~74px/s); when
+// the 140 tool titles joined on 27 Nov 2026 (~2,860 more bn
+// chars, total ~3,460) the loop became 480s to keep the same
+// px/s. The CSS animation duration and the tests pin 840s;
+// change all three together.
 //
 // STATIC content — no Firestore reads (Spark rule for public pages).
 // The offer + feature items link to our own pages; the ayat item is

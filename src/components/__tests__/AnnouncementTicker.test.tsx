@@ -270,8 +270,8 @@ describe('AnnouncementTicker mockup-4 design (owner 30 Nov 21:46)', () => {
 });
 
 describe('AnnouncementTicker respectful display (CSS)', () => {
-  it('scrolls SLOW (480s loop — slowed from 80s when the 140 tools joined, same px/s pace), pauses on hover, and stops under reduced motion', () => {
-    expect(CSS_SRC).toContain('ev-ticker-scroll 480s linear infinite');
+  it('scrolls SLOW (840s loop — owner slowed it 480s -> 840s on 11 Dec 2026, ~42px/s calm pace), pauses on hover, and stops under reduced motion', () => {
+    expect(CSS_SRC).toContain('ev-ticker-scroll 840s linear infinite');
     expect(CSS_SRC).toContain('.ev-announcement-ticker:hover .ev-ticker-track');
     expect(CSS_SRC).toContain('animation-play-state: paused');
     expect(CSS_SRC).toContain('translateX(-25%)');

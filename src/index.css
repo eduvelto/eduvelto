@@ -4423,12 +4423,12 @@ html[data-theme="dark"] .ev-header {
 /* navy slightly, as the greeting did).                               */
 /* Content: ALL our real features + our offers + the Surah Al-Alaq   */
 /* ayah 1 (Arabic only) ONLY — never any other site's stats or       */
-/* claims. Respectful display: SLOW marquee (480s per copy — the     */
-/* loop slowed from 80s on 27 Nov 2026 when all 140 live tools       */
-/* joined the ticker: the old 80s covered 16 items (~600 bn chars);  */
-/* the 140 tool titles add ~2,860 chars, so the same reading pace    */
-/* needs ~461s + per-item padding = ~488s; 480s keeps the original   */
-/* ~74px/s pace, each item readable as long as before), no flashing, */
+/* claims. Respectful display: SLOW marquee (840s per copy — the     */
+/* owner asked on 11 Dec 2026 to slow the scroll banner further     */
+/* ("besi speed hoiye gache"), so the loop went 480s -> 840s,       */
+/* ~74px/s -> ~42px/s, a calm readable pace. History: 80s until     */
+/* 27 Nov 2026, when all 140 live tools joined the ticker and the    */
+/* loop became 480s to keep the same px/s), no flashing,             */
 /* pause on hover; the track moves with a rigid translateX only, so  */
 /* the Arabic letters/harakat are never distorted. Reduced motion:   */
 /* no animation — the items wrap statically. Items never truncate:   */
@@ -4495,7 +4495,7 @@ html[data-theme="dark"] .ev-header {
 .ev-ticker-track {
   display: flex;
   width: max-content;
-  animation: ev-ticker-scroll 480s linear infinite;
+  animation: ev-ticker-scroll 840s linear infinite;
 }
 .ev-announcement-ticker:hover .ev-ticker-track {
   animation-play-state: paused;

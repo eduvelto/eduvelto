@@ -798,7 +798,8 @@ export const PRERENDER_STATIC_PATHS = [
   '/verified-answers/claude-different-chatgpt',
   '/verified-answers/use-ai-studying-exam-preparation',
   '/verified-answers/perplexity-use-research',
-  // Eduvelto News (2 Dec 2026): hub + 8 stories. Each story
+  // Eduvelto News (2 Dec 2026, +7 stories 11 Dec 2026): hub +
+  // 23 stories. Each story
   // carries its source link + verification date (src/lib/news.ts)
   // — the list here must match that file.
   '/news',
@@ -818,6 +819,13 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/non-government-school-admissions-december-2026',
   '/news/commonwealth-shared-scholarships-deadline-8-december',
   '/news/ssc-2027-routine-14-march',
+  '/news/du-science-unit-test-12-december-2026',
+  '/news/gst-cluster-application-dates-changed-2026',
+  '/news/government-school-admission-applications-close-lottery-2027',
+  '/news/ntrca-teacher-circular-target-31-december-2026',
+  '/news/primary-teacher-vacancies-promotions-2026',
+  '/news/biam-foundation-teacher-recruitment-2026',
+  '/news/bangladesh-police-si-recruitment-2026',
   // Eduvelto Sports (2 Dec 2026): live-score hub only. Match pages
   // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
   // renders them client-side; the Pages Function matcher knows them.

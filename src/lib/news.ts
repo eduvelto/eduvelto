@@ -523,6 +523,214 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceUrl: 'https://www.shikkhaweb.com/en/ssc/routine',
     verifiedDate: '2026-12-02',
   },
+  // ── Batch 03 (11 Dec 2026): owner asked for fresh job +
+  // education news. 7 items, each originally written from the
+  // cited source, verified 11 Dec 2026. Bangla versions are
+  // machine-translated then checked (labelled in the UI).
+  {
+    slug: 'du-science-unit-test-12-december-2026',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-11',
+    headlineBn: 'ঢাকা বিশ্ববিদ্যালয়ের বিজ্ঞান ইউনিটের পরীক্ষা শনিবার, আসনপ্রতি লড়বে ৫৩ জন',
+    headlineEn: 'Dhaka University Science Unit Test on Saturday; 53 Candidates per Seat',
+    summaryBn:
+      'ঢাকা বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা শনিবার, ১২ ডিসেম্বর ২০২৬ অনুষ্ঠিত হবে। ১,৮৯১টি আসনের বিপরীতে আবেদন করেছে ৯৯,৮৮৯ জন — অর্থাৎ প্রতি আসনের জন্য লড়বে গড়ে ৫৩ জন পরীক্ষার্থী।',
+    summaryEn:
+      'The University of Dhaka will hold its Science Unit admission test for the 2026-27 session on Saturday, 12 December 2026. A total of 99,889 candidates have applied for 1,891 seats — an average of about 53 candidates competing for every seat.',
+    storyBn: [
+      'ঢাকা বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা শনিবার, ১২ ডিসেম্বর ২০২৬ অনুষ্ঠিত হবে। এই ইউনিটে ১,৮৯১টি আসনের বিপরীতে আবেদন করেছে ৯৯,৮৮৯ জন পরীক্ষার্থী — প্রতি আসনের জন্য গড়ে প্রায় ৫৩ জনকে লড়তে হবে, যা এবারের ভর্তি মৌসুমের সবচেয়ে কঠিন প্রতিযোগিতাগুলোর একটি।',
+      'বিশ্ববিদ্যালয় কর্তৃপক্ষ ইতিমধ্যে প্রবেশপত্র ও আসনবিন্যাস প্রকাশ করেছে। ভর্তি ওয়েবসাইটে প্রকাশিত বিজ্ঞপ্তি অনুযায়ী, পরীক্ষার্থীরা ১২ ডিসেম্বর সকাল ১০টা পর্যন্ত প্রবেশপত্র ডাউনলোড করতে পারবে। আসনবিন্যাস জানা যাবে ভর্তি পোর্টালে লগইন করে অথবা প্রবেশপত্রে দেওয়া নির্দেশনা অনুযায়ী এসএমএস পাঠিয়ে। পরীক্ষার্থীদের নির্ধারিত সময়ের কমপক্ষে ৩০ মিনিট আগে কেন্দ্রে ঢুকে আসন গ্রহণ করতে হবে।',
+      'প্রতিটি পরীক্ষার্থীকে চারটি বিষয়ে উত্তর দিতে হবে। বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য পদার্থবিজ্ঞান ও রসায়ন বাধ্যতামূলক; উচ্চমাধ্যমিকে গণিত ও জীববিজ্ঞান দুটোই থাকলে চতুর্থ বিষয়ের বদলে বাংলা বা ইংরেজি বেছে নেওয়া যাবে। মানবিক, সাধারণ ও ব্যবসায় শিক্ষা বিভাগের শিক্ষার্থীদের বাংলা, ইংরেজি ও তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি) বাধ্যতামূলক, সঙ্গে গণিত, পরিসংখ্যান, মনোবিজ্ঞান, অর্থনীতি ও ভূগোলের যেকোনো একটি বেছে নিতে হবে। কোন কোন বিভাগে ভর্তির যোগ্যতা অর্জন করা যাবে, তা নির্ভর করবে পরীক্ষায় উত্তর দেওয়া চারটি বিষয়ের ওপর।',
+      'পরীক্ষার হলে কালো কালির বলপয়েন্ট কলম ব্যবহার করতে হবে এবং বহুনির্বাচনি ও লিখিত — দুই অংশেই একই বিষয়ে উত্তর দিতে হবে। ক্যালকুলেটর, মোবাইল ফোন, স্মার্টওয়াচসহ সব ধরনের ইলেকট্রনিক যন্ত্র নিষিদ্ধ; সঙ্গে পাওয়া গেলে ব্যবহার না করলেও পরীক্ষার্থীকে বহিষ্কার করা হবে। এবার ঢাকা বিশ্ববিদ্যালয়ের পাঁচটি ইউনিটে ৬,১২৫টি আসনের বিপরীতে মোট ২,৪৮,২২৪টি আবেদন জমা পড়েছে। আসনবিন্যাস ও বিস্তারিত নির্দেশনা পাওয়া যাবে বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি পোর্টাল admission.eis.du.ac.bd-তে।',
+    ],
+    storyEn: [
+      'The University of Dhaka will hold its Science Unit admission test for the 2026-27 academic session on Saturday, 12 December 2026. A total of 99,889 candidates have applied for 1,891 seats in the unit — an average of about 53 candidates competing for every seat, making it one of the toughest contests of this admission season.',
+      'The university authorities have already released the admit cards and seat plans. According to a notice published on the university\u2019s admission website, candidates can download their admit cards until 10:00 am on 12 December. Seat plans can be checked by logging in to the admission portal or by sending an SMS following the instructions printed on the admit card. Candidates must enter their examination centres and take their assigned seats at least 30 minutes before the scheduled time.',
+      'Every candidate must answer questions in four subjects. For Science group students, Physics and Chemistry are compulsory; those who studied both Mathematics and Biology at the higher secondary level may choose Bangla or English instead of their fourth subject. Students from Humanities, General and Business Studies backgrounds must answer Bangla, English and Information and Communication Technology (ICT), along with one subject chosen from Mathematics, Statistics, Psychology, Economics and Geography. Eligibility for admission to specific departments and institutes will depend on the four subjects a candidate answers in the test.',
+      'Candidates must use a black-ink ballpoint pen and answer the same subjects in both the MCQ and written sections. Calculators, mobile phones, smartwatches and other electronic devices are prohibited, and candidates found carrying them will be expelled even if they have not used them. This year, Dhaka University has received 248,224 applications against 6,125 seats across its five units. Seat arrangements and detailed examination instructions are available on the university\u2019s official admission portal, admission.eis.du.ac.bd.',
+    ],
+    sourceNameBn: 'মাই রেজাল্ট',
+    sourceNameEn: 'My Result',
+    sourceUrl: 'https://myresult.bd/du-science-unit-admission-test-tomorrow-53-candidates-per-seat-39262/',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'gst-cluster-application-dates-changed-2026',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-07',
+    headlineBn: 'গুচ্ছ ভর্তির আবেদনের তারিখ বদলেছে: ১৫ ডিসেম্বর থেকে ১৫ জানুয়ারি',
+    headlineEn: 'GST Cluster Admission Application Dates Changed: 15 December to 15 January',
+    summaryBn:
+      'সাধারণ, বিজ্ঞান ও প্রযুক্তি (জিএসটি) গুচ্ছভুক্ত ২৩টি বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি আবেদনের সময়সীমা বদলানো হয়েছে। নতুন সিদ্ধান্ত অনুযায়ী আবেদন শুরু হবে ১৫ ডিসেম্বর ২০২৬ দুপুর ১২টায় এবং চলবে ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট পর্যন্ত।',
+    summaryEn:
+      'The application window for admission to the 23 universities in the General, Science and Technology (GST) cluster for the 2026-27 session has been changed. Under the new decision, applications will open at 12:00 noon on 15 December 2026 and close at 11:59 pm on 15 January 2027.',
+    storyBn: [
+      'সাধারণ, বিজ্ঞান ও প্রযুক্তি (জিএসটি) গুচ্ছভুক্ত বিশ্ববিদ্যালয়গুলোর ২০২৬-২৭ শিক্ষাবর্ষে স্নাতক প্রথম বর্ষের ভর্তি আবেদনের সময়সীমায় পরিবর্তন আনা হয়েছে। নতুন সিদ্ধান্ত অনুযায়ী, ভর্তি আবেদন শুরু হবে মঙ্গলবার, ১৫ ডিসেম্বর ২০২৬ দুপুর ১২টায় এবং আগ্রহীরা শুক্রবার, ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট পর্যন্ত আবেদন করতে পারবেন।',
+      'সোমবার, ৭ ডিসেম্বর গুচ্ছের ভর্তি পরীক্ষা-সংক্রান্ত ওয়েবসাইটে এ তথ্য জানানো হয়। এর আগে ৫ ডিসেম্বর প্রকাশিত ভর্তি বিজ্ঞপ্তিতে আবেদনের সময়সীমা নির্ধারণ করা হয়েছিল ৯ ডিসেম্বর থেকে ১০ জানুয়ারি ২০২৭ পর্যন্ত — সেই সময়সূচি আর প্রযোজ্য নয়। আবেদন করতে হবে গুচ্ছের অফিসিয়াল ওয়েবসাইট www.gstadmission.ac.bd-এর মাধ্যমে। এবার গুচ্ছে ২৩টি বিশ্ববিদ্যালয় নিশ্চিত হয়েছে।',
+      'ভর্তি পরীক্ষা শুরু হবে আগামী বছরের মার্চে। সি ইউনিটের (বাণিজ্য) পরীক্ষা শুক্রবার, ১৯ মার্চ ২০২৭ বেলা ১১টা থেকে দুপুর ১২টা; বি ইউনিটের (মানবিক) পরীক্ষা শনিবার, ২০ মার্চ একই সময়ে; আর এ ইউনিটের (বিজ্ঞান) পরীক্ষা শনিবার, ২৭ মার্চ বেলা ১১টা থেকে দুপুর ১২টা পর্যন্ত। একই দিন বিকেল ৩টা থেকে ৪টা পর্যন্ত হবে আর্কিটেকচার ব্যবহারিক (ড্রইং) পরীক্ষা। পরীক্ষায় পাস নম্বর ৩০ এবং প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে।',
+      'ইউনিটভিত্তিক আবেদনের যোগ্যতাও নির্ধারণ করা হয়েছে। এ ইউনিটে বিজ্ঞান শাখা থেকে উত্তীর্ণদের এসএসসি ও এইচএসসি উভয় পরীক্ষায় (চতুর্থ বিষয়সহ) ন্যূনতম জিপিএ-৩সহ মোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে। বি ও সি ইউনিটে মানবিক ও বাণিজ্য শাখার শিক্ষার্থীদের উভয় পরীক্ষায় ন্যূনতম জিপিএ ২.৭৫সহ মোট জিপিএ কমপক্ষে ৬ থাকতে হবে। প্রতিটি ইউনিটের ফলাফল গুচ্ছের ওয়েবসাইটে প্রকাশ করা হবে এবং উত্তীর্ণরাই পছন্দের বিশ্ববিদ্যালয়ে ভর্তির জন্য আবেদন করতে পারবেন।',
+    ],
+    storyEn: [
+      'The application window for first-year undergraduate admission to the General, Science and Technology (GST) cluster universities for the 2026-27 session has been changed. Under the new decision, applications will open at 12:00 noon on Tuesday, 15 December 2026, and candidates will be able to apply until 11:59 pm on Friday, 15 January 2027.',
+      'The change was announced on the cluster admission website on Monday, 7 December. An earlier admission circular published on 5 December had set the application window from 9 December to 10 January 2027 — that schedule no longer applies. Applications must be submitted through the cluster\u2019s official website, www.gstadmission.ac.bd. A total of 23 universities have been confirmed in the cluster this year.',
+      'The admission tests will begin in March next year. The Unit C (Business Studies) test will be held on Friday, 19 March 2027, from 11:00 am to 12:00 noon; the Unit B (Humanities) test on Saturday, 20 March, at the same time; and the Unit A (Science) test on Saturday, 27 March, from 11:00 am to 12:00 noon. The Architecture practical (drawing) test will follow on the same day from 3:00 pm to 4:00 pm. The pass mark is 30, and 0.25 marks will be deducted for each wrong answer.',
+      'Unit-wise eligibility requirements have also been set. For Unit A, candidates who passed from the Science group must have a minimum GPA of 3.00 in each of the SSC and HSC examinations (including the fourth subject), with a combined GPA of at least 6.50. For Units B and C, Humanities and Business Studies candidates need a minimum GPA of 2.75 in each examination, with a combined GPA of at least 6.00. Results for each unit will be published on the GST admission website, and only those who pass will be able to apply for admission to their chosen universities.',
+    ],
+    sourceNameBn: 'প্রথম আলো',
+    sourceNameEn: 'Prothom Alo',
+    sourceUrl: 'https://www.prothomalo.com/amp/story/education%2Fadmission%2Fqikhwfrv9p',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'government-school-admission-applications-close-lottery-2027',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-10',
+    headlineBn: 'সরকারি স্কুলে ভর্তির আবেদন শেষ ১১ ডিসেম্বর, প্রথম শ্রেণির লটারি ১৫ ডিসেম্বর',
+    headlineEn: 'Government School Admission Applications Close on 11 December; Class 1 Lottery on 15 December',
+    summaryBn:
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হচ্ছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির আসন পূরণ হবে ১৫ ডিসেম্বরের ডিজিটাল লটারিতে, আর ঢাকার বাইরের সরকারি স্কুলগুলোতে ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা হবে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে একই দিনে।',
+    summaryEn:
+      'Online applications for admission to government schools for the 2027 academic year close on 11 December 2026. Class 1 seats will be filled through the digital lottery on 15 December, while government schools outside Dhaka will hold their Class 2 to 9 admission tests on one common day between 17 and 26 December.',
+    storyBn: [
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হচ্ছে শুক্রবার, ১১ ডিসেম্বর ২০২৬। আবেদন চলছে ৩ ডিসেম্বর থেকে gsa.teletalk.com.bd পোর্টালে, আর একটি আবেদনে সর্বোচ্চ পাঁচটি স্কুল বেছে নেওয়া যায়। প্রথম শ্রেণির আসন পূরণ হবে মঙ্গলবার, ১৫ ডিসেম্বর অনুষ্ঠেয় ডিজিটাল লটারির মাধ্যমে; ২য় থেকে ৯ম শ্রেণিতে ভর্তি হবে লিখিত পরীক্ষার মাধ্যমে।',
+      'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (মাউশি) ৬ ডিসেম্বরের এক চিঠিতে ঢাকার বাইরের সরকারি স্কুলগুলোর পরীক্ষার সময়সূচি বদলেছে। নতুন নিয়ম অনুযায়ী, ঢাকা মহানগরীর বাইরের সরকারি মাধ্যমিক স্কুলগুলোকে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে যেকোনো একদিন ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা নিতে হবে — তবে একই জেলা সদর বা একই উপজেলার সব সরকারি স্কুলে পরীক্ষা হবে একই দিনে। আগে স্কুলগুলো নিজেদের সুবিধামতো আলাদা দিন বেছে নিতে পারত; সেই সুযোগ আর থাকছে না।',
+      'ঢাকা মহানগরীর ৪৯টি সরকারি স্কুলকে তিনটি গ্রুপে ভাগ করা হয়েছে: গ্রুপ এ-র পরীক্ষা বৃহস্পতিবার, ১৭ ডিসেম্বর; গ্রুপ বি-র পরীক্ষা শুক্রবার, ১৮ ডিসেম্বর; আর গ্রুপ সি-র পরীক্ষা শনিবার, ১৯ ডিসেম্বর। ২য় থেকে ৫ম শ্রেণির পরীক্ষা হবে ৫০ নম্বরের এক ঘণ্টার — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০। ৬ষ্ঠ থেকে ৯ম শ্রেণির পরীক্ষা হবে ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০। প্রতিটি স্কুল নিজেই প্রশ্নপত্র তৈরি করবে।',
+      'নতুন নিয়মের ব্যবহারিক অর্থ হলো, একই উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হওয়ায় একটি শিশু ওই উপজেলার মাত্র একটি সরকারি স্কুলেই পরীক্ষা দিতে পারবে — তাই আবেদনের শেষ দিনের আগেই স্কুল বাছাইয়ে সতর্ক থাকতে হবে। ঢাকার বাইরের অভিভাবকদের স্কুলের নোটিশ বোর্ড ও স্থানীয় শিক্ষা অফিসের দিকে নজর রাখতে বলা হয়েছে, কারণ জেলা সদর ও উপজেলাভিত্তিক চূড়ান্ত তারিখ স্থানীয় ভর্তি কমিটি ঠিক করবে।',
+    ],
+    storyEn: [
+      'Online applications for admission to government schools for the 2027 academic year close on Friday, 11 December 2026. Applications have been open since 3 December on the gsa.teletalk.com.bd portal, and each application can list up to five schools. Class 1 seats will be filled through the digital lottery on Tuesday, 15 December, while admission to Classes 2 to 9 will be through a written test.',
+      'The Directorate of Secondary and Higher Education (DSHE) changed the test schedule for government schools outside the capital in a letter dated 6 December. Under the new rule, government secondary schools outside Dhaka city must hold their Class 2 to 9 admission tests on one day between 17 and 26 December — but all government schools in the same district headquarters or the same upazila must test on the same day. Schools could previously pick different days to suit themselves; that option is now gone.',
+      'The 49 government schools in Dhaka city have been divided into three groups: Group A tests on Thursday, 17 December; Group B on Friday, 18 December; and Group C on Saturday, 19 December. Classes 2 to 5 will sit a 50-mark, one-hour test — Bangla 15, English 15 and Mathematics 20. Classes 6 to 9 will sit a 100-mark test — Bangla 30, English 30 and Mathematics 40. Each school will set its own question paper.',
+      'The practical effect of the new rule is that, with all government schools in one upazila testing on the same day, a child can sit the test at only one government school in that upazila — so school choices must be made carefully before the application deadline. Parents outside Dhaka have been asked to watch school notice boards and the local education office, as local admission committees will fix the exact date for each district headquarters and upazila.',
+    ],
+    sourceNameBn: 'নিউজব্লগ বিডি',
+    sourceNameEn: 'NewsBlog BD',
+    sourceUrl: 'https://newsblog.bd/govt-school-admission/',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'ntrca-teacher-circular-target-31-december-2026',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-12-10',
+    headlineBn: 'শিক্ষক নিয়োগের বিজ্ঞপ্তি ৩১ ডিসেম্বরের মধ্যে আসতে পারে, শূন্য পদ ৭৭,৭৯৯টি',
+    headlineEn: 'Teacher Recruitment Circular May Come by 31 December; 77,799 Posts Vacant',
+    summaryBn:
+      'বেসরকারি স্কুল, কলেজ ও মাদ্রাসায় শিক্ষক নিয়োগের নতুন বিজ্ঞপ্তি ৩১ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে পারে বলে প্রতিবেদনে বলা হয়েছে। এমপিওভুক্ত প্রতিষ্ঠানে শূন্য পদের সংখ্যা দাঁড়িয়েছে ৭৭,৭৯৯টিতে, তবে চূড়ান্ত সিদ্ধান্ত শিক্ষা মন্ত্রণালয়ের অনুমোদনের ওপর নির্ভর করছে।',
+    summaryEn:
+      'The new teacher recruitment circular for non-government schools, colleges and madrasas could be released by 31 December 2026, according to reports. Vacant posts in MPO-listed institutions stand at 77,799, but the final decision still depends on approval from the Ministry of Education.',
+    storyBn: [
+      'বেসরকারি স্কুল, কলেজ ও মাদ্রাসায় প্রবেশপদে শিক্ষক নিয়োগের বিজ্ঞপ্তি ৩১ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে পারে। এই নিয়োগ পরিচালনা করে বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (এনটিআরসিএ)। বিজ্ঞপ্তি প্রকাশিত হলে বেসরকারি প্রতিষ্ঠানগুলোতে শিক্ষক পদের জন্য আবেদন শুরু হবে।',
+      'এমপিওভুক্ত প্রতিষ্ঠানগুলো থেকে শূন্য পদের চাহিদা সংগ্রহ শেষ হয়েছে ১২ এপ্রিল। এনটিআরসিএর নতুন চাহিদাপত্র অনুযায়ী মোট শূন্য পদের সংখ্যা ৭৭,৭৯৯টি। সিলেবাসের কাজও এগিয়েছে: বিদ্যমান ১০৬টি পদের সিলেবাস হালনাগাদ করা হয়েছে এবং ১৩টি পদের জন্য নতুন সিলেবাসের খসড়া তৈরি হয়েছে, তবে প্রবেশপদের পরীক্ষার বিজ্ঞপ্তি এখনো প্রস্তুতির পর্যায়ে আছে।',
+      'শিক্ষামন্ত্রী ড. এ এন এম এহসানুল হক মিলন আগে বলেছিলেন, সিলেবাস ও বিজ্ঞপ্তির অনুমোদন, অনলাইন আবেদন প্ল্যাটফর্ম হালনাগাদ এবং প্রশাসনিক ছাড়পত্র শেষ হলে ২০২৬ সালের অক্টোবরের দিকে বিজ্ঞপ্তি আসতে পারে। নতুন লক্ষ্য ৩১ ডিসেম্বর — তবে চূড়ান্ত সিদ্ধান্ত হবে শিক্ষা মন্ত্রণালয়ের অনুমোদনের পর। এনটিআরসিএর সূত্রের বরাতে বলা হয়েছে, প্রতিষ্ঠান প্রধান ও সহকারী প্রধানের মৌখিক পরীক্ষা ৯ ডিসেম্বরের মধ্যে শেষ হওয়ার কথা ছিল।',
+      'এনটিআরসিএর আনুষ্ঠানিক বিজ্ঞপ্তিতেই যোগ্যতা, আবেদনের তারিখ, ফি ও পরীক্ষার ধরন জানানো হবে। ততদিন পর্যন্ত গণমাধ্যমে প্রকাশিত তারিখগুলো নিশ্চিত সময়সূচি নয়, কেবল লক্ষ্য। কিছু চাকরির পোর্টালে বিজ্ঞপ্তি ইতিমধ্যে প্রকাশিত হয়েছে বলে দাবি করা হলেও তা নিশ্চিত করা যায়নি — আবেদনের আগে এনটিআরসিএর অফিসিয়াল ওয়েবসাইট ও সরকারি ঘোষণা যাচাই করে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The teacher recruitment circular for entry-level posts in non-government schools, colleges and madrasas could be released by 31 December 2026. The recruitment is run by the Non-Government Teachers\u2019 Registration and Certification Authority (NTRCA). If issued, the notice would open the application window for teaching posts across private institutions.',
+      'Collection of vacancy demands from MPO-listed institutions closed on 12 April. NTRCA\u2019s fresh demand letter has since put the total at 77,799 vacant posts. Syllabus work has also moved ahead: the syllabus for 106 existing posts has been updated and a new syllabus for 13 posts has been drafted, while the circular for the entry-level examination is still being prepared.',
+      'Education Minister Dr ANM Ehsanul Hoque Milon had earlier said the circular could come around October 2026, once syllabus and circular approvals, updates to the online application platform and administrative sign-offs were complete. The newer target is 31 December, but the final decision will follow approval from the Ministry of Education. According to NTRCA sources cited in reports, oral tests for head teacher and assistant head teacher posts were due to end on 9 December.',
+      'NTRCA\u2019s formal notice will set out eligibility, application dates, fees and the examination format. Until then, the dates in media reports are targets rather than confirmed schedules. Several job portals have carried notices saying the circular is already out, but that could not be confirmed — readers should check NTRCA\u2019s official website and government announcements before applying.',
+    ],
+    uncertaintyBn:
+      '৩১ ডিসেম্বরের তারিখটি প্রতিবেদনে উল্লেখিত লক্ষ্য মাত্র, নিশ্চিত সময়সূচি নয়। চূড়ান্ত সিদ্ধান্ত শিক্ষা মন্ত্রণালয়ের অনুমোদনের পর জানা যাবে এবং আবেদনের তারিখ আনুষ্ঠানিক বিজ্ঞপ্তিতেই ঘোষণা করা হবে।',
+    uncertaintyEn:
+      'The 31 December date is a reported target, not a confirmed schedule. The final decision rests on Ministry of Education approval, and application dates will be announced only in the official circular.',
+    sourceNameBn: 'দ্য বাংলাদেশ স্ট্যান্ডার্ড',
+    sourceNameEn: 'The Bangladesh Standard',
+    sourceUrl: 'https://thebangladeshstandard.com/news/19th-teacher-recruitment-circular-2026',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'primary-teacher-vacancies-promotions-2026',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-12-10',
+    headlineBn: 'সরকারি প্রাথমিক বিদ্যালয়ে প্রায় ৪৮ হাজার শিক্ষক পদ শূন্য, পদোন্নতি শুরু',
+    headlineEn: 'About 48,000 Teacher Posts Vacant in Government Primary Schools; Promotions Restarting',
+    summaryBn:
+      'সরকারি প্রাথমিক বিদ্যালয়গুলোতে প্রায় ৪৮ হাজার শিক্ষক পদ শূন্য রয়েছে — এর মধ্যে ৩৬ হাজারের বেশি প্রধান শিক্ষকের এবং প্রায় ১২ হাজার সহকারী শিক্ষকের পদ। মন্ত্রী বলেছেন, আদালতের বাধা কেটে যাওয়ায় ২০১৭ সাল থেকে আটকে থাকা প্রধান শিক্ষক পদোন্নতির কাজ এখন চলছে।',
+    summaryEn:
+      'About 48,000 teacher posts are vacant in Bangladesh\u2019s government primary schools — more than 36,000 head teacher posts and about 12,000 assistant teacher posts. The minister says head teacher promotions, stalled since 2017, are now moving after court hurdles were cleared.',
+    storyBn: [
+      'সরকারি প্রাথমিক বিদ্যালয়গুলোতে প্রায় ৪৮ হাজার শিক্ষক পদ শূন্য রয়েছে। ১০ ডিসেম্বরের এক প্রতিবেদন অনুযায়ী, এর মধ্যে ৩৬ হাজারের বেশি প্রধান শিক্ষকের পদ — মোট প্রায় ৬৫ হাজার অনুমোদিত পদের বিপরীতে — এবং প্রায় ১২ হাজার সহকারী শিক্ষকের পদ। প্রাথমিক শিক্ষা অধিদপ্তরের (ডিপিই) তথ্য অনুযায়ী, দেশে সরকারি প্রাথমিক বিদ্যালয় আছে ৬৫,৫৬৯টি এবং শিক্ষার্থী ১,০৬,১৭,৯৬২ জন। অর্ধেকের বেশি স্কুল দীর্ঘদিন ধরে নিয়মিত প্রধান শিক্ষক ছাড়াই চলছে; অনেক স্কুল চলছে জ্যেষ্ঠ সহকারী শিক্ষকের ভারপ্রাপ্ত দায়িত্বে।',
+      'শিক্ষা ও প্রাথমিক ও গণশিক্ষামন্ত্রী ড. এ এন এম এহসানুল হক মিলন বলেছেন, ২০১৭ সাল থেকে প্রধান শিক্ষক পদোন্নতি হয়নি বলেই বেশিরভাগ স্কুলে নিয়মিত প্রধান নেই। পদোন্নতির আইনি বাধা এখন দূর হয়েছে এবং পদোন্নতির মাধ্যমে পদ পূরণের কাজ চলছে, তবে তিনি শেষ হওয়ার কোনো তারিখ দেননি। সারা দেশে জ্যেষ্ঠ সহকারী শিক্ষকদের হালনাগাদ জ্যেষ্ঠতা তালিকা তৈরি করা হচ্ছে, যাতে প্রধান শিক্ষকের পদগুলো পূরণ করা যায়। মন্ত্রণালয় সহকারী শিক্ষকের শূন্য পদে চলমান নিয়োগও দ্রুততর করছে এবং নতুন নিয়োগের সমন্বিত পরিকল্পনা তৈরি করছে।',
+      'প্রতিমন্ত্রী ববি হাজ্জাজ ৭ ডিসেম্বর বলেছেন, ২০২৭ সালে প্রায় ৫০ হাজার শিক্ষক (প্রধান ও সহকারী) নিয়োগের প্রয়োজন হতে পারে, তবে এ বিষয়ে এখনো চূড়ান্ত সিদ্ধান্ত হয়নি। ১১ হাজারের বেশি নতুন নিয়োগ পাওয়া সহকারী শিক্ষক বর্তমানে যোগ দিচ্ছেন ও প্রশিক্ষণ নিচ্ছেন। আগামী বছর অবসরসহ নানা কারণে আরও ১০ থেকে ১২ হাজার পদ শূন্য হতে পারে।',
+      'চাকরিপ্রার্থীদের জন্য গুরুত্বপূর্ণ বিষয় হলো, প্রধান শিক্ষকের শূন্য পদ বেশিরভাগই পদোন্নতির মাধ্যমে পূরণ হবে — এগুলো সরাসরি নতুন প্রবেশপদের চাকরি তৈরি করে না। তবে প্রতিটি পদোন্নতিতে একটি সহকারী শিক্ষকের পদ খালি হবে, যা প্রায় ১২ হাজার সহকারী শূন্য পদের সঙ্গে যোগ হবে। নতুন নিয়োগ বিজ্ঞপ্তির কোনো তারিখ এখনো ঘোষণা করা হয়নি — প্রার্থীদের ডিপিই বা মন্ত্রণালয়ের অফিসিয়াল বিজ্ঞপ্তির জন্য অপেক্ষা করতে হবে।',
+    ],
+    storyEn: [
+      'About 48,000 teacher posts are vacant in Bangladesh\u2019s government primary schools. A report on 10 December put the gap at more than 36,000 head teacher posts — out of roughly 65,000 sanctioned posts — and about 12,000 assistant teacher posts. According to the Directorate of Primary Education (DPE), the country has 65,569 government primary schools with 10,617,962 enrolled students. More than half of the schools have gone without a regular head teacher for a long time, many of them run by a senior assistant teacher holding acting or additional charge.',
+      'Education and Primary and Mass Education Minister Dr A N M Ehsanul Hoque Milon said no head teacher promotions have taken place since 2017, which is why most schools lack a regular head. He said the legal obstacles that held up promotions have now been resolved and work on filling the posts through promotion is under way, though he gave no completion date. Updated upazila-level seniority lists of senior assistant teachers are being prepared across the country so that head teacher posts can be filled. The ministry is also speeding up the ongoing recruitment for assistant teacher vacancies and preparing an integrated plan for new recruitment.',
+      'State Minister Bobby Hajjaj said on 7 December that about 50,000 government primary teachers — head and assistant — may need to be recruited in 2027, stressing that no final decision has been taken yet. More than 11,000 newly recruited assistant teachers are currently joining and being trained. Another 10,000 to 12,000 posts may fall vacant next year through retirement and other reasons.',
+      'For job seekers, the key point is that head teacher vacancies will mostly be filled by promotion, so they do not create the same number of new entry-level jobs. Every promotion, however, frees an assistant teacher post, adding to the roughly 12,000 assistant vacancies. No date for a new recruitment circular has been announced yet — candidates should wait for an official DPE or ministry circular.',
+    ],
+    uncertaintyBn:
+      '২০২৭ সালে প্রায় ৫০ হাজার শিক্ষক নিয়োগের সংখ্যাটি প্রয়োজনের হিসাব মাত্র, শূন্য পদের বিজ্ঞপ্তি নয়। নতুন বিজ্ঞপ্তির তারিখ এখনো ঘোষণা করা হয়নি।',
+    uncertaintyEn:
+      'The figure of about 50,000 recruits in 2027 is an estimate of need, not a vacancy notice. No date for a new circular has been announced yet.',
+    sourceNameBn: 'নিউজব্লগ বিডি',
+    sourceNameEn: 'NewsBlog BD',
+    sourceUrl: 'https://newsblog.bd/primary-teacher-recruitment/',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'biam-foundation-teacher-recruitment-2026',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-12-01',
+    headlineBn: 'বিয়াম ফাউন্ডেশনে ৬৫ পদে নিয়োগ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর',
+    headlineEn: 'BIAM Foundation Recruiting for 65 Posts; Applications Close on 24 December',
+    summaryBn:
+      'বাংলাদেশ ইনস্টিটিউট অব অ্যাডমিনিস্ট্রেশন অ্যান্ড ম্যানেজমেন্ট (বিয়াম) ফাউন্ডেশন তার ২২টি ল্যাবরেটরি ও মডেল স্কুল অ্যান্ড কলেজে অধ্যক্ষ, সহকারী শিক্ষকসহ ৬৫টি শূন্য পদে নিয়োগের বিজ্ঞপ্তি দিয়েছে। অনলাইনে আবেদন করা যাবে ২৪ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত।',
+    summaryEn:
+      'The Bangladesh Institute of Administration and Management (BIAM) Foundation has invited applications for 65 vacant posts, including principals and assistant teachers, at its 22 laboratory and model schools and colleges. Online applications close at 5:00 pm on 24 December 2026.',
+    storyBn: [
+      'বাংলাদেশ ইনস্টিটিউট অব অ্যাডমিনিস্ট্রেশন অ্যান্ড ম্যানেজমেন্ট (বিয়াম) ফাউন্ডেশন তার ২২টি ল্যাবরেটরি ও মডেল স্কুল অ্যান্ড কলেজে ৬৫টি শূন্য পদে নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে। পদের মধ্যে রয়েছে অধ্যক্ষ, মাধ্যমিক ও প্রাথমিক স্তরের সহকারী শিক্ষক, প্রদর্শক, সহকারী গ্রন্থাগারিক, অফিস সহকারী-কাম-কম্পিউটার অপারেটর ও ক্যাশিয়ার। বেতন জাতীয় বেতন স্কেলের ৫ম থেকে ১৫তম গ্রেডে ৯,৭০০ থেকে ৬৯,৮৫০ টাকা।',
+      'আবেদন করা যাবে শুধু অনলাইনে, টেলিটক পোর্টাল biam.teletalk.com.bd-এর মাধ্যমে — ১ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত। বাংলাদেশের সব জেলার নারী ও পুরুষ উভয়ই আবেদন করতে পারবেন। পদভেদে শিক্ষাগত যোগ্যতা স্নাতক, স্নাতকোত্তর, ফাজিল বা সমমান এবং ডিপ্লোমা; কোনো পর্যায়েই তৃতীয় বিভাগ বা শ্রেণি গ্রহণযোগ্য নয়। বয়সসীমা পদভেদে সর্বোচ্চ ৩২, ৩৫ বা ৪৫ বছর (২৪ ডিসেম্বর ২০২৬ তারিখে)।',
+      'মাধ্যমিক স্তরের সহকারী শিক্ষক পদের জন্য সংশ্লিষ্ট বিষয়ে কমপক্ষে দ্বিতীয় শ্রেণিসহ স্নাতক বা স্নাতকোত্তর ডিগ্রি লাগবে, বি.এড ডিগ্রিধারীরা অগ্রাধিকার পাবেন। প্রাথমিক স্তরের সহকারী শিক্ষকের জন্য সংশ্লিষ্ট বিষয়ে স্নাতক ও স্নাতকোত্তর দুটোই প্রয়োজন। অধ্যক্ষ পদের জন্য চার বছর মেয়াদি স্নাতক (সম্মান) বা স্নাতকোত্তর ডিগ্রি লাগবে, অধ্যক্ষ বা উপাধ্যক্ষ হিসেবে অভিজ্ঞতা থাকলে অগ্রাধিকার দেওয়া হবে।',
+      'আবেদন ফরম পূরণের সময় সাম্প্রতিক রঙিন ছবি ও স্বাক্ষর আপলোড করতে হবে এবং আবেদন জমা দেওয়ার পর ইউজার আইডিসহ আবেদনকারীর কপি ডাউনলোড করে রাখতে হবে। ফি টেলিটক প্রিপেইড এসএমএসের মাধ্যমে জমা দিতে হবে আবেদনের ৭২ ঘণ্টার মধ্যে — অধ্যক্ষ পদের জন্য ২২৩ টাকা, সহকারী শিক্ষক ও কম্পিউটার অপারেটরের জন্য ১৬৮ টাকা এবং অন্যান্য পদের জন্য ১১২ টাকা। বিজ্ঞপ্তির স্মারক নম্বর ০৫.০৫.০০০০.০০০.০০৪.০৬.০০৪১.২৫-৩৮২। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তিতে নিজের পদের যোগ্যতা, বয়স ও ফি যাচাই করে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The Bangladesh Institute of Administration and Management (BIAM) Foundation has published a recruitment notice for 65 vacant posts at its 22 laboratory and model schools and colleges. The posts include principals, assistant teachers at secondary and primary level, demonstrators, assistant librarians, office assistant-cum-computer operators and cashiers. Salaries range from Tk 9,700 to Tk 69,850 in the 5th to 15th grades of the national pay scale.',
+      'Applications must be submitted online only, through the Teletalk portal biam.teletalk.com.bd, from 10:00 am on 1 December 2026 until 5:00 pm on Thursday, 24 December 2026. Both men and women from every district of Bangladesh may apply. Depending on the post, the academic requirement ranges from graduation and post-graduation to Fazil or an equivalent degree and a diploma; a third division or class at any stage is not acceptable. The age limit is 32, 35 or 45 years as on 24 December 2026, depending on the post.',
+      'Assistant teacher posts at secondary level require a bachelor\u2019s or master\u2019s degree in the relevant subject with at least second class or an equivalent CGPA, with B.Ed degree holders given priority. Primary-level assistant teacher posts require both graduation and post-graduation in the relevant subject. Principal posts require a four-year honours or master\u2019s degree, with preference for candidates experienced as principal or vice-principal.',
+      'Applicants must upload a recent colour photograph and signature while filling in the form, and download the applicant\u2019s copy containing the User ID after submitting. The fee must be paid by Teletalk prepaid SMS within 72 hours of submission — Tk 223 for principal posts, Tk 168 for assistant teacher and computer operator posts, and Tk 112 for other posts. The circular reference number is 05.05.0000.000.004.06.0041.25-382. Candidates should check the qualification, age limit and fee for their post in the official circular before applying.',
+    ],
+    sourceNameBn: 'স্টুডেন্টস বিডি',
+    sourceNameEn: 'Students BD',
+    sourceUrl: 'https://students.bd/en/job/biam-foundation-job-circular-2026-apply-online-2',
+    verifiedDate: '2026-12-11',
+  },
+  {
+    slug: 'bangladesh-police-si-recruitment-2026',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-12-07',
+    headlineBn: 'পুলিশের সাব-ইন্সপেক্টর পদে আবেদন চলছে, শেষ তারিখ ২৬ ডিসেম্বর',
+    headlineEn: 'Bangladesh Police Sub-Inspector Applications Open; Deadline 26 December',
+    summaryBn:
+      'বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) পদে নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে। অনলাইনে আবেদন শুরু হয়েছে ৬ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং চলবে ২৬ ডিসেম্বর রাত ১১টা ৫৯ মিনিট পর্যন্ত। নারী ও পুরুষ উভয়ই আবেদন করতে পারবেন।',
+    summaryEn:
+      'Bangladesh Police has published its recruitment circular for the post of Cadet Sub-Inspector (Unarmed). Online applications opened at 10:00 am on 6 December 2026 and will close at 11:59 pm on 26 December. Both women and men can apply.',
+    storyBn: [
+      'বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) পদে নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে। অনলাইনে আবেদন শুরু হয়েছে ৬ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং শেষ হবে ২৬ ডিসেম্বর রাত ১১টা ৫৯ মিনিটে। আবেদন করতে হবে পুলিশের টেলিটক পোর্টাল police.teletalk.com.bd-এর মাধ্যমে। পদটি ১০ম গ্রেডের, মূল বেতন ৩২,০০০ থেকে ৭৭,৩০০ টাকা।',
+      'আবেদনের জন্য স্বীকৃত বিশ্ববিদ্যালয় থেকে কমপক্ষে স্নাতক বা সমমানের ডিগ্রি এবং কম্পিউটার ব্যবহারের দক্ষতা ও অভিজ্ঞতা থাকতে হবে। প্রার্থীকে জন্মসূত্রে বাংলাদেশের স্থায়ী নাগরিক হতে হবে এবং অবিবাহিত থাকতে হবে — বিবাহবিচ্ছেদপ্রাপ্তরা আবেদন করতে পারবেন না, আর শিক্ষানবিশকাল শেষ না হওয়া পর্যন্ত অবিবাহিত থাকতে হবে। বয়সসীমা বিজ্ঞপ্তিতে উল্লেখ আছে; নিজের ক্ষেত্রে প্রযোজ্য বয়সের নিয়ম পূর্ণ বিজ্ঞপ্তি থেকে যাচাই করে নিতে হবে।',
+      'শারীরিক মানদণ্ডও নির্ধারিত আছে। পুরুষ প্রার্থীদের উচ্চতা কমপক্ষে ৫ ফুট ৬ ইঞ্চি এবং বুকের মাপ স্বাভাবিক অবস্থায় ৩২ ইঞ্চি ও সম্প্রসারিত অবস্থায় ৩৪ ইঞ্চি হতে হবে। নারী প্রার্থীদের উচ্চতা কমপক্ষে ৫ ফুট ৪ ইঞ্চি। দৃষ্টিশক্তি বয়স ও উচ্চতা অনুযায়ী নির্ধারিত মানে পৌঁছাতে হবে। বিস্তারিত চিকিৎসা ও শারীরিক পরীক্ষার নিয়ম অফিসিয়াল বিজ্ঞপ্তিতে দেওয়া আছে।',
+      'আবেদন ফি ৯৮ টাকা, যা ফরম পূরণের ৭২ ঘণ্টার মধ্যে টেলিটক প্রিপেইড নম্বর থেকে এসএমএসের মাধ্যমে পাঠাতে হবে; ফি ছাড়া আবেদন গ্রহণ করা হবে না। ফরম পূরণের পর পাওয়া ইউজার আইডি সংরক্ষণ করে রাখতে হবে এবং আবেদনপত্রের একটি মুদ্রিত কপি রেখে দিতে হবে। শেষ দিনের অপেক্ষা না করে আগেভাগে আবেদন ও ফি জমা দেওয়াই নিরাপদ, কারণ ২৫ বা ২৬ ডিসেম্বর ফরম পূরণ করলে ৭২ ঘণ্টার ফি-র সময়সীমা আবেদনের শেষ সময় পেরিয়ে যেতে পারে। সরকারি নিয়োগের আবেদন সরাসরি অনলাইনেই হয় — চাকরি পাইয়ে দেওয়ার নামে কাউকে টাকা দেবেন না।',
+    ],
+    storyEn: [
+      'Bangladesh Police has published its recruitment circular for the post of Cadet Sub-Inspector (Unarmed). Online applications opened at 10:00 am on 6 December 2026 and will close at 11:59 pm on 26 December. Applications must be submitted through the police Teletalk portal, police.teletalk.com.bd. The post is in the 10th grade, with basic pay of Tk 32,000 to Tk 77,300.',
+      'Applicants need at least a bachelor\u2019s degree or equivalent from a recognised university, together with computer-use skills and experience. Candidates must be permanent citizens of Bangladesh by birth and must be unmarried — divorced candidates cannot apply, and selected candidates must remain unmarried until the probation period ends. The age limit is stated in the circular; candidates should check the full notice for the age rule that applies to them.',
+      'Physical standards are also fixed. Male candidates must be at least 5 feet 6 inches tall, with a chest measurement of 32 inches normal and 34 inches expanded. Female candidates must be at least 5 feet 4 inches tall. Eyesight must meet the standard set for the candidate\u2019s age and height. The detailed medical and physical test rules are given in the official circular.',
+      'The application fee is Tk 98, payable by SMS from a Teletalk prepaid number within 72 hours of completing the form; an application without the fee will not be accepted. Candidates should keep the user ID received after completing the form and save a printed copy of the application. It is safest to apply and pay well before the deadline, because completing the form on 25 or 26 December could push the 72-hour fee window past the application closing time. Government recruitment applications are made directly online — do not pay anyone who promises to get you selected.',
+    ],
+    sourceNameBn: 'নিউজব্লগ বিডি',
+    sourceNameEn: 'NewsBlog BD',
+    sourceUrl: 'https://newsblog.bd/police-si-circular/',
+    verifiedDate: '2026-12-11',
+  },
 ];
 
 /** Every public route this tab adds (bn/en share the same path —

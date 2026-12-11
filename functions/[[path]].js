@@ -288,6 +288,13 @@ const NEWS_SLUGS = new Set([
   'hsc-girls-lead-pass-rate-trail-gpa5', 'ntrca-ninth-teacher-recruitment-exam-december',
   'junior-scholarship-exams-8-december-2026', 'non-government-school-admissions-december-2026',
   'commonwealth-shared-scholarships-deadline-8-december', 'ssc-2027-routine-14-march',
+  'du-science-unit-test-12-december-2026',
+  'gst-cluster-application-dates-changed-2026',
+  'government-school-admission-applications-close-lottery-2027',
+  'ntrca-teacher-circular-target-31-december-2026',
+  'primary-teacher-vacancies-promotions-2026',
+  'biam-foundation-teacher-recruitment-2026',
+  'bangladesh-police-si-recruitment-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
