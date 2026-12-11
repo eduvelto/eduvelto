@@ -1,7 +1,8 @@
 // Eduvelto — Question Paper Generator: Auto Set Code Generator (Turn 32).
 //
 // One paper, four sets (ক, খ, গ, ঘ): the same questions in a different
-// order per set, each with its own matching Answer Key. The shuffle is
+// order per set (options shuffled too, correct letter remapped),
+// each with its own matching Answer Key. The shuffle is
 // DETERMINISTIC for a given seed (mulberry32) — the same seed always
 // rebuilds the same four sets. The seed is session state on the
 // generator page, shown there and re-enterable (Day 4) — and it is
@@ -39,6 +40,42 @@ export function qpgShuffleSeeded<T>(items: readonly T[], seed: number): T[] {
   return out;
 }
 
+function hashId(id: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+/** Shuffle one MCQ's options for a set (11 Dec 2026 slice 2: Set
+ *  খ/গ/ঘ shuffle question order AND option order). Deterministic for
+ *  (seed, setIndex, question id) so the same seed rebuilds the same
+ *  set; the correct letter is remapped to the option's new position.
+ *  CQ / option-less questions pass through unchanged. Pure. */
+export function shuffleQpgQuestionOptions(
+  q: QpgQuestion,
+  seed: number,
+  setIndex: number,
+): QpgQuestion {
+  if (q.type !== 'mcq' || !q.options || q.options.length < 2 || setIndex === 0) return q;
+  const order = qpgShuffleSeeded(
+    q.options.map((_, i) => i),
+    seed + setIndex * 100003 + hashId(q.id),
+  );
+  const options = order.map((from, at) => ({ letter: LETTERS[at], text: q.options![from].text }));
+  const correctFrom = q.options.findIndex((o) => o.letter === q.correctLetter);
+  const correctAt = order.indexOf(correctFrom);
+  return {
+    ...q,
+    options,
+    correctLetter: correctAt >= 0 ? LETTERS[correctAt] : q.correctLetter,
+  };
+}
+
 export interface QpgQuestionSet {
   code: QpgSetCode;
   questions: QpgQuestion[];
@@ -52,7 +89,9 @@ export interface QpgQuestionSet {
  *  work, never OMR); a CQ-only paper's sets carry an empty key. */
 export function buildQuestionSets(questions: QpgQuestion[], seed: number): QpgQuestionSet[] {
   return QPG_SET_CODES.map((code, i) => {
-    const ordered = i === 0 ? [...questions] : qpgShuffleSeeded(questions, seed + i);
+    const ordered = (i === 0 ? [...questions] : qpgShuffleSeeded(questions, seed + i)).map((q) =>
+      shuffleQpgQuestionOptions(q, seed, i),
+    );
     return {
       code,
       questions: ordered,

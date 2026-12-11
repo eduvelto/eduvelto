@@ -115,7 +115,95 @@
    * the মানবণ্টন editor lives inside .qpg-print-area, so visibility
    * alone printed its inputs/headings above the paper pages). */
   .qpg-print-area button,
-  .qpg-print-area .qpg-no-print {
+  .qpg-print-area .qpg-no-print,
+  .qpg-no-print {
     display: none !important;
+  }
+}
+
+/* Workspace (slice 2, 11 Dec 2026): top action bar, left settings
+ * ~35% with four tabs, right A4 preview ~65%; stacks on mobile.
+ * Eduvelto colours: dark green #0a3d2c, gold #d9a441, cream #f4f1e9. */
+.qpg-actionbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #f4f1e9;
+  border: 1px solid #d9a441;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.qpg-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 35%) minmax(0, 65%);
+  gap: 16px;
+  align-items: start;
+}
+.qpg-workspace-left {
+  min-width: 0;
+}
+.qpg-workspace-right {
+  min-width: 0;
+  position: sticky;
+  top: 12px;
+}
+.qpg-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.qpg-tab {
+  border: 1px solid #0a3d2c;
+  background: #ffffff;
+  color: #0a3d2c;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+.qpg-tab-active {
+  background: #0a3d2c;
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 #d9a441;
+}
+.qpg-a4-placeholder {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 28px 24px;
+  min-height: 420px;
+  text-align: center;
+}
+.qpg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow-y: auto;
+}
+.qpg-modal {
+  background: #ffffff;
+  color: #111111;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 900px) {
+  .qpg-workspace {
+    grid-template-columns: 1fr;
+  }
+  .qpg-workspace-right {
+    position: static;
   }
 }

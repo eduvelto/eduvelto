@@ -190,7 +190,7 @@ describe('(6) Pro export — gating, clean PDF, logo plumbing, Answer Key in the
     // Bangla option labels render because it is DOM, not jsPDF text.
     expect(PDF_LIB_SRC).toContain('i += 80');
     expect(PDF_LIB_SRC).toContain("'Answer Key (continued)'");
-    expect(PDF_LIB_SRC).toContain('buildAnswerKeyDom(paper, chunks[i], i > 0)');
+    expect(PDF_LIB_SRC).toContain('buildAnswerKeyDom(paper, chunks[i], i > 0, i === 0 ? hintChunks[0] ?? [] : [])');
     expect(PDF_LIB_SRC).not.toContain('32 + i * 8');
   });
 });

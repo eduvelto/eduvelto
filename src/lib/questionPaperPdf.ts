@@ -200,15 +200,28 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
   const qMargin = layout.spacing === 'compact' ? '8px' : layout.spacing === 'relaxed' ? '20px' : '14px';
   const qLineHeight = layout.spacing === 'compact' ? '1.45' : layout.spacing === 'relaxed' ? '1.75' : '1.6';
   const root = document.createElement('div');
+  const marginMm = Math.min(25, Math.max(10, setup.marginMm ?? 12));
+  const marginPx = Math.round(marginMm * 3.78);
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`,
     background: '#ffffff',
     color: '#111111',
     fontFamily: fontStack,
-    padding: '40px 44px',
+    padding: `${marginPx}px`,
     boxSizing: 'border-box',
     position: 'relative',
   } as Partial<CSSStyleDeclaration>);
+  // Teacher's own faint watermark text (slice 2 print extra) — behind
+  // the questions, never obscuring them.
+  if (setup.watermarkText?.trim()) {
+    const wm = el('div', setup.watermarkText.trim(), {
+      position: 'absolute', top: '45%', left: '0', width: '100%',
+      textAlign: 'center', fontSize: '44px', fontWeight: '700',
+      color: 'rgba(10,61,44,0.08)', transform: 'rotate(-24deg)',
+      pointerEvents: 'none', zIndex: '0',
+    } as Partial<CSSStyleDeclaration>, 'qpg-teacher-watermark');
+    root.appendChild(wm);
+  }
 
   // Header — institution name is FREE editable text (owner 25 Nov 08:41).
   // A Pro custom logo (in-memory data URL) renders above it when given.
@@ -273,6 +286,20 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
     margin: '10px 0 12px',
   } as Partial<CSSStyleDeclaration>);
   root.appendChild(rule);
+
+  if (!opts.continuation && setup.studentInfoLines) {
+    const info = document.createElement('div');
+    Object.assign(info.style, {
+      display: 'flex', gap: '24px', flexWrap: 'wrap',
+      fontSize: '13px', marginBottom: '12px',
+    } as Partial<CSSStyleDeclaration>);
+    info.className = 'qpg-student-info';
+    for (const label of ['শিক্ষার্থীর নাম', 'রোল', 'শাখা']) {
+      const span = el('span', `${label}: ____________________`, {});
+      info.appendChild(span);
+    }
+    root.appendChild(info);
+  }
 
   if (!opts.continuation && setup.instructions.trim()) {
     const ins = document.createElement('div');
@@ -431,7 +458,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
 
   if (opts.showFooter !== false) {
     root.appendChild(
-      el('div', 'Eduvelto — শেখো, এগিয়ে যাও, স্বপ্ন গড়ো', {
+      el('div', `Created with Eduvelto.com${setup.setCode ? ` • সেট ${setup.setCode}` : ''} — Eduvelto, শেখো, এগিয়ে যাও, স্বপ্ন গড়ো`, {
         fontSize: '11px', color: '#777777', textAlign: 'center', marginTop: '14px',
       }, 'qpg-paper-footer'),
     );
@@ -887,6 +914,7 @@ export function buildAnswerKeyDom(
   paper: QpgPaper,
   indices: number[],
   continuation = false,
+  hintIndices: number[] = [],
 ): HTMLElement {
   const layout = qpgLayoutOf(paper.setup);
   const root = document.createElement('div');
@@ -911,6 +939,30 @@ export function buildAnswerKeyDom(
     if (q?.correctLetter) grid.appendChild(el('div', `${i + 1}. ${layout.optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(layout, q.correctLetter)}`, {}));
   });
   root.appendChild(grid);
+  // CQ hints / short solutions where the bank carries them (slice 2):
+  // part answer outlines + MCQ explanations, teacher-facing only.
+  const hints = hintIndices
+    .map((i) => ({ i, q: paper.questions[i] }))
+    .filter(({ q }) => q && ((q.parts ?? []).some((part) => part.answerOutline?.trim()) || q.explanation?.trim()));
+  if (hints.length > 0) {
+    root.appendChild(el('div', 'সৃজনশীল উত্তরের ইঙ্গিত / ব্যাখ্যা', {
+      fontSize: '15px', fontWeight: '700', marginTop: '20px', marginBottom: '8px',
+    }));
+    for (const { i, q } of hints) {
+      const block = document.createElement('div');
+      Object.assign(block.style, { fontSize: '13px', lineHeight: '1.6', marginBottom: '10px' } as Partial<CSSStyleDeclaration>);
+      block.appendChild(el('div', `${i + 1}. ${q.questionText}`, { fontWeight: '600' }));
+      for (const part of q.parts ?? []) {
+        if (part.answerOutline?.trim()) {
+          block.appendChild(el('div', `${part.label}. ${part.answerOutline}`, { paddingLeft: '18px' }));
+        }
+      }
+      if (q.explanation?.trim()) {
+        block.appendChild(el('div', q.explanation, { paddingLeft: '18px' }));
+      }
+      root.appendChild(block);
+    }
+  }
   root.appendChild(el('div', QPG_BORDER_CREDIT, {
     fontSize: '12px', fontWeight: '700', textAlign: 'center', marginTop: '22px',
   }));
@@ -921,17 +973,32 @@ export async function renderAnswerKeyCanvases(paper: QpgPaper): Promise<HTMLCanv
   const indices = paper.questions
     .map((_q, i) => i)
     .filter((i) => paper.questions[i].type === 'mcq' && paper.questions[i].correctLetter);
-  if (indices.length === 0) return [];
+  const hintIndices = paper.questions
+    .map((_q, i) => i)
+    .filter((i) => {
+      const q = paper.questions[i];
+      return (q.parts ?? []).some((part) => part.answerOutline?.trim());
+    });
+  if (indices.length === 0 && hintIndices.length === 0) return [];
   const host = document.createElement('div');
   Object.assign(host.style, { position: 'fixed', left: '-10000px', top: '0', zIndex: '-1' } as Partial<CSSStyleDeclaration>);
   document.body.appendChild(host);
   try {
     const chunks: number[][] = [];
     for (let i = 0; i < indices.length; i += 80) chunks.push(indices.slice(i, i + 80));
+    if (chunks.length === 0) chunks.push([]);
+    const hintChunks: number[][] = [];
+    for (let i = 0; i < hintIndices.length; i += 4) hintChunks.push(hintIndices.slice(i, i + 4));
     const { default: html2canvas } = await import('html2canvas');
     const canvases: HTMLCanvasElement[] = [];
     for (let i = 0; i < chunks.length; i++) {
-      const dom = buildAnswerKeyDom(paper, chunks[i], i > 0);
+      const dom = buildAnswerKeyDom(paper, chunks[i], i > 0, i === 0 ? hintChunks[0] ?? [] : []);
+      host.appendChild(dom);
+      canvases.push(await html2canvas(dom, { scale: 2, backgroundColor: '#ffffff' }));
+      host.removeChild(dom);
+    }
+    for (let i = 1; i < hintChunks.length; i++) {
+      const dom = buildAnswerKeyDom(paper, [], true, hintChunks[i]);
       host.appendChild(dom);
       canvases.push(await html2canvas(dom, { scale: 2, backgroundColor: '#ffffff' }));
       host.removeChild(dom);

@@ -1,0 +1,399 @@
+// Eduvelto — Question Maker workspace logic (11 Dec 2026, slice 2).
+//
+// Client-side only: presets, structure (count × marks, answer X of Y),
+// localStorage saved papers + mistake notebook, paper export/import of
+// teacher custom questions, and share text. No Firestore, no rules,
+// no server storage — saved papers live in this browser only until the
+// owner decides on account sync.
+
+import type { QpgPaper, QpgQuestion } from './questionPaper';
+
+// ---------------------------------------------------------------------
+// Structure: per-type count × marks + answer-X-of-Y
+// ---------------------------------------------------------------------
+
+export interface QpgStructure {
+  mcqCount: number;
+  mcqMarks: number;
+  /** How many of the given MCQ must be answered (0 = all). */
+  mcqAnswerCount: number;
+  cqCount: number;
+  cqMarks: number;
+  /** How many of the given CQ must be answered (0 = all). */
+  cqAnswerCount: number;
+  timeMinutes: number;
+}
+
+export const QPG_EMPTY_STRUCTURE: QpgStructure = {
+  mcqCount: 0,
+  mcqMarks: 1,
+  mcqAnswerCount: 0,
+  cqCount: 0,
+  cqMarks: 10,
+  cqAnswerCount: 0,
+  timeMinutes: 0,
+};
+
+/** Answered count for X-of-Y: 0/invalid/>= given means answer all. */
+export function qpgAnsweredCount(given: number, answerCount: number): number {
+  if (!Number.isFinite(answerCount) || answerCount <= 0 || answerCount >= given) return given;
+  return Math.max(1, Math.floor(answerCount));
+}
+
+/** Total marks of a structure — X-of-Y counts only the answered X
+ *  (7 given, answer any 5, 3 marks each = 15, not 21). Pure. */
+export function qpgStructureTotalMarks(s: QpgStructure): number {
+  return (
+    qpgAnsweredCount(s.mcqCount, s.mcqAnswerCount) * Math.max(1, s.mcqMarks) +
+    qpgAnsweredCount(s.cqCount, s.cqAnswerCount) * Math.max(1, s.cqMarks)
+  );
+}
+
+export interface QpgPreset {
+  id: string;
+  nameBn: string;
+  structure: QpgStructure;
+  titleBn: string;
+}
+
+/** One-click exam presets (owner/Gemini spec). Structure only — the
+ *  questions always come from the real bank pool the teacher picked;
+ *  when the pool is short the UI says so and takes what exists. */
+export const QPG_PRESETS: QpgPreset[] = [
+  {
+    id: 'ssc-100',
+    nameBn: 'SSC পূর্ণমান ১০০ (MCQ ৩০ + সৃজনশীল ৭০)',
+    titleBn: 'SSC মডেল টেস্ট — পূর্ণমান ১০০',
+    // 30 MCQ × 1 = 30; 11 CQ given, answer any 7 × 10 = 70.
+    structure: { mcqCount: 30, mcqMarks: 1, mcqAnswerCount: 0, cqCount: 11, cqMarks: 10, cqAnswerCount: 7, timeMinutes: 180 },
+  },
+  {
+    id: 'weekly-20',
+    nameBn: 'সাপ্তাহিক পরীক্ষা ২০ নম্বর',
+    titleBn: 'সাপ্তাহিক পরীক্ষা',
+    // 10 MCQ × 1 + 1 CQ × 10 = 20.
+    structure: { mcqCount: 10, mcqMarks: 1, mcqAnswerCount: 0, cqCount: 1, cqMarks: 10, cqAnswerCount: 0, timeMinutes: 40 },
+  },
+  {
+    id: 'class-test-10',
+    nameBn: 'ক্লাস টেস্ট ১০ নম্বর',
+    titleBn: 'ক্লাস টেস্ট',
+    structure: { mcqCount: 10, mcqMarks: 1, mcqAnswerCount: 0, cqCount: 0, cqMarks: 10, cqAnswerCount: 0, timeMinutes: 15 },
+  },
+  {
+    id: 'half-yearly-50',
+    nameBn: 'অর্ধবার্ষিক ৫০ নম্বর (MCQ ২০ + সৃজনশীল ৩০)',
+    titleBn: 'অর্ধবার্ষিক পরীক্ষা',
+    // 20 MCQ × 1 + 5 CQ given, answer any 3 × 10 = 50.
+    structure: { mcqCount: 20, mcqMarks: 1, mcqAnswerCount: 0, cqCount: 5, cqMarks: 10, cqAnswerCount: 3, timeMinutes: 90 },
+  },
+];
+
+export interface QpgPresetSelection {
+  selectedIds: string[];
+  mcqTaken: number;
+  cqTaken: number;
+  mcqShortfall: number;
+  cqShortfall: number;
+}
+
+/** Pick the first N MCQ + M CQ (pool order) for a preset/structure.
+ *  Never invents: a short pool yields a shortfall the UI reports. */
+export function qpgSelectForStructure(
+  pool: readonly QpgQuestion[],
+  s: QpgStructure,
+): QpgPresetSelection {
+  const mcq = pool.filter((q) => q.type === 'mcq');
+  const cq = pool.filter((q) => q.type === 'cq');
+  const takeMcq = s.mcqCount > 0 ? mcq.slice(0, s.mcqCount) : [];
+  const takeCq = s.cqCount > 0 ? cq.slice(0, s.cqCount) : [];
+  return {
+    selectedIds: [...takeMcq, ...takeCq].map((q) => q.id),
+    mcqTaken: takeMcq.length,
+    cqTaken: takeCq.length,
+    mcqShortfall: Math.max(0, s.mcqCount - takeMcq.length),
+    cqShortfall: Math.max(0, s.cqCount - takeCq.length),
+  };
+}
+
+// ---------------------------------------------------------------------
+// Saved papers (localStorage only)
+// ---------------------------------------------------------------------
+
+export interface QpgSavedPaper {
+  id: string;
+  name: string;
+  savedAt: string;
+  paper: QpgPaper;
+}
+
+export const QPG_SAVED_PAPERS_KEY = 'eduvelto-qpg-saved-papers:v1';
+export const QPG_WORKING_PAPER_KEY = 'eduvelto-qpg-working-paper:v1';
+export const QPG_MISTAKES_KEY = 'eduvelto-qpg-mistake-notebook:v1';
+
+type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+function defaultStorage(): StorageLike | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function readJson<T>(storage: StorageLike | null, key: string): T | null {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeJson(storage: StorageLike | null, key: string, value: unknown): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isSavedPaper(v: unknown): v is QpgSavedPaper {
+  if (!v || typeof v !== 'object') return false;
+  const s = v as Record<string, unknown>;
+  const paper = s.paper as Record<string, unknown> | undefined;
+  return (
+    typeof s.id === 'string' &&
+    typeof s.name === 'string' &&
+    typeof s.savedAt === 'string' &&
+    !!paper &&
+    typeof paper === 'object' &&
+    Array.isArray(paper.questions) &&
+    !!paper.setup &&
+    typeof paper.setup === 'object'
+  );
+}
+
+export function loadQpgSavedPapers(storage: StorageLike | null = defaultStorage()): QpgSavedPaper[] {
+  const parsed = readJson<unknown[]>(storage, QPG_SAVED_PAPERS_KEY);
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter(isSavedPaper);
+}
+
+export function saveQpgSavedPapers(
+  papers: QpgSavedPaper[],
+  storage: StorageLike | null = defaultStorage(),
+): boolean {
+  return writeJson(storage, QPG_SAVED_PAPERS_KEY, papers);
+}
+
+/** Insert or replace (same id) a saved paper; newest first. Pure. */
+export function upsertQpgSavedPaper(
+  papers: QpgSavedPaper[],
+  entry: QpgSavedPaper,
+): QpgSavedPaper[] {
+  return [entry, ...papers.filter((p) => p.id !== entry.id)];
+}
+
+export function renameQpgSavedPaper(
+  papers: QpgSavedPaper[],
+  id: string,
+  name: string,
+): QpgSavedPaper[] {
+  const trimmed = name.trim();
+  if (!trimmed) return papers;
+  return papers.map((p) => (p.id === id ? { ...p, name: trimmed } : p));
+}
+
+export function deleteQpgSavedPaper(papers: QpgSavedPaper[], id: string): QpgSavedPaper[] {
+  return papers.filter((p) => p.id !== id);
+}
+
+// Working paper auto-save (survives refresh; cleared on reset).
+export function saveQpgWorkingPaper(
+  paper: QpgPaper | null,
+  storage: StorageLike | null = defaultStorage(),
+): boolean {
+  if (!storage) return false;
+  if (!paper) {
+    try {
+      storage.removeItem(QPG_WORKING_PAPER_KEY);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return writeJson(storage, QPG_WORKING_PAPER_KEY, paper);
+}
+
+export function loadQpgWorkingPaper(
+  storage: StorageLike | null = defaultStorage(),
+): QpgPaper | null {
+  const parsed = readJson<QpgPaper>(storage, QPG_WORKING_PAPER_KEY);
+  if (!parsed || !Array.isArray(parsed.questions) || !parsed.setup) return null;
+  return parsed;
+}
+
+// ---------------------------------------------------------------------
+// Mistake notebook (ভুল উত্তর খাতা, local only)
+// ---------------------------------------------------------------------
+
+export interface QpgMistakeEntry {
+  question: QpgQuestion;
+  wrongLetter: string;
+  count: number;
+  lastAt: string;
+}
+
+export function loadQpgMistakes(storage: StorageLike | null = defaultStorage()): QpgMistakeEntry[] {
+  const parsed = readJson<unknown[]>(storage, QPG_MISTAKES_KEY);
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter(
+    (e): e is QpgMistakeEntry =>
+      !!e &&
+      typeof e === 'object' &&
+      !!(e as QpgMistakeEntry).question &&
+      typeof (e as QpgMistakeEntry).question.id === 'string',
+  );
+}
+
+export function saveQpgMistakes(
+  entries: QpgMistakeEntry[],
+  storage: StorageLike | null = defaultStorage(),
+): boolean {
+  return writeJson(storage, QPG_MISTAKES_KEY, entries);
+}
+
+/** Merge newly-wrong MCQ into the notebook (count repeats). Pure. */
+export function mergeQpgMistakes(
+  entries: QpgMistakeEntry[],
+  wrong: Array<{ question: QpgQuestion; wrongLetter: string }>,
+  nowIso: string,
+): QpgMistakeEntry[] {
+  const byId = new Map(entries.map((e) => [e.question.id, { ...e }]));
+  for (const w of wrong) {
+    const prev = byId.get(w.question.id);
+    if (prev) {
+      prev.count += 1;
+      prev.wrongLetter = w.wrongLetter;
+      prev.lastAt = nowIso;
+      prev.question = w.question;
+    } else {
+      byId.set(w.question.id, {
+        question: w.question,
+        wrongLetter: w.wrongLetter,
+        count: 1,
+        lastAt: nowIso,
+      });
+    }
+  }
+  return [...byId.values()].sort((a, b) => b.lastAt.localeCompare(a.lastAt));
+}
+
+// ---------------------------------------------------------------------
+// Export / import / share
+// ---------------------------------------------------------------------
+
+export function qpgPaperExportJson(paper: QpgPaper): string {
+  return JSON.stringify(
+    { app: 'Eduvelto Question Maker', version: 1, exportedAt: new Date().toISOString(), paper },
+    null,
+    2,
+  );
+}
+
+export function qpgPaperExportText(paper: QpgPaper): string {
+  const lines: string[] = [
+    paper.setup.institutionName || '',
+    paper.setup.title,
+    `বিষয়: ${paper.setup.subject} • শ্রেণি: ${paper.setup.classLabel} • পূর্ণমান: ${paper.setup.totalMarks} • সময়: ${paper.setup.timeMinutes} মিনিট`,
+    paper.setup.setCode ? `সেট: ${paper.setup.setCode}` : '',
+    '',
+  ].filter((l) => l !== '');
+  paper.questions.forEach((q, i) => {
+    lines.push(`${i + 1}. ${q.questionText}`);
+    if (q.type === 'cq' && q.parts) {
+      for (const p of q.parts) lines.push(`   ${p.label}. ${p.question} (${p.marks} নম্বর)`);
+    } else {
+      for (const o of q.options ?? []) lines.push(`   (${o.letter}) ${o.text}`);
+    }
+    lines.push('');
+  });
+  lines.push('Created with Eduvelto.com');
+  return lines.join('\n');
+}
+
+export interface QpgImportedQuestion {
+  questionText: string;
+  options: string[];
+  correctLetter: 'A' | 'B' | 'C' | 'D';
+}
+
+/** Parse teacher custom questions from JSON or plain text.
+ *  JSON: [{questionText|question, options:[4 strings], correctLetter|correct}]
+ *  Text: one question per line — প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | A
+ *  Invalid rows are skipped and counted, never guessed. */
+export function parseQpgCustomImport(raw: string): {
+  questions: QpgImportedQuestion[];
+  skipped: number;
+} {
+  const text = raw.trim();
+  if (!text) return { questions: [], skipped: 0 };
+  const letters = ['A', 'B', 'C', 'D'] as const;
+  const valid = (q: string, opts: string[], correct: string): QpgImportedQuestion | null => {
+    const options = opts.map((o) => o.trim()).filter(Boolean);
+    const letter = correct.trim().toUpperCase();
+    if (!q.trim() || options.length !== 4 || !letters.includes(letter as (typeof letters)[number])) {
+      return null;
+    }
+    return {
+      questionText: q.trim(),
+      options,
+      correctLetter: letter as (typeof letters)[number],
+    };
+  };
+  if (text.startsWith('[') || text.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(text) as unknown;
+      const rows = Array.isArray(parsed) ? parsed : [parsed];
+      const questions: QpgImportedQuestion[] = [];
+      let skipped = 0;
+      for (const row of rows) {
+        const r = (row ?? {}) as Record<string, unknown>;
+        const opts = Array.isArray(r.options)
+          ? r.options.map((o) =>
+              typeof o === 'string' ? o : String((o as Record<string, unknown>)?.text ?? ''),
+            )
+          : [];
+        const got = valid(
+          String(r.questionText ?? r.question ?? ''),
+          opts,
+          String(r.correctLetter ?? r.correct ?? ''),
+        );
+        if (got) questions.push(got);
+        else skipped += 1;
+      }
+      return { questions, skipped };
+    } catch {
+      return { questions: [], skipped: 1 };
+    }
+  }
+  const questions: QpgImportedQuestion[] = [];
+  let skipped = 0;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const parts = line.split('|').map((p) => p.trim());
+    const got =
+      parts.length >= 6 ? valid(parts[0], parts.slice(1, 5), parts[5]) : null;
+    if (got) questions.push(got);
+    else skipped += 1;
+  }
+  return { questions, skipped };
+}
+
+export function qpgShareText(paper: QpgPaper, url: string): string {
+  return `${paper.setup.title} — ${paper.setup.subject} (${paper.setup.classLabel}), পূর্ণমান ${paper.setup.totalMarks}, সময় ${paper.setup.timeMinutes} মিনিট। Eduvelto Question Maker দিয়ে তৈরি: ${url}`;
+}

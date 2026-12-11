@@ -992,6 +992,17 @@ export interface QpgPaperSetup {
    *  a page-number toggle): when true, every rendered page carries
    *  "পাতা N / মোট" at the bottom. Free, default off. */
   pageNumbers?: boolean;
+  /** Student name/roll/section dotted lines on the paper (slice 2
+   *  print extra). Free, default off. */
+  studentInfoLines?: boolean;
+  /** Page margin in mm (10–25, slice 2 print extra). Free. */
+  marginMm?: number;
+  /** Teacher's own faint watermark text across the paper (slice 2).
+   *  Empty = none. Free — distinct from the Eduvelto free-tier mark. */
+  watermarkText?: string;
+  /** Show chapter/source tag beside each question ON SCREEN only
+   *  (editor list; never printed). Slice 2. */
+  showChapterTags?: boolean;
   /** Pro layout (completed 11 Dec 2026): chosen in Step 7, honoured
    *  in the preview and clean Pro PDF/DOCX. The free watermarked PDF
    *  deliberately strips it back to QPG_DEFAULT_LAYOUT. */
@@ -1076,9 +1087,17 @@ export function qpgSectionsForQuestions(questions: readonly QpgQuestion[]): QpgP
 }
 
 /** Total marks of a multi-section paper = sum over sections of
- *  (questions × marks per question). Pure. */
+ *  (answered questions × marks per question). Pure. */
 export function qpgMultiSectionTotalMarks(sections: QpgPaperSection[]): number {
-  return sections.reduce((sum, s) => sum + s.questionIds.length * Math.max(1, s.marksPerQuestion), 0);
+  // Answer X of Y counts only the answered X (11 Dec 2026 slice 2):
+  // 7 given, answer any 5, 3 marks each = 15 — the extra alternatives
+  // print but do not add to the full marks.
+  return sections.reduce((sum, s) => {
+    const given = s.questionIds.length;
+    const answered =
+      s.answerCount && s.answerCount > 0 && s.answerCount < given ? s.answerCount : given;
+    return sum + answered * Math.max(1, s.marksPerQuestion);
+  }, 0);
 }
 
 /** Auto Set Code Generator — the four set codes (Turn 32). */

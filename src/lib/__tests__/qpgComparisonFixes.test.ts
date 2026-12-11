@@ -151,8 +151,9 @@ describe('multi-section builder (G2+G3)', () => {
     ];
     const paper = makePaper({ sections });
     expect(qpgPaperSections(paper)).toEqual(sections);
-    // Total marks = 2×1 + 2×2 = 6.
-    expect(qpgMultiSectionTotalMarks(sections)).toBe(6);
+    // Total marks = 2×1 + answer-1-of-2×2 = 4 (X-of-Y counts only
+    // the answered questions — slice 2, 11 Dec 2026).
+    expect(qpgMultiSectionTotalMarks(sections)).toBe(4);
   });
 
   it('buildQpgPaper keeps its sections; the section total is computed by the editor', () => {

@@ -123,6 +123,29 @@ import {
 } from '../lib/genProgressPacing';
 import { renderOmrSheetCanvases, renderPaperCanvases } from '../lib/questionPaperPdf';
 import { commitClearableNumber } from '../lib/clearableNumber';
+import {
+  QPG_EMPTY_STRUCTURE,
+  QPG_PRESETS,
+  deleteQpgSavedPaper,
+  loadQpgMistakes,
+  loadQpgSavedPapers,
+  loadQpgWorkingPaper,
+  mergeQpgMistakes,
+  parseQpgCustomImport,
+  qpgPaperExportJson,
+  qpgPaperExportText,
+  qpgSelectForStructure,
+  qpgShareText,
+  qpgStructureTotalMarks,
+  renameQpgSavedPaper,
+  saveQpgMistakes,
+  saveQpgSavedPapers,
+  saveQpgWorkingPaper,
+  upsertQpgSavedPaper,
+  type QpgMistakeEntry,
+  type QpgSavedPaper,
+  type QpgStructure,
+} from '../lib/qpgWorkspace';
 import '../components/question-paper-print.css';
 
 function fieldStyle(): React.CSSProperties {
@@ -326,6 +349,30 @@ export default function QuestionPaperGeneratorPage() {
   const [examAnswers, setExamAnswers] = useState<Record<string, string>>({});
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [examSecondsLeft, setExamSecondsLeft] = useState(0);
+  // --- Workspace (slice 2, 11 Dec 2026): tabs, structure, presets,
+  // --- saved papers, mistake notebook, picker modal, share/import.
+  const [activeTab, setActiveTab] = useState<'header' | 'chapters' | 'custom' | 'print'>('chapters');
+  const [structure, setStructure] = useState<QpgStructure>(QPG_EMPTY_STRUCTURE);
+  const [structureMsg, setStructureMsg] = useState('');
+  const [savedPapers, setSavedPapers] = useState<QpgSavedPaper[]>(() => loadQpgSavedPapers());
+  const [saveName, setSaveName] = useState('');
+  const [renameId, setRenameId] = useState<string | null>(null);
+  const [renameText, setRenameText] = useState('');
+  const [mistakes, setMistakes] = useState<QpgMistakeEntry[]>(() => loadQpgMistakes());
+  const [practiceMode, setPracticeMode] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerSearch, setPickerSearch] = useState('');
+  const [answerKeyOpen, setAnswerKeyOpen] = useState(false);
+  const [autoSavedAt, setAutoSavedAt] = useState<string>('');
+  const [importText, setImportText] = useState('');
+  const [importMsg, setImportMsg] = useState('');
+  const [shareMsg, setShareMsg] = useState('');
+  const [customKind, setCustomKind] = useState<'mcq' | 'cq'>('mcq');
+  const [customStem, setCustomStem] = useState('');
+  const [customParts, setCustomParts] = useState(['', '', '', '']);
+  const [customPartMarks, setCustomPartMarks] = useState([1, 2, 3, 4]);
+  const examRecordedRef = useRef<string>('');
+  const workingRestoredRef = useRef(false);
   useEffect(() => {
     if (!examOpen || examSubmitted || examSecondsLeft <= 0) return;
     const t = window.setTimeout(() => setExamSecondsLeft((v) => Math.max(0, v - 1)), 1000);
@@ -569,7 +616,7 @@ export default function QuestionPaperGeneratorPage() {
   useEffect(() => {
     if (draftSaveTimer.current !== null) window.clearTimeout(draftSaveTimer.current);
     draftSaveTimer.current = window.setTimeout(() => {
-      saveQpgDraft({
+      const saved = saveQpgDraft({
         version: 'v1',
         stream,
         classId,
@@ -591,6 +638,7 @@ export default function QuestionPaperGeneratorPage() {
         includeOmrSheet,
         savedAt: new Date().toISOString(),
       });
+      if (saved) setAutoSavedAt(new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }));
     }, 300);
     return () => {
       if (draftSaveTimer.current !== null) window.clearTimeout(draftSaveTimer.current);
@@ -773,7 +821,7 @@ export default function QuestionPaperGeneratorPage() {
   }, [includeOmrSheet]);
 
   const generateChapterPaper = async () => {
-    if (selectedQuestions.length === 0) return;
+    if (selectedQuestions.length === 0 && customQuestions.length === 0) return;
     setBundlePool([]);
     const runId = ++genRunRef.current;
     const startedAt = Date.now();
@@ -781,7 +829,12 @@ export default function QuestionPaperGeneratorPage() {
     let phaseStartedAt = startedAt;
     setGenProgress({ phase: 'selecting', donePages: 0, totalPages: 0 });
     // Real selecting work: order the verified selection for this set.
-    const ordered = questionsForSet(selectedQuestions, seed, setCode);
+    // Teacher custom questions (tab ৩) join this paper only.
+    const withCustom = [
+      ...selectedQuestions,
+      ...customQuestions.filter((c) => !selectedQuestions.some((q) => q.id === c.id)),
+    ];
+    const ordered = questionsForSet(withCustom, seed, setCode);
     await waitGenProgressPhase(phaseStartedAt);
     if (!isCurrent()) return;
     phaseStartedAt = Date.now();
@@ -796,10 +849,38 @@ export default function QuestionPaperGeneratorPage() {
     const paperQuestions = hasCq
       ? [...ordered.filter((q) => q.type === 'mcq'), ...ordered.filter((q) => q.type === 'cq')]
       : ordered;
+    // Structure controls (slice 2): per-type marks + answer X of Y
+    // ride on the sections; total recomputes from answered counts.
+    const structureActive = structure.mcqCount + structure.cqCount > 0;
+    const sections = qpgSectionsForQuestions(paperQuestions).map((sec) =>
+      sec.type === 'cq'
+        ? {
+            ...sec,
+            marksPerQuestion: structureActive ? Math.max(1, structure.cqMarks) : sec.marksPerQuestion,
+            answerCount:
+              structureActive && structure.cqAnswerCount > 0 && structure.cqAnswerCount < sec.questionIds.length
+                ? structure.cqAnswerCount
+                : undefined,
+          }
+        : {
+            ...sec,
+            marksPerQuestion: structureActive ? Math.max(1, structure.mcqMarks) : sec.marksPerQuestion,
+            answerCount:
+              structureActive && structure.mcqAnswerCount > 0 && structure.mcqAnswerCount < sec.questionIds.length
+                ? structure.mcqAnswerCount
+                : undefined,
+          },
+    );
     const built = buildQpgPaper({
-      setup,
+      setup: structureActive
+        ? {
+            ...setup,
+            totalMarks: qpgMultiSectionTotalMarks(sections),
+            answerCount: sections[0]?.answerCount,
+          }
+        : setup,
       questions: paperQuestions,
-      sections: hasCq ? qpgSectionsForQuestions(paperQuestions) : undefined,
+      sections: hasCq || structureActive ? sections : undefined,
       isCustomVariant: false,
       kind: 'chapter-paper',
       patternLabelBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র — অনুশীলন প্রশ্ন',
@@ -1006,6 +1087,53 @@ export default function QuestionPaperGeneratorPage() {
   };
 
   const addCustomQuestion = () => {
+    if (customKind === 'cq') {
+      const stem = customStem.trim();
+      const parts = customParts.map((x) => x.trim());
+      if (!stem || parts.some((x) => !x)) {
+        setCustomError('উদ্দীপক ও ক/খ/গ/ঘ — চারটি অংশই লিখুন।');
+        return;
+      }
+      const labels = ['ক', 'খ', 'গ', 'ঘ'] as const;
+      const cq: QpgQuestion = {
+        id: `teacher-custom-cq-${Date.now().toString(36)}`,
+        chapterId: chapterIds[0] ?? 'teacher-custom',
+        chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
+        topicId: 'teacher-custom',
+        topicNameBn: 'নিজের প্রশ্ন',
+        topicNameEn: 'Teacher question',
+        type: 'cq',
+        difficulty: 'unspecified',
+        verified: true,
+        source: 'teacher-custom',
+        cognitiveLevel: 'unspecified',
+        nature: 'unspecified',
+        edited: true,
+        questionText: stem,
+        stimulus: stem,
+        parts: parts.map((question, i) => ({
+          label: labels[i],
+          marks: Math.max(1, customPartMarks[i] || 1),
+          question,
+          answerOutline: '',
+        })),
+        explanation: '',
+        sourceNote: 'Teacher-added question for this paper only.',
+        marks: customPartMarks.reduce((sum, m) => sum + Math.max(1, m || 1), 0),
+      };
+      setCustomQuestions((prev) => [...prev, cq]);
+      const secId = customSectionId || editorSections.find((sec) => sec.type === 'cq')?.id || editorSections[0]?.id;
+      if (paper && secId) {
+        setEditorSections((prev) =>
+          prev.map((sec) => (sec.id === secId ? { ...sec, questionIds: [...sec.questionIds, cq.id] } : sec)),
+        );
+      }
+      setCustomStem('');
+      setCustomParts(['', '', '', '']);
+      setCustomError('');
+      setStructureMsg('নিজের সৃজনশীল প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
+      return;
+    }
     const text = customText.trim();
     const options = customOptions.map((o) => o.trim());
     if (!text || options.some((o) => !o)) {
@@ -1013,7 +1141,6 @@ export default function QuestionPaperGeneratorPage() {
       return;
     }
     const sectionId = customSectionId || editorSections[0]?.id;
-    if (!sectionId) return;
     const q: QpgQuestion = {
       id: `teacher-custom-${Date.now().toString(36)}`,
       chapterId: chapterIds[0] ?? 'teacher-custom',
@@ -1039,11 +1166,14 @@ export default function QuestionPaperGeneratorPage() {
       marks: 1,
     };
     setCustomQuestions((prev) => [...prev, q]);
-    setEditorSections((prev) =>
-      prev.map((sec) =>
-        sec.id === sectionId ? { ...sec, questionIds: [...sec.questionIds, q.id] } : sec,
-      ),
-    );
+    if (paper && sectionId) {
+      setEditorSections((prev) =>
+        prev.map((sec) =>
+          sec.id === sectionId ? { ...sec, questionIds: [...sec.questionIds, q.id] } : sec,
+        ),
+      );
+    }
+    setStructureMsg('নিজের প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
     setCustomText('');
     setCustomOptions(['', '', '', '']);
     setCustomError('');
@@ -1103,6 +1233,223 @@ export default function QuestionPaperGeneratorPage() {
     }
   };
 
+  // --- Workspace actions (slice 2) -----------------------------------
+  const examQuestions = practiceMode
+    ? mistakes.map((m) => m.question)
+    : (paper?.questions ?? []);
+
+  /** Apply a structure/preset to the current chapter pool: select the
+   *  first N MCQ + M CQ, set marks/time/title overrides, report any
+   *  shortfall honestly (never invent questions to fill a preset). */
+  const applyStructure = (next: QpgStructure, titleBn?: string) => {
+    const pool = stream === 'job_admission' ? jobAvailable : cachedPool;
+    const sel = qpgSelectForStructure(pool, next);
+    setStructure(next);
+    if (next.cqCount > 0 && level !== 'primary') setQKind('combined');
+    setSelectedIds(sel.selectedIds);
+    setPaper(null);
+    setPreviewUrls([]);
+    setOverrides((prev) => ({
+      ...prev,
+      ...(titleBn ? { title: titleBn } : {}),
+      totalMarks: qpgStructureTotalMarks({
+        ...next,
+        mcqCount: sel.mcqTaken,
+        cqCount: sel.cqTaken,
+        mcqAnswerCount: Math.min(next.mcqAnswerCount, sel.mcqTaken),
+        cqAnswerCount: Math.min(next.cqAnswerCount, sel.cqTaken),
+      }),
+      ...(next.timeMinutes > 0 ? { timeMinutes: next.timeMinutes } : {}),
+    }));
+    const short: string[] = [];
+    if (sel.mcqShortfall > 0) short.push(`MCQ আরও ${sel.mcqShortfall}টি দরকার ছিল — এই অধ্যায়ে আছে ${sel.mcqTaken}টি`);
+    if (sel.cqShortfall > 0) short.push(`সৃজনশীল আরও ${sel.cqShortfall}টি দরকার ছিল — এই অধ্যায়ে আছে ${sel.cqTaken}টি`);
+    setStructureMsg(
+      short.length > 0
+        ? `নির্বাচিত: MCQ ${sel.mcqTaken}টি, সৃজনশীল ${sel.cqTaken}টি। ${short.join('। ')}। আরও অধ্যায় বেছে নিলে পূরণ হতে পারে — প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হয় না।`
+        : `কাঠামো বসানো হয়েছে: MCQ ${sel.mcqTaken}টি × ${next.mcqMarks} + সৃজনশীল ${sel.cqTaken}টি × ${next.cqMarks}${next.cqAnswerCount > 0 && next.cqAnswerCount < sel.cqTaken ? ` (উত্তর দিতে হবে ${next.cqAnswerCount}টি)` : ''} = পূর্ণমান ${qpgStructureTotalMarks(next)}। এবার “প্রশ্নপত্র তৈরি করুন” চাপুন।`,
+    );
+  };
+
+  /** One-click demo: real bank questions (BCS English batch), class-test
+   *  structure, generated immediately. */
+  const runDemo = () => {
+    setStream('general');
+    setClassId('bcs-english');
+    setSubjectId('english');
+    setChapterIds([QPG_VERIFIED_CHAPTER_ID]);
+    setTopicIds([]);
+    setExerciseIds([]);
+    setQKind('mcq');
+    const demoStructure: QpgStructure = {
+      mcqCount: 10, mcqMarks: 1, mcqAnswerCount: 0,
+      cqCount: 0, cqMarks: 10, cqAnswerCount: 0, timeMinutes: 15,
+    };
+    const pool = QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
+    const sel = qpgSelectForStructure(pool, demoStructure);
+    setStructure(demoStructure);
+    setSelectedIds(sel.selectedIds);
+    setOverrides((prev) => ({ ...prev, title: 'ডেমো প্রশ্নপত্র — ক্লাস টেস্ট', totalMarks: 10, timeMinutes: 15 }));
+    setPaper(null);
+    setPreviewUrls([]);
+    setActiveTab('header');
+    setStructureMsg('ডেমো: আসল প্রশ্নব্যাংক থেকে ১০টি MCQ নিয়ে পেপার তৈরি হচ্ছে…');
+    // Generate after state settles so setup/selection are the demo's.
+    window.setTimeout(() => {
+      document.getElementById('qpg-generate-btn')?.click();
+    }, 350);
+  };
+
+  const resetWorkspace = () => {
+    clearQpgDraft();
+    saveQpgWorkingPaper(null);
+    setPaper(null);
+    setBundlePool([]);
+    setPreviewUrls([]);
+    setOverrides({});
+    setTemplateId('');
+    setCustomQuestions([]);
+    setStructure(QPG_EMPTY_STRUCTURE);
+    setStructureMsg('');
+    setExamOpen(false);
+    setPracticeMode(false);
+    setAnswerKeyOpen(false);
+    setStream('general');
+    setClassId('bcs-english');
+    setSubjectId('english');
+    setChapterIds([QPG_VERIFIED_CHAPTER_ID]);
+    setTopicIds([]);
+    setExerciseIds([]);
+    setQKind('mcq');
+    setSetCode('');
+  };
+
+  const persistSavedPapers = (next: QpgSavedPaper[]) => {
+    setSavedPapers(next);
+    saveQpgSavedPapers(next);
+  };
+
+  const saveCurrentPaper = () => {
+    if (!paper) return;
+    const entry: QpgSavedPaper = {
+      id: `saved-${Date.now().toString(36)}`,
+      name: saveName.trim() || paper.setup.title,
+      savedAt: new Date().toISOString(),
+      paper,
+    };
+    persistSavedPapers(upsertQpgSavedPaper(savedPapers, entry));
+    setSaveName('');
+    setShareMsg(`“${entry.name}” এই ব্রাউজারে সেভ হয়েছে।`);
+  };
+
+  const reopenSavedPaper = (entry: QpgSavedPaper) => {
+    setPaper(entry.paper);
+    setBundlePool([]);
+    setExamOpen(false);
+    setPracticeMode(false);
+    const runId = ++genRunRef.current;
+    void renderPreview(entry.paper, Date.now(), runId);
+    setShareMsg(`“${entry.name}” খোলা হয়েছে — সম্পাদনা করে আবার প্রয়োগ/ডাউনলোড করা যাবে।`);
+  };
+
+  const downloadTextFile = (name: string, text: string, type: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const sharePaper = async () => {
+    if (!paper) return;
+    const url = 'https://eduvelto.com/bn/question-paper-generator';
+    const text = qpgShareText(paper, url);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: paper.setup.title, text, url });
+        setShareMsg('শেয়ার করা হয়েছে।');
+        return;
+      }
+      throw new Error('no-share');
+    } catch {
+      try {
+        await navigator.clipboard.writeText(text);
+        setShareMsg('শেয়ারের লেখা কপি হয়েছে — WhatsApp/Messenger-এ পেস্ট করুন।');
+      } catch {
+        setShareMsg(text);
+      }
+    }
+  };
+
+  const importCustomQuestions = () => {
+    const { questions, skipped } = parseQpgCustomImport(importText);
+    if (questions.length === 0) {
+      setImportMsg('কোনো সঠিক প্রশ্ন পাওয়া যায়নি। ফরম্যাট: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | A (প্রতি লাইনে একটি), অথবা JSON তালিকা।');
+      return;
+    }
+    const letters = ['A', 'B', 'C', 'D'] as const;
+    const added: QpgQuestion[] = questions.map((q, i) => ({
+      id: `teacher-import-${Date.now().toString(36)}-${i}`,
+      chapterId: chapterIds[0] ?? 'teacher-custom',
+      chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
+      topicId: 'teacher-custom',
+      topicNameBn: 'নিজের প্রশ্ন',
+      topicNameEn: 'Teacher question',
+      type: 'mcq',
+      difficulty: 'unspecified',
+      verified: true,
+      source: 'teacher-custom',
+      cognitiveLevel: 'unspecified',
+      nature: 'unspecified',
+      edited: true,
+      questionText: q.questionText,
+      options: q.options.map((text, oi) => ({ letter: letters[oi], text })),
+      correctLetter: q.correctLetter,
+      explanation: '',
+      sourceNote: 'Teacher-imported question for this paper only.',
+      marks: 1,
+    }));
+    setCustomQuestions((prev) => [...prev, ...added]);
+    setImportText('');
+    setImportMsg(`${added.length}টি প্রশ্ন যোগ হয়েছে${skipped > 0 ? `, ${skipped}টি ভুল ফরম্যাটে বাদ গেছে` : ''}। পেপার তৈরি করলে আসবে; ব্যাংকে যাবে না।`);
+  };
+
+  // Working paper auto-save: refresh keeps the generated paper.
+  useEffect(() => {
+    if (!workingRestoredRef.current) return;
+    saveQpgWorkingPaper(paper);
+  }, [paper]);
+  useEffect(() => {
+    const restored = loadQpgWorkingPaper();
+    workingRestoredRef.current = true;
+    if (restored && restored.questions.length > 0) {
+      setPaper(restored);
+      const runId = ++genRunRef.current;
+      void renderPreview(restored, Date.now(), runId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Mistake notebook: record wrong MCQ once per submitted exam.
+  useEffect(() => {
+    if (!examSubmitted || practiceMode || !paper) return;
+    const key = `${paper.id}:${paper.questions.length}`;
+    if (examRecordedRef.current === key) return;
+    examRecordedRef.current = key;
+    const wrong = paper.questions
+      .filter((q) => q.type === 'mcq' && examAnswers[q.id] && examAnswers[q.id] !== q.correctLetter)
+      .map((q) => ({ question: q, wrongLetter: examAnswers[q.id] }));
+    if (wrong.length > 0) {
+      const next = mergeQpgMistakes(mistakes, wrong, new Date().toISOString());
+      setMistakes(next);
+      saveQpgMistakes(next);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [examSubmitted]);
+
   const submitReport = () => {
     if (!reportFor) return;
     const res = saveDemoReport({
@@ -1123,7 +1470,7 @@ export default function QuestionPaperGeneratorPage() {
   };
 
   return (
-    <PageShell titleBn="প্রশ্নপত্র জেনারেটর" titleEn="Question Paper Generator" wide className="ev-qpg-theme">
+    <PageShell titleBn="প্রশ্নপত্র জেনারেটর" titleEn="Question Paper Generator" wide maxWidth={1400} className="ev-qpg-theme">
       <AlertBox tone="info">
         অনুশীলন প্রশ্ন: MCQ (BCS ইংরেজি + একাডেমিক, Class 6–12) ও সৃজনশীল (CQ) প্রশ্ন
         (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ চলছে; অধ্যায়ভিত্তিক প্রশ্ন এখানে
@@ -1157,6 +1504,76 @@ export default function QuestionPaperGeneratorPage() {
         <Link to="/custom-paper">কাস্টম পেপার (৳৪৯)</Link>
       </p>
 
+      {/* Workspace action bar (slice 2): demo, auto-save, reset,
+          answer key, online exam, print/PDF — always reachable. */}
+      <div className="qpg-no-print qpg-actionbar" role="toolbar" aria-label="প্রশ্নপত্রের কাজ">
+        <Button size="sm" onClick={runDemo}>ডেমো প্রশ্নপত্র</Button>
+        <span style={{ fontSize: 12, color: '#444' }} aria-live="polite">
+          {autoSavedAt ? `অটো-সেভড ✓ ${autoSavedAt}` : 'অটো-সেভ চালু'}
+        </span>
+        <Button size="sm" variant="outline" onClick={resetWorkspace}>নতুন পেপার</Button>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!paper}
+          onClick={() => setAnswerKeyOpen((v) => !v)}
+        >
+          উত্তরপত্র {answerKeyOpen ? 'লুকান' : 'দেখুন'}
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!paper}
+          onClick={() => {
+            if (!paper) return;
+            setPracticeMode(false);
+            setExamAnswers({});
+            setExamSubmitted(false);
+            examRecordedRef.current = '';
+            setExamSecondsLeft(Math.max(60, paper.setup.timeMinutes * 60));
+            setExamOpen(true);
+          }}
+        >
+          অনলাইন পরীক্ষা
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            if (paper) setShowDownload(true);
+            else setActiveTab('header');
+          }}
+        >
+          প্রিন্ট / PDF
+        </Button>
+      </div>
+      {structureMsg ? (
+        <p className="qpg-no-print" style={{ fontSize: 13, margin: '0 0 12px' }} aria-live="polite">{structureMsg}</p>
+      ) : null}
+
+      <div className="qpg-workspace">
+        <div className="qpg-workspace-left">
+          <div className="qpg-no-print qpg-tabs" role="tablist" aria-label="প্রশ্নপত্র সেটিংস">
+            {([
+              ['header', '১. হেডার ও তথ্য'],
+              ['chapters', '২. অধ্যায় ও ধরন'],
+              ['custom', '৩. নিজের প্রশ্ন'],
+              ['print', '৪. প্রিন্ট ও লেআউট'],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === id}
+                className={activeTab === id ? 'qpg-tab qpg-tab-active' : 'qpg-tab'}
+                onClick={() => setActiveTab(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {activeTab === 'chapters' ? (
+            <>
       {/* Pre-built combined papers (pattern 6): Class 8 scholarship
           bundles — 100 marks / 3 hours, sections droppable. Verified
           Class 8 MCQs arrived 26 Nov 2026, so each section shows its
@@ -2092,6 +2509,75 @@ export default function QuestionPaperGeneratorPage() {
         </>
       )}
 
+          <Card style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>প্রিসেট ও কাঠামো (সংখ্যা × নম্বর)</h2>
+            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+              এক ক্লিকে পরিচিত কাঠামো বসান, অথবা নিজে সংখ্যা ঠিক করুন। প্রশ্ন আসবে বেছে নেওয়া
+              অধ্যায়ের আসল প্রশ্নব্যাংক থেকে — ঘাটতি থাকলে জানানো হবে, প্রশ্ন বানানো হবে না।
+              কাঠিন্য (সহজ/মাঝারি/কঠিন) অনুযায়ী বাছাই এখনো নেই, কারণ প্রশ্নে কাঠিন্যের ট্যাগ নেই।
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+              {QPG_PRESETS.map((preset) => (
+                <Button
+                  key={preset.id}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => applyStructure(preset.structure, preset.titleBn)}
+                >
+                  {preset.nameBn}
+                </Button>
+              ))}
+              <Button variant="outline" size="sm" onClick={() => setPickerOpen(true)}>
+                প্রশ্ন খুঁজে বাছুন
+              </Button>
+            </div>
+            <div className="qpg-grid2">
+              <label style={{ fontSize: 13 }}>
+                MCQ সংখ্যা (দেওয়া হবে)
+                <ClearableNumberInput value={structure.mcqCount} min={0} max={200} onCommit={(n) => setStructure((p) => ({ ...p, mcqCount: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                MCQ প্রতি প্রশ্নের নম্বর
+                <ClearableNumberInput value={structure.mcqMarks} min={1} max={10} onCommit={(n) => setStructure((p) => ({ ...p, mcqMarks: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                MCQ উত্তর দিতে হবে (০ = সবগুলো)
+                <ClearableNumberInput value={structure.mcqAnswerCount} min={0} max={200} onCommit={(n) => setStructure((p) => ({ ...p, mcqAnswerCount: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                সৃজনশীল (CQ) সংখ্যা (দেওয়া হবে)
+                <ClearableNumberInput value={structure.cqCount} min={0} max={50} onCommit={(n) => setStructure((p) => ({ ...p, cqCount: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                CQ প্রতি প্রশ্নের নম্বর
+                <ClearableNumberInput value={structure.cqMarks} min={1} max={20} onCommit={(n) => setStructure((p) => ({ ...p, cqMarks: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                CQ উত্তর দিতে হবে (০ = সবগুলো; যেমন ১১টির মধ্যে ৭টি)
+                <ClearableNumberInput value={structure.cqAnswerCount} min={0} max={50} onCommit={(n) => setStructure((p) => ({ ...p, cqAnswerCount: n }))} style={fieldStyle()} />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                সময় (মিনিট)
+                <ClearableNumberInput value={structure.timeMinutes} min={0} max={600} onCommit={(n) => setStructure((p) => ({ ...p, timeMinutes: n }))} style={fieldStyle()} />
+              </label>
+            </div>
+            <p style={{ fontSize: 13, margin: '10px 0' }}>
+              পূর্ণমান (স্বয়ংক্রিয়): <strong>{qpgStructureTotalMarks(structure)}</strong>
+              {structure.cqAnswerCount > 0 && structure.cqAnswerCount < structure.cqCount
+                ? ` — সৃজনশীল ${structure.cqCount}টির মধ্যে ${structure.cqAnswerCount}টির নম্বর ধরা হয়েছে`
+                : ''}
+              {structure.mcqAnswerCount > 0 && structure.mcqAnswerCount < structure.mcqCount
+                ? ` — MCQ ${structure.mcqCount}টির মধ্যে ${structure.mcqAnswerCount}টির নম্বর ধরা হয়েছে`
+                : ''}
+            </p>
+            <Button onClick={() => applyStructure(structure)} disabled={structure.mcqCount + structure.cqCount === 0}>
+              এই কাঠামো বসান
+            </Button>
+          </Card>
+            </>
+          ) : null}
+          {activeTab === 'header' ? (
+            <>
       {/* Step 7 — Paper setup (FREE, always editable) */}
       {(selectedQuestions.length > 0 || (stream === 'job_admission' && jobAvailable.length > 0)) &&
       paper === null ? (
@@ -2307,6 +2793,231 @@ export default function QuestionPaperGeneratorPage() {
               ড্রাফট মুছে ফেলুন
             </Button>
           </p>
+          <label style={{ fontSize: 13, display: 'block', marginTop: 12 }}>
+            নির্দেশনা
+            <textarea
+              value={setup.instructions}
+              onChange={(e) => setOverride('instructions', e.target.value)}
+              rows={3}
+              style={fieldStyle()}
+            />
+          </label>
+          <div style={{ marginTop: 12 }}>
+            <AlertBox tone={standardCheck.passes ? 'ok' : 'error'}>
+              <strong>মান যাচাই (Standard Checker): </strong>
+              {standardCheck.summaryBn}
+              {standardCheck.sections.map((s) => (
+                <div key={s.headingBn} style={{ fontSize: 13, marginTop: 4 }}>
+                  {s.sufficient ? '✓' : '⚠'} {s.messageBn}
+                </div>
+              ))}
+              {!standardCheck.marksMatch ? (
+                <div style={{ fontSize: 13, marginTop: 4 }}>
+                  হিসাব করা পূর্ণমান {standardCheck.computedMarks}, লেখা আছে {standardCheck.declaredMarks} —
+                  উপরের “পূর্ণমান” ঘরটি ঠিক করুন। যাচাই পাস না হলেও পেপার তৈরি করা যাবে — তবে পেপারটি
+                  ভারসাম্যপূর্ণ হবে না।
+                </div>
+              ) : null}
+            </AlertBox>
+          </div>
+          <div style={{ marginTop: 12 }}>
+            {stream === 'job_admission' ? (
+              <Button onClick={generateModelSection} disabled={jobAvailable.length === 0}>
+                সেকশন পেপার তৈরি করুন
+              </Button>
+            ) : (
+              <Button id="qpg-generate-btn" onClick={generateChapterPaper} disabled={selectedQuestions.length === 0 && customQuestions.length === 0}>
+                প্রশ্নপত্র তৈরি করুন ({selectedQuestions.length}টি প্রশ্ন)
+              </Button>
+            )}
+          </div>
+        </Card>
+      ) : null}
+
+
+          {paper !== null ? (
+            <Card style={{ marginBottom: 16 }}>
+              <p style={{ fontSize: 13, margin: 0 }}>
+                পেপার তৈরি হয়েছে — ডানদিকে প্রিভিউ ও মানবণ্টন সম্পাদক আছে। হেডার বদলাতে
+                “নতুন পেপার” দিয়ে আবার শুরু করুন, অথবা সম্পাদকে শিরোনাম/নির্দেশনা বদলে “প্রয়োগ করুন” চাপুন।
+              </p>
+            </Card>
+          ) : selectedQuestions.length === 0 && customQuestions.length === 0 ? (
+            <Card style={{ marginBottom: 16 }}>
+              <p style={{ fontSize: 13, margin: 0 }}>
+                আগে “২. অধ্যায় ও ধরন” ট্যাবে অধ্যায় বেছে প্রশ্ন নির্বাচন করুন — তারপর হেডারের
+                ঘরগুলো এখানে আসবে। এক ক্লিকে দেখতে উপরের “ডেমো প্রশ্নপত্র” চাপুন।
+              </p>
+            </Card>
+          ) : null}
+            </>
+          ) : null}
+          {activeTab === 'custom' ? (
+            <>
+          <Card style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)</h2>
+            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+              নিজের বানানো MCQ বা সৃজনশীল (উদ্দীপকসহ) প্রশ্ন এই পেপারেই আসবে — প্রশ্নব্যাংকে যাবে না।
+              যোগ করা প্রশ্ন: {customQuestions.length}টি।
+            </p>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+              <Button size="sm" variant={customKind === 'mcq' ? 'primary' : 'outline'} onClick={() => setCustomKind('mcq')}>MCQ</Button>
+              <Button size="sm" variant={customKind === 'cq' ? 'primary' : 'outline'} onClick={() => setCustomKind('cq')}>সৃজনশীল (CQ)</Button>
+            </div>
+            {customKind === 'mcq' ? (
+              <>
+                <label style={{ fontSize: 13, display: 'block' }}>
+                  প্রশ্ন
+                  <input type="text" value={customText} onChange={(e) => setCustomText(e.target.value)} style={fieldStyle()} />
+                </label>
+                <div className="qpg-grid2" style={{ marginTop: 8 }}>
+                  {customOptions.map((o, i) => (
+                    <label key={i} style={{ fontSize: 13 }}>
+                      অপশন {['A', 'B', 'C', 'D'][i]}
+                      <input
+                        type="text"
+                        value={o}
+                        onChange={(e) => setCustomOptions((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))}
+                        style={fieldStyle()}
+                      />
+                    </label>
+                  ))}
+                </div>
+                <label style={{ fontSize: 13, display: 'block', marginTop: 8, maxWidth: 220 }}>
+                  সঠিক উত্তর
+                  <select value={customCorrect} onChange={(e) => setCustomCorrect(e.target.value as 'A' | 'B' | 'C' | 'D')} style={fieldStyle()}>
+                    {(['A', 'B', 'C', 'D'] as const).map((l) => (
+                      <option key={l} value={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            ) : (
+              <>
+                <label style={{ fontSize: 13, display: 'block' }}>
+                  উদ্দীপক (প্যাসেজ)
+                  <textarea value={customStem} onChange={(e) => setCustomStem(e.target.value)} rows={3} style={fieldStyle()} />
+                </label>
+                {customParts.map((part, i) => (
+                  <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'end', marginTop: 8 }}>
+                    <label style={{ fontSize: 13, flex: 1 }}>
+                      অংশ {['ক', 'খ', 'গ', 'ঘ'][i]}
+                      <input
+                        type="text"
+                        value={part}
+                        onChange={(e) => setCustomParts((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))}
+                        style={fieldStyle()}
+                      />
+                    </label>
+                    <label style={{ fontSize: 13, width: 92 }}>
+                      নম্বর
+                      <ClearableNumberInput
+                        value={customPartMarks[i]}
+                        min={1}
+                        max={20}
+                        onCommit={(n) => setCustomPartMarks((prev) => prev.map((x, j) => (j === i ? n : x)))}
+                        style={fieldStyle()}
+                      />
+                    </label>
+                  </div>
+                ))}
+              </>
+            )}
+            {paper && editorSections.length > 0 ? (
+              <label style={{ fontSize: 13, display: 'block', marginTop: 8, maxWidth: 320 }}>
+                বিভাগ
+                <select value={customSectionId || editorSections[0]?.id || ''} onChange={(e) => setCustomSectionId(e.target.value)} style={fieldStyle()}>
+                  {editorSections.map((sec, i) => (
+                    <option key={sec.id} value={sec.id}>বিভাগ {i + 1}: {sec.headingBn}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {customError ? <p style={{ fontSize: 13, color: 'var(--danger, #b00020)' }}>{customError}</p> : null}
+            <div style={{ marginTop: 10 }}>
+              <Button variant="outline" onClick={addCustomQuestion}>প্রশ্নটি যোগ করুন</Button>
+              <span style={{ fontSize: 12, color: '#666', marginLeft: 8 }}>
+                {paper ? 'যোগ করার পর ডানদিকের সম্পাদকে “প্রয়োগ করুন” চাপলে প্রিভিউতে আসবে।' : 'পেপার তৈরি করলে এই প্রশ্নগুলোও আসবে।'}
+              </span>
+            </div>
+            {customQuestions.length > 0 ? (
+              <div style={{ marginTop: 12 }}>
+                {customQuestions.map((q) => (
+                  <div key={q.id} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
+                    <span style={{ fontSize: 13, flex: 1 }}>
+                      {q.type === 'cq' ? 'সৃজনশীল: ' : 'MCQ: '}{q.questionText}
+                    </span>
+                    <Button size="sm" variant="ghost" onClick={() => setCustomQuestions((prev) => prev.filter((x) => x.id !== q.id))}>
+                      সরান
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            <h3 style={{ margin: '16px 0 6px', fontSize: 15 }}>একসাথে অনেক প্রশ্ন যোগ করুন (Import)</h3>
+            <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+              প্রতি লাইনে: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক (A/B/C/D) — অথবা JSON তালিকা পেস্ট করুন।
+            </p>
+            <textarea
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              rows={4}
+              placeholder={'বাংলাদেশের রাজধানী কোনটি? | ঢাকা | চট্টগ্রাম | খুলনা | রাজশাহী | A'}
+              style={fieldStyle()}
+            />
+            <div style={{ marginTop: 8 }}>
+              <Button variant="outline" size="sm" onClick={importCustomQuestions}>Import করুন</Button>
+            </div>
+            {importMsg ? <p style={{ fontSize: 13, marginTop: 8 }}>{importMsg}</p> : null}
+          </Card>
+            </>
+          ) : null}
+          {activeTab === 'print' ? (
+            <>
+          <Card style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>প্রিন্টের বাড়তি সেটিং (ফ্রি)</h2>
+            <label style={{ fontSize: 13, display: 'block', marginTop: 8 }}>
+              <input
+                type="checkbox"
+                checked={setup.studentInfoLines ?? false}
+                onChange={(e) => setOverride('studentInfoLines', e.target.checked)}
+              />{' '}
+              শিক্ষার্থীর নাম / রোল / শাখার লাইন পেপারে দেখান
+            </label>
+            <label style={{ fontSize: 13, display: 'block', marginTop: 8 }}>
+              <input
+                type="checkbox"
+                checked={setup.showChapterTags ?? false}
+                onChange={(e) => setOverride('showChapterTags', e.target.checked)}
+              />{' '}
+              অধ্যায়ের ট্যাগ প্রশ্নের পাশে দেখান (শুধু স্ক্রিনে — প্রিন্টে আসবে না)
+            </label>
+            <div className="qpg-grid2" style={{ marginTop: 10 }}>
+              <label style={{ fontSize: 13 }}>
+                পাতার মার্জিন (mm, ১০–২৫)
+                <ClearableNumberInput
+                  value={setup.marginMm ?? 12}
+                  min={10}
+                  max={25}
+                  onCommit={(n) => setOverride('marginMm', n)}
+                  style={fieldStyle()}
+                />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                নিজের জলছাপের লেখা (ঐচ্ছিক)
+                <input
+                  type="text"
+                  value={setup.watermarkText ?? ''}
+                  onChange={(e) => setOverride('watermarkText', e.target.value)}
+                  placeholder="যেমন: EDUVELTO MODEL TEST"
+                  style={fieldStyle()}
+                />
+              </label>
+            </div>
+            <p style={{ fontSize: 12, color: '#666', margin: '8px 0 0' }}>
+              প্রিন্ট/PDF-এর নিচে “Created with Eduvelto.com” ও সেট ব্যাজ (সেট বাছলে) আসবে।
+              মার্জিন/নাম-রোল/জলছাপ বদলালে পেপার আবার তৈরি বা “প্রয়োগ করুন” চাপলে প্রিভিউতে দেখা যাবে।
+            </p>
           <fieldset
             disabled={!proStatus.proUnlocked}
             style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginTop: 12 }}
@@ -2400,47 +3111,137 @@ export default function QuestionPaperGeneratorPage() {
               </div>
             ) : null}
           </fieldset>
-          <label style={{ fontSize: 13, display: 'block', marginTop: 12 }}>
-            নির্দেশনা
-            <textarea
-              value={setup.instructions}
-              onChange={(e) => setOverride('instructions', e.target.value)}
-              rows={3}
-              style={fieldStyle()}
-            />
-          </label>
-          <div style={{ marginTop: 12 }}>
-            <AlertBox tone={standardCheck.passes ? 'ok' : 'error'}>
-              <strong>মান যাচাই (Standard Checker): </strong>
-              {standardCheck.summaryBn}
-              {standardCheck.sections.map((s) => (
-                <div key={s.headingBn} style={{ fontSize: 13, marginTop: 4 }}>
-                  {s.sufficient ? '✓' : '⚠'} {s.messageBn}
-                </div>
-              ))}
-              {!standardCheck.marksMatch ? (
-                <div style={{ fontSize: 13, marginTop: 4 }}>
-                  হিসাব করা পূর্ণমান {standardCheck.computedMarks}, লেখা আছে {standardCheck.declaredMarks} —
-                  উপরের “পূর্ণমান” ঘরটি ঠিক করুন। যাচাই পাস না হলেও পেপার তৈরি করা যাবে — তবে পেপারটি
-                  ভারসাম্যপূর্ণ হবে না।
-                </div>
-              ) : null}
-            </AlertBox>
-          </div>
-          <div style={{ marginTop: 12 }}>
-            {stream === 'job_admission' ? (
-              <Button onClick={generateModelSection} disabled={jobAvailable.length === 0}>
-                সেকশন পেপার তৈরি করুন
-              </Button>
-            ) : (
-              <Button onClick={generateChapterPaper} disabled={selectedQuestions.length === 0}>
-                প্রশ্নপত্র তৈরি করুন ({selectedQuestions.length}টি প্রশ্ন)
-              </Button>
-            )}
-          </div>
-        </Card>
-      ) : null}
+          </Card>
 
+          <Card style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>সেভ করা প্রশ্নপত্র (এই ব্রাউজারে)</h2>
+            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+              তৈরি পেপার নাম দিয়ে সেভ করে রাখুন, পরে আবার খুলে সম্পাদনা করুন। এগুলো শুধু এই
+              ব্রাউজারেই থাকে — অ্যাকাউন্টে সিঙ্ক এখনো নেই।
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+              <input
+                type="text"
+                value={saveName}
+                onChange={(e) => setSaveName(e.target.value)}
+                placeholder={paper ? paper.setup.title : 'আগে পেপার তৈরি করুন'}
+                style={{ ...fieldStyle(), maxWidth: 280, marginTop: 0 }}
+              />
+              <Button size="sm" disabled={!paper} onClick={saveCurrentPaper}>পেপার সেভ করুন</Button>
+            </div>
+            {savedPapers.length === 0 ? (
+              <p style={{ fontSize: 13 }}>এখনো কোনো পেপার সেভ করা নেই।</p>
+            ) : (
+              savedPapers.map((entry) => (
+                <div key={entry.id} style={{ border: '1px solid #eee', borderRadius: 8, padding: 10, marginBottom: 8 }}>
+                  {renameId === entry.id ? (
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <input type="text" value={renameText} onChange={(e) => setRenameText(e.target.value)} style={{ ...fieldStyle(), maxWidth: 260, marginTop: 0 }} />
+                      <Button size="sm" onClick={() => { persistSavedPapers(renameQpgSavedPaper(savedPapers, entry.id, renameText)); setRenameId(null); }}>সেভ</Button>
+                      <Button size="sm" variant="ghost" onClick={() => setRenameId(null)}>বাতিল</Button>
+                    </div>
+                  ) : (
+                    <>
+                      <div style={{ fontSize: 14 }}><strong>{entry.name}</strong></div>
+                      <div style={{ fontSize: 12, color: '#666', margin: '2px 0 8px' }}>
+                        {entry.paper.questions.length}টি প্রশ্ন • পূর্ণমান {entry.paper.setup.totalMarks} • {new Date(entry.savedAt).toLocaleDateString('bn-BD')}
+                      </div>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        <Button size="sm" variant="outline" onClick={() => reopenSavedPaper(entry)}>খুলুন</Button>
+                        <Button size="sm" variant="ghost" onClick={() => { setRenameId(entry.id); setRenameText(entry.name); }}>নাম বদলান</Button>
+                        <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(deleteQpgSavedPaper(savedPapers, entry.id))}>মুছুন</Button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))
+            )}
+          </Card>
+
+          <Card style={{ marginBottom: 16 }}>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>শেয়ার ও Export</h2>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <Button size="sm" variant="outline" disabled={!paper} onClick={() => void sharePaper()}>
+                শেয়ার করুন (WhatsApp/Messenger)
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={!paper}
+                onClick={() => {
+                  if (!paper) return;
+                  const text = qpgShareText(paper, 'https://eduvelto.com/bn/question-paper-generator');
+                  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+                }}
+              >
+                WhatsApp-এ পাঠান
+              </Button>
+              <Button size="sm" variant="outline" disabled={!paper} onClick={() => paper && downloadTextFile('question-paper.json', qpgPaperExportJson(paper), 'application/json')}>
+                JSON Export
+              </Button>
+              <Button size="sm" variant="outline" disabled={!paper} onClick={() => paper && downloadTextFile('question-paper.txt', qpgPaperExportText(paper), 'text/plain;charset=utf-8')}>
+                Text Export
+              </Button>
+            </div>
+            {shareMsg ? <p style={{ fontSize: 13, marginTop: 10 }}>{shareMsg}</p> : null}
+            <h3 style={{ margin: '16px 0 6px', fontSize: 15 }}>ভুল উত্তর খাতা</h3>
+            {mistakes.length === 0 ? (
+              <p style={{ fontSize: 13 }}>অনলাইন পরীক্ষায় ভুল করা MCQ এখানে জমা হবে — পরে শুধু ভুলগুলো অনুশীলন করা যাবে।</p>
+            ) : (
+              <>
+                <p style={{ fontSize: 13 }}>{mistakes.length}টি ভুল প্রশ্ন জমা আছে।</p>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setPracticeMode(true);
+                      setExamAnswers({});
+                      setExamSubmitted(false);
+                      setExamSecondsLeft(Math.max(60, mistakes.length * 60));
+                      setExamOpen(true);
+                    }}
+                  >
+                    শুধু ভুলগুলো অনুশীলন করুন
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setMistakes([]);
+                      saveQpgMistakes([]);
+                      setPracticeMode(false);
+                    }}
+                  >
+                    খাতা মুছুন
+                  </Button>
+                </div>
+              </>
+            )}
+          </Card>
+            </>
+          ) : null}
+        </div>
+        <div className="qpg-workspace-right">
+          {paper === null ? (
+            <Card style={{ marginBottom: 16 }} className="qpg-no-print">
+              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>A4 প্রিভিউ</h2>
+              <div className="qpg-a4-placeholder">
+                <div style={{ fontWeight: 700, fontSize: 16 }}>{setup.institutionName || 'প্রতিষ্ঠানের নাম'}</div>
+                <div style={{ fontWeight: 700, marginTop: 4 }}>{setup.title}</div>
+                <div style={{ fontSize: 13, marginTop: 4 }}>
+                  বিষয়: {setup.subject} • শ্রেণি: {setup.classLabel} • পূর্ণমান: {setup.totalMarks} • সময়: {setup.timeMinutes} মিনিট
+                  {setCode ? ` • সেট ${setCode}` : ''}
+                </div>
+                <hr style={{ border: 'none', borderTop: '2px solid #111', margin: '12px 0' }} />
+                <p style={{ fontSize: 13, color: '#444' }}>
+                  নির্বাচিত প্রশ্ন: {selectedQuestions.length}টি
+                  {customQuestions.length > 0 ? ` + নিজের ${customQuestions.length}টি` : ''}।
+                  বামদিকে অধ্যায় ও কাঠামো ঠিক করে “প্রশ্নপত্র তৈরি করুন” চাপলেই পুরো A4 পেপার এখানে আসবে।
+                  এক ক্লিকে দেখতে উপরের “ডেমো প্রশ্নপত্র” চাপুন।
+                </p>
+              </div>
+            </Card>
+          ) : null}
       {/* Smart Generation Progress Screen (UX feature, sprint 27 Nov
           2026): label 'Smart Engine', NEVER 'AI'. Every step is a
           REAL client step — selecting / building / rendering — driven
@@ -2533,9 +3334,15 @@ export default function QuestionPaperGeneratorPage() {
             <p style={{ fontSize: 13, margin: '8px 0' }}>
               পূর্ণমান (স্বয়ংক্রিয়):{' '}
               <strong>
-                {editorSections.reduce(
-                  (sum, s) => sum + s.questionIds.length * Math.max(1, s.marksPerQuestion || 1),
-                  0,
+                {qpgMultiSectionTotalMarks(
+                  editorSections.map((s) => ({
+                    id: s.id,
+                    headingBn: s.headingBn,
+                    type: s.type,
+                    questionIds: s.questionIds,
+                    marksPerQuestion: s.marksPerQuestion,
+                    answerCount: s.answerCount.trim() === '' ? undefined : Number(s.answerCount) || undefined,
+                  })),
                 )}
               </strong>
             </p>
@@ -2616,7 +3423,7 @@ export default function QuestionPaperGeneratorPage() {
                   </div>
                   <p style={{ fontSize: 13, margin: '8px 0' }}>
                     এই বিভাগে {sec.questionIds.length}টি প্রশ্ন •{' '}
-                    {sec.questionIds.length * Math.max(1, sec.marksPerQuestion || 1)} নম্বর
+                    {(sec.answerCount.trim() !== '' && Number(sec.answerCount) > 0 && Number(sec.answerCount) < sec.questionIds.length ? Number(sec.answerCount) : sec.questionIds.length) * Math.max(1, sec.marksPerQuestion || 1)} নম্বর
                     {sec.answerCount.trim() !== ''
                       ? ` • উত্তর দিতে হবে ${sec.answerCount}টি (বাকিগুলো অতিরিক্ত বিকল্প হিসেবে ছাপা হবে)`
                       : ''}
@@ -2645,6 +3452,7 @@ export default function QuestionPaperGeneratorPage() {
                           {isCqQuestion(shown) ? (
                             <Chip tone="outline">সৃজনশীল (CQ) • ১০ নম্বর</Chip>
                           ) : null}
+                          {setup.showChapterTags ? <Chip tone="outline">{shown.chapterNameBn}</Chip> : null}
                         </div>
                         <div style={{ marginTop: 4, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                           <Button
@@ -2777,54 +3585,6 @@ export default function QuestionPaperGeneratorPage() {
               );
             })}
 
-            <div style={{ border: '1px solid #ccc', borderRadius: 8, padding: 10, marginBottom: 10 }}>
-              <h4 style={{ margin: '0 0 6px', fontSize: 14 }}>নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)</h4>
-              <label style={{ fontSize: 13, display: 'block' }}>
-                প্রশ্ন
-                <input type="text" value={customText} onChange={(e) => setCustomText(e.target.value)} style={fieldStyle()} />
-              </label>
-              <div className="qpg-grid2" style={{ marginTop: 8 }}>
-                {customOptions.map((o, i) => (
-                  <label key={i} style={{ fontSize: 13 }}>
-                    অপশন {['A', 'B', 'C', 'D'][i]}
-                    <input
-                      type="text"
-                      value={o}
-                      onChange={(e) =>
-                        setCustomOptions((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))
-                      }
-                      style={fieldStyle()}
-                    />
-                  </label>
-                ))}
-              </div>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
-                <label style={{ fontSize: 13 }}>
-                  সঠিক উত্তর
-                  <select value={customCorrect} onChange={(e) => setCustomCorrect(e.target.value as 'A' | 'B' | 'C' | 'D')} style={fieldStyle()}>
-                    {(['A', 'B', 'C', 'D'] as const).map((l) => (
-                      <option key={l} value={l}>{l}</option>
-                    ))}
-                  </select>
-                </label>
-                <label style={{ fontSize: 13 }}>
-                  বিভাগ
-                  <select value={customSectionId || editorSections[0]?.id || ''} onChange={(e) => setCustomSectionId(e.target.value)} style={fieldStyle()}>
-                    {editorSections.map((sec, i) => (
-                      <option key={sec.id} value={sec.id}>বিভাগ {i + 1}: {sec.headingBn}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              {customError ? <p style={{ fontSize: 13, color: 'var(--danger, #b00020)' }}>{customError}</p> : null}
-              <div style={{ marginTop: 8 }}>
-                <Button variant="outline" onClick={addCustomQuestion}>প্রশ্নটি যোগ করুন</Button>
-                <span style={{ fontSize: 12, color: '#666', marginLeft: 8 }}>
-                  যোগ করার পর “প্রয়োগ করুন” চাপলে প্রিভিউতে আসবে। এটি প্রশ্ন ব্যাংকে যাবে না।
-                </span>
-              </div>
-            </div>
-
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <Button variant="outline" onClick={addEditorSection}>
                 + বিভাগ যোগ করুন
@@ -2892,12 +3652,12 @@ export default function QuestionPaperGeneratorPage() {
           {examOpen ? (
             <div className="qpg-no-print" style={{ border: '2px solid #0a3d2c', borderRadius: 10, padding: 14, marginTop: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <h3 style={{ margin: 0, fontSize: 16 }}>অনলাইন পরীক্ষা — {paper.setup.title}</h3>
+                <h3 style={{ margin: 0, fontSize: 16 }}>{practiceMode ? 'ভুল উত্তর অনুশীলন' : `অনলাইন পরীক্ষা — ${paper.setup.title}`}</h3>
                 <strong>
                   বাকি সময়: {Math.floor(examSecondsLeft / 60)}:{String(examSecondsLeft % 60).padStart(2, '0')}
                 </strong>
               </div>
-              {paper.questions.map((q, i) => (
+              {examQuestions.map((q, i) => (
                 <div key={q.id} style={{ borderTop: '1px solid #eee', padding: '10px 0' }}>
                   <p style={{ margin: '0 0 6px', fontSize: 14 }}>
                     <strong>{i + 1}.</strong> {q.questionText}
@@ -2933,8 +3693,8 @@ export default function QuestionPaperGeneratorPage() {
               {examSubmitted ? (
                 <AlertBox tone="ok">
                   ফলাফল: MCQ-তে সঠিক{' '}
-                  {paper.questions.filter((q) => q.type === 'mcq' && examAnswers[q.id] === q.correctLetter).length} /{' '}
-                  {paper.questions.filter((q) => q.type === 'mcq').length}টি।
+                  {examQuestions.filter((q) => q.type === 'mcq' && examAnswers[q.id] === q.correctLetter).length} /{' '}
+                  {examQuestions.filter((q) => q.type === 'mcq').length}টি।
                 </AlertBox>
               ) : (
                 <Button onClick={() => setExamSubmitted(true)}>উত্তর জমা দিন</Button>
@@ -2948,6 +3708,85 @@ export default function QuestionPaperGeneratorPage() {
         </Card>
       ) : null}
 
+          {answerKeyOpen && paper ? (
+            <Card style={{ marginBottom: 16 }} className="qpg-no-print">
+              <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>উত্তরপত্র</h2>
+              {proStatus.proUnlocked ? (
+                <div style={{ fontSize: 14, lineHeight: 1.9 }}>
+                  {paper.questions.map((q, i) =>
+                    q.type === 'mcq' && q.correctLetter ? (
+                      <span key={q.id} style={{ marginRight: 14 }}>
+                        {i + 1}. {q.correctLetter}
+                      </span>
+                    ) : null,
+                  )}
+                  {paper.questions.some((q) => (q.parts ?? []).some((part) => part.answerOutline?.trim())) ? (
+                    <div style={{ marginTop: 10 }}>
+                      <strong>সৃজনশীল উত্তরের ইঙ্গিত</strong>
+                      {paper.questions.map((q, i) =>
+                        (q.parts ?? []).some((part) => part.answerOutline?.trim()) ? (
+                          <div key={q.id} style={{ fontSize: 13, marginTop: 6 }}>
+                            {i + 1}. {(q.parts ?? []).filter((part) => part.answerOutline?.trim()).map((part) => `${part.label}. ${part.answerOutline}`).join(' ')}
+                          </div>
+                        ) : null,
+                      )}
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <p style={{ fontSize: 13 }}>
+                  আলাদা উত্তরপত্র (Answer Key শিট) Pro পেপারের সাথে PDF/DOCX-এ আসে। ডাউনলোডের
+                  অপশন থেকে Pro নিলে উত্তরপত্রসহ পরিষ্কার পেপার পাবেন।{' '}
+                  <Button size="sm" variant="outline" onClick={() => setShowDownload(true)}>ডাউনলোডের অপশন দেখুন</Button>
+                </p>
+              )}
+            </Card>
+          ) : null}
+        </div>
+      </div>
+      {pickerOpen ? (
+        <div className="qpg-no-print qpg-modal-backdrop" role="dialog" aria-modal="true" aria-label="প্রশ্ন খুঁজে বাছুন">
+          <div className="qpg-modal">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <h2 style={{ margin: 0, fontSize: 16 }}>প্রশ্ন খুঁজে বাছুন</h2>
+              <Button size="sm" variant="ghost" onClick={() => setPickerOpen(false)}>বন্ধ করুন</Button>
+            </div>
+            <p style={{ fontSize: 13, color: '#555' }}>
+              বেছে নেওয়া অধ্যায়ের প্রশ্ন থেকে টিক দিয়ে নির্দিষ্ট প্রশ্ন নিন। নির্বাচিত: {selectedIds.length}টি।
+            </p>
+            <input
+              type="text"
+              value={pickerSearch}
+              onChange={(e) => setPickerSearch(e.target.value)}
+              placeholder="প্রশ্ন খুঁজুন…"
+              style={fieldStyle()}
+              autoFocus
+            />
+            <div style={{ maxHeight: '55vh', overflowY: 'auto', marginTop: 10 }}>
+              {availableQuestions
+                .filter((q) => !pickerSearch.trim() || q.questionText.toLowerCase().includes(pickerSearch.trim().toLowerCase()))
+                .slice(0, 200)
+                .map((q) => (
+                  <label key={q.id} style={{ display: 'block', fontSize: 13, padding: '8px 0', borderBottom: '1px solid #eee', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.includes(q.id)}
+                      onChange={() => toggleQuestion(q.id)}
+                    />{' '}
+                    {q.type === 'cq' ? '[সৃজনশীল] ' : ''}{q.questionText}
+                    {setup.showChapterTags ? <Chip tone="outline">{q.chapterNameBn}</Chip> : null}
+                  </label>
+                ))}
+              {availableQuestions.length === 0 ? (
+                <p style={{ fontSize: 13 }}>আগে অধ্যায় বেছে নিন — তাহলে সেই অধ্যায়ের প্রশ্ন এখানে আসবে।</p>
+              ) : null}
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <Button size="sm" onClick={() => setPickerOpen(false)}>হয়ে গেছে</Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {showDownload && paper ? (
         <QuestionPaperDownloadDialog
           paper={paper}
