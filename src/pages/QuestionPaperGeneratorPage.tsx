@@ -120,6 +120,13 @@ import {
 import { loadVerifiedChapterQuestions } from '../lib/questionPaperCache';
 import { isQpgLibraryChapterId, loadQpgLibraryQuestions } from '../lib/qpgLibrary';
 import {
+  isQpgPracticeChapterId,
+  loadQpgPracticePool,
+  loadQpgPracticeQuestions,
+  qpgPracticePoolById,
+  qpgPracticeTracks,
+} from '../lib/qpgPractice';
+import {
   waitGenProgressClose,
   waitGenProgressPhase,
 } from '../lib/genProgressPacing';
@@ -327,6 +334,43 @@ export default function QuestionPaperGeneratorPage() {
   const jobExam = modelTests.find((t) => t.examSlug === jobExamSlug) ?? modelTests[0];
   const jobSubject = jobExam.subjects.find((s) => s.nameEn === jobSubjectEn) ?? jobExam.subjects[0];
   const jobAvailable = qpgModelSectionQuestions(jobExam.examSlug, jobSubject.nameEn);
+  // Practice-bank pools (batch 2, 11 Dec 2026): exam-track x subject
+  // pools from the Job/Admission practice banks. Labelled practice,
+  // never verified pattern questions; counts are not displayed.
+  const practiceTracks = useMemo(() => qpgPracticeTracks(), []);
+  const [jobMode, setJobMode] = useState<'model' | 'practice'>('model');
+  const [practiceTrackId, setPracticeTrackId] = useState('bcs');
+  const [practicePoolId, setPracticePoolId] = useState('practice-bcs-bangla');
+  const [practiceCount, setPracticeCount] = useState(25);
+  const [practiceQuestions, setPracticeQuestions] = useState<QpgQuestion[]>([]);
+  const [practiceLoading, setPracticeLoading] = useState(false);
+  const [practiceError, setPracticeError] = useState('');
+  const practiceTrack =
+    practiceTracks.find((t) => t.id === practiceTrackId) ?? practiceTracks[0];
+  const practicePool = qpgPracticePoolById(practicePoolId) ?? practiceTrack.pools[0];
+  useEffect(() => {
+    if (stream !== 'job_admission' || !practicePool) return;
+    let cancelled = false;
+    setPracticeLoading(true);
+    loadQpgPracticePool(practicePool.id)
+      .then((qs) => {
+        if (cancelled) return;
+        setPracticeQuestions(qs);
+        setPracticeError('');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setPracticeQuestions([]);
+        setPracticeError('অনুশীলন প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setPracticeLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stream, practicePool?.id]);
 
   // --- Paper setup overrides (free, always editable) ----------------
   const [overrides, setOverrides] = useState<Partial<QpgPaperSetup>>(
@@ -489,7 +533,7 @@ export default function QuestionPaperGeneratorPage() {
   const cachedPool = useMemo(
     () =>
       chapterIds
-        .filter((id) => !isQpgLibraryChapterId(id))
+        .filter((id) => !isQpgLibraryChapterId(id) && !isQpgPracticeChapterId(id))
         .flatMap((id) =>
           loadVerifiedChapterQuestions({ stream, classId, subjectId, chapterId: id }),
         ),
@@ -528,9 +572,41 @@ export default function QuestionPaperGeneratorPage() {
       cancelled = true;
     };
   }, [libraryChapterKey]);
+  // Practice-bank units in the general picker (batch 2): BCS
+  // subjects + admission HSC subjects, lazy chunks like library.
+  const [practiceChapterPool, setPracticeChapterPool] = useState<QpgQuestion[]>([]);
+  const [practiceChapterLoading, setPracticeChapterLoading] = useState(false);
+  const [practiceChapterError, setPracticeChapterError] = useState('');
+  const practiceChapterKey = chapterIds.filter(isQpgPracticeChapterId).join(',');
+  useEffect(() => {
+    if (!practiceChapterKey) {
+      setPracticeChapterPool([]);
+      setPracticeChapterError('');
+      return;
+    }
+    let cancelled = false;
+    setPracticeChapterLoading(true);
+    loadQpgPracticeQuestions(practiceChapterKey.split(','))
+      .then((qs) => {
+        if (cancelled) return;
+        setPracticeChapterPool(qs);
+        setPracticeChapterError('');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setPracticeChapterPool([]);
+        setPracticeChapterError('অনুশীলন প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setPracticeChapterLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [practiceChapterKey]);
   const selectionPool = useMemo(
-    () => [...cachedPool, ...libraryPool],
-    [cachedPool, libraryPool],
+    () => [...cachedPool, ...libraryPool, ...practiceChapterPool],
+    [cachedPool, libraryPool, practiceChapterPool],
   );
   const selection = useMemo(
     () =>
@@ -702,6 +778,20 @@ export default function QuestionPaperGeneratorPage() {
 
   /** Defaults for the paper-setup form, from the current selections. */
   const defaultSetup = useMemo((): QpgPaperSetup => {
+    if (stream === 'job_admission' && jobMode === 'practice' && practicePool) {
+      const n = Math.max(1, Math.min(practiceCount, practiceQuestions.length || practiceCount));
+      return defaultPaperSetup({
+        title: `${practicePool.trackNameBn} অনুশীলন মডেল টেস্ট — ${practicePool.subjectNameBn}`,
+        subject: practicePool.subjectNameBn,
+        classLabel: practicePool.trackNameBn,
+        questionCount: n,
+        marksPerQuestion: 1,
+        timeMinutes: Math.max(10, n),
+        sectionHeading: 'ক-বিভাগ: বহুনির্বাচনি প্রশ্ন (MCQ)',
+        setCode,
+        seed,
+      });
+    }
     if (stream === 'job_admission') {
       const n = Math.min(jobCount, jobAvailable.length);
       return defaultPaperSetup({
@@ -751,7 +841,7 @@ export default function QuestionPaperGeneratorPage() {
       setCode,
       seed,
     });
-  }, [stream, jobExam, jobSubject, jobCount, jobAvailable.length, subjectLabel, classLabel, selectedQuestionsKey, setCode, seed, level, term, examKind, qType]);
+  }, [stream, jobMode, practicePool, practiceCount, practiceQuestions.length, jobExam, jobSubject, jobCount, jobAvailable.length, subjectLabel, classLabel, selectedQuestionsKey, setCode, seed, level, term, examKind, qType]);
 
   const setup: QpgPaperSetup = { ...defaultSetup, ...overrides };
   const layout = qpgLayoutOf(setup);
@@ -764,6 +854,20 @@ export default function QuestionPaperGeneratorPage() {
    *  check one section per question kind (MCQ 1 mark, CQ 10 marks)
    *  so the marks check is exact for CQ / Combined papers. */
   const standardCheck = useMemo(() => {
+    if (stream === 'job_admission' && jobMode === 'practice') {
+      return checkQpgPaperStandard({
+        sections: [
+          {
+            headingBn: setup.sectionHeading,
+            requested: Math.min(practiceCount, practiceQuestions.length),
+            available: practiceQuestions.length,
+            marksPerQuestion: 1,
+          },
+        ],
+        declaredMarks: setup.totalMarks,
+        verified: false,
+      });
+    }
     if (stream === 'job_admission') {
       return checkQpgPaperStandard({
         sections: [
@@ -787,6 +891,9 @@ export default function QuestionPaperGeneratorPage() {
     return checkQpgPaperStandard({ sections, declaredMarks: setup.totalMarks, verified: false });
   }, [
     stream,
+    jobMode,
+    practiceCount,
+    practiceQuestions.length,
     jobExam.marksPerQuestion,
     jobCount,
     jobAvailable.length,
@@ -970,6 +1077,36 @@ export default function QuestionPaperGeneratorPage() {
     await renderPreview(built, startedAt, runId);
   };
 
+  /** Practice-pool paper (batch 2): MCQ section from one exam-track
+   *  practice pool. Labelled practice — never a verified pattern. */
+  const generatePracticeSection = async () => {
+    const n = Math.min(practiceCount, practiceQuestions.length);
+    if (n <= 0 || !practicePool) return;
+    const runId = ++genRunRef.current;
+    const startedAt = Date.now();
+    const isCurrent = () => genRunRef.current === runId;
+    let phaseStartedAt = startedAt;
+    setGenProgress({ phase: 'selecting', donePages: 0, totalPages: 0 });
+    const ordered = questionsForSet(practiceQuestions.slice(0, n), seed, setCode);
+    await waitGenProgressPhase(phaseStartedAt);
+    if (!isCurrent()) return;
+    phaseStartedAt = Date.now();
+    setGenProgress({ phase: 'building', donePages: 0, totalPages: 0 });
+    const built = buildQpgPaper({
+      setup,
+      questions: ordered,
+      isCustomVariant: true,
+      kind: 'model-test-section',
+      patternLabelBn: `অনুশীলন পুল — ${practicePool.trackNameBn} (${practicePool.subjectNameBn}); যাচাইকৃত পরীক্ষার প্যাটার্ন নয়`,
+      patternLabelEn: `Practice pool — ${practicePool.trackNameEn} (${practicePool.subjectNameEn}); not a verified exam pattern`,
+    });
+    setPaper(built);
+    rememberPaperKey(built);
+    await waitGenProgressPhase(phaseStartedAt);
+    if (!isCurrent()) return;
+    await renderPreview(built, startedAt, runId);
+  };
+
   /** Bundle → paper (2 Dec 2026): build a Class-8 scholarship bundle
    *  into a paper the same way the normal flow does — sections from
    *  the bundle, questions of each section's own type, preview with
@@ -1059,7 +1196,7 @@ export default function QuestionPaperGeneratorPage() {
    *  academic chapter pool, or the Job subject pool for Track 3. */
   const paperPool = [
     ...(stream === 'job_admission'
-      ? jobAvailable
+      ? [...jobAvailable, ...practiceQuestions]
       : bundlePool.length > 0
         ? bundlePool
         : availableQuestions),
@@ -1288,7 +1425,7 @@ export default function QuestionPaperGeneratorPage() {
    *  first N MCQ + M CQ, set marks/time/title overrides, report any
    *  shortfall honestly (never invent questions to fill a preset). */
   const applyStructure = (next: QpgStructure, titleBn?: string) => {
-    const pool = stream === 'job_admission' ? jobAvailable : cachedPool;
+    const pool = stream === 'job_admission' ? (jobMode === 'practice' ? practiceQuestions : jobAvailable) : selectionPool;
     const sel = qpgSelectForStructure(pool, next);
     setStructure(next);
     if (next.cqCount > 0 && level !== 'primary') setQKind('combined');
@@ -1771,6 +1908,7 @@ export default function QuestionPaperGeneratorPage() {
                   variant={jobExamSlug === t.examSlug ? 'primary' : 'outline'}
                   size="sm"
                   onClick={() => {
+                    setJobMode('model');
                     setJobExamSlug(t.examSlug);
                     setJobSubjectEn(t.subjects[0].nameEn);
                     setPaper(null);
@@ -1852,6 +1990,72 @@ export default function QuestionPaperGeneratorPage() {
             </div>
           )}
         </Card>
+      ) : null}
+      {stream === 'job_admission' ? (
+        <Card style={{ marginBottom: 16 }}>
+          <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>অনুশীলন পুল — চাকরি ও ভর্তি</h2>
+          <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+            Eduvelto অনুশীলন ব্যাংকের প্রশ্ন — পরীক্ষা ও বিষয় বেছে অনুশীলন মডেল টেস্ট বানান।
+            এগুলো অনুশীলন প্রশ্ন, যাচাইকৃত পরীক্ষার প্যাটার্নের প্রশ্ন নয়।
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+            {practiceTracks.map((t) => (
+              <Button
+                key={t.id}
+                variant={jobMode === 'practice' && practiceTrackId === t.id ? 'primary' : 'outline'}
+                size="sm"
+                onClick={() => {
+                  setJobMode('practice');
+                  setPracticeTrackId(t.id);
+                  setPracticePoolId(t.pools[0].id);
+                  setPaper(null);
+                  setPreviewUrls([]);
+                  setOverrides({});
+                }}
+              >
+                {t.nameBn}
+              </Button>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+            {practiceTrack.pools.map((pool) => (
+              <Button
+                key={pool.id}
+                variant={jobMode === 'practice' && practicePoolId === pool.id ? 'primary' : 'outline'}
+                size="sm"
+                onClick={() => {
+                  setJobMode('practice');
+                  setPracticePoolId(pool.id);
+                  setPaper(null);
+                  setPreviewUrls([]);
+                  setOverrides({});
+                }}
+              >
+                {pool.subjectNameBn}
+              </Button>
+            ))}
+          </div>
+          {practiceLoading ? <AlertBox tone="info">অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox> : null}
+          {practiceError ? <AlertBox tone="error">{practiceError}</AlertBox> : null}
+          <label style={{ fontSize: 13 }}>
+            প্রশ্ন সংখ্যা:{' '}
+            <ClearableNumberInput
+              value={practiceCount}
+              min={1}
+              max={200}
+              onCommit={setPracticeCount}
+              style={{ ...fieldStyle(), maxWidth: 120 }}
+            />
+          </label>
+          <div style={{ marginTop: 10 }}>
+            <Button
+              onClick={generatePracticeSection}
+              disabled={practiceLoading || practiceQuestions.length === 0}
+            >
+              অনুশীলন পেপার তৈরি করুন
+            </Button>
+          </div>
+        </Card>
       ) : (
         <>
           {/* Step 2 — Class */}
@@ -1910,6 +2114,7 @@ export default function QuestionPaperGeneratorPage() {
                     {chapterIds.length > 0
                       ? (() => {
                           const sel = chapters.filter((c) => chapterIds.includes(c.id));
+                          if (sel.some((c) => c.hideCount)) return ' — অনুশীলন প্রশ্ন নির্বাচিত';
                           const mcq = sel.reduce((sum, c) => sum + c.verifiedCount, 0);
                           const cq = sel.reduce((sum, c) => sum + (c.cqVerifiedCount ?? 0), 0);
                           return ` — ${bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
@@ -1947,6 +2152,10 @@ export default function QuestionPaperGeneratorPage() {
                     <AlertBox tone="info">লাইব্রেরি প্রশ্ন লোড হচ্ছে…</AlertBox>
                   ) : null}
                   {libraryError ? <AlertBox tone="error">{libraryError}</AlertBox> : null}
+                  {practiceChapterLoading ? (
+                    <AlertBox tone="info">অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox>
+                  ) : null}
+                  {practiceChapterError ? <AlertBox tone="error">{practiceChapterError}</AlertBox> : null}
                   {chapters.map((ch) => (
                     <div
                       key={ch.id}
@@ -1964,7 +2173,9 @@ export default function QuestionPaperGeneratorPage() {
                         <strong>{ch.nameBn}</strong>
                         {isQpgLibraryChapterId(ch.id)
                           ? ' — লাইব্রেরি অনুশীলন'
-                          : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
+                          : ch.hideCount
+                            ? ' — অনুশীলন ব্যাংক'
+                            : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
                       <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>{ch.sourceNoteBn}</div>
                       {ch.topics.length > 0 ? (
@@ -1980,7 +2191,7 @@ export default function QuestionPaperGeneratorPage() {
                                 size="sm"
                                 onClick={() => setTopicIds(toggleIn(topicIds, t.id))}
                               >
-                                {isQpgLibraryChapterId(ch.id) ? t.nameBn : `${t.nameBn} (${t.verifiedCount})`}
+                                {isQpgLibraryChapterId(ch.id) || ch.hideCount ? t.nameBn : `${t.nameBn} (${t.verifiedCount})`}
                               </Button>
                             ))}
                           </div>
@@ -2886,7 +3097,14 @@ export default function QuestionPaperGeneratorPage() {
             </AlertBox>
           </div>
           <div style={{ marginTop: 12 }}>
-            {stream === 'job_admission' ? (
+            {stream === 'job_admission' && jobMode === 'practice' ? (
+              <Button
+                onClick={generatePracticeSection}
+                disabled={practiceLoading || practiceQuestions.length === 0}
+              >
+                অনুশীলন পেপার তৈরি করুন
+              </Button>
+            ) : stream === 'job_admission' ? (
               <Button onClick={generateModelSection} disabled={jobAvailable.length === 0}>
                 সেকশন পেপার তৈরি করুন
               </Button>

@@ -118,7 +118,7 @@ describe('smart filters — honest zeros', () => {
   };
 
   it('board / repeated-board / test-exam sources are disabled with 0 verified', () => {
-    for (const opt of QPG_SOURCE_OPTIONS.filter((o) => o.id !== 'any' && o.id !== 'verified-batch' && o.id !== 'practice-batch' && o.id !== 'pyq' && o.id !== 'library-practice')) {
+    for (const opt of QPG_SOURCE_OPTIONS.filter((o) => o.id !== 'any' && o.id !== 'verified-batch' && o.id !== 'practice-batch' && o.id !== 'pyq' && o.id !== 'library-practice' && o.id !== 'practice-bank')) {
       expect(opt.disabled).toBe(true);
     }
     expect(selectQpgQuestions({ ...base, source: 'board' }).available).toBe(0);

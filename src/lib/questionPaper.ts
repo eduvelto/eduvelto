@@ -81,6 +81,7 @@ import {
 } from './publicBcsPyq';
 import { JOB_RULES_CONFIGS } from './jobExams';
 import { qpgLibraryChaptersFor } from './qpgLibrary';
+import { qpgPracticeChaptersFor } from './qpgPractice';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
 /** Question types a teacher picks per chapter. */
@@ -158,7 +159,10 @@ export type QpgQuestionSource =
    *  original practice, never board/verified. */
   | 'library-practice'
   /** Verified previous-year exam questions (46th BCS PYQ, wired 11 Dec 2026). */
-  | 'pyq';
+  | 'pyq'
+  /** Job/Admission practice-bank questions (batch 2, 11 Dec 2026) —
+   *  practice only, never board/verified. */
+  | 'practice-bank';
 
 /** Cognitive level (Bloom-style, Bangla-first). */
 export type QpgCognitiveLevel =
@@ -232,6 +236,9 @@ export interface QpgChapter {
    *  count, so short/written units report their size here. */
   libraryCount?: number;
   libraryType?: 'mcq' | 'short' | 'written';
+  /** Practice-bank unit (batch 2): pool size is internal metadata
+   *  and is not displayed in the picker UI. */
+  hideCount?: boolean;
 }
 
 export type QpgPrimaryTerm = 'first' | 'second' | 'third';
@@ -611,12 +618,13 @@ export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: st
         verifiedCount: qs.length,
       });
     }
-    return chapters;
+    return [...chapters, ...qpgPracticeChaptersFor(stream, classId, subjectId)];
   }
   if (stream === 'general') {
     return [
       ...qpgAcademicChaptersFor(classId, subjectId),
       ...qpgLibraryChaptersFor(stream, classId, subjectId),
+      ...qpgPracticeChaptersFor(stream, classId, subjectId),
     ];
   }
   if (stream === 'madrasah' || stream === 'technical') {
@@ -788,6 +796,13 @@ export const QPG_SOURCE_OPTIONS: Array<{
     id: 'library-practice',
     nameBn: 'লাইব্রেরি অনুশীলন প্রশ্ন',
     nameEn: 'Library practice questions',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
+    id: 'practice-bank',
+    nameBn: 'অনুশীলন ব্যাংক (চাকরি/ভর্তি)',
+    nameEn: 'Practice bank (Job/Admission)',
     disabled: false,
     disabledReasonBn: '',
   },

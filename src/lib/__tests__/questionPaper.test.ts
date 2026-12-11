@@ -78,10 +78,10 @@ describe('verified pool (MVP content)', () => {
     // Library batch 1 (11 Dec 2026): Madrasah books are real subjects now.
     expect(qpgChaptersFor('madrasah', 'dakhil', 'bangla').length).toBeGreaterThan(0);
     expect(qpgChaptersFor('technical', 'ssc-vocational', 'bangla').length).toBeGreaterThan(0);
-    expect(qpgChaptersFor('general', 'bcs-english', 'english')).toHaveLength(2); // Batch-1 + 46th PYQ
+    expect(qpgChaptersFor('general', 'bcs-english', 'english')).toHaveLength(3); // Batch-1 + 46th PYQ + practice-bank unit (batch 2)
     // Legacy id: pre-rename (30 Nov 2026) drafts/prefills carrying
     // 'honours' still resolve to the same BCS English chapter.
-    expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(2);
+    expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(3);
     // Academic (26 Nov 2026): one chapter per NCTB unit / lesson with verified questions.
     // Classes 3–5 were removed from the platform 27 Nov 2026
     // (owner order) — their chapters are honestly empty now.
@@ -136,11 +136,11 @@ describe('verified pool (MVP content)', () => {
     // CQ (26 Nov 2026): Math gains 1 CQ-only chapter (15 total, 12 CQ
     // across 11 merged + 1 CQ-only); Bangla 1st's 12 CQ all merge into
     // existing chapters (21 total); Physics-depth has no CQ.
-    const c9mat = qpgChaptersFor('general', 'class-9', 'math').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c9mat = qpgChaptersFor('general', 'class-9', 'math').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c9mat).toHaveLength(15);
     expect(c9mat.reduce((a, c) => a + c.verifiedCount, 0)).toBe(22);
     expect(c9mat.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(12);
-    const c9ban1st = qpgChaptersFor('general', 'class-9', 'bangla-1st').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c9ban1st = qpgChaptersFor('general', 'class-9', 'bangla-1st').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c9ban1st).toHaveLength(21);
     expect(c9ban1st.reduce((a, c) => a + c.verifiedCount, 0)).toBe(21);
     expect(c9ban1st.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(12);
@@ -149,35 +149,35 @@ describe('verified pool (MVP content)', () => {
     expect(c9phydepth.reduce((a, c) => a + c.verifiedCount, 0)).toBe(32);
     expect(c9phydepth.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(0);
     // Class 10 shares the Class 9 pool — same chapters, same counts.
-    const c10mat = qpgChaptersFor('general', 'class-10', 'math').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c10mat = qpgChaptersFor('general', 'class-10', 'math').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c10mat).toHaveLength(15);
     expect(c10mat.reduce((a, c) => a + c.verifiedCount, 0)).toBe(22);
     expect(c10mat.map((c) => c.id)).toEqual(c9mat.map((c) => c.id));
     // Class 11 is live now (26 Nov 2026) — 374 questions, 210 chapters.
     // CQ (26 Nov 2026): most CQ chapters are CQ-only (no MCQ chapter
     // matched), so chapter counts grow well past the MCQ chapter count.
-    const c11phy = qpgChaptersFor('general', 'class-11', 'physics').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c11phy = qpgChaptersFor('general', 'class-11', 'physics').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c11phy).toHaveLength(22);
     expect(c11phy.reduce((a, c) => a + c.verifiedCount, 0)).toBe(24);
     expect(c11phy.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(10);
-    const c11isl = qpgChaptersFor('general', 'class-11', 'islamic-history').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c11isl = qpgChaptersFor('general', 'class-11', 'islamic-history').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c11isl).toHaveLength(21);
     expect(c11isl.reduce((a, c) => a + c.verifiedCount, 0)).toBe(20);
     expect(c11isl.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(10);
-    const c11eng = qpgChaptersFor('general', 'class-11', 'english').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c11eng = qpgChaptersFor('general', 'class-11', 'english').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c11eng).toHaveLength(22);
     expect(c11eng.reduce((a, c) => a + c.verifiedCount, 0)).toBe(20);
     expect(c11eng.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(9);
-    const c11che = qpgChaptersFor('general', 'class-11', 'chemistry').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c11che = qpgChaptersFor('general', 'class-11', 'chemistry').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c11che).toHaveLength(17);
     expect(c11che.reduce((a, c) => a + c.verifiedCount, 0)).toBe(24);
     expect(c11che.reduce((a, c) => a + (c.cqVerifiedCount ?? 0), 0)).toBe(10);
     // Class 12 shares the Class 11 pool — same chapters, same counts.
-    const c12phy = qpgChaptersFor('general', 'class-12', 'physics').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c12phy = qpgChaptersFor('general', 'class-12', 'physics').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c12phy).toHaveLength(22);
     expect(c12phy.reduce((a, c) => a + c.verifiedCount, 0)).toBe(24);
     expect(c12phy.map((c) => c.id)).toEqual(c11phy.map((c) => c.id));
-    const c12eng = qpgChaptersFor('general', 'class-12', 'english').filter((c) => !c.id.startsWith('lib-')); // academic subset; library units tested in qpgLibraryBatch1
+    const c12eng = qpgChaptersFor('general', 'class-12', 'english').filter((c) => !c.id.startsWith('lib-') && !c.id.startsWith('practice-')); // academic subset; library/practice units tested in their batch tests
     expect(c12eng).toHaveLength(22);
     expect(c12eng.reduce((a, c) => a + c.verifiedCount, 0)).toBe(20);
   });

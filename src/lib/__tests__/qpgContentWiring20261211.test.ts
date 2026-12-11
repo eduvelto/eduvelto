@@ -45,7 +45,7 @@ describe('46th BCS PYQ wired', () => {
       expect(chapters.every((c) => c.verifiedCount > 0)).toBe(true);
     }
     // English keeps Batch-1 chapter too
-    expect(qpgChaptersFor('general', 'bcs-english', 'english').length).toBe(2);
+    expect(qpgChaptersFor('general', 'bcs-english', 'english').length).toBe(3); // Batch-1 + PYQ + practice-bank (batch 2)
   });
   it('BCS model test sections draw PYQ + batch questions', () => {
     const bcs = qpgModelTests().find((t) => t.examSlug === 'bcs')!;
