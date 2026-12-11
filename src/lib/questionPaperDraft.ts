@@ -54,7 +54,7 @@ export interface QpgDraft {
   savedAt: string;
 }
 
-const STREAMS: QpgStream[] = ['general', 'madrasah', 'job_admission'];
+const STREAMS: QpgStream[] = ['general', 'madrasah', 'technical', 'job_admission'];
 const TERMS: QpgPrimaryTerm[] = ['first', 'second', 'third'];
 const EXAM_KINDS: QpgSecondaryExamKind[] = ['half-yearly', 'annual'];
 const Q_KINDS: QpgSecondaryQKind[] = ['mcq', 'creative', 'combined', 'written'];

@@ -80,6 +80,7 @@ import {
   type PublicBcsPyqQuestion,
 } from './publicBcsPyq';
 import { JOB_RULES_CONFIGS } from './jobExams';
+import { qpgLibraryChaptersFor } from './qpgLibrary';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
 /** Question types a teacher picks per chapter. */
@@ -153,6 +154,9 @@ export type QpgQuestionSource =
   | 'textbook'
   | 'guide'
   | 'teacher-custom'
+  /** Library exam-pack practice questions (batch 1, 11 Dec 2026) —
+   *  original practice, never board/verified. */
+  | 'library-practice'
   /** Verified previous-year exam questions (46th BCS PYQ, wired 11 Dec 2026). */
   | 'pyq';
 
@@ -223,6 +227,11 @@ export interface QpgChapter {
    *  counts separately — a chapter with 5 MCQ + 1 CQ is NOT "6
    *  questions" for either kind. */
   cqVerifiedCount?: number;
+  /** Library unit size (batch 1) — total questions in a library
+   *  type-set unit, whatever its type. verifiedCount stays the MCQ
+   *  count, so short/written units report their size here. */
+  libraryCount?: number;
+  libraryType?: 'mcq' | 'short' | 'written';
 }
 
 export type QpgPrimaryTerm = 'first' | 'second' | 'third';
@@ -238,11 +247,17 @@ export const QPG_SECONDARY_EXAM_KINDS: Array<{ id: QpgSecondaryExamKind; nameBn:
   { id: 'annual', nameBn: 'বার্ষিক পরীক্ষা', nameEn: 'Annual Exam' },
 ];
 
-export type QpgSecondaryQKind = 'mcq' | 'creative' | 'combined' | 'written';
+export type QpgSecondaryQKind = 'mcq' | 'creative' | 'combined' | 'short' | 'written';
 export const QPG_SECONDARY_Q_KINDS: Array<{ id: QpgSecondaryQKind; nameBn: string; nameEn: string }> = [
   { id: 'mcq', nameBn: 'বহুনির্বাচনি (MCQ)', nameEn: 'MCQ' },
   { id: 'creative', nameBn: 'সৃজনশীল (Creative)', nameEn: 'Creative (CQ)' },
   { id: 'combined', nameBn: 'সমন্বিত প্রশ্ন (সৃজনশীল + বহুনির্বাচনি)', nameEn: 'Combined (Creative + MCQ)' },
+  // Library pools (batch 1, 11 Dec 2026) carry real সংক্ষিপ্ত and
+  // রচনামূলক sets for SSC/HSC/Madrasah/Technical — both kinds are
+  // offered for every subject; a subject without such a set honestly
+  // yields 0 with a reason.
+  { id: 'short', nameBn: 'সংক্ষিপ্ত প্রশ্ন', nameEn: 'Short Questions' },
+  { id: 'written', nameBn: 'রচনামূলক (লিখিত)', nameEn: 'Written / Essay' },
 ];
 
 /** Subject-adaptive question kinds (comparison fixes, 26 Nov 2026 —
@@ -261,9 +276,7 @@ export const QPG_WRITTEN_Q_KIND: { id: 'written'; nameBn: string; nameEn: string
 };
 
 export function qpgSecondaryQKindsFor(subjectId: string): Array<{ id: QpgSecondaryQKind; nameBn: string; nameEn: string }> {
-  if (subjectId === 'bangla' || subjectId === 'english') {
-    return [...QPG_SECONDARY_Q_KINDS, QPG_WRITTEN_Q_KIND];
-  }
+  void subjectId;
   return QPG_SECONDARY_Q_KINDS;
 }
 
@@ -277,6 +290,7 @@ export function qpgTypeForQKind(kind: QpgSecondaryQKind): QpgQuestionType | 'all
   if (kind === 'creative') return 'cq';
   if (kind === 'combined') return 'all';
   if (kind === 'written') return 'written';
+  if (kind === 'short') return 'short';
   return 'mcq';
 }
 
@@ -356,7 +370,7 @@ export function isCqQuestion(q: QpgQuestion): boolean {
 /** Marks one question carries: MCQ = 1, CQ = 10 (its parts summed). */
 export function qpgQuestionMarks(q: QpgQuestion): number {
   if (q.type === 'cq') return q.marks ?? 10;
-  return 1;
+  return q.marks ?? 1;
 }
 
 /** Total marks of a question list (MCQ × 1 + CQ × 10). */
@@ -370,7 +384,7 @@ export function qpgQuestionsTotalMarks(questions: readonly QpgQuestion[]): numbe
  *  time freely. */
 export function qpgQuestionsTimeMinutes(questions: readonly QpgQuestion[]): number {
   let minutes = 0;
-  for (const q of questions) minutes += q.type === 'cq' ? 20 : 1;
+  for (const q of questions) minutes += q.type === 'cq' ? 20 : q.type === 'written' ? 15 : q.type === 'short' ? 5 : 1;
   return minutes;
 }
 
@@ -600,7 +614,13 @@ export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: st
     return chapters;
   }
   if (stream === 'general') {
-    return qpgAcademicChaptersFor(classId, subjectId);
+    return [
+      ...qpgAcademicChaptersFor(classId, subjectId),
+      ...qpgLibraryChaptersFor(stream, classId, subjectId),
+    ];
+  }
+  if (stream === 'madrasah' || stream === 'technical') {
+    return qpgLibraryChaptersFor(stream, classId, subjectId);
   }
   return [];
 }
@@ -761,6 +781,13 @@ export const QPG_SOURCE_OPTIONS: Array<{
     id: 'practice-batch',
     nameBn: 'অনুশীলন প্রশ্ন (একাডেমিক)',
     nameEn: 'Practice questions (Academic)',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
+    id: 'library-practice',
+    nameBn: 'লাইব্রেরি অনুশীলন প্রশ্ন',
+    nameEn: 'Library practice questions',
     disabled: false,
     disabledReasonBn: '',
   },
@@ -1007,7 +1034,7 @@ export function loadQpgFlowPrefill(): QpgFlowPrefill | null {
     if (
       typeof parsed !== 'object' ||
       parsed === null ||
-      !['general', 'madrasah', 'job_admission'].includes((parsed as { stream?: unknown }).stream as string) ||
+      !['general', 'madrasah', 'technical', 'job_admission'].includes((parsed as { stream?: unknown }).stream as string) ||
       typeof (parsed as { classId?: unknown }).classId !== 'string' ||
       typeof (parsed as { subjectId?: unknown }).subjectId !== 'string' ||
       !Array.isArray((parsed as { chapterIds?: unknown }).chapterIds)
@@ -1159,6 +1186,22 @@ export function qpgSectionsForQuestions(questions: readonly QpgQuestion[]): QpgP
       type: 'cq',
       questionIds: cq.map((q) => q.id),
       marksPerQuestion: 10,
+    });
+  }
+  const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
+  const extra: Array<{ type: 'short' | 'written'; label: string; marks: number }> = [
+    { type: 'short', label: 'সংক্ষিপ্ত প্রশ্ন', marks: 2 },
+    { type: 'written', label: 'রচনামূলক প্রশ্ন', marks: 5 },
+  ];
+  for (const e of extra) {
+    const qs = questions.filter((q) => q.type === e.type);
+    if (qs.length === 0) continue;
+    sections.push({
+      id: `section-${e.type}`,
+      headingBn: `${letters[sections.length] ?? ''}-বিভাগ: ${e.label}`,
+      type: e.type,
+      questionIds: qs.map((q) => q.id),
+      marksPerQuestion: qs[0].marks ?? e.marks,
     });
   }
   return sections;

@@ -118,6 +118,7 @@ import {
   type QpgReportReason,
 } from '../lib/questionPaperUsage';
 import { loadVerifiedChapterQuestions } from '../lib/questionPaperCache';
+import { isQpgLibraryChapterId, loadQpgLibraryQuestions } from '../lib/qpgLibrary';
 import {
   waitGenProgressClose,
   waitGenProgressPhase,
@@ -487,10 +488,49 @@ export default function QuestionPaperGeneratorPage() {
   // sessionStorage, never re-fetches (see ./questionPaperCache).
   const cachedPool = useMemo(
     () =>
-      chapterIds.flatMap((id) =>
-        loadVerifiedChapterQuestions({ stream, classId, subjectId, chapterId: id }),
-      ),
+      chapterIds
+        .filter((id) => !isQpgLibraryChapterId(id))
+        .flatMap((id) =>
+          loadVerifiedChapterQuestions({ stream, classId, subjectId, chapterId: id }),
+        ),
     [chapterIds, stream, classId, subjectId],
+  );
+  // Library pools (batch 1, 11 Dec 2026): question bodies are static
+  // JSON chunks fetched lazily per subject when a library unit is
+  // selected. Failure is shown honestly, never silently empty.
+  const [libraryPool, setLibraryPool] = useState<QpgQuestion[]>([]);
+  const [libraryLoading, setLibraryLoading] = useState(false);
+  const [libraryError, setLibraryError] = useState('');
+  const libraryChapterKey = chapterIds.filter(isQpgLibraryChapterId).join(',');
+  useEffect(() => {
+    if (!libraryChapterKey) {
+      setLibraryPool([]);
+      setLibraryError('');
+      return;
+    }
+    let cancelled = false;
+    setLibraryLoading(true);
+    loadQpgLibraryQuestions(libraryChapterKey.split(','))
+      .then((qs) => {
+        if (cancelled) return;
+        setLibraryPool(qs);
+        setLibraryError('');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setLibraryPool([]);
+        setLibraryError('লাইব্রেরি প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setLibraryLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [libraryChapterKey]);
+  const selectionPool = useMemo(
+    () => [...cachedPool, ...libraryPool],
+    [cachedPool, libraryPool],
   );
   const selection = useMemo(
     () =>
@@ -505,14 +545,14 @@ export default function QuestionPaperGeneratorPage() {
           // picks are the per-question checkboxes (selectedIds).
           // Requesting an arbitrary large number here would print
           // a bogus "shortfall" message.
-          count: cachedPool.length,
+          count: selectionPool.length,
           source: sourceFilter,
           cognitiveLevel: cognitiveFilter,
           nature: natureFilter,
         },
-        cachedPool,
+        selectionPool,
       ),
-    [chapterIds, topicIds, exerciseIds, qType, cachedPool, sourceFilter, cognitiveFilter, natureFilter, difficultyFilter],
+    [chapterIds, topicIds, exerciseIds, qType, selectionPool, sourceFilter, cognitiveFilter, natureFilter, difficultyFilter],
   );
   const availableQuestions = selection.questions;
   // Pattern 3 — one-click generation: whenever the available list
@@ -566,8 +606,12 @@ export default function QuestionPaperGeneratorPage() {
       setSubjectId('english');
       setChapterIds(['bcs-english-batch1']);
     } else if (s === 'madrasah') {
-      setClassId('ebtedayi');
-      setSubjectId('quran');
+      setClassId('dakhil');
+      setSubjectId('bangla');
+      setChapterIds([]);
+    } else if (s === 'technical') {
+      setClassId('ssc-vocational');
+      setSubjectId('bangla');
       setChapterIds([]);
     }
     setTopicIds([]);
@@ -1899,6 +1943,10 @@ export default function QuestionPaperGeneratorPage() {
                       সব বাতিল
                     </Button>
                   </p>
+                  {libraryLoading ? (
+                    <AlertBox tone="info">লাইব্রেরি প্রশ্ন লোড হচ্ছে…</AlertBox>
+                  ) : null}
+                  {libraryError ? <AlertBox tone="error">{libraryError}</AlertBox> : null}
                   {chapters.map((ch) => (
                     <div
                       key={ch.id}
@@ -1913,10 +1961,10 @@ export default function QuestionPaperGeneratorPage() {
                           checked={chapterIds.includes(ch.id)}
                           onChange={() => toggleChapter(ch.id)}
                         />{' '}
-                        <strong>{ch.nameBn}</strong> — {ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} {ch.verifiedCount}টি প্রশ্ন
-                        {(ch.cqVerifiedCount ?? 0) > 0
-                          ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)`
-                          : ''}
+                        <strong>{ch.nameBn}</strong>
+                        {isQpgLibraryChapterId(ch.id)
+                          ? ' — লাইব্রেরি অনুশীলন'
+                          : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
                       <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>{ch.sourceNoteBn}</div>
                       {ch.topics.length > 0 ? (
@@ -1932,7 +1980,7 @@ export default function QuestionPaperGeneratorPage() {
                                 size="sm"
                                 onClick={() => setTopicIds(toggleIn(topicIds, t.id))}
                               >
-                                {t.nameBn} ({t.verifiedCount})
+                                {isQpgLibraryChapterId(ch.id) ? t.nameBn : `${t.nameBn} (${t.verifiedCount})`}
                               </Button>
                             ))}
                           </div>

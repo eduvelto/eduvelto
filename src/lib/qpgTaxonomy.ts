@@ -9,7 +9,7 @@
 // module, so existing questionPaper imports keep working.
 
 /** Streams: General (NCTB Class 3–12 & BCS English), Madrasah, Job & Admission Coaching. */
-export type QpgStream = 'general' | 'madrasah' | 'job_admission';
+export type QpgStream = 'general' | 'madrasah' | 'technical' | 'job_admission';
 
 export interface QpgClassLevel {
   id: string;
@@ -26,6 +26,7 @@ export interface QpgSubject {
 export const QPG_STREAMS: Array<{ id: QpgStream; nameBn: string; nameEn: string }> = [
   { id: 'general', nameBn: 'সাধারণ (NCTB)', nameEn: 'General (NCTB)' },
   { id: 'madrasah', nameBn: 'মাদ্রাসা', nameEn: 'Madrasah' },
+  { id: 'technical', nameBn: 'কারিগরি', nameEn: 'Technical' },
   { id: 'job_admission', nameBn: 'চাকরি ও ভর্তি কোচিং', nameEn: 'Job & Admission Coaching' },
 ];
 
@@ -50,6 +51,14 @@ export const QPG_MADRASAH_LEVELS: QpgClassLevel[] = [
   { id: 'ebtedayi', nameBn: 'ইবতেদায়ী', nameEn: 'Ebtedayi' },
   { id: 'dakhil', nameBn: 'দাখিল', nameEn: 'Dakhil' },
   { id: 'alim', nameBn: 'আলিম', nameEn: 'Alim' },
+  { id: 'fazil', nameBn: 'ফাজিল', nameEn: 'Fazil' },
+  { id: 'kamil', nameBn: 'কামিল', nameEn: 'Kamil' },
+];
+
+export const QPG_TECHNICAL_LEVELS: QpgClassLevel[] = [
+  { id: 'ssc-vocational', nameBn: 'SSC (ভোকেশনাল)', nameEn: 'SSC (Vocational)' },
+  { id: 'hsc-vocational', nameBn: 'HSC (ভোকেশনাল)', nameEn: 'HSC (Vocational)' },
+  { id: 'bmt', nameBn: 'HSC (বিএমটি)', nameEn: 'HSC (BMT)' },
 ];
 
 /** Standard NCTB subject names per class band. These are subject
@@ -75,6 +84,9 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
     { id: 'science-depth', nameBn: 'বিজ্ঞান (গভীর অনুশীলন)', nameEn: 'Science (Depth)' },
     { id: 'agriculture', nameBn: 'কৃষিশিক্ষা', nameEn: 'Agriculture' },
     { id: 'home-science', nameBn: 'গার্হস্থ্য বিজ্ঞান', nameEn: 'Home Science' },
+    { id: 'religion-hindu', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (হিন্দু)', nameEn: 'Religion (Hindu)' },
+    { id: 'religion-buddhist', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (বৌদ্ধ)', nameEn: 'Religion (Buddhist)' },
+    { id: 'religion-christian', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (খ্রিস্টান)', nameEn: 'Religion (Christian)' },
   ],
   '9-10': [
     // Class 9 verified subjects (26 Nov 2026) — 557 questions, 323
@@ -111,6 +123,10 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
     { id: 'history', nameBn: 'ইতিহাস', nameEn: 'History' },
     { id: 'economics', nameBn: 'অর্থনীতি', nameEn: 'Economics' },
     { id: 'geography', nameBn: 'ভূগোল ও পরিবেশ', nameEn: 'Geography and Environment' },
+    { id: 'home-science', nameBn: 'গার্হস্থ্য বিজ্ঞান', nameEn: 'Home Science' },
+    { id: 'religion-hindu', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (হিন্দু)', nameEn: 'Religion (Hindu)' },
+    { id: 'religion-buddhist', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (বৌদ্ধ)', nameEn: 'Religion (Buddhist)' },
+    { id: 'religion-christian', nameBn: 'ধর্ম ও নৈতিক শিক্ষা (খ্রিস্টান)', nameEn: 'Religion (Christian)' },
   ],
   '11-12': [
     // Class 11 verified subjects (26 Nov 2026) — 374 questions, 210
@@ -138,6 +154,9 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
     { id: 'logic', nameBn: 'যুক্তিবিদ্যা', nameEn: 'Logic' },
     { id: 'psychology', nameBn: 'মনোবিজ্ঞান', nameEn: 'Psychology' },
     { id: 'statistics', nameBn: 'পরিসংখ্যান', nameEn: 'Statistics' },
+    { id: 'sociology', nameBn: 'সমাজবিজ্ঞান', nameEn: 'Sociology' },
+    { id: 'business-org', nameBn: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা', nameEn: 'Business Organization and Management' },
+    { id: 'production-mgmt', nameBn: 'উৎপাদন ব্যবস্থাপনা ও বিপণন', nameEn: 'Production Management and Marketing' },
   ],
   // BCS track subjects = the 10 verified 46th BCS PYQ subjects
   // (wired 11 Dec 2026) + Batch-1 English. 'math' is the legacy id
@@ -156,14 +175,131 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
   ],
 };
 
-const MADRASAH_SUBJECTS: QpgSubject[] = [
-  { id: 'quran', nameBn: 'কুরআন মাজিদ', nameEn: 'Quran Majid' },
-  { id: 'arabic', nameBn: 'আরবি', nameEn: 'Arabic' },
-  { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
-  { id: 'english', nameBn: 'English', nameEn: 'English' },
-  { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
-  { id: 'fiqh', nameBn: 'ফিকহ', nameEn: 'Fiqh' },
-];
+// Library book subjects per level (11 Dec 2026 batch 1) — names from
+// the library exam packs; chaptersFor() is the coverage truth.
+const LIBRARY_SUBJECTS_BY_LEVEL: Record<string, QpgSubject[]> = {
+  "madrasah:alim": [
+    { id: "arabic-1st-paper", nameBn: "আরবি ১ম পত্র", nameEn: "আরবি ১ম পত্র" },
+    { id: "arabic-2nd-paper", nameBn: "আরবি ২য় পত্র", nameEn: "আরবি ২য় পত্র" },
+    { id: "balaghat-mantik", nameBn: "বালাগাত ও মানতিক", nameEn: "বালাগাত ও মানতিক" },
+    { id: "bangla", nameBn: "বাংলা ১ম ও ২য় পত্র", nameEn: "বাংলা ১ম ও ২য় পত্র" },
+    { id: "economics", nameBn: "অর্থনীতি (ঐচ্ছিক) (Economics (Optional))", nameEn: "অর্থনীতি (ঐচ্ছিক) (Economics (Optional))" },
+    { id: "english", nameBn: "ইংরেজি ১ম ও ২য় পত্র", nameEn: "ইংরেজি ১ম ও ২য় পত্র" },
+    { id: "fiqh-1st-paper", nameBn: "আল ফিকহ ১ম পত্র", nameEn: "আল ফিকহ ১ম পত্র" },
+    { id: "fiqh-2nd-paper", nameBn: "আল ফিকহ ২য় পত্র", nameEn: "আল ফিকহ ২য় পত্র" },
+    { id: "hadith-usulul-hadith", nameBn: "হাদিস ও উসুলুল হাদিস", nameEn: "হাদিস ও উসুলুল হাদিস" },
+    { id: "ict", nameBn: "তথ্য ও যোগাযোগ প্রযুক্তি", nameEn: "তথ্য ও যোগাযোগ প্রযুক্তি" },
+    { id: "islamic-history", nameBn: "ইসলামের ইতিহাস", nameEn: "ইসলামের ইতিহাস" },
+    { id: "ulumul-quran", nameBn: "উলুমুল কুরআন", nameEn: "উলুমুল কুরআন" },
+  ],
+  "madrasah:dakhil": [
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "আকাইদ ও ফিকহ" },
+    { id: "arabic-1st-paper", nameBn: "আরবি ১ম পত্র", nameEn: "আরবি ১ম পত্র" },
+    { id: "arabic-2nd-paper", nameBn: "আরবি ২য় পত্র", nameEn: "আরবি ২য় পত্র" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "বাংলা" },
+    { id: "english", nameBn: "ইংরেজি", nameEn: "ইংরেজি" },
+    { id: "hadith-sharif", nameBn: "হাদিস শরিফ", nameEn: "হাদিস শরিফ" },
+    { id: "islamic-history", nameBn: "ইসলামের ইতিহাস", nameEn: "ইসলামের ইতিহাস" },
+    { id: "mathematics", nameBn: "গণিত", nameEn: "গণিত" },
+    { id: "quran-majid-tajweed", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "কুরআন মাজিদ ও তাজভিদ" },
+    { id: "science-ict", nameBn: "বিজ্ঞান ও তথ্য ও যোগাযোগ প্রযুক্তি", nameEn: "বিজ্ঞান ও তথ্য ও যোগাযোগ প্রযুক্তি" },
+  ],
+  "madrasah:fazil": [
+    { id: "arabic-literature", nameBn: "আরবি সাহিত্য", nameEn: "আরবি সাহিত্য" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "বাংলা" },
+    { id: "fiqh-usulul-fiqh", nameBn: "ফিকহ ও উসুলুল ফিকহ", nameEn: "ফিকহ ও উসুলুল ফিকহ" },
+    { id: "hadith-usulul-hadith", nameBn: "হাদিস ও উসুলুল হাদিস", nameEn: "হাদিস ও উসুলুল হাদিস" },
+    { id: "islamic-creed-aqaid", nameBn: "ইসলামি আকিদা (Islamic Creed (Al-Aqaidatul Islamiyyah))", nameEn: "ইসলামি আকিদা (Islamic Creed (Al-Aqaidatul Islamiyyah))" },
+    { id: "islamic-history-culture", nameBn: "ইসলামের ইতিহাস ও সংস্কৃতি", nameEn: "ইসলামের ইতিহাস ও সংস্কৃতি" },
+    { id: "quranic-sciences-tafsir", nameBn: "কুরআনিক বিজ্ঞান ও তাফসির (Quranic Sciences & Tafsir (Ulumul Quran))", nameEn: "কুরআনিক বিজ্ঞান ও তাফসির (Quranic Sciences & Tafsir (Ulumul Quran))" },
+  ],
+  "madrasah:kamil": [
+    { id: "arabic-literature", nameBn: "আরবি সাহিত্য", nameEn: "আরবি সাহিত্য" },
+    { id: "dawah", nameBn: "দাওয়াহ", nameEn: "দাওয়াহ" },
+    { id: "fiqh-islamic-studies", nameBn: "ফিকহ ও ইসলামি অধ্যয়ন", nameEn: "ফিকহ ও ইসলামি অধ্যয়ন" },
+    { id: "hadith", nameBn: "হাদিস", nameEn: "হাদিস" },
+    { id: "islamic-philosophy", nameBn: "ইসলামি দর্শন", nameEn: "ইসলামি দর্শন" },
+    { id: "quranic-sciences", nameBn: "কুরআনিক বিজ্ঞান", nameEn: "কুরআনিক বিজ্ঞান" },
+  ],
+  "technical:bmt": [
+    { id: "accounting", nameBn: "হিসাববিজ্ঞান", nameEn: "হিসাববিজ্ঞান" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "বাংলা" },
+    { id: "business-organization-and-management", nameBn: "ব্যবসায় সংগঠন ও ব্যবস্থাপনা", nameEn: "ব্যবসায় সংগঠন ও ব্যবস্থাপনা" },
+    { id: "computer-applications", nameBn: "কম্পিউটার অ্যাপ্লিকেশন", nameEn: "কম্পিউটার অ্যাপ্লিকেশন" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "entrepreneurship-and-self-employment", nameBn: "উদ্যোক্তা ও আত্মকর্মসংস্থান", nameEn: "উদ্যোক্তা ও আত্মকর্মসংস্থান" },
+    { id: "finance-banking-and-insurance", nameBn: "ফিন্যান্স, ব্যাংকিং ও বিমা", nameEn: "ফিন্যান্স, ব্যাংকিং ও বিমা" },
+    { id: "production-management-and-marketing", nameBn: "উৎপাদন ব্যবস্থাপনা ও বিপণন", nameEn: "উৎপাদন ব্যবস্থাপনা ও বিপণন" },
+  ],
+  "technical:hsc-vocational": [
+    { id: "bangla", nameBn: "বাংলা", nameEn: "বাংলা" },
+    { id: "chemistry", nameBn: "রসায়ন", nameEn: "রসায়ন" },
+    { id: "civil-construction", nameBn: "সিভিল কনস্ট্রাকশন", nameEn: "সিভিল কনস্ট্রাকশন" },
+    { id: "computer-and-information-technology", nameBn: "কম্পিউটার ও তথ্যপ্রযুক্তি", nameEn: "কম্পিউটার ও তথ্যপ্রযুক্তি" },
+    { id: "computer-application", nameBn: "কম্পিউটার অ্যাপ্লিকেশন", nameEn: "কম্পিউটার অ্যাপ্লিকেশন" },
+    { id: "electrical-maintenance-works", nameBn: "ইলেকট্রিক্যাল মেইনটেন্যান্স ওয়ার্কস", nameEn: "ইলেকট্রিক্যাল মেইনটেন্যান্স ওয়ার্কস" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "general-mechanics", nameBn: "জেনারেল মেকানিক্স", nameEn: "জেনারেল মেকানিক্স" },
+    { id: "mathematics", nameBn: "গণিত", nameEn: "গণিত" },
+    { id: "physics", nameBn: "পদার্থবিজ্ঞান", nameEn: "পদার্থবিজ্ঞান" },
+    { id: "refrigeration-and-air-conditioning", nameBn: "রেফ্রিজারেশন অ্যান্ড এয়ার কন্ডিশনিং", nameEn: "রেফ্রিজারেশন অ্যান্ড এয়ার কন্ডিশনিং" },
+  ],
+  "technical:ssc-vocational": [
+    { id: "agro-based-food", nameBn: "এগ্রোবেইজড ফুড", nameEn: "এগ্রোবেইজড ফুড" },
+    { id: "apparel-manufacturing-basics", nameBn: "এপারেল ম্যানুফেকচারিং বেসিকস", nameEn: "এপারেল ম্যানুফেকচারিং বেসিকস" },
+    { id: "architectural-drafting-with-cad", nameBn: "আর্কিটেকচারাল ড্রাফটিং উইথ ক্যাড", nameEn: "আর্কিটেকচারাল ড্রাফটিং উইথ ক্যাড" },
+    { id: "automobile-and-auto-electric-basics", nameBn: "অটোমোবাইল অ্যান্ড অটো-ইলেকট্রিক বেসিকস", nameEn: "অটোমোবাইল অ্যান্ড অটো-ইলেকট্রিক বেসিকস" },
+    { id: "automotive", nameBn: "অটোমোটিভ", nameEn: "অটোমোটিভ" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "বাংলা" },
+    { id: "bangladesh-and-global-studies", nameBn: "বাংলাদেশ ও বিশ্বপরিচয়", nameEn: "বাংলাদেশ ও বিশ্বপরিচয়" },
+    { id: "bee-keeping", nameBn: "বি কিপিং", nameEn: "বি কিপিং" },
+    { id: "building-maintenance", nameBn: "বিল্ডিং মেইনটেন্যান্স", nameEn: "বিল্ডিং মেইনটেন্যান্স" },
+    { id: "carpentry", nameBn: "কার্পেন্ট্রি", nameEn: "কার্পেন্ট্রি" },
+    { id: "chemistry", nameBn: "রসায়ন", nameEn: "রসায়ন" },
+    { id: "civil-construction", nameBn: "সিভিল কনস্ট্রাকশন", nameEn: "সিভিল কনস্ট্রাকশন" },
+    { id: "civil-construction-and-safety", nameBn: "সিভিল কন্সট্রাকশন অ্যান্ড সেফটি", nameEn: "সিভিল কন্সট্রাকশন অ্যান্ড সেফটি" },
+    { id: "civil-drafting-with-cad", nameBn: "সিভিল ড্রাফটিং উইথ ক্যাড", nameEn: "সিভিল ড্রাফটিং উইথ ক্যাড" },
+    { id: "computer-and-information-technology", nameBn: "কম্পিউটার ও তথ্যপ্রযুক্তি", nameEn: "কম্পিউটার ও তথ্যপ্রযুক্তি" },
+    { id: "computer-application", nameBn: "কম্পিউটার অ্যাপ্লিকেশন", nameEn: "কম্পিউটার অ্যাপ্লিকেশন" },
+    { id: "dairy", nameBn: "ডেইরি", nameEn: "ডেইরি" },
+    { id: "dress-making", nameBn: "ড্রেস মেকিং", nameEn: "ড্রেস মেকিং" },
+    { id: "dyeing-printing-and-finishing", nameBn: "ডাইং, প্রিন্টিং অ্যান্ড ফিনিশিং", nameEn: "ডাইং, প্রিন্টিং অ্যান্ড ফিনিশিং" },
+    { id: "electrical-maintenance-works", nameBn: "ইলেকট্রিক্যাল মেইনটেন্যান্স ওয়ার্কস", nameEn: "ইলেকট্রিক্যাল মেইনটেন্যান্স ওয়ার্কস" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "farm-machinery", nameBn: "ফার্ম মেশিনারি", nameEn: "ফার্ম মেশিনারি" },
+    { id: "fish-culture-and-breeding", nameBn: "ফিস কালচার অ্যান্ড ব্রিডিং", nameEn: "ফিস কালচার অ্যান্ড ব্রিডিং" },
+    { id: "food-processing-and-preservation", nameBn: "ফুড প্রসেসিং অ্যান্ড প্রিজারভেশন", nameEn: "ফুড প্রসেসিং অ্যান্ড প্রিজারভেশন" },
+    { id: "fruit-and-vegetable-cultivation", nameBn: "ফুট অ্যান্ড ভেজিটেবল কাল্টিভেশন", nameEn: "ফুট অ্যান্ড ভেজিটেবল কাল্টিভেশন" },
+    { id: "garment-finishing", nameBn: "গার্মেন্ট ফিনিশিং", nameEn: "গার্মেন্ট ফিনিশিং" },
+    { id: "general-electrical-works", nameBn: "জেনারেল ইলেকট্রিক্যাল ওয়ার্কস", nameEn: "জেনারেল ইলেকট্রিক্যাল ওয়ার্কস" },
+    { id: "general-electronics", nameBn: "জেনারেল ইলেকট্রনিক্স", nameEn: "জেনারেল ইলেকট্রনিক্স" },
+    { id: "general-mechanics", nameBn: "জেনারেল মেকানিক্স", nameEn: "জেনারেল মেকানিক্স" },
+    { id: "horticulture", nameBn: "হর্টিকালচার", nameEn: "হর্টিকালচার" },
+    { id: "it-support-and-iot-basics", nameBn: "আইটি সাপোর্ট অ্যান্ড আইওটি বেসিকস", nameEn: "আইটি সাপোর্ট অ্যান্ড আইওটি বেসিকস" },
+    { id: "knitting", nameBn: "নিটিং", nameEn: "নিটিং" },
+    { id: "leather-goods", nameBn: "লেদার গুডস", nameEn: "লেদার গুডস" },
+    { id: "livestock-rearing-and-farming", nameBn: "লাইভস্টক রিয়ারিং অ্যান্ড ফার্মিং", nameEn: "লাইভস্টক রিয়ারিং অ্যান্ড ফার্মিং" },
+    { id: "machine-operation-basics", nameBn: "মেশিন অপারেশন বেসিকস", nameEn: "মেশিন অপারেশন বেসিকস" },
+    { id: "machine-tools-operation", nameBn: "মেশিন টুলস অপারেশন", nameEn: "মেশিন টুলস অপারেশন" },
+    { id: "masonry", nameBn: "মেসনরি", nameEn: "মেসনরি" },
+    { id: "mathematics", nameBn: "গণিত", nameEn: "গণিত" },
+    { id: "mechanical-drafting-with-cad", nameBn: "মেকানিক্যাল ড্রাফটিং উইথ ক্যাড", nameEn: "মেকানিক্যাল ড্রাফটিং উইথ ক্যাড" },
+    { id: "painting", nameBn: "পেইন্টিং", nameEn: "পেইন্টিং" },
+    { id: "patient-care-technique", nameBn: "পেশেন্ট কেয়ার টেকনিক", nameEn: "পেশেন্ট কেয়ার টেকনিক" },
+    { id: "physics", nameBn: "পদার্থবিজ্ঞান", nameEn: "পদার্থবিজ্ঞান" },
+    { id: "plumbing-and-pipe-fitting", nameBn: "প্লাম্বিং অ্যান্ড পাইপ ফিটিং", nameEn: "প্লাম্বিং অ্যান্ড পাইপ ফিটিং" },
+    { id: "poultry-rearing-and-farming", nameBn: "পোল্ট্রি রিয়ারিং অ্যান্ড ফার্মিং", nameEn: "পোল্ট্রি রিয়ারিং অ্যান্ড ফার্মিং" },
+    { id: "refrigeration-and-air-conditioning", nameBn: "রেফ্রিজারেশন অ্যান্ড এয়ার কন্ডিশনিং", nameEn: "রেফ্রিজারেশন অ্যান্ড এয়ার কন্ডিশনিং" },
+    { id: "religion-and-moral-education", nameBn: "ধর্ম ও নৈতিক শিক্ষা — ইসলাম", nameEn: "ধর্ম ও নৈতিক শিক্ষা — ইসলাম" },
+    { id: "secretarial-science", nameBn: "সেক্রেটারিয়াল সায়েন্স", nameEn: "সেক্রেটারিয়াল সায়েন্স" },
+    { id: "self-employment-and-business-ventures", nameBn: "আত্মকর্মসংস্থান ও ব্যবসায় উদ্যোগ", nameEn: "আত্মকর্মসংস্থান ও ব্যবসায় উদ্যোগ" },
+    { id: "shrimp-culture-and-breeding", nameBn: "শ্রীম্প কালচার অ্যান্ড ব্রিডিং", nameEn: "শ্রীম্প কালচার অ্যান্ড ব্রিডিং" },
+    { id: "tourism-and-hospitality", nameBn: "ট্যুরিজম অ্যান্ড হসপিটালিটি", nameEn: "ট্যুরিজম অ্যান্ড হসপিটালিটি" },
+    { id: "weaving", nameBn: "উইভিং", nameEn: "উইভিং" },
+    { id: "welding-and-fabrication", nameBn: "ওয়েল্ডিং অ্যান্ড ফেব্রিকেশন", nameEn: "ওয়েল্ডিং অ্যান্ড ফেব্রিকেশন" },
+    { id: "wood-working", nameBn: "উড ওয়ার্কিং", nameEn: "উড ওয়ার্কিং" },
+  ],
+};
 
 /** Map a stored QPG classId to its current id. Only the pre-rename
  *  'honours' id maps anywhere (to 'bcs-english', 30 Nov 2026); every
@@ -200,6 +336,7 @@ export function qpgLevelFor(stream: QpgStream, classId: string): QpgLevel {
   if (stream === 'madrasah') {
     return classId === 'ebtedayi' ? 'primary' : 'secondary';
   }
+  if (stream === 'technical') return 'secondary';
   if (normalizeQpgClassId(classId) === 'bcs-english') return 'tertiary';
   return 'secondary'; // general stream is Class 6+ only now
 }
@@ -207,11 +344,14 @@ export function qpgLevelFor(stream: QpgStream, classId: string): QpgLevel {
 export function qpgClassesFor(stream: QpgStream): QpgClassLevel[] {
   if (stream === 'general') return QPG_GENERAL_CLASSES;
   if (stream === 'madrasah') return QPG_MADRASAH_LEVELS;
+  if (stream === 'technical') return QPG_TECHNICAL_LEVELS;
   return []; // job_admission uses exam presets, not classes.
 }
 
 export function qpgSubjectsFor(stream: QpgStream, classId: string): QpgSubject[] {
   if (stream === 'general') return GENERAL_SUBJECTS_BY_BAND[generalBand(classId)] ?? [];
-  if (stream === 'madrasah') return MADRASAH_SUBJECTS;
+  if (stream === 'madrasah' || stream === 'technical') {
+    return LIBRARY_SUBJECTS_BY_LEVEL[`${stream}:${classId}`] ?? [];
+  }
   return [];
 }

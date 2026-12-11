@@ -201,9 +201,14 @@ describe('subject-adaptive question types (A4)', () => {
     expect(banglaKinds.find((k) => k.id === 'written')?.nameBn).toContain('রচনামূলক');
   });
 
-  it('does not offer written for Math / Science subjects', () => {
+  it('offers short + written for every subject (library pools, batch 1)', () => {
+    // 11 Dec 2026: library short/broad sets exist for Math/Science
+    // too, so both kinds are offered for all subjects; a subject
+    // without such a set honestly yields 0 with a reason.
     for (const subjectId of ['math', 'general-science', 'physics']) {
-      expect(qpgSecondaryQKindsFor(subjectId).map((k) => k.id)).not.toContain('written');
+      const kinds = qpgSecondaryQKindsFor(subjectId).map((k) => k.id);
+      expect(kinds).toContain('short');
+      expect(kinds).toContain('written');
     }
   });
 
