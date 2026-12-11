@@ -38,6 +38,7 @@ import {
   getDocs,
   limit,
   query,
+  serverTimestamp,
   setDoc,
   Timestamp,
   updateDoc,
@@ -46,7 +47,8 @@ import {
 } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { circularFromStored, type JobCircular } from '../src/lib/jobCirculars';
+import { circularFromStored, validateCircular, type JobCircular } from '../src/lib/jobCirculars';
+import { formToStored } from '../src/lib/jobAdminCirculars';
 import { buildCalendarEvents } from '../src/lib/jobCalendar';
 import { deriveJobNotifications } from '../src/lib/jobNotifications';
 
@@ -100,6 +102,7 @@ async function seed() {
     for (const [uid, role] of [
       ['student-1', 'student'],
       ['moderator-1', 'moderator'],
+      ['admin-1', 'admin'],
     ] as const) {
       await setDoc(doc(db, 'users', uid), {
         displayName: uid,
@@ -222,6 +225,45 @@ describe('Step 14 circulars write rules (r3–r8)', () => {
   it('r8: delete is denied for moderator and student alike (no delete rule by design)', async () => {
     await assertFails(deleteDoc(doc(asModerator(), 'circulars', 'circ-bcs-verified')));
     await assertFails(deleteDoc(doc(asStudent(), 'circulars', 'circ-bcs-verified')));
+  });
+
+  // Save regression (11 Dec 2026): the admin form's exact create
+  // payload — formToStored with serverTimestamp() createdAt /
+  // updatedAt and null optional fields (BIAM draft) — must pass
+  // BOTH the client rules-mirror validator and the real rules
+  // as an admin. Live, every save failed client-side before
+  // setDoc because validateCircular rejected the sentinel.
+  it('r9: an admin creates a circular with the exact form payload', async () => {
+    const dhaka = (y: number, m: number, d: number, h = 12, min = 0) =>
+      Date.UTC(y, m - 1, d, h - 6, min, 0);
+    const data = formToStored(
+      {
+        examSlug: 'autonomous',
+        postTitleBn: 'বিয়াম ফাউন্ডেশন — অধ্যক্ষ, সহকারী শিক্ষক ও কর্মচারী (৬৫ পদ)',
+        postTitleEn: 'BIAM Foundation — Principals, Assistant Teachers and Staff (65 posts)',
+        circularNumber: '05.05.0000.000.004.06.0041.25-382',
+        publishedDateMillis: null,
+        applicationStartDateMillis: dhaka(2026, 12, 1, 10, 0),
+        applicationDeadlineMillis: dhaka(2026, 12, 24, 17, 0),
+        deadlinePrecision: 'datetime',
+        totalPosts: 65,
+        eligibilitySummaryBn: 'পদভেদে স্নাতক/স্নাতকোত্তর/ফাজিল/ডিপ্লোমা; তৃতীয় বিভাগ/শ্রেণি নয়।',
+        eligibilitySummaryEn: "Bachelor's/Master's/Fazil/diploma by post, no 3rd division/class.",
+        officialUrl: 'https://students.bd/en/job/biam-foundation-job-circular-2026-apply-online-2',
+        applyUrl: 'https://biam.teletalk.com.bd',
+        copyStatus: 'link-only',
+        copyTextExcerpt: null,
+        examDateMillis: null,
+      },
+      'admin-1',
+      serverTimestamp(),
+    );
+    expect(validateCircular(data, 'circ-r9')).toEqual([]);
+    const db = env.authenticatedContext('admin-1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'circulars', 'circ-r9'), data));
+    const snap = await assertSucceeds(getDoc(doc(db, 'circulars', 'circ-r9')));
+    expect(snap.data()?.reviewStatus).toBe('draft');
+    expect(snap.data()?.createdAt).toBeDefined();
   });
 });
 

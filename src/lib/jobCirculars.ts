@@ -305,6 +305,24 @@ function isNonEmptyString(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+/** A pre-write serverTimestamp() sentinel. This module stays
+ * Firestore-free, so the sentinel is recognised by shape: the
+ * SDK's ServerTimestampFieldValue carries only
+ * `_methodName: 'serverTimestamp'` (verified firebase 11.10).
+ * It can never appear in a STORED doc — Firestore resolves it
+ * to a real Timestamp on write — so accepting it here only
+ * affects pre-write validation of create/update payloads.
+ * Without this, validateCircular flagged its own payload's
+ * createdAt/updatedAt and every admin circular save threw
+ * before setDoc (live bug, 11 Dec 2026). */
+function isServerTimestampSentinel(v: unknown): boolean {
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    (v as { _methodName?: unknown })._methodName === 'serverTimestamp'
+  );
+}
+
 function isNullableString(v: unknown): v is string | null {
   return v === null || typeof v === 'string';
 }
@@ -343,7 +361,12 @@ export function validateCircular(data: Record<string, unknown>, docId: string): 
     problems.push(`${label}: totalPosts must be a non-negative integer or null`);
   }
   for (const f of ['publishedDate', 'applicationDeadline', 'verifiedAt', 'examDate', 'applicationStartDate', 'createdAt', 'updatedAt']) {
-    if (data[f] !== null && data[f] !== undefined && circularTimestampToMillis(data[f]) === null) {
+    if (
+      data[f] !== null &&
+      data[f] !== undefined &&
+      !isServerTimestampSentinel(data[f]) &&
+      circularTimestampToMillis(data[f]) === null
+    ) {
       problems.push(`${label}: ${f} must be a timestamp or null`);
     }
   }

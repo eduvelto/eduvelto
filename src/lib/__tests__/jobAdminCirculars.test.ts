@@ -6,11 +6,13 @@
 // by the emulator rules suite (rules-step15-admin.test.ts), not here.
 
 import { describe, expect, it } from 'vitest';
+import { serverTimestamp } from 'firebase/firestore';
 import {
   canApproveCircular,
   circularDedupeKey,
   diffSensitiveCircularFields,
   findDuplicateCirculars,
+  formToStored,
   validateCircularForm,
   type CircularFormData,
 } from '../jobAdminCirculars';
@@ -18,6 +20,7 @@ import {
   emptyVerificationChecklist,
   firstBlockingChecklistItem,
   isVerificationChecklistComplete,
+  validateCircular,
   type JobCircular,
   type VerificationChecklist,
 } from '../jobCirculars';
@@ -275,5 +278,44 @@ describe('admin circular create route parity', () => {
       'utf8',
     );
     expect(page).toContain("const isNew = !circularId || circularId === 'new';");
+  });
+});
+
+describe('create payload passes the rules-mirror validator (save regression, 11 Dec 2026)', () => {
+  // Live bug: every Save on /admin/jobs/circulars/new failed with
+  // the generic error and nothing was written. createAdminCircular
+  // builds the payload with serverTimestamp() for createdAt /
+  // updatedAt, then pre-validates it with validateCircular —
+  // whose timestamp check only understood stored Timestamps /
+  // Dates / millis, so it flagged its own sentinel
+  // ("createdAt must be a timestamp or null") and threw before
+  // setDoc. The rules were never reached. Pin the exact payload
+  // shape the form sends (BIAM draft, optional fields empty).
+  it('BIAM create payload with serverTimestamp() validates clean', () => {
+    const form = makeForm({
+      examSlug: 'autonomous',
+      postTitleBn: 'বিয়াম ফাউন্ডেশন — অধ্যক্ষ, সহকারী শিক্ষক ও কর্মচারী (৬৫ পদ)',
+      postTitleEn: 'BIAM Foundation — Principals, Assistant Teachers and Staff (65 posts)',
+      circularNumber: '05.05.0000.000.004.06.0041.25-382',
+      publishedDateMillis: null,
+      applicationStartDateMillis: dhaka(2026, 12, 1, 10, 0),
+      applicationDeadlineMillis: dhaka(2026, 12, 24, 17, 0),
+      deadlinePrecision: 'datetime',
+      totalPosts: 65,
+      eligibilitySummaryBn: 'পদভেদে স্নাতক/স্নাতকোত্তর/ফাজিল/ডিপ্লোমা; তৃতীয় বিভাগ/শ্রেণি নয়।',
+      eligibilitySummaryEn: "Bachelor's/Master's/Fazil/diploma by post, no 3rd division/class.",
+      officialUrl: 'https://students.bd/en/job/biam-foundation-job-circular-2026-apply-online-2',
+      applyUrl: 'https://biam.teletalk.com.bd',
+      copyTextExcerpt: null,
+      examDateMillis: null,
+    });
+    const data = formToStored(form, 'admin-1', serverTimestamp());
+    expect(validateCircular(data, 'new-circular')).toEqual([]);
+  });
+
+  it('edit payload (updatedAt sentinel, stored createdAt) validates clean', () => {
+    const data = formToStored(makeForm(), 'admin-1', serverTimestamp());
+    data.createdAt = new Date(dhaka(2026, 12, 1));
+    expect(validateCircular(data, 'c1')).toEqual([]);
   });
 });

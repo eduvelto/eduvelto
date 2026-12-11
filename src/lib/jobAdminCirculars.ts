@@ -288,7 +288,10 @@ export interface CircularFormData {
   applicationStartDateMillis: number | null;
 }
 
-function formToStored(form: CircularFormData, uid: string, now: unknown): Record<string, unknown> {
+/** Form → stored-doc shape. Exported for the save-payload
+ * regression test (the exact object create/update pre-validate
+ * and write). */
+export function formToStored(form: CircularFormData, uid: string, now: unknown): Record<string, unknown> {
   return {
     examSlug: form.examSlug,
     postTitleBn: form.postTitleBn,
