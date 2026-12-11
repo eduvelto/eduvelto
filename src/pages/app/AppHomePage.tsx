@@ -8,8 +8,7 @@
 // actually exported from the in-app scanner (appRecentFiles store)
 // and words actually saved (vocabulary store) — never fake files;
 // an honest empty state when there are none. Trending Templates
-// are real links to the Studio screen, visibly badged "Coming
-// soon" (templates arrive with the Studio). The search really
+// are real links to their template in Studio. The search really
 // works: a dictionary word opens the Dictionary screen; anything
 // else searches the tools.
 // Section names: "Edu Scanner" / "Edu Studio" (owner decision 10
@@ -494,8 +493,7 @@ export default function AppHomePage() {
 
       {/* Trending Templates — mockup: poster thumbnails + titles,
           "See All" on the right. The thumbnails are small SVG poster
-          previews; the templates themselves arrive with the Studio,
-          so each card carries a small "Coming soon" pill. */}
+          previews; each card opens its real template in Studio. */}
       <section aria-label="Trending templates" style={{ marginTop: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 style={{ fontSize: 17, fontWeight: 800, margin: 0 }}>Trending Templates</h2>
@@ -504,7 +502,7 @@ export default function AppHomePage() {
           </Link>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 10 }}>
-          <Link to="/app/studio" style={{ textDecoration: 'none', color: APP_COLORS.ink }}>
+          <Link to="/app/studio?template=exam-notice" style={{ textDecoration: 'none', color: APP_COLORS.ink }}>
             <div style={{ background: '#ffffff', border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, overflow: 'hidden' }}>
               <div style={{ position: 'relative', background: '#f1f5f9' }}>
                 <svg width="100%" height="96" viewBox="0 0 160 96" aria-hidden="true" style={{ display: 'block' }}>
@@ -522,12 +520,11 @@ export default function AppHomePage() {
                   <rect x="104" y="72" width="26" height="4" rx="2" fill="#bfdbfe" />
                   <rect x="0" y="90" width="160" height="6" fill="#d9a441" />
                 </svg>
-                <span style={{ position: 'absolute', top: 8, right: 8, fontSize: 10, fontWeight: 700, color: APP_COLORS.blue, background: '#dbeafe', borderRadius: 999, padding: '2px 8px' }}>Coming soon</span>
               </div>
               <div style={{ padding: '10px 12px', fontSize: 14, fontWeight: 800, lineHeight: 1.3 }}>Exam Notice Poster</div>
             </div>
           </Link>
-          <Link to="/app/studio" style={{ textDecoration: 'none', color: APP_COLORS.ink }}>
+          <Link to="/app/studio?template=facebook-cover" style={{ textDecoration: 'none', color: APP_COLORS.ink }}>
             <div style={{ background: '#ffffff', border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, overflow: 'hidden' }}>
               <div style={{ position: 'relative', background: '#f1f5f9' }}>
                 <svg width="100%" height="96" viewBox="0 0 160 96" aria-hidden="true" style={{ display: 'block' }}>
@@ -543,7 +540,6 @@ export default function AppHomePage() {
                   <rect x="134" y="52" width="12" height="32" rx="2" fill="#c2410c" />
                   <rect x="86" y="84" width="60" height="2" fill="#e2e8f0" />
                 </svg>
-                <span style={{ position: 'absolute', top: 8, right: 8, fontSize: 10, fontWeight: 700, color: APP_COLORS.blue, background: '#dbeafe', borderRadius: 999, padding: '2px 8px' }}>Coming soon</span>
               </div>
               <div style={{ padding: '10px 12px', fontSize: 14, fontWeight: 800, lineHeight: 1.3 }}>Facebook Cover Design</div>
             </div>

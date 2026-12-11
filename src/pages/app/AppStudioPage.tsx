@@ -1,115 +1,1028 @@
-// Eduvelto app — Edu Studio screen (owner-sent mockup 3, 10 Dec 2026).
+// Eduvelto app — Edu Studio editor (v0.2.8, owner-sent mockup 3, 10 Dec 2026).
 //
-// The design editor ("Edu Studio", owner naming decision 10 Dec 06:49)
-// starts as a poster/banner maker. The full editor is NOT built in
-// this run — so this screen is an HONEST coming-soon screen in the
-// mockup's layout: poster canvas preview, the toolbar (Edit Text,
-// Font, Color, AI BG Remove, Size, Opacity, Layers) and the bottom
-// tabs (Templates, Elements, Text, AI Art, Uploads) all switch a real
-// description panel explaining what each will do; AI Art navigates to
-// its own coming-soon screen. Export is visibly disabled. Nothing
-// here pretends to edit a design.
+// REAL poster/banner maker: a <canvas> at design resolution, tap to
+// select, drag to move, corner handle to resize, working toolbar
+// (Edit Text / Font / Color / BG Remove / Size / Opacity / Layers),
+// bottom tabs (Templates / Elements / Text / Uploads + AI Art link),
+// PNG/JPG/PDF export through downloadBlobInApp + a copy into My
+// Files, and draft autosave to localStorage.
+//
+// BG Remove is the SIMPLE solid-colour remover (the same engine as
+// the website Background Remover tool): it makes pixels close to one
+// chosen colour transparent. It is labelled "BG Remove" — never "AI":
+// the ONNX model file does not exist, so no AI removal runs here.
+// AI Art generation stays disabled on its own screen; the "Create
+// with AI" strip only navigates there. English-only UI; Bangla
+// appears only as design content (user text, font samples, templates).
 
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { APP_SECTION_NAMES } from './appLabels';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import './appStudioFonts.css';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
+import { downloadBlobInApp } from '../../lib/nativeFileDownload';
+import { saveLibraryFile } from '../../lib/appDocumentLibrary';
+import { downloadBlob } from '../../lib/tools/pdfSample';
+import {
+  parseHexColor,
+  removeBackgroundPixels,
+  toleranceSliderToDistance,
+} from '../../lib/tools/backgroundRemover';
+import {
+  addLayer,
+  canRedo,
+  canUndo,
+  clearStudioDraft,
+  createDesign,
+  createHistory,
+  createImageLayer,
+  createShapeLayer,
+  createStickerLayer,
+  createTextLayer,
+  deserialiseDesign,
+  duplicateLayer,
+  findLayer,
+  fitLayersInside,
+  hitTestLayer,
+  loadStudioDraft,
+  moveLayer,
+  pushHistory,
+  redoHistory,
+  removeLayer,
+  renderDesign,
+  saveStudioDraft,
+  serialiseDesign,
+  setLayerVisible,
+  STUDIO_SIZES,
+  studioExportFileName,
+  undoHistory,
+  updateLayer,
+  type StudioDesign,
+  type StudioHistory,
+  type StudioLayer,
+  type StudioShapeKind,
+  type StudioTextLayer,
+} from '../../lib/appStudio';
+import {
+  findStudioFont,
+  loadDesignFonts,
+  loadStudioFont,
+  STUDIO_FONT_GROUPS,
+  STUDIO_FONTS,
+} from '../../lib/appStudioFonts';
+import { findStudioTemplate, STUDIO_TEMPLATES } from '../../lib/appStudioTemplates';
 
-const TOOLBAR: { key: string; label: string; icon: string; about: string }[] = [
-  { key: 'edit-text', label: 'Edit Text', icon: '✏️', about: 'Change the text on the canvas — title, name, date.' },
-  { key: 'font', label: 'Font', icon: '🔤', about: 'Pick Bangla and English fonts — conjuncts stay correct.' },
-  { key: 'color', label: 'Color', icon: '🎨', about: 'Change the text and background colours.' },
-  { key: 'bg-remove', label: 'AI BG Remove', icon: '✂️', about: 'Remove a photo background in one tap — on-device.' },
-  { key: 'size', label: 'Size', icon: '📐', about: 'Poster, banner, cover — pick the size.' },
-  { key: 'opacity', label: 'Opacity', icon: '◐', about: 'Set the transparency of text and photos.' },
-  { key: 'layers', label: 'Layers', icon: '🗂️', about: 'Arrange the layers — what goes on top, what goes below.' },
+const TOOLBAR = [
+  { key: 'edit-text', label: 'Edit Text', icon: '✏️' },
+  { key: 'font', label: 'Font', icon: '🔤' },
+  { key: 'color', label: 'Color', icon: '🎨' },
+  { key: 'bg-remove', label: 'BG Remove', icon: '✂️' },
+  { key: 'size', label: 'Size', icon: '📐' },
+  { key: 'opacity', label: 'Opacity', icon: '◐' },
+  { key: 'layers', label: 'Layers', icon: '🗂️' },
+] as const;
+
+type ToolKey = (typeof TOOLBAR)[number]['key'];
+
+const TABS = [
+  { key: 'templates', label: 'Templates' },
+  { key: 'elements', label: 'Elements' },
+  { key: 'text', label: 'Text' },
+  { key: 'uploads', label: 'Uploads' },
+] as const;
+
+type TabKey = (typeof TABS)[number]['key'];
+
+const SHAPES: { shape: StudioShapeKind; label: string; glyph: string }[] = [
+  { shape: 'rect', label: 'Rectangle', glyph: '▬' },
+  { shape: 'circle', label: 'Circle', glyph: '●' },
+  { shape: 'triangle', label: 'Triangle', glyph: '▲' },
+  { shape: 'star', label: 'Star', glyph: '★' },
+  { shape: 'line', label: 'Line', glyph: '—' },
 ];
 
-const TABS: { key: string; label: string; about: string }[] = [
-  { key: 'templates', label: 'Templates', about: 'Exam notices, Facebook covers, birthday posters — ready templates.' },
-  { key: 'elements', label: 'Elements', about: 'Icons, shapes, stickers — place them in your design.' },
-  { key: 'text', label: 'Text', about: 'Title, subtitle, body — add text.' },
-  { key: 'uploads', label: 'Uploads', about: 'Upload your own photos and logo to use.' },
-];
+const STICKERS = ['🎉', '🎂', '🎈', '🎁', '⭐', '❤️', '📚', '✏️', '🏆', '🌸'];
+
+/** Uploads are downscaled to this long edge (plan §1). */
+const MAX_UPLOAD_EDGE = 2048;
+
+const toolBtn = (active: boolean): CSSProperties => ({
+  flexShrink: 0,
+  background: active ? APP_COLORS.blue : APP_COLORS.surface,
+  color: active ? '#ffffff' : APP_COLORS.ink,
+  border: `1px solid ${active ? APP_COLORS.blue : APP_COLORS.border}`,
+  borderRadius: 12,
+  padding: '10px 12px',
+  fontSize: 12,
+  fontWeight: 700,
+  cursor: 'pointer',
+  minHeight: 44,
+});
+
+const chipBtn: CSSProperties = {
+  background: APP_COLORS.surface,
+  color: APP_COLORS.ink,
+  border: `1px solid ${APP_COLORS.border}`,
+  borderRadius: 10,
+  padding: '10px 12px',
+  fontSize: 13,
+  fontWeight: 700,
+  cursor: 'pointer',
+  minHeight: 44,
+};
+
+function layerLabel(layer: StudioLayer): string {
+  if (layer.kind === 'text') return layer.text.trim().slice(0, 24) || 'Text';
+  if (layer.kind === 'shape') return `Shape: ${layer.shape}`;
+  return 'Photo';
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob | null> {
+  return new Promise((resolve) => {
+    try {
+      canvas.toBlob((b) => resolve(b), type, quality);
+    } catch {
+      resolve(null);
+    }
+  });
+}
 
 export default function AppStudioPage() {
-  const [tool, setTool] = useState(TOOLBAR[0]);
-  const [tab, setTab] = useState(TABS[0]);
+  const [params] = useSearchParams();
+  const [design, setDesign] = useState<StudioDesign>(() => loadStudioDraft() ?? createDesign());
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tool, setTool] = useState<ToolKey>('edit-text');
+  const [tab, setTab] = useState<TabKey>('templates');
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportNote, setExportNote] = useState('');
+  const [proOpen, setProOpen] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const [renameDraft, setRenameDraft] = useState('');
+  const [bgTolerance, setBgTolerance] = useState(20);
+  const [bgColor, setBgColor] = useState('#ffffff');
+  const [bgNote, setBgNote] = useState('');
+  const [canUndoState, setCanUndoState] = useState(false);
+  const [canRedoState, setCanRedoState] = useState(false);
+  const [imgTick, setImgTick] = useState(0);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const imagesRef = useRef(new Map<string, HTMLImageElement>());
+  const historyRef = useRef<StudioHistory | null>(null);
+  const appliedTemplateRef = useRef<string | null>(null);
+  const dragRef = useRef<null | {
+    mode: 'move' | 'resize';
+    id: string;
+    startDx: number;
+    startDy: number;
+    origX: number;
+    origY: number;
+    origW: number;
+    origH: number;
+    origSize: number;
+    moved: boolean;
+  }>(null);
+  const designRef = useRef(design);
+  designRef.current = design;
+  if (!historyRef.current) historyRef.current = createHistory(design);
+
+  const selected = findLayer(design, selectedId);
+  const selectedText: StudioTextLayer | null = selected?.kind === 'text' ? selected : null;
+
+  function syncHistory(h: StudioHistory): void {
+    setCanUndoState(canUndo(h));
+    setCanRedoState(canRedo(h));
+  }
+
+  /** Commit a finished edit: new history snapshot + new design. */
+  function commit(next: StudioDesign): void {
+    if (!historyRef.current) return;
+    historyRef.current = pushHistory(historyRef.current, next);
+    syncHistory(historyRef.current);
+    setDesign(next);
+  }
+
+  function doUndo(): void {
+    if (!historyRef.current) return;
+    const r = undoHistory(historyRef.current);
+    if (!r.design) return;
+    historyRef.current = r.history;
+    syncHistory(r.history);
+    setDesign(r.design);
+    setSelectedId(null);
+  }
+
+  function doRedo(): void {
+    if (!historyRef.current) return;
+    const r = redoHistory(historyRef.current);
+    if (!r.design) return;
+    historyRef.current = r.history;
+    syncHistory(r.history);
+    setDesign(r.design);
+    setSelectedId(null);
+  }
+
+  // Template deep link (?template=<id>): load once, then it is the draft.
+  useEffect(() => {
+    const id = params.get('template');
+    if (!id || appliedTemplateRef.current === id) return;
+    const tpl = findStudioTemplate(id);
+    if (!tpl) return;
+    appliedTemplateRef.current = id;
+    const loaded = deserialiseDesign(serialiseDesign(tpl.design));
+    if (!loaded) return;
+    historyRef.current = createHistory(loaded);
+    syncHistory(historyRef.current);
+    setDesign(loaded);
+    setSelectedId(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
+
+  // Draft autosave (debounced) — a killed app must not lose work.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      saveStudioDraft(design);
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [design]);
+
+  // Draw the preview whenever the design or a loaded image changes.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.width = design.size.w;
+    canvas.height = design.size.h;
+    let alive = true;
+    void (async () => {
+      await loadDesignFonts(
+        design.layers
+          .filter((l): l is StudioTextLayer => l.kind === 'text')
+          .map((l) => ({ font: l.font, bold: l.bold, size: l.size })),
+      );
+      if (!alive) return;
+      for (const l of design.layers) {
+        if (l.kind === 'image' && l.src && !imagesRef.current.has(l.src)) {
+          const im = new Image();
+          im.onload = () => {
+            imagesRef.current.set(l.src, im);
+            setImgTick((t) => t + 1);
+          };
+          im.src = l.src;
+        }
+      }
+      renderDesign(ctx, design, 1, { get: (src) => imagesRef.current.get(src) ?? null });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [design, imgTick]);
+
+  // ---- pointer interaction: tap-select, drag-move, corner resize ----
+  function designCoords(e: React.PointerEvent): { x: number; y: number } | null {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return null;
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * designRef.current.size.w,
+      y: ((e.clientY - rect.top) / rect.height) * designRef.current.size.h,
+    };
+  }
+
+  function onCanvasPointerDown(e: React.PointerEvent): void {
+    const p = designCoords(e);
+    if (!p) return;
+    const d = designRef.current;
+    const sel = findLayer(d, selectedId);
+    // Resize handle: bottom-right corner of the selection (24px on screen).
+    if (sel) {
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const hx = rect.left + ((sel.x + sel.w) / d.size.w) * rect.width;
+        const hy = rect.top + ((sel.y + sel.h) / d.size.h) * rect.height;
+        if (Math.abs(e.clientX - hx) <= 24 && Math.abs(e.clientY - hy) <= 24) {
+          dragRef.current = {
+            mode: 'resize', id: sel.id, startDx: p.x, startDy: p.y,
+            origX: sel.x, origY: sel.y, origW: sel.w, origH: sel.h,
+            origSize: sel.kind === 'text' ? sel.size : 0, moved: false,
+          };
+          (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+          return;
+        }
+      }
+    }
+    const hit = hitTestLayer(d, p.x, p.y);
+    if (hit) {
+      setSelectedId(hit.id);
+      dragRef.current = {
+        mode: 'move', id: hit.id, startDx: p.x, startDy: p.y,
+        origX: hit.x, origY: hit.y, origW: hit.w, origH: hit.h, origSize: 0, moved: false,
+      };
+      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    } else {
+      setSelectedId(null);
+    }
+  }
+
+  function onCanvasPointerMove(e: React.PointerEvent): void {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const p = designCoords(e);
+    if (!p) return;
+    const d = designRef.current;
+    const layer = findLayer(d, drag.id);
+    if (!layer) return;
+    drag.moved = true;
+    if (drag.mode === 'move') {
+      const nx = Math.max(0, Math.min(drag.origX + (p.x - drag.startDx), d.size.w - 40));
+      const ny = Math.max(0, Math.min(drag.origY + (p.y - drag.startDy), d.size.h - 40));
+      setDesign(updateLayer(d, drag.id, { x: nx, y: ny }));
+    } else {
+      const nw = Math.max(40, drag.origW + (p.x - drag.startDx));
+      const nh = Math.max(40, drag.origH + (p.y - drag.startDy));
+      if (layer.kind === 'text') {
+        const ratio = nh / drag.origH;
+        const size = Math.max(12, Math.round(drag.origSize * ratio));
+        setDesign(updateLayer(d, drag.id, { w: nw, h: nh, size }));
+      } else {
+        setDesign(updateLayer(d, drag.id, { w: nw, h: nh }));
+      }
+    }
+  }
+
+  function onCanvasPointerUp(): void {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (drag?.moved && historyRef.current) {
+      historyRef.current = pushHistory(historyRef.current, designRef.current);
+      syncHistory(historyRef.current);
+    }
+  }
+
+  // ---- adding content ----
+  function addText(kind: 'title' | 'subtitle' | 'body'): void {
+    const layer =
+      kind === 'title'
+        ? createTextLayer({ text: 'Your Title', size: 84, y: 120, font: 'Poppins' })
+        : kind === 'subtitle'
+          ? createTextLayer({ text: 'Your subtitle here', size: 48, y: 300, font: 'Hind Siliguri', bold: false })
+          : createTextLayer({ text: 'Write your text here.', size: 34, y: 480, font: 'Hind Siliguri', bold: false });
+    commit(addLayer(design, layer));
+    setSelectedId(layer.id);
+    setTool('edit-text');
+  }
+
+  function addShape(shape: StudioShapeKind): void {
+    const layer = createShapeLayer(shape, {
+      x: 120 + Math.floor(Math.random() * 200),
+      y: 200 + Math.floor(Math.random() * 200),
+      fill: '#2563eb',
+    });
+    commit(addLayer(design, layer));
+    setSelectedId(layer.id);
+  }
+
+  function addSticker(emoji: string): void {
+    const layer = createStickerLayer(emoji, {
+      x: 200 + Math.floor(Math.random() * 200),
+      y: 200 + Math.floor(Math.random() * 200),
+    });
+    commit(addLayer(design, layer));
+    setSelectedId(layer.id);
+  }
+
+  async function onUploadFile(file: File): Promise<void> {
+    if (!file.type.startsWith('image/')) {
+      setExportNote('That file is not an image — pick a photo to add it to your design.');
+      return;
+    }
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('Could not read that image'));
+        im.src = url;
+      });
+      const scale = Math.min(1, MAX_UPLOAD_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      const src = c.toDataURL('image/png');
+      const fittedW = Math.min(720, design.size.w - 120);
+      const fittedH = Math.round((fittedW * h) / w);
+      const layer = createImageLayer(src, { x: 60, y: 120, w: fittedW, h: fittedH });
+      const loaded = new Image();
+      loaded.onload = () => {
+        imagesRef.current.set(src, loaded);
+        setImgTick((t) => t + 1);
+      };
+      loaded.src = src;
+      commit(addLayer(design, layer));
+      setSelectedId(layer.id);
+      setExportNote('');
+    } catch {
+      setExportNote('Could not add that photo — try a different image.');
+    }
+  }
+
+  // ---- BG Remove (simple solid-colour remover — NOT AI) ----
+  async function applyBgRemove(): Promise<void> {
+    const layer = findLayer(design, selectedId);
+    if (!layer || layer.kind !== 'image') {
+      setBgNote('Select an uploaded photo first, then remove its background.');
+      return;
+    }
+    const img = imagesRef.current.get(layer.src);
+    if (!img) {
+      setBgNote('The photo is still loading — try again in a moment.');
+      return;
+    }
+    let target;
+    try {
+      target = parseHexColor(bgColor);
+    } catch {
+      setBgNote('Pick a valid background colour first.');
+      return;
+    }
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, c.width, c.height);
+      const out = removeBackgroundPixels(
+        imageData.data,
+        c.width,
+        c.height,
+        target,
+        toleranceSliderToDistance(bgTolerance),
+      );
+      ctx.putImageData(new ImageData(new Uint8ClampedArray(out), c.width, c.height), 0, 0);
+      const src = c.toDataURL('image/png');
+      const loaded = new Image();
+      loaded.onload = () => {
+        imagesRef.current.set(src, loaded);
+        setImgTick((t) => t + 1);
+      };
+      loaded.src = src;
+      commit(updateLayer(design, layer.id, { src }));
+      setBgNote('Background removed — pixels close to that colour are now transparent.');
+    } catch {
+      setBgNote('Could not remove the background from this photo.');
+    }
+  }
+
+  // ---- export ----
+  async function loadImageIntoCache(src: string): Promise<void> {
+    if (!src || imagesRef.current.has(src)) return;
+    await new Promise<void>((resolve) => {
+      const im = new Image();
+      im.onload = () => {
+        imagesRef.current.set(src, im);
+        resolve();
+      };
+      im.onerror = () => resolve();
+      im.src = src;
+    });
+  }
+
+  async function doExport(format: 'png' | 'jpg' | 'pdf'): Promise<void> {
+    setExportNote('Preparing your file…');
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = design.size.w;
+      canvas.height = design.size.h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      await loadDesignFonts(
+        design.layers
+          .filter((l): l is StudioTextLayer => l.kind === 'text')
+          .map((l) => ({ font: l.font, bold: l.bold, size: l.size })),
+      );
+      for (const l of design.layers) {
+        if (l.kind === 'image') await loadImageIntoCache(l.src);
+      }
+      renderDesign(ctx, design, 1, { get: (src) => imagesRef.current.get(src) ?? null });
+      const filename = studioExportFileName(design, format);
+      let blob: Blob | null = null;
+      if (format === 'pdf') {
+        const { jsPDF } = await import('jspdf');
+        const pdf = new jsPDF({
+          unit: 'px',
+          format: [design.size.w, design.size.h],
+          orientation: design.size.w > design.size.h ? 'landscape' : 'portrait',
+        });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, design.size.w, design.size.h);
+        blob = pdf.output('blob');
+      } else if (format === 'jpg') {
+        blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+      } else {
+        blob = await canvasToBlob(canvas, 'image/png');
+      }
+      if (!blob) throw new Error('Export failed');
+      const inApp = await downloadBlobInApp(blob, filename);
+      if (!inApp) downloadBlob(filename, blob);
+      // A copy goes into My Files — a library failure must not break the export.
+      await saveLibraryFile(filename, blob, 'design');
+      setExportNote(`Exported ${filename} — a copy is saved in My Files.`);
+    } catch {
+      setExportNote('Export failed — try again.');
+    }
+  }
+
+  function loadTemplate(id: string): void {
+    const tpl = findStudioTemplate(id);
+    if (!tpl) return;
+    const loaded = deserialiseDesign(serialiseDesign(tpl.design));
+    if (!loaded) return;
+    appliedTemplateRef.current = id;
+    historyRef.current = createHistory(loaded);
+    syncHistory(historyRef.current);
+    setDesign(loaded);
+    setSelectedId(null);
+    setExportNote('');
+  }
+
+  function newDesign(): void {
+    const blank = createDesign();
+    historyRef.current = createHistory(blank);
+    syncHistory(historyRef.current);
+    setDesign(blank);
+    setSelectedId(null);
+    clearStudioDraft();
+    setExportNote('');
+  }
+
+  function commitRename(): void {
+    const name = renameDraft.trim() || 'Untitled Design';
+    commit({ ...design, name });
+    setRenaming(false);
+  }
+
+  const selectedFont = selectedText ? findStudioFont(selectedText.font) : null;
 
   return (
     <div style={{ padding: '14px 16px 0' }}>
-      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{APP_SECTION_NAMES.studio}</h1>
-          <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '2px 0 0' }}>Untitled Design • Poster</p>
+      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <Link to="/app" aria-label="Back to home" style={{ fontSize: 20, fontWeight: 800, color: APP_COLORS.ink, textDecoration: 'none', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            ←
+          </Link>
+          <div style={{ minWidth: 0 }}>
+            {renaming ? (
+              <input
+                value={renameDraft}
+                onChange={(e) => setRenameDraft(e.target.value)}
+                onBlur={commitRename}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') commitRename();
+                }}
+                aria-label="Design name"
+                autoFocus
+                style={{ fontSize: 18, fontWeight: 800, padding: '4px 8px', borderRadius: 8, border: `1px solid ${APP_COLORS.blue}`, outline: 'none', width: '100%', boxSizing: 'border-box' }}
+              />
+            ) : (
+              <h1
+                onClick={() => {
+                  setRenameDraft(design.name);
+                  setRenaming(true);
+                }}
+                title="Tap to rename"
+                style={{ fontSize: 20, fontWeight: 800, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'pointer' }}
+              >
+                {design.name}
+              </h1>
+            )}
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '2px 0 0' }}>
+              {design.size.label} • {design.size.w}×{design.size.h} • Autosaves
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          title="Export will be available when Studio is live"
-          style={{ background: APP_COLORS.border, color: APP_COLORS.muted, border: 'none', borderRadius: 10, padding: '10px 16px', fontSize: 13, fontWeight: 800, cursor: 'not-allowed', minHeight: 44 }}
-        >
-          Export
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+          <button type="button" onClick={doUndo} disabled={!canUndoState} aria-label="Undo" style={{ ...chipBtn, opacity: canUndoState ? 1 : 0.45, minWidth: 44 }}>
+            ↩
+          </button>
+          <button type="button" onClick={doRedo} disabled={!canRedoState} aria-label="Redo" style={{ ...chipBtn, opacity: canRedoState ? 1 : 0.45, minWidth: 44 }}>
+            ↪
+          </button>
+          <button type="button" onClick={() => setProOpen(true)} aria-label="Eduvelto Pro" style={{ ...chipBtn, minWidth: 44 }}>
+            👑
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setExportOpen(true);
+              setExportNote('');
+            }}
+            style={{ background: APP_COLORS.blue, color: '#ffffff', border: 'none', borderRadius: 10, padding: '10px 16px', fontSize: 13, fontWeight: 800, cursor: 'pointer', minHeight: 44 }}
+          >
+            Export
+          </button>
+        </div>
       </header>
 
-      {/* Canvas preview — a real CSS poster mock, not an editable canvas yet */}
-      <div
-        aria-label="Design preview"
-        style={{
-          marginTop: 14,
-          borderRadius: 16,
-          background: 'linear-gradient(160deg, #1e293b 0%, #312e81 55%, #7c3aed 100%)',
-          minHeight: 260,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 8,
-          padding: 20,
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: '#fbbf24' }}>EDUVELTO</div>
-        <div style={{ fontSize: 34, fontWeight: 900, color: '#ffffff', lineHeight: 1.1 }}>FEST 2027</div>
-        <div style={{ fontSize: 13, color: '#ffffff' }}>Education Festival • Poster Design</div>
-        <div style={{ marginTop: 8, fontSize: 12, fontWeight: 700, color: '#ffffff', background: 'rgba(0,0,0,0.35)', borderRadius: 16, padding: '5px 12px' }}>
-          Coming soon
+      {proOpen ? (
+        <div role="status" style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12, fontSize: 13, color: APP_COLORS.muted, lineHeight: 1.5 }}>
+          <strong style={{ color: APP_COLORS.ink }}>Eduvelto Pro is coming soon.</strong> There are no paid
+          features yet — everything in Studio is free for now.
+          <div style={{ marginTop: 8 }}>
+            <button type="button" onClick={() => setProOpen(false)} style={chipBtn}>
+              Close
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Canvas — real <canvas> at design resolution, CSS-scaled to fit */}
+      <div style={{ marginTop: 14, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: 520, aspectRatio: `${design.size.w} / ${design.size.h}`, background: '#e2e8f0', borderRadius: 16, overflow: 'hidden' }}>
+          <canvas
+            ref={canvasRef}
+            width={design.size.w}
+            height={design.size.h}
+            aria-label="Design canvas — tap a layer to select it, drag to move it"
+            onPointerDown={onCanvasPointerDown}
+            onPointerMove={onCanvasPointerMove}
+            onPointerUp={onCanvasPointerUp}
+            style={{ display: 'block', width: '100%', height: '100%', touchAction: 'none', cursor: 'grab' }}
+          />
+          {selected ? (
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: `${(selected.x / design.size.w) * 100}%`,
+                top: `${(selected.y / design.size.h) * 100}%`,
+                width: `${(selected.w / design.size.w) * 100}%`,
+                height: `${(selected.h / design.size.h) * 100}%`,
+                border: `2px solid ${APP_COLORS.blue}`,
+                borderRadius: 4,
+                pointerEvents: 'none',
+                boxSizing: 'border-box',
+              }}
+            >
+              <span
+                style={{
+                  position: 'absolute',
+                  right: -14,
+                  bottom: -14,
+                  width: 28,
+                  height: 28,
+                  background: APP_COLORS.blue,
+                  borderRadius: '50%',
+                  border: '2px solid #ffffff',
+                  display: 'block',
+                }}
+              />
+            </div>
+          ) : null}
         </div>
       </div>
-
-      <p style={{ marginTop: 12, fontSize: 14, lineHeight: 1.55, color: APP_COLORS.muted }}>
-        {APP_SECTION_NAMES.studio} lets you make posters and banners — templates, text, photos, export.
-        The poster/banner maker comes first. See below what is coming:
+      <p style={{ marginTop: 8, fontSize: 12, color: APP_COLORS.muted, textAlign: 'center' }}>
+        {selected ? `Selected: ${layerLabel(selected)} — drag to move, use the blue corner to resize.` : 'Tap a layer to select it, then drag to move it.'}
       </p>
 
-      {/* Toolbar — each button shows what it will do */}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingBottom: 4 }} role="toolbar" aria-label="Editor tools">
+      {/* Export sheet */}
+      {exportOpen ? (
+        <div style={{ marginTop: 12, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 14 }}>
+          <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>Export design</h2>
+          <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '6px 0 0', lineHeight: 1.5 }}>
+            {design.size.w}×{design.size.h} px • {design.size.label}. In the app the file opens in the
+            share sheet so you can save it; a copy is also saved in My Files.
+          </p>
+          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+            <button type="button" onClick={() => void doExport('png')} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+              PNG
+            </button>
+            <button type="button" onClick={() => void doExport('jpg')} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+              JPG
+            </button>
+            <button type="button" onClick={() => void doExport('pdf')} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+              PDF
+            </button>
+            <button type="button" onClick={() => setExportOpen(false)} style={chipBtn}>
+              Close
+            </button>
+          </div>
+          {exportNote ? (
+            <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
+              {exportNote}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {!exportOpen && exportNote ? (
+        <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
+          {exportNote}
+        </div>
+      ) : null}
+
+      {/* Toolbar */}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingBottom: 4, marginTop: 12 }} role="toolbar" aria-label="Editor tools">
         {TOOLBAR.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTool(t)}
-            style={{
-              flexShrink: 0,
-              background: tool.key === t.key ? APP_COLORS.blue : APP_COLORS.surface,
-              color: tool.key === t.key ? '#ffffff' : APP_COLORS.ink,
-              border: `1px solid ${tool.key === t.key ? APP_COLORS.blue : APP_COLORS.border}`,
-              borderRadius: 12,
-              padding: '10px 12px',
-              fontSize: 12,
-              fontWeight: 700,
-              cursor: 'pointer',
-              minHeight: 44,
-            }}
-          >
+          <button key={t.key} type="button" onClick={() => setTool(t.key)} style={toolBtn(tool === t.key)}>
             {t.icon} {t.label}
           </button>
         ))}
       </div>
-      <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted, lineHeight: 1.5 }}>
-        <strong style={{ color: APP_COLORS.ink }}>{tool.label}:</strong> {tool.about}
+
+      {/* Active tool panel */}
+      <div style={{ marginTop: 8, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12 }}>
+        {tool === 'edit-text' ? (
+          <div>
+            <label htmlFor="studio-text" style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              Edit Text
+            </label>
+            {selectedText ? (
+              <>
+                <textarea
+                  id="studio-text"
+                  value={selectedText.text}
+                  onChange={(e) => commit(updateLayer(design, selectedText.id, { text: e.target.value }))}
+                  rows={3}
+                  style={{ width: '100%', boxSizing: 'border-box', fontSize: 15, padding: '8px 10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, outline: 'none' }}
+                />
+                <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+                  <button type="button" onClick={() => commit(updateLayer(design, selectedText.id, { bold: !selectedText.bold }))} style={chipBtn}>
+                    {selectedText.bold ? 'Bold: On' : 'Bold: Off'}
+                  </button>
+                  {(['left', 'center', 'right'] as const).map((a) => (
+                    <button key={a} type="button" onClick={() => commit(updateLayer(design, selectedText.id, { align: a }))} style={{ ...chipBtn, background: selectedText.align === a ? APP_COLORS.blue : APP_COLORS.surface, color: selectedText.align === a ? '#fff' : APP_COLORS.ink }}>
+                      {a[0].toUpperCase() + a.slice(1)}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div>
+                <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 8px', lineHeight: 1.5 }}>
+                  Select a text layer on the canvas, or add new text below.
+                </p>
+                <button type="button" onClick={() => addText('title')} style={chipBtn}>
+                  + Add text
+                </button>
+              </div>
+            )}
+          </div>
+        ) : null}
+
+        {tool === 'font' ? (
+          <div>
+            <label htmlFor="studio-font" style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              Font
+            </label>
+            {selectedText ? (
+              <>
+                <select
+                  id="studio-font"
+                  value={selectedText.font}
+                  onChange={(e) => {
+                    const name = e.target.value;
+                    void loadStudioFont(name, selectedText.bold, selectedText.size);
+                    commit(updateLayer(design, selectedText.id, { font: name }));
+                  }}
+                  style={{ width: '100%', fontSize: 15, padding: '10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, background: APP_COLORS.surface }}
+                >
+                  {STUDIO_FONT_GROUPS.map((g) => (
+                    <optgroup key={g} label={g}>
+                      {STUDIO_FONTS.filter((f) => f.group === g).map((f) => (
+                        <option key={f.name} value={f.name}>
+                          {f.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+                <div
+                  style={{
+                    marginTop: 10,
+                    border: `1px dashed ${APP_COLORS.border}`,
+                    borderRadius: 12,
+                    padding: 10,
+                    background: '#f8fafc',
+                    fontSize: 19,
+                    minHeight: 46,
+                    fontFamily: `"${selectedText.font}", sans-serif`,
+                    wordBreak: 'break-word',
+                  }}
+                >
+                  {selectedText.text || selectedFont?.sample || 'Preview'}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 12 }}>
+                  <label htmlFor="studio-size" style={{ fontSize: 13, fontWeight: 700, flexShrink: 0 }}>
+                    Size: {selectedText.size}px
+                  </label>
+                  <input
+                    id="studio-size"
+                    type="range"
+                    min={16}
+                    max={200}
+                    value={selectedText.size}
+                    onChange={(e) => commit(updateLayer(design, selectedText.id, { size: Number(e.target.value) }))}
+                    style={{ flex: 1 }}
+                  />
+                </div>
+              </>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: 0, lineHeight: 1.5 }}>
+                Select a text layer on the canvas to change its font.
+              </p>
+            )}
+          </div>
+        ) : null}
+
+        {tool === 'color' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Color</div>
+            {selectedText ? (
+              <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  Text
+                  <input type="color" aria-label="Text color" value={selectedText.color} onChange={(e) => commit(updateLayer(design, selectedText.id, { color: e.target.value }))} style={{ width: 44, height: 36, padding: 2 }} />
+                </label>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  Shadow
+                  <input type="color" aria-label="Shadow color" value={selectedText.shadowColor} onChange={(e) => commit(updateLayer(design, selectedText.id, { shadowColor: e.target.value }))} style={{ width: 44, height: 36, padding: 2 }} />
+                </label>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 160 }}>
+                  Shadow blur: {selectedText.shadowBlur}px
+                  <input type="range" aria-label="Shadow blur" min={0} max={24} value={selectedText.shadowBlur} onChange={(e) => commit(updateLayer(design, selectedText.id, { shadowBlur: Number(e.target.value) }))} style={{ flex: 1 }} />
+                </label>
+              </div>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 10px', lineHeight: 1.5 }}>
+                Select a text layer to change its colour, or change the background below.
+              </p>
+            )}
+            <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => commit({ ...design, background: { type: 'solid', color: '#ffffff' } })} style={chipBtn}>
+                White background
+              </button>
+              <button type="button" onClick={() => commit({ ...design, background: { type: 'gradient', from: '#2563eb', to: '#7c3aed' } })} style={chipBtn}>
+                Blue → Violet
+              </button>
+              <button type="button" onClick={() => commit({ ...design, background: { type: 'gradient', from: '#1e293b', to: '#2563eb' } })} style={chipBtn}>
+                Navy → Blue
+              </button>
+              <button type="button" onClick={() => commit({ ...design, background: { type: 'gradient', from: '#7c3aed', to: '#ec4899' } })} style={chipBtn}>
+                Violet → Pink
+              </button>
+            </div>
+            <div style={{ display: 'flex', gap: 16, marginTop: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+              {design.background.type === 'solid' ? (
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  Background
+                  <input type="color" aria-label="Background color" value={design.background.color} onChange={(e) => commit({ ...design, background: { type: 'solid', color: e.target.value } })} style={{ width: 44, height: 36, padding: 2 }} />
+                </label>
+              ) : (
+                <>
+                  <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    Gradient from
+                    <input type="color" aria-label="Gradient start color" value={design.background.from} onChange={(e) => commit({ ...design, background: { type: 'gradient', from: e.target.value, to: design.background.type === 'gradient' ? design.background.to : '#7c3aed' } })} style={{ width: 44, height: 36, padding: 2 }} />
+                  </label>
+                  <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    Gradient to
+                    <input type="color" aria-label="Gradient end color" value={design.background.to} onChange={(e) => commit({ ...design, background: { type: 'gradient', from: design.background.type === 'gradient' ? design.background.from : '#2563eb', to: e.target.value } })} style={{ width: 44, height: 36, padding: 2 }} />
+                  </label>
+                </>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {tool === 'bg-remove' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>BG Remove</div>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 10px', lineHeight: 1.5 }}>
+              Removes one solid colour from a photo (for example a white background). This is a
+              simple colour remover, not AI — the AI model is not published yet.
+            </p>
+            {selected?.kind === 'image' ? (
+              <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  Colour to remove
+                  <input type="color" aria-label="Background colour to remove" value={bgColor} onChange={(e) => setBgColor(e.target.value)} style={{ width: 44, height: 36, padding: 2 }} />
+                </label>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 160 }}>
+                  Tolerance: {bgTolerance}
+                  <input type="range" aria-label="Background removal tolerance" min={0} max={100} value={bgTolerance} onChange={(e) => setBgTolerance(Number(e.target.value))} style={{ flex: 1 }} />
+                </label>
+                <button type="button" onClick={() => void applyBgRemove()} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+                  Remove background
+                </button>
+              </div>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: 0, lineHeight: 1.5 }}>
+                Select an uploaded photo on the canvas first.
+              </p>
+            )}
+            {bgNote ? (
+              <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
+                {bgNote}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {tool === 'size' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Size</div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {STUDIO_SIZES.map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => commit(fitLayersInside({ ...design, size: s }))}
+                  style={{ ...chipBtn, background: design.size.label === s.label ? APP_COLORS.blue : APP_COLORS.surface, color: design.size.label === s.label ? '#fff' : APP_COLORS.ink }}
+                >
+                  {s.label} {s.w}×{s.h}
+                </button>
+              ))}
+            </div>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '8px 0 0', lineHeight: 1.5 }}>
+              Changing size keeps your layers and fits them inside the new canvas.
+            </p>
+          </div>
+        ) : null}
+
+        {tool === 'opacity' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Opacity</div>
+            {selected ? (
+              <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 10 }}>
+                {Math.round(selected.opacity * 100)}%
+                <input
+                  type="range"
+                  aria-label="Layer opacity"
+                  min={0}
+                  max={100}
+                  value={Math.round(selected.opacity * 100)}
+                  onChange={(e) => commit(updateLayer(design, selected.id, { opacity: Number(e.target.value) / 100 }))}
+                  style={{ flex: 1 }}
+                />
+              </label>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: 0, lineHeight: 1.5 }}>
+                Select a layer on the canvas to change its transparency.
+              </p>
+            )}
+          </div>
+        ) : null}
+
+        {tool === 'layers' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Layers</div>
+            {design.layers.length === 0 ? (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: 0, lineHeight: 1.5 }}>
+                No layers yet — add text, a shape or a photo.
+              </p>
+            ) : (
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
+                {[...design.layers].reverse().map((l) => (
+                  <li key={l.id} style={{ display: 'flex', alignItems: 'center', gap: 6, background: selectedId === l.id ? '#eff6ff' : 'transparent', border: `1px solid ${APP_COLORS.border}`, borderRadius: 8, padding: '6px 8px' }}>
+                    <button type="button" onClick={() => setSelectedId(l.id)} style={{ flex: 1, textAlign: 'left', background: 'transparent', border: 'none', fontSize: 13, fontWeight: 700, cursor: 'pointer', minHeight: 36, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: APP_COLORS.ink }}>
+                      {layerLabel(l)}
+                    </button>
+                    <button type="button" aria-label={`Move ${layerLabel(l)} up`} onClick={() => commit(moveLayer(design, l.id, 'up'))} style={{ ...chipBtn, padding: '6px 10px', minHeight: 36 }}>
+                      ↑
+                    </button>
+                    <button type="button" aria-label={`Move ${layerLabel(l)} down`} onClick={() => commit(moveLayer(design, l.id, 'down'))} style={{ ...chipBtn, padding: '6px 10px', minHeight: 36 }}>
+                      ↓
+                    </button>
+                    <button type="button" aria-label={`${l.visible ? 'Hide' : 'Show'} ${layerLabel(l)}`} onClick={() => commit(setLayerVisible(design, l.id, !l.visible))} style={{ ...chipBtn, padding: '6px 10px', minHeight: 36 }}>
+                      {l.visible ? '👁' : '🚫'}
+                    </button>
+                    <button type="button" aria-label={`Duplicate ${layerLabel(l)}`} onClick={() => commit(duplicateLayer(design, l.id))} style={{ ...chipBtn, padding: '6px 10px', minHeight: 36 }}>
+                      ⧉
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Delete ${layerLabel(l)}`}
+                      onClick={() => {
+                        commit(removeLayer(design, l.id));
+                        if (selectedId === l.id) setSelectedId(null);
+                      }}
+                      style={{ ...chipBtn, padding: '6px 10px', minHeight: 36, color: '#b3261e' }}
+                    >
+                      🗑
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : null}
       </div>
 
       {/* Bottom tabs */}
@@ -119,13 +1032,13 @@ export default function AppStudioPage() {
             key={t.key}
             type="button"
             role="tab"
-            aria-selected={tab.key === t.key}
-            onClick={() => setTab(t)}
+            aria-selected={tab === t.key}
+            onClick={() => setTab(t.key)}
             style={{
               flexShrink: 0,
-              background: tab.key === t.key ? APP_COLORS.surface : 'transparent',
+              background: tab === t.key ? APP_COLORS.surface : 'transparent',
               color: APP_COLORS.ink,
-              border: `1px solid ${tab.key === t.key ? APP_COLORS.blue : APP_COLORS.border}`,
+              border: `1px solid ${tab === t.key ? APP_COLORS.blue : APP_COLORS.border}`,
               borderRadius: 20,
               padding: '8px 14px',
               fontSize: 13,
@@ -139,29 +1052,118 @@ export default function AppStudioPage() {
         ))}
         <Link
           to="/app/ai-art"
-          style={{
-            flexShrink: 0,
-            background: 'transparent',
-            color: APP_COLORS.ink,
-            border: `1px solid ${APP_COLORS.border}`,
-            borderRadius: 20,
-            padding: '8px 14px',
-            fontSize: 13,
-            fontWeight: 700,
-            textDecoration: 'none',
-            minHeight: 40,
-            display: 'flex',
-            alignItems: 'center',
-          }}
+          style={{ flexShrink: 0, background: 'transparent', color: APP_COLORS.ink, border: `1px solid ${APP_COLORS.border}`, borderRadius: 20, padding: '8px 14px', fontSize: 13, fontWeight: 700, textDecoration: 'none', minHeight: 40, display: 'flex', alignItems: 'center' }}
         >
           AI Art
         </Link>
       </div>
-      <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted, lineHeight: 1.5 }}>
-        <strong style={{ color: APP_COLORS.ink }}>{tab.label}:</strong> {tab.about}
+
+      {/* Active tab panel */}
+      <div style={{ marginTop: 8, paddingBottom: 24 }}>
+        {tab === 'templates' ? (
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <h2 style={{ fontSize: 15, fontWeight: 800, margin: 0 }}>Templates</h2>
+              <button type="button" onClick={newDesign} style={chipBtn}>
+                + New design
+              </button>
+            </div>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '6px 0 10px', lineHeight: 1.5 }}>
+              Tap a template to load it — every layer stays editable.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              {STUDIO_TEMPLATES.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => loadTemplate(t.id)}
+                  style={{ textAlign: 'left', background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12, cursor: 'pointer', minHeight: 44 }}
+                >
+                  <div style={{ fontSize: 14, fontWeight: 800, color: APP_COLORS.ink }}>{t.name}</div>
+                  <div style={{ fontSize: 12, color: APP_COLORS.muted, marginTop: 4, lineHeight: 1.4 }}>{t.about}</div>
+                  <div style={{ fontSize: 12, color: APP_COLORS.blue, marginTop: 6, fontWeight: 700 }}>
+                    {t.design.size.label} • {t.design.size.w}×{t.design.size.h}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {tab === 'elements' ? (
+          <div>
+            <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Elements</h2>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {SHAPES.map((s) => (
+                <button key={s.shape} type="button" onClick={() => addShape(s.shape)} style={chipBtn}>
+                  {s.glyph} {s.label}
+                </button>
+              ))}
+            </div>
+            <h3 style={{ fontSize: 14, fontWeight: 800, margin: '16px 0 8px' }}>Stickers</h3>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {STICKERS.map((s) => (
+                <button key={s} type="button" aria-label={`Add ${s} sticker`} onClick={() => addSticker(s)} style={{ ...chipBtn, fontSize: 22, minWidth: 52 }}>
+                  {s}
+                </button>
+              ))}
+            </div>
+            <Link to="/app/ai-art" style={{ display: 'block', marginTop: 16, background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
+              ✨ Create with AI… — opens AI Art
+            </Link>
+            <p style={{ fontSize: 12, color: APP_COLORS.muted, marginTop: 8, lineHeight: 1.5 }}>
+              AI image generation is not available yet — AI Art explains why.
+            </p>
+          </div>
+        ) : null}
+
+        {tab === 'text' ? (
+          <div>
+            <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Text</h2>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => addText('title')} style={chipBtn}>
+                Add Title
+              </button>
+              <button type="button" onClick={() => addText('subtitle')} style={chipBtn}>
+                Add Subtitle
+              </button>
+              <button type="button" onClick={() => addText('body')} style={chipBtn}>
+                Add Body Text
+              </button>
+            </div>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, marginTop: 10, lineHeight: 1.5 }}>
+              Tap the text on the canvas to edit it, change its font, colour or size.
+            </p>
+          </div>
+        ) : null}
+
+        {tab === 'uploads' ? (
+          <div>
+            <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Uploads</h2>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              aria-label="Upload a photo"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void onUploadFile(f);
+                e.target.value = '';
+              }}
+            />
+            <button type="button" onClick={() => fileRef.current?.click()} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+              Upload a photo
+            </button>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, marginTop: 10, lineHeight: 1.5 }}>
+              Photos are added as a layer (downscaled to 2048px) and stay on your device. Select
+              a photo to remove its solid-colour background with BG Remove.
+            </p>
+          </div>
+        ) : null}
       </div>
 
-      <div style={{ marginTop: 16 }}>
+      <div style={{ marginTop: 4, paddingBottom: 24 }}>
         <Link to="/app/ai-art" style={{ display: 'block', background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
           ✨ View AI Art Studio
         </Link>

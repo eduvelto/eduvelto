@@ -78,11 +78,14 @@ describe('AppHomePage rendered HTML', () => {
       expect(html).toContain('300+ Utility Tools');
       expect(html).toContain('Trending Templates');
       expect(html).toContain('Recent Activity');
-      // v0.2.1 (10 Dec 2026): app UI is English-only — the template
-      // "Coming soon" badges render in English, and no Bangla UI
+      // v0.2.1 (10 Dec 2026): app UI is English-only — no Bangla UI
       // chrome remains (dictionary Bangla meanings are content, not
-      // chrome, and are unaffected).
-      expect(html).toContain('Coming soon');
+      // chrome, and are unaffected). v0.2.8: the template cards link
+      // to their real Studio template, so the "Coming soon" pills
+      // are gone — assert the deep links instead.
+      expect(html).not.toContain('Coming soon');
+      expect(html).toContain('/app/studio?template=exam-notice');
+      expect(html).toContain('/app/studio?template=facebook-cover');
       expect(html).not.toContain('শীঘ্রই আসছে');
       // v0.2.2 (10 Dec 2026, mockup exact match): PRO badge next to
       // "Eduvelto Studio", template titles, and NO "See all files"

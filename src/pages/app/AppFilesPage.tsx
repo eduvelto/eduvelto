@@ -4,13 +4,12 @@
 // Search + tabs (All Files, Scanned PDFs, Studio Designs, Shared) +
 // folders + recent files + "+ Upload/Scan".
 //
-// v0.2.7 (A2 / Phase 4): the library is REAL — exported scanner PDFs
-// are stored on-device in IndexedDB `eduvelto-scanner` (see
-// appDocumentLibrary.ts) and listed here with open / rename / delete
-// / share. No fake file rows: when the library is empty the page
-// says so. Folders and Studio Designs / Shared tabs are still honest
-// coming-soon (no folders or designs exist yet), and "+ Upload/Scan"
-// really opens the scanner.
+// v0.2.8 (Studio): the library is REAL — exported scanner files
+// AND Studio designs are stored on-device in IndexedDB
+// `eduvelto-scanner` (see appDocumentLibrary.ts) and listed here
+// with open / rename / delete / share. The "Studio Designs" tab
+// lists source 'design' files; "Shared" stays honestly empty and
+// folders stay honestly coming-soon (no folders exist yet).
 // The tab name follows the owner naming decision (10 Dec 06:49):
 // "Studio Designs", not "Canva Designs".
 
@@ -21,7 +20,7 @@ import {
   deleteScannedDocument,
   listScannedDocuments,
   renameScannedDocument,
-  sanitizeDocumentName,
+  sanitizeLibraryFileName,
   type ScannedDocument,
 } from '../../lib/appDocumentLibrary';
 import { downloadBlobInApp } from '../../lib/nativeFileDownload';
@@ -40,6 +39,13 @@ function formatDate(iso: string): string {
   } catch {
     return '';
   }
+}
+
+/** Per-file kind label — never the hardcoded "Scanned PDF". */
+export function fileKindLabel(doc: ScannedDocument): string {
+  if (doc.source === 'design') return 'Studio design';
+  if (doc.source === 'image') return 'Scanned image';
+  return 'Scanned PDF';
 }
 
 export default function AppFilesPage() {
@@ -68,12 +74,15 @@ export default function AppFilesPage() {
     };
   }, []);
 
-  // Studio Designs / Shared have no files yet — the tabs are honest
-  // filters over the real list, never faked rows.
+  // "Studio Designs" lists source 'design' files; "Shared" stays
+  // honestly empty (nothing is shared yet). "Scanned PDFs" / "All
+  // Files" list the real library rows, never faked rows.
   const tabDocs =
-    tab === 'Scanned PDFs' || tab === 'All Files'
-      ? docs
-      : [];
+    tab === 'Studio Designs'
+      ? docs.filter((d) => d.source === 'design')
+      : tab === 'Shared'
+        ? []
+        : docs;
   const shown = tabDocs.filter((d) => d.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   function openDoc(doc: ScannedDocument): void {
@@ -98,7 +107,10 @@ export default function AppFilesPage() {
   async function doRename(doc: ScannedDocument): Promise<void> {
     const ok = await renameScannedDocument(doc.id, renameDraft);
     if (ok) {
-      const savedName = sanitizeDocumentName(renameDraft);
+      // Mirror the library rename: the file keeps its own extension
+      // ("photo.jpg" -> "new name" is "new name.jpg", never ".pdf").
+      const currentExt = doc.name.split('.').pop()?.toLowerCase() ?? 'pdf';
+      const savedName = sanitizeLibraryFileName(renameDraft, currentExt);
       setDocs((prev) =>
         prev.map((d) => (d.id === doc.id ? { ...d, name: savedName } : d)),
       );
@@ -232,7 +244,7 @@ export default function AppFilesPage() {
                       </div>
                     )}
                     <div style={{ fontSize: 12, color: APP_COLORS.muted, marginTop: 2 }}>
-                      {formatFileSize(doc.size)} • {formatDate(doc.createdAt)} • Scanned PDF
+                      {formatFileSize(doc.size)} • {formatDate(doc.createdAt)} • {fileKindLabel(doc)}
                     </div>
                   </div>
                 </div>
