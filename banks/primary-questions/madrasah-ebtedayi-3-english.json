@@ -1,0 +1,288 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-3",
+ "subjectId": "english",
+ "subjectBn": "English",
+ "chapters": [
+  {
+   "id": "vocabulary",
+   "nameBn": "শব্দভান্ডার (Vocabulary)",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'sun'?",
+     "options": [
+      "সূর্য",
+      "কুকুর",
+      "আম",
+      "পাখি"
+     ],
+     "correct": 0,
+     "explanation": "'sun' অর্থ সূর্য।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'চাঁদ'?",
+     "options": [
+      "house",
+      "fish",
+      "moon",
+      "book"
+     ],
+     "correct": 2,
+     "explanation": "'চাঁদ'-এর ইংরেজি moon।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'tree'?",
+     "options": [
+      "গাছ",
+      "পানি",
+      "দরজা",
+      "কলম"
+     ],
+     "correct": 0,
+     "explanation": "'tree' অর্থ গাছ।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'ফুল'?",
+     "options": [
+      "milk",
+      "school",
+      "flower",
+      "chair"
+     ],
+     "correct": 2,
+     "explanation": "'ফুল'-এর ইংরেজি flower।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Make a sentence with the word 'book'.",
+     "explanation": "This is my book.",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write two things you see in your classroom.",
+     "explanation": "A chair and a table. / A pen and a book.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "opposite-plural",
+   "nameBn": "বিপরীত শব্দ ও বহুবচন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'long'?",
+     "options": [
+      "cold",
+      "short",
+      "slow",
+      "close"
+     ],
+     "correct": 1,
+     "explanation": "'long'-এর বিপরীত শব্দ short।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'new'?",
+     "options": [
+      "night",
+      "down",
+      "old",
+      "bad"
+     ],
+     "correct": 2,
+     "explanation": "'new'-এর বিপরীত শব্দ old।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'book'?",
+     "options": [
+      "women",
+      "books",
+      "leaves",
+      "watches"
+     ],
+     "correct": 1,
+     "explanation": "'book'-এর বহুবচন books।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'child'?",
+     "options": [
+      "children",
+      "babies",
+      "feet",
+      "boxes"
+     ],
+     "correct": 0,
+     "explanation": "'child'-এর বহুবচন children।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Use the word 'happy' in a sentence of your own.",
+     "explanation": "I am happy today.",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write two pairs of opposite words.",
+     "explanation": "Day–night and good–bad.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "grammar-basics",
+   "nameBn": "ব্যাকরণের মূলনীতি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "The cat is ___ the table. (নিচে)",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "under"
+     ],
+     "correct": 3,
+     "explanation": "নিচে বোঝাতে under বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "The book is ___ the bag. (ভেতরে)",
+     "options": [
+      "on",
+      "at",
+      "in",
+      "under"
+     ],
+     "correct": 2,
+     "explanation": "ভেতরে বোঝাতে in বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "The bird is ___ the tree. (ওপরে/ডালে)",
+     "options": [
+      "on",
+      "in",
+      "under",
+      "at"
+     ],
+     "correct": 0,
+     "explanation": "ওপরে বোঝাতে on বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "___ is your name?",
+     "options": [
+      "When",
+      "Why",
+      "Where",
+      "What"
+     ],
+     "correct": 3,
+     "explanation": "নাম জানতে What ব্যবহৃত হয়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Make a question with 'Where'.",
+     "explanation": "Where is your school?",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Use 'under' in a sentence.",
+     "explanation": "The cat is under the chair.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "sentences",
+   "nameBn": "বাক্য গঠন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which sentence about going to school is correct?",
+     "options": [
+      "I going school every day.",
+      "Me go to school every day.",
+      "I goes to school every day.",
+      "I go to school every day."
+     ],
+     "correct": 3,
+     "explanation": "I-এর সঙ্গে go বসে।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Which negative sentence is correct?",
+     "options": [
+      "She does not likes tea.",
+      "She do not like tea.",
+      "She does not like tea.",
+      "She not like tea."
+     ],
+     "correct": 2,
+     "explanation": "She-এর সঙ্গে does not + মূল verb বসে।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Which is the comparative form of 'big'?",
+     "options": [
+      "biggest",
+      "bigly",
+      "more big",
+      "bigger"
+     ],
+     "correct": 3,
+     "explanation": "Big-এর comparative bigger।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Which is the superlative form of 'tall'?",
+     "options": [
+      "tallest",
+      "tallly",
+      "taller",
+      "most tall"
+     ],
+     "correct": 0,
+     "explanation": "Tall-এর superlative tallest।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write two lines about the school where you study.",
+     "explanation": "My school is big. I learn many things there.",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write a sentence in the past tense.",
+     "explanation": "Yesterday I played with my friends.",
+     "difficulty": "medium"
+    }
+   ]
+  }
+ ]
+}

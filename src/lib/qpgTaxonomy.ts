@@ -31,6 +31,13 @@ export const QPG_STREAMS: Array<{ id: QpgStream; nameBn: string; nameEn: string 
 ];
 
 export const QPG_GENERAL_CLASSES: QpgClassLevel[] = [
+  // Primary Classes 1–5 (batch 3, 11 Dec 2026): original practice
+  // pools authored from NCTB primary syllabus themes (qpgPrimary).
+  { id: 'class-1', nameBn: '১ম শ্রেণি', nameEn: 'Class 1' },
+  { id: 'class-2', nameBn: '২য় শ্রেণি', nameEn: 'Class 2' },
+  { id: 'class-3', nameBn: '৩য় শ্রেণি', nameEn: 'Class 3' },
+  { id: 'class-4', nameBn: '৪র্থ শ্রেণি', nameEn: 'Class 4' },
+  { id: 'class-5', nameBn: '৫ম শ্রেণি', nameEn: 'Class 5' },
   { id: 'class-6', nameBn: '৬ষ্ঠ শ্রেণি', nameEn: 'Class 6' },
   { id: 'class-7', nameBn: '৭ম শ্রেণি', nameEn: 'Class 7' },
   { id: 'class-8', nameBn: '৮ম শ্রেণি', nameEn: 'Class 8' },
@@ -48,7 +55,14 @@ export const QPG_GENERAL_CLASSES: QpgClassLevel[] = [
 ];
 
 export const QPG_MADRASAH_LEVELS: QpgClassLevel[] = [
-  { id: 'ebtedayi', nameBn: 'ইবতেদায়ী', nameEn: 'Ebtedayi' },
+  // Ebtedayi 1–5 individually (batch 3, 11 Dec 2026) — the old
+  // single 'ebtedayi' level held no questions; saved drafts carrying
+  // it map to 'ebtedayi-5' in normalizeQpgClassId().
+  { id: 'ebtedayi-1', nameBn: 'ইবতেদায়ী ১ম শ্রেণি', nameEn: 'Ebtedayi Class 1' },
+  { id: 'ebtedayi-2', nameBn: 'ইবতেদায়ী ২য় শ্রেণি', nameEn: 'Ebtedayi Class 2' },
+  { id: 'ebtedayi-3', nameBn: 'ইবতেদায়ী ৩য় শ্রেণি', nameEn: 'Ebtedayi Class 3' },
+  { id: 'ebtedayi-4', nameBn: 'ইবতেদায়ী ৪র্থ শ্রেণি', nameEn: 'Ebtedayi Class 4' },
+  { id: 'ebtedayi-5', nameBn: 'ইবতেদায়ী ৫ম শ্রেণি', nameEn: 'Ebtedayi Class 5' },
   { id: 'dakhil', nameBn: 'দাখিল', nameEn: 'Dakhil' },
   { id: 'alim', nameBn: 'আলিম', nameEn: 'Alim' },
   { id: 'fazil', nameBn: 'ফাজিল', nameEn: 'Fazil' },
@@ -65,6 +79,21 @@ export const QPG_TECHNICAL_LEVELS: QpgClassLevel[] = [
  *  NAMES only — listing a subject never implies verified questions
  *  exist for it; chaptersFor() is the source of truth for coverage. */
 const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
+  // NCTB primary subjects (batch 3, 11 Dec 2026): Classes 1–2 have
+  // Bangla/English/Math; Classes 3–5 add Science, BGS and Religion.
+  '1-2': [
+    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
+    { id: 'english', nameBn: 'English', nameEn: 'English' },
+    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
+  ],
+  '3-5': [
+    { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
+    { id: 'english', nameBn: 'English', nameEn: 'English' },
+    { id: 'math', nameBn: 'গণিত', nameEn: 'Mathematics' },
+    { id: 'science', nameBn: 'প্রাথমিক বিজ্ঞান', nameEn: 'Primary Science' },
+    { id: 'bgs', nameBn: 'বাংলাদেশ ও বিশ্বপরিচয়', nameEn: 'Bangladesh & Global Studies' },
+    { id: 'religion', nameBn: 'ধর্ম ও নৈতিক শিক্ষা', nameEn: 'Religion & Moral Education' },
+  ],
   '6-8': [
     { id: 'bangla', nameBn: 'বাংলা', nameEn: 'Bangla' },
     { id: 'english', nameBn: 'English', nameEn: 'English' },
@@ -178,6 +207,53 @@ const GENERAL_SUBJECTS_BY_BAND: Record<string, QpgSubject[]> = {
 // Library book subjects per level (11 Dec 2026 batch 1) — names from
 // the library exam packs; chaptersFor() is the coverage truth.
 const LIBRARY_SUBJECTS_BY_LEVEL: Record<string, QpgSubject[]> = {
+  // Ebtedayi subjects (batch 3, 11 Dec 2026).
+  "madrasah:ebtedayi-1": [
+    { id: "quran", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "Quran & Tajweed" },
+    { id: "arabic", nameBn: "আরবি", nameEn: "Arabic" },
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "Aqaid & Fiqh" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "Bangla" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "math", nameBn: "গণিত", nameEn: "Mathematics" },
+  ],
+  "madrasah:ebtedayi-2": [
+    { id: "quran", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "Quran & Tajweed" },
+    { id: "arabic", nameBn: "আরবি", nameEn: "Arabic" },
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "Aqaid & Fiqh" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "Bangla" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "math", nameBn: "গণিত", nameEn: "Mathematics" },
+  ],
+  "madrasah:ebtedayi-3": [
+    { id: "quran", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "Quran & Tajweed" },
+    { id: "arabic", nameBn: "আরবি", nameEn: "Arabic" },
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "Aqaid & Fiqh" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "Bangla" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "math", nameBn: "গণিত", nameEn: "Mathematics" },
+    { id: "science", nameBn: "বিজ্ঞান", nameEn: "Science" },
+    { id: "bgs", nameBn: "বাংলাদেশ ও বিশ্বপরিচয়", nameEn: "Bangladesh & Global Studies" },
+  ],
+  "madrasah:ebtedayi-4": [
+    { id: "quran", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "Quran & Tajweed" },
+    { id: "arabic", nameBn: "আরবি", nameEn: "Arabic" },
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "Aqaid & Fiqh" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "Bangla" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "math", nameBn: "গণিত", nameEn: "Mathematics" },
+    { id: "science", nameBn: "বিজ্ঞান", nameEn: "Science" },
+    { id: "bgs", nameBn: "বাংলাদেশ ও বিশ্বপরিচয়", nameEn: "Bangladesh & Global Studies" },
+  ],
+  "madrasah:ebtedayi-5": [
+    { id: "quran", nameBn: "কুরআন মাজিদ ও তাজভিদ", nameEn: "Quran & Tajweed" },
+    { id: "arabic", nameBn: "আরবি", nameEn: "Arabic" },
+    { id: "aqaid-fiqh", nameBn: "আকাইদ ও ফিকহ", nameEn: "Aqaid & Fiqh" },
+    { id: "bangla", nameBn: "বাংলা", nameEn: "Bangla" },
+    { id: "english", nameBn: "English", nameEn: "English" },
+    { id: "math", nameBn: "গণিত", nameEn: "Mathematics" },
+    { id: "science", nameBn: "বিজ্ঞান", nameEn: "Science" },
+    { id: "bgs", nameBn: "বাংলাদেশ ও বিশ্বপরিচয়", nameEn: "Bangladesh & Global Studies" },
+  ],
   "madrasah:alim": [
     { id: "arabic-1st-paper", nameBn: "আরবি ১ম পত্র", nameEn: "আরবি ১ম পত্র" },
     { id: "arabic-2nd-paper", nameBn: "আরবি ২য় পত্র", nameEn: "আরবি ২য় পত্র" },
@@ -307,12 +383,17 @@ const LIBRARY_SUBJECTS_BY_LEVEL: Record<string, QpgSubject[]> = {
  *  qpgLevelFor() and qpgChaptersFor() so old saved drafts, prefill
  *  links and Firestore-cached chapter keys keep working. */
 export function normalizeQpgClassId(classId: string): string {
-  return classId === 'honours' ? 'bcs-english' : classId;
+  if (classId === 'honours') return 'bcs-english';
+  // Pre-batch-3 single Ebtedayi level (held no questions) → Class 5.
+  if (classId === 'ebtedayi') return 'ebtedayi-5';
+  return classId;
 }
 
 function generalBand(classId: string): string {
   if (normalizeQpgClassId(classId) === 'bcs-english') return 'bcs-english';
   const n = Number(classId.replace('class-', ''));
+  if (n >= 1 && n <= 2) return '1-2';
+  if (n >= 3 && n <= 5) return '3-5';
   if (n >= 6 && n <= 8) return '6-8';
   if (n >= 9 && n <= 10) return '9-10';
   return '11-12';
@@ -334,11 +415,13 @@ export type QpgLevel = 'primary' | 'secondary' | 'tertiary' | 'job';
 export function qpgLevelFor(stream: QpgStream, classId: string): QpgLevel {
   if (stream === 'job_admission') return 'job';
   if (stream === 'madrasah') {
-    return classId === 'ebtedayi' ? 'primary' : 'secondary';
+    return classId.startsWith('ebtedayi') ? 'primary' : 'secondary';
   }
   if (stream === 'technical') return 'secondary';
   if (normalizeQpgClassId(classId) === 'bcs-english') return 'tertiary';
-  return 'secondary'; // general stream is Class 6+ only now
+  const n = Number(classId.replace('class-', ''));
+  if (n >= 1 && n <= 5) return 'primary';
+  return 'secondary';
 }
 
 export function qpgClassesFor(stream: QpgStream): QpgClassLevel[] {

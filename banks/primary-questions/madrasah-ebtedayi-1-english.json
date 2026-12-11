@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-1",
+ "subjectId": "english",
+ "subjectBn": "English",
+ "chapters": [
+  {
+   "id": "vocabulary",
+   "nameBn": "শব্দভান্ডার (Vocabulary)",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'cat'?",
+     "options": [
+      "পানি",
+      "বিদ্যালয়",
+      "বিড়াল",
+      "চাঁদ"
+     ],
+     "correct": 2,
+     "explanation": "'cat' অর্থ বিড়াল।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'কুকুর'?",
+     "options": [
+      "milk",
+      "tree",
+      "dog",
+      "teacher"
+     ],
+     "correct": 2,
+     "explanation": "'কুকুর'-এর ইংরেজি dog।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'book'?",
+     "options": [
+      "বই",
+      "মা",
+      "ফুল",
+      "আপেল"
+     ],
+     "correct": 0,
+     "explanation": "'book' অর্থ বই।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'কলম'?",
+     "options": [
+      "pen",
+      "mango",
+      "bird",
+      "father"
+     ],
+     "correct": 0,
+     "explanation": "'কলম'-এর ইংরেজি pen।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write two animal names in English.",
+     "explanation": "Cat and dog.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "opposite-plural",
+   "nameBn": "বিপরীত শব্দ ও বহুবচন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'big'?",
+     "options": [
+      "close",
+      "small",
+      "short",
+      "sad"
+     ],
+     "correct": 1,
+     "explanation": "'big'-এর বিপরীত শব্দ small।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'hot'?",
+     "options": [
+      "cold",
+      "bad",
+      "old",
+      "slow"
+     ],
+     "correct": 0,
+     "explanation": "'hot'-এর বিপরীত শব্দ cold।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'day'?",
+     "options": [
+      "night",
+      "down",
+      "short",
+      "small"
+     ],
+     "correct": 0,
+     "explanation": "'day'-এর বিপরীত শব্দ night।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'happy'?",
+     "options": [
+      "sad",
+      "old",
+      "close",
+      "cold"
+     ],
+     "correct": 0,
+     "explanation": "'happy'-এর বিপরীত শব্দ sad।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write the opposites of 'big' and 'hot'.",
+     "explanation": "Big–small; hot–cold.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "grammar-basics",
+   "nameBn": "ব্যাকরণের মূলনীতি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct word: ___ apple.",
+     "options": [
+      "a",
+      "no word",
+      "an",
+      "the"
+     ],
+     "correct": 2,
+     "explanation": "Vowel sound-এর আগে an বসে: an apple.",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct word: ___ pen.",
+     "options": [
+      "a",
+      "the",
+      "no word",
+      "an"
+     ],
+     "correct": 0,
+     "explanation": "Consonant sound-এর আগে a বসে: a pen.",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct word: ___ sun rises in the east.",
+     "options": [
+      "The",
+      "An",
+      "A",
+      "No word"
+     ],
+     "correct": 0,
+     "explanation": "একটিমাত্র জিনিসের আগে the বসে: The sun.",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "I ___ a student.",
+     "options": [
+      "be",
+      "am",
+      "are",
+      "is"
+     ],
+     "correct": 1,
+     "explanation": "I-এর সঙ্গে am বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Make a sentence with 'an'.",
+     "explanation": "I eat an apple.",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

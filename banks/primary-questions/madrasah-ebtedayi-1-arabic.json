@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-1",
+ "subjectId": "arabic",
+ "subjectBn": "আরবি",
+ "chapters": [
+  {
+   "id": "barna-dhwani",
+   "nameBn": "বর্ণ ও ধ্বনি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘ا’ বর্ণটির নাম কোনটি?",
+     "options": [
+      "দাল",
+      "সিন",
+      "ছা",
+      "আলিফ"
+     ],
+     "correct": 3,
+     "explanation": "‘ا’ বর্ণের নাম আলিফ।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘বা’ বর্ণটি কোনটি?",
+     "options": [
+      "ب",
+      "ش",
+      "ج",
+      "ذ"
+     ],
+     "correct": 0,
+     "explanation": "বা বর্ণটি হলো ‘ب’।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘ت’ বর্ণটির নাম কোনটি?",
+     "options": [
+      "হা",
+      "সদ",
+      "রা",
+      "তা"
+     ],
+     "correct": 3,
+     "explanation": "‘ت’ বর্ণের নাম তা।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘ছা’ বর্ণটি কোনটি?",
+     "options": [
+      "خ",
+      "ث",
+      "ز",
+      "ض"
+     ],
+     "correct": 1,
+     "explanation": "ছা বর্ণটি হলো ‘ث’।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "আরবি বর্ণমালার প্রথম তিনটি বর্ণ লেখো।",
+     "explanation": "ا (আলিফ), ب (বা), ت (তা)।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "shabdabhandar",
+   "nameBn": "শব্দভান্ডার",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘كتاب’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "ছাত্র",
+      "চাঁদ",
+      "বই",
+      "ভাই"
+     ],
+     "correct": 2,
+     "explanation": "‘كتاب’ অর্থ বই।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘কলম’-এর আরবি কোনটি?",
+     "options": [
+      "أخت",
+      "باب",
+      "قلم",
+      "نجم"
+     ],
+     "correct": 2,
+     "explanation": "‘কলম’-এর আরবি হলো قلم।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘مدرسة’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "বিদ্যালয়",
+      "বন্ধু",
+      "গাছ",
+      "বাড়ি"
+     ],
+     "correct": 0,
+     "explanation": "‘مدرسة’ অর্থ বিদ্যালয়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘শিক্ষক’-এর আরবি কোনটি?",
+     "options": [
+      "ماء",
+      "زهرة",
+      "معلم",
+      "أم"
+     ],
+     "correct": 2,
+     "explanation": "‘শিক্ষক’-এর আরবি হলো معلم।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "‘كتاب’ শব্দ দিয়ে একটি ছোট আরবি বাক্য লেখো।",
+     "explanation": "هذا كتابٌ (এটি একটি বই)।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "sankhya-sarbanam",
+   "nameBn": "সংখ্যা ও সর্বনাম",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘এক (১)’-এর আরবি কোনটি?",
+     "options": [
+      "عشرة",
+      "خمسة",
+      "واحد",
+      "أنتِ"
+     ],
+     "correct": 2,
+     "explanation": "‘এক (১)’-এর আরবি হলো واحد।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘اثنان’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "সে (পুরুষ)",
+      "দুই (২)",
+      "ছয় (৬)",
+      "এগারো (১১)"
+     ],
+     "correct": 1,
+     "explanation": "‘اثنان’ অর্থ দুই (২)।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘তিন (৩)’-এর আরবি কোনটি?",
+     "options": [
+      "سبعة",
+      "ثلاثة",
+      "هي",
+      "اثنا عشر"
+     ],
+     "correct": 1,
+     "explanation": "‘তিন (৩)’-এর আরবি হলো ثلاثة।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘أربعة’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "আট (৮)",
+      "আমি",
+      "চার (৪)",
+      "আমরা"
+     ],
+     "correct": 2,
+     "explanation": "‘أربعة’ অর্থ চার (৪)।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "এক থেকে পাঁচ পর্যন্ত আরবিতে লেখো।",
+     "explanation": "واحد، اثنان، ثلاثة، أربعة، خمسة।",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

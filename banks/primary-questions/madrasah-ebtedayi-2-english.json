@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-2",
+ "subjectId": "english",
+ "subjectBn": "English",
+ "chapters": [
+  {
+   "id": "vocabulary",
+   "nameBn": "শব্দভান্ডার (Vocabulary)",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'school'?",
+     "options": [
+      "সূর্য",
+      "বিদ্যালয়",
+      "মাছ",
+      "বাড়ি"
+     ],
+     "correct": 1,
+     "explanation": "'school' অর্থ বিদ্যালয়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'শিক্ষক'?",
+     "options": [
+      "door",
+      "water",
+      "teacher",
+      "moon"
+     ],
+     "correct": 2,
+     "explanation": "'শিক্ষক'-এর ইংরেজি teacher।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'mother'?",
+     "options": [
+      "মা",
+      "গাছ",
+      "চেয়ার",
+      "দুধ"
+     ],
+     "correct": 0,
+     "explanation": "'mother' অর্থ মা।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'বাবা'?",
+     "options": [
+      "apple",
+      "cat",
+      "flower",
+      "father"
+     ],
+     "correct": 3,
+     "explanation": "'বাবা'-এর ইংরেজি father।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write the names of two fruits in English.",
+     "explanation": "Apple and mango.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "opposite-plural",
+   "nameBn": "বিপরীত শব্দ ও বহুবচন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'fast'?",
+     "options": [
+      "slow",
+      "bad",
+      "small",
+      "night"
+     ],
+     "correct": 0,
+     "explanation": "'fast'-এর বিপরীত শব্দ slow।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'up'?",
+     "options": [
+      "cold",
+      "sad",
+      "short",
+      "down"
+     ],
+     "correct": 3,
+     "explanation": "'up'-এর বিপরীত শব্দ down।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'open'?",
+     "options": [
+      "slow",
+      "close",
+      "night",
+      "old"
+     ],
+     "correct": 1,
+     "explanation": "'open'-এর বিপরীত শব্দ close।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the opposite of 'good'?",
+     "options": [
+      "small",
+      "sad",
+      "down",
+      "bad"
+     ],
+     "correct": 3,
+     "explanation": "'good'-এর বিপরীত শব্দ bad।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write the plurals of 'child' and 'foot'.",
+     "explanation": "Children and feet.",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "grammar-basics",
+   "nameBn": "ব্যাকরণের মূলনীতি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "She ___ my sister.",
+     "options": [
+      "is",
+      "are",
+      "am",
+      "be"
+     ],
+     "correct": 0,
+     "explanation": "She-এর সঙ্গে is বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "They ___ playing in the field.",
+     "options": [
+      "be",
+      "are",
+      "am",
+      "is"
+     ],
+     "correct": 1,
+     "explanation": "They-এর সঙ্গে are বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "He ___ to school every day.",
+     "options": [
+      "go",
+      "gone",
+      "going",
+      "goes"
+     ],
+     "correct": 3,
+     "explanation": "He-এর সঙ্গে verb-এর শেষে s/es যোগ হয়: goes.",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "We ___ rice every day.",
+     "options": [
+      "eating",
+      "eat",
+      "eaten",
+      "eats"
+     ],
+     "correct": 1,
+     "explanation": "We-এর সঙ্গে eat বসে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write two sentences with 'is' and 'are'.",
+     "explanation": "She is my friend. They are students.",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

@@ -83,13 +83,13 @@ describe('verified pool (MVP content)', () => {
     // 'honours' still resolve to the same BCS English chapter.
     expect(qpgChaptersFor('general', 'honours', 'english')).toHaveLength(3);
     // Academic (26 Nov 2026): one chapter per NCTB unit / lesson with verified questions.
-    // Classes 3–5 were removed from the platform 27 Nov 2026
-    // (owner order) — their chapters are honestly empty now.
-    expect(qpgChaptersFor('general', 'class-3', 'english')).toEqual([]);
-    expect(qpgChaptersFor('general', 'class-4', 'english')).toEqual([]);
-    expect(qpgChaptersFor('general', 'class-5', 'english')).toEqual([]);
-    expect(qpgChaptersFor('general', 'class-3', 'bangla')).toEqual([]);
-    expect(qpgChaptersFor('general', 'class-5', 'math')).toEqual([]);
+    // Primary Classes 1–5 returned 11 Dec 2026 (batch 3, owner
+    // order) with original practice pools — chapters exist now.
+    expect(qpgChaptersFor('general', 'class-3', 'english').length).toBeGreaterThan(0);
+    expect(qpgChaptersFor('general', 'class-4', 'english').length).toBeGreaterThan(0);
+    expect(qpgChaptersFor('general', 'class-5', 'english').length).toBeGreaterThan(0);
+    expect(qpgChaptersFor('general', 'class-3', 'bangla').length).toBeGreaterThan(0);
+    expect(qpgChaptersFor('general', 'class-5', 'math').length).toBeGreaterThan(0);
     // Class 6 (26 Nov 2026): eight Math chapters, and the new depth
     // subjects resolve too.
     const c6mat = qpgChaptersFor('general', 'class-6', 'math');
@@ -372,8 +372,11 @@ describe('paper setup — free text, Pro layout', () => {
 });
 
 describe('level-aware step 2 (pattern 3, sprint 26 Nov 2026)', () => {
-  it('primary is Ebtedayi only (Classes 3–5 removed 27 Nov 2026), secondary is 6–12 + Dakhil/Alim, BCS English is tertiary', () => {
-    expect(qpgLevelFor('madrasah', 'ebtedayi')).toBe('primary');
+  it('primary is Classes 1–5 + Ebtedayi 1–5 (batch 3, 11 Dec 2026), secondary is 6–12 + Dakhil/Alim, BCS English is tertiary', () => {
+    expect(qpgLevelFor('madrasah', 'ebtedayi')).toBe('primary'); // legacy id
+    expect(qpgLevelFor('madrasah', 'ebtedayi-3')).toBe('primary');
+    expect(qpgLevelFor('general', 'class-1')).toBe('primary');
+    expect(qpgLevelFor('general', 'class-5')).toBe('primary');
     expect(qpgLevelFor('general', 'class-6')).toBe('secondary');
     expect(qpgLevelFor('general', 'class-12')).toBe('secondary');
     expect(qpgLevelFor('madrasah', 'dakhil')).toBe('secondary');

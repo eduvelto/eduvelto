@@ -1,0 +1,288 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-3",
+ "subjectId": "math",
+ "subjectBn": "গণিত",
+ "chapters": [
+  {
+   "id": "sankhya-sthaniya-man",
+   "nameBn": "সংখ্যা ও স্থানীয় মান",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "২৫৫৪ সংখ্যায় শতকের ঘরের অঙ্কের মান কত?",
+     "options": [
+      "৫০০",
+      "৫১০",
+      "৬০০",
+      "৪০০"
+     ],
+     "correct": 0,
+     "explanation": "শতকের অঙ্ক ৫, মান ৫০০।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "২৫৫৪-এর পরের সংখ্যা কোনটি?",
+     "options": [
+      "২৫৫৬",
+      "২৫৫৪",
+      "২৫৬৫",
+      "২৫৫৫"
+     ],
+     "correct": 3,
+     "explanation": "পরের সংখ্যা ২৫৫৫।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "২৫৫৪-কে নিকটতম শতকে পূর্ণ করলে কত হয়?",
+     "options": [
+      "২৭০০",
+      "২৬৫০",
+      "২৬০০",
+      "২৫০০"
+     ],
+     "correct": 2,
+     "explanation": "নিকটতম শতক ২৬০০।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "কোন সংখ্যাটি ছোট: ২৫৫৪ না ২৮০৪?",
+     "options": [
+      "২৮০৪",
+      "৩৫৫৪",
+      "২৫৫৪",
+      "৩০৫৪"
+     ],
+     "correct": 2,
+     "explanation": "২৫৫৪ সংখ্যাটি ২৮০৪-এর চেয়ে ছোট।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "২৫৫৪ সংখ্যাটিকে বিস্তারিত আকারে লেখো।",
+     "explanation": "২৫৫৪ = ২০০০ + ৫০০ + ৫০ + ৪।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "২৫৫৪ ও ২৫৫৫-এর মধ্যে কোনটি জোড়, কেন?",
+     "explanation": "২৫৫৪ জোড়, কারণ এটি ২ দিয়ে বিভাজ্য।",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "jog-biyog",
+   "nameBn": "যোগ ও বিয়োগ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৪৬৫ + ২৩২ = কত?",
+     "options": [
+      "৬৯৭",
+      "৬৯৬",
+      "৭০৭",
+      "৬৯৮"
+     ],
+     "correct": 0,
+     "explanation": "৪৬৫ + ২৩২ = ৬৯৭।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "৬৯৭ − ২৩২ = কত?",
+     "options": [
+      "৪৬৫",
+      "৪৬৪",
+      "৪৭৫",
+      "৪৬৬"
+     ],
+     "correct": 0,
+     "explanation": "৬৯৭ − ২৩২ = ৪৬৫।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "একটি ঝুড়িতে ৪৬৫টি আম ছিল। আরও ২৩২টি রাখা হলো। মোট কয়টি আম হলো?",
+     "options": [
+      "৬৯৫",
+      "৭০৭",
+      "৬৯৭",
+      "৬৯৯"
+     ],
+     "correct": 2,
+     "explanation": "মোট আম ৪৬৫ + ২৩২ = ৬৯৭টি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "৬৯৭টি কলম থেকে ৪৬৫টি বিক্রি হলে কয়টি বাকি থাকে?",
+     "options": [
+      "২৩৩",
+      "২৩২",
+      "২৩১",
+      "২৩৭"
+     ],
+     "correct": 1,
+     "explanation": "বাকি ৬৯৭ − ৪৬৫ = ২৩২টি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "রহিমের কাছে ৪৬৫ টাকা ও করিমের কাছে ২৩২ টাকা আছে। দুজনের মোট কত টাকা?",
+     "explanation": "মোট ৪৬৫ + ২৩২ = ৬৯৭ টাকা।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "৬৯৭ থেকে কত বিয়োগ করলে ২৩২ পাওয়া যাবে? হিসাব দেখাও।",
+     "explanation": "৬৯৭ − ২৩২ = ৪৬৫; তাই ৪৬৫ বিয়োগ করতে হবে।",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "gun-bhag-bhagnangsho",
+   "nameBn": "গুণ, ভাগ ও ভগ্নাংশ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৩৬ × ৩ = কত?",
+     "options": [
+      "১০৫",
+      "১০৮",
+      "১১৮",
+      "১১১"
+     ],
+     "correct": 1,
+     "explanation": "৩৬ × ৩ = ১০৮।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "১০৮ ÷ ৩ = কত?",
+     "options": [
+      "৪৬",
+      "৩৫",
+      "৩৭",
+      "৩৬"
+     ],
+     "correct": 3,
+     "explanation": "১০৮ ÷ ৩ = ৩৬।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "৩/৫ ভগ্নাংশে লব কোনটি?",
+     "options": [
+      "৫",
+      "৩",
+      "২",
+      "৮"
+     ],
+     "correct": 1,
+     "explanation": "ভগ্নাংশের ওপরের সংখ্যা লব—এখানে ৩।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "১/২-এর সমতুল্য ভগ্নাংশ কোনটি?",
+     "options": [
+      "২/৩",
+      "৩/৪",
+      "১/৩",
+      "২/৪"
+     ],
+     "correct": 3,
+     "explanation": "১/২ = ২/৪।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "একটি শ্রেণিতে ১০৮ জন শিক্ষার্থীকে ৩টি দলে সমান ভাগ করলে প্রতি দলে কতজন?",
+     "explanation": "১০৮ ÷ ৩ = ৩৬ জন।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "লব ও হর কাকে বলে? উদাহরণ দাও।",
+     "explanation": "ভগ্নাংশের ওপরের সংখ্যা লব, নিচের সংখ্যা হর; যেমন ৩/৫-এ লব ৩, হর ৫।",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "jyamiti-porimap",
+   "nameBn": "জ্যামিতি ও পরিমাপ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "তিনটি সরলরেখা দিয়ে ঘেরা আকৃতিটির বাহু কয়টি?",
+     "options": [
+      "৩টি",
+      "৫টি",
+      "৪টি",
+      "২টি"
+     ],
+     "correct": 0,
+     "explanation": "ত্রিভুজের তিনটি বাহু থাকে।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "একটি বর্গের এক বাহু ৭ সেমি হলে পরিসীমা কত সেমি?",
+     "options": [
+      "২৮",
+      "৩৫",
+      "৩০",
+      "২১"
+     ],
+     "correct": 0,
+     "explanation": "পরিসীমা = ৪ × ৭ = ২৮ সেমি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "৮ ঘণ্টায় কত মিনিট?",
+     "options": [
+      "৫৪০",
+      "৪৮০",
+      "৪৯০",
+      "৪২০"
+     ],
+     "correct": 1,
+     "explanation": "৮ × ৬০ = ৪৮০ মিনিট।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "৭ মিটারে কত সেন্টিমিটার?",
+     "options": [
+      "৭০০",
+      "৭১০",
+      "৮০০",
+      "৬০০"
+     ],
+     "correct": 0,
+     "explanation": "৭ × ১০০ = ৭০০ সেমি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "একটি আয়তের দৈর্ঘ্য ৭ সেমি ও প্রস্থ ৮ সেমি হলে পরিসীমা কত?",
+     "explanation": "পরিসীমা = ২ × (৭ + ৮) = ৩০ সেমি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "বর্গ ও আয়তের একটি পার্থক্য লেখো।",
+     "explanation": "বর্গের চার বাহু সমান, আয়তের বিপরীত বাহু সমান।",
+     "difficulty": "medium"
+    }
+   ]
+  }
+ ]
+}

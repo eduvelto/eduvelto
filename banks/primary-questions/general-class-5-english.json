@@ -1,0 +1,952 @@
+{
+  "stream": "general",
+  "classId": "class-5",
+  "subjectId": "english",
+  "subjectBn": "ইংরেজি",
+  "chapters": [
+    {
+      "id": "greetings-and-introductions",
+      "nameBn": "Greetings & Introductions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What do you say when you meet your teacher in the morning?",
+          "options": [
+            "Good morning.",
+            "Good night.",
+            "See you later.",
+            "Happy birthday."
+          ],
+          "correct": 0,
+          "explanation": "We say 'Good morning' when we meet someone in the morning.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct reply: 'How are you?'",
+          "options": [
+            "I am ten.",
+            "I am fine, thank you.",
+            "I am a student.",
+            "I am from Dhaka."
+          ],
+          "correct": 1,
+          "explanation": "'I am fine, thank you' is the correct reply to 'How are you?'",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence introduces your name correctly?",
+          "options": [
+            "My name is Rafi.",
+            "Me name Rafi.",
+            "I name is Rafi.",
+            "Name my Rafi is."
+          ],
+          "correct": 0,
+          "explanation": "The correct sentence is 'My name is Rafi.'",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What do you say before going to bed at night?",
+          "options": [
+            "Good afternoon.",
+            "Good evening.",
+            "Good night.",
+            "Good morning."
+          ],
+          "correct": 2,
+          "explanation": "We say 'Good night' before going to bed.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct question to ask someone's age.",
+          "options": [
+            "Where are you?",
+            "How old are you?",
+            "What is this?",
+            "Who is he?"
+          ],
+          "correct": 1,
+          "explanation": "'How old are you?' asks about age.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'Nice to ___ you.'",
+          "options": [
+            "meet",
+            "meets",
+            "meeting yesterday",
+            "met last year"
+          ],
+          "correct": 0,
+          "explanation": "The correct phrase is 'Nice to meet you.'",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a polite way to ask for a pen?",
+          "options": [
+            "Give pen now.",
+            "Pen give me.",
+            "May I have a pen, please?",
+            "I pen want."
+          ],
+          "correct": 2,
+          "explanation": "'May I have a pen, please?' is polite and correct.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Write two sentences to introduce yourself.",
+          "explanation": "My name is Rina. I am a student of Class Five.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "What do you say when someone helps you, and what is the reply?",
+          "explanation": "We say 'Thank you.' The reply is 'You are welcome.'",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write a short greeting for your friend on his birthday.",
+          "explanation": "Happy birthday, my dear friend! I wish you good health and happiness.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "family-and-friends",
+      "nameBn": "Family & Friends",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Your father's father is your ___ .",
+          "options": [
+            "uncle",
+            "grandfather",
+            "brother",
+            "cousin"
+          ],
+          "correct": 1,
+          "explanation": "Your father's father is your grandfather.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Your mother's sister is your ___ .",
+          "options": [
+            "aunt",
+            "grandmother",
+            "sister",
+            "niece"
+          ],
+          "correct": 0,
+          "explanation": "Your mother's sister is your aunt.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about your sister.",
+          "options": [
+            "She is my sister.",
+            "She are my sister.",
+            "She my sister is.",
+            "Her is my sister."
+          ],
+          "correct": 0,
+          "explanation": "'She is my sister' is grammatically correct.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "A good friend always ___ us in trouble.",
+          "options": [
+            "helps",
+            "hurts",
+            "leaves",
+            "hides"
+          ],
+          "correct": 0,
+          "explanation": "A good friend helps us when we are in trouble.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'There are five ___ in my family.'",
+          "options": [
+            "member",
+            "members",
+            "member's",
+            "membership"
+          ],
+          "correct": 1,
+          "explanation": "After 'five' we use the plural form 'members'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Which word means the opposite of 'elder'?",
+          "options": [
+            "older",
+            "younger",
+            "bigger",
+            "taller"
+          ],
+          "correct": 1,
+          "explanation": "The opposite of 'elder' is 'younger'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about your father.",
+          "options": [
+            "My father work in a bank.",
+            "My father works in a bank.",
+            "My father working in a bank.",
+            "My father workes in a bank."
+          ],
+          "correct": 1,
+          "explanation": "With 'my father' (he), the verb takes -s: 'works'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Write two sentences about your mother.",
+          "explanation": "My mother is a kind woman. She takes care of our family.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Why is a good friend important in our life?",
+          "explanation": "A good friend shares our joy and sorrow and helps us in times of need.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write the names of any four members of a family in English.",
+          "explanation": "Father, mother, brother and sister are four members of a family.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "written",
+          "q": "Write a paragraph of eight sentences on 'My Family'.",
+          "explanation": "Marking points: number of members, names or relations of members, what each member does, how the family spends time together, and a concluding sentence about love and care at home.",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "school-and-classroom",
+      "nameBn": "School & Classroom",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where do students read books in a school?",
+          "options": [
+            "In the library",
+            "In the kitchen",
+            "In the garden",
+            "In the market"
+          ],
+          "correct": 0,
+          "explanation": "Students read books in the school library.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about the teacher.",
+          "options": [
+            "The teacher is writing on the board.",
+            "The teacher writing on the board.",
+            "Teacher is write on the board.",
+            "The teacher are writing on the board."
+          ],
+          "correct": 0,
+          "explanation": "'The teacher is writing on the board' is correct.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which object is used to write on a whiteboard?",
+          "options": [
+            "A marker",
+            "A spoon",
+            "A brush",
+            "A crayon"
+          ],
+          "correct": 0,
+          "explanation": "A marker is used to write on a whiteboard.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'Please open your book ___ page ten.'",
+          "options": [
+            "at",
+            "in",
+            "to",
+            "for"
+          ],
+          "correct": 0,
+          "explanation": "We say 'open your book at page ten'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "The head of a primary school is called the ___ .",
+          "options": [
+            "head teacher",
+            "shopkeeper",
+            "driver",
+            "farmer"
+          ],
+          "correct": 0,
+          "explanation": "The head of a primary school is the head teacher.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence is a request?",
+          "options": [
+            "Close the door, please.",
+            "The door is closed.",
+            "I closed the door.",
+            "Who closed the door?"
+          ],
+          "correct": 0,
+          "explanation": "'Close the door, please' is a polite request.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct plural form of 'bench'.",
+          "options": [
+            "benchs",
+            "benches",
+            "benchies",
+            "benchen"
+          ],
+          "correct": 1,
+          "explanation": "The plural of 'bench' is 'benches'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Write two rules you follow in the classroom.",
+          "explanation": "I listen to my teacher carefully. I keep my classroom clean and tidy.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "What subjects do you learn at school? Name any four.",
+          "explanation": "I learn Bangla, English, Mathematics and Science at school.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Why should we keep our school clean?",
+          "explanation": "A clean school keeps us healthy and makes learning pleasant for everyone.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "written",
+          "q": "Write a paragraph of eight sentences on 'My School'.",
+          "explanation": "Marking points: name and place of the school, classrooms and teachers, library and playground, favourite subject or activity, and why you love your school.",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-and-time",
+      "nameBn": "Daily Routine & Time",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What time is it when the short hand is on 7 and the long hand is on 12?",
+          "options": [
+            "Seven o'clock",
+            "Twelve o'clock",
+            "Half past seven",
+            "Quarter past seven"
+          ],
+          "correct": 0,
+          "explanation": "The short hand on 7 and long hand on 12 means seven o'clock.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about getting up.",
+          "options": [
+            "I get up at six in the morning.",
+            "I gets up at six in the morning.",
+            "I get up in six in the morning.",
+            "I am get up at six in the morning."
+          ],
+          "correct": 0,
+          "explanation": "'I get up at six in the morning' is correct.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "How many days are there in a week?",
+          "options": [
+            "Five",
+            "Six",
+            "Seven",
+            "Ten"
+          ],
+          "correct": 2,
+          "explanation": "There are seven days in a week.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which day comes after Wednesday?",
+          "options": [
+            "Tuesday",
+            "Thursday",
+            "Friday",
+            "Monday"
+          ],
+          "correct": 1,
+          "explanation": "Thursday comes after Wednesday.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'She ___ her homework in the evening.'",
+          "options": [
+            "do",
+            "does",
+            "doing",
+            "done"
+          ],
+          "correct": 1,
+          "explanation": "With 'she', we use 'does'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "'Half past eight' means ___ .",
+          "options": [
+            "8:00",
+            "8:15",
+            "8:30",
+            "8:45"
+          ],
+          "correct": 2,
+          "explanation": "'Half past eight' means 8:30.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about going to school.",
+          "options": [
+            "He go to school by bus.",
+            "He goes to school by bus.",
+            "He going to school by bus.",
+            "He gos to school by bus."
+          ],
+          "correct": 1,
+          "explanation": "With 'he', the verb is 'goes'.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write two sentences about what you do in the morning.",
+          "explanation": "I get up early in the morning. Then I brush my teeth and take my breakfast.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write the names of the seven days of the week.",
+          "explanation": "Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday and Friday.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Why should we follow a daily routine?",
+          "explanation": "A daily routine helps us use our time well and finish our work on time.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "food-and-health",
+      "nameBn": "Food & Health",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which food gives us energy to work and play?",
+          "options": [
+            "Rice",
+            "Water",
+            "Salt",
+            "Tea"
+          ],
+          "correct": 0,
+          "explanation": "Rice is an energy-giving food.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is a fruit?",
+          "options": [
+            "Potato",
+            "Mango",
+            "Onion",
+            "Carrot"
+          ],
+          "correct": 1,
+          "explanation": "Mango is a fruit. The others are vegetables.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What should we do before eating?",
+          "options": [
+            "Wash our hands",
+            "Run fast",
+            "Sleep",
+            "Watch television"
+          ],
+          "correct": 0,
+          "explanation": "We should wash our hands before eating to stay healthy.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about vegetables.",
+          "options": [
+            "Vegetables is good for health.",
+            "Vegetables are good for health.",
+            "Vegetables am good for health.",
+            "Vegetables be good for health."
+          ],
+          "correct": 1,
+          "explanation": "'Vegetables' is plural, so we use 'are'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Which drink is best for our body every day?",
+          "options": [
+            "Clean water",
+            "Soft drinks",
+            "Only coffee",
+            "Coloured juice"
+          ],
+          "correct": 0,
+          "explanation": "Clean water is the best drink for our body.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'An apple a day keeps the ___ away.'",
+          "options": [
+            "teacher",
+            "doctor",
+            "farmer",
+            "driver"
+          ],
+          "correct": 1,
+          "explanation": "The proverb is 'An apple a day keeps the doctor away.'",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Which habit keeps our teeth strong?",
+          "options": [
+            "Brushing twice a day",
+            "Eating many sweets",
+            "Never brushing",
+            "Drinking soft drinks daily"
+          ],
+          "correct": 0,
+          "explanation": "Brushing our teeth twice a day keeps them strong and clean.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name four healthy foods.",
+          "explanation": "Rice, fish, vegetables and fruits are healthy foods.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Why should we eat vegetables every day?",
+          "explanation": "Vegetables give us vitamins and keep our body strong and healthy.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write two good habits for staying healthy.",
+          "explanation": "We should eat balanced food and play or exercise every day.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "animals-and-nature",
+      "nameBn": "Animals & Nature",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which animal is called the king of the jungle?",
+          "options": [
+            "The lion",
+            "The cow",
+            "The goat",
+            "The duck"
+          ],
+          "correct": 0,
+          "explanation": "The lion is called the king of the jungle.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which bird cannot fly but swims well?",
+          "options": [
+            "The crow",
+            "The penguin",
+            "The parrot",
+            "The pigeon"
+          ],
+          "correct": 1,
+          "explanation": "The penguin cannot fly but swims very well.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about the cow.",
+          "options": [
+            "The cow gives us milk.",
+            "The cow give us milk.",
+            "The cow giving us milk.",
+            "The cow gaves us milk."
+          ],
+          "correct": 0,
+          "explanation": "'The cow gives us milk' is correct.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What do bees make?",
+          "options": [
+            "Milk",
+            "Honey",
+            "Silk",
+            "Wool"
+          ],
+          "correct": 1,
+          "explanation": "Bees make honey.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which animal lives both in water and on land?",
+          "options": [
+            "The frog",
+            "The horse",
+            "The tiger",
+            "The monkey"
+          ],
+          "correct": 0,
+          "explanation": "The frog can live both in water and on land.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'Trees give us ___ to breathe.'",
+          "options": [
+            "oxygen",
+            "smoke",
+            "dust",
+            "noise"
+          ],
+          "correct": 0,
+          "explanation": "Trees give us oxygen to breathe.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the baby of a dog called?",
+          "options": [
+            "A kitten",
+            "A puppy",
+            "A calf",
+            "A lamb"
+          ],
+          "correct": 1,
+          "explanation": "The baby of a dog is called a puppy.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write two sentences about a cow.",
+          "explanation": "The cow is a domestic animal. It gives us milk and helps farmers in the field.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Why should we not cut trees?",
+          "explanation": "Trees give us oxygen, shade and fruits, so we should not cut them without reason.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name four animals that live in water.",
+          "explanation": "Fish, frog, duck and crocodile live in or near water.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "bangladesh-and-places",
+      "nameBn": "Bangladesh & Places",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the capital of Bangladesh?",
+          "options": [
+            "Dhaka",
+            "Khulna",
+            "Sylhet",
+            "Barishal"
+          ],
+          "correct": 0,
+          "explanation": "Dhaka is the capital of Bangladesh.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the national flower of Bangladesh?",
+          "options": [
+            "Rose",
+            "Water lily",
+            "Sunflower",
+            "Marigold"
+          ],
+          "correct": 1,
+          "explanation": "The water lily (shapla) is the national flower of Bangladesh.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Cox's Bazar is famous for its ___ .",
+          "options": [
+            "sea beach",
+            "tea garden",
+            "hill",
+            "desert"
+          ],
+          "correct": 0,
+          "explanation": "Cox's Bazar is famous for its long sea beach.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which river flows through Bangladesh?",
+          "options": [
+            "The Padma",
+            "The Nile",
+            "The Thames",
+            "The Amazon"
+          ],
+          "correct": 0,
+          "explanation": "The Padma is a major river of Bangladesh.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about Bangladesh.",
+          "options": [
+            "Bangladesh is a beautiful country.",
+            "Bangladesh are a beautiful country.",
+            "Bangladesh be a beautiful country.",
+            "Bangladesh am a beautiful country."
+          ],
+          "correct": 0,
+          "explanation": "'Bangladesh is a beautiful country' is correct.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "The Sundarbans is famous for ___ .",
+          "options": [
+            "the Royal Bengal Tiger",
+            "the lion",
+            "the elephant only",
+            "the penguin"
+          ],
+          "correct": 0,
+          "explanation": "The Sundarbans is famous for the Royal Bengal Tiger.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'I live ___ a village.'",
+          "options": [
+            "in",
+            "on",
+            "under",
+            "between"
+          ],
+          "correct": 0,
+          "explanation": "We say 'I live in a village.'",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write two sentences about Bangladesh.",
+          "explanation": "Bangladesh is my homeland. It is a land of rivers and green fields.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name two famous places in Bangladesh.",
+          "explanation": "Cox's Bazar sea beach and the Sundarbans are two famous places in Bangladesh.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "What are the colours of the national flag of Bangladesh?",
+          "explanation": "The national flag of Bangladesh is green with a red circle in the middle.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "written",
+          "q": "Write a paragraph of eight sentences on 'My Country'.",
+          "explanation": "Marking points: name and capital, rivers and nature, people and their work, national flag or flower, and why you love your country.",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "grammar-tense-articles-prepositions",
+      "nameBn": "Grammar: Tense, Articles, Prepositions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence in the present tense.",
+          "options": [
+            "He plays football every day.",
+            "He played football every day.",
+            "He play football every day.",
+            "He playing football every day."
+          ],
+          "correct": 0,
+          "explanation": "'He plays football every day' is in the present simple tense.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the past form of 'go'.",
+          "options": [
+            "goed",
+            "went",
+            "gone",
+            "goes"
+          ],
+          "correct": 1,
+          "explanation": "The past form of 'go' is 'went'.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'I saw ___ elephant at the zoo.'",
+          "options": [
+            "a",
+            "an",
+            "some",
+            "many"
+          ],
+          "correct": 1,
+          "explanation": "Before a vowel sound we use 'an': 'an elephant'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'She is ___ honest girl.'",
+          "options": [
+            "a",
+            "an",
+            "some",
+            "many"
+          ],
+          "correct": 1,
+          "explanation": "'Honest' begins with a vowel sound, so we use 'an'.",
+          "difficulty": "hard"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'The book is ___ the table.'",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "of"
+          ],
+          "correct": 0,
+          "explanation": "We say 'The book is on the table.'",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete the sentence: 'We go to school ___ bus.'",
+          "options": [
+            "by",
+            "on",
+            "with",
+            "at"
+          ],
+          "correct": 0,
+          "explanation": "We say 'go to school by bus'.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct future sentence.",
+          "options": [
+            "I will visit my uncle tomorrow.",
+            "I visit my uncle yesterday.",
+            "I visited my uncle tomorrow.",
+            "I am visit my uncle tomorrow."
+          ],
+          "correct": 0,
+          "explanation": "'I will visit my uncle tomorrow' is in the future tense.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Write the past forms of 'eat', 'see' and 'write'.",
+          "explanation": "The past forms are: eat – ate, see – saw, write – wrote.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Make two sentences using 'a' and 'an'.",
+          "explanation": "I have a pen. She ate an orange.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Make two sentences using 'in' and 'on'.",
+          "explanation": "The cat is in the box. The book is on the table.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "written",
+          "q": "Write a letter to your friend about your last school picnic.",
+          "explanation": "Marking points: address and date, dear friend, when and where the picnic was, what you saw and ate, how you felt, and a closing with your name. Use past tense for the picnic events.",
+          "difficulty": "medium"
+        }
+      ]
+    }
+  ]
+}

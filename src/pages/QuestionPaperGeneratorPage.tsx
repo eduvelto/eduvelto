@@ -119,6 +119,7 @@ import {
 } from '../lib/questionPaperUsage';
 import { loadVerifiedChapterQuestions } from '../lib/questionPaperCache';
 import { isQpgLibraryChapterId, loadQpgLibraryQuestions } from '../lib/qpgLibrary';
+import { isQpgPrimaryChapterId, loadQpgPrimaryQuestions } from '../lib/qpgPrimary';
 import {
   isQpgPracticeChapterId,
   loadQpgPracticePool,
@@ -268,7 +269,11 @@ export default function QuestionPaperGeneratorPage() {
   const [examKind, setExamKind] = useState<QpgSecondaryExamKind>(restoredDraft?.examKind ?? 'half-yearly');
   const [qKind, setQKind] = useState<QpgSecondaryQKind>(restoredDraft?.qKind ?? 'mcq');
   const qType: QpgQuestionType | 'all' =
-    level === 'primary' ? 'mcq' : qpgTypeForQKind(qKind);
+    level === 'primary'
+      ? qKind === 'combined' || qKind === 'creative'
+        ? 'all'
+        : qpgTypeForQKind(qKind)
+      : qpgTypeForQKind(qKind);
   const [sourceFilter, setSourceFilter] = useState<QpgQuestionSource | 'any'>(
     restoredDraft?.sourceFilter ?? 'any',
   );
@@ -533,7 +538,10 @@ export default function QuestionPaperGeneratorPage() {
   const cachedPool = useMemo(
     () =>
       chapterIds
-        .filter((id) => !isQpgLibraryChapterId(id) && !isQpgPracticeChapterId(id))
+        .filter(
+          (id) =>
+            !isQpgLibraryChapterId(id) && !isQpgPracticeChapterId(id) && !isQpgPrimaryChapterId(id),
+        )
         .flatMap((id) =>
           loadVerifiedChapterQuestions({ stream, classId, subjectId, chapterId: id }),
         ),
@@ -604,9 +612,41 @@ export default function QuestionPaperGeneratorPage() {
       cancelled = true;
     };
   }, [practiceChapterKey]);
+  // Primary pools (batch 3, 11 Dec 2026): Class 1–5 + Ebtedayi
+  // original practice questions, lazy chunks like library.
+  const [primaryPool, setPrimaryPool] = useState<QpgQuestion[]>([]);
+  const [primaryLoading, setPrimaryLoading] = useState(false);
+  const [primaryError, setPrimaryError] = useState('');
+  const primaryChapterKey = chapterIds.filter(isQpgPrimaryChapterId).join(',');
+  useEffect(() => {
+    if (!primaryChapterKey) {
+      setPrimaryPool([]);
+      setPrimaryError('');
+      return;
+    }
+    let cancelled = false;
+    setPrimaryLoading(true);
+    loadQpgPrimaryQuestions(primaryChapterKey.split(','))
+      .then((qs) => {
+        if (cancelled) return;
+        setPrimaryPool(qs);
+        setPrimaryError('');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setPrimaryPool([]);
+        setPrimaryError('প্রাথমিক অনুশীলন প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setPrimaryLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [primaryChapterKey]);
   const selectionPool = useMemo(
-    () => [...cachedPool, ...libraryPool, ...practiceChapterPool],
-    [cachedPool, libraryPool, practiceChapterPool],
+    () => [...cachedPool, ...libraryPool, ...practiceChapterPool, ...primaryPool],
+    [cachedPool, libraryPool, practiceChapterPool, primaryPool],
   );
   const selection = useMemo(
     () =>
@@ -2156,6 +2196,10 @@ export default function QuestionPaperGeneratorPage() {
                     <AlertBox tone="info">অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox>
                   ) : null}
                   {practiceChapterError ? <AlertBox tone="error">{practiceChapterError}</AlertBox> : null}
+                  {primaryLoading ? (
+                    <AlertBox tone="info">প্রাথমিক অনুশীলন প্রশ্ন লোড হচ্ছে…</AlertBox>
+                  ) : null}
+                  {primaryError ? <AlertBox tone="error">{primaryError}</AlertBox> : null}
                   {chapters.map((ch) => (
                     <div
                       key={ch.id}
@@ -2173,7 +2217,9 @@ export default function QuestionPaperGeneratorPage() {
                         <strong>{ch.nameBn}</strong>
                         {isQpgLibraryChapterId(ch.id)
                           ? ' — লাইব্রেরি অনুশীলন'
-                          : ch.hideCount
+                          : isQpgPrimaryChapterId(ch.id)
+                            ? ' — প্রাথমিক অনুশীলন'
+                            : ch.hideCount
                             ? ' — অনুশীলন ব্যাংক'
                             : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
@@ -2287,13 +2333,33 @@ export default function QuestionPaperGeneratorPage() {
               {level === 'primary' ? (
                 <div>
                   <p style={{ fontSize: 13, margin: '0 0 8px' }}>কোন প্রান্তিকের পরীক্ষা?</p>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
                     {QPG_PRIMARY_TERMS.map((t) => (
                       <Button
                         key={t.id}
                         variant={term === t.id ? 'primary' : 'outline'}
                         size="sm"
                         onClick={() => setTerm(t.id)}
+                      >
+                        {t.nameBn}
+                      </Button>
+                    ))}
+                  </div>
+                  <p style={{ fontSize: 13, margin: '0 0 8px' }}>প্রশ্নের ধরন কোনটি?</p>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {(
+                      [
+                        { id: 'mcq', nameBn: 'বহুনির্বাচনি (MCQ)' },
+                        { id: 'short', nameBn: 'সংক্ষিপ্ত প্রশ্ন' },
+                        { id: 'written', nameBn: 'রচনামূলক (লিখিত)' },
+                        { id: 'combined', nameBn: 'সমন্বিত (সব ধরন)' },
+                      ] as Array<{ id: QpgSecondaryQKind; nameBn: string }>
+                    ).map((t) => (
+                      <Button
+                        key={t.id}
+                        variant={qKind === t.id ? 'primary' : 'outline'}
+                        size="sm"
+                        onClick={() => setQKind(t.id)}
                       >
                         {t.nameBn}
                       </Button>

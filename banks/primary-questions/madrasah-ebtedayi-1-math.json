@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-1",
+ "subjectId": "math",
+ "subjectBn": "গণিত",
+ "chapters": [
+  {
+   "id": "sankhya-sthaniya-man",
+   "nameBn": "সংখ্যা ও স্থানীয় মান",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৯-এর পরের সংখ্যা কোনটি?",
+     "options": [
+      "২০",
+      "১১",
+      "১০",
+      "৯"
+     ],
+     "correct": 2,
+     "explanation": "৯-এর পরের সংখ্যা ১০।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "১৪-এর আগের সংখ্যা কোনটি?",
+     "options": [
+      "১৪",
+      "১২",
+      "১৩",
+      "২৩"
+     ],
+     "correct": 2,
+     "explanation": "১৪-এর আগের সংখ্যা ১৩।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "কোন সংখ্যাটি বড়: ১২ না ১৭?",
+     "options": [
+      "১৪",
+      "১৭",
+      "১০",
+      "১২"
+     ],
+     "correct": 1,
+     "explanation": "১৭ সংখ্যাটি ১২-এর চেয়ে বড়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "১৮ সংখ্যাটি জোড় না বিজোড়?",
+     "options": [
+      "কোনোটিই নয়",
+      "বিজোড়",
+      "জোড়",
+      "দুটোই"
+     ],
+     "correct": 2,
+     "explanation": "১৮-কে ২ দিয়ে ভাগ করা যায়, তাই এটি জোড়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "৯ থেকে শুরু করে পরপর পাঁচটি সংখ্যা লেখো।",
+     "explanation": "৯، ১০، ১১، ১২، ১৩।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "jog-biyog",
+   "nameBn": "যোগ ও বিয়োগ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৬৬ + ২২ = কত?",
+     "options": [
+      "৯৮",
+      "৮৭",
+      "৮৯",
+      "৮৮"
+     ],
+     "correct": 3,
+     "explanation": "৬৬ + ২২ = ৮৮।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৮৮ − ২২ = কত?",
+     "options": [
+      "৬৭",
+      "৬৫",
+      "৬৬",
+      "৭৬"
+     ],
+     "correct": 2,
+     "explanation": "৮৮ − ২২ = ৬৬।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "একটি ঝুড়িতে ৬৬টি আম ছিল। আরও ২২টি রাখা হলো। মোট কয়টি আম হলো?",
+     "options": [
+      "৯৮",
+      "৮৮",
+      "৮৬",
+      "৯০"
+     ],
+     "correct": 1,
+     "explanation": "মোট আম ৬৬ + ২২ = ৮৮টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৮৮টি কলম থেকে ৬৬টি বিক্রি হলে কয়টি বাকি থাকে?",
+     "options": [
+      "২৭",
+      "২৩",
+      "২১",
+      "২২"
+     ],
+     "correct": 3,
+     "explanation": "বাকি ৮৮ − ৬৬ = ২২টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "রহিমের কাছে ৬৬ টাকা ও করিমের কাছে ২২ টাকা আছে। দুজনের মোট কত টাকা?",
+     "explanation": "মোট ৬৬ + ২২ = ৮৮ টাকা।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "tulona-dhara",
+   "nameBn": "তুলনা ও ধারা",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "ধারাটির পরের সংখ্যা কোনটি: ২, ৪, ৬, …?",
+     "options": [
+      "৮",
+      "৯",
+      "৭",
+      "১৮"
+     ],
+     "correct": 0,
+     "explanation": "প্রতিবার ২ করে বাড়ছে, পরের সংখ্যা ৮।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "কোনটি বড়: ১২ না ৬?",
+     "options": [
+      "৬",
+      "১২",
+      "৩",
+      "৪"
+     ],
+     "correct": 1,
+     "explanation": "১২ বড়।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "২ জোড়া মোজা মানে মোট কয়টি মোজা?",
+     "options": [
+      "৫",
+      "১৪",
+      "৩",
+      "৪"
+     ],
+     "correct": 3,
+     "explanation": "২ × ২ = ৪টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৬টি লজেন্স ৩ বন্ধুকে সমান ভাগে দিলে প্রত্যেকে কয়টি পাবে?",
+     "options": [
+      "১২",
+      "১",
+      "৩",
+      "২"
+     ],
+     "correct": 3,
+     "explanation": "৬ ÷ ৩ = ২টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "২ থেকে ২ করে বাড়িয়ে পাঁচটি সংখ্যার ধারা লেখো।",
+     "explanation": "২، ৪، ৬، ৮، ১০।",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

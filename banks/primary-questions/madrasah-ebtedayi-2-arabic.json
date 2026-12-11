@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-2",
+ "subjectId": "arabic",
+ "subjectBn": "আরবি",
+ "chapters": [
+  {
+   "id": "barna-dhwani",
+   "nameBn": "বর্ণ ও ধ্বনি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘ج’ বর্ণটির নাম কোনটি?",
+     "options": [
+      "দাল",
+      "সিন",
+      "ত্ব",
+      "জিম"
+     ],
+     "correct": 3,
+     "explanation": "‘ج’ বর্ণের নাম জিম।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘হা’ বর্ণটি কোনটি?",
+     "options": [
+      "ظ",
+      "ذ",
+      "ح",
+      "ش"
+     ],
+     "correct": 2,
+     "explanation": "হা বর্ণটি হলো ‘ح’।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘خ’ বর্ণটির নাম কোনটি?",
+     "options": [
+      "আইন",
+      "সদ",
+      "রা",
+      "খা"
+     ],
+     "correct": 3,
+     "explanation": "‘خ’ বর্ণের নাম খা।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘দাল’ বর্ণটি কোনটি?",
+     "options": [
+      "د",
+      "غ",
+      "ض",
+      "ز"
+     ],
+     "correct": 0,
+     "explanation": "দাল বর্ণটি হলো ‘د’।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "‘বা’ ও ‘তা’ বর্ণের পার্থক্য কী?",
+     "explanation": "বা (ب)-এর নিচে একটি নুকতা, তা (ت)-এর ওপরে দুটি নুকতা থাকে।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "shabdabhandar",
+   "nameBn": "শব্দভান্ডার",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘طالب’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "বাবা",
+      "পাখি",
+      "ছাত্র",
+      "সূর্য"
+     ],
+     "correct": 2,
+     "explanation": "‘طالب’ অর্থ ছাত্র।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘দরজা’-এর আরবি কোনটি?",
+     "options": [
+      "أخ",
+      "باب",
+      "سمك",
+      "قمر"
+     ],
+     "correct": 1,
+     "explanation": "‘দরজা’-এর আরবি হলো باب।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘بيت’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "বোন",
+      "বাড়ি",
+      "ঘোড়া",
+      "তারা"
+     ],
+     "correct": 1,
+     "explanation": "‘بيت’ অর্থ বাড়ি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘মা’-এর আরবি কোনটি?",
+     "options": [
+      "بقرة",
+      "شجرة",
+      "صديق",
+      "أم"
+     ],
+     "correct": 3,
+     "explanation": "‘মা’-এর আরবি হলো أم।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "পরিবারের দুই সদস্যের আরবি নাম লেখো।",
+     "explanation": "أم (মা) ও أب (বাবা)।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "sankhya-sarbanam",
+   "nameBn": "সংখ্যা ও সর্বনাম",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "‘পাঁচ (৫)’-এর আরবি কোনটি?",
+     "options": [
+      "هم",
+      "تسعة",
+      "أنتَ",
+      "خمسة"
+     ],
+     "correct": 3,
+     "explanation": "‘পাঁচ (৫)’-এর আরবি হলো خمسة।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘ستة’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "তারা (নারী)",
+      "দশ (১০)",
+      "তুমি (নারী)",
+      "ছয় (৬)"
+     ],
+     "correct": 3,
+     "explanation": "‘ستة’ অর্থ ছয় (৬)।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘সাত (৭)’-এর আরবি কোনটি?",
+     "options": [
+      "هو",
+      "سبعة",
+      "عشرون",
+      "أحد عشر"
+     ],
+     "correct": 1,
+     "explanation": "‘সাত (৭)’-এর আরবি হলো سبعة।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "‘ثمانية’ শব্দের অর্থ কোনটি?",
+     "options": [
+      "আট (৮)",
+      "একশ (১০০)",
+      "সে (নারী)",
+      "বারো (১২)"
+     ],
+     "correct": 0,
+     "explanation": "‘ثمانية’ অর্থ আট (৮)।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "‘أنا’ দিয়ে একটি বাক্য লেখো।",
+     "explanation": "أنا طالبٌ (আমি ছাত্র)।",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

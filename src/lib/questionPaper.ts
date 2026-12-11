@@ -82,6 +82,7 @@ import {
 import { JOB_RULES_CONFIGS } from './jobExams';
 import { qpgLibraryChaptersFor } from './qpgLibrary';
 import { qpgPracticeChaptersFor } from './qpgPractice';
+import { qpgPrimaryChaptersFor } from './qpgPrimary';
 import { nuFullMockConfigSeed } from './nuExamConfig';
 
 /** Question types a teacher picks per chapter. */
@@ -162,7 +163,11 @@ export type QpgQuestionSource =
   | 'pyq'
   /** Job/Admission practice-bank questions (batch 2, 11 Dec 2026) —
    *  practice only, never board/verified. */
-  | 'practice-bank';
+  | 'practice-bank'
+  /** Primary original practice questions (batch 3, 11 Dec 2026) —
+   *  Class 1–5 + Ebtedayi, authored from NCTB syllabus themes,
+   *  never board/verified. */
+  | 'primary-practice';
 
 /** Cognitive level (Bloom-style, Bangla-first). */
 export type QpgCognitiveLevel =
@@ -625,9 +630,16 @@ export function qpgChaptersFor(stream: QpgStream, classId: string, subjectId: st
       ...qpgAcademicChaptersFor(classId, subjectId),
       ...qpgLibraryChaptersFor(stream, classId, subjectId),
       ...qpgPracticeChaptersFor(stream, classId, subjectId),
+      ...qpgPrimaryChaptersFor(stream, classId, subjectId),
     ];
   }
-  if (stream === 'madrasah' || stream === 'technical') {
+  if (stream === 'madrasah') {
+    return [
+      ...qpgLibraryChaptersFor(stream, classId, subjectId),
+      ...qpgPrimaryChaptersFor(stream, normalizeQpgClassId(classId), subjectId),
+    ];
+  }
+  if (stream === 'technical') {
     return qpgLibraryChaptersFor(stream, classId, subjectId);
   }
   return [];
@@ -803,6 +815,13 @@ export const QPG_SOURCE_OPTIONS: Array<{
     id: 'practice-bank',
     nameBn: 'অনুশীলন ব্যাংক (চাকরি/ভর্তি)',
     nameEn: 'Practice bank (Job/Admission)',
+    disabled: false,
+    disabledReasonBn: '',
+  },
+  {
+    id: 'primary-practice',
+    nameBn: 'প্রাথমিক অনুশীলন প্রশ্ন',
+    nameEn: 'Primary practice questions',
     disabled: false,
     disabledReasonBn: '',
   },

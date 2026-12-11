@@ -1,0 +1,200 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-2",
+ "subjectId": "math",
+ "subjectBn": "গণিত",
+ "chapters": [
+  {
+   "id": "sankhya-sthaniya-man",
+   "nameBn": "সংখ্যা ও স্থানীয় মান",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৭৫ সংখ্যায় দশকের ঘরের অঙ্কের মান কত?",
+     "options": [
+      "৬০",
+      "৭০",
+      "৭১",
+      "৮০"
+     ],
+     "correct": 1,
+     "explanation": "দশকের অঙ্ক ৭, তার মান ৭০।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৭৫-এর সঙ্গে ১০ যোগ করলে কত হয়?",
+     "options": [
+      "৯৫",
+      "৮৪",
+      "৮৫",
+      "৮৬"
+     ],
+     "correct": 2,
+     "explanation": "৭৫ + ১০ = ৮৫।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৭৫-কে নিকটতম দশকে পূর্ণ করলে কত হয়?",
+     "options": [
+      "৮৫",
+      "৭০",
+      "৯০",
+      "৮০"
+     ],
+     "correct": 3,
+     "explanation": "৭৫-এর নিকটতম দশক ৮০।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৭৫ সংখ্যাটি কথায় কোনটি?",
+     "options": [
+      "৭৫ দশক",
+      "৭ দশক ৫ একক",
+      "৫ একক",
+      "৫ দশক ৭ একক"
+     ],
+     "correct": 1,
+     "explanation": "৭৫ = ৭ দশক ও ৫ একক।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "৭৫ সংখ্যাটিকে দশক ও এককে ভেঙে লেখো।",
+     "explanation": "৭৫ = ৭০ + ৫।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "jog-biyog",
+   "nameBn": "যোগ ও বিয়োগ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "১২৪ + ৯৩ = কত?",
+     "options": [
+      "২১৭",
+      "২১৮",
+      "২১৬",
+      "২২৭"
+     ],
+     "correct": 0,
+     "explanation": "১২৪ + ৯৩ = ২১৭।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "২১৭ − ৯৩ = কত?",
+     "options": [
+      "১৩৪",
+      "১২৩",
+      "১২৪",
+      "১২৫"
+     ],
+     "correct": 2,
+     "explanation": "২১৭ − ৯৩ = ১২৪।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "একটি ঝুড়িতে ১২৪টি আম ছিল। আরও ৯৩টি রাখা হলো। মোট কয়টি আম হলো?",
+     "options": [
+      "২১৯",
+      "২২৭",
+      "২১৫",
+      "২১৭"
+     ],
+     "correct": 3,
+     "explanation": "মোট আম ১২৪ + ৯৩ = ২১৭টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "২১৭টি কলম থেকে ১২৪টি বিক্রি হলে কয়টি বাকি থাকে?",
+     "options": [
+      "৯৮",
+      "৯৪",
+      "৯৩",
+      "৯২"
+     ],
+     "correct": 2,
+     "explanation": "বাকি ২১৭ − ১২৪ = ৯৩টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "রহিমের কাছে ১২৪ টাকা ও করিমের কাছে ৯৩ টাকা আছে। দুজনের মোট কত টাকা?",
+     "explanation": "মোট ১২৪ + ৯৩ = ২১৭ টাকা।",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "gun-bhag-bhagnangsho",
+   "nameBn": "গুণ, ভাগ ও ভগ্নাংশ",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "৮ × ৬ = কত?",
+     "options": [
+      "৪৭",
+      "৫৮",
+      "৪৯",
+      "৪৮"
+     ],
+     "correct": 3,
+     "explanation": "৮ × ৬ = ৪৮।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৪৮ ÷ ৮ = কত?",
+     "options": [
+      "৭",
+      "১৬",
+      "৬",
+      "৫"
+     ],
+     "correct": 2,
+     "explanation": "৪৮ ÷ ৮ = ৬।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "একটি বাক্সে ৬টি বই থাকলে ৮টি বাক্সে মোট কয়টি বই?",
+     "options": [
+      "৪৮",
+      "৫৮",
+      "৪৯",
+      "৪৭"
+     ],
+     "correct": 0,
+     "explanation": "মোট বই ৬ × ৮ = ৪৮টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "mcq",
+     "q": "৪৮টি কমলা ৬ জনকে সমান ভাগে দিলে প্রত্যেকে কয়টি পাবে?",
+     "options": [
+      "৯",
+      "১৮",
+      "৭",
+      "৮"
+     ],
+     "correct": 3,
+     "explanation": "৪৮ ÷ ৬ = ৮টি।",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "৮-এর নামতা ৬ পর্যন্ত লিখে গুণফল দেখাও।",
+     "explanation": "৮ × ৬ = ৪৮; অর্থাৎ ৮-কে ৬ বার যোগ করলে ৪৮ হয়।",
+     "difficulty": "easy"
+    }
+   ]
+  }
+ ]
+}

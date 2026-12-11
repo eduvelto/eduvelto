@@ -29,8 +29,8 @@ import {
 
 describe('qpg split: taxonomy + pricing stay small and re-exported', () => {
   it('taxonomy values are intact', () => {
-    expect(QPG_GENERAL_CLASSES).toHaveLength(8);
-    expect(qpgClassesFor('general')).toHaveLength(8);
+    expect(QPG_GENERAL_CLASSES).toHaveLength(13); // Classes 1–12 + BCS English (batch 3)
+    expect(qpgClassesFor('general')).toHaveLength(13);
     const subjects = qpgSubjectsFor('general', 'class-9');
     expect(subjects.length).toBeGreaterThan(0);
     expect(subjects.map((s) => s.id)).toContain('math');

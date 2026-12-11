@@ -1,0 +1,506 @@
+{
+  "stream": "general",
+  "classId": "class-3",
+  "subjectId": "english",
+  "subjectBn": "English",
+  "chapters": [
+    {
+      "id": "letters-words",
+      "nameBn": "Letters & Words",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which letter comes after B?",
+          "options": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct": 1,
+          "explanation": "The letter after B is C.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which word starts with the letter S?",
+          "options": [
+            "Apple",
+            "Ball",
+            "Sun",
+            "Cat"
+          ],
+          "correct": 2,
+          "explanation": "Sun starts with the letter S.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "How many letters are in the word 'book'?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "4"
+          ],
+          "correct": 3,
+          "explanation": "The word book has 4 letters: b, o, o, k.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a vowel?",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct": 0,
+          "explanation": "A is a vowel. The vowels are a, e, i, o, u.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct spelling.",
+          "options": [
+            "schol",
+            "school",
+            "scool",
+            "shcool"
+          ],
+          "correct": 1,
+          "explanation": "The correct spelling is school.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Write two words that start with the letter M.",
+          "explanation": "Mango and moon start with the letter M.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write the missing letter: c _ t (a pet animal).",
+          "explanation": "The missing letter is a, so the word is cat.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "myself-family",
+      "nameBn": "Myself & Family",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Who is your father's mother?",
+          "options": [
+            "Sister",
+            "Aunt",
+            "Grandmother",
+            "Cousin"
+          ],
+          "correct": 2,
+          "explanation": "Your father's mother is your grandmother.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete: I ___ a student.",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "be"
+          ],
+          "correct": 0,
+          "explanation": "We say: I am a student.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which word means your mother's brother?",
+          "options": [
+            "Father",
+            "Uncle",
+            "Brother",
+            "Son"
+          ],
+          "correct": 1,
+          "explanation": "Your mother's brother is your uncle.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete: She ___ my sister.",
+          "options": [
+            "am",
+            "are",
+            "is",
+            "be"
+          ],
+          "correct": 2,
+          "explanation": "We say: She is my sister.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What do you say when you meet someone in the morning?",
+          "options": [
+            "Good night",
+            "Goodbye",
+            "Sorry",
+            "Good morning"
+          ],
+          "correct": 3,
+          "explanation": "In the morning we say: Good morning.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write one sentence about yourself.",
+          "explanation": "I am a student and I read in class three.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name two members of a family.",
+          "explanation": "Father and mother are two members of a family.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "colours",
+      "nameBn": "Colours",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What colour is the sky on a sunny day?",
+          "options": [
+            "Blue",
+            "Green",
+            "Red",
+            "Black"
+          ],
+          "correct": 0,
+          "explanation": "The sky is blue on a sunny day.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What colour is a ripe banana?",
+          "options": [
+            "Purple",
+            "Yellow",
+            "White",
+            "Brown"
+          ],
+          "correct": 1,
+          "explanation": "A ripe banana is yellow.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What colour are leaves?",
+          "options": [
+            "Pink",
+            "Orange",
+            "Green",
+            "Grey"
+          ],
+          "correct": 2,
+          "explanation": "Leaves are green.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which colour is made by mixing red and white?",
+          "options": [
+            "Blue",
+            "Black",
+            "Yellow",
+            "Pink"
+          ],
+          "correct": 3,
+          "explanation": "Red and white mixed together make pink.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "What colour is milk?",
+          "options": [
+            "White",
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "correct": 0,
+          "explanation": "Milk is white.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name your favourite colour in a sentence.",
+          "explanation": "My favourite colour is green.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "What colours are in the flag of Bangladesh?",
+          "explanation": "The flag of Bangladesh is green with a red circle.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "numbers-shapes",
+      "nameBn": "Numbers & Shapes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How many sides does a triangle have?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "correct": 1,
+          "explanation": "A triangle has 3 sides.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which number comes after nine?",
+          "options": [
+            "Eight",
+            "Seven",
+            "Ten",
+            "Six"
+          ],
+          "correct": 2,
+          "explanation": "Ten comes after nine.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "How many sides does a square have?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "4"
+          ],
+          "correct": 3,
+          "explanation": "A square has 4 equal sides.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which shape is round like a ball?",
+          "options": [
+            "Circle",
+            "Square",
+            "Triangle",
+            "Rectangle"
+          ],
+          "correct": 0,
+          "explanation": "A circle is round like a ball.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "What is five plus three?",
+          "options": [
+            "Seven",
+            "Eight",
+            "Nine",
+            "Ten"
+          ],
+          "correct": 1,
+          "explanation": "Five plus three is eight.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Count and write: how many days are there in a week?",
+          "explanation": "There are seven days in a week.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Name two shapes you see in your classroom.",
+          "explanation": "A book is a rectangle and a clock is a circle.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "animals-fruits",
+      "nameBn": "Animals & Fruits",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which animal gives us milk?",
+          "options": [
+            "Dog",
+            "Cat",
+            "Cow",
+            "Hen"
+          ],
+          "correct": 2,
+          "explanation": "A cow gives us milk.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which fruit is red and round?",
+          "options": [
+            "Banana",
+            "Apple",
+            "Mango",
+            "Grape"
+          ],
+          "correct": 1,
+          "explanation": "An apple is red and round.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which bird can fly?",
+          "options": [
+            "Hen",
+            "Duck",
+            "Penguin",
+            "Sparrow"
+          ],
+          "correct": 3,
+          "explanation": "A sparrow can fly.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which animal is called man's best friend?",
+          "options": [
+            "Dog",
+            "Tiger",
+            "Lion",
+            "Horse"
+          ],
+          "correct": 0,
+          "explanation": "A dog is called man's best friend.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Which fruit is the national fruit of Bangladesh?",
+          "options": [
+            "Mango",
+            "Jackfruit",
+            "Banana",
+            "Orange"
+          ],
+          "correct": 1,
+          "explanation": "The jackfruit is the national fruit of Bangladesh.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "Name two fruits you like.",
+          "explanation": "I like mango and banana.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write one sentence about a cat.",
+          "explanation": "A cat is a small pet animal and it likes milk.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "simple-sentences",
+      "nameBn": "Simple Sentences",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence.",
+          "options": [
+            "I go to school.",
+            "I goes to school.",
+            "I going school.",
+            "School I go."
+          ],
+          "correct": 0,
+          "explanation": "The correct sentence is: I go to school.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete: The sun ___ in the east.",
+          "options": [
+            "rise",
+            "rises",
+            "rising",
+            "rose yesterday"
+          ],
+          "correct": 1,
+          "explanation": "We say: The sun rises in the east.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence is a question?",
+          "options": [
+            "I am happy.",
+            "She is my friend.",
+            "Where is your book?",
+            "He plays football."
+          ],
+          "correct": 2,
+          "explanation": "'Where is your book?' is a question.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "Complete: They ___ playing in the field.",
+          "options": [
+            "is",
+            "am",
+            "was",
+            "are"
+          ],
+          "correct": 3,
+          "explanation": "We say: They are playing in the field.",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence about a boy.",
+          "options": [
+            "He is a good boy.",
+            "He are a good boy.",
+            "He am a good boy.",
+            "He be a good boy."
+          ],
+          "correct": 0,
+          "explanation": "The correct sentence is: He is a good boy.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Make a sentence with the word 'water'.",
+          "explanation": "I drink water every day.",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "Write a sentence about your school.",
+          "explanation": "My school is big and clean.",
+          "difficulty": "easy"
+        }
+      ]
+    }
+  ]
+}

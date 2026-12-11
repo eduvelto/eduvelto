@@ -1,0 +1,506 @@
+{
+  "stream": "general",
+  "classId": "class-3",
+  "subjectId": "math",
+  "subjectBn": "গণিত",
+  "chapters": [
+    {
+      "id": "songkhya",
+      "nameBn": "সংখ্যা (১-১০০০)",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "৩৪৫ সংখ্যাটিতে শতকের ঘরের অঙ্ক কোনটি?",
+          "options": [
+            "৩",
+            "৪",
+            "৫",
+            "০"
+          ],
+          "correct": 0,
+          "explanation": "৩৪৫ সংখ্যায় শতকের ঘরে আছে ৩।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৫০০ + ২০ + ৭ = কত?",
+          "options": [
+            "৫২৭",
+            "৫৭২",
+            "২৫৭",
+            "৭২৫"
+          ],
+          "correct": 0,
+          "explanation": "৫০০ + ২০ + ৭ = ৫২৭।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৯৯৯-এর পরের সংখ্যাটি কত?",
+          "options": [
+            "৯৯৮",
+            "১০০০",
+            "৯০০",
+            "১০৯৯"
+          ],
+          "correct": 1,
+          "explanation": "৯৯৯-এর পরের সংখ্যা ১০০০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৬০৮ সংখ্যাটিতে দশকের ঘরের অঙ্ক কোনটি?",
+          "options": [
+            "৬",
+            "৮",
+            "০",
+            "১"
+          ],
+          "correct": 2,
+          "explanation": "৬০৮ সংখ্যায় দশকের ঘরে আছে ০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "সবচেয়ে বড় তিন অঙ্কের সংখ্যা কোনটি?",
+          "options": [
+            "১০০",
+            "৯০০",
+            "৯৯০",
+            "৯৯৯"
+          ],
+          "correct": 3,
+          "explanation": "সবচেয়ে বড় তিন অঙ্কের সংখ্যা ৯৯৯।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "৪৭২ সংখ্যাটিকে কথায় লেখো।",
+          "explanation": "৪৭২ মানে চারশত বাহাত্তর।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "২৩৫ ও ২৫৩-এর মধ্যে কোনটি বড়? কেন?",
+          "explanation": "২৫৩ বড়, কারণ দুটি সংখ্যার শতক সমান হলেও ২৫৩-এর দশক ৫, যা ৩-এর চেয়ে বড়।",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "jog",
+      "nameBn": "যোগ",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "১২৫ + ৩৪ = কত?",
+          "options": [
+            "১৫৯",
+            "১৪৯",
+            "১৬৯",
+            "১৫৫"
+          ],
+          "correct": 0,
+          "explanation": "১২৫ + ৩৪ = ১৫৯।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "২৫০ + ১৫০ = কত?",
+          "options": [
+            "৩০০",
+            "৪০০",
+            "৩৫০",
+            "৫০০"
+          ],
+          "correct": 1,
+          "explanation": "২৫০ + ১৫০ = ৪০০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৪৭ + ২৮ = কত?",
+          "options": [
+            "৬৫",
+            "৭০",
+            "৭৫",
+            "৮৫"
+          ],
+          "correct": 2,
+          "explanation": "৪৭ + ২৮ = ৭৫।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "৩০০ + ৪৫০ = কত?",
+          "options": [
+            "৬৫০",
+            "৭০০",
+            "৮৫০",
+            "৭৫০"
+          ],
+          "correct": 3,
+          "explanation": "৩০০ + ৪৫০ = ৭৫০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৯৯ + ১ = কত?",
+          "options": [
+            "১০০",
+            "৯০",
+            "১১০",
+            "৯৯"
+          ],
+          "correct": 0,
+          "explanation": "৯৯ + ১ = ১০০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "রিয়ার কাছে ৩৫টি মার্বেল আছে। সে আরও ২৭টি পেল। এখন তার কাছে কয়টি মার্বেল আছে?",
+          "explanation": "৩৫ + ২৭ = ৬২, তাই এখন রিয়ার কাছে ৬২টি মার্বেল আছে।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "একটি ঝুড়িতে ১২০টি আম ও অন্য ঝুড়িতে ৮০টি আম আছে। দুই ঝুড়িতে মোট কয়টি আম আছে?",
+          "explanation": "১২০ + ৮০ = ২০০, তাই দুই ঝুড়িতে মোট ২০০টি আম আছে।",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "biyog",
+      "nameBn": "বিয়োগ",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "৮৫ − ৩২ = কত?",
+          "options": [
+            "৫৩",
+            "৪৩",
+            "৬৩",
+            "৫৭"
+          ],
+          "correct": 0,
+          "explanation": "৮৫ − ৩২ = ৫৩।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৫০০ − ২০০ = কত?",
+          "options": [
+            "২০০",
+            "৩০০",
+            "৪০০",
+            "৭০০"
+          ],
+          "correct": 1,
+          "explanation": "৫০০ − ২০০ = ৩০০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১০০ − ৪৫ = কত?",
+          "options": [
+            "৪৫",
+            "৬৫",
+            "৫৫",
+            "৭৫"
+          ],
+          "correct": 2,
+          "explanation": "১০০ − ৪৫ = ৫৫।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "২৭০ − ৯০ = কত?",
+          "options": [
+            "১৬০",
+            "২০০",
+            "২২০",
+            "১৮০"
+          ],
+          "correct": 3,
+          "explanation": "২৭০ − ৯০ = ১৮০।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "mcq",
+          "q": "৬৪ − ১৯ = কত?",
+          "options": [
+            "৪৫",
+            "৫৫",
+            "৩৫",
+            "৪৯"
+          ],
+          "correct": 0,
+          "explanation": "৬৪ − ১৯ = ৪৫।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "সুমনের কাছে ৯০ টাকা ছিল। সে ৩৫ টাকার খাতা কিনল। তার কাছে কত টাকা রইল?",
+          "explanation": "৯০ − ৩৫ = ৫৫, তাই সুমনের কাছে ৫৫ টাকা রইল।",
+          "difficulty": "medium"
+        },
+        {
+          "type": "short",
+          "q": "একটি গাছে ৪৮টি পাখি ছিল, ১৬টি উড়ে গেল। গাছে কয়টি পাখি রইল?",
+          "explanation": "৪৮ − ১৬ = ৩২, তাই গাছে ৩২টি পাখি রইল।",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "gun",
+      "nameBn": "গুণ",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "৫ × ৪ = কত?",
+          "options": [
+            "৯",
+            "২০",
+            "২৫",
+            "১৫"
+          ],
+          "correct": 1,
+          "explanation": "৫ × ৪ = ২০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৭ × ৩ = কত?",
+          "options": [
+            "১০",
+            "১৮",
+            "২১",
+            "২৪"
+          ],
+          "correct": 2,
+          "explanation": "৭ × ৩ = ২১।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১০ × ৬ = কত?",
+          "options": [
+            "১৬",
+            "৫০",
+            "৭০",
+            "৬০"
+          ],
+          "correct": 3,
+          "explanation": "১০ × ৬ = ৬০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৯ × ২ = কত?",
+          "options": [
+            "১৮",
+            "১১",
+            "১৬",
+            "২০"
+          ],
+          "correct": 0,
+          "explanation": "৯ × ২ = ১৮।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৮ × ৫ = কত?",
+          "options": [
+            "১৩",
+            "৪০",
+            "৪৫",
+            "৩৫"
+          ],
+          "correct": 1,
+          "explanation": "৮ × ৫ = ৪০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "একটি প্যাকেটে ৬টি বিস্কুট আছে। এমন ৪টি প্যাকেটে মোট কয়টি বিস্কুট আছে?",
+          "explanation": "৬ × ৪ = ২৪, তাই ৪টি প্যাকেটে মোট ২৪টি বিস্কুট আছে।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "প্রতিটি সারিতে ৯ জন করে ৫ সারিতে মোট কতজন শিক্ষার্থী বসতে পারে?",
+          "explanation": "৯ × ৫ = ৪৫, তাই মোট ৪৫ জন শিক্ষার্থী বসতে পারে।",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "bhag",
+      "nameBn": "ভাগ",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "২০ ÷ ৪ = কত?",
+          "options": [
+            "৪",
+            "৫",
+            "৬",
+            "১৬"
+          ],
+          "correct": 1,
+          "explanation": "২০ ÷ ৪ = ৫, কারণ ৫ × ৪ = ২০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১৮ ÷ ৩ = কত?",
+          "options": [
+            "৫",
+            "৭",
+            "৬",
+            "৯"
+          ],
+          "correct": 2,
+          "explanation": "১৮ ÷ ৩ = ৬, কারণ ৬ × ৩ = ১৮।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "৩০ ÷ ৫ = কত?",
+          "options": [
+            "৫",
+            "২৫",
+            "৭",
+            "৬"
+          ],
+          "correct": 3,
+          "explanation": "৩০ ÷ ৫ = ৬, কারণ ৬ × ৫ = ৩০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "২৪ ÷ ৬ = কত?",
+          "options": [
+            "৪",
+            "৩",
+            "৫",
+            "১৮"
+          ],
+          "correct": 0,
+          "explanation": "২৪ ÷ ৬ = ৪, কারণ ৪ × ৬ = ২৪।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১০ ÷ ২ = কত?",
+          "options": [
+            "২",
+            "৫",
+            "৮",
+            "১২"
+          ],
+          "correct": 1,
+          "explanation": "১০ ÷ ২ = ৫, কারণ ৫ × ২ = ১০।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "১৬টি কলম ৪ জন বন্ধুর মধ্যে সমানভাবে ভাগ করলে প্রত্যেকে কয়টি করে পাবে?",
+          "explanation": "১৬ ÷ ৪ = ৪, তাই প্রত্যেকে ৪টি করে কলম পাবে।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "২৭টি আম ৩টি ঝুড়িতে সমানভাবে রাখলে প্রতি ঝুড়িতে কয়টি আম থাকবে?",
+          "explanation": "২৭ ÷ ৩ = ৯, তাই প্রতি ঝুড়িতে ৯টি আম থাকবে।",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "akar-porimap",
+      "nameBn": "আকার ও পরিমাপ",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ত্রিভুজের কয়টি বাহু থাকে?",
+          "options": [
+            "২টি",
+            "৩টি",
+            "৪টি",
+            "৫টি"
+          ],
+          "correct": 1,
+          "explanation": "ত্রিভুজের ৩টি বাহু থাকে।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "বর্গের বাহুগুলো কেমন হয়?",
+          "options": [
+            "সব সমান",
+            "সব অসমান",
+            "একটি লম্বা",
+            "দুটি ছোট"
+          ],
+          "correct": 0,
+          "explanation": "বর্গের চারটি বাহুই সমান হয়।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১ মিটার সমান কত সেন্টিমিটার?",
+          "options": [
+            "১০ সেন্টিমিটার",
+            "৫০ সেন্টিমিটার",
+            "১০০ সেন্টিমিটার",
+            "১০০০ সেন্টিমিটার"
+          ],
+          "correct": 2,
+          "explanation": "১ মিটার সমান ১০০ সেন্টিমিটার।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১ কেজি সমান কত গ্রাম?",
+          "options": [
+            "১০০ গ্রাম",
+            "৫০০ গ্রাম",
+            "১০ গ্রাম",
+            "১০০০ গ্রাম"
+          ],
+          "correct": 3,
+          "explanation": "১ কেজি সমান ১০০০ গ্রাম।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "mcq",
+          "q": "১ ঘণ্টা সমান কত মিনিট?",
+          "options": [
+            "৬০ মিনিট",
+            "৩০ মিনিট",
+            "১০০ মিনিট",
+            "২৪ মিনিট"
+          ],
+          "correct": 0,
+          "explanation": "১ ঘণ্টা সমান ৬০ মিনিট।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "তোমার খাতার দৈর্ঘ্য মাপতে কোন একক ব্যবহার করবে — মিটার না সেন্টিমিটার? কেন?",
+          "explanation": "সেন্টিমিটার ব্যবহার করব, কারণ খাতা ছোট জিনিস।",
+          "difficulty": "easy"
+        },
+        {
+          "type": "short",
+          "q": "একটি ফিতা ২ মিটার লম্বা। এটি কত সেন্টিমিটার?",
+          "explanation": "১ মিটার = ১০০ সেন্টিমিটার, তাই ২ মিটার = ২০০ সেন্টিমিটার।",
+          "difficulty": "medium"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+ "stream": "madrasah",
+ "classId": "ebtedayi-5",
+ "subjectId": "english",
+ "subjectBn": "English",
+ "chapters": [
+  {
+   "id": "vocabulary",
+   "nameBn": "শব্দভান্ডার (Vocabulary)",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'apple'?",
+     "options": [
+      "বিদ্যালয়",
+      "চাঁদ",
+      "আপেল",
+      "চেয়ার"
+     ],
+     "correct": 2,
+     "explanation": "'apple' অর্থ আপেল।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'আম'?",
+     "options": [
+      "teacher",
+      "tree",
+      "cat",
+      "mango"
+     ],
+     "correct": 3,
+     "explanation": "'আম'-এর ইংরেজি mango।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'house'?",
+     "options": [
+      "বাড়ি",
+      "ফুল",
+      "মা",
+      "কুকুর"
+     ],
+     "correct": 0,
+     "explanation": "'house' অর্থ বাড়ি।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'দরজা'?",
+     "options": [
+      "book",
+      "bird",
+      "door",
+      "father"
+     ],
+     "correct": 2,
+     "explanation": "'দরজা'-এর ইংরেজি door।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the meaning of 'chair'?",
+     "options": [
+      "চেয়ার",
+      "সূর্য",
+      "মাছ",
+      "কলম"
+     ],
+     "correct": 0,
+     "explanation": "'chair' অর্থ চেয়ার।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Use 'school' in a sentence of your own.",
+     "explanation": "I go to school every day.",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Write two colours in English and use one in a sentence.",
+     "explanation": "Red and green. The flower is red.",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "opposite-plural",
+   "nameBn": "বিপরীত শব্দ ও বহুবচন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'leaf'?",
+     "options": [
+      "leaves",
+      "babies",
+      "women",
+      "children"
+     ],
+     "correct": 0,
+     "explanation": "'leaf'-এর বহুবচন leaves।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'box'?",
+     "options": [
+      "feet",
+      "boxes",
+      "men",
+      "sheep"
+     ],
+     "correct": 1,
+     "explanation": "'box'-এর বহুবচন boxes।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'watch'?",
+     "options": [
+      "teeth",
+      "women",
+      "watches",
+      "books"
+     ],
+     "correct": 2,
+     "explanation": "'watch'-এর বহুবচন watches।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'baby'?",
+     "options": [
+      "babies",
+      "feet",
+      "leaves",
+      "children"
+     ],
+     "correct": 0,
+     "explanation": "'baby'-এর বহুবচন babies।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "What is the plural of 'sheep'?",
+     "options": [
+      "sheepes",
+      "sheeps",
+      "sheep",
+      "ship"
+     ],
+     "correct": 2,
+     "explanation": "'sheep'-এর বহুবচন sheep।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Use 'fast' and 'slow' in two sentences.",
+     "explanation": "The bus is fast. The tortoise is slow.",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write the opposite of 'new' and use it in a sentence.",
+     "explanation": "Old. This is an old house.",
+     "difficulty": "easy"
+    }
+   ]
+  },
+  {
+   "id": "grammar-basics",
+   "nameBn": "ব্যাকরণের মূলনীতি",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "She sings very ___.",
+     "options": [
+      "nice",
+      "well",
+      "best song",
+      "good"
+     ],
+     "correct": 1,
+     "explanation": "Verb-এর ধরন বোঝাতে adverb well বসে।",
+     "difficulty": "hard"
+    },
+    {
+     "type": "mcq",
+     "q": "I have ___ friends. (অনেক)",
+     "options": [
+      "any water",
+      "a little",
+      "many",
+      "much"
+     ],
+     "correct": 2,
+     "explanation": "গোনা যায় এমন বহুবচনের আগে many বসে।",
+     "difficulty": "hard"
+    },
+    {
+     "type": "mcq",
+     "q": "There is ___ water in the glass. (কিছুটা)",
+     "options": [
+      "any books",
+      "some",
+      "many",
+      "a few"
+     ],
+     "correct": 1,
+     "explanation": "গোনা যায় না এমন জিনিসের আগে some বসে।",
+     "difficulty": "hard"
+    },
+    {
+     "type": "mcq",
+     "q": "He did not ___ to school yesterday.",
+     "options": [
+      "went",
+      "goes",
+      "go",
+      "gone"
+     ],
+     "correct": 2,
+     "explanation": "did not-এর পর verb-এর মূল রূপ go বসে।",
+     "difficulty": "hard"
+    },
+    {
+     "type": "mcq",
+     "q": "___ you like mangoes?",
+     "options": [
+      "Does you",
+      "Are you like",
+      "Do",
+      "Is you"
+     ],
+     "correct": 2,
+     "explanation": "You-এর সঙ্গে প্রশ্নে Do বসে।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write a question with 'Who'.",
+     "explanation": "Who is your teacher?",
+     "difficulty": "easy"
+    },
+    {
+     "type": "short",
+     "q": "Use 'than' in a sentence.",
+     "explanation": "Dhaka is bigger than my village.",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  {
+   "id": "sentences",
+   "nameBn": "বাক্য গঠন",
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which sentence is in the future tense?",
+     "options": [
+      "I visited my village.",
+      "I am visiting now.",
+      "I visit my village daily.",
+      "I will visit my village tomorrow."
+     ],
+     "correct": 3,
+     "explanation": "Will + verb ভবিষ্যৎ কাল বোঝায়।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "Change to negative: 'He plays cricket.'",
+     "options": [
+      "He do not play cricket.",
+      "He not play cricket.",
+      "He does not plays cricket.",
+      "He does not play cricket."
+     ],
+     "correct": 3,
+     "explanation": "Does not-এর পর মূল verb play বসে।",
+     "difficulty": "hard"
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a question?",
+     "options": [
+      "Are you ready?",
+      "You are ready.",
+      "Be ready.",
+      "How ready you are!"
+     ],
+     "correct": 0,
+     "explanation": "Are you ready? একটি প্রশ্ন।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "The river is ___ than the canal. (wide)",
+     "options": [
+      "wider",
+      "more wide",
+      "wide",
+      "widest"
+     ],
+     "correct": 0,
+     "explanation": "তুলনায় wider বসে।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "mcq",
+     "q": "He runs ___ than me. (fast)",
+     "options": [
+      "fastest",
+      "fastly",
+      "more fast",
+      "faster"
+     ],
+     "correct": 3,
+     "explanation": "তুলনায় faster বসে।",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write a comparative sentence with 'taller'.",
+     "explanation": "My brother is taller than me.",
+     "difficulty": "medium"
+    },
+    {
+     "type": "short",
+     "q": "Write a negative sentence.",
+     "explanation": "I do not like to waste time.",
+     "difficulty": "medium"
+    }
+   ]
+  }
+ ]
+}
