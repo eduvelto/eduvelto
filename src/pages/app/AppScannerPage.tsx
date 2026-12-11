@@ -14,14 +14,33 @@
 // in-app. The mockup's flash/HD toggles are not faked either:
 // auto-capture lives inside the camera view (the tool's own toggle),
 // and the header keeps only the title.
+//
+// Held bundle (11 Dec 2026, owner phone-test feedback): a plain
+// visit to /app/scanner goes STRAIGHT to the camera page — the
+// files/upload view (mode strip + tool) lives at
+// /app/scanner?view=files, and the camera page returns there.
 
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ScanToPdfTool } from '../tools/ScanToPdfTool';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
 import { scanPresetById, type ScanPresetId } from '../../lib/tools/scanModes';
 import './appTool.css';
+
+/** Direct camera entry (held bundle, 11 Dec 2026 — owner phone-test
+ *  feedback: "keep this closed; just enter the camera page and take
+ *  the picture"). The scanner landing page goes straight to the
+ *  camera, UNLESS the URL carries ?view=files — that shows the
+ *  files/upload page (mode strip + tool) with no redirect, and it is
+ *  where the camera page returns to. Pure. */
+export function shouldRedirectToCamera(search: string): boolean {
+  try {
+    return new URLSearchParams(search).get('view') !== 'files';
+  } catch {
+    return true;
+  }
+}
 
 const MODES = ['ID Card', 'Document', 'Passport', 'Business Card', 'Receipt', 'Book', 'OCR Text', 'QR/Barcode'] as const;
 
@@ -51,6 +70,35 @@ export default function AppScannerPage() {
   const [modeNote, setModeNote] = useState('');
   const [mode, setMode] = useState<ScanPresetId>('document');
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const search = searchParams.toString();
+  // Only redirect while actually ON the scanner landing page — after
+  // a mode tap navigates to a tool route, this page must not yank
+  // the user back to the camera.
+  const redirectToCamera =
+    location.pathname === '/app/scanner' && shouldRedirectToCamera(search);
+
+  // Direct camera entry: land here and the camera opens at once
+  // (replace, so Back does not return to this redirect). ?view=files
+  // stays on this page — files/upload view, no redirect. Once
+  // redirected, the placeholder stays until unmount — no flash of
+  // the scanner page behind the camera route.
+  const redirectedRef = useRef(false);
+  useEffect(() => {
+    if (redirectToCamera && !redirectedRef.current) {
+      redirectedRef.current = true;
+      navigate('/app/scan/camera', { replace: true });
+    }
+  }, [redirectToCamera, navigate]);
+
+  if (redirectedRef.current || redirectToCamera) {
+    return (
+      <div style={{ padding: '14px 16px 16px' }}>
+        <p style={{ fontSize: 14, color: APP_COLORS.muted }}>Opening camera…</p>
+      </div>
+    );
+  }
 
   function onModeTap(next: ScanMode): void {
     // OCR / QR are separate real tools — the mode strip navigates to
@@ -145,15 +193,15 @@ export default function AppScannerPage() {
           v0.2.6 (owner 10 Dec 16:58): NO embedded viewfinder here any
           more — the camera must open on a SEPARATE page, like the
           native camera. hideCamera shows only the entry panel (native
-          ML Kit scanner first, "Open camera" to the dedicated
-          full-screen camera route); captured pages travel back here
-          through the shared scan session. */}
+          ML Kit scanner); captured pages travel back here through the
+          shared scan session. Held bundle (11 Dec 2026): this page is
+          only reached with ?view=files — a plain visit redirects to
+          the camera page, so the entry panel is never a landing page. */}
       <div className="app-tool" style={{ marginTop: 14 }}>
         <ScanToPdfTool
           compact
           hideCamera
           shareSession
-          cameraLink="/app/scan/camera"
           initialPreset={mode}
           initialCropAspect={scanPresetById(mode).aspect ?? undefined}
         />

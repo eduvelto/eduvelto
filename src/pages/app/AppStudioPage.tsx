@@ -14,14 +14,27 @@
 // AI Art generation stays disabled on its own screen; the "Create
 // with AI" strip only navigates there. English-only UI; Bangla
 // appears only as design content (user text, font samples, templates).
+//
+// Held bundle (11 Dec 2026): 12 starter templates; Brand Kit tab
+// (local-only brand name/colours/fonts/logo, applied to the design);
+// multi-size PNG export (scale-to-fit, centred); transparent PNG
+// export; per-photo filters (brightness/contrast/saturate/grayscale/
+// sepia via canvas filter — never AI enhancement).
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import './appStudioFonts.css';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
 import { downloadBlobInApp } from '../../lib/nativeFileDownload';
-import { saveLibraryFile } from '../../lib/appDocumentLibrary';
+import { clearBrandLogo, loadBrandLogo, saveBrandLogo, saveLibraryFile } from '../../lib/appDocumentLibrary';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import {
+  applyBrandKitToDesign,
+  defaultBrandKit,
+  loadBrandKit,
+  saveBrandKit,
+  type BrandKit,
+} from '../../lib/appBrandKit';
 import {
   parseHexColor,
   removeBackgroundPixels,
@@ -38,6 +51,7 @@ import {
   createShapeLayer,
   createStickerLayer,
   createTextLayer,
+  DEFAULT_STUDIO_IMAGE_FILTER,
   deserialiseDesign,
   duplicateLayer,
   findLayer,
@@ -49,6 +63,7 @@ import {
   redoHistory,
   removeLayer,
   renderDesign,
+  renderDesignFitted,
   saveStudioDraft,
   serialiseDesign,
   setLayerVisible,
@@ -58,8 +73,11 @@ import {
   updateLayer,
   type StudioDesign,
   type StudioHistory,
+  type StudioImageFilter,
+  type StudioImageLayer,
   type StudioLayer,
   type StudioShapeKind,
+  type StudioSize,
   type StudioTextLayer,
 } from '../../lib/appStudio';
 import {
@@ -78,6 +96,7 @@ const TOOLBAR = [
   { key: 'bg-remove', label: 'BG Remove', icon: '✂️' },
   { key: 'size', label: 'Size', icon: '📐' },
   { key: 'opacity', label: 'Opacity', icon: '◐' },
+  { key: 'filters', label: 'Filters', icon: '🔆' },
   { key: 'layers', label: 'Layers', icon: '🗂️' },
 ] as const;
 
@@ -88,6 +107,7 @@ const TABS = [
   { key: 'elements', label: 'Elements' },
   { key: 'text', label: 'Text' },
   { key: 'uploads', label: 'Uploads' },
+  { key: 'brand', label: 'Brand' },
 ] as const;
 
 type TabKey = (typeof TABS)[number]['key'];
@@ -163,6 +183,13 @@ export default function AppStudioPage() {
   const [canUndoState, setCanUndoState] = useState(false);
   const [canRedoState, setCanRedoState] = useState(false);
   const [imgTick, setImgTick] = useState(0);
+  /** Held bundle (11 Dec 2026): Brand Kit — saved on-device only. */
+  const [brandKit, setBrandKit] = useState<BrandKit>(() => loadBrandKit() ?? defaultBrandKit());
+  const [brandLogoSrc, setBrandLogoSrc] = useState<string | null>(null);
+  const [brandLogoName, setBrandLogoName] = useState('');
+  const [brandNote, setBrandNote] = useState('');
+
+  const brandLogoRef = useRef<HTMLInputElement | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -187,6 +214,14 @@ export default function AppStudioPage() {
 
   const selected = findLayer(design, selectedId);
   const selectedText: StudioTextLayer | null = selected?.kind === 'text' ? selected : null;
+  const selectedImage: StudioImageLayer | null = selected?.kind === 'image' ? selected : null;
+
+  /** Held bundle (11 Dec 2026): photo filters for the selected image layer. */
+  function setImageFilter(patch: Partial<StudioImageFilter>): void {
+    if (!selectedImage) return;
+    const current = selectedImage.filter ?? DEFAULT_STUDIO_IMAGE_FILTER;
+    commit(updateLayer(design, selectedImage.id, { filter: { ...current, ...patch } }));
+  }
 
   function syncHistory(h: StudioHistory): void {
     setCanUndoState(canUndo(h));
@@ -244,6 +279,27 @@ export default function AppStudioPage() {
     }, 500);
     return () => window.clearTimeout(t);
   }, [design]);
+
+  // Brand Kit logo: load the saved logo bytes once, as a data URL
+  // the image layers can use. The small kit fields already loaded
+  // from localStorage in the useState initialiser above.
+  useEffect(() => {
+    let alive = true;
+    void loadBrandLogo().then((rec) => {
+      if (!alive || !rec) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (alive && typeof reader.result === 'string') {
+          setBrandLogoSrc(reader.result);
+          setBrandLogoName(rec.name);
+        }
+      };
+      reader.readAsDataURL(rec.blob);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // Draw the preview whenever the design or a loaded image changes.
   useEffect(() => {
@@ -497,12 +553,23 @@ export default function AppStudioPage() {
     });
   }
 
-  async function doExport(format: 'png' | 'jpg' | 'pdf'): Promise<void> {
+  // Held bundle (11 Dec 2026): transparent PNG (background skipped,
+  // the canvas keeps its alpha channel) and multi-size export (the
+  // design scales to fit the target size, centred on its own
+  // background — nothing cropped or stretched; see renderDesignFitted).
+  // JPG has no transparency, so `transparent` only applies to PNG;
+  // PDF always exports the current size.
+  async function doExport(
+    format: 'png' | 'jpg' | 'pdf',
+    opts: { transparent?: boolean; size?: StudioSize } = {},
+  ): Promise<void> {
     setExportNote('Preparing your file…');
     try {
+      const target = opts.size ?? design.size;
+      const transparent = format === 'png' && (opts.transparent ?? false);
       const canvas = document.createElement('canvas');
-      canvas.width = design.size.w;
-      canvas.height = design.size.h;
+      canvas.width = target.w;
+      canvas.height = target.h;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas is not available');
       await loadDesignFonts(
@@ -513,8 +580,17 @@ export default function AppStudioPage() {
       for (const l of design.layers) {
         if (l.kind === 'image') await loadImageIntoCache(l.src);
       }
-      renderDesign(ctx, design, 1, { get: (src) => imagesRef.current.get(src) ?? null });
-      const filename = studioExportFileName(design, format);
+      const images = { get: (src: string) => imagesRef.current.get(src) ?? null };
+      if (opts.size) {
+        renderDesignFitted(ctx, design, target, images, { transparent });
+      } else {
+        renderDesign(ctx, design, 1, images, { transparent });
+      }
+      const filename = studioExportFileName(
+        design,
+        format,
+        opts.size ? opts.size.label : transparent ? 'Transparent' : undefined,
+      );
       let blob: Blob | null = null;
       if (format === 'pdf') {
         const { jsPDF } = await import('jspdf');
@@ -552,6 +628,72 @@ export default function AppStudioPage() {
     setDesign(loaded);
     setSelectedId(null);
     setExportNote('');
+  }
+
+  // ---- Brand Kit (held bundle, 11 Dec 2026) ----
+  /** Logo upload: downscaled to 512px, stored as PNG bytes in the
+   *  on-device brand store + kept as a data URL for the canvas. */
+  async function onBrandLogoFile(file: File): Promise<void> {
+    if (!file.type.startsWith('image/')) {
+      setBrandNote('That file is not an image — pick a logo image.');
+      return;
+    }
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('Could not read that image'));
+        im.src = url;
+      });
+      const maxEdge = 512;
+      const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      const blob = await canvasToBlob(c, 'image/png');
+      if (!blob) throw new Error('Could not read that image');
+      const dataUrl = c.toDataURL('image/png');
+      const saved = await saveBrandLogo(blob, file.name);
+      setBrandLogoSrc(dataUrl);
+      setBrandLogoName(file.name);
+      setBrandNote(
+        saved ? 'Logo saved on this device.' : 'Logo loaded for this design, but it could not be saved.',
+      );
+    } catch {
+      setBrandNote('Could not add that logo — try a different image.');
+    }
+  }
+
+  /** Apply the saved kit to the current design (colours, fonts, logo). */
+  function applyBrandKit(): void {
+    const next = applyBrandKitToDesign(design, brandKit, brandLogoSrc);
+    if (brandLogoSrc) {
+      const im = new Image();
+      im.onload = () => {
+        imagesRef.current.set(brandLogoSrc, im);
+        setImgTick((t) => t + 1);
+      };
+      im.src = brandLogoSrc;
+    }
+    commit(next);
+    setBrandNote('Brand kit applied — colours, fonts and logo.');
+  }
+
+  /** Save the kit fields (name, colours, fonts) on this device. */
+  function saveBrandKitNow(): void {
+    const ok = saveBrandKit(brandKit);
+    setBrandNote(
+      ok
+        ? 'Brand kit saved on this device — no account, no cloud.'
+        : 'Could not save the brand kit — storage is unavailable.',
+    );
   }
 
   function newDesign(): void {
@@ -711,10 +853,33 @@ export default function AppStudioPage() {
             <button type="button" onClick={() => void doExport('pdf')} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
               PDF
             </button>
+            <button type="button" onClick={() => void doExport('png', { transparent: true })} style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}>
+              Transparent PNG
+            </button>
             <button type="button" onClick={() => setExportOpen(false)} style={chipBtn}>
               Close
             </button>
           </div>
+          <p style={{ fontSize: 12, color: APP_COLORS.muted, margin: '8px 0 0', lineHeight: 1.5 }}>
+            Transparent PNG skips the background — the file keeps its see-through areas.
+          </p>
+          <h3 style={{ fontSize: 14, fontWeight: 800, margin: '14px 0 8px' }}>Other sizes</h3>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {STUDIO_SIZES.filter((s) => s.label !== design.size.label).map((s) => (
+              <button
+                key={s.label}
+                type="button"
+                onClick={() => void doExport('png', { size: s })}
+                style={chipBtn}
+              >
+                {s.label} {s.w}×{s.h}
+              </button>
+            ))}
+          </div>
+          <p style={{ fontSize: 12, color: APP_COLORS.muted, margin: '8px 0 0', lineHeight: 1.5 }}>
+            Each size is a separate PNG. The design scales to fit, centred on its own
+            background — nothing is cropped or stretched.
+          </p>
           {exportNote ? (
             <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
               {exportNote}
@@ -980,6 +1145,64 @@ export default function AppStudioPage() {
           </div>
         ) : null}
 
+        {tool === 'filters' ? (
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Filters</div>
+            {selectedImage ? (
+              <div>
+                {(
+                  [
+                    { key: 'brightness', label: 'Brightness', min: 0, max: 200 },
+                    { key: 'contrast', label: 'Contrast', min: 0, max: 200 },
+                    { key: 'saturate', label: 'Saturation', min: 0, max: 200 },
+                    { key: 'grayscale', label: 'Grayscale', min: 0, max: 100 },
+                    { key: 'sepia', label: 'Sepia', min: 0, max: 100 },
+                  ] as const
+                ).map((f) => {
+                  const current = selectedImage.filter ?? DEFAULT_STUDIO_IMAGE_FILTER;
+                  const value = current[f.key];
+                  return (
+                    <label
+                      key={f.key}
+                      style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 10, marginTop: 8 }}
+                    >
+                      <span style={{ flexShrink: 0, width: 84 }}>
+                        {f.label}: {value}%
+                      </span>
+                      <input
+                        type="range"
+                        aria-label={`${f.label} filter`}
+                        min={f.min}
+                        max={f.max}
+                        value={value}
+                        onChange={(e) => setImageFilter({ [f.key]: Number(e.target.value) })}
+                        style={{ flex: 1 }}
+                      />
+                    </label>
+                  );
+                })}
+                <div style={{ marginTop: 12 }}>
+                  <button
+                    type="button"
+                    onClick={() => setImageFilter({ ...DEFAULT_STUDIO_IMAGE_FILTER })}
+                    style={chipBtn}
+                  >
+                    Reset filters
+                  </button>
+                </div>
+                <p style={{ fontSize: 12, color: APP_COLORS.muted, margin: '8px 0 0', lineHeight: 1.5 }}>
+                  Filters apply when the design is drawn — the photo itself is not changed.
+                </p>
+              </div>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: 0, lineHeight: 1.5 }}>
+                Select a photo on the canvas to adjust its brightness, contrast, saturation,
+                grayscale or sepia.
+              </p>
+            )}
+          </div>
+        ) : null}
+
         {tool === 'layers' ? (
           <div>
             <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Layers</div>
@@ -1159,6 +1382,190 @@ export default function AppStudioPage() {
               Photos are added as a layer (downscaled to 2048px) and stay on your device. Select
               a photo to remove its solid-colour background with BG Remove.
             </p>
+          </div>
+        ) : null}
+
+        {tab === 'brand' ? (
+          <div>
+            <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Brand Kit</h2>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 12px', lineHeight: 1.5 }}>
+              Your brand, saved on this device only — no account, no cloud. Applying it sets
+              the background gradient from your two brand colours, the headline font (and
+              accent colour, when set) on the biggest text, the body font on the rest, and
+              adds your logo at the top-left.
+            </p>
+            <label style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              Brand name
+            </label>
+            <input
+              value={brandKit.name}
+              onChange={(e) => setBrandKit({ ...brandKit, name: e.target.value })}
+              placeholder="Your brand name"
+              aria-label="Brand name"
+              style={{ width: '100%', boxSizing: 'border-box', fontSize: 15, padding: '10px 12px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, outline: 'none' }}
+            />
+            <div style={{ display: 'flex', gap: 16, marginTop: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+              <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                Colour 1
+                <input
+                  type="color"
+                  aria-label="Brand colour 1"
+                  value={brandKit.colors[0]}
+                  onChange={(e) =>
+                    setBrandKit({ ...brandKit, colors: [e.target.value, brandKit.colors[1], brandKit.colors[2]].filter((c): c is string => typeof c === 'string') })
+                  }
+                  style={{ width: 44, height: 36, padding: 2 }}
+                />
+              </label>
+              <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                Colour 2
+                <input
+                  type="color"
+                  aria-label="Brand colour 2"
+                  value={brandKit.colors[1]}
+                  onChange={(e) =>
+                    setBrandKit({ ...brandKit, colors: [brandKit.colors[0], e.target.value, brandKit.colors[2]].filter((c): c is string => typeof c === 'string') })
+                  }
+                  style={{ width: 44, height: 36, padding: 2 }}
+                />
+              </label>
+              {brandKit.colors[2] ? (
+                <>
+                  <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    Accent
+                    <input
+                      type="color"
+                      aria-label="Brand accent colour"
+                      value={brandKit.colors[2]}
+                      onChange={(e) =>
+                        setBrandKit({ ...brandKit, colors: [brandKit.colors[0], brandKit.colors[1], e.target.value] })
+                      }
+                      style={{ width: 44, height: 36, padding: 2 }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setBrandKit({ ...brandKit, colors: [brandKit.colors[0], brandKit.colors[1]] })}
+                    style={chipBtn}
+                  >
+                    Remove accent
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setBrandKit({ ...brandKit, colors: [brandKit.colors[0], brandKit.colors[1], '#fbbf24'] })}
+                  style={chipBtn}
+                >
+                  + Accent colour
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
+              <label style={{ fontSize: 13, fontWeight: 700 }}>
+                Heading font
+                <select
+                  value={brandKit.headingFont}
+                  onChange={(e) => setBrandKit({ ...brandKit, headingFont: e.target.value })}
+                  aria-label="Heading font"
+                  style={{ width: '100%', fontSize: 15, padding: '10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, background: APP_COLORS.surface, marginTop: 6 }}
+                >
+                  {STUDIO_FONT_GROUPS.map((g) => (
+                    <optgroup key={g} label={g}>
+                      {STUDIO_FONTS.filter((f) => f.group === g).map((f) => (
+                        <option key={f.name} value={f.name}>
+                          {f.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <label style={{ fontSize: 13, fontWeight: 700 }}>
+                Body font
+                <select
+                  value={brandKit.bodyFont}
+                  onChange={(e) => setBrandKit({ ...brandKit, bodyFont: e.target.value })}
+                  aria-label="Body font"
+                  style={{ width: '100%', fontSize: 15, padding: '10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, background: APP_COLORS.surface, marginTop: 6 }}
+                >
+                  {STUDIO_FONT_GROUPS.map((g) => (
+                    <optgroup key={g} label={g}>
+                      {STUDIO_FONTS.filter((f) => f.group === g).map((f) => (
+                        <option key={f.name} value={f.name}>
+                          {f.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <h3 style={{ fontSize: 14, fontWeight: 800, margin: '16px 0 8px' }}>Logo</h3>
+            {brandLogoSrc ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <img
+                  src={brandLogoSrc}
+                  alt={brandLogoName || 'Brand logo'}
+                  style={{ width: 72, height: 72, objectFit: 'contain', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, background: '#f8fafc' }}
+                />
+                <span style={{ fontSize: 13, color: APP_COLORS.muted, wordBreak: 'break-all' }}>
+                  {brandLogoName || 'Saved logo'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void clearBrandLogo();
+                    setBrandLogoSrc(null);
+                    setBrandLogoName('');
+                    setBrandNote('Logo removed.');
+                  }}
+                  style={chipBtn}
+                >
+                  Remove logo
+                </button>
+              </div>
+            ) : (
+              <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 8px', lineHeight: 1.5 }}>
+                No logo saved yet — upload one to add it to your designs.
+              </p>
+            )}
+            <input
+              ref={brandLogoRef}
+              type="file"
+              accept="image/*"
+              aria-label="Upload a brand logo"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void onBrandLogoFile(f);
+                e.target.value = '';
+              }}
+            />
+            <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => brandLogoRef.current?.click()} style={chipBtn}>
+                Upload logo
+              </button>
+              <button
+                type="button"
+                onClick={saveBrandKitNow}
+                style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}
+              >
+                Save brand kit
+              </button>
+              <button
+                type="button"
+                onClick={applyBrandKit}
+                style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}
+              >
+                Apply to design
+              </button>
+            </div>
+            {brandNote ? (
+              <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
+                {brandNote}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>

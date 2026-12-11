@@ -16,6 +16,7 @@ import CookieConsentBanner from './components/CookieConsentBanner';
 import HeaderNav from './components/HeaderNav';
 import Footer from './components/Footer';
 import InstallAppPrompt from './components/InstallAppPrompt';
+import AppSplash from './components/AppSplash';
 import {
   AppVersionBlockedScreen,
   AppVersionUpdateBar,
@@ -704,6 +705,11 @@ export default function App() {
         {appVersionStatus === 'update-available' ? (
           <AppVersionUpdateBar config={appVersionConfig} />
         ) : null}
+        {/* Animated app intro (held bundle, 11 Dec 2026): mounted
+            OUTSIDE the lazy Suspense so it paints the moment React
+            boots, in the static loader's end state — it only fades
+            out. Renders only on /app* (or localhost); null elsewhere. */}
+        <AppSplash />
         {/* 28 Nov 2026 (AdSense-readiness): the Suspense fallback is a
             static brand block — NO "লোড হচ্ছে…" text. It is the
             prerendered shell for every lazy route (the homepage

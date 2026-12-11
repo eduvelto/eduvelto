@@ -66,6 +66,57 @@ export interface StudioImageLayer extends StudioLayerBase {
   kind: 'image';
   /** Data URL (downscaled on upload, max 2048px edge). */
   src: string;
+  /** Photo filters, applied via ctx.filter at render time (held
+   *  bundle, 11 Dec 2026). Absent = default (no change). */
+  filter?: StudioImageFilter;
+}
+
+/** Per-image-layer photo filters (percent values). 100/100/100/0/0 is
+ *  the unchanged default. Applied with the canvas `filter` property
+ *  at render time — never baked into the pixels, never AI. */
+export interface StudioImageFilter {
+  /** 0–200, 100 = unchanged. */
+  brightness: number;
+  /** 0–200, 100 = unchanged. */
+  contrast: number;
+  /** 0–200, 100 = unchanged. */
+  saturate: number;
+  /** 0–100, 0 = unchanged. */
+  grayscale: number;
+  /** 0–100, 0 = unchanged. */
+  sepia: number;
+}
+
+export const DEFAULT_STUDIO_IMAGE_FILTER: StudioImageFilter = {
+  brightness: 100,
+  contrast: 100,
+  saturate: 100,
+  grayscale: 0,
+  sepia: 0,
+};
+
+function clampFilterValue(v: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+/** Canvas `ctx.filter` string for an image layer's filters. Empty
+ *  string when the filter is the default (a no-op). Sanitised — a
+ *  corrupt stored filter never breaks the render. Pure. */
+export function studioImageFilterString(filter?: StudioImageFilter | null): string {
+  if (!filter || typeof filter !== 'object') return '';
+  const b = clampFilterValue(filter.brightness, 0, 200, 100);
+  const c = clampFilterValue(filter.contrast, 0, 200, 100);
+  const s = clampFilterValue(filter.saturate, 0, 200, 100);
+  const g = clampFilterValue(filter.grayscale, 0, 100, 0);
+  const p = clampFilterValue(filter.sepia, 0, 100, 0);
+  const parts: string[] = [];
+  if (b !== 100) parts.push(`brightness(${b / 100})`);
+  if (c !== 100) parts.push(`contrast(${c / 100})`);
+  if (s !== 100) parts.push(`saturate(${s / 100})`);
+  if (g !== 0) parts.push(`grayscale(${g / 100})`);
+  if (p !== 0) parts.push(`sepia(${p / 100})`);
+  return parts.join(' ');
 }
 
 export interface StudioShapeLayer extends StudioLayerBase {
@@ -136,6 +187,7 @@ export function createShapeLayer(
 export function createImageLayer(src: string, partial: Partial<StudioImageLayer> = {}): StudioImageLayer {
   return {
     ...baseLayer('image', partial.x ?? 60, partial.y ?? 60, partial.w ?? 480, partial.h ?? 480),
+    ...partial,
     src,
   };
 }
@@ -375,31 +427,38 @@ function drawText(ctx: RenderCtx, layer: StudioTextLayer, scale: number): void {
   ctx.shadowOffsetY = 0;
 }
 
-/**
- * Draw the whole design onto `ctx` at design resolution times `scale`.
- * The canvas must already be sized to design.size * scale. Layers with
- * `visible: false` are skipped; an image layer whose image is not in
- * `images` is skipped (the page loads it, then redraws).
- */
-export function renderDesign(
+export interface StudioRenderOptions {
+  /** Skip the background fill — the canvas stays transparent
+   *  (transparent PNG export, held bundle 11 Dec 2026). */
+  transparent?: boolean;
+}
+
+/** Fill a w×h (already scaled) rect with the design's background. */
+function drawDesignBackground(
+  ctx: RenderCtx,
+  w: number,
+  h: number,
+  background: StudioBackground,
+): void {
+  if (background.type === 'solid') {
+    ctx.fillStyle = background.color;
+    ctx.fillRect(0, 0, w, h);
+  } else {
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, background.from);
+    grad.addColorStop(1, background.to);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+}
+
+/** Draw every visible layer at `scale` (no background, no clear). */
+function drawDesignLayers(
   ctx: RenderCtx,
   design: StudioDesign,
-  scale = 1,
+  scale: number,
   images?: StudioRenderImages,
 ): void {
-  const { w, h } = design.size;
-  ctx.save();
-  ctx.clearRect(0, 0, w * scale, h * scale);
-  if (design.background.type === 'solid') {
-    ctx.fillStyle = design.background.color;
-    ctx.fillRect(0, 0, w * scale, h * scale);
-  } else {
-    const grad = ctx.createLinearGradient(0, 0, w * scale, h * scale);
-    grad.addColorStop(0, design.background.from);
-    grad.addColorStop(1, design.background.to);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w * scale, h * scale);
-  }
   for (const layer of design.layers) {
     if (!layer.visible) continue;
     ctx.save();
@@ -416,11 +475,79 @@ export function renderDesign(
     } else if (layer.kind === 'image') {
       const img = images?.get(layer.src);
       if (img) {
+        const filter = studioImageFilterString(layer.filter);
+        if (filter) ctx.filter = filter;
         ctx.drawImage(img, layer.x * scale, layer.y * scale, layer.w * scale, layer.h * scale);
+        if (filter) ctx.filter = 'none';
       }
     }
     ctx.restore();
   }
+}
+
+/**
+ * Draw the whole design onto `ctx` at design resolution times `scale`.
+ * The canvas must already be sized to design.size * scale. Layers with
+ * `visible: false` are skipped; an image layer whose image is not in
+ * `images` is skipped (the page loads it, then redraws). With
+ * `opts.transparent` the background fill is skipped, so the canvas
+ * keeps its alpha channel (transparent PNG export).
+ */
+export function renderDesign(
+  ctx: RenderCtx,
+  design: StudioDesign,
+  scale = 1,
+  images?: StudioRenderImages,
+  opts: StudioRenderOptions = {},
+): void {
+  const { w, h } = design.size;
+  ctx.save();
+  ctx.clearRect(0, 0, w * scale, h * scale);
+  if (!opts.transparent) drawDesignBackground(ctx, w * scale, h * scale, design.background);
+  drawDesignLayers(ctx, design, scale, images);
+  ctx.restore();
+}
+
+/** Fit a design into a different canvas size, pure geometry: the
+ *  design scales to fit inside the target, centred, never cropped
+ *  or stretched. The target background shows around it. Pure. */
+export function fitRect(
+  srcW: number,
+  srcH: number,
+  dstW: number,
+  dstH: number,
+): { scale: number; dx: number; dy: number; w: number; h: number } {
+  if (srcW <= 0 || srcH <= 0 || dstW <= 0 || dstH <= 0) {
+    throw new Error('fitRect needs positive dimensions');
+  }
+  const scale = Math.min(dstW / srcW, dstH / srcH);
+  const w = srcW * scale;
+  const h = srcH * scale;
+  return { scale, dx: (dstW - w) / 2, dy: (dstH - h) / 2, w, h };
+}
+
+/**
+ * Render a design onto a target-size canvas (multi-size export, held
+ * bundle 11 Dec 2026): the design's own background fills the whole
+ * target, the design itself scales to fit, centred — the honest fit
+ * strategy, layers never cropped or stretched. The canvas must be
+ * sized to the target. With `opts.transparent` the background fill
+ * is skipped on the target too.
+ */
+export function renderDesignFitted(
+  ctx: RenderCtx,
+  design: StudioDesign,
+  target: StudioSize,
+  images?: StudioRenderImages,
+  opts: StudioRenderOptions = {},
+): void {
+  const { w: tw, h: th } = target;
+  ctx.save();
+  ctx.clearRect(0, 0, tw, th);
+  if (!opts.transparent) drawDesignBackground(ctx, tw, th, design.background);
+  const { scale, dx, dy } = fitRect(design.size.w, design.size.h, tw, th);
+  ctx.translate(dx, dy);
+  drawDesignLayers(ctx, design, scale, images);
   ctx.restore();
 }
 
@@ -578,9 +705,16 @@ export function clearStudioDraft(storage: StudioStorage | null = defaultStorage(
   }
 }
 
-/** "My Poster-2026-12-11.png" — file-safe, dated export name. */
-export function studioExportFileName(design: StudioDesign, ext: 'png' | 'jpg' | 'pdf'): string {
+/** "My Poster-2026-12-11.png" — file-safe, dated export name.
+ *  With a size label: "My Poster-2026-12-11-Square.png" (multi-size
+ *  export, held bundle 11 Dec 2026). */
+export function studioExportFileName(
+  design: StudioDesign,
+  ext: 'png' | 'jpg' | 'pdf',
+  sizeLabel?: string,
+): string {
   const date = new Date().toISOString().slice(0, 10);
   const base = design.name.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim() || 'Untitled Design';
-  return `${base}-${date}.${ext}`;
+  const suffix = sizeLabel ? `-${sizeLabel.replace(/[^A-Za-z0-9]+/g, '')}` : '';
+  return `${base}-${date}${suffix}.${ext}`;
 }

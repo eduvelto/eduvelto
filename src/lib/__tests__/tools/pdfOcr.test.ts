@@ -7,7 +7,7 @@
 // carries `--- Page N ---` markers.
 import { describe, it, expect } from 'vitest';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { ocrPdf, ocrTextFileName, OCR_LANGUAGES } from '../../tools/pdfOcr';
+import { cleanOcrWord, ocrPdf, ocrTextFileName, OCR_LANGUAGES } from '../../tools/pdfOcr';
 import { fakeRenderDeps } from './pdfRenderFakeDeps';
 
 const FONT_URL = 'node_modules/pdfjs-dist/standard_fonts/';
@@ -112,5 +112,26 @@ describe('ocrPdf — helpers', () => {
   it('lists the supported languages', () => {
     expect(Object.keys(OCR_LANGUAGES)).toEqual(['eng', 'ben', 'hin', 'ara', 'spa', 'eng+ben']);
     expect(OCR_LANGUAGES['eng+ben'].bn).toBe('ইংরেজি + বাংলা');
+  });
+});
+
+describe('cleanOcrWord (searchable-PDF word boxes, 11 Dec 2026)', () => {
+  it('keeps a valid word and trims its text', () => {
+    expect(
+      cleanOcrWord({ text: '  Hello ', bbox: { x0: 10, y0: 20, x1: 90, y1: 50 }, confidence: 91 }),
+    ).toEqual({ text: 'Hello', x0: 10, y0: 20, x1: 90, y1: 50, confidence: 91 });
+  });
+
+  it('defaults a missing confidence to -1', () => {
+    const word = cleanOcrWord({ text: 'Hi', bbox: { x0: 0, y0: 0, x1: 5, y1: 5 } });
+    expect(word?.confidence).toBe(-1);
+  });
+
+  it('rejects empty text, missing boxes and inverted boxes', () => {
+    expect(cleanOcrWord(null)).toBeNull();
+    expect(cleanOcrWord({ text: '   ', bbox: { x0: 0, y0: 0, x1: 5, y1: 5 } })).toBeNull();
+    expect(cleanOcrWord({ text: 'Hi' })).toBeNull();
+    expect(cleanOcrWord({ text: 'Hi', bbox: { x0: 10, y0: 10, x1: 5, y1: 20 } })).toBeNull();
+    expect(cleanOcrWord({ text: 'Hi', bbox: { x0: 0, y0: 0, x1: NaN, y1: 5 } })).toBeNull();
   });
 });

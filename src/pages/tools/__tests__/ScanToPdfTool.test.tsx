@@ -64,6 +64,10 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).toContain('সবগুলো অটো এনহ্যান্স');
     expect(html).toContain('সবগুলো ৯০° ঘোরান');
     expect(html).toContain('PDF হিসেবে সংরক্ষণ করুন');
+    // Held bundle (11 Dec 2026): searchable-PDF opt-in checkbox in
+    // the options column, with the honest Bangla-words note.
+    expect(html).toContain('PDF-এ লেখার স্তর যোগ করুন (OCR)');
+    expect(html).toContain('বাংলা শব্দ লেখার স্তরে আসে না');
     // v2 Phase 1: the tilted-page note now promises smart crop, and the
     // file picker accepts several photos at once.
     expect(html).toContain('স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়');

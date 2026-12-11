@@ -8,13 +8,19 @@
 //
 // Language data (~10–15 MB) downloads on first use only, when the
 // user presses "Extract text" — never on tool load — and is cached by
-// the browser afterwards. Searchable-PDF text layer is NOT promised:
-// the TXT export carries the text; PDF pages stay images.
+// the browser afterwards. The word-level variant (ocrScanPageWords) embeds an invisible
+// OCR text layer in the exported PDF when the user opts in.
 //
 // Honest limits (stated in the UI, never hidden): clean printed text
 // reads well; handwriting, blurry or skewed photos read poorly.
 
-import { createDefaultRecognizer, type OcrRecognize } from './pdfOcr';
+import {
+  createDefaultRecognizer,
+  createWordsRecognizer,
+  type OcrRecognize,
+  type OcrWordsRecognize,
+  type OcrWordsResult,
+} from './pdfOcr';
 import { renderScanPageCanvas, type ScanEditState } from './scanToPdf';
 
 /** OCR languages the scanner offers (a subset of pdfOcr's set). */
@@ -76,6 +82,76 @@ export async function ocrScanPage(
     });
   const rendered = await render();
   return ocrScanPageImage(rendered, language, options.recognize);
+}
+
+export interface OcrScanPageWordsOptions {
+  /** Injected word recognizer (tests, or a shared worker for batch runs).
+   *  When omitted, a worker is created for this one call and closed. */
+  recognizeWords?: OcrWordsRecognize;
+  /** Injected page render (tests run in Node, where canvas does not exist). */
+  renderPage?: () => Promise<string>;
+  /** Pixel size of the rendered image when the recognizer does not
+   *  report it (tests). Real runs get it from the tesseract result. */
+  renderedWidth?: number;
+  renderedHeight?: number;
+}
+
+/**
+ * Recognise the words of one already-rendered scan page image, with
+ * bounding boxes in the image's own pixels. The caller owns the
+ * worker when `recognizeWords` is injected (batch runs share one
+ * worker); otherwise a worker is created and closed here.
+ * Browser-only unless `recognizeWords` is injected.
+ */
+export async function ocrScanPageImageWords(
+  dataUrl: string,
+  language: ScanOcrLanguage,
+  recognizeWords?: OcrWordsRecognize,
+  renderedWidth?: number,
+  renderedHeight?: number,
+): Promise<OcrWordsResult> {
+  if (!dataUrl) throw new Error('ocrScanPageImageWords needs a page image');
+  const owned = recognizeWords ? null : await createWordsRecognizer(language);
+  try {
+    const run = recognizeWords ?? owned!.recognizeWords;
+    const result = await run(dataUrl, language);
+    return {
+      ...result,
+      width: result.width || renderedWidth || 0,
+      height: result.height || renderedHeight || 0,
+    };
+  } finally {
+    await owned?.close();
+  }
+}
+
+/**
+ * Render one edited scan page and recognise its words WITH bounding
+ * boxes, in the rendered image's own pixels. The caller owns the
+ * worker when `recognizeWords` is injected (batch runs share one
+ * worker); otherwise a worker is created and closed here.
+ * Browser-only unless `renderPage` + `recognizeWords` are injected.
+ */
+export async function ocrScanPageWords(
+  dataUrl: string,
+  edit: ScanEditState,
+  language: ScanOcrLanguage,
+  options: OcrScanPageWordsOptions = {},
+): Promise<OcrWordsResult> {
+  const render =
+    options.renderPage ??
+    (async () => {
+      const { canvas } = await renderScanPageCanvas(dataUrl, edit);
+      return canvas.toDataURL('image/png');
+    });
+  const rendered = await render();
+  return ocrScanPageImageWords(
+    rendered,
+    language,
+    options.recognizeWords,
+    options.renderedWidth,
+    options.renderedHeight,
+  );
 }
 
 /** All pages' OCR text joined, with `--- Page N ---` markers. Pure. */

@@ -14,10 +14,12 @@ import {
   createShapeLayer,
   createStickerLayer,
   createTextLayer,
+  DEFAULT_STUDIO_IMAGE_FILTER,
   deserialiseDesign,
   duplicateLayer,
   findLayer,
   fitLayersInside,
+  fitRect,
   hitTestLayer,
   loadStudioDraft,
   moveLayer,
@@ -25,11 +27,13 @@ import {
   redoHistory,
   removeLayer,
   renderDesign,
+  renderDesignFitted,
   saveStudioDraft,
   serialiseDesign,
   setLayerVisible,
   STUDIO_SIZES,
   studioExportFileName,
+  studioImageFilterString,
   undoHistory,
   updateLayer,
   wrapText,
@@ -76,6 +80,9 @@ function stubCtx() {
     globalAlpha: 1,
     lineWidth: 1,
     lineCap: 'butt' as CanvasLineCap,
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    filter: '',
   };
 }
 
@@ -275,11 +282,132 @@ describe('Studio render', () => {
     expect(lines.length).toBeGreaterThan(1);
     expect(lines.join(' ')).toBe('one two three four five');
   });
+
+  it('transparent render skips the background fill (alpha is kept)', () => {
+    const ctx = stubCtx();
+    const d = addLayer(createDesign(), createTextLayer({ text: 'Hello' }));
+    renderDesign(ctx as unknown as CanvasRenderingContext2D, d, 1, undefined, {
+      transparent: true,
+    });
+    expect(ctx.clearRect).toHaveBeenCalled();
+    expect(ctx.fillRect).not.toHaveBeenCalled();
+    expect(ctx.fillText).toHaveBeenCalled();
+  });
+
+  it('opaque render fills the background (default)', () => {
+    const ctx = stubCtx();
+    renderDesign(ctx as unknown as CanvasRenderingContext2D, createDesign(), 1);
+    expect(ctx.fillRect).toHaveBeenCalled();
+  });
+
+  it('applies an image layer filter via ctx.filter and resets it', () => {
+    const ctx = stubCtx();
+    const images = new Map([['data:img', { width: 10, height: 10 } as unknown as CanvasImageSource]]);
+    const layer = createImageLayer('data:img', {
+      filter: { ...DEFAULT_STUDIO_IMAGE_FILTER, brightness: 120, grayscale: 50 },
+    });
+    const d = addLayer(createDesign(), layer);
+    renderDesign(ctx as unknown as CanvasRenderingContext2D, d, 1, { get: (s) => images.get(s) ?? null });
+    expect(ctx.drawImage).toHaveBeenCalledTimes(1);
+    // The filter was set for the draw and reset to 'none' afterwards.
+    expect(ctx.filter).toBe('none');
+  });
+
+  it('leaves ctx.filter untouched for a default-filter image', () => {
+    const ctx = stubCtx();
+    const images = new Map([['data:img', { width: 10, height: 10 } as unknown as CanvasImageSource]]);
+    const d = addLayer(createDesign(), createImageLayer('data:img'));
+    renderDesign(ctx as unknown as CanvasRenderingContext2D, d, 1, { get: (s) => images.get(s) ?? null });
+    expect(ctx.drawImage).toHaveBeenCalledTimes(1);
+    expect(ctx.filter).toBe('');
+  });
+});
+
+describe('Studio image filters (pure)', () => {
+  it('default filter is the empty string', () => {
+    expect(studioImageFilterString(undefined)).toBe('');
+    expect(studioImageFilterString(null)).toBe('');
+    expect(studioImageFilterString(DEFAULT_STUDIO_IMAGE_FILTER)).toBe('');
+  });
+
+  it('builds a canvas filter string from non-default values only', () => {
+    expect(
+      studioImageFilterString({ brightness: 120, contrast: 100, saturate: 80, grayscale: 0, sepia: 30 }),
+    ).toBe('brightness(1.2) saturate(0.8) sepia(0.3)');
+    expect(
+      studioImageFilterString({ brightness: 100, contrast: 100, saturate: 100, grayscale: 100, sepia: 0 }),
+    ).toBe('grayscale(1)');
+  });
+
+  it('sanitises corrupt values instead of breaking the render', () => {
+    // NaN brightness falls back to 100 (omitted); 500 contrast clamps
+    // to 200; -20 saturate clamps to 0 (still non-default, so kept).
+    expect(
+      studioImageFilterString({ brightness: NaN, contrast: 500, saturate: -20, grayscale: 0, sepia: 0 } as never),
+    ).toBe('contrast(2) saturate(0)');
+    expect(studioImageFilterString('sepia' as never)).toBe('');
+  });
+});
+
+describe('Studio multi-size fit (pure)', () => {
+  it('fitRect scales to fit, centred, never cropped', () => {
+    // Poster 1080×1350 into Square 1080×1080: height binds.
+    const f = fitRect(1080, 1350, 1080, 1080);
+    expect(f.scale).toBeCloseTo(0.8, 6);
+    expect(f.w).toBeCloseTo(864, 6);
+    expect(f.h).toBe(1080);
+    expect(f.dx).toBeCloseTo(108, 6);
+    expect(f.dy).toBe(0);
+    // Square into Story 1080×1920: width binds, centred vertically.
+    const g = fitRect(1080, 1080, 1080, 1920);
+    expect(g.scale).toBe(1);
+    expect(g.dx).toBe(0);
+    expect(g.dy).toBe(420);
+    // Same size: identity.
+    expect(fitRect(1200, 628, 1200, 628)).toEqual({ scale: 1, dx: 0, dy: 0, w: 1200, h: 628 });
+  });
+
+  it('fitRect throws on non-positive dimensions', () => {
+    expect(() => fitRect(0, 100, 100, 100)).toThrow();
+    expect(() => fitRect(100, 100, -5, 100)).toThrow();
+  });
+
+  it('renderDesignFitted fills the target background and centres the design', () => {
+    const ctx = stubCtx();
+    const d = addLayer(createDesign(), createTextLayer({ text: 'Hello' }));
+    const target = STUDIO_SIZES[1]; // Square 1080×1080
+    renderDesignFitted(ctx as unknown as CanvasRenderingContext2D, d, target);
+    // Background covers the whole target (gradient rect).
+    expect(ctx.fillRect).toHaveBeenCalledWith(0, 0, 1080, 1080);
+    // Layers are translated to the centred offset (dx=108, dy=0).
+    expect(ctx.translate).toHaveBeenCalledWith(108, 0);
+    expect(ctx.fillText).toHaveBeenCalled();
+  });
+
+  it('renderDesignFitted into every studio size without throwing', () => {
+    for (const target of STUDIO_SIZES) {
+      const ctx = stubCtx();
+      const d = addLayer(
+        addLayer(createDesign(), createTextLayer({ text: 'T' })),
+        createShapeLayer('rect'),
+      );
+      expect(() =>
+        renderDesignFitted(ctx as unknown as CanvasRenderingContext2D, d, target),
+      ).not.toThrow();
+      expect(ctx.fillText).toHaveBeenCalled();
+    }
+  });
+
+  it('multi-size export names carry the size label', () => {
+    const d = createDesign('My Poster');
+    expect(studioExportFileName(d, 'png', 'Square')).toMatch(/^My Poster-\d{4}-\d{2}-\d{2}-Square\.png$/);
+    expect(studioExportFileName(d, 'png')).toMatch(/^My Poster-\d{4}-\d{2}-\d{2}\.png$/);
+  });
 });
 
 describe('Studio templates', () => {
-  it('ships 6 valid templates, each round-tripping through serialise', () => {
-    expect(STUDIO_TEMPLATES).toHaveLength(6);
+  it('ships 12 valid templates, each round-tripping through serialise', () => {
+    expect(STUDIO_TEMPLATES).toHaveLength(12);
     expect(STUDIO_TEMPLATES.map((t) => t.id)).toEqual([
       'exam-notice',
       'edu-fest',
@@ -287,6 +415,12 @@ describe('Studio templates', () => {
       'birthday',
       'quote-card',
       'coaching-notice',
+      'admission-notice',
+      'result-celebration',
+      'job-circular',
+      'book-cover',
+      'eid-poster',
+      'coaching-banner',
     ]);
     for (const t of STUDIO_TEMPLATES) {
       expect(t.design.layers.length).toBeGreaterThan(0);
@@ -298,6 +432,17 @@ describe('Studio templates', () => {
     expect(findStudioTemplate('exam-notice')?.name).toBe('Exam Notice Poster');
     expect(findStudioTemplate('facebook-cover')?.name).toBe('Facebook Cover Design');
     expect(findStudioTemplate('nope')).toBeNull();
+  });
+
+  it('every template renders (background + all layers) without throwing', () => {
+    for (const t of STUDIO_TEMPLATES) {
+      const ctx = stubCtx();
+      expect(() =>
+        renderDesign(ctx as unknown as CanvasRenderingContext2D, t.design, 1),
+      ).not.toThrow();
+      // A background fill happened (solid rect or gradient rect).
+      expect(ctx.fillRect).toHaveBeenCalled();
+    }
   });
 });
 

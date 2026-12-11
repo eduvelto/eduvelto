@@ -11,7 +11,10 @@
 //
 // Captured pages travel back to the scanner through the shared scan
 // session (shareSession): Done — or the back link — returns to
-// /app/scanner with the filmstrip intact, ready for review/export.
+// /app/scanner?view=files (the files/upload view) with the filmstrip
+// intact, ready for review/export — never a redirect loop, since
+// ?view=files is the one scanner URL that does NOT redirect to the
+// camera (held bundle, 11 Dec 2026).
 
 import { Link, useNavigate } from 'react-router-dom';
 import { ScanToPdfTool } from '../tools/ScanToPdfTool';
@@ -25,7 +28,7 @@ export default function AppScanCameraPage() {
     <div style={{ padding: '14px 16px 16px' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <Link
-          to="/app/scanner"
+          to="/app/scanner?view=files"
           aria-label="Back to scanner"
           style={{
             display: 'flex',
@@ -58,7 +61,7 @@ export default function AppScanCameraPage() {
           autoStartCamera
           cameraOnly
           shareSession
-          onDoneCapture={() => navigate('/app/scanner')}
+          onDoneCapture={() => navigate('/app/scanner?view=files')}
         />
       </div>
     </div>

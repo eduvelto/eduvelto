@@ -25,7 +25,12 @@
 export const SCANNER_DB = 'eduvelto-scanner';
 export const SCANNER_STORE = 'files';
 export const SCANNER_FOLDERS_STORE = 'folders';
-export const SCANNER_DB_VERSION = 2;
+/** v3 (held bundle, 11 Dec 2026): a `brand` store holds the Studio
+ *  Brand Kit logo (one record, id 'brand-logo') — same on-device
+ *  database, no new collection, invisible to My Files (which reads
+ *  only the `files` store). */
+export const SCANNER_BRAND_STORE = 'brand';
+export const SCANNER_DB_VERSION = 3;
 
 export interface ScannedDocument {
   /** Unique id (timestamp + random). */
@@ -105,6 +110,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!req.result.objectStoreNames.contains(SCANNER_FOLDERS_STORE)) {
         req.result.createObjectStore(SCANNER_FOLDERS_STORE, { keyPath: 'id' });
+      }
+      if (!req.result.objectStoreNames.contains(SCANNER_BRAND_STORE)) {
+        req.result.createObjectStore(SCANNER_BRAND_STORE, { keyPath: 'id' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -411,6 +419,67 @@ export async function clearLibrary(): Promise<boolean> {
   try {
     await idbTx(SCANNER_STORE, 'readwrite', (s) => s.clear());
     await idbTx(SCANNER_FOLDERS_STORE, 'readwrite', (s) => s.clear());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Studio Brand Kit logo (held bundle, 11 Dec 2026) — one record in
+// the `brand` store of this same database. The small brand fields
+// (name, colours, fonts) live in localStorage (see appBrandKit.ts);
+// only the logo bytes need IndexedDB. Never throws.
+// ---------------------------------------------------------------------------
+
+export const BRAND_LOGO_RECORD_ID = 'brand-logo';
+
+export interface BrandLogoRecord {
+  id: string;
+  /** Original file name, for display only. */
+  name: string;
+  /** The logo bytes. */
+  blob: Blob;
+  createdAt: string;
+}
+
+/** Save (or replace) the Brand Kit logo. Returns false on failure. */
+export async function saveBrandLogo(blob: Blob, name: string): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    const record: BrandLogoRecord = {
+      id: BRAND_LOGO_RECORD_ID,
+      name: name || 'logo',
+      blob,
+      createdAt: new Date().toISOString(),
+    };
+    await idbTx(SCANNER_BRAND_STORE, 'readwrite', (s) => s.put(record));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The saved Brand Kit logo, or null. */
+export async function loadBrandLogo(): Promise<BrandLogoRecord | null> {
+  if (!indexedDbAvailable()) return null;
+  try {
+    const record = await idbTx(SCANNER_BRAND_STORE, 'readonly', (s) =>
+      s.get(BRAND_LOGO_RECORD_ID),
+    );
+    const r = record as unknown as BrandLogoRecord | undefined;
+    if (!r || typeof r !== 'object' || !(r.blob instanceof Blob)) return null;
+    return r;
+  } catch {
+    return null;
+  }
+}
+
+/** Delete the Brand Kit logo. Returns false when the delete failed. */
+export async function clearBrandLogo(): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    await idbTx(SCANNER_BRAND_STORE, 'readwrite', (s) => s.delete(BRAND_LOGO_RECORD_ID));
     return true;
   } catch {
     return false;

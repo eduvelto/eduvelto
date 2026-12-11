@@ -7,6 +7,8 @@ import {
   buildScanOcrText,
   ocrScanPage,
   ocrScanPageImage,
+  ocrScanPageImageWords,
+  ocrScanPageWords,
   scanOcrTextFileName,
   type ScanOcrLanguage,
 } from '../../tools/scanOcr';
@@ -63,6 +65,63 @@ describe('ocrScanPage', () => {
       });
       expect(text).toBe(`lang:${lang}`);
     }
+  });
+});
+
+describe('ocrScanPageImageWords (searchable-PDF word boxes, 11 Dec 2026)', () => {
+  const stubWords = async () => ({
+    words: [{ text: 'Hello', x0: 10, y0: 20, x1: 90, y1: 50, confidence: 91 }],
+    width: 800,
+    height: 400,
+    text: 'Hello',
+  });
+
+  it('passes the rendered image + language to the injected recognizer', async () => {
+    const seen: { image: string; lang: string }[] = [];
+    const result = await ocrScanPageImageWords('data:image/jpeg;base64,rendered', 'eng', async (image, lang) => {
+      seen.push({ image, lang });
+      return stubWords();
+    });
+    expect(result.words).toHaveLength(1);
+    expect(result.words[0].text).toBe('Hello');
+    expect(result.width).toBe(800);
+    expect(result.height).toBe(400);
+    expect(seen).toEqual([{ image: 'data:image/jpeg;base64,rendered', lang: 'eng' }]);
+  });
+
+  it('falls back to the caller-supplied rendered size when the recognizer reports none', async () => {
+    const result = await ocrScanPageImageWords(
+      'data:image/jpeg;base64,rendered',
+      'eng',
+      async () => ({ words: [], width: 0, height: 0, text: '' }),
+      640,
+      480,
+    );
+    expect(result.width).toBe(640);
+    expect(result.height).toBe(480);
+  });
+
+  it('throws on an empty image', async () => {
+    await expect(ocrScanPageImageWords('', 'eng', stubWords)).rejects.toThrow(/needs a page image/);
+  });
+});
+
+describe('ocrScanPageWords', () => {
+  it('renders the page first, then recognises words in the rendered image', async () => {
+    const result = await ocrScanPageWords('data:image/jpeg;base64,raw', DEFAULT_SCAN_EDIT, 'eng', {
+      renderPage: async () => 'data:image/png;base64,rendered',
+      recognizeWords: async (image) => {
+        expect(image).toBe('data:image/png;base64,rendered');
+        return {
+          words: [{ text: 'World', x0: 0, y0: 0, x1: 10, y1: 10, confidence: 80 }],
+          width: 100,
+          height: 50,
+          text: 'World',
+        };
+      },
+    });
+    expect(result.words[0].text).toBe('World');
+    expect(result.width).toBe(100);
   });
 });
 

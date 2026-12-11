@@ -130,15 +130,23 @@ describe('AppStudioPage editor (v0.2.8)', () => {
     expect(text).not.toContain('AI BG Remove');
     expect(text).toContain('Size');
     expect(text).toContain('Opacity');
+    expect(text).toContain('Filters');
     expect(text).toContain('Layers');
     expect(text).toContain('Templates');
     expect(text).toContain('Elements');
     expect(text).toContain('Uploads');
+    expect(text).toContain('Brand');
     expect(text).toContain('Exam Notice Poster');
     expect(text).toContain('Education Festival Poster');
     expect(text).toContain('Facebook Cover Design');
     expect(text).toContain('Birthday Poster');
     expect(text).toContain('Quote Card');
+    expect(text).toContain('Admission Notice 2027');
+    expect(text).toContain('Result Celebration');
+    expect(text).toContain('Job Circular');
+    expect(text).toContain('Book Cover');
+    expect(text).toContain('Eid Poster');
+    expect(text).toContain('Coaching Banner');
     expect(text).not.toContain('Coming soon');
     const aiArt = container.querySelector('a[href="/app/ai-art"]');
     expect(aiArt).not.toBeNull();
@@ -240,6 +248,49 @@ describe('AppStudioPage editor (v0.2.8)', () => {
     expect(text).toContain('JPG');
     expect(text).toContain('PDF');
     expect(text).toContain('1080×1350');
+  });
+
+  it('export sheet offers Transparent PNG and the other sizes (held bundle)', async () => {
+    const { container } = await renderStudio();
+    click(findButton(container, 'Export'));
+    await waitFor(() => (container.textContent ?? '').includes('Export design'));
+    const text = container.textContent ?? '';
+    expect(text).toContain('Transparent PNG');
+    expect(text).toContain('Other sizes');
+    // Current size is Poster — the other three sizes are offered.
+    expect(text).toContain('Square 1080×1080');
+    expect(text).toContain('Story 1080×1920');
+    expect(text).toContain('Banner 1200×628');
+    expect(text).toContain('scales to fit');
+    expect(text).toContain('nothing is cropped');
+  });
+
+  it('Brand tab renders the kit form with Save and Apply (held bundle)', async () => {
+    const { container } = await renderStudio();
+    click(findTab(container, 'Brand'));
+    await waitFor(() => (container.textContent ?? '').includes('Brand Kit'));
+    const text = container.textContent ?? '';
+    expect(text).toContain('Brand name');
+    expect(text).toContain('Colour 1');
+    expect(text).toContain('Colour 2');
+    expect(text).toContain('Heading font');
+    expect(text).toContain('Body font');
+    expect(text).toContain('Logo');
+    expect(text).toContain('no account, no cloud');
+    expect(findButton(container, 'Save brand kit')).not.toBeNull();
+    expect(findButton(container, 'Apply to design')).not.toBeNull();
+    expect(findButton(container, 'Upload logo')).not.toBeNull();
+    // Saving the kit writes it to localStorage.
+    click(findButton(container, 'Save brand kit'));
+    await waitFor(() => (container.textContent ?? '').includes('Brand kit saved on this device'));
+    expect(window.localStorage.getItem('eduvelto-brand-kit-v1')).toContain('Poppins');
+  });
+
+  it('Filters tool asks for a photo when no image layer is selected (held bundle)', async () => {
+    const { container } = await renderStudio();
+    click(findButton(container, 'Filters'));
+    await waitFor(() => (container.textContent ?? '').includes('Select a photo on the canvas'));
+    expect(container.textContent).toContain('brightness, contrast, saturation');
   });
 
   it('shows the honest Pro note and the BG Remove note (no AI claim)', async () => {

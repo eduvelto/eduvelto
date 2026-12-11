@@ -8,6 +8,7 @@ import {
   fitImageToPage,
   hasNonLatin1,
   mmToPt,
+  pdfPagesLayout,
   placeImageOnPage,
   sanitizeForPdf,
   splitTextToLines,
@@ -206,5 +207,54 @@ describe('buildImagesPdf', () => {
     const img = { dataUrl: tinyPng, width: 1, height: 1 };
     await expect(buildImagesPdf([img], { fit: 'stretch' as never })).rejects.toThrow(/fit must be/);
     await expect(buildImagesPdf([img], { pageSize: 'b5' as never })).rejects.toThrow(/pageSize must be/);
+  });
+});
+
+describe('pdfPagesLayout (searchable-PDF geometry, 11 Dec 2026)', () => {
+  const tinyPng =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+  it('places a tall image inside the A4 margins', () => {
+    const [page] = pdfPagesLayout([{ dataUrl: tinyPng, width: 400, height: 800 }]);
+    expect(page.pageW).toBeCloseTo(595.28);
+    expect(page.pageH).toBeCloseTo(841.89);
+    // Default 36 pt margin on every side.
+    expect(page.x).toBeGreaterThanOrEqual(36);
+    expect(page.y).toBeGreaterThanOrEqual(36);
+    expect(page.x + page.w).toBeLessThanOrEqual(595.28 - 36);
+    expect(page.y + page.h).toBeLessThanOrEqual(841.89 - 36);
+  });
+
+  it('makes a same-as-image page exactly the image size, full bleed', () => {
+    const [page] = pdfPagesLayout([{ dataUrl: tinyPng, width: 800, height: 400 }], { pageSize: 'same' });
+    expect(page).toEqual({ pageW: 800, pageH: 400, x: 0, y: 0, w: 800, h: 400 });
+  });
+
+  it('makes a Letter landscape page for a wide image', () => {
+    const [page] = pdfPagesLayout([{ dataUrl: tinyPng, width: 800, height: 400 }], { pageSize: 'letter' });
+    expect(page.pageW).toBeCloseTo(792);
+    expect(page.pageH).toBeCloseTo(612);
+  });
+
+  it('matches buildImagesPdf page sizes for the same inputs', async () => {
+    const inputs = [
+      { dataUrl: tinyPng, width: 400, height: 800 },
+      { dataUrl: tinyPng, width: 800, height: 400 },
+    ];
+    const layout = pdfPagesLayout(inputs);
+    const blob = await buildImagesPdf(inputs);
+    const doc = await PDFDocument.load(await blob.arrayBuffer());
+    expect(doc.getPageCount()).toBe(2);
+    layout.forEach((page, i) => {
+      expect(doc.getPage(i).getWidth()).toBeCloseTo(page.pageW);
+      expect(doc.getPage(i).getHeight()).toBeCloseTo(page.pageH);
+    });
+  });
+
+  it('rejects empty input, bad fit and bad page size', () => {
+    expect(() => pdfPagesLayout([])).toThrow(/At least one image/);
+    const img = { dataUrl: tinyPng, width: 1, height: 1 };
+    expect(() => pdfPagesLayout([img], { fit: 'stretch' as never })).toThrow(/fit must be/);
+    expect(() => pdfPagesLayout([img], { pageSize: 'b5' as never })).toThrow(/pageSize must be/);
   });
 });

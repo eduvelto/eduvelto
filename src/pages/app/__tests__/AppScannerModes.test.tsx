@@ -42,7 +42,7 @@ function chip(container: HTMLElement, label: string): HTMLButtonElement | null {
   ) as HTMLButtonElement | null;
 }
 
-async function renderPage(): Promise<{ container: HTMLElement; root: Root }> {
+async function renderPage(initialEntry = '/app/scanner?view=files'): Promise<{ container: HTMLElement; root: Root }> {
   window.localStorage.setItem('eduvelto-language', 'en');
   const { default: AppScannerPage } = await import('../AppScannerPage');
   const { LanguageProvider } = await import('../../../i18n/LanguageContext');
@@ -51,7 +51,7 @@ async function renderPage(): Promise<{ container: HTMLElement; root: Root }> {
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={['/app/scanner']}>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <LanguageProvider>
           <AppScannerPage />
           <LocationSpy />
@@ -140,6 +140,47 @@ describe('AppScannerPage modes (v0.2.8)', () => {
     } finally {
       act(() => root.unmount());
     }
+  });
+});
+
+describe('AppScannerPage direct camera entry (held bundle, 11 Dec 2026)', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    window.localStorage.clear();
+  });
+
+  it('plain /app/scanner replace-navigates to the camera page', async () => {
+    const { container, root } = await renderPage('/app/scanner');
+    try {
+      expect(container.querySelector('[data-testid="location"]')?.textContent).toBe(
+        '/app/scan/camera',
+      );
+      expect(container.textContent).toContain('Opening camera');
+      expect(chip(container, 'Document')).toBeUndefined();
+    } finally {
+      act(() => root.unmount());
+    }
+  });
+
+  it('?view=files stays on the scanner page with the mode strip', async () => {
+    const { container, root } = await renderPage('/app/scanner?view=files');
+    try {
+      expect(container.querySelector('[data-testid="location"]')?.textContent).toBe('/app/scanner');
+      expect(chip(container, 'Document')).not.toBeNull();
+    } finally {
+      act(() => root.unmount());
+    }
+  });
+});
+
+describe('shouldRedirectToCamera (predicate)', () => {
+  it('redirects unless ?view=files', async () => {
+    const { shouldRedirectToCamera } = await import('../AppScannerPage');
+    expect(shouldRedirectToCamera('')).toBe(true);
+    expect(shouldRedirectToCamera('view=files')).toBe(false);
+    expect(shouldRedirectToCamera('?view=files')).toBe(false);
+    expect(shouldRedirectToCamera('view=camera')).toBe(true);
+    expect(shouldRedirectToCamera('view=files&x=1')).toBe(false);
   });
 });
 

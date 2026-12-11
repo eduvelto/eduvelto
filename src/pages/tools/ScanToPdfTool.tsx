@@ -12,7 +12,6 @@
 // photo is never changed, and pages can still be edited after the first export.
 // 100% in-browser; nothing is uploaded.
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { isNativeApp, nativeScanToFiles } from '../../lib/appNativeScanner';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -23,7 +22,7 @@ import { recordAppScan } from '../../lib/appRecentFiles';
 import { saveLibraryFile, saveScannedDocument } from '../../lib/appDocumentLibrary';
 import type { ImageDataLike } from '../../lib/tools/pdfRender';
 import { detectDocumentQuad, type VisionQuad } from '../../lib/tools/scanVision';
-import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
+import { buildImagesPdf, pdfPagesLayout, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import { convertHeicToJpg, isHeicFile } from '../../lib/tools/heicToJpg';
 import {
@@ -49,14 +48,19 @@ import { SCAN_PRESETS, scanPresetById, type ScanPresetId } from '../../lib/tools
 import {
   buildScanOcrText,
   ocrScanPage,
+  ocrScanPageImageWords,
   SCAN_OCR_DEFAULT_LANGUAGE,
   SCAN_OCR_LANGUAGES,
   scanOcrTextFileName,
   type ScanOcrLanguage,
 } from '../../lib/tools/scanOcr';
+import {
+  addSearchableTextLayer,
+  type SearchablePageWords,
+} from '../../lib/tools/scanSearchablePdf';
 import { buildScanDocx, scanDocxFileName } from '../../lib/tools/scanDocx';
 import { importPdfAsPages } from '../../lib/tools/scanPdfImport';
-import { createDefaultRecognizer } from '../../lib/tools/pdfOcr';
+import { createDefaultRecognizer, createWordsRecognizer } from '../../lib/tools/pdfOcr';
 import {
   getPdfPageCount,
   mergePdfs,
@@ -944,10 +948,12 @@ export function ScanToPdfTool({
   /** v0.2.6 (owner 10 Dec 16:58): the camera must open on a SEPARATE
    *  page, like the native camera — NOT embedded inside the scanner
    *  page. With hideCamera the scanner page shows no viewfinder at
-   *  all, only the entry points: the native ML Kit scanner (primary,
-   *  its own full-screen native screen) and the "Open camera" link to
-   *  the dedicated full-screen camera route (cameraLink). The website
-   *  tool never passes this — its embedded camera is unchanged. */
+   *  all, only the native ML Kit scanner entry point (primary, its
+   *  own full-screen native screen). Held bundle (11 Dec 2026,
+   *  owner phone-test feedback): the "Open camera" link is REMOVED
+   *  — the scanner page goes straight to the camera page, so there
+   *  is nothing to tap here; the website tool never passes this —
+   *  its embedded camera is unchanged. */
   hideCamera = false,
   /** v0.2.6: the dedicated camera route renders only the capture UI
    *  (taller viewfinder, capture/stop, filmstrip, Done) — no export
@@ -956,8 +962,6 @@ export function ScanToPdfTool({
   /** v0.2.6: share captured pages with the other app scan route
    *  through the module session (see above). App only. */
   shareSession = false,
-  /** v0.2.6: path of the dedicated camera route (hideCamera mode). */
-  cameraLink,
   /** v0.2.6: cameraOnly Done action — returns to the scanner page. */
   onDoneCapture,
   /**
@@ -979,7 +983,6 @@ export function ScanToPdfTool({
   hideCamera?: boolean;
   cameraOnly?: boolean;
   shareSession?: boolean;
-  cameraLink?: string;
   onDoneCapture?: () => void;
   initialCropAspect?: number;
   initialPreset?: ScanPresetId;
@@ -1016,6 +1019,10 @@ export function ScanToPdfTool({
   const [pageSize, setPageSize] = useState<ImagePdfPageSize>('a4');
   const [fit, setFit] = useState<ImagePdfFit>('fit');
   const [marginMm, setMarginMm] = useState('13');
+  /** Held bundle (11 Dec 2026): embed an invisible OCR text layer
+   *  in the exported PDF when on — off by default (takes seconds
+   *  per page, Bangla words are skipped). */
+  const [searchablePdf, setSearchablePdf] = useState(false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -1622,6 +1629,63 @@ export function ScanToPdfTool({
         fit,
         marginMm: Number.isFinite(margin) ? margin : undefined,
       });
+      if (searchablePdf) {
+        // Searchable PDF: OCR the SAME rendered pixels the PDF
+        // shows, then layer the words invisibly over them. Any
+        // failure here falls back to the plain PDF — the build
+        // itself never fails because of the text layer.
+        try {
+          const recognizer = await createWordsRecognizer(ocrLang);
+          try {
+            const pagesWords: SearchablePageWords[] = [];
+            for (let i = 0; i < inputs.length; i += 1) {
+              setProgress(
+                t({
+                  bn: `লেখা পড়া হচ্ছে… ${i + 1} / ${inputs.length}`,
+                  en: `Reading text… ${i + 1} / ${inputs.length}`,
+                }),
+              );
+              const result = await ocrScanPageImageWords(
+                inputs[i].dataUrl,
+                ocrLang,
+                recognizer.recognizeWords,
+                inputs[i].width,
+                inputs[i].height,
+              );
+              pagesWords.push({ words: result.words, width: result.width, height: result.height });
+            }
+            setProgress('');
+            const layout = pdfPagesLayout(inputs, {
+              pageSize,
+              fit,
+              marginMm: Number.isFinite(margin) ? margin : undefined,
+            });
+            const layered = await addSearchableTextLayer(blob, pagesWords, layout);
+            setResultBlob(layered.pdf);
+            setPdfPageCount(await getPdfPageCount(layered.pdf));
+            setDone(
+              t({
+                bn: `${pages.length} পাতার PDF তৈরি হয়েছে — ${layered.wordsAdded}টি শব্দ খোঁজা যাবে${layered.wordsSkipped > 0 ? `, ${layered.wordsSkipped}টি শব্দ বাদ গেছে (বাংলা)` : ''}।`,
+                en: `Your ${pages.length}-page PDF is ready — ${layered.wordsAdded} words are searchable${layered.wordsSkipped > 0 ? `, ${layered.wordsSkipped} words skipped (Bangla)` : ''}.`,
+              }),
+            );
+            return;
+          } finally {
+            await recognizer.close();
+          }
+        } catch {
+          setProgress('');
+          setResultBlob(blob);
+          setPdfPageCount(await getPdfPageCount(blob));
+          setDone(
+            t({
+              bn: `${pages.length} পাতার PDF তৈরি হয়েছে — লেখার স্তর যোগ করা যায়নি, তাই সাধারণ PDF দেওয়া হলো।`,
+              en: `Your ${pages.length}-page PDF is ready — the text layer could not be added, so here is the plain PDF.`,
+            }),
+          );
+          return;
+        }
+      }
       setResultBlob(blob);
       setPdfPageCount(await getPdfPageCount(blob));
       setDone(
@@ -1700,6 +1764,76 @@ export function ScanToPdfTool({
           en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} saved as images in a ZIP.`,
         }),
       );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the images — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Held bundle (11 Dec 2026): explicit "Save to library" for one
+   *  page image — the same finished pixels the JPG/PNG export
+   *  writes, saved with { explicit: true } so it bypasses the
+   *  /app-path guard exactly like the PDF button. The automatic
+   *  save in exportPageAsImage is UNCHANGED (website exports still
+   *  do not auto-save); only this tap saves. */
+  async function savePageImageToLibrary(index: number, format: ScanImageFormat): Promise<void> {
+    const page = pages[index];
+    if (!page || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      setProgress(
+        t({
+          bn: `পাতা ${index + 1} ছবি হচ্ছে…`,
+          en: `Making image for page ${index + 1}…`,
+        }),
+      );
+      const blob = await pageImageBlob(page.dataUrl, page.edit, format);
+      const name = scanImageFileName('scan', index + 1, format);
+      setProgress('');
+      const id = await saveLibraryFile(name, blob, 'image', { explicit: true });
+      if (id) {
+        setLibraryNote(t({ bn: 'লাইব্রেরিতে সংরক্ষিত হয়েছে।', en: 'Saved to the library.' }));
+        setLibraryTick((v) => v + 1);
+      } else {
+        setLibraryNote(t({ bn: 'লাইব্রেরিতে সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not save to the library — try again.' }));
+      }
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the image — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Held bundle (11 Dec 2026): explicit "Save to library" for the
+   *  all-pages image ZIP — same file exportAllAsImages downloads,
+   *  saved with { explicit: true }. The library accepts ZIPs
+   *  (ScannedDocument source 'image'). */
+  async function saveAllImagesToLibrary(format: ScanImageFormat): Promise<void> {
+    if (pages.length === 0 || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const blob = await exportScanPagesZip(pages, format, 'scan', (doneCount, total) =>
+        setProgress(
+          t({
+            bn: `পাতা তৈরি হচ্ছে… ${doneCount} / ${total}`,
+            en: `Preparing pages… ${doneCount} / ${total}`,
+          }),
+        ),
+      );
+      const name = scanImagesZipName('scan', format);
+      setProgress('');
+      const id = await saveLibraryFile(name, blob, 'image', { explicit: true });
+      if (id) {
+        setLibraryNote(t({ bn: 'লাইব্রেরিতে সংরক্ষিত হয়েছে।', en: 'Saved to the library.' }));
+        setLibraryTick((v) => v + 1);
+      } else {
+        setLibraryNote(t({ bn: 'লাইব্রেরিতে সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not save to the library — try again.' }));
+      }
     } catch {
       setProgress('');
       setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the images — please try again.' }));
@@ -2124,6 +2258,12 @@ export function ScanToPdfTool({
                     <button type="button" onClick={() => void exportPageAsImage(i, 'png')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} PNG হিসেবে সংরক্ষণ করুন`, en: `Save page ${i + 1} as PNG` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
                       PNG
                     </button>
+                    <button type="button" onClick={() => void savePageImageToLibrary(i, 'jpg')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} JPG হিসেবে লাইব্রেরিতে সংরক্ষণ করুন`, en: `Save page ${i + 1} as JPG to the library` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      {t({ bn: 'JPG লাইব্রেরিতে', en: 'JPG to library' })}
+                    </button>
+                    <button type="button" onClick={() => void savePageImageToLibrary(i, 'png')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} PNG হিসেবে লাইব্রেরিতে সংরক্ষণ করুন`, en: `Save page ${i + 1} as PNG to the library` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      {t({ bn: 'PNG লাইব্রেরিতে', en: 'PNG to library' })}
+                    </button>
                     <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↑</button>
                     <button type="button" onClick={() => move(i, 1)} disabled={i === pages.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↓</button>
                     <button type="button" onClick={() => removePage(i)} aria-label={t({ bn: 'সরান', en: 'Remove' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>✕</button>
@@ -2185,6 +2325,7 @@ export function ScanToPdfTool({
                 )}
               </div>
             ) : null}
+            {libraryNote ? <p style={noteStyle} role="status">{libraryNote}</p> : null}
           </div>
   ) : null;
 
@@ -2192,8 +2333,11 @@ export function ScanToPdfTool({
   // screen (pages list + editor/export in the camera's place).
   // v0.2.4 — capture screen (camera + filmstrip + Done).
   // v0.2.6: hideCamera (scanner page) shows NO viewfinder — only the
-  // entry panel (native scanner + Open camera link). The camera lives
-  // on its own route; this instance never starts the web camera.
+  // entry panel (native scanner). The camera lives on its own route;
+  // this instance never starts the web camera. Held bundle (11 Dec
+  // 2026): the "Open camera" link is gone — AppScannerPage navigates
+  // straight to the camera page, so the panel holds only the native
+  // scanner button.
   const captureBlock = (
           <div>
             {hideCamera ? (
@@ -2211,11 +2355,6 @@ export function ScanToPdfTool({
                         ? t({ bn: 'স্ক্যানার খুলছে…', en: 'Opening scanner…' })
                         : t({ bn: 'নেটিভ স্ক্যানার দিয়ে স্ক্যান করুন', en: 'Scan with native scanner' })}
                     </button>
-                  ) : null}
-                  {cameraLink ? (
-                    <Link to={cameraLink} style={{ ...smallButtonStyle, minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-                      {t({ bn: 'ক্যামেরা খুলুন', en: 'Open camera' })}
-                    </Link>
                   ) : null}
                 </div>
                 {captureToast ? (
@@ -2459,6 +2598,22 @@ export function ScanToPdfTool({
             </select>
             <p style={optionGroupTitleStyle}>{t({ bn: 'মার্জিন (মিমি)', en: 'Margin (mm)' })}</p>
             <input id="scan-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
+            <p style={optionGroupTitleStyle}>{t({ bn: 'খোঁজা যায় এমন PDF', en: 'Searchable PDF' })}</p>
+            <label style={optionRowStyle}>
+              <input
+                type="checkbox"
+                checked={searchablePdf}
+                onChange={(e) => setSearchablePdf(e.target.checked)}
+                style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
+              />
+              <span>{t({ bn: 'PDF-এ লেখার স্তর যোগ করুন (OCR)', en: 'Make the PDF searchable (OCR text layer)' })}</span>
+            </label>
+            <p style={noteStyle}>
+              {t({
+                bn: 'প্রতি পাতায় কয়েক সেকেন্ড লাগতে পারে। বাংলা শব্দ লেখার স্তরে আসে না — শুধু ইংরেজি লেখা খোঁজা যায়।',
+                en: 'Takes a few seconds per page. Bangla words are not added to the text layer — only English text becomes searchable.',
+              })}
+            </p>
             <p style={optionGroupTitleStyle}>{t({ bn: 'সব পাতায় একসাথে', en: 'Apply to all pages' })}</p>
             <ButtonRow>
               <button type="button" style={smallButtonStyle} disabled={pages.length === 0} onClick={() => setAllEdit({ filter: 'bw' })}>
@@ -2481,6 +2636,12 @@ export function ScanToPdfTool({
               </button>
               <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportAllAsImages('png')}>
                 {t({ bn: 'সব পাতা PNG (.zip)', en: 'All pages as PNG (.zip)' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void saveAllImagesToLibrary('jpg')} aria-label={t({ bn: 'সব পাতা JPG ZIP হিসেবে লাইব্রেরিতে সংরক্ষণ করুন', en: 'Save all pages as a JPG ZIP to the library' })}>
+                {t({ bn: 'JPG ZIP লাইব্রেরিতে', en: 'JPG ZIP to library' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void saveAllImagesToLibrary('png')} aria-label={t({ bn: 'সব পাতা PNG ZIP হিসেবে লাইব্রেরিতে সংরক্ষণ করুন', en: 'Save all pages as a PNG ZIP to the library' })}>
+                {t({ bn: 'PNG ZIP লাইব্রেরিতে', en: 'PNG ZIP to library' })}
               </button>
             </ButtonRow>
             <p style={noteStyle}>{t({ bn: 'প্রতিটি পাতা আলাদা ছবি হবে — ঘোরানো, ক্রপ, ফিল্টার সব প্রয়োগ করা থাকবে।', en: 'Each page becomes its own image — rotation, crop and filters all applied.' })}</p>

@@ -412,3 +412,42 @@ describe('Document Library v2 — folders / favorites / search', () => {
     expect(doc.favorite).toBe(false);
   });
 });
+
+describe('Brand Kit logo store (held bundle, 11 Dec 2026)', () => {
+  let factory: FakeIDBFactory;
+
+  beforeEach(() => {
+    factory = new FakeIDBFactory();
+    G.indexedDB = factory as unknown as IDBFactory;
+    setPath('/app/studio');
+  });
+
+  afterEach(() => {
+    delete G.indexedDB;
+    delete G.window;
+  });
+
+  it('saves, loads and clears the logo; a second save replaces it', async () => {
+    const lib = await import('../appDocumentLibrary');
+    expect(await lib.loadBrandLogo()).toBeNull();
+    const first = new Blob(['logo-v1'], { type: 'image/png' });
+    expect(await lib.saveBrandLogo(first, 'logo.png')).toBe(true);
+    const loaded = await lib.loadBrandLogo();
+    expect(loaded?.name).toBe('logo.png');
+    expect(loaded?.blob).toBeInstanceOf(Blob);
+    expect(loaded?.blob.size).toBe(first.size);
+    // Replace: still one record, new bytes.
+    await lib.saveBrandLogo(new Blob(['logo-v2-longer'], { type: 'image/png' }), 'new.png');
+    const replaced = await lib.loadBrandLogo();
+    expect(replaced?.name).toBe('new.png');
+    expect(replaced?.blob.size).toBe(14);
+    expect(await lib.clearBrandLogo()).toBe(true);
+    expect(await lib.loadBrandLogo()).toBeNull();
+  });
+
+  it('the logo is invisible to My Files (files store stays empty)', async () => {
+    const lib = await import('../appDocumentLibrary');
+    await lib.saveBrandLogo(new Blob(['logo'], { type: 'image/png' }), 'logo.png');
+    expect(await lib.listScannedDocuments()).toEqual([]);
+  });
+});

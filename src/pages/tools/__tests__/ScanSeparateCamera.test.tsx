@@ -7,8 +7,10 @@
 // in jsdom (camera + canvas + Image stubbed, as in
 // ScanCaptureFeedback.test.tsx) and prove:
 //  1. the scanner page (hideCamera) shows NO embedded viewfinder —
-//     no <video>, no "Start camera" — only the entry panel with the
-//     "Open camera" link to the dedicated camera route;
+//     no <video>, no "Start camera" — only the entry panel, and NO
+//     "Open camera" link any more (held bundle, 11 Dec 2026: the
+//     scanner page goes straight to the camera page, so there is
+//     nothing to tap here — only the native scanner button remains);
 //  2. the dedicated camera route (cameraOnly) auto-starts the camera
 //     and shows ONLY the capture UI — no options column, no export;
 //  3. pages captured on the camera route survive the trip back to the
@@ -64,7 +66,6 @@ type ToolProps = {
   hideCamera?: boolean;
   cameraOnly?: boolean;
   shareSession?: boolean;
-  cameraLink?: string;
   onDoneCapture?: () => void;
 };
 
@@ -179,19 +180,19 @@ describe('ScanToPdfTool separate camera page (v0.2.6)', () => {
     vi.restoreAllMocks();
   });
 
-  it('scanner page (hideCamera): no embedded viewfinder, only the Open camera entry', async () => {
+  it('scanner page (hideCamera): no embedded viewfinder, no Open camera link', async () => {
     const { container, root } = await renderTool({
       compact: true,
       hideCamera: true,
       shareSession: true,
-      cameraLink: '/app/scan/camera',
     });
     try {
       expect(container.querySelector('video')).toBeNull();
       expect(container.textContent).toContain('Scan a page');
-      const link = container.querySelector('a[href="/app/scan/camera"]');
-      expect(link).not.toBeNull();
-      expect(link?.textContent).toBe('Open camera');
+      // Held bundle (11 Dec 2026): the "Open camera" link is gone —
+      // the scanner page navigates straight to the camera page.
+      expect(container.querySelector('a[href="/app/scan/camera"]')).toBeNull();
+      expect(container.textContent).not.toContain('Open camera');
       expect(findButton(container, 'Start camera')).toBeUndefined();
       expect(findButton(container, 'Capture page')).toBeUndefined();
     } finally {
@@ -237,7 +238,6 @@ describe('ScanToPdfTool separate camera page (v0.2.6)', () => {
       compact: true,
       hideCamera: true,
       shareSession: true,
-      cameraLink: '/app/scan/camera',
     });
     try {
       await waitFor(() => scan.container.querySelector('.ev-scan-thumb-del'));

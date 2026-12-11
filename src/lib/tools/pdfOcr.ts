@@ -107,6 +107,113 @@ export async function createDefaultRecognizer(language: string): Promise<Default
   };
 }
 
+/**
+ * One recognised word with its bounding box in the image's own
+ * pixels (top-left origin). `confidence` is tesseract's 0–100 score
+ * when available, otherwise -1. Boxes are what the searchable-PDF
+ * text layer positions the invisible text with — so the PDF's text
+ * lands exactly over the words in the picture.
+ */
+export interface OcrWord {
+  text: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  confidence: number;
+}
+
+export interface OcrWordsResult {
+  /** Words with non-empty text, in reading order (tesseract's order). */
+  words: OcrWord[];
+  /** The image's pixel size — the boxes are in this coordinate space. */
+  width: number;
+  height: number;
+  /** The whole recognised text (same as the plain OCR result). */
+  text: string;
+}
+
+/** One OCR call: image data URL in, recognised words out. */
+export type OcrWordsRecognize = (
+  imageDataUrl: string,
+  language: string,
+  onRecognizeProgress?: (percent: number) => void,
+) => Promise<OcrWordsResult>;
+
+export interface WordsRecognizer {
+  recognizeWords: OcrWordsRecognize;
+  close: () => Promise<void>;
+}
+
+/** Clean one tesseract word box into an OcrWord, or null when it
+ *  carries no usable text or geometry. Pure. */
+export function cleanOcrWord(
+  word: {
+    text?: string;
+    bbox?: { x0?: number; y0?: number; x1?: number; y1?: number };
+    confidence?: number;
+  } | null | undefined,
+): OcrWord | null {
+  if (!word || typeof word.text !== 'string') return null;
+  const text = word.text.trim();
+  if (!text) return null;
+  const bbox = word.bbox ?? {};
+  const x0 = Number(bbox.x0);
+  const y0 = Number(bbox.y0);
+  const x1 = Number(bbox.x1);
+  const y1 = Number(bbox.y1);
+  if (![x0, y0, x1, y1].every((n) => Number.isFinite(n)) || x1 <= x0 || y1 <= y0) return null;
+  const confidence = typeof word.confidence === 'number' && Number.isFinite(word.confidence)
+    ? word.confidence
+    : -1;
+  return { text, x0, y0, x1, y1, confidence };
+}
+
+/**
+ * Word-level OCR engine: same tesseract.js worker as the plain
+ * recognizer, but keeps the word boxes (bounding boxes) instead of
+ * only the joined text. The caller keeps one worker for the whole
+ * call; `close()` terminates it.
+ *
+ * tesseract.js v7 detail: the default recognise output is TEXT
+ * ONLY — `data.blocks` is null unless requested. Word boxes live
+ * in `blocks[].paragraphs[].lines[].words[]`, so this passes
+ * `{ blocks: true }` as the third recognise() argument. There is
+ * no top-level `data.words` in v7.
+ */
+export async function createWordsRecognizer(language: string): Promise<WordsRecognizer> {
+  const { createWorker } = await import('tesseract.js');
+  const worker = await createWorker(language);
+  return {
+    recognizeWords: async (imageDataUrl: string) => {
+      const { data } = await worker.recognize(imageDataUrl, {}, { blocks: true });
+      const words: OcrWord[] = [];
+      for (const block of data.blocks ?? []) {
+        for (const paragraph of block.paragraphs ?? []) {
+          for (const line of paragraph.lines ?? []) {
+            for (const word of line.words ?? []) {
+              const clean = cleanOcrWord(word);
+              if (clean) words.push(clean);
+            }
+          }
+        }
+      }
+      return {
+        words,
+        // v7 reports no image size — the caller fills this in from
+        // the rendered image it already knows (ocrScanPageImageWords
+        // takes renderedWidth/renderedHeight for exactly this).
+        width: 0,
+        height: 0,
+        text: (data.text || '').trim(),
+      };
+    },
+    close: async () => {
+      await worker.terminate();
+    },
+  };
+}
+
 /** "report.pdf" page 2 of 3 -> "report-p2.txt"; whole doc -> "report-ocr.txt". */
 export function ocrTextFileName(baseName: string): string {
   const safe = baseName.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'document';

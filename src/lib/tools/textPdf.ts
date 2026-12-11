@@ -401,16 +401,29 @@ export interface ImagesPdfOptions {
   marginMm?: number;
 }
 
+/** One page's geometry in PDF points: the page size and the rect the
+ *  image is drawn into (top-left origin, y measured from the top). */
+export interface PdfPageLayout {
+  pageW: number;
+  pageH: number;
+  /** Image rect: x/y/w/h in points, y from the top of the page. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 /**
- * Build a PDF with one image per page from data URLs (JPEG/PNG).
- * PNG images with transparency get a white page behind them. With
- * pageSize 'a4'/'letter', a wide image gets a landscape page
- * (auto-landscape); 'same' makes each page exactly the image's size.
+ * Per-page geometry for buildImagesPdf — the page size and the rect
+ * the image is drawn into, in PDF points. Pure (no jsPDF): the
+ * searchable-PDF text layer (scanSearchablePdf) reuses it to place
+ * OCR words over the same pixels the PDF shows. Must stay in step
+ * with buildImagesPdf below — both use this function.
  */
-export async function buildImagesPdf(
+export function pdfPagesLayout(
   images: PdfImageInput[],
   options: ImagesPdfOptions = {},
-): Promise<Blob> {
+): PdfPageLayout[] {
   if (!Array.isArray(images) || images.length === 0) {
     throw new Error('At least one image is required');
   }
@@ -431,30 +444,44 @@ export async function buildImagesPdf(
     const base = pageSize === 'letter' ? { width: 612, height: 792 } : { width: 595.28, height: 841.89 };
     return img.width > img.height ? [base.height, base.width] : [base.width, base.height];
   };
+  return images.map((img) => {
+    const [pageW, pageH] = pageSizeFor(img);
+    if (pageSize === 'same') {
+      // Page exactly the image's size, no margin, no scaling.
+      return { pageW, pageH, x: 0, y: 0, w: pageW, h: pageH };
+    }
+    const { w, h, x, y } = placeImageOnPage(img.width, img.height, pageW, pageH, margin, fit);
+    return { pageW, pageH, x, y, w, h };
+  });
+}
+
+/**
+ * Build a PDF with one image per page from data URLs (JPEG/PNG).
+ * PNG images with transparency get a white page behind them. With
+ * pageSize 'a4'/'letter', a wide image gets a landscape page
+ * (auto-landscape); 'same' makes each page exactly the image's size.
+ */
+export async function buildImagesPdf(
+  images: PdfImageInput[],
+  options: ImagesPdfOptions = {},
+): Promise<Blob> {
+  const layout = pdfPagesLayout(images, options);
   const { jsPDF } = await import('jspdf');
-  const first = pageSizeFor(images[0]);
+  const first = layout[0];
   // jsPDF normalises a [w, h] format to portrait unless the
   // orientation is stated, so wide pages need 'landscape' explicitly.
   const doc = new jsPDF({
     unit: 'pt',
-    format: first,
-    orientation: first[0] > first[1] ? 'landscape' : 'portrait',
+    format: [first.pageW, first.pageH],
+    orientation: first.pageW > first.pageH ? 'landscape' : 'portrait',
   });
   images.forEach((img, i) => {
+    const page = layout[i];
     if (i > 0) {
-      const size = pageSizeFor(img);
-      doc.addPage(size, size[0] > size[1] ? 'landscape' : 'portrait');
+      doc.addPage([page.pageW, page.pageH], page.pageW > page.pageH ? 'landscape' : 'portrait');
     }
     const format = img.dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
-    const pageW = doc.internal.pageSize.getWidth();
-    const pageH = doc.internal.pageSize.getHeight();
-    if (pageSize === 'same') {
-      // Page exactly the image's size, no margin, no scaling.
-      doc.addImage(img.dataUrl, format, 0, 0, pageW, pageH);
-      return;
-    }
-    const { w, h, x, y } = placeImageOnPage(img.width, img.height, pageW, pageH, margin, fit);
-    doc.addImage(img.dataUrl, format, x, y, w, h);
+    doc.addImage(img.dataUrl, format, page.x, page.y, page.w, page.h);
   });
   const out = doc.output('arraybuffer');
   return new Blob([out], { type: 'application/pdf' });
