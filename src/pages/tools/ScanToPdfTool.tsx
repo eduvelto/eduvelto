@@ -1928,7 +1928,14 @@ export function ScanToPdfTool({
     try {
       const { blob, noteBn, noteEn } = await run(resultBlob);
       setResultBlob(blob);
-      setPdfPageCount(await getPdfPageCount(blob));
+      try {
+        setPdfPageCount(await getPdfPageCount(blob));
+      } catch {
+        // An encrypted result (protect) cannot be re-read for a page
+        // count — pdf-lib cannot open encrypted PDFs. The op did not
+        // change the page count, so keep the previous one and still
+        // report success.
+      }
       setDone(t({ bn: noteBn, en: noteEn }));
     } catch (e) {
       setError(

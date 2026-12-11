@@ -37,6 +37,22 @@ describe('getPdfPageCount', () => {
   it('throws on a non-PDF blob', async () => {
     await expect(getPdfPageCount(new Blob(['hello'], { type: 'text/plain' }))).rejects.toThrow(/Could not read/);
   });
+
+  it('throws on an encrypted PDF — the scanner PDF-ops chain must not let this fail a protect (v0.2.8)', async () => {
+    const { protectPdf } = await import('../../tools/pdfPasswordProtector');
+    const wasmPath = new URL(
+      '../../../../node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm',
+      import.meta.url,
+    ).pathname;
+    const encrypted = await protectPdf(await makePdf([400]), 'secret123', '', {
+      wasmUrl: wasmPath,
+    });
+    expect(encrypted.size).toBeGreaterThan(0);
+    // pdf-lib cannot open an encrypted file, so the count is unreadable.
+    // ScanToPdfTool.applyPdfOp keeps the previous count in this case
+    // instead of turning a successful protect into an error.
+    await expect(getPdfPageCount(encrypted)).rejects.toThrow();
+  });
 });
 
 describe('extractPdfPages', () => {
