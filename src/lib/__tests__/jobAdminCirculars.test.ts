@@ -251,3 +251,29 @@ describe('verification checklist — evidence-based, never a bare checkbox', () 
     expect(firstBlockingChecklistItem({ ...base, applyLinkChecked: 'uncertain' })).toBe('applyLinkChecked');
   });
 });
+
+describe('admin circular create route parity', () => {
+  // 11 Dec 2026: /admin/jobs/circulars/new rendered "Circular not
+  // found" live. The create route in App.tsx is static (no
+  // :circularId param), but the editor only treated
+  // circularId === 'new' as create mode, so the param was
+  // undefined and the page fell into the not-found branch. Pin
+  // both sides so "new" can never be swallowed again.
+  it('App.tsx declares both the static new route and the id route', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const app = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
+    expect(app).toContain('path="jobs/circulars/new"');
+    expect(app).toContain('path="jobs/circulars/:circularId"');
+  });
+
+  it('editor treats a missing circularId param as create mode', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const page = readFileSync(
+      resolve(__dirname, '../../pages/AdminJobCircularEditPage.tsx'),
+      'utf8',
+    );
+    expect(page).toContain("const isNew = !circularId || circularId === 'new';");
+  });
+});

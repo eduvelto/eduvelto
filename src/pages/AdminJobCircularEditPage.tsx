@@ -152,7 +152,11 @@ export default function AdminJobCircularEditPage() {
   const { user, profile } = useAuth();
   const { circularId } = useParams<{ circularId: string }>();
   const navigate = useNavigate();
-  const isNew = circularId === 'new';
+  // The create route is static (/admin/jobs/circulars/new) so it
+  // carries no :circularId param — a missing param means "new".
+  // (Treating only circularId === 'new' as new made /new render
+  // "Circular not found"; fixed 11 Dec 2026.)
+  const isNew = !circularId || circularId === 'new';
   const uid = user?.uid ?? '';
   const isOwner = profile?.role === 'owner';
 
