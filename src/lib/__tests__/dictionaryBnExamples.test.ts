@@ -65,7 +65,7 @@
 // words-batch-01 words), one
 // record each, whose English example matches the seed exactly, with a
 // non-empty Bangla translation carrying the honest 'ai-translated' status.
-// The remaining 295 verified words have NO Bangla-example record yet —
+// The remaining 293 verified words have NO Bangla-example record yet —
 // that is a known gap, not a silent omission: the page must show no
 // translation, never an invented one.
 
@@ -132,6 +132,7 @@ import BN_EXAMPLES_BATCH_59 from '../dictionary/bn-examples-batch-59.json';
 import BN_EXAMPLES_BATCH_60 from '../dictionary/bn-examples-batch-60.json';
 import BN_EXAMPLES_BATCH_61 from '../dictionary/bn-examples-batch-61.json';
 import BN_EXAMPLES_BATCH_62 from '../dictionary/bn-examples-batch-62.json';
+import BN_EXAMPLES_BATCH_63 from '../dictionary/bn-examples-batch-63.json';
 import WORDS_BATCH_01 from '../dictionary/words-batch-01.json';
 import WORDS_BATCH_02 from '../dictionary/words-batch-02.json';
 import VERIFICATION_BATCH_01 from '../dictionary/verification-batch-01.json';
@@ -214,6 +215,7 @@ const RECORDS = [
   ...(BN_EXAMPLES_BATCH_60 as unknown as BnExampleRecord[]),
   ...(BN_EXAMPLES_BATCH_61 as unknown as BnExampleRecord[]),
   ...(BN_EXAMPLES_BATCH_62 as unknown as BnExampleRecord[]),
+  ...(BN_EXAMPLES_BATCH_63 as unknown as BnExampleRecord[]),
 ];
 const BATCH_01_RECORDS = BN_EXAMPLES_BATCH_01 as unknown as BnExampleRecord[];
 const BATCH_02_RECORDS = BN_EXAMPLES_BATCH_02 as unknown as BnExampleRecord[];
@@ -277,6 +279,7 @@ const BATCH_59_RECORDS = BN_EXAMPLES_BATCH_59 as unknown as BnExampleRecord[];
 const BATCH_60_RECORDS = BN_EXAMPLES_BATCH_60 as unknown as BnExampleRecord[];
 const BATCH_61_RECORDS = BN_EXAMPLES_BATCH_61 as unknown as BnExampleRecord[];
 const BATCH_62_RECORDS = BN_EXAMPLES_BATCH_62 as unknown as BnExampleRecord[];
+const BATCH_63_RECORDS = BN_EXAMPLES_BATCH_63 as unknown as BnExampleRecord[];
 const BATCH02_WORDS = BATCH_02_RECORDS.map((r) => r.w.toLowerCase());
 const BATCH03_WORDS = BATCH_03_RECORDS.map((r) => r.w.toLowerCase());
 const BATCH04_WORDS = BATCH_04_RECORDS.map((r) => r.w.toLowerCase());
@@ -338,6 +341,7 @@ const BATCH59_WORDS = BATCH_59_RECORDS.map((r) => r.w.toLowerCase());
 const BATCH60_WORDS = BATCH_60_RECORDS.map((r) => r.w.toLowerCase());
 const BATCH61_WORDS = BATCH_61_RECORDS.map((r) => r.w.toLowerCase());
 const BATCH62_WORDS = BATCH_62_RECORDS.map((r) => r.w.toLowerCase());
+const BATCH63_WORDS = BATCH_63_RECORDS.map((r) => r.w.toLowerCase());
 const SEED_EXAMPLES = new Map<string, string>([
   ...(WORDS_BATCH_01 as unknown as { w: string; ex?: string }[]).map(
     (w): [string, string] => [w.w.toLowerCase(), w.ex ?? ''],
@@ -347,21 +351,21 @@ const SEED_EXAMPLES = new Map<string, string>([
   ),
 ]);
 
-describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026; batch-03, 7 Dec 2026; batch-04, 7 Dec 2026; batch-05, 7 Dec 2026; batch-06, 7 Dec 2026; batch-07, 7 Dec 2026; batch-08, 7 Dec 2026; batch-09, 7 Dec 2026; batch-10, 7 Dec 2026; batch-11, 7 Dec 2026; batch-12, 7 Dec 2026; batch-13, 7 Dec 2026; batch-14, 7 Dec 2026; batch-15, 7 Dec 2026; batch-16, 7 Dec 2026; batch-17, 7 Dec 2026; batch-18, 7 Dec 2026; batch-19, 7 Dec 2026; batch-20, 7 Dec 2026; batch-21, 7 Dec 2026; batch-22, 7 Dec 2026; batch-23, 7 Dec 2026; batch-24, 7 Dec 2026; batch-25, 7 Dec 2026; batch-26, 7 Dec 2026; batch-27, 7 Dec 2026; batch-28, 7 Dec 2026; batch-29, 7 Dec 2026; batch-30, 7 Dec 2026; batch-31, 8 Dec 2026; batch-32, 8 Dec 2026; batch-33, 8 Dec 2026; batch-34, 8 Dec 2026; batch-35, 8 Dec 2026; batch-36, 8 Dec 2026; batch-37, 8 Dec 2026; batch-38, 8 Dec 2026; batch-39, 8 Dec 2026; batch-40, 8 Dec 2026; batch-41, 8 Dec 2026; batch-42, 8 Dec 2026; batch-43, 8 Dec 2026; batch-44, 8 Dec 2026; batch-45, 8 Dec 2026; batch-46, 8 Dec 2026; batch-47, 8 Dec 2026; batch-48, 8 Dec 2026; batch-49, 8 Dec 2026; batch-50, 8 Dec 2026; batch-51, 8 Dec 2026; batch-52, 8 Dec 2026; batch-53, 8 Dec 2026; batch-54, 8 Dec 2026; batch-55, 10 Dec 2026; batch-56, 10 Dec 2026; batch-57, 10 Dec 2026; batch-58, 10 Dec 2026; batch-59, 11 Dec 2026; batch-60, 11 Dec 2026; batch-61, 11 Dec 2026; batch-62, 11 Dec 2026)', () => {
-  it('covers exactly the 1625 covered words, one record each', () => {
-    expect(BN_EXAMPLE_RECORD_COUNT).toBe(1625);
-    expect(RECORDS).toHaveLength(1625);
+describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026; batch-03, 7 Dec 2026; batch-04, 7 Dec 2026; batch-05, 7 Dec 2026; batch-06, 7 Dec 2026; batch-07, 7 Dec 2026; batch-08, 7 Dec 2026; batch-09, 7 Dec 2026; batch-10, 7 Dec 2026; batch-11, 7 Dec 2026; batch-12, 7 Dec 2026; batch-13, 7 Dec 2026; batch-14, 7 Dec 2026; batch-15, 7 Dec 2026; batch-16, 7 Dec 2026; batch-17, 7 Dec 2026; batch-18, 7 Dec 2026; batch-19, 7 Dec 2026; batch-20, 7 Dec 2026; batch-21, 7 Dec 2026; batch-22, 7 Dec 2026; batch-23, 7 Dec 2026; batch-24, 7 Dec 2026; batch-25, 7 Dec 2026; batch-26, 7 Dec 2026; batch-27, 7 Dec 2026; batch-28, 7 Dec 2026; batch-29, 7 Dec 2026; batch-30, 7 Dec 2026; batch-31, 8 Dec 2026; batch-32, 8 Dec 2026; batch-33, 8 Dec 2026; batch-34, 8 Dec 2026; batch-35, 8 Dec 2026; batch-36, 8 Dec 2026; batch-37, 8 Dec 2026; batch-38, 8 Dec 2026; batch-39, 8 Dec 2026; batch-40, 8 Dec 2026; batch-41, 8 Dec 2026; batch-42, 8 Dec 2026; batch-43, 8 Dec 2026; batch-44, 8 Dec 2026; batch-45, 8 Dec 2026; batch-46, 8 Dec 2026; batch-47, 8 Dec 2026; batch-48, 8 Dec 2026; batch-49, 8 Dec 2026; batch-50, 8 Dec 2026; batch-51, 8 Dec 2026; batch-52, 8 Dec 2026; batch-53, 8 Dec 2026; batch-54, 8 Dec 2026; batch-55, 10 Dec 2026; batch-56, 10 Dec 2026; batch-57, 10 Dec 2026; batch-58, 10 Dec 2026; batch-59, 11 Dec 2026; batch-60, 11 Dec 2026; batch-61, 11 Dec 2026; batch-62, 11 Dec 2026; batch-63, 11 Dec 2026)', () => {
+  it('covers exactly the 1650 covered words, one record each', () => {
+    expect(BN_EXAMPLE_RECORD_COUNT).toBe(1650);
+    expect(RECORDS).toHaveLength(1650);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(1625);
+    expect(new Set(words).size).toBe(1650);
     expect(new Set(words)).toEqual(
-      new Set([...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS, ...BATCH03_WORDS, ...BATCH04_WORDS, ...BATCH05_WORDS, ...BATCH06_WORDS, ...BATCH07_WORDS, ...BATCH08_WORDS, ...BATCH09_WORDS, ...BATCH10_WORDS, ...BATCH11_WORDS, ...BATCH12_WORDS, ...BATCH13_WORDS, ...BATCH14_WORDS, ...BATCH15_WORDS, ...BATCH16_WORDS, ...BATCH17_WORDS, ...BATCH18_WORDS, ...BATCH19_WORDS, ...BATCH20_WORDS, ...BATCH21_WORDS, ...BATCH22_WORDS, ...BATCH23_WORDS, ...BATCH24_WORDS, ...BATCH25_WORDS, ...BATCH26_WORDS, ...BATCH27_WORDS, ...BATCH28_WORDS, ...BATCH29_WORDS, ...BATCH30_WORDS, ...BATCH31_WORDS, ...BATCH32_WORDS, ...BATCH33_WORDS, ...BATCH34_WORDS, ...BATCH35_WORDS, ...BATCH36_WORDS, ...BATCH37_WORDS, ...BATCH38_WORDS, ...BATCH39_WORDS, ...BATCH40_WORDS, ...BATCH41_WORDS, ...BATCH42_WORDS, ...BATCH43_WORDS, ...BATCH44_WORDS, ...BATCH45_WORDS, ...BATCH46_WORDS, ...BATCH47_WORDS, ...BATCH48_WORDS, ...BATCH49_WORDS, ...BATCH50_WORDS, ...BATCH51_WORDS, ...BATCH52_WORDS, ...BATCH53_WORDS, ...BATCH54_WORDS, ...BATCH55_WORDS, ...BATCH56_WORDS, ...BATCH57_WORDS, ...BATCH58_WORDS, ...BATCH59_WORDS, ...BATCH60_WORDS, ...BATCH61_WORDS, ...BATCH62_WORDS].map((w) => w.toLowerCase())),
+      new Set([...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS, ...BATCH03_WORDS, ...BATCH04_WORDS, ...BATCH05_WORDS, ...BATCH06_WORDS, ...BATCH07_WORDS, ...BATCH08_WORDS, ...BATCH09_WORDS, ...BATCH10_WORDS, ...BATCH11_WORDS, ...BATCH12_WORDS, ...BATCH13_WORDS, ...BATCH14_WORDS, ...BATCH15_WORDS, ...BATCH16_WORDS, ...BATCH17_WORDS, ...BATCH18_WORDS, ...BATCH19_WORDS, ...BATCH20_WORDS, ...BATCH21_WORDS, ...BATCH22_WORDS, ...BATCH23_WORDS, ...BATCH24_WORDS, ...BATCH25_WORDS, ...BATCH26_WORDS, ...BATCH27_WORDS, ...BATCH28_WORDS, ...BATCH29_WORDS, ...BATCH30_WORDS, ...BATCH31_WORDS, ...BATCH32_WORDS, ...BATCH33_WORDS, ...BATCH34_WORDS, ...BATCH35_WORDS, ...BATCH36_WORDS, ...BATCH37_WORDS, ...BATCH38_WORDS, ...BATCH39_WORDS, ...BATCH40_WORDS, ...BATCH41_WORDS, ...BATCH42_WORDS, ...BATCH43_WORDS, ...BATCH44_WORDS, ...BATCH45_WORDS, ...BATCH46_WORDS, ...BATCH47_WORDS, ...BATCH48_WORDS, ...BATCH49_WORDS, ...BATCH50_WORDS, ...BATCH51_WORDS, ...BATCH52_WORDS, ...BATCH53_WORDS, ...BATCH54_WORDS, ...BATCH55_WORDS, ...BATCH56_WORDS, ...BATCH57_WORDS, ...BATCH58_WORDS, ...BATCH59_WORDS, ...BATCH60_WORDS, ...BATCH61_WORDS, ...BATCH62_WORDS, ...BATCH63_WORDS].map((w) => w.toLowerCase())),
     );
-    for (const w of [...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS, ...BATCH03_WORDS, ...BATCH04_WORDS, ...BATCH05_WORDS, ...BATCH06_WORDS, ...BATCH07_WORDS, ...BATCH08_WORDS, ...BATCH09_WORDS, ...BATCH10_WORDS, ...BATCH11_WORDS, ...BATCH12_WORDS, ...BATCH13_WORDS, ...BATCH14_WORDS, ...BATCH15_WORDS, ...BATCH16_WORDS, ...BATCH17_WORDS, ...BATCH18_WORDS, ...BATCH19_WORDS, ...BATCH20_WORDS, ...BATCH21_WORDS, ...BATCH22_WORDS, ...BATCH23_WORDS, ...BATCH24_WORDS, ...BATCH25_WORDS, ...BATCH26_WORDS, ...BATCH27_WORDS, ...BATCH28_WORDS, ...BATCH29_WORDS, ...BATCH30_WORDS, ...BATCH31_WORDS, ...BATCH32_WORDS, ...BATCH33_WORDS, ...BATCH34_WORDS, ...BATCH35_WORDS, ...BATCH36_WORDS, ...BATCH37_WORDS, ...BATCH38_WORDS, ...BATCH39_WORDS, ...BATCH40_WORDS, ...BATCH41_WORDS, ...BATCH42_WORDS, ...BATCH43_WORDS, ...BATCH44_WORDS, ...BATCH45_WORDS, ...BATCH46_WORDS, ...BATCH47_WORDS, ...BATCH48_WORDS, ...BATCH49_WORDS, ...BATCH50_WORDS, ...BATCH51_WORDS, ...BATCH52_WORDS, ...BATCH53_WORDS, ...BATCH54_WORDS, ...BATCH55_WORDS, ...BATCH56_WORDS, ...BATCH57_WORDS, ...BATCH58_WORDS, ...BATCH59_WORDS, ...BATCH60_WORDS, ...BATCH61_WORDS, ...BATCH62_WORDS]) {
+    for (const w of [...STEP3_VERIFIED_WORDS, ...BATCH02_WORDS, ...BATCH03_WORDS, ...BATCH04_WORDS, ...BATCH05_WORDS, ...BATCH06_WORDS, ...BATCH07_WORDS, ...BATCH08_WORDS, ...BATCH09_WORDS, ...BATCH10_WORDS, ...BATCH11_WORDS, ...BATCH12_WORDS, ...BATCH13_WORDS, ...BATCH14_WORDS, ...BATCH15_WORDS, ...BATCH16_WORDS, ...BATCH17_WORDS, ...BATCH18_WORDS, ...BATCH19_WORDS, ...BATCH20_WORDS, ...BATCH21_WORDS, ...BATCH22_WORDS, ...BATCH23_WORDS, ...BATCH24_WORDS, ...BATCH25_WORDS, ...BATCH26_WORDS, ...BATCH27_WORDS, ...BATCH28_WORDS, ...BATCH29_WORDS, ...BATCH30_WORDS, ...BATCH31_WORDS, ...BATCH32_WORDS, ...BATCH33_WORDS, ...BATCH34_WORDS, ...BATCH35_WORDS, ...BATCH36_WORDS, ...BATCH37_WORDS, ...BATCH38_WORDS, ...BATCH39_WORDS, ...BATCH40_WORDS, ...BATCH41_WORDS, ...BATCH42_WORDS, ...BATCH43_WORDS, ...BATCH44_WORDS, ...BATCH45_WORDS, ...BATCH46_WORDS, ...BATCH47_WORDS, ...BATCH48_WORDS, ...BATCH49_WORDS, ...BATCH50_WORDS, ...BATCH51_WORDS, ...BATCH52_WORDS, ...BATCH53_WORDS, ...BATCH54_WORDS, ...BATCH55_WORDS, ...BATCH56_WORDS, ...BATCH57_WORDS, ...BATCH58_WORDS, ...BATCH59_WORDS, ...BATCH60_WORDS, ...BATCH61_WORDS, ...BATCH62_WORDS, ...BATCH63_WORDS]) {
       expect(bnExampleRecordFor(w)).toBeDefined();
     }
   });
 
-  it('the 295 remaining verified words have no record yet (known gap)', () => {
+  it('the 293 remaining verified words have no record yet (known gap)', () => {
     // Batch 03 verified 304 batch-02 words, batch 04 verified 9
     // batch-03 words, batch 05 verified 28 batch-04 words, batch 06
     // verified 34 batch-05 COCA words and batch 07 verified 23
@@ -539,6 +543,11 @@ describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026; batch-
     // (bn-examples-batch-62, 11 Dec 2026, ranking push
     // batch 60) — checked before running vitest; the
     // remaining count drops 297 -> 295.
+    // And 'railway' and 'rebellion', the only two of the 25
+    // batch-63 words that were in the verified set
+    // (bn-examples-batch-63, 11 Dec 2026, ranking push
+    // batch 61) — checked before running vitest; the
+    // remaining count drops 295 -> 293.
     // None of batch-20's 25 words is in the verified set
     // (bn-examples-batch-20, 7 Dec 2026, ranking push batch 18) —
     // the remaining count drops 385 -> 378.
@@ -590,9 +599,10 @@ describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026; batch-
         !BATCH59_WORDS.includes(w) &&
         !BATCH60_WORDS.includes(w) &&
         !BATCH61_WORDS.includes(w) &&
-        !BATCH62_WORDS.includes(w),
+        !BATCH62_WORDS.includes(w) &&
+        !BATCH63_WORDS.includes(w),
     );
-    expect(remainingWords).toHaveLength(295);
+    expect(remainingWords).toHaveLength(293);
     for (const w of remainingWords) {
       expect(bnExampleRecordFor(w)).toBeUndefined();
     }
