@@ -236,7 +236,7 @@ export function JobCard({ def, delayMs = 0 }: { def: JobExamDef; delayMs?: numbe
             <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, fontWeight: 700, lineHeight: 1.3, color: '#fff' }}>
               {lang === 'bn' ? def.bn : def.en}
             </div>
-            <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: '#ffffff', marginTop: 4 }}>
               {lang === 'bn' ? def.orgBn : def.orgEn}
             </div>
           </div>
@@ -300,7 +300,7 @@ export function CommonPrepCard({ delayMs = 0 }: { delayMs?: number }) {
             <div style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, fontWeight: 700, lineHeight: 1.3, color: '#fff' }}>
               {t({ bn: 'কমন প্রস্তুতি', en: 'Common Preparation' })}
             </div>
-            <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: '#ffffff', marginTop: 4 }}>
               {t({ bn: 'সব জব পরীক্ষার কমন টপিক', en: 'Topics common to all job exams' })}
             </div>
           </div>

@@ -271,6 +271,15 @@ html[data-theme="dark"] .ev-rd-hub-stat { color: #a7d8b5; }
    for dark mode, so the hub CTA text was low-contrast on dark cards.
    --teal-text is the dark theme's brightened teal for text. */
 html[data-theme="dark"] .ev-rd-hub-cta { color: var(--teal-text); }
+/* Dark-mode contrast (11 Dec 2026 check): hero headline/tagline are
+   hardcoded dark green/blue/navy for the light hero photo; over the
+   darkened dark-mode hero they measured 1.43/2.61/1.20:1. Light
+   twins: mint #a7d8b5, dark-theme link #8ab4f8, heading #dce8ef.
+   Games-card CTA dark green on dark card was 1.19:1 → --teal-text. */
+html[data-theme="dark"] .ev-hero3-title-green { color: #a7d8b5; }
+html[data-theme="dark"] .ev-hero3-title-blue { color: #8ab4f8; }
+html[data-theme="dark"] .ev-hero3-sub { color: #dce8ef; }
+html[data-theme="dark"] .ev-home-game-cta { color: var(--teal-text); }
 
 /* ---------- education grid ---------- */
 .ev-rd-edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }

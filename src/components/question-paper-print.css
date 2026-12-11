@@ -173,6 +173,10 @@
 }
 .qpg-a4-placeholder {
   background: #ffffff;
+  /* Paper stays paper in dark mode: force dark ink on the white sheet
+     (11 Dec 2026 dark-mode check: header inherited near-white dark
+     text on white, 1.17:1 — invisible). */
+  color: #202b33;
   border: 1px solid #cccccc;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   padding: 28px 24px;

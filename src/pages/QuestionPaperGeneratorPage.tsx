@@ -1734,7 +1734,7 @@ export default function QuestionPaperGeneratorPage() {
         যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন।{' '}
         <Link to="/jobs/bcs/practice/english">BCS প্রশ্ন দেখুন</Link>
       </AlertBox>
-      <p style={{ fontSize: 13, color: '#555', margin: '12px 0 4px' }}>
+      <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0 4px' }}>
         ফ্রি: প্রতি মাসে {QPG_FREE_MONTHLY_LIMIT}টি পেপার (এই মাসে ব্যবহার {usage.used}/{usage.limit}
         {usageSource === 'demo' ? ' — ডেমো কোটা, স্থানীয়' : ''})। Pro: প্রতি পেপার ৳{QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা
         ক্লাসভিত্তিক বার্ষিক ৳{QPG_CHEAPEST_ANNUAL_BDT} থেকে — {QPG_PRICE_CLAIM_BN}।{' '}
@@ -1847,7 +1847,7 @@ export default function QuestionPaperGeneratorPage() {
         <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>
           প্রস্তুত পেপার — Class 8 স্কলারশিপ বান্ডল (১০০ নম্বর · ৩ ঘণ্টা)
         </h2>
-        <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>
           পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। প্রতিটি সেকশনে অনুশীলন
           প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে সরাসরি পেপার বানানো যায় — প্রিভিউ, নম্বর
           সম্পাদনা ও বিনামূল্যে PDF ডাউনলোড সহ। যে সেকশনে এখনো প্রশ্ন নেই, সেটি পেপারে শিরোনামসহ
@@ -1862,7 +1862,7 @@ export default function QuestionPaperGeneratorPage() {
               style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginBottom: 10 }}
             >
               <strong style={{ fontSize: 14 }}>{bundle.nameBn}</strong>
-              <div style={{ fontSize: 13, color: '#555', margin: '4px 0 8px' }}>
+              <div style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 8px' }}>
                 {bundle.totalMarks} নম্বর · {Math.floor(bundle.timeMinutes / 60)} ঘণ্টা · ৮ম শ্রেণি
               </div>
               {bundle.sections.map((sec) => {
@@ -1897,18 +1897,18 @@ export default function QuestionPaperGeneratorPage() {
                   এই বান্ডল থেকে পেপার বানান
                 </Button>{' '}
                 {!qpgCombinedPaperGeneratable(bundle, dropped) ? (
-                  <span style={{ fontSize: 12, color: '#666' }}>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     রাখা কোনো সেকশনেই এখনো প্রশ্ন নেই — প্রশ্ন এলে তৈরি করা যাবে। প্রশ্ন
                     বানিয়ে ঘাটতি পূরণ করা হবে না।
                   </span>
                 ) : !ready ? (
-                  <span style={{ fontSize: 12, color: '#666' }}>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     কিছু সেকশনে এখনো প্রশ্ন নেই — সেগুলো পেপারে শিরোনামসহ ছাপা হবে, 'এখনো
                     তৈরি হয়নি' লেখাসহ। পেপারের মোট নম্বর হবে আসল প্রশ্নের নম্বর (১০০
                     নম্বরের লক্ষ্য নয়)।
                   </span>
                 ) : (
-                  <span style={{ fontSize: 12, color: '#666' }}>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     সব সেকশনে প্রশ্ন প্রস্তুত — পেপার বানানো যাবে।
                   </span>
                 )}
@@ -1937,7 +1937,7 @@ export default function QuestionPaperGeneratorPage() {
       {stream === 'job_admission' ? (
         <Card style={{ marginBottom: 16 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>২. মডেল টেস্ট বেছে নিন (যাচাইকৃত প্যাটার্ন)</h2>
-          <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>
             প্যাটার্ন শুধু যাচাইকৃত অফিসিয়াল সিলেবাস/বিজ্ঞপ্তি থেকে নেওয়া। প্রাথমিক শিক্ষকের পেপার ডিফল্ট
             ৯০ নম্বরের — ৮০ নম্বরের উদাহরণটি কাস্টম ভ্যারিয়েন্ট, ডিফল্ট নয়; কাস্টম সংখ্যা বেছে নিলে পেপারে
             “কাস্টম ভ্যারিয়েন্ট” লেখা থাকবে, প্রকৃত প্যাটার্ন বলে দাবি করা হবে না।
@@ -1966,7 +1966,7 @@ export default function QuestionPaperGeneratorPage() {
                   {t.passMark !== null ? ` • পাস ${t.passMark}` : ''}
                   {t.patternStatus === 'last-verified-18th' ? ' • প্যাটার্ন: ১৮তম (সর্বশেষ যাচাইকৃত)' : ' • প্যাটার্ন: যাচাইকৃত'}
                 </p>
-                <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>উৎস: {t.patternSourceBn}</p>
+                <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>উৎস: {t.patternSourceBn}</p>
                 <p style={{ fontSize: 13, margin: '0 0 8px' }}>
                   প্রশ্ন আছে: <strong>{t.totalVerifiedAvailable}টি</strong> / দরকার {t.questionCount}টি
                   {shortfall > 0 ? ` — আরও ${shortfall}টি বাকি। পূর্ণাঙ্গ মডেল টেস্ট বানাতে প্রশ্ন বানানো হবে না।` : ''}
@@ -2068,7 +2068,7 @@ export default function QuestionPaperGeneratorPage() {
       {stream === 'job_admission' ? (
         <Card style={{ marginBottom: 16 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>অনুশীলন পুল — চাকরি ও ভর্তি</h2>
-          <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>
             Eduvelto অনুশীলন ব্যাংকের প্রশ্ন — পরীক্ষা ও বিষয় বেছে অনুশীলন মডেল টেস্ট বানান।
             এগুলো অনুশীলন প্রশ্ন, যাচাইকৃত পরীক্ষার প্যাটার্নের প্রশ্ন নয়।
           </p>
@@ -2263,10 +2263,10 @@ export default function QuestionPaperGeneratorPage() {
                             ? ' — অনুশীলন ব্যাংক'
                             : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
-                      <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>{ch.sourceNoteBn}</div>
+                      <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>{ch.sourceNoteBn}</div>
                       {ch.topics.length > 0 ? (
                         <div style={{ marginTop: 6 }}>
-                          <div style={{ fontSize: 12, color: '#666', marginBottom: 4 }}>
+                          <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                             টপিক (অধ্যায়ের ভেতরে — আলাদা করে বাছা যায়):
                           </div>
                           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -2294,7 +2294,7 @@ export default function QuestionPaperGeneratorPage() {
                         if (!exEntry || exEntry.exercises.length === 0) return null;
                         return (
                           <div style={{ marginTop: 6 }}>
-                            <div style={{ fontSize: 12, color: '#666', marginBottom: 4 }}>
+                            <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                               অনুশীলনী (অধ্যায়ের ভেতরে — আলাদা করে বাছা যায়):
                             </div>
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -2310,7 +2310,7 @@ export default function QuestionPaperGeneratorPage() {
                                 </Button>
                               ))}
                             </div>
-                            <p style={{ fontSize: 12, color: '#666', margin: '4px 0 0' }}>
+                            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '4px 0 0' }}>
                               অনুশীলনী বাছলে শুধু সেই অনুশীলনীর অনুশীলন প্রশ্ন আসবে। অনুশীলন প্রশ্ন নেই
                               এমন অনুশীলনী বন্ধ আছে।
                             </p>
@@ -2342,12 +2342,12 @@ export default function QuestionPaperGeneratorPage() {
                     </Button>
                   </div>
                   {chapterIds.length === 0 ? (
-                    <p style={{ fontSize: 13, color: '#666', margin: '8px 0 0' }}>
+                    <p style={{ fontSize: 13, color: 'var(--muted)', margin: '8px 0 0' }}>
                       পরবর্তী ধাপে যেতে কমপক্ষে ১টি অধ্যায় বেছে নিন। একই অধ্যায় দিয়ে পরীক্ষার পেপার বা
                       শিট — দুটোই বানানো যায়।
                     </p>
                   ) : (
-                    <p style={{ fontSize: 13, color: '#666', margin: '8px 0 0' }}>
+                    <p style={{ fontSize: 13, color: 'var(--muted)', margin: '8px 0 0' }}>
                       একই অধ্যায় দিয়ে পরীক্ষার পেপার বা শিট — দুটোই বানানো যায়।
                     </p>
                   )}
@@ -2473,7 +2473,7 @@ export default function QuestionPaperGeneratorPage() {
           {chapterIds.length > 0 ? (
             <Card style={{ marginBottom: 16 }}>
               <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>৬. প্রশ্ন বাছুন ({bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন)</h2>
-              <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
                 এই অধ্যায়ের সব {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন আগেই নির্বাচিত — যেটা লাগবে না, তার টিক উঠিয়ে দিন।
                 নম্বর / কাঠিন্য আগেভাগে ঠিক করতে হয় না; পেপারের সেটআপ নিচে বদলানো যায়।
               </p>
@@ -2537,7 +2537,7 @@ export default function QuestionPaperGeneratorPage() {
                   </select>
                 </label>
               </div>
-              <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 10px' }}>
                 স্মার্ট ফিল্টার: বোর্ড/টেস্ট/পুনরাবৃত্ত বোর্ড/একাধিক স্কুলের প্রশ্নের ফিল্টার বন্ধ আছে —
                 বোর্ড প্রশ্ন এখনো ০টি, তাই কোনো প্রশ্নকে বোর্ড প্রশ্ন বলে দেখানো হয় না। পাঠ্যবই
                 (Textbook-only) ও গাইড (Guide-only) ফিল্টারও বন্ধ — পাঠ্যবই/গাইড প্রশ্ন এখনো ০টি।
@@ -2596,13 +2596,13 @@ export default function QuestionPaperGeneratorPage() {
                         {shown.edited ? <Chip tone="gold">শিক্ষক-সম্পাদিত</Chip> : null}
                       </label>
                       {isCqQuestion(shown) && shown.parts ? (
-                        <div style={{ fontSize: 12, color: '#666', marginTop: 4, paddingLeft: 24 }}>
+                        <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, paddingLeft: 24 }}>
                           {shown.parts
                             .map((p) => `${p.label}. ${p.question} (${p.marks} নম্বর)`)
                             .join('   ')}
                         </div>
                       ) : (
-                        <div style={{ fontSize: 12, color: '#666', marginTop: 4, paddingLeft: 24 }}>
+                        <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, paddingLeft: 24 }}>
                           {(shown.options ?? []).map((o) => `( ${o.letter} ) ${o.text}`).join('   ')}
                         </div>
                       )}
@@ -2654,7 +2654,7 @@ export default function QuestionPaperGeneratorPage() {
                       </div>
                       {isEditing ? (
                         <div style={{ marginTop: 8, paddingLeft: 24 }}>
-                          <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
+                          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px' }}>
                             এক্সপোর্টের আগে প্রশ্ন সম্পাদনা করা যায় (পেপার তৈরির অংশ — ফ্রি)। সম্পাদিত প্রশ্নে
                             “শিক্ষক-সম্পাদিত” চিহ্ন থাকবে।
                           </p>
@@ -2762,7 +2762,7 @@ export default function QuestionPaperGeneratorPage() {
                       ) : null}
                       {replacingId === q.id ? (
                         <div style={{ marginTop: 8, paddingLeft: 24 }}>
-                          <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
+                          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px' }}>
                             এই প্রশ্নের বদলে নিচের {bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায় বদলে
                             যাবে (সংরক্ষিত হবে)। বদলানোর মতো{' '}
                             {
@@ -2821,7 +2821,7 @@ export default function QuestionPaperGeneratorPage() {
                       ) : null}
                       {reportFor?.id === q.id ? (
                         <div style={{ marginTop: 8, paddingLeft: 24 }}>
-                          <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
+                          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px' }}>
                             সঠিক রিপোর্ট অ্যাডমিন যাচাই করলে ৭ দিনের ফ্রি Pro পাবেন — যাচাইয়ের পরে, স্বয়ংক্রিয়
                             নয়।
                           </p>
@@ -2878,7 +2878,7 @@ export default function QuestionPaperGeneratorPage() {
 
           <Card style={{ marginBottom: 16 }}>
             <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>প্রিসেট ও কাঠামো (সংখ্যা × নম্বর)</h2>
-            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
               এক ক্লিকে পরিচিত কাঠামো বসান, অথবা নিজে সংখ্যা ঠিক করুন। প্রশ্ন আসবে বেছে নেওয়া
               অধ্যায়ের আসল প্রশ্নব্যাংক থেকে — ঘাটতি থাকলে জানানো হবে, প্রশ্ন বানানো হবে না।
               কাঠিন্য অনুযায়ী বাছাই: একাডেমিক প্রশ্নে সহজ/মাঝারি/কঠিন ট্যাগ আছে;
@@ -2967,7 +2967,7 @@ export default function QuestionPaperGeneratorPage() {
           <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>
             ৭. পেপারের লেখা ঠিক করুন (ফ্রি — সব লেখা বদলানো যায়)
           </h2>
-          <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>
             শিক্ষকরা অনেক সময় সরাসরি পরীক্ষার পেপার বানান, শুধু মডেল টেস্ট নয় — তাই পেপারে কোনো লেখা
             আটকানো (locked) নেই। নিচের সব ঘর বদলানো যায়; যেমন শিরোনামে “বার্ষিক পরীক্ষা ২০২৬” লেখা যাবে।
             ফ্রি: পরীক্ষার শিরোনাম, প্রতিষ্ঠানের নাম, ঠিকানা ও নীতিবাক্য (মটো), বিষয়, শ্রেণি, তারিখ, নম্বর,
@@ -2999,7 +2999,7 @@ export default function QuestionPaperGeneratorPage() {
               ))}
             </select>
           </label>
-          <p style={{ fontSize: 12, color: '#666', margin: '-6px 0 12px' }}>
+          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '-6px 0 12px' }}>
             টেমপ্লেট শুধু শিরোনাম, নির্দেশনা ও বিভাগের শিরোনাম বসিয়ে দেয় — সব ঘর পরে বদলানো যায়।
           </p>
           <div className="qpg-grid2">
@@ -3131,7 +3131,7 @@ export default function QuestionPaperGeneratorPage() {
               />
             </label>
           </div>
-          <p style={{ fontSize: 12, color: '#666', margin: '8px 0 0' }}>
+          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 0' }}>
             সেট ক/খ/গ/ঘ: একই প্রশ্ন, প্রতিটি সেটে আলাদা ক্রম + মিলে যাওয়া Answer Key। Seed লিখে
             রাখুন — একই seed বসালে একই সেট আবার তৈরি হয়। ইউনিক সেট: একই প্রশ্ন দিয়ে ভিন্ন ভিন্ন সেট তৈরি হয় — নতুন প্রশ্ন
             বানানো হয় না। Answer Key শিট আলাদা করে Pro-তে পাওয়া যায়।
@@ -3161,7 +3161,7 @@ export default function QuestionPaperGeneratorPage() {
             />{' '}
             পাতার নম্বর দেখান (প্রতি পাতায় “পাতা N / মোট” — ফ্রি)
           </label>
-          <p style={{ fontSize: 12, color: '#666', margin: '8px 0 0' }}>
+          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 0' }}>
             ড্রাফট স্বয়ংক্রিয়ভাবে সংরক্ষিত হয় — রিফ্রেশ করলেও এই সেটআপ হারাবে না।{' '}
             <Button
               variant="ghost"
@@ -3245,7 +3245,7 @@ export default function QuestionPaperGeneratorPage() {
             <>
           <Card style={{ marginBottom: 16 }}>
             <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)</h2>
-            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
               নিজের বানানো MCQ বা সৃজনশীল (উদ্দীপকসহ) প্রশ্ন এই পেপারেই আসবে — প্রশ্নব্যাংকে যাবে না।
               যোগ করা প্রশ্ন: {customQuestions.length}টি।
             </p>
@@ -3325,7 +3325,7 @@ export default function QuestionPaperGeneratorPage() {
             {customError ? <p style={{ fontSize: 13, color: 'var(--danger, #b00020)' }}>{customError}</p> : null}
             <div style={{ marginTop: 10 }}>
               <Button variant="outline" onClick={addCustomQuestion}>প্রশ্নটি যোগ করুন</Button>
-              <span style={{ fontSize: 12, color: '#666', marginLeft: 8 }}>
+              <span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 8 }}>
                 {paper ? 'যোগ করার পর ডানদিকের সম্পাদকে “প্রয়োগ করুন” চাপলে প্রিভিউতে আসবে।' : 'পেপার তৈরি করলে এই প্রশ্নগুলোও আসবে।'}
               </span>
             </div>
@@ -3344,7 +3344,7 @@ export default function QuestionPaperGeneratorPage() {
               </div>
             ) : null}
             <h3 style={{ margin: '16px 0 6px', fontSize: 15 }}>একসাথে অনেক প্রশ্ন যোগ করুন (Import)</h3>
-            <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
               প্রতি লাইনে: প্রশ্ন | অপশন১ | অপশন২ | অপশন৩ | অপশন৪ | সঠিক (A/B/C/D) — অথবা JSON তালিকা পেস্ট করুন।
             </p>
             <textarea
@@ -3403,7 +3403,7 @@ export default function QuestionPaperGeneratorPage() {
                 />
               </label>
             </div>
-            <p style={{ fontSize: 12, color: '#666', margin: '8px 0 0' }}>
+            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 0' }}>
               প্রিন্ট/PDF-এর নিচে “Created with Eduvelto.com” ও সেট ব্যাজ (সেট বাছলে) আসবে।
               মার্জিন/নাম-রোল/জলছাপ বদলালে পেপার আবার তৈরি বা “প্রয়োগ করুন” চাপলে প্রিভিউতে দেখা যাবে।
             </p>
@@ -3414,7 +3414,7 @@ export default function QuestionPaperGeneratorPage() {
             <legend style={{ fontSize: 13, fontWeight: 700 }}>
               লেআউট (Pro{proStatus.proUnlocked ? ' — চালু' : ' — তালাবদ্ধ'}) {proStatus.proUnlocked ? '' : '🔒'}
             </legend>
-            <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
               {proStatus.proUnlocked
                 ? 'ফন্ট, কলাম, স্পেসিং ও ডিভাইডার বদলালে প্রিভিউ ও পরিষ্কার Pro PDF/DOCX-এ তা আসবে। ফ্রি জলছাপযুক্ত PDF-এ সবসময় সাধারণ লেআউট থাকবে।'
                 : 'ফন্ট, কলাম, স্পেসিং ও ডিভাইডার Pro-তে — পেপারের লেখা (উপরের ঘরগুলো) ফ্রি, দেখতে কেমন হবে তা Pro।'}
@@ -3504,7 +3504,7 @@ export default function QuestionPaperGeneratorPage() {
 
           <Card style={{ marginBottom: 16 }}>
             <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>সেভ করা প্রশ্নপত্র (এই ব্রাউজারে)</h2>
-            <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
               তৈরি পেপার নাম দিয়ে সেভ করে রাখুন, পরে আবার খুলে সম্পাদনা করুন। এগুলো শুধু এই
               ব্রাউজারেই থাকে — অ্যাকাউন্টে সিঙ্ক এখনো নেই।
             </p>
@@ -3532,7 +3532,7 @@ export default function QuestionPaperGeneratorPage() {
                   ) : (
                     <>
                       <div style={{ fontSize: 14 }}><strong>{entry.name}</strong></div>
-                      <div style={{ fontSize: 12, color: '#666', margin: '2px 0 8px' }}>
+                      <div style={{ fontSize: 12, color: 'var(--muted)', margin: '2px 0 8px' }}>
                         {entry.paper.questions.length}টি প্রশ্ন • পূর্ণমান {entry.paper.setup.totalMarks} • {new Date(entry.savedAt).toLocaleDateString('bn-BD')}
                       </div>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -3672,7 +3672,7 @@ export default function QuestionPaperGeneratorPage() {
           <h2 className="qpg-no-print" style={{ margin: '0 0 8px', fontSize: 16 }}>
             ৮. প্রিভিউ (সুরক্ষিত — পুরো পেপার) ও ডাউনলোড
           </h2>
-          <p className="qpg-no-print" style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+          <p className="qpg-no-print" style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
             {paper.setup.title} — {paper.questions.length}টি প্রশ্ন • পূর্ণমান {paper.setup.totalMarks} •{' '}
             {paper.setup.timeMinutes} মিনিট • {paper.patternLabelBn}
           </p>
@@ -3685,7 +3685,7 @@ export default function QuestionPaperGeneratorPage() {
             <h3 style={{ margin: '0 0 4px', fontSize: 15 }}>
               মানবণ্টন সম্পাদক — পেপার তৈরি হওয়ার পরেও বদলানো যায়
             </h3>
-            <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 10px' }}>
               পেপারটি {editorSections.length}টি বিভাগে ভাগ করা — প্রতিটি বিভাগের শিরোনাম / ধরন / প্রতি
               প্রশ্নের নম্বর / উত্তর দিতে হবে আলাদা করে বদলানো যায়; পূর্ণমান স্বয়ংক্রিয়ভাবে হিসাব হয়
               (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে।
@@ -3893,7 +3893,7 @@ export default function QuestionPaperGeneratorPage() {
                         </div>
                         {paperReplacingId === q.id ? (
                           <div style={{ marginTop: 6 }}>
-                            <p style={{ fontSize: 12, color: '#666', margin: '0 0 6px' }}>
+                            <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px' }}>
                               এই প্রশ্নের বদলে নিচের {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্নগুলোর একটি নিন — বাছলেই একই জায়গায়
                               বদলে যাবে। এই বিভাগের ধরন (
                               {QPG_SECTION_TYPES.find((t) => t.id === sec.type)?.nameBn}) অনুযায়ী বদলানোর
@@ -4069,7 +4069,7 @@ export default function QuestionPaperGeneratorPage() {
                       ))}
                     </div>
                   ) : (
-                    <p style={{ fontSize: 13, color: '#555', margin: 0 }}>
+                    <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
                       লিখিত প্রশ্ন — খাতায় উত্তর লিখুন; স্বয়ংক্রিয় নম্বর দেওয়া হয় না।
                       {(q.parts ?? []).map((part) => ` ${part.label}. ${part.question} (${part.marks})`).join('')}
                     </p>
@@ -4140,7 +4140,7 @@ export default function QuestionPaperGeneratorPage() {
               <h2 style={{ margin: 0, fontSize: 16 }}>প্রশ্ন খুঁজে বাছুন</h2>
               <Button size="sm" variant="ghost" onClick={() => setPickerOpen(false)}>বন্ধ করুন</Button>
             </div>
-            <p style={{ fontSize: 13, color: '#555' }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)' }}>
               বেছে নেওয়া অধ্যায়ের প্রশ্ন থেকে টিক দিয়ে নির্দিষ্ট প্রশ্ন নিন। নির্বাচিত: {selectedIds.length}টি।
             </p>
             <input
