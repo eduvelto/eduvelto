@@ -121,7 +121,7 @@ describe('1-click swap — no first-10 cap (source-level)', () => {
     // swap button renders unconditionally for every question.
     const headingAt = GENERATOR_SRC.indexOf('এই বিভাগের প্রশ্ন (প্রতিটিতে বদলান / সরান)');
     expect(headingAt).toBeGreaterThan(-1);
-    const mapAt = GENERATOR_SRC.indexOf('secQuestions.map((q) => {', headingAt);
+    const mapAt = GENERATOR_SRC.indexOf('secQuestions.map((q, qi) => {', headingAt);
     expect(mapAt).toBeGreaterThan(-1);
     const buttonAt = GENERATOR_SRC.indexOf('বদলানো বাতিল', mapAt);
     const segment = GENERATOR_SRC.slice(mapAt, buttonAt);

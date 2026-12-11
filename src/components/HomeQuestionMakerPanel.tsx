@@ -30,7 +30,7 @@ export default function HomeQuestionMakerPanel() {
       </div>
       <p className="ev-rd-sub">
         {t({
-          bn: 'Eduvelto প্রশ্নপত্র জেনারেটর — শিক্ষক ও কোচিং সেন্টারের জন্য অধ্যায়ভিত্তিক প্রশ্নপত্র তৈরির ফ্রি টুল। সাধারণ (NCTB), মাদ্রাসা এবং চাকরি ও ভর্তি কোচিং — তিন ধারাতেই প্রশ্নপত্র বানানো যায়। শুধু অনুশীলন প্রশ্ন দিয়ে — NCTB পাঠভিত্তিক (বোর্ড প্রশ্ন নয়)।',
+          bn: 'Eduvelto প্রশ্নপত্র জেনারেটর — শিক্ষক ও কোচিং সেন্টারের জন্য অধ্যায়ভিত্তিক প্রশ্নপত্র তৈরির ফ্রি টুল। সাধারণ (NCTB), মাদ্রাসা এবং চাকরি ও ভর্তি কোচিং — তিন ধারাতেই প্রশ্নপত্র বানানো যায়। শুধু অনুশীলন প্রশ্ন দিয়ে — NCTB পাঠভিত্তিক।',
           en: 'Eduvelto Question Paper Generator — a free tool for teachers and coaching centres to build chapter-wise question papers. General (NCTB), Madrasa, and job & admission coaching — all three streams. Practice questions only — NCTB lesson-based (not board questions).',
         })}
       </p>

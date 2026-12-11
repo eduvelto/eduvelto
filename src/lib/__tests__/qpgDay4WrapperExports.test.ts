@@ -113,7 +113,10 @@ describe('(5) the preview shows ALL questions — nothing hidden', () => {
 
 describe('(6) Free export — rasterized, watermarked, dynamic imports only', () => {
   it('the dialog free button calls the watermarked export with the user label', () => {
-    expect(DIALOG_SRC).toContain('downloadWatermarkedPaperPdf(props.paper, {');
+    // Prepare-first (11 Dec 2026): quota is recorded only after the
+    // PDF has actually been generated, so a render failure never
+    // burns a free download.
+    expect(DIALOG_SRC).toContain('prepareWatermarkedPaperPdf(props.paper, {');
     expect(DIALOG_SRC).toContain('userLabel: props.uid');
     expect(DIALOG_SRC).toContain('includeOmrSheet: props.includeOmrSheet');
   });
@@ -174,16 +177,20 @@ describe('(6) Pro export — gating, clean PDF, logo plumbing, Answer Key in the
     expect(PDF_LIB_SRC.match(/new jsPDF/g)?.length).toBe(2);
     expect(PDF_LIB_SRC).not.toContain("safeFileName(paper, 'answer-key')");
     expect(PDF_LIB_SRC).not.toContain('answer-key');
-    expect(PDF_LIB_SRC).toContain('addAnswerKeyPagesToPdf(pdf, paper)');
-    expect(PDF_LIB_SRC).toContain('pdf.save(safeFileName(paper, \'pro-clean\'))');
-    // The key writer lives in the same save flow as the paper pages.
-    expect(PDF_LIB_SRC).toContain('addCanvasPagesToPdf(pdf, [...pages, ...extra]);');
+    // Canvas-rendered key pages (11 Dec 2026) join the same prepared
+    // PDF as the paper + OMR pages — still one file.
+    expect(PDF_LIB_SRC).toContain('renderAnswerKeyCanvases(paper)');
+    expect(PDF_LIB_SRC).toContain(
+      "canvasesToPreparedPdf([...pages, ...extra, ...keyPages], safeFileName(paper, 'pro-clean'))",
+    );
   });
 
   it('the Answer Key paginates — a long paper never runs off the page', () => {
-    expect(PDF_LIB_SRC).toContain('if (y > 280) {');
-    expect(PDF_LIB_SRC).toContain("pdf.text('Answer Key (continued)', 20, 20)");
-    expect(PDF_LIB_SRC).toContain('pdf.text(`${i + 1}. ${q.correctLetter}`, 20, y)');
+    // Canvas key sheet, 80 entries per page, continuation heading —
+    // Bangla option labels render because it is DOM, not jsPDF text.
+    expect(PDF_LIB_SRC).toContain('i += 80');
+    expect(PDF_LIB_SRC).toContain("'Answer Key (continued)'");
+    expect(PDF_LIB_SRC).toContain('buildAnswerKeyDom(paper, chunks[i], i > 0)');
     expect(PDF_LIB_SRC).not.toContain('32 + i * 8');
   });
 });

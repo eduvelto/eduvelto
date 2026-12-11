@@ -45,7 +45,10 @@ import { PUBLIC_BCS_READING_PASSAGE } from './publicBcsEnglish';
 import {
   QPG_BORDER_CREDIT,
   QPG_VERIFIED_CHAPTER_ID,
+  QPG_DEFAULT_LAYOUT,
   QPG_WATERMARK_TEXT,
+  qpgLayoutOf,
+  qpgOptionLabel,
   qpgPaperSections,
   type QpgPaper,
   type QpgPaperSection,
@@ -98,6 +101,10 @@ export interface QpgPaperDomOptions {
    *  the page count (done = 0) and after each page canvas is drawn.
    *  Never faked — only fires from the actual render loop. */
   onPageRendered?: (done: number, total: number) => void;
+  /** Pro layout gate (11 Dec 2026): preview + clean Pro export apply
+   *  setup.layout; the free watermarked PDF passes false and always
+   *  renders QPG_DEFAULT_LAYOUT. */
+  applyLayout?: boolean;
 }
 
 /** One measured block of a paper, in render order. A question is a
@@ -151,6 +158,8 @@ function isMultiSectionPaper(paper: QpgPaper): boolean {
 }
 
 const FONT_STACK = "'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif";
+const SERIF_STACK = "'Noto Serif Bengali','Hind Siliguri',Georgia,'Times New Roman',serif";
+const SANS_STACK = "Arial,'Hind Siliguri','Noto Sans Bengali',Helvetica,sans-serif";
 
 function el(
   tag: string,
@@ -183,12 +192,19 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
   const paperVerified =
     paper.questions.length > 0 &&
     paper.questions.every((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
+  const layout = opts.applyLayout === false ? QPG_DEFAULT_LAYOUT : qpgLayoutOf(setup);
+  const fontStack = layout.font === 'serif' ? SERIF_STACK : layout.font === 'sans' ? SANS_STACK : FONT_STACK;
+  const sizeDelta = layout.fontSize === 'large' ? 2 : layout.fontSize === 'small' ? -1.5 : 0;
+  const qFontSize = `${14 + sizeDelta}px`;
+  const optFontSize = `${13 + sizeDelta}px`;
+  const qMargin = layout.spacing === 'compact' ? '8px' : layout.spacing === 'relaxed' ? '20px' : '14px';
+  const qLineHeight = layout.spacing === 'compact' ? '1.45' : layout.spacing === 'relaxed' ? '1.75' : '1.6';
   const root = document.createElement('div');
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`,
     background: '#ffffff',
     color: '#111111',
-    fontFamily: FONT_STACK,
+    fontFamily: fontStack,
     padding: '40px 44px',
     boxSizing: 'border-box',
     position: 'relative',
@@ -246,7 +262,16 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
   root.appendChild(header);
 
   const rule = document.createElement('hr');
-  Object.assign(rule.style, { border: 'none', borderTop: '2px solid #111111', margin: '10px 0 12px' } as Partial<CSSStyleDeclaration>);
+  Object.assign(rule.style, {
+    border: 'none',
+    borderTop:
+      layout.dividerStyle === 'none'
+        ? '2px solid transparent'
+        : layout.dividerStyle === 'double'
+          ? '5px double #111111'
+          : '2px solid #111111',
+    margin: '10px 0 12px',
+  } as Partial<CSSStyleDeclaration>);
   root.appendChild(rule);
 
   if (!opts.continuation && setup.instructions.trim()) {
@@ -313,7 +338,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       const block = document.createElement('div');
       block.className = 'qpg-question-block qpg-empty-section-block';
       Object.assign(block.style, {
-        marginBottom: '14px', fontSize: '14px', lineHeight: '1.6',
+        marginBottom: qMargin, fontSize: qFontSize, lineHeight: qLineHeight,
         breakInside: 'avoid', pageBreakInside: 'avoid',
       } as Partial<CSSStyleDeclaration>);
       block.appendChild(
@@ -335,7 +360,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
     qBlock.setAttribute('data-qpg-question', String(qi + 1));
     // Never split a question across pages (print path + pagination).
     Object.assign(qBlock.style, {
-      marginBottom: '14px', fontSize: '14px', lineHeight: '1.6',
+      marginBottom: qMargin, fontSize: qFontSize, lineHeight: qLineHeight,
       breakInside: 'avoid', pageBreakInside: 'avoid',
     } as Partial<CSSStyleDeclaration>);
     // Multi-section: the section heading rides INSIDE the first
@@ -382,7 +407,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       q.parts.forEach((p) => {
         qParts.appendChild(
           el('div', `${p.label}. ${p.question} (${p.marks} নম্বর)`, {
-            fontSize: '13px', marginTop: '4px',
+            fontSize: optFontSize, marginTop: '4px',
           } as Partial<CSSStyleDeclaration>),
         );
       });
@@ -391,10 +416,12 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       qBlock.appendChild(el('div', `${qi + 1}. ${q.questionText}`, { fontWeight: '600' }));
       const qOpts = document.createElement('div');
       Object.assign(qOpts.style, {
-        display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 18px', marginTop: '4px', paddingLeft: '22px',
+        display: 'grid',
+        gridTemplateColumns: layout.columns === 1 ? '1fr' : '1fr 1fr',
+        gap: '2px 18px', marginTop: '4px', paddingLeft: '22px',
       } as Partial<CSSStyleDeclaration>);
       (q.options ?? []).forEach((o) => {
-        qOpts.appendChild(el('div', `(${o.letter}) ${o.text}`, { fontSize: '13px' }));
+        qOpts.appendChild(el('div', `${qpgOptionLabel(layout, o.letter)} ${o.text}`, { fontSize: optFontSize }));
       });
       qBlock.appendChild(qOpts);
     }
@@ -508,7 +535,9 @@ function measurePaperProbe(probe: HTMLElement): {
   const blocks = Array.from(probe.querySelectorAll('.qpg-question-block')) as HTMLElement[];
   const container = probe.querySelector('.qpg-question-container') as HTMLElement;
   const footer = probe.querySelector('.qpg-paper-footer') as HTMLElement | null;
-  const blockHeights = blocks.map((b) => b.offsetHeight + 14); // + marginBottom
+  const blockHeights = blocks.map(
+    (b) => b.offsetHeight + (parseFloat(b.style.marginBottom) || 14),
+  ); // + marginBottom (layout spacing)
   const headHeight = container ? container.offsetTop : 0;
   let containerTopOverhead = 0;
   let containerBottomOverhead = 0;
@@ -854,37 +883,70 @@ export function addCanvasPagesToPdf(pdf: QpgPdfWriter, canvases: HTMLCanvasEleme
   });
 }
 
-/** Append the Answer Key as pages of the SAME PDF (Day 4 hardening,
- *  26 Nov 2026): the Pro download is ONE file — paper pages first,
- *  then the key. The old code created a SECOND jsPDF and saved the
- *  key as its own separate file, so the key was not "in" the Pro
- *  PDF at all. Paginated: a new page starts when the next line would
- *  pass y=280mm, so a 40+ question paper never runs off the page
- *  (the old code wrote 32 + i*8 with no pagination). */
-function addAnswerKeyPagesToPdf(pdf: QpgPdfWriter, paper: QpgPaper): void {
-  // No MCQ questions → no Answer Key at all (CQ is written work).
-  if (!paper.questions.some((q) => q.type === 'mcq' && q.correctLetter)) return;
-  pdf.addPage();
-  pdf.setFontSize(16);
-  pdf.text('Answer Key', 20, 20);
-  pdf.setFontSize(12);
-  let y = 32;
-  // Answer Key covers the MCQ section only (CQ has no key) — the
-  // numbers stay the paper numbers so the key lines up with the paper.
-  paper.questions.forEach((q, i) => {
-    if (q.type !== 'mcq' || !q.correctLetter) return;
-    if (y > 280) {
-      pdf.addPage();
-      pdf.setFontSize(16);
-      pdf.text('Answer Key (continued)', 20, 20);
-      pdf.setFontSize(12);
-      y = 32;
-    }
-    pdf.text(`${i + 1}. ${q.correctLetter}`, 20, y);
-    y += 8;
+export function buildAnswerKeyDom(
+  paper: QpgPaper,
+  indices: number[],
+  continuation = false,
+): HTMLElement {
+  const layout = qpgLayoutOf(paper.setup);
+  const root = document.createElement('div');
+  Object.assign(root.style, {
+    width: `${QPG_PAPER_DOM_WIDTH}px`, background: '#ffffff', color: '#111111',
+    fontFamily: layout.font === 'serif' ? SERIF_STACK : layout.font === 'sans' ? SANS_STACK : FONT_STACK,
+    padding: '40px 44px', boxSizing: 'border-box', position: 'relative',
+  } as Partial<CSSStyleDeclaration>);
+  root.appendChild(el('div', continuation ? 'Answer Key (continued)' : 'Answer Key', {
+    fontSize: '20px', fontWeight: '700', textAlign: 'center', marginBottom: '8px',
+  }));
+  root.appendChild(el('div', paper.setup.title, {
+    fontSize: '13px', textAlign: 'center', marginBottom: '18px',
+  }));
+  const grid = document.createElement('div');
+  Object.assign(grid.style, {
+    display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px 24px',
+    fontSize: layout.fontSize === 'large' ? '16px' : layout.fontSize === 'small' ? '12.5px' : '14px',
+  } as Partial<CSSStyleDeclaration>);
+  indices.forEach((i) => {
+    const q = paper.questions[i];
+    if (q?.correctLetter) grid.appendChild(el('div', `${i + 1}. ${layout.optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(layout, q.correctLetter)}`, {}));
   });
+  root.appendChild(grid);
+  root.appendChild(el('div', QPG_BORDER_CREDIT, {
+    fontSize: '12px', fontWeight: '700', textAlign: 'center', marginTop: '22px',
+  }));
+  return root;
 }
 
+export async function renderAnswerKeyCanvases(paper: QpgPaper): Promise<HTMLCanvasElement[]> {
+  const indices = paper.questions
+    .map((_q, i) => i)
+    .filter((i) => paper.questions[i].type === 'mcq' && paper.questions[i].correctLetter);
+  if (indices.length === 0) return [];
+  const host = document.createElement('div');
+  Object.assign(host.style, { position: 'fixed', left: '-10000px', top: '0', zIndex: '-1' } as Partial<CSSStyleDeclaration>);
+  document.body.appendChild(host);
+  try {
+    const chunks: number[][] = [];
+    for (let i = 0; i < indices.length; i += 80) chunks.push(indices.slice(i, i + 80));
+    const { default: html2canvas } = await import('html2canvas');
+    const canvases: HTMLCanvasElement[] = [];
+    for (let i = 0; i < chunks.length; i++) {
+      const dom = buildAnswerKeyDom(paper, chunks[i], i > 0);
+      host.appendChild(dom);
+      canvases.push(await html2canvas(dom, { scale: 2, backgroundColor: '#ffffff' }));
+      host.removeChild(dom);
+    }
+    return canvases;
+  } finally {
+    host.remove();
+  }
+}
+
+/** The Answer Key is canvas-rendered pages of the SAME Pro PDF
+ *  (11 Dec 2026): paper pages first, then OMR, then the key — one
+ *  file, never a separate key download. Canvas rendering (not jsPDF
+ *  text) so Bangla option labels (ক/খ/গ/ঘ) render correctly;
+ *  paginated 80 entries per page in renderAnswerKeyCanvases. */
 function safeFileName(paper: QpgPaper, suffix: string): string {
   const base = paper.setup.title.replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40) || 'question-paper';
   return `${base}-${suffix}.pdf`;
@@ -893,20 +955,59 @@ function safeFileName(paper: QpgPaper, suffix: string): string {
 /** Free download — watermarked rasterized PDF. The only download the
  *  MVP performs. The OMR Bubble Sheet, when attached, is watermarked
  *  exactly like the paper (tier rule, owner 25 Nov 09:43). */
-export async function downloadWatermarkedPaperPdf(
+export interface PreparedQpgPdf {
+  blob: Blob;
+  fileName: string;
+}
+
+export function savePreparedQpgPdf(prepared: PreparedQpgPdf): void {
+  const url = URL.createObjectURL(prepared.blob);
+  try {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = prepared.fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
+async function canvasesToPreparedPdf(
+  canvases: HTMLCanvasElement[],
+  fileName: string,
+): Promise<PreparedQpgPdf> {
+  const { jsPDF } = await import('jspdf');
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+  addCanvasPagesToPdf(pdf, canvases);
+  return { blob: pdf.output('blob'), fileName };
+}
+
+/** Build the free PDF WITHOUT saving it, so the dialog can record
+ *  quota only after generation has actually succeeded. */
+export async function prepareWatermarkedPaperPdf(
   paper: QpgPaper,
   opts: { includeOmrSheet?: boolean; userLabel?: string } = {},
-): Promise<void> {
+): Promise<PreparedQpgPdf> {
   const pages = await renderPaperCanvases(paper, {
     watermarked: true,
     userLabel: opts.userLabel,
     showPageNumbers: paper.setup.pageNumbers ?? false,
+    applyLayout: false,
   });
   const extra: HTMLCanvasElement[] = [];
   if (opts.includeOmrSheet) {
     extra.push(...(await renderOmrSheetCanvases(paper, { watermarked: true, userLabel: opts.userLabel })));
   }
-  await canvasPagesToPdf([...pages, ...extra], safeFileName(paper, 'free-watermarked'));
+  return canvasesToPreparedPdf([...pages, ...extra], safeFileName(paper, 'free-watermarked'));
+}
+
+export async function downloadWatermarkedPaperPdf(
+  paper: QpgPaper,
+  opts: { includeOmrSheet?: boolean; userLabel?: string } = {},
+): Promise<void> {
+  savePreparedQpgPdf(await prepareWatermarkedPaperPdf(paper, opts));
 }
 
 /** Clean Pro export — watermark-free, optional custom logo + Answer
@@ -935,11 +1036,8 @@ export async function downloadCleanPaperPdf(
   if (opts.includeOmrSheet) {
     extra.push(...(await renderOmrSheetCanvases(paper)));
   }
-  const { jsPDF } = await import('jspdf');
-  const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-  addCanvasPagesToPdf(pdf, [...pages, ...extra]);
-  if (opts.includeAnswerKey) {
-    addAnswerKeyPagesToPdf(pdf, paper);
-  }
-  pdf.save(safeFileName(paper, 'pro-clean'));
+  const keyPages = opts.includeAnswerKey ? await renderAnswerKeyCanvases(paper) : [];
+  savePreparedQpgPdf(
+    await canvasesToPreparedPdf([...pages, ...extra, ...keyPages], safeFileName(paper, 'pro-clean')),
+  );
 }

@@ -42,6 +42,7 @@ import { savePaperForSmartboard } from '../lib/qpgSmartboard';
 import {
   QPG_CHEAPEST_ANNUAL_BDT,
   QPG_COGNITIVE_OPTIONS,
+  QPG_DEFAULT_LAYOUT,
   QPG_COMBINED_PAPERS,
   QPG_FREE_MONTHLY_LIMIT,
   QPG_NATURE_OPTIONS,
@@ -65,6 +66,7 @@ import {
   qpgCombinedPaperReady,
   qpgCombinedSectionAvailable,
   qpgDefaultSectionHeading,
+  qpgLayoutOf,
   qpgModelSectionQuestions,
   qpgModelTests,
   qpgMultiSectionTotalMarks,
@@ -79,6 +81,7 @@ import {
   selectQpgQuestions,
   QPG_PENDING_TRACK3_EXAMS,
   type QpgChapter,
+  type QpgLayoutOptions,
   type QpgCognitiveLevel,
   type QpgModelTest,
   type QpgPaper,
@@ -256,6 +259,14 @@ export default function QuestionPaperGeneratorPage() {
   // edits stored per question id; the paper renders the edited text.
   const [edits, setEdits] = useState<Record<string, QpgQuestion>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Teacher's own questions for THIS paper only (Phase 2, 11 Dec 2026):
+  // never added to the bank, marked শিক্ষক-সম্পাদিত, kept in memory.
+  const [customQuestions, setCustomQuestions] = useState<QpgQuestion[]>([]);
+  const [customText, setCustomText] = useState('');
+  const [customOptions, setCustomOptions] = useState(['', '', '', '']);
+  const [customCorrect, setCustomCorrect] = useState<'A' | 'B' | 'C' | 'D'>('A');
+  const [customSectionId, setCustomSectionId] = useState('');
+  const [customError, setCustomError] = useState('');
   // Per-question Replace (A-Z parity): which selected question is
   // picking a replacement right now.
   const [replacingId, setReplacingId] = useState<string | null>(null);
@@ -307,6 +318,24 @@ export default function QuestionPaperGeneratorPage() {
   const [previewBusy, setPreviewBusy] = useState(false);
   const [previewError, setPreviewError] = useState('');
   const [showDownload, setShowDownload] = useState(false);
+  // Online exam mode (Phase 3, 11 Dec 2026): the generated paper as a
+  // timed on-screen MCQ exam with instant result + explanations.
+  // Local only — no Firestore, no share link (that needs a collection
+  // + rules decision). CQ questions show as written work, unscored.
+  const [examOpen, setExamOpen] = useState(false);
+  const [examAnswers, setExamAnswers] = useState<Record<string, string>>({});
+  const [examSubmitted, setExamSubmitted] = useState(false);
+  const [examSecondsLeft, setExamSecondsLeft] = useState(0);
+  useEffect(() => {
+    if (!examOpen || examSubmitted || examSecondsLeft <= 0) return;
+    const t = window.setTimeout(() => setExamSecondsLeft((v) => Math.max(0, v - 1)), 1000);
+    return () => window.clearTimeout(t);
+  }, [examOpen, examSubmitted, examSecondsLeft]);
+  useEffect(() => {
+    if (examOpen && !examSubmitted && examSecondsLeft === 0 && paper) {
+      setExamSubmitted(true);
+    }
+  }, [examOpen, examSubmitted, examSecondsLeft, paper]);
 
   // --- Smart Generation Progress Screen (UX feature, sprint 27 Nov
   // --- 2026): label is 'Smart Engine', NEVER 'AI' (owner decision
@@ -631,6 +660,9 @@ export default function QuestionPaperGeneratorPage() {
   }, [stream, jobExam, jobSubject, jobCount, jobAvailable.length, subjectLabel, classLabel, selectedQuestionsKey, setCode, seed, level, term, examKind, qType]);
 
   const setup: QpgPaperSetup = { ...defaultSetup, ...overrides };
+  const layout = qpgLayoutOf(setup);
+  const setLayout = (patch: Partial<QpgLayoutOptions>) =>
+    setOverride('layout', { ...layout, ...patch });
 
   /** Standard Checker (A-Z parity): every section must have enough
    *  verified questions for a balanced paper, and the declared full
@@ -898,12 +930,14 @@ export default function QuestionPaperGeneratorPage() {
 
   /** The verified pool the current paper draws extras from — the
    *  academic chapter pool, or the Job subject pool for Track 3. */
-  const paperPool =
-    stream === 'job_admission'
+  const paperPool = [
+    ...(stream === 'job_admission'
       ? jobAvailable
       : bundlePool.length > 0
         ? bundlePool
-        : availableQuestions;
+        : availableQuestions),
+    ...customQuestions,
+  ];
 
   /** Whether the current chapter selection is ONLY the owner-verified
    *  BCS English batch (29 Nov 2026): chapter-picker / question-picker
@@ -969,6 +1003,50 @@ export default function QuestionPaperGeneratorPage() {
       },
       nextSections,
     );
+  };
+
+  const addCustomQuestion = () => {
+    const text = customText.trim();
+    const options = customOptions.map((o) => o.trim());
+    if (!text || options.some((o) => !o)) {
+      setCustomError('প্রশ্ন ও চারটি অপশনই লিখুন।');
+      return;
+    }
+    const sectionId = customSectionId || editorSections[0]?.id;
+    if (!sectionId) return;
+    const q: QpgQuestion = {
+      id: `teacher-custom-${Date.now().toString(36)}`,
+      chapterId: chapterIds[0] ?? 'teacher-custom',
+      chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
+      topicId: 'teacher-custom',
+      topicNameBn: 'নিজের প্রশ্ন',
+      topicNameEn: 'Teacher question',
+      type: 'mcq',
+      difficulty: 'unspecified',
+      verified: true,
+      source: 'teacher-custom',
+      cognitiveLevel: 'unspecified',
+      nature: 'unspecified',
+      edited: true,
+      questionText: text,
+      options: options.map((o, i) => ({
+        letter: (['A', 'B', 'C', 'D'] as const)[i],
+        text: o,
+      })),
+      correctLetter: customCorrect,
+      explanation: '',
+      sourceNote: 'Teacher-added question for this paper only.',
+      marks: 1,
+    };
+    setCustomQuestions((prev) => [...prev, q]);
+    setEditorSections((prev) =>
+      prev.map((sec) =>
+        sec.id === sectionId ? { ...sec, questionIds: [...sec.questionIds, q.id] } : sec,
+      ),
+    );
+    setCustomText('');
+    setCustomOptions(['', '', '', '']);
+    setCustomError('');
   };
 
   /** Extras of one section type — verified questions of that type
@@ -1049,7 +1127,7 @@ export default function QuestionPaperGeneratorPage() {
       <AlertBox tone="info">
         অনুশীলন প্রশ্ন: MCQ (BCS ইংরেজি + একাডেমিক, Class 6–12) ও সৃজনশীল (CQ) প্রশ্ন
         (Class 9–12)। Class 6–8 + মাদ্রাসার বই সংগ্রহ চলছে; অধ্যায়ভিত্তিক প্রশ্ন এখানে
-        যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন (বোর্ড প্রশ্ন নয়)।{' '}
+        যোগ হবে। একাডেমিক প্রশ্নগুলো NCTB পাঠভিত্তিক অনুশীলন প্রশ্ন।{' '}
         <Link to="/jobs/bcs/practice/english">BCS প্রশ্ন দেখুন</Link>
       </AlertBox>
       <p style={{ fontSize: 13, color: '#555', margin: '12px 0 4px' }}>
@@ -1804,17 +1882,71 @@ export default function QuestionPaperGeneratorPage() {
                               onChange={(e) =>
                                 setEdits((prev) => ({
                                   ...prev,
-                                  [q.id]: { ...shown, questionText: e.target.value, edited: true },
+                                  [q.id]: { ...shown, questionText: e.target.value, stimulus: isCqQuestion(shown) ? e.target.value : shown.stimulus, edited: true },
                                 }))
                               }
                               style={fieldStyle()}
                             />
                           </label>
                           {isCqQuestion(shown) ? (
-                            <p style={{ fontSize: 12, color: '#666', margin: '6px 0 0' }}>
-                              সৃজনশীল প্রশ্নের উদ্দীপক (উপরের “প্রশ্ন” ঘর) সম্পাদনা করা যায়। ক/খ/গ/ঘ অংশের
-                              ইনলাইন সম্পাদনা এখনো নেই — অংশ বদলাতে প্রশ্নটি বদলে নিন।
-                            </p>
+                            (shown.parts ?? []).map((part, pi) => (
+                              <div key={part.label} style={{ display: 'flex', gap: 8, alignItems: 'end', marginTop: 6 }}>
+                                <label style={{ fontSize: 13, flex: 1 }}>
+                                  অংশ {part.label}
+                                  <input
+                                    type="text"
+                                    value={part.question}
+                                    onChange={(e) =>
+                                      setEdits((prev) => {
+                                        const nextParts = (shown.parts ?? []).map((pp, j) =>
+                                          j === pi ? { ...pp, question: e.target.value } : pp,
+                                        );
+                                        return {
+                                          ...prev,
+                                          [q.id]: {
+                                            ...shown,
+                                            questionText: shown.questionText,
+                                            stimulus: shown.questionText,
+                                            parts: nextParts,
+                                            marks: nextParts.reduce((sum, pp) => sum + pp.marks, 0),
+                                            edited: true,
+                                          },
+                                        };
+                                      })
+                                    }
+                                    style={fieldStyle()}
+                                  />
+                                </label>
+                                <label style={{ fontSize: 13, width: 92 }}>
+                                  নম্বর
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    max={20}
+                                    value={part.marks}
+                                    onChange={(e) => {
+                                      const marks = Math.max(1, Math.min(20, Number(e.target.value) || 1));
+                                      setEdits((prev) => {
+                                        const nextParts = (shown.parts ?? []).map((pp, j) =>
+                                          j === pi ? { ...pp, marks } : pp,
+                                        );
+                                        return {
+                                          ...prev,
+                                          [q.id]: {
+                                            ...shown,
+                                            stimulus: shown.questionText,
+                                            parts: nextParts,
+                                            marks: nextParts.reduce((sum, pp) => sum + pp.marks, 0),
+                                            edited: true,
+                                          },
+                                        };
+                                      });
+                                    }}
+                                    style={fieldStyle()}
+                                  />
+                                </label>
+                              </div>
+                            ))
                           ) : (
                             (shown.options ?? []).map((o, oi) => (
                             <label key={o.letter} style={{ fontSize: 13, display: 'block', marginTop: 6 }}>
@@ -2002,7 +2134,7 @@ export default function QuestionPaperGeneratorPage() {
           <p style={{ fontSize: 12, color: '#666', margin: '-6px 0 12px' }}>
             টেমপ্লেট শুধু শিরোনাম, নির্দেশনা ও বিভাগের শিরোনাম বসিয়ে দেয় — সব ঘর পরে বদলানো যায়।
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="qpg-grid2">
             <label style={{ fontSize: 13 }}>
               পরীক্ষার শিরোনাম
               <input
@@ -2175,53 +2307,98 @@ export default function QuestionPaperGeneratorPage() {
               ড্রাফট মুছে ফেলুন
             </Button>
           </p>
-          <fieldset disabled style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginTop: 12 }}>
-            <legend style={{ fontSize: 13, fontWeight: 700 }}>লেআউট (Pro — তালাবদ্ধ) 🔒</legend>
+          <fieldset
+            disabled={!proStatus.proUnlocked}
+            style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginTop: 12 }}
+          >
+            <legend style={{ fontSize: 13, fontWeight: 700 }}>
+              লেআউট (Pro{proStatus.proUnlocked ? ' — চালু' : ' — তালাবদ্ধ'}) {proStatus.proUnlocked ? '' : '🔒'}
+            </legend>
             <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
-              ফন্ট, কলাম, স্পেসিং ও ডিভাইডার Pro-তে — পেপারের লেখা (উপরের ঘরগুলো) ফ্রি, দেখতে কেমন হবে তা
-              Pro।
+              {proStatus.proUnlocked
+                ? 'ফন্ট, কলাম, স্পেসিং ও ডিভাইডার বদলালে প্রিভিউ ও পরিষ্কার Pro PDF/DOCX-এ তা আসবে। ফ্রি জলছাপযুক্ত PDF-এ সবসময় সাধারণ লেআউট থাকবে।'
+                : 'ফন্ট, কলাম, স্পেসিং ও ডিভাইডার Pro-তে — পেপারের লেখা (উপরের ঘরগুলো) ফ্রি, দেখতে কেমন হবে তা Pro।'}
             </p>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               <label style={{ fontSize: 13 }}>
                 কলাম
-                <select style={fieldStyle()}>
-                  <option>১ কলাম</option>
-                  <option>২ কলাম</option>
+                <select
+                  value={layout.columns}
+                  onChange={(e) => setLayout({ columns: Number(e.target.value) as 1 | 2 })}
+                  style={fieldStyle()}
+                >
+                  <option value={1}>১ কলাম</option>
+                  <option value={2}>২ কলাম</option>
                 </select>
               </label>
               <label style={{ fontSize: 13 }}>
                 কলাম ডিভাইডার
-                <select style={fieldStyle()}>
-                  <option>লাইন</option>
-                  <option>ডাবল লাইন</option>
-                  <option>নেই</option>
+                <select
+                  value={layout.dividerStyle}
+                  onChange={(e) => setLayout({ dividerStyle: e.target.value as QpgLayoutOptions['dividerStyle'] })}
+                  style={fieldStyle()}
+                >
+                  <option value="line">লাইন</option>
+                  <option value="double">ডাবল লাইন</option>
+                  <option value="none">নেই</option>
                 </select>
               </label>
               <label style={{ fontSize: 13 }}>
                 ফন্ট
-                <select style={fieldStyle()}>
-                  <option>ডিফল্ট</option>
-                  <option>Serif</option>
-                  <option>Sans</option>
+                <select
+                  value={layout.font}
+                  onChange={(e) => setLayout({ font: e.target.value as QpgLayoutOptions['font'] })}
+                  style={fieldStyle()}
+                >
+                  <option value="default">ডিফল্ট</option>
+                  <option value="serif">Serif</option>
+                  <option value="sans">Sans</option>
                 </select>
               </label>
               <label style={{ fontSize: 13 }}>
                 ফন্ট সাইজ
-                <select style={fieldStyle()}>
-                  <option>সাধারণ</option>
-                  <option>বড়</option>
-                  <option>ছোট</option>
+                <select
+                  value={layout.fontSize}
+                  onChange={(e) => setLayout({ fontSize: e.target.value as QpgLayoutOptions['fontSize'] })}
+                  style={fieldStyle()}
+                >
+                  <option value="normal">সাধারণ</option>
+                  <option value="large">বড়</option>
+                  <option value="small">ছোট</option>
+                </select>
+              </label>
+              <label style={{ fontSize: 13 }}>
+                স্পেসিং
+                <select
+                  value={layout.spacing}
+                  onChange={(e) => setLayout({ spacing: e.target.value as QpgLayoutOptions['spacing'] })}
+                  style={fieldStyle()}
+                >
+                  <option value="compact">ঘন</option>
+                  <option value="normal">সাধারণ</option>
+                  <option value="relaxed">ফাঁকা</option>
                 </select>
               </label>
               <label style={{ fontSize: 13 }}>
                 প্রশ্ন / অপশন স্টাইল
-                <select style={fieldStyle()}>
-                  <option>ডিফল্ট (A B C D)</option>
-                  <option>ক খ গ ঘ</option>
-                  <option>বন্ধনীসহ (ক) (খ) (গ) (ঘ)</option>
+                <select
+                  value={layout.optionStyle}
+                  onChange={(e) => setLayout({ optionStyle: e.target.value as QpgLayoutOptions['optionStyle'] })}
+                  style={fieldStyle()}
+                >
+                  <option value="latin">ডিফল্ট (A B C D)</option>
+                  <option value="bangla">ক খ গ ঘ</option>
+                  <option value="bangla-paren">বন্ধনীসহ (ক) (খ) (গ) (ঘ)</option>
                 </select>
               </label>
             </div>
+            {proStatus.proUnlocked ? (
+              <div style={{ marginTop: 10 }}>
+                <Button variant="outline" size="sm" onClick={() => setOverride('layout', QPG_DEFAULT_LAYOUT)}>
+                  লেআউট ডিফল্টে ফেরান
+                </Button>
+              </div>
+            ) : null}
           </fieldset>
           <label style={{ fontSize: 13, display: 'block', marginTop: 12 }}>
             নির্দেশনা
@@ -2302,10 +2479,10 @@ export default function QuestionPaperGeneratorPage() {
           path also paginates between questions, never mid-question) */}
       {paper !== null ? (
         <Card style={{ marginBottom: 16 }} className="qpg-print-area">
-          <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>
+          <h2 className="qpg-no-print" style={{ margin: '0 0 8px', fontSize: 16 }}>
             ৮. প্রিভিউ (সুরক্ষিত — পুরো পেপার) ও ডাউনলোড
           </h2>
-          <p style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
+          <p className="qpg-no-print" style={{ fontSize: 13, color: '#555', margin: '0 0 10px' }}>
             {paper.setup.title} — {paper.questions.length}টি প্রশ্ন • পূর্ণমান {paper.setup.totalMarks} •{' '}
             {paper.setup.timeMinutes} মিনিট • {paper.patternLabelBn}
           </p>
@@ -2314,7 +2491,7 @@ export default function QuestionPaperGeneratorPage() {
               the paper is a list of sections — each with its own
               heading, type, marks and answer-count. All edits below
               are staged and applied together by "প্রয়োগ করুন". */}
-          <div style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+          <div className="qpg-no-print" style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginBottom: 12 }}>
             <h3 style={{ margin: '0 0 4px', fontSize: 15 }}>
               মানবণ্টন সম্পাদক — পেপার তৈরি হওয়ার পরেও বদলানো যায়
             </h3>
@@ -2324,7 +2501,7 @@ export default function QuestionPaperGeneratorPage() {
               (বিভাগের প্রশ্ন × প্রতি প্রশ্নের নম্বর)। প্রশ্ন যোগ করা যায় শুধু {stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} অতিরিক্ত প্রশ্ন থেকে।
               নিচের সব পরিবর্তন “প্রয়োগ করুন” চাপলে পেপারে আসবে।
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div className="qpg-grid2">
               <label style={{ fontSize: 13 }}>
                 পরীক্ষার শিরোনাম
                 <input
@@ -2383,7 +2560,7 @@ export default function QuestionPaperGeneratorPage() {
                       </Button>
                     ) : null}
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                  <div className="qpg-grid2">
                     <label style={{ fontSize: 13 }}>
                       বিভাগের শিরোনাম
                       <input
@@ -2455,7 +2632,7 @@ export default function QuestionPaperGeneratorPage() {
                         : `এই ধরনের ${stream === 'job_admission' ? 'চাকরি ও ভর্তি' : 'অনুশীলন'} প্রশ্ন এখনো তৈরি হয়নি।`}
                     </p>
                   ) : null}
-                  {secQuestions.map((q) => {
+                  {secQuestions.map((q, qi) => {
                     const shown = applyEdits(q);
                     const globalIndex = paper.questions.findIndex((x) => x.id === q.id) + 1;
                     return (
@@ -2479,6 +2656,30 @@ export default function QuestionPaperGeneratorPage() {
                             }}
                           >
                             {paperReplacingId === q.id ? 'বদলানো বাতিল' : 'বদলান'}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={qi === 0}
+                            onClick={() => {
+                              const ids = [...sec.questionIds];
+                              [ids[qi - 1], ids[qi]] = [ids[qi], ids[qi - 1]];
+                              updateEditorSection(sec.id, { questionIds: ids });
+                            }}
+                          >
+                            ↑ উপরে
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={qi >= sec.questionIds.length - 1}
+                            onClick={() => {
+                              const ids = [...sec.questionIds];
+                              [ids[qi + 1], ids[qi]] = [ids[qi], ids[qi + 1]];
+                              updateEditorSection(sec.id, { questionIds: ids });
+                            }}
+                          >
+                            ↓ নিচে
                           </Button>
                           <Button
                             variant="ghost"
@@ -2576,6 +2777,54 @@ export default function QuestionPaperGeneratorPage() {
               );
             })}
 
+            <div style={{ border: '1px solid #ccc', borderRadius: 8, padding: 10, marginBottom: 10 }}>
+              <h4 style={{ margin: '0 0 6px', fontSize: 14 }}>নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)</h4>
+              <label style={{ fontSize: 13, display: 'block' }}>
+                প্রশ্ন
+                <input type="text" value={customText} onChange={(e) => setCustomText(e.target.value)} style={fieldStyle()} />
+              </label>
+              <div className="qpg-grid2" style={{ marginTop: 8 }}>
+                {customOptions.map((o, i) => (
+                  <label key={i} style={{ fontSize: 13 }}>
+                    অপশন {['A', 'B', 'C', 'D'][i]}
+                    <input
+                      type="text"
+                      value={o}
+                      onChange={(e) =>
+                        setCustomOptions((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))
+                      }
+                      style={fieldStyle()}
+                    />
+                  </label>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+                <label style={{ fontSize: 13 }}>
+                  সঠিক উত্তর
+                  <select value={customCorrect} onChange={(e) => setCustomCorrect(e.target.value as 'A' | 'B' | 'C' | 'D')} style={fieldStyle()}>
+                    {(['A', 'B', 'C', 'D'] as const).map((l) => (
+                      <option key={l} value={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
+                <label style={{ fontSize: 13 }}>
+                  বিভাগ
+                  <select value={customSectionId || editorSections[0]?.id || ''} onChange={(e) => setCustomSectionId(e.target.value)} style={fieldStyle()}>
+                    {editorSections.map((sec, i) => (
+                      <option key={sec.id} value={sec.id}>বিভাগ {i + 1}: {sec.headingBn}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {customError ? <p style={{ fontSize: 13, color: 'var(--danger, #b00020)' }}>{customError}</p> : null}
+              <div style={{ marginTop: 8 }}>
+                <Button variant="outline" onClick={addCustomQuestion}>প্রশ্নটি যোগ করুন</Button>
+                <span style={{ fontSize: 12, color: '#666', marginLeft: 8 }}>
+                  যোগ করার পর “প্রয়োগ করুন” চাপলে প্রিভিউতে আসবে। এটি প্রশ্ন ব্যাংকে যাবে না।
+                </span>
+              </div>
+            </div>
+
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <Button variant="outline" onClick={addEditorSection}>
                 + বিভাগ যোগ করুন
@@ -2584,8 +2833,12 @@ export default function QuestionPaperGeneratorPage() {
             </div>
           </div>
 
-          {previewBusy ? <p style={{ fontSize: 13 }}>প্রিভিউ তৈরি হচ্ছে…</p> : null}
-          {previewError ? <AlertBox tone="error">{previewError}</AlertBox> : null}
+          {previewBusy ? <p className="qpg-no-print" style={{ fontSize: 13 }}>প্রিভিউ তৈরি হচ্ছে…</p> : null}
+          {previewError ? (
+            <div className="qpg-no-print">
+              <AlertBox tone="error">{previewError}</AlertBox>
+            </div>
+          ) : null}
           {previewUrls.length > 0 ? (
             <ProtectedContentWrapper userLabel={userLabel}>
               {previewUrls.map((url, i) => (
@@ -2600,7 +2853,7 @@ export default function QuestionPaperGeneratorPage() {
               ))}
             </ProtectedContentWrapper>
           ) : null}
-          <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="qpg-no-print" style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button onClick={() => setShowDownload(true)}>Generate Question Paper — ডাউনলোডের অপশন দেখুন</Button>
             <Button
               variant="outline"
@@ -2611,6 +2864,17 @@ export default function QuestionPaperGeneratorPage() {
               }}
             >
               Smartboard-এ খুলুন
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setExamAnswers({});
+                setExamSubmitted(false);
+                setExamSecondsLeft(Math.max(60, paper.setup.timeMinutes * 60));
+                setExamOpen(true);
+              }}
+            >
+              অনলাইন পরীক্ষা চালু করুন
             </Button>
             <Button variant="outline" onClick={() => window.print()}>
               প্রিন্ট করুন (পুরো পেপার — সব {paper.questions.length}টি প্রশ্ন)
@@ -2625,6 +2889,59 @@ export default function QuestionPaperGeneratorPage() {
               আবার সাজান
             </Button>
           </div>
+          {examOpen ? (
+            <div className="qpg-no-print" style={{ border: '2px solid #0a3d2c', borderRadius: 10, padding: 14, marginTop: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <h3 style={{ margin: 0, fontSize: 16 }}>অনলাইন পরীক্ষা — {paper.setup.title}</h3>
+                <strong>
+                  বাকি সময়: {Math.floor(examSecondsLeft / 60)}:{String(examSecondsLeft % 60).padStart(2, '0')}
+                </strong>
+              </div>
+              {paper.questions.map((q, i) => (
+                <div key={q.id} style={{ borderTop: '1px solid #eee', padding: '10px 0' }}>
+                  <p style={{ margin: '0 0 6px', fontSize: 14 }}>
+                    <strong>{i + 1}.</strong> {q.questionText}
+                  </p>
+                  {q.type === 'mcq' ? (
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      {(q.options ?? []).map((o) => (
+                        <label key={o.letter} style={{ fontSize: 14 }}>
+                          <input
+                            type="radio"
+                            name={`exam-${q.id}`}
+                            checked={examAnswers[q.id] === o.letter}
+                            disabled={examSubmitted}
+                            onChange={() => setExamAnswers((prev) => ({ ...prev, [q.id]: o.letter }))}
+                          />{' '}
+                          ({o.letter}) {o.text}
+                          {examSubmitted && q.correctLetter === o.letter ? ' ✓ সঠিক' : ''}
+                          {examSubmitted && examAnswers[q.id] === o.letter && q.correctLetter !== o.letter ? ' ✗' : ''}
+                        </label>
+                      ))}
+                    </div>
+                  ) : (
+                    <p style={{ fontSize: 13, color: '#555', margin: 0 }}>
+                      লিখিত প্রশ্ন — খাতায় উত্তর লিখুন; স্বয়ংক্রিয় নম্বর দেওয়া হয় না।
+                      {(q.parts ?? []).map((part) => ` ${part.label}. ${part.question} (${part.marks})`).join('')}
+                    </p>
+                  )}
+                  {examSubmitted && q.explanation ? (
+                    <p style={{ fontSize: 13, margin: '6px 0 0' }}>ব্যাখ্যা: {q.explanation}</p>
+                  ) : null}
+                </div>
+              ))}
+              {examSubmitted ? (
+                <AlertBox tone="ok">
+                  ফলাফল: MCQ-তে সঠিক{' '}
+                  {paper.questions.filter((q) => q.type === 'mcq' && examAnswers[q.id] === q.correctLetter).length} /{' '}
+                  {paper.questions.filter((q) => q.type === 'mcq').length}টি।
+                </AlertBox>
+              ) : (
+                <Button onClick={() => setExamSubmitted(true)}>উত্তর জমা দিন</Button>
+              )}{' '}
+              <Button variant="ghost" onClick={() => setExamOpen(false)}>পরীক্ষা বন্ধ করুন</Button>
+            </div>
+          ) : null}
           <div className="qpg-print-footer">
             Powered by Eduvelto.com — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম
           </div>

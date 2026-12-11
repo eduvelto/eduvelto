@@ -74,7 +74,7 @@ import {
   recordQpgFreeDownload,
   submitQpgProOrder,
 } from '../lib/qpgFirestore';
-import { downloadCleanPaperPdf, downloadWatermarkedPaperPdf } from '../lib/questionPaperPdf';
+import { downloadCleanPaperPdf, prepareWatermarkedPaperPdf, savePreparedQpgPdf } from '../lib/questionPaperPdf';
 import { downloadCleanPaperDocx } from '../lib/questionPaperDocx';
 import { compressLogoToDataUrl } from '../lib/questionPaperLogo';
 
@@ -183,9 +183,17 @@ export function QuestionPaperDownloadDialog(props: {
     setFreeError('');
     setDownloading(true);
     try {
-      // The demo counter returns { allowed, usage }; the Firestore
-      // counter returns { allowed, used, remaining, limit } — both
-      // are normalised to the same shape here.
+      if (usage.remaining <= 0) {
+        setFreeError(`এই মাসের ${usage.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
+        return;
+      }
+      // Prepare the PDF first (11 Dec 2026 fix): quota is recorded
+      // only after generation succeeds, so a failed render never
+      // burns one of the teacher's 3 free papers.
+      const prepared = await prepareWatermarkedPaperPdf(props.paper, {
+        includeOmrSheet: props.includeOmrSheet,
+        userLabel: props.uid,
+      });
       let rec: { allowed: boolean; used: number; remaining: number; limit: number };
       if (isGuest || !db) {
         const demo = recordDemoFreeDownload(props.uid);
@@ -195,8 +203,6 @@ export function QuestionPaperDownloadDialog(props: {
           rec = await recordQpgFreeDownload(db, props.uid);
           setUsageSource('firestore');
         } catch {
-          // Rules not deployed yet — the local counter enforces the
-          // quota instead (labelled "ডেমো কোটা, স্থানীয়").
           const demo = recordDemoFreeDownload(props.uid);
           rec = { allowed: demo.allowed, used: demo.usage.used, remaining: demo.usage.remaining, limit: demo.usage.limit };
           setUsageSource('demo');
@@ -207,10 +213,7 @@ export function QuestionPaperDownloadDialog(props: {
         setFreeError(`এই মাসের ${rec.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
         return;
       }
-      await downloadWatermarkedPaperPdf(props.paper, {
-        includeOmrSheet: props.includeOmrSheet,
-        userLabel: props.uid,
-      });
+      savePreparedQpgPdf(prepared);
       setUsage({ used: rec.used, limit: rec.limit, remaining: rec.remaining });
       setFreeDone(true);
     } catch (err) {

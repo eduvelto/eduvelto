@@ -22,6 +22,19 @@
   display: none;
 }
 
+/* Two-column setup/editor grids collapse on phones (11 Dec 2026):
+ * inline 1fr/1fr squeezed Bangla labels at 390px. */
+.qpg-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .qpg-grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Never split a question across pages — print path as well as PDF.
  * Applies to the paper DOM blocks (where a real DOM paper prints)
  * and to each preview page image (one A4 page per image). Section
@@ -98,8 +111,11 @@
     color: #333;
   }
 
-  /* Buttons never print. */
-  .qpg-print-area button {
+  /* Buttons and every editor/control block never print (11 Dec 2026:
+   * the মানবণ্টন editor lives inside .qpg-print-area, so visibility
+   * alone printed its inputs/headings above the paper pages). */
+  .qpg-print-area button,
+  .qpg-print-area .qpg-no-print {
     display: none !important;
   }
 }

@@ -146,7 +146,8 @@ export type QpgQuestionSource =
   | 'repeated-board'
   | 'multiple-schools'
   | 'textbook'
-  | 'guide';
+  | 'guide'
+  | 'teacher-custom';
 
 /** Cognitive level (Bloom-style, Bangla-first). */
 export type QpgCognitiveLevel =
@@ -589,8 +590,8 @@ export function qpgAcademicChaptersFor(classId: string, subjectId: string): QpgC
       subjectId: c.subjectId,
       nameBn: c.name,
       nameEn: c.name,
-      sourceNoteBn: `NCTB ${subjBn} — অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়)।`,
-      sourceNoteEn: `NCTB ${subjEn} — practice questions (lesson-based, not board questions).`,
+      sourceNoteBn: `NCTB ${subjBn} — অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক)।`,
+      sourceNoteEn: `NCTB ${subjEn} — practice questions (lesson-based).`,
       topics,
       verifiedCount: c.questionCount,
       cqVerifiedCount: cq?.questionCount ?? 0,
@@ -607,8 +608,8 @@ export function qpgAcademicChaptersFor(classId: string, subjectId: string): QpgC
       subjectId: cq.subjectId,
       nameBn: cq.name,
       nameEn: cq.name,
-      sourceNoteBn: `NCTB ${subjBn} — সৃজনশীল (CQ) অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক, বোর্ড প্রশ্ন নয়)।`,
-      sourceNoteEn: `NCTB ${subjEn} — Creative (CQ) practice questions (lesson-based, not board questions).`,
+      sourceNoteBn: `NCTB ${subjBn} — সৃজনশীল (CQ) অনুশীলন প্রশ্ন (মূল পাঠভিত্তিক)।`,
+      sourceNoteEn: `NCTB ${subjEn} — Creative (CQ) practice questions (lesson-based).`,
       topics: [
         {
           id: 'cq',
@@ -991,6 +992,10 @@ export interface QpgPaperSetup {
    *  a page-number toggle): when true, every rendered page carries
    *  "পাতা N / মোট" at the bottom. Free, default off. */
   pageNumbers?: boolean;
+  /** Pro layout (completed 11 Dec 2026): chosen in Step 7, honoured
+   *  in the preview and clean Pro PDF/DOCX. The free watermarked PDF
+   *  deliberately strips it back to QPG_DEFAULT_LAYOUT. */
+  layout?: QpgLayoutOptions;
 }
 
 /** One section of a multi-section paper (comparison fixes, 26 Nov
@@ -1083,23 +1088,44 @@ export type QpgSetCode = (typeof QPG_SET_CODES)[number];
 /** Pro-gated layout options — shown LOCKED in the MVP (never free). */
 export interface QpgLayoutOptions {
   font: 'default' | 'serif' | 'sans';
+  fontSize: 'normal' | 'large' | 'small';
+  /** MCQ option columns (the Step 7 “কলাম” control). */
   columns: 1 | 2;
   spacing: 'compact' | 'normal' | 'relaxed';
   dividerStyle: 'line' | 'double' | 'none';
+  optionStyle: 'latin' | 'bangla' | 'bangla-paren';
   /** Custom logo IMAGE upload is Pro; the institution NAME as text is free. */
   customLogoDataUrl: string | null;
   /** One-click separate Answer Key sheet is Pro. */
   includeAnswerKey: boolean;
 }
 
+/** The layout every paper had before Step 7 was wired (11 Dec 2026):
+ *  two option columns, single header rule, A/B/C/D labels. Free
+ *  exports always render with this, whatever Pro layout was chosen. */
 export const QPG_DEFAULT_LAYOUT: QpgLayoutOptions = {
   font: 'default',
-  columns: 1,
+  fontSize: 'normal',
+  columns: 2,
   spacing: 'normal',
   dividerStyle: 'line',
+  optionStyle: 'latin',
   customLogoDataUrl: null,
   includeAnswerKey: false,
 };
+
+/** Merge a possibly-partial stored layout (old drafts) over defaults. */
+export function qpgLayoutOf(setup: QpgPaperSetup): QpgLayoutOptions {
+  return { ...QPG_DEFAULT_LAYOUT, ...(setup.layout ?? {}) };
+}
+
+/** Option label for a layout: A / ক / (ক). Index 0..3. */
+export function qpgOptionLabel(layout: QpgLayoutOptions, letter: string): string {
+  const bangla: Record<string, string> = { A: 'ক', B: 'খ', C: 'গ', D: 'ঘ' };
+  if (layout.optionStyle === 'bangla') return bangla[letter] ?? letter;
+  if (layout.optionStyle === 'bangla-paren') return `(${bangla[letter] ?? letter})`;
+  return `(${letter})`;
+}
 
 export function defaultPaperSetup(args: {
   title: string;

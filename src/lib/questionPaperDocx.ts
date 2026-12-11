@@ -17,7 +17,7 @@
 //
 // ZERO SERVER STORAGE: generation is 100% client-side; the .docx is
 // built in memory and downloaded via a blob URL. No server cost.
-import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgPaperSections, type QpgPaper } from './questionPaper';
+import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgLayoutOf, qpgOptionLabel, qpgPaperSections, type QpgPaper } from './questionPaper';
 
 export interface QpgDocxOptions {
   /** Pro gate — must be true or the export throws. */
@@ -150,7 +150,7 @@ export async function buildPaperDocxDocument(
         }),
       );
       (q.options ?? []).forEach((o) => {
-        children.push(new Paragraph({ text: `(${o.letter}) ${o.text}` }));
+        children.push(new Paragraph({ text: `${qpgOptionLabel(qpgLayoutOf(paper.setup), o.letter)} ${o.text}` }));
       });
     }
     if (section.questionIds.length === 0) {
@@ -167,7 +167,7 @@ export async function buildPaperDocxDocument(
     // numbers stay the paper numbers so the key lines up with the paper.
     paper.questions.forEach((q, i) => {
       if (q.type !== 'mcq' || !q.correctLetter) return;
-      children.push(new Paragraph({ text: `${i + 1}. ${q.correctLetter}` }));
+      children.push(new Paragraph({ text: `${i + 1}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
     });
   }
   children.push(

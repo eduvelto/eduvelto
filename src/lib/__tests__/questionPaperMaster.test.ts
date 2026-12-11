@@ -299,7 +299,7 @@ describe('OMR checking is FREE for everyone (owner 25 Nov 09:43)', () => {
   it('the download dialog passes the sheet choice into the free download', () => {
     expect(DIALOG_SRC).toContain('includeOmrSheet');
     expect(DIALOG_SRC).toContain(
-      'downloadWatermarkedPaperPdf(props.paper, {',
+      'prepareWatermarkedPaperPdf(props.paper, {',
     );
     expect(DIALOG_SRC).toContain('userLabel: props.uid');
     expect(DIALOG_SRC).toContain('OMR যাচাই সম্পূর্ণ ফ্রি');
