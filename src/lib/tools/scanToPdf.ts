@@ -612,13 +612,15 @@ export async function renderWorkingView(
 
 /**
  * The full render pipeline for one page — warp → crop → trim → rotate →
- * erase → enhance — in one canvas pass, returning a JPEG data URL +
- * its dimensions for buildImagesPdf(). Browser-only.
+ * erase → enhance — returning the finished canvas. Browser-only.
+ * processScanImage() (PDF) and the image export (scanExport.ts) share
+ * this one function, so a JPG/PNG export holds exactly the pixels the
+ * PDF would contain. v0.2.8 (audit Phase 1 / S1).
  */
-export async function processScanImage(
+export async function renderScanPageCanvas(
   dataUrl: string,
   edit: ScanEditState = DEFAULT_SCAN_EDIT,
-): Promise<PdfImageInput> {
+): Promise<{ canvas: HTMLCanvasElement; width: number; height: number }> {
   const stage = await buildWorkingCanvas(dataUrl, edit);
 
   // 4. Erase (white-out strokes, working-view coordinates).
@@ -645,9 +647,22 @@ export async function processScanImage(
     stage.ctx.putImageData(imageData as unknown as ImageData, 0, 0);
   }
 
+  return { canvas: stage.canvas, width: stage.width, height: stage.height };
+}
+
+/**
+ * The full render pipeline for one page — warp → crop → trim → rotate →
+ * erase → enhance — in one canvas pass, returning a JPEG data URL +
+ * its dimensions for buildImagesPdf(). Browser-only.
+ */
+export async function processScanImage(
+  dataUrl: string,
+  edit: ScanEditState = DEFAULT_SCAN_EDIT,
+): Promise<PdfImageInput> {
+  const { canvas, width, height } = await renderScanPageCanvas(dataUrl, edit);
   return {
-    dataUrl: stage.canvas.toDataURL('image/jpeg', 0.92),
-    width: stage.width,
-    height: stage.height,
+    dataUrl: canvas.toDataURL('image/jpeg', 0.92),
+    width,
+    height,
   };
 }

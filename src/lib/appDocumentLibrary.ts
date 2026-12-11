@@ -20,17 +20,18 @@ export const SCANNER_DB_VERSION = 1;
 export interface ScannedDocument {
   /** Unique id (timestamp + random). */
   id: string;
-  /** File name as saved, e.g. "scan.pdf". */
+  /** File name as saved, e.g. "scan.pdf" or "scan-page-1.jpg". */
   name: string;
   /** Size in bytes. */
   size: number;
-  /** MIME type — always "application/pdf" for scanner exports. */
+  /** MIME type — "application/pdf" for scanner exports, image/zip for the rest. */
   type: string;
   /** ISO date-time of the export. */
   createdAt: string;
-  /** Where the file came from — only 'scan' exists in v0.2.7. */
-  source: 'scan';
-  /** The PDF bytes. */
+  /** Where the file came from — 'scan' (v0.2.7) / 'image' (scanner
+   *  image export, v0.2.8) / 'design' (Edu Studio export, v0.2.8). */
+  source: 'scan' | 'design' | 'image';
+  /** The file bytes. */
   bytes: Blob;
 }
 
@@ -79,26 +80,76 @@ function idbTx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBR
   );
 }
 
-/** "a/b.pdf" -> "a-b.pdf"; guarantees a .pdf suffix; never empty. */
-export function sanitizeDocumentName(name: string): string {
+/** Extensions the library keeps as-is on a file name. */
+const LIBRARY_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png', 'zip'];
+
+/**
+ * "a/b.pdf" -> "a-b.pdf"; keeps a known extension (.pdf/.jpg/.png/
+ * .zip), otherwise appends `.{fallbackExt}`; never empty. Pure.
+ * v0.2.8: the PDF-only sanitizeDocumentName is this with 'pdf'.
+ */
+export function sanitizeLibraryFileName(name: string, fallbackExt = 'pdf'): string {
   const cleaned = name
     .trim()
     .replace(/[\\/:*?"<>|]/g, '-')
     .replace(/\s+/g, ' ')
     .trim();
   const base = cleaned || 'scan';
-  return /\.pdf$/i.test(base) ? base : `${base}.pdf`;
+  const lower = base.toLowerCase();
+  if (LIBRARY_EXTENSIONS.some((ext) => lower.endsWith(`.${ext}`))) return base;
+  return `${base}.${fallbackExt}`;
 }
 
-function makeId(): string {
+/** "a/b.pdf" -> "a-b.pdf"; guarantees a .pdf suffix; never empty. */
+export function sanitizeDocumentName(name: string): string {
+  return sanitizeLibraryFileName(name, 'pdf');
+}
+
+function extensionForMime(mime: string): string {
+  if (mime === 'image/jpeg') return 'jpg';
+  if (mime === 'image/png') return 'png';
+  if (mime === 'application/zip') return 'zip';
+  return 'pdf';
+}
+
+function makeId(source: ScannedDocument['source']): string {
   try {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      return `scan-${Date.now()}-${crypto.randomUUID()}`;
+      return `${source}-${Date.now()}-${crypto.randomUUID()}`;
     }
   } catch {
     // Fall through to the Math.random id below.
   }
-  return `scan-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
+  return `${source}-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
+}
+
+/**
+ * Save any exported file into the library (PDF, image, ZIP, design).
+ * Returns the new id, or null when the save did not happen (not the
+ * app, no IndexedDB, or a storage error) — callers must treat null as
+ * "not saved" and carry on with the export. Never throws.
+ */
+export async function saveLibraryFile(
+  name: string,
+  blob: Blob,
+  source: ScannedDocument['source'],
+): Promise<string | null> {
+  if (!isAppPath() || !indexedDbAvailable()) return null;
+  try {
+    const doc: ScannedDocument = {
+      id: makeId(source),
+      name: sanitizeLibraryFileName(name, extensionForMime(blob.type)),
+      size: blob.size,
+      type: blob.type || 'application/pdf',
+      createdAt: new Date().toISOString(),
+      source,
+      bytes: blob,
+    };
+    await idbTx('readwrite', (s) => s.add(doc));
+    return doc.id;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -108,22 +159,7 @@ function makeId(): string {
  * on with the export. Never throws.
  */
 export async function saveScannedDocument(name: string, blob: Blob): Promise<string | null> {
-  if (!isAppPath() || !indexedDbAvailable()) return null;
-  try {
-    const doc: ScannedDocument = {
-      id: makeId(),
-      name: sanitizeDocumentName(name),
-      size: blob.size,
-      type: blob.type || 'application/pdf',
-      createdAt: new Date().toISOString(),
-      source: 'scan',
-      bytes: blob,
-    };
-    await idbTx('readwrite', (s) => s.add(doc));
-    return doc.id;
-  } catch {
-    return null;
-  }
+  return saveLibraryFile(name, blob, 'scan');
 }
 
 /** All saved documents, newest first. Empty array when none / unavailable. Never throws. */
@@ -150,13 +186,20 @@ export async function getScannedDocument(id: string): Promise<ScannedDocument | 
   }
 }
 
-/** Rename a saved document. Returns false when the id is unknown or the rename failed. */
+/** Rename a saved document. The file keeps its own extension when
+ *  the new name has none ("scan.pdf" -> "report" is "report.pdf";
+ *  "scan-page-1.jpg" -> "photo" is "photo.jpg"). Returns false when
+ *  the id is unknown or the rename failed. */
 export async function renameScannedDocument(id: string, name: string): Promise<boolean> {
   if (!indexedDbAvailable()) return false;
   try {
     const doc = await getScannedDocument(id);
     if (!doc) return false;
-    await idbTx('readwrite', (s) => s.put({ ...doc, name: sanitizeDocumentName(name) }));
+    const currentExt = doc.name.split('.').pop()?.toLowerCase() ?? 'pdf';
+    const fallbackExt = LIBRARY_EXTENSIONS.includes(currentExt) ? currentExt : 'pdf';
+    await idbTx('readwrite', (s) =>
+      s.put({ ...doc, name: sanitizeLibraryFileName(name, fallbackExt) }),
+    );
     return true;
   } catch {
     return false;

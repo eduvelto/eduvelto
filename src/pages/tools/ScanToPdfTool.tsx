@@ -20,12 +20,19 @@ import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import { recordAppScan } from '../../lib/appRecentFiles';
-import { saveScannedDocument } from '../../lib/appDocumentLibrary';
+import { saveLibraryFile, saveScannedDocument } from '../../lib/appDocumentLibrary';
 import type { ImageDataLike } from '../../lib/tools/pdfRender';
 import { detectDocumentQuad, type VisionQuad } from '../../lib/tools/scanVision';
 import { buildImagesPdf, type ImagePdfFit, type ImagePdfPageSize, type PdfImageInput } from '../../lib/tools/textPdf';
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import { convertHeicToJpg, isHeicFile } from '../../lib/tools/heicToJpg';
+import {
+  exportScanPagesZip,
+  pageImageBlob,
+  scanImageFileName,
+  scanImagesZipName,
+  type ScanImageFormat,
+} from '../../lib/tools/scanExport';
 import {
   DEFAULT_SCAN_EDIT,
   capCaptureSize,
@@ -1219,6 +1226,76 @@ export function ScanToPdfTool({
     }
   }
 
+  /** v0.2.8 (audit Phase 1 / S1): save one page as JPG/PNG — the
+   *  finished pixels, exactly what the PDF would contain. downloadBlob
+   *  already routes through the native share sheet inside the app. */
+  async function exportPageAsImage(index: number, format: ScanImageFormat): Promise<void> {
+    const page = pages[index];
+    if (!page || busy) return;
+    setBusy(true);
+    setError(null);
+    setDone(null);
+    try {
+      setProgress(
+        t({
+          bn: `পাতা ${index + 1} ছবি হচ্ছে…`,
+          en: `Making image for page ${index + 1}…`,
+        }),
+      );
+      const blob = await pageImageBlob(page.dataUrl, page.edit, format);
+      const name = scanImageFileName('scan', index + 1, format);
+      setProgress('');
+      downloadBlob(name, blob);
+      recordAppScan(name, blob.size);
+      void saveLibraryFile(name, blob, 'image').catch(() => undefined);
+      setDone(
+        t({
+          bn: `পাতা ${index + 1} ${format.toUpperCase()} হিসেবে সংরক্ষিত হয়েছে।`,
+          en: `Page ${index + 1} saved as ${format.toUpperCase()}.`,
+        }),
+      );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the image — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** v0.2.8: all pages as JPG/PNG, one file per page inside a ZIP. */
+  async function exportAllAsImages(format: ScanImageFormat): Promise<void> {
+    if (pages.length === 0 || busy) return;
+    setBusy(true);
+    setError(null);
+    setDone(null);
+    try {
+      const blob = await exportScanPagesZip(pages, format, 'scan', (doneCount, total) =>
+        setProgress(
+          t({
+            bn: `পাতা তৈরি হচ্ছে… ${doneCount} / ${total}`,
+            en: `Preparing pages… ${doneCount} / ${total}`,
+          }),
+        ),
+      );
+      const name = scanImagesZipName('scan', format);
+      setProgress('');
+      downloadBlob(name, blob);
+      recordAppScan(name, blob.size);
+      void saveLibraryFile(name, blob, 'image').catch(() => undefined);
+      setDone(
+        t({
+          bn: `${pages.length} পাতার ছবি ZIP-এ সংরক্ষিত হয়েছে।`,
+          en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} saved as images in a ZIP.`,
+        }),
+      );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the images — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const editingPage = editingId ? pages.find((p) => p.id === editingId) ?? null : null;
 
   const pagesList = pages.length > 0 ? (
@@ -1293,6 +1370,12 @@ export function ScanToPdfTool({
                     </button>
                     <button type="button" onClick={() => setEditingId(page.id)} aria-label={t({ bn: 'পাতা সম্পাদনা করুন', en: 'Edit page' })} style={{ ...smallButtonStyle, minHeight: 36 }}>
                       {t({ bn: 'সম্পাদনা', en: 'Edit' })}
+                    </button>
+                    <button type="button" onClick={() => void exportPageAsImage(i, 'jpg')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} JPG হিসেবে সংরক্ষণ করুন`, en: `Save page ${i + 1} as JPG` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      JPG
+                    </button>
+                    <button type="button" onClick={() => void exportPageAsImage(i, 'png')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} PNG হিসেবে সংরক্ষণ করুন`, en: `Save page ${i + 1} as PNG` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      PNG
                     </button>
                     <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↑</button>
                     <button type="button" onClick={() => move(i, 1)} disabled={i === pages.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>↓</button>
@@ -1568,6 +1651,16 @@ export function ScanToPdfTool({
                 {t({ bn: 'রিসেট', en: 'Reset' })}
               </button>
             </ButtonRow>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'ছবি হিসেবে সংরক্ষণ করুন', en: 'Save as image' })}</p>
+            <ButtonRow>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportAllAsImages('jpg')}>
+                {t({ bn: 'সব পাতা JPG (.zip)', en: 'All pages as JPG (.zip)' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportAllAsImages('png')}>
+                {t({ bn: 'সব পাতা PNG (.zip)', en: 'All pages as PNG (.zip)' })}
+              </button>
+            </ButtonRow>
+            <p style={noteStyle}>{t({ bn: 'প্রতিটি পাতা আলাদা ছবি হবে — ঘোরানো, ক্রপ, ফিল্টার সব প্রয়োগ করা থাকবে।', en: 'Each page becomes its own image — rotation, crop and filters all applied.' })}</p>
             <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা: ক্যামেরা কিনারা খুঁজে পেলে স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়; না পেলে সম্পাদনায় "স্বয়ংক্রিয় ক্রপ" চাপুন বা হাতে ক্রপ করুন।', en: 'Tilted pages: when the camera finds the edges, smart crop straightens them automatically; otherwise press "Auto crop" in Edit or crop by hand.' })}</p>
           </div>
         }

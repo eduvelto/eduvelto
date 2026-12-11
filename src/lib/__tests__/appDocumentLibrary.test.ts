@@ -211,6 +211,51 @@ describe('Document Library (IndexedDB)', () => {
     expect(sanitizeDocumentName('Report.PDF')).toBe('Report.PDF');
   });
 
+  it('saves image and design files with their own source and extension', async () => {
+    const { saveLibraryFile, listScannedDocuments } = await import('../appDocumentLibrary');
+    const jpg = new Blob(['fake-jpg'], { type: 'image/jpeg' });
+    const png = new Blob(['fake-png'], { type: 'image/png' });
+    const id1 = await saveLibraryFile('scan-page-1.jpg', jpg, 'image');
+    // Ensure a later createdAt for the second save (same-ms ISO stamps tie).
+    await new Promise((r) => setTimeout(r, 2));
+    const id2 = await saveLibraryFile('Fest Poster', png, 'design');
+    expect(typeof id1).toBe('string');
+    expect((id1 as string).startsWith('image-')).toBe(true);
+    expect((id2 as string).startsWith('design-')).toBe(true);
+    const docs = await listScannedDocuments();
+    expect(docs).toHaveLength(2);
+    // Newest first: the design save is second, so it lists first.
+    expect(docs[0].name).toBe('Fest Poster.png');
+    expect(docs[0].source).toBe('design');
+    expect(docs[0].type).toBe('image/png');
+    expect(docs[1].name).toBe('scan-page-1.jpg');
+    expect(docs[1].source).toBe('image');
+    expect(docs[1].type).toBe('image/jpeg');
+  });
+
+  it('sanitizeLibraryFileName keeps known extensions and appends a fallback', async () => {
+    const { sanitizeLibraryFileName } = await import('../appDocumentLibrary');
+    expect(sanitizeLibraryFileName('scan-page-1.jpg')).toBe('scan-page-1.jpg');
+    expect(sanitizeLibraryFileName('scan-all-png.zip')).toBe('scan-all-png.zip');
+    expect(sanitizeLibraryFileName('Fest Poster', 'png')).toBe('Fest Poster.png');
+    expect(sanitizeLibraryFileName('')).toBe('scan.pdf');
+  });
+
+  it('rename keeps the file extension (jpg stays jpg)', async () => {
+    const {
+      saveLibraryFile,
+      renameScannedDocument,
+      getScannedDocument,
+    } = await import('../appDocumentLibrary');
+    const id = (await saveLibraryFile(
+      'scan-page-1.jpg',
+      new Blob(['x'], { type: 'image/jpeg' }),
+      'image',
+    )) as string;
+    expect(await renameScannedDocument(id, 'photo')).toBe(true);
+    expect((await getScannedDocument(id))?.name).toBe('photo.jpg');
+  });
+
   it('returns empty / null when IndexedDB is unavailable — never throws', async () => {
     delete G.indexedDB;
     const { saveScannedDocument, listScannedDocuments, getScannedDocument } = await import(
