@@ -45,7 +45,10 @@ const outDir = join(root, 'public', 'practice-questions');
 // দিয়ে দাও" removed 199 disputed questions): Job = 7,682 bank items
 // − 75 mirror drafts still with no explanation = 7,607. Admission =
 // 1,094 (1,097 − 3 removed), all with keys + explanations.
-const EXPECTED = { job: 12072, admission: 11948, mirrorDropped: 26 };
+// 11 Dec 2026 (owner order "agola question bank a add koro"): +185
+// Medical Science Set-4 2026 questions (JOBQ-T###, bcs/medical-science;
+// 14 debatable keys + 1 exact duplicate held back) — Job 12,072 → 12,257.
+const EXPECTED = { job: 12257, admission: 11948, mirrorDropped: 26 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional
@@ -119,6 +122,7 @@ const SUBJECT_BN = {
   Biology: 'জীববিজ্ঞান',
   'General Knowledge': 'সাধারণ জ্ঞান',
   'General Science': 'সাধারণ বিজ্ঞান',
+  'Medical Science': 'মেডিকেল বিজ্ঞান',
   'ICT and Computer': 'আইসিটি ও কম্পিউটার',
   'computer-ict': 'কম্পিউটার ও আইসিটি',
   'Mental Ability': 'মানসিক দক্ষতা',

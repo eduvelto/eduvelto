@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-10T01:23:17.381Z",
+  "generatedAt": "2026-12-11T07:19:15.427Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 12072,
+  "jobTotal": 12257,
   "admissionTotal": 11948,
-  "total": 24020,
-  "jobGroups": 65,
+  "total": 24205,
+  "jobGroups": 66,
   "admissionGroups": 67,
   "aiCheckedTotal": 3118,
   "groups": [
@@ -927,6 +927,16 @@
       "subjectBn": "গণিত",
       "count": 315,
       "file": "job-bcs-mathematics.json"
+    },
+    {
+      "slug": "job-bcs-medical-science",
+      "bank": "job",
+      "exam": "bcs",
+      "examBn": "বিসিএস",
+      "subject": "Medical Science",
+      "subjectBn": "মেডিকেল বিজ্ঞান",
+      "count": 185,
+      "file": "job-bcs-medical-science.json"
     },
     {
       "slug": "job-bcs-mental-ability",

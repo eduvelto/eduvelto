@@ -84,12 +84,14 @@ export interface PracticeManifest {
  * 4 Dec 2026: 14,052 PYQ-parse questions merged (Job 3,278 +
  * Admission 10,774) — Job 8,244 → 11,522, Admission 1,174 → 11,948.
  * 4 Dec 2026: PYQ-parse batch 2 — 17th NTRCA School (97) + College (98)
- * — Job 11,522 → 11,717. */
+ * — Job 11,522 → 11,717.
+ * 11 Dec 2026: +185 Medical Science Set-4 2026 questions (owner order;
+ * JOBQ-T### under bcs/medical-science) — Job 12,072 → 12,257. */
 export const PRACTICE_LIVE = {
-  job: 12072,
+  job: 12257,
   admission: 11948,
-  total: 24020,
-  jobGroups: 65,
+  total: 24205,
+  jobGroups: 66,
   admissionGroups: 67,
 } as const;
 
