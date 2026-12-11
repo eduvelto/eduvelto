@@ -2257,7 +2257,9 @@ export default function QuestionPaperGeneratorPage() {
                           ? ' — লাইব্রেরি অনুশীলন'
                           : isQpgPrimaryChapterId(ch.id)
                             ? ' — প্রাথমিক অনুশীলন'
-                            : ch.hideCount
+                            : isQpgSecondaryChapterId(ch.id)
+                              ? ' — মাধ্যমিক অনুশীলন'
+                              : ch.hideCount
                             ? ' — অনুশীলন ব্যাংক'
                             : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
