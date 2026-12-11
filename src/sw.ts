@@ -1,7 +1,9 @@
 /// <reference lib="webworker" />
 import { clientsClaim } from 'workbox-core';
+import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
+import { CacheFirst, StaleWhileRevalidate } from 'workbox-strategies';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -13,6 +15,45 @@ clientsClaim();
 // Precache the app shell + the branded offline page.
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
+
+// Runtime cache for hashed build assets (11 Dec 2026, admin-speed
+// fix). The precache used to hold EVERY js/css/png (1,139 files,
+// ~48 MB), so each deploy made phones re-download megabytes in the
+// background while the owner was trying to use the admin. Asset
+// filenames carry a content hash — a URL's bytes never change — so
+// CacheFirst is safe: a chunk downloads once, when a page actually
+// needs it, then serves from cache. Expiration bounds the cache so
+// old-deploy chunks cannot grow it without limit.
+registerRoute(
+  ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/'),
+  new CacheFirst({
+    cacheName: 'eduvelto-assets-v1',
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 400,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        purgeOnQuotaError: true,
+      }),
+    ],
+  }),
+);
+
+// Same-origin images outside /assets (hero, logos): serve cached
+// instantly, refresh in the background.
+registerRoute(
+  ({ request, url, sameOrigin }) =>
+    sameOrigin && request.destination === 'image' && !url.pathname.startsWith('/assets/'),
+  new StaleWhileRevalidate({
+    cacheName: 'eduvelto-images-v1',
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 100,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        purgeOnQuotaError: true,
+      }),
+    ],
+  }),
+);
 
 // Deep-link navigation — BUG FIX (21 Nov 2026):
 // The previous generateSW config used `navigateFallback: '/offline.html'`.

@@ -72,10 +72,28 @@ export default defineConfig(({ isSsrBuild }) => ({
         // 29.5 MB jsep variant is no longer emitted; see
         // bgRemoverOnnx.ts. The old 29.5 MB figure here hid the
         // Pages 25 MiB deployment limit until it failed the deploy.)
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Precache ONLY the app shell (11 Dec 2026, admin-speed fix).
+        // The previous '**/*.{js,css,html,ico,png,svg,woff2}' glob
+        // precached 1,139 files (~48 MB of assets) on SW install —
+        // and re-downloaded every changed chunk after each deploy.
+        // On the owner's phone that background flood competed with
+        // the admin dashboard's own requests ("14 ghonta loading").
+        // Route chunks are content-hashed/immutable, so sw.ts
+        // runtime-caches /assets/* CacheFirst on first use instead:
+        // repeat visits stay fast, first visits download only what
+        // the page actually needs. Wasm stays unprecached (above).
+        globPatterns: [
+          'index.html',
+          'offline.html',
+          'manifest.webmanifest',
+          'favicon.ico',
+          'favicon.svg',
+          'favicon.png',
+          'apple-touch-icon.png',
+          'assets/index-*.js',
+          'assets/vendor-*.js',
+          'assets/index-*.css',
+        ],
       },
       devOptions: { enabled: false },
     }),

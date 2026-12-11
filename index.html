@@ -55,6 +55,13 @@
     <link rel="icon" type="image/png" sizes="180x180" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Firebase preconnects (11 Dec 2026, admin-speed fix): auth +
+         Firestore are on the critical path of every signed-in page
+         (admin guard waits for both); warming DNS+TLS in parallel
+         with the bundle download removes a serial round-trip. -->
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
       rel="stylesheet"

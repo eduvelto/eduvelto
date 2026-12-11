@@ -33,6 +33,20 @@ if (!isNativeApp()) {
     .catch(() => undefined);
 }
 
+// Admin chunk prefetch (11 Dec 2026, admin-speed fix): on an /admin
+// deep link the shell renders, AdminGuard waits for auth+profile,
+// and only then do the lazy AdminLayout/page chunks start
+// downloading — a serial waterfall on the owner's phone. Kick the
+// layout + dashboard + circulars chunks off immediately, in
+// parallel with the auth check; React.lazy reuses the same module
+// promises when the routes mount.
+if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+  void import('./components/AdminLayout').catch(() => undefined);
+  void import('./pages/AdminPage').catch(() => undefined);
+  void import('./pages/AdminJobCircularsPage').catch(() => undefined);
+  void import('./pages/AdminJobCircularEditPage').catch(() => undefined);
+}
+
 // AdSense library — DEFERRED (6 Dec 2026, performance work). The
 // static <script> in index.html used to load adsbygoogle.js on every
 // page before first paint, competing with the app bundle for
@@ -47,6 +61,21 @@ if (!isNativeApp()) {
 // the library twice.
 function injectDeferredAdsense(): void {
   if (typeof document === 'undefined') return;
+  // No ads library on owner/app surfaces (11 Dec 2026, admin-speed
+  // fix): /admin, /ceo, /login and /app never show ads, but the
+  // deferred verification load still pulled ~200 KB of AdSense JS
+  // onto the owner's phone while he was approving circulars.
+  // Public pages keep the exact same deferred load as before.
+  const path = window.location.pathname;
+  if (
+    path.startsWith('/admin') ||
+    path.startsWith('/ceo') ||
+    path.startsWith('/app') ||
+    path === '/login' ||
+    path.endsWith('/login')
+  ) {
+    return;
+  }
   if (
     document.querySelector(
       'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
