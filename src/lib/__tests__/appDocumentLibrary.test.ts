@@ -80,9 +80,14 @@ class FakeObjectStore {
 class FakeTransaction {
   oncomplete: Handler = null;
   onerror: Handler = null;
-  constructor(private readonly store: FakeObjectStore) {}
-  objectStore(): FakeObjectStore {
-    return this.store;
+  constructor(private readonly db: FakeDatabase) {}
+  objectStore(name: string): FakeObjectStore {
+    let store = this.db.stores.get(name);
+    if (!store) {
+      store = new FakeObjectStore();
+      this.db.stores.set(name, store);
+    }
+    return store;
   }
 }
 
@@ -94,9 +99,8 @@ class FakeDatabase {
     this.stores.set(name, store);
     return store;
   }
-  transaction(): FakeTransaction {
-    const store = this.stores.get('files') ?? new FakeObjectStore();
-    const tx = new FakeTransaction(store);
+  transaction(_storeNames?: string | string[], _mode?: string): FakeTransaction {
+    const tx = new FakeTransaction(this);
     queueMicrotask(() => tx.oncomplete?.({}));
     return tx;
   }
@@ -264,5 +268,147 @@ describe('Document Library (IndexedDB)', () => {
     expect(await saveScannedDocument('scan.pdf', new Blob(['x'], { type: 'application/pdf' }))).toBeNull();
     expect(await listScannedDocuments()).toEqual([]);
     expect(await getScannedDocument('x')).toBeNull();
+  });
+});
+
+describe('Document Library v2 — folders / favorites / search', () => {
+  let factory: FakeIDBFactory;
+
+  beforeEach(() => {
+    factory = new FakeIDBFactory();
+    G.indexedDB = factory as unknown as IDBFactory;
+    setPath('/app/files');
+  });
+
+  afterEach(() => {
+    delete G.indexedDB;
+    delete G.window;
+  });
+
+  /** Open the fake DB directly at `version` and resolve the database. */
+  function openRaw(version: number): Promise<FakeDatabase> {
+    return new Promise((resolve, reject) => {
+      const req = factory.open('eduvelto-scanner', version) as unknown as {
+        onsuccess: Handler;
+        onerror: Handler;
+        result: FakeDatabase;
+        error: unknown;
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error ?? new Error('open failed'));
+    });
+  }
+
+  it('v1 → v2 migration keeps saved files (folderId null, favorite false)', async () => {
+    // Seed a v1 record — no folderId/favorite fields — through the
+    // raw fake API at version 1.
+    const db1 = await openRaw(1);
+    const v1Record = {
+      id: 'scan-old',
+      name: 'old-scan.pdf',
+      size: 3,
+      type: 'application/pdf',
+      createdAt: '2026-12-10T00:00:00.000Z',
+      source: 'scan',
+      bytes: new Blob(['old'], { type: 'application/pdf' }),
+    };
+    await new Promise<void>((resolve) => {
+      const tx = db1.transaction('files', 'readwrite');
+      tx.objectStore('files').add(v1Record as unknown as Record<string, unknown>);
+      queueMicrotask(() => resolve());
+    });
+    // The library opens at v2: upgrade creates the folders store,
+    // the v1 file reads back normalised.
+    const { listScannedDocuments, listFolders } = await import('../appDocumentLibrary');
+    const docs = await listScannedDocuments();
+    expect(docs).toHaveLength(1);
+    expect(docs[0].name).toBe('old-scan.pdf');
+    expect(docs[0].folderId).toBeNull();
+    expect(docs[0].favorite).toBe(false);
+    expect(await listFolders()).toEqual([]);
+  });
+
+  it('creates, lists, renames and deletes folders; deleting unassigns files', async () => {
+    const lib = await import('../appDocumentLibrary');
+    const folder = await lib.createFolder('Receipts');
+    expect(folder).not.toBeNull();
+    expect(folder?.name).toBe('Receipts');
+    const id = (await lib.saveScannedDocument('receipt.pdf', new Blob(['x'], { type: 'application/pdf' }))) as string;
+    expect(await lib.setDocumentFolder(id, folder!.id)).toBe(true);
+    expect((await lib.getScannedDocument(id))?.folderId).toBe(folder!.id);
+    expect(await lib.setDocumentFolder(id, 'no-such-folder')).toBe(false);
+    expect(await lib.renameFolder(folder!.id, 'Bills / 2026')).toBe(true);
+    expect((await lib.getFolder(folder!.id))?.name).toBe('Bills - 2026');
+    expect(await lib.deleteFolder(folder!.id)).toBe(true);
+    expect((await lib.getScannedDocument(id))?.folderId).toBeNull();
+    expect(await lib.listFolders()).toEqual([]);
+    expect(await lib.deleteFolder('no-such-folder')).toBe(false);
+  });
+
+  it('sanitizeFolderName strips separators and never returns empty', async () => {
+    const { sanitizeFolderName } = await import('../appDocumentLibrary');
+    expect(sanitizeFolderName('a/b:c')).toBe('a-b-c');
+    expect(sanitizeFolderName('  ')).toBe('New folder');
+    expect(sanitizeFolderName('x'.repeat(100))).toHaveLength(60);
+  });
+
+  it('favorites toggle and filter', async () => {
+    const lib = await import('../appDocumentLibrary');
+    const id1 = (await lib.saveScannedDocument('a.pdf', new Blob(['1'], { type: 'application/pdf' }))) as string;
+    const id2 = (await lib.saveScannedDocument('b.pdf', new Blob(['2'], { type: 'application/pdf' }))) as string;
+    expect(await lib.setDocumentFavorite(id1, true)).toBe(true);
+    expect(await lib.setDocumentFavorite('no-such-id', true)).toBe(false);
+    const docs = await lib.listScannedDocuments();
+    expect(lib.filterLibraryDocuments(docs, { favoritesOnly: true }).map((d) => d.id)).toEqual([id1]);
+    expect(lib.filterLibraryDocuments(docs, {}).map((d) => d.id).sort()).toEqual([id1, id2].sort());
+    expect((await lib.getScannedDocument(id2))?.favorite).toBe(false);
+  });
+
+  it('title search is case-insensitive and combines with folder/source', async () => {
+    const lib = await import('../appDocumentLibrary');
+    const folder = (await lib.createFolder('Work')) as { id: string };
+    const id1 = (await lib.saveLibraryFile('Passport Scan.pdf', new Blob(['1'], { type: 'application/pdf' }), 'scan', { folderId: folder.id })) as string;
+    await lib.saveLibraryFile('receipt.jpg', new Blob(['2'], { type: 'image/jpeg' }), 'image');
+    const docs = await lib.listScannedDocuments();
+    expect(lib.filterLibraryDocuments(docs, { query: 'passport' }).map((d) => d.id)).toEqual([id1]);
+    expect(lib.filterLibraryDocuments(docs, { query: 'SCAN' }).map((d) => d.id)).toEqual([id1]);
+    expect(lib.filterLibraryDocuments(docs, { query: 'receipt' })).toHaveLength(1);
+    expect(lib.filterLibraryDocuments(docs, { folderId: folder.id }).map((d) => d.id)).toEqual([id1]);
+    expect(lib.filterLibraryDocuments(docs, { folderId: null })).toHaveLength(1);
+    expect(lib.filterLibraryDocuments(docs, { source: 'image' })).toHaveLength(1);
+    expect(lib.filterLibraryDocuments(docs, { query: 'zzz' })).toEqual([]);
+  });
+
+  it('explicit save works on the website path; automatic save still does not', async () => {
+    setPath('/bn/tools/scan-to-pdf');
+    const { saveLibraryFile, listScannedDocuments } = await import('../appDocumentLibrary');
+    const blob = new Blob(['x'], { type: 'application/pdf' });
+    expect(await saveLibraryFile('scan.pdf', blob, 'scan')).toBeNull();
+    expect(await saveLibraryFile('scan.pdf', blob, 'scan', { explicit: true })).toMatch(/^scan-/);
+    expect(await listScannedDocuments()).toHaveLength(1);
+  });
+
+  it('clearLibrary empties files and folders', async () => {
+    const lib = await import('../appDocumentLibrary');
+    await lib.createFolder('Work');
+    await lib.saveScannedDocument('a.pdf', new Blob(['1'], { type: 'application/pdf' }));
+    expect(await lib.clearLibrary()).toBe(true);
+    expect(await lib.listScannedDocuments()).toEqual([]);
+    expect(await lib.listFolders()).toEqual([]);
+  });
+
+  it('normalizeScannedDocument fills v1 defaults', async () => {
+    const { normalizeScannedDocument } = await import('../appDocumentLibrary');
+    const doc = normalizeScannedDocument({
+      id: 'x',
+      name: 'x.pdf',
+      size: 1,
+      type: 'application/pdf',
+      createdAt: '2026-12-10T00:00:00.000Z',
+      source: 'scan',
+      bytes: new Blob(['x']),
+    } as never);
+    expect(doc.folderId).toBeNull();
+    expect(doc.favorite).toBe(false);
   });
 });

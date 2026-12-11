@@ -7,26 +7,49 @@
 //
 // v0.2.7 (A3): Document AND ID Card are live (ID Card = the Document
 // engine + the 1.586 ID-card crop preset, pre-applied in Edit).
-// OCR Text opens the real image-to-text OCR tool and QR/Barcode opens
-// the real QR reader tool — both already work in-app. Only Book mode
-// is still honestly coming soon. The mockup's flash/HD toggles are not
-// faked either: auto-capture lives inside the camera view (the tool's
-// own toggle), and the header keeps only the title.
+// v0.2.8 (Phase 2): Passport, Business Card, Receipt and Book join
+// them — all six presets are live (aspect + filter defaults, by
+// size). OCR Text opens the real image-to-text OCR tool and
+// QR/Barcode opens the real QR reader tool — both already work
+// in-app. The mockup's flash/HD toggles are not faked either:
+// auto-capture lives inside the camera view (the tool's own toggle),
+// and the header keeps only the title.
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ScanToPdfTool, ID_CARD_ASPECT } from '../tools/ScanToPdfTool';
+import { ScanToPdfTool } from '../tools/ScanToPdfTool';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
+import { scanPresetById, type ScanPresetId } from '../../lib/tools/scanModes';
 import './appTool.css';
 
-const MODES = ['ID Card', 'Document', 'Book', 'OCR Text', 'QR/Barcode'] as const;
+const MODES = ['ID Card', 'Document', 'Passport', 'Business Card', 'Receipt', 'Book', 'OCR Text', 'QR/Barcode'] as const;
 
 type ScanMode = (typeof MODES)[number];
 
+/** Mode-strip label -> scan preset id. */
+function presetForMode(mode: ScanMode): ScanPresetId | null {
+  switch (mode) {
+    case 'ID Card':
+      return 'id-card';
+    case 'Document':
+      return 'document';
+    case 'Passport':
+      return 'passport';
+    case 'Business Card':
+      return 'business-card';
+    case 'Receipt':
+      return 'receipt';
+    case 'Book':
+      return 'book';
+    default:
+      return null;
+  }
+}
+
 export default function AppScannerPage() {
   const [modeNote, setModeNote] = useState('');
-  const [mode, setMode] = useState<'document' | 'id-card'>('document');
+  const [mode, setMode] = useState<ScanPresetId>('document');
   const navigate = useNavigate();
 
   function onModeTap(next: ScanMode): void {
@@ -40,17 +63,15 @@ export default function AppScannerPage() {
       navigate('/app/tools/qr-code-reader');
       return;
     }
-    if (next === 'Book') {
-      setModeNote('Book mode is coming soon — scan in Document mode for now.');
-      return;
-    }
-    if (next === 'ID Card') {
-      setMode('id-card');
-      setModeNote('ID Card mode: Edit opens pre-cropped to the card ratio — adjust it there if the edges are off.');
-      return;
-    }
-    setMode('document');
-    setModeNote('');
+    const preset = presetForMode(next);
+    if (!preset) return;
+    setMode(preset);
+    const note = scanPresetById(preset).noteEn;
+    setModeNote(
+      preset === 'document'
+        ? ''
+        : `${next} mode: ${note} (by size — line the edges up yourself)`,
+    );
   }
 
   return (
@@ -62,9 +83,10 @@ export default function AppScannerPage() {
         </p>
       </header>
 
-      {/* Mode strip — Document + ID Card are live modes; OCR Text /
-          QR-Barcode navigate to their real tools; Book is still Phase
-          5 work and stays honestly coming-soon.
+      {/* Mode strip — all six scan presets are live (Document, ID
+          Card, Passport, Business Card, Receipt, Book); OCR Text /
+          QR-Barcode navigate to their real tools. Nothing here is
+          coming-soon any more.
           v0.2.4: the row used to cut the last chip mid-word ("Book •
           C..."). A right-edge fade + end padding makes the scroll
           boundary look deliberate instead of broken. */}
@@ -84,11 +106,8 @@ export default function AppScannerPage() {
         }}
       >
         {MODES.map((m) => {
-          // Only Book is still coming soon — OCR Text / QR-Barcode
-          // navigate to their real tools, so they carry no such label.
-          const comingSoon = m === 'Book';
-          const selected =
-            (m === 'Document' && mode === 'document') || (m === 'ID Card' && mode === 'id-card');
+          const preset = presetForMode(m);
+          const selected = preset !== null && preset === mode;
           return (
             <button
               key={m}
@@ -110,7 +129,6 @@ export default function AppScannerPage() {
               }}
             >
               {m}
-              {comingSoon ? ' • Coming soon' : ''}
             </button>
           );
         })}
@@ -136,7 +154,8 @@ export default function AppScannerPage() {
           hideCamera
           shareSession
           cameraLink="/app/scan/camera"
-          initialCropAspect={mode === 'id-card' ? ID_CARD_ASPECT : undefined}
+          initialPreset={mode}
+          initialCropAspect={scanPresetById(mode).aspect ?? undefined}
         />
       </div>
     </div>

@@ -1,14 +1,14 @@
-// Eduvelto app — scanner modes (v0.2.7, A3).
+// Eduvelto app — scanner modes (v0.2.7, A3; v0.2.8 Phase 2).
 //
-// ID Card is a live mode (Document engine + 1.586 crop preset);
-// OCR Text / QR-Barcode navigate to their real tools; Book stays
-// honestly coming soon. These tests drive the real AppScannerPage in
-// jsdom and prove:
-//  1. all five mode chips render; only Book says "Coming soon";
+// All six presets are live modes (Document, ID Card, Passport,
+// Business Card, Receipt, Book — aspect + filter defaults, by size);
+// OCR Text / QR-Barcode navigate to their real tools. These tests
+// drive the real AppScannerPage in jsdom and prove:
+//  1. all eight mode chips render; none says "Coming soon";
 //  2. tapping ID Card selects it and shows the ID note;
 //  3. tapping OCR Text navigates to /app/tools/image-to-text-ocr;
 //  4. tapping QR/Barcode navigates to /app/tools/qr-code-reader;
-//  5. tapping Book stays on the scanner and shows the coming-soon note.
+//  5. tapping Book selects it (live now) and shows the Book note.
 // Plus pure tests for cropRectForAspect (the ID preset math).
 
 /** @vitest-environment jsdom */
@@ -62,22 +62,19 @@ async function renderPage(): Promise<{ container: HTMLElement; root: Root }> {
   return { container, root };
 }
 
-describe('AppScannerPage modes (v0.2.7)', () => {
+describe('AppScannerPage modes (v0.2.8)', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     window.localStorage.clear();
   });
 
-  it('renders all five modes; only Book says Coming soon', async () => {
+  it('renders all eight modes; none says Coming soon', async () => {
     const { container, root } = await renderPage();
     try {
-      for (const label of ['ID Card', 'Document', 'Book', 'OCR Text', 'QR/Barcode']) {
+      for (const label of ['ID Card', 'Document', 'Passport', 'Business Card', 'Receipt', 'Book', 'OCR Text', 'QR/Barcode']) {
         expect(chip(container, label)).not.toBeNull();
       }
-      expect(chip(container, 'Book')?.textContent).toContain('Coming soon');
-      expect(chip(container, 'ID Card')?.textContent).not.toContain('Coming soon');
-      expect(chip(container, 'OCR Text')?.textContent).not.toContain('Coming soon');
-      expect(chip(container, 'QR/Barcode')?.textContent).not.toContain('Coming soon');
+      expect(container.textContent).not.toContain('Coming soon');
       // Document is the default selected mode.
       expect(chip(container, 'Document')?.getAttribute('aria-selected')).toBe('true');
     } finally {
@@ -121,12 +118,25 @@ describe('AppScannerPage modes (v0.2.7)', () => {
     }
   });
 
-  it('tapping Book stays on the scanner and shows the coming-soon note', async () => {
+  it('tapping Book selects it (live now) and shows the Book note', async () => {
     const { container, root } = await renderPage();
     try {
       click(chip(container, 'Book'));
       expect(container.querySelector('[data-testid="location"]')?.textContent).toBe('/app/scanner');
-      expect(container.textContent).toContain('Book mode is coming soon');
+      expect(chip(container, 'Book')?.getAttribute('aria-selected')).toBe('true');
+      expect(container.textContent).toContain('Book mode');
+    } finally {
+      act(() => root.unmount());
+    }
+  });
+
+  it('tapping Passport selects it and shows the size note', async () => {
+    const { container, root } = await renderPage();
+    try {
+      click(chip(container, 'Passport'));
+      expect(chip(container, 'Passport')?.getAttribute('aria-selected')).toBe('true');
+      expect(container.textContent).toContain('Passport mode');
+      expect(container.textContent).toContain('125');
     } finally {
       act(() => root.unmount());
     }

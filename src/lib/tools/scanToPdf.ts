@@ -16,6 +16,9 @@
 import type { ImageDataLike } from './pdfRender';
 import { applyGrayscale } from './pdfRender';
 import type { PdfImageInput } from './textPdf';
+import { drawScanAnnotations, resolveSignatureImages, type ScanAnnotation } from './scanAnnotate';
+import type { ScanPresetId } from './scanModes';
+import type { ScanOcrLanguage } from './scanOcr';
 import { quadOutputSize, warpQuadToImageData, type VisionQuad } from './scanVision';
 
 /** Longest edge of a capture, in pixels (PrintxPDF limit; ~200 DPI on A4). */
@@ -411,6 +414,19 @@ export interface ScanEditState {
    * manual crop (the warp IS the crop).
    */
   quad: VisionQuad | null;
+  /**
+   * Annotations (v0.2.8 Phase 2): text / pen / highlight / rect /
+   * arrow / signature, in normalised working-view coordinates. Drawn
+   * in the export pipeline AFTER enhance, so they survive in the PDF
+   * and in JPG/PNG exports.
+   */
+  annotations: ScanAnnotation[];
+  /** OCR text for this page (v0.2.8 Phase 2), null = not extracted yet. */
+  ocrText: string | null;
+  /** Language the OCR text was recognised with. */
+  ocrLang: ScanOcrLanguage | null;
+  /** Scan preset that created the page (v0.2.8 Phase 2), null = none. */
+  mode: ScanPresetId | null;
 }
 
 export const DEFAULT_SCAN_EDIT: ScanEditState = {
@@ -424,6 +440,10 @@ export const DEFAULT_SCAN_EDIT: ScanEditState = {
   sharpen: false,
   shadowRemoval: false,
   quad: null,
+  annotations: [],
+  ocrText: null,
+  ocrLang: null,
+  mode: null,
 };
 
 export interface ScanCleanupOptions {
@@ -612,10 +632,11 @@ export async function renderWorkingView(
 
 /**
  * The full render pipeline for one page — warp → crop → trim → rotate →
- * erase → enhance — returning the finished canvas. Browser-only.
+ * erase → enhance → annotate — returning the finished canvas. Browser-only.
  * processScanImage() (PDF) and the image export (scanExport.ts) share
  * this one function, so a JPG/PNG export holds exactly the pixels the
- * PDF would contain. v0.2.8 (audit Phase 1 / S1).
+ * PDF would contain. v0.2.8 (audit Phase 1 / S1). Annotations render
+ * AFTER enhance (v0.2.8 Phase 2), so they survive every export.
  */
 export async function renderScanPageCanvas(
   dataUrl: string,
@@ -645,6 +666,12 @@ export async function renderScanPageCanvas(
       shadowRemoval: edit.shadowRemoval,
     });
     stage.ctx.putImageData(imageData as unknown as ImageData, 0, 0);
+  }
+
+  // 6. Annotations (working-view coordinates, after enhance).
+  if (edit.annotations.length > 0) {
+    const signatureImages = await resolveSignatureImages(edit.annotations);
+    drawScanAnnotations(stage.ctx, edit.annotations, stage.width, stage.height, signatureImages);
   }
 
   return { canvas: stage.canvas, width: stage.width, height: stage.height };

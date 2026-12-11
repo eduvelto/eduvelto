@@ -106,4 +106,54 @@ describe('ScanToPdfTool rendered HTML', () => {
     expect(html).not.toContain('Frequently asked questions');
     expect(html).not.toContain('ফোনের ক্যামেরা বা ওয়েবক্যাম দিয়ে পাতার পর পাতা ছবি তুলুন');
   });
+
+  it('v0.2.8 Phase 2/3: presets, OCR, PDF import, TXT/DOCX and library render', async () => {
+    const html = await renderTool();
+    // Presets (by size, never "detected").
+    expect(html).toContain('স্ক্যানের ধরন (আকার অনুযায়ী)');
+    expect(html).toContain('আইডি / ড্রাইভিং লাইসেন্স');
+    expect(html).toContain('পাসপোর্ট');
+    expect(html).toContain('বিজনেস কার্ড');
+    expect(html).toContain('রসিদ');
+    expect(html).toContain('বই');
+    expect(html).not.toContain('শনাক্ত করা হয়েছে');
+    // OCR + honest limits + text/Word exports.
+    expect(html).toContain('লেখা বের করুন (OCR)');
+    expect(html).toContain('সব পাতার লেখা বের করুন');
+    expect(html).toContain('হাতের লেখা বা ঝাপসা ছবি ভালো পড়ে না');
+    expect(html).toContain('সব লেখা TXT (.txt)');
+    expect(html).toContain('Word (.docx)');
+    // PDF import.
+    expect(html).toContain('PDF ইমপোর্ট করুন');
+    // Library panel (Recent / Favorites / Folders + search; SSR
+    // shows the loading state — the list loads in an effect).
+    expect(html).toContain('লাইব্রেরি');
+    expect(html).toContain('সাম্প্রতিক');
+    expect(html).toContain('পছন্দের');
+    expect(html).toContain('ফোল্ডার');
+    expect(html).toContain('নাম দিয়ে খুঁজুন');
+    expect(html).toContain('লোড হচ্ছে…');
+  });
+
+  it('v0.2.8 Phase 2/3 in English: presets, OCR, import and library render', async () => {
+    const html = await renderTool('en');
+    expect(html).toContain('Scan preset (by size)');
+    expect(html).toContain('ID / Driving Licence');
+    expect(html).toContain('Passport');
+    expect(html).toContain('Business Card');
+    expect(html).toContain('Receipt');
+    expect(html).toContain('Book');
+    expect(html).toContain('Extract text (OCR)');
+    expect(html).toContain('Extract text from all pages');
+    expect(html).toContain('handwriting or blurry photos read poorly');
+    expect(html).toContain('All text as TXT (.txt)');
+    expect(html).toContain('Word (.docx)');
+    expect(html).toContain('Import PDF');
+    expect(html).toContain('Library');
+    expect(html).toContain('Recent');
+    expect(html).toContain('Favorites');
+    expect(html).toContain('Folders');
+    expect(html).toContain('Search by name');
+    expect(html).toContain('Loading…');
+  });
 });

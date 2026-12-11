@@ -1,21 +1,31 @@
-// Eduvelto app — Document Library (v0.2.7, A2 / Phase 4).
+// Eduvelto app — Document Library (v0.2.7, A2 / Phase 4; v0.2.8
+// Phase 3: folders / favorites / search).
 //
-// IndexedDB `eduvelto-scanner`, store `files`: exported scanner PDFs
-// (bytes + metadata) live ON-DEVICE only — no upload, no Firebase
-// Storage, no login, nothing leaves the phone. My Files lists them
-// with open / rename / delete / share.
+// IndexedDB `eduvelto-scanner`, stores `files` + `folders` (v2):
+// exported scanner PDFs (bytes + metadata) live ON-DEVICE only —
+// no upload, no Firebase Storage, no login, nothing leaves the
+// phone. My Files lists them with open / rename / delete / share.
+//
+// v2 migration (DB version 1 → 2): onupgradeneeded creates the
+// `folders` store and a `folderId` index on `files`; existing v1
+// records are kept as-is and read back with folderId null +
+// favorite false (read-time normalisation), so no saved file is lost.
 //
 // The website scanner never writes here: saves are guarded by the
 // /app pathname (same rule as recordAppScan in appRecentFiles.ts) —
 // the website shares the ScanToPdfTool code, so the guard is what
-// keeps website exports out of the app library.
+// keeps website exports out of the app library. The ONE exception
+// is an explicit user tap on "Save to library" in the web tool
+// (saveLibraryFile with { explicit: true }) — a deliberate save,
+// never an automatic one.
 //
 // A failed or unavailable IndexedDB must NEVER break the export:
 // saveScannedDocument() returns null and the caller carries on with
 // the share sheet. My Files then simply shows the honest empty state.
 export const SCANNER_DB = 'eduvelto-scanner';
 export const SCANNER_STORE = 'files';
-export const SCANNER_DB_VERSION = 1;
+export const SCANNER_FOLDERS_STORE = 'folders';
+export const SCANNER_DB_VERSION = 2;
 
 export interface ScannedDocument {
   /** Unique id (timestamp + random). */
@@ -33,6 +43,25 @@ export interface ScannedDocument {
   source: 'scan' | 'design' | 'image';
   /** The file bytes. */
   bytes: Blob;
+  /** Folder this file lives in (v0.2.8); null = no folder. */
+  folderId: string | null;
+  /** Starred by the user (v0.2.8). */
+  favorite: boolean;
+}
+
+/** One library folder (v0.2.8). */
+export interface LibraryFolder {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+export interface SaveLibraryFileOptions {
+  /** Explicit user tap on "Save to library" (web tool): bypasses
+   *  the /app-path guard. Automatic saves never pass this. */
+  explicit?: boolean;
+  /** Folder to file this save under (default: no folder). */
+  folderId?: string | null;
 }
 
 function indexedDbAvailable(): boolean {
@@ -56,9 +85,26 @@ function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(SCANNER_DB, SCANNER_DB_VERSION);
     req.onupgradeneeded = () => {
+      // v1 → v2 migration: keep every saved file; only ADD the
+      // folders store and the folderId index. Existing v1 records
+      // have no folderId/favorite fields — they read back as
+      // folderId null + favorite false (see normalizeScannedDocument).
       if (!req.result.objectStoreNames.contains(SCANNER_STORE)) {
         const store = req.result.createObjectStore(SCANNER_STORE, { keyPath: 'id' });
         store.createIndex('createdAt', 'createdAt', { unique: false });
+        store.createIndex('folderId', 'folderId', { unique: false });
+      } else {
+        const store = req.transaction?.objectStore(SCANNER_STORE);
+        if (store && typeof store.createIndex === 'function') {
+          try {
+            store.createIndex('folderId', 'folderId', { unique: false });
+          } catch {
+            // Index already exists (re-run upgrade) — keep going.
+          }
+        }
+      }
+      if (!req.result.objectStoreNames.contains(SCANNER_FOLDERS_STORE)) {
+        req.result.createObjectStore(SCANNER_FOLDERS_STORE, { keyPath: 'id' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -66,12 +112,16 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-function idbTx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+function idbTx<T>(
+  storeName: string,
+  mode: IDBTransactionMode,
+  run: (store: IDBObjectStore) => IDBRequest<T>,
+): Promise<T> {
   return openDb().then(
     (db) =>
       new Promise<T>((resolve, reject) => {
-        const tx = db.transaction(SCANNER_STORE, mode);
-        const req = run(tx.objectStore(SCANNER_STORE));
+        const tx = db.transaction(storeName, mode);
+        const req = run(tx.objectStore(storeName));
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error ?? new Error('IndexedDB request failed'));
         tx.oncomplete = () => db.close();
@@ -123,6 +173,27 @@ function makeId(source: ScannedDocument['source']): string {
   return `${source}-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
 }
 
+function makeFolderId(): string {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return `folder-${Date.now()}-${crypto.randomUUID()}`;
+    }
+  } catch {
+    // Fall through to the Math.random id below.
+  }
+  return `folder-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
+}
+
+/** Folder name: trimmed, separators stripped, 1–60 chars, never empty. Pure. */
+export function sanitizeFolderName(name: string): string {
+  const cleaned = (name || '')
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return (cleaned || 'New folder').slice(0, 60);
+}
+
 /**
  * Save any exported file into the library (PDF, image, ZIP, design).
  * Returns the new id, or null when the save did not happen (not the
@@ -133,8 +204,10 @@ export async function saveLibraryFile(
   name: string,
   blob: Blob,
   source: ScannedDocument['source'],
+  options: SaveLibraryFileOptions = {},
 ): Promise<string | null> {
-  if (!isAppPath() || !indexedDbAvailable()) return null;
+  if (!options.explicit && !isAppPath()) return null;
+  if (!indexedDbAvailable()) return null;
   try {
     const doc: ScannedDocument = {
       id: makeId(source),
@@ -144,8 +217,10 @@ export async function saveLibraryFile(
       createdAt: new Date().toISOString(),
       source,
       bytes: blob,
+      folderId: options.folderId ?? null,
+      favorite: false,
     };
-    await idbTx('readwrite', (s) => s.add(doc));
+    await idbTx(SCANNER_STORE, 'readwrite', (s) => s.add(doc));
     return doc.id;
   } catch {
     return null;
@@ -166,8 +241,8 @@ export async function saveScannedDocument(name: string, blob: Blob): Promise<str
 export async function listScannedDocuments(): Promise<ScannedDocument[]> {
   if (!indexedDbAvailable()) return [];
   try {
-    const all = await idbTx('readonly', (s) => s.getAll());
-    const docs = (Array.isArray(all) ? all : []).filter(isScannedDocument);
+    const all = await idbTx(SCANNER_STORE, 'readonly', (s) => s.getAll());
+    const docs = (Array.isArray(all) ? all : []).filter(isScannedDocument).map(normalizeScannedDocument);
     docs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
     return docs;
   } catch {
@@ -179,8 +254,8 @@ export async function listScannedDocuments(): Promise<ScannedDocument[]> {
 export async function getScannedDocument(id: string): Promise<ScannedDocument | null> {
   if (!indexedDbAvailable()) return null;
   try {
-    const doc = await idbTx('readonly', (s) => s.get(id));
-    return isScannedDocument(doc) ? doc : null;
+    const doc = await idbTx(SCANNER_STORE, 'readonly', (s) => s.get(id));
+    return isScannedDocument(doc) ? normalizeScannedDocument(doc) : null;
   } catch {
     return null;
   }
@@ -197,7 +272,7 @@ export async function renameScannedDocument(id: string, name: string): Promise<b
     if (!doc) return false;
     const currentExt = doc.name.split('.').pop()?.toLowerCase() ?? 'pdf';
     const fallbackExt = LIBRARY_EXTENSIONS.includes(currentExt) ? currentExt : 'pdf';
-    await idbTx('readwrite', (s) =>
+    await idbTx(SCANNER_STORE, 'readwrite', (s) =>
       s.put({ ...doc, name: sanitizeLibraryFileName(name, fallbackExt) }),
     );
     return true;
@@ -212,11 +287,180 @@ export async function deleteScannedDocument(id: string): Promise<boolean> {
   try {
     const doc = await getScannedDocument(id);
     if (!doc) return false;
-    await idbTx('readwrite', (s) => s.delete(id));
+    await idbTx(SCANNER_STORE, 'readwrite', (s) => s.delete(id));
     return true;
   } catch {
     return false;
   }
+}
+
+/** Star / unstar a saved document. Returns false when the id is unknown or the update failed. */
+export async function setDocumentFavorite(id: string, favorite: boolean): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    const doc = await getScannedDocument(id);
+    if (!doc) return false;
+    await idbTx(SCANNER_STORE, 'readwrite', (s) => s.put({ ...doc, favorite }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Move a saved document into a folder (or out, with null). Returns
+ *  false when the id is unknown, the folder does not exist, or the
+ *  update failed. */
+export async function setDocumentFolder(id: string, folderId: string | null): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    const doc = await getScannedDocument(id);
+    if (!doc) return false;
+    if (folderId !== null && !(await getFolder(folderId))) return false;
+    await idbTx(SCANNER_STORE, 'readwrite', (s) => s.put({ ...doc, folderId }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Create a folder. Returns the new folder, or null on failure. Never throws. */
+export async function createFolder(name: string): Promise<LibraryFolder | null> {
+  if (!indexedDbAvailable()) return null;
+  try {
+    const folder: LibraryFolder = {
+      id: makeFolderId(),
+      name: sanitizeFolderName(name),
+      createdAt: new Date().toISOString(),
+    };
+    await idbTx(SCANNER_FOLDERS_STORE, 'readwrite', (s) => s.add(folder));
+    return folder;
+  } catch {
+    return null;
+  }
+}
+
+/** All folders, oldest first. Empty array when none / unavailable. Never throws. */
+export async function listFolders(): Promise<LibraryFolder[]> {
+  if (!indexedDbAvailable()) return [];
+  try {
+    const all = await idbTx(SCANNER_FOLDERS_STORE, 'readonly', (s) => s.getAll());
+    const folders = (Array.isArray(all) ? all : []).filter(isLibraryFolder);
+    folders.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
+    return folders;
+  } catch {
+    return [];
+  }
+}
+
+/** One folder by id, or null. Never throws. */
+export async function getFolder(id: string): Promise<LibraryFolder | null> {
+  if (!indexedDbAvailable()) return null;
+  try {
+    const folder = await idbTx(SCANNER_FOLDERS_STORE, 'readonly', (s) => s.get(id));
+    return isLibraryFolder(folder) ? folder : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Rename a folder. Returns false when the id is unknown or the rename failed. */
+export async function renameFolder(id: string, name: string): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    const folder = await getFolder(id);
+    if (!folder) return false;
+    await idbTx(SCANNER_FOLDERS_STORE, 'readwrite', (s) =>
+      s.put({ ...folder, name: sanitizeFolderName(name) }),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Delete a folder. Files inside it are NOT deleted — they move back
+ * to "no folder". Returns false when the id is unknown or the delete
+ * failed.
+ */
+export async function deleteFolder(id: string): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    const folder = await getFolder(id);
+    if (!folder) return false;
+    const docs = await listScannedDocuments();
+    for (const doc of docs) {
+      if (doc.folderId === id) {
+        await idbTx(SCANNER_STORE, 'readwrite', (s) => s.put({ ...doc, folderId: null }));
+      }
+    }
+    await idbTx(SCANNER_FOLDERS_STORE, 'readwrite', (s) => s.delete(id));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Delete EVERYTHING in the library — all files and all folders.
+ * Returns false when the clear failed. The caller must confirm with
+ * the user first; there is no undo.
+ */
+export async function clearLibrary(): Promise<boolean> {
+  if (!indexedDbAvailable()) return false;
+  try {
+    await idbTx(SCANNER_STORE, 'readwrite', (s) => s.clear());
+    await idbTx(SCANNER_FOLDERS_STORE, 'readwrite', (s) => s.clear());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface LibraryFilter {
+  /** Case-insensitive substring match on the file name. */
+  query?: string;
+  /** Only starred files. */
+  favoritesOnly?: boolean;
+  /** Only files in this folder (null = only files with no folder). */
+  folderId?: string | null;
+  /** Only files from this source ('scan' | 'image' | 'design'). */
+  source?: ScannedDocument['source'];
+}
+
+/** Filter library rows by title search / favorites / folder / source. Pure. */
+export function filterLibraryDocuments(docs: ScannedDocument[], filter: LibraryFilter): ScannedDocument[] {
+  const q = (filter.query ?? '').trim().toLowerCase();
+  return docs.filter((d) => {
+    if (q && !d.name.toLowerCase().includes(q)) return false;
+    if (filter.favoritesOnly && !d.favorite) return false;
+    if (filter.folderId !== undefined && d.folderId !== filter.folderId) return false;
+    if (filter.source !== undefined && d.source !== filter.source) return false;
+    return true;
+  });
+}
+
+function isLibraryFolder(v: unknown): v is LibraryFolder {
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    typeof (v as LibraryFolder).id === 'string' &&
+    typeof (v as LibraryFolder).name === 'string' &&
+    typeof (v as LibraryFolder).createdAt === 'string'
+  );
+}
+
+/**
+ * v1 records have no folderId/favorite — read them back as
+ * folderId null + favorite false, so the v2 migration keeps every
+ * saved file working. Pure.
+ */
+export function normalizeScannedDocument(doc: ScannedDocument): ScannedDocument {
+  return {
+    ...doc,
+    folderId: typeof doc.folderId === 'string' ? doc.folderId : null,
+    favorite: doc.favorite === true,
+  };
 }
 
 function isScannedDocument(v: unknown): v is ScannedDocument {

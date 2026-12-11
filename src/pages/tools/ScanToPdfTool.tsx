@@ -34,10 +34,50 @@ import {
   type ScanImageFormat,
 } from '../../lib/tools/scanExport';
 import {
+  ANNOTATION_COLORS,
+  ANNOTATION_DEFAULT_COLOR,
+  ANNOTATION_DEFAULT_HIGHLIGHT_SIZE,
+  ANNOTATION_DEFAULT_PEN_SIZE,
+  ANNOTATION_DEFAULT_TEXT_SIZE,
+  drawScanAnnotations,
+  makeAnnotationId,
+  resolveSignatureImages,
+  type AnnotationKind,
+  type ScanAnnotation,
+} from '../../lib/tools/scanAnnotate';
+import { SCAN_PRESETS, scanPresetById, type ScanPresetId } from '../../lib/tools/scanModes';
+import {
+  buildScanOcrText,
+  ocrScanPage,
+  SCAN_OCR_DEFAULT_LANGUAGE,
+  SCAN_OCR_LANGUAGES,
+  scanOcrTextFileName,
+  type ScanOcrLanguage,
+} from '../../lib/tools/scanOcr';
+import { buildScanDocx, scanDocxFileName } from '../../lib/tools/scanDocx';
+import { importPdfAsPages } from '../../lib/tools/scanPdfImport';
+import { createDefaultRecognizer } from '../../lib/tools/pdfOcr';
+import {
+  getPdfPageCount,
+  mergePdfs,
+  stampPdfPageNumbers,
+} from '../../lib/tools/pdfPageOps';
+import { parsePageSelection, splitPdf } from '../../lib/tools/pdfSplitter';
+import { compressPdf } from '../../lib/tools/pdfCompressor';
+import { protectPdf } from '../../lib/tools/pdfPasswordProtector';
+import {
+  loadSavedSignatures,
+  saveSignature,
+  type SavedSignature,
+} from '../../lib/tools/pdfSigner';
+import ScanLibraryPanel from './ScanLibraryPanel';
+import {
   DEFAULT_SCAN_EDIT,
+  applyEraseStrokes,
   capCaptureSize,
   normalizeRotation,
   processScanImage,
+  renderScanPageCanvas,
   renderWorkingView,
   SCAN_MAX_EDGE,
   type EraseStroke,
@@ -214,8 +254,18 @@ export function quadDrift(a: VisionQuad, b: VisionQuad): number {
   );
 }
 
-function freshEdit(): ScanEditState {
-  return { ...DEFAULT_SCAN_EDIT, erase: [] };
+function freshEdit(presetId: ScanPresetId = 'document'): ScanEditState {
+  const pr = scanPresetById(presetId);
+  return {
+    ...DEFAULT_SCAN_EDIT,
+    erase: [],
+    annotations: [],
+    ocrText: null,
+    ocrLang: null,
+    mode: presetId,
+    filter: pr.filter,
+    shadowRemoval: pr.shadowRemoval,
+  };
 }
 
 /** One per-page editor: crop (drag a rectangle) or erase (white-out brush). */
@@ -257,7 +307,7 @@ function ScanPageEditor(props: {
 }) {
   const { page, onDone, onCancel, onDelete, initialCropAspect } = props;
   const { t } = useLanguage();
-  const [mode, setMode] = useState<'crop' | 'erase'>('crop');
+  const [mode, setMode] = useState<'crop' | 'erase' | 'annotate'>('crop');
   const [crop, setCrop] = useState(
     () =>
       page.edit.crop ??
@@ -273,6 +323,19 @@ function ScanPageEditor(props: {
   const [trim, setTrim] = useState(page.edit.trimWhiteMargin);
   const [view, setView] = useState<{ dataUrl: string; width: number; height: number } | null>(null);
   const [viewBusy, setViewBusy] = useState(false);
+  // v0.2.8 (Phase 2): annotations drawn on the working view, rendered
+  // into the export pipeline after enhance.
+  const [annotations, setAnnotations] = useState<ScanAnnotation[]>(page.edit.annotations);
+  const [annTool, setAnnTool] = useState<AnnotationKind>('pen');
+  const [annColor, setAnnColor] = useState<string>(ANNOTATION_DEFAULT_COLOR);
+  const [annText, setAnnText] = useState('');
+  const [savedSigs, setSavedSigs] = useState<SavedSignature[]>(() => loadSavedSignatures());
+  const [selectedSigId, setSelectedSigId] = useState<string | null>(null);
+  const [sigImages, setSigImages] = useState<Map<string, HTMLImageElement>>(new Map());
+  const sigCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sigStrokeRef = useRef<{ x: number; y: number }[][]>([]);
+  const [sigDrawn, setSigDrawn] = useState(false);
+  const annDraftRef = useRef<ScanAnnotation | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const baseRef = useRef<HTMLImageElement | null>(null);
   const viewImgRef = useRef<HTMLImageElement | null>(null);
@@ -295,9 +358,9 @@ function ScanPageEditor(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page.dataUrl]);
 
-  // Erase mode shows the cropped + rotated working view.
+  // Erase + annotate modes show the cropped + rotated working view.
   useEffect(() => {
-    if (mode !== 'erase') return;
+    if (mode !== 'erase' && mode !== 'annotate') return;
     let alive = true;
     setViewBusy(true);
     void renderWorkingView(page.dataUrl, {
@@ -330,6 +393,22 @@ function ScanPageEditor(props: {
       alive = false;
     };
   }, [mode, crop, trim, page]);
+
+  // v0.2.8: load saved-signature images for the annotate canvas
+  // (placement preview + export render share this map).
+  useEffect(() => {
+    let alive = true;
+    void resolveSignatureImages(annotations).then((map) => {
+      if (alive) {
+        setSigImages(map);
+        drawRef.current?.();
+      }
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [annotations]);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -364,7 +443,7 @@ function ScanPageEditor(props: {
         ctx.strokeRect(rect.x * w, rect.y * h, rect.w * w, rect.h * h);
         ctx.restore();
       }
-    } else {
+    } else if (mode === 'erase') {
       ctx.save();
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#ffffff';
@@ -387,8 +466,16 @@ function ScanPageEditor(props: {
       for (const s of strokes) paint(s);
       if (strokeRef.current) paint(strokeRef.current);
       ctx.restore();
+    } else {
+      // Annotate: the working view already excludes erase, so paint
+      // the saved white-outs first, then the annotations on top.
+      if (page.edit.erase.length > 0) {
+        applyEraseStrokes(ctx, page.edit.erase, w, h);
+      }
+      const all = annDraftRef.current ? [...annotations, annDraftRef.current] : annotations;
+      drawScanAnnotations(ctx, all, w, h, sigImages);
     }
-  }, [mode, crop, strokes]);
+  }, [mode, crop, strokes, annotations, sigImages, page]);
 
   const drawRef = useRef(draw);
   drawRef.current = draw;
@@ -398,7 +485,7 @@ function ScanPageEditor(props: {
   }, [draw, view]);
 
   const displayW = 560;
-  const aspectSource = mode === 'erase' && view ? view : page;
+  const aspectSource = mode !== 'crop' && view ? view : page;
   const displayH = Math.max(1, Math.round((displayW * aspectSource.height) / aspectSource.width));
 
   function pointerPos(e: React.PointerEvent<HTMLCanvasElement>): { x: number; y: number } {
@@ -414,6 +501,52 @@ function ScanPageEditor(props: {
     const pos = pointerPos(e);
     if (mode === 'crop') {
       dragRef.current = { start: pos, current: pos };
+    } else if (mode === 'annotate') {
+      if (annTool === 'text') {
+        const text = annText.trim();
+        if (text) {
+          setAnnotations((prev) => [
+            ...prev,
+            { id: makeAnnotationId(), kind: 'text', points: [pos], color: annColor, size: ANNOTATION_DEFAULT_TEXT_SIZE, text },
+          ]);
+        }
+      } else if (annTool === 'signature') {
+        const img = selectedSigId ? sigImages.get(selectedSigId) : undefined;
+        if (img) {
+          const canvas = canvasRef.current;
+          const canvasAspect = canvas && canvas.height > 0 ? canvas.width / canvas.height : 1;
+          const imgAspect = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 0.25;
+          const boxW = 0.35;
+          const boxH = boxW * canvasAspect * imgAspect;
+          setAnnotations((prev) => [
+            ...prev,
+            {
+              id: makeAnnotationId(),
+              kind: 'signature',
+              points: [pos, { x: Math.min(1, pos.x + boxW), y: Math.min(1, pos.y + boxH) }],
+              color: '#111827',
+              size: 0,
+              signatureId: selectedSigId ?? undefined,
+            },
+          ]);
+        }
+      } else if (annTool === 'pen' || annTool === 'highlight') {
+        annDraftRef.current = {
+          id: makeAnnotationId(),
+          kind: annTool,
+          points: [pos],
+          color: annColor,
+          size: annTool === 'highlight' ? ANNOTATION_DEFAULT_HIGHLIGHT_SIZE : ANNOTATION_DEFAULT_PEN_SIZE,
+        };
+      } else {
+        annDraftRef.current = {
+          id: makeAnnotationId(),
+          kind: annTool,
+          points: [pos, pos],
+          color: annColor,
+          size: ANNOTATION_DEFAULT_PEN_SIZE,
+        };
+      }
     } else {
       strokeRef.current = { points: [pos], size: brush };
     }
@@ -425,6 +558,18 @@ function ScanPageEditor(props: {
     if (mode === 'crop' && dragRef.current) {
       dragRef.current.current = pos;
       draw();
+    } else if (mode === 'annotate' && annDraftRef.current) {
+      const draft = annDraftRef.current;
+      if (draft.kind === 'pen' || draft.kind === 'highlight') {
+        const last = draft.points[draft.points.length - 1];
+        if (Math.abs(pos.x - last.x) + Math.abs(pos.y - last.y) > 0.002) {
+          draft.points.push(pos);
+          draw();
+        }
+      } else {
+        draft.points[1] = pos;
+        draw();
+      }
     } else if (mode === 'erase' && strokeRef.current) {
       const last = strokeRef.current.points[strokeRef.current.points.length - 1];
       if (Math.abs(pos.x - last.x) + Math.abs(pos.y - last.y) > 0.002) {
@@ -445,12 +590,100 @@ function ScanPageEditor(props: {
         setQuad(null);
       }
       draw();
+    } else if (mode === 'annotate' && annDraftRef.current) {
+      const done = annDraftRef.current;
+      annDraftRef.current = null;
+      const drawable =
+        (done.kind === 'pen' || done.kind === 'highlight') ? done.points.length >= 2 : Math.abs(done.points[1].x - done.points[0].x) + Math.abs(done.points[1].y - done.points[0].y) > 0.01;
+      if (drawable) setAnnotations((prev) => [...prev, done]);
+      draw();
     } else if (mode === 'erase' && strokeRef.current) {
       const done = strokeRef.current;
       strokeRef.current = null;
       if (done.points.length > 0) setStrokes((prev) => [...prev, done]);
       draw();
     }
+  }
+
+  /** Signature pad: draw the signature once, save it, reuse it on any page. */
+  function sigPointerPos(e: React.PointerEvent<HTMLCanvasElement>): { x: number; y: number } {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return {
+      x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+      y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)),
+    };
+  }
+
+  function drawSigPad(): void {
+    const canvas = sigCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#111827';
+    ctx.fillStyle = '#111827';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    for (const stroke of sigStrokeRef.current) {
+      if (stroke.length === 0) continue;
+      ctx.beginPath();
+      ctx.moveTo(stroke[0].x * canvas.width, stroke[0].y * canvas.height);
+      for (const p of stroke.slice(1)) ctx.lineTo(p.x * canvas.width, p.y * canvas.height);
+      ctx.stroke();
+    }
+  }
+
+  function onSigPointerDown(e: React.PointerEvent<HTMLCanvasElement>): void {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    sigStrokeRef.current.push([sigPointerPos(e)]);
+    drawSigPad();
+  }
+
+  function onSigPointerMove(e: React.PointerEvent<HTMLCanvasElement>): void {
+    const current = sigStrokeRef.current[sigStrokeRef.current.length - 1];
+    if (!current) return;
+    const pos = sigPointerPos(e);
+    const last = current[current.length - 1];
+    if (Math.abs(pos.x - last.x) + Math.abs(pos.y - last.y) > 0.002) {
+      current.push(pos);
+      drawSigPad();
+    }
+  }
+
+  function onSigPointerUp(): void {
+    if (sigStrokeRef.current.length > 0 && sigStrokeRef.current[sigStrokeRef.current.length - 1].length > 0) {
+      setSigDrawn(true);
+    }
+  }
+
+  function saveDrawnSignature(): void {
+    const canvas = sigCanvasRef.current;
+    if (!canvas || !sigDrawn) return;
+    const dataUrl = canvas.toDataURL('image/png');
+    const saved: SavedSignature = {
+      id: `sig-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6)}`,
+      name: `Signature ${savedSigs.length + 1}`,
+      dataUrl,
+      mime: 'image/png',
+      createdAt: Date.now(),
+    };
+    const next = saveSignature(saved);
+    setSavedSigs(next);
+    setSelectedSigId(saved.id);
+    // Load the image so it can be placed at once.
+    const img = new Image();
+    img.onload = () => {
+      setSigImages((prev) => new Map(prev).set(saved.id, img));
+    };
+    img.src = dataUrl;
+  }
+
+  function clearSigPad(): void {
+    sigStrokeRef.current = [];
+    setSigDrawn(false);
+    drawSigPad();
   }
 
   function applyPreset(aspect: number | null): void {
@@ -516,6 +749,13 @@ function ScanPageEditor(props: {
         >
           {t({ bn: 'মুছে ফেলুন', en: 'Erase' })}
         </button>
+        <button
+          type="button"
+          style={{ ...smallButtonStyle, background: mode === 'annotate' ? 'var(--tool-primary, #0a3d2c)' : 'var(--surface)', color: mode === 'annotate' ? '#ffffff' : 'var(--heading)' }}
+          onClick={() => setMode('annotate')}
+        >
+          {t({ bn: 'অ্যানোটেশন', en: 'Annotate' })}
+        </button>
       </ButtonRow>
       {mode === 'crop' ? (
         <div style={{ marginTop: 10 }}>
@@ -546,7 +786,7 @@ function ScanPageEditor(props: {
             <span>{t({ bn: 'সাদা মার্জিন ছাঁটুন (খালি কিনারা কাটা হবে)', en: 'Trim white margins (cuts empty edges)' })}</span>
           </label>
         </div>
-      ) : (
+      ) : mode === 'erase' ? (
         <div style={{ marginTop: 10 }}>
           <p style={noteStyle}>{t({ bn: 'মুছতে চাওয়া জায়গার উপর ব্রাশ টানুন — সাদা হয়ে যাবে।', en: 'Drag the brush over what to remove — it turns white.' })}</p>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -568,9 +808,100 @@ function ScanPageEditor(props: {
             </button>
           </div>
         </div>
+      ) : (
+        <div style={{ marginTop: 10 }}>
+          <p style={noteStyle}>{t({ bn: 'পাতায় লিখুন, হাইলাইট করুন বা স্বাক্ষর বসান — এগুলো PDF ও ছবি দুটোতেই থাকবে।', en: 'Write, highlight or place a signature on the page — it stays in the PDF and in image exports.' })}</p>
+          <ButtonRow>
+            {(
+              [
+                ['pen', t({ bn: 'কলম', en: 'Pen' })],
+                ['highlight', t({ bn: 'হাইলাইট', en: 'Highlight' })],
+                ['text', t({ bn: 'লেখা', en: 'Text' })],
+                ['rect', t({ bn: 'বাক্স', en: 'Box' })],
+                ['arrow', t({ bn: 'তীর', en: 'Arrow' })],
+                ['signature', t({ bn: 'স্বাক্ষর', en: 'Signature' })],
+              ] as [AnnotationKind, string][]
+            ).map(([kind, label]) => (
+              <button
+                key={kind}
+                type="button"
+                style={{ ...smallButtonStyle, background: annTool === kind ? 'var(--tool-primary, #0a3d2c)' : 'var(--surface)', color: annTool === kind ? '#ffffff' : 'var(--heading)' }}
+                onClick={() => setAnnTool(kind)}
+              >
+                {label}
+              </button>
+            ))}
+          </ButtonRow>
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+            <span style={{ fontSize: 14 }}>{t({ bn: 'রং', en: 'Colour' })}</span>
+            {ANNOTATION_COLORS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-label={c}
+                onClick={() => setAnnColor(c)}
+                style={{ width: 28, height: 28, borderRadius: 999, border: annColor === c ? '3px solid var(--tool-primary, #0a3d2c)' : '2px solid var(--line)', background: c, cursor: 'pointer', padding: 0 }}
+              />
+            ))}
+            <button type="button" style={smallButtonStyle} disabled={annotations.length === 0} onClick={() => setAnnotations((prev) => prev.slice(0, -1))}>
+              {t({ bn: 'পূর্বাবস্থায়', en: 'Undo' })}
+            </button>
+            <button type="button" style={smallButtonStyle} disabled={annotations.length === 0} onClick={() => setAnnotations([])}>
+              {t({ bn: 'সব মুছুন', en: 'Clear all' })}
+            </button>
+          </div>
+          {annTool === 'text' ? (
+            <div style={{ marginTop: 10 }}>
+              <input
+                style={{ ...inputStyle, width: '100%' }}
+                value={annText}
+                onChange={(e) => setAnnText(e.target.value)}
+                placeholder={t({ bn: 'লেখাটি লিখুন, তারপর পাতায় চাপ দিন', en: 'Type the text, then tap the page' })}
+                aria-label={t({ bn: 'অ্যানোটেশন লেখা', en: 'Annotation text' })}
+              />
+            </div>
+          ) : null}
+          {annTool === 'signature' ? (
+            <div style={{ marginTop: 10 }}>
+              {savedSigs.length > 0 ? (
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <span style={{ fontSize: 14 }}>{t({ bn: 'সংরক্ষিত স্বাক্ষর', en: 'Saved signatures' })}</span>
+                  {savedSigs.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSelectedSigId(s.id)}
+                      style={{ padding: 4, borderRadius: 8, border: selectedSigId === s.id ? '3px solid var(--tool-primary, #0a3d2c)' : '1px solid var(--line)', background: '#ffffff', cursor: 'pointer' }}
+                      aria-label={s.name}
+                    >
+                      <img src={s.dataUrl} alt={s.name} style={{ display: 'block', height: 36, width: 'auto' }} />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <p style={noteStyle}>{t({ bn: 'নিচে স্বাক্ষর আঁকুন, সংরক্ষণ করুন, তারপর পাতায় চাপ দিয়ে বসান। স্বাক্ষর এই ডিভাইসেই থাকে।', en: 'Draw your signature below, save it, then tap the page to place it. The signature stays on this device.' })}</p>
+              <canvas
+                ref={sigCanvasRef}
+                width={320}
+                height={120}
+                style={{ display: 'block', width: '100%', maxWidth: 320, height: 'auto', border: '1px solid var(--line)', borderRadius: 8, touchAction: 'none', cursor: 'crosshair', background: '#ffffff' }}
+                onPointerDown={onSigPointerDown}
+                onPointerMove={onSigPointerMove}
+                onPointerUp={onSigPointerUp}
+              />
+              <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+                <button type="button" style={smallButtonStyle} onClick={clearSigPad}>{t({ bn: 'মুছুন', en: 'Clear' })}</button>
+                <button type="button" style={smallButtonStyle} disabled={!sigDrawn} onClick={saveDrawnSignature}>
+                  {t({ bn: 'স্বাক্ষর সংরক্ষণ করুন', en: 'Save signature' })}
+                </button>
+              </div>
+              {selectedSigId ? <p style={noteStyle}>{t({ bn: 'স্বাক্ষর বাছা হয়েছে — পাতায় চাপ দিন।', en: 'Signature picked — tap the page to place it.' })}</p> : null}
+            </div>
+          ) : null}
+        </div>
       )}
       <div style={{ marginTop: 12, maxWidth: displayW }}>
-        {mode === 'erase' && viewBusy ? <p style={noteStyle}>{t({ bn: 'তৈরি হচ্ছে…', en: 'Preparing…' })}</p> : null}
+        {mode !== 'crop' && viewBusy ? <p style={noteStyle}>{t({ bn: 'তৈরি হচ্ছে…', en: 'Preparing…' })}</p> : null}
         <canvas
           ref={canvasRef}
           width={displayW}
@@ -585,7 +916,7 @@ function ScanPageEditor(props: {
         <button
           type="button"
           style={{ ...smallButtonStyle, background: 'var(--tool-primary, #0a3d2c)', color: '#ffffff' }}
-          onClick={() => onDone({ crop: quad ? null : crop, quad, erase: strokes, trimWhiteMargin: trim })}
+          onClick={() => onDone({ crop: quad ? null : crop, quad, erase: strokes, trimWhiteMargin: trim, annotations })}
         >
           {t({ bn: 'সম্পন্ন', en: 'Done' })}
         </button>
@@ -635,6 +966,13 @@ export function ScanToPdfTool({
    * never passes this.
    */
   initialCropAspect,
+  /**
+   * v0.2.8 (Phase 2): scan preset for new pages — sets the camera
+   * overlay's target aspect + the page's initial filter/crop. The
+   * app passes its mode; the website tool manages it from its own
+   * preset picker.
+   */
+  initialPreset,
 }: {
   autoStartCamera?: boolean;
   compact?: boolean;
@@ -644,6 +982,7 @@ export function ScanToPdfTool({
   cameraLink?: string;
   onDoneCapture?: () => void;
   initialCropAspect?: number;
+  initialPreset?: ScanPresetId;
 } = {}) {
   const { t, lang } = useLanguage();
   // v0.2.6: app scan routes hydrate from the shared session (pages
@@ -685,6 +1024,31 @@ export function ScanToPdfTool({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [autoCapture, setAutoCapture] = useState(true);
   const [quadDetected, setQuadDetected] = useState(false);
+  /** v0.2.8 (Phase 2): scan preset — new pages take its filter /
+   *  crop; the camera overlay guides by its aspect. */
+  const [preset, setPreset] = useState<ScanPresetId>(initialPreset ?? 'document');
+  const presetRef = useRef<ScanPresetId>(initialPreset ?? 'document');
+  const presetAspectRef = useRef<number | null>(scanPresetById(initialPreset ?? 'document').aspect);
+  useEffect(() => {
+    presetRef.current = preset;
+    presetAspectRef.current = scanPresetById(preset).aspect;
+  }, [preset]);
+  /** v0.2.8 (Phase 2/3): OCR + text exports. */
+  const [ocrLang, setOcrLang] = useState<ScanOcrLanguage>(SCAN_OCR_DEFAULT_LANGUAGE);
+  const [ocrBusyId, setOcrBusyId] = useState<string | null>(null);
+  const [ocrError, setOcrError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [importBusy, setImportBusy] = useState(false);
+  /** v0.2.8 (Phase 3): library panel refresh + explicit save. */
+  const [libraryTick, setLibraryTick] = useState(0);
+  const [libraryTitle, setLibraryTitle] = useState('scan.pdf');
+  const [libraryNote, setLibraryNote] = useState('');
+  /** v0.2.8 (Phase 3): PDF tools on the built PDF. */
+  const [pdfOpsBusy, setPdfOpsBusy] = useState(false);
+  const [pdfPageCount, setPdfPageCount] = useState<number | null>(null);
+  const [splitInput, setSplitInput] = useState('');
+  const [protectPw, setProtectPw] = useState('');
+  const [protectConfirm, setProtectConfirm] = useState('');
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const overlayRef = useRef<HTMLCanvasElement | null>(null);
@@ -779,7 +1143,36 @@ export function ScanToPdfTool({
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!quad) return;
+      if (!quad) {
+        // v0.2.8: a fixed-aspect preset guides by size — a dashed
+        // rectangle in the preset's ratio, so the user can line the
+        // card/passport up. It is a guide only, never "detected".
+        const aspect = presetAspectRef.current;
+        if (aspect) {
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+          if (vw > 0 && vh > 0) {
+            const scale = Math.min(cw / vw, ch / vh);
+            const fw = vw * scale;
+            const fh = vh * scale;
+            const ox = (cw - fw) / 2;
+            const oy = (ch - fh) / 2;
+            let gw = fw * 0.9;
+            let gh = gw / aspect;
+            if (gh > fh * 0.9) {
+              gh = fh * 0.9;
+              gw = gh * aspect;
+            }
+            ctx.save();
+            ctx.strokeStyle = '#d9a441';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([10, 8]);
+            ctx.strokeRect(ox + (fw - gw) / 2, oy + (fh - gh) / 2, gw, gh);
+            ctx.restore();
+          }
+        }
+        return;
+      }
       const vw = video.videoWidth;
       const vh = video.videoHeight;
       if (vw === 0 || vh === 0) return;
@@ -898,6 +1291,7 @@ export function ScanToPdfTool({
   function clearResult(): void {
     setDone(null);
     setResultBlob(null);
+    setPdfPageCount(null);
   }
 
   async function startCamera(): Promise<void> {
@@ -1016,7 +1410,16 @@ export function ScanToPdfTool({
         width: size.width,
         height: size.height,
         name: t({ bn: `ক্যাপচার ${prev.length + 1}`, en: `Capture ${prev.length + 1}` }),
-        edit: { ...freshEdit(), quad: found ?? null },
+        // v0.2.8: the preset's filter/crop apply to the new page;
+        // without a detected quad, a fixed-aspect preset pre-crops
+        // by size (the user still confirms it in Edit).
+        edit: (() => {
+          const edit = freshEdit(presetRef.current);
+          const aspect = scanPresetById(presetRef.current).aspect;
+          if (!found && aspect) edit.crop = cropRectForAspect(size.width, size.height, aspect);
+          edit.quad = found ?? null;
+          return edit;
+        })(),
       },
     ]);
     clearResult();
@@ -1043,21 +1446,29 @@ export function ScanToPdfTool({
       dataUrl = await fileToDataUrl(converted.blob);
       dims = { width: converted.width, height: converted.height };
     }
-    // Cap long edges at 2400 px through a canvas pass.
+    // Cap long edges at 2400 px through a canvas pass. The cap pass
+    // must stay neutral (Document preset = original filter, no crop)
+    // so it only resizes — the preset's filter/crop apply to the
+    // stored edit state below, never baked into the photo.
     const capped = capCaptureSize(dims.width, dims.height);
     if (capped.width !== dims.width || capped.height !== dims.height) {
-      const processed = await processScanImage(dataUrl, freshEdit());
+      const processed = await processScanImage(dataUrl, freshEdit('document'));
       dataUrl = processed.dataUrl;
       dims = { width: processed.width, height: processed.height };
     }
     pageSeq += 1;
+    // v0.2.8: the preset's filter/crop apply to the new page; a
+    // fixed-aspect preset pre-crops by size (confirmed in Edit).
+    const edit = freshEdit(presetRef.current);
+    const aspect = scanPresetById(presetRef.current).aspect;
+    if (aspect) edit.crop = cropRectForAspect(dims.width, dims.height, aspect);
     return {
       id: `photo-${pageSeq}`,
       dataUrl,
       width: dims.width,
       height: dims.height,
       name: file.name,
-      edit: freshEdit(),
+      edit,
     };
   }
 
@@ -1142,7 +1553,7 @@ export function ScanToPdfTool({
   }
 
   function resetAll(): void {
-    setPages((prev) => prev.map((p) => ({ ...p, edit: freshEdit() })));
+    setPages((prev) => prev.map((p) => ({ ...p, edit: freshEdit(presetRef.current) })));
     clearResult();
   }
 
@@ -1212,6 +1623,7 @@ export function ScanToPdfTool({
         marginMm: Number.isFinite(margin) ? margin : undefined,
       });
       setResultBlob(blob);
+      setPdfPageCount(await getPdfPageCount(blob));
       setDone(
         t({
           bn: `${pages.length} পাতার PDF তৈরি হয়েছে — বিনামূল্যে ডাউনলোড করুন।`,
@@ -1296,6 +1708,327 @@ export function ScanToPdfTool({
     }
   }
 
+  /** v0.2.8 (Phase 3): import an existing PDF — its pages become scanner pages. */
+  async function handlePdfImport(list: FileList | File[] | null): Promise<void> {
+    if (!list || list.length === 0 || importBusy) return;
+    setImportBusy(true);
+    setError(null);
+    try {
+      for (const file of Array.from(list)) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          setError(t({ bn: 'একটি PDF ফাইল বাছুন।', en: 'Choose a PDF file.' }));
+          continue;
+        }
+        setProgress(t({ bn: `${file.name} পড়া হচ্ছে…`, en: `Reading ${file.name}…` }));
+        const imported = await importPdfAsPages(file, {
+          onProgress: (doneCount, total) =>
+            setProgress(
+              t({
+                bn: `পাতা তৈরি হচ্ছে… ${doneCount} / ${total}`,
+                en: `Preparing pages… ${doneCount} / ${total}`,
+              }),
+            ),
+        });
+        const added: ScanPage[] = imported.map((p, i) => {
+          pageSeq += 1;
+          return {
+            id: `pdf-${pageSeq}`,
+            dataUrl: p.dataUrl,
+            width: p.width,
+            height: p.height,
+            name: `${file.name} · ${t({ bn: `পাতা ${i + 1}`, en: `page ${i + 1}` })}`,
+            edit: freshEdit(presetRef.current),
+          };
+        });
+        pagesCountRef.current += added.length;
+        setPages((prev) => [...prev, ...added]);
+        setCaptureToast({
+          key: pageSeq,
+          message:
+            added.length === 1
+              ? t({ bn: `PDF থেকে 1 পাতা যোগ হয়েছে`, en: `1 page added from the PDF` })
+              : t({ bn: `PDF থেকে ${added.length} পাতা যোগ হয়েছে`, en: `${added.length} pages added from the PDF` }),
+        });
+        clearResult();
+      }
+    } catch {
+      setError(t({ bn: 'PDF পড়া যায়নি — ফাইলটি পাসওয়ার্ড-সুরক্ষিত বা নষ্ট হতে পারে।', en: 'Could not read this PDF — it may be password-protected or corrupt.' }));
+    } finally {
+      setProgress('');
+      setImportBusy(false);
+    }
+  }
+
+  /** v0.2.8 (Phase 2): extract the text of one page. Tesseract's
+   *  language data downloads on first use (needs internet, cached
+   *  after) — never on tool load. */
+  async function extractPageText(index: number): Promise<void> {
+    const page = pages[index];
+    if (!page || ocrBusyId) return;
+    setOcrBusyId(page.id);
+    setOcrError(null);
+    try {
+      const text = await ocrScanPage(page.dataUrl, page.edit, ocrLang);
+      setEdit(index, { ocrText: text, ocrLang });
+    } catch {
+      setOcrError(
+        t({
+          bn: 'লেখা বের করা যায়নি — প্রথমবার ভাষার ডেটা নামতে ইন্টারনেট লাগে। আবার চেষ্টা করুন।',
+          en: 'Could not extract the text — the first use downloads language data and needs internet. Try again.',
+        }),
+      );
+    } finally {
+      setOcrBusyId(null);
+    }
+  }
+
+  /** v0.2.8 (Phase 2): extract text from every page that has none yet, sharing one worker. */
+  async function extractAllText(): Promise<void> {
+    if (pages.length === 0 || ocrBusyId) return;
+    setOcrBusyId('all');
+    setOcrError(null);
+    let recognizer: Awaited<ReturnType<typeof createDefaultRecognizer>> | null = null;
+    try {
+      for (let i = 0; i < pages.length; i += 1) {
+        if (pages[i].edit.ocrText !== null) continue;
+        if (!recognizer) recognizer = await createDefaultRecognizer(ocrLang);
+        setProgress(
+          t({
+            bn: `লেখা বের হচ্ছে… ${i + 1} / ${pages.length}`,
+            en: `Extracting text… ${i + 1} / ${pages.length}`,
+          }),
+        );
+        const text = await ocrScanPage(pages[i].dataUrl, pages[i].edit, ocrLang, {
+          recognize: recognizer.recognize,
+        });
+        setEdit(i, { ocrText: text, ocrLang });
+      }
+    } catch {
+      setOcrError(
+        t({
+          bn: 'লেখা বের করা যায়নি — প্রথমবার ভাষার ডেটা নামতে ইন্টারনেট লাগে। আবার চেষ্টা করুন।',
+          en: 'Could not extract the text — the first use downloads language data and needs internet. Try again.',
+        }),
+      );
+    } finally {
+      setProgress('');
+      setOcrBusyId(null);
+      await recognizer?.close().catch(() => undefined);
+    }
+  }
+
+  async function copyText(text: string, id: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
+    } catch {
+      setOcrError(t({ bn: 'কপি হয়নি — লেখাটি সিলেক্ট করে কপি করুন।', en: 'Could not copy — select the text and copy it.' }));
+    }
+  }
+
+  /** v0.2.8 (Phase 3): TXT from the OCR text — pages without text
+   *  are OCR'd first (one shared worker), then all pages join. */
+  async function exportTxt(): Promise<void> {
+    if (pages.length === 0 || busy) return;
+    setBusy(true);
+    setError(null);
+    setDone(null);
+    let recognizer: Awaited<ReturnType<typeof createDefaultRecognizer>> | null = null;
+    try {
+      const texts: { page: number; text: string }[] = [];
+      for (let i = 0; i < pages.length; i += 1) {
+        let text = pages[i].edit.ocrText;
+        if (text === null) {
+          if (!recognizer) recognizer = await createDefaultRecognizer(ocrLang);
+          setProgress(
+            t({
+              bn: `লেখা বের হচ্ছে… ${i + 1} / ${pages.length}`,
+              en: `Extracting text… ${i + 1} / ${pages.length}`,
+            }),
+          );
+          text = await ocrScanPage(pages[i].dataUrl, pages[i].edit, ocrLang, {
+            recognize: recognizer.recognize,
+          });
+          setEdit(i, { ocrText: text, ocrLang });
+        }
+        texts.push({ page: i + 1, text });
+      }
+      const blob = new Blob([buildScanOcrText(texts)], { type: 'text/plain;charset=utf-8' });
+      const name = scanOcrTextFileName('scan');
+      setProgress('');
+      downloadBlob(name, blob);
+      recordAppScan(name, blob.size);
+      void saveLibraryFile(name, blob, 'scan').catch(() => undefined);
+      setDone(
+        t({
+          bn: `${pages.length} পাতার লেখা TXT হিসেবে সংরক্ষিত হয়েছে।`,
+          en: `Text from ${pages.length} ${pages.length === 1 ? 'page' : 'pages'} saved as TXT.`,
+        }),
+      );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'TXT বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the TXT — please try again.' }));
+    } finally {
+      setBusy(false);
+      await recognizer?.close().catch(() => undefined);
+    }
+  }
+
+  /** v0.2.8 (Phase 3): DOCX — scanned pages as images + OCR text
+   *  underneath, honestly labelled (not a retyped document). */
+  async function exportDocx(): Promise<void> {
+    if (pages.length === 0 || busy) return;
+    setBusy(true);
+    setError(null);
+    setDone(null);
+    try {
+      const inputs: { image: Blob; width: number; height: number; ocrText?: string }[] = [];
+      for (let i = 0; i < pages.length; i += 1) {
+        setProgress(
+          t({
+            bn: `পাতা তৈরি হচ্ছে… ${i + 1} / ${pages.length}`,
+            en: `Preparing pages… ${i + 1} / ${pages.length}`,
+          }),
+        );
+        const { canvas, width, height } = await renderScanPageCanvas(pages[i].dataUrl, pages[i].edit);
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        if (!blob) throw new Error('Could not render the page as an image');
+        inputs.push({ image: blob, width, height, ocrText: pages[i].edit.ocrText ?? undefined });
+      }
+      const blob = await buildScanDocx(inputs);
+      const name = scanDocxFileName('scan');
+      setProgress('');
+      downloadBlob(name, blob);
+      recordAppScan(name, blob.size);
+      void saveLibraryFile(name, blob, 'scan').catch(() => undefined);
+      setDone(
+        t({
+          bn: `${pages.length} পাতার Word ফাইল তৈরি হয়েছে — ছবি + OCR লেখা (আবার টাইপ করা ডকুমেন্ট নয়)।`,
+          en: `${pages.length}-page Word file ready — images + OCR text (not a retyped document).`,
+        }),
+      );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'Word ফাইল বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the Word file — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** v0.2.8 (Phase 3): one PDF operation on the built PDF — the
+   *  result replaces the download, so ops chain (number, then
+   *  compress, then protect). */
+  async function applyPdfOp(
+    run: (blob: Blob) => Promise<{ blob: Blob; noteBn: string; noteEn: string }>,
+  ): Promise<void> {
+    if (!resultBlob || pdfOpsBusy) return;
+    setPdfOpsBusy(true);
+    setError(null);
+    try {
+      const { blob, noteBn, noteEn } = await run(resultBlob);
+      setResultBlob(blob);
+      setPdfPageCount(await getPdfPageCount(blob));
+      setDone(t({ bn: noteBn, en: noteEn }));
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : t({ bn: 'PDF-এ পরিবর্তন করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not change the PDF — please try again.' }),
+      );
+    } finally {
+      setPdfOpsBusy(false);
+    }
+  }
+
+  async function mergeWithPdf(file: File): Promise<void> {
+    await applyPdfOp(async (blob) => {
+      const res = await mergePdfs([
+        { blob, name: 'scan.pdf' },
+        { blob: file, name: file.name },
+      ]);
+      return {
+        blob: res.blob,
+        noteBn: `আরেকটি PDF মার্জ হয়েছে — মোট ${res.totalPages} পাতা।`,
+        noteEn: `Merged with another PDF — ${res.totalPages} pages total.`,
+      };
+    });
+  }
+
+  async function splitResult(): Promise<void> {
+    if (!pdfPageCount) return;
+    await applyPdfOp(async (blob) => {
+      const keep = parsePageSelection(splitInput, pdfPageCount);
+      const out = await splitPdf(blob, keep);
+      return {
+        blob: out,
+        noteBn: `${keep.length}টি পাতা রাখা হয়েছে (${keep.join(', ')})।`,
+        noteEn: `Kept ${keep.length} ${keep.length === 1 ? 'page' : 'pages'} (${keep.join(', ')}).`,
+      };
+    });
+  }
+
+  async function addPageNumbers(): Promise<void> {
+    await applyPdfOp(async (blob) => {
+      const out = await stampPdfPageNumbers(blob, { format: 'page-n-of-p', position: 'bottom-center' });
+      return {
+        blob: out,
+        noteBn: 'সব পাতায় পাতা নম্বর বসানো হয়েছে।',
+        noteEn: 'Page numbers added to every page.',
+      };
+    });
+  }
+
+  async function compressResult(): Promise<void> {
+    await applyPdfOp(async (blob) => {
+      const res = await compressPdf(blob, { level: 'balanced' });
+      return {
+        blob: res.blob,
+        noteBn: res.savedPercent > 0 ? `PDF ছোট হয়েছে — ${res.savedPercent}% কমেছে।` : 'এই PDF আর ছোট করা যায়নি — আসল ফাইলটিই আছে।',
+        noteEn: res.savedPercent > 0 ? `PDF compressed — ${res.savedPercent}% smaller.` : 'This PDF could not be made smaller — the original file is kept.',
+      };
+    });
+  }
+
+  async function protectResult(): Promise<void> {
+    if (protectPw.length < 4) {
+      setError(t({ bn: 'পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।', en: 'The password must be at least 4 characters.' }));
+      return;
+    }
+    if (protectPw !== protectConfirm) {
+      setError(t({ bn: 'দুইবারের পাসওয়ার্ড মিলছে না।', en: 'The two passwords do not match.' }));
+      return;
+    }
+    await applyPdfOp(async (blob) => {
+      const out = await protectPdf(blob, protectPw);
+      return {
+        blob: out,
+        noteBn: 'PDF পাসওয়ার্ড দিয়ে সুরক্ষিত হয়েছে — পাসওয়ার্ড এই ডিভাইস ছাড়েনি।',
+        noteEn: 'PDF protected with a password — the password never left this device.',
+      };
+    });
+  }
+
+  /** v0.2.8 (Phase 3): explicit "Save to library" for the built PDF
+   *  (the only web-tool write into the library — deliberate, never
+   *  automatic). */
+  async function saveResultToLibrary(): Promise<void> {
+    if (!resultBlob) return;
+    const id = await saveLibraryFile(libraryTitle, resultBlob, 'scan', { explicit: true });
+    if (id) {
+      setLibraryNote(t({ bn: `লাইব্রেরিতে সংরক্ষিত হয়েছে।`, en: `Saved to the library.` }));
+      setLibraryTick((v) => v + 1);
+    } else {
+      setLibraryNote(t({ bn: 'লাইব্রেরিতে সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not save to the library — try again.' }));
+    }
+  }
+
+  /** v0.2.8 (Phase 3): a library PDF back into the scanner as pages. */
+  async function importLibraryPdf(blob: Blob, name: string): Promise<void> {
+    const file = new File([blob], name, { type: 'application/pdf' });
+    await handlePdfImport([file]);
+  }
+
   const editingPage = editingId ? pages.find((p) => p.id === editingId) ?? null : null;
 
   const pagesList = pages.length > 0 ? (
@@ -1324,6 +2057,8 @@ export function ScanToPdfTool({
                       {t({ bn: `পাতা ${i + 1}`, en: `Page ${i + 1}` })} · {page.name} · {page.width}×{page.height}
                       {page.edit.rotation !== 0 ? ` · ${page.edit.rotation}°` : ''}
                       {page.edit.quad ? ` · ${t({ bn: 'স্মার্ট ক্রপ', en: 'Smart crop' })}` : ''}
+                      {page.edit.annotations.length > 0 ? ` · ${page.edit.annotations.length} ${t({ bn: 'অ্যানোটেশন', en: 'annotations' })}` : ''}
+                      {page.edit.ocrText !== null ? ` · ${t({ bn: 'লেখা বের হয়েছে', en: 'Text extracted' })}` : ''}
                     </span>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
                       {t({ bn: 'ফিল্টার', en: 'Filter' })}
@@ -1371,6 +2106,11 @@ export function ScanToPdfTool({
                     <button type="button" onClick={() => setEditingId(page.id)} aria-label={t({ bn: 'পাতা সম্পাদনা করুন', en: 'Edit page' })} style={{ ...smallButtonStyle, minHeight: 36 }}>
                       {t({ bn: 'সম্পাদনা', en: 'Edit' })}
                     </button>
+                    <button type="button" onClick={() => void extractPageText(i)} disabled={ocrBusyId !== null} aria-label={t({ bn: `পাতা ${i + 1} থেকে লেখা বের করুন`, en: `Extract text from page ${i + 1}` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
+                      {ocrBusyId === page.id
+                        ? t({ bn: 'লেখা বের হচ্ছে…', en: 'Extracting…' })
+                        : t({ bn: 'লেখা বের করুন', en: 'Extract text' })}
+                    </button>
                     <button type="button" onClick={() => void exportPageAsImage(i, 'jpg')} disabled={busy} aria-label={t({ bn: `পাতা ${i + 1} JPG হিসেবে সংরক্ষণ করুন`, en: `Save page ${i + 1} as JPG` })} style={{ ...smallButtonStyle, minHeight: 36 }}>
                       JPG
                     </button>
@@ -1387,7 +2127,7 @@ export function ScanToPdfTool({
             {editingPage ? (
               <ScanPageEditor
                 page={editingPage}
-                initialCropAspect={initialCropAspect}
+                initialCropAspect={scanPresetById(preset).aspect ?? initialCropAspect}
                 onDone={(patch) => {
                   const idx = pages.findIndex((p) => p.id === editingPage.id);
                   if (idx >= 0) setEdit(idx, patch);
@@ -1399,6 +2139,44 @@ export function ScanToPdfTool({
                   if (idx >= 0) removePage(idx);
                 }}
               />
+            ) : null}
+            {ocrError ? <p style={errorStyle} role="alert">{ocrError}</p> : null}
+            {pages.some((p) => p.edit.ocrText !== null) ? (
+              <div style={{ marginTop: 12 }}>
+                <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'বের করা লেখা', en: 'Extracted text' })}</p>
+                {pages.map((page, i) =>
+                  page.edit.ocrText !== null ? (
+                    <div key={page.id} style={{ marginTop: 8, padding: '12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}>
+                      <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700 }}>
+                        {t({ bn: `পাতা ${i + 1}`, en: `Page ${i + 1}` })}
+                        {page.edit.ocrLang ? ` · ${SCAN_OCR_LANGUAGES[page.edit.ocrLang]?.en ?? page.edit.ocrLang}` : ''}
+                      </p>
+                      <textarea
+                        readOnly
+                        value={page.edit.ocrText}
+                        rows={4}
+                        aria-label={t({ bn: `পাতা ${i + 1} এর লেখা`, en: `Text from page ${i + 1}` })}
+                        style={{ ...inputStyle, width: '100%', minHeight: 90, padding: '10px 12px', resize: 'vertical' }}
+                      />
+                      <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+                        <button type="button" style={smallButtonStyle} onClick={() => void copyText(page.edit.ocrText ?? '', `page-${page.id}`)}>
+                          {copiedId === `page-${page.id}` ? t({ bn: 'কপি হয়েছে ✓', en: 'Copied ✓' }) : t({ bn: 'কপি করুন', en: 'Copy' })}
+                        </button>
+                        <button
+                          type="button"
+                          style={smallButtonStyle}
+                          onClick={() => {
+                            const blob = new Blob([buildScanOcrText([{ page: i + 1, text: page.edit.ocrText ?? '' }])], { type: 'text/plain;charset=utf-8' });
+                            downloadBlob(scanOcrTextFileName(`scan-page-${i + 1}`), blob);
+                          }}
+                        >
+                          {t({ bn: 'TXT হিসেবে সংরক্ষণ করুন', en: 'Save as TXT' })}
+                        </button>
+                      </div>
+                    </div>
+                  ) : null,
+                )}
+              </div>
             ) : null}
           </div>
   ) : null;
@@ -1554,6 +2332,24 @@ export function ScanToPdfTool({
                 onFiles={(files) => void handleFiles(files)}
               />
             </div>
+            <div style={{ marginTop: 12 }}>
+              <label style={{ ...smallButtonStyle, display: 'inline-flex', alignItems: 'center', cursor: importBusy ? 'wait' : 'pointer' }}>
+                {importBusy
+                  ? t({ bn: 'PDF পড়া হচ্ছে…', en: 'Reading PDF…' })
+                  : t({ bn: 'PDF ইমপোর্ট করুন', en: 'Import PDF' })}
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  style={{ display: 'none' }}
+                  disabled={importBusy}
+                  onChange={(e) => {
+                    void handlePdfImport(e.target.files);
+                    e.target.value = '';
+                  }}
+                />
+              </label>
+              <p style={noteStyle}>{t({ bn: 'একটি PDF-এর প্রতিটি পাতা স্ক্যানার পাতা হবে — ঘোরান, ক্রম বদলান, তারপর আবার এক্সপোর্ট করুন।', en: 'Every page of a PDF becomes a scanner page — rotate, reorder, then export again.' })}</p>
+            </div>
           </div>
   );
 
@@ -1613,6 +2409,26 @@ export function ScanToPdfTool({
         dropZone={reviewMode ? reviewBlock : captureBlock}
         options={
           <div>
+            <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'স্ক্যানের ধরন (আকার অনুযায়ী)', en: 'Scan preset (by size)' })}</p>
+            <div role="radiogroup" aria-label={t({ bn: 'স্ক্যানের ধরন', en: 'Scan preset' })}>
+              {SCAN_PRESETS.map((pr) => (
+                <label key={pr.id} style={optionRowStyle}>
+                  <input
+                    type="radio"
+                    name="scan-preset"
+                    value={pr.id}
+                    checked={preset === pr.id}
+                    onChange={() => {
+                      setPreset(pr.id);
+                      if (pages.length > 0) setAllEdit({ filter: pr.filter, shadowRemoval: pr.shadowRemoval });
+                    }}
+                    style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
+                  />
+                  <span>{t({ bn: pr.labelBn, en: pr.labelEn })}</span>
+                </label>
+              ))}
+            </div>
+            <p style={noteStyle}>{t({ bn: scanPresetById(preset).noteBn, en: scanPresetById(preset).noteEn })}</p>
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
@@ -1661,6 +2477,36 @@ export function ScanToPdfTool({
               </button>
             </ButtonRow>
             <p style={noteStyle}>{t({ bn: 'প্রতিটি পাতা আলাদা ছবি হবে — ঘোরানো, ক্রপ, ফিল্টার সব প্রয়োগ করা থাকবে।', en: 'Each page becomes its own image — rotation, crop and filters all applied.' })}</p>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'লেখা বের করুন (OCR)', en: 'Extract text (OCR)' })}</p>
+            <select
+              id="scan-ocr-lang"
+              style={inputStyle}
+              value={ocrLang}
+              onChange={(e) => setOcrLang(e.target.value as ScanOcrLanguage)}
+              aria-label={t({ bn: 'OCR ভাষা', en: 'OCR language' })}
+            >
+              {(Object.keys(SCAN_OCR_LANGUAGES) as ScanOcrLanguage[]).map((l) => (
+                <option key={l} value={l}>{SCAN_OCR_LANGUAGES[l].en}</option>
+              ))}
+            </select>
+            <ButtonRow>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || ocrBusyId !== null} onClick={() => void extractAllText()}>
+                {ocrBusyId === 'all'
+                  ? t({ bn: 'লেখা বের হচ্ছে…', en: 'Extracting…' })
+                  : t({ bn: 'সব পাতার লেখা বের করুন', en: 'Extract text from all pages' })}
+              </button>
+            </ButtonRow>
+            <p style={noteStyle}>{t({ bn: 'পরিষ্কার ছাপা লেখা ভালো পড়ে; হাতের লেখা বা ঝাপসা ছবি ভালো পড়ে না। প্রথমবার ~১০–১৫ MB ভাষার ডেটা নামে, পরে ক্যাশে থাকে।', en: 'Clean printed text reads well; handwriting or blurry photos read poorly. First use downloads ~10–15 MB of language data, cached after.' })}</p>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'লেখা / Word হিসেবে সংরক্ষণ করুন', en: 'Save as text / Word' })}</p>
+            <ButtonRow>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportTxt()}>
+                {t({ bn: 'সব লেখা TXT (.txt)', en: 'All text as TXT (.txt)' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportDocx()}>
+                {t({ bn: 'Word (.docx) — ছবি + OCR লেখা', en: 'Word (.docx) — images + OCR text' })}
+              </button>
+            </ButtonRow>
+            <p style={noteStyle}>{t({ bn: 'Word ফাইলে প্রতিটি পাতা ছবি হিসেবে থাকে, নিচে OCR লেখা — আবার টাইপ করা ডকুমেন্ট নয়।', en: 'In the Word file each page is an image with OCR text underneath — not a retyped document.' })}</p>
             <p style={noteStyle}>{t({ bn: 'বাঁকা পাতা: ক্যামেরা কিনারা খুঁজে পেলে স্মার্ট ক্রপ নিজে থেকে সোজা করে দেয়; না পেলে সম্পাদনায় "স্বয়ংক্রিয় ক্রপ" চাপুন বা হাতে ক্রপ করুন।', en: 'Tilted pages: when the camera finds the edges, smart crop straightens them automatically; otherwise press "Auto crop" in Edit or crop by hand.' })}</p>
           </div>
         }
@@ -1686,11 +2532,89 @@ export function ScanToPdfTool({
                     downloadBlob('scan.pdf', resultBlob);
                   }}
                 />
+                <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <input
+                    style={{ ...inputStyle, flex: 1, minWidth: 160 }}
+                    value={libraryTitle}
+                    onChange={(e) => setLibraryTitle(e.target.value)}
+                    aria-label={t({ bn: 'লাইব্রেরির নাম', en: 'Library name' })}
+                  />
+                  <button type="button" style={smallButtonStyle} onClick={() => void saveResultToLibrary()}>
+                    {t({ bn: 'লাইব্রেরিতে সংরক্ষণ করুন', en: 'Save to library' })}
+                  </button>
+                </div>
+                {libraryNote ? <p style={noteStyle} role="status">{libraryNote}</p> : null}
+                <div style={{ marginTop: 14 }}>
+                  <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'PDF টুলস', en: 'PDF tools' })}</p>
+                  {pdfPageCount !== null ? <p style={noteStyle}>{t({ bn: `এই PDF-এ ${pdfPageCount} পাতা আছে।`, en: `This PDF has ${pdfPageCount} ${pdfPageCount === 1 ? 'page' : 'pages'}.` })}</p> : null}
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                    <label style={{ ...smallButtonStyle, display: 'inline-flex', alignItems: 'center', cursor: pdfOpsBusy ? 'wait' : 'pointer' }}>
+                      {t({ bn: 'আরেকটি PDF মার্জ করুন', en: 'Merge another PDF' })}
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        style={{ display: 'none' }}
+                        disabled={pdfOpsBusy}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) void mergeWithPdf(f);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                    <button type="button" style={smallButtonStyle} disabled={pdfOpsBusy} onClick={() => void addPageNumbers()}>
+                      {t({ bn: 'পাতা নম্বর বসান', en: 'Add page numbers' })}
+                    </button>
+                    <button type="button" style={smallButtonStyle} disabled={pdfOpsBusy} onClick={() => void compressResult()}>
+                      {t({ bn: 'ছোট করুন (Compress)', en: 'Compress' })}
+                    </button>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, alignItems: 'center' }}>
+                    <input
+                      style={{ ...inputStyle, flex: 1, minWidth: 140 }}
+                      value={splitInput}
+                      onChange={(e) => setSplitInput(e.target.value)}
+                      placeholder={t({ bn: 'পাতা বাছুন — যেমন 1,3-5', en: 'Pick pages — e.g. 1,3-5' })}
+                      aria-label={t({ bn: 'যে পাতাগুলো রাখবেন', en: 'Pages to keep' })}
+                      disabled={pdfOpsBusy}
+                    />
+                    <button type="button" style={smallButtonStyle} disabled={pdfOpsBusy || !splitInput.trim()} onClick={() => void splitResult()}>
+                      {t({ bn: 'শুধু এগুলো রাখুন', en: 'Keep only these' })}
+                    </button>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, alignItems: 'center' }}>
+                    <input
+                      style={{ ...inputStyle, flex: 1, minWidth: 120 }}
+                      type="password"
+                      value={protectPw}
+                      onChange={(e) => setProtectPw(e.target.value)}
+                      placeholder={t({ bn: 'পাসওয়ার্ড (অন্তত ৪ অক্ষর)', en: 'Password (min 4 chars)' })}
+                      aria-label={t({ bn: 'পাসওয়ার্ড', en: 'Password' })}
+                      disabled={pdfOpsBusy}
+                      autoComplete="new-password"
+                    />
+                    <input
+                      style={{ ...inputStyle, flex: 1, minWidth: 120 }}
+                      type="password"
+                      value={protectConfirm}
+                      onChange={(e) => setProtectConfirm(e.target.value)}
+                      placeholder={t({ bn: 'পাসওয়ার্ড আবার', en: 'Password again' })}
+                      aria-label={t({ bn: 'পাসওয়ার্ড নিশ্চিত করুন', en: 'Confirm password' })}
+                      disabled={pdfOpsBusy}
+                      autoComplete="new-password"
+                    />
+                    <button type="button" style={smallButtonStyle} disabled={pdfOpsBusy || protectPw.length < 4} onClick={() => void protectResult()}>
+                      {t({ bn: 'পাসওয়ার্ড দিন', en: 'Protect' })}
+                    </button>
+                  </div>
+                  {pdfOpsBusy ? <p style={noteStyle} role="status">{t({ bn: 'কাজ চলছে…', en: 'Working…' })}</p> : null}
+                </div>
               </div>
             ) : null}
           </div>
         ) : null}
       </PdfBatchLayout>
+      <ScanLibraryPanel refreshSignal={libraryTick} onImportPdf={(blob, name) => void importLibraryPdf(blob, name)} />
     </section>
   );
 }
