@@ -1006,7 +1006,9 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // batch-64 (+25) lifted 25 more words out of thin.
     // 4,611 after the 11 Dec 2026 ranking-push Bangla-examples
     // batch-65 (+25) lifted 25 more words out of thin.
-    expect(thinSlugs.size).toBe(4611);
+    // 4,586 after the 11 Dec 2026 ranking-push Bangla-examples
+    // batch-66 (+25) lifted 25 more words out of thin.
+    expect(thinSlugs.size).toBe(4586);
     expect(thinSlugs.has('color')).toBe(true);
     expect(thinSlugs.has('book')).toBe(true);
     expect(thinSlugs.has('the')).toBe(true);
@@ -1034,12 +1036,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     ];
     const allPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     const rendered = allPaths.filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length)));
-    // 2184 complete words at the 11 Dec 2026 thin count (4,611 thin after
+    // 2209 complete words at the 11 Dec 2026 thin count (4,586 thin after
     // the ranking-push Bangla-examples batch-03, batch-04, batch-05,
-    // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16, batch-17, batch-18, batch-19, batch-20, batch-21, batch-22, batch-23, batch-24, batch-25, batch-26, batch-27, batch-28, batch-29, batch-30, batch-31, batch-32, batch-33, batch-34, batch-35, batch-36, batch-37, batch-38, batch-39, batch-40, batch-41, batch-42, batch-43, batch-44, batch-45, batch-46, batch-47, batch-48, batch-49, batch-50, batch-51, batch-52, batch-53, batch-54, batch-55, batch-56, batch-57, batch-58, batch-59, batch-60, batch-61, batch-62, batch-63, batch-64 and batch-65 each lifted 25 words); the number grows as enrichment
+    // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16, batch-17, batch-18, batch-19, batch-20, batch-21, batch-22, batch-23, batch-24, batch-25, batch-26, batch-27, batch-28, batch-29, batch-30, batch-31, batch-32, batch-33, batch-34, batch-35, batch-36, batch-37, batch-38, batch-39, batch-40, batch-41, batch-42, batch-43, batch-44, batch-45, batch-46, batch-47, batch-48, batch-49, batch-50, batch-51, batch-52, batch-53, batch-54, batch-55, batch-56, batch-57, batch-58, batch-59, batch-60, batch-61, batch-62, batch-63, batch-64, batch-65 and batch-66 each lifted 25 words); the number grows as enrichment
     // batches lift words out of the thin set — update this (and
     // dictionary.test.ts) when it moves.
-    expect(rendered).toHaveLength(2184);
+    expect(rendered).toHaveLength(2209);
     expect(rendered).toContain('/dictionary/abandon');
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).not.toContain('/dictionary/color');
