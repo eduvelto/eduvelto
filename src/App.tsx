@@ -1453,6 +1453,13 @@ export default function App() {
         <Route path="news/non-government-school-admissions-december-2026" element={<NewsArticlePage slug="non-government-school-admissions-december-2026" />} />
         <Route path="news/commonwealth-shared-scholarships-deadline-8-december" element={<NewsArticlePage slug="commonwealth-shared-scholarships-deadline-8-december" />} />
         <Route path="news/ssc-2027-routine-14-march" element={<NewsArticlePage slug="ssc-2027-routine-14-march" />} />
+        <Route path="news/du-science-unit-test-12-december-2026" element={<NewsArticlePage slug="du-science-unit-test-12-december-2026" />} />
+        <Route path="news/gst-cluster-application-dates-changed-2026" element={<NewsArticlePage slug="gst-cluster-application-dates-changed-2026" />} />
+        <Route path="news/government-school-admission-applications-close-lottery-2027" element={<NewsArticlePage slug="government-school-admission-applications-close-lottery-2027" />} />
+        <Route path="news/ntrca-teacher-circular-target-31-december-2026" element={<NewsArticlePage slug="ntrca-teacher-circular-target-31-december-2026" />} />
+        <Route path="news/primary-teacher-vacancies-promotions-2026" element={<NewsArticlePage slug="primary-teacher-vacancies-promotions-2026" />} />
+        <Route path="news/biam-foundation-teacher-recruitment-2026" element={<NewsArticlePage slug="biam-foundation-teacher-recruitment-2026" />} />
+        <Route path="news/bangladesh-police-si-recruitment-2026" element={<NewsArticlePage slug="bangladesh-police-si-recruitment-2026" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
         <Route path="services" element={<ServicesHubPage />} />

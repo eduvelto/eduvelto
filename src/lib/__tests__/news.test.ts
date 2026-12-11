@@ -5,13 +5,15 @@
 // SEO. The matcher slug set in functions/[[path]].js must stay in
 // parity with this data file — asserted here through isKnownRoute
 // behaviour, not by importing the (unexported) set.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isKnownRoute } from '../../../functions/[[path]].js';
 import { NEWS_ITEMS, NEWS_ROUTES, newsBySlug, newsPath, newsSorted } from '../news';
 import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
-  it('has 16 stories with unique slugs and resolves every route', () => {
+  it('has 23 stories with unique slugs and resolves every route', () => {
     expect(NEWS_ITEMS.length).toBe(23);
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -83,5 +85,17 @@ describe('Eduvelto News data', () => {
     const gsa = newsBySlug('government-school-admission-2027');
     expect(gsa?.uncertaintyEn).toContain('expected');
     expect(gsa?.uncertaintyBn).toContain('সম্ভাব্য');
+  });
+
+  // Batch 03 (11 Dec 2026) shipped 7 stories whose article pages
+  // 404'd live: App.tsx carries one explicit <Route> per story and
+  // was missed. Pin parity so a new story cannot ship routeless.
+  it('App.tsx has an explicit route for every story', () => {
+    const app = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
+    for (const n of NEWS_ITEMS) {
+      expect(app, `no App.tsx route for ${n.slug}`).toContain(
+        `<Route path="news/${n.slug}" element={<NewsArticlePage slug="${n.slug}" />} />`,
+      );
+    }
   });
 });
