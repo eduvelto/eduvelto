@@ -57,7 +57,7 @@ export const screenSizeCalculatorSpec: GeneratedToolSpec = {
       ],
     },
   ],
-  example: { inputs: { diagonal: 27, aspect: '16:9' }, headline: '23.53 × 13.24 in' },
+  example: { inputs: { diagonal: 27, aspect: '16:9' }, headline: '23.53 × 13.24 ইঞ্চি' },
   compute: (inputs) => {
     const diagonal = Number(inputs.diagonal);
     const ratio = RATIOS[String(inputs.aspect ?? '16:9')];
