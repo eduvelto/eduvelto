@@ -43,7 +43,7 @@ export function RandomWordGeneratorTool() {
           </li>
         ))}
       </ul>
-      <p style={noteStyle}>{t({ bn: 'তালিকায় ১৩২টি প্রচলিত ইংরেজি শব্দ আছে; অর্থগুলো যাচাই করা সাধারণ অনুবাদ।', en: 'The list holds 132 common English words; the meanings are checked, everyday translations.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'তালিকায় ১৩১টি প্রচলিত ইংরেজি শব্দ আছে; অর্থগুলো যাচাই করা সাধারণ অনুবাদ।', en: 'The list holds 131 common English words; the meanings are checked, everyday translations.' })}</p>
     </section>
   );
 }
