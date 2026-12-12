@@ -5,6 +5,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   addLayer,
+  bulkDesignVariants,
   canRedo,
   canUndo,
   clearStudioDraft,
@@ -26,6 +27,7 @@ import {
   fitRect,
   hitTestLayer,
   loadStudioDraft,
+  mockupLayout,
   moveLayer,
   parseChartText,
   parseTableText,
@@ -34,6 +36,7 @@ import {
   removeLayer,
   renderDesign,
   renderDesignFitted,
+  renderDesignMockup,
   saveStudioDraft,
   serialiseDesign,
   setLayerVisible,
@@ -88,6 +91,7 @@ function stubCtx() {
     lineWidth: 1,
     lineCap: 'butt' as CanvasLineCap,
     translate: vi.fn(),
+    clip: vi.fn(),
     rotate: vi.fn(),
     filter: '',
   };
@@ -499,6 +503,37 @@ describe('Studio draw/table/chart layers (D12)', () => {
     expect(ctx.fillText).toHaveBeenCalled();
     const back = deserialiseDesign(serialiseDesign(d));
     expect(back?.layers.map((l) => l.kind)).toEqual(['draw', 'table', 'chart']);
+  });
+});
+
+describe('Studio bulk create + mockup (D12)', () => {
+  it('bulk variants replace the headline per line, capped at 20', () => {
+    const d = createDesign('Poster');
+    d.layers = [
+      createTextLayer({ text: 'Small', size: 30 }),
+      createTextLayer({ text: 'Headline', size: 90 }),
+    ];
+    const v = bulkDesignVariants(d, [' One ', '', 'Two']);
+    expect(v).toHaveLength(2);
+    expect(v[0].layers.map((l) => (l.kind === 'text' ? l.text : ''))).toEqual(['Small', 'One']);
+    expect(v[1].name).toBe('Poster 2');
+    expect(bulkDesignVariants(d, Array(30).fill('x'))).toHaveLength(20);
+    expect(bulkDesignVariants(createDesign(), ['A'])[0].layers).toEqual([]);
+  });
+
+  it('mockup layout centres a phone on a 1080x1350 canvas and renders', () => {
+    const { canvas, phone, screen } = mockupLayout();
+    expect(canvas).toEqual({ w: 1080, h: 1350, label: 'Mockup' });
+    expect(phone.x + phone.w / 2).toBe(540);
+    expect(screen.w).toBeLessThan(phone.w);
+    const d = createDesign();
+    d.layers = [createTextLayer({ text: 'Hi', size: 80 })];
+    const ctx = stubCtx();
+    expect(() =>
+      renderDesignMockup(ctx as unknown as CanvasRenderingContext2D, d),
+    ).not.toThrow();
+    expect(ctx.clip).toHaveBeenCalled();
+    expect(ctx.fillText).toHaveBeenCalled();
   });
 });
 

@@ -42,6 +42,7 @@ import {
 } from '../../lib/tools/backgroundRemover';
 import {
   addLayer,
+  bulkDesignVariants,
   canRedo,
   canUndo,
   clearStudioDraft,
@@ -64,12 +65,14 @@ import {
   loadStudioDraft,
   parseChartText,
   parseTableText,
+  mockupLayout,
   moveLayer,
   pushHistory,
   redoHistory,
   removeLayer,
   renderDesign,
   renderDesignFitted,
+  renderDesignMockup,
   saveStudioDraft,
   serialiseDesign,
   setLayerVisible,
@@ -206,6 +209,7 @@ export default function AppStudioPage() {
   const [drawColor, setDrawColor] = useState('#2563eb');
   const [drawWidth, setDrawWidth] = useState(8);
   const [dataDraft, setDataDraft] = useState('');
+  const [bulkDraft, setBulkDraft] = useState('');
   const drawStrokeRef = useRef<{ x: number; y: number }[] | null>(null);
 
   const brandLogoRef = useRef<HTMLInputElement | null>(null);
@@ -700,6 +704,76 @@ export default function AppStudioPage() {
     }
   }
 
+  async function prepareExportCanvas(): Promise<{ images: { get: (src: string) => HTMLImageElement | null } }> {
+    await loadDesignFonts(
+      design.layers
+        .filter((l): l is StudioTextLayer => l.kind === 'text')
+        .map((l) => ({ font: l.font, bold: l.bold, size: l.size })),
+    );
+    for (const l of design.layers) {
+      if (l.kind === 'image') await loadImageIntoCache(l.src);
+    }
+    return { images: { get: (src: string) => imagesRef.current.get(src) ?? null } };
+  }
+
+  /** Phone-mockup PNG export (D12). */
+  async function doMockupExport(): Promise<void> {
+    setExportNote('Preparing your mockup…');
+    try {
+      const { canvas: size } = mockupLayout();
+      const canvas = document.createElement('canvas');
+      canvas.width = size.w;
+      canvas.height = size.h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      const { images } = await prepareExportCanvas();
+      renderDesignMockup(ctx, design, images);
+      const blob = await canvasToBlob(canvas, 'image/png');
+      if (!blob) throw new Error('Export failed');
+      const filename = studioExportFileName(design, 'png', 'Mockup');
+      const inApp = await downloadBlobInApp(blob, filename);
+      if (!inApp) downloadBlob(filename, blob);
+      await saveLibraryFile(filename, blob, 'design');
+      setExportNote(`Exported ${filename} — a copy is saved in My Files.`);
+    } catch {
+      setExportNote('Mockup export failed — try again.');
+    }
+  }
+
+  /** Bulk create (D12): one PNG per line (headline replaced), as a ZIP. */
+  async function doBulkExport(): Promise<void> {
+    const variants = bulkDesignVariants(design, bulkDraft.split('\n'));
+    if (variants.length === 0) {
+      setExportNote('Type one headline per line first, then bulk create.');
+      return;
+    }
+    setExportNote(`Creating ${variants.length} designs…`);
+    try {
+      const { images } = await prepareExportCanvas();
+      const { default: JSZip } = await import('jszip');
+      const zip = new JSZip();
+      for (let i = 0; i < variants.length; i++) {
+        const canvas = document.createElement('canvas');
+        canvas.width = design.size.w;
+        canvas.height = design.size.h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas is not available');
+        renderDesign(ctx, variants[i], 1, images);
+        const blob = await canvasToBlob(canvas, 'image/png');
+        if (!blob) throw new Error('Export failed');
+        zip.file(studioExportFileName(variants[i], 'png'), blob);
+      }
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const filename = studioExportFileName(design, 'png', 'Bulk').replace(/\.png$/, '.zip');
+      const inApp = await downloadBlobInApp(blob, filename);
+      if (!inApp) downloadBlob(filename, blob);
+      await saveLibraryFile(filename, blob, 'design');
+      setExportNote(`Exported ${filename} with ${variants.length} designs — a copy is saved in My Files.`);
+    } catch {
+      setExportNote('Bulk create failed — try again.');
+    }
+  }
+
   function loadTemplate(id: string): void {
     const tpl = findStudioTemplate(id);
     if (!tpl) return;
@@ -963,6 +1037,26 @@ export default function AppStudioPage() {
             Each size is a separate PNG. The design scales to fit, centred on its own
             background — nothing is cropped or stretched.
           </p>
+          <h3 style={{ fontSize: 14, fontWeight: 800, margin: '14px 0 8px' }}>Phone mockup</h3>
+          <button type="button" onClick={() => void doMockupExport()} style={chipBtn}>
+            📱 Export phone mockup PNG
+          </button>
+          <h3 style={{ fontSize: 14, fontWeight: 800, margin: '14px 0 8px' }}>Bulk create</h3>
+          <p style={{ fontSize: 12, color: APP_COLORS.muted, margin: '0 0 8px', lineHeight: 1.5 }}>
+            One headline per line (up to 20). Each line becomes a copy of this design with that
+            headline — all exported together as one ZIP of PNGs.
+          </p>
+          <textarea
+            aria-label="Bulk headlines, one per line"
+            value={bulkDraft}
+            onChange={(e) => setBulkDraft(e.target.value)}
+            rows={4}
+            placeholder={'Admission Open\nResult Published\nNew Batch Starts'}
+            style={{ width: '100%', boxSizing: 'border-box', fontSize: 15, padding: '8px 10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, outline: 'none' }}
+          />
+          <button type="button" onClick={() => void doBulkExport()} style={{ ...chipBtn, marginTop: 8 }}>
+            Bulk create ZIP
+          </button>
           {exportNote ? (
             <div role="status" style={{ marginTop: 10, fontSize: 13, color: APP_COLORS.muted }}>
               {exportNote}

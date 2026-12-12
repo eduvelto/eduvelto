@@ -772,6 +772,91 @@ export function renderDesignFitted(
   ctx.restore();
 }
 
+/** Bulk create (audit D12): one variant per line, replacing the
+ *  design's headline (largest text layer) with that line. Lines are
+ *  trimmed, empties dropped, capped at 20. No text layer → the
+ *  design is returned unchanged per line. Pure. */
+export function bulkDesignVariants(design: StudioDesign, lines: string[]): StudioDesign[] {
+  const clean = lines.map((l) => l.trim()).filter((l) => l.length > 0).slice(0, 20);
+  const headline = design.layers
+    .filter((l): l is StudioTextLayer => l.kind === 'text')
+    .sort((a, b) => b.size - a.size)[0];
+  return clean.map((line, i) => ({
+    ...design,
+    id: newDesignId(),
+    name: `${design.name} ${i + 1}`,
+    layers: headline
+      ? design.layers.map((l) => (l.id === headline.id ? { ...l, text: line } : l))
+      : design.layers,
+  }));
+}
+
+/** Phone-mockup export geometry (audit D12): the design fitted into
+ *  a phone screen centred on a 1080×1350 canvas. Pure. */
+export function mockupLayout(): {
+  canvas: StudioSize;
+  phone: { x: number; y: number; w: number; h: number; radius: number };
+  screen: { x: number; y: number; w: number; h: number; radius: number };
+} {
+  const canvas = { w: 1080, h: 1350, label: 'Mockup' };
+  const phone = { x: 240, y: 75, w: 600, h: 1200, radius: 64 };
+  const screen = { x: phone.x + 18, y: phone.y + 18, w: phone.w - 36, h: phone.h - 36, radius: 48 };
+  return { canvas, phone, screen };
+}
+
+function roundedRectPath(
+  ctx: RenderCtx,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+  ctx.lineTo(x + r, y + h);
+  ctx.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  ctx.lineTo(x, y + r);
+  ctx.arc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  ctx.closePath();
+}
+
+/** Render the design inside a phone frame (mockup export). The
+ *  canvas must be mockupLayout().canvas sized. The design scales to
+ *  fit the screen, centred on its own background. */
+export function renderDesignMockup(
+  ctx: RenderCtx,
+  design: StudioDesign,
+  images?: StudioRenderImages,
+): void {
+  const { canvas, phone, screen } = mockupLayout();
+  ctx.save();
+  ctx.clearRect(0, 0, canvas.w, canvas.h);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(0, 0, canvas.w, canvas.h);
+  // Phone body + screen.
+  roundedRectPath(ctx, phone.x, phone.y, phone.w, phone.h, phone.radius);
+  ctx.fillStyle = '#0f172a';
+  ctx.fill();
+  ctx.save();
+  roundedRectPath(ctx, screen.x, screen.y, screen.w, screen.h, screen.radius);
+  ctx.clip();
+  drawDesignBackground(ctx, canvas.w, canvas.h, design.background);
+  const { scale, dx, dy } = fitRect(design.size.w, design.size.h, screen.w, screen.h);
+  ctx.translate(screen.x + dx, screen.y + dy);
+  drawDesignLayers(ctx, design, scale, images);
+  ctx.restore();
+  // Notch pill.
+  roundedRectPath(ctx, canvas.w / 2 - 70, phone.y + 34, 140, 28, 14);
+  ctx.fillStyle = '#0f172a';
+  ctx.fill();
+  ctx.restore();
+}
+
 // ---------------------------------------------------------------------------
 // Serialise / deserialise (drafts + history snapshots).
 // ---------------------------------------------------------------------------
