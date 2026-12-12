@@ -348,6 +348,14 @@ export function DictionaryWordCard({
               })}
             </p>
           )}
+          {record?.status === 'ai-generated' ? (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'সমার্থক শব্দ — মানুষের যাচাই চলছে',
+                en: 'Synonyms — human verification pending',
+              })}
+            </p>
+          ) : null}
           <p className="ev-dict-note">
             <Link to={langUrl('/dictionary/synonyms', lang)}>
               {t({ bn: 'সমার্থক ও বিপরীত শব্দের পাতা →', en: 'Open the Synonyms & Antonyms page →' })}

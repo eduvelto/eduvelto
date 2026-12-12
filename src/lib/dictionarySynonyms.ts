@@ -3,13 +3,18 @@
 // Reads the verified overlays (synonyms-batch-01.json +
 // synonyms-batch-02.json). A word with no record returns undefined —
 // the page then shows the honest "not yet recorded" state. Synonyms
-// are NEVER invented or guessed. Batch 02 (7 Dec 2026, item H):
+// are NEVER invented or guessed. Batch 03 (12 Dec 2026, ranking
+// push batch 82, pool transition): 19 AI-generated records,
+// status 'ai-generated', labelled in UI as human-verification-
+// pending and NOT counted in VERIFIED_SYNONYM_COUNT. Batch 02
+// (7 Dec 2026, item H):
 // 1,751 records for batches 02–06 words, same 2-source rule
 // (WordNet + Wiktionary, forward + reverse check); 4,044 words
 // honestly empty.
 
 import SYNONYMS_BATCH_01 from './dictionary/synonyms-batch-01.json';
 import SYNONYMS_BATCH_02 from './dictionary/synonyms-batch-02.json';
+import SYNONYMS_BATCH_03 from './dictionary/synonyms-batch-03.json';
 
 export interface SynonymRecord {
   w: string;
@@ -18,11 +23,18 @@ export interface SynonymRecord {
   /** Named standard reference the pair was checked against. */
   source: string;
   checkedAt: string;
+  /** 'ai-generated' = AI synonyms, human verification pending.
+   *  Absent = 2-source verified (batches 01-02). */
+  status?: 'ai-generated';
 }
 
 const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
   (
-    [...SYNONYMS_BATCH_01, ...SYNONYMS_BATCH_02] as unknown as SynonymRecord[]
+    [
+      ...SYNONYMS_BATCH_01,
+      ...SYNONYMS_BATCH_02,
+      ...SYNONYMS_BATCH_03,
+    ] as unknown as SynonymRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
 
@@ -31,5 +43,9 @@ export function synonymRecordFor(word: string): SynonymRecord | undefined {
   return SYNONYM_MAP.get(word.trim().toLowerCase());
 }
 
-/** How many words have a verified synonym/antonym record. */
-export const VERIFIED_SYNONYM_COUNT = SYNONYM_MAP.size;
+/** How many words have a 2-source verified synonym/antonym record
+ *  (batches 01-02 only; AI-generated batch 03+ excluded). */
+export const VERIFIED_SYNONYM_COUNT =
+  SYNONYMS_BATCH_01.length + SYNONYMS_BATCH_02.length;
+/** Total synonym records incl. AI-generated. */
+export const SYNONYM_RECORD_COUNT = SYNONYM_MAP.size;
