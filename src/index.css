@@ -2154,26 +2154,53 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   text-decoration: none;
 }
 /* Compact language selector (owner 12 Dec 2026): small dropdown,
-   never a huge overlay. Two columns on wider screens. */
-.ev-lang-panel {
+   never a huge overlay. Two columns, opaque panel, 48px tap
+   targets. The doubled class + header-wrap qualifier beats the
+   EN-header mobile rule (.ev-header-en .ev-hnav-panel {
+   position: static; background: transparent }) which otherwise
+   left the /en panel in-flow, transparent and faint over the
+   dark-green top bar (owner screenshot 12 Dec 21:09). */
+.ev-header-wrap .ev-hnav-panel.ev-lang-panel {
+  position: absolute;
+  top: calc(100% + 8px);
   left: auto;
   right: 0;
-  width: min(300px, calc(100vw - 24px));
+  width: min(288px, calc(100vw - 20px));
   min-width: 0;
-  max-height: min(320px, calc(100dvh - 80px));
+  max-height: min(360px, calc(100dvh - 80px));
   overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
-  z-index: 80;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--heading);
+  box-shadow: 0 12px 32px rgba(13, 30, 41, 0.28);
+  z-index: 90;
 }
-.ev-lang-panel .ev-hnav-panel-link {
-  padding: 7px 9px;
-  font-size: 13.5px;
-  gap: 5px;
+.ev-header-wrap .ev-lang-panel .ev-hnav-panel-link {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 48px;
+  padding: 6px 10px;
+  font-size: 14.5px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--heading);
+}
+.ev-header-wrap .ev-lang-panel .ev-hnav-panel-link:hover,
+.ev-header-wrap .ev-lang-panel .ev-hnav-panel-link:focus-visible {
+  background: var(--hover);
 }
 @media (max-width: 480px) {
-  .ev-lang-panel { width: min(244px, calc(100vw - 20px)); }
+  .ev-header-wrap .ev-hnav-panel.ev-lang-panel {
+    width: min(272px, calc(100vw - 20px));
+  }
 }
 .ev-hnav-soon {
   flex: none;
