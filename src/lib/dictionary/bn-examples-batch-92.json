@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "সে শিল্পকলায় ভালো।",
+    "checkedAt": "2026-12-12",
+    "ex": "She is good at art.",
+    "status": "ai-translated",
+    "w": "art"
+  },
+  {
+    "bn": "শিল্পী সুন্দর ছবি আঁকেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The artist draws beautiful pictures.",
+    "status": "ai-translated",
+    "w": "artist"
+  },
+  {
+    "bn": "আমার একজন শিক্ষক হওয়ার স্বপ্ন আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "I have a dream to be a teacher.",
+    "status": "ai-translated",
+    "w": "dream"
+  },
+  {
+    "bn": "প্রকৌশলীটি সেতু নির্মাণ করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The engineer builds the bridge.",
+    "status": "ai-translated",
+    "w": "engineer"
+  },
+  {
+    "bn": "পরীক্ষাটি আগামী সপ্তাহে শুরু হবে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The exam starts next week.",
+    "status": "ai-translated",
+    "w": "exam"
+  },
+  {
+    "bn": "আমি তোমাকে আমার অনুভূতি বলতে পারছি না।",
+    "checkedAt": "2026-12-12",
+    "ex": "I cannot tell you my feeling.",
+    "status": "ai-translated",
+    "w": "feeling"
+  },
+  {
+    "bn": "আমরা প্রতিদিন বিকেলে ফুটবল খেলি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We play football every evening.",
+    "status": "ai-translated",
+    "w": "football"
+  },
+  {
+    "bn": "ভূগোল আমাদের নদী এবং পাহাড় সম্পর্কে শেখায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Geography teaches us about rivers and mountains.",
+    "status": "ai-translated",
+    "w": "geography"
+  },
+  {
+    "bn": "আমরা চা দিয়ে আমাদের অতিথিদের স্বাগত জানাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We welcome our guests with tea.",
+    "status": "ai-translated",
+    "w": "guest"
+  },
+  {
+    "bn": "হকি একটি মাঠে খেলা হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Hockey is played on a field.",
+    "status": "ai-translated",
+    "w": "hockey"
+  },
+  {
+    "bn": "তিনি একজন ভালো আয়োজক।",
+    "checkedAt": "2026-12-12",
+    "ex": "He is a good host.",
+    "status": "ai-translated",
+    "w": "host"
+  },
+  {
+    "bn": "প্রকল্পটির জন্য আমার একটি ভালো ধারণা আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "I have a good idea for the project.",
+    "status": "ai-translated",
+    "w": "idea"
+  },
+  {
+    "bn": "আজকের পাঠটি ক্রিয়া বা ভার্ব সম্পর্কে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Today's lesson is about verbs.",
+    "status": "ai-translated",
+    "w": "lesson"
+  },
+  {
+    "bn": "আমি ক্লাবটির একজন সদস্য।",
+    "checkedAt": "2026-12-12",
+    "ex": "I am a member of the club.",
+    "status": "ai-translated",
+    "w": "member"
+  },
+  {
+    "bn": "রানী সোনার মুকুট পরে আছেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The queen wears a gold crown.",
+    "status": "ai-translated",
+    "w": "queen"
+  },
+  {
+    "bn": "পরীক্ষার ফলাফল খুব ভালো।",
+    "checkedAt": "2026-12-12",
+    "ex": "The exam result is very good.",
+    "status": "ai-translated",
+    "w": "result"
+  },
+  {
+    "bn": "আমরা বিদ্যালয়ে বিজ্ঞান শিখি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We learn science in school.",
+    "status": "ai-translated",
+    "w": "science"
+  },
+  {
+    "bn": "বিজ্ঞানী ল্যাবে কাজ করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The scientist works in a lab.",
+    "status": "ai-translated",
+    "w": "scientist"
+  },
+  {
+    "bn": "তিনি একজন বিখ্যাত গায়িকা।",
+    "checkedAt": "2026-12-12",
+    "ex": "She is a famous singer.",
+    "status": "ai-translated",
+    "w": "singer"
+  },
+  {
+    "bn": "সৈনিক দেশ পাহারা দেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The soldier guards the country.",
+    "status": "ai-translated",
+    "w": "soldier"
+  },
+  {
+    "bn": "খেলাধুলা আমাদের সুস্থ রাখে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Sport keeps us healthy.",
+    "status": "ai-translated",
+    "w": "sport"
+  },
+  {
+    "bn": "আমাদের দলটি ম্যাচটি জিতেছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Our team won the match.",
+    "status": "ai-translated",
+    "w": "team"
+  },
+  {
+    "bn": "তারা রবিবারে টেনিস খেলে।",
+    "checkedAt": "2026-12-12",
+    "ex": "They play tennis on Sundays.",
+    "status": "ai-translated",
+    "w": "tennis"
+  },
+  {
+    "bn": "তোমার চিন্তাগুলো তোমার খাতায় লেখো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Write your thoughts in your notebook.",
+    "status": "ai-translated",
+    "w": "thought"
+  },
+  {
+    "bn": "শ্রমিকরা রাস্তা তৈরি করছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The workers build the road.",
+    "status": "ai-translated",
+    "w": "worker"
+  }
+]
