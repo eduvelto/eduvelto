@@ -1,0 +1,5 @@
+import{bt as t}from"./index-Vyod2zGm.js";const a=60,u=3;function s(n){return Math.min(8,Math.floor((n+1)/2)+1)}function d(n,o=Math.random){return Math.floor(o()*n*n)}function f(n=Math.random){const o=Math.floor(n()*360);return{base:`hsl(${o}, 70%, 50%)`,odd:`hsl(${o}, 70%, 52%)`,hue:o}}const e="eduvelto_colorblind_best";function i(){try{if(typeof window>"u")return 0;const n=window.localStorage.getItem(e),o=n===null?0:parseInt(n,10);return Number.isFinite(o)&&o>0?o:0}catch{return 0}}function c(n){try{if(typeof window>"u")return;n>i()&&window.localStorage.setItem(e,String(n))}catch{}}function B(n){return n>=40?99:n>=30?95:n>=22?90:n>=15?80:n>=10?70:n>=6?60:50}function h(n,o,r){return r==="bn"?`🎨 Eduvelto কালার ব্লাইন্ড — ৬০ সেকেন্ডে আমার সঠিক ${t(n)}টি!
+সেরা: ${t(o)}
+আপনি কতদূর যেতে পারবেন? খেলুন: eduvelto.com/games/color-blind`:`🎨 Eduvelto Color Blind — I found ${n} in 60 seconds!
+Best: ${o}
+How far can you go? Play: eduvelto.com/games/color-blind`}export{a as C,h as a,s as b,f as c,u as d,B as e,e as f,i as l,d as p,c as s};
