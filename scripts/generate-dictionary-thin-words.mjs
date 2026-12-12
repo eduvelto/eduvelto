@@ -75,6 +75,7 @@ export function computeThinWords() {
   const fam = wordsWith(['word-family-batch-01.json', 'word-family-batch-02.json']);
 
   const thin = [];
+  const complete = [];
   const byMissing = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   for (const w of words) {
     let present = 0;
@@ -88,11 +89,14 @@ export function computeThinWords() {
     byMissing[missing] += 1;
     // Slugs are lowercase (dictionarySlug) — store lowercase keys.
     if (missing >= 2) thin.push(w.w.toLowerCase());
+    else complete.push(w.w.toLowerCase());
   }
   thin.sort();
+  complete.sort();
   return {
     words: words.length,
     thin,
+    complete,
     byMissing,
     coverage: {
       ipa: words.filter((w) => typeof w.ipa === 'string' && w.ipa.trim() !== '').length,
@@ -141,7 +145,12 @@ function render(result) {
     '/** How many dictionary words are thin (pinned by seo.test.ts — update per batch). */\n' +
     'export const THIN_DICTIONARY_WORD_COUNT = ' +
     result.thin.length +
-    ';\n'
+    ';\n\n' +
+    '/** Complete words (missing <= 1 field) — gates DefinedTerm schema in seo.ts\n' +
+    ' *  so only real, indexable word pages emit it (12 Dec 2026 SEO order). */\n' +
+    'export const COMPLETE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
+    result.complete.map((w) => '  ' + JSON.stringify(w) + ',').join('\n') +
+    '\n]);\n'
   );
 }
 

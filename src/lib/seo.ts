@@ -55,7 +55,7 @@ import {
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
 import { CATEGORY_LABELS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
-import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
+import { COMPLETE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
@@ -4855,6 +4855,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             titleEn: `${item.headlineEn} | Eduvelto`,
             descriptionEn: `${item.summaryEn} Source: ${item.sourceNameEn}. Verified: ${item.verifiedDate}.`,
             crumbEn: item.headlineEn,
+            ogType: 'article',
           };
           crumbs =
             lang === 'bn' ? ['Eduvelto News', item.categoryBn] : ['Eduvelto News', item.categoryEn];
@@ -5119,10 +5120,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       const word = dictMatch[1];
       if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(word)) {
         entry = {
-          title: `${word} — বাংলা অর্থ | Eduvelto`,
+          title: `${word} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`,
           description: `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
           crumb: word,
-          titleEn: `${word} — Meaning in Bangla | Eduvelto`,
+          titleEn: `${word} — Bangla Meaning & Pronunciation | Eduvelto`,
           descriptionEn: `Bangla meaning, definition, example sentence and pronunciation of "${word}" — Eduvelto Dictionary. Completely free.`,
           crumbEn: word,
         };
@@ -5329,6 +5330,82 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           toolMetaForLang(tool, lang).title,
         ),
       );
+    }
+  }
+  const dictSlugMatch = path.match(/^\/dictionary\/([^/]+)$/);
+  if (dictSlugMatch && COMPLETE_DICTIONARY_WORDS.has(dictSlugMatch[1].toLowerCase())) {
+    // DefinedTerm (12 Dec 2026, owner SEO order): complete, indexable
+    // word pages only — the generated complete set gates it, so a
+    // thin or unknown slug never emits schema. Description is the
+    // page's own meta description (slug formula; word data itself
+    // stays out of this chunk by design).
+    const word = dictSlugMatch[1].toLowerCase();
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTerm',
+      '@id': `${canonical}#term`,
+      name: word,
+      description,
+      inLanguage: lang,
+      url: canonical,
+      inDefinedTermSet: {
+        '@type': 'DefinedTermSet',
+        name: lang === 'bn' ? 'Eduvelto অভিধান' : 'Eduvelto Dictionary',
+        url: `${SITE_URL}/${lang}/dictionary`,
+      },
+    });
+  }
+  const newsSlugMatch = path.match(/^\/news\/([^/]+)$/);
+  if (newsSlugMatch) {
+    // NewsArticle (12 Dec 2026, owner SEO order): original Eduvelto
+    // story, real headline/summary/category from the static news
+    // list, 1200x630 og-image, official source as citation URL.
+    // datePublished/dateModified = verifiedDate (when Eduvelto
+    // verified + published the item); item.date is the event date
+    // and is never presented as the publish date.
+    const item = newsBySlug(newsSlugMatch[1]);
+    if (item) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        '@id': `${canonical}#newsarticle`,
+        headline: lang === 'bn' ? item.headlineBn : item.headlineEn,
+        description: lang === 'bn' ? item.summaryBn : item.summaryEn,
+        image: [OG_IMAGE_URL],
+        inLanguage: lang,
+        articleSection: lang === 'bn' ? item.categoryBn : item.categoryEn,
+        datePublished: item.verifiedDate,
+        dateModified: item.verifiedDate,
+        author: { '@id': 'https://eduvelto.com#organization' },
+        publisher: { '@id': 'https://eduvelto.com#organization' },
+        mainEntityOfPage: { '@id': `${canonical}#webpage` },
+        citation: item.sourceUrl,
+      });
+    }
+  }
+  const vaSlugMatch = path.match(/^\/verified-answers\/([^/]+)$/);
+  if (vaSlugMatch) {
+    // FAQPage (12 Dec 2026, owner SEO order): the page's own real
+    // question + answer text (slim first paragraphs, exactly as
+    // rendered) — no invented Q&A, no rating, no label fields.
+    const ans = verifiedAnswerSlimBySlug(vaSlugMatch[1]);
+    if (ans) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        inLanguage: lang,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: lang === 'bn' ? ans.questionBn : ans.questionEn,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: (lang === 'bn' ? ans.answerBn : ans.answerEn).join(' '),
+            },
+          },
+        ],
+      });
     }
   }
   if (path === '/jobs') {

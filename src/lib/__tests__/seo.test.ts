@@ -1051,12 +1051,12 @@ describe('resolveRouteSeo — public routes', () => {
     // Longest seed slug ("international", 13 chars) — the formula
     // title/description must still fit the 60/160 limits.
     const bn = resolveRouteSeo('/dictionary/international')!;
-    expect(bn.title).toBe('international — বাংলা অর্থ | Eduvelto');
+    expect(bn.title).toBe('international meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto');
     expect(bn.description).toContain('বাংলা অর্থ');
     expect(bn.title.length).toBeLessThanOrEqual(60);
     expect(bn.description.length).toBeLessThanOrEqual(160);
     const en = resolveRouteSeo('/dictionary/international', 'en')!;
-    expect(en.title).toBe('international — Meaning in Bangla | Eduvelto');
+    expect(en.title).toBe('international — Bangla Meaning & Pronunciation | Eduvelto');
     expect(en.title.length).toBeLessThanOrEqual(60);
     expect(en.description.length).toBeLessThanOrEqual(160);
     // A real word whose headword is capitalised still resolves by slug.
@@ -1072,6 +1072,35 @@ describe('resolveRouteSeo — public routes', () => {
     expect(resolveRouteSeo('/dictionary/hello.world')).toBeNull();
     expect(resolveRouteSeo('/dictionary/Hello')).toBeNull();
     expect(resolveRouteSeo('/dictionary/-hello')).toBeNull();
+  });
+
+  it('news story carries NewsArticle + og article; verified answer carries FAQPage (12 Dec 2026 SEO order)', () => {
+    const news = resolveRouteSeo('/news/hsc-supplementary-exams-begin-2026')!;
+    expect(news.ogType).toBe('article');
+    const article = (news.jsonLd as Array<Record<string, unknown>>).find(
+      (o) => o['@type'] === 'NewsArticle',
+    )!;
+    expect(article).toBeTruthy();
+    expect(article.headline).toContain('এইচএসসি');
+    expect(article.image).toEqual(['https://eduvelto.com/og-image.jpg']);
+    expect(article.datePublished).toBe('2026-12-02');
+    expect(String(article.citation)).toMatch(/^https:\/\//);
+    const va = resolveRouteSeo('/verified-answers/bcs-preliminary-pattern')!;
+    const faq = (va.jsonLd as Array<Record<string, any>>).find((o) => o['@type'] === 'FAQPage')!;
+    expect(faq).toBeTruthy();
+    expect(faq.mainEntity).toHaveLength(1);
+    expect(faq.mainEntity[0].name).toContain('বিসিএস');
+    expect(faq.mainEntity[0].acceptedAnswer.text.length).toBeGreaterThan(10);
+    // Hubs never carry the detail schema.
+    const hubTypes = (resolveRouteSeo('/news')!.jsonLd as Array<Record<string, unknown>>).map(
+      (o) => o['@type'],
+    );
+    expect(hubTypes).not.toContain('NewsArticle');
+    // DefinedTerm only on complete word pages — never thin/unknown.
+    const typesOf = (p: string) =>
+      (resolveRouteSeo(p)!.jsonLd as Array<Record<string, unknown>>).map((o) => o['@type']);
+    expect(typesOf('/dictionary/ability')).toContain('DefinedTerm');
+    expect(typesOf('/dictionary/abandonment-xyz')).not.toContain('DefinedTerm');
   });
 
   it('every sitemap URL is covered by a firebase.json hosting rewrite (24 Nov 2026)', () => {
