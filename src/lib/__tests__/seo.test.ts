@@ -1043,7 +1043,13 @@ describe('resolveRouteSeo — public routes', () => {
         ...books.map((b) => `/books/${b.id}`),
         ...convertPairPaths,
       ]),
-    ].map((p) => canonicalUrl(p, 'bn'));
+    ]
+      // Personal dictionary pages are noindex + sitemap-excluded
+      // (12 Dec 2026 audit; prerender SITEMAP_EXCLUDE_PATHS).
+      .filter(
+        (p) => p !== '/dictionary/my-vocabulary' && p !== '/dictionary/my-history',
+      )
+      .map((p) => canonicalUrl(p, 'bn'));
     expect(locs.sort()).toEqual(expected.sort());
   });
 
@@ -3143,7 +3149,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(3811);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(3786);
   });
 });
 

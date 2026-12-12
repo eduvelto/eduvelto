@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "তোমার ঠিকানা কী?",
+    "checkedAt": "2026-12-12",
+    "ex": "What is your address?",
+    "status": "ai-translated",
+    "w": "address"
+  },
+  {
+    "bn": "আমরা সকালে সমুদ্রসৈকতে হাঁটি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We walk on the beach in the morning.",
+    "status": "ai-translated",
+    "w": "beach"
+  },
+  {
+    "bn": "রাস্তার মোড়ে ঘুরুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Turn at the corner of the road.",
+    "status": "ai-translated",
+    "w": "corner"
+  },
+  {
+    "bn": "এই শার্টটি সুতি কাপড় দিয়ে তৈরি।",
+    "checkedAt": "2026-12-12",
+    "ex": "This shirt is made of cotton.",
+    "status": "ai-translated",
+    "w": "cotton"
+  },
+  {
+    "bn": "এই পুকুরটির গভীরতা কত?",
+    "checkedAt": "2026-12-12",
+    "ex": "What is the depth of this pond?",
+    "status": "ai-translated",
+    "w": "depth"
+  },
+  {
+    "bn": "মরুভূমিটি খুবই গরম এবং শুষ্ক।",
+    "checkedAt": "2026-12-12",
+    "ex": "The desert is very hot and dry.",
+    "status": "ai-translated",
+    "w": "desert"
+  },
+  {
+    "bn": "স্কুলটি কোন দিকে?",
+    "checkedAt": "2026-12-12",
+    "ex": "Which direction is the school?",
+    "status": "ai-translated",
+    "w": "direction"
+  },
+  {
+    "bn": "রাস্তায় প্রচুর ধুলাবালি আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The road is full of dust.",
+    "status": "ai-translated",
+    "w": "dust"
+  },
+  {
+    "bn": "মেঝেটি খুব পরিষ্কার।",
+    "checkedAt": "2026-12-12",
+    "ex": "The floor is very clean.",
+    "status": "ai-translated",
+    "w": "floor"
+  },
+  {
+    "bn": "দয়া করে গেটটি খোলো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Open the gate, please.",
+    "status": "ai-translated",
+    "w": "gate"
+  },
+  {
+    "bn": "সেন্ট মার্টিন একটি দ্বীপ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Saint Martin is an island.",
+    "status": "ai-translated",
+    "w": "island"
+  },
+  {
+    "bn": "কৃষকরা জমিতে কাজ করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Farmers work on the land.",
+    "status": "ai-translated",
+    "w": "land"
+  },
+  {
+    "bn": "বৃষ্টিতে রাস্তাটি কাদায় পূর্ণ থাকে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The road is full of mud in the rain.",
+    "status": "ai-translated",
+    "w": "mud"
+  },
+  {
+    "bn": "এই ব্যাগটি প্লাস্টিকের তৈরি।",
+    "checkedAt": "2026-12-12",
+    "ex": "This bag is made of plastic.",
+    "status": "ai-translated",
+    "w": "plastic"
+  },
+  {
+    "bn": "এই অঞ্চলটি ধানের জন্য বিখ্যাত।",
+    "checkedAt": "2026-12-12",
+    "ex": "This region is famous for rice.",
+    "status": "ai-translated",
+    "w": "region"
+  },
+  {
+    "bn": "এই ঘরটি খুব বড়।",
+    "checkedAt": "2026-12-12",
+    "ex": "This room is very big.",
+    "status": "ai-translated",
+    "w": "room"
+  },
+  {
+    "bn": "সে একটি সিল্কের পোশাক পরেছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "She wears a silk dress.",
+    "status": "ai-translated",
+    "w": "silk"
+  },
+  {
+    "bn": "রুমে কোনো জায়গা নেই।",
+    "checkedAt": "2026-12-12",
+    "ex": "There is no space in the room.",
+    "status": "ai-translated",
+    "w": "space"
+  },
+  {
+    "bn": "আমরা শহরের চত্বরে দেখা করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We meet in the town square.",
+    "status": "ai-translated",
+    "w": "square"
+  },
+  {
+    "bn": "আমাদের গ্রামের পাশ দিয়ে একটি ছোট নদী প্রবাহিত হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "A small stream flows near our village.",
+    "status": "ai-translated",
+    "w": "stream"
+  },
+  {
+    "bn": "আমাদের বাড়িটি এই রাস্তায় অবস্থিত।",
+    "checkedAt": "2026-12-12",
+    "ex": "Our house is on this street.",
+    "status": "ai-translated",
+    "w": "street"
+  },
+  {
+    "bn": "নদীটি উপত্যকার মধ্য দিয়ে প্রবাহিত হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The river flows through the valley.",
+    "status": "ai-translated",
+    "w": "valley"
+  },
+  {
+    "bn": "ঘরের দেয়ালটি সাদা।",
+    "checkedAt": "2026-12-12",
+    "ex": "The wall of the room is white.",
+    "status": "ai-translated",
+    "w": "wall"
+  },
+  {
+    "bn": "এই ব্যাগের ওজন কত?",
+    "checkedAt": "2026-12-12",
+    "ex": "What is the weight of this bag?",
+    "status": "ai-translated",
+    "w": "weight"
+  },
+  {
+    "bn": "শিশুরা উঠানে খেলা করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Children play in the yard.",
+    "status": "ai-translated",
+    "w": "yard"
+  }
+]
