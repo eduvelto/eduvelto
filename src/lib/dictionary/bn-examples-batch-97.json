@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমরা বিকেলে খেলি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We play in the afternoon.",
+    "status": "ai-translated",
+    "w": "afternoon"
+  },
+  {
+    "bn": "প্রচুর পরিমাণ চাল প্রয়োজন।",
+    "checkedAt": "2026-12-12",
+    "ex": "A large amount of rice is needed.",
+    "status": "ai-translated",
+    "w": "amount"
+  },
+  {
+    "bn": "গড় নম্বরগুলো ভালো।",
+    "checkedAt": "2026-12-12",
+    "ex": "The average marks are good.",
+    "status": "ai-translated",
+    "w": "average"
+  },
+  {
+    "bn": "কেন্দ্রীয় বাজারটি খুব ব্যস্ত।",
+    "checkedAt": "2026-12-12",
+    "ex": "The central market is very busy.",
+    "status": "ai-translated",
+    "w": "central"
+  },
+  {
+    "bn": "বাংলাদেশের জলবায়ু উষ্ণ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Bangladesh has a warm climate.",
+    "status": "ai-translated",
+    "w": "climate"
+  },
+  {
+    "bn": "টিকিটটির দাম কম।",
+    "checkedAt": "2026-12-12",
+    "ex": "The cost of the ticket is low.",
+    "status": "ai-translated",
+    "w": "cost"
+  },
+  {
+    "bn": "আমাদের সাংস্কৃতিক জীবন অত্যন্ত সমৃদ্ধ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Our cultural life is very rich.",
+    "status": "ai-translated",
+    "w": "cultural"
+  },
+  {
+    "bn": "আমি প্রতিদিনের খবরের কাগজটি পড়ি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I read the daily newspaper.",
+    "status": "ai-translated",
+    "w": "daily"
+  },
+  {
+    "bn": "আমরা ভোরে ঘুম থেকে উঠি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We wake up at dawn.",
+    "status": "ai-translated",
+    "w": "dawn"
+  },
+  {
+    "bn": "চালের দাম একটি অর্থনৈতিক সমস্যা।",
+    "checkedAt": "2026-12-12",
+    "ex": "Rice prices are an economic problem.",
+    "status": "ai-translated",
+    "w": "economic"
+  },
+  {
+    "bn": "ক্লাসটি এক ঘণ্টা স্থায়ী হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The class lasts one hour.",
+    "status": "ai-translated",
+    "w": "hour"
+  },
+  {
+    "bn": "ঢাকার একটি আন্তর্জাতিক বিমানবন্দর আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Dhaka has an international airport.",
+    "status": "ai-translated",
+    "w": "international"
+  },
+  {
+    "bn": "এটি একটি আইনগত দলিল।",
+    "checkedAt": "2026-12-12",
+    "ex": "This is a legal document.",
+    "status": "ai-translated",
+    "w": "legal"
+  },
+  {
+    "bn": "তার চিকিৎসা সহায়তা প্রয়োজন।",
+    "checkedAt": "2026-12-12",
+    "ex": "He needs medical help.",
+    "status": "ai-translated",
+    "w": "medical"
+  },
+  {
+    "bn": "শিশুটি মধ্যরাতে জেগে উঠল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The baby woke up at midnight.",
+    "status": "ai-translated",
+    "w": "midnight"
+  },
+  {
+    "bn": "দয়া করে এক মিনিট অপেক্ষা করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Wait a minute, please.",
+    "status": "ai-translated",
+    "w": "minute"
+  },
+  {
+    "bn": "আমি আজ আমার মাসিক বেতন পাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I get my monthly pay today.",
+    "status": "ai-translated",
+    "w": "monthly"
+  },
+  {
+    "bn": "এটি আমার ব্যক্তিগত বই।",
+    "checkedAt": "2026-12-12",
+    "ex": "This is my personal book.",
+    "status": "ai-translated",
+    "w": "personal"
+  },
+  {
+    "bn": "এই বইটির দাম কত?",
+    "checkedAt": "2026-12-12",
+    "ex": "What is the price of this book?",
+    "status": "ai-translated",
+    "w": "price"
+  },
+  {
+    "bn": "আমাদের প্রচুর পরিমাণে চাল দরকার।",
+    "checkedAt": "2026-12-12",
+    "ex": "We need a large quantity of rice.",
+    "status": "ai-translated",
+    "w": "quantity"
+  },
+  {
+    "bn": "এখন চালের দাম বেশি।",
+    "checkedAt": "2026-12-12",
+    "ex": "The rate of rice is high now.",
+    "status": "ai-translated",
+    "w": "rate"
+  },
+  {
+    "bn": "তোমার শার্টের মাপ কত?",
+    "checkedAt": "2026-12-12",
+    "ex": "What size is your shirt?",
+    "status": "ai-translated",
+    "w": "size"
+  },
+  {
+    "bn": "আজ তাপমাত্রা খুব বেশি।",
+    "checkedAt": "2026-12-12",
+    "ex": "The temperature is very high today.",
+    "status": "ai-translated",
+    "w": "temperature"
+  },
+  {
+    "bn": "সোনার মূল্য অনেক বেশি।",
+    "checkedAt": "2026-12-12",
+    "ex": "Gold has a great value.",
+    "status": "ai-translated",
+    "w": "value"
+  },
+  {
+    "bn": "আজ আবহাওয়া খুব গরম।",
+    "checkedAt": "2026-12-12",
+    "ex": "The weather is very hot today.",
+    "status": "ai-translated",
+    "w": "weather"
+  }
+]
