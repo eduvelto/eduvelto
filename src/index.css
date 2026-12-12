@@ -4804,7 +4804,12 @@ html[data-theme="dark"] .ev-qm-mockup-meta {
 .ev-qpg-theme .ev-card {
   border-color: #f0e3c8;
 }
-.ev-qpg-theme a {
+/* Theme link colours must not override .ev-btn button-links: the
+   theme selector (0,1,1) beats .ev-btn-accent (0,1,0), which put
+   light-blue text on the teal accent button (dark 3.42:1, light
+   1.11:1, measured live 12 Dec 2026). :not(.ev-btn) on all three
+   page themes, light + dark. */
+.ev-qpg-theme a:not(.ev-btn) {
   color: #14532d;
 }
 /* Paper preview stays black-on-white, always — one rule, both
@@ -4829,7 +4834,7 @@ html[data-theme="dark"] .ev-qpg-theme h2 {
 html[data-theme="dark"] .ev-qpg-theme .ev-card {
   border-color: #2c4632;
 }
-html[data-theme="dark"] .ev-qpg-theme a {
+html[data-theme="dark"] .ev-qpg-theme a:not(.ev-btn) {
   color: #a7d7b8;
 }
 
@@ -4853,7 +4858,7 @@ html[data-theme="dark"] .ev-qpg-theme a {
 .ev-admission-theme .ev-card {
   border-color: #c9dfee;
 }
-.ev-admission-theme a {
+.ev-admission-theme a:not(.ev-btn) {
   color: #1565a8;
 }
 html[data-theme="dark"] .ev-admission-theme {
@@ -4868,7 +4873,7 @@ html[data-theme="dark"] .ev-admission-theme h2 {
 html[data-theme="dark"] .ev-admission-theme .ev-card {
   border-color: #24485c;
 }
-html[data-theme="dark"] .ev-admission-theme a {
+html[data-theme="dark"] .ev-admission-theme a:not(.ev-btn) {
   color: #a8d3e8;
 }
 
@@ -4895,7 +4900,7 @@ html[data-theme="dark"] .ev-admission-theme a {
 .ev-job-theme .ev-card {
   border-color: #cbd5e1;
 }
-.ev-job-theme a {
+.ev-job-theme a:not(.ev-btn) {
   color: #1e3a5f;
 }
 html[data-theme="dark"] .ev-job-theme {
@@ -4910,7 +4915,7 @@ html[data-theme="dark"] .ev-job-theme h2 {
 html[data-theme="dark"] .ev-job-theme .ev-card {
   border-color: #24384e;
 }
-html[data-theme="dark"] .ev-job-theme a {
+html[data-theme="dark"] .ev-job-theme a:not(.ev-btn) {
   color: #9db8d6;
 }
 
