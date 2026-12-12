@@ -197,6 +197,7 @@ const SportsMatchPage = lazy(() => import('./pages/SportsMatchPage'));
 const GamesHubPage = lazy(() => import('./pages/GamesHubPage'));
 const WordleGamePage = lazy(() => import('./pages/games/WordleGamePage'));
 const AmarJibonGamePage = lazy(() => import('./pages/games/AmarJibonGamePage'));
+const AmarJibon3DGamePage = lazy(() => import('./pages/games/AmarJibon3DGamePage'));
 const Game2048Page = lazy(() => import('./pages/games/Game2048Page'));
 const SudokuGamePage = lazy(() => import('./pages/games/SudokuGamePage'));
 const ReactionGamePage = lazy(() => import('./pages/games/ReactionGamePage'));
@@ -1423,6 +1424,7 @@ export default function App() {
         <Route path="games/wordle" element={<WordleGamePage />} />
         <Route path="games/circle" element={<Navigate to="../games/perfect-circle" replace />} />
         <Route path="games/amar-jibon" element={<AmarJibonGamePage />} />
+        <Route path="games/amar-jibon-3d" element={<AmarJibon3DGamePage />} />
         <Route path="games/life" element={<Navigate to="../games/amar-jibon" replace />} />
         <Route path="games/2048" element={<Game2048Page />} />
         <Route path="games/sudoku" element={<SudokuGamePage />} />

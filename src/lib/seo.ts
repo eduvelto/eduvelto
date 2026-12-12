@@ -1230,6 +1230,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'My Life — from a small tea shop to an empire. Earn every second, care for your parents, marry, raise children, buy a home and serve the country. Play without login.',
     crumbEn: 'My Life',
   },
+  '/games/amar-jibon-3d': {
+    title: 'আমার জীবন থ্রিডি — হাঁটুন, গাড়ি চালান, জীবন গড়ুন | Eduvelto Games',
+    description:
+      'আমার জীবন থ্রিডি — ছোট্ট পাড়ায় হাঁটুন বা গাড়ি চালান। বাড়িতে বিশ্রাম, কাজে আয়, পড়াশোনায় দক্ষতা, বাজারে খাবার আর জ্বালানি। দিন-রাত বদলায়, লগইন ছাড়াই খেলুন।',
+    crumb: 'আমার জীবন থ্রিডি',
+    titleEn: 'My Life 3D — Walk, Drive, Build a Life | Eduvelto Games',
+    descriptionEn:
+      'My Life 3D — walk or drive a small neighbourhood. Rest at home, earn at work, study, buy food and fuel at the market. Day turns to night; play without login.',
+    crumbEn: 'My Life 3D',
+  },
   '/games/2048': {
     title: '২০৪৮ — টাইল মেলানোর খেলা | Eduvelto Games',
     description:
@@ -1377,11 +1387,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/games/drive-3d': {
     title: 'থ্রিডি ড্রাইভ | Eduvelto Games',
     description:
-      'থ্রিডি রাস্তায় গাড়ি চালান, কোন এড়িয়ে যত দূর পারেন যান! কিবোর্ড বা মোবাইল বাটনে খেলুন, লগইন ছাড়াই।',
+      'থ্রিডি শহরে গাড়ি চালান — ফুটপাথের যাত্রী তুলে নামিয়ে ভাড়া আয় করুন, ট্রাফিক এড়িয়ে যান। কিবোর্ড বা মোবাইল বাটনে খেলুন, লগইন ছাড়াই।',
     crumb: 'থ্রিডি ড্রাইভ',
     titleEn: '3D Drive — Driving Game | Eduvelto',
     descriptionEn:
-      'Drive a 3D road, dodge the cones and go as far as you can! Play with keyboard or touch buttons, no login.',
+      'Drive a 3D city — pick up sidewalk passengers, earn fares and dodge traffic. Play with keyboard or touch buttons, no login.',
     crumbEn: '3D Drive',
   },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):

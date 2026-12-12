@@ -643,6 +643,18 @@ export default function AmarJibonGamePage() {
     <PageShell titleBn="আমার জীবন" titleEn="My Life" wide maxWidth={720}>
       <Breadcrumb items={[{ label: 'Eduvelto Games', to: '/games' }, { label: bn ? 'আমার জীবন' : 'My Life' }]} />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 16px', fontSize: 15, lineHeight: 1.7 }}>{s.intro}</p>
+      <p style={{ margin: '0 0 16px' }}>
+        <Link
+          to="/games/amar-jibon-3d"
+          data-testid="aj-3d-link"
+          style={{
+            display: 'inline-block', background: '#0a3d2c', color: '#fff', fontWeight: 800,
+            padding: '10px 18px', borderRadius: 99, textDecoration: 'none',
+          }}
+        >
+          🏙️ {bn ? 'নতুন: থ্রিডি মোডে হাঁটুন ও গাড়ি চালান →' : 'New: walk & drive in 3D mode →'}
+        </Link>
+      </p>
 
       <style>{gameCss(cur)}</style>
       <div className="aj-game">

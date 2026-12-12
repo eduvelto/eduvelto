@@ -862,6 +862,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/games',
   '/games/wordle',
   '/games/amar-jibon',
+  '/games/amar-jibon-3d',
   '/games/2048',
   '/games/sudoku',
   '/games/reaction',

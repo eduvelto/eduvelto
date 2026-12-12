@@ -27,6 +27,7 @@
 export type GameId =
   | 'wordle'
   | 'amar-jibon'
+  | 'amar-jibon-3d'
   | 'game2048'
   | 'sudoku'
   | 'reaction'
@@ -94,6 +95,22 @@ export const GAMES: readonly GameInfo[] = [
     tag: '100 LEVELS',
     tagBn: '১০০ লেভেল',
     bg: 'linear-gradient(135deg, #dcfce7, #86efac)',
+  },
+  {
+    // 3D walk/drive mode (12 Dec 2026): own save key, the 2D
+    // Amar Jibon progress above is untouched.
+    id: 'amar-jibon-3d',
+    slug: 'amar-jibon-3d',
+    path: '/games/amar-jibon-3d',
+    icon: '🏙️',
+    nameBn: 'আমার জীবন থ্রিডি',
+    nameEn: 'My Life 3D',
+    descBn: 'থ্রিডি পাড়ায় হাঁটুন বা গাড়ি চালান — বাড়ি, কাজ, পড়াশোনা, স্বাস্থ্য আর বাজার।',
+    descEn: 'Walk or drive a 3D neighbourhood — home, work, study, health and market.',
+    cat: 'simulation',
+    tag: '3D WORLD',
+    tagBn: 'থ্রিডি দুনিয়া',
+    bg: 'linear-gradient(135deg, #bbf7d0, #38bdf8)',
   },
   {
     id: 'game2048',
@@ -317,8 +334,8 @@ export const GAMES: readonly GameInfo[] = [
     icon: '🚗',
     nameBn: 'থ্রিডি ড্রাইভ',
     nameEn: '3D Drive',
-    descBn: 'থ্রিডি রাস্তায় গাড়ি চালান, কোন এড়িয়ে যত দূর পারেন যান!',
-    descEn: 'Drive a 3D road, dodge the cones and go as far as you can!',
+    descBn: 'থ্রিডি শহরে গাড়ি চালান — যাত্রী তুলে নামিয়ে ভাড়া আয় করুন, ট্রাফিক এড়িয়ে যান!',
+    descEn: 'Drive a 3D city — pick up passengers, earn fares and dodge the traffic!',
     cat: 'viral',
     tag: '3D',
     tagBn: 'থ্রিডি',

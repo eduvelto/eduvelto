@@ -110,6 +110,14 @@ function gameStat(g: GameInfo, lang: 'bn' | 'en'): string {
             ? 'নতুন যাত্রা'
             : 'New Journey';
       }
+      case 'amar-jibon-3d': {
+        const raw = window.localStorage.getItem('eduvelto_amar_jibon_3d_v1');
+        if (!raw) return bn ? 'নতুন যাত্রা' : 'New Journey';
+        const day = (JSON.parse(raw) as { day?: number }).day;
+        return typeof day === 'number'
+          ? bn ? `সেভ করা: দিন ${toBnDigits(day)}` : `Saved: Day ${day}`
+          : bn ? 'নতুন যাত্রা' : 'New Journey';
+      }
       case 'perfect-circle': {
         const b = window.localStorage.getItem(PERFECT_CIRCLE_BEST_KEY);
         if (!b) return bn ? 'এখনো খেলা হয়নি' : 'Unplayed';
