@@ -84,7 +84,7 @@ export const screenSizeCalculatorSpec: GeneratedToolSpec = {
     const heightIn = (diagonal * ratio.b) / denom;
     return {
       ok: true,
-      headline: `${fmt(widthIn)} × ${fmt(heightIn)} in`,
+      headline: `${fmt(widthIn)} × ${fmt(heightIn)} ইঞ্চি`,
       headlineLabel: { bn: 'প্রস্থ × উচ্চতা', en: 'Width × height' },
       tiles: [
         { label: { bn: 'প্রস্থ (সেমি)', en: 'Width (cm)' }, value: fmt(widthIn * 2.54) },
