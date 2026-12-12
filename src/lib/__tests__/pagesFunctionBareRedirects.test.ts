@@ -195,6 +195,14 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/bn/pricing')).toBe(true);
   });
 
+  it('isKnownRoute covers the policy pages (12 Dec 2026 SEO audit: prerendered + sitemapped, were 404ing)', () => {
+    for (const lang of ['bn', 'en']) {
+      expect(isKnownRoute(`/${lang}/copyright-policy`)).toBe(true);
+      expect(isKnownRoute(`/${lang}/faq`)).toBe(true);
+      expect(isKnownRoute(`/${lang}/accessibility`)).toBe(true);
+    }
+  });
+
   it('isKnownRoute covers the Batch 6 English-course routes (Academy gone, Speak only)', () => {
     // Deleted Academy routes are NOT known to the matcher — they 301
     // via TOOL_REDIRECTS before the matcher runs, so they must never

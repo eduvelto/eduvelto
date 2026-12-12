@@ -118,6 +118,10 @@ const LANG_EXACT = new Set([
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
   'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
   'certificate-policy', 'disclaimer',
+  // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
+  // and in the sitemap, but were missing here — the matcher 404ed
+  // them (X-Robots-Tag: noindex) on direct fetch/Googlebot.
+  'copyright-policy', 'faq', 'accessibility',
   'exam', 'mock-exam', 'live-exam', 'free-quiz', 'progress', 'routine', 'social',
   'login', 'register', 'register/role', 'teacher/register', 'admission',
 ]);

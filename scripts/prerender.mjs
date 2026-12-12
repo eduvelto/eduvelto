@@ -1773,6 +1773,176 @@ export function buildBookSummaryHtml(book, lang) {
   );
 }
 
+/** Crawlable hub link blocks (12 Dec 2026, SEO audit). The hub
+ *  pages' SSR render is shell-only (lazy routes), so their static
+ *  HTML carried NO links to the tool/word/sub pages they hub —
+ *  crawlers' first pass saw only header/footer links. Like the
+ *  book summary above, a small visible link section is prepended
+ *  inside #root; createRoot replaces it once JS loads. Curated,
+ *  contextual links only (no stuffing): each hub links its own
+ *  main sub-pages plus the sibling hubs a visitor would want next.
+ *  Every target is a real prerendered/sitemapped route. */
+const HUB_LINKS = {
+  '/tools': {
+    bn: [
+      ['/tools/pdf-merger', 'পিডিএফ মার্জার'],
+      ['/tools/pdf-splitter', 'পিডিএফ স্প্লিটার'],
+      ['/tools/pdf-compressor', 'পিডিএফ কম্প্রেসর'],
+      ['/tools/image-compressor', 'ছবি কম্প্রেসর'],
+      ['/tools/bmi-calculator', 'বিএমআই ক্যালকুলেটর'],
+      ['/dictionary', 'ইংরেজি–বাংলা অভিধান'],
+      ['/question-maker', 'প্রশ্নপত্র তৈরি'],
+      ['/library', 'ডিজিটাল লাইব্রেরি'],
+    ],
+    en: [
+      ['/tools/pdf-merger', 'PDF Merger'],
+      ['/tools/pdf-splitter', 'PDF Splitter'],
+      ['/tools/pdf-compressor', 'PDF Compressor'],
+      ['/tools/image-compressor', 'Image Compressor'],
+      ['/tools/bmi-calculator', 'BMI Calculator'],
+      ['/dictionary', 'English–Bangla Dictionary'],
+      ['/question-maker', 'Question Maker'],
+      ['/library', 'Digital Library'],
+    ],
+  },
+  '/dictionary': {
+    bn: [
+      ['/dictionary/translator', 'অনুবাদক'],
+      ['/dictionary/pronunciation', 'উচ্চারণ'],
+      ['/dictionary/synonyms', 'সমার্থক শব্দ'],
+      ['/dictionary/idioms', 'ইংরেজি বাগধারা'],
+      ['/dictionary/word-of-the-day', 'আজকের শব্দ'],
+      ['/english-course', 'ইংরেজি কোর্স'],
+      ['/tools', 'ফ্রি টুলস'],
+      ['/library', 'ডিজিটাল লাইব্রেরি'],
+    ],
+    en: [
+      ['/dictionary/translator', 'Translator'],
+      ['/dictionary/pronunciation', 'Pronunciation'],
+      ['/dictionary/synonyms', 'Synonyms'],
+      ['/dictionary/idioms', 'Idioms'],
+      ['/dictionary/word-of-the-day', 'Word of the Day'],
+      ['/english-course', 'English Course'],
+      ['/tools', 'Free Tools'],
+      ['/library', 'Digital Library'],
+    ],
+  },
+  '/jobs': {
+    bn: [
+      ['/jobs/bcs', 'বিসিএস প্রস্তুতি'],
+      ['/jobs/practice-drafts', 'অনুশীলন প্রশ্ন'],
+      ['/jobs/bank', 'ব্যাংক চাকরি প্রস্তুতি'],
+      ['/verified-answers', 'যাচাইকৃত উত্তর'],
+      ['/news', 'শিক্ষার খবর'],
+      ['/admissions', 'ভর্তি প্রস্তুতি'],
+      ['/question-maker', 'প্রশ্নপত্র তৈরি'],
+      ['/tools', 'ফ্রি টুলস'],
+    ],
+    en: [
+      ['/jobs/bcs', 'BCS Preparation'],
+      ['/jobs/practice-drafts', 'Practice Questions'],
+      ['/jobs/bank', 'Bank Job Preparation'],
+      ['/verified-answers', 'Verified Answers'],
+      ['/news', 'Education News'],
+      ['/admissions', 'Admission Preparation'],
+      ['/question-maker', 'Question Maker'],
+      ['/tools', 'Free Tools'],
+    ],
+  },
+  '/admissions': {
+    bn: [
+      ['/admissions/national-university', 'জাতীয় বিশ্ববিদ্যালয়'],
+      ['/admissions/du/ka', 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট'],
+      ['/admissions/medical/mbbs', 'মেডিকেল ভর্তি (MBBS)'],
+      ['/admissions/engineering/buet', 'বুয়েট ভর্তি'],
+      ['/news', 'শিক্ষার খবর'],
+      ['/jobs', 'চাকরি প্রস্তুতি'],
+      ['/library', 'ডিজিটাল লাইব্রেরি'],
+      ['/question-maker', 'প্রশ্নপত্র তৈরি'],
+    ],
+    en: [
+      ['/admissions/national-university', 'National University'],
+      ['/admissions/du/ka', 'Dhaka University Ka Unit'],
+      ['/admissions/medical/mbbs', 'Medical Admission (MBBS)'],
+      ['/admissions/engineering/buet', 'BUET Admission'],
+      ['/news', 'Education News'],
+      ['/jobs', 'Job Preparation'],
+      ['/library', 'Digital Library'],
+      ['/question-maker', 'Question Maker'],
+    ],
+  },
+  '/news': {
+    bn: [
+      ['/admissions', 'ভর্তি প্রস্তুতি'],
+      ['/jobs', 'চাকরি প্রস্তুতি'],
+      ['/jobs/bcs', 'বিসিএস প্রস্তুতি'],
+      ['/verified-answers', 'যাচাইকৃত উত্তর'],
+      ['/library', 'ডিজিটাল লাইব্রেরি'],
+      ['/dictionary', 'ইংরেজি–বাংলা অভিধান'],
+      ['/tools', 'ফ্রি টুলস'],
+    ],
+    en: [
+      ['/admissions', 'Admission Preparation'],
+      ['/jobs', 'Job Preparation'],
+      ['/jobs/bcs', 'BCS Preparation'],
+      ['/verified-answers', 'Verified Answers'],
+      ['/library', 'Digital Library'],
+      ['/dictionary', 'English–Bangla Dictionary'],
+      ['/tools', 'Free Tools'],
+    ],
+  },
+  '/question-maker': {
+    bn: [
+      ['/library', 'ডিজিটাল লাইব্রেরি'],
+      ['/learn', 'পড়াশোনা ও অনুশীলন'],
+      ['/tools', 'ফ্রি টুলস'],
+      ['/dictionary', 'ইংরেজি–বাংলা অভিধান'],
+      ['/jobs', 'চাকরি প্রস্তুতি'],
+      ['/admissions', 'ভর্তি প্রস্তুতি'],
+    ],
+    en: [
+      ['/library', 'Digital Library'],
+      ['/learn', 'Learn & Practice'],
+      ['/tools', 'Free Tools'],
+      ['/dictionary', 'English–Bangla Dictionary'],
+      ['/jobs', 'Job Preparation'],
+      ['/admissions', 'Admission Preparation'],
+    ],
+  },
+  '/library': {
+    bn: [
+      ['/books', 'বই'],
+      ['/class', 'শ্রেণি অনুযায়ী বই'],
+      ['/question-maker', 'প্রশ্নপত্র তৈরি'],
+      ['/learn', 'পড়াশোনা ও অনুশীলন'],
+      ['/dictionary', 'ইংরেজি–বাংলা অভিধান'],
+      ['/tools', 'ফ্রি টুলস'],
+    ],
+    en: [
+      ['/books', 'Books'],
+      ['/class', 'Books by Class'],
+      ['/question-maker', 'Question Maker'],
+      ['/learn', 'Learn & Practice'],
+      ['/dictionary', 'English–Bangla Dictionary'],
+      ['/tools', 'Free Tools'],
+    ],
+  },
+};
+
+export function buildHubLinksHtml(barePath, lang) {
+  const hub = HUB_LINKS[barePath];
+  if (!hub) return undefined;
+  const links = hub[lang === 'bn' ? 'bn' : 'en'];
+  const heading = lang === 'bn' ? 'আরও দেখুন' : 'Explore more';
+  const items = links
+    .map(([href, label]) => `<li><a href="/${lang}${href}">${escapeHtml(label)}</a></li>`)
+    .join('');
+  return (
+    `<nav data-prerender="hub-links" aria-label="${heading}" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif">` +
+    `<h2>${heading}</h2><ul>${items}</ul></nav>`
+  );
+}
+
 /** Rewrite bare internal hrefs in rendered HTML to /{lang}/... .
  *  Only the segments in LINK_REWRITE_SEGMENTS are rewritten; asset
  *  paths and already-prefixed hrefs are untouched. (The function
@@ -2425,7 +2595,7 @@ async function main() {
         if (barePath === '/books' || barePath === '/library') initialData = buildLibraryPayload(url, books);
         else if (barePath === '/class') initialData = buildClassIndexPayload(url, books);
         else if (barePath === '/') initialData = buildHomePayload(url, books);
-        const page = buildPage({ url, lang, initialData });
+        const page = buildPage({ url, lang, initialData, prependHtml: buildHubLinksHtml(barePath, lang) });
         writeFile(distDir, outPath(lang, barePath), page);
         rendered += 1;
       }

@@ -17,6 +17,7 @@ import {
   buildBookHead,
   buildBookSummary,
   buildBookSummaryHtml,
+  buildHubLinksHtml,
   buildClassIndexPayload,
   buildClassLevelCounts,
   buildInitialDataScriptTag,
@@ -349,6 +350,27 @@ describe('rewriteInternalHrefs', () => {
     expect(out).toContain('href="/manifest.webmanifest"');
     expect(out).toContain('src="/og-image.jpg"');
     expect(rewriteInternalHrefs('<a href="/en/jobs">x</a>', 'bn')).toContain('href="/en/jobs"');
+  });
+});
+
+describe('buildHubLinksHtml (12 Dec 2026 SEO audit)', () => {
+  it('hubs get crawlable contextual links in the page language', () => {
+    const bn = buildHubLinksHtml('/tools', 'bn')!;
+    expect(bn).toContain('href="/bn/tools/pdf-merger"');
+    expect(bn).toContain('href="/bn/dictionary"');
+    const en = buildHubLinksHtml('/dictionary', 'en')!;
+    expect(en).toContain('href="/en/dictionary/translator"');
+    for (const hub of ['/tools', '/dictionary', '/jobs', '/admissions', '/news', '/question-maker', '/library']) {
+      const html = buildHubLinksHtml(hub, 'bn')!;
+      const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      expect(hrefs.length).toBeGreaterThanOrEqual(6);
+      expect(hrefs.every((h) => h.startsWith('/bn/'))).toBe(true);
+    }
+  });
+
+  it('non-hub pages get no link block', () => {
+    expect(buildHubLinksHtml('/tools/pdf-merger', 'bn')).toBeUndefined();
+    expect(buildHubLinksHtml('/', 'bn')).toBeUndefined();
   });
 });
 
