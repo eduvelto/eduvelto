@@ -12,6 +12,15 @@ import { ADSENSE_CLIENT_ID } from './lib/ads';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { reloadForStaleChunk } from './lib/chunkReload';
 
+// Fonts (12 Dec 2026 perf): index.html preloads the Google Fonts
+// stylesheet instead of blocking first paint on it; flip it to a
+// real stylesheet now that the bundle is running. display=swap
+// keeps fallback text visible until the webfonts arrive.
+if (typeof document !== 'undefined') {
+  const fontLink = document.querySelector<HTMLLinkElement>('link[data-ev-fonts]');
+  if (fontLink) fontLink.rel = 'stylesheet';
+}
+
 // Stale-chunk recovery (12 Dec 2026): Vite fires vite:preloadError when
 // a dynamic import's chunk 404s / returns HTML after a new deploy
 // replaced the hashed files. Reload once (guarded) to fetch the
@@ -123,13 +132,18 @@ function injectDeferredAdsense(): void {
 
 if (typeof window !== 'undefined') {
   const scheduleDeferredAdsense = (): void => {
+    // 12 Dec 2026 perf: measured on the live homepage, the deferred
+    // library + show_ads pulled ~265 KB and produced 240–420ms long
+    // tasks seconds after load, competing with scrolling/taps. Wait
+    // for a genuinely idle moment well after load; the gated AdSlot
+    // loader still loads it immediately when a real slot mounts.
     const idle = (
       window as unknown as {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
       }
     ).requestIdleCallback;
-    if (idle) idle(injectDeferredAdsense, { timeout: 2000 });
-    else setTimeout(injectDeferredAdsense, 1500);
+    if (idle) idle(injectDeferredAdsense, { timeout: 6000 });
+    else setTimeout(injectDeferredAdsense, 5000);
   };
   if (document.readyState === 'complete') {
     scheduleDeferredAdsense();

@@ -33,15 +33,27 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './lib/theme';
 import { resolveFallbackSeo, resolveRouteSeo } from './lib/seo';
 import { registerSeoResolvers } from './lib/seoCore';
+import { setServerInitialData } from './lib/initialData';
 
 // Entry-chunk refactor (12 Dec 2026): RouteSeo lazy-loads lib/seo
 // on the client; SSR registers the resolvers synchronously so
 // prerender helmet head tags are unchanged.
 registerSeoResolvers({ resolveRouteSeo, resolveFallbackSeo });
 
-export function render(url: string): { html: string; helmet: HelmetServerState | null } {
+export function render(
+  url: string,
+  initialData?: unknown,
+): { html: string; helmet: HelmetServerState | null } {
   const helmetContext: { helmet?: HelmetServerState } = {};
-  const html = renderToString(
+  // Park the prerender's payload for the synchronous render pass so
+  // payload-fed sections (homepage Popular Books / Library
+  // Highlights) are real content in the static HTML, not an empty
+  // shell that fills in after hydration. Always cleared, even on a
+  // render throw, so payloads never leak across pages.
+  setServerInitialData(initialData ?? null);
+  let html: string;
+  try {
+    html = renderToString(
     <HelmetProvider context={helmetContext}>
       <StaticRouter location={url}>
         <AuthProvider>
@@ -53,6 +65,9 @@ export function render(url: string): { html: string; helmet: HelmetServerState |
         </AuthProvider>
       </StaticRouter>
     </HelmetProvider>,
-  );
+    );
+  } finally {
+    setServerInitialData(null);
+  }
   return { html, helmet: helmetContext.helmet ?? null };
 }

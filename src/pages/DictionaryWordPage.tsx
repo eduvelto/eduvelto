@@ -95,7 +95,7 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
       </p>
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '16px 0 0' }}>
         {t({
-          bn: 'এটি শেখার জন্য তৈরি একটি সাধারণ শব্দ-তালিকার ভুক্তি — সম্পূর্ণ অভিধান নয়।',
+          bn: 'শেখার জন্য বাছাই করা প্রয়োজনীয় শব্দের তালিকার একটি ভুক্তি — তালিকাটি নিয়মিত বাড়ছে।',
           en: 'A standard learning entry from a curated wordlist — not a complete dictionary.',
         })}
       </p>

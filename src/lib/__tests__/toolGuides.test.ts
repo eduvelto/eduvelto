@@ -56,7 +56,7 @@ function guideWords(content: {
 }
 
 describe('TOOL_GUIDE_SECTIONS (top 20)', () => {
-  it('still covers the 20 chosen slugs — and 260 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259; 1 Dec 2026: bangla-date-converter gained its structured guide, 259 -> 260)', () => {
+  it('still covers the 20 chosen slugs — and 260 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259; 1 Dec 2026: bangla-date-converter gained its structured guide, 259 -> 260; 12 Dec 2026: resize-signature + cgpa-calculator + land-tax-calculator priority guides, 260 -> 263)', () => {
     for (const slug of EXPECTED_GUIDE_SLUGS) {
       expect(TOOL_GUIDE_SECTIONS, slug).toHaveProperty(slug);
     }
@@ -72,7 +72,7 @@ describe('TOOL_GUIDE_SECTIONS (top 20)', () => {
     // The 12 prose entries remain as a fallback; their structured versions
     // now take precedence. (All held guides are now merged — the Main
     // tables 10 landed with this batch.)
-    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(260);
+    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(263);
   });
 
   it.each([...EXPECTED_GUIDE_SLUGS])('has a complete structured guide for %s', (slug) => {

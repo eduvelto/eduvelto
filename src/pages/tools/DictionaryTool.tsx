@@ -164,7 +164,7 @@ export function DictionaryTool() {
           })}
         </p>
         <span style={trustChipStyle}>
-          {t({ bn: 'সম্পূর্ণ অভিধান নয় — বাছাই করা শব্দতালিকা', en: 'Not a complete dictionary — a curated wordlist' })}
+          {t({ bn: 'বাছাই করা প্রয়োজনীয় শব্দের ক্রমবর্ধমান তালিকা', en: 'A growing list of essential curated words' })}
         </span>
       </div>
       <div>

@@ -405,7 +405,7 @@ describe('dictionary index page — first paint (both languages)', () => {
       expect(html, `index (${lang}) no word-count number`).not.toContain(lang === 'bn' ? '৫,৮৫৮' : '5,858');
       expect(html, `index (${lang}) book link`).toContain(`href="/${lang}/dictionary/book"`);
       expect(html, `index (${lang}) honesty note`).toContain(
-        lang === 'bn' ? 'সম্পূর্ণ অভিধান নয়' : 'Not a complete dictionary',
+        lang === 'bn' ? 'ক্রমবর্ধমান তালিকা' : 'growing list of essential curated words',
       );
       expect(html, `index (${lang}) must never claim verified`).not.toContain('verified');
       expect(html, `index (${lang}) must never claim verified (bn)`).not.toContain('যাচাইকৃত');

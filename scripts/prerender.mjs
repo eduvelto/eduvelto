@@ -956,6 +956,12 @@ const SITEMAP_BANGLA_ONLY_PATHS = new Set([
   '/question-maker',
   '/omr-evaluator',
 ]);
+// Personal/noindex static pages leave the sitemap (12 Dec 2026):
+// mirrors NOINDEX_STATIC personal entries in src/lib/seo.ts.
+export const SITEMAP_EXCLUDE_PATHS = new Set([
+  '/dictionary/my-vocabulary',
+  '/dictionary/my-history',
+]);
 export function indexableLangsForPath(barePath) {
   const langs = ['bn'];
   if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath)) langs.push('en');
@@ -2183,7 +2189,7 @@ export function buildRobotsTxt() {
     `Disallow: /exam\nDisallow: /routine\nDisallow: /progress\nDisallow: /directory\nDisallow: /quiz/\n` +
     `Disallow: /lessons/\nDisallow: /subjects/\nDisallow: /search\nDisallow: /bn/search\nDisallow: /en/search\n` +
     `Disallow: /ai-teacher\nDisallow: /bn/ai-teacher\nDisallow: /en/ai-teacher\n` +
-    `Disallow: /offline\n` +
+    `Disallow: /offline\nDisallow: /my-orders\nDisallow: /bn/my-orders\nDisallow: /en/my-orders\n` +
     `\nSitemap: https://eduvelto.com/sitemap.xml\n`
   );
 }
@@ -2507,7 +2513,7 @@ async function main() {
     let appHtml = '';
     let helmetHtml = '';
     try {
-      const { html, helmet } = render(url);
+      const { html, helmet } = render(url, initialData);
       appHtml = html;
       if (helmet) {
         helmetHtml = [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()].join('\n    ');
@@ -2611,7 +2617,7 @@ async function main() {
     // keep their noindex meta — they simply leave the sitemap, and
     // re-enter automatically when enrichment lifts them out of the
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
-    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath)) {
+    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
       const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
       for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
       pushSitemapUrl(sitemapEntry);

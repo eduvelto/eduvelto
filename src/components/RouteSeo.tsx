@@ -24,7 +24,7 @@
 // paths; a lang prefix in the URL is the source of truth for the
 // page language (see src/lib/seo.ts).
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { registeredSeoResolvers, type SeoResolvers } from '../lib/seoCore';
@@ -57,17 +57,37 @@ export function RouteSeo() {
   const { lang } = useLanguage();
   const sync = registeredSeoResolvers() ?? clientResolvers;
   const [, setLoaded] = useState(false);
+  const firstPath = useRef(location.pathname);
   useEffect(() => {
     if (!sync) {
       let alive = true;
-      loadResolvers().then(() => {
-        if (alive) setLoaded(true);
-      });
+      const load = () => {
+        loadResolvers().then(() => {
+          if (alive) setLoaded(true);
+        });
+      };
+      // 12 Dec 2026 perf: the seo chunk is ~194 KB gz and was
+      // downloading+parsing during first paint on every landing,
+      // even though the prerendered head tags are already correct
+      // for the initial route. Defer the first load to idle; an SPA
+      // navigation before then loads it immediately (new route =
+      // new tags needed now).
+      let idleId: number | undefined;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      if (location.pathname !== firstPath.current) {
+        load();
+      } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(load, { timeout: 4000 });
+      } else {
+        timer = setTimeout(load, 2500);
+      }
       return () => {
         alive = false;
+        if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+        if (timer !== undefined) clearTimeout(timer);
       };
     }
-  }, [sync]);
+  }, [sync, location.pathname]);
   if (!sync) return null;
   const seo = sync.resolveRouteSeo(location.pathname, lang) ?? sync.resolveFallbackSeo(location.pathname, lang);
   if (!seo) return null;

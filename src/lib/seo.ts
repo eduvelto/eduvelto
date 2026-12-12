@@ -1201,11 +1201,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // Perfect Circle first. No login to play; streaks live in
   // localStorage.
   '/games': {
-    title: 'Eduvelto Games — মস্তিষ্কের খেলা: ওয়ার্ডল, নিখুঁত বৃত্ত | Eduvelto',
+    title: 'Eduvelto Games — মস্তিষ্কের খেলা: ওয়ার্ডল, নিখুঁত বৃত্ত',
     description:
       'Eduvelto Games — ওয়ার্ডল ও নিখুঁত বৃত্ত আঁকার খেলা। লগইন ছাড়াই খেলুন, ফলাফল শেয়ার করুন।',
     crumb: 'গেমস',
-    titleEn: 'Eduvelto Games — Brain Games: Wordle, Perfect Circle | Eduvelto',
+    titleEn: 'Eduvelto Games — Brain Games: Wordle, Perfect Circle',
     descriptionEn:
       'Eduvelto Games — Wordle and Draw a Perfect Circle. Play without login, share your result.',
     crumbEn: 'Games',
@@ -2119,7 +2119,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'আমার পরিবার, আমার বাড়ি ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — My Family, My Home — Eduvelto Speak',
+    titleEn: 'Final Test — My Family, My Home — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'My Family, My Home unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2179,7 +2179,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'প্রতিদিনের রুটিন ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Daily Routine — Eduvelto Speak',
+    titleEn: 'Final Test — Daily Routine — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Daily Routine unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2241,7 +2241,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'সাধারণ বর্তমান কাল ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Simple Present — Eduvelto Speak',
+    titleEn: 'Final Test — Simple Present — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Simple Present unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2301,7 +2301,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'সাধারণ অতীত কাল ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Simple Past — Eduvelto Speak',
+    titleEn: 'Final Test — Simple Past — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Simple Past unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2361,7 +2361,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'প্রশ্ন করা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Asking Questions — Eduvelto Speak',
+    titleEn: 'Final Test — Asking Questions — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Asking Questions unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2421,7 +2421,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'বাজার ও কেনাকাটা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Shopping & Market — Eduvelto Speak',
+    titleEn: 'Final Test — Shopping & Market — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Shopping & Market unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2481,7 +2481,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'পথ ও জায়গা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Directions & Places — Eduvelto Speak',
+    titleEn: 'Final Test — Directions & Places — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Directions & Places unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2541,7 +2541,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ছবি বর্ণনা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Describing Pictures — Eduvelto Speak',
+    titleEn: 'Final Test — Describing Pictures — Eduvelto Speak | Eduvelto',
     descriptionEn:
       'Describing Pictures unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -2707,7 +2707,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Meeting People and Saying Goodbye',
   },
   '/english-course/speak/guidebook/small-talk-conversations': {
-    title: 'গাইডবুক · ছোট কথা ও আসল কথোপকথন — Eduvelto Speak',
+    title: 'গাইডবুক · ছোট কথা ও আসল কথোপকথন — Eduvelto Speak | Eduvelto',
     description:
       'ছোট কথা ও আসল কথোপকথন ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'গাইডবুক',
@@ -2721,7 +2721,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ছোট কথা ও আসল কথোপকথন ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Small Talk and Real Conversations',
+    titleEn: 'Final Test — Small Talk and Real Conversations | Eduvelto',
     descriptionEn:
       'Small Talk and Real Conversations unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
@@ -3010,7 +3010,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     title: 'চূড়ান্ত পরীক্ষা — দৈনন্দিন সমস্যা ও সমাধান — Eduvelto Speak',
     description: 'দৈনন্দিন সমস্যা ও সমাধান ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Everyday Problems and Solutions',
+    titleEn: 'Final Test — Everyday Problems and Solutions | Eduvelto',
     descriptionEn: 'Everyday Problems and Solutions unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
@@ -3103,7 +3103,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Guidebook',
   },
   '/english-course/speak/exam/prepositions': {
-    title: 'চূড়ান্ত পরীক্ষা — Prepositions — in, on, at',
+    title: 'চূড়ান্ত পরীক্ষা — Prepositions — in, on, at | Eduvelto',
     description: 'Prepositions — in, on, at ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
     titleEn: 'Final Test — Prepositions — in, on, at — Eduvelto Speak',
@@ -3194,7 +3194,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     title: 'গাইডবুক · ছোট গল্প পড়া ও বলা — Eduvelto Speak | Eduvelto',
     description: 'ছোট গল্প পড়া ও বলা ইউনিটের গাইডবুক — মূল বাক্য, নিয়ম ও মনে রাখার কথা। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'গাইডবুক',
-    titleEn: 'Guidebook · Reading and Telling a Short Story',
+    titleEn: 'Guidebook · Reading and Telling a Short Story | Eduvelto',
     descriptionEn: 'Reading and Telling a Short Story unit guidebook — key phrases, rules and things to remember. Completely free. Eduvelto.',
     crumbEn: 'Guidebook',
   },
@@ -3202,7 +3202,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     title: 'চূড়ান্ত পরীক্ষা — ছোট গল্প পড়া ও বলা — Eduvelto Speak',
     description: 'ছোট গল্প পড়া ও বলা ইউনিটের চূড়ান্ত পরীক্ষা — ২০টি MCQ। ৭০% পেলে Spoken সার্টিফিকেটের জন্য যোগ্য হবেন। সম্পূর্ণ ফ্রি। Eduvelto।',
     crumb: 'চূড়ান্ত পরীক্ষা',
-    titleEn: 'Final Test — Reading and Telling a Short Story',
+    titleEn: 'Final Test — Reading and Telling a Short Story | Eduvelto',
     descriptionEn: 'Reading and Telling a Short Story unit final test — 20 MCQs. Score 70% to qualify for the Spoken certificate. Completely free. Eduvelto.',
     crumbEn: 'Final Test',
   },
@@ -4371,6 +4371,11 @@ export function isIndexableLocale(path: string, lang: SupportedLang): boolean {
 export const THIN_PRACTICE_MIN_QUESTIONS = 3;
 
 const NOINDEX_STATIC = new Set([
+  // Personal dictionary pages (12 Dec 2026 audit): saved words /
+  // search history are per-user, thin for crawlers — noindex and
+  // out of the sitemap (prerender SITEMAP_EXCLUDE_PATHS mirrors).
+  '/dictionary/my-vocabulary',
+  '/dictionary/my-history',
   '/health',
   '/health/medicines',
   '/health/diseases',
@@ -4833,11 +4838,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // to null (not a page — it must never look indexable).
     if (path === '/news') {
       entry = {
-        title: 'Eduvelto News — শিক্ষার খবর, পরীক্ষা ও ভর্তির আপডেট | Eduvelto',
+        title: 'Eduvelto News — শিক্ষার খবর, পরীক্ষা ও ভর্তির আপডেট',
         description:
           'শিক্ষার খবর — পরীক্ষার তারিখ ও ফল, ভর্তির বিজ্ঞপ্তি, বৃত্তি ও ভর্তির আপডেট। Eduvelto-র নিজের লেখা, উৎসের লিংক ও যাচাইয়ের তারিখসহ।',
         crumb: 'Eduvelto News',
-        titleEn: 'Eduvelto News — Education News, Exams & Admission Updates | Eduvelto',
+        titleEn: 'Eduvelto News — Education News, Exams & Admission Updates',
         descriptionEn:
           'Education news — exam dates and results, admission circulars, scholarships and admission updates. Original Eduvelto writing with source links and verification dates.',
         crumbEn: 'Eduvelto News',
@@ -6166,6 +6171,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
     // too — the sitemap builder excludes it (F1), only the meta changes.
     ...(NOINDEX_STATIC.has(path) ||
+    path.startsWith('/sports/match/') ||
     isNoindexedSubjectPage(path) ||
     thinPractice ||
     isThinDictionaryWord(path) ||

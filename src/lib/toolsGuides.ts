@@ -2825,7 +2825,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'dictionary': {
     bn: {
       title: `অভিধান`,
-      intro: `এই অভিধানে বাছাই করা ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও ব্যবহার দেখা যায়। শব্দ খুঁজে অর্থ জানা যায়, আর নতুন শব্দ শেখা যায়। এটি সম্পূর্ণ অভিধান নয় — বাছাই করা শব্দের তালিকা।`,
+      intro: `এই অভিধানে বাছাই করা ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও ব্যবহার দেখা যায়। শব্দ খুঁজে অর্থ জানা যায়, আর নতুন শব্দ শেখা যায়। এটি বাছাই করা প্রয়োজনীয় শব্দের ক্রমবর্ধমান তালিকা — নিয়মিত নতুন শব্দ যোগ হচ্ছে।`,
       howTo: [
         `খোঁজার ঘরে ইংরেজি শব্দটি লিখুন।`,
         `শব্দের তালিকা থেকে শব্দটি বেছে নিন।`,
@@ -2835,7 +2835,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: এটি বাছাই করা শব্দের তালিকা — সব শব্দ এখানে নেই। শব্দ না পেলে অন্য অভিধানে খুঁজুন। অর্থ সাধারণ ব্যবহারের; বিশেষ প্রসঙ্গে অর্থ আলাদা হতে পারে।`,
       example: `উদাহরণ: "Diligent" খুঁজলে অর্থ দেখায় "পরিশ্রমী" — যেমন "a diligent student" মানে "একজন পরিশ্রমী ছাত্র"।`,
       faq: [
-        { q: `সব শব্দ কি এখানে আছে?`, a: `না, এটি বাছাই করা শব্দের তালিকা, সম্পূর্ণ অভিধান নয়। শব্দ না পেলে অন্য অভিধান ব্যবহার করুন।` },
+        { q: `সব শব্দ কি এখানে আছে?`, a: `এটি বাছাই করা প্রয়োজনীয় শব্দের তালিকা এবং নিয়মিত বাড়ছে। শব্দ না পেলে শব্দটি জমা দিতে পারেন।` },
         { q: `বাংলা থেকে ইংরেজি কি খোঁজা যাবে?`, a: `না, খোঁজা হয় ইংরেজি শব্দ দিয়ে। বাংলা অর্থ দেখানো হয়।` },
         { q: `উচ্চারণ কি শোনা যাবে?`, a: `না, উচ্চারণ লেখায় দেখানো হয়। শুনতে Text to Speech টুল ব্যবহার করুন।` },
         { q: `আমার খোঁজা শব্দ কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
@@ -9976,6 +9976,120 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How is the Bangla year worked out?`, a: `From the new year (14 April) onwards, subtract 593 from the Gregorian year — so 14 April 2026 starts Bangla year 1433. Before the new year, subtract 594.` },
         { q: `Can I convert back from a Bangla date?`, a: `Yes, enter a Bangla date and get the Gregorian date — by the same calendar rule.` },
         { q: `Is my date sent anywhere?`, a: `No. Everything is calculated in your browser.` },
+      ],
+    },
+  },
+  'resize-signature': {
+    bn: {
+      title: `স্বাক্ষর রিসাইজ`,
+      intro: `এই টুল দিয়ে স্বাক্ষরের ছবিকে আবেদনের নির্ধারিত মাপে আনা যায় — টেলিটক স্বাক্ষর ৩০০×৮০ পিক্সেল, ৬ সেমি × ২ সেমি, ৫০ মিমি × ২০ মিমি, অথবা নিজের মাপ। সরকারি চাকরি ও ভর্তির অনলাইন আবেদনে স্বাক্ষরের নির্দিষ্ট আকার চাওয়া হয়; এই টুল সেই আকারেই ছবি বানিয়ে দেয়। ছবি আপনার ব্রাউজারেই প্রক্রিয়া হয়, কোথাও পাঠানো হয় না।`,
+      howTo: [
+        `সাদা কাগজে স্বাক্ষর করে ছবি তুলুন বা স্ক্যান করুন, তারপর ছবিটি বাছুন।`,
+        `প্রিসেট বেছে নিন — টেলিটক (৩০০×৮০), ৬ সেমি × ২ সেমি, বা ৫০ মিমি × ২০ মিমি।`,
+        `নিজের মাপ লাগলে প্রস্থ ও উচ্চতা মিমিতে লিখুন এবং DPI বেছে নিন।`,
+        `স্বাক্ষর টানা বা চাপা এড়াতে অনুপাত ধরে রাখার অপশনটি চালু রাখুন।`,
+        `তৈরি ছবিটি ডাউনলোড করে আবেদনের ফরমে আপলোড করুন।`,
+      ],
+      formula: `নিয়ম: টেলিটক স্বাক্ষর ৩০০×৮০ পিক্সেল। সেমি/মিমি মাপ পিক্সেলে বদলাতে DPI ব্যবহার হয় — ৩০০ DPI-তে ৬ সেমি × ২ সেমি = ৭০৯×২৩৬ পিক্সেল, ৫০ মিমি × ২০ মিমি = ৫৯১×২৩৬ পিক্সেল।`,
+      example: `উদাহরণ: ফোনে তোলা বড় স্বাক্ষরের ছবি টেলিটক প্রিসেটে দিলে ঠিক ৩০০×৮০ পিক্সেলের ছবি পাওয়া যায়, যা টেলিটকের আবেদন ফরমে সরাসরি আপলোড করা যায়।`,
+      faq: [
+        { q: `টেলিটক আবেদনে স্বাক্ষরের মাপ কত?`, a: `৩০০×৮০ পিক্সেল। এই টুলের টেলিটক প্রিসেট ঠিক সেই আকারেই বানায়।` },
+        { q: `স্বাক্ষর কি টানা বা চাপা হবে?`, a: `অনুপাত ধরে রাখার অপশন চালু থাকলে স্বাক্ষরের আকৃতি বদলায় না; বন্ধ থাকলে নির্দিষ্ট মাপে টানা বা চাপা হতে পারে।` },
+        { q: `স্বচ্ছ (transparent) PNG দিলে কী হবে?`, a: `স্বচ্ছ পটভূমি স্বচ্ছই থাকে — PNG আকারে ডাউনলোড হয়।` },
+        { q: `আমার স্বাক্ষরের ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব প্রক্রিয়া আপনার ব্রাউজারেই হয়।` },
+      ],
+    },
+    en: {
+      title: `Resize Signature`,
+      intro: `This tool resizes a signature image to the exact size an application asks for — Teletalk signature 300×80 pixels, 6cm × 2cm, 50mm × 20mm, or your own size. Government job and admission applications require a fixed signature size; this tool produces exactly that. The image is processed in your browser and never uploaded.`,
+      howTo: [
+        `Sign on white paper, photograph or scan it, then choose the image.`,
+        `Pick a preset — Teletalk (300×80), 6cm × 2cm, or 50mm × 20mm.`,
+        `For a custom size, enter width and height in mm and choose the DPI.`,
+        `Keep the aspect-ratio option on so the signature is not stretched.`,
+        `Download the result and upload it to the application form.`,
+      ],
+      formula: `Rule: Teletalk signature is 300×80 pixels. Cm/mm sizes convert through DPI — at 300 DPI, 6cm × 2cm = 709×236 pixels and 50mm × 20mm = 591×236 pixels.`,
+      example: `Example: a large phone photo of your signature with the Teletalk preset becomes exactly 300×80 pixels, ready to upload to a Teletalk application form.`,
+      faq: [
+        { q: `What signature size does Teletalk ask for?`, a: `300×80 pixels. The Teletalk preset here makes exactly that size.` },
+        { q: `Will my signature be stretched?`, a: `With aspect ratio kept, the shape does not change; turning it off can stretch or squeeze it to the exact box.` },
+        { q: `What if I give a transparent PNG?`, a: `Transparency is preserved and the download stays PNG.` },
+        { q: `Is my signature uploaded anywhere?`, a: `No. Everything happens in your browser.` },
+      ],
+    },
+  },
+  'cgpa-calculator': {
+    bn: {
+      title: `সিজিপিএ ক্যালকুলেটর`,
+      intro: `এই টুল দিয়ে তিনটি কোর্সের ক্রেডিট ও গ্রেড পয়েন্ট বসিয়ে ৪.০০ স্কেলে সিজিপিএ বের করা যায়। বিশ্ববিদ্যালয়ে প্রতিটি কোর্সের ক্রেডিট আলাদা, তাই সাধারণ গড়ে সিজিপিএ হয় না — ক্রেডিট অনুযায়ী ওজন দিয়ে হিসাব করতে হয়।`,
+      howTo: [
+        `প্রতিটি কোর্সের ক্রেডিট লিখুন (যেমন ৩, ৩, ২)।`,
+        `প্রতিটি কোর্সের গ্রেড পয়েন্ট লিখুন (০ থেকে ৪.০০)।`,
+        `ফলাফলে আপনার সিজিপিএ দেখুন।`,
+        `আরও কোর্স থাকলে দল বেঁধে হিসাব করুন, অথবা জাতীয় বিশ্ববিদ্যালয়ের জন্য NU CGPA টুল ব্যবহার করুন।`,
+      ],
+      formula: `সূত্র: সিজিপিএ = Σ(ক্রেডিট × গ্রেড পয়েন্ট) ÷ Σ(ক্রেডিট)। অর্থাৎ প্রতিটি কোর্সের গ্রেড পয়েন্টকে তার ক্রেডিট দিয়ে গুণ করে যোগফলকে মোট ক্রেডিট দিয়ে ভাগ করতে হয়।`,
+      example: `উদাহরণ: ৩ ক্রেডিটে ৪.০০, ৩ ক্রেডিটে ৩.৫০ ও ২ ক্রেডিটে ৩.৭৫ পেলে সিজিপিএ = (১২ + ১০.৫ + ৭.৫) ÷ ৮ = ৩.৭৫।`,
+      faq: [
+        { q: `সিজিপিএ আর জিপিএর পার্থক্য কী?`, a: `জিপিএ সাধারণত এক সেমিস্টার বা এক পরীক্ষার, আর সিজিপিএ সব সেমিস্টার মিলিয়ে ক্রেডিট-ওজনসহ গড়।` },
+        { q: `গ্রেড পয়েন্ট কোথায় পাবো?`, a: `আপনার বিশ্ববিদ্যালয়ের গ্রেডিং টেবিলে — যেমন A+ = ৪.০০, A = ৩.৭৫, A− = ৩.৫০ (প্রতিষ্ঠানভেদে বদলাতে পারে)।` },
+        { q: `তিনটির বেশি কোর্স থাকলে কী করবো?`, a: `কোর্সগুলোকে দলে ভাগ করে প্রতিটি দলের ক্রেডিট-ওজনসহ যোগফল বের করুন, তারপর মোট দিয়ে ভাগ করুন — অথবা NU CGPA ক্যালকুলেটর ব্যবহার করুন।` },
+        { q: `আমার নম্বর কি কোথাও পাঠানো হয়?`, a: `না, হিসাব আপনার ব্রাউজারেই হয়।` },
+      ],
+    },
+    en: {
+      title: `CGPA Calculator`,
+      intro: `Enter the credits and grade points of three courses to work out your CGPA on the 4.00 scale. University courses carry different credits, so a plain average is wrong — each grade point must be weighted by its credit.`,
+      howTo: [
+        `Enter each course's credits (for example 3, 3, 2).`,
+        `Enter each course's grade point (0 to 4.00).`,
+        `Read your CGPA in the result.`,
+        `For more courses, calculate in groups, or use the NU CGPA tool for National University.`,
+      ],
+      formula: `Formula: CGPA = Σ(credit × grade point) ÷ Σ(credit). Multiply each grade point by its credit, add them up, and divide by the total credits.`,
+      example: `Example: 4.00 in a 3-credit course, 3.50 in 3 credits and 3.75 in 2 credits gives CGPA = (12 + 10.5 + 7.5) ÷ 8 = 3.75.`,
+      faq: [
+        { q: `What is the difference between GPA and CGPA?`, a: `GPA usually covers one semester or exam; CGPA is the credit-weighted average across all semesters.` },
+        { q: `Where do I find grade points?`, a: `In your university's grading table — for example A+ = 4.00, A = 3.75, A− = 3.50 (it varies by institution).` },
+        { q: `What if I have more than three courses?`, a: `Group the courses, work out each group's credit-weighted sum, then divide by total credits — or use the NU CGPA calculator.` },
+        { q: `Are my marks sent anywhere?`, a: `No. The calculation happens in your browser.` },
+      ],
+    },
+  },
+  'land-tax-calculator': {
+    bn: {
+      title: `ভূমি উন্নয়ন কর ক্যালকুলেটর`,
+      intro: `এই টুল দিয়ে জমির পরিমাণ (শতকে) ও জমির ধরন অনুযায়ী বছরে কত ভূমি উন্নয়ন কর (খাজনা) দিতে হবে তা হিসাব করা যায়। হার এলাকা ও ব্যবহার অনুযায়ী বদলায় — গ্রামের আবাসিক জমিতে প্রতি শতকে কম, বড় সিটি করপোরেশনের বাণিজ্যিক জমিতে সবচেয়ে বেশি।`,
+      howTo: [
+        `জমির পরিমাণ শতকে লিখুন (১ বিঘা = ৩৩ শতক, ১ একর = ১০০ শতক)।`,
+        `জমির ধরন ও এলাকা বেছে নিন — কৃষি, আবাসিক বা বাণিজ্যিক।`,
+        `ফলাফলে বার্ষিক ভূমি উন্নয়ন কর দেখুন।`,
+      ],
+      formula: `সূত্র: বার্ষিক কর = জমির পরিমাণ (শতক) × প্রতি শতকের হার। প্রতিবেদিত হার: আবাসিক গ্রাম ১০ টাকা, উপজেলা পৌরসভা ২০ টাকা, জেলা শহর ৪০ টাকা, অন্যান্য সিটি করপোরেশন ৫০ টাকা, বড় সিটি করপোরেশন ৬০ টাকা, বাণিজ্যিক (বড় সিটি করপোরেশন) ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত।`,
+      example: `উদাহরণ: গ্রামে ১০ শতক আবাসিক জমির বার্ষিক কর = ১০ × ১০ = ১০০ টাকা।`,
+      faq: [
+        { q: `কৃষি জমিতে কি কর দিতে হয়?`, a: `২৫ বিঘা পর্যন্ত কৃষি জমি ভূমি উন্নয়ন কর থেকে মুক্ত। তার বেশি হলে হার প্রযোজ্য হয়।` },
+        { q: `শতক, বিঘা ও একরের সম্পর্ক কী?`, a: `১ বিঘা = ৩৩ শতক এবং ১ একর = ১০০ শতক। জমির পরিমাণ আগে শতকে বদলে নিন।` },
+        { q: `এই হিসাব কি চূড়ান্ত?`, a: `এটি প্রতিবেদিত হারের ভিত্তিতে হিসাব। প্রকৃত দাবি জানতে ভূমি অফিসের খতিয়ান ও দাবি যাচাই করুন — বকেয়া বা জরিমানা থাকলে পরিমাণ বদলাতে পারে।` },
+        { q: `কর কোথায় দিতে হয়?`, a: `ভূমি অফিসে বা সরকারি অনলাইন ভূমি সেবার মাধ্যমে দেওয়া যায়।` },
+      ],
+    },
+    en: {
+      title: `Land Tax Calculator`,
+      intro: `Work out the yearly land development tax (khajna) from your land area in decimals and how the land is used. The rate depends on area and use — lowest for rural residential land, highest for commercial land in large city corporations.`,
+      howTo: [
+        `Enter the land area in decimals (1 bigha = 33 decimals, 1 acre = 100 decimals).`,
+        `Choose the land type and area — agricultural, residential or commercial.`,
+        `Read the yearly land development tax in the result.`,
+      ],
+      formula: `Formula: yearly tax = area (decimals) × rate per decimal. Reported rates: residential rural ৳10, upazila pourashava ৳20, district town ৳40, other city corporations ৳50, large city corporations ৳60, commercial (large city corporation) ৳300 per decimal. Agricultural land is exempt up to 25 bigha.`,
+      example: `Example: 10 decimals of rural residential land = 10 × ৳10 = ৳100 per year.`,
+      faq: [
+        { q: `Is agricultural land taxed?`, a: `Agricultural land up to 25 bigha is exempt from land development tax; above that the rate applies.` },
+        { q: `How do decimal, bigha and acre relate?`, a: `1 bigha = 33 decimals and 1 acre = 100 decimals. Convert your area to decimals first.` },
+        { q: `Is this figure final?`, a: `It uses the reported rate schedule. Check the land office record and demand for the actual amount — arrears or penalties can change it.` },
+        { q: `Where is the tax paid?`, a: `At the land office or through the government online land services.` },
       ],
     },
   },

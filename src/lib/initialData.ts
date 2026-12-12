@@ -221,6 +221,20 @@ export function isInitialData(v: unknown): v is InitialData {
 
 let consumed = false;
 
+// SSR seam (12 Dec 2026, homepage SEO audit): the prerender builds
+// the home payload but render() never received it, so the static
+// HTML shipped an empty Popular Books section and no Library
+// Highlights — the payload only filled in after hydration. The
+// prerender now passes its payload into render(), which parks it
+// here for the synchronous render pass; readInitialData returns it
+// server-side. Cleared by render() after every page, so one page's
+// payload can never leak into the next render in the same process.
+let serverData: InitialData | null = null;
+
+export function setServerInitialData(data: unknown): void {
+  serverData = isInitialData(data) ? data : null;
+}
+
 /**
  * Read the page's __INITIAL_DATA__ payload, once. Returns null when
  * there is no payload, when it fails validation, or when its path
@@ -229,8 +243,8 @@ let consumed = false;
  * always returns null. Server-side (no window) returns null.
  */
 export function readInitialData(): InitialData | null {
+  if (typeof window === 'undefined') return serverData;
   if (consumed) return null;
-  if (typeof window === 'undefined') return null;
   consumed = true;
   let raw: unknown;
   // WINDOW BRANCH — read before changing this (probe-found bug,

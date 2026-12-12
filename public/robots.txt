@@ -34,5 +34,8 @@ Disallow: /ai-teacher
 Disallow: /bn/ai-teacher
 Disallow: /en/ai-teacher
 Disallow: /offline
+Disallow: /my-orders
+Disallow: /bn/my-orders
+Disallow: /en/my-orders
 
 Sitemap: https://eduvelto.com/sitemap.xml

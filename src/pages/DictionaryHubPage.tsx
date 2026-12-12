@@ -457,7 +457,7 @@ export default function DictionaryHubPage() {
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
             {t({
-              bn: 'এটি সম্পূর্ণ অভিধান নয় — একটি বেড়ে ওঠা তালিকা। নতুন শব্দ জমা দিতে পারেন, যাচাইয়ের পর সেগুলো যোগ করা হয়।',
+              bn: 'বাছাই করা প্রয়োজনীয় শব্দের ক্রমবর্ধমান তালিকা — নিয়মিত নতুন শব্দ যোগ হচ্ছে। আপনিও নতুন শব্দ জমা দিতে পারেন।',
               en: 'This is not a complete dictionary — a growing list. You can submit new words; they are added after review.',
             })}
           </p>

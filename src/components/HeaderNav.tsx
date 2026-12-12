@@ -641,7 +641,7 @@ export default function HeaderNav() {
       <TopBar />
       <header className="ev-header" ref={navRef}>
         <Link to={langUrl('/', tabLang)} className="ev-header-brand" aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
-          <img src="/symbol.png" alt="Eduvelto" className="ev-header-symbol" />
+          <img src="/symbol.png" alt="Eduvelto" className="ev-header-symbol" width={41} height={36} decoding="async" />
           <span className="ev-header-brand-text">
             <span className="ev-header-wordmark">Eduvelto</span>
             <span className="ev-header-tagline2">

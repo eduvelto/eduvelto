@@ -673,7 +673,13 @@ export default function HomePage() {
   const [progressError, setProgressError] = useState(false);
   const [books, setBooks] = useState<Book[] | null>(null);
   const [booksError, setBooksError] = useState(false);
-  const [homeStats, setHomeStats] = useState<HomePayload | null>(null);
+  // Synchronous payload init (12 Dec 2026): server-side this reads
+  // the prerender's parked payload, client-side the embedded
+  // __INITIAL_DATA__ block — so Popular Books / Library Highlights
+  // are real content in the static HTML and on first paint, with
+  // zero Firestore reads. Null only on SPA navigation / dev, where
+  // the effect below falls back to the live book list.
+  const [homeStats] = useState<HomePayload | null>(() => readHomePayload());
   const [opportunities, setOpportunities] = useState<Opportunity[] | null>(null);
   const [opportunitiesError, setOpportunitiesError] = useState(false);
   const navigate = useNavigate();
@@ -738,26 +744,41 @@ export default function HomePage() {
           }
         });
     };
-    // P0-2: payload first — when present, no live book query runs at
-    // all. The payload is fresh per deploy; the live path is fresh
-    // per load.
-    const payload = readHomePayload();
-    if (payload) {
-      setHomeStats(payload);
-    } else {
+    // P0-2: payload first — when present (read synchronously at
+    // state init above), no live book query runs at all. The payload
+    // is fresh per deploy; the live path is fresh per load.
+    if (!homeStats) {
       loadBooks(0);
     }
-    loadHubOpportunities()
-      .then(({ items }) => {
-        if (live) setOpportunities(items);
-      })
-      .catch(() => {
-        if (live) setOpportunitiesError(true);
-      });
+    // 12 Dec 2026 perf: the opportunities query (Firestore channel,
+    // measured ~3s on the live homepage) is below-the-fold content
+    // (Latest Updates trio + a tab panel) — defer it to idle so it
+    // never competes with first paint. The trio renders the static
+    // guides first and merges opportunities in when they arrive.
+    const loadOpportunities = () => {
+      loadHubOpportunities()
+        .then(({ items }) => {
+          if (live) setOpportunities(items);
+        })
+        .catch(() => {
+          if (live) setOpportunitiesError(true);
+        });
+    };
+    let idleId: number | undefined;
+    let oppTimer: ReturnType<typeof setTimeout> | undefined;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(loadOpportunities, { timeout: 3500 });
+    } else {
+      oppTimer = setTimeout(loadOpportunities, 2000);
+    }
     return () => {
       live = false;
       if (retryTimer) clearTimeout(retryTimer);
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (oppTimer !== undefined) clearTimeout(oppTimer);
     };
+    // homeStats is read once at state init and never changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const accuracy = progress && progress.attempted > 0 ? Math.round((progress.correct / progress.attempted) * 100) : null;
@@ -837,27 +858,6 @@ export default function HomePage() {
     ...level,
     count: level.educationType ? countByType(level.educationType) : 0,
   }));
-
-  // Library Highlights — featured book per subject (গণিত, English,
-  // বিজ্ঞান) from the top-8 popular books; a subject with no match
-  // is omitted, never faked. Fewer than 2 matches → fall back to the
-  // top 3 popular books (still real).
-  const featuredBooks = (() => {
-    const matchSubject = (book: { subject?: string }, wants: string[]) => {
-      const s = (book.subject ?? '').toLowerCase();
-      return wants.some((w) => s.includes(w));
-    };
-    const picks: (typeof popularBooks)[number][] = [];
-    for (const wants of [
-      ['গণিত', 'math'],
-      ['english', 'ইংরেজি'],
-      ['বিজ্ঞান', 'science'],
-    ]) {
-      const found = popularBooks.find((b) => matchSubject(b, wants) && !picks.includes(b));
-      if (found) picks.push(found);
-    }
-    return picks.length >= 2 ? picks : popularBooks.slice(0, 3);
-  })();
 
   const EDU_TILES: {
     to: string;
@@ -1120,7 +1120,30 @@ export default function HomePage() {
           CTAs + hero-learners.jpg + 5 chips) is retired with
           mockup 1 (21:36). */}
       <section className="ev-hero3" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
-        <img className="ev-hero3-bg" src="/hero-campus.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+        {/* Responsive hero (12 Dec 2026): WebP + width variants so
+            phones stop downloading the 1600px JPEG; fetchPriority
+            high because this is the LCP image. JPEG stays the
+            fallback src/srcSet. */}
+        <picture>
+          <source
+            type="image/webp"
+            srcSet="/hero-campus-800.webp 800w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
+            sizes="100vw"
+          />
+          <img
+            className="ev-hero3-bg"
+            src="/hero-campus.jpg"
+            srcSet="/hero-campus-800.jpg 800w, /hero-campus-1200.jpg 1200w, /hero-campus.jpg 1600w"
+            sizes="100vw"
+            width={1600}
+            height={686}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="ev-hero3-overlay" aria-hidden="true" />
         <span className="ev-hero3-swoosh ev-hero3-swoosh-left" aria-hidden="true" />
         <span className="ev-hero3-swoosh ev-hero3-swoosh-left-gold" aria-hidden="true" />
@@ -1133,6 +1156,16 @@ export default function HomePage() {
           </h1>
           <p className="ev-hero3-sub">
             {t({ bn: 'শেখো, জানো, এগিয়ে চলার সঙ্গী — Eduvelto', en: 'Learn, know — your companion for moving forward — Eduvelto' })}
+            {/* Direct answer (12 Dec 2026): one factual sentence
+                saying what Eduvelto is — the hero previously never
+                stated it, so neither visitors nor search snippets
+                got a plain definition from the homepage. */}
+            <span style={{ display: 'block', marginTop: 8, fontSize: 15, fontWeight: 500, lineHeight: 1.6 }}>
+              {t({
+                bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য ফ্রি অনলাইন শিক্ষা প্ল্যাটফর্ম — বই ও পাঠ, পরীক্ষা ও ভর্তি প্রস্তুতি, ডিকশনারি আর দরকারি অনলাইন টুল এক জায়গায়।',
+                en: 'Eduvelto is a free online education platform for students in Bangladesh — books and lessons, exam and admission preparation, a dictionary and useful online tools in one place.',
+              })}
+            </span>
           </p>
           <form className="ev-hero3-search" onSubmit={runSearch} role="search">
             <label htmlFor="ev-hero3-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
@@ -1357,13 +1390,18 @@ export default function HomePage() {
                 {t({ bn: 'এখনই শুরু করুন →', en: 'Start now →' })}
               </Link>
             </div>
-            <img
-              className="ev-home-trio-promo-img"
-              src="/hero-graduation.jpg"
-              alt={t({ bn: 'স্নাতকের টুপি ও বই', en: 'Graduation cap and books' })}
-              loading="lazy"
-              decoding="async"
-            />
+            <picture style={{ display: 'contents' }}>
+              <source type="image/webp" srcSet="/hero-graduation-960.webp" />
+              <img
+                className="ev-home-trio-promo-img"
+                src="/hero-graduation.jpg"
+                width={960}
+                height={640}
+                alt={t({ bn: 'স্নাতকের টুপি ও বই', en: 'Graduation cap and books' })}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
         </section>
 
@@ -1533,9 +1571,11 @@ export default function HomePage() {
         <DailyQuizWidget />
 
         {/* Library Highlights (verified per-page plan, Q8) — class
-            selector with live book counts + featured books by
-            subject. Class 6–8 has no books yet: its chip says so
-            honestly and links to its dashboard's not-ready state. */}
+            selector. The featured-books grid was removed 12 Dec 2026:
+            it re-rendered a subset of the Popular Books titles
+            already shown above on the same page. Class 6–8 has no
+            books yet: its chip says so honestly and links to its
+            dashboard's not-ready state. */}
         {booksLoaded && popularBooks.length > 0 ? (
           <section className="ev-rd-section" aria-label={t({ bn: 'লাইব্রেরি হাইলাইটস', en: 'Library Highlights' })}>
             <div className="ev-rd-head">
@@ -1558,18 +1598,6 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-            {featuredBooks.length > 0 ? (
-              <div className="ev-rd-books">
-                {featuredBooks.map((b) => (
-                  <article key={b.id} className="ev-rd-book">
-                    <h3>
-                      <Link to={`/library/${b.id}`}>{b.title}</Link>
-                    </h3>
-                    <p>{[b.classLevel, b.department, b.subject].filter(Boolean).join(' · ')}</p>
-                  </article>
-                ))}
-              </div>
-            ) : null}
           </section>
         ) : null}
 
@@ -1603,8 +1631,13 @@ export default function HomePage() {
             {/* Audit fix (5 Dec 2026): while auth is still resolving,
                 `user` is null, so this showed the login prompt to a
                 signed-in user. Show the loading line until auth settles;
-                the login prompt appears only when nobody is signed in. */}
-            {authLoading ? (
+                the login prompt appears only when nobody is signed in.
+                Server render (12 Dec 2026): auth never resolves during
+                prerender, so the static HTML shipped a stuck
+                "loading progress…" line to crawlers/no-JS. SSR renders
+                the signed-out prompt (real content); the client still
+                shows the loading line while auth settles. */}
+            {authLoading && typeof window !== 'undefined' ? (
               <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 0', fontSize: 14 }}>{t({ bn: 'অগ্রগতি লোড হচ্ছে…', en: 'Loading progress…' })}</p>
             ) : !user ? (
               <div>

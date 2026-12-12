@@ -344,6 +344,28 @@ describe('prerender-built payloads pass the reader (shared shape)', () => {
     const mod = await loadReader();
     expect(mod.readHomePayload()).toBeNull();
   });
+
+  it('server-parked home payload is readable during SSR and clears', async () => {
+    // No window/document: the prerender render pass. The payload
+    // parked by entry-server must reach HomePage's synchronous
+    // state init so Popular Books render into the static HTML.
+    const mod = await loadReader();
+    expect(mod.readHomePayload()).toBeNull();
+    mod.setServerInitialData({
+      kind: 'home',
+      path: '/bn',
+      countsByType: { SSC: 1 },
+      honoursCount: 0,
+      mastersCount: 0,
+      totalCount: 1,
+      popular: [{ id: 'b1', title: 'Book One', questionCount: 10 }],
+    });
+    expect(mod.readHomePayload()?.popular).toHaveLength(1);
+    mod.setServerInitialData(null);
+    expect(mod.readHomePayload()).toBeNull();
+    mod.setServerInitialData({ kind: 'home', path: '/bn' });
+    expect(mod.readHomePayload()).toBeNull();
+  });
 });
 
 describe('hydrateBook carries NCTB sourceType/sourceUrl (Dec 2026)', () => {

@@ -314,8 +314,8 @@ export default function DictionaryVocabularyPage() {
         <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'বানান অনুশীলন', en: 'Spelling practice' })}</h2>
         <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 10px' }}>
           {t({
-            bn: 'শব্দটি শুনে বানান লিখুন। অডিও ব্রাউজারের তৈরি করা কণ্ঠ — মানুষের উচ্চারণ নয়।',
-            en: 'Hear the word and type its spelling. Audio is a generated browser voice — not human pronunciation.',
+            bn: 'শব্দটি শুনে বানান লিখুন। অডিও ব্রাউজারের তৈরি করা কণ্ঠে শোনা যাবে।',
+            en: 'Hear the word and type its spelling. Audio plays in a generated browser voice.',
           })}
         </p>
         <button type="button" style={dictButtonPrimaryStyle} onClick={startSpelling}>

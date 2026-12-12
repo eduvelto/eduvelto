@@ -1287,18 +1287,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/academic-dictionary" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/dictionary/my-vocabulary</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/my-vocabulary" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/my-vocabulary" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/my-vocabulary" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/dictionary/my-history</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/my-history" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/my-history" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/my-history" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/dictionary/word-of-the-day</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/word-of-the-day" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/word-of-the-day" />

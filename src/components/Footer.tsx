@@ -119,7 +119,7 @@ export default function Footer() {
       <div className="ev-footer-inner">
         <div>
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }} aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
-            <img src="/logo-white.png" alt="Eduvelto" style={{ height: 36, width: 'auto', display: 'block' }} />
+            <img src="/logo-white.png" alt="Eduvelto" width={108} height={36} loading="lazy" decoding="async" style={{ height: 36, width: 'auto', display: 'block' }} />
           </Link>
           <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'Learn Without Limits, Grow Beyond Horizons.', en: 'Learn Without Limits, Grow Beyond Horizons.' })}

@@ -101,8 +101,8 @@ export default function DictionaryPronunciationPage() {
         <section style={{ ...dictCardStyle, marginTop: 16 }}>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
             {t({
-              bn: 'উপরে একটি শব্দ খুঁজে বেছে নিন — IPA উচ্চারণ, শোনা ও ধীরে শোনা এবং শুনে-বলা অনুশীলন দেখানো হবে। অডিও ব্রাউজারের তৈরি করা কণ্ঠ; বিশেষজ্ঞের মানুষের উচ্চারণ নয়।',
-              en: 'Search and pick a word above — IPA pronunciation, listening, slow playback and listen-and-repeat practice will appear. Audio is a generated browser voice, not expert human pronunciation.',
+              bn: 'উপরে একটি শব্দ খুঁজে বেছে নিন — IPA উচ্চারণ, শোনা ও ধীরে শোনা এবং শুনে-বলা অনুশীলন দেখানো হবে। অডিও ব্রাউজারের তৈরি করা কণ্ঠে শোনা যাবে।',
+              en: 'Search and pick a word above — IPA pronunciation, listening, slow playback and listen-and-repeat practice will appear. Audio plays in a generated browser voice.',
             })}
           </p>
         </section>

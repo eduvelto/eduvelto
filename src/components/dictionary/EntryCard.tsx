@@ -65,8 +65,8 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
     setListenNote(
       ok
         ? t({
-            bn: 'তৈরি করা অডিও চলছে — ব্রাউজারের টেক্সট-টু-স্পিচ; বিশেষজ্ঞের মানুষের উচ্চারণ নয়।',
-            en: 'Generated audio playing — browser text-to-speech; not expert-verified human pronunciation.',
+            bn: 'ব্রাউজারের তৈরি করা কণ্ঠে উচ্চারণ চলছে।',
+            en: 'Playing in a generated browser voice.',
           })
         : t({
             bn: 'এই ডিভাইসে শোনার সুবিধা নেই।',

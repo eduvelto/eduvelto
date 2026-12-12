@@ -110,8 +110,8 @@ export default function DictionaryIndexPage() {
       </p>
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px' }}>
         {t({
-          bn: 'সম্পূর্ণ অভিধান নয় — Oxford 5000 ও NGSL তালিকার শব্দ।',
-          en: 'Not a complete dictionary — words from the Oxford 5000 and NGSL lists.',
+          bn: 'বাছাই করা প্রয়োজনীয় শব্দের ক্রমবর্ধমান তালিকা — নিয়মিত নতুন শব্দ যোগ হচ্ছে।',
+          en: 'A growing list of essential curated words — new words are added regularly.',
         })}
       </p>
       <label
