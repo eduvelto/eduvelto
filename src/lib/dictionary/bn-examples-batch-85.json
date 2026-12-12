@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "ট্রেনটি দশটায় পৌঁছায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The train arrives at ten.",
+    "status": "ai-translated",
+    "w": "arrive"
+  },
+  {
+    "bn": "এই বইটিতে অনেক সুন্দর গল্প আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "This book has many beautiful stories.",
+    "status": "ai-translated",
+    "w": "book"
+  },
+  {
+    "bn": "দয়া করে কাল আপনার বই নিয়ে আসবেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please bring your book tomorrow.",
+    "status": "ai-translated",
+    "w": "bring"
+  },
+  {
+    "bn": "ঢাকা বাংলাদেশের রাজধানী শহর।",
+    "checkedAt": "2026-12-12",
+    "ex": "Dhaka is the capital city of Bangladesh.",
+    "status": "ai-translated",
+    "w": "city"
+  },
+  {
+    "bn": "আমি একটি ইংরেজি কোর্সে ভর্তি হয়েছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I joined an English course.",
+    "status": "ai-translated",
+    "w": "course"
+  },
+  {
+    "bn": "পানি ছাড়া গাছ মারা যায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Plants die without water.",
+    "status": "ai-translated",
+    "w": "die"
+  },
+  {
+    "bn": "তোমার চোখ বন্ধ করো এবং কিছুক্ষণ বিশ্রাম নাও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Close your eyes and rest a while.",
+    "status": "ai-translated",
+    "w": "eye"
+  },
+  {
+    "bn": "পরিষ্কার পানি দিয়ে আপনার মুখ ধৌত করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Wash your face with clean water.",
+    "status": "ai-translated",
+    "w": "face"
+  },
+  {
+    "bn": "এটি একটি সত্য যে পৃথিবী ঘোরে।",
+    "checkedAt": "2026-12-12",
+    "ex": "It is a fact that the earth moves.",
+    "status": "ai-translated",
+    "w": "fact"
+  },
+  {
+    "bn": "আমরা ছোট ছোট দলে কাজ করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We work in small groups.",
+    "status": "ai-translated",
+    "w": "group"
+  },
+  {
+    "bn": "দয়া করে এই বইটি আপনার কাছে রাখুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please keep this book with you.",
+    "status": "ai-translated",
+    "w": "keep"
+  },
+  {
+    "bn": "সে খুব ভালোভাবে দলটি পরিচালনা করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "She leads the team very well.",
+    "status": "ai-translated",
+    "w": "lead"
+  },
+  {
+    "bn": "কাগজে একটি সোজা রেখা আঁকো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Draw a straight line on the paper.",
+    "status": "ai-translated",
+    "w": "line"
+  },
+  {
+    "bn": "শিক্ষকের কথা মনোযোগ দিয়ে শোনো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Listen to the teacher carefully.",
+    "status": "ai-translated",
+    "w": "listen"
+  },
+  {
+    "bn": "আমি বাজারে আমার বন্ধুর সাথে দেখা করলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "I met my friend at the market.",
+    "status": "ai-translated",
+    "w": "meet"
+  },
+  {
+    "bn": "আমি একটি ছোট বাক্সে টাকা জমা করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I save money in a small box.",
+    "status": "ai-translated",
+    "w": "money"
+  },
+  {
+    "bn": "ভ্রমণটির জন্য আমাদের একটি ভালো পরিকল্পনা আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "We have a good plan for the trip.",
+    "status": "ai-translated",
+    "w": "plan"
+  },
+  {
+    "bn": "শিশুরা পার্কে খেলাধুলা করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The children play in the park.",
+    "status": "ai-translated",
+    "w": "play"
+  },
+  {
+    "bn": "এই গণিতের সমস্যাটি খুব কঠিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "This maths problem is very hard.",
+    "status": "ai-translated",
+    "w": "problem"
+  },
+  {
+    "bn": "আমরা টিভিতে একটি ভালো অনুষ্ঠান দেখলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We watched a good program on TV.",
+    "status": "ai-translated",
+    "w": "program"
+  },
+  {
+    "bn": "শিশুরা অনেকক্ষণ ধরে ঘুমায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Babies sleep for many hours.",
+    "status": "ai-translated",
+    "w": "sleep"
+  },
+  {
+    "bn": "দয়া করে উঠে দাঁড়ান এবং উত্তর দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please stand up and answer.",
+    "status": "ai-translated",
+    "w": "stand"
+  },
+  {
+    "bn": "আমি প্রতিদিন সন্ধ্যায় ইংরেজি পড়ি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I study English every evening.",
+    "status": "ai-translated",
+    "w": "study"
+  },
+  {
+    "bn": "আমরা প্রতিদিন হেঁটে স্কুলে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We walk to school every day.",
+    "status": "ai-translated",
+    "w": "walk"
+  },
+  {
+    "bn": "প্রতিদিন পরিষ্কার পানি পান করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Drink clean water every day.",
+    "status": "ai-translated",
+    "w": "water"
+  }
+]
