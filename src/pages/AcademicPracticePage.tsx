@@ -143,8 +143,8 @@ function PracticeHub() {
       <PracticeNote lang={lang} />
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16 }}>
         {lang === 'bn'
-          ? 'অন্য শ্রেণি ও বিষয়ের প্রশ্ন প্রস্তুতি চলছে — তৈরি হলেই এখানে যোগ হবে। শিক্ষকরা এই একই প্রশ্ন দিয়ে প্রশ্নপত্র বানাতে পারেন: '
-          : 'Questions for other classes and subjects are being prepared — they will appear here once ready. Teachers can build question papers from these same questions: '}
+          ? 'আরও শ্রেণি ও বিষয়ের প্রশ্ন ধাপে ধাপে যোগ হচ্ছে। শিক্ষকরা এই একই প্রশ্ন দিয়ে প্রশ্নপত্র বানাতে পারেন: '
+          : 'More class and subject questions are being added step by step. Teachers can build question papers from these same questions: '}
         <Link to="/question-maker">
           {lang === 'bn' ? 'প্রশ্নপত্র তৈরি' : 'Question Maker'}
         </Link>
@@ -168,8 +168,8 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
           ]}
         />
         <EmptyState
-          bn="এই শ্রেণি / বিষয়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — প্রস্তুতি চলছে। তৈরি হলেই এখানে অধ্যায়ভিত্তিক অনুশীলন আসবে।"
-          en="Practice questions for this class / subject are not ready yet — preparation is in progress. Chapter-wise practice will appear here once ready."
+          bn="এই শ্রেণি / বিষয়ের অধ্যায়ভিত্তিক অনুশীলন ধাপে ধাপে যোগ হচ্ছে। আপাতত অন্য বিষয়ে অনুশীলন করুন।"
+          en="Chapter-wise practice for this class / subject is being added step by step. Meanwhile, practise another subject."
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
           <LinkButton to="/learn/practice" variant="primary">
@@ -365,8 +365,8 @@ function ChapterPractice({
           ]}
         />
         <EmptyState
-          bn="এই অধ্যায়ের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি — প্রস্তুতি চলছে। তৈরি হলেই এখানে অনুশীলন আসবে।"
-          en="Practice questions for this chapter are not ready yet — preparation is in progress. Practice will appear here once ready."
+          bn="এই অধ্যায়ের অনুশীলন ধাপে ধাপে যোগ হচ্ছে। আপাতত অন্য অধ্যায়ে অনুশীলন করুন।"
+          en="Practice for this chapter is being added step by step. Meanwhile, practise another chapter."
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
           <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="primary">

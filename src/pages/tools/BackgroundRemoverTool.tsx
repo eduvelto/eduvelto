@@ -800,8 +800,8 @@ export function BackgroundRemoverTool() {
           {aiError ? (
             <p style={errorStyle} role="alert">
               {t({
-                bn: `AI মডেল লোড করা যায়নি: ${aiError} — মডেলটি এখনো প্রকাশিত হয়নি, বা নেটওয়ার্কে সমস্যা হয়েছে। সাধারণ ট্যাবে একরঙা ব্যাকগ্রাউন্ড সরানো যাবে।`,
-                en: `The AI model could not be loaded: ${aiError} — the model is not published yet, or there is a network problem. The simple tab can still remove a solid-colour background.`,
+                bn: `AI মডেল লোড করা যায়নি: ${aiError} — নেটওয়ার্ক দেখে আবার চেষ্টা করুন। সাধারণ ট্যাবে একরঙা ব্যাকগ্রাউন্ড সরানো যাবে।`,
+                en: `The AI model could not be loaded: ${aiError} — check your connection and try again. The simple tab can still remove a solid-colour background.`,
               })}
             </p>
           ) : null}
