@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T10:00:34.246Z",
+  "generatedAt": "2026-12-12T11:55:05.249Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 12257,
+  "jobTotal": 12309,
   "admissionTotal": 11963,
-  "total": 24220,
+  "total": 24272,
   "jobGroups": 66,
   "admissionGroups": 67,
   "aiCheckedTotal": 3118,
@@ -955,7 +955,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "bangla",
       "subjectBn": "bangla",
-      "count": 286,
+      "count": 301,
       "file": "job-grade11-20-bangla.json"
     },
     {
@@ -975,7 +975,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "english",
       "subjectBn": "english",
-      "count": 403,
+      "count": 418,
       "file": "job-grade11-20-english.json"
     },
     {
@@ -985,7 +985,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "general-knowledge",
       "subjectBn": "general-knowledge",
-      "count": 151,
+      "count": 166,
       "file": "job-grade11-20-general-knowledge.json"
     },
     {
@@ -1035,7 +1035,7 @@
       "examBn": "১১–২০ গ্রেড",
       "subject": "math",
       "subjectBn": "math",
-      "count": 121,
+      "count": 128,
       "file": "job-grade11-20-math.json"
     },
     {

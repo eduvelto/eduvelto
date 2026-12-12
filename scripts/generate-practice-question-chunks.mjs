@@ -51,7 +51,11 @@ const outDir = join(root, 'public', 'practice-questions');
 // 12 Dec 2026 (owner order "agola add koro"): +15 DU Science unit
 // 2026-27 English MCQs (PYQ-DU-936..950, owner-supplied paper) —
 // Admission 11,948 → 11,963.
-const EXPECTED = { job: 12257, admission: 11963, mirrorDropped: 26 };
+// 12 Dec 2026 (owner order "add koro"): +52 VAT Audit/Intelligence
+// Directorate Ucchoman Shohokari 2026 written-paper items (JOBQ-V001..V052,
+// written Q1-3,5-7,9-12 as practice MCQs; Q4 bhab-somprosaron + Q8 paragraph
+// held, no MCQ form) — Job 12,257 -> 12,309.
+const EXPECTED = { job: 12309, admission: 11963, mirrorDropped: 26 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional

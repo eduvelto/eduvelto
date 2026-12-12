@@ -48,9 +48,9 @@ function readChunk(slug: string): PracticeChunk {
 describe('practice question chunks (29 Nov 2026)', () => {
   it('manifest pins the live totals: Job 12,257 + Admission 11,963 = 24,220 in 133 groups', () => {
     const manifest = readManifest();
-    expect(manifest.jobTotal).toBe(12257);
+    expect(manifest.jobTotal).toBe(12309);
     expect(manifest.admissionTotal).toBe(11963);
-    expect(manifest.total).toBe(24220);
+    expect(manifest.total).toBe(24272);
     expect(manifest.jobGroups).toBe(66);
     expect(manifest.admissionGroups).toBe(67);
     expect(manifest.groups).toHaveLength(133);
@@ -91,7 +91,7 @@ describe('practice question chunks (29 Nov 2026)', () => {
       if (g.bank === 'job') jobTotal += g.count;
       else admissionTotal += g.count;
     }
-    expect(jobTotal).toBe(12257);
+    expect(jobTotal).toBe(12309);
     expect(admissionTotal).toBe(11963);
   });
 
@@ -133,8 +133,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
         seenContent.add(contentKey);
       }
     }
-    expect(seenIds.size).toBe(24220);
-    expect(seenContent.size).toBe(24220);
+    expect(seenIds.size).toBe(24272);
+    expect(seenContent.size).toBe(24272);
   });
 
   it('no chunk labels a draft verified: no "যাচাইকৃত", no verdict field, no Verified label', () => {

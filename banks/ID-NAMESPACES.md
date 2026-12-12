@@ -26,7 +26,9 @@ ID collisions **0**; importer dry-run 10621 valid / 422 rejected, 0 prefix rejec
 | `JOBQ-I###` | I — Bank + Primary expansion | `job-questions-drafts/bank-i-*.json`, `primary-i-*.json` | I001–I1000 | done |
 | `JOBQ-J###` | J — NTRCA + ministries + 11–20 expansion | `job-questions-drafts/ntrca/ntrca-j-*.json`, `ministries/ministries-j-*.json` | J001–J1000 (1000 on disk; parent confirmation of "finished" pending) | drafting/finishing |
 
-Free Job letters (as of 11 Dec 2026): A, B, C, E, F, K, O, Q, U, V, W, X, Y, Z. (S claimed 8 Dec 2026 for Primary ICT gaps, S303–S484; T claimed 11 Dec 2026 for Medical Science Set 4, T001–T200.)
+| `JOBQ-V###` | V — VAT Audit/Intelligence Directorate Ucchoman Shohokari 2026 written paper (owner order 12 Dec 2026) | `job-questions-drafts/grade11-20/vat-ucchoman-sohokari-2026.json` | V001–V052 (52 practice MCQs from written Q1–3,5–7,9–12; Q4+Q8 held) | done |
+
+Free Job letters (as of 12 Dec 2026): A, B, C, E, F, K, O, Q, U, W, X, Y, Z. (V claimed 12 Dec 2026 for VAT Ucchoman Shohokari 2026, V001–V052.) (S claimed 8 Dec 2026 for Primary ICT gaps, S303–S484; T claimed 11 Dec 2026 for Medical Science Set 4, T001–T200.)
 **Do NOT use K for a Job prefix without asking the keeper** — "Worker K" is the
 Admission DU/GST/RU worker (ADMQ family), so the letter K is confusing in Job
 context even though `JOBQ-K###` strings would not collide with `ADMQ-*`.

@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "general-knowledge",
   "subjectBn": "general-knowledge",
-  "count": 151,
+  "count": 166,
   "questions": [
     {
       "id": "PYQ-BEZA-106",
@@ -4184,6 +4184,411 @@
       "topic": "General Knowledge",
       "difficulty": "medium",
       "source": "Bangladesh Railway Wayman, 2023"
+    },
+    {
+      "id": "JOBQ-V038",
+      "questionText": "‘Political Ideals’ গ্রন্থের লেখক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বার্ট্রান্ড রাসেল"
+        },
+        {
+          "letter": "B",
+          "text": "জন লক"
+        },
+        {
+          "letter": "C",
+          "text": "কার্ল মার্কস"
+        },
+        {
+          "letter": "D",
+          "text": "প্লেটো"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘Political Ideals’ (১৯১৭) গ্রন্থের লেখক বার্ট্রান্ড রাসেল।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V039",
+      "questionText": "আমাদের দেহকোষ রক্ত হতে কী গ্রহণ করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কার্বন ডাই-অক্সাইড"
+        },
+        {
+          "letter": "B",
+          "text": "অক্সিজেন"
+        },
+        {
+          "letter": "C",
+          "text": "নাইট্রোজেন"
+        },
+        {
+          "letter": "D",
+          "text": "হাইড্রোজেন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দেহকোষ রক্ত থেকে অক্সিজেন (ও পুষ্টি উপাদান) গ্রহণ করে।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V040",
+      "questionText": "ক্লোনিং পদ্ধতিতে জন্মগ্রহণকারী ভেড়ার নাম কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডলি"
+        },
+        {
+          "letter": "B",
+          "text": "মলি"
+        },
+        {
+          "letter": "C",
+          "text": "পলি"
+        },
+        {
+          "letter": "D",
+          "text": "জলি"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ক্লোনিং পদ্ধতিতে জন্ম নেওয়া প্রথম স্তন্যপায়ী ভেড়ার নাম ডলি।",
+      "topic": "বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V041",
+      "questionText": "‘IUCN’-এর পূর্ণরূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "International Union for Conservation of Nature"
+        },
+        {
+          "letter": "B",
+          "text": "International United Council of Nations"
+        },
+        {
+          "letter": "C",
+          "text": "Intergovernmental Union for Climate and Nature"
+        },
+        {
+          "letter": "D",
+          "text": "International Union for Cultural Nations"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "IUCN-এর পূর্ণরূপ International Union for Conservation of Nature।",
+      "topic": "সাধারণ জ্ঞান",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V042",
+      "questionText": "জাতিসংঘ পরিবেশ কর্মসূচি (UNEP)-এর সদর দপ্তর কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেনেভা"
+        },
+        {
+          "letter": "B",
+          "text": "নাইরোবি"
+        },
+        {
+          "letter": "C",
+          "text": "নিউইয়র্ক"
+        },
+        {
+          "letter": "D",
+          "text": "প্যারিস"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "UNEP-এর সদর দপ্তর কেনিয়ার নাইরোবিতে অবস্থিত।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V043",
+      "questionText": "‘শর্তহীন আদেশ’ (Categorical Imperative) ধারণাটির প্রবর্তক কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ডেভিড হিউম"
+        },
+        {
+          "letter": "B",
+          "text": "জন স্টুয়ার্ট মিল"
+        },
+        {
+          "letter": "C",
+          "text": "ইমানুয়েল কান্ট"
+        },
+        {
+          "letter": "D",
+          "text": "অ্যারিস্টটল"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘শর্তহীন আদেশ’ ধারণাটির প্রবর্তক ইমানুয়েল কান্ট।",
+      "topic": "দর্শন",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V044",
+      "questionText": "Sustainable Development Goals (SDGs) কয়টি ও সহায়ক লক্ষ্যমাত্রা কয়টি নির্ধারণ করা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৫টি লক্ষ্য, ১৫০টি লক্ষ্যমাত্রা"
+        },
+        {
+          "letter": "B",
+          "text": "১৭টি লক্ষ্য, ১৬৯টি লক্ষ্যমাত্রা"
+        },
+        {
+          "letter": "C",
+          "text": "২০টি লক্ষ্য, ২০০টি লক্ষ্যমাত্রা"
+        },
+        {
+          "letter": "D",
+          "text": "১০টি লক্ষ্য, ১০০টি লক্ষ্যমাত্রা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "SDG-তে ১৭টি লক্ষ্য ও ১৬৯টি সহায়ক লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V045",
+      "questionText": "দহগ্রাম ছিটমহল কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কুড়িগ্রাম"
+        },
+        {
+          "letter": "B",
+          "text": "লালমনিরহাট"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চগড়"
+        },
+        {
+          "letter": "D",
+          "text": "নীলফামারী"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "দহগ্রাম ছিটমহল লালমনিরহাট জেলায় অবস্থিত।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V046",
+      "questionText": "‘e-TIN’ চালু হয় কত সালে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২০১১ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "২০১২ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "২০১৩ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "২০১৫ সালে"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "জাতীয় রাজস্ব বোর্ড ১ জুলাই ২০১৩ থেকে e-TIN চালু করে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V047",
+      "questionText": "বাংলাদেশের সংবিধান অনুযায়ী ‘কোর্ট অব রেকর্ড’ হিসেবে কোন প্রতিষ্ঠানকে গণ্য করা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "জেলা জজ আদালত"
+        },
+        {
+          "letter": "B",
+          "text": "সুপ্রিম কোর্ট"
+        },
+        {
+          "letter": "C",
+          "text": "প্রশাসনিক ট্রাইব্যুনাল"
+        },
+        {
+          "letter": "D",
+          "text": "নির্বাচন কমিশন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১০৮ অনুচ্ছেদ অনুযায়ী সুপ্রিম কোর্ট একটি কোর্ট অব রেকর্ড।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V048",
+      "questionText": "বাংলাদেশ সর্বাধিক জনশক্তি রপ্তানি করে কোন দেশে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মালয়েশিয়া"
+        },
+        {
+          "letter": "B",
+          "text": "সৌদি আরব"
+        },
+        {
+          "letter": "C",
+          "text": "কাতার"
+        },
+        {
+          "letter": "D",
+          "text": "ওমান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশ সবচেয়ে বেশি জনশক্তি রপ্তানি করে সৌদি আরবে।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V049",
+      "questionText": "কোন সংস্থা বাংলাদেশের জিডিপি (GDP) হিসাব করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বাংলাদেশ ব্যাংক"
+        },
+        {
+          "letter": "B",
+          "text": "বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)"
+        },
+        {
+          "letter": "C",
+          "text": "জাতীয় রাজস্ব বোর্ড"
+        },
+        {
+          "letter": "D",
+          "text": "পরিকল্পনা কমিশন"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের জিডিপি হিসাব করে বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)।",
+      "topic": "বাংলাদেশ",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V050",
+      "questionText": "বিশ্ব ক্ষুধা সূচক (GHI)-এ ২০২৫ সালে বাংলাদেশের অবস্থান কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৭৫তম"
+        },
+        {
+          "letter": "B",
+          "text": "৮১তম"
+        },
+        {
+          "letter": "C",
+          "text": "৮৫তম"
+        },
+        {
+          "letter": "D",
+          "text": "৯০তম"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২৫ সালের বিশ্ব ক্ষুধা সূচকে বাংলাদেশ ১২৩টি দেশের মধ্যে ৮৫তম (স্কোর ১৯.২)।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V051",
+      "questionText": "কোন দেশ প্রথম ওপেক (OPEC) সংঘ প্রতিষ্ঠার উদ্যোগ গ্রহণ করেছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সৌদি আরব"
+        },
+        {
+          "letter": "B",
+          "text": "ভেনেজুয়েলা"
+        },
+        {
+          "letter": "C",
+          "text": "ইরাক"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়েত"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "ভেনেজুয়েলার উদ্যোগে ১৯৬০ সালে ওপেক প্রতিষ্ঠিত হয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V052",
+      "questionText": "ব্রিটেনের প্রশাসনিক সদর দপ্তরকে কী বলা হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "হোয়াইট হল"
+        },
+        {
+          "letter": "B",
+          "text": "বাকিংহাম"
+        },
+        {
+          "letter": "C",
+          "text": "ওয়েস্টমিনস্টার"
+        },
+        {
+          "letter": "D",
+          "text": "ডাউনিং স্ট্রিট"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "ব্রিটেনের প্রশাসনিক সদর দপ্তর এলাকাকে হোয়াইট হল (Whitehall) বলা হয়।",
+      "topic": "আন্তর্জাতিক",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
     }
   ]
 }

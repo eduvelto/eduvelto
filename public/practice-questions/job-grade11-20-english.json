@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "english",
   "subjectBn": "english",
-  "count": 403,
+  "count": 418,
   "questions": [
     {
       "id": "PYQ-BEZA-019",
@@ -10988,6 +10988,411 @@
       "topic": "English",
       "difficulty": "medium",
       "source": "Titas Gas, 2021 (8 Oct 2021)"
+    },
+    {
+      "id": "JOBQ-V016",
+      "questionText": "Fill in the blank: Culturally rich Bangladesh is the homeland ___ an artist whose fame took him beyond the border.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "for"
+        },
+        {
+          "letter": "B",
+          "text": "to"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "homeland of an artist — ‘of’ is the correct preposition.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V017",
+      "questionText": "Fill in the blank: His fame took him ___ the border.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "beyond"
+        },
+        {
+          "letter": "B",
+          "text": "beside"
+        },
+        {
+          "letter": "C",
+          "text": "among"
+        },
+        {
+          "letter": "D",
+          "text": "into"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Fame spreading past the border — ‘beyond the border’.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V018",
+      "questionText": "Fill in the blank: He was honoured ___ different national and international awards.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by"
+        },
+        {
+          "letter": "B",
+          "text": "with"
+        },
+        {
+          "letter": "C",
+          "text": "from"
+        },
+        {
+          "letter": "D",
+          "text": "at"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Honoured with awards — ‘with’ is correct.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V019",
+      "questionText": "Fill in the blank: Have you heard ___ Partha Pratim Majumder?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "about of"
+        },
+        {
+          "letter": "B",
+          "text": "for"
+        },
+        {
+          "letter": "C",
+          "text": "of"
+        },
+        {
+          "letter": "D",
+          "text": "to"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Heard of a person — ‘of’ is the correct preposition.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V020",
+      "questionText": "Fill in the blank: He is a maestro performer ___ miming art.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "in"
+        },
+        {
+          "letter": "B",
+          "text": "on"
+        },
+        {
+          "letter": "C",
+          "text": "at"
+        },
+        {
+          "letter": "D",
+          "text": "by"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A performer in an art form — ‘in miming art’.",
+      "topic": "Preposition",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V021",
+      "questionText": "Change into a compound sentence: A fox is not so cunning as he.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He is cunning but a fox is not so cunning as he."
+        },
+        {
+          "letter": "B",
+          "text": "A fox is cunning and he is cunning."
+        },
+        {
+          "letter": "C",
+          "text": "Though he is cunning, a fox is not."
+        },
+        {
+          "letter": "D",
+          "text": "He is more cunning than a fox."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Compound form joins two independent clauses with ‘but’: He is cunning but a fox is not so cunning as he.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V022",
+      "questionText": "Change into an interrogative sentence: Surely you are not his servant.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Are you surely not his servant?"
+        },
+        {
+          "letter": "B",
+          "text": "Surely are you his servant?"
+        },
+        {
+          "letter": "C",
+          "text": "You are not his servant, are you?"
+        },
+        {
+          "letter": "D",
+          "text": "Is he not your servant surely?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Interrogative form: Are you surely not his servant?",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V023",
+      "questionText": "Change into an assertive sentence: Could I do it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I could do it."
+        },
+        {
+          "letter": "B",
+          "text": "I could not do it."
+        },
+        {
+          "letter": "C",
+          "text": "I can do it."
+        },
+        {
+          "letter": "D",
+          "text": "I did it."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The rhetorical question implies a negative assertion: I could not do it.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V024",
+      "questionText": "Change into passive voice: Must you not eat the mango?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Must the mango not be eaten by you?"
+        },
+        {
+          "letter": "B",
+          "text": "The mango must not eat you."
+        },
+        {
+          "letter": "C",
+          "text": "Must you be eaten by the mango?"
+        },
+        {
+          "letter": "D",
+          "text": "The mango is not eaten by you."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Passive form: Must the mango not be eaten by you?",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V025",
+      "questionText": "Change into a simple sentence: When he had done this, he went away.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He went away after he had done this."
+        },
+        {
+          "letter": "B",
+          "text": "Having done this, he went away."
+        },
+        {
+          "letter": "C",
+          "text": "He did this and went away."
+        },
+        {
+          "letter": "D",
+          "text": "As he had done this, he went away."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Simple form with a participle phrase: Having done this, he went away.",
+      "topic": "Transformation",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V026",
+      "questionText": "Correct the sentence: He left the village with bag and baggage.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He left the village with his bag and baggage."
+        },
+        {
+          "letter": "B",
+          "text": "He left the village by bag and baggage."
+        },
+        {
+          "letter": "C",
+          "text": "He left village with bag and baggage."
+        },
+        {
+          "letter": "D",
+          "text": "He left the village with bags and baggages."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The idiom takes a possessive: with his bag and baggage.",
+      "topic": "Correction",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V027",
+      "questionText": "Correct the sentence: That is a very unique opportunity.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "That is a most unique opportunity."
+        },
+        {
+          "letter": "B",
+          "text": "That is a unique opportunity."
+        },
+        {
+          "letter": "C",
+          "text": "That is very unique opportunity."
+        },
+        {
+          "letter": "D",
+          "text": "That is an very unique opportunity."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Unique’ is absolute and takes no degree modifier like ‘very’.",
+      "topic": "Correction",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V028",
+      "questionText": "Correct the sentence: I will go by the 9:30 O'clock train.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I will go by the 9:30 train."
+        },
+        {
+          "letter": "B",
+          "text": "I will go by 9:30 O'clock train."
+        },
+        {
+          "letter": "C",
+          "text": "I will go by the train of 9:30 O'clock."
+        },
+        {
+          "letter": "D",
+          "text": "I will go by the 9:30 O'clocks train."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘O'clock’ is not used with minutes; write: the 9:30 train.",
+      "topic": "Correction",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V029",
+      "questionText": "Correct the sentence: I know the place where he lives.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "I know the place where does he live."
+        },
+        {
+          "letter": "B",
+          "text": "I know where he lives."
+        },
+        {
+          "letter": "C",
+          "text": "I know the place where he live."
+        },
+        {
+          "letter": "D",
+          "text": "I know place where he lives."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘The place’ is redundant with ‘where’: I know where he lives.",
+      "topic": "Correction",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-V030",
+      "questionText": "Correct the sentence: He failed doing this.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He failed in doing this."
+        },
+        {
+          "letter": "B",
+          "text": "He failed to do this."
+        },
+        {
+          "letter": "C",
+          "text": "He failed do this."
+        },
+        {
+          "letter": "D",
+          "text": "He was failed doing this."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Fail’ is followed by the infinitive: failed to do this.",
+      "topic": "Correction",
+      "difficulty": "medium",
+      "source": "নিরীক্ষা, গোয়েন্দা ও তদন্ত অধিদপ্তর, মূল্য সংযোজন কর, ঢাকা — উচ্চমান সহকারী নিয়োগ পরীক্ষা ২০২৬"
     }
   ]
 }
