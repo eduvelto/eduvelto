@@ -150,10 +150,10 @@ describe('freshness labels', () => {
     expect(formatUpdatedAgo(now - 60_000, now, 'en')).toBe('Updated 1 minute ago');
   });
 
-  it('isStale flips after 120s without a refresh', () => {
+  it('isStale flips after 150s without a refresh', () => {
     const now = 1_700_000_000_000;
     expect(isStale(now - 119_000, now)).toBe(false);
-    expect(isStale(now - 121_000, now)).toBe(true);
+    expect(isStale(now - 151_000, now)).toBe(true);
   });
 
   it('dhakaDayString returns YYYY-MM-DD and honours the offset', () => {

@@ -114,8 +114,8 @@ export function DictionaryWordCard({
     setListenNote(
       ok
         ? t({
-            bn: 'ব্রাউজারের তৈরি করা কণ্ঠে উচ্চারণ চলছে।',
-            en: 'Playing in a generated browser voice.',
+            bn: 'ব্রাউজারের কণ্ঠে উচ্চারণ চলছে।',
+            en: 'Playing browser-voice pronunciation.',
           })
         : t({
             bn: 'এই ডিভাইসে শোনার সুবিধা নেই।',
@@ -205,8 +205,8 @@ export function DictionaryWordCard({
       {listenNote ? <p className="ev-dict-note">{listenNote}</p> : null}
       <p className="ev-dict-note">
         {t({
-          bn: 'অডিওটি ব্রাউজারের তৈরি করা কণ্ঠ — মানুষের যাচাই করা উচ্চারণ নয়। UK/US আলাদা অডিও এখনো নেই।',
-          en: 'Audio is a generated browser voice — not human-verified pronunciation. Separate UK/US audio does not exist yet.',
+          bn: 'ব্রাউজারের কণ্ঠে উচ্চারণ শুনতে পারবেন।',
+          en: 'Browser-voice pronunciation is available.',
         })}
       </p>
 

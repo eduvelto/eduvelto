@@ -37,28 +37,7 @@ export default function HardcopyAffiliateSlot({ affiliateUrl }: { affiliateUrl?:
       </p>
     );
   }
-  return (
-    <div
-      data-hardcopy-affiliate="placeholder"
-      style={{
-        margin: '0 0 20px',
-        border: '1px dashed var(--line)',
-        borderRadius: 12,
-        padding: '14px 16px',
-      }}
-    >
-      <p style={{ margin: '0 0 4px', fontWeight: 700 }}>
-        {t({ bn: 'প্রিন্টেড হার্ডকপি কিনুন', en: 'Buy Printed Hardcopy' })}
-      </p>
-      <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14, lineHeight: 1.6 }}>
-        {t({
-          bn: 'শীঘ্রই আসছে — প্রিন্টেড বইয়ের লিংক এখনো দেওয়া হয়নি।',
-          en: 'Coming soon — the printed-book link is not set yet.',
-        })}
-      </p>
-      <button type="button" className="ev-btn ev-btn-sm" disabled style={{ marginTop: 10, opacity: 0.6 }}>
-        {t({ bn: 'প্রিন্টেড হার্ডকপি কিনুন', en: 'Buy Printed Hardcopy' })}
-      </button>
-    </div>
-  );
+  // No real affiliate link yet — render nothing rather than a
+  // visible placeholder (owner order 12 Dec 2026).
+  return null;
 }

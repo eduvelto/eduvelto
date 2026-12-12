@@ -301,7 +301,9 @@ describe('practice chunk loader (29 Nov 2026)', () => {
     fetchMock.mockImplementationOnce(async () => {
       throw new Error('network down');
     });
-    await expect(loadPracticeChunk('job-bank-english')).rejects.toThrow('network down');
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // First attempt fails (network), the cache-busting retry runs
+    // and its (invalid) payload is what rejects — cache not poisoned.
+    await expect(loadPracticeChunk('job-bank-english')).rejects.toThrow('not a practice chunk');
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 });

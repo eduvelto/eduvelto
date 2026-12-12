@@ -64,6 +64,27 @@ import {
 
 const SEARCH_PAGE_SIZE = 20;
 
+// Bangla display labels for raw taxonomy values (filter options +
+// card badges) — values stay unchanged for queries.
+const LABEL_BN: Record<string, string> = {
+  Commerce: 'ব্যবসায় শিক্ষা (Commerce)',
+  Science: 'বিজ্ঞান (Science)',
+  Humanities: 'মানবিক (Humanities)',
+  Madrasa: 'মাদ্রাসা (Madrasa)',
+  Bmt: 'বিএমটি (BMT)',
+  'Hsc Vocational': 'এইচএসসি ভোকেশনাল',
+  'Ssc Vocational': 'এসএসসি ভোকেশনাল',
+  General: 'সাধারণ (General)',
+  Technical: 'কারিগরি (Technical)',
+  Alim: 'আলিম',
+  Dakhil: 'দাখিল',
+  Fazil: 'ফাজিল',
+  Kamil: 'কামিল',
+};
+function labelBn(v: string): string {
+  return LABEL_BN[v] ?? v.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
 export default function LibraryPage() {
   const { t } = useLanguage();
   // Deep links from the homepage (search box, subject + level chips) and
@@ -302,8 +323,8 @@ export default function LibraryPage() {
           promise. */}
       <AlertBox tone="info">
         {t({
-          bn: 'লাইব্রেরির বইগুলোর সিলেবাস যাচাই চলছে — এখনো কোনো বই সিলেবাস-যাচাইকৃত নয়। বইয়ের প্রশ্নগুলো অনুশীলনের জন্য ব্যবহার করুন, পরীক্ষার সিলেবাসের সঙ্গে নিজে মিলিয়ে নিন।',
-          en: 'Syllabus review of the library books is in progress — no book is syllabus-verified yet. Use the questions for practice and check them against your exam syllabus.',
+          bn: 'বইয়ের প্রশ্নগুলো অনুশীলনের জন্য ব্যবহার করুন — নিজের পরীক্ষার সিলেবাসের সঙ্গে মিলিয়ে পড়লে সবচেয়ে ভালো ফল পাবেন।',
+          en: 'Use the questions for practice — matching them to your own exam syllabus gives the best result.',
         })}
       </AlertBox>
       {/* 5 Dec 2026 (library rollout): the 28 Nov sentence saying
@@ -352,7 +373,7 @@ export default function LibraryPage() {
                 <option value="">{t({ bn: 'সব ধারা', en: 'All types' })}</option>
                 {EDUCATION_TYPES.map((t) => (
                   <option key={t} value={t}>
-                    {t}
+                    {labelBn(t)}
                   </option>
                 ))}
               </select>
@@ -387,7 +408,7 @@ export default function LibraryPage() {
                 <option value="">{t({ bn: 'সব বিষয়', en: 'All subjects' })}</option>
                 {departments.map((d) => (
                   <option key={d} value={d}>
-                    {d}
+                    {labelBn(d)}
                   </option>
                 ))}
               </select>
@@ -436,8 +457,8 @@ export default function LibraryPage() {
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
-                      <Chip>{b.department}</Chip>
-                      <Chip tone="outline">{b.classLevel}</Chip>
+                      <Chip>{labelBn(b.department)}</Chip>
+                      <Chip tone="outline">{labelBn(b.classLevel)}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                   </Card>
@@ -467,8 +488,8 @@ export default function LibraryPage() {
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
-                      <Chip>{b.department}</Chip>
-                      <Chip tone="outline">{b.classLevel}</Chip>
+                      <Chip>{labelBn(b.department)}</Chip>
+                      <Chip tone="outline">{labelBn(b.classLevel)}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                     {b.bilingual ? (
@@ -504,7 +525,7 @@ export default function LibraryPage() {
       <p style={{ marginTop: 16, color: 'var(--muted)', fontSize: 14 }}>
         {loading
           ? t({ bn: 'লাইব্রেরি লোড হচ্ছে…', en: 'Loading the library…' })
-          : t({ bn: 'বই দেখানো হচ্ছে — নিচে স্ক্রল করলে আরও দেখা যাবে।', en: 'Books shown below — scroll down to see more.' })}
+          : t({ bn: 'আরও বই দেখতে নিচের পরের পাতা বাটন ব্যবহার করুন।', en: 'Use the Next page button below to see more books.' })}
       </p>
       {/* Second in-feed ad slot, lower down the list — revealed on scroll. Renders nothing until AdSense is configured. */}
       <AdSlot placement="in-feed-2" />

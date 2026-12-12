@@ -122,14 +122,21 @@ const chunkCache = new Map<string, Promise<PracticeChunk>>();
 export function loadPracticeChunk(slug: string): Promise<PracticeChunk> {
   const hit = chunkCache.get(slug);
   if (hit) return hit;
-  const p = fetch(`/practice-questions/${slug}.json`).then(async (res) => {
+  const fetchChunk = async (url: string): Promise<PracticeChunk> => {
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`practice chunk ${slug} failed: HTTP ${res.status}`);
     const chunk = (await res.json()) as PracticeChunk;
     if (chunk.kind !== 'practice' || !Array.isArray(chunk.questions)) {
       throw new Error(`practice chunk ${slug} is not a practice chunk`);
     }
     return chunk;
-  });
+  };
+  // One cache-busting retry: during a deploy (or with a stale
+  // service-worker entry) the first fetch can return the SPA shell
+  // or a 404 for a chunk that exists — the retry bypasses caches.
+  const p = fetchChunk(`/practice-questions/${slug}.json`).catch(() =>
+    fetchChunk(`/practice-questions/${slug}.json?retry=${Date.now()}`),
+  );
   // A failed fetch must not poison the cache — drop it so a retry
   // can run.
   p.catch(() => {

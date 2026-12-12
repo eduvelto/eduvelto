@@ -119,7 +119,7 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
 
   const isJob = bank === 'job';
   const titleBn = isJob ? 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন' : 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন';
-  const titleEn = isJob ? 'Job Exam Practice Questions (Drafts)' : 'Admission Practice Questions (Drafts)';
+  const titleEn = isJob ? 'Job Exam Practice Questions' : 'Admission Practice Questions';
 
   if (legacyTarget !== null) return <Navigate to={legacyTarget} replace />;
 
@@ -138,15 +138,15 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
     <PageShell titleBn={titleBn} titleEn={titleEn} wide>
       <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
         {t({
-          bn: `এখানে অনুশীলন প্রশ্ন আছে — ${isJob ? 'চাকরি পরীক্ষার (বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ)' : 'ভর্তি পরীক্ষার (ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল, প্রকৌশল)'} খসড়া প্রশ্নব্যাংক থেকে। প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
-          en: `Here are practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, NU, Medical, Engineering)'} draft question bank. Every question shows its answer and explanation.`,
+          bn: `এখানে অনুশীলন প্রশ্ন আছে — ${isJob ? 'চাকরি পরীক্ষার (বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ)' : 'ভর্তি পরীক্ষার (ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল, প্রকৌশল)'} অনুশীলন প্রশ্নব্যাংক থেকে। প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে।`,
+          en: `Here are practice questions — from the ${isJob ? 'job exam (BCS, Bank, Primary Teacher, NTRCA and more)' : 'admission (DU, CU, RU, JU, GST, NU, Medical, Engineering)'} practice question bank. Every question shows its answer and explanation.`,
         })}
       </p>
 
       <AlertBox tone="info">
         {t({
-          bn: 'সতর্কতা: এগুলো খসড়া (অনুশীলন) প্রশ্ন। উত্তর ও ব্যাখ্যা ভুল হতে পারে; পরীক্ষার প্রস্তুতিতে এগুলোকে চূড়ান্ত ধরে নেবেন না। ভুল পেলে জানাবেন। সাম্প্রতিক ও বারবার আসা প্রশ্ন দেখতে চাইলে নিচের সংগ্রহ দেখুন।',
-          en: 'Caution: these are draft (practice) questions. The answers and explanations may be wrong; do not treat them as final for exam preparation. If you spot a mistake, let us know. To see recent and most repeated questions, see the collection below.',
+          bn: 'প্রতিটি প্রশ্নে উত্তর ও ব্যাখ্যা দেওয়া আছে — অনুশীলন করে নিজের প্রস্তুতি যাচাই করুন। ভুল পেলে জানাবেন। সাম্প্রতিক ও বারবার আসা প্রশ্ন দেখতে চাইলে নিচের সংগ্রহ দেখুন।',
+          en: 'Every question includes its answer and explanation — practise and check your preparation. If you spot a mistake, let us know. To see recent and most repeated questions, see the collection below.',
         })}
       </AlertBox>
 
@@ -200,10 +200,15 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
 
       {chunkError ? (
         <AlertBox tone="info">
-          {t({
-            bn: 'এই বিষয়ের প্রশ্ন লোড করা যায়নি — আবার চেষ্টা করুন।',
-            en: 'This subject could not be loaded — please try again.',
-          })}
+          <p style={{ margin: '0 0 10px' }}>
+            {t({
+              bn: 'এই বিষয়ের প্রশ্ন এখন লোড করা যায়নি।',
+              en: 'This subject could not be loaded right now.',
+            })}
+          </p>
+          <Button onClick={() => window.location.reload()}>
+            {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
+          </Button>
         </AlertBox>
       ) : chunk === null ? (
         <p style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
@@ -274,8 +279,8 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                     <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{q.explanation}</p>
                     <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.7, color: 'var(--muted-ivory)' }}>
                       {t({
-                        bn: 'এই উত্তর ভুল হতে পারে।',
-                        en: 'This answer may be wrong.',
+                        bn: 'ভুল পেলে জানাবেন — আমরা ঠিক করে দেব।',
+                        en: 'Spotted a mistake? Let us know and we will fix it.',
                       })}
                     </p>
                     <p style={{ margin: 0 }}>

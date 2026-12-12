@@ -274,8 +274,8 @@ export default function NuHubPage() {
       {activeTab === 'practice' ? (
         <div style={{ marginTop: 16 }}>
           <EmptyState
-            bn="এখনো কোনো অনুশীলন প্রশ্ন নেই। প্রশ্ন তৈরি হচ্ছে।"
-            en="No practice questions yet. Questions are being prepared."
+            bn="অনুশীলন প্রশ্ন শীঘ্রই এখানে পাবেন — আপাতত ভর্তি-তথ্য ও সিলেবাস দেখুন।"
+            en="Practice questions will appear here — meanwhile see the admission information and syllabus."
           />
           {!user ? <LoginPrompt /> : null}
           <p style={{ color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>

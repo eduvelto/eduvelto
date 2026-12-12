@@ -48,13 +48,13 @@ describe('affiliate slot — no invented link', () => {
     expect(slot).not.toContain('http');
   });
 
-  it('the placeholder says coming soon', () => {
+  it('the placeholder renders nothing (hidden 12 Dec 2026)', () => {
     const src = readFileSync(
       resolve(__dirname, '../../components/HardcopyAffiliateSlot.tsx'),
       'utf8',
     );
-    expect(src).toContain('শীঘ্রই আসছে');
-    expect(src).toContain('data-hardcopy-affiliate="placeholder"');
+    expect(src).not.toContain('শীঘ্রই আসছে');
+    expect(src).toContain('return null;');
   });
 
   it('BookPage does NOT render the slot (placeholder removed 28 Nov 2026)', () => {

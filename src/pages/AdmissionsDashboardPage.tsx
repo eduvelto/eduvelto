@@ -15,30 +15,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
-import { Card, LinkButton } from '../components/ui';
+import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
 import { NU_HUB_ROUTE } from '../lib/nuStructure';
 
-const PLANNED_ITEMS: { bn: string; en: string }[] = [
-  { bn: 'প্রোফাইল', en: 'Profile' },
-  { bn: 'মোড (Beginner / Advanced)', en: 'Mode (Beginner / Advanced)' },
-  { bn: 'লক্ষ্য প্রতিষ্ঠান ও শাখা', en: 'Target institution and group' },
-  { bn: 'শেখার অগ্রগতি', en: 'Learning progress' },
-  { bn: 'দৈনিক লক্ষ্য', en: 'Daily goal' },
-  { bn: 'প্ল্যানার', en: 'Planner' },
-  { bn: 'চালিয়ে যান', en: 'Continue learning' },
-  { bn: 'সাম্প্রতিক পরীক্ষা', en: 'Recent exams' },
-  { bn: 'ফলাফল', en: 'Results' },
-  { bn: 'দুর্বল বিষয়', en: 'Weak subjects' },
-  { bn: 'ভুল-উত্তর নোটবুক', en: 'Wrong-answer notebook' },
-  { bn: 'ফেভারিট', en: 'Favourites' },
-  { bn: 'রিভিশন সময়সূচি', en: 'Revision schedule' },
-  { bn: 'অর্জন', en: 'Achievements' },
-  { bn: 'ভর্তি বিজ্ঞপ্তি', en: 'Admission notices' },
-  { bn: 'ক্যালেন্ডার', en: 'Calendar' },
-  { bn: 'নোটিফিকেশন', en: 'Notifications' },
-];
 
 export default function AdmissionsDashboardPage() {
   const { t } = useLanguage();
@@ -69,8 +50,8 @@ export default function AdmissionsDashboardPage() {
         <div>
           <p style={{ fontSize: 16, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
             {t({
-              bn: `স্বাগতম${profile?.displayName ? `, ${profile.displayName}` : ''} — আপনার ভর্তি ড্যাশবোর্ড তৈরি হচ্ছে।`,
-              en: `Welcome${profile?.displayName ? `, ${profile.displayName}` : ''} — your admission dashboard is being built.`,
+              bn: `স্বাগতম${profile?.displayName ? `, ${profile.displayName}` : ''} — ভর্তি প্রস্তুতির সবকিছু এখান থেকে শুরু করুন।`,
+              en: `Welcome${profile?.displayName ? `, ${profile.displayName}` : ''} — start your admission preparation from here.`,
             })}
           </p>
           <EmptyState
@@ -87,26 +68,6 @@ export default function AdmissionsDashboardPage() {
           </p>
         </div>
       )}
-      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
-        {t({ bn: 'ড্যাশবোর্ডে যা আসবে (১৭টি আইটেম — পরিকল্পনায়)', en: 'What the dashboard will have (17 items — planned)' })}
-      </h2>
-      <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-        {PLANNED_ITEMS.map((item, i) => (
-          <Card key={item.bn} style={{ opacity: 0.85 }}>
-            <span style={{ color: 'var(--muted)', fontSize: 13 }}>{i + 1}.</span>{' '}
-            <strong style={{ fontSize: 15 }}>{t({ bn: item.bn, en: item.en })}</strong>
-            <p style={{ margin: '6px 0 0', color: 'var(--muted-ivory)', fontSize: 13 }}>
-              {t({ bn: 'শীঘ্রই আসছে — NU-১১-এ', en: 'Coming soon — in NU-11' })}
-            </p>
-          </Card>
-        ))}
-      </div>
-      <p style={{ marginTop: 20, color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
-        {t({
-          bn: 'প্রথম রিলিজে শুধু চালিয়ে যান, অনুশীলন-ইতিহাস, সাম্প্রতিক ফলাফল, ভর্তি-তথ্য ও আসন্ন বিজ্ঞপ্তি থাকবে — বাকি ধাপে ধাপে (ডিজাইন §৮)।',
-          en: 'The first release will have only continue-learning, practice history, recent results, admission information and upcoming notices — the rest step by step (design §8).',
-        })}
-      </p>
     </PageShell>
   );
 }

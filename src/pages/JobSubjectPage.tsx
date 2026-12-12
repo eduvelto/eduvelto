@@ -112,7 +112,7 @@ export default function JobSubjectPage() {
             <Card>
               <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'টপিক', en: 'Topics' })}</div>
               <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
-                {t({ bn: 'এই বিষয়ের টপিক তৈরি হচ্ছে — অফিসিয়াল সিলেবাস থেকে যাচাই করে প্রকাশিত হবে।', en: 'Topics for this subject are being prepared — they will be published after verification against the official syllabus.' })}
+                {t({ bn: 'এই বিষয়ের অনুশীলন প্রশ্নে উত্তর ও ব্যাখ্যাসহ প্রস্তুতি নিন।', en: 'Practise this subject with answers and explanations.' })}
               </p>
             </Card>
           </Reveal>

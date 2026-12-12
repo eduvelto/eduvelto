@@ -3,7 +3,7 @@
 // Cricbuzz/ESPNcricinfo-style match centre: live matches on top,
 // scorecard on tap, fixtures + results tabs. Free tier only — the
 // scores come from TheSportsDB's free feed (src/lib/sports.ts),
-// polled client-side every 45s while the page is open. No login,
+// polled client-side every 60s while the page is open. No login,
 // no Firestore, no paid API.
 //
 // Honesty rules for this page (owner-approved free-first, 2 Dec 2026):
@@ -65,7 +65,7 @@ function sortByTimeDesc(a: SportMatch, b: SportMatch): number {
   return sortByTimeAsc(b, a);
 }
 
-function MatchCard({ m }: { m: SportMatch }) {
+function MatchCard({ m, fetchedAt, now }: { m: SportMatch; fetchedAt: number; now: number }) {
   const { lang } = useLanguage();
   const score = m.homeScore !== null && m.awayScore !== null;
   return (
@@ -99,6 +99,9 @@ function MatchCard({ m }: { m: SportMatch }) {
             )}
           </div>
         </div>
+        <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 12 }}>
+          {formatUpdatedAgo(fetchedAt, now, lang === 'bn' ? 'bn' : 'en')}
+        </p>
         {m.venue ? (
           <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 13 }}>
             {m.venue}
@@ -158,7 +161,7 @@ export default function SportsHubPage() {
     setFailed(false);
     try {
       if (t === 'live') {
-        // Live tab unchanged: one call, polled every 45s.
+        // Live tab unchanged: one call, polled every 60s.
         const next = await fetchLiveScores(s);
         if (reqId.current !== id) return;
         setPayload(next);
@@ -417,6 +420,16 @@ export default function SportsHubPage() {
                   ? 'ফলাফল পাওয়া যায়নি।'
                   : 'No results found.'}
           </p>
+          {tab === 'live' ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+              <button type="button" className="ev-btn ev-btn-outline" onClick={() => setTab('fixtures')}>
+                {bn ? 'আসন্ন ম্যাচ দেখুন' : 'See fixtures'}
+              </button>
+              <button type="button" className="ev-btn ev-btn-outline" onClick={() => setTab('results')}>
+                {bn ? 'ফলাফল দেখুন' : 'See results'}
+              </button>
+            </div>
+          ) : null}
         </Card>
       ) : null}
 
@@ -425,6 +438,14 @@ export default function SportsHubPage() {
           {bn
             ? `আরও দিনের ম্যাচ আসছে… (${daysLoaded}/${daysTotal} দিন)`
             : `Loading more days… (${daysLoaded}/${daysTotal} days)`}
+        </p>
+      ) : null}
+
+      {failed && payload ? (
+        <p style={{ color: '#b45309', fontSize: 13, margin: '0 0 12px' }}>
+          {bn
+            ? 'নতুন তথ্য আসেনি — সর্বশেষ পাওয়া তথ্য দেখানো হচ্ছে।'
+            : 'Refresh failed — showing the last data received.'}
         </p>
       ) : null}
 
@@ -445,7 +466,7 @@ export default function SportsHubPage() {
               </h2>
               <div style={{ display: 'grid', gap: 12 }}>
                 {g.matches.map((m) => (
-                  <MatchCard key={`${m.sport}-${m.id}`} m={m} />
+                  <MatchCard key={`${m.sport}-${m.id}`} m={m} fetchedAt={payload.fetchedAt} now={now} />
                 ))}
               </div>
             </section>

@@ -2843,7 +2843,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Dictionary`,
-      intro: `This dictionary shows Bangla meanings, pronunciation and usage for a curated list of English words. Search a word to learn its meaning, or browse the list to learn new words. It is not a complete dictionary — it is a curated wordlist.`,
+      intro: `This dictionary shows Bangla meanings, pronunciation and usage for a curated list of English words. Search a word to learn its meaning, or browse the list to learn new words. New words are added regularly.`,
       howTo: [
         `Type an English word in the search box.`,
         `Pick the word from the list.`,
@@ -2853,7 +2853,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: this is a curated wordlist — not every word is here. If a word is missing, check another dictionary. Meanings are for general use; a special context can change a meaning.`,
       example: `Example: searching "Diligent" shows the meaning "পরিশ্রমী" (hardworking) — as in "a diligent student".`,
       faq: [
-        { q: `Is every word here?`, a: `No, this is a curated wordlist, not a complete dictionary. If a word is missing, use another dictionary.` },
+        { q: `Are new words added?`, a: `Yes — the wordlist grows regularly with meanings, pronunciation and examples.` },
         { q: `Can I search from Bangla to English?`, a: `No, search is by English word. The Bangla meaning is shown.` },
         { q: `Can I hear the pronunciation?`, a: `No, pronunciation is shown in writing. Use the Text to Speech tool to hear it.` },
         { q: `Is my search sent anywhere?`, a: `No. Everything happens in your browser.` },

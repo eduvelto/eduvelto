@@ -204,8 +204,8 @@ export default function JobPostFamilyPage() {
                       en: `${written.length} written question(s) — with the writing-learning method.`,
                     })
                   : t({
-                      bn: 'এই পদের লিখিত ধাপের প্রশ্ন এখনো তৈরি হয়নি — লিখিত প্রস্তুতির পদ্ধতি দেখুন।',
-                      en: 'Written-stage questions for this post are not prepared yet — see the written preparation method.',
+                      bn: 'লিখিত প্রস্তুতির পদ্ধতি দেখুন।',
+                      en: 'See the written preparation method.',
                     })}
               </p>
               <LinkButton to="/jobs/grade-11-20/written" variant="accent">
@@ -231,8 +231,8 @@ export default function JobPostFamilyPage() {
             </div>
             <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {t({
-                bn: 'Word/Excel/PowerPoint ও ফাইল ব্যবস্থাপনার অনুশীলন এখনো তৈরি হচ্ছে। কর্তৃপক্ষের আসল ব্যবহারিক পরীক্ষার প্রয়োজনীয়তা যাচাই না হওয়া পর্যন্ত কোনো অনুশীলনকে অফিসিয়াল পরীক্ষা বলা হবে না।',
-                en: 'Word/Excel/PowerPoint and file-management practice is still being prepared. Until the authority’s actual practical-test requirements are verified, no practice is called the official test.',
+                bn: 'PDF, Word ও ফাইল ব্যবস্থাপনার টুল দিয়ে এখনই অনুশীলন করুন।',
+                en: 'Practise now with the PDF, Word and file-management tools.',
               })}
             </p>
           </Card>
@@ -245,8 +245,8 @@ export default function JobPostFamilyPage() {
             </div>
             <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {t({
-                bn: 'ডেবিট/ক্রেডিট, খতিয়ান ও নগদান বইয়ের অনুশীলন এখনো তৈরি হচ্ছে।',
-                en: 'Debit/credit, ledger and cash-book practice is still being prepared.',
+                bn: 'হিসাবের টুল ও ক্যালকুলেটর দিয়ে এখনই অনুশীলন করুন।',
+                en: 'Practise now with the accounting tools and calculators.',
               })}
             </p>
           </Card>
@@ -259,8 +259,8 @@ export default function JobPostFamilyPage() {
             </div>
             <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {t({
-                bn: 'সাঁটলিপি ও প্রতিলিপি (ট্রান্সক্রিপশন) অনুশীলন এখনো তৈরি হচ্ছে। টাইপিং অনুশীলন দিয়ে শুরু করতে পারেন।',
-                en: 'Shorthand and transcription practice is still being prepared. You can start with typing practice.',
+                bn: 'টাইপিং অনুশীলন দিয়ে শুরু করুন।',
+                en: 'Start with typing practice.',
               })}
             </p>
             <p style={{ margin: '12px 0 0' }}>

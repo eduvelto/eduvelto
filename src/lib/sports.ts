@@ -33,16 +33,23 @@ export const SPORTS_API_SPORT: Record<SportKind, string> = {
 // TheSportsDB v1 public test key (free quickstart key 123 —
 // documented at thesportsdb.com/free_sports_api). Shared demo key:
 // treat every call as fallible and degrade gracefully.
-const SPORTS_API_BASE = 'https://www.thesportsdb.com/api/v1/json/123';
+// Configurable source: VITE_SPORTS_API_BASE may point at another
+// TheSportsDB-compatible free endpoint/key; default is the public
+// free test key. Only https bases are honoured.
+const configuredBase = (import.meta.env?.VITE_SPORTS_API_BASE as string | undefined)?.trim();
+const SPORTS_API_BASE =
+  configuredBase && configuredBase.startsWith('https://')
+    ? configuredBase.replace(/\/+$/, '')
+    : 'https://www.thesportsdb.com/api/v1/json/123';
 
 const FETCH_TIMEOUT_MS = 12_000;
 
 // Data older than this without a successful refresh is stale and
 // must be labelled as such — never shown as live.
-export const SPORTS_STALE_AFTER_MS = 120_000;
+export const SPORTS_STALE_AFTER_MS = 150_000;
 
 // Live tab polls this often while the page is open.
-export const SPORTS_POLL_MS = 45_000;
+export const SPORTS_POLL_MS = 60_000;
 
 // Fixture window: today + the next 6 days (7 days total). Result
 // window: today + the past 7 days (8 day-fetches). The hub fetches
@@ -267,9 +274,41 @@ async function fetchJson(url: string): Promise<unknown> {
 
 /** Live matches right now for one sport. Empty list = no live
  *  matches (the API returns livescore: null then) — not an error. */
+const LIVE_CACHE_KEY = (sport: SportKind) => `eduvelto-sports-live-${sport}`;
+
+function readLiveCache(sport: SportKind): SportPayload | null {
+  try {
+    const raw = localStorage.getItem(LIVE_CACHE_KEY(sport));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SportPayload;
+    if (!Array.isArray(parsed.matches) || typeof parsed.fetchedAt !== 'number') return null;
+    return { matches: parsed.matches, fetchedAt: parsed.fetchedAt, fromCache: true };
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchLiveScores(sport: SportKind): Promise<SportPayload> {
-  const json = await fetchJson(sportsLivescoreUrl(sport));
-  return { matches: normalizeEventList(json, sport), fetchedAt: Date.now() };
+  try {
+    const json = await fetchJson(sportsLivescoreUrl(sport));
+    const payload: SportPayload = { matches: normalizeEventList(json, sport), fetchedAt: Date.now() };
+    // Never overwrite the last-good cache with an empty payload —
+    // a transient empty response must not erase known matches.
+    if (payload.matches.length > 0) {
+      try {
+        localStorage.setItem(LIVE_CACHE_KEY(sport), JSON.stringify(payload));
+      } catch {
+        /* storage full/blocked — cache is best-effort */
+      }
+    }
+    return payload;
+  } catch (err) {
+    // API failure/quota: fall back to the last good payload with its
+    // ORIGINAL fetchedAt, so the UI marks it stale — never as live.
+    const cached = readLiveCache(sport);
+    if (cached) return cached;
+    throw err;
+  }
 }
 
 /** All events (fixtures + results) for one sport on one UTC date

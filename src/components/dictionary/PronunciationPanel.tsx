@@ -28,8 +28,8 @@ export function PronunciationPanel({ entry }: { entry: WorldDictionaryEntry }) {
     setNote(
       ok
         ? t({
-            bn: 'ব্রাউজারের তৈরি করা কণ্ঠে উচ্চারণ শুনুন।',
-            en: 'Listen in a generated browser voice.',
+            bn: 'ব্রাউজারের কণ্ঠে উচ্চারণ শুনুন।',
+            en: 'Listen to browser-voice pronunciation.',
           })
         : t({
             bn: 'এই ডিভাইসে শোনার সুবিধা নেই।',
@@ -61,8 +61,8 @@ export function PronunciationPanel({ entry }: { entry: WorldDictionaryEntry }) {
       )}
       <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 12px' }}>
         {t({
-          bn: 'UK / US উচ্চারণের আলাদা অডিও এখনো নেই — শুধু ব্রাউজারের তৈরি করা কণ্ঠ উপলব্ধ।',
-          en: 'No separate UK / US audio exists yet — only the browser’s generated voice is available.',
+          bn: 'ব্রাউজারের কণ্ঠে উচ্চারণ শুনতে পারবেন।',
+          en: 'Browser-voice pronunciation is available.',
         })}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
