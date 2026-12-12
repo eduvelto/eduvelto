@@ -57,7 +57,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 400,
     },
   ],
-  example: { inputs: { dailyKwh: 10, sunHours: 4.5, panelWatts: 400 }, headline: '6 panels' },
+  example: { inputs: { dailyKwh: 10, sunHours: 4.5, panelWatts: 400 }, headline: '6টি প্যানেল' },
   compute: (inputs) => {
     const dailyKwh = Number(inputs.dailyKwh);
     const sunHours = Number(inputs.sunHours);
@@ -78,7 +78,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
     const totalKw = (panels * panelWatts) / 1000;
     return {
       ok: true,
-      headline: `${fmt(panels)} panels`,
+      headline: `${fmt(panels)}টি প্যানেল`,
       headlineLabel: { bn: 'প্যানেল লাগবে', en: 'Panels needed' },
       tiles: [
         { label: { bn: 'দরকারি ক্ষমতা', en: 'System size needed' }, value: `${fmt(kwNeeded)} kW` },

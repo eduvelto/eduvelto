@@ -111,8 +111,8 @@ export const internetDataUsageCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'মাসে মোট ডেটা', en: 'Total data per month' },
       tiles: [
         { label: { bn: 'প্রতিদিন', en: 'Per day' }, value: `${fmt(perDay)} GB` },
-        { label: { bn: 'মোট স্ট্রিমিং', en: 'Total streaming' }, value: `${fmt(totalHours)} hours` },
-        { label: { bn: 'হার', en: 'Rate' }, value: `${fmt(rate)} GB/h` },
+        { label: { bn: 'মোট স্ট্রিমিং', en: 'Total streaming' }, value: `${fmt(totalHours)} ঘণ্টা` },
+        { label: { bn: 'হার', en: 'Rate' }, value: `${fmt(rate)} GB/ঘণ্টা` },
       ],
       note: {
         bn: 'এই হার Netflix-এর প্রকাশিত সর্বোচ্চ মান — আসল ব্যবহার নেটওয়ার্ক, ডিভাইস ও কোডেকভেদে কম-বেশি হতে পারে। অন্যান্য অ্যাপের হার আলাদা।',

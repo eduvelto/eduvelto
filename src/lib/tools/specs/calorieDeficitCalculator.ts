@@ -55,7 +55,7 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 500,
     },
   ],
-  example: { inputs: { tdee: 2200, lossKg: 5, deficit: 500 }, headline: '77 days' },
+  example: { inputs: { tdee: 2200, lossKg: 5, deficit: 500 }, headline: '77 দিন' },
   compute: (inputs) => {
     const tdee = Number(inputs.tdee);
     const lossKg = Number(inputs.lossKg);
@@ -110,12 +110,12 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
     const days = totalDeficit / deficit;
     return {
       ok: true,
-      headline: `${fmt(days)} days`,
+      headline: `${fmt(days)} দিন`,
       headlineLabel: { bn: 'লক্ষ্যে পৌঁছাতে সময়', en: 'Time to reach your goal' },
       tiles: [
-        { label: { bn: 'লক্ষ্য দৈনিক ক্যালোরি', en: 'Target daily calories' }, value: `${fmt(targetCalories)} kcal/day` },
+        { label: { bn: 'লক্ষ্য দৈনিক ক্যালোরি', en: 'Target daily calories' }, value: `${fmt(targetCalories)} kcal/দিন` },
         { label: { bn: 'মোট ঘাটতি দরকার', en: 'Total deficit needed' }, value: `${fmt(totalDeficit)} kcal` },
-        { label: { bn: 'সাপ্তাহিক কমবে', en: 'Weekly loss' }, value: `${fmt((deficit * 7) / 7700)} kg/week` },
+        { label: { bn: 'সাপ্তাহিক কমবে', en: 'Weekly loss' }, value: `${fmt((deficit * 7) / 7700)} kg/সপ্তাহ` },
       ],
       note: {
         bn: '৭,৭০০-এর নিয়ম শুরুর সপ্তাহগুলোর আনুমানিক হিসাব — ওজন কমলে শরীরের চাহিদা কমে, তাই কমা ধীর হয়। খুব কম ক্যালোরি খাওয়া ঝুঁকিপূর্ণ হতে পারে; নিরাপদ সীমা নিয়ে চিকিৎসকের পরামর্শ নিন।',

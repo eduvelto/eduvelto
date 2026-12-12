@@ -75,7 +75,7 @@ export const upsBackupCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 85,
     },
   ],
-  example: { inputs: { voltage: 12, capacityAh: 100, loadWatts: 200, dod: 50, efficiency: 85 }, headline: '2.55 hours' },
+  example: { inputs: { voltage: 12, capacityAh: 100, loadWatts: 200, dod: 50, efficiency: 85 }, headline: '2.55 ঘণ্টা' },
   compute: (inputs) => {
     const voltage = Number(inputs.voltage);
     const capacityAh = Number(inputs.capacityAh);
@@ -100,12 +100,12 @@ export const upsBackupCalculatorSpec: GeneratedToolSpec = {
     const minutes = Math.round(hours * 60);
     return {
       ok: true,
-      headline: `${fmt(hours)} hours`,
+      headline: `${fmt(hours)} ঘণ্টা`,
       headlineLabel: { bn: 'ব্যাকআপ সময়', en: 'Backup time' },
       tiles: [
         { label: { bn: 'মোট শক্তি', en: 'Total energy' }, value: `${fmt(totalWh)} Wh` },
         { label: { bn: 'ব্যবহারযোগ্য শক্তি', en: 'Usable energy' }, value: `${fmt(usableWh)} Wh` },
-        { label: { bn: 'মিনিটে', en: 'In minutes' }, value: `${fmt(minutes)} min` },
+        { label: { bn: 'মিনিটে', en: 'In minutes' }, value: `${fmt(minutes)} মিনিট` },
       ],
       note: {
         bn: 'এটি আদর্শ হিসাব। ব্যাটারি পুরোনো হলে, বেশি লোডে বা ঠান্ডায় আসল ব্যাকআপ কম হতে পারে।',

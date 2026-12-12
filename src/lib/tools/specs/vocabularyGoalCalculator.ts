@@ -46,7 +46,7 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 30,
     },
   ],
-  example: { inputs: { words: 300, days: 30 }, headline: '10 words/day' },
+  example: { inputs: { words: 300, days: 30 }, headline: '10 শব্দ/দিন' },
   compute: (inputs) => {
     const words = Number(inputs.words);
     const days = Number(inputs.days);
@@ -81,10 +81,10 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
     const perWeek = perDay * 7;
     return {
       ok: true,
-      headline: `${fmt(perDay)} words/day`,
+      headline: `${fmt(perDay)} শব্দ/দিন`,
       headlineLabel: { bn: 'প্রতিদিন শিখতে হবে', en: 'Words to learn per day' },
       tiles: [
-        { label: { bn: 'প্রতি সপ্তাহে', en: 'Per week' }, value: `${fmt(perWeek)} words` },
+        { label: { bn: 'প্রতি সপ্তাহে', en: 'Per week' }, value: `${fmt(perWeek)} শব্দ` },
         { label: { bn: 'মোট শব্দ', en: 'Total words' }, value: fmt(words) },
         { label: { bn: 'মোট দিন', en: 'Total days' }, value: fmt(days) },
       ],

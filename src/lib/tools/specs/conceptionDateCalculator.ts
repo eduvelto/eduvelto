@@ -111,7 +111,7 @@ export const conceptionDateCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'সম্ভাব্য প্রসবের তারিখ', en: 'Expected due date' }, value: formatDate(dueOutMs) },
         { label: { bn: 'সম্ভাব্য সময়সীমা', en: 'Likely window' }, value: `${formatDate(windowStartMs)} – ${formatDate(conceptionMs)}` },
-        { label: { bn: 'হিসাবের ভিত্তি', en: 'Based on' }, value: method === 'last-period' ? 'Last period + 14 days' : 'Due date − 266 days' },
+        { label: { bn: 'হিসাবের ভিত্তি', en: 'Based on' }, value: method === 'last-period' ? 'শেষ মাসিক + ১৪ দিন' : 'প্রসবের তারিখ − ২৬৬ দিন' },
       ],
       note: {
         bn: 'এটি আনুমানিক তারিখ — আসল গর্ভধারণের দিন কয়েক দিন এদিক-ওদিক হতে পারে। চিকিৎসা সংক্রান্ত সিদ্ধান্তের জন্য ডাক্তারের পরামর্শ নিন।',

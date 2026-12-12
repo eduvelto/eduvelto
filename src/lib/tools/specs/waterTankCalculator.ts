@@ -146,7 +146,7 @@ export const waterTankCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'ধারণক্ষমতা', en: 'Tank capacity' },
       tiles: [
         { label: { bn: 'ঘনমিটার', en: 'Cubic metres' }, value: `${fmt(volumeM3)} m³` },
-        { label: { bn: 'কত দিন চলবে', en: 'Days of supply' }, value: `${fmt(days)} days` },
+        { label: { bn: 'কত দিন চলবে', en: 'Days of supply' }, value: `${fmt(days)} দিন` },
         { label: { bn: 'দৈনিক ব্যবহার', en: 'Daily usage' }, value: `${fmt(dailyUsage)} L` },
       ],
       note: {

@@ -128,7 +128,7 @@ export const smokingCostCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'মোট খরচ', en: 'Total money spent' },
       tiles: [
         { label: { bn: 'মোট সিগারেট', en: 'Total cigarettes' }, value: fmt(totalCigarettes) },
-        { label: { bn: 'হারানো সময়', en: 'Life lost' }, value: `${fmt(daysLost)} days` },
+        { label: { bn: 'হারানো সময়', en: 'Life lost' }, value: `${fmt(daysLost)} দিন` },
         { label: { bn: 'বছরে খরচ', en: 'Cost per year' }, value: `৳${fmt(perDay * 365 * price)}` },
       ],
       note: {

@@ -59,7 +59,7 @@ export const assignmentWorkloadPlannerSpec: GeneratedToolSpec = {
       defaultValue: 10,
     },
   ],
-  example: { inputs: { total: 60, unit: 'pages', daysLeft: 10 }, headline: '6 pages/day' },
+  example: { inputs: { total: 60, unit: 'pages', daysLeft: 10 }, headline: '6 পৃষ্ঠা/দিন' },
   compute: (inputs) => {
     const total = Number(inputs.total);
     const unit = String(inputs.unit ?? '');
@@ -113,7 +113,7 @@ export const assignmentWorkloadPlannerSpec: GeneratedToolSpec = {
           : 'ভারী / Heavy load';
     return {
       ok: true,
-      headline: `${fmt(perDay)} ${unitLabel}/day`,
+      headline: `${fmt(perDay)} ${unitLabelBn}/দিন`,
       headlineLabel: { bn: `প্রতিদিনের লক্ষ্য (${unitLabelBn})`, en: `Daily target (${unitLabel})` },
       tiles: [
         { label: { bn: `মোট (${unitLabelBn})`, en: `Total (${unitLabel})` }, value: fmt(total) },

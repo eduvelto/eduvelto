@@ -67,8 +67,8 @@ export const bookReadingGoalCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'প্রতিদিন পড়তে হবে (পৃষ্ঠা)', en: 'Pages to read per day' },
       tiles: [
         { label: { bn: 'বছরে মোট পৃষ্ঠা', en: 'Total pages per year' }, value: fmt(totalPages) },
-        { label: { bn: 'প্রতিদিন', en: 'Per day' }, value: `${fmt(perDay)} pages` },
-        { label: { bn: 'একটি বইয়ে সময়', en: 'Days per book' }, value: `${fmt(daysPerBook)} days` },
+        { label: { bn: 'প্রতিদিন', en: 'Per day' }, value: `${fmt(perDay)} পৃষ্ঠা` },
+        { label: { bn: 'একটি বইয়ে সময়', en: 'Days per book' }, value: `${fmt(daysPerBook)} দিন` },
       ],
       note: {
         bn: `প্রতিদিন ${fmt(perDay)} পৃষ্ঠা করে পড়লে বছরে ${fmt(books)}টি বই শেষ হবে। একটি বইয়ে সময় লাগবে প্রায় ${fmt(daysPerBook)} দিন।`,

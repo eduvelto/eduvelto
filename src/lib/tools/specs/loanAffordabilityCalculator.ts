@@ -130,7 +130,7 @@ export const loanAffordabilityCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'সামর্থ্য অনুযায়ী কিস্তি', en: 'Affordable EMI' }, value: `৳${fmt(emi)}` },
         { label: { bn: 'সুদের হার', en: 'Interest rate' }, value: `${fmt(rate)}%` },
-        { label: { bn: 'মেয়াদ', en: 'Tenure' }, value: `${fmt(years)} years` },
+        { label: { bn: 'মেয়াদ', en: 'Tenure' }, value: `${fmt(years)} বছর` },
       ],
       note: {
         bn: '৪০% ঋণ-আয় অনুপাত ব্যাংকগুলোর সাধারণ নির্দেশিকা মাত্র — আসল ঋণ ব্যাংকের নিজের যাচাই, আয় ও ক্রেডিট ইতিহাসের ওপর নির্ভর করে।',

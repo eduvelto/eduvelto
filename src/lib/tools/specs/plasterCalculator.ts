@@ -97,8 +97,8 @@ export const plasterCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'সিমেন্টের ব্যাগ', en: 'Cement bags' },
       tiles: [
         { label: { bn: 'সিমেন্টের ব্যাগ', en: 'Cement bags' }, value: fmt(bags) },
-        { label: { bn: 'বালু', en: 'Sand' }, value: `${fmt(sandCuFt)} cu ft` },
-        { label: { bn: 'প্লাস্টারের আয়তন', en: 'Plaster volume' }, value: `${fmt(wetCuFt)} cu ft` },
+        { label: { bn: 'বালু', en: 'Sand' }, value: `${fmt(sandCuFt)} ঘনফুট` },
+        { label: { bn: 'প্লাস্টারের আয়তন', en: 'Plaster volume' }, value: `${fmt(wetCuFt)} ঘনফুট` },
       ],
       note: {
         bn: '১.৩৩ হলো প্রচলিত শুষ্ক-আয়তন গুণক; অপচয় ধরা হয়নি — কাজের জন্য কিছুটা বাড়তি সিমেন্ট ও বালু রাখুন।',

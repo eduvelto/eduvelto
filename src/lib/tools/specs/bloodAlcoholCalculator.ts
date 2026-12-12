@@ -104,7 +104,7 @@ export const bloodAlcoholCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'আনুমানিক রক্তে অ্যালকোহল', en: 'Estimated blood alcohol' },
       tiles: [
         { label: { bn: 'আনুমানিক রক্তে অ্যালকোহল', en: 'Estimated BAC' }, value: `${bac.toFixed(3)}%` },
-        { label: { bn: 'স্বাভাবিক হতে সময়', en: 'Hours to sober' }, value: `${fmt(hoursToSober)} hours` },
+        { label: { bn: 'স্বাভাবিক হতে সময়', en: 'Hours to sober' }, value: `${fmt(hoursToSober)} ঘণ্টা` },
         { label: { bn: 'স্ট্যান্ডার্ড পানীয়', en: 'Standard drinks' }, value: fmt(drinks) },
       ],
       note: {

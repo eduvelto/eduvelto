@@ -102,7 +102,7 @@ export const periodTrackerSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'ডিম্বস্ফোটনের আনুমানিক দিন', en: 'Estimated ovulation day' }, value: formatDate(ovulationMs) },
         { label: { bn: 'উর্বর সময়', en: 'Fertile window' }, value: `${formatDate(fertileStartMs)} – ${formatDate(fertileEndMs)}` },
-        { label: { bn: 'চক্রের দৈর্ঘ্য', en: 'Cycle length' }, value: `${fmt(cycle)} days` },
+        { label: { bn: 'চক্রের দৈর্ঘ্য', en: 'Cycle length' }, value: `${fmt(cycle)} দিন` },
       ],
       note: {
         bn: 'এগুলো আনুমানিক হিসাব — চক্র মাসে মাসে বদলাতে পারে। চিকিৎসা সংক্রান্ত সিদ্ধান্তের জন্য ডাক্তারের পরামর্শ নিন।',

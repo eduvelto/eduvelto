@@ -38,7 +38,7 @@ export const characterFrequencyCounterSpec: GeneratedToolSpec = {
       placeholder: { bn: 'এখানে লেখা বসান…', en: 'Paste your text here…' },
     },
   ],
-  example: { inputs: { text: 'hello world' }, headline: 'l — 3 times' },
+  example: { inputs: { text: 'hello world' }, headline: 'l — 3 বার' },
   compute: (inputs) => {
     const text = String(inputs.text ?? '');
     const letters = text.toLowerCase().match(/\p{L}/gu) ?? [];
@@ -57,7 +57,7 @@ export const characterFrequencyCounterSpec: GeneratedToolSpec = {
     }
     const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
     const [topLetter, topCount] = sorted[0];
-    const headline = `${topLetter} — ${topCount} ${topCount === 1 ? 'time' : 'times'}`;
+    const headline = `${topLetter} — ${topCount} বার`;
     return {
       ok: true,
       headline,

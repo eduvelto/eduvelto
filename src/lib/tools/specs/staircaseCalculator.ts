@@ -90,8 +90,8 @@ export const staircaseCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'ধাপের সংখ্যা', en: 'Number of steps' },
       tiles: [
         { label: { bn: 'ধাপের সংখ্যা', en: 'Number of steps' }, value: fmt(steps) },
-        { label: { bn: 'মোট দৈর্ঘ্য', en: 'Total run' }, value: `${fmt(runFt)} ft` },
-        { label: { bn: 'ধাপের উচ্চতা', en: 'Riser height' }, value: `${fmt(riser)} in` },
+        { label: { bn: 'মোট দৈর্ঘ্য', en: 'Total run' }, value: `${fmt(runFt)} ফুট` },
+        { label: { bn: 'ধাপের উচ্চতা', en: 'Riser height' }, value: `${fmt(riser)} ইঞ্চি` },
       ],
       note: {
         bn: 'ধাপের সংখ্যা সবসময় পূর্ণ সংখ্যায় নেওয়া হয় — ভাগশেষ থাকলে এক ধাপ বাড়িয়ে নেওয়া হয়। ধাপের উচ্চতা ও গভীরতার সঠিক সীমা স্থানীয় নির্মাণ বিধিতে দেখে নিন।',

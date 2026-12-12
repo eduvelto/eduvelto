@@ -73,7 +73,7 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 4,
     },
   ],
-  example: { inputs: { hours: 10, quality: '1080', weeks: 4 }, headline: '10.8 GB/week' },
+  example: { inputs: { hours: 10, quality: '1080', weeks: 4 }, headline: '10.8 GB/সপ্তাহ' },
   compute: (inputs) => {
     const hours = Number(inputs.hours);
     const rateMB = Number(inputs.quality);
@@ -119,7 +119,7 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
     const monthlyGB = weeklyGB * weeks;
     return {
       ok: true,
-      headline: `${fmt(weeklyGB)} GB/week`,
+      headline: `${fmt(weeklyGB)} GB/সপ্তাহ`,
       headlineLabel: { bn: 'সপ্তাহে ডেটা লাগবে', en: 'Data needed per week' },
       tiles: [
         { label: { bn: 'মাসে ডেটা লাগবে', en: 'Data needed per month' }, value: `${fmt(monthlyGB)} GB` },

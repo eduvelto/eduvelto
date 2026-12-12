@@ -101,9 +101,9 @@ export const bloodDonationEligibilityCheckerSpec: GeneratedToolSpec = {
       headline: eligible ? 'Eligible' : 'Not Eligible',
       headlineLabel: { bn: 'রক্তদানের যোগ্যতা', en: 'Donation eligibility' },
       tiles: [
-        { label: { bn: 'বয়স', en: 'Age' }, value: `${fmt(age)} years` },
+        { label: { bn: 'বয়স', en: 'Age' }, value: `${fmt(age)} বছর` },
         { label: { bn: 'ওজন', en: 'Weight' }, value: `${fmt(weight)} kg` },
-        { label: { bn: 'প্রয়োজনীয় বিরতি', en: 'Required gap' }, value: `${required} days` },
+        { label: { bn: 'প্রয়োজনীয় বিরতি', en: 'Required gap' }, value: `${required} দিন` },
       ],
       note: eligible
         ? {

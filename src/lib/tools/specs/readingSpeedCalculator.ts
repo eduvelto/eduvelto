@@ -94,7 +94,7 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'পড়ার গতি', en: 'Reading speed' },
       tiles: [
         { label: { bn: 'শব্দ সংখ্যা', en: 'Words' }, value: fmt(words) },
-        { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} min` },
+        { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} মিনিট` },
         { label: { bn: 'গতির মাত্রা', en: 'Speed level' }, value: speedLabel(wpm) },
       ],
       note: {

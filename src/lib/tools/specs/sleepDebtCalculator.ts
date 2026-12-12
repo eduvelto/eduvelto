@@ -58,7 +58,7 @@ export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
       ],
     },
   ],
-  example: { inputs: { hours: 6, nights: 7, target: '8' }, headline: '14 hours' },
+  example: { inputs: { hours: 6, nights: 7, target: '8' }, headline: '14 ঘণ্টা' },
   compute: (inputs) => {
     const hours = Number(inputs.hours);
     const nights = Number(inputs.nights);
@@ -105,11 +105,11 @@ export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
     const inDebt = debt > 0;
     return {
       ok: true,
-      headline: `${fmt(Math.max(0, debt))} hours`,
+      headline: `${fmt(Math.max(0, debt))} ঘণ্টা`,
       headlineLabel: { bn: 'মোট ঘুমের ঘাটতি', en: 'Total sleep debt' },
       tiles: [
-        { label: { bn: 'লক্ষ্য মোট ঘুম', en: 'Target total sleep' }, value: `${fmt(targetTotal)} hours` },
-        { label: { bn: 'আসল মোট ঘুম', en: 'Actual total sleep' }, value: `${fmt(actualTotal)} hours` },
+        { label: { bn: 'লক্ষ্য মোট ঘুম', en: 'Target total sleep' }, value: `${fmt(targetTotal)} ঘণ্টা` },
+        { label: { bn: 'আসল মোট ঘুম', en: 'Actual total sleep' }, value: `${fmt(actualTotal)} ঘণ্টা` },
         {
           label: { bn: 'অবস্থা', en: 'Status' },
           value: inDebt ? 'ঘাটতিতে / In debt' : debt < 0 ? 'উদ্বৃত্ত / Surplus' : 'লক্ষ্য পূরণ / On target',

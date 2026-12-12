@@ -66,7 +66,7 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 2,
     },
   ],
-  example: { inputs: { mode: 'words', words: 650, slides: 10, minutesPerSlide: 2 }, headline: '5 min' },
+  example: { inputs: { mode: 'words', words: 650, slides: 10, minutesPerSlide: 2 }, headline: '5 মিনিট' },
   compute: (inputs) => {
     const mode = String(inputs.mode ?? 'words');
     if (mode === 'words') {
@@ -83,12 +83,12 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
       const minutes = words / 130;
       return {
         ok: true,
-        headline: `${fmt(minutes)} min`,
+        headline: `${fmt(minutes)} মিনিট`,
         headlineLabel: { bn: 'প্রেজেন্টেশনের সময়', en: 'Presentation time' },
         tiles: [
           { label: { bn: 'মোট শব্দ', en: 'Total words' }, value: fmt(words) },
           { label: { bn: 'বলার গতি', en: 'Speaking pace' }, value: '130 wpm' },
-          { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} min` },
+          { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} মিনিট` },
         ],
         note: {
           bn: '১৩০ শব্দ/মিনিট ধরে হিসাব করা হয়েছে। প্রশ্নোত্তর ও বিরতির জন্য আলাদা সময় রাখুন।',
@@ -111,12 +111,12 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
     const minutes = slides * perSlide;
     return {
       ok: true,
-      headline: `${fmt(minutes)} min`,
+      headline: `${fmt(minutes)} মিনিট`,
       headlineLabel: { bn: 'প্রেজেন্টেশনের সময়', en: 'Presentation time' },
       tiles: [
         { label: { bn: 'স্লাইড', en: 'Slides' }, value: fmt(slides) },
-        { label: { bn: 'প্রতি স্লাইডে', en: 'Per slide' }, value: `${fmt(perSlide)} min` },
-        { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} min` },
+        { label: { bn: 'প্রতি স্লাইডে', en: 'Per slide' }, value: `${fmt(perSlide)} মিনিট` },
+        { label: { bn: 'সময়', en: 'Time' }, value: `${fmt(minutes)} মিনিট` },
       ],
       note: {
         bn: 'প্রতি স্লাইডে গড়ে ১–২ মিনিট ধরা হয়। প্রশ্নোত্তরের জন্য আলাদা সময় রাখুন।',

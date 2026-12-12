@@ -55,7 +55,7 @@ export const babyAgeCalculatorSpec: GeneratedToolSpec = {
       defaultText: '2026-12-03',
     },
   ],
-  example: { inputs: { birthDate: '2025-06-15', asOfDate: '2026-12-03' }, headline: '1 year, 5 months, 18 days' },
+  example: { inputs: { birthDate: '2025-06-15', asOfDate: '2026-12-03' }, headline: '1 বছর, 5 মাস, 18 দিন' },
   compute: (inputs) => {
     const birth = parseDate(String(inputs.birthDate ?? ''));
     const asOf = parseDate(String(inputs.asOfDate ?? ''));
@@ -96,7 +96,7 @@ export const babyAgeCalculatorSpec: GeneratedToolSpec = {
     const totalWeeks = totalDays / 7;
     return {
       ok: true,
-      headline: `${years} year${years === 1 ? '' : 's'}, ${months} month${months === 1 ? '' : 's'}, ${days} day${days === 1 ? '' : 's'}`,
+      headline: `${years} বছর, ${months} মাস, ${days} দিন`,
       headlineLabel: { bn: 'শিশুর বয়স', en: 'Baby’s age' },
       tiles: [
         { label: { bn: 'মোট দিন', en: 'Total days' }, value: fmt(totalDays) },

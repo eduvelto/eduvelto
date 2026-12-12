@@ -66,7 +66,7 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
       defaultText: '2026-12-03',
     },
   ],
-  example: { inputs: { lmpDate: '2026-09-01', asOfDate: '2026-12-03' }, headline: '13 weeks, 2 days' },
+  example: { inputs: { lmpDate: '2026-09-01', asOfDate: '2026-12-03' }, headline: '13 সপ্তাহ, 2 দিন' },
   compute: (inputs) => {
     const lmp = parseDate(String(inputs.lmpDate ?? ''));
     const asOf = parseDate(String(inputs.asOfDate ?? ''));
@@ -97,12 +97,12 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
     const due = formatDate(lmp + 280 * DAY_MS);
     return {
       ok: true,
-      headline: `${weeks} weeks, ${extraDays} days`,
+      headline: `${weeks} সপ্তাহ, ${extraDays} দিন`,
       headlineLabel: { bn: 'গর্ভাবস্থার বয়স', en: 'Pregnancy age' },
       tiles: [
         { label: { bn: 'ত্রৈমাসিক', en: 'Trimester' }, value: `${trimesterBn} · ${trimesterEn}` },
         { label: { bn: 'সম্ভাব্য প্রসবের তারিখ', en: 'Expected due date' }, value: due },
-        { label: { bn: 'মোট দিন', en: 'Total days' }, value: `${fmt(days)} days` },
+        { label: { bn: 'মোট দিন', en: 'Total days' }, value: `${fmt(days)} দিন` },
       ],
       note: {
         bn: 'এটি একটি আনুমানিক হিসাব — নেগেলে সূত্রে প্রসবের তারিখ = শেষ মাসিক + ২৮০ দিন। সঠিক তথ্যের জন্য চিকিৎসকের সঙ্গে কথা বলুন।',
