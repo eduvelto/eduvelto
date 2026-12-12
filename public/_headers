@@ -37,4 +37,4 @@
 /*.txt
   Cache-Control: no-cache
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
