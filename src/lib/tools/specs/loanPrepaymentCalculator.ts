@@ -88,7 +88,7 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 5000,
     },
   ],
-  example: { inputs: { amount: 1000000, rate: 12, tenure: 60, extra: 5000 }, headline: '14 months' },
+  example: { inputs: { amount: 1000000, rate: 12, tenure: 60, extra: 5000 }, headline: '14 মাস' },
   compute: (inputs) => {
     const amount = Number(inputs.amount);
     const rate = Number(inputs.rate);
@@ -147,11 +147,11 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
     const interestSaved = baseInterest - newInterest;
     return {
       ok: true,
-      headline: `${fmt(monthsSaved)} months`,
+      headline: `${fmt(monthsSaved)} মাস`,
       headlineLabel: { bn: 'বাঁচানো সময়', en: 'Time saved' },
       tiles: [
         { label: { bn: 'বাঁচানো সুদ', en: 'Interest saved' }, value: `৳${fmt(interestSaved)}` },
-        { label: { bn: 'নতুন মেয়াদ', en: 'New tenure' }, value: `${fmt(newMonths)} months` },
+        { label: { bn: 'নতুন মেয়াদ', en: 'New tenure' }, value: `${fmt(newMonths)} মাস` },
         { label: { bn: 'মাসিক EMI', en: 'Monthly EMI' }, value: `৳${fmt(emi)}` },
       ],
       note: {
