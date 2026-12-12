@@ -4,10 +4,14 @@
 # Hashed Vite assets are content-addressed, so 1y + immutable is safe.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+# Root-level js/css are NOT hashed (sw.js lives here) — never long-cache
+# them (12 Dec 2026: /*.js 1y shadowed the /sw.js no-cache rule below,
+# verified live: sw.js served max-age=31536000, delaying SW updates).
+# Hashed bundles are under /assets/* and keep the immutable rule above.
 /*.js
-  Cache-Control: public, max-age=31536000
+  Cache-Control: no-cache
 /*.css
-  Cache-Control: public, max-age=31536000
+  Cache-Control: no-cache
 /*.png
   Cache-Control: public, max-age=86400
 /*.jpg

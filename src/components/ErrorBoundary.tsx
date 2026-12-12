@@ -28,6 +28,7 @@
 //   safety net; do not wrap src/entry-server.tsx expecting help there.
 
 import React, { type ReactNode } from 'react';
+import { isChunkLoadError, reloadForStaleChunk } from '../lib/chunkReload';
 
 /** Stash for a pre-existing robots meta we overwrite while the fallback shows. */
 let previousRobotsContent: string | null = null;
@@ -149,11 +150,25 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
     // Console only — there is no error-reporting endpoint on this platform.
     console.error('Eduvelto ErrorBoundary caught a render error:', error, info.componentStack);
+    // Stale-chunk recovery (12 Dec 2026): a lazy chunk from a previous
+    // deploy no longer exists after a new deploy, so the dynamic import
+    // fails. One guarded full reload fetches the current build; the
+    // guard in chunkReload.ts prevents a reload loop if the chunk is
+    // genuinely broken (then this fallback stays).
+    if (isChunkLoadError(error)) {
+      reloadForStaleChunk();
+    }
     // Never let a crawler index the crash text as the page's snippet (item B).
     stampErrorNoIndex();
   }
 
   private handleRetry = (): void => {
+    // React.lazy caches a rejected import promise, so a state reset can
+    // never recover from a chunk failure — retry must be a real reload.
+    if (isChunkLoadError(this.state.error)) {
+      if (typeof window !== 'undefined') window.location.reload();
+      return;
+    }
     clearErrorNoIndex();
     this.setState({ hasError: false, error: null });
   };

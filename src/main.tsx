@@ -10,6 +10,18 @@ import { ThemeProvider } from './lib/theme';
 import { isNativeApp } from './lib/isNativeApp';
 import { ADSENSE_CLIENT_ID } from './lib/ads';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { reloadForStaleChunk } from './lib/chunkReload';
+
+// Stale-chunk recovery (12 Dec 2026): Vite fires vite:preloadError when
+// a dynamic import's chunk 404s / returns HTML after a new deploy
+// replaced the hashed files. Reload once (guarded) to fetch the
+// current build instead of leaving the user on the error fallback.
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    event.preventDefault();
+    reloadForStaleChunk();
+  });
+}
 
 // Service worker registration is BROWSER-ONLY (app audit, 24 Nov 2026,
 // owner brief item 8: the native app is fully online-only, no service
@@ -28,7 +40,21 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 if (!isNativeApp()) {
   import('virtual:pwa-register')
     .then(({ registerSW }) => {
-      registerSW({ immediate: true });
+      registerSW({
+        immediate: true,
+        // Check for a new worker hourly and when the tab regains focus
+        // (12 Dec 2026): with many deploys a day, a long-open tab must
+        // pick up the new shell instead of navigating with stale chunk
+        // names. skipWaiting + clientsClaim in sw.ts make it take over.
+        onRegisteredSW(_swUrl, registration) {
+          if (!registration) return;
+          const check = () => void registration.update().catch(() => undefined);
+          window.setInterval(check, 60 * 60 * 1000);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') check();
+          });
+        },
+      });
     })
     .catch(() => undefined);
 }

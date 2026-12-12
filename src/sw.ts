@@ -12,6 +12,16 @@ declare const self: ServiceWorkerGlobalScope;
 self.skipWaiting();
 clientsClaim();
 
+// 12 Dec 2026 stale-chunk fix: the v1 runtime cache could hold the SPA
+// shell HTML stored under a deleted chunk's URL (Pages' fallback
+// answered missing /assets/*.js with 200 text/html, and CacheFirst
+// cached it for 30 days — the page then failed forever on that chunk).
+// Delete the poisoned v1 cache on activation; v2 below refuses to
+// cache HTML responses for asset requests at all.
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.delete('eduvelto-assets-v1'));
+});
+
 // Precache the app shell + the branded offline page.
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
@@ -27,8 +37,17 @@ cleanupOutdatedCaches();
 registerRoute(
   ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/'),
   new CacheFirst({
-    cacheName: 'eduvelto-assets-v1',
+    cacheName: 'eduvelto-assets-v2',
     plugins: [
+      {
+        // Never cache an HTML response under an asset URL (12 Dec 2026):
+        // that is the SPA fallback answering for a deleted chunk, not a
+        // real asset. Returning null skips the cache write.
+        cacheWillUpdate: async ({ response }) => {
+          const type = response.headers.get('content-type') ?? '';
+          return type.includes('text/html') ? null : response;
+        },
+      },
       new ExpirationPlugin({
         maxEntries: 400,
         maxAgeSeconds: 60 * 60 * 24 * 30,

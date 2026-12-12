@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Eduvelto real 404 (12 Dec 2026 stale-chunk fix).
+     Without a top-level 404.html, Cloudflare Pages' native SPA fallback
+     answered EVERY unmatched path — including deleted hashed chunks
+     like /assets/ToolsHubPage-<oldhash>.js — with index.html, HTTP 200,
+     text/html, plus the /assets/* immutable cache header. Browsers
+     rejected the HTML as a module script and the SW cached it.
+     With this file, a missing asset is a real 404. Extensionless page
+     routes are unaffected: functions/[[path]].js handles them
+     (prerender lookup, SPA shell, branded NotFound with 404 status). -->
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Eduvelto</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; text-align: center; padding: 48px 16px">
+    <h1 style="font-size: 24px">পেজটি পাওয়া যায়নি</h1>
+    <p>Page not found.</p>
+    <p><a href="/">হোমে যান / Go home</a></p>
+  </body>
+</html>
