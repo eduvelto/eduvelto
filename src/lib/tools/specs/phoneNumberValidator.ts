@@ -67,7 +67,7 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
       placeholder: { bn: 'যেমন: 01712345678', en: 'e.g. 01712345678' },
     },
   ],
-  example: { inputs: { phoneNumber: '01712345678' }, headline: 'Valid phone number' },
+  example: { inputs: { phoneNumber: '01712345678' }, headline: 'সঠিক আকারের ফোন নম্বর' },
   compute: (inputs) => {
     const raw = String(inputs.phoneNumber ?? '').trim();
     const cleaned = raw.replace(/[\s-]/g, '');
@@ -83,7 +83,7 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
       const operator = OPERATORS[prefix];
       return {
         ok: true,
-        headline: 'Valid phone number',
+        headline: 'সঠিক আকারের ফোন নম্বর',
         headlineLabel: { bn: 'বাংলাদেশি মোবাইল নম্বর', en: 'Bangladeshi mobile number' },
         tiles: [
           { label: { bn: 'নম্বর', en: 'Number' }, value: cleaned },
@@ -103,7 +103,7 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
       const code = dialCodeFor(digits);
       return {
         ok: true,
-        headline: 'Valid international number',
+        headline: 'সঠিক আকারের আন্তর্জাতিক নম্বর',
         headlineLabel: { bn: 'আন্তর্জাতিক নম্বর', en: 'International number' },
         tiles: [
           { label: { bn: 'নম্বর', en: 'Number' }, value: cleaned },

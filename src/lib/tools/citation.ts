@@ -21,7 +21,7 @@ export function formatCitation(style: CitationStyle, input: CitationInput): stri
   const source = input.source.trim();
   const url = (input.url ?? '').trim();
   if (!author || !year || !title || !source) {
-    throw new Error('Author, year, title and source are all needed for a citation.');
+    throw new Error('উদ্ধৃতি বানাতে লেখক, বছর, শিরোনাম আর উৎস — সবগুলোই লাগবে।');
   }
   const urlPart = url ? ` ${url}` : '';
   switch (style) {

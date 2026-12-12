@@ -14,6 +14,6 @@ describe('formatCitation', () => {
     expect(formatCitation('chicago', input)).toBe('Rahman, A.. 2024. "Learning Bangla." Dhaka Press.');
   });
   it('requires all fields', () => {
-    expect(() => formatCitation('apa', { ...input, title: '' })).toThrow('all needed');
+    expect(() => formatCitation('apa', { ...input, title: '' })).toThrow('সবগুলোই লাগবে');
   });
 });
