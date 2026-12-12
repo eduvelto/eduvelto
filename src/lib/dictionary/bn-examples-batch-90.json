@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আপনার হাতটি তুলুন এবং উত্তর দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Raise your arm and answer.",
+    "status": "ai-translated",
+    "w": "arm"
+  },
+  {
+    "bn": "মৌমাছি ফুল থেকে মধু তৈরি করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The bee makes honey from flowers.",
+    "status": "ai-translated",
+    "w": "bee"
+  },
+  {
+    "bn": "পাখিটি সকালে গান গায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The bird sings in the morning.",
+    "status": "ai-translated",
+    "w": "bird"
+  },
+  {
+    "bn": "শরীরের ভেতর দিয়ে রক্ত প্রবাহিত হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Blood runs through the body.",
+    "status": "ai-translated",
+    "w": "blood"
+  },
+  {
+    "bn": "ব্যায়াম শরীরকে সুস্থ রাখে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Exercise keeps the body healthy.",
+    "status": "ai-translated",
+    "w": "body"
+  },
+  {
+    "bn": "বিড়ালটি দুধ খায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The cat drinks milk.",
+    "status": "ai-translated",
+    "w": "cat"
+  },
+  {
+    "bn": "কান দিয়ে শোনো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Listen with your ears.",
+    "status": "ai-translated",
+    "w": "ear"
+  },
+  {
+    "bn": "হাতিটি খুব শক্তিশালী।",
+    "checkedAt": "2026-12-12",
+    "ex": "The elephant is very strong.",
+    "status": "ai-translated",
+    "w": "elephant"
+  },
+  {
+    "bn": "ব্যাঙটি পুকুরে লাফিয়ে পড়ে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The frog jumps into the pond.",
+    "status": "ai-translated",
+    "w": "frog"
+  },
+  {
+    "bn": "তার লম্বা কালো চুল আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "She has long black hair.",
+    "status": "ai-translated",
+    "w": "hair"
+  },
+  {
+    "bn": "আপনার হাঁটু বাঁকিয়ে বসে পড়ুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Bend your knee and sit down.",
+    "status": "ai-translated",
+    "w": "knee"
+  },
+  {
+    "bn": "ছেলেটি তার পায়ে আঘাত পেয়েছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The boy hurt his leg.",
+    "status": "ai-translated",
+    "w": "leg"
+  },
+  {
+    "bn": "বনের মধ্যে সিংহটি গর্জন করছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The lion roars in the forest.",
+    "status": "ai-translated",
+    "w": "lion"
+  },
+  {
+    "bn": "বানরটি কলা খাচ্ছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The monkey eats bananas.",
+    "status": "ai-translated",
+    "w": "monkey"
+  },
+  {
+    "bn": "দয়া করে আপনার মুখ খুলুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Open your mouth, please.",
+    "status": "ai-translated",
+    "w": "mouth"
+  },
+  {
+    "bn": "আমি নাক দিয়ে ফুলের ঘ্রাণ নিচ্ছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I smell the flower with my nose.",
+    "status": "ai-translated",
+    "w": "nose"
+  },
+  {
+    "bn": "শূকরটি খামারে থাকে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The pig lives in the farm.",
+    "status": "ai-translated",
+    "w": "pig"
+  },
+  {
+    "bn": "ভেড়াটি সারাদিন ঘাস খায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The sheep eats grass all day.",
+    "status": "ai-translated",
+    "w": "sheep"
+  },
+  {
+    "bn": "আপনার কাঁধে ব্যাগটি বহন করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Carry the bag on your shoulder.",
+    "status": "ai-translated",
+    "w": "shoulder"
+  },
+  {
+    "bn": "পরিষ্কার পানি দিয়ে আপনার ত্বক ধুয়ে নিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Wash your skin with clean water.",
+    "status": "ai-translated",
+    "w": "skin"
+  },
+  {
+    "bn": "সাপটিকে স্পর্শ কোরো না।",
+    "checkedAt": "2026-12-12",
+    "ex": "Do not touch the snake.",
+    "status": "ai-translated",
+    "w": "snake"
+  },
+  {
+    "bn": "আজ আমার পেট ব্যথা করছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My stomach hurts today.",
+    "status": "ai-translated",
+    "w": "stomach"
+  },
+  {
+    "bn": "আমার জুতোটি আমার পায়ের আঙুলে ব্যথা দিচ্ছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My shoe hurts my toe.",
+    "status": "ai-translated",
+    "w": "toe"
+  },
+  {
+    "bn": "জিহ্বা আমাদের খাবার স্বাদ নিতে সাহায্য করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The tongue helps us to taste food.",
+    "status": "ai-translated",
+    "w": "tongue"
+  },
+  {
+    "bn": "প্রতিদিন সকালে আপনার দাঁত ব্রাশ করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Brush your teeth every morning.",
+    "status": "ai-translated",
+    "w": "tooth"
+  }
+]
