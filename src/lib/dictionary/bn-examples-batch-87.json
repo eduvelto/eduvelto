@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি ব্যাংকে আমার টাকা রাখি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I keep my money in the bank.",
+    "status": "ai-translated",
+    "w": "bank"
+  },
+  {
+    "bn": "সেতুটি নদীর ওপর দিয়ে গেছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The bridge goes over the river.",
+    "status": "ai-translated",
+    "w": "bridge"
+  },
+  {
+    "bn": "কালো মেঘ বৃষ্টি নিয়ে আসে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Dark clouds bring rain.",
+    "status": "ai-translated",
+    "w": "cloud"
+  },
+  {
+    "bn": "বাংলাদেশ আমার দেশ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Bangladesh is my country.",
+    "status": "ai-translated",
+    "w": "country"
+  },
+  {
+    "bn": "আমার মায়ের একটি ফুলের বাগান আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My mother has a flower garden.",
+    "status": "ai-translated",
+    "w": "garden"
+  },
+  {
+    "bn": "আমরা একটি ছোট পাহাড়ে উঠলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We climbed a small hill.",
+    "status": "ai-translated",
+    "w": "hill"
+  },
+  {
+    "bn": "অসুস্থ লোকটি হাসপাতালে গিয়েছিল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The sick man went to the hospital.",
+    "status": "ai-translated",
+    "w": "hospital"
+  },
+  {
+    "bn": "আমরা গতকাল হ্রদে সাঁতার কেটেছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We swam in the lake yesterday.",
+    "status": "ai-translated",
+    "w": "lake"
+  },
+  {
+    "bn": "আমি প্রতিদিন সকালে বাজারে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I go to the market every morning.",
+    "status": "ai-translated",
+    "w": "market"
+  },
+  {
+    "bn": "আজ রাতে চাঁদ খুব উজ্জ্বল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The moon is very bright tonight.",
+    "status": "ai-translated",
+    "w": "moon"
+  },
+  {
+    "bn": "হিমালয় সবচেয়ে উঁচু পর্বতমালা।",
+    "checkedAt": "2026-12-12",
+    "ex": "The Himalayas are the highest mountains.",
+    "status": "ai-translated",
+    "w": "mountain"
+  },
+  {
+    "bn": "প্রশান্ত মহাসাগর সবচেয়ে বড় মহাসাগর।",
+    "checkedAt": "2026-12-12",
+    "ex": "The Pacific is the largest ocean.",
+    "status": "ai-translated",
+    "w": "ocean"
+  },
+  {
+    "bn": "শিশুরা পার্কে খেলাধুলা করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Children play in the park.",
+    "status": "ai-translated",
+    "w": "park"
+  },
+  {
+    "bn": "পুকুরে অনেক মাছ আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "There are many fish in the pond.",
+    "status": "ai-translated",
+    "w": "pond"
+  },
+  {
+    "bn": "ফসলের জন্য আমাদের বৃষ্টি দরকার।",
+    "checkedAt": "2026-12-12",
+    "ex": "We need rain for the crops.",
+    "status": "ai-translated",
+    "w": "rain"
+  },
+  {
+    "bn": "পদ্মা একটি বড় নদী।",
+    "checkedAt": "2026-12-12",
+    "ex": "The Padma is a big river.",
+    "status": "ai-translated",
+    "w": "river"
+  },
+  {
+    "bn": "শহরে যাওয়ার রাস্তাটি খুব দীর্ঘ।",
+    "checkedAt": "2026-12-12",
+    "ex": "The road to the town is very long.",
+    "status": "ai-translated",
+    "w": "road"
+  },
+  {
+    "bn": "আমরা কক্সবাজারে সমুদ্রে গিয়েছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We went to the sea at Cox's Bazar.",
+    "status": "ai-translated",
+    "w": "sea"
+  },
+  {
+    "bn": "বাংলাদেশের ছয়টি ঋতু রয়েছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Bangladesh has six seasons.",
+    "status": "ai-translated",
+    "w": "season"
+  },
+  {
+    "bn": "আজ আকাশ নীল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The sky is blue today.",
+    "status": "ai-translated",
+    "w": "sky"
+  },
+  {
+    "bn": "শীতকালে বরফ পাহাড়গুলোকে ঢেকে রাখে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Snow covers the hills in winter.",
+    "status": "ai-translated",
+    "w": "snow"
+  },
+  {
+    "bn": "আমি আজ রাতে অনেক তারা দেখতে পাচ্ছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I can see many stars tonight.",
+    "status": "ai-translated",
+    "w": "star"
+  },
+  {
+    "bn": "আমরা জিনিসপত্র কিনতে শহরে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We go to the town to buy things.",
+    "status": "ai-translated",
+    "w": "town"
+  },
+  {
+    "bn": "গাছ আমাদের ছায়া ও ফল দেয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The tree gives us shade and fruit.",
+    "status": "ai-translated",
+    "w": "tree"
+  },
+  {
+    "bn": "আমি একটি ছোট গ্রামে বাস করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I live in a small village.",
+    "status": "ai-translated",
+    "w": "village"
+  }
+]

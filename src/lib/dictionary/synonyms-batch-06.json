@@ -1,0 +1,261 @@
+[
+  {
+    "w": "bank",
+    "synonyms": [
+      "financial institution"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "bridge",
+    "synonyms": [
+      "river crossing"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "cloud",
+    "synonyms": [
+      "mass of vapour"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "country",
+    "synonyms": [
+      "nation"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "garden",
+    "synonyms": [
+      "cultivated plot"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "hill",
+    "synonyms": [
+      "mound",
+      "knoll"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "hospital",
+    "synonyms": [
+      "medical center",
+      "infirmary"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "lake",
+    "synonyms": [
+      "body of fresh water"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "market",
+    "synonyms": [
+      "marketplace",
+      "bazaar"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "moon",
+    "synonyms": [
+      "earth's satellite"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "mountain",
+    "synonyms": [
+      "peak",
+      "mount"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "ocean",
+    "synonyms": [
+      "sea"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "park",
+    "synonyms": [
+      "public garden",
+      "recreation ground"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "pond",
+    "synonyms": [
+      "pool"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "rain",
+    "synonyms": [
+      "rainfall",
+      "precipitation"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "river",
+    "synonyms": [
+      "watercourse"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "road",
+    "synonyms": [
+      "street",
+      "route"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "sea",
+    "synonyms": [
+      "ocean",
+      "salt water"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "season",
+    "synonyms": [
+      "time of year"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "sky",
+    "synonyms": [
+      "firmament"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "snow",
+    "synonyms": [
+      "frozen water"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "star",
+    "synonyms": [
+      "bright point in the sky"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "town",
+    "synonyms": [
+      "urban area",
+      "small city"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "tree",
+    "synonyms": [
+      "tall plant"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  },
+  {
+    "w": "village",
+    "synonyms": [
+      "small rural community"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
+    "checkedAt": "2026-12-12"
+  }
+]
