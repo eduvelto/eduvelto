@@ -103,8 +103,10 @@ import { CLASS_LEVELS } from '../lib/classLevels';
 // figures (ChatGPT's inventions): 550 lessons, 1,100 words, 9,850+
 // questions — they must never appear on this page.
 import { QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
-import { PUBLIC_GUIDE_META, type PublicGuideCategory } from '../lib/publicGuideMeta';
-import { newsPath, newsSorted } from '../lib/news';
+// Perf (12 Dec 2026): slim homepage rows only — full news/guide
+// data (168 KB + 137 KB) stays in lazy routes, out of entry bundle.
+import { HOME_GUIDES, HOME_NEWS } from '../lib/homeSlim';
+import type { PublicGuideCategory } from '../lib/publicGuideMeta';
 import { GAMES } from '../lib/games';
 // Homepage games allow-list (5 Dec 2026 redesign, owner-verified
 // Gemini audit): only these 4 brain games on the homepage —
@@ -832,7 +834,7 @@ export default function HomePage() {
         to: `/opportunities/${o.docId}`,
       });
     }
-    for (const g of PUBLIC_GUIDE_META) {
+    for (const g of HOME_GUIDES) {
       if (!g.updatedAt) continue;
       const millis = Date.parse(g.updatedAt);
       if (Number.isNaN(millis)) continue;
@@ -1247,10 +1249,8 @@ export default function HomePage() {
             <Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link>
           </div>
           <div className="ev-home-news">
-            {newsSorted()
-              .slice(0, 4)
-              .map((n) => (
-                <Link key={n.slug} to={newsPath(n.slug)} className="ev-home-news-item">
+            {HOME_NEWS.map((n) => (
+                <Link key={n.slug} to={`/news/${n.slug}`} className="ev-home-news-item">
                   <span className="ev-home-news-cat">{t({ bn: n.categoryBn, en: n.categoryEn })}</span>
                   <span className="ev-home-news-title">{t({ bn: n.headlineBn, en: n.headlineEn })}</span>
                   <span className="ev-home-news-summary">{t({ bn: n.summaryBn, en: n.summaryEn })}</span>
