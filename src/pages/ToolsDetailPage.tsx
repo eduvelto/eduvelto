@@ -23,7 +23,7 @@
 // detail page renders it in place of the coming-soon box. Do NOT
 // build Phase-2 tool UIs here; they come in a later step.
 
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import type { CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -49,6 +49,7 @@ import { GeneratedToolPage } from './tools/GeneratedToolPage';
 import { generatedToolBySlug } from '../lib/tools/specs/index';
 import { ToolPageHeader, ToolPageSections, ToolGuideCards, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
 import { TOOL_COMPONENTS } from './tools/toolComponents';
+import { recordRecentTool } from '../lib/recentTools';
 // Re-exported so existing importers (embed.test.tsx) keep working;
 // EmbedToolPage imports the registry from ./tools/toolComponents.
 export { TOOL_COMPONENTS };
@@ -100,6 +101,11 @@ function ToolLoadingFallback({ name }: { name: string }) {
 export default function ToolsDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
+  // Recent tools (12 Dec 2026): remember this visit in the
+  // visitor's own browser for the tools-hub "recent" row.
+  useEffect(() => {
+    if (slug) recordRecentTool(resolveToolSlug(slug));
+  }, [slug]);
   // Slug aliases (6 Dec 2026, TOOL_SLUG_ALIASES): an aliased slug
   // redirects to its canonical tool URL BEFORE the lookup — the
   // tool stays findable under the name the owner asked for
@@ -217,11 +223,20 @@ export default function ToolsDetailPage() {
       {/* Share / copy-link (28 Nov 2026): one shared button on every
           tool page — native share sheet where available, otherwise
           copies the canonical tool URL. */}
-      <div style={{ margin: '4px 0 16px' }}>
+      <div style={{ margin: '4px 0 16px', display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center' }}>
         <ShareButton
           url={`${SITE_URL}/${lang}/tools/${meta.slug}`}
           title={tm.title}
         />
+        {/* Bug report (12 Dec 2026 audit): plain mailto to the
+            published contact address, prefilled with the tool —
+            no backend, no account, works for every visitor. */}
+        <a
+          href={`mailto:ahmmizan23@gmail.com?subject=${encodeURIComponent(`Eduvelto tool problem: ${meta.slug}`)}&body=${encodeURIComponent(`Tool: ${SITE_URL}/${lang}/tools/${meta.slug}\nProblem: `)}`}
+          style={{ color: 'var(--teal-text)', fontWeight: 700, fontSize: 14 }}
+        >
+          {t({ bn: 'সমস্যা জানান', en: 'Report a problem' })}
+        </a>
       </div>
       {/* ev-tool-shell (5 Dec 2026): the shared tool shell — the
           drop-zone styling for file inputs (see index.css) and the

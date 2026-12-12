@@ -611,6 +611,27 @@ export default function HeaderNav() {
     setOpenMenu(null);
   }, [location.pathname]);
 
+  // Ctrl/Cmd+K focuses the visible header search (12 Dec 2026
+  // audit). The desktop and mobile search inputs share the
+  // .ev-search-input class; CSS shows exactly one per viewport.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const inputs = document.querySelectorAll<HTMLInputElement>('.ev-search-input');
+        for (const input of inputs) {
+          if (input.offsetParent !== null) {
+            e.preventDefault();
+            input.focus();
+            input.select();
+            break;
+          }
+        }
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
   // Close dropdowns on Escape / outside click.
   useEffect(() => {
     if (!openMenu) return;

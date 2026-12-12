@@ -19,7 +19,7 @@
 // function-matching picture (ToolIcon, src/components/ToolIcon.tsx)
 // on a gradient 3D-style tile — never a letter.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
@@ -28,6 +28,7 @@ import { TOOLS_META, TOOL_CATEGORY_META } from '../lib/toolsMeta';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolDisplayName } from './tools/toolPageShell';
 import { langUrl } from '../lib/langRouting';
+import { readRecentTools } from '../lib/recentTools';
 
 // Category order follows the order in toolsMeta.ts (10 categories
 // x 10 tools + 5 video/music tools).
@@ -47,6 +48,15 @@ export default function ToolsHubPage() {
   const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
+  // Recent tools (12 Dec 2026): read after mount (browser-only
+  // storage, so SSR/prerender stays identical for everyone).
+  const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
+  useEffect(() => {
+    setRecentSlugs(readRecentTools());
+  }, []);
+  const recentTools = recentSlugs
+    .map((slug) => TOOLS_META.find((tool) => tool.slug === slug))
+    .filter((tool): tool is (typeof TOOLS_META)[number] => Boolean(tool));
 
   // Client-side filter over the same TOOLS_META list, matching the
   // title + description in the current language. Phased 8-language
@@ -148,6 +158,27 @@ export default function ToolsHubPage() {
           </p>
         )}
       </div>
+
+      {q === '' && recentTools.length > 0 && (
+        <section aria-labelledby="tools-recent">
+          <h2 id="tools-recent" style={{ fontFamily: 'var(--font-head)', fontSize: 20, color: 'var(--heading)', margin: '28px 0 10px' }}>
+            {t({ bn: 'সাম্প্রতিক ব্যবহৃত টুল', en: 'Recently used tools' })}
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {recentTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                to={langUrl(`/tools/${tool.slug}`, lang)}
+                className="ev-card tools-hub-card"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--heading)', minHeight: 44, padding: '10px 14px' }}
+              >
+                <ToolIcon slug={tool.slug} category={tool.category} size={28} />
+                <strong style={{ fontSize: 15, fontFamily: 'var(--font-head)' }}>{toolDisplayName(tool)}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {sections.length === 0 ? (
         <p style={{ color: 'var(--muted)', fontSize: 16, margin: '28px 2px', textAlign: 'center' }}>

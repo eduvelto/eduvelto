@@ -1,0 +1,29 @@
+# Eduvelto
+
+> Eduvelto is a free online education platform for students in Bangladesh — books and lessons, exam and admission preparation, an English–Bangla dictionary, education news, and free online tools (PDF, image, calculators) that run in the browser.
+
+## Main sections
+
+- [Home](https://eduvelto.com/bn): Bangla homepage (English: https://eduvelto.com/en)
+- [Library](https://eduvelto.com/bn/library): NCTB books, lessons and practice questions by class
+- [English Course](https://eduvelto.com/bn/english-course): Eduvelto Speak spoken-English course
+- [Dictionary](https://eduvelto.com/bn/dictionary): English words with Bangla meanings, pronunciation and examples
+- [Job Preparation](https://eduvelto.com/bn/jobs): BCS, bank, primary teacher and NTRCA preparation
+- [Admission Preparation](https://eduvelto.com/bn/admissions): university, medical and engineering admission preparation
+- [Question Maker](https://eduvelto.com/bn/question-maker): build exam question papers
+- [Free Online Tools](https://eduvelto.com/bn/tools): PDF, image, calculator and everyday tools
+- [Education News](https://eduvelto.com/bn/news): education news with sources and dates
+- [Verified Answers](https://eduvelto.com/bn/verified-answers): answers with official sources
+
+## About
+
+- [About Eduvelto](https://eduvelto.com/bn/about)
+- [Contact](https://eduvelto.com/bn/contact)
+- [Privacy Policy](https://eduvelto.com/bn/privacy-policy)
+- [Terms](https://eduvelto.com/bn/terms)
+
+## Notes
+
+- Core learning content is free. A digital store sells question-bank PDFs separately.
+- Tool computation happens in the visitor's browser; uploaded files are not sent to a server for the browser tools.
+- Sitemap: https://eduvelto.com/sitemap.xml

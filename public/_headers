@@ -1,6 +1,16 @@
 # Cloudflare Pages headers (P0-1 + small-items cache fix).
-# firebase.json headers do NOT apply on Pages — this file is the live one.
-# Values mirror firebase.json (which is dead config for production).
+# Security headers (12 Dec 2026 audit): safe set only — NO
+# X-Frame-Options/frame-ancestors (the /embed/:slug tool pages must
+# stay frameable by other sites) and NO CSP yet (AdSense/Firebase/
+# Fonts origins need a tested report-only pass first).
+# Permissions-Policy keeps camera/microphone/display-capture/
+# geolocation available to this origin only (scanner, QR reader,
+# voice/screen recorder, location tools) and denies them to embeds.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 # Hashed Vite assets are content-addressed, so 1y + immutable is safe.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
