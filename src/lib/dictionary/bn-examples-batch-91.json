@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "ভালুকটি ঠান্ডা বনে বাস করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The bear lives in the cold forest.",
+    "status": "ai-translated",
+    "w": "bear"
+  },
+  {
+    "bn": "আমার বাবার একটি ছোট ব্যবসা আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My father has a small business.",
+    "status": "ai-translated",
+    "w": "business"
+  },
+  {
+    "bn": "খরগোশ গাজর খেতে পছন্দ করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Rabbits like to eat carrots.",
+    "status": "ai-translated",
+    "w": "carrot"
+  },
+  {
+    "bn": "আমার মা ভাত ও মাছ রান্না করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "My mother cooks rice and fish.",
+    "status": "ai-translated",
+    "w": "cook"
+  },
+  {
+    "bn": "তারা উৎসবে নাচে।",
+    "checkedAt": "2026-12-12",
+    "ex": "They dance at the festival.",
+    "status": "ai-translated",
+    "w": "dance"
+  },
+  {
+    "bn": "শিশুটি একটি পাখির ছবি আঁকে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The child draws a picture of a bird.",
+    "status": "ai-translated",
+    "w": "draw"
+  },
+  {
+    "bn": "চালক সাবধানে বাসটি চালান।",
+    "checkedAt": "2026-12-12",
+    "ex": "The driver drives the bus carefully.",
+    "status": "ai-translated",
+    "w": "driver"
+  },
+  {
+    "bn": "কৃষক মাঠে ধান চাষ করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The farmer grows rice in the field.",
+    "status": "ai-translated",
+    "w": "farmer"
+  },
+  {
+    "bn": "শহরে তার একটি ভালো চাকরি আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "He has a good job in the city.",
+    "status": "ai-translated",
+    "w": "job"
+  },
+  {
+    "bn": "চায়ের মধ্যে লেবু দাও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Add lemon to the tea.",
+    "status": "ai-translated",
+    "w": "lemon"
+  },
+  {
+    "bn": "ইঁদুরটি গুদামের চাল খাচ্ছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The mouse eats the rice in the store.",
+    "status": "ai-translated",
+    "w": "mouse"
+  },
+  {
+    "bn": "নার্সটি ডাক্তারকে সাহায্য করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The nurse helps the doctor.",
+    "status": "ai-translated",
+    "w": "nurse"
+  },
+  {
+    "bn": "তরকারির জন্য পেঁয়াজ কাটুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Cut the onion for the curry.",
+    "status": "ai-translated",
+    "w": "onion"
+  },
+  {
+    "bn": "আমি একটি কমলা খেতে পছন্দ করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I like to eat an orange.",
+    "status": "ai-translated",
+    "w": "orange"
+  },
+  {
+    "bn": "পুলিশ বিপদে পড়া মানুষকে সাহায্য করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The police help people in danger.",
+    "status": "ai-translated",
+    "w": "police"
+  },
+  {
+    "bn": "আমরা ভাতের সাথে আলু খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We eat potato with rice.",
+    "status": "ai-translated",
+    "w": "potato"
+  },
+  {
+    "bn": "আমি প্রতি রাতে একটি বই পড়ি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I read a book every night.",
+    "status": "ai-translated",
+    "w": "read"
+  },
+  {
+    "bn": "আমি বাইসাইকেল চালিয়ে স্কুলে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I ride my bicycle to school.",
+    "status": "ai-translated",
+    "w": "ride"
+  },
+  {
+    "bn": "আমি প্রতি মাসে টাকা সঞ্চয় করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I save money every month.",
+    "status": "ai-translated",
+    "w": "save"
+  },
+  {
+    "bn": "সে একটি মিষ্টি গান গায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "She sings a sweet song.",
+    "status": "ai-translated",
+    "w": "sing"
+  },
+  {
+    "bn": "তোমার সব টাকা খরচ করো না।",
+    "checkedAt": "2026-12-12",
+    "ex": "Do not spend all your money.",
+    "status": "ai-translated",
+    "w": "spend"
+  },
+  {
+    "bn": "দয়া করে মেঝেটি ঝাড়ু দাও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please sweep the floor.",
+    "status": "ai-translated",
+    "w": "sweep"
+  },
+  {
+    "bn": "আমি প্রতিদিন পুকুরে সাঁতার কাটি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I swim in the pond every day.",
+    "status": "ai-translated",
+    "w": "swim"
+  },
+  {
+    "bn": "টমেটো তরকারিকে সুস্বাদু করে তোলে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Tomato makes the curry tasty.",
+    "status": "ai-translated",
+    "w": "tomato"
+  },
+  {
+    "bn": "খাওয়ার আগে তোমার হাত ধুয়ে ফেলো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Wash your hands before you eat.",
+    "status": "ai-translated",
+    "w": "wash"
+  }
+]
