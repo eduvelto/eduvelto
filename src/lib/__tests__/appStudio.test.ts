@@ -8,7 +8,11 @@ import {
   canRedo,
   canUndo,
   clearStudioDraft,
+  chartToText,
+  createChartLayer,
   createDesign,
+  createDrawLayer,
+  createTableLayer,
   createHistory,
   createImageLayer,
   createShapeLayer,
@@ -23,6 +27,8 @@ import {
   hitTestLayer,
   loadStudioDraft,
   moveLayer,
+  parseChartText,
+  parseTableText,
   pushHistory,
   redoHistory,
   removeLayer,
@@ -34,6 +40,7 @@ import {
   STUDIO_SIZES,
   studioExportFileName,
   studioImageFilterString,
+  tableToText,
   undoHistory,
   updateLayer,
   wrapText,
@@ -406,8 +413,8 @@ describe('Studio multi-size fit (pure)', () => {
 });
 
 describe('Studio templates', () => {
-  it('ships 12 valid templates, each round-tripping through serialise', () => {
-    expect(STUDIO_TEMPLATES).toHaveLength(12);
+  it('ships 24 valid templates, each round-tripping through serialise', () => {
+    expect(STUDIO_TEMPLATES).toHaveLength(24);
     expect(STUDIO_TEMPLATES.map((t) => t.id)).toEqual([
       'exam-notice',
       'edu-fest',
@@ -421,6 +428,18 @@ describe('Studio templates', () => {
       'book-cover',
       'eid-poster',
       'coaching-banner',
+      'ramadan-greeting',
+      'pohela-boishakh',
+      'independence-day',
+      'victory-day',
+      'teachers-day',
+      'sale-offer',
+      'new-course',
+      'webinar-invite',
+      'certificate',
+      'class-routine',
+      'marks-chart',
+      'result-sheet',
     ]);
     for (const t of STUDIO_TEMPLATES) {
       expect(t.design.layers.length).toBeGreaterThan(0);
@@ -443,6 +462,43 @@ describe('Studio templates', () => {
       // A background fill happened (solid rect or gradient rect).
       expect(ctx.fillRect).toHaveBeenCalled();
     }
+  });
+});
+
+describe('Studio draw/table/chart layers (D12)', () => {
+  it('draw layer normalises points into its bounding box', () => {
+    const l = createDrawLayer([{ x: 100, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 400 }], '#ff0000', 10);
+    expect([l.x, l.y, l.w, l.h]).toEqual([100, 200, 200, 200]);
+    expect(l.points).toEqual([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }]);
+    const dot = createDrawLayer([{ x: 50, y: 50 }]);
+    expect(dot.w).toBeGreaterThanOrEqual(8);
+  });
+
+  it('table/chart text round-trips and ragged input is padded', () => {
+    expect(parseTableText('A | B\n1')).toEqual([['A', 'B'], ['1', '']]);
+    expect(tableToText([['A', 'B'], ['1', '2']])).toBe('A | B\n1 | 2');
+    expect(parseTableText('')).toEqual([['']]);
+    expect(parseChartText('English: 78\nMaths 92\nno number')).toEqual([
+      { label: 'English', value: 78 },
+      { label: 'Maths', value: 92 },
+    ]);
+    expect(chartToText([{ label: 'ICT', value: 95 }])).toBe('ICT: 95');
+    expect(parseChartText('')).toEqual([{ label: 'Item', value: 0 }]);
+  });
+
+  it('draw/table/chart layers render and survive serialise round-trip', () => {
+    const d = createDesign();
+    d.layers = [
+      createDrawLayer([{ x: 10, y: 10 }, { x: 200, y: 150 }]),
+      createTableLayer(),
+      createChartLayer(),
+    ];
+    const ctx = stubCtx();
+    expect(() => renderDesign(ctx as unknown as CanvasRenderingContext2D, d, 1)).not.toThrow();
+    expect(ctx.stroke).toHaveBeenCalled();
+    expect(ctx.fillText).toHaveBeenCalled();
+    const back = deserialiseDesign(serialiseDesign(d));
+    expect(back?.layers.map((l) => l.kind)).toEqual(['draw', 'table', 'chart']);
   });
 });
 

@@ -3,14 +3,16 @@
 // notice, result celebration, job circular, book cover, Eid poster
 // and coaching banner).
 //
-// 12 templates as editable layer JSON — real Design objects, no image
+// 24 templates as editable layer JSON — real Design objects, no image
 // assets, so every layer stays editable after loading. Template text
 // is design content (user-editable), not UI copy.
 
 import {
+  createChartLayer,
   createDesign,
   createShapeLayer,
   createStickerLayer,
+  createTableLayer,
   createTextLayer,
   type StudioDesign,
 } from './appStudio';
@@ -237,6 +239,162 @@ function coachingBanner(): StudioDesign {
   return d;
 }
 
+// ---- Batch 2 (12 Dec 2026, audit D2): 12 → 24 templates, incl. the
+// first table/chart templates. Same editable-layer format. ----
+
+function genericPoster(
+  name: string,
+  bg: StudioDesign['background'],
+  kicker: string,
+  title: string,
+  sub: string,
+  body: string,
+  footer: string,
+  accent = '#fbbf24',
+): StudioDesign {
+  const d = createDesign(name, { w: 1080, h: 1350, label: 'Poster' });
+  d.background = bg;
+  d.layers = [
+    createTextLayer({ text: kicker, x: 90, y: 150, w: 900, h: 56, size: 42, color: accent, bold: true, align: 'center', font: 'Montserrat' }),
+    createTextLayer({ text: title, x: 90, y: 240, w: 900, h: 220, size: 96, color: '#ffffff', bold: true, align: 'center', font: 'Poppins', lineHeight: 1.15 }),
+    createShapeLayer('rect', { x: 460, y: 500, w: 160, h: 8, fill: accent }),
+    createTextLayer({ text: sub, x: 90, y: 560, w: 900, h: 60, size: 42, color: '#ffffff', bold: true, align: 'center', font: 'Hind Siliguri' }),
+    createTextLayer({ text: body, x: 110, y: 660, w: 860, h: 200, size: 38, color: '#e2e8f0', bold: false, align: 'center', font: 'Hind Siliguri', lineHeight: 1.5 }),
+    createTextLayer({ text: footer, x: 90, y: 1180, w: 900, h: 50, size: 34, color: '#cbd5e1', bold: false, align: 'center', font: 'Inter' }),
+  ];
+  return d;
+}
+
+function ramadanGreeting(): StudioDesign {
+  return genericPoster('Ramadan Greeting', { type: 'gradient', from: '#1e293b', to: '#2563eb' },
+    'EDUVELTO', 'Ramadan Mubarak', 'রমজান মোবারক',
+    'May this holy month bring peace, patience and blessings to you and your family.',
+    'With love, from Eduvelto');
+}
+
+function pohelaBoishakh(): StudioDesign {
+  return genericPoster('Pohela Boishakh', { type: 'gradient', from: '#b3261e', to: '#7c3aed' },
+    'EDUVELTO', 'Shubho Noboborsho', 'শুভ নববর্ষ ১৪৩৩',
+    'A new year, a new beginning — learn something new every day.',
+    'With love, from Eduvelto', '#ffffff');
+}
+
+function independenceDay(): StudioDesign {
+  return genericPoster('Independence Day', { type: 'gradient', from: '#14532d', to: '#1e293b' },
+    '26 MARCH', 'Independence Day', 'মহান স্বাধীনতা দিবস',
+    'Honouring the heroes whose sacrifice gave us a free Bangladesh.',
+    'Eduvelto • eduvelto.com', '#f87171');
+}
+
+function victoryDay(): StudioDesign {
+  return genericPoster('Victory Day', { type: 'gradient', from: '#14532d', to: '#7c3aed' },
+    '16 DECEMBER', 'Victory Day', 'মহান বিজয় দিবস',
+    'Celebrating the victory of 1971 — a nation born of courage and sacrifice.',
+    'Eduvelto • eduvelto.com', '#f87171');
+}
+
+function teachersDay(): StudioDesign {
+  return genericPoster("Teacher's Day Card", { type: 'gradient', from: '#2563eb', to: '#7c3aed' },
+    'THANK YOU', "Happy Teacher's Day", 'শিক্ষক দিবসের শুভেচ্ছা',
+    'For every lesson, every encouragement, and every door you opened — thank you, teacher.',
+    'With gratitude, from your students');
+}
+
+function saleOffer(): StudioDesign {
+  return genericPoster('Sale Offer Poster', { type: 'gradient', from: '#7c3aed', to: '#ec4899' },
+    'LIMITED TIME', '50% OFF', 'On All Courses',
+    'Enrol this week and save half. Free model exam included with every course.',
+    'eduvelto.com • Offer ends soon', '#ffffff');
+}
+
+function newCourse(): StudioDesign {
+  return genericPoster('New Course Launch', { type: 'gradient', from: '#1e293b', to: '#2563eb' },
+    'NEW COURSE', 'Spoken English', 'For SSC & HSC Students',
+    'Speak with confidence in 30 days — daily practice, live feedback and a certificate.',
+    'Enrol now at eduvelto.com');
+}
+
+function webinarInvite(): StudioDesign {
+  return genericPoster('Webinar Invitation', { type: 'gradient', from: '#2563eb', to: '#1e293b' },
+    'FREE WEBINAR', 'Exam Success Secrets', 'Live Online Session',
+    'How to revise smart, manage time in the exam hall and score your best. Bring your questions!',
+    'Saturday 8:00 PM • eduvelto.com');
+}
+
+function certificate(): StudioDesign {
+  const d = createDesign('Certificate', { w: 1200, h: 628, label: 'Banner' });
+  d.background = { type: 'solid', color: '#ffffff' };
+  d.layers = [
+    createShapeLayer('rect', { x: 36, y: 36, w: 1128, h: 6, fill: '#d9a441' }),
+    createShapeLayer('rect', { x: 36, y: 586, w: 1128, h: 6, fill: '#d9a441' }),
+    createTextLayer({ text: 'CERTIFICATE OF ACHIEVEMENT', x: 100, y: 80, w: 1000, h: 70, size: 56, color: '#1e293b', bold: true, align: 'center', font: 'Playfair Display' }),
+    createTextLayer({ text: 'This certificate is proudly presented to', x: 100, y: 180, w: 1000, h: 44, size: 32, color: '#64748b', bold: false, align: 'center', font: 'Inter' }),
+    createTextLayer({ text: 'Your Name Here', x: 100, y: 240, w: 1000, h: 90, size: 72, color: '#2563eb', bold: true, align: 'center', font: 'Pacifico' }),
+    createShapeLayer('rect', { x: 400, y: 350, w: 400, h: 4, fill: '#d9a441' }),
+    createTextLayer({ text: 'For outstanding performance in the Eduvelto Quiz Championship 2026.', x: 150, y: 380, w: 900, h: 80, size: 30, color: '#334155', bold: false, align: 'center', font: 'Hind Siliguri', lineHeight: 1.4 }),
+    createTextLayer({ text: 'Eduvelto • eduvelto.com', x: 100, y: 510, w: 1000, h: 40, size: 28, color: '#64748b', bold: false, align: 'center', font: 'Inter' }),
+  ];
+  return d;
+}
+
+function classRoutine(): StudioDesign {
+  const d = createDesign('Class Routine', { w: 1080, h: 1350, label: 'Poster' });
+  d.background = { type: 'solid', color: '#ffffff' };
+  d.layers = [
+    createShapeLayer('rect', { x: 0, y: 0, w: 1080, h: 240, fill: '#2563eb' }),
+    createTextLayer({ text: 'CLASS ROUTINE', x: 80, y: 70, w: 920, h: 110, size: 88, color: '#ffffff', bold: true, align: 'center', font: 'Montserrat' }),
+    createTableLayer({
+      x: 70, y: 320, w: 940, h: 640, fontSize: 38,
+      rows: [
+        ['Day', 'Subject', 'Time'],
+        ['Saturday', 'English', '4:00 PM'],
+        ['Sunday', 'Maths', '4:00 PM'],
+        ['Monday', 'Science', '4:00 PM'],
+        ['Tuesday', 'Bangla', '4:00 PM'],
+        ['Wednesday', 'ICT', '4:00 PM'],
+        ['Thursday', 'Revision', '4:00 PM'],
+      ],
+    }),
+    createTextLayer({ text: 'Friday: weekly test • eduvelto.com', x: 80, y: 1080, w: 920, h: 56, size: 36, color: '#64748b', bold: false, align: 'center', font: 'Inter' }),
+  ];
+  return d;
+}
+
+function marksChart(): StudioDesign {
+  const d = createDesign('Marks Chart', { w: 1080, h: 1350, label: 'Poster' });
+  d.background = { type: 'solid', color: '#ffffff' };
+  d.layers = [
+    createTextLayer({ text: 'MY MARKS', x: 80, y: 90, w: 920, h: 110, size: 88, color: '#1e293b', bold: true, align: 'center', font: 'Montserrat' }),
+    createTextLayer({ text: 'Model Test — December 2026', x: 80, y: 220, w: 920, h: 56, size: 40, color: '#2563eb', bold: true, align: 'center', font: 'Hind Siliguri' }),
+    createChartLayer({ x: 90, y: 380, w: 900, h: 680 }),
+    createTextLayer({ text: 'Keep going — every mark counts! • eduvelto.com', x: 80, y: 1180, w: 920, h: 56, size: 34, color: '#64748b', bold: false, align: 'center', font: 'Inter' }),
+  ];
+  return d;
+}
+
+function resultSheet(): StudioDesign {
+  const d = createDesign('Result Sheet', { w: 1080, h: 1350, label: 'Poster' });
+  d.background = { type: 'solid', color: '#ffffff' };
+  d.layers = [
+    createShapeLayer('rect', { x: 0, y: 0, w: 1080, h: 240, fill: '#1e293b' }),
+    createTextLayer({ text: 'RESULT SHEET', x: 80, y: 70, w: 920, h: 110, size: 88, color: '#ffffff', bold: true, align: 'center', font: 'Montserrat' }),
+    createTableLayer({
+      x: 70, y: 320, w: 940, h: 640, fontSize: 38, headerColor: '#1e293b',
+      rows: [
+        ['Subject', 'Marks', 'Grade'],
+        ['Bangla', '85', 'A+'],
+        ['English', '78', 'A'],
+        ['Maths', '92', 'A+'],
+        ['Science', '88', 'A+'],
+        ['ICT', '95', 'A+'],
+        ['Total', '438', 'GPA 5.00'],
+      ],
+    }),
+    createTextLayer({ text: 'Congratulations! • eduvelto.com', x: 80, y: 1080, w: 920, h: 56, size: 36, color: '#64748b', bold: false, align: 'center', font: 'Inter' }),
+  ];
+  return d;
+}
+
 export const STUDIO_TEMPLATES: StudioTemplate[] = [
   { id: 'exam-notice', name: 'Exam Notice Poster', about: 'Blue header, date and venue lines.', design: examNotice() },
   { id: 'edu-fest', name: 'Education Festival Poster', about: 'Gradient poster with a Join Now button.', design: eduFest() },
@@ -250,6 +408,18 @@ export const STUDIO_TEMPLATES: StudioTemplate[] = [
   { id: 'book-cover', name: 'Book Cover', about: 'Dark cover with title and author lines.', design: bookCover() },
   { id: 'eid-poster', name: 'Eid Poster', about: 'Festival poster — Eid Mubarak in English and Bangla.', design: eidPoster() },
   { id: 'coaching-banner', name: 'Coaching Banner', about: 'Wide banner — admission open with an offer badge.', design: coachingBanner() },
+  { id: 'ramadan-greeting', name: 'Ramadan Greeting', about: 'Ramadan Mubarak poster in English and Bangla.', design: ramadanGreeting() },
+  { id: 'pohela-boishakh', name: 'Pohela Boishakh', about: 'Bengali New Year greeting poster.', design: pohelaBoishakh() },
+  { id: 'independence-day', name: 'Independence Day', about: '26 March poster, green and red.', design: independenceDay() },
+  { id: 'victory-day', name: 'Victory Day', about: '16 December poster, green and red.', design: victoryDay() },
+  { id: 'teachers-day', name: "Teacher's Day Card", about: 'Thank-you card for a teacher.', design: teachersDay() },
+  { id: 'sale-offer', name: 'Sale Offer Poster', about: 'Big discount offer poster.', design: saleOffer() },
+  { id: 'new-course', name: 'New Course Launch', about: 'Announce a new course with a headline.', design: newCourse() },
+  { id: 'webinar-invite', name: 'Webinar Invitation', about: 'Free live session invitation.', design: webinarInvite() },
+  { id: 'certificate', name: 'Certificate', about: 'Wide achievement certificate with a name line.', design: certificate() },
+  { id: 'class-routine', name: 'Class Routine', about: 'Weekly routine with an editable table.', design: classRoutine() },
+  { id: 'marks-chart', name: 'Marks Chart', about: 'Bar chart of subject marks — edit the values.', design: marksChart() },
+  { id: 'result-sheet', name: 'Result Sheet', about: 'Subject marks table with grades.', design: resultSheet() },
 ];
 
 export function findStudioTemplate(id: string): StudioTemplate | null {

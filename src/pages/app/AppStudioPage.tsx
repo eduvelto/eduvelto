@@ -45,7 +45,11 @@ import {
   canRedo,
   canUndo,
   clearStudioDraft,
+  chartToText,
+  createChartLayer,
   createDesign,
+  createDrawLayer,
+  createTableLayer,
   createHistory,
   createImageLayer,
   createShapeLayer,
@@ -58,6 +62,8 @@ import {
   fitLayersInside,
   hitTestLayer,
   loadStudioDraft,
+  parseChartText,
+  parseTableText,
   moveLayer,
   pushHistory,
   redoHistory,
@@ -69,13 +75,17 @@ import {
   setLayerVisible,
   STUDIO_SIZES,
   studioExportFileName,
+  tableToText,
   undoHistory,
   updateLayer,
   type StudioDesign,
   type StudioHistory,
   type StudioImageFilter,
   type StudioImageLayer,
+  type StudioChartLayer,
+  type StudioDrawLayer,
   type StudioLayer,
+  type StudioTableLayer,
   type StudioShapeKind,
   type StudioSize,
   type StudioTextLayer,
@@ -97,6 +107,7 @@ const TOOLBAR = [
   { key: 'size', label: 'Size', icon: '📐' },
   { key: 'opacity', label: 'Opacity', icon: '◐' },
   { key: 'filters', label: 'Filters', icon: '🔆' },
+  { key: 'draw', label: 'Draw', icon: '✒️' },
   { key: 'layers', label: 'Layers', icon: '🗂️' },
 ] as const;
 
@@ -153,6 +164,9 @@ const chipBtn: CSSProperties = {
 function layerLabel(layer: StudioLayer): string {
   if (layer.kind === 'text') return layer.text.trim().slice(0, 24) || 'Text';
   if (layer.kind === 'shape') return `Shape: ${layer.shape}`;
+  if (layer.kind === 'draw') return 'Drawing';
+  if (layer.kind === 'table') return 'Table';
+  if (layer.kind === 'chart') return 'Chart';
   return 'Photo';
 }
 
@@ -188,6 +202,11 @@ export default function AppStudioPage() {
   const [brandLogoSrc, setBrandLogoSrc] = useState<string | null>(null);
   const [brandLogoName, setBrandLogoName] = useState('');
   const [brandNote, setBrandNote] = useState('');
+  /** D12 (12 Dec 2026): freehand draw tool state. */
+  const [drawColor, setDrawColor] = useState('#2563eb');
+  const [drawWidth, setDrawWidth] = useState(8);
+  const [dataDraft, setDataDraft] = useState('');
+  const drawStrokeRef = useRef<{ x: number; y: number }[] | null>(null);
 
   const brandLogoRef = useRef<HTMLInputElement | null>(null);
 
@@ -214,6 +233,9 @@ export default function AppStudioPage() {
 
   const selected = findLayer(design, selectedId);
   const selectedText: StudioTextLayer | null = selected?.kind === 'text' ? selected : null;
+  const selectedTable: StudioTableLayer | null = selected?.kind === 'table' ? selected : null;
+  const selectedChart: StudioChartLayer | null = selected?.kind === 'chart' ? selected : null;
+  const selectedDraw: StudioDrawLayer | null = selected?.kind === 'draw' ? selected : null;
   const selectedImage: StudioImageLayer | null = selected?.kind === 'image' ? selected : null;
 
   /** Held bundle (11 Dec 2026): photo filters for the selected image layer. */
@@ -301,6 +323,14 @@ export default function AppStudioPage() {
     };
   }, []);
 
+  // Keep the table/chart data editor in sync with the selection.
+  useEffect(() => {
+    const l = findLayer(designRef.current, selectedId);
+    if (l?.kind === 'table') setDataDraft(tableToText(l.rows));
+    else if (l?.kind === 'chart') setDataDraft(chartToText(l.bars));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
   // Draw the preview whenever the design or a loaded image changes.
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -349,6 +379,11 @@ export default function AppStudioPage() {
   function onCanvasPointerDown(e: React.PointerEvent): void {
     const p = designCoords(e);
     if (!p) return;
+    if (tool === 'draw') {
+      drawStrokeRef.current = [p];
+      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+      return;
+    }
     const d = designRef.current;
     const sel = findLayer(d, selectedId);
     // Resize handle: bottom-right corner of the selection (24px on screen).
@@ -383,6 +418,30 @@ export default function AppStudioPage() {
   }
 
   function onCanvasPointerMove(e: React.PointerEvent): void {
+    if (drawStrokeRef.current) {
+      const p = designCoords(e);
+      if (!p) return;
+      const pts = drawStrokeRef.current;
+      const last = pts[pts.length - 1];
+      if (Math.hypot(p.x - last.x, p.y - last.y) < 3) return;
+      pts.push(p);
+      // Live preview: draw just the new segment on the preview canvas;
+      // the committed layer re-renders cleanly on pointer-up.
+      const ctx = canvasRef.current?.getContext('2d');
+      if (ctx) {
+        ctx.save();
+        ctx.strokeStyle = drawColor;
+        ctx.lineWidth = drawWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      return;
+    }
     const drag = dragRef.current;
     if (!drag) return;
     const p = designCoords(e);
@@ -409,6 +468,14 @@ export default function AppStudioPage() {
   }
 
   function onCanvasPointerUp(): void {
+    if (drawStrokeRef.current) {
+      const pts = drawStrokeRef.current;
+      drawStrokeRef.current = null;
+      const layer = createDrawLayer(pts, drawColor, drawWidth);
+      commit(addLayer(designRef.current, layer));
+      setSelectedId(layer.id);
+      return;
+    }
     const drag = dragRef.current;
     dragRef.current = null;
     if (drag?.moved && historyRef.current) {
@@ -447,6 +514,22 @@ export default function AppStudioPage() {
     });
     commit(addLayer(design, layer));
     setSelectedId(layer.id);
+  }
+
+  function addTable(): void {
+    const layer = createTableLayer({ y: Math.min(300, design.size.h - 500) });
+    commit(addLayer(design, layer));
+    setSelectedId(layer.id);
+    setDataDraft(tableToText(layer.rows));
+    setTool('edit-text');
+  }
+
+  function addChart(): void {
+    const layer = createChartLayer({ y: Math.min(300, design.size.h - 640) });
+    commit(addLayer(design, layer));
+    setSelectedId(layer.id);
+    setDataDraft(chartToText(layer.bars));
+    setTool('edit-text');
   }
 
   async function onUploadFile(file: File): Promise<void> {
@@ -909,7 +992,65 @@ export default function AppStudioPage() {
             <label htmlFor="studio-text" style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 6 }}>
               Edit Text
             </label>
-            {selectedText ? (
+            {selectedTable || selectedChart ? (
+              <>
+                <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 8px', lineHeight: 1.5 }}>
+                  {selectedTable
+                    ? 'One row per line, cells separated by |. The first row is the header.'
+                    : 'One bar per line, like "English: 78".'}
+                </p>
+                <textarea
+                  id="studio-text"
+                  aria-label={selectedTable ? 'Table data' : 'Chart data'}
+                  value={dataDraft}
+                  onChange={(e) => setDataDraft(e.target.value)}
+                  rows={6}
+                  style={{ width: '100%', boxSizing: 'border-box', fontSize: 15, padding: '8px 10px', borderRadius: 8, border: `1px solid ${APP_COLORS.border}`, outline: 'none' }}
+                />
+                <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    style={{ ...chipBtn, background: APP_COLORS.blue, color: '#fff', border: 'none' }}
+                    onClick={() => {
+                      if (selectedTable) commit(updateLayer(design, selectedTable.id, { rows: parseTableText(dataDraft) }));
+                      else if (selectedChart) commit(updateLayer(design, selectedChart.id, { bars: parseChartText(dataDraft) }));
+                    }}
+                  >
+                    Apply {selectedTable ? 'table' : 'chart'} data
+                  </button>
+                  <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {selectedTable ? 'Header colour' : 'Bar colour'}
+                    <input
+                      type="color"
+                      aria-label={selectedTable ? 'Header colour' : 'Bar colour'}
+                      value={selectedTable ? selectedTable.headerColor : (selectedChart as StudioChartLayer).barColor}
+                      onChange={(e) => {
+                        if (selectedTable) commit(updateLayer(design, selectedTable.id, { headerColor: e.target.value }));
+                        else if (selectedChart) commit(updateLayer(design, selectedChart.id, { barColor: e.target.value }));
+                      }}
+                      style={{ width: 44, height: 36, padding: 2 }}
+                    />
+                  </label>
+                </div>
+              </>
+            ) : selectedDraw ? (
+              <div>
+                <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 8px', lineHeight: 1.5 }}>
+                  Drawing selected — drag to move it, use the blue corner to resize. Pick the Draw
+                  tool below to add another stroke.
+                </p>
+                <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  Stroke colour
+                  <input
+                    type="color"
+                    aria-label="Stroke colour"
+                    value={selectedDraw.stroke}
+                    onChange={(e) => commit(updateLayer(design, selectedDraw.id, { stroke: e.target.value }))}
+                    style={{ width: 44, height: 36, padding: 2 }}
+                  />
+                </label>
+              </div>
+            ) : selectedText ? (
               <>
                 <textarea
                   id="studio-text"
@@ -1203,6 +1344,26 @@ export default function AppStudioPage() {
           </div>
         ) : null}
 
+        {tool === 'draw' ? (
+          <div>
+            <label style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 6 }}>Draw</label>
+            <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 10px', lineHeight: 1.5 }}>
+              Draw with your finger or mouse directly on the design above. Each stroke becomes its
+              own layer you can move, resize or delete.
+            </p>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+              <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
+                Pen colour
+                <input type="color" aria-label="Pen colour" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} style={{ width: 44, height: 36, padding: 2 }} />
+              </label>
+              <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 180 }}>
+                Pen width: {drawWidth}px
+                <input type="range" aria-label="Pen width" min={2} max={40} value={drawWidth} onChange={(e) => setDrawWidth(Number(e.target.value))} style={{ flex: 1 }} />
+              </label>
+            </div>
+          </div>
+        ) : null}
+
         {tool === 'layers' ? (
           <div>
             <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Layers</div>
@@ -1331,6 +1492,16 @@ export default function AppStudioPage() {
                 </button>
               ))}
             </div>
+            <h3 style={{ fontSize: 14, fontWeight: 800, margin: '16px 0 8px' }}>Table, chart &amp; draw</h3>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" onClick={addTable} style={chipBtn}>▦ Add Table</button>
+              <button type="button" onClick={addChart} style={chipBtn}>📊 Add Chart</button>
+              <button type="button" onClick={() => setTool('draw')} style={chipBtn}>✒️ Draw on design</button>
+            </div>
+            <p style={{ fontSize: 12, color: APP_COLORS.muted, marginTop: 8, lineHeight: 1.5 }}>
+              Tables and charts stay editable — tap one on the canvas, then edit its data in the
+              Edit Text panel. Draw adds freehand strokes with your finger.
+            </p>
             <Link to="/app/ai-art" style={{ display: 'block', marginTop: 16, background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
               ✨ Create with AI… — opens AI Art
             </Link>

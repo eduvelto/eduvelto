@@ -35,7 +35,7 @@ export type StudioShapeKind = 'rect' | 'circle' | 'triangle' | 'star' | 'line';
 
 interface StudioLayerBase {
   id: string;
-  kind: 'text' | 'image' | 'shape';
+  kind: 'text' | 'image' | 'shape' | 'draw' | 'table' | 'chart';
   /** Top-left corner in design pixels. */
   x: number;
   y: number;
@@ -125,7 +125,40 @@ export interface StudioShapeLayer extends StudioLayerBase {
   fill: string;
 }
 
-export type StudioLayer = StudioTextLayer | StudioImageLayer | StudioShapeLayer;
+/** Freehand stroke (audit D12, 12 Dec 2026). Points are normalised
+ *  0–1 inside the layer box, so move/resize just work. */
+export interface StudioDrawLayer extends StudioLayerBase {
+  kind: 'draw';
+  points: { x: number; y: number }[];
+  stroke: string;
+  /** Stroke width in design pixels. */
+  strokeWidth: number;
+}
+
+/** Editable data table (audit D12). First row renders as the header. */
+export interface StudioTableLayer extends StudioLayerBase {
+  kind: 'table';
+  rows: string[][];
+  headerColor: string;
+  textColor: string;
+  fontSize: number;
+}
+
+/** Editable bar chart (audit D12). Values scale to the tallest bar. */
+export interface StudioChartLayer extends StudioLayerBase {
+  kind: 'chart';
+  bars: { label: string; value: number }[];
+  barColor: string;
+  textColor: string;
+}
+
+export type StudioLayer =
+  | StudioTextLayer
+  | StudioImageLayer
+  | StudioShapeLayer
+  | StudioDrawLayer
+  | StudioTableLayer
+  | StudioChartLayer;
 
 export interface StudioDesign {
   id: string;
@@ -208,6 +241,94 @@ export function createStickerLayer(emoji: string, partial: Partial<StudioTextLay
     h: size * 1.4,
     ...partial,
   });
+}
+
+/** Build a draw layer from absolute design-space points (one finger
+ *  stroke). The box is the points' bounding box (min 8px a side so a
+ *  tap-dot still renders); points are stored normalised 0–1. */
+export function createDrawLayer(
+  points: { x: number; y: number }[],
+  stroke = '#2563eb',
+  strokeWidth = 8,
+): StudioDrawLayer {
+  const pts = points.length > 0 ? points : [{ x: 0, y: 0 }];
+  const minX = Math.min(...pts.map((p) => p.x));
+  const maxX = Math.max(...pts.map((p) => p.x));
+  const minY = Math.min(...pts.map((p) => p.y));
+  const maxY = Math.max(...pts.map((p) => p.y));
+  const w = Math.max(8, maxX - minX);
+  const h = Math.max(8, maxY - minY);
+  return {
+    ...baseLayer('draw', minX, minY, w, h),
+    points: pts.map((p) => ({ x: (p.x - minX) / w, y: (p.y - minY) / h })),
+    stroke,
+    strokeWidth: Math.min(60, Math.max(1, strokeWidth)),
+  };
+}
+
+export function createTableLayer(partial: Partial<StudioTableLayer> = {}): StudioTableLayer {
+  return {
+    ...baseLayer('table', partial.x ?? 90, partial.y ?? 300, partial.w ?? 900, partial.h ?? 420),
+    rows: partial.rows ?? [
+      ['Subject', 'Day', 'Time'],
+      ['English', 'Saturday', '4:00 PM'],
+      ['Maths', 'Sunday', '4:00 PM'],
+      ['Science', 'Monday', '4:00 PM'],
+    ],
+    headerColor: partial.headerColor ?? '#2563eb',
+    textColor: partial.textColor ?? '#0f172a',
+    fontSize: partial.fontSize ?? 36,
+  };
+}
+
+export function createChartLayer(partial: Partial<StudioChartLayer> = {}): StudioChartLayer {
+  return {
+    ...baseLayer('chart', partial.x ?? 90, partial.y ?? 300, partial.w ?? 900, partial.h ?? 560),
+    bars: partial.bars ?? [
+      { label: 'Bangla', value: 85 },
+      { label: 'English', value: 78 },
+      { label: 'Maths', value: 92 },
+      { label: 'Science', value: 88 },
+    ],
+    barColor: partial.barColor ?? '#2563eb',
+    textColor: partial.textColor ?? '#0f172a',
+  };
+}
+
+/** Table edit text: one row per line, cells split by | (or tab/comma).
+ *  Ragged rows are padded to the widest row. Empty input → one cell. */
+export function parseTableText(text: string): string[][] {
+  const rows = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .map((line) => line.split(/\||\t|,/).map((c) => c.trim()));
+  if (rows.length === 0) return [['']];
+  const cols = Math.max(...rows.map((r) => r.length));
+  return rows.map((r) => [...r, ...Array(Math.max(0, cols - r.length)).fill('')]);
+}
+
+export function tableToText(rows: string[][]): string {
+  return rows.map((r) => r.join(' | ')).join('\n');
+}
+
+/** Chart edit text: one "Label: value" per line (value may be any
+ *  finite number; negative values clamp to 0 at render). Lines with
+ *  no number are skipped; empty input → one zero bar. */
+export function parseChartText(text: string): { label: string; value: number }[] {
+  const bars: { label: string; value: number }[] = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    const m = line.match(/^(.*?)[\s:,-]+(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) continue;
+    bars.push({ label: m[1].trim() || 'Item', value: Number(m[2]) });
+  }
+  return bars.length > 0 ? bars : [{ label: 'Item', value: 0 }];
+}
+
+export function chartToText(bars: { label: string; value: number }[]): string {
+  return bars.map((b) => `${b.label}: ${b.value}`).join('\n');
 }
 
 export function createDesign(name = 'Untitled Design', size: StudioSize = STUDIO_SIZES[0]): StudioDesign {
@@ -427,6 +548,100 @@ function drawText(ctx: RenderCtx, layer: StudioTextLayer, scale: number): void {
   ctx.shadowOffsetY = 0;
 }
 
+function drawStroke(ctx: RenderCtx, layer: StudioDrawLayer, scale: number): void {
+  if (!Array.isArray(layer.points) || layer.points.length === 0) return;
+  ctx.strokeStyle = layer.stroke;
+  ctx.lineWidth = Math.max(1, (layer.strokeWidth || 8) * scale);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  layer.points.forEach((p, i) => {
+    const x = (layer.x + p.x * layer.w) * scale;
+    const y = (layer.y + p.y * layer.h) * scale;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  if (layer.points.length === 1) {
+    const p = layer.points[0];
+    ctx.lineTo((layer.x + p.x * layer.w) * scale + 0.1, (layer.y + p.y * layer.h) * scale);
+  }
+  ctx.stroke();
+}
+
+function drawTable(ctx: RenderCtx, layer: StudioTableLayer, scale: number): void {
+  const rows = Array.isArray(layer.rows) ? layer.rows.filter((r) => Array.isArray(r)) : [];
+  if (rows.length === 0) return;
+  const cols = Math.max(...rows.map((r) => r.length), 1);
+  const x = layer.x * scale;
+  const y = layer.y * scale;
+  const w = layer.w * scale;
+  const h = layer.h * scale;
+  const rowH = h / rows.length;
+  const colW = w / cols;
+  const fontSize = Math.max(10, Math.min(layer.fontSize || 36, rowH / scale * 0.55)) * scale;
+  ctx.textBaseline = 'middle';
+  rows.forEach((row, ri) => {
+    const ry = y + ri * rowH;
+    ctx.fillStyle = ri === 0 ? layer.headerColor : ri % 2 === 0 ? '#ffffff' : '#eef2ff';
+    ctx.fillRect(x, ry, w, rowH);
+    ctx.font = `${ri === 0 ? 700 : 400} ${fontSize}px "Hind Siliguri", sans-serif`;
+    ctx.fillStyle = ri === 0 ? '#ffffff' : layer.textColor;
+    ctx.textAlign = 'center';
+    for (let ci = 0; ci < cols; ci++) {
+      ctx.fillText(String(row[ci] ?? ''), x + ci * colW + colW / 2, ry + rowH / 2, colW - 12 * scale);
+    }
+  });
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = Math.max(1, 2 * scale);
+  for (let ri = 0; ri <= rows.length; ri++) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + ri * rowH);
+    ctx.lineTo(x + w, y + ri * rowH);
+    ctx.stroke();
+  }
+  for (let ci = 0; ci <= cols; ci++) {
+    ctx.beginPath();
+    ctx.moveTo(x + ci * colW, y);
+    ctx.lineTo(x + ci * colW, y + h);
+    ctx.stroke();
+  }
+}
+
+function drawChart(ctx: RenderCtx, layer: StudioChartLayer, scale: number): void {
+  const bars = Array.isArray(layer.bars) ? layer.bars.filter((b) => b && typeof b.value === 'number') : [];
+  if (bars.length === 0) return;
+  const x = layer.x * scale;
+  const y = layer.y * scale;
+  const w = layer.w * scale;
+  const h = layer.h * scale;
+  const labelH = 56 * scale;
+  const valueH = 48 * scale;
+  const plotH = Math.max(10, h - labelH - valueH);
+  const baseY = y + valueH + plotH;
+  const max = Math.max(...bars.map((b) => Math.max(0, b.value)), 1);
+  const slot = w / bars.length;
+  const barW = slot * 0.58;
+  ctx.textBaseline = 'middle';
+  bars.forEach((bar, i) => {
+    const bh = (Math.max(0, bar.value) / max) * plotH;
+    const bx = x + i * slot + (slot - barW) / 2;
+    ctx.fillStyle = layer.barColor;
+    ctx.fillRect(bx, baseY - bh, barW, bh);
+    ctx.fillStyle = layer.textColor;
+    ctx.textAlign = 'center';
+    ctx.font = `700 ${34 * scale}px "Hind Siliguri", sans-serif`;
+    ctx.fillText(String(bar.value), bx + barW / 2, baseY - bh - valueH / 2);
+    ctx.font = `400 ${32 * scale}px "Hind Siliguri", sans-serif`;
+    ctx.fillText(String(bar.label ?? ''), bx + barW / 2, baseY + labelH / 2, slot - 8 * scale);
+  });
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = Math.max(1, 3 * scale);
+  ctx.beginPath();
+  ctx.moveTo(x, baseY);
+  ctx.lineTo(x + w, baseY);
+  ctx.stroke();
+}
+
 export interface StudioRenderOptions {
   /** Skip the background fill — the canvas stays transparent
    *  (transparent PNG export, held bundle 11 Dec 2026). */
@@ -472,6 +687,12 @@ function drawDesignLayers(
       drawText(ctx, layer, scale);
     } else if (layer.kind === 'shape') {
       drawShape(ctx, layer, scale);
+    } else if (layer.kind === 'draw') {
+      drawStroke(ctx, layer, scale);
+    } else if (layer.kind === 'table') {
+      drawTable(ctx, layer, scale);
+    } else if (layer.kind === 'chart') {
+      drawChart(ctx, layer, scale);
     } else if (layer.kind === 'image') {
       const img = images?.get(layer.src);
       if (img) {
@@ -582,7 +803,7 @@ export function deserialiseDesign(json: string): StudioDesign | null {
         typeof l === 'object' &&
         l !== null &&
         typeof (l as StudioLayer).id === 'string' &&
-        ['text', 'image', 'shape'].includes((l as StudioLayer).kind) &&
+        ['text', 'image', 'shape', 'draw', 'table', 'chart'].includes((l as StudioLayer).kind) &&
         typeof (l as StudioLayer).x === 'number',
     );
     return {
