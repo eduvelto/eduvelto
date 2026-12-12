@@ -65,31 +65,13 @@ import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from 
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
 import { toolWebApplicationJsonLd } from './toolSeo';
+import { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, ogLocaleForLang, type SeoData } from './seoCore';
+
+export { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, ogLocaleForLang };
+export type { SeoData };
 
 export { SITE_URL };
 
-export type SeoData = {
-  title: string;
-  description: string;
-  canonical: string;
-  ogType?: string;
-  ogImage?: string;
-  /** 'noindex, nofollow' — only for pages that must not be indexed
-   *  (unknown slugs, login-gated/empty states). Absent = indexable. */
-  robots?: string;
-  /** JSON-LD objects, injected as separate script tags. */
-  jsonLd?: unknown[];
-};
-
-export const LOGO_URL = 'https://eduvelto.com/logo.png';
-/** Purpose-built 1200x630 social preview image (23 Nov 2026,
- *  feature/seo-50-100-pages, SEO-009): navy + approved white logo +
- *  Bangla tagline + eduvelto.com. Replaces logo.png (2729x912,
- *  386 KB, no dimensions) as the og:image / twitter:image. The
- *  Organization logo stays LOGO_URL. */
-export const OG_IMAGE_URL = 'https://eduvelto.com/og-image.jpg';
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
 
 /** Shared Organization structured data (visible on every public page).
  *  sameAs lists the Eduvelto organization's own profiles ONLY:
@@ -269,30 +251,6 @@ function setLink(rel: string, hreflang: string, href: string): void {
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
-}
-
-/** OG locale pair for a page language (SEO review IMP-34, 24 Nov 2026):
- * a share must carry the page's own locale, with the other languages
- * as alternates — the static shell (bn_BD) was wrong on EN pages.
- * Phased 8-language rollout (28 Nov 2026): ar_EG, hi_IN, es_ES,
- * pt_BR, fr_FR, id_ID join bn_BD/en_US. Pure + exported for tests. */
-export const OG_LOCALE_FOR_LANG: Record<SupportedLang, string> = {
-  bn: 'bn_BD',
-  en: 'en_US',
-  hi: 'hi_IN',
-  ar: 'ar_EG',
-  es: 'es_ES',
-  pt: 'pt_BR',
-  fr: 'fr_FR',
-  id: 'id_ID',
-};
-
-export function ogLocaleForLang(lang: SupportedLang): { locale: string; alternates: string[] } {
-  const locale = OG_LOCALE_FOR_LANG[lang] ?? 'en_US';
-  return {
-    locale,
-    alternates: SUPPORTED_LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE_FOR_LANG[l]),
-  };
 }
 
 export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {

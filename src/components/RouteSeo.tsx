@@ -24,16 +24,52 @@
 // paths; a lang prefix in the URL is the source of truth for the
 // page language (see src/lib/seo.ts).
 
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
-import { resolveFallbackSeo, resolveRouteSeo } from '../lib/seo';
+import { registeredSeoResolvers, type SeoResolvers } from '../lib/seoCore';
 import { stripLangPrefix } from '../lib/langRouting';
 import { SeoHead } from './SeoHead';
+
+// Entry-chunk refactor (12 Dec 2026): lib/seo.ts (416 KB of route
+// data) is dynamic-imported on the client so it ships as a lazy
+// chunk, not in the entry bundle. Until it loads this renders
+// null, leaving the prerendered head tags untouched. In SSR,
+// entry-server registers the resolvers synchronously (effects
+// never run in renderToString), so prerender helmet tags are
+// byte-identical to the eager version.
+let clientResolvers: SeoResolvers | null = null;
+let clientLoad: Promise<SeoResolvers> | null = null;
+
+function loadResolvers(): Promise<SeoResolvers> {
+  clientLoad ??= import('../lib/seo').then((m) => {
+    clientResolvers = {
+      resolveRouteSeo: m.resolveRouteSeo,
+      resolveFallbackSeo: m.resolveFallbackSeo,
+    };
+    return clientResolvers;
+  });
+  return clientLoad;
+}
 
 export function RouteSeo() {
   const location = useLocation();
   const { lang } = useLanguage();
-  const seo = resolveRouteSeo(location.pathname, lang) ?? resolveFallbackSeo(location.pathname, lang);
+  const sync = registeredSeoResolvers() ?? clientResolvers;
+  const [, setLoaded] = useState(false);
+  useEffect(() => {
+    if (!sync) {
+      let alive = true;
+      loadResolvers().then(() => {
+        if (alive) setLoaded(true);
+      });
+      return () => {
+        alive = false;
+      };
+    }
+  }, [sync]);
+  if (!sync) return null;
+  const seo = sync.resolveRouteSeo(location.pathname, lang) ?? sync.resolveFallbackSeo(location.pathname, lang);
   if (!seo) return null;
   const stripped = stripLangPrefix(location.pathname);
   return (

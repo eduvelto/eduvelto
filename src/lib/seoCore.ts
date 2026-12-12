@@ -1,0 +1,82 @@
+// Eduvelto — SEO core (12 Dec 2026, entry-chunk refactor).
+//
+// The tiny, data-free part of lib/seo.ts: the SeoData type, OG
+// constants, OG locale map, and the resolver registry. SeoHead and
+// RouteSeo import from HERE so the 416 KB route-data module
+// (lib/seo.ts + its data imports) stays out of the entry chunk —
+// RouteSeo dynamic-imports it on the client after mount.
+//
+// SSR/prerender: effects never run in renderToString, so
+// entry-server.tsx registers the real resolvers synchronously via
+// registerSeoResolvers() before render(); RouteSeo then resolves
+// synchronously and helmet head tags are identical to before.
+// The client bundle never includes entry-server, so registration
+// never happens there and seo.ts loads as a lazy chunk. Until it
+// loads RouteSeo renders null, leaving the prerendered head tags
+// untouched (no fallback flash overwriting correct tags).
+
+import { SUPPORTED_LANGS, type SupportedLang } from './langRouting';
+
+export type SeoData = {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType?: string;
+  ogImage?: string;
+  /** 'noindex, nofollow' — only for pages that must not be indexed
+   *  (unknown slugs, login-gated/empty states). Absent = indexable. */
+  robots?: string;
+  /** JSON-LD objects, injected as separate script tags. */
+  jsonLd?: unknown[];
+};
+
+export const LOGO_URL = 'https://eduvelto.com/logo.png';
+/** Purpose-built 1200x630 social preview image (23 Nov 2026,
+ *  feature/seo-50-100-pages, SEO-009): navy + approved white logo +
+ *  Bangla tagline + eduvelto.com. Replaces logo.png (2729x912,
+ *  386 KB, no dimensions) as the og:image / twitter:image. The
+ *  Organization logo stays LOGO_URL. */
+export const OG_IMAGE_URL = 'https://eduvelto.com/og-image.jpg';
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+
+/** OG locale pair for a page language (SEO review IMP-34, 24 Nov 2026):
+ * a share must carry the page's own locale, with the other languages
+ * as alternates — the static shell (bn_BD) was wrong on EN pages.
+ * Phased 8-language rollout (28 Nov 2026): ar_EG, hi_IN, es_ES,
+ * pt_BR, fr_FR, id_ID join bn_BD/en_US. Pure + exported for tests. */
+export const OG_LOCALE_FOR_LANG: Record<SupportedLang, string> = {
+  bn: 'bn_BD',
+  en: 'en_US',
+  hi: 'hi_IN',
+  ar: 'ar_EG',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  fr: 'fr_FR',
+  id: 'id_ID',
+};
+
+export function ogLocaleForLang(lang: SupportedLang): { locale: string; alternates: string[] } {
+  const locale = OG_LOCALE_FOR_LANG[lang] ?? 'en_US';
+  return {
+    locale,
+    alternates: SUPPORTED_LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE_FOR_LANG[l]),
+  };
+}
+
+export type SeoResolvers = {
+  resolveRouteSeo: (pathname: string, lang?: SupportedLang) => SeoData | null;
+  resolveFallbackSeo: (pathname: string, lang?: SupportedLang) => SeoData | null;
+};
+
+let registered: SeoResolvers | null = null;
+
+/** SSR only (entry-server.tsx): make RouteSeo resolve synchronously
+ *  during renderToString so prerender helmet tags are unchanged. */
+export function registerSeoResolvers(resolvers: SeoResolvers): void {
+  registered = resolvers;
+}
+
+export function registeredSeoResolvers(): SeoResolvers | null {
+  return registered;
+}

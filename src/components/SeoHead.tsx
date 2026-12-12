@@ -31,7 +31,7 @@
 
 import { Helmet } from 'react-helmet-async';
 import { alternateLangUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from '../lib/langRouting';
-import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, OG_IMAGE_URL, ogLocaleForLang } from '../lib/seo';
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, OG_IMAGE_URL, ogLocaleForLang } from '../lib/seoCore';
 
 export type SeoHeadProps = {
   title: string;
