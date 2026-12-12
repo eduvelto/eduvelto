@@ -2161,10 +2161,13 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
    left the /en panel in-flow, transparent and faint over the
    dark-green top bar (owner screenshot 12 Dec 21:09). */
 .ev-header-wrap .ev-hnav-panel.ev-lang-panel {
-  position: absolute;
-  top: calc(100% + 8px);
+  /* Fixed to the viewport corner: anchored to the button it
+     clipped off the left edge signed-out, where Register sits
+     to the button's right (measured x=-19 at 390px). */
+  position: fixed;
+  top: 46px;
   left: auto;
-  right: 0;
+  right: 10px;
   width: min(288px, calc(100vw - 20px));
   min-width: 0;
   max-height: min(360px, calc(100dvh - 80px));
