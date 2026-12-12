@@ -2173,7 +2173,7 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   gap: 5px;
 }
 @media (max-width: 480px) {
-  .ev-lang-panel { width: min(272px, calc(100vw - 20px)); }
+  .ev-lang-panel { width: min(244px, calc(100vw - 20px)); }
 }
 .ev-hnav-soon {
   flex: none;
