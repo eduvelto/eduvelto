@@ -108,7 +108,7 @@ export function PdfPageReorderTool() {
                 onDrop={(e) => { e.preventDefault(); handleDrop(i); }}
                 onDragEnd={() => setDragIndex(null)}
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 8, border: '1px solid var(--line)', borderRadius: 8,
+                  display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', border: '1px solid var(--line)', borderRadius: 8,
                   padding: '8px 10px', background: dragIndex === i ? 'var(--teal-soft)' : 'var(--surface)', cursor: 'grab',
                 }}
               >

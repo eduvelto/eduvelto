@@ -45,6 +45,17 @@ export function PomodoroTool() {
   const label = useMemo(() => pomodoroPhaseLabel(phase), [phase]);
   const total = pomodoroPhaseSeconds(phase, { focusMin: Number(focusMin) || 25, shortBreakMin: Number(shortMin) || 5, longBreakMin: Number(longMin) || 15, sessionsBeforeLong: 4 });
 
+  // Changing a duration while paused must reset the countdown too —
+  // otherwise Start counts down from the old default (live-verified bug
+  // 12 Dec 2026: focus set to 1 min still counted from 25:00).
+  function changeDuration(which: PomodoroPhase, value: string, set: (v: string) => void) {
+    set(value);
+    if (!running && phase === which) {
+      const mins = Number(value);
+      if (Number.isFinite(mins) && mins >= 1) setRemaining(Math.round(mins) * 60);
+    }
+  }
+
   function resetTo(p: PomodoroPhase) {
     setPhase(p);
     setRemaining(pomodoroPhaseSeconds(p, { focusMin: Number(focusMin) || 25, shortBreakMin: Number(shortMin) || 5, longBreakMin: Number(longMin) || 15, sessionsBeforeLong: 4 }));
@@ -58,15 +69,15 @@ export function PomodoroTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pom-focus">{t({ bn: 'মনোযোগ (মিনিট)', en: 'Focus (minutes)' })}</label>
-          <input id="pom-focus" style={inputStyle} type="number" min="1" value={focusMin} onChange={(e) => setFocusMin(e.target.value)} />
+          <input id="pom-focus" style={inputStyle} type="number" min="1" value={focusMin} onChange={(e) => changeDuration('focus', e.target.value, setFocusMin)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pom-short">{t({ bn: 'ছোট বিরতি (মিনিট)', en: 'Short break (minutes)' })}</label>
-          <input id="pom-short" style={inputStyle} type="number" min="1" value={shortMin} onChange={(e) => setShortMin(e.target.value)} />
+          <input id="pom-short" style={inputStyle} type="number" min="1" value={shortMin} onChange={(e) => changeDuration('shortBreak', e.target.value, setShortMin)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pom-long">{t({ bn: 'লম্বা বিরতি (মিনিট)', en: 'Long break (minutes)' })}</label>
-          <input id="pom-long" style={inputStyle} type="number" min="1" value={longMin} onChange={(e) => setLongMin(e.target.value)} />
+          <input id="pom-long" style={inputStyle} type="number" min="1" value={longMin} onChange={(e) => changeDuration('longBreak', e.target.value, setLongMin)} />
         </div>
       </div>
       <div style={resultStyle} role="status">
