@@ -417,8 +417,8 @@ describe('Studio multi-size fit (pure)', () => {
 });
 
 describe('Studio templates', () => {
-  it('ships 24 valid templates, each round-tripping through serialise', () => {
-    expect(STUDIO_TEMPLATES).toHaveLength(24);
+  it('ships 36 valid templates, each round-tripping through serialise', () => {
+    expect(STUDIO_TEMPLATES).toHaveLength(36);
     expect(STUDIO_TEMPLATES.map((t) => t.id)).toEqual([
       'exam-notice',
       'edu-fest',
@@ -444,6 +444,18 @@ describe('Studio templates', () => {
       'class-routine',
       'marks-chart',
       'result-sheet',
+      'youtube-thumbnail',
+      'instagram-story',
+      'science-fair',
+      'sports-day',
+      'scholarship-notice',
+      'tuition-offer',
+      'study-tips',
+      'mothers-day',
+      'new-year',
+      'business-card',
+      'price-list',
+      'id-card',
     ]);
     for (const t of STUDIO_TEMPLATES) {
       expect(t.design.layers.length).toBeGreaterThan(0);
