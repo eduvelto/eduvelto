@@ -8,6 +8,8 @@ import { describe, it, expect } from 'vitest';
 import JSZip from 'jszip';
 import {
   buildImagesZip,
+  collageLayout,
+  exportScanCollage,
   exportScanPagesZip,
   pageImageBlob,
   scanImageFileName,
@@ -77,5 +79,18 @@ describe('browser-only render path', () => {
 
   it('exportScanPagesZip refuses an empty page list', async () => {
     await expect(exportScanPagesZip([], 'png')).rejects.toThrow('at least one page');
+  });
+});
+
+describe('collageLayout (audit S13)', () => {
+  it('lays out a near-square grid with gaps', () => {
+    expect(collageLayout(1, 800, 1200)).toEqual({ cols: 1, rows: 1, width: 832, height: 1232 });
+    expect(collageLayout(4, 800, 1200)).toEqual({ cols: 2, rows: 2, width: 1648, height: 2448 });
+    expect(collageLayout(5, 800, 1200).cols).toBe(3);
+    expect(collageLayout(5, 800, 1200).rows).toBe(2);
+  });
+
+  it('exportScanCollage refuses an empty page list', async () => {
+    await expect(exportScanCollage([], 'jpg')).rejects.toThrow('at least one page');
   });
 });

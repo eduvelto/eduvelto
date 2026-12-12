@@ -26,6 +26,7 @@ import { buildImagesPdf, pdfPagesLayout, type ImagePdfFit, type ImagePdfPageSize
 import { convertImage, fileToDataUrl, realImageDeps } from '../../lib/tools/imageConvert';
 import { convertHeicToJpg, isHeicFile } from '../../lib/tools/heicToJpg';
 import {
+  exportScanCollage,
   exportScanPagesZip,
   pageImageBlob,
   scanImageFileName,
@@ -1023,6 +1024,7 @@ export function ScanToPdfTool({
    *  in the exported PDF when on — off by default (takes seconds
    *  per page, Bangla words are skipped). */
   const [searchablePdf, setSearchablePdf] = useState(false);
+  const [watermarkText, setWatermarkText] = useState('');
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -1718,7 +1720,7 @@ export function ScanToPdfTool({
           en: `Making image for page ${index + 1}…`,
         }),
       );
-      const blob = await pageImageBlob(page.dataUrl, page.edit, format);
+      const blob = await pageImageBlob(page.dataUrl, page.edit, format, watermarkText);
       const name = scanImageFileName('scan', index + 1, format);
       setProgress('');
       downloadBlob(name, blob);
@@ -1752,6 +1754,7 @@ export function ScanToPdfTool({
             en: `Preparing pages… ${doneCount} / ${total}`,
           }),
         ),
+        watermarkText,
       );
       const name = scanImagesZipName('scan', format);
       setProgress('');
@@ -1767,6 +1770,40 @@ export function ScanToPdfTool({
     } catch {
       setProgress('');
       setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the images — please try again.' }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Audit S13: all pages combined into one collage image. */
+  async function exportCollage(format: ScanImageFormat): Promise<void> {
+    if (pages.length === 0 || busy) return;
+    setBusy(true);
+    setError(null);
+    setDone(null);
+    try {
+      const blob = await exportScanCollage(pages, format, watermarkText, (doneCount, total) =>
+        setProgress(
+          t({
+            bn: `পাতা তৈরি হচ্ছে… ${doneCount} / ${total}`,
+            en: `Preparing pages… ${doneCount} / ${total}`,
+          }),
+        ),
+      );
+      const name = `scan-collage.${format}`;
+      setProgress('');
+      downloadBlob(name, blob);
+      recordAppScan(name, blob.size);
+      void saveLibraryFile(name, blob, 'image').catch(() => undefined);
+      setDone(
+        t({
+          bn: `${pages.length} পাতা এক ছবিতে সংরক্ষিত হয়েছে।`,
+          en: `${pages.length} ${pages.length === 1 ? 'page' : 'pages'} saved as one collage image.`,
+        }),
+      );
+    } catch {
+      setProgress('');
+      setError(t({ bn: 'ছবি বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the image — please try again.' }));
     } finally {
       setBusy(false);
     }
@@ -1790,7 +1827,7 @@ export function ScanToPdfTool({
           en: `Making image for page ${index + 1}…`,
         }),
       );
-      const blob = await pageImageBlob(page.dataUrl, page.edit, format);
+      const blob = await pageImageBlob(page.dataUrl, page.edit, format, watermarkText);
       const name = scanImageFileName('scan', index + 1, format);
       setProgress('');
       const id = await saveLibraryFile(name, blob, 'image', { explicit: true });
@@ -1824,6 +1861,7 @@ export function ScanToPdfTool({
             en: `Preparing pages… ${doneCount} / ${total}`,
           }),
         ),
+        watermarkText,
       );
       const name = scanImagesZipName('scan', format);
       setProgress('');
@@ -2643,8 +2681,26 @@ export function ScanToPdfTool({
               <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void saveAllImagesToLibrary('png')} aria-label={t({ bn: 'সব পাতা PNG ZIP হিসেবে লাইব্রেরিতে সংরক্ষণ করুন', en: 'Save all pages as a PNG ZIP to the library' })}>
                 {t({ bn: 'PNG ZIP লাইব্রেরিতে', en: 'PNG ZIP to library' })}
               </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportCollage('jpg')}>
+                {t({ bn: 'সব পাতা এক ছবিতে (JPG)', en: 'All pages in one image (JPG)' })}
+              </button>
+              <button type="button" style={smallButtonStyle} disabled={pages.length === 0 || busy} onClick={() => void exportCollage('png')}>
+                {t({ bn: 'সব পাতা এক ছবিতে (PNG)', en: 'All pages in one image (PNG)' })}
+              </button>
             </ButtonRow>
             <p style={noteStyle}>{t({ bn: 'প্রতিটি পাতা আলাদা ছবি হবে — ঘোরানো, ক্রপ, ফিল্টার সব প্রয়োগ করা থাকবে।', en: 'Each page becomes its own image — rotation, crop and filters all applied.' })}</p>
+            <p style={optionGroupTitleStyle}>{t({ bn: 'জলছাপ (ঐচ্ছিক)', en: 'Watermark (optional)' })}</p>
+            <input
+              id="scan-watermark"
+              style={inputStyle}
+              type="text"
+              maxLength={60}
+              value={watermarkText}
+              onChange={(e) => setWatermarkText(e.target.value)}
+              placeholder={t({ bn: 'নিজের লেখা লিখুন — খালি রাখলে জলছাপ হবে না', en: 'Type your own text — leave empty for no watermark' })}
+              aria-label={t({ bn: 'জলছাপের লেখা', en: 'Watermark text' })}
+            />
+            <p style={noteStyle}>{t({ bn: 'লিখলে ছবি রপ্তানিতে হালকা জলছাপ বসবে। PDF-এ বসবে না।', en: 'If filled, image exports carry a light watermark. PDFs are not watermarked.' })}</p>
             <p style={optionGroupTitleStyle}>{t({ bn: 'লেখা বের করুন (OCR)', en: 'Extract text (OCR)' })}</p>
             <select
               id="scan-ocr-lang"
