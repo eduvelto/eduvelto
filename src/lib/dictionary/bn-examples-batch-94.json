@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমরা নদীর ধারে একটি বাড়ি তৈরি করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We build a house near the river.",
+    "status": "ai-translated",
+    "w": "build"
+  },
+  {
+    "bn": "শিল্পী সুন্দর ছবি তৈরি করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The artist creates beautiful pictures.",
+    "status": "ai-translated",
+    "w": "create"
+  },
+  {
+    "bn": "আমরা ক্লাসে পাঠ্য বিষয়ে আলোচনা করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We discuss the lesson in class.",
+    "status": "ai-translated",
+    "w": "discuss"
+  },
+  {
+    "bn": "পরিষ্কার পানি অনেক রোগ থামায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Clean water stops many diseases.",
+    "status": "ai-translated",
+    "w": "disease"
+  },
+  {
+    "bn": "দয়া করে আমাকে এই পাঠটি বুঝিয়ে দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please explain this lesson to me.",
+    "status": "ai-translated",
+    "w": "explain"
+  },
+  {
+    "bn": "সকালে তোমার শিক্ষককে অভিবাদন জানাও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Greet your teacher in the morning.",
+    "status": "ai-translated",
+    "w": "greet"
+  },
+  {
+    "bn": "বৃষ্টিতে গাছপালা বৃদ্ধি পায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Plants grow in the rain.",
+    "status": "ai-translated",
+    "w": "grow"
+  },
+  {
+    "bn": "আমি পাখির গান শুনতে পাচ্ছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I can hear the bird sing.",
+    "status": "ai-translated",
+    "w": "hear"
+  },
+  {
+    "bn": "টেলিফোন কে আবিষ্কার করেছিলেন?",
+    "checkedAt": "2026-12-12",
+    "ex": "Who invented the telephone?",
+    "status": "ai-translated",
+    "w": "invent"
+  },
+  {
+    "bn": "আমি তোমাকে আমার জন্মদিনে আমন্ত্রণ জানাচ্ছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I invite you to my birthday.",
+    "status": "ai-translated",
+    "w": "invite"
+  },
+  {
+    "bn": "বাক্সটি উঠাও এবং এখানে রাখো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Lift the box and put it here.",
+    "status": "ai-translated",
+    "w": "lift"
+  },
+  {
+    "bn": "খাবারের পর এই ওষুধটি খেয়ো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Take this medicine after food.",
+    "status": "ai-translated",
+    "w": "medicine"
+  },
+  {
+    "bn": "রোগীটি এখন ভালো অনুভব করছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The patient is feeling better now.",
+    "status": "ai-translated",
+    "w": "patient"
+  },
+  {
+    "bn": "আমি তোমাকে সাহায্য করার প্রতিশ্রুতি দিচ্ছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I promise to help you.",
+    "status": "ai-translated",
+    "w": "promise"
+  },
+  {
+    "bn": "আমাদের অবশ্যই বনটিকে রক্ষা করতে হবে।",
+    "checkedAt": "2026-12-12",
+    "ex": "We must protect the forest.",
+    "status": "ai-translated",
+    "w": "protect"
+  },
+  {
+    "bn": "আমি প্রতি সপ্তাহে একটি চিঠি পাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I receive a letter every week.",
+    "status": "ai-translated",
+    "w": "receive"
+  },
+  {
+    "bn": "দয়া করে আমার বইটি আগামীকাল ফেরত দিও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please return my book tomorrow.",
+    "status": "ai-translated",
+    "w": "return"
+  },
+  {
+    "bn": "আমি আমার বন্ধুর কাছে একটি চিঠি পাঠাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I send a letter to my friend.",
+    "status": "ai-translated",
+    "w": "send"
+  },
+  {
+    "bn": "সে যখন খুশি থাকে তখন হাসে।",
+    "checkedAt": "2026-12-12",
+    "ex": "She smiles when she is happy.",
+    "status": "ai-translated",
+    "w": "smile"
+  },
+  {
+    "bn": "আমার মা আমাকে বাড়িতে পড়ান।",
+    "checkedAt": "2026-12-12",
+    "ex": "My mother teaches me at home.",
+    "status": "ai-translated",
+    "w": "teach"
+  },
+  {
+    "bn": "আপনার সাহায্যের জন্য ধন্যবাদ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Thank you for your help.",
+    "status": "ai-translated",
+    "w": "thank"
+  },
+  {
+    "bn": "বলটি আমার দিকে ছুঁড়ে মারো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Throw the ball to me.",
+    "status": "ai-translated",
+    "w": "throw"
+  },
+  {
+    "bn": "গরম কড়াইটি স্পর্শ করো না।",
+    "checkedAt": "2026-12-12",
+    "ex": "Do not touch the hot pan.",
+    "status": "ai-translated",
+    "w": "touch"
+  },
+  {
+    "bn": "আমরা ফুল দিয়ে আমাদের অতিথিদের স্বাগত জানাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We welcome our guests with flowers.",
+    "status": "ai-translated",
+    "w": "welcome"
+  },
+  {
+    "bn": "দয়া করে লাইব্রেরিতে ফিসফিস করে কথা বলো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please whisper in the library.",
+    "status": "ai-translated",
+    "w": "whisper"
+  }
+]
