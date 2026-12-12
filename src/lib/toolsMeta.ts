@@ -134,6 +134,30 @@ export const TOOLS_META: ToolMeta[] = [
     
   },
   {
+    slug: 'pdf-to-excel',
+    category: 'pdf',
+    titleBn: 'পিডিএফ থেকে এক্সেল',
+    titleEn: 'PDF to Excel',
+    descriptionBn: 'পিডিএফের টেবিল ও লেখা Excel (.xlsx) ফাইলে রূপান্তর করুন — প্রতিটি পাতা আলাদা শিট, সংখ্যা সংখ্যাই থাকে।',
+    descriptionEn: 'Convert a PDF’s tables and text into an Excel (.xlsx) file — one sheet per page, and numbers stay numbers.',
+    crumbBn: 'পিডিএফ থেকে এক্সেল',
+    crumbEn: 'PDF to Excel',
+    relatedSlugs: ['pdf-to-word', 'pdf-to-ppt', 'pdf-to-text-converter'],
+    
+  },
+  {
+    slug: 'pdf-to-ppt',
+    category: 'pdf',
+    titleBn: 'পিডিএফ থেকে পাওয়ারপয়েন্ট',
+    titleEn: 'PDF to PPT',
+    descriptionBn: 'পিডিএফের প্রতিটি পাতা থেকে একটি করে সম্পাদনাযোগ্য PowerPoint (.pptx) স্লাইড বানান — প্রথম লাইন শিরোনাম, বাকি লাইন বুলেট।',
+    descriptionEn: 'Turn each PDF page into an editable PowerPoint (.pptx) slide — the first line becomes the title, the rest become bullets.',
+    crumbBn: 'পিডিএফ থেকে পাওয়ারপয়েন্ট',
+    crumbEn: 'PDF to PPT',
+    relatedSlugs: ['pdf-to-word', 'pdf-to-excel', 'pdf-to-jpg'],
+    
+  },
+  {
     slug: 'pdf-page-reorder',
     category: 'pdf',
     titleBn: 'পিডিএফ পাতা সাজানো',

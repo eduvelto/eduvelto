@@ -822,6 +822,8 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'pdf-compressor': 'docCompress',
   'pdf-to-jpg': 'docImage',
   'pdf-to-word': 'convert',
+  'pdf-to-excel': 'convert',
+  'pdf-to-ppt': 'convert',
   'pdf-page-reorder': 'reorder',
   'pdf-watermark': 'docDrop',
   'image-to-pdf': 'imageDoc',

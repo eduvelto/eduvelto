@@ -71,6 +71,8 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'lab-test-result-checker': lazy(() => import('./LabTestResultCheckerTool').then((m) => ({ default: m.LabTestResultCheckerTool }))),
   'pdf-to-jpg': lazy(() => import('./PdfToJpgTool').then((m) => ({ default: m.PdfToJpgTool }))),
   'pdf-to-word': lazy(() => import('./PdfToWordTool').then((m) => ({ default: m.PdfToWordTool }))),
+  'pdf-to-excel': lazy(() => import('./PdfToExcelTool').then((m) => ({ default: m.PdfToExcelTool }))),
+  'pdf-to-ppt': lazy(() => import('./PdfToPptTool').then((m) => ({ default: m.PdfToPptTool }))),
   'pdf-page-reorder': lazy(() => import('./PdfPageReorderTool').then((m) => ({ default: m.PdfPageReorderTool }))),
   'pdf-watermark': lazy(() => import('./PdfWatermarkTool').then((m) => ({ default: m.PdfWatermarkTool }))),
   'image-to-pdf': lazy(() => import('./ImageToPdfTool').then((m) => ({ default: m.ImageToPdfTool }))),
