@@ -2153,6 +2153,28 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   background: var(--hover);
   text-decoration: none;
 }
+/* Compact language selector (owner 12 Dec 2026): small dropdown,
+   never a huge overlay. Two columns on wider screens. */
+.ev-lang-panel {
+  left: auto;
+  right: 0;
+  width: min(300px, calc(100vw - 24px));
+  min-width: 0;
+  max-height: min(320px, calc(100dvh - 80px));
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  z-index: 80;
+}
+.ev-lang-panel .ev-hnav-panel-link {
+  padding: 7px 9px;
+  font-size: 13.5px;
+  gap: 5px;
+}
+@media (max-width: 480px) {
+  .ev-lang-panel { width: min(272px, calc(100vw - 20px)); }
+}
 .ev-hnav-soon {
   flex: none;
   padding: 2px 8px;
@@ -2337,6 +2359,14 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
     box-shadow: none;
     padding: 0 0 6px 26px;
     background: transparent;
+  }
+  .ev-hnav-panel.ev-lang-panel {
+    position: absolute;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(13, 30, 41, 0.16);
+    padding: 6px;
+    background: var(--card);
   }
   .ev-hnav-panel-link {
     white-space: normal;

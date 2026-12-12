@@ -213,7 +213,7 @@ function LangDropdown() {
         <ChevronIcon open={open} />
       </button>
       {open ? (
-        <div className="ev-hnav-panel" role="menu" style={{ left: 'auto', right: 0, minWidth: 220 }}>
+        <div className="ev-hnav-panel ev-lang-panel" role="menu">
           {LIVE_LANGS.map((code) => {
             const def = languageDef(code);
             return (
