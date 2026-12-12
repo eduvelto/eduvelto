@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমার চাচাকে দেখতে আমরা বিমানবন্দরে গিয়েছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We went to the airport to see my uncle.",
+    "status": "ai-translated",
+    "w": "airport"
+  },
+  {
+    "bn": "দয়া করে বাথরুমে আপনার হাত ধুয়ে নিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please wash your hands in the bathroom.",
+    "status": "ai-translated",
+    "w": "bathroom"
+  },
+  {
+    "bn": "আমি দশটার সময় ঘুমাতে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I go to bed at ten.",
+    "status": "ai-translated",
+    "w": "bed"
+  },
+  {
+    "bn": "আমি সাইকেল চালিয়ে স্কুলে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I ride my bicycle to school.",
+    "status": "ai-translated",
+    "w": "bicycle"
+  },
+  {
+    "bn": "আমরা নৌকায় নদী পার হলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We crossed the river by boat.",
+    "status": "ai-translated",
+    "w": "boat"
+  },
+  {
+    "bn": "সে তার ক্যামেরা দিয়ে ছবি তোলে।",
+    "checkedAt": "2026-12-12",
+    "ex": "She takes photos with her camera.",
+    "status": "ai-translated",
+    "w": "camera"
+  },
+  {
+    "bn": "আমি কম্পিউটারে ইংরেজি শিখি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I learn English on the computer.",
+    "status": "ai-translated",
+    "w": "computer"
+  },
+  {
+    "bn": "দয়া করে দরজাটি বন্ধ করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please close the door.",
+    "status": "ai-translated",
+    "w": "door"
+  },
+  {
+    "bn": "আমরা ঢাকার একটি হোটেলে ছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We stayed in a hotel in Dhaka.",
+    "status": "ai-translated",
+    "w": "hotel"
+  },
+  {
+    "bn": "আমি আমার ঘরের চাবিটি হারিয়ে ফেলেছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I lost the key to my house.",
+    "status": "ai-translated",
+    "w": "key"
+  },
+  {
+    "bn": "আমার মা রান্নাঘরে রান্না করছেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "My mother is cooking in the kitchen.",
+    "status": "ai-translated",
+    "w": "kitchen"
+  },
+  {
+    "bn": "ল্যাম্পটি জ্বালাও, অন্ধকার হয়ে গেছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Turn on the lamp, it is dark.",
+    "status": "ai-translated",
+    "w": "lamp"
+  },
+  {
+    "bn": "আমি আমার বন্ধুকে একটি চিঠি লিখেছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "I wrote a letter to my friend.",
+    "status": "ai-translated",
+    "w": "letter"
+  },
+  {
+    "bn": "আমি লাইব্রেরিতে বই পড়ি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I read books in the library.",
+    "status": "ai-translated",
+    "w": "library"
+  },
+  {
+    "bn": "আমরা জাদুঘরে পুরনো মুদ্রা দেখেছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We saw old coins in the museum.",
+    "status": "ai-translated",
+    "w": "museum"
+  },
+  {
+    "bn": "কাগজে তোমার নাম লেখো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Write your name on the paper.",
+    "status": "ai-translated",
+    "w": "paper"
+  },
+  {
+    "bn": "তোমার পেন্সিল দিয়ে একটি রেখা আঁকো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Draw a line with your pencil.",
+    "status": "ai-translated",
+    "w": "pencil"
+  },
+  {
+    "bn": "এটি আমার পরিবারের একটি ছবি।",
+    "checkedAt": "2026-12-12",
+    "ex": "This is a photo of my family.",
+    "status": "ai-translated",
+    "w": "photo"
+  },
+  {
+    "bn": "আমরা একটি রেস্তোরাঁয় রাতের খাবার খেয়েছিলাম।",
+    "checkedAt": "2026-12-12",
+    "ex": "We had dinner at a restaurant.",
+    "status": "ai-translated",
+    "w": "restaurant"
+  },
+  {
+    "bn": "আমরা রেলওয়ে স্টেশনে দেখা করেছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We met at the railway station.",
+    "status": "ai-translated",
+    "w": "station"
+  },
+  {
+    "bn": "বইগুলো টেবিলের ওপর রাখো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Put the books on the table.",
+    "status": "ai-translated",
+    "w": "table"
+  },
+  {
+    "bn": "আমরা টিভিতে খবর দেখি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We watch the news on television.",
+    "status": "ai-translated",
+    "w": "television"
+  },
+  {
+    "bn": "ভ্রমণের আগে একটি টিকিট কিনুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Buy a ticket before you travel.",
+    "status": "ai-translated",
+    "w": "ticket"
+  },
+  {
+    "bn": "ট্রেনটি নয়টায় ছেড়ে যায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The train leaves at nine.",
+    "status": "ai-translated",
+    "w": "train"
+  },
+  {
+    "bn": "তাজা বাতাসের জন্য জানালাটি খুলুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Open the window for fresh air.",
+    "status": "ai-translated",
+    "w": "window"
+  }
+]

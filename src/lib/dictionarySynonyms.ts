@@ -6,7 +6,9 @@
 // are NEVER invented or guessed. Batch 03 (12 Dec 2026, ranking
 // push batch 82, pool transition): 19 AI-generated records,
 // status 'ai-generated', labelled in UI as human-verification-
-// pending and NOT counted in VERIFIED_SYNONYM_COUNT. Batch 06
+// pending and NOT counted in VERIFIED_SYNONYM_COUNT. Batch 07
+// (12 Dec 2026, ranking push batch 86): 25 more AI-generated
+// records, same labelling. Batch 06
 // (12 Dec 2026, ranking push batch 85): 25 more AI-generated
 // records, same labelling. Batch 05
 // (12 Dec 2026, ranking push batch 84): 25 more AI-generated
@@ -24,6 +26,7 @@ import SYNONYMS_BATCH_03 from './dictionary/synonyms-batch-03.json';
 import SYNONYMS_BATCH_04 from './dictionary/synonyms-batch-04.json';
 import SYNONYMS_BATCH_05 from './dictionary/synonyms-batch-05.json';
 import SYNONYMS_BATCH_06 from './dictionary/synonyms-batch-06.json';
+import SYNONYMS_BATCH_07 from './dictionary/synonyms-batch-07.json';
 
 export interface SynonymRecord {
   w: string;
@@ -46,6 +49,7 @@ const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
       ...SYNONYMS_BATCH_04,
       ...SYNONYMS_BATCH_05,
       ...SYNONYMS_BATCH_06,
+      ...SYNONYMS_BATCH_07,
     ] as unknown as SynonymRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
