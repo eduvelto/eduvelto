@@ -3111,7 +3111,8 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,286 after batch-78 (+25) lifted 25 more words out of thin.
     // 4,236 after batch-80 (+25) lifted 25 more words out of thin.
     // 4,211 after batch-81 (+25) lifted 25 more words out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(4211);
+    // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(4186);
   });
 });
 
