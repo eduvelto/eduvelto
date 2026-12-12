@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "প্রাচীন ভবনটি খুব পুরানো।",
+    "checkedAt": "2026-12-12",
+    "ex": "The ancient building is very old.",
+    "status": "ai-translated",
+    "w": "ancient"
+  },
+  {
+    "bn": "এপ্রিল মাসে গরম দিন শুরু হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "April brings hot days.",
+    "status": "ai-translated",
+    "w": "april"
+  },
+  {
+    "bn": "আগস্ট মাস খুব গরম।",
+    "checkedAt": "2026-12-12",
+    "ex": "August is very hot.",
+    "status": "ai-translated",
+    "w": "august"
+  },
+  {
+    "bn": "আজ আমার জন্মদিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Today is my birthday.",
+    "status": "ai-translated",
+    "w": "birthday"
+  },
+  {
+    "bn": "রাতে রাস্তাটি বিপজ্জনক।",
+    "checkedAt": "2026-12-12",
+    "ex": "The road is dangerous at night.",
+    "status": "ai-translated",
+    "w": "dangerous"
+  },
+  {
+    "bn": "ডিসেম্বর একটি ঠাণ্ডা মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "December is a cold month.",
+    "status": "ai-translated",
+    "w": "december"
+  },
+  {
+    "bn": "আমার বইটি তোমার বইয়ের চেয়ে আলাদা।",
+    "checkedAt": "2026-12-12",
+    "ex": "My book is different from yours.",
+    "status": "ai-translated",
+    "w": "different"
+  },
+  {
+    "bn": "খবরটি মিথ্যা।",
+    "checkedAt": "2026-12-12",
+    "ex": "The news is false.",
+    "status": "ai-translated",
+    "w": "false"
+  },
+  {
+    "bn": "ফেব্রুয়ারি মাসে ২৮ দিন হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "February has 28 days.",
+    "status": "ai-translated",
+    "w": "february"
+  },
+  {
+    "bn": "ঈদ একটি বড় উৎসব।",
+    "checkedAt": "2026-12-12",
+    "ex": "Eid is a great festival.",
+    "status": "ai-translated",
+    "w": "festival"
+  },
+  {
+    "bn": "আমি আমটির অর্ধেক খেয়েছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I ate half of the mango.",
+    "status": "ai-translated",
+    "w": "half"
+  },
+  {
+    "bn": "জুলাই একটি বৃষ্টির মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "July is a rainy month.",
+    "status": "ai-translated",
+    "w": "july"
+  },
+  {
+    "bn": "জুন মাসে বৃষ্টি শুরু হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "The rains start in June.",
+    "status": "ai-translated",
+    "w": "june"
+  },
+  {
+    "bn": "আমি স্থানীয় বাজার থেকে শাকসবজি কিনি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I buy vegetables from the local market.",
+    "status": "ai-translated",
+    "w": "local"
+  },
+  {
+    "bn": "ভাত আমাদের প্রধান খাবার।",
+    "checkedAt": "2026-12-12",
+    "ex": "Rice is our main food.",
+    "status": "ai-translated",
+    "w": "main"
+  },
+  {
+    "bn": "মার্চ একটি উষ্ণ মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "March is a warm month.",
+    "status": "ai-translated",
+    "w": "march"
+  },
+  {
+    "bn": "জাতীয় ফল কাঁঠাল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The national fruit is jackfruit.",
+    "status": "ai-translated",
+    "w": "national"
+  },
+  {
+    "bn": "নভেম্বর ঠাণ্ডা ও সুন্দর।",
+    "checkedAt": "2026-12-12",
+    "ex": "November is cool and nice.",
+    "status": "ai-translated",
+    "w": "november"
+  },
+  {
+    "bn": "অক্টোবর একটি মনোরম মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "October is a pleasant month.",
+    "status": "ai-translated",
+    "w": "october"
+  },
+  {
+    "bn": "এটি আসল বই।",
+    "checkedAt": "2026-12-12",
+    "ex": "This is the original book.",
+    "status": "ai-translated",
+    "w": "original"
+  },
+  {
+    "bn": "সেপ্টেম্বরে স্কুল খোলে।",
+    "checkedAt": "2026-12-12",
+    "ex": "School opens in September.",
+    "status": "ai-translated",
+    "w": "september"
+  },
+  {
+    "bn": "আজ একটি বিশেষ দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Today is a special day.",
+    "status": "ai-translated",
+    "w": "special"
+  },
+  {
+    "bn": "এটা সত্যি যে সূর্য পূর্ব দিকে ওঠে।",
+    "checkedAt": "2026-12-12",
+    "ex": "It is true that the sun rises in the east.",
+    "status": "ai-translated",
+    "w": "true"
+  },
+  {
+    "bn": "আমরা সপ্তাহের শেষে আমাদের গ্রামে যাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We visit our village at the weekend.",
+    "status": "ai-translated",
+    "w": "weekend"
+  },
+  {
+    "bn": "আমি পুরো বইটি পড়েছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I read the whole book.",
+    "status": "ai-translated",
+    "w": "whole"
+  }
+]
