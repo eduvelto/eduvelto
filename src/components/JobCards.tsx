@@ -55,9 +55,24 @@ export function JobNonAffiliationNote() {
  * Group headings use the canonical category name with its
  * number ("১ · BCS ও BPSC" in Bangla, "1 · BCS & BPSC" in English).
  */
-export function JobCategoryGroups() {
-  const { lang } = useLanguage();
-  const groups = jobCategoryGroups();
+export function JobCategoryGroups({ query = '' }: { query?: string }) {
+  const { lang, t } = useLanguage();
+  const q = query.trim().toLowerCase();
+  // 13 Dec 2026 (Gemini gap audit): hub search — filter exam cards by
+  // name (bn/en/full), recruiting body, slug or category name.
+  const groups = jobCategoryGroups()
+    .map((g) => ({
+      ...g,
+      exams: q
+        ? g.exams.filter((def) =>
+            [def.bn, def.en, def.fullBn, def.fullEn, def.orgBn, def.orgEn, def.slug, g.category.bn, g.category.en]
+              .join(' ')
+              .toLowerCase()
+              .includes(q),
+          )
+        : g.exams,
+    }))
+    .filter((g) => g.exams.length > 0);
   // auto-fit (not auto-fill): empty tracks collapse, so a group with a
   // single exam (Bank, Primary Teacher, NTRCA…) fills its row instead
   // of leaving a blank area beside one narrow card (22 Nov 2026).
@@ -67,6 +82,16 @@ export function JobCategoryGroups() {
     gap: 12,
     marginBottom: 12,
   };
+  if (q && groups.length === 0) {
+    return (
+      <p style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 20px' }}>
+        {t({
+          bn: 'এই নামে কোনো পরীক্ষা পাওয়া যায়নি — অন্য নামে খুঁজুন।',
+          en: 'No exam found with that name — try another search.',
+        })}
+      </p>
+    );
+  }
   return (
     <>
       {groups.map((g, gi) => (

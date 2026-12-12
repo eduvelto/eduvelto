@@ -10,6 +10,7 @@
 // says "কনটেন্ট তৈরি হচ্ছে" instead of a number. The dashboard
 // button goes to /admissions/dashboard (NU-Q6, final).
 
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Card, Chip, LinkButton } from '../components/ui';
@@ -28,6 +29,19 @@ const LATER_INSTITUTIONS: { bn: string; en: string }[] = [
 
 export default function AdmissionsIndexPage() {
   const { t } = useLanguage();
+  // Hub search (13 Dec 2026, Gemini gap audit): filters institution
+  // cards by institution/unit/subject name — client-side only.
+  const [instQuery, setInstQuery] = useState('');
+  const q = instQuery.trim().toLowerCase();
+  const matches = (text: string) => !q || text.toLowerCase().includes(q);
+  const showNu = matches('জাতীয় বিশ্ববিদ্যালয় National University NU honours অনার্স');
+  const institutions = ADMISSION_STRUCTURE.filter((inst) =>
+    matches(
+      [inst.bn, inst.en, inst.slug, ...inst.units.flatMap((u) => [u.bn, u.en, u.slug, ...u.subjectsBn, ...u.subjectsEn])].join(' '),
+    ),
+  );
+  const laterInstitutions = LATER_INSTITUTIONS.filter((inst) => matches(`${inst.bn} ${inst.en}`));
+  const noneFound = q !== '' && !showNu && institutions.length === 0 && laterInstitutions.length === 0;
   return (
     <PageShell titleBn="ভর্তি প্রস্তুতি" titleEn="Admission Preparation" wide hideHomeLink>
       <div
@@ -95,7 +109,38 @@ export default function AdmissionsIndexPage() {
       <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
         {t({ bn: 'প্রতিষ্ঠান', en: 'Institutions' })}
       </h2>
+      <div style={{ marginBottom: 16 }}>
+        <label htmlFor="admissions-inst-search" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>
+          {t({ bn: 'প্রতিষ্ঠান খুঁজুন (নাম / ইউনিট / বিষয়)', en: 'Search institutions (name / unit / subject)' })}
+        </label>
+        <input
+          id="admissions-inst-search"
+          type="search"
+          value={instQuery}
+          onChange={(e) => setInstQuery(e.target.value)}
+          placeholder={t({ bn: 'যেমন: মেডিকেল, ঢাকা বিশ্ববিদ্যালয়, বুয়েট', en: 'e.g. Medical, Dhaka University, BUET' })}
+          style={{
+            width: '100%',
+            maxWidth: 480,
+            padding: '10px 12px',
+            borderRadius: 8,
+            border: '1px solid var(--border)',
+            background: 'var(--surface)',
+            color: 'var(--text)',
+            fontSize: 15,
+          }}
+        />
+      </div>
+      {noneFound ? (
+        <p style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 20px' }}>
+          {t({
+            bn: 'এই নামে কোনো প্রতিষ্ঠান পাওয়া যায়নি — অন্য নামে খুঁজুন।',
+            en: 'No institution found with that name — try another search.',
+          })}
+        </p>
+      ) : null}
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+        {showNu ? (
         <Card>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <strong style={{ fontSize: 17, color: 'var(--heading)' }}>
@@ -113,7 +158,8 @@ export default function AdmissionsIndexPage() {
             {t({ bn: 'প্রস্তুতি শুরু করুন', en: 'Start preparing' })}
           </LinkButton>
         </Card>
-        {ADMISSION_STRUCTURE.map((inst) => (
+        ) : null}
+        {institutions.map((inst) => (
           <Card key={inst.slug}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <strong style={{ fontSize: 16, color: 'var(--heading)' }}>{t({ bn: inst.bn, en: inst.en })}</strong>
@@ -164,7 +210,7 @@ export default function AdmissionsIndexPage() {
             ) : null}
           </Card>
         ))}
-        {LATER_INSTITUTIONS.map((inst) => (
+        {laterInstitutions.map((inst) => (
           <Card key={inst.bn} style={{ opacity: 0.85 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <strong style={{ fontSize: 16, color: 'var(--heading)' }}>{t({ bn: inst.bn, en: inst.en })}</strong>

@@ -23,6 +23,9 @@ export default function JobsPage() {
   // Re-open the first-time mode-choice screen on demand (Step 2 §1.8:
   // reachable again from /jobs after it was dismissed once).
   const [showOnboarding, setShowOnboarding] = useState(false);
+  // Hub search (13 Dec 2026, Gemini gap audit): filters the exam
+  // category cards below by name/body — client-side only.
+  const [examQuery, setExamQuery] = useState('');
   const grid: React.CSSProperties = {
     display: 'grid',
     // auto-fit: the single common-preparation card fills its row.
@@ -175,7 +178,29 @@ export default function JobsPage() {
       {/* Step 5 — exam cards grouped by the 10 categories (Step 2
           §0.4/§2.1), not by tier. Same groups as the homepage Jobs
           section (JobCategoryGroups, one source of truth). */}
-      <JobCategoryGroups />
+      <div style={{ marginBottom: 16 }}>
+        <label htmlFor="jobs-exam-search" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>
+          {t({ bn: 'পরীক্ষা খুঁজুন (নাম / সংস্থা)', en: 'Search exams (name / organisation)' })}
+        </label>
+        <input
+          id="jobs-exam-search"
+          type="search"
+          value={examQuery}
+          onChange={(e) => setExamQuery(e.target.value)}
+          placeholder={t({ bn: 'যেমন: বিসিএস, ব্যাংক, প্রাথমিক', en: 'e.g. BCS, Bank, Primary' })}
+          style={{
+            width: '100%',
+            maxWidth: 480,
+            padding: '10px 12px',
+            borderRadius: 8,
+            border: '1px solid var(--border)',
+            background: 'var(--surface)',
+            color: 'var(--text)',
+            fontSize: 15,
+          }}
+        />
+      </div>
+      <JobCategoryGroups query={examQuery} />
 
       <div style={grid}>
         <CommonPrepCard />

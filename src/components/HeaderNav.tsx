@@ -434,8 +434,11 @@ const MENUS: Menu[] = [
       // 24 Nov 2026 homepage redesign; the audit's P0-2).
       { to: '/admissions', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' },
       { to: '/admissions', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission' },
-      { to: '/admissions', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
-      { to: '/admissions', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
+      // 13 Dec 2026 (Gemini/Claude gap audit): Medical/Engineering
+      // pointed at the same hub as University — distinct unit pages
+      // exist, so link straight to them.
+      { to: '/admissions/medical/mbbs', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
+      { to: '/admissions/engineering/buet', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
       { to: '/admissions/nursing/bsc', bn: 'নার্সিং ভর্তি', en: 'Nursing Admission' },
       { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
     ],
