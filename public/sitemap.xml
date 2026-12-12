@@ -14481,6 +14481,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/silk" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/wool</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/wool" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/wool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/wool" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/leather</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/leather" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/leather" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/leather" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/ink</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/ink" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/ink" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/ink" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/internet</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/internet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/internet" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/website</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/website" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/website" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/website" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/email</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/email" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/email" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/email" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/newspaper</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/newspaper" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/newspaper" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/newspaper" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/magazine</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/magazine" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/magazine" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/magazine" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/novel</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/novel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/novel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/novel" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/poem</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/poem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/poem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/poem" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/poetry</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/poetry" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/poetry" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/poetry" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/drama</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/drama" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/drama" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/drama" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/film</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/film" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/film" />
@@ -14491,6 +14563,18 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/actor" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/actor" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/actor" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/dancer</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/dancer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/dancer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/dancer" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/musician</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/musician" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/musician" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/musician" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/adult</loc>
@@ -14619,6 +14703,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accommodation" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/accompany</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accompany" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accompany" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accompany" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/accomplish</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accomplish" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accomplish" />
@@ -14629,6 +14719,12 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/account" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/account" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/account" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/accountability</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accountability" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accountability" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accountability" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/accountable</loc>
@@ -14665,6 +14761,12 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accurately" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accurately" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accurately" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/accusation</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/accusation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/accusation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/accusation" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/accuse</loc>
@@ -14709,6 +14811,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/acquisition" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/acre</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/acre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/acre" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/acre" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/act</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/act" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/act" />
@@ -14731,6 +14839,18 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/active" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/active" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/active" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/activity</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/activity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/activity" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/activity" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/actress</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/actress" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/actress" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/actress" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/actual</loc>
@@ -14769,16 +14889,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/add" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/addiction</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/addiction" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/addiction" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/addiction" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/addition</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/addition" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/addition" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/addition" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/additional</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/additional" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/additional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/additional" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/adequate</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/adequate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/adequate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/adequate" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/adhere</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/adhere" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/adhere" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/adhere" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/adjust</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/adjust" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/adjust" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/adjust" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/adjustment</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/adjustment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/adjustment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/adjustment" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/administration</loc>
