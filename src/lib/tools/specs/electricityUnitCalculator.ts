@@ -107,7 +107,7 @@ export const electricityUnitCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'ইউনিট প্রতি মাসে', en: 'Units per month' }, value: `${fmt(monthly)} kWh` },
         { label: { bn: 'মোট ওয়াট', en: 'Total watts' }, value: `${fmt(watts * qty)} W` },
-        { label: { bn: 'দৈনিক ব্যবহার', en: 'Daily use' }, value: `${fmt(hours)} hours` },
+        { label: { bn: 'দৈনিক ব্যবহার', en: 'Daily use' }, value: `${fmt(hours)} ঘণ্টা` },
       ],
       note: {
         bn: 'এটি শুধু ইউনিটের হিসাব — টাকার বিল জানতে ইউনিটকে আপনার বিদ্যুৎ বিলের হার দিয়ে গুণ করুন। মাস ৩০ দিন ধরা হয়েছে।',

@@ -100,7 +100,7 @@ export const tileCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'টাইলস লাগবে', en: 'Tiles needed' },
       tiles: [
         { label: { bn: 'মেঝের ক্ষেত্রফল', en: 'Floor area' }, value: `${fmt(floorArea)} m²` },
-        { label: { bn: 'কাটছাঁট ছাড়া', en: 'Before wastage' }, value: `${fmt(base)} tiles` },
+        { label: { bn: 'কাটছাঁট ছাড়া', en: 'Before wastage' }, value: `${fmt(base)}টি টাইলস` },
         { label: { bn: 'বাড়তি হার', en: 'Wastage' }, value: `${fmt(wastage)}%` },
       ],
       note: {

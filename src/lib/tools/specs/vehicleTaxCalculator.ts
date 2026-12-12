@@ -72,7 +72,7 @@ export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
       headline: `৳${fmt(annual)}`,
       headlineLabel: { bn: 'বার্ষিক অগ্রিম আয়কর', en: 'Yearly advance income tax' },
       tiles: [
-        { label: { bn: 'ইঞ্জিনের ধাপ', en: 'Engine band' }, value: band.en },
+        { label: { bn: 'ইঞ্জিনের ধাপ', en: 'Engine band' }, value: band.bn },
         { label: { bn: 'মাসে গড়ে', en: 'Monthly average' }, value: `৳${fmt(annual / 12)}` },
         { label: { bn: 'অতিরিক্ত গাড়ির কর', en: 'Tax on an extra car' }, value: `৳${fmt(annual * 1.5)}` },
       ],

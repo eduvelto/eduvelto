@@ -96,7 +96,7 @@ export const drivingLicenceFeeCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'লাইসেন্স ফি', en: 'Licence fee' }, value: `৳${fmt(lic.fee)}` },
         { label: { bn: 'দেরি ফি', en: 'Late fee' }, value: `৳${fmt(lateFee)}` },
-        { label: { bn: 'মেয়াদ', en: 'Validity' }, value: lic.validityEn },
+        { label: { bn: 'মেয়াদ', en: 'Validity' }, value: lic.validityBn },
       ],
       note: {
         bn: 'মেয়াদ শেষের ১৫ দিনের পর নবায়ন করলে প্রতি বছর দেরির জন্য ৫১৮ টাকা ফি যোগ হয়। ফি সময়ে সময়ে বদলায় — টাকা দেওয়ার আগে বিআরটিএ সার্ভিস পোর্টালে মিলিয়ে নিন।',

@@ -49,7 +49,7 @@ export const fenceCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 2,
     },
   ],
-  example: { inputs: { length: 40, spacing: 2 }, headline: '21 posts' },
+  example: { inputs: { length: 40, spacing: 2 }, headline: '21টি খুঁটি' },
   compute: (inputs) => {
     const length = Number(inputs.length);
     const spacing = Number(inputs.spacing);
@@ -84,7 +84,7 @@ export const fenceCalculatorSpec: GeneratedToolSpec = {
     const posts = panels + 1;
     return {
       ok: true,
-      headline: `${fmt(posts)} posts`,
+      headline: `${fmt(posts)}টি খুঁটি`,
       headlineLabel: { bn: 'খুঁটি লাগবে', en: 'Posts needed' },
       tiles: [
         { label: { bn: 'প্যানেল লাগবে', en: 'Panels needed' }, value: `${fmt(panels)}` },

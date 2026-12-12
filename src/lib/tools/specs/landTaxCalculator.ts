@@ -95,8 +95,8 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'বার্ষিক ভূমি উন্নয়ন কর', en: 'Yearly land development tax' },
       tiles: [
         { label: { bn: 'প্রতি শতকে হার', en: 'Rate per decimal' }, value: `৳${fmt(cat.rate)}` },
-        { label: { bn: 'জমির পরিমাণ', en: 'Land area' }, value: `${fmt(area)} decimals` },
-        { label: { bn: 'জমির ধরন', en: 'Land type' }, value: cat.en },
+        { label: { bn: 'জমির পরিমাণ', en: 'Land area' }, value: `${fmt(area)} শতক` },
+        { label: { bn: 'জমির ধরন', en: 'Land type' }, value: cat.bn },
       ],
       note: {
         bn: 'হার এলাকা ও ব্যবহারভেদে বদলায় — গ্রামে আবাসিক ১০ টাকা থেকে বড় সিটি করপোরেশনে বাণিজ্যিক ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত, তবে দাখিলার জন্য ১০ টাকা লাগে। এটা আনুমানিক হিসাব — ভূমি অফিসে মিলিয়ে নিন।',

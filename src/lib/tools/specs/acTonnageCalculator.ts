@@ -48,7 +48,7 @@ export const acTonnageCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 16,
     },
   ],
-  example: { inputs: { roomLengthFt: 15, roomWidthFt: 16 }, headline: '2 tons' },
+  example: { inputs: { roomLengthFt: 15, roomWidthFt: 16 }, headline: '2 টন' },
   compute: (inputs) => {
     const length = Number(inputs.roomLengthFt);
     const width = Number(inputs.roomWidthFt);
@@ -77,12 +77,12 @@ export const acTonnageCalculatorSpec: GeneratedToolSpec = {
     const suggested = standard.find((s) => s >= tons) ?? tons;
     return {
       ok: true,
-      headline: `${fmt(tons)} tons`,
+      headline: `${fmt(tons)} টন`,
       headlineLabel: { bn: 'দরকারি টনেজ', en: 'Required tonnage' },
       tiles: [
-        { label: { bn: 'ঘরের আয়তন', en: 'Room area' }, value: `${fmt(area)} sq ft` },
-        { label: { bn: 'সুপারিশকৃত এসির মাপ', en: 'Suggested AC size' }, value: `${fmt(suggested)} tons` },
-        { label: { bn: 'হিসাবের নিয়ম', en: 'Rule used' }, value: '1 ton / 120 sq ft' },
+        { label: { bn: 'ঘরের আয়তন', en: 'Room area' }, value: `${fmt(area)} বর্গফুট` },
+        { label: { bn: 'সুপারিশকৃত এসির মাপ', en: 'Suggested AC size' }, value: `${fmt(suggested)} টন` },
+        { label: { bn: 'হিসাবের নিয়ম', en: 'Rule used' }, value: '১ টন / ১২০ বর্গফুট' },
       ],
       note: {
         bn: 'এটি আনুমানিক হিসাব — ছাদের তলার ঘর, বড় জানালা, উঁচু ছাদ বা বেশি মানুষ থাকলে আরও বেশি টন লাগতে পারে। কেনার আগে দোকানদার বা টেকনিশিয়ানের সঙ্গে মিলিয়ে নিন।',

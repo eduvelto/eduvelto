@@ -81,7 +81,7 @@ export const brickCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'ইট লাগবে', en: 'Bricks needed' },
       tiles: [
         { label: { bn: 'দেয়ালের আয়তন', en: 'Wall volume' }, value: `${fmt(volume)} m³` },
-        { label: { bn: 'ভাঙচুর ছাড়া', en: 'Before wastage' }, value: `${fmt(base)} bricks` },
+        { label: { bn: 'ভাঙচুর ছাড়া', en: 'Before wastage' }, value: `${fmt(base)}টি ইট` },
         { label: { bn: 'বাড়তি হার', en: 'Wastage' }, value: '5%' },
       ],
       note: {

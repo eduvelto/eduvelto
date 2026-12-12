@@ -77,7 +77,7 @@ export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 0,
     },
   ],
-  example: { inputs: { wallLength: 4, height: 2.5, rollWidth: 53, rollLength: 10, repeat: 53 }, headline: '3 rolls' },
+  example: { inputs: { wallLength: 4, height: 2.5, rollWidth: 53, rollLength: 10, repeat: 53 }, headline: '3 রোল' },
   compute: (inputs) => {
     const wallLength = Number(inputs.wallLength);
     const height = Number(inputs.height);
@@ -129,7 +129,7 @@ export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
     const rolls = Math.ceil(strips / stripsPerRoll);
     return {
       ok: true,
-      headline: `${fmt(rolls)} rolls`,
+      headline: `${fmt(rolls)} রোল`,
       headlineLabel: { bn: 'কিনতে হবে', en: 'Rolls to buy' },
       tiles: [
         { label: { bn: 'স্ট্রিপ লাগবে', en: 'Strips needed' }, value: `${fmt(strips)}` },

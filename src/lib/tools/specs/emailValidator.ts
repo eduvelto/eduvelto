@@ -94,7 +94,7 @@ export const emailValidatorSpec: GeneratedToolSpec = {
       : [
           { label: { bn: 'স্থানীয় অংশ', en: 'Local part' }, value: local || '—' },
           { label: { bn: 'ডোমেইন', en: 'Domain' }, value: domain || '—' },
-          { label: { bn: 'সমস্যা', en: 'Problem' }, value: reason ? reason.en : '—' },
+          { label: { bn: 'সমস্যা', en: 'Problem' }, value: reason ? reason.bn : '—' },
         ];
     return {
       ok: true,

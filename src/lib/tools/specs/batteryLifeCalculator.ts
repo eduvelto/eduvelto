@@ -63,7 +63,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 85,
     },
   ],
-  example: { inputs: { capacity: 10000, voltage: 3.7, load: 5, efficiency: 85 }, headline: '6.29 hours' },
+  example: { inputs: { capacity: 10000, voltage: 3.7, load: 5, efficiency: 85 }, headline: '6.29 ঘণ্টা' },
   compute: (inputs) => {
     const capacity = Number(inputs.capacity);
     const voltage = Number(inputs.voltage);
@@ -110,12 +110,12 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
     const hours = usableWh / load;
     return {
       ok: true,
-      headline: `${fmt(hours)} hours`,
+      headline: `${fmt(hours)} ঘণ্টা`,
       headlineLabel: { bn: 'ব্যাটারি চলবে', en: 'Battery runtime' },
       tiles: [
         { label: { bn: 'মোট শক্তি', en: 'Total energy' }, value: `${fmt(wh)} Wh` },
         { label: { bn: 'ব্যবহারযোগ্য শক্তি', en: 'Usable energy' }, value: `${fmt(usableWh)} Wh` },
-        { label: { bn: 'মিনিটে', en: 'In minutes' }, value: `${fmt(hours * 60)} min` },
+        { label: { bn: 'মিনিটে', en: 'In minutes' }, value: `${fmt(hours * 60)} মিনিট` },
       ],
       note: {
         bn: 'দক্ষতা ১০০% হয় না — রূপান্তরে কিছু শক্তি তাপ হিসেবে নষ্ট হয়, তাই ৮৫% ধরা হয়েছে। আসল ব্যাটারিতে বয়স ও তাপমাত্রার প্রভাবও থাকে।',

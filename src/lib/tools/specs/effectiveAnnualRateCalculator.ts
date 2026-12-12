@@ -79,7 +79,7 @@ export const effectiveAnnualRateCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'কার্যকর বার্ষিক হার', en: 'Effective annual rate' },
       tiles: [
         { label: { bn: 'নামমাত্র হার', en: 'Nominal rate' }, value: `${fmt(nominal)}%` },
-        { label: { bn: 'চক্রবৃদ্ধির ধরন', en: 'Compounding frequency' }, value: freqLabel[n].en },
+        { label: { bn: 'চক্রবৃদ্ধির ধরন', en: 'Compounding frequency' }, value: freqLabel[n].bn },
         { label: { bn: 'মাসিক সমতুল্য হার', en: 'Monthly-equivalent rate' }, value: `${fmt(monthlyEq)}%` },
       ],
       note: {

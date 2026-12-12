@@ -76,7 +76,7 @@ export const cholesterolCheckerSpec: GeneratedToolSpec = {
       defaultValue: 45,
     },
   ],
-  example: { inputs: { total: 220, ldl: 140, hdl: 45 }, headline: 'Borderline High' },
+  example: { inputs: { total: 220, ldl: 140, hdl: 45 }, headline: 'সীমান্ত উচ্চ' },
   compute: (inputs) => {
     const total = Number(inputs.total);
     const ldl = Number(inputs.ldl);
@@ -95,12 +95,12 @@ export const cholesterolCheckerSpec: GeneratedToolSpec = {
     const hc = hdlCat(hdl);
     return {
       ok: true,
-      headline: tc.en,
+      headline: tc.bn,
       headlineLabel: { bn: 'মোট কোলেস্টেরল', en: 'Total cholesterol' },
       tiles: [
-        { label: { bn: 'মোট কোলেস্টেরল', en: 'Total cholesterol' }, value: `${fmt(total)} mg/dL — ${tc.en}` },
-        { label: { bn: 'এলডিএল', en: 'LDL' }, value: `${fmt(ldl)} mg/dL — ${lc.en}` },
-        { label: { bn: 'এইচডিএল', en: 'HDL' }, value: `${fmt(hdl)} mg/dL — ${hc.en}` },
+        { label: { bn: 'মোট কোলেস্টেরল', en: 'Total cholesterol' }, value: `${fmt(total)} mg/dL — ${tc.bn}` },
+        { label: { bn: 'এলডিএল', en: 'LDL' }, value: `${fmt(ldl)} mg/dL — ${lc.bn}` },
+        { label: { bn: 'এইচডিএল', en: 'HDL' }, value: `${fmt(hdl)} mg/dL — ${hc.bn}` },
       ],
       note: {
         bn: 'মোট কোলেস্টেরল: ২০০-এর নিচে কাঙ্ক্ষিত, ২০০–২৩৯ সীমান্ত উচ্চ, ২৪০ বা বেশি উচ্চ। এইচডিএল ৬০ বা বেশি হলে সুরক্ষামূলক ধরা হয়। ফলাফল নিয়ে ডাক্তারের সঙ্গে কথা বলুন।',

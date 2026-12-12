@@ -86,7 +86,7 @@ export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'জরুরি তহবিলের লক্ষ্য', en: 'Emergency fund target' },
       tiles: [
         { label: { bn: 'মাসিক খরচ', en: 'Monthly expenses' }, value: `৳${fmt(expenses)}` },
-        { label: { bn: 'সুরক্ষার সময়', en: 'Months of cover' }, value: `${fmt(months)} months` },
+        { label: { bn: 'সুরক্ষার সময়', en: 'Months of cover' }, value: `${fmt(months)} মাস` },
         { label: { bn: '১২ মাসে জমাতে মাসে', en: 'Monthly saving over 12 months' }, value: `৳${fmt(fund / 12)}` },
       ],
       note: {

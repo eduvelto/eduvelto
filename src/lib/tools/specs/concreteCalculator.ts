@@ -73,7 +73,7 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
       ],
     },
   ],
-  example: { inputs: { length: 3, width: 2, thickness: 10, mix: '1:2:4' }, headline: '4 bags' },
+  example: { inputs: { length: 3, width: 2, thickness: 10, mix: '1:2:4' }, headline: '4 বস্তা' },
   compute: (inputs) => {
     const length = Number(inputs.length);
     const width = Number(inputs.width);
@@ -100,7 +100,7 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
     const bags = Math.ceil(cementKg / 50);
     return {
       ok: true,
-      headline: `${fmt(bags)} bags`,
+      headline: `${fmt(bags)} বস্তা`,
       headlineLabel: { bn: 'সিমেন্টের বস্তা (৫০ কেজি)', en: 'Cement bags (50 kg)' },
       tiles: [
         { label: { bn: 'ভেজা আয়তন', en: 'Wet volume' }, value: `${fmt(wet)} m³` },
