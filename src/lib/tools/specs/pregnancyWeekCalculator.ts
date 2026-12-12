@@ -100,7 +100,7 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
       headline: `${weeks} সপ্তাহ, ${extraDays} দিন`,
       headlineLabel: { bn: 'গর্ভাবস্থার বয়স', en: 'Pregnancy age' },
       tiles: [
-        { label: { bn: 'ত্রৈমাসিক', en: 'Trimester' }, value: `${trimesterBn} · ${trimesterEn}` },
+        { label: { bn: 'ত্রৈমাসিক', en: 'Trimester' }, value: trimesterBn },
         { label: { bn: 'সম্ভাব্য প্রসবের তারিখ', en: 'Expected due date' }, value: due },
         { label: { bn: 'মোট দিন', en: 'Total days' }, value: `${fmt(days)} দিন` },
       ],

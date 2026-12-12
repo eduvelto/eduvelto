@@ -65,7 +65,7 @@ export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 17,
     },
   ],
-  example: { inputs: { gender: 'male', heightCm: 170, wristCm: 17 }, headline: 'Medium' },
+  example: { inputs: { gender: 'male', heightCm: 170, wristCm: 17 }, headline: 'মাঝারি' },
   compute: (inputs) => {
     const gender = String(inputs.gender ?? 'male');
     const heightCm = Number(inputs.heightCm);
@@ -108,10 +108,10 @@ export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
     const frameBn = frame === 'Small' ? 'ছোট' : frame === 'Medium' ? 'মাঝারি' : 'বড়';
     return {
       ok: true,
-      headline: frame,
+      headline: frameBn,
       headlineLabel: { bn: 'শরীরের গঠন', en: 'Body frame size' },
       tiles: [
-        { label: { bn: 'শরীরের গঠন', en: 'Frame size' }, value: `${frameBn} (${frame})` },
+        { label: { bn: 'শরীরের গঠন', en: 'Frame size' }, value: frameBn },
         { label: { bn: 'কবজির মাপ', en: 'Wrist circumference' }, value: `${fmt(wristCm)} cm` },
         { label: { bn: 'উচ্চতা', en: 'Height' }, value: `${fmt(heightCm)} cm` },
       ],

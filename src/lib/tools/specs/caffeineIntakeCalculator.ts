@@ -108,7 +108,7 @@ export const caffeineIntakeCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'সীমার মধ্যে বাকি', en: 'Remaining under the limit' }, value: `${fmt(Math.max(0, limit - total))} mg` },
         {
           label: { bn: 'অবস্থা', en: 'Status' },
-          value: under ? 'সীমার নিচে / Under the limit' : 'সীমার বেশি / Over the limit',
+          value: under ? 'সীমার নিচে' : 'সীমার বেশি',
         },
       ],
       note: {

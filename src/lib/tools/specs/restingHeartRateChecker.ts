@@ -41,8 +41,8 @@ export const restingHeartRateCheckerSpec: GeneratedToolSpec = {
       kind: 'select',
       label: { bn: 'বয়সের গ্রুপ', en: 'Age group' },
       options: [
-        { value: 'child', label: { bn: 'শিশু (৬–১২ বছর)', en: 'Child (6–12 years)' } },
         { value: 'adult', label: { bn: '১৩ বছর ও তার বেশি', en: '13 years and above' } },
+        { value: 'child', label: { bn: 'শিশু (৬–১২ বছর)', en: 'Child (6–12 years)' } },
         { value: 'athlete', label: { bn: 'প্রশিক্ষিত ক্রীড়াবিদ', en: 'Trained athlete' } },
       ],
     },
@@ -57,7 +57,7 @@ export const restingHeartRateCheckerSpec: GeneratedToolSpec = {
       defaultValue: 72,
     },
   ],
-  example: { inputs: { ageGroup: 'adult', bpm: 72 }, headline: 'Normal' },
+  example: { inputs: { ageGroup: 'adult', bpm: 72 }, headline: 'স্বাভাবিক' },
   compute: (inputs) => {
     const group = String(inputs.ageGroup ?? '');
     const bpm = Number(inputs.bpm);
@@ -90,8 +90,8 @@ export const restingHeartRateCheckerSpec: GeneratedToolSpec = {
       };
     }
     const assessment =
-      bpm < range.low ? 'স্বাভাবিকের নিচে / Below normal' : bpm > range.high ? 'স্বাভাবিকের উপরে / Above normal' : 'স্বাভাবিক / Normal';
-    const headline = bpm < range.low ? 'Below normal' : bpm > range.high ? 'Above normal' : 'Normal';
+      bpm < range.low ? 'স্বাভাবিকের নিচে' : bpm > range.high ? 'স্বাভাবিকের উপরে' : 'স্বাভাবিক';
+    const headline = assessment;
     return {
       ok: true,
       headline,

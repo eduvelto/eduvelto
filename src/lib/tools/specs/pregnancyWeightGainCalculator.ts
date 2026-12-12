@@ -107,7 +107,7 @@ export const pregnancyWeightGainCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'সুপারিশকৃত মোট ওজন বৃদ্ধি', en: 'Recommended total weight gain' },
       tiles: [
         { label: { bn: 'বিএমআই', en: 'BMI' }, value: fmt(bmi) },
-        { label: { bn: 'বিএমআই শ্রেণি', en: 'BMI category' }, value: `${categoryBn} (${categoryEn})` },
+        { label: { bn: 'বিএমআই শ্রেণি', en: 'BMI category' }, value: categoryBn },
         { label: { bn: 'সুপারিশকৃত ওজন বৃদ্ধি', en: 'Recommended gain range' }, value: range },
       ],
       note: {

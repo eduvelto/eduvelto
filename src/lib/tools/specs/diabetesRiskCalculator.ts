@@ -172,7 +172,7 @@ export const diabetesRiskCalculatorSpec: GeneratedToolSpec = {
       headline: fmt(score),
       headlineLabel: { bn: `ঝুঁকির স্কোর — ${bandLabel.bn}`, en: `Risk score — ${bandLabel.en}` },
       tiles: [
-        { label: { bn: 'ঝুঁকির মাত্রা', en: 'Risk level' }, value: `${bandLabel.bn} · ${bandLabel.en}` },
+        { label: { bn: 'ঝুঁকির মাত্রা', en: 'Risk level' }, value: bandLabel.bn },
         { label: { bn: 'বিএমআই', en: 'BMI' }, value: fmt(bmi) },
         { label: { bn: 'কোমরের মাপ', en: 'Waist size' }, value: `${fmt(waist)} cm` },
       ],
