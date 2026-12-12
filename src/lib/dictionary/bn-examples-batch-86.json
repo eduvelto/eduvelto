@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "প্রতিদিন একটি আপেল খেলে ডাক্তার দূরে থাকে।",
+    "checkedAt": "2026-12-12",
+    "ex": "An apple a day keeps the doctor away.",
+    "status": "ai-translated",
+    "w": "apple"
+  },
+  {
+    "bn": "আমি প্রতিদিন সকালে একটি কলা খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I eat a banana every morning.",
+    "status": "ai-translated",
+    "w": "banana"
+  },
+  {
+    "bn": "আমি ডিম দিয়ে রুটি খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I eat bread with an egg.",
+    "status": "ai-translated",
+    "w": "bread"
+  },
+  {
+    "bn": "আমি সকালের নাস্তায় রুটি এবং ডিম খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I eat bread and eggs for breakfast.",
+    "status": "ai-translated",
+    "w": "breakfast"
+  },
+  {
+    "bn": "আমার বাবা দুপুরের খাবারের পর কফি পান করেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "My father drinks coffee after lunch.",
+    "status": "ai-translated",
+    "w": "coffee"
+  },
+  {
+    "bn": "রাতের খাবার তৈরি, দয়া করে আসুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Dinner is ready, please come.",
+    "status": "ai-translated",
+    "w": "dinner"
+  },
+  {
+    "bn": "আমি সকালের নাস্তায় একটি ডিম খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I eat an egg for breakfast.",
+    "status": "ai-translated",
+    "w": "egg"
+  },
+  {
+    "bn": "আমাদের বাঁচার জন্য খাবার প্রয়োজন।",
+    "checkedAt": "2026-12-12",
+    "ex": "We need food to live.",
+    "status": "ai-translated",
+    "w": "food"
+  },
+  {
+    "bn": "সুস্থ থাকতে প্রতিদিন ফল খান।",
+    "checkedAt": "2026-12-12",
+    "ex": "Eat fruit every day to stay healthy.",
+    "status": "ai-translated",
+    "w": "fruit"
+  },
+  {
+    "bn": "মেয়েটি একটি বই পড়ছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The girl is reading a book.",
+    "status": "ai-translated",
+    "w": "girl"
+  },
+  {
+    "bn": "আমরা শুক্রবারে মাংস খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We eat meat on Fridays.",
+    "status": "ai-translated",
+    "w": "meat"
+  },
+  {
+    "bn": "জানুয়ারি বছরের প্রথম মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "January is the first month of the year.",
+    "status": "ai-translated",
+    "w": "month"
+  },
+  {
+    "bn": "না জানলে প্রশ্ন করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Ask a question if you do not know.",
+    "status": "ai-translated",
+    "w": "question"
+  },
+  {
+    "bn": "আমরা প্রতিদিন ভাত খাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We eat rice every day.",
+    "status": "ai-translated",
+    "w": "rice"
+  },
+  {
+    "bn": "সুপে সামান্য লবণ দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Add a little salt to the soup.",
+    "status": "ai-translated",
+    "w": "salt"
+  },
+  {
+    "bn": "আমার বোন পঞ্চম শ্রেণীতে পড়ে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My sister reads in class five.",
+    "status": "ai-translated",
+    "w": "sister"
+  },
+  {
+    "bn": "আমি নবম শ্রেণির একজন শিক্ষার্থী।",
+    "checkedAt": "2026-12-12",
+    "ex": "I am a student of class nine.",
+    "status": "ai-translated",
+    "w": "student"
+  },
+  {
+    "bn": "চায়ে খুব বেশি চিনি দেবেন না।",
+    "checkedAt": "2026-12-12",
+    "ex": "Do not put too much sugar in tea.",
+    "status": "ai-translated",
+    "w": "sugar"
+  },
+  {
+    "bn": "গ্রীষ্মকালের দিনগুলো খুব দীর্ঘ হয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Summer days are very long.",
+    "status": "ai-translated",
+    "w": "summer"
+  },
+  {
+    "bn": "আমি সকালে চা পান করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I drink tea in the morning.",
+    "status": "ai-translated",
+    "w": "tea"
+  },
+  {
+    "bn": "আমাদের শিক্ষক খুব দয়ালু।",
+    "checkedAt": "2026-12-12",
+    "ex": "Our teacher is very kind.",
+    "status": "ai-translated",
+    "w": "teacher"
+  },
+  {
+    "bn": "আমরা আমাদের বাগানে শাকসবজি চাষ করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We grow vegetables in our garden.",
+    "status": "ai-translated",
+    "w": "vegetable"
+  },
+  {
+    "bn": "একটি সপ্তাহে সাত দিন আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "There are seven days in a week.",
+    "status": "ai-translated",
+    "w": "week"
+  },
+  {
+    "bn": "আমরা শীতে গরম কাপড় পরি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We wear warm clothes in winter.",
+    "status": "ai-translated",
+    "w": "winter"
+  },
+  {
+    "bn": "মহিলাটি ফুল বিক্রি করছেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The woman is selling flowers.",
+    "status": "ai-translated",
+    "w": "woman"
+  }
+]
