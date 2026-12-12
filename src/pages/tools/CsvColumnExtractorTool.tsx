@@ -28,7 +28,7 @@ export function CsvColumnExtractorTool() {
   const [done, setDone] = useState<string | null>(null);
   const [result, setResult] = useState<ExtractColumnsResult | null>(null);
   const [hasHeader, setHasHeader] = useState(true);
-  const [spec, setSpec] = useState('email, name');
+  const [spec, setSpec] = useState('');
 
   function clearResults(): void {
     setError(null);
@@ -36,14 +36,19 @@ export function CsvColumnExtractorTool() {
     setResult(null);
   }
 
-  function run(text: string): void {
+  function run(text: string, specOverride?: string): void {
+    const useSpec = specOverride ?? spec;
     clearResults();
     if (text.trim().length === 0) {
       setError(t({ bn: 'আগে কিছু CSV বসান।', en: 'Paste some CSV first.' }));
       return;
     }
+    if (useSpec.trim().length === 0) {
+      setError(t({ bn: 'রাখবেন যেসব কলাম, সেগুলোর নাম বা নম্বর কমা দিয়ে লিখুন — যেমন name, city।', en: 'List the columns to keep, separated by commas — for example name, city.' }));
+      return;
+    }
     try {
-      const out = extractCsvColumns(text, spec, { hasHeader });
+      const out = extractCsvColumns(text, useSpec, { hasHeader });
       setResult(out);
       setDone(t({ bn: 'কলামগুলো নেওয়া হয়েছে — নিচে দেখুন।', en: 'The columns are ready — see below.' }));
     } catch (err) {
@@ -57,7 +62,8 @@ export function CsvColumnExtractorTool() {
 
   function loadExample(): void {
     setInput(EXAMPLE_CSV);
-    run(EXAMPLE_CSV);
+    setSpec('email, name');
+    run(EXAMPLE_CSV, 'email, name');
   }
 
   return (
