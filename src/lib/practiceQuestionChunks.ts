@@ -86,11 +86,13 @@ export interface PracticeManifest {
  * 4 Dec 2026: PYQ-parse batch 2 — 17th NTRCA School (97) + College (98)
  * — Job 11,522 → 11,717.
  * 11 Dec 2026: +185 Medical Science Set-4 2026 questions (owner order;
- * JOBQ-T### under bcs/medical-science) — Job 12,072 → 12,257. */
+ * JOBQ-T### under bcs/medical-science) — Job 12,072 → 12,257.
+ * 12 Dec 2026: +15 DU Science unit 2026-27 English MCQs
+ * (PYQ-DU-936..950, owner-supplied paper) — Admission 11,948 → 11,963. */
 export const PRACTICE_LIVE = {
   job: 12257,
-  admission: 11948,
-  total: 24205,
+  admission: 11963,
+  total: 24220,
   jobGroups: 66,
   admissionGroups: 67,
 } as const;

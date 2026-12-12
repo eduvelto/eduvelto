@@ -106,6 +106,7 @@ are NEVER deployed. LiveMCQ legacy-font PDFs and scanned-image PDFs are NOT mach
 | `PYQ-GSTA-###` | PYQ-parse — GST | GST A unit (Smartpora + Drive PPTX A bank) | claimed |
 | `PYQ-GSTC-###` | PYQ-parse — GST | GST C unit (Smartpora + Drive PPTX C bank) | claimed |
 | `PYQ-DU-###` | PYQ-parse — DU | DU A/B/C (Smartpora + jobstestbd + SattAcademy) | claimed |
+| `PYQ-DU-936..950` | Owner-supplied paper 12 Dec 2026 | DU Science unit 2026-27 English MCQ 1–15 (`admission-questions-drafts/pyq-du-a-2026-27-english.json`) | done |
 | `PYQ-RU-###` | PYQ-parse — RU | RU A/B/C (Smartpora + SattAcademy + TeachJourney) | claimed |
 | `PYQ-CU-###` | PYQ-parse — CU | CU A/B/C/D (Smartpora + SattAcademy + justifybd + minibd PDFs) | claimed |
 | `PYQ-JU-###` | PYQ-parse — JU | JU B/C (Smartpora + SattAcademy + drabsiddiq) | claimed |

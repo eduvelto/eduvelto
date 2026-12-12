@@ -6,7 +6,7 @@
   "examBn": "ঢাকা বিশ্ববিদ্যালয়",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 199,
+  "count": 214,
   "questions": [
     {
       "id": "ADMQ-DU032",
@@ -2003,6 +2003,411 @@
       "correctLetter": "A",
       "explanation": "সঠিক উত্তর intervension। শুদ্ধ বানান intervention (-tion, -sion নয়); intoxicate, intertwine ও intestine — তিনটিই শুদ্ধ।",
       "topic": "ইংরেজি",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-936",
+      "questionText": "What is the adjective form of 'contempt'?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Contemptiuos"
+        },
+        {
+          "letter": "B",
+          "text": "Contemptuous"
+        },
+        {
+          "letter": "C",
+          "text": "Contemptible"
+        },
+        {
+          "letter": "D",
+          "text": "Condemn"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Contemptuous means showing contempt (e.g. a contemptuous smile). Note: 'contemptible' (deserving contempt) is also an adjective, so check the official key; 'Contemptiuos' is misspelt and 'condemn' is a verb.",
+      "topic": "English — Word Formation",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-937",
+      "questionText": "'Life is a barren field' is an example of a/an ____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "simile"
+        },
+        {
+          "letter": "B",
+          "text": "metaphor"
+        },
+        {
+          "letter": "C",
+          "text": "alliteration"
+        },
+        {
+          "letter": "D",
+          "text": "oxymoron"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Life is directly called a barren field without 'like' or 'as', so it is a metaphor.",
+      "topic": "English — Figures of Speech",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-938",
+      "questionText": "The synonym of 'discreet' is ____.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "detect"
+        },
+        {
+          "letter": "B",
+          "text": "adjust"
+        },
+        {
+          "letter": "C",
+          "text": "prudent"
+        },
+        {
+          "letter": "D",
+          "text": "discontent"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Discreet means careful and sensible in what one says or does — prudent.",
+      "topic": "English — Vocabulary: Synonym",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-939",
+      "questionText": "Choose the antonym of 'Illicit'.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Unlawful"
+        },
+        {
+          "letter": "B",
+          "text": "Legal"
+        },
+        {
+          "letter": "C",
+          "text": "Immoral"
+        },
+        {
+          "letter": "D",
+          "text": "Banned"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Illicit means forbidden by law; its antonym is legal/lawful.",
+      "topic": "English — Vocabulary: Antonym",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-940",
+      "questionText": "The new policy on laboratory safety will come into effect ____, replacing the existing guidelines.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "hitherto"
+        },
+        {
+          "letter": "B",
+          "text": "henceforth"
+        },
+        {
+          "letter": "C",
+          "text": "heretofore"
+        },
+        {
+          "letter": "D",
+          "text": "beforehand"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Henceforth means from now on. Hitherto/heretofore mean until now.",
+      "topic": "English — Adverb",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-941",
+      "questionText": "When you ____ Bangladesh next year, you will find your nephews ____ much taller.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "visit, will have grown"
+        },
+        {
+          "letter": "B",
+          "text": "visit, will be grown"
+        },
+        {
+          "letter": "C",
+          "text": "will visit, has grown"
+        },
+        {
+          "letter": "D",
+          "text": "will visit, will grow"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "A 'when' clause about the future takes the simple present (visit); the growth will be complete by then, so future perfect (will have grown).",
+      "topic": "English — Tense",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-942",
+      "questionText": "Please keep the fire ____. It's very cold in here.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "burns"
+        },
+        {
+          "letter": "B",
+          "text": "to burn"
+        },
+        {
+          "letter": "C",
+          "text": "burning"
+        },
+        {
+          "letter": "D",
+          "text": "burn"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Keep + object + present participle: keep the fire burning.",
+      "topic": "English — Verb Form",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-943",
+      "questionText": "____ I known Reza was sick, I ____ him.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Have, visited"
+        },
+        {
+          "letter": "B",
+          "text": "Had, had visited"
+        },
+        {
+          "letter": "C",
+          "text": "If, would visit"
+        },
+        {
+          "letter": "D",
+          "text": "Had, would have visited"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Inverted third conditional: Had + subject + past participle, subject + would have + past participle.",
+      "topic": "English — Conditional",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-944",
+      "questionText": "I have ____ advice for you.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a piece of"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "a few"
+        },
+        {
+          "letter": "D",
+          "text": "several"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "'Advice' is uncountable, so it takes 'a piece of'.",
+      "topic": "English — Countable/Uncountable Noun",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-945",
+      "questionText": "Despite the financial difficulties, she was unwilling to part ____ her collection of rare books.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "off"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "by"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "Part with means give up something one owns; part from means leave a person.",
+      "topic": "English — Appropriate Preposition",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-946",
+      "questionText": "The surgeon is known for being highly ____. He carefully checks every detail before an operation.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "conscientious"
+        },
+        {
+          "letter": "B",
+          "text": "complacent"
+        },
+        {
+          "letter": "C",
+          "text": "capricious"
+        },
+        {
+          "letter": "D",
+          "text": "whimsical"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Conscientious means careful and thorough in doing one's duty.",
+      "topic": "English — Vocabulary in Context",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-947",
+      "questionText": "The new regulations ____ into effect from the beginning of the next month.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "will bring"
+        },
+        {
+          "letter": "B",
+          "text": "will be brought"
+        },
+        {
+          "letter": "C",
+          "text": "are bringing"
+        },
+        {
+          "letter": "D",
+          "text": "have brought"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Regulations are brought into effect (by someone) — future passive: will be brought.",
+      "topic": "English — Voice",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-948",
+      "questionText": "We decided to postpone the match ____ the weather forecast predicted heavy rain.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "nevertheless"
+        },
+        {
+          "letter": "B",
+          "text": "because of"
+        },
+        {
+          "letter": "C",
+          "text": "however"
+        },
+        {
+          "letter": "D",
+          "text": "since"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "A clause of reason follows, so the conjunction 'since' is needed; 'because of' needs a noun phrase.",
+      "topic": "English — Conjunction",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-949",
+      "questionText": "Choose the correctly spelt word.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Idyosyncrasy"
+        },
+        {
+          "letter": "B",
+          "text": "Priviledge"
+        },
+        {
+          "letter": "C",
+          "text": "Massacre"
+        },
+        {
+          "letter": "D",
+          "text": "Millenium"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "Correct spellings: idiosyncrasy, privilege, millennium; 'massacre' is spelt correctly here.",
+      "topic": "English — Spelling",
+      "difficulty": "medium",
+      "source": ""
+    },
+    {
+      "id": "PYQ-DU-950",
+      "questionText": "The employees objected to ____ extra duties without additional pay.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "assign"
+        },
+        {
+          "letter": "B",
+          "text": "assigning"
+        },
+        {
+          "letter": "C",
+          "text": "have assigned"
+        },
+        {
+          "letter": "D",
+          "text": "being assigned"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "'Object to' takes a gerund; the employees receive the duties, so the passive gerund 'being assigned' is needed.",
+      "topic": "English — Gerund",
       "difficulty": "medium",
       "source": ""
     },

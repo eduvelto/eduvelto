@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T07:19:15.427Z",
+  "generatedAt": "2026-12-12T10:00:34.246Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
   "jobTotal": 12257,
-  "admissionTotal": 11948,
-  "total": 24205,
+  "admissionTotal": 11963,
+  "total": 24220,
   "jobGroups": 66,
   "admissionGroups": 67,
   "aiCheckedTotal": 3118,
@@ -135,7 +135,7 @@
       "examBn": "ঢাকা বিশ্ববিদ্যালয়",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 199,
+      "count": 214,
       "file": "admission-du-english.json"
     },
     {
