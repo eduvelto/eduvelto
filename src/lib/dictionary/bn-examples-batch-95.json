@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আপনার শিক্ষকের সাথে ভালো আচরণ করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Behave well with your teacher.",
+    "status": "ai-translated",
+    "w": "behave"
+  },
+  {
+    "bn": "এই বইটি আমার।",
+    "checkedAt": "2026-12-12",
+    "ex": "This book belongs to me.",
+    "status": "ai-translated",
+    "w": "belong"
+  },
+  {
+    "bn": "আমি আমার পরিবারকে নিয়ে ভাবি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I care about my family.",
+    "status": "ai-translated",
+    "w": "care"
+  },
+  {
+    "bn": "দয়া করে তোমার বাড়ির কাজগুলো যাচাই করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please check your homework.",
+    "status": "ai-translated",
+    "w": "check"
+  },
+  {
+    "bn": "একটি কাপড় দিয়ে খাবারটি ঢেকে দিন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Cover the food with a cloth.",
+    "status": "ai-translated",
+    "w": "cover"
+  },
+  {
+    "bn": "কাঁচি দিয়ে কাগজটি কাটো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Cut the paper with scissors.",
+    "status": "ai-translated",
+    "w": "cut"
+  },
+  {
+    "bn": "ডাক্তার রোগীটিকে পরীক্ষা করছেন।",
+    "checkedAt": "2026-12-12",
+    "ex": "The doctor examines the patient.",
+    "status": "ai-translated",
+    "w": "examine"
+  },
+  {
+    "bn": "আমি আজ ভালো খবরের আশা করছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I expect good news today.",
+    "status": "ai-translated",
+    "w": "expect"
+  },
+  {
+    "bn": "দয়া করে আমার ভাঙা চেয়ারটি মেরামত করুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Please fix my broken chair.",
+    "status": "ai-translated",
+    "w": "fix"
+  },
+  {
+    "bn": "আমাদের ভবিষ্যৎ উজ্জ্বল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The future is bright for us.",
+    "status": "ai-translated",
+    "w": "future"
+  },
+  {
+    "bn": "একটি বড় সুন্দর বাগান কল্পনা করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Imagine a big beautiful garden.",
+    "status": "ai-translated",
+    "w": "imagine"
+  },
+  {
+    "bn": "জানুয়ারি একটি ঠান্ডা মাস।",
+    "checkedAt": "2026-12-12",
+    "ex": "January is a cold month.",
+    "status": "ai-translated",
+    "w": "january"
+  },
+  {
+    "bn": "শিশুটিকে বিছানায় শুইয়ে দাও।",
+    "checkedAt": "2026-12-12",
+    "ex": "Lay the baby on the bed.",
+    "status": "ai-translated",
+    "w": "lay"
+  },
+  {
+    "bn": "যাওয়ার আগে দরজাটি তালাবদ্ধ করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Lock the door before you go.",
+    "status": "ai-translated",
+    "w": "lock"
+  },
+  {
+    "bn": "ফিতা দিয়ে ঘরটি পরিমাপ করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Measure the room with a tape.",
+    "status": "ai-translated",
+    "w": "measure"
+  },
+  {
+    "bn": "আমরা দেয়ালটিতে নীল রঙ করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We paint the wall blue.",
+    "status": "ai-translated",
+    "w": "paint"
+  },
+  {
+    "bn": "আমি কফির চেয়ে চা বেশি পছন্দ করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I prefer tea to coffee.",
+    "status": "ai-translated",
+    "w": "prefer"
+  },
+  {
+    "bn": "বইটি টেবিলের ওপর রাখো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Put the book on the table.",
+    "status": "ai-translated",
+    "w": "put"
+  },
+  {
+    "bn": "আমরা রবিবারে বিশ্রাম নিই।",
+    "checkedAt": "2026-12-12",
+    "ex": "We rest on Sunday.",
+    "status": "ai-translated",
+    "w": "sunday"
+  },
+  {
+    "bn": "আমার ধারণা আজ বৃষ্টি হবে।",
+    "checkedAt": "2026-12-12",
+    "ex": "I suppose it will rain today.",
+    "status": "ai-translated",
+    "w": "suppose"
+  },
+  {
+    "bn": "আমরা বৃহস্পতিবারে দেখা করি।",
+    "checkedAt": "2026-12-12",
+    "ex": "We meet on Thursday.",
+    "status": "ai-translated",
+    "w": "thursday"
+  },
+  {
+    "bn": "আমি প্রতিদিন ভোরে পাঁচটায় ঘুম থেকে উঠি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I wake up at five every morning.",
+    "status": "ai-translated",
+    "w": "wake"
+  },
+  {
+    "bn": "আমি বিদ্যালয়ে একটি সাদা শার্ট পরি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I wear a white shirt to school.",
+    "status": "ai-translated",
+    "w": "wear"
+  },
+  {
+    "bn": "দাঁড়িপাল্লায় চালের ওজন মাপো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Weigh the rice on the scale.",
+    "status": "ai-translated",
+    "w": "weigh"
+  },
+  {
+    "bn": "আমি একজন ডাক্তার হতে চাই।",
+    "checkedAt": "2026-12-12",
+    "ex": "I wish to be a doctor.",
+    "status": "ai-translated",
+    "w": "wish"
+  }
+]
