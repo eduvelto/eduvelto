@@ -1002,11 +1002,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/store': {
     title: 'ডিজিটাল স্টোর — চাকরি ও ভর্তি প্রশ্নব্যাংক ৳১৫০ | Eduvelto',
     description:
-      'চাকরি ও ভর্তি ২০টি প্রশ্নব্যাংক — প্রাইমারি, বিসিএস, ব্যাংক, NTRCA, DU, মেডিকেলসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন। আরও প্রোডাক্ট ৳৪৯ থেকে।',
+      'চাকরি ও ভর্তি ২৩টি প্রশ্নব্যাংক ও নোট — বিয়াম, পুলিশ SI, বাংলাদেশ ব্যাংক AD, প্রাইমারি, বিসিএস, ব্যাংকসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন।',
     crumb: 'ডিজিটাল স্টোর',
     titleEn: 'Digital Store — Job & Admission Question Banks | Eduvelto',
     descriptionEn:
-      '20 job & admission question banks at ৳150 each — Primary, BCS, Bank, NTRCA, DU, Medical. Pay with bKash/Nagad and download the PDF. More products from ৳49.',
+      '23 job & admission question banks and notes at ৳150 each — BIAM, Police SI, Bangladesh Bank AD, Primary, BCS, Bank. Pay with bKash/Nagad, download the PDF.',
     crumbEn: 'Digital Store',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
@@ -6110,6 +6110,31 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // image/jpeg) at https://eduvelto.com/og-image.jpg. Never
     // invent a per-product image URL; if real product images are
     // added later, point image at the product's own file instead.
+    // FAQPage (12 Dec 2026, circular notes): mirrors the FAQ
+    // section StorePage renders — same Q&A, both languages.
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: lang,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'চলমান নিয়োগের নোটগুলোতে কী আছে?' : 'What do the current recruitment notes contain?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক — প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ।' : 'The BIAM Foundation teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director notes each contain subject quick notes and questions, every one with its answer and a short explanation.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'নোটগুলোর দাম কত এবং কীভাবে পাবো?' : 'How much do the notes cost and how do I get them?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'প্রতিটি নোট ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'Each note costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'আবেদনের শেষ তারিখ কবে?' : 'What are the application deadlines?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বিয়াম ফাউন্ডেশন ২৪ ডিসেম্বর ২০২৬, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ২৬ ডিসেম্বর ২০২৬ এবং বাংলাদেশ ব্যাংক সহকারী পরিচালক ২৭ ডিসেম্বর ২০২৬। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।' : 'BIAM Foundation 24 December 2026, Police Cadet Sub-Inspector 26 December 2026 and Bangladesh Bank Assistant Director 27 December 2026. Check the official circular before applying.' },
+        },
+      ],
+    });
     for (const product of STORE_PRODUCTS) {
       jsonLd.push({
         '@context': 'https://schema.org',

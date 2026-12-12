@@ -825,7 +825,7 @@ function ProductCard({
  *  newest products (Batch 1, live 4 Dec 2026) first, then the older
  *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
  *  untouched — only the page's display order changes. */
-const STORE_DISPLAY_ORDER: StoreProductId[] = ['p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
+const STORE_DISPLAY_ORDER: StoreProductId[] = ['p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
 const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
 
 export default function StorePage() {
@@ -946,10 +946,41 @@ export default function StorePage() {
 
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'এই স্টোরের ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক, সিভি টেমপ্লেট প্যাক, ১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক, বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক, ব্যাংক নিয়োগ প্রশ্নব্যাংক, এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক, মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক, কুয়েট ভর্তি প্রশ্নব্যাংক, মেডিকেল ভর্তি প্রশ্নব্যাংক, নার্সিং ভর্তি প্রশ্নব্যাংক, জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, বিসিএস লিখিত প্রশ্নব্যাংক, ব্যাংক লিখিত প্রশ্নব্যাংক, এনটিআরসিএ লিখিত প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক ও রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৫০।',
-          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank and the Rajshahi University Written Question Bank. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳150.',
+          bn: 'এই স্টোরের ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক, সিভি টেমপ্লেট প্যাক, ১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক, বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক, ব্যাংক নিয়োগ প্রশ্নব্যাংক, এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক, মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক, কুয়েট ভর্তি প্রশ্নব্যাংক, মেডিকেল ভর্তি প্রশ্নব্যাংক, নার্সিং ভর্তি প্রশ্নব্যাংক, জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, বিসিএস লিখিত প্রশ্নব্যাংক, ব্যাংক লিখিত প্রশ্নব্যাংক, এনটিআরসিএ লিখিত প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক ও রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক, বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নোট ও বাংলাদেশ ব্যাংক সহকারী পরিচালক নোট। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৫০।',
+          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank the Rajshahi University Written Question Bank, the BIAM Foundation Teacher Recruitment Note, the Bangladesh Police Cadet Sub-Inspector Note and the Bangladesh Bank Assistant Director Note. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳150.',
         })}
       </p>
+
+      {/* FAQ (12 Dec 2026, circular notes): the same Q&A the
+          FAQPage JSON-LD carries (lib/seo.ts) — keep in sync. */}
+      <section aria-label={t({ bn: 'সাধারণ প্রশ্ন', en: 'Frequently asked questions' })} style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 20 }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Frequently asked questions' })}</h2>
+        {[
+          {
+            q: { bn: 'চলমান নিয়োগের নোটগুলোতে কী আছে?', en: 'What do the current recruitment notes contain?' },
+            a: { bn: 'বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক — প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ।', en: 'The BIAM Foundation teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director notes each contain subject quick notes and questions, every one with its answer and a short explanation.' },
+          },
+          {
+            q: { bn: 'নোটগুলোর দাম কত এবং কীভাবে পাবো?', en: 'How much do the notes cost and how do I get them?' },
+            a: { bn: 'প্রতিটি নোট ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'Each note costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+          },
+          {
+            q: { bn: 'আবেদনের শেষ তারিখ কবে?', en: 'What are the application deadlines?' },
+            a: { bn: 'বিয়াম ফাউন্ডেশন ২৪ ডিসেম্বর ২০২৬, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ২৬ ডিসেম্বর ২০২৬ এবং বাংলাদেশ ব্যাংক সহকারী পরিচালক ২৭ ডিসেম্বর ২০২৬। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।', en: 'BIAM Foundation 24 December 2026, Police Cadet Sub-Inspector 26 December 2026 and Bangladesh Bank Assistant Director 27 December 2026. Check the official circular before applying.' },
+          },
+        ].map((item, i) => (
+          <details key={i} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: '10px 12px', marginBottom: 8 }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>{t(item.q)}</summary>
+            <p style={{ lineHeight: 1.8, margin: '8px 0 0' }}>{t(item.a)}</p>
+          </details>
+        ))}
+        <p style={{ lineHeight: 1.8 }}>
+          {t({ bn: 'ফ্রি অনুশীলন: ', en: 'Free practice: ' })}
+          <Link to="/jobs" style={{ fontWeight: 700 }}>{t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
+          {' · '}
+          <Link to="/news" style={{ fontWeight: 700 }}>{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
+        </p>
+      </section>
 
       {receipts.length > 0 ? (
         <section aria-label={t({ bn: 'আপনার রিসিপ্ট', en: 'Your receipts' })}>

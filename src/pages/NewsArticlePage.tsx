@@ -138,6 +138,23 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
             : `This story is original Eduvelto writing — checked against the source, verified on: ${data.verifiedDate}. If the source changes, this story will be updated too.`}
         </p>
       </div>
+      {data.slug === 'biam-foundation-teacher-recruitment-2026' ||
+      data.slug === 'bangladesh-police-si-recruitment-2026' ? (
+        <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
+          <Link
+            to={
+              data.slug === 'biam-foundation-teacher-recruitment-2026'
+                ? '/store#p31'
+                : '/store#p32'
+            }
+            style={{ fontWeight: 700 }}
+          >
+            {viewLang === 'bn'
+              ? 'এই নিয়োগের প্রস্তুতি নোট (উত্তরসহ) — ডিজিটাল স্টোরে দেখুন'
+              : 'Preparation note for this recruitment (with answers) — see it in the Digital Store'}
+          </Link>
+        </p>
+      ) : null}
       {related.length > 0 ? (
         <>
           <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>

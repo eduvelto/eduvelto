@@ -37,9 +37,9 @@ const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, str
 
 describe('the 5 written question banks (p26–p30)', () => {
   it('are listed in the approved order, ৳150 each, market ৳500', () => {
-    expect(STORE_PRODUCTS).toHaveLength(26);
+    expect(STORE_PRODUCTS).toHaveLength(29);
     const ids = STORE_PRODUCTS.map((p) => p.id);
-    expect(ids.slice(21)).toEqual(BANKS.map(([id]) => id));
+    expect(ids.slice(21, 26)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
       expect(STORE_BDT[id]).toBe(150);
       expect(storeProductById(id).marketPriceBdt).toBe(500);
@@ -105,7 +105,7 @@ describe('the 5 written question banks (p26–p30)', () => {
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
     expect(order.slice(-5)).toEqual(['p26', 'p27', 'p28', 'p29', 'p30']);
-    expect(order).toHaveLength(26);
+    expect(order).toHaveLength(29);
     expect(src).not.toContain('ছাব্বিশটি');
     expect(src).not.toContain('একুশটি');
   });

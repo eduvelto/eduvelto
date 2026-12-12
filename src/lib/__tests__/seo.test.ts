@@ -2757,12 +2757,12 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
 });
 
 describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
-  it('store meta leads with the 20 sellable Job + Admission PDFs at ৳150, both languages, within 160 chars', () => {
+  it('store meta leads with the 23 sellable Job + Admission PDFs at ৳150, both languages, within 160 chars', () => {
     const bn = resolveRouteSeo('/store')!;
     expect(bn.title).toBe('ডিজিটাল স্টোর — চাকরি ও ভর্তি প্রশ্নব্যাংক ৳১৫০ | Eduvelto');
     expect(bn.title.length).toBeLessThanOrEqual(60);
     expect(bn.description).toBe(
-      'চাকরি ও ভর্তি ২০টি প্রশ্নব্যাংক — প্রাইমারি, বিসিএস, ব্যাংক, NTRCA, DU, মেডিকেলসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন। আরও প্রোডাক্ট ৳৪৯ থেকে।',
+      'চাকরি ও ভর্তি ২৩টি প্রশ্নব্যাংক ও নোট — বিয়াম, পুলিশ SI, বাংলাদেশ ব্যাংক AD, প্রাইমারি, বিসিএস, ব্যাংকসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন।',
     );
     expect(bn.description.length).toBeLessThanOrEqual(160);
     expect(bn.canonical).toBe(`${SITE_URL}/bn/store`);
@@ -2770,7 +2770,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(en.title).toBe('Digital Store — Job & Admission Question Banks | Eduvelto');
     expect(en.title.length).toBeLessThanOrEqual(60);
     expect(en.description).toBe(
-      '20 job & admission question banks at ৳150 each — Primary, BCS, Bank, NTRCA, DU, Medical. Pay with bKash/Nagad and download the PDF. More products from ৳49.',
+      '23 job & admission question banks and notes at ৳150 each — BIAM, Police SI, Bangladesh Bank AD, Primary, BCS, Bank. Pay with bKash/Nagad, download the PDF.',
     );
     expect(en.description.length).toBeLessThanOrEqual(160);
     expect(en.canonical).toBe(`${SITE_URL}/en/store`);
@@ -2791,8 +2791,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(breadcrumbNames(en)).toEqual(['Home', 'Digital Store']);
   });
 
-  it('store JSON-LD carries one Product per product — 26, with the listed BDT price, availability and store URL', () => {
-    expect(STORE_PRODUCTS).toHaveLength(26);
+  it('store JSON-LD carries one Product per product — 29, with the listed BDT price, availability and store URL', () => {
+    expect(STORE_PRODUCTS).toHaveLength(29);
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
@@ -2826,8 +2826,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
         (o) => o['@type'] === 'Product',
       );
-      expect(products).toHaveLength(26);
-      expect(types.filter((t) => t === 'Product')).toHaveLength(26);
+      expect(products).toHaveLength(29);
+      expect(types.filter((t) => t === 'Product')).toHaveLength(29);
       products.forEach((p, i) => {
         const product = STORE_PRODUCTS[i];
         expect(p['name']).toBe(product.nameEn);
@@ -2836,7 +2836,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         // Merchant listings (5 Dec 2026, GSC live test): every
         // Product needs an image (the one required field), a
         // brand and a sku. No per-product images exist — the
-        // cards are text-only — so all 26 use the site og-image.
+        // cards are text-only — so all 29 use the site og-image.
         expect(p['image']).toBe(OG_IMAGE_URL);
         expect(p['brand']).toEqual({ '@type': 'Brand', name: 'Eduvelto' });
         expect(p['sku']).toBe(product.id);

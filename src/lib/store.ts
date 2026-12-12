@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -104,6 +104,9 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p28: 150,
   p29: 150,
   p30: 150,
+  p31: 150,
+  p32: 150,
+  p33: 150,
 };
 
 export interface StoreProduct {
@@ -455,6 +458,39 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       'রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক (A ইউনিট — ইংরেজি) — প্রতিটি প্রশ্নের মডেল উত্তরসহ। Reading Comprehension + Essay = ৫০ নম্বর; শুধু ইংরেজি লিখিত পরীক্ষা — কেবল ইংরেজি, আইন ও আইন ও ভূমি প্রশাসন বিভাগের জন্য।',
     lineEn:
       'Rajshahi University written question bank (Unit A — English) — every question with a model answer. Reading Comprehension + Essay = 50 marks; English-only written test — for English, Law and Law & Land Administration applicants only.',
+  },
+  {
+    id: 'p31',
+    nameEn: 'BIAM Foundation Teacher Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p31-726dde123c9758b8c09e.pdf',
+    pdfFilename: 'BIAM-Teacher-Note-Note.pdf',
+    lineBn:
+      'বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট (৬৫টি পদ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
+    lineEn:
+      'BIAM Foundation teacher recruitment note (65 posts, applications close 24 December 2026) — Bangla, English, Math, General Knowledge and ICT — every question with answer and explanation, plus subject quick notes.',
+  },
+  {
+    id: 'p32',
+    nameEn: 'Bangladesh Police Cadet Sub-Inspector (SI) Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p32-cc6ce1547ef4d52f7061.pdf',
+    pdfFilename: 'Police-Cadet-SI-Note-Note.pdf',
+    lineBn:
+      'পুলিশ ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) নিয়োগ নোট (আবেদনের শেষ তারিখ ২৬ ডিসেম্বর ২০২৬) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
+    lineEn:
+      'Bangladesh Police Cadet Sub-Inspector (Unarmed) recruitment note (applications close 26 December 2026) — Bangla, English, Math, General Knowledge and ICT — every question with answer and explanation, plus subject quick notes.',
+  },
+  {
+    id: 'p33',
+    nameEn: 'Bangladesh Bank Assistant Director (AD) Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p33-d62cf78d330a0b04580c.pdf',
+    pdfFilename: 'Bangladesh-Bank-AD-Note-Note.pdf',
+    lineBn:
+      'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) নিয়োগ নোট (১৫০টি পদ, আবেদনের শেষ তারিখ ২৭ ডিসেম্বর ২০২৬) — English, গণিত, বাংলা, সাধারণ জ্ঞান, ব্যাংকিং ও আর্থিক জ্ঞান ও বিশ্লেষণী দক্ষতা — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn:
+      'Bangladesh Bank Assistant Director (AD) recruitment note (150 posts, applications close 27 December 2026) — English, Math, Bangla, General Knowledge, Banking & Financial Knowledge and Analytical Skills — every question with answer and explanation.',
   },
 ];
 
