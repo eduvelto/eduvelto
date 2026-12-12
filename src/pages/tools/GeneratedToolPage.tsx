@@ -196,7 +196,12 @@ export function GeneratedToolPage() {
         <LoadExampleBtn onLoad={loadExample} />
       </div>
 
-      <div style={resultStyle} role="status">
+      {/* Print isolation (batch-3 print recheck, 12 Dec 2026):
+          printing a generated tool (receipt, rent receipt, …)
+          used to print the whole page — header, nav, guide.
+          Only the result card prints now. */}
+      <style>{`@media print { body *:not(:has(.ev-gen-result)):not(.ev-gen-result):not(.ev-gen-result *) { display: none !important; } .ev-gen-result { position: static !important; width: 100%; box-shadow: none !important; } .ev-gen-result button { display: none !important; } }`}</style>
+      <div style={resultStyle} role="status" className="ev-gen-result">
         {outcome.kind === 'prompt' ? (
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
@@ -230,8 +235,15 @@ export function GeneratedToolPage() {
             ) : null}
             {outcome.result.note ? <p style={noteStyle}>{t(outcome.result.note)}</p> : null}
             {copyText ? (
-              <div style={{ marginTop: 12 }}>
+              <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <CopyBtn text={copyText} labelBn="ফল কপি করুন" labelEn="Copy result" />
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }}
+                >
+                  {t({ bn: 'প্রিন্ট করুন', en: 'Print' })}
+                </button>
               </div>
             ) : null}
           </>

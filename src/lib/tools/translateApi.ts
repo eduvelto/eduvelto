@@ -17,7 +17,11 @@ export async function translateText(text: string, langpair: TranslateDirection):
   if (!trimmed) return { ok: false, error: 'Enter some text to translate.' };
   if (trimmed.length > 500) return { ok: false, error: 'Keep the text under 500 characters (MyMemory limit).' };
   try {
-    const res = await fetch(`${API_URL}?q=${encodeURIComponent(trimmed)}&langpair=${langpair}`);
+    // 15s timeout (batch-3 audit, 12 Dec 2026): without it a hung
+    // network left the tool on "অনুবাদ হচ্ছে…" forever.
+    const res = await fetch(`${API_URL}?q=${encodeURIComponent(trimmed)}&langpair=${langpair}`, {
+      signal: AbortSignal.timeout(15000),
+    });
     if (!res.ok) return { ok: false, error: `Translation service returned ${res.status}.` };
     const json = (await res.json()) as {
       responseData?: { translatedText?: string; match?: number };

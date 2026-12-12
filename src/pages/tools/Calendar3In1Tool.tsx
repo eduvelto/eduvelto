@@ -160,6 +160,9 @@ export function Calendar3In1Tool() {
             ))}
           </select>
         </div>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} onClick={() => window.print()}>
+          {t({ bn: 'প্রিন্ট করুন', en: 'Print' })}
+        </button>
         <div>
           <label style={{ ...labelStyle, display: 'inline-block', margin: '0 6px 0 0' }} htmlFor="cal3-year">
             {t({ bn: 'বছর', en: 'Year' })}
@@ -173,6 +176,11 @@ export function Calendar3In1Tool() {
         </div>
       </div>
 
+      {/* Print isolation (batch-3 print recheck, 12 Dec 2026):
+          printing used to dump the whole page; only the month
+          grid prints now. */}
+      <style>{`@media print { body *:not(:has(.ev-cal3-print)):not(.ev-cal3-print):not(.ev-cal3-print *) { display: none !important; } .ev-cal3-print { position: static !important; width: 100%; box-shadow: none !important; } }`}</style>
+      <div className="ev-cal3-print">
       <h3 style={{ margin: '16px 0 0', fontSize: 20, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
         {gregorianMonthName(month, displayLang)}{' '}
         {displayLang === 'bn' ? toBanglaDigits(year) : year}
@@ -226,6 +234,7 @@ export function Calendar3In1Tool() {
             ))}
           </tbody>
         </table>
+      </div>
       </div>
 
       {todayThree && (

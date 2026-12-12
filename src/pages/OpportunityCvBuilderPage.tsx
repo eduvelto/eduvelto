@@ -269,7 +269,7 @@ export default function OpportunityCvBuilderPage() {
       <div style={{ margin: '4px 0 16px' }}>
         <ShareButton />
       </div>
-      <style>{`@media print { body * { visibility: hidden !important; } .ev-cv-print, .ev-cv-print * { visibility: visible !important; } .ev-cv-print { position: absolute; left: 0; top: 0; width: 100%; border: none !important; } }`}</style>
+      <style>{`@media print { body *:not(:has(.ev-cv-print)):not(.ev-cv-print):not(.ev-cv-print *) { display: none !important; } .ev-cv-print { position: static !important; width: 100%; box-shadow: none !important; } .ev-cv-print { border: none !important; } }`}</style>
       <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
           bn: 'ফরমটি পূরণ করুন — নিচে সরাসরি প্রিভিউ দেখাবে। প্রিন্ট করলে (Save as PDF) শুধু সিভি/চিঠিটাই ছাপা হবে। আপনার তথ্য কোথাও সংরক্ষণ হয় না, ব্রাউজারের বাইরে যায় না। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।',
