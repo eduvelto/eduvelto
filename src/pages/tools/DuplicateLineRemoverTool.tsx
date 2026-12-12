@@ -35,7 +35,7 @@ export function DuplicateLineRemoverTool() {
       <ToolHero titleBn="ডুপ্লিকেট লাইন রিমুভার" titleEn="Duplicate Line Remover" descBn="লেখা থেকে একই লাইন বারবার থাকলে তা সরিয়ে লাইন সাজান।" descEn="Remove repeated lines from a text and sort the remaining lines." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
       <div>
         <label style={labelStyle} htmlFor="dl-input">{t({ bn: 'আপনার লেখা (প্রতি লাইনে একটি)', en: 'Your text (one item per line)' })}</label>
-        <textarea id="dl-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={'apple\nbanana\napple\norange\nbanana'} />
+        <textarea id="dl-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="প্রতি লাইনে একটি করে লিখুন — যেমন apple, banana, apple" />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 12 }}>
         <label style={{ fontSize: 15 }}><input type="checkbox" checked={ignoreCase} onChange={(e) => setIgnoreCase(e.target.checked)} /> {t({ bn: 'বড়/ছোট হাতের পার্থক্য উপেক্ষা করুন', en: 'Ignore upper/lower case' })}</label>

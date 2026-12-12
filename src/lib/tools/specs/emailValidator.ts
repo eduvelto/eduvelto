@@ -36,7 +36,7 @@ export const emailValidatorSpec: GeneratedToolSpec = {
       defaultText: 'test@example.com',
     },
   ],
-  example: { inputs: { email: 'test@example.com' }, headline: 'Valid email address' },
+  example: { inputs: { email: 'test@example.com' }, headline: 'সঠিক আকারের ইমেইল ঠিকানা' },
   compute: (inputs) => {
     const raw = String(inputs.email ?? '').trim();
     if (!raw) {
@@ -84,7 +84,7 @@ export const emailValidatorSpec: GeneratedToolSpec = {
       }
     }
     const valid = reason === null;
-    const headline = valid ? 'Valid email address' : 'Invalid email address';
+    const headline = valid ? 'সঠিক আকারের ইমেইল ঠিকানা' : 'ভুল আকারের ইমেইল ঠিকানা';
     const tiles = valid
       ? [
           { label: { bn: 'স্থানীয় অংশ', en: 'Local part' }, value: local },
