@@ -319,7 +319,6 @@ function BellLink() {
   return (
     <Link to="/opportunities" className="ev-header-icon-btn ev-header-bell" aria-label={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest updates' })}>
       <BellIcon />
-      <span className="ev-header-bell-dot" aria-hidden="true" />
     </Link>
   );
 }
@@ -379,7 +378,8 @@ const MENUS: Menu[] = [
     ],
   },
   {
-    // 30 Nov 2026 (owner dictionary brief §2): 16 items exactly.
+    // Dictionary menu (decluttered 13 Dec 2026, Gemini vXPU: duplicate
+    // destinations removed — one entry per real page).
     // Live destinations link to their pages; the six categories with
     // no real content yet (English to English, Business, Medical,
     // Science, Technology, Phrasal Verbs) link to /dictionary/specialized-dictionaries
@@ -391,10 +391,8 @@ const MENUS: Menu[] = [
     bn: 'ডিকশনারি',
     en: 'Dictionary',
     items: [
-      { to: '/dictionary', bn: 'ডিকশনারি হোম', en: 'Dictionary Home' },
       { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
       { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
-      { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' },
       { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
       { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
       { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
@@ -432,7 +430,6 @@ const MENUS: Menu[] = [
     items: [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
       // 24 Nov 2026 homepage redesign; the audit's P0-2).
-      { to: '/admissions', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' },
       { to: '/admissions', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission' },
       // 13 Dec 2026 (Gemini/Claude gap audit): Medical/Engineering
       // pointed at the same hub as University — distinct unit pages

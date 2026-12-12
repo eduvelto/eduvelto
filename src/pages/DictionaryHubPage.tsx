@@ -39,6 +39,7 @@ import {
   type SearchIndexEntry,
 } from '../lib/dictionarySearch';
 import { loadWorldEntry } from '../lib/dictionaryEntryLoader';
+import { verifiedWordOfDayForDate } from '../lib/dictionaryWordOfDay';
 import {
   type WorldDictionaryEntry,
 } from '../lib/dictionaryWorld';
@@ -63,7 +64,6 @@ const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' }[] = [
   { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', icon: '🔤', status: 'live' },
   { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', icon: '🌐', status: 'live' },
-  { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary', icon: '🌍', status: 'live' },
   { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary', icon: '🎓', status: 'starter' },
   { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases', icon: '💬', status: 'starter' },
   { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms', icon: '🔄', status: 'starter' },
@@ -269,7 +269,6 @@ export default function DictionaryHubPage() {
             <ul className="ev-dict-hero-quick">
               <li><Link to={langUrl('/dictionary', lang)}>{t({ bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' })}</Link></li>
               <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' })}</Link></li>
-              <li><Link to={langUrl('/dictionary/translator', lang)}>{t({ bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' })}</Link></li>
               <li><a href="#browse-all">{t({ bn: 'সব শব্দ দেখুন', en: 'Browse All Words' })}</a></li>
             </ul>
             <p className="ev-dict-note" style={{ color: '#cfe0d4', marginTop: 14 }}>
@@ -311,6 +310,31 @@ export default function DictionaryHubPage() {
 
         <DictionaryTabs active="dictionary" />
         <DictionaryTabLegend />
+
+        {/* Word of the Day + starter words (13 Dec 2026, Gemini
+            vXPU): today's word is the same deterministic pick as
+            /dictionary/word-of-the-day. Starter words are labelled
+            honestly — there is no popularity data, so nothing here
+            claims these are most-searched. No verification badge. */}
+        <section className="ev-dict-card" aria-label={t({ bn: 'আজকের শব্দ', en: 'Word of the Day' })} style={{ marginBottom: 16 }}>
+          <h2 style={{ marginTop: 0 }}>⭐ {t({ bn: 'আজকের শব্দ', en: 'Word of the Day' })}</h2>
+          <p style={{ fontSize: 16, margin: '0 0 10px' }}>
+            <Link to={langUrl('/dictionary/word-of-the-day', lang)} style={{ fontWeight: 800, fontSize: 20 }}>
+              {verifiedWordOfDayForDate(new Date())}
+            </Link>
+            {' — '}
+            {t({ bn: 'অর্থ, উদাহরণ ও উচ্চারণ দেখুন।', en: 'See its meaning, example and pronunciation.' })}
+          </p>
+          <p className="ev-dict-note" style={{ margin: 0 }}>
+            {t({ bn: 'শুরু করার শব্দ: ', en: 'Words to start with: ' })}
+            {TRY_WORDS.map((w, i) => (
+              <span key={w}>
+                {i > 0 ? ' · ' : ''}
+                <Link to={langUrl(dictionaryWordPath(w), lang)} style={{ fontWeight: 700 }}>{w}</Link>
+              </span>
+            ))}
+          </p>
+        </section>
 
         <div className="ev-dict-layout">
           <aside className="ev-dict-side" aria-label={t({ bn: 'অভিধানের বিভাগ', en: 'Dictionary categories' })}>

@@ -22,6 +22,7 @@ import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useLanguage } from '../i18n/LanguageContext';
+import { langUrl } from '../lib/langRouting';
 import { GAMES, toBnDigits, type GameCategory, type GameInfo } from '../lib/games';
 import { AMAR_JIBON_KEY, AMAR_JIBON_KEY_EN } from '../lib/amarJibon';
 import { PERFECT_CIRCLE_BEST_KEY } from '../lib/perfectCircle';
@@ -315,7 +316,7 @@ export default function GamesHubPage() {
       </div>
 
       <input
-        type="text"
+        type="search"
         className="gh-search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -349,7 +350,7 @@ export default function GamesHubPage() {
               : 'Start with $100, open a small stall, care for your parents, get married, survive economic crises, and build a global empire across 100 levels!'}
           </p>
         </div>
-        <Link to="/games/amar-jibon" className="gh-play-featured">
+        <Link to={langUrl('/games/amar-jibon', lang)} className="gh-play-featured">
           {bn ? 'এখনই খেলুন →' : 'Play Now →'}
         </Link>
       </div>
@@ -358,7 +359,7 @@ export default function GamesHubPage() {
         {filtered.map((g) => {
           const statText = gameStat(g, bn ? 'bn' : 'en');
           return (
-            <Link key={g.id} to={g.path} className="gh-card" aria-label={bn ? g.nameBn : g.nameEn}>
+            <Link key={g.id} to={langUrl(g.path, lang)} className="gh-card" aria-label={bn ? g.nameBn : g.nameEn}>
               <div className="gh-banner" style={{ background: g.bg }}>
                 <span aria-hidden="true">{g.icon}</span>
                 <span className="gh-tag">{bn ? g.tagBn : g.tag}</span>

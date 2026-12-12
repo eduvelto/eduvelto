@@ -53,9 +53,9 @@ export default function AdmissionsIndexPage() {
           marginBottom: 20,
         }}
       >
-        <h2 style={{ margin: '0 0 8px', fontSize: 22, color: '#fff' }}>
+        <h1 style={{ margin: '0 0 8px', fontSize: 22, color: '#fff' }}>
           {t({ bn: 'ভর্তি প্রস্তুতি — এক জায়গায়', en: 'Admission preparation — in one place' })}
-        </h2>
+        </h1>
         <p style={{ margin: 0, lineHeight: 1.8, opacity: 0.92 }}>
           {t({
             bn: 'প্রতিষ্ঠান ও ইউনিট অনুযায়ী সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু।',
@@ -74,8 +74,8 @@ export default function AdmissionsIndexPage() {
       </p>
       <p style={{ margin: '0 0 20px', lineHeight: 1.8, fontSize: 15 }}>
         {t({
-          bn: 'প্রতিটি প্রতিষ্ঠানে সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট আছে। যাচাইকৃত উত্তর বিভাগে গুরুত্বপূর্ণ প্রশ্নের সরাসরি উত্তর, অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ দেওয়া আছে — যেমন সরকারি চাকরির বয়সসীমা ও SSC/HSC GPA হিসাব।',
-          en: 'Each institution has a syllabus, question bank and model tests. The Verified Answers section gives direct answers to important questions, with official source links and verification dates — such as the government job age limit and the SSC/HSC GPA calculation.',
+          bn: 'প্রতিটি প্রতিষ্ঠানে সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট আছে। গুরুত্বপূর্ণ প্রশ্নের সরাসরি উত্তর ও অফিসিয়াল উৎসের লিংকও দেওয়া আছে — যেমন সরকারি চাকরির বয়সসীমা ও SSC/HSC GPA হিসাব।',
+          en: 'Each institution has a syllabus, question bank and model tests. Direct answers to important questions are also given, with official source links — such as the government job age limit and the SSC/HSC GPA calculation.',
         })}
       </p>
 
@@ -130,6 +130,11 @@ export default function AdmissionsIndexPage() {
             fontSize: 15,
           }}
         />
+        {instQuery ? (
+          <button type="button" onClick={() => setInstQuery('')} style={{ marginLeft: 8, padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer', fontWeight: 600 }}>
+            {t({ bn: 'মুছুন', en: 'Clear' })}
+          </button>
+        ) : null}
       </div>
       {noneFound ? (
         <p style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 20px' }}>

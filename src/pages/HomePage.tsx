@@ -537,9 +537,9 @@ const POPULAR_MOBILE = [
 const POPULAR_HERO: { bn: string; en: string; to: string }[] = [
   { bn: 'গণিত', en: 'Mathematics', to: '/search?q=গণিত' },
   { bn: 'ইংরেজি', en: 'English', to: '/english-course' },
-  { bn: 'বিজ্ঞান', en: 'Science', to: '/search?q=বিজ্ঞান' },
-  { bn: 'স্বাস্থ্য', en: 'Health', to: '/health' },
+  { bn: 'ডিকশনারি', en: 'Dictionary', to: '/dictionary' },
   { bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', to: '/jobs' },
+  { bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', to: '/admissions' },
 ];
 
 // Popular Tools card (owner mockup 3, 30 Nov 2026): the mockup's
@@ -1173,8 +1173,8 @@ export default function HomePage() {
         <span className="ev-hero3-swoosh ev-hero3-swoosh-right-gold" aria-hidden="true" />
         <div className="ev-hero3-inner">
           <h1 className="ev-hero3-title">
-            <span className="ev-hero3-title-green">{t({ bn: 'Learn Without Limits,', en: 'Learn Without Limits,' })}</span>{' '}
-            <span className="ev-hero3-title-blue">{t({ bn: 'Grow Beyond Horizons.', en: 'Grow Beyond Horizons.' })}</span>
+            <span className="ev-hero3-title-green">{t({ bn: 'সীমা ছাড়িয়ে শিখুন,', en: 'Learn Without Limits,' })}</span>{' '}
+            <span className="ev-hero3-title-blue">{t({ bn: 'দিগন্ত পেরিয়ে এগিয়ে যান।', en: 'Grow Beyond Horizons.' })}</span>
           </h1>
           <p className="ev-hero3-sub">
             {t({ bn: 'শেখো, জানো, এগিয়ে চলার সঙ্গী — Eduvelto', en: 'Learn, know — your companion for moving forward — Eduvelto' })}

@@ -199,6 +199,11 @@ export default function JobsPage() {
             fontSize: 15,
           }}
         />
+        {examQuery ? (
+          <button type="button" onClick={() => setExamQuery('')} style={{ marginLeft: 8, padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer', fontWeight: 600 }}>
+            {t({ bn: 'মুছুন', en: 'Clear' })}
+          </button>
+        ) : null}
       </div>
       <JobCategoryGroups query={examQuery} />
 
