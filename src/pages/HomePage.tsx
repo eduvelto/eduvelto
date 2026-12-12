@@ -116,6 +116,10 @@ const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', '
 import { STORE_BDT, type StoreProductId } from '../lib/store';
 import '../components/home-redesign.css';
 
+// Live scores strip (12 Dec 2026): lazy so the sports feed code
+// stays out of the entry bundle; real data or an honest note.
+const HomeLiveScores = lazy(() => import('../components/HomeLiveScores'));
+
 function SearchIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -667,6 +671,20 @@ export default function HomePage() {
   // Sections audit (24 Nov 2026): return here after sign-in.
   const back = loginState(location.pathname + location.search);
   const [searchText, setSearchText] = useState('');
+  // Typeahead (12 Dec 2026): real catalogue matches while typing,
+  // loaded lazily so search code stays out of the entry bundle.
+  const [suggestions, setSuggestions] = useState<{ to: string; titleBn: string; titleEn: string; metaBn: string; metaEn: string }[]>([]);
+  useEffect(() => {
+    const q = searchText.trim();
+    if (q.length < 2) { setSuggestions([]); return; }
+    let alive = true;
+    const handle = window.setTimeout(() => {
+      void import('../lib/globalSearch').then((m) => {
+        if (alive) setSuggestions(m.searchStatic(q).slice(0, 6));
+      }).catch(() => { if (alive) setSuggestions([]); });
+    }, 250);
+    return () => { alive = false; window.clearTimeout(handle); };
+  }, [searchText]);
   // Homepage tabs (owner 25 Nov 2026 17:40): the main content sections
   // live in five tabs below the hero; 'education' is the default.
   const [activeTab, setActiveTab] = useState<HomeTabId>('education');
@@ -1139,8 +1157,10 @@ export default function HomePage() {
             sizes="100vw"
             width={1600}
             height={686}
-            alt=""
-            aria-hidden="true"
+            alt={t({
+              bn: 'Eduvelto — বাংলাদেশের শিক্ষার্থীদের জন্য ফ্রি শিক্ষা প্ল্যাটফর্মের ক্যাম্পাস চিত্র',
+              en: 'Eduvelto — campus illustration for the free education platform for students in Bangladesh',
+            })}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -1183,6 +1203,24 @@ export default function HomePage() {
             />
             <button type="submit">🔍 {t({ bn: 'খুঁজুন', en: 'Search' })}</button>
           </form>
+          {suggestions.length > 0 && (
+            <ul
+              aria-label={t({ bn: 'খোঁজার পরামর্শ', en: 'Search suggestions' })}
+              style={{ listStyle: 'none', margin: '8px auto 0', padding: 6, maxWidth: 640, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, textAlign: 'left', boxShadow: '0 12px 30px rgba(0,0,0,0.12)' }}
+            >
+              {suggestions.map((r) => (
+                <li key={r.to + r.titleEn}>
+                  <Link
+                    to={r.to}
+                    style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '9px 12px', borderRadius: 10, color: 'var(--ink)', textDecoration: 'none', fontWeight: 600 }}
+                  >
+                    <span>{t({ bn: r.titleBn, en: r.titleEn })}</span>
+                    <span style={{ opacity: 0.7, fontSize: 13 }}>{t({ bn: r.metaBn, en: r.metaEn })}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="ev-hero3-popular">
             <span className="ev-hero3-popular-label">★ {t({ bn: 'জনপ্রিয় বিষয়:', en: 'Popular topics:' })}</span>
             {POPULAR_HERO.map((p) => (
@@ -1265,6 +1303,10 @@ export default function HomePage() {
               ))}
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <HomeLiveScores />
+        </Suspense>
 
         {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
             "Eduvelto games highlights korte hobe website a" — a

@@ -6,6 +6,7 @@
 // AI answer. Route: /verified-answers under /:lang.
 // No displayed counts (owner no-numbers rule, 1 Dec 2026).
 
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -15,7 +16,16 @@ import { VERIFIED_ANSWERS, verifiedAnswerPath } from '../lib/verifiedAnswers';
 
 export default function VerifiedAnswersHubPage() {
   const { lang } = useLanguage();
-  const categories = [...new Set(VERIFIED_ANSWERS.map((a) => (lang === 'bn' ? a.categoryBn : a.categoryEn)))];
+  const [query, setQuery] = useState('');
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return VERIFIED_ANSWERS;
+    return VERIFIED_ANSWERS.filter((a) =>
+      [a.questionBn, a.questionEn, a.categoryBn, a.categoryEn, a.answerBn[0], a.answerEn[0]]
+        .join(' ').toLowerCase().includes(q),
+    );
+  }, [query]);
+  const categories = [...new Set(filtered.map((a) => (lang === 'bn' ? a.categoryBn : a.categoryEn)))];
   return (
     <PageShell titleBn="যাচাইকৃত উত্তর" titleEn="Verified Answers" wide maxWidth={960}>
       <Breadcrumb items={[{ label: lang === 'bn' ? 'যাচাইকৃত উত্তর' : 'Verified Answers' }]} />
@@ -24,11 +34,24 @@ export default function VerifiedAnswersHubPage() {
           ? 'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর যাচাইকৃত উত্তর। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ। যাচাই হয়নি এমন উত্তর এখানে নেই।'
           : 'Verified answers to the questions that are hard to find answers for. Every answer carries its official source link and verification date. No unverified answer is published here.'}
       </p>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={lang === 'bn' ? 'উত্তর খুঁজুন…' : 'Search answers…'}
+        aria-label={lang === 'bn' ? 'উত্তর খুঁজুন' : 'Search answers'}
+        style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: 12, border: '2px solid var(--line)', background: 'var(--card)', color: 'var(--ink)', fontSize: 15, marginBottom: 20 }}
+      />
+      {filtered.length === 0 && (
+        <p style={{ color: 'var(--muted)', fontSize: 15 }}>
+          {lang === 'bn' ? 'এই খোঁজে কোনো উত্তর পাওয়া যায়নি। অন্য শব্দে চেষ্টা করুন।' : 'No answer matches this search. Try different words.'}
+        </p>
+      )}
       {categories.map((cat) => (
         <section key={cat} style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 12px' }}>{cat}</h2>
           <div style={{ display: 'grid', gap: 12 }}>
-            {VERIFIED_ANSWERS.filter((a) => (lang === 'bn' ? a.categoryBn : a.categoryEn) === cat).map((a) => (
+            {filtered.filter((a) => (lang === 'bn' ? a.categoryBn : a.categoryEn) === cat).map((a) => (
               <Card key={a.slug}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
                   <span style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>

@@ -876,6 +876,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/games/map-pin',
   '/games/runner',
   '/games/color-blind',
+  '/games/drive-3d',
 ];
 
 // ---------------------------------------------------------------------------

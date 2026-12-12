@@ -219,6 +219,7 @@ export default function ToolsDetailPage() {
         displayName={displayName}
         description={t({ bn: meta.descriptionBn, en: tm.description })}
         kind={toolStepsKind(meta)}
+        slug={meta.slug}
       />
       {/* Share / copy-link (28 Nov 2026): one shared button on every
           tool page — native share sheet where available, otherwise

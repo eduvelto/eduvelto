@@ -392,10 +392,8 @@ const MENUS: Menu[] = [
     en: 'Dictionary',
     items: [
       { to: '/dictionary', bn: 'ডিকশনারি হোম', en: 'Dictionary Home' },
-      { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
       { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
       { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
-      { to: '/dictionary/translator', bn: 'বহুভাষিক অভিধান', en: 'Multilingual Dictionary' },
       { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
       { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
       { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
@@ -417,10 +415,10 @@ const MENUS: Menu[] = [
       // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
       // 24 Nov 2026 homepage redesign; the audit's P0-2).
       { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
-      { to: '/jobs', bn: 'BCS প্রস্তুতি', en: 'BCS Preparation' },
-      { to: '/jobs', bn: 'ব্যাংক চাকরি', en: 'Bank Jobs' },
-      { to: '/jobs', bn: 'প্রাইমারি শিক্ষক', en: 'Primary Teacher' },
-      { to: '/jobs', bn: 'NTRCA প্রস্তুতি', en: 'NTRCA Preparation' },
+      { to: '/jobs/bcs', bn: 'BCS প্রস্তুতি', en: 'BCS Preparation' },
+      { to: '/jobs/bank', bn: 'ব্যাংক চাকরি', en: 'Bank Jobs' },
+      { to: '/jobs/primary-teacher', bn: 'প্রাইমারি শিক্ষক', en: 'Primary Teacher' },
+      { to: '/jobs/ntrca', bn: 'NTRCA প্রস্তুতি', en: 'NTRCA Preparation' },
       { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
       { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
     ],
@@ -617,7 +615,7 @@ export default function HeaderNav() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        const inputs = document.querySelectorAll<HTMLInputElement>('.ev-search-input');
+        const inputs = document.querySelectorAll<HTMLInputElement>('.ev-search-input, input[id^="ev-header-search-"]');
         for (const input of inputs) {
           if (input.offsetParent !== null) {
             e.preventDefault();

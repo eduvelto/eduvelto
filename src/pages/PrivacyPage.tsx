@@ -402,7 +402,10 @@ export default function PrivacyPage() {
               হয়, কিন্তু এখনো কোনো বিজ্ঞাপন দেখানো হয় না, তাই বিজ্ঞাপন-কুকি দিয়ে
               আপনাকে ট্র্যাক করা হয় না। বিজ্ঞাপন চালু হলে Google AdSense কুকি ব্যবহার
               করতে পারে — তবে বিজ্ঞাপন হবে নন-পার্সোনালাইজড, আপনার তথ্য দিয়ে টার্গেট
-              করা হবে না।
+              করা হবে না। সাইট কীভাবে ব্যবহার হয় তা বুঝতে Microsoft Clarity
+              ব্যবহার করা হয় — এটি বেনামি ব্যবহারের তথ্য (কোন পেজে ক্লিক ও
+              স্ক্রল হয়) সংগ্রহ করে এবং কুকি বসাতে পারে; আপনার নাম, ইমেইল বা
+              পাসওয়ার্ড Clarity-তে পাঠানো হয় না।
             </p>
             <p style={{ margin: '10px 0 0' }}>
               <strong>DoubleClick DART কুকি:</strong> Google-এর বিজ্ঞাপন নেটওয়ার্ক
@@ -468,7 +471,10 @@ export default function PrivacyPage() {
               preferences (such as language and theme). The Google AdSense verification code
               loads on the site, but no ad is shown yet, so you are not tracked with
               advertising cookies. When ads start, Google AdSense may use cookies — but the
-              ads will be non-personalised, not targeted with your data.
+              ads will be non-personalised, not targeted with your data. Microsoft Clarity
+              is used to understand how the site is used — it collects anonymous usage
+              information (which pages are clicked and scrolled) and may set cookies; your
+              name, email or password is never sent to Clarity.
             </p>
             <p style={{ margin: '10px 0 0' }}>
               <strong>DoubleClick DART cookie:</strong> Google&apos;s advertising network

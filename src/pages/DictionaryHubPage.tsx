@@ -26,7 +26,7 @@
 // loaded at once. Enter/Search on an exact match opens the word page.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -86,7 +86,35 @@ type CefrFilter = 'all' | CefrLevel | 'none';
 export default function DictionaryHubPage() {
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
+  const [recentWords] = useState<string[]>(() =>
+    loadWordHistory().slice(0, 8).map((h) => h.word),
+  );
+
+  // ?q= deep link: reflect the query in the URL (shareable) and
+  // follow external ?q changes (back/forward, pasted links).
+  useEffect(() => {
+    const param = searchParams.get('q') ?? '';
+    setQuery((prev) => (prev.trim() === param ? prev : param));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  useEffect(() => {
+    const handle = window.setTimeout(() => {
+      const trimmed = query.trim();
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (trimmed) next.set('q', trimmed);
+          else next.delete('q');
+          return next;
+        },
+        { replace: true },
+      );
+    }, 400);
+    return () => window.clearTimeout(handle);
+  }, [query, setSearchParams]);
   const [cefrFilter, setCefrFilter] = useState<CefrFilter>('all');
   const [defaultWord, setDefaultWord] = useState<WorldDictionaryEntry | null>(null);
   const [expandedLetters, setExpandedLetters] = useState<ReadonlySet<string>>(new Set());
@@ -245,7 +273,7 @@ export default function DictionaryHubPage() {
               <li><a href="#browse-all">{t({ bn: 'সব শব্দ দেখুন', en: 'Browse All Words' })}</a></li>
             </ul>
             <p className="ev-dict-note" style={{ color: '#cfe0d4', marginTop: 14 }}>
-              {t({ bn: 'যাচাইকৃত শব্দ দিয়ে শুরু করুন: ', en: 'Start with verified words: ' })}
+              {t({ bn: 'শব্দ দিয়ে শুরু করুন: ', en: 'Start with a word: ' })}
               {TRY_WORDS.map((w, i) => (
                 <span key={w}>
                   {i > 0 ? ' · ' : ''}
@@ -255,6 +283,19 @@ export default function DictionaryHubPage() {
                 </span>
               ))}
             </p>
+            {recentWords.length > 0 && (
+              <p className="ev-dict-note" style={{ color: '#cfe0d4', marginTop: 8 }}>
+                {t({ bn: 'সাম্প্রতিক খোঁজ: ', en: 'Recent lookups: ' })}
+                {recentWords.map((w, i) => (
+                  <span key={w}>
+                    {i > 0 ? ' · ' : ''}
+                    <Link to={langUrl(dictionaryWordPath(w), lang)} style={{ color: '#ffffff', fontWeight: 700 }}>
+                      {w}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
           <img
             className="ev-dict-hero-img"

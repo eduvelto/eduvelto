@@ -28,6 +28,7 @@ import { CLASS_LEVELS } from './classLevels';
 import { getAllPublishedBooksCached, type Book } from './content';
 import { JOB_EXAMS } from './jobExams';
 import { seedOpportunities } from './opportunitySeed';
+import { GAMES } from './games';
 
 export type SearchKind = 'book' | 'job' | 'opportunity' | 'service' | 'page';
 
@@ -120,6 +121,12 @@ const STATIC_PAGES: Omit<SearchResult, 'id'>[] = [
   { kind: 'opportunity', titleBn: 'উদ্যোক্তা নির্দেশিকা', titleEn: 'Entrepreneurship Guide', descBn: 'উদ্যোক্তা হওয়ার প্রাথমিক নির্দেশিকা', descEn: 'Introductory entrepreneurship guide', to: '/opportunities/entrepreneurship', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'opportunity', titleBn: 'আয়ের পথ', titleEn: 'Ways to Earn', descBn: 'অনলাইনে আয়ের বৈধ পথগুলোর নির্দেশিকা', descEn: 'Guide to legitimate ways to earn online', to: '/opportunities/income', metaBn: 'নির্দেশিকা', metaEn: 'Guide' },
   { kind: 'service', titleBn: 'স্বাস্থ্য তথ্য', titleEn: 'Health Information', descBn: 'স্বাস্থ্য বিষয়ক তথ্য — ঔষধ, রোগ, ডাক্তার ও হাসপাতাল', descEn: 'Health information — medicines, diseases, doctors and hospitals', to: '/health', metaBn: 'স্বাস্থ্য', metaEn: 'Health' },
+  { kind: 'page', titleBn: 'লাইভ স্কোর — ক্রিকেট ও ফুটবল', titleEn: 'Live Scores — Cricket & Football', descBn: 'লাইভ ক্রিকেট ও ফুটবল স্কোর, ফিক্সচার ও ফলাফল', descEn: 'Live cricket and football scores, fixtures and results', to: '/sports', metaBn: 'স্পোর্টস', metaEn: 'Sports' },
+  { kind: 'page', titleBn: 'অভিধান', titleEn: 'Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও উদাহরণ', descEn: 'Bangla meanings, pronunciation and examples for English words', to: '/dictionary', metaBn: 'অভিধান', metaEn: 'Dictionary' },
+  { kind: 'page', titleBn: 'শিক্ষা সংবাদ', titleEn: 'Education News', descBn: 'পরীক্ষা, ভর্তি ও চাকরির শিক্ষা সংবাদ', descEn: 'Education news on exams, admissions and jobs', to: '/news', metaBn: 'সংবাদ', metaEn: 'News' },
+  { kind: 'page', titleBn: 'প্রশ্ন তৈরি', titleEn: 'Question Maker', descBn: 'শ্রেণি ও বিষয় অনুযায়ী প্রশ্নপত্র তৈরি করুন', descEn: 'Build question papers by class and subject', to: '/question-maker', metaBn: 'প্রশ্ন তৈরি', metaEn: 'Question Maker' },
+  { kind: 'page', titleBn: 'গেমস', titleEn: 'Games', descBn: 'ওয়ার্ডল, থ্রিডি ড্রাইভসহ মজার গেম', descEn: 'Fun games including Wordle and 3D Drive', to: '/games', metaBn: 'গেমস', metaEn: 'Games' },
+  { kind: 'page', titleBn: 'ফ্রি টুলস', titleEn: 'Free Tools', descBn: 'PDF, ছবি, হিসাব ও পড়াশোনার ফ্রি টুলস', descEn: 'Free tools for PDF, images, calculations and study', to: '/tools', metaBn: 'টুলস', metaEn: 'Tools' },
   { kind: 'service', titleBn: 'দৈনন্দিন জীবনের সেবা', titleEn: 'Everyday Life Services', descBn: 'বাজেট, ক্যালকুলেটর, কনভার্টার, পিডিএফ টুলসসহ দৈনন্দিন জীবনের সেবা', descEn: 'Everyday life services including budget, calculators, converters and PDF tools', to: '/life', metaBn: 'জীবন সেবা', metaEn: 'Life Services' },
 ];
 
@@ -177,6 +184,14 @@ export function buildStaticCatalogue(): SearchResult[] {
       to: `/opportunities/${o.docId}`,
       metaBn: OPP_TYPE_BN[o.type] ?? 'সুযোগ',
       metaEn: OPP_TYPE_EN[o.type] ?? 'Opportunity',
+    });
+  }
+  for (const g of GAMES) {
+    out.push({
+      id: `game-${g.slug}`, kind: 'page',
+      titleBn: g.nameBn, titleEn: g.nameEn,
+      descBn: g.descBn, descEn: g.descEn,
+      to: g.path, metaBn: 'গেমস', metaEn: 'Games',
     });
   }
   for (const p of STATIC_PAGES) out.push({ id: `page-${p.to}`, ...p });
@@ -264,6 +279,37 @@ export function globalSearchStatic(rawQuery: string): GlobalSearchResults {
 export async function globalSearch(rawQuery: string): Promise<GlobalSearchResults> {
   const res = globalSearchStatic(rawQuery);
   if (!res.query) return res;
+  // Tools + news catalogues are large; load them only on the
+  // search page (dynamic import keeps them out of other bundles).
+  try {
+    const [{ TOOLS_META }, { NEWS_ITEMS }] = await Promise.all([
+      import('./toolsMeta'),
+      import('./news'),
+    ]);
+    const q = norm(rawQuery);
+    for (const t of TOOLS_META) {
+      if (matches(hay(t.titleEn, t.titleBn, t.slug.replace(/-/g, ' '), t.descriptionBn, t.descriptionEn), q)) {
+        res.pages.push({
+          id: `tool-${t.slug}`, kind: 'page',
+          titleBn: t.titleBn, titleEn: t.titleEn,
+          descBn: t.descriptionBn, descEn: t.descriptionEn,
+          to: `/tools/${t.slug}`, metaBn: 'টুলস', metaEn: 'Tools',
+        });
+      }
+    }
+    for (const n of NEWS_ITEMS) {
+      if (matches(hay(n.headlineEn, n.headlineBn, n.summaryEn, n.summaryBn), q)) {
+        res.pages.push({
+          id: `news-${n.slug}`, kind: 'page',
+          titleBn: n.headlineBn, titleEn: n.headlineEn,
+          descBn: n.summaryBn, descEn: n.summaryEn,
+          to: `/news/${n.slug}`, metaBn: 'সংবাদ', metaEn: 'News',
+        });
+      }
+    }
+  } catch {
+    // Catalogue chunk failed — static results still render.
+  }
   try {
     res.books = searchBooks(await getAllPublishedBooksCached(), rawQuery);
   } catch {

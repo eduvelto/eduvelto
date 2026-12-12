@@ -191,7 +191,7 @@ export default function Footer() {
         <div>
           <p className="ev-footer-heading">{t({ bn: 'আপডেট পান', en: 'Get Updates' })}</p>
           <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'নতুন সুযোগ ও আপডেটের খবর ইমেইলে পেতে সাবস্ক্রাইব করুন।', en: 'Subscribe to get news of new opportunities and updates by email.' })}
+            {t({ bn: 'আপডেটের তালিকায় ইমেইল রাখুন — ইমেইল পাঠানো শুরু হলে নতুন সুযোগ ও আপডেটের খবর পাবেন।', en: 'Leave your email for updates — once email sending starts, you will get news of new opportunities and updates.' })}
           </p>
           <NewsletterForm />
           <p className="ev-news-note">

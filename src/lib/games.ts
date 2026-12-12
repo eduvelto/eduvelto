@@ -40,7 +40,8 @@ export type GameId =
   | 'higher-or-lower'
   | 'map-pin'
   | 'runner'
-  | 'color-blind';
+  | 'color-blind'
+  | 'drive-3d';
 
 /** Hub filter categories — the AI Games Hub code's own five tabs. */
 export type GameCategory = 'viral' | 'simulation' | 'brain' | 'puzzle';
@@ -308,6 +309,20 @@ export const GAMES: readonly GameInfo[] = [
     tag: 'EYE TEST',
     tagBn: 'চোখের পরীক্ষা',
     bg: 'linear-gradient(135deg, #fce7f3, #f472b6)',
+  },
+  {
+    id: 'drive-3d',
+    slug: 'drive-3d',
+    path: '/games/drive-3d',
+    icon: '🚗',
+    nameBn: 'থ্রিডি ড্রাইভ',
+    nameEn: '3D Drive',
+    descBn: 'থ্রিডি রাস্তায় গাড়ি চালান, কোন এড়িয়ে যত দূর পারেন যান!',
+    descEn: 'Drive a 3D road, dodge the cones and go as far as you can!',
+    cat: 'viral',
+    tag: '3D',
+    tagBn: 'থ্রিডি',
+    bg: 'linear-gradient(135deg, #bae6fd, #38bdf8)',
   },
 ];
 

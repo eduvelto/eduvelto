@@ -185,7 +185,20 @@ const stepLabelStyle: CSSProperties = {
 
 /** The two trust badges under every tool headline. Localised;
  *  the same two lines on every tool page. */
-export function TrustBadges() {
+/** Tools that genuinely call a network service — the universal
+ *  "nothing is uploaded" badge would be false for these, so they
+ *  carry an honest online-service badge instead (12 Dec 2026). */
+export const NETWORK_TOOL_SLUGS: ReadonlySet<string> = new Set([
+  'translate',
+  'ai-pdf-summarizer',
+  'weather',
+  'crypto-converter',
+  'ip-checker',
+  'internet-speed-test',
+  'currency-converter',
+]);
+
+export function TrustBadges({ slug }: { slug?: string }) {
   const { t } = useLanguage();
   return (
     <div style={badgesStyle}>
@@ -193,7 +206,9 @@ export function TrustBadges() {
         {t({ bn: '✓ ব্রাউজারেই চলে', en: '✓ Runs in your browser' })}
       </span>
       <span style={badgeStyle}>
-        {t({ bn: '✓ কিছুই আপলোড হয় না', en: '✓ Nothing is uploaded' })}
+        {slug && NETWORK_TOOL_SLUGS.has(slug)
+          ? t({ bn: '✓ অনলাইন সেবা ব্যবহার হয় — নিচে বিস্তারিত', en: '✓ Uses an online service — details below' })
+          : t({ bn: '✓ কিছুই আপলোড হয় না', en: '✓ Nothing is uploaded' })}
       </span>
     </div>
   );
@@ -236,17 +251,19 @@ export function ToolPageHeader({
   displayName,
   description,
   kind,
+  slug,
 }: {
   displayName: string;
   description: string;
   kind: 'file' | 'form';
+  slug?: string;
 }) {
   return (
     <div style={headerStyle}>
       <h1 style={headlineStyle}>{displayName}</h1>
       <div aria-hidden="true" style={goldBarStyle} />
       <p style={descStyle}>{description}</p>
-      <TrustBadges />
+      <TrustBadges slug={slug} />
       <ToolSteps kind={kind} />
     </div>
   );
@@ -408,8 +425,23 @@ const guideCardStyle: CSSProperties = {
  *  watermark is added to any output. (Calendar Maker discloses its
  *  own Eduvelto.com footer on every page — a footer credit, not a
  *  watermark.) */
-export function whyInBrowserBullets(lang: string): string[] {
+export function whyInBrowserBullets(lang: string, slug?: string): string[] {
   const bn = lang === 'bn';
+  if (slug && NETWORK_TOOL_SLUGS.has(slug)) {
+    return bn
+      ? [
+          'এই টুলটি অনলাইন সেবা ব্যবহার করে — যা পাঠানো হয় তা টুলের ভেতরেই বলা আছে',
+          'সম্পূর্ণ বিনামূল্যে',
+          'কোনো সাইন-আপ লাগে না',
+          'ফলাফলে কোনো ওয়াটারমার্ক বসে না',
+        ]
+      : [
+          'This tool uses an online service — what is sent is stated inside the tool',
+          'Completely free',
+          'No sign-up needed',
+          'No watermark is added to the result',
+        ];
+  }
   return bn
     ? [
         'ফাইল কখনো ব্রাউজার ছাড়ে না — ব্যক্তিগতভাবেই নিরাপদ',
@@ -655,7 +687,9 @@ export function ToolPageSections({
   const faqs: ToolFaq[] = meta.faqs ?? [];
   // Per-tool why bullets when the tool has them (mirrored from
   // its reference page); otherwise the universal bullets.
-  const why = (bn ? meta.whyBn : meta.whyEn) ?? whyInBrowserBullets(lang);
+  const why = NETWORK_TOOL_SLUGS.has(meta.slug)
+    ? whyInBrowserBullets(lang, meta.slug)
+    : (bn ? meta.whyBn : meta.whyEn) ?? whyInBrowserBullets(lang, meta.slug);
   const topics = bn ? meta.topicsBn : meta.topicsEn;
   const kept = bn ? meta.carriedOverKeptBn : meta.carriedOverKeptEn;
   const lost = bn ? meta.carriedOverLostBn : meta.carriedOverLostEn;

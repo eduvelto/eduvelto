@@ -1374,6 +1374,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'One square is just slightly lighter than the rest — find it in 60 seconds! A wrong tap costs 3 seconds. Play free, no login.',
     crumbEn: 'Color Blind',
   },
+  '/games/drive-3d': {
+    title: 'থ্রিডি ড্রাইভ | Eduvelto Games',
+    description:
+      'থ্রিডি রাস্তায় গাড়ি চালান, কোন এড়িয়ে যত দূর পারেন যান! কিবোর্ড বা মোবাইল বাটনে খেলুন, লগইন ছাড়াই।',
+    crumb: 'থ্রিডি ড্রাইভ',
+    titleEn: '3D Drive — Driving Game | Eduvelto',
+    descriptionEn:
+      'Drive a 3D road, dodge the cones and go as far as you can! Play with keyboard or touch buttons, no login.',
+    crumbEn: '3D Drive',
+  },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo
   // /tools/:slug below) — only the hub gets a STATIC_ROUTES entry.

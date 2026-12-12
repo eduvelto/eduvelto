@@ -47,11 +47,11 @@ function ghCss(): string {
 .gh-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%); color: #fff; padding: 36px 20px; text-align: center; border-radius: 16px; margin-bottom: 20px; }
 .gh-hero h1 { font-size: 28px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.5px; }
 .gh-hero p { font-size: 14px; color: #cbd5e1; max-width: 540px; margin: 0 auto; line-height: 1.5; }
-.gh-search { width: 100%; background: #fff; border: 2px solid var(--line); padding: 14px 18px; border-radius: 14px; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); outline: none; transition: border-color 0.2s; box-sizing: border-box; color: var(--text); }
+.gh-search { width: 100%; background: var(--card); border: 2px solid var(--line); padding: 14px 18px; border-radius: 14px; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); outline: none; transition: border-color 0.2s; box-sizing: border-box; color: var(--ink); }
 .gh-search:focus { border-color: #0f766e; }
 .gh-filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
 .gh-filters::-webkit-scrollbar { display: none; }
-.gh-filter { background: #fff; border: 1px solid var(--line); padding: 8px 16px; border-radius: 25px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+.gh-filter { background: var(--card); border: 1px solid var(--line); padding: 8px 16px; border-radius: 25px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
 .gh-filter.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 .gh-featured { background: linear-gradient(120deg, #065f46, #0f766e); color: #fff; border-radius: 16px; padding: 22px; margin: 20px 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2); }
 .gh-featured-badge { background: #facc15; color: #0f172a; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px; display: inline-block; margin-bottom: 8px; text-transform: uppercase; }
@@ -68,10 +68,10 @@ function ghCss(): string {
 .gh-body { padding: 14px 16px; }
 .gh-body h3 { font-size: 16px; font-weight: 800; margin: 0 0 5px; color: var(--heading); }
 .gh-body p { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0; }
-.gh-foot { padding: 10px 16px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
+.gh-foot { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--card); }
 .gh-cat { font-size: 11px; font-weight: 700; color: var(--muted); }
 .gh-play { font-size: 13px; font-weight: 800; color: #0f766e; }
-.gh-share { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 30px; text-align: center; }
+.gh-share { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 30px; text-align: center; }
 .gh-share h3 { font-size: 18px; margin: 0 0 4px; color: var(--heading); }
 .gh-share p { font-size: 13px; color: var(--muted); margin: 0; }
 .gh-share-btn { background: #2563eb; color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px; }

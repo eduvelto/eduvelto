@@ -29,7 +29,7 @@ import {
 import { isKnownRoute } from '../../../functions/[[path]].js';
 
 describe('game registry', () => {
-  it('lists exactly the sixteen built games, with real routes', () => {
+  it('lists exactly the seventeen built games, with real routes', () => {
     expect(GAMES.map((g) => g.slug)).toEqual([
       'wordle',
       'amar-jibon',
@@ -47,6 +47,7 @@ describe('game registry', () => {
       'map-pin',
       'runner',
       'color-blind',
+      'drive-3d',
     ]);
     for (const g of GAMES) {
       expect(g.path).toBe(`/games/${g.slug}`);

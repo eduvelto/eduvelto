@@ -15,7 +15,7 @@
 // are omitted (word-family data shows where it is recorded, Step 4).
 // An unknown slug renders the honest not-found state, never a guessed entry.
 
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -32,6 +32,7 @@ import {
 import SEARCH_INDEX from '../lib/dictionary/search-index.json';
 import type { SearchIndexEntry } from '../lib/dictionarySearch';
 import { DictionaryWordCard, type RelatedWord } from '../components/dictionary/DictionaryWordCard';
+import { loadWordHistory, recordHistoryEntry, saveWordHistory } from '../lib/dictionaryHistory';
 import '../components/dictionary/dictionary-redesign.css';
 
 const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
@@ -104,6 +105,13 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
 }
 
 export default function DictionaryWordPage() {
+  // Recent lookups (12 Dec 2026): every word page visit records
+  // locally, so hub recent chips + history reflect real usage.
+  const { word: wordParam } = useParams<{ word: string }>();
+  useEffect(() => {
+    const entry = dictionaryWordBySlug(wordParam ?? '');
+    if (entry) saveWordHistory(recordHistoryEntry(loadWordHistory(), entry.w));
+  }, [wordParam]);
   const { lang } = useLanguage();
   const { word } = useParams<{ word: string }>();
   const entry = dictionaryWordBySlug(word ?? '');

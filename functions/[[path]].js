@@ -531,7 +531,7 @@ function isKnownLangPrefixed(rest) {
       // 301s to /games/amar-jibon — see TOOL_REDIRECTS above.
       // /games/circle 301s to /games/perfect-circle — 7 Dec 2026,
       // coordinator #8: the duplicate old circle game was removed.)
-      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind'));
+      return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'amar-jibon' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind' || b === 'drive-3d'));
     case 'opportunities':
     case 'library':
     case 'lessons':
@@ -882,7 +882,7 @@ export async function onRequest(context) {
         if (
           bareSegs.length === 1 ||
           (bareSegs.length === 2 &&
-            ['wordle', 'circle', 'amar-jibon', '2048', 'sudoku', 'reaction', 'math-duel', 'perfect-circle', 'infinite-alchemy', 'human-benchmark', 'spend-billionaire-money', 'suika', 'password-game', 'higher-or-lower', 'map-pin', 'runner', 'color-blind'].includes(bareSegs[1]))
+            ['wordle', 'circle', 'amar-jibon', '2048', 'sudoku', 'reaction', 'math-duel', 'perfect-circle', 'infinite-alchemy', 'human-benchmark', 'spend-billionaire-money', 'suika', 'password-game', 'higher-or-lower', 'map-pin', 'runner', 'color-blind', 'drive-3d'].includes(bareSegs[1]))
         ) {
           bareTarget = `/bn${cleanPath}`;
         }

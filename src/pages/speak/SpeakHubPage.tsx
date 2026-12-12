@@ -190,19 +190,20 @@ export default function SpeakHubPage() {
         </div>
       ) : null}
 
-      {SPEAK_LEVELS.map((level) => {
-        const levelUnits = SPEAK_UNITS.filter((u) => u.level === level.id);
-        if (levelUnits.length === 0) return null;
+      {/* Sequential unit order (12 Dec 2026): display order now
+          matches the unlock chain 1→25; the level shows as a tag
+          on each unit instead of grouping units out of order. */}
+      {[...SPEAK_UNITS].sort((a, b) => a.order - b.order).map((unit) => {
+        const level = SPEAK_LEVELS.find((l) => l.id === unit.level);
         const currentId = speakCurrentLessonId(state.completedLessons);
         return (
-          <div key={level.id} style={{ marginTop: 28 }}>
-            <h2 style={{ fontSize: 20, margin: '0 0 4px', color: 'var(--heading)' }}>
-              {lang === 'bn' ? level.titleBn : level.titleEn}
-            </h2>
-            <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
-              {lang === 'bn' ? level.summaryBn : level.summaryEn}
-            </p>
-            {levelUnits.map((unit) => {
+          <div key={unit.id} style={{ marginTop: 28 }}>
+            {level ? (
+              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--muted)', margin: '0 0 2px' }}>
+                {lang === 'bn' ? level.titleBn : level.titleEn}
+              </p>
+            ) : null}
+            {[unit].map((unit) => {
               return (
                 <div key={unit.id} style={{ marginTop: 20 }}>
                   <h3 style={{ fontSize: 18, margin: '0 0 4px', color: 'var(--heading)' }}>
