@@ -144,3 +144,4 @@ export function rewriteInternalHrefs(html: string, lang: string): string;
 export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: string; [lang: string]: string }>): string;
 export function buildRobotsTxt(): string;
 export function stripShellSeo(headInner: string): string;
+export function buildHubLinksHtml(barePath: string, lang: string): string | undefined;
