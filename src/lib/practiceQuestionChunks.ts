@@ -90,9 +90,9 @@ export interface PracticeManifest {
  * 12 Dec 2026: +15 DU Science unit 2026-27 English MCQs
  * (PYQ-DU-936..950, owner-supplied paper) — Admission 11,948 → 11,963. */
 export const PRACTICE_LIVE = {
-  job: 12309,
+  job: 17847,
   admission: 11963,
-  total: 24272,
+  total: 29810,
   jobGroups: 66,
   admissionGroups: 67,
 } as const;

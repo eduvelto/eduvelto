@@ -55,7 +55,10 @@ const outDir = join(root, 'public', 'practice-questions');
 // Directorate Ucchoman Shohokari 2026 written-paper items (JOBQ-V001..V052,
 // written Q1-3,5-7,9-12 as practice MCQs; Q4 bhab-somprosaron + Q8 paragraph
 // held, no MCQ form) — Job 12,257 -> 12,309.
-const EXPECTED = { job: 12309, admission: 11963, mirrorDropped: 26 };
+// 12 Dec 2026 (owner order "agola o question bank a likho"): +5,538
+// hand-note items (JOBQ-HN0001..5538, grade11-20 bangla/english/math/gk;
+// low-confidence, blank, over-long and duplicates held back) — Job 12,309 -> 17,847.
+const EXPECTED = { job: 17847, admission: 11963, mirrorDropped: 26 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional
