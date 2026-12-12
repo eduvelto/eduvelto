@@ -15,6 +15,7 @@ import { CommonPrepCard, JobCategoryGroups, JobNonAffiliationNote } from '../com
 import JobModeSwitch from '../components/JobModeSwitch';
 import JobOnboarding from '../components/JobOnboarding';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
+import StorePromoBanner from '../components/StorePromoBanner';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function JobsPage() {
@@ -168,6 +169,7 @@ export default function JobsPage() {
 
       {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
           until verified content exists (sales gate in lib/orders.ts). */}
+      <StorePromoBanner kind="job" />
       <SuggestionPdfCard />
 
       {/* Step 5 — exam cards grouped by the 10 categories (Step 2

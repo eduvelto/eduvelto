@@ -37,7 +37,7 @@ const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, str
 
 describe('the 5 written question banks (p26–p30)', () => {
   it('are listed in the approved order, ৳150 each, market ৳500', () => {
-    expect(STORE_PRODUCTS).toHaveLength(29);
+    expect(STORE_PRODUCTS).toHaveLength(30);
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(21, 26)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
@@ -105,19 +105,19 @@ describe('the 5 written question banks (p26–p30)', () => {
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
     expect(order.slice(-5)).toEqual(['p26', 'p27', 'p28', 'p29', 'p30']);
-    expect(order).toHaveLength(29);
+    expect(order).toHaveLength(30);
     expect(src).not.toContain('ছাব্বিশটি');
     expect(src).not.toContain('একুশটি');
   });
 
-  it('the homepage features the three newest written banks (p26–p28) with no counts', () => {
+  it('the homepage features current store products with no counts', () => {
     const src = readFileSync(resolve(__dirname, '../../pages/HomePage.tsx'), 'utf8');
     const m = src.match(/STORE_NEW[^=]*=\s*\[([\s\S]*?)\];/);
     expect(m).not.toBeNull();
     const block = m?.[1] ?? '';
-    expect(block).toContain("id: 'p26'");
-    expect(block).toContain("id: 'p27'");
-    expect(block).toContain("id: 'p28'");
+    expect(block).toContain("id: 'p34'");
+    expect(block).toContain("id: 'p32'");
+    expect(block).toContain("id: 'p33'");
     expect(src).toContain('নতুনগুলো সহ');
     expect(src).not.toContain('ছাব্বিশটি');
     expect(src).not.toContain('নতুন পাঁচটি');

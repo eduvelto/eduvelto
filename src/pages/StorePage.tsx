@@ -34,6 +34,7 @@ import { db, storage } from '../firebase';
 import { QPG_PAYMENT_NUMBER } from '../lib/qpgPricing';
 import { normalizeBkashNumber } from '../lib/referrals';
 import { requestStoreReceiptViaApi } from '../lib/whatsappReceipt';
+import { downloadStoreProduct, isRedownloadExpired } from '../lib/storeDownload';
 import {
   buildStoreReceiptWhatsAppUrl,
   COMPLAINT_TYPES,
@@ -173,14 +174,7 @@ function StoreModal({
   );
 }
 
-function startDownload(product: StoreProduct): void {
-  const a = document.createElement('a');
-  a.href = product.pdfPath;
-  a.download = product.pdfFilename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
+function startDownload(product: StoreProduct, receipt?: StoreReceipt): void { void downloadStoreProduct(product, receipt); }
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
@@ -285,7 +279,7 @@ function PaymentModal({
     };
     // The download starts FIRST — the receipt (and its WhatsApp
     // button) only appears after it has started.
-    startDownload(product);
+    startDownload(product, receipt);
     saveStoreReceipt(receipt);
     // WhatsApp API receipt (29 Nov 2026): DISABLED until the token +
     // approved receipt template exist — requestStoreReceiptViaApi
@@ -709,9 +703,10 @@ function ReceiptCard({
           type="button"
           className="ev-btn ev-btn-sm"
           data-redownload
-          onClick={() => startDownload(product)}
+          disabled={isRedownloadExpired(receipt)}
+          onClick={() => startDownload(product, receipt)}
         >
-          {t({ bn: 'আবার ডাউনলোড করুন', en: 'Download again' })}
+          {isRedownloadExpired(receipt) ? t({ bn: 'আবার ডাউনলোডের সময় শেষ — WhatsApp-এ জানান', en: 'Re-download window ended — message us on WhatsApp' }) : t({ bn: 'আবার ডাউনলোড করুন', en: 'Download again' })}
         </button>
         <a
           className="ev-btn ev-btn-sm"
@@ -798,6 +793,11 @@ function ProductCard({
         >
           {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
         </button>
+        {product.samplePath ? (
+          <a className="ev-btn ev-btn-sm" data-sample={product.id} href={product.samplePath} target="_blank" rel="noopener noreferrer">
+            {t({ bn: 'ফ্রি স্যাম্পল দেখুন', en: 'View free sample' })}
+          </a>
+        ) : null}
         <button
           type="button"
           className="ev-btn ev-btn-sm"
@@ -825,7 +825,7 @@ function ProductCard({
  *  newest products (Batch 1, live 4 Dec 2026) first, then the older
  *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
  *  untouched — only the page's display order changes. */
-const STORE_DISPLAY_ORDER: StoreProductId[] = ['p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
+const STORE_DISPLAY_ORDER: StoreProductId[] = ['p34', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
 const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
 
 export default function StorePage() {
@@ -946,10 +946,16 @@ export default function StorePage() {
 
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'এই স্টোরের ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক, সিভি টেমপ্লেট প্যাক, ১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক, বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক, ব্যাংক নিয়োগ প্রশ্নব্যাংক, এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক, মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক, কুয়েট ভর্তি প্রশ্নব্যাংক, মেডিকেল ভর্তি প্রশ্নব্যাংক, নার্সিং ভর্তি প্রশ্নব্যাংক, জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, বিসিএস লিখিত প্রশ্নব্যাংক, ব্যাংক লিখিত প্রশ্নব্যাংক, এনটিআরসিএ লিখিত প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক ও রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক, বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নোট ও বাংলাদেশ ব্যাংক সহকারী পরিচালক নোট। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳১৫০।',
-          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank the Rajshahi University Written Question Bank, the BIAM Foundation Teacher Recruitment Note, the Bangladesh Police Cadet Sub-Inspector Note and the Bangladesh Bank Assistant Director Note. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳150.',
+          bn: 'এই স্টোরের ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক, সিভি টেমপ্লেট প্যাক, ১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক, বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক, ব্যাংক নিয়োগ প্রশ্নব্যাংক, এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক, মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক, কুয়েট ভর্তি প্রশ্নব্যাংক, মেডিকেল ভর্তি প্রশ্নব্যাংক, নার্সিং ভর্তি প্রশ্নব্যাংক, জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, বিসিএস লিখিত প্রশ্নব্যাংক, ব্যাংক লিখিত প্রশ্নব্যাংক, এনটিআরসিএ লিখিত প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক ও রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক, বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নোট ও বাংলাদেশ ব্যাংক সহকারী পরিচালক নোট। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳৩৯৯। চলমান নিয়োগের তিনটি নোটের বান্ডলও আছে।',
+          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank the Rajshahi University Written Question Bank, the BIAM Foundation Teacher Recruitment Note, the Bangladesh Police Cadet Sub-Inspector Note and the Bangladesh Bank Assistant Director Note. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳399. A bundle of the three current recruitment notes is also available.',
         })}
       </p>
+
+      <section aria-label={t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '12px 14px', marginBottom: 20, lineHeight: 1.8 }}>
+        <h2 style={{ fontSize: 20, marginTop: 0 }}>{t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })}</h2>
+        <p>{t({ bn: 'কেনার আগে ফ্রি স্যাম্পল দেখে নিন। ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান, অথবা WhatsApp-এ মেসেজ করুন। যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ফেরতের বিষয়টি মালিক যাচাই করে সিদ্ধান্ত জানাবেন। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'Please view the free sample before buying. For a download problem, wrong file or damaged file, use the “File a Complaint” button beside the product with payment proof, or message us on WhatsApp. After checking, we will provide the correct file again; if that is not possible, the owner will review and decide on a refund. Refunds are not given for a change of mind after a digital file has been downloaded.' })}</p>
+        <p>{t({ bn: 'কেনা PDF-এর প্রতিটি পৃষ্ঠায় eduvelto.com ওয়াটারমার্ক এবং ক্রেতার আইডি থাকবে। রিসিপ্ট থেকে আবার ডাউনলোডের সুযোগ সীমিত সময়ের জন্য থাকে; সময় শেষ হলে রিসিপ্টসহ WhatsApp-এ জানান।', en: 'Every page of a purchased PDF carries an eduvelto.com watermark and the buyer ID. Re-download from the receipt is available for a limited time; after that, message us on WhatsApp with your receipt.' })}</p>
+      </section>
 
       {/* FAQ (12 Dec 2026, circular notes): the same Q&A the
           FAQPage JSON-LD carries (lib/seo.ts) — keep in sync. */}

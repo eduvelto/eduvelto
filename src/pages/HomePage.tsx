@@ -561,9 +561,9 @@ const TRIO_TOOLS: { slug: string; icon: string; bn: string; en: string }[] = [
 // names for the homepage cards; prices come from STORE_BDT at render
 // time, never hard-coded here.
 const STORE_NEW: { id: StoreProductId; bn: string; en: string }[] = [
-  { id: 'p26', bn: 'বিসিএস লিখিত প্রশ্নব্যাংক', en: 'BCS Written Question Bank' },
-  { id: 'p27', bn: 'ব্যাংক লিখিত প্রশ্নব্যাংক', en: 'Bank Written Question Bank' },
-  { id: 'p28', bn: 'এনটিআরসিএ লিখিত প্রশ্নব্যাংক', en: 'NTRCA Written Question Bank' },
+  { id: 'p34', bn: 'চলমান নিয়োগ নোট বান্ডল', en: 'Current Recruitment Notes Bundle' },
+  { id: 'p32', bn: 'পুলিশ ক্যাডেট SI নোট', en: 'Police Cadet SI Note' },
+  { id: 'p33', bn: 'বাংলাদেশ ব্যাংক AD নোট', en: 'Bangladesh Bank AD Note' },
 ];
 
 // Admission tiles for the homepage ভর্তি প্রস্তুতি tab — the same real
@@ -1355,7 +1355,7 @@ export default function HomePage() {
           </p>
           <div className="ev-home-store">
             {STORE_NEW.map((p) => (
-              <Link key={p.id} to="/store" className="ev-home-store-item">
+              <Link key={p.id} to={`/store#${p.id}`} className="ev-home-store-item">
                 <span className="ev-home-store-new">{t({ bn: 'নতুন', en: 'New' })}</span>
                 <span className="ev-home-store-title">{t({ bn: p.bn, en: p.en })}</span>
                 <span className="ev-home-store-price">

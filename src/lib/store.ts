@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -107,6 +107,7 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p31: 150,
   p32: 150,
   p33: 150,
+  p34: 399,
 };
 
 export interface StoreProduct {
@@ -134,6 +135,7 @@ export interface StoreProduct {
    *  the Gumroad products — no market equivalent is known for
    *  them, and none is invented. */
   marketPriceBdt?: number;
+  samplePath?: string;
   lineBn: string;
   lineEn: string;
 }
@@ -461,6 +463,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p31',
+    samplePath: '/samples/p31-sample.pdf',
     nameEn: 'BIAM Foundation Teacher Recruitment Note — Questions with Answers',
     marketPriceBdt: 500,
     pdfPath: '/products/p31-726dde123c9758b8c09e.pdf',
@@ -472,6 +475,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p32',
+    samplePath: '/samples/p32-sample.pdf',
     nameEn: 'Bangladesh Police Cadet Sub-Inspector (SI) Note — Questions with Answers',
     marketPriceBdt: 500,
     pdfPath: '/products/p32-cc6ce1547ef4d52f7061.pdf',
@@ -483,6 +487,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p33',
+    samplePath: '/samples/p33-sample.pdf',
     nameEn: 'Bangladesh Bank Assistant Director (AD) Note — Questions with Answers',
     marketPriceBdt: 500,
     pdfPath: '/products/p33-d62cf78d330a0b04580c.pdf',
@@ -491,6 +496,15 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) নিয়োগ নোট (১৫০টি পদ, আবেদনের শেষ তারিখ ২৭ ডিসেম্বর ২০২৬) — English, গণিত, বাংলা, সাধারণ জ্ঞান, ব্যাংকিং ও আর্থিক জ্ঞান ও বিশ্লেষণী দক্ষতা — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
     lineEn:
       'Bangladesh Bank Assistant Director (AD) recruitment note (150 posts, applications close 27 December 2026) — English, Math, Bangla, General Knowledge, Banking & Financial Knowledge and Analytical Skills — every question with answer and explanation.',
+  },
+  {
+    id: 'p34',
+    samplePath: '/samples/p31-sample.pdf',
+    nameEn: 'Current Recruitment Notes Bundle — BIAM, Police SI & Bangladesh Bank AD',
+    pdfPath: '/products/p34-current-recruitment-bundle.pdf',
+    pdfFilename: 'Current-Recruitment-Notes-Bundle.pdf',
+    lineBn: 'চলমান তিনটি নিয়োগের নোট একসঙ্গে — বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক। আলাদা কিনলে ৳৪৫০, বান্ডলে ৳৩৯৯। প্রতিটি নোটে দ্রুত নোট, প্রশ্ন, উত্তর, ব্যাখ্যা, রিভিশন ও মডেল টেস্ট পরিকল্পনা আছে।',
+    lineEn: 'Three current recruitment notes together — BIAM Foundation Teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director. ৳450 separately, ৳399 as a bundle. Each note has quick notes, questions, answers, explanations, revision and a model-test plan.',
   },
 ];
 

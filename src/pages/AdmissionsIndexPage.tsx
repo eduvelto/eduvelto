@@ -17,6 +17,7 @@ import { JobNavButtons } from '../components/JobNavButtons';
 import { useLanguage } from '../i18n/LanguageContext';
 import AdmissionModeSwitch from '../components/AdmissionModeSwitch';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
+import StorePromoBanner from '../components/StorePromoBanner';
 import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
 import AdmissionsMap from '../components/AdmissionsMap';
@@ -68,6 +69,7 @@ export default function AdmissionsIndexPage() {
           Bangladesh map with a marker per institution. The old Short
           embed was removed 2 Dec 2026 (owner order "vedio ta bad de
           sekan thake"). */}
+      <StorePromoBanner kind="admission" />
       <AdmissionsMap />
 
       <AdmissionModeSwitch />
