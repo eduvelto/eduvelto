@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "দুর্ঘটনাটি রাস্তায় ঘটেছিল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The accident happened on the road.",
+    "status": "ai-translated",
+    "w": "accident"
+  },
+  {
+    "bn": "আমার পরামর্শ নাও এবং কঠোর পড়াশোনা করো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Take my advice and study hard.",
+    "status": "ai-translated",
+    "w": "advice"
+  },
+  {
+    "bn": "পাখিটি একটি ডালে বসে আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The bird sits on a branch.",
+    "status": "ai-translated",
+    "w": "branch"
+  },
+  {
+    "bn": "খরা মাঠগুলোকে শুকিয়ে দিয়েছিল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The drought dried the fields.",
+    "status": "ai-translated",
+    "w": "drought"
+  },
+  {
+    "bn": "ভূমিকম্পটি শহরটিকে কাঁপিয়ে দিয়েছিল।",
+    "checkedAt": "2026-12-12",
+    "ex": "The earthquake shook the town.",
+    "status": "ai-translated",
+    "w": "earthquake"
+  },
+  {
+    "bn": "শিক্ষা আমাদের জীবন পরিবর্তন করে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Education changes our life.",
+    "status": "ai-translated",
+    "w": "education"
+  },
+  {
+    "bn": "আমার চাচার একটি বড় খামার আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "My uncle has a big farm.",
+    "status": "ai-translated",
+    "w": "farm"
+  },
+  {
+    "bn": "গরু মাঠে ঘাস খায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Cows eat grass in the field.",
+    "status": "ai-translated",
+    "w": "grass"
+  },
+  {
+    "bn": "স্বাস্থ্যই সবচেয়ে বড় সম্পদ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Health is the greatest wealth.",
+    "status": "ai-translated",
+    "w": "health"
+  },
+  {
+    "bn": "প্রখর রোদে বরফ গলে যায়।",
+    "checkedAt": "2026-12-12",
+    "ex": "Ice melts in the hot sun.",
+    "status": "ai-translated",
+    "w": "ice"
+  },
+  {
+    "bn": "এই বইটি ভালো তথ্য দেয়।",
+    "checkedAt": "2026-12-12",
+    "ex": "This book gives good information.",
+    "status": "ai-translated",
+    "w": "information"
+  },
+  {
+    "bn": "শেখার মাধ্যমে জ্ঞান বাড়ে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Knowledge grows by learning.",
+    "status": "ai-translated",
+    "w": "knowledge"
+  },
+  {
+    "bn": "আমাদের অবশ্যই আইন মেনে চলতে হবে।",
+    "checkedAt": "2026-12-12",
+    "ex": "We must follow the law.",
+    "status": "ai-translated",
+    "w": "law"
+  },
+  {
+    "bn": "আমি আমার বন্ধুকে একটি বার্তা পাঠিয়েছি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I sent a message to my friend.",
+    "status": "ai-translated",
+    "w": "message"
+  },
+  {
+    "bn": "আমি প্রতি রাতে খবর দেখি।",
+    "checkedAt": "2026-12-12",
+    "ex": "I watch the news every night.",
+    "status": "ai-translated",
+    "w": "news"
+  },
+  {
+    "bn": "শেখার জন্য সময় ও ধৈর্য লাগে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Learning takes time and patience.",
+    "status": "ai-translated",
+    "w": "patience"
+  },
+  {
+    "bn": "জ্ঞানই শক্তি।",
+    "checkedAt": "2026-12-12",
+    "ex": "Knowledge is power.",
+    "status": "ai-translated",
+    "w": "power"
+  },
+  {
+    "bn": "শিকড়গুলো গাছটিকে মাটিতে ধরে রাখে।",
+    "checkedAt": "2026-12-12",
+    "ex": "The roots hold the tree in the soil.",
+    "status": "ai-translated",
+    "w": "root"
+  },
+  {
+    "bn": "স্কুলের নিয়মগুলো মেনে চলো।",
+    "checkedAt": "2026-12-12",
+    "ex": "Follow the rules of the school.",
+    "status": "ai-translated",
+    "w": "rule"
+  },
+  {
+    "bn": "আপনার নিরাপত্তার জন্য হেলমেট পরুন।",
+    "checkedAt": "2026-12-12",
+    "ex": "Wear a helmet for your safety.",
+    "status": "ai-translated",
+    "w": "safety"
+  },
+  {
+    "bn": "শিশুরা সৈকতে বালি নিয়ে খেলে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Children play with sand on the beach.",
+    "status": "ai-translated",
+    "w": "sand"
+  },
+  {
+    "bn": "আগুন থেকে ধোঁয়া ওঠে।",
+    "checkedAt": "2026-12-12",
+    "ex": "Smoke comes from the fire.",
+    "status": "ai-translated",
+    "w": "smoke"
+  },
+  {
+    "bn": "তার অনেক শারীরিক শক্তি আছে।",
+    "checkedAt": "2026-12-12",
+    "ex": "He has great strength.",
+    "status": "ai-translated",
+    "w": "strength"
+  },
+  {
+    "bn": "আপনার সহযোগিতার জন্য ধন্যবাদ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Thank you for your support.",
+    "status": "ai-translated",
+    "w": "support"
+  },
+  {
+    "bn": "স্বাস্থ্য সম্পদের চেয়েও বেশি গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-12",
+    "ex": "Health is more important than wealth.",
+    "status": "ai-translated",
+    "w": "wealth"
+  }
+]
