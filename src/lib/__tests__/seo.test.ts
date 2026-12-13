@@ -1062,7 +1062,7 @@ describe('resolveRouteSeo — public routes', () => {
     expect(bn.title.length).toBeLessThanOrEqual(60);
     expect(bn.description.length).toBeLessThanOrEqual(160);
     const en = resolveRouteSeo('/dictionary/international', 'en')!;
-    expect(en.title).toBe('international — Bangla Meaning & Pronunciation | Eduvelto');
+    expect(en.title).toBe('international Meaning in Bengali | Eduvelto');
     expect(en.title.length).toBeLessThanOrEqual(60);
     expect(en.description.length).toBeLessThanOrEqual(160);
     // A real word whose headword is capitalised still resolves by slug.

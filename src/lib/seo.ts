@@ -1720,9 +1720,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'অভিধান',
-    titleEn: 'World Dictionary — English–Bangla Dictionary | Eduvelto',
+    titleEn: 'English–Bengali Dictionary — Meaning in Bangla | Eduvelto',
     descriptionEn:
-      'Bangla meanings, definitions, example sentences and pronunciation for English words. Completely free. Eduvelto.',
+      'Meaning in Bengali (Bangla) for English words — definitions, example sentences and pronunciation. Completely free. Eduvelto.',
     crumbEn: 'Dictionary',
   },
   '/dictionary/translator': {
@@ -3373,9 +3373,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'বিসিএস প্রিলিমিনারি প্রস্তুতি কীভাবে শুরু করবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও সাধারণ ভুল। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
     crumb: 'বিসিএস প্রস্তুতি',
-    titleEn: 'BCS Preliminary Preparation Guide | Eduvelto',
+    titleEn: 'BCS Examination Preparation Guide (Bangladesh) | Eduvelto',
     descriptionEn:
-      'How to start preparing for the BCS Preliminary exam — the exam pattern and a study plan, in Eduvelto’s free guide. Verified: Eduvelto Education & Research Team.',
+      'Prepare for the Bangladesh Civil Service (BCS) examination — Preliminary pattern and study plan. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'BCS Preparation',
   },
   '/learn/bank-job-preparation': {
@@ -4004,9 +4004,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       '৫০তম BCS সিলেবাসের পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
     crumb: 'BCS ধরন',
-    titleEn: 'BCS Exam Pattern & Preparation Strategy — 50th Syllabus | Eduvelto',
+    titleEn: 'BCS Examination Pattern & Strategy (Bangladesh) — 50th Syllabus | Eduvelto',
     descriptionEn:
-      'The 50th BCS syllabus pattern — Preliminary 200 marks, Written 900/1,100 marks, and how to prepare. Verified: Eduvelto Education & Research Team.',
+      'Bangladesh Civil Service (BCS) examination pattern — 50th syllabus: Preliminary 200, Written 900/1,100 marks. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'BCS Pattern',
   },
   '/guides/safe-pdf-usage-guide': {
@@ -5152,8 +5152,12 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           title: `${word} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`,
           description: `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
           crumb: word,
-          titleEn: `${word} — Bangla Meaning & Pronunciation | Eduvelto`,
-          descriptionEn: `Bangla meaning, definition, example sentence and pronunciation of "${word}" — Eduvelto Dictionary. Completely free.`,
+          // GSC 13 Dec 2026: India/global searchers use the exact
+          // phrase "<word> meaning in bengali" (infection/humble/
+          // administrator…) — the EN title now matches that query
+          // wording instead of "Bangla Meaning".
+          titleEn: `${word} Meaning in Bengali | Eduvelto`,
+          descriptionEn: `Meaning of "${word}" in Bengali (Bangla), with definition, example sentence and pronunciation — free Eduvelto Dictionary.`,
           crumbEn: word,
         };
         crumbs = lang === 'bn' ? ['অভিধান', word] : ['Dictionary', word];

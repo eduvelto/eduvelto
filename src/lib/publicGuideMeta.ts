@@ -61,7 +61,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     slug: 'bcs-preparation-guide',
     path: '/learn/bcs-preparation-guide',
     titleBn: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড',
-    titleEn: 'BCS Preliminary Preparation Guide',
+    titleEn: 'BCS Examination Preparation Guide (Bangladesh)',
     crumbBn: 'বিসিএস প্রস্তুতি',
     links: [
       { to: '/jobs/bcs/practice/english', bn: 'বিসিএস ইংরেজি অনুশীলন', en: 'BCS English practice' },
@@ -1157,13 +1157,13 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     slug: 'bcs-exam-pattern-strategy-guide',
     path: '/guides/bcs-exam-pattern-strategy-guide',
     titleBn: 'বিসিএস পরীক্ষার ধরন ও প্রস্তুতির কৌশল — ৫০তম সিলেবাস',
-    titleEn: 'BCS Exam Pattern & Preparation Strategy — 50th Syllabus',
+    titleEn: 'BCS Examination Pattern & Strategy (Bangladesh) — 50th Syllabus',
     crumbBn: 'BCS ধরন',
     category: 'bcs',
     descriptionBn:
       '৫০তম BCS সিলেবাসের যাচাইকৃত পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল।',
     descriptionEn:
-      'The verified 50th BCS syllabus pattern — Preliminary 200 marks, Written 900/1,100 marks, and how to prepare.',
+      'The Bangladesh Civil Service (BCS) examination pattern — verified 50th syllabus: Preliminary 200 marks, Written 900/1,100 marks, and how to prepare.',
     readTimeMinutes: 6,
     updatedAt: '2026-11-28',
     needsReview: [],
