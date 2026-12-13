@@ -32,8 +32,8 @@ export default function NewsHubPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'Eduvelto News' : 'Eduvelto News' }]} />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn'
-          ? 'শিক্ষার খবর — পরীক্ষার তারিখ ও ফল, ভর্তির বিজ্ঞপ্তি, বৃত্তি ও ভর্তির আপডেট। প্রতিটি খবর Eduvelto-র নিজের লেখা, সঙ্গে আছে উৎসের লিংক ও যাচাইয়ের তারিখ।'
-          : 'Education news — exam dates and results, admission circulars, scholarships and admission updates. Every story is written originally by Eduvelto, with its source link and verification date.'}
+          ? 'শিক্ষার খবর প্রতিদিন — বাংলাদেশ ও বিশ্বের বিশ্ববিদ্যালয়ের ভর্তি, বৃত্তি, পরীক্ষার তারিখ ও ফল। প্রতিটি খবর Eduvelto-র নিজের লেখা, সঙ্গে আছে উৎসের লিংক ও যাচাইয়ের তারিখ।'
+          : 'Daily education news — university admissions and scholarships from Bangladesh and around the world, plus exam dates and results. Every story is written originally by Eduvelto, with its source link and verification date.'}
       </p>
       {lang === 'bn' ? (
         <p style={{ color: 'var(--muted)', margin: '0 0 20px', fontSize: 13, lineHeight: 1.7 }}>

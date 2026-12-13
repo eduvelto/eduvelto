@@ -305,16 +305,20 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
   });
 });
 
-describe('seed integrity — the 7 verified listings (23 Nov 2026)', () => {
-  it('all 7 seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(7);
+describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
+  it('all seed rows validate and render (no row is silently dropped)', () => {
+    expect(OPPORTUNITY_SEED).toHaveLength(11);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(7);
+    expect(rendered).toHaveLength(11);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'bpsc-non-cadre-2026',
       'commonwealth-shared-2027',
+      'ens-paris-international-selection-2027',
+      'epfl-excellence-fellowship-2027',
+      'erasmus-mundus-joint-masters-2027',
       'google-skillshop',
       'kaggle-learn',
+      'ntu-taiwan-admissions-september-2027',
       'undrr-intern-pm-2026',
       'unicef-writer-editor-2026',
       'upwork',

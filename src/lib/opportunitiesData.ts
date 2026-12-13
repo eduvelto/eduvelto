@@ -93,16 +93,18 @@ export async function loadPublishedOpportunity(oppId: string): Promise<Opportuni
   return seedOpportunities().find((o) => o.docId === oppId) ?? null;
 }
 
-/** Load the hub list: Firestore Published docs first; when the
- * collection is empty, the verified seed. `fromSeed` tells the
- * page which source rendered (shown honestly on the page).
- * A type filter applies to both sources. */
+/** Load the hub list: Firestore Published docs merged with the
+ * verified seed (daily-updated in opportunitySeed.ts), Firestore
+ * winning by docId — so daily seed additions always show even
+ * when the collection has docs. `fromSeed` is true only when
+ * Firestore returned nothing. A type filter applies to both. */
 export async function loadHubOpportunities(args?: {
   type?: OpportunityType | null;
 }): Promise<{ items: Opportunity[]; fromSeed: boolean }> {
   const { items } = await listPublishedOpportunities({ type: args?.type ?? null, pageSize: 100 });
-  if (items.length > 0) return { items, fromSeed: false };
   const seed = seedOpportunities();
-  const filtered = args?.type ? seed.filter((o) => o.type === args.type) : seed;
-  return { items: filtered, fromSeed: true };
+  const filteredSeed = args?.type ? seed.filter((o) => o.type === args.type) : seed;
+  if (items.length === 0) return { items: filteredSeed, fromSeed: true };
+  const seen = new Set(items.map((o) => o.docId));
+  return { items: [...items, ...filteredSeed.filter((o) => !seen.has(o.docId))], fromSeed: false };
 }

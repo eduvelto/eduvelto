@@ -305,6 +305,10 @@ const NEWS_SLUGS = new Set([
   'lged-recruitment-263-posts-2026',
   'land-ministry-surveyor-recruitment-2026',
   'current-government-circulars-december-2026',
+  'epfl-excellence-fellowship-deadline-15-december-2026',
+  'ens-paris-international-selection-deadline-15-december-2026',
+  'national-taiwan-university-admissions-september-2027',
+  'erasmus-mundus-joint-masters-applications-2027',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
