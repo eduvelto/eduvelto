@@ -1271,87 +1271,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Eduvelto News on the homepage (owner 2 Dec 2026 07:21:
-            "home page a tab rhako sobai deke moto" — a News section
-            everyone can see, not just the nav tab). Latest 4 stories,
-            newest first; the whole card is the link. No displayed
-            counts (owner no-numbers rule, 1 Dec 2026). Placed after
-            Explore and before the trio — the mockup order
-            (hubs → trio → courses → QPG) is preserved. */}
-        <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষার খবর', en: 'Education News' })}>
-          <div className="ev-rd-head">
-            <h2>📰 {t({ bn: 'শিক্ষার খবর', en: 'Education News' })}</h2>
-            <Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link>
-          </div>
-          <div className="ev-home-news">
-            {HOME_NEWS.map((n) => (
-                <Link key={n.slug} to={`/news/${n.slug}`} className="ev-home-news-item">
-                  <span className="ev-home-news-cat">{t({ bn: n.categoryBn, en: n.categoryEn })}</span>
-                  <span className="ev-home-news-title">{t({ bn: n.headlineBn, en: n.headlineEn })}</span>
-                  <span className="ev-home-news-summary">{t({ bn: n.summaryBn, en: n.summaryEn })}</span>
-                  <span className="ev-home-news-date">
-                    {new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                    }).format(new Date(`${n.date}T00:00:00`))}
-                  </span>
-                </Link>
-              ))}
-          </div>
-        </section>
-
-        {/* Dictionary & News card (13 Dec 2026, owner: live-score
-            strip removed — feed unreliable; same card slot/design,
-            dictionary + education news instead). */}
-        <section className="ev-card" aria-label={t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary and News' })} style={{ padding: 20, marginTop: 24 }}>
-          <div className="ev-rd-head">
-            <h2>📖 {t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary & News' })}</h2>
-            <Link to="/dictionary">{t({ bn: 'ডিকশনারি খুলুন →', en: 'Open dictionary →' })}</Link>
-          </div>
-          <p style={{ margin: '8px 0 0' }}>
-            {t({
-              bn: 'ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও উদাহরণ দেখুন — আর প্রতিদিনের শিক্ষার খবর পড়ুন।',
-              en: 'Look up Bangla meanings, pronunciation and examples for English words — and read daily education news.',
-            })}{' '}
-            <Link to="/news">{t({ bn: 'শিক্ষার খবর →', en: 'Education news →' })}</Link>
-          </p>
-        </section>
-
-        {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
-            "Eduvelto games highlights korte hobe website a" — a
-            Games section everyone can see, like the News section).
-            Only games that exist are linked — never a dead link.
-            Placed after News, before the trio.
-            5 Dec 2026 redesign (owner-verified Gemini audit): the
-            homepage shows only the 4 brain games below — the full
-            17-game list lives on /games (link in the section head).
-            HOMEPAGE_GAMES is the allow-list; the hub is untouched. */}
-        <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
-          <div className="ev-rd-head">
-            <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
-            <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
-          </div>
-          <div className="ev-home-games">
-            {GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id)).map((g) => (
-              <Link key={g.id} to={g.path} className="ev-home-game-item">
-                <span className="ev-home-game-icon" aria-hidden="true">
-                  {g.icon}
-                </span>
-                <span className="ev-home-game-title">{t({ bn: g.nameBn, en: g.nameEn })}</span>
-                <span className="ev-home-game-desc">{t({ bn: g.descBn, en: g.descEn })}</span>
-                <span className="ev-home-game-cta">{t({ bn: 'খেলুন →', en: 'Play →' })}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         {/* Digital Store (owner 4 Dec 2026, "store ta highlight
             korp"): a store section everyone can see, like the News
             and Games sections — the three newest products (Batch 1,
             live 4 Dec 2026) with their real prices, linking to the
             store. Prices come from STORE_BDT (single source). Placed
-            after Games, before the trio. */}
+            after Explore, before the trio and above News (SEO
+            Phase 4, 13 Dec 2026: tools and store above news). */}
         <section className="ev-rd-section" aria-label={t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}>
           <div className="ev-rd-head">
             <h2>🛍️ {t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</h2>
@@ -1454,6 +1380,81 @@ export default function HomePage() {
                 decoding="async"
               />
             </picture>
+          </div>
+        </section>
+
+        {/* Eduvelto News on the homepage (owner 2 Dec 2026 07:21:
+            "home page a tab rhako sobai deke moto" — a News section
+            everyone can see, not just the nav tab). Latest 4 stories,
+            newest first; the whole card is the link. No displayed
+            counts (owner no-numbers rule, 1 Dec 2026). Placed after
+            the trio (SEO Phase 4, 13 Dec 2026: tools and store sit
+            above news — hubs → store → trio → news → courses → QPG). */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষার খবর', en: 'Education News' })}>
+          <div className="ev-rd-head">
+            <h2>📰 {t({ bn: 'শিক্ষার খবর', en: 'Education News' })}</h2>
+            <Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link>
+          </div>
+          <div className="ev-home-news">
+            {HOME_NEWS.map((n) => (
+                <Link key={n.slug} to={`/news/${n.slug}`} className="ev-home-news-item">
+                  <span className="ev-home-news-cat">{t({ bn: n.categoryBn, en: n.categoryEn })}</span>
+                  <span className="ev-home-news-title">{t({ bn: n.headlineBn, en: n.headlineEn })}</span>
+                  <span className="ev-home-news-summary">{t({ bn: n.summaryBn, en: n.summaryEn })}</span>
+                  <span className="ev-home-news-date">
+                    {new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    }).format(new Date(`${n.date}T00:00:00`))}
+                  </span>
+                </Link>
+              ))}
+          </div>
+        </section>
+
+        {/* Dictionary & News card (13 Dec 2026, owner: live-score
+            strip removed — feed unreliable; same card slot/design,
+            dictionary + education news instead). */}
+        <section className="ev-card" aria-label={t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary and News' })} style={{ padding: 20, marginTop: 24 }}>
+          <div className="ev-rd-head">
+            <h2>📖 {t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary & News' })}</h2>
+            <Link to="/dictionary">{t({ bn: 'ডিকশনারি খুলুন →', en: 'Open dictionary →' })}</Link>
+          </div>
+          <p style={{ margin: '8px 0 0' }}>
+            {t({
+              bn: 'ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও উদাহরণ দেখুন — আর প্রতিদিনের শিক্ষার খবর পড়ুন।',
+              en: 'Look up Bangla meanings, pronunciation and examples for English words — and read daily education news.',
+            })}{' '}
+            <Link to="/news">{t({ bn: 'শিক্ষার খবর →', en: 'Education news →' })}</Link>
+          </p>
+        </section>
+
+        {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
+            "Eduvelto games highlights korte hobe website a" — a
+            Games section everyone can see, like the News section).
+            Only games that exist are linked — never a dead link.
+            Placed after News (Phase 4 order: store/tools above news).
+            5 Dec 2026 redesign (owner-verified Gemini audit): the
+            homepage shows only the 4 brain games below — the full
+            17-game list lives on /games (link in the section head).
+            HOMEPAGE_GAMES is the allow-list; the hub is untouched. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
+          <div className="ev-rd-head">
+            <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
+            <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
+          </div>
+          <div className="ev-home-games">
+            {GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id)).map((g) => (
+              <Link key={g.id} to={g.path} className="ev-home-game-item">
+                <span className="ev-home-game-icon" aria-hidden="true">
+                  {g.icon}
+                </span>
+                <span className="ev-home-game-title">{t({ bn: g.nameBn, en: g.nameEn })}</span>
+                <span className="ev-home-game-desc">{t({ bn: g.descBn, en: g.descEn })}</span>
+                <span className="ev-home-game-cta">{t({ bn: 'খেলুন →', en: 'Play →' })}</span>
+              </Link>
+            ))}
           </div>
         </section>
 

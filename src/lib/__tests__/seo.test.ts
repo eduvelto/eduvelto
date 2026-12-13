@@ -692,8 +692,11 @@ describe('resolveRouteSeo — public routes', () => {
     // and "ডিজিটাল লাইব্রেরি" dropped to stay within 160 chars
     // (157 chars).
     expect(seo!.title).toBe('Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম');
+    // SEO Phase 4 (13 Dec 2026): dictionary + free tools named in
+    // the description (top-traffic sections were missing); owner
+    // headline kept; 156 chars.
     expect(seo!.description).toBe(
-      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম: BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি, MCQ পরীক্ষা — সম্পূর্ণ ফ্রি।',
+      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম।',
     );
     expect(seo!.title).not.toContain('সেরা');
     expect(seo!.description).not.toContain('সেরা');

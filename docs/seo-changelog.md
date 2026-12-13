@@ -5,6 +5,28 @@ Console CTR can be compared before/after (check ~2 weeks after each
 entry). Baseline (GSC, 3 months to 11 Dec 2026): 827 clicks, 346K
 impressions, CTR 0.2%, average position 12.3.
 
+## 2026-12-13 — Phase 4 (homepage & store), branch seo/phase1-technical
+
+Compare CTR/indexing around 2026-12-27 (2 weeks after this lands
+live; count from the live date).
+
+- Homepage section order: Digital Store + Popular Tools trio moved
+  above Education News / Dictionary & News / Games (owner brief:
+  tools and store above news). No design/content change — same
+  sections, new order: hubs → store → trio → news → dictionary &
+  news → games → courses.
+- Homepage meta description (bn+en): now names dictionary + free
+  online tools (top-traffic sections were missing); owner headline
+  kept, within 160 chars.
+- Site search: /store added to the static search catalogue (it was
+  missing — "store"/"স্টোর"/"প্রশ্নব্যাংক" never surfaced the store
+  in hero search suggestions).
+- Store page: support copy qualified — free samples exist for the
+  current-recruitment notes (p31–p40), not every product, so the
+  copy now says "where a product has a free sample". Product-list
+  paragraph updated with the six newest notes (ACC, Sadharan Bima,
+  BRRI, LGED, Land Surveyor, BRRI Circular No. 02) it was missing.
+
 ## 2026-12-13 — Phase 3 (content engine), branch seo/phase1-technical
 
 Compare CTR/indexing around 2026-12-27 (2 weeks after this lands

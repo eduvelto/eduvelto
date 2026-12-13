@@ -109,10 +109,12 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).not.toContain('ev-hero2-chip');
     expect(PAGE_SRC).not.toContain("en: 'Start Learning →'");
     expect(PAGE_SRC).not.toContain("en: 'Explore Tools'");
-    // Popular pills — the mockup's five, each to a real destination.
+    // Popular pills — five, each to a real destination (updated
+    // 13 Dec 2026, SEO Phase 4: pills are now গণিত/ইংরেজি/
+    // ডিকশনারি/চাকরি/ভর্তি; the বিজ্ঞান + health pills are gone).
     const hero = PAGE_SRC.match(/const POPULAR_HERO[^=]*= \[([\s\S]*?)\n\];/);
     expect(hero, 'POPULAR_HERO not found').not.toBeNull();
-    for (const to of ['/search?q=গণিত', '/english-course', '/search?q=বিজ্ঞান', '/health', '/jobs']) {
+    for (const to of ['/search?q=গণিত', '/english-course', '/dictionary', '/jobs', '/admissions']) {
       expect(hero![1]).toContain(`to: '${to}'`);
     }
   });
@@ -165,6 +167,22 @@ describe('homepage pillar cards', () => {
     expect(CSS_SRC).toContain('.ev-home-trio {');
     expect(CSS_SRC).toContain('.ev-home-trio-tools {');
     expect(CSS_SRC).toContain('.ev-home-courses {');
+  });
+
+  it('store and popular tools sit above news (SEO Phase 4, 13 Dec 2026)', () => {
+    // Owner brief: tools and store above news. Order below the
+    // pillar row: Digital Store → trio (Popular Tools) → Education
+    // News → Dictionary & News card → Games → Featured Courses.
+    const order = [
+      PAGE_SRC.indexOf("en: 'Digital Store' })"),
+      PAGE_SRC.indexOf('className="ev-home-trio"'),
+      PAGE_SRC.indexOf("en: 'Education News' })"),
+      PAGE_SRC.indexOf("en: 'Dictionary and News' })"),
+      PAGE_SRC.indexOf("en: 'Eduvelto Games' })"),
+      PAGE_SRC.indexOf('className="ev-home-courses"'),
+    ];
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
   it('Useful Tools are the mockup six with live destinations', () => {

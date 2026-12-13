@@ -140,6 +140,13 @@ describe('globalSearchStatic', () => {
     }
   });
 
+  it('finds the digital store (SEO Phase 4, 13 Dec 2026)', () => {
+    for (const q of ['store', 'স্টোর', 'প্রশ্নব্যাংক']) {
+      const hits = searchStatic(q);
+      expect(hits.some((h) => h.to === '/store'), q).toBe(true);
+    }
+  });
+
   it('returns an empty result for an empty query', () => {
     const r = globalSearchStatic('   ');
     expect(r.query).toBe('');

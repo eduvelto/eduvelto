@@ -126,6 +126,9 @@ const STATIC_PAGES: Omit<SearchResult, 'id'>[] = [
   { kind: 'page', titleBn: 'প্রশ্ন তৈরি', titleEn: 'Question Maker', descBn: 'শ্রেণি ও বিষয় অনুযায়ী প্রশ্নপত্র তৈরি করুন', descEn: 'Build question papers by class and subject', to: '/question-maker', metaBn: 'প্রশ্ন তৈরি', metaEn: 'Question Maker' },
   { kind: 'page', titleBn: 'গেমস', titleEn: 'Games', descBn: 'ওয়ার্ডল, থ্রিডি ড্রাইভসহ মজার গেম', descEn: 'Fun games including Wordle and 3D Drive', to: '/games', metaBn: 'গেমস', metaEn: 'Games' },
   { kind: 'page', titleBn: 'ফ্রি টুলস', titleEn: 'Free Tools', descBn: 'PDF, ছবি, হিসাব ও পড়াশোনার ফ্রি টুলস', descEn: 'Free tools for PDF, images, calculations and study', to: '/tools', metaBn: 'টুলস', metaEn: 'Tools' },
+  // SEO Phase 4 (13 Dec 2026): the store was missing from site
+  // search — searching "store"/"স্টোর"/"প্রশ্নব্যাংক" never surfaced it.
+  { kind: 'page', titleBn: 'ডিজিটাল স্টোর', titleEn: 'Digital Store', descBn: 'নিয়োগ নোট ও প্রশ্নব্যাংক PDF — বিকাশ/নগদে কিনুন', descEn: 'Recruitment notes and question bank PDFs — buy with bKash/Nagad', to: '/store', metaBn: 'স্টোর', metaEn: 'Store' },
   { kind: 'service', titleBn: 'দৈনন্দিন জীবনের সেবা', titleEn: 'Everyday Life Services', descBn: 'বাজেট, ক্যালকুলেটর, কনভার্টার, পিডিএফ টুলসসহ দৈনন্দিন জীবনের সেবা', descEn: 'Everyday life services including budget, calculators, converters and PDF tools', to: '/life', metaBn: 'জীবন সেবা', metaEn: 'Life Services' },
 ];
 
