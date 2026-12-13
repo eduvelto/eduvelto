@@ -115,8 +115,8 @@ export default function AdminStorePage() {
       </h1>
       <p className="ev-admin-note">
         {t({
-          bn: 'TrxID যাচাই শুধু ফরম্যাট + আগের ব্যবহার পরীক্ষা করে — এটি পেমেন্টের প্রমাণ নয়। আসল যাচাই: নিচের CSV ডাউনলোড করে বিকাশ/নগদ স্টেটমেন্টের সঙ্গে মিলান। এখানে আছে কিন্তু স্টেটমেন্টে নেই — এমন TrxID মানে পেমেন্ট হয়নি। এই তালিকা শুধু মালিকের জন্য, পাবলিক নয়।',
-          en: 'The TrxID check is format + duplicate only — it is not proof of payment. The real check: download the CSV below and match it against the bKash/Nagad statement. A TrxID listed here but missing from the statement was never paid. This list is owner-only, not public.',
+          bn: 'অর্ডারের তালিকা শুধু মালিকের জন্য, পাবলিক নয়। প্রয়োজনে নিচের CSV ডাউনলোড করে নিজের হিসাবের সঙ্গে মিলিয়ে নিন।',
+          en: 'The order list is owner-only, not public. Download the CSV below whenever you need to reconcile your own records.',
         })}
       </p>
 

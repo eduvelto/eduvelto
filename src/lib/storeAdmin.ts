@@ -2,10 +2,7 @@
 //
 // Owner/admin only: the Firestore rules allow read on storeOrders
 // and storeComplaints for admin/owner only, and the route sits under
-// AdminGuard. The CSV exists so the owner can match orders against
-// his bKash/Nagad statement — THAT statement-matching is the real
-// payment verification. The TrxID checks (format + duplicate) are
-// NOT payment verification, and the admin page says so.
+// AdminGuard. The CSV lets the owner keep his own order records.
 
 import {
   collection,
@@ -100,7 +97,7 @@ export async function getComplaintImageUrl(
   }
 }
 
-/** CSV for statement-matching: one row per order. Pure function —
+/** Orders CSV: one row per order. Pure function —
  *  unit-tested with the exact header + quoting. Fields with a comma,
  *  quote or newline are quoted (RFC 4180). */
 export function buildStoreOrdersCsv(rows: StoreOrderRow[]): string {

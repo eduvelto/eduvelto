@@ -1817,8 +1817,8 @@ export default function App() {
               same AdminGuard as /admin. */}
           <Route path="dictionary" element={<AdminDictionaryPage />} />
           <Route path="referrals" element={<AdminReferralsPage />} />
-          {/* Digital Store admin (29 Nov 2026): order log + CSV for
-              statement-matching, complaint list with picture preview. */}
+          {/* Digital Store admin (29 Nov 2026): order log + CSV,
+              complaint list with picture preview. */}
           <Route path="store" element={<AdminStorePage />} />
           {/* WhatsApp admin (29 Nov 2026): business-number inbox +
               broadcast (template-only outside the 24h window). */}

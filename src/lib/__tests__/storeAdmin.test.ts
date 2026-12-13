@@ -1,6 +1,6 @@
 // Eduvelto — Digital Store admin CSV tests (29 Nov 2026).
 //
-// The CSV is the owner's statement-matching tool: one row per order
+// The CSV is the owner's order-records tool: one row per order
 // (name, mobile, method, product, TrxID, amount, time). Pure
 // function — tested here; the Firestore fetches are covered by the
 // rules tests + live verification.

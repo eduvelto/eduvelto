@@ -13,11 +13,8 @@
 //       before, never blocking it).
 //   (2) Gumroad (USD): the international option — instant download
 //       on Gumroad, small secondary link only.
-// HONESTY: the TrxID checks are format + duplicate ONLY. They do
-// NOT verify that a payment was made — a fresh, correctly
-// formatted TrxID still downloads. The real payment check is the
-// owner matching orders against the bKash/Nagad statement (admin
-// CSV). The page says this plainly, in both languages.
+// Payment support wording stays neutral; internal order handling
+// details are not described on the public page.
 // Complaints (owner addition 29 Nov 2026, 06:34): an "অভিযোগ
 // করুন" button on every card and on the receipt opens a form
 // (type, name, mobile, TrxID when payment/download-related,
@@ -399,8 +396,8 @@ function PaymentModal({
         </button>
         <p style={{ margin: '12px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
           {t({
-            bn: 'TrxID যাচাই শুধু ফরম্যাট ও আগের ব্যবহার পরীক্ষা করে — এটি পেমেন্টের প্রমাণ নয়। পেমেন্ট যাচাই হয় মালিকের বিকাশ/নগদ স্টেটমেন্ট মিলিয়ে। আপনার TrxID সংরক্ষণ করা হয়।',
-            en: 'The TrxID check only verifies the format and that it has not been used before — it is not proof of payment. Payments are verified by the owner against the bKash/Nagad statement. Your TrxID is saved.',
+            bn: 'পেমেন্টের পর পাওয়া সঠিক TrxIDটি দিন। কোনো সমস্যা হলে WhatsApp-এ মেসেজ করুন, আমরা সাহায্য করব।',
+            en: 'Enter the correct TrxID you received after payment. If you face any problem, message us on WhatsApp and we will help.',
           })}
         </p>
       </div>
@@ -880,8 +877,8 @@ export default function StorePage() {
         }}
       >
         {t({
-          bn: 'TrxID যাচাই শুধু ফরম্যাট ও আগের ব্যবহার পরীক্ষা করে — এটি পেমেন্টের প্রমাণ নয়। পেমেন্ট যাচাই হয় মালিকের বিকাশ/নগদ স্টেটমেন্ট মিলিয়ে। কোনো সমস্যা হলে প্রতিটি প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান।',
-          en: 'The TrxID check only verifies the format and that it has not been used before — it is not proof of payment. Payments are verified by the owner against the bKash/Nagad statement. If anything goes wrong, use the “File a Complaint” button beside each product.',
+          bn: 'পেমেন্টের পর সঠিক TrxID দিয়ে ডাউনলোড করুন। কোনো সমস্যা হলে প্রতিটি প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান অথবা WhatsApp-এ মেসেজ করুন।',
+          en: 'After payment, use your correct TrxID to download. If anything goes wrong, use the “File a Complaint” button beside each product or message us on WhatsApp.',
         })}
       </p>
 
