@@ -208,7 +208,19 @@ export const LanguageContext = createContext<LanguageState>({
   tTab: (entry) => entry.bn,
 });
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({
+  children,
+  initialLang,
+}: {
+  children: ReactNode;
+  /** SSR/prerender only (Phase 1, 13 Dec 2026): the language parsed
+   *  from the URL being rendered. Without it the server has no
+   *  `window`, readPathLang() returns null and EVERY prerendered
+   *  page — /en, /ar, … — shipped a Bangla header/footer in its
+   *  static HTML (crawlers saw Bangla chrome on English pages).
+   *  The client never passes this; it reads the real URL. */
+  initialLang?: Lang;
+}) {
   const { user, profile, saveProfile } = useAuth();
   const [lang, setLangState] = useState<Lang>(() => {
     // Eduvelto app (/app*) is English-only (owner, 10 Dec 2026) — this
@@ -224,6 +236,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // Bangla. The native app IS the English-only app (its only entry
     // is /app), so a present Capacitor bridge forces English here
     // too. Safe in tests: no window.Capacitor → false.
+    if (initialLang) return initialLang;
     if (isAppPath() || isNativeApp()) return 'en';
     // Phase 1 (25 Nov 2026): the /:lang URL segment is the source of
     // truth and outranks ?lang (kept for old shared links).

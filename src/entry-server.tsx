@@ -30,6 +30,7 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import App from './App';
 import { AuthProvider } from './lib/auth';
 import { LanguageProvider } from './i18n/LanguageContext';
+import { parseLangSegment } from './lib/langRouting';
 import { ThemeProvider } from './lib/theme';
 import { resolveFallbackSeo, resolveRouteSeo } from './lib/seo';
 import { registerSeoResolvers } from './lib/seoCore';
@@ -58,7 +59,7 @@ export function render(
       <StaticRouter location={url}>
         <AuthProvider>
           <ThemeProvider>
-            <LanguageProvider>
+            <LanguageProvider initialLang={parseLangSegment(url.split('?')[0]) ?? undefined}>
               <App />
             </LanguageProvider>
           </ThemeProvider>

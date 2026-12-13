@@ -70,8 +70,6 @@
         else window.addEventListener('load', function () { setTimeout(loadClarity, 1500); });
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Firebase preconnects (11 Dec 2026, admin-speed fix): auth +
          Firestore are on the critical path of every signed-in page
          (admin guard waits for both); warming DNS+TLS in parallel
@@ -79,27 +77,14 @@
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
-    <!-- Fonts are preloaded, NOT render-blocking (12 Dec 2026 perf:
-         the stylesheet blocked first paint ~0.7s on the homepage
-         while TTFB was ~0.1s). src/main.tsx flips this to a real
-         stylesheet on boot; display=swap means text paints in the
-         fallback first and swaps when the webfont arrives. -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
-      rel="preload"
-      as="style"
-      data-ev-fonts
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <!-- Amiri (above) is the calligraphy font for the Islamic Greeting
-         Bar's Bismillah (23 Nov 2026) — same Google Fonts host as the
-         other fonts, already allowed by the CSP (style-src
-         fonts.googleapis.com, font-src *.gstatic.com). -->
+    <!-- Fonts are SELF-HOSTED (Phase 1, 13 Dec 2026): same families,
+         weights and unicode subsets previously loaded from Google
+         Fonts, now served from /fonts/site.css + /fonts/site/*.woff2
+         (OFL-licensed). Still preloaded, NOT render-blocking:
+         src/main.tsx flips this to a real stylesheet on boot;
+         display=swap means text paints in the fallback first. -->
+    <link href="/fonts/site.css" rel="preload" as="style" data-ev-fonts />
+    <noscript><link href="/fonts/site.css" rel="stylesheet" /></noscript>
     <title>Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম</title>
     <style>
       /* Visible keyboard focus everywhere (review 20 Nov 2026, a11y S12):
