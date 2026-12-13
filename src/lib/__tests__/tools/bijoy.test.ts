@@ -94,6 +94,19 @@ describe('unicodeToBijoy', () => {
     expect(unicodeToBijoy('নির্দেশ')).toBe('wb‡`©k');
   });
 
+  it('converts decomposed য় (য + U+09BC nukta) like precomposed য়', () => {
+    // Many keyboards/pastes produce the decomposed form; it must not
+    // leak the nukta through unmapped ("evsjvh়").
+    const decomposed = 'বাংলা' + '\u09AF\u09BC';
+    expect(unicodeToBijoy(decomposed)).toBe('evsjvq');
+    expect(unicodeToBijoy('কোথা' + '\u09AF\u09BC')).toBe('‡Kv_vq');
+  });
+
+  it('converts decomposed ড় / ঢ় (ড/ঢ + U+09BC nukta)', () => {
+    expect(unicodeToBijoy('ব' + '\u09A1\u09BC')).toBe('eo');
+    expect(unicodeToBijoy('\u09A2\u09BC')).toBe('p');
+  });
+
   it('converts digits back: ২০২৬ -> 2026', () => {
     expect(unicodeToBijoy('২০২৬')).toBe('2026');
   });

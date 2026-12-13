@@ -40,7 +40,10 @@ const CONSONANTS = new Set([
   'ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ',
   'ট', 'ঠ', 'ড', 'ঢ', 'ণ', 'ত', 'থ', 'দ', 'ধ', 'ন',
   'প', 'ফ', 'ব', 'ভ', 'ম', 'শ', 'ষ', 'স', 'হ', 'য',
-  'র', 'ল', 'য়', 'ং', 'ঃ', 'ঁ', 'ৎ',
+  // Nukta letters as precomposed escapes (ড় U+09DC, ঢ় U+09DD, য়
+  // U+09DF): a literal typed here can silently be the decomposed
+  // letter + U+09BC form, which never matches a single spread char.
+  'র', 'ল', '\u09DC', '\u09DD', '\u09DF', 'ং', 'ঃ', 'ঁ', 'ৎ',
 ]);
 
 const isPreKar = (ch: string | undefined): boolean => ch !== undefined && PRE_KARS.has(ch);
@@ -264,8 +267,17 @@ export function bijoyToUnicode(input: string, options?: BijoyConvertOptions): st
 export function unicodeToBijoy(input: string, options?: BijoyConvertOptions): string {
   if (typeof input !== 'string') throw new Error('unicodeToBijoy input must be a string');
   const convertDigits = options?.convertDigits ?? true;
+  // Normalise decomposed nukta letters first: many keyboards/pastes
+  // produce য + ় (U+09AF U+09BC) instead of precomposed য় (U+09DF),
+  // and likewise ড + ় / ঢ + ়. Without this the base letter converts
+  // (য -> h) and the nukta leaks through unmapped ("বাংলায়" -> "evsjvh়"
+  // instead of "evsjvq").
+  const normalised = input
+    .replace(/\u09AF\u09BC/g, '\u09DF')
+    .replace(/\u09A1\u09BC/g, '\u09DC')
+    .replace(/\u09A2\u09BC/g, '\u09DD');
   // Split ো / ৌ into their two Bijoy halves before reordering.
-  const split = input.replace(/ো/g, 'ো').replace(/ৌ/g, 'ৌ');
+  const split = normalised.replace(/ো/g, 'ো').replace(/ৌ/g, 'ৌ');
   const reordered = rearrangeUnicodeToBijoy(split);
   return tokenise(reordered, UNICODE_TO_BIJOY, !convertDigits, BENGALI_DIGITS);
 }

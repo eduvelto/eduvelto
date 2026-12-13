@@ -29,11 +29,23 @@ function parseNum(s: string): number | null {
 
 
 
-const MODES: readonly { id: PercentageMode; bn: string; en: string }[] = [
-  { id: 'of', bn: 'X-এর Y% কত', en: 'What is Y% of X' },
-  { id: 'what-percent', bn: 'X, Y-এর কত %', en: 'X is what % of Y' },
-  { id: 'increase', bn: 'X-কে Y% বাড়ালে', en: 'Increase X by Y%' },
-  { id: 'decrease', bn: 'X-কে Y% কমালে', en: 'Decrease X by Y%' },
+// Labels must match calculatePercentage(mode, X, Y): 'of' is X% of Y
+// ((X ÷ 100) × Y, default 20% of 150 = 30) — it previously read
+// "What is Y% of X", swapping the two inputs. Input labels name each
+// number's role per mode instead of a generic first/second.
+const MODES: readonly {
+  id: PercentageMode;
+  bn: string;
+  en: string;
+  xBn: string;
+  xEn: string;
+  yBn: string;
+  yEn: string;
+}[] = [
+  { id: 'of', bn: 'Y-এর X% কত', en: 'What is X% of Y', xBn: 'শতাংশ (X%)', xEn: 'Percentage (X%)', yBn: 'সংখ্যা (Y)', yEn: 'Number (Y)' },
+  { id: 'what-percent', bn: 'X, Y-এর কত %', en: 'X is what % of Y', xBn: 'অংশ (X)', xEn: 'Part (X)', yBn: 'পুরোটা (Y)', yEn: 'Whole (Y)' },
+  { id: 'increase', bn: 'X-কে Y% বাড়ালে', en: 'Increase X by Y%', xBn: 'মূল সংখ্যা (X)', xEn: 'Original number (X)', yBn: 'বৃদ্ধির হার (Y%)', yEn: 'Increase by (Y%)' },
+  { id: 'decrease', bn: 'X-কে Y% কমালে', en: 'Decrease X by Y%', xBn: 'মূল সংখ্যা (X)', xEn: 'Original number (X)', yBn: 'হ্রাসের হার (Y%)', yEn: 'Decrease by (Y%)' },
 ];
 
 function gcd(a: number, b: number): number {
@@ -70,11 +82,11 @@ export function PercentageConverterTool() {
           </select>
         </div>
         <div>
-          <label style={labelStyle} htmlFor="pc-a">{t({ bn: 'প্রথম সংখ্যা (X)', en: 'First number (X)' })}</label>
+          <label style={labelStyle} htmlFor="pc-a">{t({ bn: modeLabel.xBn, en: modeLabel.xEn })}</label>
           <input id="pc-a" style={inputStyle} type="number" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="20" />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="pc-b">{t({ bn: 'দ্বিতীয় সংখ্যা (Y)', en: 'Second number (Y)' })}</label>
+          <label style={labelStyle} htmlFor="pc-b">{t({ bn: modeLabel.yBn, en: modeLabel.yEn })}</label>
           <input id="pc-b" style={inputStyle} type="number" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="150" />
         </div>
       </div>
@@ -89,7 +101,7 @@ export function PercentageConverterTool() {
           </p>
         </div>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সংখ্যা দিন (দ্বিতীয় সংখ্যা ০ হতে পারবে না)।', en: 'Enter valid numbers (the second number cannot be 0).' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সংখ্যা দিন (“X, Y-এর কত %” হিসাবে Y ০ হতে পারবে না)।', en: 'Enter valid numbers (in “X is what % of Y”, Y cannot be 0).' })}</p>
       )}
       <div style={{ marginTop: 18 }}>
         <p style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px' }}>{t({ bn: 'শতাংশ ↔ দশমিক ↔ ভগ্নাংশ', en: 'Percent ↔ decimal ↔ fraction' })}</p>
