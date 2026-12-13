@@ -54,7 +54,9 @@ export function LeapYearCheckerTool() {
             <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{leap ? t({ bn: 'অধিবর্ষ — ৩৬৬ দিন', en: 'Leap year — 366 days' }) : t({ bn: 'অধিবর্ষ নয় — ৩৬৫ দিন', en: 'Not a leap year — 365 days' })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>
               {reason === 'leap'
-                ? t({ bn: '৪ দিয়ে ভাগ যায়, আর ১০০ দিয়ে ভাগ গেলেও ৪০০ দিয়ে ভাগ যায় — তাই ফেব্রুয়ারি ২৯ দিনের।', en: 'Divisible by 4, and even though it is divisible by 100 it is also divisible by 400 — so February has 29 days.' })
+                ? (y % 400 === 0
+                  ? t({ bn: '৪০০ দিয়ে ভাগ যায় — তাই শতবর্ষ হলেও অধিবর্ষ, ফেব্রুয়ারি ২৯ দিনের।', en: 'Divisible by 400 — so even as a century year it is a leap year, and February has 29 days.' })
+                  : t({ bn: '৪ দিয়ে ভাগ যায়, কিন্তু ১০০ দিয়ে ভাগ যায় না — তাই অধিবর্ষ, ফেব্রুয়ারি ২৯ দিনের।', en: 'Divisible by 4 but not by 100 — so it is a leap year, and February has 29 days.' }))
                 : reason === 'not-leap-divisible-100'
                   ? t({ bn: '১০০ দিয়ে ভাগ যায় কিন্তু ৪০০ দিয়ে যায় না — তাই অধিবর্ষ নয়, ফেব্রুয়ারি ২৮ দিনের।', en: 'Divisible by 100 but not by 400 — so it is not a leap year, and February has 28 days.' })
                   : t({ bn: '৪ দিয়ে ভাগ যায় না — তাই অধিবর্ষ নয়, ফেব্রুয়ারি ২৮ দিনের।', en: 'Not divisible by 4 — so it is not a leap year, and February has 28 days.' })}

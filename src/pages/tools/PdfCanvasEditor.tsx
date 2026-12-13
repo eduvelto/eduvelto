@@ -251,7 +251,8 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
         const vp1 = page.getViewport({ scale: 1 });
         const rotation = page.rotate;
         const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-        const cssW = Math.min(600, vp1.width);
+        const availW = boxRef.current?.parentElement?.clientWidth;
+        const cssW = Math.min(600, vp1.width, availW && availW > 0 ? availW - 2 : 600);
         const scale = Math.max(0.5, (cssW * dpr) / vp1.width);
         const viewport = page.getViewport({ scale });
         const canvas = canvasRef.current;
