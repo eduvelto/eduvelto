@@ -5449,6 +5449,12 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       'brri-recruitment-circular-02-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
       'sadharan-bima-corporation-recruitment-2026': { validThrough: '2027-01-05T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://sbc.teletalk.com.bd' },
       'lged-recruitment-263-posts-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://lged.teletalk.com.bd' },
+      'pmo-directorate-recruitment-746-posts-2026': { validThrough: '2026-12-23T20:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://ndr.teletalk.com.bd' },
+      'bangladesh-bank-assistant-director-recruitment-2026': { validThrough: '2026-12-27T23:59:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://erecruitment.bb.org.bd' },
+      'bwdb-recruitment-879-posts-2026': { validThrough: '2027-01-04T16:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://jobs.bwdb.gov.bd' },
+      'acc-recruitment-159-posts-2026': { validThrough: '2026-12-31T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://acc.teletalk.com.bd' },
+      'bepza-recruitment-332-posts-2026': { validThrough: '2026-12-24T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://bepza.teletalk.com.bd' },
+      'postal-central-circle-recruitment-490-posts-2026': { validThrough: '2026-12-30T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://pmgcc.teletalk.com.bd' },
       'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd' },
     };
     const job = JOB_POSTINGS[item.slug];

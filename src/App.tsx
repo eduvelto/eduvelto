@@ -1470,6 +1470,13 @@ export default function App() {
         <Route path="news/sadharan-bima-corporation-recruitment-2026" element={<NewsArticlePage slug="sadharan-bima-corporation-recruitment-2026" />} />
         <Route path="news/lged-recruitment-263-posts-2026" element={<NewsArticlePage slug="lged-recruitment-263-posts-2026" />} />
         <Route path="news/land-ministry-surveyor-recruitment-2026" element={<NewsArticlePage slug="land-ministry-surveyor-recruitment-2026" />} />
+        <Route path="news/pmo-directorate-recruitment-746-posts-2026" element={<NewsArticlePage slug="pmo-directorate-recruitment-746-posts-2026" />} />
+        <Route path="news/bangladesh-bank-assistant-director-recruitment-2026" element={<NewsArticlePage slug="bangladesh-bank-assistant-director-recruitment-2026" />} />
+        <Route path="news/bwdb-recruitment-879-posts-2026" element={<NewsArticlePage slug="bwdb-recruitment-879-posts-2026" />} />
+        <Route path="news/acc-recruitment-159-posts-2026" element={<NewsArticlePage slug="acc-recruitment-159-posts-2026" />} />
+        <Route path="news/bepza-recruitment-332-posts-2026" element={<NewsArticlePage slug="bepza-recruitment-332-posts-2026" />} />
+        <Route path="news/postal-central-circle-recruitment-490-posts-2026" element={<NewsArticlePage slug="postal-central-circle-recruitment-490-posts-2026" />} />
+        <Route path="news/chattogram-port-recruitment-closed-2026" element={<NewsArticlePage slug="chattogram-port-recruitment-closed-2026" />} />
         <Route path="news/current-government-circulars-december-2026" element={<NewsArticlePage slug="current-government-circulars-december-2026" />} />
         <Route path="news/epfl-excellence-fellowship-deadline-15-december-2026" element={<NewsArticlePage slug="epfl-excellence-fellowship-deadline-15-december-2026" />} />
         <Route path="news/ens-paris-international-selection-deadline-15-december-2026" element={<NewsArticlePage slug="ens-paris-international-selection-deadline-15-december-2026" />} />
