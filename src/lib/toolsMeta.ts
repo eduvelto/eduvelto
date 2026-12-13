@@ -45,6 +45,10 @@ export interface ToolMeta {
   crumbBn: string;
   crumbEn: string;
   relatedSlugs: string[];
+  // Optional search-result title override (GSC CTR work): the hub/card
+  // display name stays titleBn/titleEn; only <title> uses these.
+  seoTitleBn?: string;
+  seoTitleEn?: string;
   aliasPage?: 'life-pdf-tools' | 'life-calculators' | 'life-converters' | 'job-typing' | 'opportunity-cv-builder';
   // Below-the-fold page sections live in ./toolsMetaDetails.ts
   // (ToolDetails, ~1 MB of prose) — NOT here. This registry is in
@@ -1446,7 +1450,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert Bangla text in Bijoy font to Unicode Bangla.',
     crumbBn: 'বিজয় থেকে ইউনিকোড',
     crumbEn: 'Bijoy to Unicode',
-    relatedSlugs: ['unicode-to-bijoy-converter', 'text-case-converter', 'word-counter'],
+    relatedSlugs: ['unicode-to-bijoy-converter', 'unicode-inspector', 'word-counter'],
   },
   {
     slug: 'unicode-to-bijoy-converter',
@@ -1457,7 +1461,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert Unicode Bangla text to Bijoy font text.',
     crumbBn: 'ইউনিকোড থেকে বিজয়',
     crumbEn: 'Unicode to Bijoy',
-    relatedSlugs: ['bijoy-to-unicode-converter', 'text-case-converter', 'word-counter'],
+    relatedSlugs: ['bijoy-to-unicode-converter', 'unicode-inspector', 'character-counter'],
   },
   {
   slug: 'word-counter',
@@ -1468,7 +1472,7 @@ export const TOOLS_META: ToolMeta[] = [
   descriptionEn: 'Count the words, characters and reading time of a text.',
   crumbBn: 'শব্দ গণনা',
   crumbEn: 'Word Counter',
-  relatedSlugs: ['text-case-converter', 'duplicate-line-remover', 'text-diff-checker'],
+  relatedSlugs: ['unicode-to-bijoy-converter', 'bijoy-to-unicode-converter', 'text-diff-checker'],
   // Content mirrored from the PrintxPDF Word Counter counterpart
   // (6 Dec 2026, CONTENT-ALIGNMENT.md gaps A–D): short answer,
   // what it measures (Words and characters / Reading time), why
@@ -1972,7 +1976,7 @@ export const TOOLS_META: ToolMeta[] = [
   descriptionEn: 'Inspect every character of a text — code point, kind and bytes, hidden characters included.',
   crumbBn: 'ইউনিকোড ইনস্পেক্টর',
   crumbEn: 'Unicode Character Inspector',
-  relatedSlugs: ['text-case-converter', 'character-frequency-counter', 'word-counter'],
+  relatedSlugs: ['unicode-to-bijoy-converter', 'bijoy-to-unicode-converter', 'character-frequency-counter'],
   // Content mirrored from the PrintxPDF Unicode Character
   // Inspector counterpart (6 Dec 2026, gaps A–D): short answer,
   // code point, why use it, 3 how-to steps, 3 counterpart FAQs.
@@ -3460,11 +3464,13 @@ export const TOOLS_META: ToolMeta[] = [
     category: 'education',
     titleBn: 'সমানুপাত ক্যালকুলেটর',
     titleEn: 'Proportion Calculator',
-    descriptionBn: 'a/b = c/x সমানুপাতটি সমাধান করে x-এর মান বের করুন।',
-    descriptionEn: 'Solve the proportion a/b = c/x to find x.',
+    descriptionBn: 'a:b = c:x সমানুপাত তাৎক্ষণিক সমাধান করুন — ফ্রি অনলাইন অনুপাত ক্যালকুলেটর, ধাপে ধাপে উদাহরণসহ।',
+    descriptionEn: 'Solve a:b = c:x instantly with this free online proportion calculator — ratio solver with worked examples.',
     crumbBn: 'সমানুপাত ক্যালকুলেটর',
     crumbEn: 'Proportion Calculator',
     relatedSlugs: ['scientific-calculator', 'percentage-converter', 'discount-vat-profit-calculator'],
+    seoTitleBn: 'সমানুপাত ক্যালকুলেটর — অনুপাত সমাধান অনলাইনে ফ্রি',
+    seoTitleEn: 'Proportion Calculator — Ratio Solver Online, Free',
   },
   {
     slug: 'percentage-change-calculator',
@@ -3592,11 +3598,13 @@ export const TOOLS_META: ToolMeta[] = [
     category: 'education',
     titleBn: 'মৌলিক সংখ্যা পরীক্ষক',
     titleEn: 'Prime Number Checker',
-    descriptionBn: 'কোনো সংখ্যা মৌলিক কি না যাচাই করুন, আর আগের ও পরের মৌলিক সংখ্যাটিও দেখুন।',
-    descriptionEn: 'Check whether a number is prime, and see the previous and next primes too.',
+    descriptionBn: 'যেকোনো সংখ্যা মৌলিক কি না তাৎক্ষণিক যাচাই করুন — ফ্রি অনলাইন পরীক্ষক, আগের ও পরের মৌলিক সংখ্যাসহ।',
+    descriptionEn: 'Check instantly whether any number is prime — free online checker with the previous and next prime numbers.',
     crumbBn: 'মৌলিক সংখ্যা পরীক্ষক',
     crumbEn: 'Prime Number Checker',
-    relatedSlugs: ['scientific-calculator', 'number-to-words-converter', 'random-number-generator'],
+    relatedSlugs: ['scientific-calculator', 'factor-calculator', 'random-number-generator'],
+    seoTitleBn: 'মৌলিক সংখ্যা পরীক্ষক অনলাইনে — তাৎক্ষণিক ও ফ্রি',
+    seoTitleEn: 'Prime Number Checker Online — Instant & Free',
   },
   {
     slug: 'factor-calculator',

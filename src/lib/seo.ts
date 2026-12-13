@@ -5209,10 +5209,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         // resolve their title/description/crumb through the overlay
         // (toolsMetaI18n.ts); other tools fall back to English.
         entry = {
-          title: `${tool.titleBn} | Eduvelto`,
+          title: `${tool.seoTitleBn ?? tool.titleBn} | Eduvelto`,
           description: `${tool.descriptionBn} — বিনামূল্যের টুল। Eduvelto।`,
           crumb: tool.crumbBn,
-          titleEn: `${tool.titleEn} | Eduvelto`,
+          titleEn: `${tool.seoTitleEn ?? tool.titleEn} | Eduvelto`,
           descriptionEn: `${tool.descriptionEn} — a free Eduvelto tool.`,
           crumbEn: tool.crumbEn,
         };
