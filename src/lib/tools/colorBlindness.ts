@@ -12,6 +12,53 @@ export type BlindnessType = 'protanopia' | 'deuteranopia' | 'tritanopia' | 'achr
 
 export const BLINDNESS_TYPES: BlindnessType[] = ['protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia'];
 
+/**
+ * Hard safety clamps for the four simultaneous simulations. A phone
+ * photo can decode to tens of megapixels; allocating the source,
+ * four output canvases and four PNG data URLs at that size can kill
+ * the tab. 4.2 MP keeps every buffer bounded while staying sharp.
+ */
+export const MAX_SIMULATION_SIDE = 4096;
+export const MAX_SIMULATION_PIXELS = 4_194_304;
+
+export interface SimulationDimensions {
+  width: number;
+  height: number;
+}
+
+/**
+ * Clamp image dimensions to the requested longest side, the absolute
+ * longest-side cap and the total-pixel cap, preserving aspect ratio.
+ * Invalid dimensions throw instead of producing NaN/Infinity canvas
+ * sizes (which crash some browsers).
+ */
+export function clampSimulationDimensions(
+  width: number,
+  height: number,
+  requestedMaxSide?: number,
+): SimulationDimensions {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    throw new Error('ছবির মাপ সঠিক নয়।');
+  }
+  const requested =
+    requestedMaxSide !== undefined && Number.isFinite(requestedMaxSide) && requestedMaxSide > 0
+      ? Math.min(requestedMaxSide, MAX_SIMULATION_SIDE)
+      : MAX_SIMULATION_SIDE;
+  const scale = Math.min(
+    1,
+    requested / Math.max(width, height),
+    Math.sqrt(MAX_SIMULATION_PIXELS / (width * height)),
+  );
+  return {
+    width: Math.max(1, Math.floor(width * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
+  };
+}
+
+function clampChannel(value: number): number {
+  return Number.isFinite(value) ? Math.max(0, Math.min(255, value)) : 0;
+}
+
 /** Full-severity Machado et al. (2009) matrices, applied in linear light. */
 const MATRICES: Record<Exclude<BlindnessType, 'achromatopsia'>, number[][]> = {
   protanopia: [
@@ -47,9 +94,9 @@ function linearToSrgb255(c: number): number {
 
 /** Simulate one pixel. Returns [r, g, b] in 0..255. */
 export function simulatePixel(r: number, g: number, b: number, type: BlindnessType): [number, number, number] {
-  const lr = srgbToLinear(r);
-  const lg = srgbToLinear(g);
-  const lb = srgbToLinear(b);
+  const lr = srgbToLinear(clampChannel(r));
+  const lg = srgbToLinear(clampChannel(g));
+  const lb = srgbToLinear(clampChannel(b));
   if (type === 'achromatopsia') {
     const y = LUMINANCE[0] * lr + LUMINANCE[1] * lg + LUMINANCE[2] * lb;
     const v = linearToSrgb255(y);
@@ -70,6 +117,9 @@ export function simulatePixel(r: number, g: number, b: number, type: BlindnessTy
  */
 export function simulatePixels(data: ArrayLike<number>, type: BlindnessType): Uint8ClampedArray<ArrayBuffer> {
   if (data.length % 4 !== 0) throw new Error('ছবির ডেটা RGBA বাইট হতে হবে।');
+  if (data.length > MAX_SIMULATION_PIXELS * 4) {
+    throw new Error('ছবিটি সিমুলেশনের নিরাপদ সীমার চেয়ে বড়।');
+  }
   const out = new Uint8ClampedArray(data.length);
   for (let i = 0; i < data.length; i += 4) {
     const [r, g, b] = simulatePixel(data[i], data[i + 1], data[i + 2], type);

@@ -148,6 +148,17 @@ export function typingPassageById(id: string): TypingPassage | undefined {
 /* Scoring — pure functions (tested, no Firestore here)                */
 /* ------------------------------------------------------------------ */
 
+/** Display/storage clamp: paste/drop or a broken clock must not create
+ * a thousands-of-WPM "best" score or a NaN/Infinity result. */
+export const MAX_TYPING_WPM = 300;
+export const MAX_TYPING_ELAPSED_SECONDS = 86_400;
+
+function clampFinite(value: number, min: number, max: number, fallback: number): number {
+  if (value === Number.POSITIVE_INFINITY) return max;
+  if (!Number.isFinite(value)) return fallback;
+  return Math.max(min, Math.min(max, value));
+}
+
 export interface TypingScore {
   /** Words per minute: correct chars / 5 / minutes. */
   wpm: number;
@@ -163,7 +174,10 @@ export function scoreTyping(args: {
   typedText: string;
   elapsedSeconds: number;
 }): TypingScore {
-  const { passageText, typedText, elapsedSeconds } = args;
+  const { passageText, elapsedSeconds } = args;
+  // The UI already truncates at the passage length. Clamp here too so a
+  // huge pasted string can never make scoring loop over megabytes.
+  const typedText = args.typedText.slice(0, passageText.length);
   const typedChars = typedText.length;
   let correctChars = 0;
   let errors = 0;
@@ -171,10 +185,23 @@ export function scoreTyping(args: {
     if (typedText[i] === passageText[i]) correctChars++;
     else errors++;
   }
-  const minutes = Math.max(elapsedSeconds, 1) / 60;
-  const wpm = Math.round((correctChars / 5 / minutes) * 10) / 10;
+  const safeElapsedSeconds = clampFinite(
+    elapsedSeconds,
+    1,
+    MAX_TYPING_ELAPSED_SECONDS,
+    1,
+  );
+  const minutes = safeElapsedSeconds / 60;
+  const wpm = clampFinite(
+    Math.round((correctChars / 5 / minutes) * 10) / 10,
+    0,
+    MAX_TYPING_WPM,
+    0,
+  );
   const accuracy =
-    typedChars === 0 ? 100 : Math.round((correctChars / typedChars) * 1000) / 10;
+    typedChars === 0
+      ? 100
+      : clampFinite(Math.round((correctChars / typedChars) * 1000) / 10, 0, 100, 0);
   return { wpm, accuracy, errors, correctChars, typedChars };
 }
 
@@ -190,7 +217,8 @@ export interface TypingMilestone {
 }
 
 export function weekKeyFor(date: Date): string {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const safeDate = Number.isFinite(date.getTime()) ? date : new Date();
+  const d = new Date(Date.UTC(safeDate.getFullYear(), safeDate.getMonth(), safeDate.getDate()));
   const day = (d.getUTCDay() + 6) % 7; // Monday = 0
   d.setUTCDate(d.getUTCDate() - day);
   return d.toISOString().slice(0, 10);
@@ -205,8 +233,8 @@ export function typingMilestoneFor(args: {
   return {
     lang: args.lang,
     passageId: args.passageId,
-    wpm: args.score.wpm,
-    accuracy: args.score.accuracy,
+    wpm: clampFinite(args.score.wpm, 0, MAX_TYPING_WPM, 0),
+    accuracy: clampFinite(args.score.accuracy, 0, 100, 0),
     weekKey: weekKeyFor(args.at ?? new Date()),
   };
 }

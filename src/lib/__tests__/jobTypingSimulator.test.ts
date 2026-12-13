@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   scoreTyping,
+  MAX_TYPING_WPM,
   typingPassagesFor,
   typingPassageById,
   weekKeyFor,
@@ -80,6 +81,28 @@ describe('scoreTyping (WPM / accuracy / errors)', () => {
     expect(s.wpm).toBe(0);
     expect(s.errors).toBe(0);
   });
+
+  it('clamps huge pasted text, broken elapsed time and absurd WPM', () => {
+    const passage = 'a'.repeat(200);
+    const s = scoreTyping({
+      passageText: passage,
+      typedText: 'a'.repeat(1_000_000),
+      elapsedSeconds: Number.NaN,
+    });
+    expect(s.typedChars).toBe(200);
+    expect(s.correctChars).toBe(200);
+    expect(s.wpm).toBe(MAX_TYPING_WPM);
+    expect(Number.isFinite(s.wpm)).toBe(true);
+    expect(s.accuracy).toBe(100);
+
+    const infiniteTime = scoreTyping({
+      passageText: passage,
+      typedText: passage,
+      elapsedSeconds: Number.POSITIVE_INFINITY,
+    });
+    expect(Number.isFinite(infiniteTime.wpm)).toBe(true);
+    expect(infiniteTime.wpm).toBeGreaterThanOrEqual(0);
+  });
 });
 
 describe('milestones (§1.8 — only best-WPM-per-week is storable)', () => {
@@ -99,5 +122,23 @@ describe('milestones (§1.8 — only best-WPM-per-week is storable)', () => {
       at: new Date('2026-11-24T10:00:00+06:00'),
     });
     expect(m).toEqual({ lang: 'bn', passageId: 'bn-l1-01', wpm: 22, accuracy: 96.5, weekKey: '2026-11-23' });
+  });
+
+  it('clamps milestone scores and survives an invalid date', () => {
+    const m = typingMilestoneFor({
+      lang: 'en',
+      passageId: 'en-l1-01',
+      score: {
+        wpm: Number.POSITIVE_INFINITY,
+        accuracy: 999,
+        errors: 0,
+        correctChars: 100,
+        typedChars: 100,
+      },
+      at: new Date(Number.NaN),
+    });
+    expect(m.wpm).toBe(MAX_TYPING_WPM);
+    expect(m.accuracy).toBe(100);
+    expect(m.weekKey).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

@@ -16,6 +16,7 @@ import { Card } from './ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   scoreTyping,
+  MAX_TYPING_ELAPSED_SECONDS,
   typingPassageById,
   typingPassagesFor,
   TYPING_SIMULATOR_NOTICE,
@@ -45,9 +46,17 @@ export default function JobTypingSimulator({
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const done = passage !== undefined && typed.length >= passage.text.length;
+  const rawElapsedSeconds =
+    startedAt !== null ? ((finishedAt ?? Date.now()) - startedAt) / 1000 : 0;
   const elapsedSeconds =
     startedAt !== null
-      ? Math.max(1, Math.round(((finishedAt ?? Date.now()) - startedAt) / 1000))
+      ? Math.max(
+          1,
+          Math.min(
+            MAX_TYPING_ELAPSED_SECONDS,
+            Number.isFinite(rawElapsedSeconds) ? Math.round(rawElapsedSeconds) : 1,
+          ),
+        )
       : 0;
   const score =
     passage !== undefined && typed.length > 0
@@ -195,7 +204,10 @@ export default function JobTypingSimulator({
       <textarea
         ref={inputRef}
         value={typed}
+        maxLength={passage.text.length}
         onChange={(e) => onType(e.target.value)}
+        onPaste={(e) => e.preventDefault()}
+        onDrop={(e) => e.preventDefault()}
         rows={4}
         placeholder={t({ bn: 'এখানে টাইপ করুন…', en: 'Type here…' })}
         style={{ width: '100%', padding: 10, borderRadius: 8, fontSize: 16, lineHeight: 1.8 }}

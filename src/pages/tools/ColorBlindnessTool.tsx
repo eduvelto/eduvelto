@@ -9,7 +9,14 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { simulatePixels, BLINDNESS_TYPES, type BlindnessType } from '../../lib/tools/colorBlindness';
+import {
+  simulatePixels,
+  clampSimulationDimensions,
+  MAX_SIMULATION_SIDE,
+  BLINDNESS_TYPES,
+  type BlindnessType,
+} from '../../lib/tools/colorBlindness';
+import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -46,9 +53,21 @@ export function ColorBlindnessTool() {
     const file = files[0];
     if (!file) return;
     clearResults();
+    if (file.size > MAX_IMAGE_FILE_BYTES) {
+      setOriginalUrl(null);
+      setFileName(null);
+      setError(t({
+        bn: 'ছবিটি ১০ MB-এর চেয়ে বড় — ছোট ছবি দিন, যাতে ব্রাউজার আটকে না যায়।',
+        en: 'The image is larger than 10 MB — use a smaller image so the browser does not freeze.',
+      }));
+      return;
+    }
     setFileName(file.name);
     const reader = new FileReader();
-    reader.onload = () => setOriginalUrl(String(reader.result));
+    reader.onload = () => {
+      if (typeof reader.result === 'string') setOriginalUrl(reader.result);
+      else setError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'The file could not be read.' }));
+    };
     reader.onerror = () => setError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'The file could not be read.' }));
     reader.readAsDataURL(file);
   }
@@ -63,10 +82,14 @@ export function ColorBlindnessTool() {
     const img = new Image();
     img.onload = () => {
       try {
-        const limit = maxSide === 'full' ? Math.max(img.naturalWidth, img.naturalHeight) : Number(maxSide);
-        const scale = Math.min(1, limit / Math.max(img.naturalWidth, img.naturalHeight));
-        const w = Math.max(1, Math.round(img.naturalWidth * scale));
-        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+        // Clamp both the longest side and total pixels. "Full" is
+        // therefore full up to the crash-safe cap, never an unbounded
+        // multi-megapixel allocation times four output images.
+        const { width: w, height: h } = clampSimulationDimensions(
+          img.naturalWidth,
+          img.naturalHeight,
+          maxSide === 'full' ? undefined : Number(maxSide),
+        );
         const srcCanvas = document.createElement('canvas');
         srcCanvas.width = w;
         srcCanvas.height = h;
@@ -97,7 +120,12 @@ export function ColorBlindnessTool() {
       setBusy(false);
       setError(t({ bn: 'ছবিটি খোলা যায়নি।', en: 'The image could not be opened.' }));
     };
-    img.src = originalUrl;
+    try {
+      img.src = originalUrl;
+    } catch {
+      setBusy(false);
+      setError(t({ bn: 'ছবিটি খোলা যায়নি।', en: 'The image could not be opened.' }));
+    }
   }
 
   function downloadType(type: BlindnessType): void {
@@ -151,9 +179,9 @@ export function ColorBlindnessTool() {
               <option value="512">512px</option>
               <option value="1024">1024px</option>
               <option value="2048">2048px</option>
-              <option value="full">{t({ bn: 'পুরো সাইজ (সব পিক্সেল)', en: 'Full size (every pixel)' })}</option>
+              <option value="full">{t({ bn: `পুরো সাইজ (সর্বোচ্চ ${MAX_SIMULATION_SIDE}px)`, en: `Full size (up to ${MAX_SIMULATION_SIDE}px)` })}</option>
             </select>
-            <p style={noteStyle}>{t({ bn: 'বড় ছবি আগে এই সাইজে ছোট করা হয়, যাতে চারটি সংস্করণ দ্রুত বানানো যায়। পুরো সাইজ রাখতে Full size নিন।', en: 'Big photos are scaled down to this size first so the four versions are made quickly. Pick Full size to keep every pixel.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'বড় ছবি আগে এই সাইজে ছোট করা হয়, যাতে চারটি সংস্করণ দ্রুত বানানো যায়। ব্রাউজার আটকে যাওয়া ঠেকাতে পুরো সাইজও নিরাপদ সীমার মধ্যে রাখা হয়।', en: 'Big photos are scaled down to this size first so the four versions are made quickly. Full size is also kept within a safe limit so the browser does not freeze.' })}</p>
           </fieldset>
         }
       >

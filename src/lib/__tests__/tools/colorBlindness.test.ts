@@ -1,6 +1,14 @@
 // Eduvelto — Color Blindness Simulator engine tests (Design batch, 6 Dec 2026).
 import { describe, expect, it } from 'vitest';
-import { simulatePixel, simulatePixels, BLINDNESS_TYPES, type BlindnessType } from '../../tools/colorBlindness';
+import {
+  simulatePixel,
+  simulatePixels,
+  clampSimulationDimensions,
+  MAX_SIMULATION_PIXELS,
+  MAX_SIMULATION_SIDE,
+  BLINDNESS_TYPES,
+  type BlindnessType,
+} from '../../tools/colorBlindness';
 
 describe('simulatePixel', () => {
   it('leaves white and black unchanged for every type', () => {
@@ -35,6 +43,35 @@ describe('simulatePixel', () => {
     expect(b).toBeLessThan(255);
     expect(g).toBeGreaterThan(0);
   });
+
+  it('clamps non-finite and out-of-range channels instead of returning NaN', () => {
+    for (const type of BLINDNESS_TYPES) {
+      const out = simulatePixel(Number.NaN, Number.POSITIVE_INFINITY, -999, type);
+      expect(out.every((v) => Number.isInteger(v) && v >= 0 && v <= 255)).toBe(true);
+    }
+  });
+});
+
+describe('clampSimulationDimensions', () => {
+  it('keeps small images unchanged', () => {
+    expect(clampSimulationDimensions(800, 600, 1024)).toEqual({ width: 800, height: 600 });
+  });
+
+  it('clamps huge photos by longest side and total pixels', () => {
+    const full = clampSimulationDimensions(12000, 9000);
+    expect(Math.max(full.width, full.height)).toBeLessThanOrEqual(MAX_SIMULATION_SIDE);
+    expect(full.width * full.height).toBeLessThanOrEqual(MAX_SIMULATION_PIXELS);
+
+    const square = clampSimulationDimensions(10000, 10000, 2048);
+    expect(square).toEqual({ width: 2048, height: 2048 });
+    expect(square.width * square.height).toBeLessThanOrEqual(MAX_SIMULATION_PIXELS);
+  });
+
+  it('rejects invalid dimensions instead of making NaN canvas sizes', () => {
+    expect(() => clampSimulationDimensions(0, 100)).toThrow();
+    expect(() => clampSimulationDimensions(Number.NaN, 100)).toThrow();
+    expect(() => clampSimulationDimensions(100, Number.POSITIVE_INFINITY)).toThrow();
+  });
 });
 
 describe('simulatePixels', () => {
@@ -51,5 +88,10 @@ describe('simulatePixels', () => {
 
   it('rejects data whose length is not a multiple of 4', () => {
     expect(() => simulatePixels([255, 0, 0], 'protanopia')).toThrow();
+  });
+
+  it('rejects pixel buffers above the crash-safe cap', () => {
+    const tooBig = new Uint8ClampedArray((MAX_SIMULATION_PIXELS + 1) * 4);
+    expect(() => simulatePixels(tooBig, 'protanopia')).toThrow();
   });
 });
