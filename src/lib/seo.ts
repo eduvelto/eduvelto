@@ -1000,13 +1000,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // products run from ৳49. Prices as listed in lib/store.ts —
   // nothing invented, no verification label, no competitor name.
   '/store': {
-    title: 'ডিজিটাল স্টোর — চাকরি ও ভর্তি প্রশ্নব্যাংক ৳১৫০ | Eduvelto',
+    title: 'ডিজিটাল স্টোর — নিয়োগ নোট ও প্রশ্নব্যাংক ৳১৫০ | Eduvelto',
     description:
-      'চাকরি ও ভর্তি ২৩টি প্রশ্নব্যাংক ও নোট — বিয়াম, পুলিশ SI, বাংলাদেশ ব্যাংক AD, প্রাইমারি, বিসিএস, ব্যাংকসহ — প্রতিটি ৳১৫০। বিকাশ/নগদে কিনে PDF ডাউনলোড করুন।',
+      'নিয়োগ নোট ও প্রশ্নব্যাংক ৳১৫০ — BRRI, LGED, ভূমি সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI, ব্যাংক AD, বিসিএস। ফ্রি স্যাম্পলসহ, বিকাশ/নগদে PDF ডাউনলোড।',
     crumb: 'ডিজিটাল স্টোর',
-    titleEn: 'Digital Store — Job & Admission Question Banks | Eduvelto',
+    titleEn: 'Digital Store — Recruitment Notes ৳150 | Eduvelto',
     descriptionEn:
-      '23 job & admission question banks and notes at ৳150 each — BIAM, Police SI, Bangladesh Bank AD, Primary, BCS, Bank. Pay with bKash/Nagad, download the PDF.',
+      'Recruitment notes & question banks at ৳150 with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. bKash/Nagad PDF.',
     crumbEn: 'Digital Store',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
@@ -5406,6 +5406,46 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         mainEntityOfPage: { '@id': `${canonical}#webpage` },
         citation: item.sourceUrl,
       });
+    // JobPosting (13 Dec 2026, owner SEO order): real current
+    // circulars only — verified deadline/organisation from the
+    // static news item; apply link is the official Teletalk portal
+    // named in the story, never Eduvelto (directApply false).
+    const JOB_POSTINGS: Record<string, { validThrough: string; localityBn: string; localityEn: string; employmentType: string; applyUrl: string }> = {
+      'acc-constable-office-support-recruitment-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://acc.teletalk.com.bd' },
+      'brri-scientific-officer-recruitment-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
+      'sadharan-bima-corporation-recruitment-2026': { validThrough: '2027-01-05T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://sbc.teletalk.com.bd' },
+      'lged-recruitment-263-posts-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://lged.teletalk.com.bd' },
+      'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd' },
+    };
+    const job = JOB_POSTINGS[item.slug];
+    if (job) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'JobPosting',
+        '@id': `${canonical}#jobposting`,
+        title: lang === 'bn' ? item.headlineBn : item.headlineEn,
+        description: (lang === 'bn' ? [item.summaryBn, ...item.storyBn] : [item.summaryEn, ...item.storyEn]).join(' '),
+        inLanguage: lang,
+        datePosted: item.date,
+        validThrough: job.validThrough,
+        employmentType: job.employmentType,
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: lang === 'bn' ? item.sourceNameBn : item.sourceNameEn,
+          sameAs: item.sourceUrl,
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: lang === 'bn' ? job.localityBn : job.localityEn,
+            addressCountry: 'BD',
+          },
+        },
+        directApply: false,
+        url: job.applyUrl,
+      });
+    }
     }
   }
   const vaSlugMatch = path.match(/^\/verified-answers\/([^/]+)$/);
@@ -6121,7 +6161,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'চলমান নিয়োগের নোটগুলোতে কী আছে?' : 'What do the current recruitment notes contain?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক — প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ।' : 'The BIAM Foundation teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director notes each contain subject quick notes and questions, every one with its answer and a short explanation.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।' : 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
         },
         {
           '@type': 'Question',
@@ -6131,7 +6171,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'আবেদনের শেষ তারিখ কবে?' : 'What are the application deadlines?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বিয়াম ফাউন্ডেশন ২৪ ডিসেম্বর ২০২৬, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ২৬ ডিসেম্বর ২০২৬ এবং বাংলাদেশ ব্যাংক সহকারী পরিচালক ২৭ ডিসেম্বর ২০২৬। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।' : 'BIAM Foundation 24 December 2026, Police Cadet Sub-Inspector 26 December 2026 and Bangladesh Bank Assistant Director 27 December 2026. Check the official circular before applying.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বিয়াম ২৪, পুলিশ SI ২৬ ও বাংলাদেশ ব্যাংক AD ২৭ ডিসেম্বর ২০২৬; সাধারণ বীমা ৫, BRRI ১১, ভূমি মন্ত্রণালয় সার্ভেয়ার ১২ এবং দুদক ও LGED ১৪ জানুয়ারি ২০২৭। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।' : 'BIAM 24, Police SI 26 and Bangladesh Bank AD 27 December 2026; Sadharan Bima 5, BRRI 11, Ministry of Land Surveyor 12, and ACC and LGED 14 January 2027. Check the official circular before applying.' },
         },
       ],
     });

@@ -964,7 +964,7 @@ export default function StorePage() {
         {[
           {
             q: { bn: 'চলমান নিয়োগের নোটগুলোতে কী আছে?', en: 'What do the current recruitment notes contain?' },
-            a: { bn: 'বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক — প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ।', en: 'The BIAM Foundation teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director notes each contain subject quick notes and questions, every one with its answer and a short explanation.' },
+            a: { bn: 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।', en: 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
           },
           {
             q: { bn: 'নোটগুলোর দাম কত এবং কীভাবে পাবো?', en: 'How much do the notes cost and how do I get them?' },
@@ -972,7 +972,7 @@ export default function StorePage() {
           },
           {
             q: { bn: 'আবেদনের শেষ তারিখ কবে?', en: 'What are the application deadlines?' },
-            a: { bn: 'বিয়াম ফাউন্ডেশন ২৪ ডিসেম্বর ২০২৬, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ২৬ ডিসেম্বর ২০২৬ এবং বাংলাদেশ ব্যাংক সহকারী পরিচালক ২৭ ডিসেম্বর ২০২৬। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।', en: 'BIAM Foundation 24 December 2026, Police Cadet Sub-Inspector 26 December 2026 and Bangladesh Bank Assistant Director 27 December 2026. Check the official circular before applying.' },
+            a: { bn: 'বিয়াম ২৪, পুলিশ SI ২৬ ও বাংলাদেশ ব্যাংক AD ২৭ ডিসেম্বর ২০২৬; সাধারণ বীমা ৫, BRRI ১১, ভূমি মন্ত্রণালয় সার্ভেয়ার ১২ এবং দুদক ও LGED ১৪ জানুয়ারি ২০২৭। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।', en: 'BIAM 24, Police SI 26 and Bangladesh Bank AD 27 December 2026; Sadharan Bima 5, BRRI 11, Ministry of Land Surveyor 12, and ACC and LGED 14 January 2027. Check the official circular before applying.' },
           },
         ].map((item, i) => (
           <details key={i} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: '10px 12px', marginBottom: 8 }}>

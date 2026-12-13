@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -110,6 +110,9 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p34: 399,
   p35: 150,
   p36: 150,
+  p37: 150,
+  p38: 150,
+  p39: 150,
 };
 
 export interface StoreProduct {
@@ -527,6 +530,36 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfFilename: 'SBC-Office-Assistant-Note.pdf',
     lineBn: 'সাধারণ বীমা কর্পোরেশন অফিস সহকারী কাম-কম্পিউটার মুদ্রাক্ষরিক নিয়োগ নোট (১২২টি পদ, আবেদনের শেষ তারিখ ৫ জানুয়ারি ২০২৭) — বাংলা, English, গণিত, সাধারণ জ্ঞান, ICT ও অফিস টাইপিং — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
     lineEn: 'Sadharan Bima Corporation office assistant-cum-computer typist recruitment note (122 posts, applications close 5 January 2027) — Bangla, English, Math, General Knowledge, ICT and office typing — every question with answer and explanation.',
+  },
+  {
+    id: 'p37',
+    samplePath: '/samples/p37-sample.pdf',
+    nameEn: 'BRRI Scientific Officer & Audit Officer Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p37-6571dd178d9361a4040f.pdf',
+    pdfFilename: 'BRRI-Scientific-Officer-Note.pdf',
+    lineBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) সাইন্টিফিক অফিসার ও অডিট অফিসার নিয়োগ নোট (৯টি পদ, আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭) — ধানবিজ্ঞান ও গবেষণা পদ্ধতির মৌলিক নোট, বাংলা, English, গণিত, বিজ্ঞান, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ। বিষয়ভিত্তিক গভীর অংশ নিজের বিষয় অনুযায়ী পড়তে হবে।',
+    lineEn: 'Bangladesh Rice Research Institute (BRRI) scientific officer & audit officer recruitment note (9 posts, applications close 11 January 2027) — rice science and research-method fundamentals, Bangla, English, Math, Science, General Knowledge and ICT — every question with answer and explanation. Discipline depth must be studied from your own subject books.',
+  },
+  {
+    id: 'p38',
+    samplePath: '/samples/p38-sample.pdf',
+    nameEn: 'LGED Surveyor, Accountant & Upper Division Assistant Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p38-f5802bb3d0bc3e0c6170.pdf',
+    pdfFilename: 'LGED-Surveyor-Accountant-UDA-Note.pdf',
+    lineBn: 'LGED সার্ভেয়ার, হিসাবরক্ষক ও উচ্চমান সহকারী নিয়োগ নোট (২৬৩টি পদ, আবেদনের শেষ তারিখ ১৪ জানুয়ারি ২০২৭) — সার্ভে-বিজ্ঞানের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান, ICT ও অফিস-হিসাব — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'LGED surveyor, accountant & upper division assistant recruitment note (263 posts, applications close 14 January 2027) — surveying fundamentals, Bangla, English, Math, General Knowledge, Science, ICT and office accounts — every question with answer and explanation.',
+  },
+  {
+    id: 'p39',
+    samplePath: '/samples/p39-sample.pdf',
+    nameEn: 'Ministry of Land Surveyor Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p39-2f7bf5af61f405f3b0d9.pdf',
+    pdfFilename: 'Land-Ministry-Surveyor-Note.pdf',
+    lineBn: 'ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ নোট (৩০২টি পদ, আবেদনের শেষ তারিখ ১২ জানুয়ারি ২০২৭) — ভূমি রেকর্ড, খতিয়ান, মৌজা ম্যাপ ও নামজারির মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Ministry of Land surveyor recruitment note (302 posts, applications close 12 January 2027) — land records, khatian, mouja maps and mutation fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
   },
 ];
 
