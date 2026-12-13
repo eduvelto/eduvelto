@@ -87,6 +87,7 @@ const EDITOR_CSS = `
 .ev-pdfedit-side{flex:0 0 250px;min-width:0;background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:14px}
 @media (max-width:860px){
   .ev-pdfedit-wrap{flex-direction:column}
+  .ev-pdfedit-main{width:100%}
   .ev-pdfedit-side{flex:1 1 auto;width:100%;box-sizing:border-box}
 }
 .ev-pdfedit-canvasbox{position:relative;display:inline-block;background:#ffffff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-sm);touch-action:none;user-select:none}
