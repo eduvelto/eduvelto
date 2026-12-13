@@ -5413,6 +5413,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     const JOB_POSTINGS: Record<string, { validThrough: string; localityBn: string; localityEn: string; employmentType: string; applyUrl: string }> = {
       'acc-constable-office-support-recruitment-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://acc.teletalk.com.bd' },
       'brri-scientific-officer-recruitment-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
+      'brri-recruitment-circular-02-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
       'sadharan-bima-corporation-recruitment-2026': { validThrough: '2027-01-05T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://sbc.teletalk.com.bd' },
       'lged-recruitment-263-posts-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://lged.teletalk.com.bd' },
       'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd' },
@@ -6161,7 +6162,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'চলমান নিয়োগের নোটগুলোতে কী আছে?' : 'What do the current recruitment notes contain?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।' : 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, BRRI বিজ্ঞপ্তি নং-০২, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।' : 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, BRRI Circular No. 02, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
         },
         {
           '@type': 'Question',

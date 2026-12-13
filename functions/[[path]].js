@@ -301,6 +301,7 @@ const NEWS_SLUGS = new Set([
   'bangladesh-police-si-recruitment-2026',
   'acc-constable-office-support-recruitment-2026',
   'brri-scientific-officer-recruitment-2026',
+  'brri-recruitment-circular-02-2026',
   'sadharan-bima-corporation-recruitment-2026',
   'lged-recruitment-263-posts-2026',
   'land-ministry-surveyor-recruitment-2026',

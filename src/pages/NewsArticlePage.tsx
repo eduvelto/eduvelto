@@ -143,6 +143,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'acc-constable-office-support-recruitment-2026' ||
       data.slug === 'sadharan-bima-corporation-recruitment-2026' ||
       data.slug === 'brri-scientific-officer-recruitment-2026' ||
+      data.slug === 'brri-recruitment-circular-02-2026' ||
       data.slug === 'lged-recruitment-263-posts-2026' ||
       data.slug === 'land-ministry-surveyor-recruitment-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
@@ -158,6 +159,8 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                       ? '/store#p36'
                       : data.slug === 'brri-scientific-officer-recruitment-2026'
                         ? '/store#p37'
+                        : data.slug === 'brri-recruitment-circular-02-2026'
+                          ? '/store#p40'
                         : data.slug === 'lged-recruitment-263-posts-2026'
                           ? '/store#p38'
                           : '/store#p39'

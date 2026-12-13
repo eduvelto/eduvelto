@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39' | 'p40';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -113,6 +113,7 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p37: 150,
   p38: 150,
   p39: 150,
+  p40: 150,
 };
 
 export interface StoreProduct {
@@ -560,6 +561,16 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfFilename: 'Land-Ministry-Surveyor-Note.pdf',
     lineBn: 'ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ নোট (৩০২টি পদ, আবেদনের শেষ তারিখ ১২ জানুয়ারি ২০২৭) — ভূমি রেকর্ড, খতিয়ান, মৌজা ম্যাপ ও নামজারির মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
     lineEn: 'Ministry of Land surveyor recruitment note (302 posts, applications close 12 January 2027) — land records, khatian, mouja maps and mutation fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
+  },
+  {
+    id: 'p40',
+    samplePath: '/samples/p40-sample.pdf',
+    nameEn: 'BRRI Circular No. 02 Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p40-0d4d91a5ff1b88800319.pdf',
+    pdfFilename: 'BRRI-Notice-02-Note.pdf',
+    lineBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) নিয়োগ বিজ্ঞপ্তি নং-০২-এর প্রস্তুতি নোট (৪৫টি পদ, আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭) — ধান ও কৃষি গবেষণা, অফিস-হিসাব ও কম্পিউটারের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ। পদভেদে বিষয়ভিত্তিক গভীর অংশ নিজের বই অনুযায়ী পড়তে হবে।',
+    lineEn: 'Bangladesh Rice Research Institute (BRRI) recruitment circular No. 02 preparation note (45 posts, applications close 11 January 2027) — rice and agricultural research, office accounts and computer fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation. Post-wise subject depth must be studied from your own books.',
   },
 ];
 

@@ -1466,6 +1466,7 @@ export default function App() {
         <Route path="news/bangladesh-police-si-recruitment-2026" element={<NewsArticlePage slug="bangladesh-police-si-recruitment-2026" />} />
         <Route path="news/acc-constable-office-support-recruitment-2026" element={<NewsArticlePage slug="acc-constable-office-support-recruitment-2026" />} />
         <Route path="news/brri-scientific-officer-recruitment-2026" element={<NewsArticlePage slug="brri-scientific-officer-recruitment-2026" />} />
+        <Route path="news/brri-recruitment-circular-02-2026" element={<NewsArticlePage slug="brri-recruitment-circular-02-2026" />} />
         <Route path="news/sadharan-bima-corporation-recruitment-2026" element={<NewsArticlePage slug="sadharan-bima-corporation-recruitment-2026" />} />
         <Route path="news/lged-recruitment-263-posts-2026" element={<NewsArticlePage slug="lged-recruitment-263-posts-2026" />} />
         <Route path="news/land-ministry-surveyor-recruitment-2026" element={<NewsArticlePage slug="land-ministry-surveyor-recruitment-2026" />} />

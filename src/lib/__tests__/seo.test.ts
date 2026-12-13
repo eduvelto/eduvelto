@@ -2791,8 +2791,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(breadcrumbNames(en)).toEqual(['Home', 'Digital Store']);
   });
 
-  it('store JSON-LD carries one Product per product — 35, with the listed BDT price, availability and store URL', () => {
-    expect(STORE_PRODUCTS).toHaveLength(35);
+  it('store JSON-LD carries one Product per product — 36, with the listed BDT price, availability and store URL', () => {
+    expect(STORE_PRODUCTS).toHaveLength(36);
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
@@ -2826,8 +2826,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
         (o) => o['@type'] === 'Product',
       );
-      expect(products).toHaveLength(35);
-      expect(types.filter((t) => t === 'Product')).toHaveLength(35);
+      expect(products).toHaveLength(36);
+      expect(types.filter((t) => t === 'Product')).toHaveLength(36);
       products.forEach((p, i) => {
         const product = STORE_PRODUCTS[i];
         expect(p['name']).toBe(product.nameEn);

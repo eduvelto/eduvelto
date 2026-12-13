@@ -825,7 +825,7 @@ function ProductCard({
  *  newest products (Batch 1, live 4 Dec 2026) first, then the older
  *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
  *  untouched — only the page's display order changes. */
-const STORE_DISPLAY_ORDER: StoreProductId[] = ['p34', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
+const STORE_DISPLAY_ORDER: StoreProductId[] = ['p34', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
 const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
 
 export default function StorePage() {
@@ -964,7 +964,7 @@ export default function StorePage() {
         {[
           {
             q: { bn: 'চলমান নিয়োগের নোটগুলোতে কী আছে?', en: 'What do the current recruitment notes contain?' },
-            a: { bn: 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।', en: 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
+            a: { bn: 'চলমান নিয়োগের প্রতিটি নোটে বিষয়ভিত্তিক দ্রুত নোট ও প্রশ্ন আছে, প্রতিটির উত্তর ও সংক্ষিপ্ত ব্যাখ্যাসহ — BRRI সাইন্টিফিক অফিসার, BRRI বিজ্ঞপ্তি নং-০২, LGED সার্ভেয়ার, ভূমি মন্ত্রণালয় সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI ও বাংলাদেশ ব্যাংক AD।', en: 'Each current recruitment note contains subject quick notes and questions, every one with its answer and a short explanation — BRRI Scientific Officer, BRRI Circular No. 02, LGED Surveyor, Ministry of Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI and Bangladesh Bank AD.' },
           },
           {
             q: { bn: 'নোটগুলোর দাম কত এবং কীভাবে পাবো?', en: 'How much do the notes cost and how do I get them?' },

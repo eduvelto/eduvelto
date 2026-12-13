@@ -784,6 +784,32 @@ export const NEWS_ITEMS: NewsItem[] = [
     verifiedDate: '2026-12-13',
   },
   {
+    slug: 'brri-recruitment-circular-02-2026',
+    categoryBn: 'চাকরি',
+    categoryEn: 'Jobs',
+    date: '2026-12-12',
+    headlineBn: 'ধান গবেষণা ইনস্টিটিউটে বিজ্ঞপ্তি নং-০২-এ ৪৫ পদে নিয়োগ',
+    headlineEn: 'Bangladesh Rice Research Institute Recruiting for 45 Posts under Circular No. 02',
+    summaryBn:
+      'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), গাজীপুর নিয়োগ বিজ্ঞপ্তি নং-০২ (২০২৬-২০২৭)-এর মাধ্যমে ১৮টি ক্যাটাগরিতে ৪৫টি পদে নিয়োগ দেবে। অনলাইনে আবেদন ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১১ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
+    summaryEn:
+      'The Bangladesh Rice Research Institute (BRRI), Gazipur will recruit for 45 posts in 18 categories under recruitment circular No. 02 (2026-2027). Online applications run from 10:00 am on 15 December 2026 to 5:00 pm on 11 January 2027.',
+    storyBn: [
+      'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), গাজীপুর রাজস্ব বাজেটভুক্ত শূন্য পদে নিয়োগ বিজ্ঞপ্তি নং-০২ (২০২৬-২০২৭) প্রকাশ করেছে। সবচেয়ে বেশি নেওয়া হবে সাব-অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পদে ১৬ জন ও ফোরম্যান পদে ৩ জন। এছাড়া অ্যাসিস্ট্যান্ট অ্যাকাউন্টস অফিসার ১, স্টোর অফিসার ২, অ্যাসিস্ট্যান্ট লাইব্রেরিয়ান ১, সাঁটমুদ্রাক্ষরিক কাম কম্পিউটার অপারেটর ৪, ফটোগ্রাফার ১, সিনিয়র সায়েন্টিফিক অ্যাসিস্ট্যান্ট ১, সায়েন্টিফিক অ্যাসিস্ট্যান্ট ১, অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক ৪, ট্রাক্টর ড্রাইভার ১, ইলেকট্রিশিয়ান ২, ল্যাবরেটরি অ্যাটেনডেন্ট ১, ওয়ার্কশপ অ্যাটেনডেন্ট ১, সার্ভিসম্যান ১, অফিস সহায়ক ৩, নিরাপত্তা প্রহরী ১ ও পরিচ্ছন্নতাকর্মী ১ জন নেওয়া হবে — মোট ৪৫টি পদ, গ্রেড-১০ থেকে গ্রেড-২০ পর্যন্ত।',
+      'যোগ্যতা পদভেদে আলাদা — সাব-অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার ও ফোরম্যান পদের জন্য সংশ্লিষ্ট বিষয়ে ডিপ্লোমা, অ্যাসিস্ট্যান্ট অ্যাকাউন্টস অফিসারের জন্য বাণিজ্যে স্নাতক, সায়েন্টিফিক অ্যাসিস্ট্যান্ট পদের জন্য কৃষি ডিপ্লোমা বা কৃষি বিজ্ঞানে উচ্চ মাধ্যমিক, অফিস সহকারী পদের জন্য উচ্চ মাধ্যমিকসহ টাইপিংয়ের গতি এবং অফিস সহায়ক, নিরাপত্তা প্রহরী ও পরিচ্ছন্নতাকর্মী পদের জন্য মাধ্যমিক বা অষ্টম শ্রেণি পাস লাগবে। ১ ডিসেম্বর ২০২৬ তারিখে বয়স ১৮ থেকে ৩২ বছরের মধ্যে হতে হবে।',
+      'আবেদন করা যাবে শুধু অনলাইনে, টেলিটক পোর্টাল brri.teletalk.com.bd-এর মাধ্যমে — ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১১ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত। একজন প্রার্থী কেবল একটি পদে আবেদন করতে পারবেন। আবেদনের আগে ইনস্টিটিউটের অফিসিয়াল ওয়েবসাইট www.brri.gov.bd থেকে পূর্ণ বিজ্ঞপ্তি পড়ে নিজের পদের যোগ্যতা মিলিয়ে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The Bangladesh Rice Research Institute (BRRI), Gazipur has published recruitment circular No. 02 (2026-2027) for vacant revenue-budget posts. The largest intakes are 16 sub-assistant engineers and 3 foremen. The circular also covers 1 assistant accounts officer, 2 store officers, 1 assistant librarian, 4 stenographer-cum-computer operators, 1 photographer, 1 senior scientific assistant, 1 scientific assistant, 4 office assistant-cum-computer typists, 1 tractor driver, 2 electricians, 1 laboratory attendant, 1 workshop attendant, 1 serviceman, 3 office support staff, 1 security guard and 1 cleaner — 45 posts in total, from grade 10 to grade 20.',
+      'Qualifications differ by post — a diploma in the relevant subject for sub-assistant engineer and foreman posts, a commerce degree for the assistant accounts officer, an agriculture diploma or higher secondary in agricultural science for scientific assistant posts, higher secondary with typing speed for office assistant posts, and secondary or class-eight completion for office support, security guard and cleaner posts. Candidates must be between 18 and 32 years old on 1 December 2026.',
+      'Applications must be submitted online only, through the Teletalk portal brri.teletalk.com.bd, from 10:00 am on 15 December 2026 until 5:00 pm on 11 January 2027. One candidate may apply for only one post. Before applying, candidates should read the full circular on the institute’s official website, www.brri.gov.bd, and check the qualification for their post against it.',
+    ],
+    sourceNameBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট',
+    sourceNameEn: 'Bangladesh Rice Research Institute',
+    sourceUrl: 'https://www.brri.gov.bd',
+    verifiedDate: '2026-12-13',
+  },
+  {
     slug: 'sadharan-bima-corporation-recruitment-2026',
     categoryBn: 'চাকরি',
     categoryEn: 'Jobs',

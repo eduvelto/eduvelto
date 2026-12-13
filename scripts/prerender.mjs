@@ -828,6 +828,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/bangladesh-police-si-recruitment-2026',
   '/news/acc-constable-office-support-recruitment-2026',
   '/news/brri-scientific-officer-recruitment-2026',
+  '/news/brri-recruitment-circular-02-2026',
   '/news/sadharan-bima-corporation-recruitment-2026',
   '/news/lged-recruitment-263-posts-2026',
   '/news/land-ministry-surveyor-recruitment-2026',
