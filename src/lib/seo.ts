@@ -4785,6 +4785,10 @@ const OPPORTUNITY_SEO_TITLES: Record<string, { bn: string; en: string }> = {
   'kaggle-learn': { bn: 'Kaggle Learn — ফ্রি মাইক্রো-কোর্স', en: 'Kaggle Learn — Free Micro-Courses' },
   'google-skillshop': { bn: 'Google Skillshop — ফ্রি প্রশিক্ষণ', en: 'Google Skillshop — Free Training' },
   upwork: { bn: 'Upwork — ফ্রিল্যান্স মার্কেটপ্লেস', en: 'Upwork — Freelance Marketplace' },
+  'epfl-excellence-fellowship-2027': { bn: 'EPFL Excellence Fellowship ২০২৭', en: 'EPFL Excellence Fellowship 2027' },
+  'ens-paris-international-selection-2027': { bn: 'ENS Paris International Selection ২০২৭', en: 'ENS Paris International Selection 2027' },
+  'ntu-taiwan-admissions-september-2027': { bn: 'NTU Taiwan ভর্তি সেপ্টেম্বর ২০২৭', en: 'NTU Taiwan Admissions September 2027' },
+  'erasmus-mundus-joint-masters-2027': { bn: 'Erasmus Mundus Joint Masters ২০২৭', en: 'Erasmus Mundus Joint Masters 2027' },
 };
 
 /**

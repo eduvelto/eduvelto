@@ -1866,7 +1866,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(7);
+    expect(published.length).toBe(11);
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -1875,7 +1875,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     expect(items.map((i) => i['name'])).toEqual(published.map((o) => o.titleBn));
   });
 
-  it('all 7 opportunity detail pages + 5 guide pages resolve with real Bangla breadcrumbs', () => {
+  it('all 11 opportunity detail pages + 5 guide pages resolve with real Bangla breadcrumbs', () => {
     for (const o of OPPORTUNITY_SEED.filter((x) => isPublished(x))) {
       const seo = resolveRouteSeo(`/opportunities/${o.docId}`);
       expect(seo, o.docId).not.toBeNull();
@@ -3149,7 +3149,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(2986);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(2961);
   });
 });
 
