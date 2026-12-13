@@ -12,8 +12,11 @@
 // BEHAVIOUR: same tool list (TOOLS_META), same links
 // (/tools/:slug), same locale handling via t(). The search box is
 // new in this redesign (the hub had none before) — it filters the
-// same list client-side by title/description in the current
-// language; empty categories hide while searching. No tool in
+// same list client-side by title/description in BOTH Bangla and
+// English (plus the slug words): card titles are shown in English
+// on /bn too, so searching "binary", "bkash" or "gst" on the
+// Bangla hub must find those tools, not an empty directory
+// (13 Dec 2026 fix). Empty categories hide while searching. No tool in
 // toolsMeta.ts carries a coming-soon flag, so no card is marked
 // coming soon. No emoji icons anywhere: every tool tile shows a
 // function-matching picture (ToolIcon, src/components/ToolIcon.tsx)
@@ -24,7 +27,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { ToolIcon } from '../components/ToolIcon';
-import { TOOLS_META, TOOL_CATEGORY_META } from '../lib/toolsMeta';
+import { TOOLS_META, TOOL_CATEGORY_META, type ToolMeta } from '../lib/toolsMeta';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolDisplayName } from './tools/toolPageShell';
 import { langUrl } from '../lib/langRouting';
@@ -44,6 +47,32 @@ const ACCENTS = [
   { bar: 'linear-gradient(90deg, var(--amber), var(--teal))', badgeBg: 'var(--amber-soft)', badgeText: 'var(--amber-dark-text)' },
 ] as const;
 
+/** Hub search match (13 Dec 2026): a tool matches when every word
+ *  of the query appears in its Bangla OR English title/description,
+ *  its slug words, its displayed (English) card name, or its
+ *  localised overlay title/description. Matching only the current
+ *  language made English searches ("binary", "bkash", "gst") return
+ *  an empty directory on /bn even though the cards themselves are
+ *  titled in English there. Same haystack as globalSearch. */
+export function toolMatchesHubQuery(tool: ToolMeta, lang: string, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase().replace(/-/g, ' ');
+  if (q === '') return true;
+  const localised = toolMetaForLang(tool, lang);
+  const haystack = [
+    tool.titleBn,
+    tool.titleEn,
+    tool.descriptionBn,
+    tool.descriptionEn,
+    tool.slug.replace(/-/g, ' '),
+    toolDisplayName(tool),
+    localised.title,
+    localised.description,
+  ]
+    .join(' ')
+    .toLowerCase();
+  return q.split(/\s+/).every((word) => haystack.includes(word));
+}
+
 export default function ToolsHubPage() {
   const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
@@ -59,19 +88,14 @@ export default function ToolsHubPage() {
     .filter((tool): tool is (typeof TOOLS_META)[number] => Boolean(tool));
 
   // Client-side filter over the same TOOLS_META list, matching the
-  // title + description in the current language. Phased 8-language
-  // rollout (28 Nov 2026): the top-20 tools match on their translated
-  // title/description too.
+  // title + description in Bangla AND English (plus slug words and
+  // the localised overlay) — see toolMatchesHubQuery.
   const sections = useMemo(
     () =>
       CATEGORIES.map((category) => ({
         category,
         tools: TOOLS_META.filter(
-          (tool) =>
-            tool.category === category.key &&
-            (q === '' ||
-              toolMetaForLang(tool, lang).title.toLowerCase().includes(q) ||
-              toolMetaForLang(tool, lang).description.toLowerCase().includes(q)),
+          (tool) => tool.category === category.key && toolMatchesHubQuery(tool, lang, q),
         ),
       })).filter((section) => section.tools.length > 0),
     [q, lang],

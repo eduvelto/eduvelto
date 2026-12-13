@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
 import { StaticRouter } from 'react-router-dom/server';
-import ToolsHubPage from '../ToolsHubPage';
+import ToolsHubPage, { toolMatchesHubQuery } from '../ToolsHubPage';
 import LifeHubPage from '../LifeHubPage';
 import { TOOLS_META } from '../../lib/toolsMeta';
 
@@ -36,6 +36,36 @@ describe('tool-hub links point at the canonical lang-prefixed URL', () => {
     for (const tool of TOOLS_META) {
       expect(html, `missing hub link for ${tool.slug}`).toContain(`href="/bn/tools/${tool.slug}"`);
     }
+  });
+
+  // 13 Dec 2026: hub cards are titled in English on /bn too, but the
+  // search only matched the current language — "binary", "bkash" and
+  // "gst" returned an empty directory on the Bangla hub. Search must
+  // match both languages (and slug words) in either hub language.
+  it('hub search finds binary / bkash / gst tools by English name on /bn and by Bangla name on /en', () => {
+    const bySlug = (slug: string) => {
+      const tool = TOOLS_META.find((t) => t.slug === slug);
+      if (!tool) throw new Error(`missing tool ${slug}`);
+      return tool;
+    };
+    const binary = bySlug('binary-hex-octal-calculator');
+    const bkash = bySlug('bkash-nagad-calculator');
+    const gst = bySlug('gst-calculator');
+    for (const lang of ['bn', 'en']) {
+      expect(toolMatchesHubQuery(binary, lang, 'binary'), `${lang} binary`).toBe(true);
+      expect(toolMatchesHubQuery(binary, lang, 'বাইনারি'), `${lang} বাইনারি`).toBe(true);
+      expect(toolMatchesHubQuery(bkash, lang, 'bkash'), `${lang} bkash`).toBe(true);
+      expect(toolMatchesHubQuery(bkash, lang, 'বিকাশ'), `${lang} বিকাশ`).toBe(true);
+      expect(toolMatchesHubQuery(gst, lang, 'gst'), `${lang} gst`).toBe(true);
+      expect(toolMatchesHubQuery(gst, lang, 'জিএসটি'), `${lang} জিএসটি`).toBe(true);
+    }
+    // Multi-word / hyphenated slug-style queries match too.
+    expect(toolMatchesHubQuery(binary, 'bn', 'binary hex')).toBe(true);
+    expect(toolMatchesHubQuery(bkash, 'bn', 'bkash-nagad')).toBe(true);
+    expect(toolMatchesHubQuery(gst, 'bn', 'gst vat')).toBe(true);
+    // Empty query matches everything; unrelated query matches nothing.
+    expect(toolMatchesHubQuery(gst, 'bn', '')).toBe(true);
+    expect(toolMatchesHubQuery(gst, 'bn', 'binary')).toBe(false);
   });
 
   it("LifeHubPage's All Free Tools section links every tool as /bn/tools/:slug", () => {
