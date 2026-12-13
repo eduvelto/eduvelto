@@ -28,11 +28,11 @@ const EN_COUNT = /[0-9]+\s*(MCQs?|questions?|banks?|products?|papers?|sets?)/i;
 // id, Bangla title (SHOW-DOC / cover), exam-pattern marks (bn/en),
 // pdf file (public/products/).
 const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, string][] = [
-  ['p26', 'বিসিএস লিখিত প্রশ্নব্যাংক', 'ভাইভা ২০০', 'viva 200', 'p26-5b18eedc9ffab08dbfa54072.pdf'],
-  ['p27', 'ব্যাংক লিখিত প্রশ্নব্যাংক', '২০০ নম্বর', '200 marks', 'p27-26888668717653cd9839bea0.pdf'],
-  ['p28', 'এনটিআরসিএ লিখিত প্রশ্নব্যাংক', '১০০ নম্বর', '100 marks', 'p28-a0a172c9849804dfc8ad2f18.pdf'],
-  ['p29', 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক', '৪০ নম্বর', '40 marks', 'p29-8d1822187cb13c6a1d4085d9.pdf'],
-  ['p30', 'রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক', '৫০ নম্বর', '50 marks', 'p30-c2867aa919ffd30784ff8ca4.pdf'],
+  ['p26', 'বিসিএস লিখিত প্রশ্নব্যাংক', 'ভাইভা ২০০', 'viva 200', 'p26-ac944da896e227f595e7.pdf'],
+  ['p27', 'ব্যাংক লিখিত প্রশ্নব্যাংক', '২০০ নম্বর', '200 marks', 'p27-f8034094c9b9f27a5572.pdf'],
+  ['p28', 'এনটিআরসিএ লিখিত প্রশ্নব্যাংক', '১০০ নম্বর', '100 marks', 'p28-7817e416b8b7e72d46ac.pdf'],
+  ['p29', 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক', '৪০ নম্বর', '40 marks', 'p29-0ca280032567aa6918cf.pdf'],
+  ['p30', 'রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক', '৫০ নম্বর', '50 marks', 'p30-fc7a3674631173bd841b.pdf'],
 ];
 
 describe('the 5 written question banks (p26–p30)', () => {
@@ -57,11 +57,11 @@ describe('the 5 written question banks (p26–p30)', () => {
 
   it('each shipped PDF is byte-identical to the web-compressed file (md5)', () => {
     const WEB_MD5: Record<'p26' | 'p27' | 'p28' | 'p29' | 'p30', string> = {
-      p26: '14ed6c53c340a060d360c432ea24c9a9',
-      p27: '7a7ce83f2e42c24a222ed1d2fc324ca4',
-      p28: '23ef67ea5343c667de66107032ccfc85',
-      p29: '789cb1c26a63719f9f7fb70121804ad3',
-      p30: '132bf838627ea7d17752d4912b8cd263',
+      p26: 'ac944da896e227f595e73c3a6dcb4ab7',
+      p27: 'f8034094c9b9f27a55722ee743ed1f53',
+      p28: '7817e416b8b7e72d46acace999381db7',
+      p29: '0ca280032567aa6918cfe333155298d4',
+      p30: 'fc7a3674631173bd841b05053ff1d0ad',
     };
     for (const [id, , , , file] of BANKS) {
       const buf = readFileSync(resolve(__dirname, `../../../public/products/${file}`));

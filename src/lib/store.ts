@@ -159,7 +159,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     nameEn: 'BCS English Premium Question Bank — with Bangla Explanations',
     priceUsd: 15,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/gvtniz',
-    pdfPath: '/products/p3-dcd127e36ebd8a539971.pdf',
+    pdfPath: '/products/p3-1bd068261b0e388929bd.pdf',
     pdfFilename: 'BCS-English-Premium-Question-Bank.pdf',
     lineBn:
       'বিসিএস ইংরেজির নতুন লেখা অনুশীলন প্রশ্ন — প্রতিটি উত্তরের বাংলা ব্যাখ্যাসহ। গ্রামার, ভোকাবুলারি, ইডিয়ম ও প্রিপজিশন।',
@@ -171,7 +171,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     nameEn: '1,000 Essential English Words for IELTS, BCS & Bank Jobs',
     priceUsd: 12,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/tiiohd',
-    pdfPath: '/products/p5-bf36e5ac9070277e.pdf',
+    pdfPath: '/products/p5-9faf68f2e811eb158517.pdf',
     pdfFilename: '1000-Essential-English-Words.pdf',
     lineBn:
       'IELTS, বিসিএস, ব্যাংক ও ভর্তি পরীক্ষার জন্য বাছাই করা ১,০০০টি ইংরেজি শব্দ — বাংলা অর্থ, উচ্চারণের ইঙ্গিত ও ব্যবহারসহ।',
@@ -183,7 +183,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     nameEn: '90-Day Study Planner for BCS, Bank & Admission Aspirants',
     priceUsd: 9,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/qbmea',
-    pdfPath: '/products/p7-df0a3de4e7aa1b9c.pdf',
+    pdfPath: '/products/p7-c13224cafc9ab39a8984.pdf',
     pdfFilename: '90-Day-Study-Planner.pdf',
     lineBn:
       'বিসিএস, ব্যাংক, প্রাইমারি, NTRCA ও জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রস্তুতির জন্য ৯০ দিনের পূর্ণাঙ্গ পড়ার পরিকল্পনা — ১২ সপ্তাহের দিন-দিন কাজ ও রিভিশনসহ।',
@@ -195,7 +195,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     nameEn: '100 ChatGPT Prompts for BCS, Bank & Admission Aspirants',
     priceUsd: 7,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/nlhmet',
-    pdfPath: '/products/p8-783a1d1820760ce8.pdf',
+    pdfPath: '/products/p8-baa51fb9dffe9763c6f5.pdf',
     pdfFilename: '100-ChatGPT-Prompts.pdf',
     lineBn:
       '১০০টি কপি-পেস্ট ChatGPT প্রম্পট — MCQ অনুশীলন সেট বানানো, কঠিন বিষয় বোঝা, ভোকাবুলারি তালিকা ও ধাপে ধাপে গণিত।',
@@ -218,7 +218,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p10',
     nameEn: 'Primary Teacher Recruitment Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p10-facb8b937255d1001ee8.pdf',
+    pdfPath: '/products/p10-660519be89b805556ad9.pdf',
     pdfFilename: 'Primary-Teacher-Question-Bank.pdf',
     lineBn:
       'প্রাইমারি শিক্ষক নিয়োগ পরীক্ষার শেষ মুহূর্তের প্রস্তুতি — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত, সাধারণ জ্ঞান ও বিজ্ঞান; অফিসিয়াল ধরন: ৯০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৫০%।',
@@ -248,7 +248,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p12',
     nameEn: 'Grade 11–20 Recruitment Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p12-8491f515779108ad09fa.pdf',
+    pdfPath: '/products/p12-841440bec27e90e2a136.pdf',
     pdfFilename: 'Grade-11-20-Question-Bank.pdf',
     lineBn:
       '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত, সাধারণ জ্ঞান, মানসিক দক্ষতা, আইসিটি ও অফিস বিষয়ক প্রশ্ন + ভাইভা প্রশ্ন।',
@@ -259,7 +259,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p13',
     nameEn: 'BCS Preliminary Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p13-6894fc29230baee8321d.pdf',
+    pdfPath: '/products/p13-7f98558130ae7b5153cf.pdf',
     pdfFilename: 'BCS-Preliminary-Question-Bank.pdf',
     lineBn:
       'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, বাংলাদেশ বিষয়াবলি, আন্তর্জাতিক বিষয়াবলি, ভূগোল, সাধারণ বিজ্ঞান, আইসিটি, গণিত, মানসিক দক্ষতা ও নৈতিকতা; অফিসিয়াল ধরন: ২০০ নম্বর, ১২০ মিনিট, নেগেটিভ মার্কিং −০.৫০।',
@@ -270,7 +270,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p14',
     nameEn: 'Bank Recruitment Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p14-c9f4499b54d1d781a9e4.pdf',
+    pdfPath: '/products/p14-23bc17f4723948cf2080.pdf',
     pdfFilename: 'Bank-Recruitment-Question-Bank.pdf',
     lineBn:
       'ব্যাংক নিয়োগ প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত, ব্যাংকিং, বিশ্লেষণী দক্ষতা ও আইসিটি; অফিসিয়াল ধরন: ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫।',
@@ -281,7 +281,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p15',
     nameEn: 'NTRCA Teacher Registration Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p15-37b6cd8ab46c798b422b.pdf',
+    pdfPath: '/products/p15-878c22e49f46ca0101e4.pdf',
     pdfFilename: 'NTRCA-Teacher-Registration-Question-Bank.pdf',
     lineBn:
       'এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০%।',
@@ -292,7 +292,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p16',
     nameEn: 'Ministries Recruitment Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p16-336c030beb5d497ec583.pdf',
+    pdfPath: '/products/p16-39beb015a164a85f3751.pdf',
     pdfFilename: 'Ministries-Question-Bank.pdf',
     lineBn:
       'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৯০ মিনিট, ভাইভা ১০, পাস ৫০%।',
@@ -303,7 +303,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p17',
     nameEn: 'Dhaka University Admission Question Bank (Science)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p17-1dcae83561e13c2e4c06.pdf',
+    pdfPath: '/products/p17-3a31b8fc232fdf965955.pdf',
     pdfFilename: 'DU-Admission-Question-Bank.pdf',
     lineBn:
       'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (বিজ্ঞান ইউনিট) — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। পদার্থবিজ্ঞান, রসায়ন, গণিত ও জীববিজ্ঞান; অফিসিয়াল ধরন: মোট ১০০ নম্বর — MCQ (৪৫ মিনিট) + লিখিত ৪০ নম্বর (৪৫ মিনিট), নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -314,7 +314,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p18',
     nameEn: 'Rajshahi University Admission Question Bank (Unit A)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p18-188ef5d5c2abc9c33c21.pdf',
+    pdfPath: '/products/p18-e8c66ec88fb373c89de6.pdf',
     pdfFilename: 'RU-Admission-Question-Bank.pdf',
     lineBn:
       'রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (A ইউনিট — মানবিক) — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ১ ঘণ্টা, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -325,7 +325,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p19',
     nameEn: 'Chittagong University Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p19-65ea79c657b151c763e6.pdf',
+    pdfPath: '/products/p19-b097378a3df96a4ebacc.pdf',
     pdfFilename: 'CU-Admission-Question-Bank.pdf',
     lineBn:
       'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (B ইউনিট — কলা ও মানববিদ্যা) — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -336,7 +336,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p20',
     nameEn: 'Jahangirnagar University Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p20-a61059685f6f09a98c3d.pdf',
+    pdfPath: '/products/p20-fa23e7d1393dfccd116a.pdf',
     pdfFilename: 'JU-Admission-Question-Bank.pdf',
     lineBn:
       'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক (B ইউনিট — সমাজবিজ্ঞান ও আইন) — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, সাধারণ গণিত, সাধারণ জ্ঞান ও বিশ্লেষণী দক্ষতা; অফিসিয়াল ধরন: ৯০ নম্বর, ৫৫ মিনিট, নেগেটিভ মার্কিং −০.২০, পাস ৪০।',
@@ -347,7 +347,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p21',
     nameEn: 'GST Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p21-bc441d5cba04149f0413.pdf',
+    pdfPath: '/products/p21-337f4f2608eb34bc58cb.pdf',
     pdfFilename: 'GST-Admission-Question-Bank.pdf',
     lineBn:
       'গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক (B ইউনিট — মানবিক) — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৩০।',
@@ -358,7 +358,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p22',
     nameEn: 'KUET Admission Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p22-dae66c4a4929e5625bd4.pdf',
+    pdfPath: '/products/p22-b3d81aa8c640b106e0af.pdf',
     pdfFilename: 'KUET-Admission-Question-Bank.pdf',
     lineBn:
       'কুয়েট (KUET) ভর্তি প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। গণিত, পদার্থবিজ্ঞান, রসায়ন ও English; অফিসিয়াল ধরন: ৫০০ নম্বর, ৩ ঘণ্টা, ভুল উত্তরে প্রশ্নের নম্বরের ২৫% কাটা যায়।',
@@ -369,7 +369,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p23',
     nameEn: 'Medical Admission Question Bank (MBBS/BDS)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p23-71aea0c38bbad0cf1eec.pdf',
+    pdfPath: '/products/p23-c24233cbcd8dc058f203.pdf',
     pdfFilename: 'Medical-Admission-Question-Bank.pdf',
     lineBn:
       'মেডিকেল (MBBS/BDS) ভর্তি প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৭৫ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -380,7 +380,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p24',
     nameEn: 'Nursing Admission Question Bank (BSc)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p24-bd8fadf19b3750e85bd0.pdf',
+    pdfPath: '/products/p24-e2af94e40e067da54b10.pdf',
     pdfFilename: 'Nursing-Admission-Question-Bank.pdf',
     lineBn:
       'নার্সিং (বিএসসি) ভর্তি প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, গণিত, বিজ্ঞান ও সাধারণ জ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ৭৫ মিনিট, নেগেটিভ মার্কিং নেই, পাস ৪০।',
@@ -391,7 +391,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p25',
     nameEn: 'National University Admission Question Bank (Honours Science)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p25-3ca92b309d70416641cf.pdf',
+    pdfPath: '/products/p25-e041176e3882748a7759.pdf',
     pdfFilename: 'NU-Admission-Question-Bank.pdf',
     lineBn:
       'জাতীয় বিশ্ববিদ্যালয় (NU) অনার্স (বিজ্ঞান) ভর্তি প্রশ্নব্যাংক — প্রতিটি প্রশ্নের সহজ বাংলা ব্যাখ্যাসহ। বাংলা, English, সাধারণ জ্ঞান ও বিজ্ঞান; অফিসিয়াল ধরন: ১০০ নম্বর, ১ ঘণ্টা, নেগেটিভ মার্কিং নেই, পাস ৩৫।',
@@ -410,7 +410,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p26',
     nameEn: 'BCS Written Question Bank — 900 Marks + Viva 200',
     marketPriceBdt: 500,
-    pdfPath: '/products/p26-5b18eedc9ffab08dbfa54072.pdf',
+    pdfPath: '/products/p26-ac944da896e227f595e7.pdf',
     pdfFilename: 'BCS-Written-Question-Bank.pdf',
     lineBn:
       'বিসিএস লিখিত প্রশ্নব্যাংক — প্রতিটি প্রশ্নের মডেল উত্তরসহ। প্রতি পেপারের নম্বর: বাংলা ২০০, English ২০০, বাংলাদেশ বিষয়াবলি ২০০, আন্তর্জাতিক বিষয়াবলি ১০০, গাণিতিক যুক্তি ১০০, সাধারণ বিজ্ঞান ১০০; ভাইভা ২০০।',
@@ -421,7 +421,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p27',
     nameEn: 'Bank Written Question Bank (Senior Officer)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p27-26888668717653cd9839bea0.pdf',
+    pdfPath: '/products/p27-f8034094c9b9f27a5572.pdf',
     pdfFilename: 'Bank-Written-Question-Bank.pdf',
     lineBn:
       'ব্যাংক লিখিত প্রশ্নব্যাংক — BSCS কম্বাইন্ড সিনিয়র অফিসার (জেনারেল) লিখিত পরীক্ষার জন্য; প্রতিটি প্রশ্নের মডেল উত্তরসহ। বাংলা, English, গণিত, সাধারণ জ্ঞান, বিশ্লেষণী দক্ষতা ও ব্যাংকিং; অফিসিয়াল ধরন: ২০০ নম্বর, ২ ঘণ্টা।',
@@ -432,7 +432,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p28',
     nameEn: 'NTRCA Written Question Bank',
     marketPriceBdt: 500,
-    pdfPath: '/products/p28-a0a172c9849804dfc8ad2f18.pdf',
+    pdfPath: '/products/p28-7817e416b8b7e72d46ac.pdf',
     pdfFilename: 'NTRCA-Written-Question-Bank.pdf',
     lineBn:
       'এনটিআরসিএ লিখিত প্রশ্নব্যাংক — স্কুল পর্যায়ের শিক্ষক নিবন্ধন লিখিত পরীক্ষার জন্য; প্রতিটি প্রশ্নের মডেল উত্তরসহ। বাংলা, English, গণিত ও আইসিটি (প্রতিটি বিষয় ১০০ নম্বর, ৩ ঘণ্টা) + ভাইভা (২০ নম্বর)।',
@@ -443,7 +443,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p29',
     nameEn: 'Dhaka University Written Question Bank (Unit Ka)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p29-8d1822187cb13c6a1d4085d9.pdf',
+    pdfPath: '/products/p29-0ca280032567aa6918cf.pdf',
     pdfFilename: 'DU-Written-Question-Bank.pdf',
     lineBn:
       'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক — প্রতিটি প্রশ্নের পূর্ণ মডেল উত্তরসহ। পদার্থবিজ্ঞান, রসায়ন, গণিত ও জীববিজ্ঞান; লিখিত ৪০ নম্বর, ৪৫ মিনিট।',
@@ -454,7 +454,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p30',
     nameEn: 'Rajshahi University Written Question Bank (Unit A, English)',
     marketPriceBdt: 500,
-    pdfPath: '/products/p30-c2867aa919ffd30784ff8ca4.pdf',
+    pdfPath: '/products/p30-fc7a3674631173bd841b.pdf',
     pdfFilename: 'RU-Written-Question-Bank.pdf',
     lineBn:
       'রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক (A ইউনিট — ইংরেজি) — প্রতিটি প্রশ্নের মডেল উত্তরসহ। Reading Comprehension + Essay = ৫০ নম্বর; শুধু ইংরেজি লিখিত পরীক্ষা — কেবল ইংরেজি, আইন ও আইন ও ভূমি প্রশাসন বিভাগের জন্য।',
@@ -466,7 +466,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     samplePath: '/samples/p31-sample.pdf',
     nameEn: 'BIAM Foundation Teacher Recruitment Note — Questions with Answers',
     marketPriceBdt: 500,
-    pdfPath: '/products/p31-1c8ef26d78007dabe749.pdf',
+    pdfPath: '/products/p31-e34c923874915540b68b.pdf',
     pdfFilename: 'BIAM-Teacher-Note.pdf',
     lineBn:
       'বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট (৬৫টি পদ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
@@ -478,7 +478,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     samplePath: '/samples/p32-sample.pdf',
     nameEn: 'Bangladesh Police Cadet Sub-Inspector (SI) Note — Questions with Answers',
     marketPriceBdt: 500,
-    pdfPath: '/products/p32-bcd2f0e7fef5e08ccd24.pdf',
+    pdfPath: '/products/p32-5ac5099a4b16b0953e97.pdf',
     pdfFilename: 'Police-Cadet-SI-Note.pdf',
     lineBn:
       'পুলিশ ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) নিয়োগ নোট (আবেদনের শেষ তারিখ ২৬ ডিসেম্বর ২০২৬) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
@@ -490,7 +490,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     samplePath: '/samples/p33-sample.pdf',
     nameEn: 'Bangladesh Bank Assistant Director (AD) Note — Questions with Answers',
     marketPriceBdt: 500,
-    pdfPath: '/products/p33-95c8426a31a3ed373a39.pdf',
+    pdfPath: '/products/p33-42fedb03d429895d57b6.pdf',
     pdfFilename: 'Bangladesh-Bank-AD-Note.pdf',
     lineBn:
       'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) নিয়োগ নোট (১৫০টি পদ, আবেদনের শেষ তারিখ ২৭ ডিসেম্বর ২০২৬) — English, গণিত, বাংলা, সাধারণ জ্ঞান, ব্যাংকিং ও আর্থিক জ্ঞান ও বিশ্লেষণী দক্ষতা — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -501,7 +501,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p34',
     samplePath: '/samples/p31-sample.pdf',
     nameEn: 'Current Recruitment Notes Bundle — BIAM, Police SI & Bangladesh Bank AD',
-    pdfPath: '/products/p34-a3ac3159932e7053c8b9.pdf',
+    pdfPath: '/products/p34-4c76ebdbf88ed293ccec.pdf',
     pdfFilename: 'Current-Recruitment-Notes-Bundle.pdf',
     lineBn: 'চলমান তিনটি নিয়োগের নোট একসঙ্গে — বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক। আলাদা কিনলে ৳৪৫০, বান্ডলে ৳৩৯৯। প্রতিটি নোটে দ্রুত নোট, প্রশ্ন, উত্তর, ব্যাখ্যা, রিভিশন ও মডেল টেস্ট পরিকল্পনা আছে।',
     lineEn: 'Three current recruitment notes together — BIAM Foundation Teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director. ৳450 separately, ৳399 as a bundle. Each note has quick notes, questions, answers, explanations, revision and a model-test plan.',
