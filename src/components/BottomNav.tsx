@@ -67,7 +67,7 @@ type Sheet = 'more' | 'menu' | null;
 
 const MORE_LINKS = [
   { to: '/news', bn: 'খবর', en: 'News' },
-  { to: '/sports', bn: 'লাইভ স্কোর', en: 'Live Score' },
+  { to: '/dictionary', bn: 'ডিকশনারি', en: 'Dictionary' },
   { to: '/games', bn: 'গেমস', en: 'Games' },
   // Digital Store (4 Dec 2026, owner order: highlight the store).
   { to: '/store', bn: 'স্টোর', en: 'Store' },

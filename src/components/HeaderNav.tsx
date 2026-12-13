@@ -702,11 +702,7 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/news', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             {tTab({ bn: 'খবর', en: 'News' })}
           </NavLink>
-          {/* Eduvelto Sports (2 Dec 2026): a bare tab like News — the
-              live-score hub is a top-level section, not a dropdown. */}
-          <NavLink to={langUrl('/sports', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-            {tTab({ bn: 'লাইভ স্কোর', en: 'Live Score' })}
-          </NavLink>
+          {/* Live-score tab removed 13 Dec 2026 (owner: feed unreliable). Dictionary dropdown + News tab cover the slot. */}
           {/* Eduvelto Games (2 Dec 2026): a bare tab like Sports —
               the Brain Games hub (Wordle + Circle) is a top-level
               section, not a dropdown. */}

@@ -116,9 +116,6 @@ const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', '
 import { STORE_BDT, type StoreProductId } from '../lib/store';
 import '../components/home-redesign.css';
 
-// Live scores strip (12 Dec 2026): lazy so the sports feed code
-// stays out of the entry bundle; real data or an honest note.
-const HomeLiveScores = lazy(() => import('../components/HomeLiveScores'));
 
 function SearchIcon() {
   return (
@@ -1304,9 +1301,22 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Suspense fallback={null}>
-          <HomeLiveScores />
-        </Suspense>
+        {/* Dictionary & News card (13 Dec 2026, owner: live-score
+            strip removed — feed unreliable; same card slot/design,
+            dictionary + education news instead). */}
+        <section className="ev-card" aria-label={t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary and News' })} style={{ padding: 20, marginTop: 24 }}>
+          <div className="ev-rd-head">
+            <h2>📖 {t({ bn: 'ডিকশনারি ও খবর', en: 'Dictionary & News' })}</h2>
+            <Link to="/dictionary">{t({ bn: 'ডিকশনারি খুলুন →', en: 'Open dictionary →' })}</Link>
+          </div>
+          <p style={{ margin: '8px 0 0' }}>
+            {t({
+              bn: 'ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ ও উদাহরণ দেখুন — আর প্রতিদিনের শিক্ষার খবর পড়ুন।',
+              en: 'Look up Bangla meanings, pronunciation and examples for English words — and read daily education news.',
+            })}{' '}
+            <Link to="/news">{t({ bn: 'শিক্ষার খবর →', en: 'Education news →' })}</Link>
+          </p>
+        </section>
 
         {/* Eduvelto Games on the homepage (owner 2 Dec 2026 09:12:
             "Eduvelto games highlights korte hobe website a" — a
