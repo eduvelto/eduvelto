@@ -54,6 +54,23 @@ describe('toolsMetaI18n — top-20 tool overlay (28 Nov 2026)', () => {
     expect(toolMetaForLang(other, 'fr').description).toBe(other.descriptionEn);
   });
 
+  it('SEO Phase 2 (13 Dec 2026): both Bangla font converters have a complete overlay', () => {
+    for (const slug of ['unicode-to-bijoy-converter', 'bijoy-to-unicode-converter']) {
+      for (const lang of PHASED) {
+        const entry = TOOL_META_I18N[slug]?.[lang];
+        expect(entry, `${slug} — ${lang}`).toBeDefined();
+        expect(entry!.title.trim().length).toBeGreaterThan(0);
+        expect(entry!.description.trim().length).toBeGreaterThan(0);
+        expect(entry!.crumb.trim().length).toBeGreaterThan(0);
+      }
+      // Overlay only — not prerendered/indexable in phased locales.
+      expect(TOP_20_TOOL_SLUGS).not.toContain(slug);
+    }
+    const meta = toolBySlug('unicode-to-bijoy-converter')!;
+    expect(toolMetaForLang(meta, 'es').title).toContain('Unicode a Bijoy');
+    expect(toolMetaForLang(meta, 'ar').title).toContain('Bijoy');
+  });
+
   it('has a per-language "free tool" suffix and Tools crumb', () => {
     for (const lang of PHASED) {
       expect(TOOL_DESC_SUFFIX[lang].trim().length).toBeGreaterThan(0);

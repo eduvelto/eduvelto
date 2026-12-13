@@ -1957,7 +1957,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: বোতাম — +, −, ×, ÷, ^ (ঘাত), % (শতাংশ), π (৩.১৪১৫৯…), sin, cos, tan, sqrt (বর্গমূল), log (১০-ভিত্তিক), ln (e-ভিত্তিক)। বন্ধনীর ভেতরের হিসাব আগে হয়।`,
       example: `উদাহরণ: √(১৬) = ৪। sin(৩০°) = ০.৫। ২^১০ = ১০২৪। log(১০০) = ২, ln(e) = ১।`,
       faq: [
-        { q: `কোণ কি ডিগ্রিতে না রেডিয়ানে?`, a: `টুলটি কোণ ডিগ্রিতে ধরে। রেডিয়ানে চাইলে ডিগ্রিতে বদলে নিন (১৮০° = π রেডিয়ান)।` },
+        { q: `কোণ কি ডিগ্রিতে না রেডিয়ানে?`, a: `দুটোই চলবে — ডিগ্রি/রেডিয়ান বোতামে মোড বদলানো যায়। শুরুতে ডিগ্রি মোড থাকে (১৮০° = π রেডিয়ান)।` },
         { q: `শতাংশ (%) কীভাবে কাজ করে?`, a: `% চাপলে সংখ্যাটি ১০০ দিয়ে ভাগ হয়। যেমন ৫০% = ০.৫।` },
         { q: `ভুল লিখলে কী হবে?`, a: `অসম্পূর্ণ বা ভুল হিসাব লিখলে টুলটি ভুল বার্তা দেখায়। বন্ধনী ঠিক আছে কি না দেখে নিন।` },
         { q: `আমার হিসাব কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
@@ -1975,7 +1975,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: buttons — +, −, ×, ÷, ^ (power), % (percent), π (3.14159…), sin, cos, tan, sqrt (square root), log (base 10), ln (base e). Bracketed parts are calculated first.`,
       example: `Example: √(16) = 4. sin(30°) = 0.5. 2^10 = 1024. log(100) = 2, and ln(e) = 1.`,
       faq: [
-        { q: `Are angles in degrees or radians?`, a: `The tool takes angles in degrees. For radians, convert first (180° = π radians).` },
+        { q: `Are angles in degrees or radians?`, a: `Both — use the degrees/radians button to switch mode. It starts in degrees (180° = π radians).` },
         { q: `How does percent (%) work?`, a: `Tapping % divides the number by 100. For example, 50% = 0.5.` },
         { q: `What if I type something wrong?`, a: `An incomplete or wrong calculation shows an error. Check that the brackets match.` },
         { q: `Is my calculation sent anywhere?`, a: `No. Everything is calculated in your browser.` },

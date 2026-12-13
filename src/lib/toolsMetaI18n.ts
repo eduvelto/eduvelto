@@ -2,7 +2,9 @@
 // phased core pages' SEO (owner order 28 Nov 2026, phased 8-language
 // rollout).
 //
-// SCOPE (honest): ONLY the 20 slugs in TOP_20_TOOL_SLUGS and the 6
+// SCOPE (honest): ONLY the 20 slugs in TOP_20_TOOL_SLUGS, the 2 Bangla
+// font converters (SEO Phase 2, 13 Dec 2026 — overlay only, not
+// prerendered/indexable in these locales) and the 6
 // phased pages ('/', '/tools', '/free-quiz', '/about', '/support',
 // '/contact') have translations here. The other 245 tools keep their
 // bn/en meta (English fallback for the 6 new languages) — NEVER claim
@@ -205,6 +207,27 @@ export const TOOL_META_I18N: Record<string, Partial<Record<PhasedLang, Localised
     pt: { title: 'Calculadora de idade', description: 'Calcule a idade em anos, meses e dias a partir da data de nascimento.', crumb: 'Calculadora de idade' },
     fr: { title: 'Calculateur d\'âge', description: 'Calculez l’âge en années, mois et jours à partir de la date de naissance.', crumb: 'Calculateur d\'âge' },
     id: { title: 'Kalkulator Usia', description: 'Hitung usia dalam tahun, bulan, dan hari dari tanggal lahir.', crumb: 'Kalkulator Usia' },
+  },
+  // SEO Phase 2 (13 Dec 2026): the two Bangla font converters are the
+  // site's best-CTR tool pages and draw ar/pt/es searchers (GSC), but
+  // had no overlay — those locales fell back to the bare English name.
+  // Overlay only: they do NOT join TOP_20_TOOL_SLUGS/prerender, and the
+  // locale-noindex policy is unchanged (body copy is bn/en only).
+  'unicode-to-bijoy-converter': {
+    hi: { title: 'Unicode से Bijoy कनवर्टर ऑनलाइन — मुफ़्त', description: 'Unicode बांग्ला पाठ को Bijoy फ़ॉन्ट में बदलें — पाठ पेस्ट करें और Bijoy परिणाम तुरंत कॉपी करें, सब आपके डिवाइस पर।', crumb: 'Unicode से Bijoy' },
+    ar: { title: 'محول Unicode إلى Bijoy عبر الإنترنت — مجاناً', description: 'حوّل نص البنغالية Unicode إلى خط Bijoy — الصق النص وانسخ نتيجة Bijoy فوراً، كل ذلك على جهازك.', crumb: 'Unicode إلى Bijoy' },
+    es: { title: 'Convertidor Unicode a Bijoy en línea — Gratis', description: 'Convierte texto bengalí Unicode a fuente Bijoy: pega el texto y copia el resultado Bijoy al instante, en tu dispositivo.', crumb: 'Unicode a Bijoy' },
+    pt: { title: 'Conversor Unicode para Bijoy online — Grátis', description: 'Converta texto bengali Unicode para a fonte Bijoy: cole o texto e copie o resultado Bijoy na hora, no seu dispositivo.', crumb: 'Unicode para Bijoy' },
+    fr: { title: 'Convertisseur Unicode vers Bijoy en ligne — Gratuit', description: 'Convertissez du texte bengali Unicode en police Bijoy : collez le texte et copiez le résultat Bijoy aussitôt, sur votre appareil.', crumb: 'Unicode vers Bijoy' },
+    id: { title: 'Konverter Unicode ke Bijoy Online — Gratis', description: 'Ubah teks Bangla Unicode menjadi font Bijoy — tempel teks dan salin hasil Bijoy seketika, langsung di perangkat Anda.', crumb: 'Unicode ke Bijoy' },
+  },
+  'bijoy-to-unicode-converter': {
+    hi: { title: 'Bijoy से Unicode कनवर्टर ऑनलाइन — मुफ़्त', description: 'Bijoy फ़ॉन्ट के बांग्ला पाठ को Unicode में बदलें — पाठ पेस्ट करें और Unicode परिणाम तुरंत कॉपी करें, सब आपके डिवाइस पर।', crumb: 'Bijoy से Unicode' },
+    ar: { title: 'محول Bijoy إلى Unicode عبر الإنترنت — مجاناً', description: 'حوّل نص البنغالية بخط Bijoy إلى Unicode — الصق النص وانسخ نتيجة Unicode فوراً، كل ذلك على جهازك.', crumb: 'Bijoy إلى Unicode' },
+    es: { title: 'Convertidor Bijoy a Unicode en línea — Gratis', description: 'Convierte texto bengalí en fuente Bijoy a Unicode: pega el texto y copia el resultado Unicode al instante, en tu dispositivo.', crumb: 'Bijoy a Unicode' },
+    pt: { title: 'Conversor Bijoy para Unicode online — Grátis', description: 'Converta texto bengali em fonte Bijoy para Unicode: cole o texto e copie o resultado Unicode na hora, no seu dispositivo.', crumb: 'Bijoy para Unicode' },
+    fr: { title: 'Convertisseur Bijoy vers Unicode en ligne — Gratuit', description: 'Convertissez du texte bengali en police Bijoy vers Unicode : collez le texte et copiez le résultat Unicode aussitôt, sur votre appareil.', crumb: 'Bijoy vers Unicode' },
+    id: { title: 'Konverter Bijoy ke Unicode Online — Gratis', description: 'Ubah teks Bangla font Bijoy menjadi Unicode — tempel teks dan salin hasil Unicode seketika, langsung di perangkat Anda.', crumb: 'Bijoy ke Unicode' },
   },
 };
 

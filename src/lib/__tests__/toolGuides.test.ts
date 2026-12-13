@@ -115,7 +115,8 @@ describe('TOOL_GUIDE_SECTIONS (all guides — tool-SEO program loose guard)', ()
   // to EXPECTED_GUIDE_SLUGS above. Older guides (e.g. the A-tools
   // batch with howTo==5 and longer text) predate it and are fine for
   // SEO, so this guard enforces only the brief's own bar on EVERY
-  // guide: a real how-to, 3–5 FAQs, 300+ combined words, no
+  // guide: a real how-to, 3–6 FAQs (prime/proportion gained a 6th
+  // FAQ in the 13 Dec 2026 CTR work), 300+ combined words, no
   // 'verified' / '#1' claims, and every guide slug is a real
   // non-aliased tool (guides render on ToolsDetailPage only).
   it('every structured guide meets the brief bar', () => {
@@ -128,7 +129,7 @@ describe('TOOL_GUIDE_SECTIONS (all guides — tool-SEO program loose guard)', ()
         expect(content.howTo.length, `${slug} ${lang} howTo`).toBeGreaterThanOrEqual(3);
         expect(content.howTo.length, `${slug} ${lang} howTo`).toBeLessThanOrEqual(5);
         expect(content.faq.length, `${slug} ${lang} faq`).toBeGreaterThanOrEqual(3);
-        expect(content.faq.length, `${slug} ${lang} faq`).toBeLessThanOrEqual(5);
+        expect(content.faq.length, `${slug} ${lang} faq`).toBeLessThanOrEqual(6);
         for (const item of content.faq) {
           expect(item.q.trim(), `${slug} ${lang} faq q`).not.toBe('');
           expect(item.a.trim(), `${slug} ${lang} faq a`).not.toBe('');

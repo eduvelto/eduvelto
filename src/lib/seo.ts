@@ -1718,11 +1718,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/dictionary': {
     title: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি–বাংলা অভিধান | Eduvelto',
     description:
-      'ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+      'ইংরেজি শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য, উচ্চারণ, সমার্থক ও বিপরীত শব্দ এবং ইডিয়ম — সম্পূর্ণ বিনামূল্যে ইংরেজি–বাংলা অভিধান। Eduvelto।',
     crumb: 'অভিধান',
     titleEn: 'English–Bengali Dictionary — Meaning in Bangla | Eduvelto',
     descriptionEn:
-      'Meaning in Bengali (Bangla) for English words — definitions, example sentences and pronunciation. Completely free. Eduvelto.',
+      'Meaning in Bengali (Bangla) for English words — definitions, example sentences, pronunciation, synonyms, antonyms and idioms. Completely free. Eduvelto.',
     crumbEn: 'Dictionary',
   },
   '/dictionary/translator': {
@@ -4212,11 +4212,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/vwb-application-guide': {
     title: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম | Eduvelto',
     description:
-      'ভিডব্লিউবি কার্ডের আবেদনের নিয়ম — আবেদনের সময় ১–৩১ ডিসেম্বর ২০২৬, মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; আবেদন শুধু dwavwb.gov.bd, ভিডব্লিউবি অ্যাপ বা ইউনিয়ন ডিজিটাল সেন্টারে। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ভিডব্লিউবি কার্ডে আবেদন ১–৩১ ডিসেম্বর ২০২৬ — মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; dwavwb.gov.bd-তে আবেদন। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
     crumb: 'ভিডব্লিউবি আবেদন',
     titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month | Eduvelto',
     descriptionEn:
-      'How to apply for the VWB card — application window 1–31 December 2026, 30 kg of rice a month for 21 months, age 20–50, NID required; apply only on dwavwb.gov.bd, the VWB app or at a Union Digital Centre. Verified: Eduvelto Education & Research Team.',
+      'How to apply for the VWB card, 1–31 December 2026 — 30 kg of rice a month for 21 months, age 20–50, NID required. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'VWB Application',
   },
   '/guides/cv-writing-freshers-guide': {
