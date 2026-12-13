@@ -2791,8 +2791,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(breadcrumbNames(en)).toEqual(['Home', 'Digital Store']);
   });
 
-  it('store JSON-LD carries one Product per product — 30, with the listed BDT price, availability and store URL', () => {
-    expect(STORE_PRODUCTS).toHaveLength(30);
+  it('store JSON-LD carries one Product per product — 32, with the listed BDT price, availability and store URL', () => {
+    expect(STORE_PRODUCTS).toHaveLength(32);
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
@@ -2826,8 +2826,8 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
         (o) => o['@type'] === 'Product',
       );
-      expect(products).toHaveLength(30);
-      expect(types.filter((t) => t === 'Product')).toHaveLength(30);
+      expect(products).toHaveLength(32);
+      expect(types.filter((t) => t === 'Product')).toHaveLength(32);
       products.forEach((p, i) => {
         const product = STORE_PRODUCTS[i];
         expect(p['name']).toBe(product.nameEn);
@@ -3149,7 +3149,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(3011);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(2986);
   });
 });
 
