@@ -15,6 +15,7 @@ import COLLOCATIONS_BATCH_09 from '../dictionary/collocations-batch-09.json';
 import COLLOCATIONS_BATCH_10 from '../dictionary/collocations-batch-10.json';
 import COLLOCATIONS_BATCH_11 from '../dictionary/collocations-batch-11.json';
 import COLLOCATIONS_BATCH_12 from '../dictionary/collocations-batch-12.json';
+import COLLOCATIONS_BATCH_13 from '../dictionary/collocations-batch-13.json';
 
 interface Rec {
   w: string;
@@ -23,14 +24,14 @@ interface Rec {
   checkedAt: string;
   status: string;
 }
-const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12] as unknown as Rec[];
+const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13] as unknown as Rec[];
 
 describe('dictionaryCollocations (missing==4, 14 Dec 2026)', () => {
-  it('batches 01-12 cover exactly 300 words, one record each', () => {
-    expect(COLLOCATION_RECORD_COUNT).toBe(300);
-    expect(RECORDS).toHaveLength(300);
+  it('batches 01-13 cover exactly 325 words, one record each', () => {
+    expect(COLLOCATION_RECORD_COUNT).toBe(325);
+    expect(RECORDS).toHaveLength(325);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(300);
+    expect(new Set(words).size).toBe(325);
     for (const w of words) expect(collocationRecordFor(w)).toBeDefined();
   });
 
