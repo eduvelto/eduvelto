@@ -24,12 +24,15 @@
 // (broadband..comprehensive), dictionary batch 160.
 // Batch 05 (14 Dec 2026): next 25 missing==4 words
 // (congregation..diagnose), dictionary batch 161.
+// Batch 06 (14 Dec 2026): next 25 missing==4 words
+// (dig..entity), dictionary batch 162.
 
 import COLLOCATIONS_BATCH_01 from './dictionary/collocations-batch-01.json';
 import COLLOCATIONS_BATCH_02 from './dictionary/collocations-batch-02.json';
 import COLLOCATIONS_BATCH_03 from './dictionary/collocations-batch-03.json';
 import COLLOCATIONS_BATCH_04 from './dictionary/collocations-batch-04.json';
 import COLLOCATIONS_BATCH_05 from './dictionary/collocations-batch-05.json';
+import COLLOCATIONS_BATCH_06 from './dictionary/collocations-batch-06.json';
 
 export interface CollocationRecord {
   w: string;
@@ -43,7 +46,7 @@ export interface CollocationRecord {
 }
 
 const COLLOCATION_MAP: ReadonlyMap<string, CollocationRecord> = new Map(
-  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05] as unknown as CollocationRecord[]).map((r) => [
+  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06] as unknown as CollocationRecord[]).map((r) => [
     r.w.toLowerCase(),
     r,
   ]),
