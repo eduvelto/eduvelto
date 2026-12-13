@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "bangla",
   "subjectBn": "bangla",
-  "count": 3192,
+  "count": 3211,
   "questions": [
     {
       "id": "PYQ-BEZA-001",
@@ -1276,6 +1276,519 @@
       "topic": "Bangla",
       "difficulty": "medium",
       "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "JOBQ-BR001",
+      "questionText": "‘বনৌষধি’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বনো + ষধি"
+        },
+        {
+          "letter": "B",
+          "text": "বন + ঔষধি"
+        },
+        {
+          "letter": "C",
+          "text": "বনৌ + ষধি"
+        },
+        {
+          "letter": "D",
+          "text": "বন + ওষধি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বন + ঔষধি = বনৌষধি (অ + ঔ = ঔ)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR002",
+      "questionText": "‘তন্ময়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তন্ + ময়"
+        },
+        {
+          "letter": "B",
+          "text": "তৎ + ময়"
+        },
+        {
+          "letter": "C",
+          "text": "তন্ম + য়"
+        },
+        {
+          "letter": "D",
+          "text": "ত + ন্ময়"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তৎ + ময় = তন্ময় (ৎ + ম = ন্ম)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR003",
+      "questionText": "‘পুরস্কার’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "পুরস্ + কার"
+        },
+        {
+          "letter": "B",
+          "text": "পুর + স্কার"
+        },
+        {
+          "letter": "C",
+          "text": "পুরঃ + কার"
+        },
+        {
+          "letter": "D",
+          "text": "পুরু + স্কার"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "পুরঃ + কার = পুরস্কার (বিসর্গ সন্ধি)।",
+      "topic": "সন্ধি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR004",
+      "questionText": "‘সুধী’ শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "সুধীরা"
+        },
+        {
+          "letter": "B",
+          "text": "সুধীগণ"
+        },
+        {
+          "letter": "C",
+          "text": "সুধীসমূহ"
+        },
+        {
+          "letter": "D",
+          "text": "সুধীগুলো"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সম্মানিত ব্যক্তিবাচক শব্দে ‘গণ’ যোগে বহুবচন হয় — সুধীগণ।",
+      "topic": "বচন",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR005",
+      "questionText": "‘ফুল’ শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফুলেরা"
+        },
+        {
+          "letter": "B",
+          "text": "ফুলগণ"
+        },
+        {
+          "letter": "C",
+          "text": "ফুলগুলো"
+        },
+        {
+          "letter": "D",
+          "text": "ফুলবৃন্দ"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "অপ্রাণিবাচক শব্দে ‘গুলো’ যোগে বহুবচন হয় — ফুলগুলো।",
+      "topic": "বচন",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR006",
+      "questionText": "‘বৃক্ষ’ শব্দের বহুবচন কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বৃক্ষেরা"
+        },
+        {
+          "letter": "B",
+          "text": "বৃক্ষসমূহ"
+        },
+        {
+          "letter": "C",
+          "text": "বৃক্ষগণ"
+        },
+        {
+          "letter": "D",
+          "text": "বৃক্ষবৃন্দ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সমূহ’ যোগে বহুবচন — বৃক্ষসমূহ।",
+      "topic": "বচন",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR007",
+      "questionText": "‘ছাদ থেকে চাঁদ দেখা যায়’ — ‘ছাদ থেকে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণে ৫মী"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদানে ৫মী"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে ৭মী"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মে ২য়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যা থেকে কিছু দেখা/পৃথক হয় তা অপাদান কারক; ‘থেকে’ ৫মী বিভক্তি।",
+      "topic": "কারক ও বিভক্তি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR008",
+      "questionText": "‘সব ঝিনুকে মুক্তা মিলে না’ — ‘ঝিনুকে’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "করণে ৭মী"
+        },
+        {
+          "letter": "B",
+          "text": "অপাদানে ৫মী"
+        },
+        {
+          "letter": "C",
+          "text": "অধিকরণে ৭মী"
+        },
+        {
+          "letter": "D",
+          "text": "সম্প্রদানে ৪র্থী"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "কোথায় মুক্তা মিলে না — আধার বোঝাতে অধিকরণ কারক, ৭মী বিভক্তি।",
+      "topic": "কারক ও বিভক্তি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR009",
+      "questionText": "‘টাকায় কিনা হয়’ — ‘টাকায়’ কোন কারকে কোন বিভক্তি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অধিকরণে ৭মী"
+        },
+        {
+          "letter": "B",
+          "text": "করণে ৭মী"
+        },
+        {
+          "letter": "C",
+          "text": "কর্তায় ১মা"
+        },
+        {
+          "letter": "D",
+          "text": "কর্মে ২য়া"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "কী দিয়ে কেনা হয় — উপায়/সাধন বোঝাতে করণ কারক, ৭মী বিভক্তি।",
+      "topic": "কারক ও বিভক্তি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR010",
+      "questionText": "‘উপচিকীর্ষা’ শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উপকার"
+        },
+        {
+          "letter": "B",
+          "text": "অপচিকীর্ষা"
+        },
+        {
+          "letter": "C",
+          "text": "অনুগ্রহ"
+        },
+        {
+          "letter": "D",
+          "text": "কল্যাণকামনা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "উপচিকীর্ষা অর্থ উপকারের ইচ্ছা; বিপরীত অপচিকীর্ষা (অপকারের ইচ্ছা)।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR011",
+      "questionText": "‘আবির্ভাব’ শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "প্রকাশ"
+        },
+        {
+          "letter": "B",
+          "text": "আগমন"
+        },
+        {
+          "letter": "C",
+          "text": "তিরোভাব"
+        },
+        {
+          "letter": "D",
+          "text": "উদ্ভব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "আবির্ভাবের বিপরীত তিরোভাব।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR012",
+      "questionText": "‘তুহিন’ শব্দের বিপরীত শব্দ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "শীতল"
+        },
+        {
+          "letter": "B",
+          "text": "উত্তাপ"
+        },
+        {
+          "letter": "C",
+          "text": "বরফ"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়াশা"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "তুহিন অর্থ বরফ/শীতলতা; বিপরীত উত্তাপ।",
+      "topic": "বিপরীত শব্দ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR013",
+      "questionText": "‘অক্ষরে অক্ষরে’ বাগধারার অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অক্ষর গুনে"
+        },
+        {
+          "letter": "B",
+          "text": "হুবহু/সম্পূর্ণরূপে"
+        },
+        {
+          "letter": "C",
+          "text": "ধীরে ধীরে"
+        },
+        {
+          "letter": "D",
+          "text": "অস্পষ্টভাবে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘অক্ষরে অক্ষরে’ অর্থ হুবহু বা সম্পূর্ণরূপে।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR014",
+      "questionText": "‘এক চোখা’ বাগধারার অর্থ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "এক চোখবিশিষ্ট"
+        },
+        {
+          "letter": "B",
+          "text": "অন্ধ"
+        },
+        {
+          "letter": "C",
+          "text": "পক্ষপাতদুষ্ট"
+        },
+        {
+          "letter": "D",
+          "text": "সতর্ক"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘এক চোখা’ অর্থ পক্ষপাতদুষ্ট।",
+      "topic": "বাগধারা",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR015",
+      "questionText": "‘মা-বাবা’ কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "B",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "C",
+          "text": "তৎপুরুষ"
+        },
+        {
+          "letter": "D",
+          "text": "বহুব্রীহি"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "মা ও বাবা — উভয় পদ প্রধান, তাই দ্বন্দ্ব সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR016",
+      "questionText": "‘খাস জমি’ কোন সমাস?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "দ্বন্দ্ব"
+        },
+        {
+          "letter": "B",
+          "text": "বহুব্রীহি"
+        },
+        {
+          "letter": "C",
+          "text": "কর্মধারয়"
+        },
+        {
+          "letter": "D",
+          "text": "অব্যয়ীভাব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "খাস যে জমি — কর্মধারয় সমাস।",
+      "topic": "সমাস",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR017",
+      "questionText": "যার চক্ষু লজ্জা নেই — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "নির্লজ্জ"
+        },
+        {
+          "letter": "B",
+          "text": "চশমখোর"
+        },
+        {
+          "letter": "C",
+          "text": "বেহায়া"
+        },
+        {
+          "letter": "D",
+          "text": "ধৃষ্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "যার চক্ষু লজ্জা নেই তাকে চশমখোর বলে।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR018",
+      "questionText": "অনেকের মধ্যে একজন — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অন্যতম"
+        },
+        {
+          "letter": "B",
+          "text": "একক"
+        },
+        {
+          "letter": "C",
+          "text": "অদ্বিতীয়"
+        },
+        {
+          "letter": "D",
+          "text": "সাধারণ"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "অনেকের মধ্যে একজন = অন্যতম।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR019",
+      "questionText": "যে আপনার রঙ লুকায় — এক কথায় কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বহুরূপী"
+        },
+        {
+          "letter": "B",
+          "text": "ছদ্মবেশী"
+        },
+        {
+          "letter": "C",
+          "text": "বর্ণচোরা"
+        },
+        {
+          "letter": "D",
+          "text": "কপট"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "যে নিজের রঙ/স্বরূপ লুকায় সে বর্ণচোরা।",
+      "topic": "এক কথায় প্রকাশ",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
     },
     {
       "id": "PYQ-DGNM20-001",

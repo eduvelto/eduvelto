@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "general-knowledge",
   "subjectBn": "general-knowledge",
-  "count": 1218,
+  "count": 1237,
   "questions": [
     {
       "id": "PYQ-BEZA-106",
@@ -358,6 +358,519 @@
       "topic": "General Knowledge",
       "difficulty": "medium",
       "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "JOBQ-BR038",
+      "questionText": "কোন আরব দেশ সর্বপ্রথম বাংলাদেশকে স্বীকৃতি প্রদান করে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মিশর"
+        },
+        {
+          "letter": "B",
+          "text": "সৌদি আরব"
+        },
+        {
+          "letter": "C",
+          "text": "ইরাক"
+        },
+        {
+          "letter": "D",
+          "text": "কুয়েত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "ইরাক ৮ জুলাই ১৯৭২ সালে প্রথম আরব দেশ হিসেবে বাংলাদেশকে স্বীকৃতি দেয়।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR039",
+      "questionText": "‘বাবেল মান্দেব’ কোন ভাষার শব্দ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফারসি"
+        },
+        {
+          "letter": "B",
+          "text": "আরবি"
+        },
+        {
+          "letter": "C",
+          "text": "তুর্কি"
+        },
+        {
+          "letter": "D",
+          "text": "উর্দু"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘বাবেল মান্দেব’ (Bab el-Mandeb) আরবি শব্দ।",
+      "topic": "আন্তর্জাতিক বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR040",
+      "questionText": "মুসলিম প্রধান না হয়েও কোন দেশ ইসলামী সম্মেলন সংস্থার (OIC) সদস্য?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "উগান্ডা"
+        },
+        {
+          "letter": "B",
+          "text": "কেনিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "ইথিওপিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "তানজানিয়া"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "উগান্ডা মুসলিম-প্রধান দেশ না হলেও OIC-এর সদস্য।",
+      "topic": "আন্তর্জাতিক বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR041",
+      "questionText": "সংবিধানের কোন ভাগে নির্বাহী বিভাগ সম্পর্কে বলা হয়েছে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "তৃতীয় ভাগ"
+        },
+        {
+          "letter": "B",
+          "text": "চতুর্থ ভাগ"
+        },
+        {
+          "letter": "C",
+          "text": "পঞ্চম ভাগ"
+        },
+        {
+          "letter": "D",
+          "text": "ষষ্ঠ ভাগ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের সংবিধানের চতুর্থ ভাগে নির্বাহী বিভাগের বিধান রয়েছে।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR042",
+      "questionText": "BRDB-এর পূর্ণরূপ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bangladesh Rural Development Board"
+        },
+        {
+          "letter": "B",
+          "text": "Bangladesh Regional Development Bank"
+        },
+        {
+          "letter": "C",
+          "text": "Bangladesh Rural Development Bank"
+        },
+        {
+          "letter": "D",
+          "text": "Board of Rural Development of Bangladesh"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "BRDB = Bangladesh Rural Development Board (বাংলাদেশ পল্লী উন্নয়ন বোর্ড)।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR043",
+      "questionText": "আসিয়ানের সদস্য সংখ্যা কয়টি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৯টি"
+        },
+        {
+          "letter": "B",
+          "text": "১০টি"
+        },
+        {
+          "letter": "C",
+          "text": "১১টি"
+        },
+        {
+          "letter": "D",
+          "text": "১২টি"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২৫ সালের ২৬ অক্টোবর তিমুর-লেস্তে যোগ দেওয়ায় আসিয়ানের সদস্য এখন ১১টি।",
+      "topic": "আন্তর্জাতিক বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR044",
+      "questionText": "স্বল্পোন্নত দেশের (LDC) তালিকা থেকে বাংলাদেশের উত্তরণের নতুন সময়সীমা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "২৪ নভেম্বর ২০২৬"
+        },
+        {
+          "letter": "B",
+          "text": "২৪ নভেম্বর ২০২৭"
+        },
+        {
+          "letter": "C",
+          "text": "২৪ নভেম্বর ২০২৮"
+        },
+        {
+          "letter": "D",
+          "text": "২৪ নভেম্বর ২০২৯"
+        }
+      ],
+      "correctLetter": "D",
+      "explanation": "জাতিসংঘ সাধারণ পরিষদ উত্তরণের সময়সীমা তিন বছর বাড়িয়ে ২৪ নভেম্বর ২০২৯ করেছে।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR045",
+      "questionText": "বাংলাদেশের পারমাণবিক বিদ্যুৎ কেন্দ্র কোথায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "রূপপুর, পাবনা"
+        },
+        {
+          "letter": "B",
+          "text": "ভেড়ামারা, কুষ্টিয়া"
+        },
+        {
+          "letter": "C",
+          "text": "আশুগঞ্জ, ব্রাহ্মণবাড়িয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ঘোড়াশাল, নরসিংদী"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র পাবনা জেলার ঈশ্বরদী উপজেলার রূপপুরে অবস্থিত।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR046",
+      "questionText": "বাংলাদেশে আমদানিতে শীর্ষ দেশ কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ভারত"
+        },
+        {
+          "letter": "B",
+          "text": "চীন"
+        },
+        {
+          "letter": "C",
+          "text": "যুক্তরাষ্ট্র"
+        },
+        {
+          "letter": "D",
+          "text": "জাপান"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "বাংলাদেশের আমদানির সবচেয়ে বড় উৎস চীন।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR047",
+      "questionText": "টি-টোয়েন্টি নারী বিশ্বকাপ ২০২৬-এ চ্যাম্পিয়ন হয় কোন দেশ?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ইংল্যান্ড"
+        },
+        {
+          "letter": "B",
+          "text": "নিউজিল্যান্ড"
+        },
+        {
+          "letter": "C",
+          "text": "অস্ট্রেলিয়া"
+        },
+        {
+          "letter": "D",
+          "text": "ভারত"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "২০২৬ নারী টি-টোয়েন্টি বিশ্বকাপের ফাইনালে ইংল্যান্ডকে হারিয়ে অস্ট্রেলিয়া চ্যাম্পিয়ন হয়।",
+      "topic": "খেলাধুলা",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR048",
+      "questionText": "বুকার পুরস্কার ২০২৬ বিজয়ী লেখকের নাম কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "মারলন জেমস"
+        },
+        {
+          "letter": "B",
+          "text": "এম. জন হ্যারিসন"
+        },
+        {
+          "letter": "C",
+          "text": "ডগলাস স্টুয়ার্ট"
+        },
+        {
+          "letter": "D",
+          "text": "এলিজাবেথ স্ট্রাউট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "২০২৬ সালের বুকার পুরস্কার পেয়েছেন এম. জন হ্যারিসন (The End of Everything)।",
+      "topic": "সাহিত্য",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR049",
+      "questionText": "আয়তনে বাংলাদেশের সর্ববৃহৎ জেলা কোনটি?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বান্দরবান"
+        },
+        {
+          "letter": "B",
+          "text": "রাঙামাটি"
+        },
+        {
+          "letter": "C",
+          "text": "খাগড়াছড়ি"
+        },
+        {
+          "letter": "D",
+          "text": "কক্সবাজার"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা রাঙামাটি।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR050",
+      "questionText": "বাংলাদেশে ‘জাতীয় পল্লী উন্নয়ন দিবস’ কোন তারিখে উদযাপিত হয়?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "৬ জুন"
+        },
+        {
+          "letter": "B",
+          "text": "৬ জুলাই"
+        },
+        {
+          "letter": "C",
+          "text": "১৬ জুলাই"
+        },
+        {
+          "letter": "D",
+          "text": "৬ আগস্ট"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রতি বছর ৬ জুলাই জাতীয় পল্লী উন্নয়ন দিবস উদযাপিত হয়।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR051",
+      "questionText": "প্রোটিনের মূল উপাদান কী?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ফ্যাটি অ্যাসিড"
+        },
+        {
+          "letter": "B",
+          "text": "অ্যামিনো অ্যাসিড"
+        },
+        {
+          "letter": "C",
+          "text": "গ্লুকোজ"
+        },
+        {
+          "letter": "D",
+          "text": "গ্লিসারল"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "প্রোটিন অ্যামিনো অ্যাসিড দিয়ে গঠিত।",
+      "topic": "সাধারণ বিজ্ঞান",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR052",
+      "questionText": "‘সোমপুর বিহার’ কোন জেলায় অবস্থিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "বগুড়া"
+        },
+        {
+          "letter": "B",
+          "text": "নওগাঁ"
+        },
+        {
+          "letter": "C",
+          "text": "রাজশাহী"
+        },
+        {
+          "letter": "D",
+          "text": "দিনাজপুর"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সোমপুর বিহার নওগাঁ জেলার বদলগাছী উপজেলার পাহাড়পুরে অবস্থিত।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR053",
+      "questionText": "বাংলাদেশ সরকারি কর্ম কমিশন সংবিধানের কত অনুচ্ছেদ অনুযায়ী গঠিত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৩৬ অনুচ্ছেদ"
+        },
+        {
+          "letter": "B",
+          "text": "১৩৭ অনুচ্ছেদ"
+        },
+        {
+          "letter": "C",
+          "text": "১৩৮ অনুচ্ছেদ"
+        },
+        {
+          "letter": "D",
+          "text": "১৪০ অনুচ্ছেদ"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "সংবিধানের ১৩৭ অনুচ্ছেদ অনুযায়ী সরকারি কর্ম কমিশন গঠিত হয়।",
+      "topic": "সংবিধান",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR054",
+      "questionText": "বাংলাদেশে ভোটার হওয়ার সর্বনিম্ন বয়স কত?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৬ বছর"
+        },
+        {
+          "letter": "B",
+          "text": "১৭ বছর"
+        },
+        {
+          "letter": "C",
+          "text": "১৮ বছর"
+        },
+        {
+          "letter": "D",
+          "text": "২১ বছর"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "বাংলাদেশে ভোটার হওয়ার সর্বনিম্ন বয়স ১৮ বছর।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR055",
+      "questionText": "‘পলাশির যুদ্ধ’ কত সালে সংগঠিত হয়েছিল?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "১৭৫৬ সালে"
+        },
+        {
+          "letter": "B",
+          "text": "১৭৫৭ সালে"
+        },
+        {
+          "letter": "C",
+          "text": "১৭৬৪ সালে"
+        },
+        {
+          "letter": "D",
+          "text": "১৭৭২ সালে"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "পলাশির যুদ্ধ সংগঠিত হয় ১৭৫৭ সালের ২৩ জুন।",
+      "topic": "ইতিহাস",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR056",
+      "questionText": "একনেক (ECNEC)-এর সভাপতি কে?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "অর্থমন্ত্রী"
+        },
+        {
+          "letter": "B",
+          "text": "পরিকল্পনামন্ত্রী"
+        },
+        {
+          "letter": "C",
+          "text": "প্রধানমন্ত্রী"
+        },
+        {
+          "letter": "D",
+          "text": "মন্ত্রিপরিষদ সচিব"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "একনেকের সভাপতি প্রধানমন্ত্রী।",
+      "topic": "বাংলাদেশ বিষয়াবলি",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
     },
     {
       "id": "PYQ-DGNM20-018",

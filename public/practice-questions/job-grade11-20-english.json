@@ -6,7 +6,7 @@
   "examBn": "১১–২০ গ্রেড",
   "subject": "english",
   "subjectBn": "english",
-  "count": 1862,
+  "count": 1876,
   "questions": [
     {
       "id": "PYQ-BEZA-019",
@@ -3031,6 +3031,384 @@
       "topic": "English",
       "difficulty": "medium",
       "source": "BEZA Accounts Assistant / Office Assistant-cum-Computer Typist, 2024"
+    },
+    {
+      "id": "JOBQ-BR024",
+      "questionText": "Give me something to drink, ___ I shall die of thirst.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "and"
+        },
+        {
+          "letter": "B",
+          "text": "or"
+        },
+        {
+          "letter": "C",
+          "text": "but"
+        },
+        {
+          "letter": "D",
+          "text": "so"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘or’ means otherwise here: give me something to drink, or I shall die of thirst.",
+      "topic": "Fill in the blanks",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR025",
+      "questionText": "Please ___ me to take my medicine.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "remember"
+        },
+        {
+          "letter": "B",
+          "text": "remind"
+        },
+        {
+          "letter": "C",
+          "text": "recall"
+        },
+        {
+          "letter": "D",
+          "text": "recollect"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘Remind someone to do something’ is the correct structure.",
+      "topic": "Fill in the blanks",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR026",
+      "questionText": "Rabina is inferior ___ Romena.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "than"
+        },
+        {
+          "letter": "B",
+          "text": "from"
+        },
+        {
+          "letter": "C",
+          "text": "to"
+        },
+        {
+          "letter": "D",
+          "text": "with"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "‘Inferior’ is followed by ‘to’, not ‘than’.",
+      "topic": "Fill in the blanks",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR027",
+      "questionText": "Passive voice of “Shut the door.” is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The door is shut."
+        },
+        {
+          "letter": "B",
+          "text": "Let the door be shut."
+        },
+        {
+          "letter": "C",
+          "text": "The door was shut."
+        },
+        {
+          "letter": "D",
+          "text": "Let shut the door."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Imperative passive: Let + object + be + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR028",
+      "questionText": "Passive voice of “Who is calling me?” is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "By whom am I being called?"
+        },
+        {
+          "letter": "B",
+          "text": "By whom I am called?"
+        },
+        {
+          "letter": "C",
+          "text": "Who am I called by?"
+        },
+        {
+          "letter": "D",
+          "text": "By whom was I called?"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "Present continuous passive: am/is/are + being + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR029",
+      "questionText": "Passive voice of “You have wasted much time.” is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Much time is wasted by you."
+        },
+        {
+          "letter": "B",
+          "text": "Much time has been wasted by you."
+        },
+        {
+          "letter": "C",
+          "text": "Much time was wasted by you."
+        },
+        {
+          "letter": "D",
+          "text": "Much time had wasted by you."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Present perfect passive: has/have + been + past participle.",
+      "topic": "Voice",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR030",
+      "questionText": "Mr. Raihan is ___ FCPS.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "FCPS begins with a vowel sound (ef), so ‘an’ is used.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR031",
+      "questionText": "He is a student of ___ university.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a"
+        },
+        {
+          "letter": "B",
+          "text": "an"
+        },
+        {
+          "letter": "C",
+          "text": "the"
+        },
+        {
+          "letter": "D",
+          "text": "no article"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "‘University’ begins with a consonant sound (yu), so ‘a’ is used.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR032",
+      "questionText": "___ Bangladeshis are a brave nation.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A"
+        },
+        {
+          "letter": "B",
+          "text": "An"
+        },
+        {
+          "letter": "C",
+          "text": "The"
+        },
+        {
+          "letter": "D",
+          "text": "No article"
+        }
+      ],
+      "correctLetter": "C",
+      "explanation": "A nation as a whole takes ‘the’: The Bangladeshis.",
+      "topic": "Article",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR033",
+      "questionText": "‘লাইনটি কেটে দাও।’ — English translation is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cut the line."
+        },
+        {
+          "letter": "B",
+          "text": "Draw the line."
+        },
+        {
+          "letter": "C",
+          "text": "Cross the line."
+        },
+        {
+          "letter": "D",
+          "text": "Hold the line."
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "লাইনটি কেটে দাও = Cut the line.",
+      "topic": "Translation",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR034",
+      "questionText": "‘সকাল থেকে গুড়ি গুড়ি বৃষ্টি হচ্ছে।’ — English translation is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is raining since morning."
+        },
+        {
+          "letter": "B",
+          "text": "It has been drizzling since morning."
+        },
+        {
+          "letter": "C",
+          "text": "It drizzles from morning."
+        },
+        {
+          "letter": "D",
+          "text": "It was drizzling since morning."
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "‘সকাল থেকে হচ্ছে’ — present perfect continuous: It has been drizzling since morning.",
+      "topic": "Translation",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR035",
+      "questionText": "‘সে কঠোর পরিশ্রম করে, তাই না?’ — English translation is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "He works hard, does he?"
+        },
+        {
+          "letter": "B",
+          "text": "He works hard, doesn’t he?"
+        },
+        {
+          "letter": "C",
+          "text": "He is hardworking, isn’t it?"
+        },
+        {
+          "letter": "D",
+          "text": "He works hard, isn’t he?"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "Positive statement takes a negative tag: doesn’t he?",
+      "topic": "Translation",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR036",
+      "questionText": "Correct spelling of “Tracharous” is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Trecharous"
+        },
+        {
+          "letter": "B",
+          "text": "Treacherous"
+        },
+        {
+          "letter": "C",
+          "text": "Tracherous"
+        },
+        {
+          "letter": "D",
+          "text": "Treacharous"
+        }
+      ],
+      "correctLetter": "B",
+      "explanation": "The correct spelling is ‘treacherous’.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
+    },
+    {
+      "id": "JOBQ-BR037",
+      "questionText": "Correct spelling of “Pendulam” is—",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pendulum"
+        },
+        {
+          "letter": "B",
+          "text": "Pendulam"
+        },
+        {
+          "letter": "C",
+          "text": "Pendilum"
+        },
+        {
+          "letter": "D",
+          "text": "Pendulom"
+        }
+      ],
+      "correctLetter": "A",
+      "explanation": "The correct spelling is ‘pendulum’.",
+      "topic": "Spelling",
+      "difficulty": "medium",
+      "source": "বাংলাদেশ পল্লী উন্নয়ন বোর্ড — নিরীক্ষা সহকারী নিয়োগ পরীক্ষা ২০২৬"
     },
     {
       "id": "PYQ-DGNM20-004",
