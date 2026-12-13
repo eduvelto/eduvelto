@@ -82,7 +82,7 @@ const headerStyle: CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--line)',
   borderRadius: 16,
-  padding: '20px 20px 16px',
+  padding: '16px 20px 12px',
   marginBottom: 16,
   boxShadow: 'var(--shadow-sm)',
 };
@@ -105,7 +105,7 @@ const goldBarStyle: CSSProperties = {
   height: 4,
   borderRadius: 2,
   background: 'var(--amber)',
-  margin: '14px 0 0',
+  margin: '8px 0 0',
 };
 
 const descStyle: CSSProperties = {
@@ -117,14 +117,14 @@ const descStyle: CSSProperties = {
   // header card is full-width (owner 6 Dec 08:10), so the
   // description spans the card like the reference design.
   color: 'var(--heading)',
-  margin: '14px 0 0',
+  margin: '8px 0 0',
 };
 
 const badgesStyle: CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: 8,
-  marginTop: 16,
+  marginTop: 10,
 };
 
 const badgeStyle: CSSProperties = {
