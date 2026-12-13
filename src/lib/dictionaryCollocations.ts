@@ -30,6 +30,8 @@
 // (epidemic..founder), dictionary batch 163.
 // Batch 08 (14 Dec 2026): next 25 missing==4 words
 // (fourteen..hurricane), dictionary batch 164.
+// Batch 09 (14 Dec 2026): next 25 missing==4 words
+// (hydrogen..lad), dictionary batch 165.
 
 import COLLOCATIONS_BATCH_01 from './dictionary/collocations-batch-01.json';
 import COLLOCATIONS_BATCH_02 from './dictionary/collocations-batch-02.json';
@@ -39,6 +41,7 @@ import COLLOCATIONS_BATCH_05 from './dictionary/collocations-batch-05.json';
 import COLLOCATIONS_BATCH_06 from './dictionary/collocations-batch-06.json';
 import COLLOCATIONS_BATCH_07 from './dictionary/collocations-batch-07.json';
 import COLLOCATIONS_BATCH_08 from './dictionary/collocations-batch-08.json';
+import COLLOCATIONS_BATCH_09 from './dictionary/collocations-batch-09.json';
 
 export interface CollocationRecord {
   w: string;
@@ -52,7 +55,7 @@ export interface CollocationRecord {
 }
 
 const COLLOCATION_MAP: ReadonlyMap<string, CollocationRecord> = new Map(
-  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08] as unknown as CollocationRecord[]).map((r) => [
+  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09] as unknown as CollocationRecord[]).map((r) => [
     r.w.toLowerCase(),
     r,
   ]),
