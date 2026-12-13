@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "এই চাকরির জন্য আপনার যোগ্যতা কী?",
+    "checkedAt": "2026-12-13",
+    "ex": "What are your qualifications for this job?",
+    "status": "ai-translated",
+    "w": "qualification"
+  },
+  {
+    "bn": "ধরে নিচ্ছি আমার কাছে সব তথ্য আছে, আমার শর্তসাপেক্ষ মতামত হলো আপনার পরিকল্পনাটি কাজ করবে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Assuming that I have all the information, my qualified opinion is that your plan will work.",
+    "status": "ai-translated",
+    "w": "qualified"
+  },
+  {
+    "bn": "এই প্রশ্নপত্রে শুধু সত্য উত্তরই গ্রহণযোগ্য।",
+    "checkedAt": "2026-12-13",
+    "ex": "Only truthful answers are acceptable on this questionnaire",
+    "status": "ai-translated",
+    "w": "questionnaire"
+  },
+  {
+    "bn": "দয়া করে লাইনে যোগ দিন।",
+    "checkedAt": "2026-12-13",
+    "ex": "Please join the queue.",
+    "status": "ai-translated",
+    "w": "queue"
+  },
+  {
+    "bn": "জাতিগত দলসমূহ।",
+    "checkedAt": "2026-12-13",
+    "ex": "racial groups",
+    "status": "ai-translated",
+    "w": "racial"
+  },
+  {
+    "bn": "মার্টিন লুথার কিং বর্ণবাদের বিরুদ্ধে কথা বলেছিলেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "Martin Luther King spoke out against racism.",
+    "status": "ai-translated",
+    "w": "racism"
+  },
+  {
+    "bn": "আমি বর্ণবাদী, লিঙ্গবাদী, রূপবাদী বা অন্য কোনো ‘বাদী’কে তারা যা ধারণ করে ও টিকিয়ে রাখে তার জন্য দোষ দিই না। তারা কেবল নিজেদের অহংকারের বন্দি।",
+    "checkedAt": "2026-12-13",
+    "ex": "I don't blame racists, sexists, lookists, or any other “ists” for what they personify and perpetuate. They are mere hostages of their egos",
+    "status": "ai-translated",
+    "w": "racist"
+  },
+  {
+    "bn": "লুকানো জোট সম্পর্কে তার সংবেদনশীল রাডার তাকে ঝামেলা থেকে দূরে রাখে।",
+    "checkedAt": "2026-12-13",
+    "ex": "His sensitive radar for hidden alliances keeps him out of trouble.",
+    "status": "ai-translated",
+    "w": "radar"
+  },
+  {
+    "bn": "আমরা ট্রেনে করে সমুদ্র সৈকতে গিয়েছিলাম।",
+    "checkedAt": "2026-12-13",
+    "ex": "We travelled to the seaside by rail.",
+    "status": "ai-translated",
+    "w": "rail"
+  },
+  {
+    "bn": "আঙুরের একটি থোকা।",
+    "checkedAt": "2026-12-13",
+    "ex": "a rape of grapes",
+    "status": "ai-translated",
+    "w": "rape"
+  },
+  {
+    "bn": "কী একটা বিশ্বাসঘাতক, আমাদের এখানে অসহায় অবস্থায় ফেলে গেল!",
+    "checkedAt": "2026-12-13",
+    "ex": "What a rat, leaving us stranded here!",
+    "status": "ai-translated",
+    "w": "rat"
+  },
+  {
+    "bn": "তাদের ঋণ পরিশোধের যোগ্যতা বা ক্রেডিট রেটিং খারাপ।",
+    "checkedAt": "2026-12-13",
+    "ex": "They have a poor credit rating.",
+    "status": "ai-translated",
+    "w": "rating"
+  },
+  {
+    "bn": "আমি মেঘের ফাঁক দিয়ে আলোর একটি রশ্মি দেখতে পেলাম।",
+    "checkedAt": "2026-12-13",
+    "ex": "I saw a ray of light through the clouds.",
+    "status": "ai-translated",
+    "w": "ray"
+  },
+  {
+    "bn": "তিনি একজন সুপঠিত মানুষ।",
+    "checkedAt": "2026-12-13",
+    "ex": "He's a man of good reading.",
+    "status": "ai-translated",
+    "w": "reading"
+  },
+  {
+    "bn": "টিভিতে দুর্ঘটনার দৃশ্যের বাস্তবতা তার কাছে স্পষ্ট হলো কেবল তখনই, যখন সে দেখল ভুক্তভোগী কোনো অভিনেতা নয়, বরং তার বন্ধু।",
+    "checkedAt": "2026-12-13",
+    "ex": "The reality of the crash scene on TV dawned upon him only when he saw the victim was no actor but his friend.",
+    "status": "ai-translated",
+    "w": "reality"
+  },
+  {
+    "bn": "চিত্রশিল্পীর তার ধারণাটির বাস্তবায়ন ছিল মনোমুগ্ধকর।",
+    "checkedAt": "2026-12-13",
+    "ex": "The painter's realization of her concept was breathtaking.",
+    "status": "ai-translated",
+    "w": "realization"
+  },
+  {
+    "bn": "বোমা হামলার পর বাড়িটি পুনরায় নির্মাণ করা হয়েছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "The house was rebuilt after it was hit by a bomb",
+    "status": "ai-translated",
+    "w": "rebuild"
+  },
+  {
+    "bn": "পণ্য প্রাপ্তির সাথে সাথে পরিশোধযোগ্য একটি বকেয়া।",
+    "checkedAt": "2026-12-13",
+    "ex": "A balance payable on receipt of the goods.",
+    "status": "ai-translated",
+    "w": "receipt"
+  },
+  {
+    "bn": "তার নতুন পদ্ধতিটি নিশ্চিতভাবেই সফলতার একটি উপায়।",
+    "checkedAt": "2026-12-13",
+    "ex": "His new approach is definitely a recipe for success.",
+    "status": "ai-translated",
+    "w": "recipe"
+  },
+  {
+    "bn": "তিনি কী খাবার অর্ডার করা উচিত সে সম্পর্কে একটি পরামর্শ দিয়েছিলেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "He made a recommendation about what food to order.",
+    "status": "ai-translated",
+    "w": "recommendation"
+  },
+  {
+    "bn": "আমি টিভি শোটির একটি রেকর্ডিং করে রেখেছিলাম যাতে এটি পরে দেখতে পারি।",
+    "checkedAt": "2026-12-13",
+    "ex": "I made a recording of the TV show so that I could watch it later.",
+    "status": "ai-translated",
+    "w": "recording"
+  },
+  {
+    "bn": "রেফারি মারামারির জন্য জিমকে খেলা থেকে বের করে দিলেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "The referee kicked Jim out of the game for fighting.",
+    "status": "ai-translated",
+    "w": "referee"
+  },
+  {
+    "bn": "কুকুরটি আয়নায় নিজের প্রতিবিম্ব দেখে ঘেউ ঘেউ করেছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "The dog barked at his own reflection in the mirror.",
+    "status": "ai-translated",
+    "w": "reflection"
+  },
+  {
+    "bn": "একজন যুদ্ধশরণার্থী।",
+    "checkedAt": "2026-12-13",
+    "ex": "a war refugee",
+    "status": "ai-translated",
+    "w": "refugee"
+  },
+  {
+    "bn": "সে নিজের ওপর নিয়ন্ত্রণ ফিরে পেল।",
+    "checkedAt": "2026-12-13",
+    "ex": "She regained control of herself",
+    "status": "ai-translated",
+    "w": "regain"
+  }
+]
