@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "এই বিষয়ে কেবল আসল রাজনীতিকরাই আগ্রহী।",
+    "checkedAt": "2026-12-13",
+    "ex": "Only real politicians are interested in this issue.",
+    "status": "ai-translated",
+    "w": "politician"
+  },
+  {
+    "bn": "গাড়ি, শিল্পকারখানা ইত্যাদি থাকার কারণে গ্রামের তুলনায় শহরে দূষণের মাত্রা প্রায় সবসময়ই বেশি থাকে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Pollution levels are almost always higher in cities rather than the countryside, what with the cars, industry and so on",
+    "status": "ai-translated",
+    "w": "pollution"
+  },
+  {
+    "bn": "লেখক তার সর্বশেষ বইটিতে নিউইয়র্কের শহুরে জীবনের একটি চমৎকার চিত্র তুলে ধরেছেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "The author painted a good portrait of urban life in New York in his latest book.",
+    "status": "ai-translated",
+    "w": "portrait"
+  },
+  {
+    "bn": "শুধু ওই কাজটি করার সুযোগ পাওয়ার জন্য আমি আমার পার্থিব সব সম্পত্তি আনন্দের সাথেই দিয়ে দিতাম।",
+    "checkedAt": "2026-12-13",
+    "ex": "I would gladly give all of my worldly possessions just to be able to do that.",
+    "status": "ai-translated",
+    "w": "possession"
+  },
+  {
+    "bn": "আমি বাসের গায়ে সিনেমাটির একটি পোস্টার দেখেছিলাম।",
+    "checkedAt": "2026-12-13",
+    "ex": "I saw a poster for the film on the side of a bus.",
+    "status": "ai-translated",
+    "w": "poster"
+  },
+  {
+    "bn": "গ্রেপ্তার হওয়ার পর তার ভবিষ্যৎ সম্পূর্ণ নষ্ট হয়ে গেল।",
+    "checkedAt": "2026-12-13",
+    "ex": "After his arrest, his prospects went to pot.",
+    "status": "ai-translated",
+    "w": "pot"
+  },
+  {
+    "bn": "খুব কম বয়স থেকেই এটা স্পষ্ট ছিল যে একজন মহান সংগীতশিল্পী হয়ে ওঠার ক্ষমতা তার আছে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Even from a young age it was clear that she had the potential to become a great musician.",
+    "status": "ai-translated",
+    "w": "potential"
+  },
+  {
+    "bn": "সারা মেঝেতে পানি ছড়িয়ে পড়ল।",
+    "checkedAt": "2026-12-13",
+    "ex": "Water poured all over the floor",
+    "status": "ai-translated",
+    "w": "pour"
+  },
+  {
+    "bn": "দারিদ্র্যের সাথে প্রায়ই রোগব্যাধি লেগেই থাকে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Disease often goes with poverty",
+    "status": "ai-translated",
+    "w": "poverty"
+  },
+  {
+    "bn": "আমরা প্রতিদিন ফরাসি ক্রিয়াপদ চর্চা করতাম।",
+    "checkedAt": "2026-12-13",
+    "ex": "We drilled French verbs every day",
+    "status": "ai-translated",
+    "w": "practise"
+  },
+  {
+    "bn": "তিনি একজন চিকিৎসক।",
+    "checkedAt": "2026-12-13",
+    "ex": "a medical practitioner",
+    "status": "ai-translated",
+    "w": "practitioner"
+  },
+  {
+    "bn": "নিজের কাজের প্রশংসা পেলে সে সবসময় খুশি হতো।",
+    "checkedAt": "2026-12-13",
+    "ex": "he always appreciated praise for his work",
+    "status": "ai-translated",
+    "w": "praise"
+  },
+  {
+    "bn": "সে একটি যন্ত্রের মতো নিখুঁতভাবে এটি পরিচালনা করেছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "he handled it with the preciseness of an automaton",
+    "status": "ai-translated",
+    "w": "precision"
+  },
+  {
+    "bn": "সতেজ স্বাদের ওয়াইনের প্রতি তার বিশেষ ঝোঁক রয়েছে।",
+    "checkedAt": "2026-12-13",
+    "ex": "He has a preference for crisp wines.",
+    "status": "ai-translated",
+    "w": "preference"
+  },
+  {
+    "bn": "এই ধারণার ওপর ভিত্তি করে যে সে আহত হয়েছে, আমরা অনুমান করতে পারি যে সে খেলবে না।",
+    "checkedAt": "2026-12-13",
+    "ex": "on the assumption that he has been injured, we can infer that he will not play",
+    "status": "ai-translated",
+    "w": "premise"
+  },
+  {
+    "bn": "ডাক্তার এসপিরিন লিখে দিয়েছিলেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "The doctor prescribed aspirin.",
+    "status": "ai-translated",
+    "w": "prescribe"
+  },
+  {
+    "bn": "ভ্রূণের অস্বাভাবিক অবস্থানের কারণে অনেক সময় সিজারিয়ান অস্ত্রোপচার করতে হয়।",
+    "checkedAt": "2026-12-13",
+    "ex": "Cesarean sections are sometimes the result of abnormal presentations",
+    "status": "ai-translated",
+    "w": "presentation"
+  },
+  {
+    "bn": "প্রকৃতির নিয়মে প্রতিটি অনুভূতিহীন জিনিসও নিজেকে রক্ষা করতে চায়, ধ্বংস এড়িয়ে চলে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Every seneseless thing by nature's light'Doth preservation seek, destruction shun",
+    "status": "ai-translated",
+    "w": "preservation"
+  },
+  {
+    "bn": "রাষ্ট্রপতির সহকারীরা।",
+    "checkedAt": "2026-12-13",
+    "ex": "presidential aides",
+    "status": "ai-translated",
+    "w": "presidential"
+  },
+  {
+    "bn": "সেখানে চলে যাওয়ার কোনো বাধা ছিল না।",
+    "checkedAt": "2026-12-13",
+    "ex": "there was no bar against leaving",
+    "status": "ai-translated",
+    "w": "prevention"
+  },
+  {
+    "bn": "তিনি মানুষের মধ্যে রাজপুত্রের মতো।",
+    "checkedAt": "2026-12-13",
+    "ex": "He is a prince among men.",
+    "status": "ai-translated",
+    "w": "prince"
+  },
+  {
+    "bn": "প্রিন্সেস গ্রেস ছিলেন মোনাকোর প্রিন্সেস।",
+    "checkedAt": "2026-12-13",
+    "ex": "Princess Grace was the Princess of Monaco.",
+    "status": "ai-translated",
+    "w": "princess"
+  },
+  {
+    "bn": "যুক্তি দেখানোর জন্য আমাদের কিছু নীতির প্রয়োজন।",
+    "checkedAt": "2026-12-13",
+    "ex": "We need some sort of principles to reason from.",
+    "status": "ai-translated",
+    "w": "principle"
+  },
+  {
+    "bn": "আমি এটি ছাপা আকারে দেখতে চাই।",
+    "checkedAt": "2026-12-13",
+    "ex": "I want to see it in print",
+    "status": "ai-translated",
+    "w": "print"
+  },
+  {
+    "bn": "এই চাবিগুলো অন্য চাবিগুলোর সঙ্গে ব্যবহার করে অপারেটর দূরবর্তী স্টেশনের গ্রহণকারী প্রিন্টারের ওপর পূর্ণ নিয়ন্ত্রণ রাখতে পারে।",
+    "checkedAt": "2026-12-13",
+    "ex": "By the use of these keys in conjunction with the other keys, the operator has perfect control over the receiving printer at the distant station",
+    "status": "ai-translated",
+    "w": "printer"
+  }
+]
