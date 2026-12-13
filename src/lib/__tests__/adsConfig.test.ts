@@ -175,6 +175,11 @@ describe('getBannerPlacementForPath — the no-ads-during-exams enforcement poin
     expect(getBannerPlacementForPath('/library/abc')).toBeNull();
     expect(getBannerPlacementForPath('/books/b/chapters/c')).toBeNull();
     // The public library listing keeps its banner.
+    // 13 Dec 2026 (SEO Phase 6): store = checkout/download, no banner.
+    expect(getPageAdType('/store')).toBe('store');
+    expect(getPageAdType('/bn/store')).toBe('store');
+    expect(getBannerPlacementForPath('/store')).toBeNull();
+    expect(getBannerPlacementForPath('/bn/store')).toBeNull();
     expect(getBannerPlacementForPath('/library')).toBe('bottom-banner');
   });
 

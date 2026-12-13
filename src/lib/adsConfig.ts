@@ -114,6 +114,7 @@ export type PageAdType =
   | 'social'
   | 'health'
   | 'tool'
+  | 'store'
   | 'info'
   | 'unknown';
 
@@ -196,6 +197,11 @@ export function getPageAdType(pathname: string): PageAdType {
   if (path === '/social') return 'social';
   if (seg[0] === 'health') return 'health';
   if (seg[0] === 'tools') return 'tool';
+  // 13 Dec 2026 (SEO Phase 6, AdSense audit): /store carries the
+  // payment modal + PDF download — a checkout surface. It used to
+  // classify as 'unknown', which gets the bottom banner. Ads never
+  // run on checkout/download surfaces (brief Phase 6).
+  if (seg[0] === 'store') return 'store';
   if (
     path === '/about' ||
     path === '/founder' ||
@@ -239,7 +245,9 @@ export function getBannerPlacementForPath(pathname: string): BannerPlacement | n
     // are login-gated — no banner on pages whose content the reviewer
     // cannot see. The public library listing ('library') keeps its banner.
     type === 'book' ||
-    type === 'chapter'
+    type === 'chapter' ||
+    // 13 Dec 2026 (Phase 6): checkout/download surface — no banner.
+    type === 'store'
   ) {
     return null;
   }

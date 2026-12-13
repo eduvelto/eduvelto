@@ -276,8 +276,9 @@ export default function PrivacyPage() {
               <li>
                 <strong>কোথায় বিজ্ঞাপন থাকে:</strong> হোমপেজে উপরের ব্যানার (হিরোর নিচে) ও
                 নিচের ব্যানার; লাইব্রেরি ও বইয়ের তালিকার ভেতরে ও শেষে; পাঠের মাঝখানে ও
-                শেষে; নিবন্ধে উপরে, মাঝখানে ও শেষে। AI শিক্ষকের উত্তরের ভেতরে, লগইন/
-                রেজিস্ট্রেশন, প্রোফাইল বা অ্যাডমিন পাতায় কোনো বিজ্ঞাপন থাকে না।
+                শেষে; টুলের ফলাফলের নিচে; নিবন্ধে উপরে, মাঝখানে ও শেষে। AI শিক্ষকের
+                উত্তরের ভেতরে, লগইন/রেজিস্ট্রেশন, প্রোফাইল, অ্যাডমিন, কিংবা স্টোরের
+                পেমেন্ট/ডাউনলোড পাতায় কোনো বিজ্ঞাপন থাকে না।
               </li>
               <li>
                 <strong>প্রতিটি বিজ্ঞাপন স্পষ্টভাবে চেনা যায়:</strong> বিজ্ঞাপনের উপরে
@@ -312,9 +313,10 @@ export default function PrivacyPage() {
                 <strong>Dónde aparecen los anuncios:</strong> el banner superior de la página
                 principal (debajo del héroe) y el banner inferior; dentro y al final de las
                 listas de la biblioteca y de libros; en el medio y al final de las lecciones;
-                en la parte superior, en el medio y al final de los artículos. No hay anuncios
-                dentro de las respuestas del Profesor de IA, ni en las páginas de inicio de
-                sesión/registro, perfil o administración.
+                debajo del resultado de las herramientas; en la parte superior, en el medio y
+                al final de los artículos. No hay anuncios dentro de las respuestas del
+                Profesor de IA, ni en las páginas de inicio de sesión/registro, perfil,
+                administración, ni en el pago/descarga de la tienda.
               </li>
               <li>
                 <strong>Cada anuncio es claramente reconocible:</strong> sobre el anuncio se
@@ -347,8 +349,9 @@ export default function PrivacyPage() {
               <li>
                 <strong>Where ads appear:</strong> the homepage top banner (below the hero) and
                 bottom banner; inside and at the end of library and book lists; in the middle
-                and at the end of lessons; at the top, middle and end of articles. No ads inside
-                AI Teacher answers, or on login/registration, profile or admin pages.
+                and at the end of lessons; below tool results; at the top, middle and end of
+                articles. No ads inside AI Teacher answers, or on login/registration, profile,
+                admin, or store payment/download pages.
               </li>
               <li>
                 <strong>Every ad is clearly recognisable:</strong> &ldquo;বিজ্ঞাপন&rdquo; is

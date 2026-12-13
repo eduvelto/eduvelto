@@ -107,7 +107,10 @@ function injectDeferredAdsense(): void {
     path.startsWith('/ceo') ||
     path.startsWith('/app') ||
     path === '/login' ||
-    path.endsWith('/login')
+    path.endsWith('/login') ||
+    // 13 Dec 2026 (SEO Phase 6): /store is the checkout/download
+    // surface — no ads library there either (adsConfig 'store').
+    /(^|\/)store(\/|$)/.test(path)
   ) {
     return;
   }

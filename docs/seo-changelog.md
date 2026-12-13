@@ -5,6 +5,19 @@ Console CTR can be compared before/after (check ~2 weeks after each
 entry). Baseline (GSC, 3 months to 11 Dec 2026): 827 clicks, 346K
 impressions, CTR 0.2%, average position 12.3.
 
+## 2026-12-13 — Phase 6 (AdSense audit, review-safe), branch seo/phase1-technical
+
+No ad code enabled; AdSense still in review, Auto ads OFF. Audit
+only + one exclusion fix:
+
+- /store (payment modal + PDF download = checkout surface) now
+  classifies as its own ad page type with NO bottom banner and no
+  deferred AdSense library load — it previously fell through to
+  'unknown', which would have received the banner once ad-unit IDs
+  are set after approval.
+- Privacy Policy "Where ads appear" (bn/en/es) corrected: tool
+  results listed, store payment/download exclusion stated.
+
 ## 2026-12-13 — Phase 4 (homepage & store), branch seo/phase1-technical
 
 Compare CTR/indexing around 2026-12-27 (2 weeks after this lands
