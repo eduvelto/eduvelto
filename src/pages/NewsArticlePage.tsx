@@ -139,13 +139,19 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
         </p>
       </div>
       {data.slug === 'biam-foundation-teacher-recruitment-2026' ||
-      data.slug === 'bangladesh-police-si-recruitment-2026' ? (
+      data.slug === 'bangladesh-police-si-recruitment-2026' ||
+      data.slug === 'acc-constable-office-support-recruitment-2026' ||
+      data.slug === 'sadharan-bima-corporation-recruitment-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
             to={
               data.slug === 'biam-foundation-teacher-recruitment-2026'
                 ? '/store#p31'
-                : '/store#p32'
+                : data.slug === 'bangladesh-police-si-recruitment-2026'
+                  ? '/store#p32'
+                  : data.slug === 'acc-constable-office-support-recruitment-2026'
+                    ? '/store#p35'
+                    : '/store#p36'
             }
             style={{ fontWeight: 700 }}
           >

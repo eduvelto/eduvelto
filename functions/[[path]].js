@@ -299,6 +299,12 @@ const NEWS_SLUGS = new Set([
   'primary-teacher-vacancies-promotions-2026',
   'biam-foundation-teacher-recruitment-2026',
   'bangladesh-police-si-recruitment-2026',
+  'acc-constable-office-support-recruitment-2026',
+  'brri-scientific-officer-recruitment-2026',
+  'sadharan-bima-corporation-recruitment-2026',
+  'lged-recruitment-263-posts-2026',
+  'land-ministry-surveyor-recruitment-2026',
+  'current-government-circulars-december-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

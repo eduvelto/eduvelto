@@ -826,6 +826,12 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/primary-teacher-vacancies-promotions-2026',
   '/news/biam-foundation-teacher-recruitment-2026',
   '/news/bangladesh-police-si-recruitment-2026',
+  '/news/acc-constable-office-support-recruitment-2026',
+  '/news/brri-scientific-officer-recruitment-2026',
+  '/news/sadharan-bima-corporation-recruitment-2026',
+  '/news/lged-recruitment-263-posts-2026',
+  '/news/land-ministry-surveyor-recruitment-2026',
+  '/news/current-government-circulars-december-2026',
   // Eduvelto Sports (2 Dec 2026): live-score hub only. Match pages
   // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
   // renders them client-side; the Pages Function matcher knows them.

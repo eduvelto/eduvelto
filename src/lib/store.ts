@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -108,6 +108,8 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p32: 150,
   p33: 150,
   p34: 399,
+  p35: 150,
+  p36: 150,
 };
 
 export interface StoreProduct {
@@ -505,6 +507,26 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfFilename: 'Current-Recruitment-Notes-Bundle.pdf',
     lineBn: 'চলমান তিনটি নিয়োগের নোট একসঙ্গে — বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক। আলাদা কিনলে ৳৪৫০, বান্ডলে ৳৩৯৯। প্রতিটি নোটে দ্রুত নোট, প্রশ্ন, উত্তর, ব্যাখ্যা, রিভিশন ও মডেল টেস্ট পরিকল্পনা আছে।',
     lineEn: 'Three current recruitment notes together — BIAM Foundation Teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director. ৳450 separately, ৳399 as a bundle. Each note has quick notes, questions, answers, explanations, revision and a model-test plan.',
+  },
+  {
+    id: 'p35',
+    samplePath: '/samples/p35-sample.pdf',
+    nameEn: 'ACC Constable & Office Support Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p35-da06a6a3243190ae2805.pdf',
+    pdfFilename: 'ACC-Constable-Office-Note.pdf',
+    lineBn: 'দুর্নীতি দমন কমিশন কনস্টেবল ও অফিস সহায়ক নিয়োগ নোট (৪০টি পদ, আবেদন ২১ ডিসেম্বর ২০২৬ – ১৪ জানুয়ারি ২০২৭) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
+    lineEn: 'Anti-Corruption Commission constable & office support recruitment note (40 posts, applications 21 December 2026 – 14 January 2027) — Bangla, English, Math, General Knowledge and ICT — every question with answer and explanation, plus subject quick notes.',
+  },
+  {
+    id: 'p36',
+    samplePath: '/samples/p36-sample.pdf',
+    nameEn: 'Sadharan Bima Corporation Office Assistant Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p36-18ceeab69ec95a601742.pdf',
+    pdfFilename: 'SBC-Office-Assistant-Note.pdf',
+    lineBn: 'সাধারণ বীমা কর্পোরেশন অফিস সহকারী কাম-কম্পিউটার মুদ্রাক্ষরিক নিয়োগ নোট (১২২টি পদ, আবেদনের শেষ তারিখ ৫ জানুয়ারি ২০২৭) — বাংলা, English, গণিত, সাধারণ জ্ঞান, ICT ও অফিস টাইপিং — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Sadharan Bima Corporation office assistant-cum-computer typist recruitment note (122 posts, applications close 5 January 2027) — Bangla, English, Math, General Knowledge, ICT and office typing — every question with answer and explanation.',
   },
 ];
 
