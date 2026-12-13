@@ -82,8 +82,8 @@ const headerStyle: CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--line)',
   borderRadius: 16,
-  padding: '32px 24px 24px',
-  marginBottom: 24,
+  padding: '20px 20px 16px',
+  marginBottom: 16,
   boxShadow: 'var(--shadow-sm)',
 };
 
@@ -146,14 +146,14 @@ const stepsStyle: CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: 12,
-  margin: '20px 0 0',
-  padding: '16px 0 0',
+  margin: '12px 0 0',
+  padding: '10px 0 0',
   borderTop: '1px solid var(--line)',
 };
 
 const stepStyle: CSSProperties = {
-  flex: '1 1 150px',
-  minWidth: 150,
+  flex: '1 1 100px',
+  minWidth: 100,
   display: 'flex',
   alignItems: 'flex-start',
   gap: 8,
