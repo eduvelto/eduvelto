@@ -34,7 +34,7 @@ export function PrimeNumberCheckerTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${result.value} কি মৌলিক?`, en: `Is ${result.value} prime?` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.isPrime ? t({ bn: 'হ্যাঁ, মৌলিক', en: 'Yes, prime' }) : t({ bn: 'না, মৌলিক নয়', en: 'No, not prime' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.isPrime ? t({ bn: 'হ্যাঁ, মৌলিক', en: 'Yes, prime' }) : t({ bn: 'না, মৌলিক নয়', en: 'No, not prime' })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `আগের মৌলিক: ${result.prevPrime === null ? 'নেই (২-এর নিচে কোনো মৌলিক সংখ্যা নেই)' : result.prevPrime} • পরের মৌলিক: ${result.nextPrime}`, en: `Previous prime: ${result.prevPrime === null ? 'none (no prime below 2)' : result.prevPrime} • Next prime: ${result.nextPrime}` })}</p>
           </div>
           <Tiles items={[

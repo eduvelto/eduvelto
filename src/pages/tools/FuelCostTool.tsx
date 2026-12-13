@@ -107,7 +107,7 @@ export function FuelCostTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'প্রতি যাত্রায় খরচ', en: 'Cost per trip' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.costPerTrip)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.costPerTrip)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: ${distanceV} কিমি ÷ ${mileageV} কিমি/লিটার = ${result.litres} লিটার × ৳${priceV}`, en: `Formula: ${distanceV} km ÷ ${mileageV} km/L = ${result.litres} L × ৳${priceV}` })}</p>
           </div>
           <Tiles items={[

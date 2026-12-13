@@ -103,7 +103,7 @@ export function AreaCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${shapeName?.bn}ের ক্ষেত্রফল`, en: `Area of the ${shapeName?.en.toLowerCase()}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.area}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.area}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{result.formula}</p>
           </div>
           <ButtonRow><CopyButton text={`Area of ${shapeName?.en}: ${result.area}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>

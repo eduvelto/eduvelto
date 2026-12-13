@@ -161,7 +161,7 @@ export default function InstallPage() {
             </li>
             <li>{t({ bn: 'Install চাপলেই অ্যাপটি হোম স্ক্রিনে যোগ হবে।', en: 'Tap Install and the app appears on your home screen.' })}</li>
           </ol>
-          <p style={{ color: '#57616A' }}>
+          <p style={{ color: 'var(--muted)' }}>
             {t({
               bn: 'ইনস্টল বোতামটি না দেখালে পাতাটি রিফ্রেশ করে আবার দেখুন, অথবা Chrome আপডেট করুন।',
               en: 'If no install button appears, refresh the page or update Chrome.',

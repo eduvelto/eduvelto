@@ -391,7 +391,7 @@ export default function DictionaryVocabularyPage() {
                 <Link to={langUrl(dictionaryWordPath(card.word), lang)} style={{ fontWeight: 700, fontSize: 15 }}>
                   {card.word}
                 </Link>
-                {card.learned ? <span style={{ fontSize: 13, color: '#0a3d2c' }}>{t({ bn: '✓ শেখা', en: '✓ Learned' })}</span> : null}
+                {card.learned ? <span style={{ fontSize: 13, color: 'var(--brand-green)' }}>{t({ bn: '✓ শেখা', en: '✓ Learned' })}</span> : null}
                 {card.lists.map((l) => (
                   <span key={l} style={{ fontSize: 12, background: '#E6F2EC', borderRadius: 999, padding: '2px 8px' }}>{l}</span>
                 ))}

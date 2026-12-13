@@ -70,7 +70,7 @@ export function AutoLoanCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মাসিক কিস্তি', en: 'Monthly payment' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.monthlyPayment)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.monthlyPayment)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `মোট সুদ: ${fmtMoney(result.totalInterest)}`, en: `Total interest: ${fmtMoney(result.totalInterest)}` })}</p>
           </div>
           <Tiles items={[

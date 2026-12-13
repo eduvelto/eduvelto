@@ -89,7 +89,7 @@ export function TimeDurationTool() {
             <>
               <div style={resultStyle} role="status">
                 <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মোট সময়', en: 'Total time' })}</p>
-                <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatDuration(listParsed.total)}</p>
+                <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(listParsed.total)}</p>
               </div>
               <Tiles items={[
                 { labelBn: 'দশমিক ঘণ্টা', labelEn: 'Decimal hours', value: (listParsed.total / 3600000).toFixed(2) },
@@ -125,7 +125,7 @@ export function TimeDurationTool() {
           ) : (
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ব্যবধান', en: 'Duration' })}</p>
-              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatDuration(between.ms)}</p>
+              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(between.ms)}</p>
               <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `দশমিক ঘণ্টায়: ${(between.ms / 3600000).toFixed(2)} ঘণ্টা`, en: `In decimal hours: ${(between.ms / 3600000).toFixed(2)} hours` })}</p>
             </div>
           )}
@@ -148,7 +148,7 @@ export function TimeDurationTool() {
           ) : (
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মোট', en: 'Total' })}</p>
-              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatDuration(multiplied.ms)}</p>
+              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(multiplied.ms)}</p>
             </div>
           )}
         </>

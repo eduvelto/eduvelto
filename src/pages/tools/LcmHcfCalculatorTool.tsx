@@ -30,7 +30,7 @@ export function LcmHcfCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'লসাগু (LCM)', en: 'LCM' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.lcm}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.lcm}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `গসাগু (HCF): ${result.hcf}`, en: `HCF (GCD): ${result.hcf}` })}</p>
           </div>
           <Tiles items={[

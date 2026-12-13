@@ -153,7 +153,7 @@ export default function QuestionMakerLandingPage() {
         </p>
       </Card>
 
-      <p style={{ fontSize: 13, color: '#666' }}>
+      <p style={{ fontSize: 13, color: 'var(--muted)' }}>
         আরও দেখুন: <Link to="/jobs/bcs/practice/english">BCS ইংরেজি অনুশীলন</Link> •{' '}
         <Link to="/learn">ফ্রি পাঠ ও গাইড</Link>
       </p>

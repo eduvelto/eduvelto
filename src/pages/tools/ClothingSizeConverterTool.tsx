@@ -67,7 +67,7 @@ export function ClothingSizeConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${gender === 'men' ? 'পুরুষদের' : 'নারীদের'} সাইজ ${size}`, en: `${gender === 'men' ? "Men's" : "Women's"} size ${size}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{row.label} · US {row.us} · UK {row.uk} · EU {row.eu}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{row.label} · US {row.us} · UK {row.uk} · EU {row.eu}</p>
           </div>
           <Tiles items={[
             { labelBn: 'লেটার সাইজ', labelEn: 'Letter size', value: row.label },

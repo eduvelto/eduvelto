@@ -30,7 +30,7 @@ export function StandardDeviationCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'পরিমিত ব্যবধান (সমগ্রক)', en: 'Standard deviation (population)' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.populationSd}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.populationSd}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `নমুনা পরিমিত ব্যবধান: ${result.sampleSd === null ? '— (অন্তত ২টি মান দরকার)' : result.sampleSd}`, en: `Sample standard deviation: ${result.sampleSd === null ? '— (needs at least 2 values)' : result.sampleSd}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `গড়: ${result.mean} • সংখ্যার পরিমাণ: ${result.count}`, en: `Mean: ${result.mean} • Count: ${result.count}` })}</p>
           </div>

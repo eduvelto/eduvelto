@@ -221,7 +221,7 @@ export default function BottomNav(props: { bottomOffsetPx: number }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h2 style={{ fontSize: '1.05rem', margin: 0, color: 'var(--forest)' }}>
+              <h2 style={{ fontSize: '1.05rem', margin: 0, color: 'var(--heading)' }}>
                 {sheet === 'more' ? t({ bn: 'বেশি কিছু', en: 'More' }) : t({ bn: 'মেনু', en: 'Menu' })}
               </h2>
               <button type="button" className="ev-btn ev-btn-sm" onClick={closeSheet}>
@@ -267,7 +267,7 @@ export default function BottomNav(props: { bottomOffsetPx: number }) {
               <div style={{ marginTop: 12 }}>
                 {MENU_SECTIONS.map((section) => (
                   <div key={section.titleBn} style={{ marginBottom: 14 }}>
-                    <div style={{ fontWeight: 700, color: 'var(--forest)', marginBottom: 4 }}>
+                    <div style={{ fontWeight: 700, color: 'var(--heading)', marginBottom: 4 }}>
                       {t({ bn: section.titleBn, en: section.titleEn })}
                     </div>
                     {section.links.map((link) => (

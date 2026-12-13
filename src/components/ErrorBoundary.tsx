@@ -124,7 +124,7 @@ export function ErrorFallback({ onRetry }: { onRetry: () => void }) {
             alignItems: 'center',
             borderRadius: 6,
             background: '#fff',
-            color: '#142b3b',
+            color: 'var(--heading)',
             fontWeight: 600,
             textDecoration: 'none',
             border: '1px solid #cbd5dd',

@@ -173,7 +173,7 @@ export default function QuizPage() {
                     border: selected[q.n] === o.letter ? '2px solid #0A1F44' : '1px solid #C9D2E0',
                     borderRadius: 10,
                     cursor: 'pointer',
-                    background: selected[q.n] === o.letter ? '#E8EFFA' : '#fff',
+                    background: selected[q.n] === o.letter ? 'var(--hover)' : 'var(--card)',
                   }}
                 >
                   <input

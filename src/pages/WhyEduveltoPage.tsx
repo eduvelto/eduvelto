@@ -56,7 +56,7 @@ export default function WhyEduveltoPage() {
           <Link to="/jobs" style={{ fontWeight: 700, color: NAVY }}>
             {t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}
           </Link>
-          <p style={{ margin: '6px 0 0', color: '#5A6478', fontSize: 14 }}>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA পরীক্ষার প্রস্তুতির কাঠামো তৈরি। বিষয়ভিত্তিক MCQ অনুশীলন ও মক টেস্টের কাজ চলছে।',
               en: 'Preparation structure ready for BCS, Bank, Primary Teacher and NTRCA exams. Subject-wise MCQ practice and mock tests are being built.',
@@ -67,7 +67,7 @@ export default function WhyEduveltoPage() {
           <Link to="/admissions" style={{ fontWeight: 700, color: NAVY }}>
             {t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}
           </Link>
-          <p style={{ margin: '6px 0 0', color: '#5A6478', fontSize: 14 }}>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: 'জাতীয় বিশ্ববিদ্যালয় অনার্স ১ম বর্ষ ভর্তি পরীক্ষার প্রস্তুতি — বাংলা, ইংরেজি, সাধারণ জ্ঞান ও গ্রুপভিত্তিক MCQ।',
               en: 'National University Honours 1st year admission preparation — Bangla, English, General Knowledge and group-wise MCQs.',
@@ -78,7 +78,7 @@ export default function WhyEduveltoPage() {
           <Link to="/library" style={{ fontWeight: 700, color: NAVY }}>
             {t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Digital Library' })}
           </Link>
-          <p style={{ margin: '6px 0 0', color: '#5A6478', fontSize: 14 }}>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: '৬০০-র বেশি বই, পাঠ ও প্রশ্নোত্তর — এখনই পড়া যায়, বিনামূল্যে।',
               en: '600+ books, lessons and Q&A — available to read now, free.',
@@ -89,7 +89,7 @@ export default function WhyEduveltoPage() {
           <Link to="/exam" style={{ fontWeight: 700, color: NAVY }}>
             {t({ bn: 'বিনামূল্যে MCQ পরীক্ষা', en: 'Free MCQ Exams' })}
           </Link>
-          <p style={{ margin: '6px 0 0', color: '#5A6478', fontSize: 14 }}>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: 'Eduvelto-র সব পরীক্ষা শুধু MCQ — কোনো লিখিত পরীক্ষা নেই। পরীক্ষা দিতে লগইন করতে হয়, ফলাফল সঙ্গে সঙ্গে দেখা যায়।',
               en: 'Every Eduvelto exam is MCQ only — no written exams. Sign in to take an exam and see your result right away.',

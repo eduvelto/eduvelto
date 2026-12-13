@@ -137,7 +137,7 @@ export function FaviconGeneratorTool() {
             {pngUrls.map((p) => (
               <span key={p.size} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid var(--line)', borderRadius: 8, padding: '6px 8px', background: 'var(--surface)' }}>
                 <img src={p.url} alt={`${p.size}px favicon`} width={Math.min(32, p.size)} height={Math.min(32, p.size)} />
-                <a href={p.url} download={`favicon-${p.size}.png`} style={{ color: 'var(--teal-deep)', fontWeight: 600 }}>{p.size}px PNG</a>
+                <a href={p.url} download={`favicon-${p.size}.png`} style={{ color: 'var(--teal-text)', fontWeight: 600 }}>{p.size}px PNG</a>
               </span>
             ))}
           </div>

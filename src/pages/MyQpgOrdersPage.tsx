@@ -112,7 +112,7 @@ export default function MyQpgOrdersPage() {
                     {' — '}
                     {PRO_STATUS_BN[o.status]}
                   </p>
-                  <p style={{ fontSize: 12, color: '#666', margin: 0 }}>
+                  <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>
                     TrxID: {o.trxId} · শেষ ৩ সংখ্যা: {o.senderLast3} · জমা: {new Date(o.createdAt).toLocaleDateString('bn-BD')}
                     {o.status === 'rejected' && o.decisionNote ? ` · কারণ: ${o.decisionNote}` : ''}
                     {o.status === 'approved' && o.proEnd ? ` · মেয়াদ: ${new Date(o.proEnd).toLocaleDateString('bn-BD')}` : ''}
@@ -139,7 +139,7 @@ export default function MyQpgOrdersPage() {
                     {o.examTitle || `${o.className} — ${o.subject}`} — ৳{o.priceBdt} —{' '}
                     {QPG_CUSTOM_ORDER_STATUSES.find((s) => s.id === o.status)?.nameBn ?? o.status}
                   </p>
-                  <p style={{ fontSize: 12, color: '#666', margin: 0 }}>
+                  <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>
                     মোট নম্বর: {o.totalMarks} · প্রয়োজন: {o.dateNeeded} · জমা:{' '}
                     {new Date(o.submittedAt).toLocaleDateString('bn-BD')}
                     {o.status === 'delivered' && o.deliveredAt ? ` · ডেলিভারি: ${new Date(o.deliveredAt).toLocaleDateString('bn-BD')}` : ''}

@@ -93,7 +93,7 @@ function DownloadButton(props: { config: AppVersionConfig | null; label: string 
     borderRadius: 8,
     border: 'none',
     background: '#D9A441',
-    color: '#142B3B',
+    color: 'var(--heading)',
     cursor: 'pointer',
     textDecoration: 'none',
   };
@@ -148,7 +148,7 @@ export function AppVersionBlockedScreen(props: { config: AppVersionConfig | null
           maxWidth: 560,
           width: '100%',
           background: '#F4F1E9',
-          color: '#142B3B',
+          color: 'var(--heading)',
           borderRadius: 12,
           padding: '32px 24px',
           textAlign: 'center',
@@ -182,7 +182,7 @@ export function AppVersionBlockedScreen(props: { config: AppVersionConfig | null
             {config.releaseNotes}
           </p>
         ) : null}
-        <p style={{ fontSize: 14, color: '#57616A', margin: '0 0 20px' }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 20px' }}>
           {t({ bn: 'আপনার ভার্সন:', en: 'Your version:' })} {APP_VERSION}
           {config ? ` · ${t({ bn: 'সর্বশেষ ভার্সন:', en: 'Latest version:' })} ${config.latestVersion}` : ''}
         </p>
@@ -192,7 +192,7 @@ export function AppVersionBlockedScreen(props: { config: AppVersionConfig | null
               {t({ bn: 'নতুন ভার্সনের ডাউনলোড লিঙ্ক এখনো দেওয়া হয়নি — Eduvelto-র অফিসিয়াল চ্যানেল থেকে নতুন APK পাওয়া যাবে।', en: "The download link for the new version has not been shared yet — the new APK will be available from Eduvelto's official channels." })}
             </p>
             <p style={{ fontSize: 15, margin: '0 0 20px' }}>
-              <Link to="/login" style={{ color: '#142B3B', fontWeight: 700 }}>
+              <Link to="/login" style={{ color: 'var(--heading)', fontWeight: 700 }}>
                 {t({ bn: 'লগইন করুন →', en: 'Log in →' })}
               </Link>
             </p>
@@ -200,7 +200,7 @@ export function AppVersionBlockedScreen(props: { config: AppVersionConfig | null
         ) : (
           <DownloadButton config={config} label={t({ bn: 'নতুন ভার্সন ডাউনলোড করুন', en: 'Download the new version' })} />
         )}
-        <p style={{ fontSize: 13, color: '#57616A', margin: '16px 0 0', lineHeight: 1.7 }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: '16px 0 0', lineHeight: 1.7 }}>
           {inApp
             ? t({ bn: 'আপনি Eduvelto Android অ্যাপ ব্যবহার করছেন।', en: 'You are using the Eduvelto Android app.' })
             : t({ bn: 'ব্রাউজারে নতুন ভার্সন মানেই নতুন PWA (ফোনে Add to Home Screen করা অ্যাপ)।', en: 'In a browser, a new version means a new PWA (the app you add to your home screen).' })}
@@ -223,7 +223,7 @@ export function AppVersionUpdateBar(props: { config: AppVersionConfig | null }) 
       style={{
         background: '#FFF6D6',
         borderBottom: '2px solid #D9A441',
-        color: '#142B3B',
+        color: 'var(--heading)',
         padding: '10px 16px',
         display: 'flex',
         flexWrap: 'wrap',
@@ -236,7 +236,7 @@ export function AppVersionUpdateBar(props: { config: AppVersionConfig | null }) 
       <span style={{ fontWeight: 700 }}>
         {t({ bn: `নতুন ভার্সন এসেছে (v${config.latestVersion}) — আপনার ভার্সন v${APP_VERSION}।`, en: `A new version is available (v${config.latestVersion}) — your version is v${APP_VERSION}.` })}
       </span>
-      <Link to="/install" style={{ color: '#142B3B', fontWeight: 700 }}>
+      <Link to="/install" style={{ color: 'var(--heading)', fontWeight: 700 }}>
         {t({ bn: 'আপডেট করুন →', en: 'Update →' })}
       </Link>
       <Button variant="ghost" size="sm" onClick={() => setDismissed(true)} aria-label={t({ bn: 'বন্ধ করুন', en: 'Close' })}>

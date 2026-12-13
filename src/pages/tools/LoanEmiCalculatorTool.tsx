@@ -61,7 +61,7 @@ export function LoanEmiCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মাসিক কিস্তি (EMI)', en: 'Monthly EMI' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.emi)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.emi)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: 'সূত্র: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1); এখানে r = মাসিক সুদের হার, n = মাসের সংখ্যা।', en: 'Formula: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r = monthly rate, n = number of months.' })}</p>
           </div>
           <Tiles items={[

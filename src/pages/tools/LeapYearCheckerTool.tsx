@@ -51,7 +51,7 @@ export function LeapYearCheckerTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${y} সাল`, en: `Year ${y}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{leap ? t({ bn: 'অধিবর্ষ — ৩৬৬ দিন', en: 'Leap year — 366 days' }) : t({ bn: 'অধিবর্ষ নয় — ৩৬৫ দিন', en: 'Not a leap year — 365 days' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{leap ? t({ bn: 'অধিবর্ষ — ৩৬৬ দিন', en: 'Leap year — 366 days' }) : t({ bn: 'অধিবর্ষ নয় — ৩৬৫ দিন', en: 'Not a leap year — 365 days' })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>
               {reason === 'leap'
                 ? (y % 400 === 0

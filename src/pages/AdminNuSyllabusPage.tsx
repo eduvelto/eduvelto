@@ -102,13 +102,13 @@ export default function AdminNuSyllabusPage() {
 
   return (
     <PageShell titleBn="NU পাঠ্যসূচি — সীড ডকুমেন্ট" titleEn="NU syllabus — seed documents" wide>
-      <p style={{ color: '#444', lineHeight: 1.8 }}>
+      <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>
         {t({
           bn: 'জাতীয় বিশ্ববিদ্যালয় ভর্তির পাঠ্যসূচি — বিষয়, অধ্যায়, টপিক ও পাঠ — Firestore ডকুমেন্ট হিসেবে। শুধু Owner/Admin প্রয়োগ করতে পারেন। প্রয়োগের আগে সব ডকুমেন্ট যাচাই করা হয়; প্রয়োগের পরে প্রতিটি ডকুমেন্ট পড়ে সীডের সঙ্গে মিলিয়ে দেখা হয়; প্রতিটি প্রয়োগ অডিট লগে লেখা হয়। সব ডকুমেন্ট খসড়া (draft) — শিক্ষক যাচাই ছাড়া কিছুই প্রকাশিত নয়।',
           en: 'The National University admission syllabus — subjects, chapters, topics and lessons — as Firestore documents. Only Owner/Admin can apply them. Every document is validated before applying; after applying, each document is read back and compared to the seed; every application is written to the audit log. All documents are drafts — nothing is published without teacher verification.',
         })}
       </p>
-      <p style={{ color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+      <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
         {t({
           bn: 'সতর্কতা: সীড প্রয়োগ করলেই বিষয়/টপিক পাতার পড়ার পথ Firestore-এ বদলে যায় না — পাতাগুলো এখনো যাচাইকৃত পাঠ্যসূচি কোড থেকে দেখায়। পড়ার পথ বদলানো পরের ধাপের আলাদা সিদ্ধান্ত।',
           en: 'Note: applying the seed does not switch the subject/topic pages’ read path to Firestore — the pages still show the verified syllabus from code. Switching the read path is a separate later decision.',
@@ -127,7 +127,7 @@ export default function AdminNuSyllabusPage() {
           {t({ bn: `সীড ডকুমেন্ট — ${seeds.length}টি`, en: `Seed documents — ${seeds.length}` })}
           {rows ? ` · ${matched}/${seeds.length} ${t({ bn: 'মিলেছে', en: 'match' })}` : ''}
         </h3>
-        <p style={{ color: '#57616A', fontSize: 14, lineHeight: 1.8, marginTop: 0 }}>
+        <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.8, marginTop: 0 }}>
           {COLLECTIONS.map((c) => {
             const total = seeds.filter((s) => s.collection === c).length;
             const ok = rows?.filter((r) => r.collection === c && r.status === 'matches').length ?? 0;
@@ -201,7 +201,7 @@ export default function AdminNuSyllabusPage() {
           {t({ bn: 'স্থিতি আবার পড়ুন', en: 'Re-read status' })}
         </button>
       </p>
-      <p style={{ color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+      <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
         {t({
           bn: 'প্রয়োগের আগে সব ডকুমেন্ট যাচাই করা হয় — একটিও ভুল হলে কিছুই লেখা হয় না। লেখা ডকুমেন্ট কখনো মোছা যায় না (নিয়মে delete নিষিদ্ধ) — ভুল হলে নতুন সংস্করণে সংশোধন করতে হয়।',
           en: 'All documents are validated before applying — if even one is wrong, nothing is written. Written documents can never be deleted (delete is forbidden in the rules) — a mistake is fixed in a new version.',

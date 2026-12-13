@@ -28,7 +28,7 @@ export default function WhatsappRedirectPage() {
   return (
     <main style={{ maxWidth: 560, margin: '0 auto', padding: '48px 16px', textAlign: 'center' }}>
       <h1 style={{ fontSize: 20 }}>WhatsApp-এ যাওয়া হচ্ছে…</h1>
-      <p style={{ fontSize: 14, color: '#555' }}>
+      <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>
         স্বয়ংক্রিয়ভাবে না গেলে নিচের লিংকে চাপুন — পেমেন্টের পর TrxID + পাঠানো bKash/Nagad নম্বরের শেষ ৩
         সংখ্যা পাঠাবেন।
       </p>

@@ -149,7 +149,7 @@ export default function NuGroupPage(props: { group: NuGroupSlug }) {
           </Card>
         ))}
       </div>
-      <p style={{ marginTop: 16, color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+      <p style={{ marginTop: 16, color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
         {t({
           bn: 'বিষয়ে চাপ দিলে অধ্যায় ও টপিকের তালিকা দেখতে পাবেন — তালিকাটি HSC পাঠ্যবই থেকে নেওয়া। এটি NU-র অফিসিয়াল সিলেবাস নয়।',
           en: 'Tap a subject to see its chapter and topic list — taken from the HSC textbooks. It is not NU’s official syllabus.',

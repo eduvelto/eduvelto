@@ -66,7 +66,7 @@ export function TriangleCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সমাধান করা ত্রিভুজ', en: 'Solved triangle' })}</p>
-            <p style={{ margin: 0, fontSize: '1.4rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{t({ bn: `বাহু: a=${result.a}, b=${result.b}, c=${result.c}`, en: `Sides: a=${result.a}, b=${result.b}, c=${result.c}` })}</p>
+            <p style={{ margin: 0, fontSize: '1.4rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: `বাহু: a=${result.a}, b=${result.b}, c=${result.c}`, en: `Sides: a=${result.a}, b=${result.b}, c=${result.c}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `কোণ: A=${result.A}°, B=${result.B}°, C=${result.C}°`, en: `Angles: A=${result.A}°, B=${result.B}°, C=${result.C}°` })}</p>
           </div>
           <Tiles items={[

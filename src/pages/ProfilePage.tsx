@@ -493,12 +493,12 @@ export default function ProfilePage() {
         <dd style={{ margin: 0 }}>{profile.email}</dd>
         <dt style={{ color: 'var(--ink-soft)' }}>{t(p.role)}</dt>
         <dd style={{ margin: 0 }}>{profile.role === 'student' ? t(d.roleStudent) : profile.role === 'teacher' ? t(d.roleTeacher) : profile.role === 'parent' ? t(d.roleGuardian) : profile.role}</dd>
-        <dt style={{ color: '#555' }}>{t(d.publicId)}</dt>
+        <dt style={{ color: 'var(--ink-soft)' }}>{t(d.publicId)}</dt>
         <dd style={{ margin: 0 }}>
           {typeof profile.publicIdNumber === 'number' ? (
             <code>{formatPublicId(profile.publicIdNumber)}</code>
           ) : (
-            <span style={{ color: '#555' }}>{t(d.publicIdPending)}</span>
+            <span style={{ color: 'var(--ink-soft)' }}>{t(d.publicIdPending)}</span>
           )}
         </dd>
         <dt style={{ color: 'var(--ink-soft)' }}>Eduvelto ID</dt>

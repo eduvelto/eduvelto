@@ -62,20 +62,20 @@ export default function VerifyCertificatePage() {
         <p style={{ margin: '0 0 4px', fontSize: 13, letterSpacing: 2, color: '#8A6D1B', fontWeight: 700 }}>
           EDUVELTO
         </p>
-        <h2 style={{ fontSize: 26, margin: '0 0 6px', color: '#0A1F44' }}>
+        <h2 style={{ fontSize: 26, margin: '0 0 6px', color: 'var(--heading)' }}>
           {t({ bn: 'সার্টিফিকেট', en: 'Certificate' })}
         </h2>
         <div style={{ width: 72, margin: '0 auto 16px', borderTop: '2px solid #C9A227' }} />
         <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>
           {t({ bn: 'এই সার্টিফিকেটটি দেওয়া হয়েছে', en: 'This certificate was presented to' })}
         </p>
-        <p style={{ margin: '0 0 8px', fontSize: 30, fontWeight: 700, color: '#0A1F44' }}>
+        <p style={{ margin: '0 0 8px', fontSize: 30, fontWeight: 700, color: 'var(--heading)' }}>
           {payload.n}
         </p>
         <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>
           {t({ bn: 'সফলভাবে সম্পন্ন করেছেন', en: 'for successfully completing' })}
         </p>
-        <p style={{ margin: '0 0 14px', fontSize: 18, fontWeight: 700, color: '#0A1F44' }}>
+        <p style={{ margin: '0 0 14px', fontSize: 18, fontWeight: 700, color: 'var(--heading)' }}>
           {payload.q}
         </p>
         {payload.s !== undefined ? (

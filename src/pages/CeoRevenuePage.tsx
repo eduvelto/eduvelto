@@ -49,7 +49,7 @@ export default function CeoRevenuePage() {
         <div style={{ color: '#68747B', fontSize: 14 }}>
           {t({ bn: 'মোট আয়', en: 'Total Revenue' })}
         </div>
-        <div style={{ fontSize: 36, fontWeight: 800, color: '#142B3B', lineHeight: 1.2 }}>
+        <div style={{ fontSize: 36, fontWeight: 800, color: 'var(--heading)', lineHeight: 1.2 }}>
           {lang === 'bn' ? '৳০' : '৳0'}
         </div>
         <p style={{ margin: '8px 0 0', color: '#68747B', fontSize: 14 }}>

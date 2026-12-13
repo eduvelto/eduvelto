@@ -91,7 +91,7 @@ export function ProfitMarginTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'লাভ', en: 'Profit' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(forward.profit)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(forward.profit)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: লাভ = বিক্রয় − ক্রয় = ${sellingV} − ${costV}`, en: `Formula: profit = selling − cost = ${sellingV} − ${costV}` })}</p>
           </div>
           <Tiles items={[
@@ -104,14 +104,14 @@ export function ProfitMarginTool() {
       {mode === 'cost-margin' && sellingFromMargin !== null ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'বিক্রয়মূল্য হতে হবে', en: 'Selling price should be' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(sellingFromMargin)}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(sellingFromMargin)}</p>
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: বিক্রয় = ক্রয় ÷ (১ − মার্জিন%) = ${costV} ÷ (১ − ${marginV}%)`, en: `Formula: selling = cost ÷ (1 − margin%) = ${costV} ÷ (1 − ${marginV}%)` })}</p>
         </div>
       ) : null}
       {mode === 'selling-margin' && costFromMargin !== null ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ক্রয়মূল্য হতে হবে', en: 'Cost price should be' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(costFromMargin)}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(costFromMargin)}</p>
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: ক্রয় = বিক্রয় × (১ − মার্জিন%) = ${sellingV} × (১ − ${marginV}%)`, en: `Formula: cost = selling × (1 − margin%) = ${sellingV} × (1 − ${marginV}%)` })}</p>
         </div>
       ) : null}

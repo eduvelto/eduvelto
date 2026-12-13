@@ -67,7 +67,7 @@ export function AspectRatioCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'অ্যাসপেক্ট রেশিও', en: 'Aspect ratio' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{ratio.w}:{ratio.h}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{ratio.w}:{ratio.h}</p>
           </div>
           <Tiles items={[
             { labelBn: 'দশমিকে', labelEn: 'As a decimal', value: (ratio.w / ratio.h).toFixed(4) },
@@ -102,7 +102,7 @@ export function AspectRatioCalculatorTool() {
         {missing !== null ? (
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: knownIsWidth ? 'উচ্চতা হবে' : 'প্রস্থ হবে', en: knownIsWidth ? 'Height will be' : 'Width will be' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatConverted(missing)} px</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatConverted(missing)} px</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `${k} px × ${rw}:${rh} রেশিওতে`, en: `${k} px at a ${rw}:${rh} ratio` })}</p>
           </div>
         ) : (

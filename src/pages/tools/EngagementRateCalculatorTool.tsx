@@ -61,7 +61,7 @@ export function EngagementRateCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'এনগেজমেন্ট রেট', en: 'Engagement rate' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.ratePercent.toFixed(2)}%</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.ratePercent.toFixed(2)}%</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: এনগেজমেন্ট রেট = ইন্টারঅ্যাকশন ÷ ${baseType === 'reach' ? 'রিচ' : 'ফলোয়ার'} × ১০০`, en: `Formula: engagement rate = interactions ÷ ${baseType} × 100` })}</p>
           </div>
           <Tiles items={[

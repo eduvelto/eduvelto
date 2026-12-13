@@ -59,7 +59,7 @@ export function WorkingDaysCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'কর্মদিবস', en: 'Working days' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.workingDays}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.workingDays}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `মোট দিন: ${result.totalDays}`, en: `Total days: ${result.totalDays}` })}</p>
           </div>
           <Tiles items={[

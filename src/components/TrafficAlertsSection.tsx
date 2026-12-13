@@ -115,7 +115,7 @@ function metricRow(m: MetricStatus, lang: string): React.ReactNode {
       <td style={{ textAlign: 'right' }}>{quota}</td>
       <td style={{ textAlign: 'right' }}>{percent}</td>
       <td style={levelStyle(m.level)}>{lang === 'bn' ? level.bn : level.en}</td>
-      <td style={{ fontSize: 13, color: '#57616A' }}>
+      <td style={{ fontSize: 13, color: 'var(--muted)' }}>
         {source}
         {m.source === 'console-only' ? ` — ${m.consolePath}` : ''}
       </td>
@@ -302,7 +302,7 @@ export default function TrafficAlertsSection() {
           <tbody>
             {evaluation === null ? (
               <tr>
-                <td colSpan={6} style={{ padding: 12, color: '#57616A' }}>
+                <td colSpan={6} style={{ padding: 12, color: 'var(--muted)' }}>
                   {t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}
                 </td>
               </tr>

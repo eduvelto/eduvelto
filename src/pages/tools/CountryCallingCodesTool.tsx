@@ -24,7 +24,7 @@ export function CountryCallingCodesTool() {
       <div>
         {results.map((c) => (
           <div key={`${c.nameEn}-${c.code}`} style={rowStyle}>
-            <span style={{ fontWeight: 800, minWidth: 64, color: 'var(--teal-deep)' }}>{c.code}</span>
+            <span style={{ fontWeight: 800, minWidth: 64, color: 'var(--teal-text)' }}>{c.code}</span>
             <span style={{ flex: 1, fontSize: 15 }}>{c.nameEn}</span>
             <CopyButton text={c.code} labelBn="কোড কপি" labelEn="Copy code" />
           </div>

@@ -85,7 +85,7 @@ export const headlineStyle: CSSProperties = {
   fontFamily: 'var(--font-head)',
   fontSize: '2.5rem',
   lineHeight: 1.15,
-  color: 'var(--teal-deep)',
+  color: 'var(--teal-text)',
   margin: '4px 0 0',
 };
 

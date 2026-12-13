@@ -73,7 +73,7 @@ export function ShoeSizeConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${gender === 'men' ? 'পুরুষদের' : 'নারীদের'} ${size} (${from.toUpperCase()})`, en: `${gender === 'men' ? "Men's" : "Women's"} ${size} (${from.toUpperCase()})` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{t({ bn: `EU ${row.eu} · UK ${row.uk} · JP ${row.jp}`, en: `EU ${row.eu} · UK ${row.uk} · JP ${row.jp}` })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: `EU ${row.eu} · UK ${row.uk} · JP ${row.jp}`, en: `EU ${row.eu} · UK ${row.uk} · JP ${row.jp}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `পায়ের আনুমানিক দৈর্ঘ্য ${row.cm} সেমি`, en: `Approximate foot length ${row.cm} cm` })}</p>
           </div>
           <Tiles items={[

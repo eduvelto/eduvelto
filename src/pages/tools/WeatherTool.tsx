@@ -102,7 +102,7 @@ export function WeatherTool() {
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>
               {weather.place.name}{weather.place.country ? `, ${weather.place.country}` : ''}
             </p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>
               {Math.round(weather.temperature)}°C
             </p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: desc?.bn ?? '', en: desc?.en ?? '' })}</p>

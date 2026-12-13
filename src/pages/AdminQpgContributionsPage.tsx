@@ -95,7 +95,7 @@ export default function AdminQpgContributionsPage() {
     <div className="ev-qpg-theme" style={{ padding: '4px 0' }}>
       <AdminBackLink />
       <h1 style={{ fontSize: 22, margin: '8px 0 4px' }}>প্রশ্নপত্র জেনারেটর — অবদান পর্যালোচনা</h1>
-      <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 12px' }}>
         জমা দেওয়া প্রশ্ন যাচাই করুন — উত্তর সঠিক কি না, বইয়ের লেখা হুবহু কপি কি না, বোর্ড-প্রশ্ন দাবির উৎস
         আছে কি না। অনুমোদন মানে প্রশ্নটি অনুশীলন পুলে যাওয়ার যোগ্য — পুলে লেখা আলাদা ধাপে (অবদানকারীর
         নামসহ) করতে হবে।
@@ -128,13 +128,13 @@ export default function AdminQpgContributionsPage() {
                 <p style={{ fontSize: 13, margin: '0 0 8px' }}>মডেল উত্তর: {String(r.correctAnswer)}</p>
               )}
               <p style={{ fontSize: 13, margin: '0 0 4px' }}>ব্যাখ্যা: {r.explanation}</p>
-              <p style={{ fontSize: 12, color: '#666', margin: '0 0 4px' }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 4px' }}>
                 {r.contributorName}
                 {r.institution ? ` (${r.institution})` : ''} · {r.stream === 'madrasah' ? 'মাদ্রাসা' : 'সাধারণ'} ·{' '}
                 {r.classId} · {r.subjectId} · {r.chapterId} · টপিক: {r.topic} · {r.type} · {r.difficulty}
                 {r.source ? ` · উৎস: ${r.source}` : ''}
               </p>
-              <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
                 জমা: {new Date(r.createdAt).toLocaleString('bn-BD')}
                 {r.ownWordingConfirmed ? ' · নিজের ভাষায় লেখা (নিশ্চিত)' : ' · নিজের ভাষার নিশ্চয়তা নেই!'}
               </p>

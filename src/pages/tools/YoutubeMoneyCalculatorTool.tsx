@@ -55,7 +55,7 @@ export function YoutubeMoneyCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'আনুমানিক আয়', en: 'Estimated earnings' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.estimatedEarnings)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.estimatedEarnings)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: আয় = ভিউ ÷ ১,০০০ × আরপিএম`, en: 'Formula: earnings = views ÷ 1,000 × RPM' })}</p>
           </div>
           <Tiles items={[

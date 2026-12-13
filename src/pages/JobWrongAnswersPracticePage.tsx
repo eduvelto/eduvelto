@@ -522,7 +522,7 @@ export default function JobWrongAnswersPracticePage() {
                           : selected
                             ? '2px solid #0A1F44'
                             : '1px solid #C9D2E0',
-                      background: showCorrect ? '#E6F4F2' : showWrong ? '#FDECEC' : selected ? '#E8EFFA' : '#fff',
+                      background: showCorrect ? 'var(--ok-teal-bg)' : showWrong ? 'var(--error-bg)' : selected ? 'var(--hover)' : 'var(--card)',
                       borderRadius: 10,
                       padding: '12px 14px',
                       cursor: 'pointer',
@@ -598,7 +598,7 @@ export default function JobWrongAnswersPracticePage() {
             <button
               type="button"
               onClick={() => void exitWithoutSubmitting()}
-              style={{ background: 'none', border: 'none', color: 'var(--teal)', fontWeight: 600, cursor: 'pointer', padding: 0, fontSize: 13 }}
+              style={{ background: 'none', border: 'none', color: 'var(--teal-text)', fontWeight: 600, cursor: 'pointer', padding: 0, fontSize: 13 }}
             >
               {t({ bn: '← বেরিয়ে যান (সেশনটি বাতিল হবে)', en: '← Leave (the session will be abandoned)' })}
             </button>
@@ -631,7 +631,7 @@ export default function JobWrongAnswersPracticePage() {
                       height: 44,
                       borderRadius: 8,
                       border: isCurrent ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                      background: answered ? (correct ? '#E6F4F2' : '#FDECEC') : '#fff',
+                      background: answered ? (correct ? 'var(--ok-teal-bg)' : 'var(--error-bg)') : 'var(--card)',
                       color: answered ? (correct ? CORRECT : WRONG) : 'var(--heading)',
                       fontWeight: 700,
                       cursor: 'pointer',

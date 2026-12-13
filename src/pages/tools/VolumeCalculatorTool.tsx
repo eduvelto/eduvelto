@@ -75,7 +75,7 @@ export function VolumeCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${shapeName?.bn}ের আয়তন`, en: `Volume of the ${shapeName?.en.toLowerCase()}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.volume}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.volume}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{result.formula}</p>
           </div>
           <Tiles items={[{ labelBn: 'আয়তন', labelEn: 'Volume', value: `${result.volume}` }]} />

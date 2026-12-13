@@ -87,7 +87,7 @@ export function ResultsHubTool() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontSize: 16, fontWeight: 700, color: 'var(--teal-deep)' }}
+              style={{ fontSize: 16, fontWeight: 700, color: 'var(--teal-text)' }}
             >
               {lang === 'bn' ? link.nameBn : link.nameEn}
             </a>

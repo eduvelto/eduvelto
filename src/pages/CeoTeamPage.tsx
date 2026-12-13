@@ -46,7 +46,7 @@ export default function CeoTeamPage() {
           <div style={{ fontSize: 14, color: '#68747B' }}>
             {t({ bn: 'মোট টিম সদস্য', en: 'Total Team Members' })}
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: '#142B3B', lineHeight: 1.1 }}>1</div>
+          <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--heading)', lineHeight: 1.1 }}>1</div>
           <div style={{ fontSize: 13, color: '#68747B' }}>
             {t({ bn: 'শুধু মালিক — টিম সিস্টেম এখনো চালু হয়নি', en: 'Owner only — the team system is not live yet' })}
           </div>
@@ -79,7 +79,7 @@ export default function CeoTeamPage() {
               <strong>{profile?.displayName || 'Ali Hasan Mohammed Mizan'}</strong>
               <span className="ev-ceo-list-sub">{t({ bn: 'মালিক', en: 'Owner' })}</span>
             </span>
-            <span style={{ color: '#12766E', fontWeight: 700, fontSize: 14 }}>
+            <span style={{ color: 'var(--teal-text)', fontWeight: 700, fontSize: 14 }}>
               {t({ bn: '● সক্রিয়', en: '● Active' })}
             </span>
           </div>

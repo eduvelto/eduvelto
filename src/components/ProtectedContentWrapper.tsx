@@ -183,7 +183,7 @@ export function ProtectedContentWrapper(props: {
           প্রিভিউ লুকানো আছে — উইন্ডোতে ফিরে আসলে আবার দেখা যাবে।
         </div>
       ) : null}
-      <p className="qpg-protected-note" style={{ fontSize: 12, color: '#666', margin: '8px 10px', userSelect: 'none' }}>
+      <p className="qpg-protected-note" style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 10px', userSelect: 'none' }}>
         প্রিভিউ সুরক্ষিত — পুরো পেপার দেখা যায়। স্ক্রিনশট পুরোপুরি আটকানো যায় না
         (অপারেটিং সিস্টেম ও মোবাইল ক্যামেরা কোনো ওয়েবসাইট আটকাতে পারে না); তাই প্রিভিউয়ে জলছাপ দেওয়া থাকে।
       </p>

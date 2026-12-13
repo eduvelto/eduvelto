@@ -43,7 +43,7 @@ export function LogarithmCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `log ভিত্তি ${base}`, en: `log base ${base}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>log<sub>{base}</sub>({value}) = {result.log}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>log<sub>{base}</sub>({value}) = {result.log}</p>
           </div>
           <Tiles items={[
             { labelBn: 'স্বাভাবিক লগ (ln)', labelEn: 'Natural log (ln)', value: `${result.ln}` },

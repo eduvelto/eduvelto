@@ -64,7 +64,7 @@ export function PxToRemConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: mode === 'px-to-rem' ? 'rem-এ মান' : 'px-এ মান', en: mode === 'px-to-rem' ? 'Value in rem' : 'Value in px' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatConverted(result)}{mode === 'px-to-rem' ? ' rem' : ' px'}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatConverted(result)}{mode === 'px-to-rem' ? ' rem' : ' px'}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: ${mode === 'px-to-rem' ? `rem = px ÷ বেস = ${v} ÷ ${b}` : `px = rem × বেস = ${v} × ${b}`}`, en: `Formula: ${mode === 'px-to-rem' ? `rem = px ÷ base = ${v} ÷ ${b}` : `px = rem × base = ${v} × ${b}`}` })}</p>
           </div>
           <Tiles items={[

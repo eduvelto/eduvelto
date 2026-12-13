@@ -79,7 +79,7 @@ export function MatrixCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `ফলাফল (${opLabel})`, en: `Result (${opLabel})` })}</p>
-            <p style={{ margin: 0, fontSize: '1.5rem', fontFamily: 'monospace', color: 'var(--teal-deep)', whiteSpace: 'pre-wrap' }}>{typeof result === 'number' ? `${result}` : formatMatrix(result)}</p>
+            <p style={{ margin: 0, fontSize: '1.5rem', fontFamily: 'monospace', color: 'var(--teal-text)', whiteSpace: 'pre-wrap' }}>{typeof result === 'number' ? `${result}` : formatMatrix(result)}</p>
           </div>
           <Tiles items={[
             { labelBn: 'A-এর নির্ণায়ক', labelEn: 'Determinant of A', value: detA === null ? '—' : `${detA}` },

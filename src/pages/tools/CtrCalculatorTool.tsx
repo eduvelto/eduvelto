@@ -53,7 +53,7 @@ export function CtrCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ক্লিক-থ্রু রেট (CTR)', en: 'Click-through rate (CTR)' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.ctrPercent.toFixed(2)}%</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.ctrPercent.toFixed(2)}%</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: সিটিআর = ক্লিক ÷ ইমপ্রেশন × ১০০`, en: 'Formula: CTR = clicks ÷ impressions × 100' })}</p>
           </div>
           <Tiles items={[

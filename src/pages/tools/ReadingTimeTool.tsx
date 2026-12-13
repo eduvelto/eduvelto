@@ -60,7 +60,7 @@ export function ReadingTimeTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'পড়ার সময়', en: 'Reading time' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtTime(readingSeconds)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtTime(readingSeconds)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: 'বলার সময় (প্রায় ১৪০ শব্দ/মিনিট): ', en: 'Speaking time (about 140 wpm): ' })}{fmtTime(speakingSeconds)}</p>
           </div>
           <Tiles items={[

@@ -31,16 +31,16 @@ export default function LoginWall({
         style={{
           fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif",
           fontSize: 22,
-          color: '#0A1F44',
+          color: 'var(--heading)',
           margin: '0 0 8px',
         }}
       >
         {t({ bn: copy.titleBn, en: copy.titleEn })}
       </h2>
       {contextTitle ? (
-        <p style={{ margin: '0 0 8px', color: '#0A1F44', fontWeight: 600 }}>{contextTitle}</p>
+        <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontWeight: 600 }}>{contextTitle}</p>
       ) : null}
-      <p style={{ margin: '0 0 20px', color: '#5A6478' }}>
+      <p style={{ margin: '0 0 20px', color: 'var(--muted)' }}>
         {t({ bn: copy.bodyBn, en: copy.bodyEn })}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
@@ -51,7 +51,7 @@ export default function LoginWall({
           {t({ bn: 'রেজিস্ট্রেশন করুন', en: 'Register' })}
         </LinkButton>
       </div>
-      <p style={{ margin: '16px 0 0', color: '#5A6478', fontSize: 14 }}>
+      <p style={{ margin: '16px 0 0', color: 'var(--muted)', fontSize: 14 }}>
         {t({ bn: 'রেজিস্ট্রেশন ফ্রি — কোনো ফি লাগে না।', en: 'Registration is free — no fee.' })}
       </p>
     </Card>

@@ -902,7 +902,7 @@ export default function SmartboardPage() {
                   <Button onClick={() => void saveNow()} disabled={isGuest || !boardId}>
                     সংরক্ষণ করুন
                   </Button>
-                  {saveState ? <span style={{ fontSize: 13, color: '#555' }}>{saveState}</span> : null}
+                  {saveState ? <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{saveState}</span> : null}
                   {/* Ads rollout B3 (27 Nov 2026): the free PNG slide export goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). PDF export + share link are Pro-only and stay payment-gated — NO rewarded gate on top of them. */}
                   <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={exportPng} />
                   <Button variant="outline" onClick={() => void exportPdf()} disabled={!proUnlocked}>
@@ -927,7 +927,7 @@ export default function SmartboardPage() {
                     </span>
                   ) : null}
                   {!proUnlocked ? (
-                    <span style={{ fontSize: 12, color: '#666' }}>
+                    <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                       PDF এক্সপোর্ট ও শেয়ার লিংক Pro-তে — <Link to="/pricing">মূল্য দেখুন</Link>
                     </span>
                   ) : null}
@@ -979,7 +979,7 @@ function ShareBoardView(props: {
           উত্তর দেখান
         </Button>
       </div>
-      <p style={{ fontSize: 12, color: '#666', margin: '10px 0 0' }}>
+      <p style={{ fontSize: 12, color: 'var(--muted)', margin: '10px 0 0' }}>
         শেয়ার করা বোর্ড — শুধু দেখা যায়, আঁকা বা বদলানো যায় না।
       </p>
     </Card>

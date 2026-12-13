@@ -1765,7 +1765,7 @@ export default function QuestionPaperGeneratorPage() {
           answer key, online exam, print/PDF — always reachable. */}
       <div className="qpg-no-print qpg-actionbar" role="toolbar" aria-label="প্রশ্নপত্রের কাজ">
         <Button size="sm" onClick={runDemo}>ডেমো প্রশ্নপত্র</Button>
-        <span style={{ fontSize: 12, color: '#444' }} aria-live="polite">
+        <span style={{ fontSize: 12, color: 'var(--ink-soft)' }} aria-live="polite">
           {autoSavedAt ? `অটো-সেভড ✓ ${autoSavedAt}` : 'অটো-সেভ চালু'}
         </span>
         <Button size="sm" variant="outline" onClick={resetWorkspace}>নতুন পেপার</Button>
@@ -3622,7 +3622,7 @@ export default function QuestionPaperGeneratorPage() {
                   {setCode ? ` • সেট ${setCode}` : ''}
                 </div>
                 <hr style={{ border: 'none', borderTop: '2px solid #111', margin: '12px 0' }} />
-                <p style={{ fontSize: 13, color: '#444' }}>
+                <p style={{ fontSize: 13, color: 'var(--ink-soft)' }}>
                   নির্বাচিত প্রশ্ন: {selectedQuestions.length}টি
                   {customQuestions.length > 0 ? ` + নিজের ${customQuestions.length}টি` : ''}।
                   বামদিকে অধ্যায় ও কাঠামো ঠিক করে “প্রশ্নপত্র তৈরি করুন” চাপলেই পুরো A4 পেপার এখানে আসবে।

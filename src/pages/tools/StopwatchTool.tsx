@@ -92,7 +92,7 @@ export function StopwatchTool() {
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="স্টপওয়াচ" titleEn="Stopwatch" descBn="একটি সহজ স্টপওয়াচ — ল্যাপ, কপি ও CSV ডাউনলোডসহ।" descEn="A simple stopwatch — with laps, copy and CSV download." chipBn="কীবোর্ড: Space = শুরু/থামা, L = ল্যাপ, R = রিসেট" chipEn="Keyboard: Space = start/pause, L = lap, R = reset" />
       <div style={{ ...resultStyle, textAlign: 'center' }} role="status" aria-live="off">
-        <p style={{ margin: 0, fontSize: '3rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)', lineHeight: 1.1 }}>{formatStopwatch(elapsed)}</p>
+        <p style={{ margin: 0, fontSize: '3rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)', lineHeight: 1.1 }}>{formatStopwatch(elapsed)}</p>
         <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--muted)' }}>{running ? t({ bn: 'চলছে…', en: 'Running…' }) : t({ bn: 'থেমে আছে', en: 'Paused' })}</p>
       </div>
       <ButtonRow>

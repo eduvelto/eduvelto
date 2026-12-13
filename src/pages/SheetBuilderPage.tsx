@@ -279,7 +279,7 @@ export default function SheetBuilderPage() {
                   {/* Per-chapter wording (29 Nov 2026): only the BCS
                       English batch chapter is owner-verified; every
                       Academic chapter is practice. */}
-                  <span style={{ fontSize: 12, color: '#666' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
                   {entry ? (
                     <Button
                       variant="outline"
@@ -322,7 +322,7 @@ export default function SheetBuilderPage() {
                     })}
                   </div>
                 ) : (
-                  <p style={{ fontSize: 13, color: '#666', margin: '8px 0 0' }}>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', margin: '8px 0 0' }}>
                     {QPG_EXERCISE_UNAVAILABLE_BN} — অনুশীলনী ম্যাপিং (Phase B) এখনো হয়নি। অনুশীলন প্রশ্ন
                     থাকলে উপরের "পুরো অধ্যায়ের শিট" দিয়ে শিট বানাতে পারবেন।
                   </p>
@@ -393,7 +393,7 @@ export default function SheetBuilderPage() {
           <Button onClick={() => void buildSheet('whole-chapter')} disabled={building || chapterPool.length === 0}>
             {building ? 'শিট তৈরি হচ্ছে…' : 'শিট বানান (পুরো অধ্যায়)'}
           </Button>{' '}
-          <span style={{ color: '#666' }}>ফ্রি কোটা: মাসে ৩টি পেপার (শিট বিল্ডারের কোটা জেনারেটরের সঙ্গে একই)।</span>
+          <span style={{ color: 'var(--muted)' }}>ফ্রি কোটা: মাসে ৩টি পেপার (শিট বিল্ডারের কোটা জেনারেটরের সঙ্গে একই)।</span>
         </p>
         {buildError ? <AlertBox tone="error">{buildError}</AlertBox> : null}
       </Card>

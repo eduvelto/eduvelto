@@ -161,7 +161,7 @@ export default function AdminAppVersionPage() {
         <LoadingBox />
       ) : (
         <>
-          <p style={{ color: '#555' }}>
+          <p style={{ color: 'var(--ink-soft)' }}>
             {t({
               bn: `এই মুহূর্তে অ্যাপের বান্ডল করা ভার্সন: v${APP_VERSION}। `,
               en: `Bundled app version right now: v${APP_VERSION}. `,
@@ -218,7 +218,7 @@ export default function AdminAppVersionPage() {
               maxLength={500}
             />
           </label>
-          <p style={{ color: '#555', fontSize: 14 }}>
+          <p style={{ color: 'var(--ink-soft)', fontSize: 14 }}>
             {t({
               bn: 'ডিফল্ট লিংক /install — অ্যাপের ভেতরের ডাউনলোড পাতা। Eduvelto-র এখনো কোনো Play Store অ্যাপ নেই, তাই বাইরের স্টোর লিংক বসাবেন না।',
               en: 'Default link /install — the in-app download page. Eduvelto has no Play Store app yet, so do not put a store link here.',
@@ -235,7 +235,7 @@ export default function AdminAppVersionPage() {
               {t({ bn: 'ভার্সন প্রকাশ করুন', en: 'Publish version' })}
             </Button>
           </p>
-          <p style={{ color: '#555', fontSize: 14 }}>
+          <p style={{ color: 'var(--ink-soft)', fontSize: 14 }}>
             {t({
               bn: 'প্রতিটি প্রকাশ অডিট লগে (adminActions) লেখা হয় — কে, কখন, আগের ও নতুন ভার্সন কী ছিল।',
               en: 'Every publish is written to the audit log (adminActions) — who, when, and the old and new versions.',

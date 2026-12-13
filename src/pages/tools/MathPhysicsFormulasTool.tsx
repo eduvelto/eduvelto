@@ -10,7 +10,7 @@ import { ToolHero, cardStyle, noteStyle, labelStyle, shortInputStyle } from './t
 import { FORMULA_GROUPS, type FormulaItem } from '../../lib/tools/formulasData';
 import { computeFormula } from '../../lib/tools/mainTablesTools';
 
-const groupTitleStyle: CSSProperties = { margin: '22px 0 8px', fontSize: 18, fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' };
+const groupTitleStyle: CSSProperties = { margin: '22px 0 8px', fontSize: 18, fontFamily: 'var(--font-head)', color: 'var(--teal-text)' };
 const formulaCardStyle: CSSProperties = { border: '1px solid var(--line)', borderRadius: 12, padding: '14px', marginBottom: 12, background: 'var(--card)' };
 const formulaStyle: CSSProperties = { fontSize: 17, fontWeight: 700, margin: '6px 0', fontFamily: 'var(--font-head)' };
 const resultStyle: CSSProperties = { marginTop: 10, padding: '10px 12px', borderRadius: 8, background: 'var(--teal-soft)', fontSize: 15 };

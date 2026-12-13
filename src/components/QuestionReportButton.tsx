@@ -91,7 +91,7 @@ export default function QuestionReportButton({
             background: '#F9FAFB',
           }}
         >
-          <div style={{ fontWeight: 700, fontSize: 14, color: '#142B3B', marginBottom: 8 }}>
+          <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--heading)', marginBottom: 8 }}>
             {t({ bn: 'এই প্রশ্নে ভুল জানান', en: 'Report an error in this question' })}
           </div>
           <label htmlFor={`qr-type-${questionId}`} style={{ fontSize: 13, fontWeight: 700, display: 'block', marginBottom: 4 }}>

@@ -121,7 +121,7 @@ export default function JobAnalysisPage() {
     return (
       <PageShell titleBn="ফলাফল বিশ্লেষণ" titleEn="Result Analysis" wide>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'বিশ্লেষণ দেখতে লগইন করুন', en: 'Log in to see the analysis' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'বিশ্লেষণ দেখতে লগইন করুন', en: 'Log in to see the analysis' })}</div>
           <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'বিশ্লেষণ শুধু লগইন করা শিক্ষার্থীরা দেখতে পারে।', en: 'Analysis is only visible to logged-in students.' })}
           </p>
@@ -146,7 +146,7 @@ export default function JobAnalysisPage() {
         <p style={{ marginTop: 16, color: MUTED, fontSize: 14 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
       ) : attempts.length === 0 ? (
         <Card style={{ marginTop: 16 }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'এখনো কোনো মক/অনুশীলন দেওয়া হয়নি', en: 'No mock or practice taken yet' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'এখনো কোনো মক/অনুশীলন দেওয়া হয়নি', en: 'No mock or practice taken yet' })}</div>
           <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'মক বা অনুশীলন দিলে এখানে আপনার ফলাফলের ইতিহাস, অগ্রগতি, টপিক অনুযায়ী দক্ষতা ও সময়ের বিশ্লেষণ দেখাবে।', en: 'Once you take a mock or practice, your result history, progress, per-topic mastery and time analysis will show here.' })}
           </p>
@@ -179,10 +179,10 @@ export default function JobAnalysisPage() {
               const examName = lang === 'bn' ? (jobExamBySlug(group.examSlug)?.bn ?? group.examSlug) : (jobExamBySlug(group.examSlug)?.en ?? group.examSlug);
               return (
                 <Card key={group.examSlug}>
-                  <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: `${examName} — অগ্রগতি`, en: `${examName} — progress` })}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: `${examName} — অগ্রগতি`, en: `${examName} — progress` })}</div>
                   {groupMocks.length > 0 ? (
                     <>
-                      <p style={{ margin: '8px 0', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>{mockTrend.sentence}</p>
+                      <p style={{ margin: '8px 0', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>{mockTrend.sentence}</p>
                       <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14 }}>
                         {t({ bn: `মক — সর্বশেষ ${mockTrend.latestPercent}% · সেরা ${mockTrend.bestPercent}% · মোট ${mockTrend.count}টি`, en: `Mock — latest ${mockTrend.latestPercent}% · best ${mockTrend.bestPercent}% · total ${mockTrend.count}` })}
                       </p>
@@ -201,7 +201,7 @@ export default function JobAnalysisPage() {
                   ) : null}
                   {groupPractices.length > 0 ? (
                     <>
-                      <p style={{ margin: '8px 0', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>{practiceTrend.sentence}</p>
+                      <p style={{ margin: '8px 0', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>{practiceTrend.sentence}</p>
                       <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14 }}>
                         {t({ bn: `অনুশীলন — সর্বশেষ ${practiceTrend.latestPercent}% · সেরা ${practiceTrend.bestPercent}% · মোট ${practiceTrend.count}টি`, en: `Practice — latest ${practiceTrend.latestPercent}% · best ${practiceTrend.bestPercent}% · total ${practiceTrend.count}` })}
                       </p>
@@ -226,7 +226,7 @@ export default function JobAnalysisPage() {
           {/* Topic mastery over time — practice data only. */}
           <div id="topics">
           <Card style={{ marginTop: 16 }}>
-            <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 4 }}>{t({ bn: 'টপিক অনুযায়ী দক্ষতা', en: 'Topic mastery' })}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 4 }}>{t({ bn: 'টপিক অনুযায়ী দক্ষতা', en: 'Topic mastery' })}</div>
             <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 13, lineHeight: 1.7 }}>
               {t({ bn: 'প্রথমবার বনাম সর্বশেষ — শুধু আপনার নিজের অনুশীলন ও মকের তথ্য।', en: 'First attempt vs latest — only your own practice and mock data.' })}
             </p>
@@ -246,7 +246,7 @@ export default function JobAnalysisPage() {
                   <tbody>
                     {mastery.map((m) => (
                       <tr key={m.topicId} style={{ borderBottom: '1px solid #EEF1F5' }}>
-                        <td style={{ padding: '6px 8px', fontWeight: 600, color: '#142B3B' }}>{lang === 'bn' ? m.label : m.labelEn}</td>
+                        <td style={{ padding: '6px 8px', fontWeight: 600, color: 'var(--heading)' }}>{lang === 'bn' ? m.label : m.labelEn}</td>
                         <td style={{ padding: '6px 8px' }}>{m.firstAccuracy}%</td>
                         <td style={{ padding: '6px 8px' }}>{m.latestAccuracy}%</td>
                         <td style={{ padding: '6px 8px', fontWeight: 700, color: m.delta > 0 ? '#12766E' : m.delta < 0 ? '#B00020' : MUTED }}>
@@ -264,40 +264,40 @@ export default function JobAnalysisPage() {
           {/* Time management. */}
           <div id="time">
           <Card style={{ marginTop: 16 }}>
-            <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>{t({ bn: 'সময় ব্যবস্থাপনা', en: 'Time management' })}</div>
-            <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>{t({ bn: 'সময় ব্যবস্থাপনা', en: 'Time management' })}</div>
+            <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
               {t({ bn: `গড়ে প্রতি প্রশ্নে ${Math.round(timeSummary.avgTimePerQuestion)} সেকেন্ড (${timeSummary.totalQuestions}টি প্রশ্নের ওপর)।`, en: `On average ${Math.round(timeSummary.avgTimePerQuestion)} seconds per question (over ${timeSummary.totalQuestions} questions).` })}
             </p>
             {cwTime.wrongCount > 0 && cwTime.correctCount > 0 ? (
-              <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+              <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: `ভুল উত্তরে গড়ে ${Math.round(cwTime.avgWrongSeconds)} সেকেন্ড, সঠিক উত্তরে গড়ে ${Math.round(cwTime.avgCorrectSeconds)} সেকেন্ড — তবে সময় একা বিচার নয়, কঠিন প্রশ্নে সময় বেশি লাগা স্বাভাবিক।`, en: `Wrong answers took ${Math.round(cwTime.avgWrongSeconds)} seconds on average, correct answers ${Math.round(cwTime.avgCorrectSeconds)} seconds — but time alone is not the judge; hard questions naturally take longer.` })}
               </p>
             ) : null}
             {timeSummary.slowestTopic ? (
-              <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+              <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: `সবচেয়ে ধীর টপিক: ${timeSummary.slowestTopic.label} — গড় ${Math.round(timeSummary.slowestTopic.avgTimeSeconds)} সেকেন্ড/প্রশ্ন।`, en: `Slowest topic: ${timeSummary.slowestTopic.labelEn} — ${Math.round(timeSummary.slowestTopic.avgTimeSeconds)} sec/question on average.` })}
               </p>
             ) : null}
             {timeSummary.fastestTopic ? (
-              <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+              <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: `সবচেয়ে দ্রুত টপিক: ${timeSummary.fastestTopic.label} — গড় ${Math.round(timeSummary.fastestTopic.avgTimeSeconds)} সেকেন্ড/প্রশ্ন।`, en: `Fastest topic: ${timeSummary.fastestTopic.labelEn} — ${Math.round(timeSummary.fastestTopic.avgTimeSeconds)} sec/question on average.` })}
               </p>
             ) : null}
-            <p style={{ margin: 0, color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>{timeSummary.unansweredSentence}</p>
+            <p style={{ margin: 0, color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>{timeSummary.unansweredSentence}</p>
           </Card>
           </div>
 
           {/* Attempt history — newest first, paged. */}
           <div id="history">
           <Card style={{ marginTop: 16 }}>
-            <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>
               {t({ bn: `ফলাফলের ইতিহাস (${attempts.length}টি)`, en: `Result history (${attempts.length})` })}
             </div>
             <div style={{ display: 'grid', gap: 12 }}>
               {visible.map((a) => (
                 <div key={a.docId} style={{ border: '1px solid #E3E8EF', borderRadius: 10, padding: '12px 14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontSize: 14 }}>
-                    <span style={{ color: '#142B3B' }}>
+                    <span style={{ color: 'var(--heading)' }}>
                       <strong>{a.kind === 'mock' ? t({ bn: 'মক', en: 'Mock' }) : t({ bn: 'অনুশীলন', en: 'Practice' })}</strong>
                       {' · '}
                       {lang === 'bn' ? (jobExamBySlug(a.examSlug)?.bn ?? a.examSlug) : (jobExamBySlug(a.examSlug)?.en ?? a.examSlug)}
@@ -320,7 +320,7 @@ export default function JobAnalysisPage() {
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                style={{ marginTop: 12, border: '1px solid #C9D2E0', background: '#fff', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', fontWeight: 600, color: '#142B3B' }}
+                style={{ marginTop: 12, border: '1px solid var(--line-strong)', background: 'var(--card)', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', fontWeight: 600, color: 'var(--heading)' }}
               >
                 {t({ bn: `আরও দেখুন (${attempts.length - visibleCount}টি বাকি)`, en: `Show more (${attempts.length - visibleCount} left)` })}
               </button>
@@ -337,7 +337,7 @@ export default function JobAnalysisPage() {
           priorities only, never a manufactured trend, never a
           probability. */}
       <Card style={{ marginTop: 16 }}>
-        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>
           {t({ bn: 'বিগত প্রশ্নের বিশ্লেষণ', en: 'Previous-question analysis' })}
         </div>
         <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
@@ -358,7 +358,7 @@ export default function JobAnalysisPage() {
         <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
           {MODEL_TEST_KINDS.map((kind) => (
             <div key={kind} style={{ border: '1px solid #E3E8EF', borderRadius: 10, padding: '12px 14px' }}>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 15 }}>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 15 }}>
                 {t({ bn: MODEL_TEST_KIND_LABEL[kind].bn, en: MODEL_TEST_KIND_LABEL[kind].en })}
               </div>
               <p style={{ margin: '4px 0 8px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>

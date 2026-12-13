@@ -101,7 +101,7 @@ function CvPreview(props: {
     >
       <h2 style={{ margin: '0 0 2px', fontSize: 22, color: '#111' }}>{p.name.trim() || 'Your Name'}</h2>
       <p style={{ margin: '0 0 2px', fontWeight: 600 }}>{p.role.trim() || 'Target role'}</p>
-      <p style={{ margin: '0 0 12px', color: '#444' }}>
+      <p style={{ margin: '0 0 12px', color: 'var(--ink-soft)' }}>
         {[p.phone.trim(), p.email.trim(), p.address.trim()].filter(Boolean).join('  ·  ') || 'Contact details'}
       </p>
       {p.summary.trim() ? (

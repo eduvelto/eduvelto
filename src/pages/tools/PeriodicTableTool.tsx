@@ -111,7 +111,7 @@ export function PeriodicTableTool() {
       </div>
       <div style={{ marginTop: 16, padding: '16px', borderRadius: 12, background: 'var(--teal-soft)' }} role="status">
         <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'নির্বাচিত মৌল', en: 'Selected element' })}</p>
-        <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>
+        <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>
           {selected.symbol} — {t({ bn: selected.nameBn, en: selected.nameEn })}
         </p>
         <p style={{ margin: '8px 0 0', fontSize: 15 }}>

@@ -48,7 +48,7 @@ export function WorldClockTool() {
             <p style={{ margin: '0 0 2px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
               {r.isDaytime ? '☀️ ' : '🌙 '}{zoneName(r.zone)}
             </p>
-            <p style={{ margin: '0 0 2px', fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{r.time}</p>
+            <p style={{ margin: '0 0 2px', fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{r.time}</p>
             <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{r.date} • {r.offset}</p>
             {zones.length > 1 ? (
               <button type="button" style={{ marginTop: 8, minHeight: 32, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontSize: 13 }} onClick={() => setZones((prev) => prev.filter((z) => z !== r.zone))}>

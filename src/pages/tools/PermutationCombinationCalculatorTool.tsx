@@ -43,7 +43,7 @@ export function PermutationCombinationCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `বিন্যাস ${n}P${r}`, en: `Permutation ${n}P${r}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.nPr}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.nPr}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সমাবেশ ${n}C${r} = ${result.nCr}`, en: `Combination ${n}C${r} = ${result.nCr}` })}</p>
           </div>
           <Tiles items={[

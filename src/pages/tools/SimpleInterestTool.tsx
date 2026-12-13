@@ -88,7 +88,7 @@ export function SimpleInterestTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সরল সুদ', en: 'Simple interest' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(simple.interest)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(simple.interest)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `মোট পাবেন: ${fmtMoney(simple.maturityAmount)}`, en: `Maturity amount: ${fmtMoney(simple.maturityAmount)}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: সুদ = মূলধন × হার × সময় ÷ ১০০ = ${p} × ${r}% × ${timeYears} বছর`, en: `Formula: interest = principal × rate × time ÷ 100 = ${p} × ${r}% × ${timeYears} years` })}</p>
           </div>
@@ -103,7 +103,7 @@ export function SimpleInterestTool() {
       {mode === 'reverse' && reverseRate !== null ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'দরকারি বার্ষিক হার', en: 'Annual rate needed' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{reverseRate.toFixed(2)}%</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{reverseRate.toFixed(2)}%</p>
           <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: হার = সুদ × ১০০ ÷ (মূলধন × সময়)`, en: 'Formula: rate = interest × 100 ÷ (principal × time)' })}</p>
         </div>
       ) : null}

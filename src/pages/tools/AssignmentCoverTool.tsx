@@ -124,7 +124,7 @@ export function AssignmentCoverTool() {
           <p style={{ margin: '0 0 10px', fontSize: 14, fontWeight: 600, color: 'var(--heading)' }}>{t({ bn: 'প্রিভিউ', en: 'Preview' })}</p>
           <div style={{ border: '3px solid var(--teal-deep)', background: 'var(--surface)', borderRadius: 4, padding: '28px 20px', textAlign: 'center' }}>
             <p style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>{institution.trim()}</p>
-            <p style={{ margin: '0 0 16px', fontSize: 16, color: 'var(--teal-deep)', fontWeight: 600 }}>{t({ bn: 'অ্যাসাইনমেন্ট কভার পাতা', en: 'Assignment Cover Page' })}</p>
+            <p style={{ margin: '0 0 16px', fontSize: 16, color: 'var(--teal-text)', fontWeight: 600 }}>{t({ bn: 'অ্যাসাইনমেন্ট কভার পাতা', en: 'Assignment Cover Page' })}</p>
             <p style={{ margin: '0 0 6px', fontSize: 15 }}><strong>{assignmentTitle.trim()}</strong></p>
             <p style={{ margin: '0 0 6px', fontSize: 14 }}>{courseTitle.trim()}</p>
             <p style={{ margin: '0 0 6px', fontSize: 14 }}>{studentName.trim()}{studentId.trim() ? ` (${studentId.trim()})` : ''}</p>

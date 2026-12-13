@@ -51,7 +51,7 @@ export function WeekNumberCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ISO সপ্তাহ', en: 'ISO week' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{t({ bn: `${week.isoYear} সালের ${week.week} নম্বর সপ্তাহ`, en: `Week ${week.week} of ${week.isoYear}` })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: `${week.isoYear} সালের ${week.week} নম্বর সপ্তাহ`, en: `Week ${week.week} of ${week.isoYear}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${date} — ${weekday ?? ''}`, en: `${date} — ${weekday ?? ''}` })}</p>
           </div>
           <Tiles items={[

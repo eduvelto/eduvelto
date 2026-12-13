@@ -99,10 +99,10 @@ export default function NuTopicPage() {
         </p>
       </div>
 
-      <h2 style={{ margin: '0 0 6px', fontSize: 22, color: '#142B3B' }}>
+      <h2 style={{ margin: '0 0 6px', fontSize: 22, color: 'var(--heading)' }}>
         {t({ bn: topicDoc.nameBn, en: topicDoc.nameBn })}
       </h2>
-      <p style={{ margin: '0 0 16px', color: '#57616A', lineHeight: 1.8 }}>
+      <p style={{ margin: '0 0 16px', color: 'var(--muted)', lineHeight: 1.8 }}>
         {t({
           bn: `${subj.nameBn} · ${chapter.nameBn} · উৎস: ${topicDoc.syllabusSource}। ${topicDoc.detailBn}`,
           en: `${subj.nameEn} · ${chapter.nameEn} · Source: ${topicDoc.syllabusSource}. ${topicDoc.detailBn}`,
@@ -115,10 +115,10 @@ export default function NuTopicPage() {
           cleanup, 28 Nov 2026). */}
       {lesson?.status === 'published' ? (
         <Card>
-          <h3 style={{ marginTop: 0, fontSize: 18, color: '#142B3B' }}>
+          <h3 style={{ marginTop: 0, fontSize: 18, color: 'var(--heading)' }}>
             {t({ bn: lesson.titleBn, en: topicDoc.nameBn })}
           </h3>
-          <p style={{ color: '#444', lineHeight: 1.8, margin: '0 0 8px' }}>
+          <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8, margin: '0 0 8px' }}>
             {t({ bn: lesson.bodyBn, en: lesson.bodyBn })}
           </p>
         </Card>
@@ -132,7 +132,7 @@ export default function NuTopicPage() {
       </div>
 
       {siblings.length > 0 ? (
-        <p style={{ color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+        <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
           {t({ bn: 'এই অধ্যায়ের অন্যান্য টপিক: ', en: 'Other topics in this chapter: ' })}
           {siblings.map((s, i, arr) => (
             <span key={s.slug}>

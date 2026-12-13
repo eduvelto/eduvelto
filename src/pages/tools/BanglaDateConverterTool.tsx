@@ -93,7 +93,7 @@ export function BanglaDateConverterTool() {
           <>
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'বাংলা তারিখ', en: 'Bangla date' })}</p>
-              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{formatBangla(bangla, 'bn')}</p>
+              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatBangla(bangla, 'bn')}</p>
               <p style={{ margin: '8px 0 0', fontSize: 15 }}>{formatBangla(bangla, 'en')}</p>
             </div>
             <Tiles items={[
@@ -110,7 +110,7 @@ export function BanglaDateConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ইংরেজি তারিখ', en: 'Gregorian date' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{gregorian.year}-{String(gregorian.month).padStart(2, '0')}-{String(gregorian.day).padStart(2, '0')}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{gregorian.year}-{String(gregorian.month).padStart(2, '0')}-{String(gregorian.day).padStart(2, '0')}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${by} সালের ${BANGLA_MONTHS[(bm ?? 1) - 1].bn} মাসের ${bd} তারিখ`, en: `${bd} ${BANGLA_MONTHS[(bm ?? 1) - 1].en} ${by}` })}</p>
           </div>
           <ButtonRow><CopyButton text={`${bd} ${BANGLA_MONTHS[(bm ?? 1) - 1].en} ${by} = ${gregorian.year}-${gregorian.month}-${gregorian.day}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>

@@ -9,7 +9,7 @@ import { spinWheel, parseOptionList } from '../../lib/tools/textTools';
 import type { CSSProperties } from 'react';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
-const headlineStyle: CSSProperties = { fontFamily: 'var(--font-head)', fontSize: '2rem', lineHeight: 1.2, color: 'var(--teal-deep)', margin: '4px 0 0' };
+const headlineStyle: CSSProperties = { fontFamily: 'var(--font-head)', fontSize: '2rem', lineHeight: 1.2, color: 'var(--teal-text)', margin: '4px 0 0' };
 const headlineLabelStyle: CSSProperties = { fontSize: 13, fontWeight: 600, color: 'var(--muted)', margin: 0 };
 
 export function WheelSpinnerTool() {

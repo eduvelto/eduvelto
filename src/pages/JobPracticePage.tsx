@@ -240,7 +240,7 @@ export default function JobPracticePage() {
     return (
       <PageShell titleBn="অনুশীলন" titleEn="Practice" wide>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'অনুশীলন করতে লগইন করুন', en: 'Log in to practise' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'অনুশীলন করতে লগইন করুন', en: 'Log in to practise' })}</div>
           <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'অনুশীলন শুধু লগইন করা শিক্ষার্থীদের জন্য — আপনার উত্তর ও অগ্রগতি সংরক্ষিত হয়।', en: 'Practice is only for logged-in students — your answers and progress are saved.' })}
           </p>
@@ -380,7 +380,7 @@ export default function JobPracticePage() {
           is untimed — no timer is shown (Step 2 §3.4). */}
       <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{lang === 'bn' ? bundle.titleBn : bundle.titleEn}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{lang === 'bn' ? bundle.titleBn : bundle.titleEn}</div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, color: MUTED }}>
             <Chip tone="outline">{t({ bn: 'অনুশীলন — টাইমার নেই', en: 'Practice — no timer' })}</Chip>
             <span>{saveLabel}</span>
@@ -404,7 +404,7 @@ export default function JobPracticePage() {
         <div>
           <Card>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontWeight: 700, color: '#142B3B' }}>{t({ bn: `প্রশ্ন ${currentQ.n} / ${total}`, en: `Question ${currentQ.n} / ${total}` })}</span>
+              <span style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: `প্রশ্ন ${currentQ.n} / ${total}`, en: `Question ${currentQ.n} / ${total}` })}</span>
               <button
                 type="button"
                 onClick={toggleMark}
@@ -422,7 +422,7 @@ export default function JobPracticePage() {
                 {currentAnswer.markedForReview ? t({ bn: '★ পরে দেখব', en: '★ Review later' }) : t({ bn: '☆ পরে দেখব', en: '☆ Review later' })}
               </button>
             </div>
-            <p style={{ margin: '0 0 16px', fontSize: 17, lineHeight: 1.8, color: '#142B3B', fontWeight: 600 }}>
+            <p style={{ margin: '0 0 16px', fontSize: 17, lineHeight: 1.8, color: 'var(--heading)', fontWeight: 600 }}>
               {currentQ.questionText}
             </p>
             <div style={{ display: 'grid', gap: 10 }}>
@@ -446,13 +446,13 @@ export default function JobPracticePage() {
                           : selected
                             ? '2px solid #0A1F44'
                             : '1px solid #C9D2E0',
-                      background: showCorrect ? '#E6F4F2' : showWrong ? '#FDECEC' : selected ? '#E8EFFA' : '#fff',
+                      background: showCorrect ? 'var(--ok-teal-bg)' : showWrong ? 'var(--error-bg)' : selected ? 'var(--hover)' : 'var(--card)',
                       borderRadius: 10,
                       padding: '12px 14px',
                       cursor: 'pointer',
                       fontSize: 15,
                       lineHeight: 1.7,
-                      color: '#142B3B',
+                      color: 'var(--heading)',
                     }}
                   >
                     <span style={{ fontWeight: 700, marginRight: 8 }}>{o.letter}.</span>
@@ -469,7 +469,7 @@ export default function JobPracticePage() {
                 <div style={{ fontWeight: 700, color: isCorrect ? CORRECT : WRONG, marginBottom: 4 }}>
                   {isCorrect ? t({ bn: 'সঠিক উত্তর!', en: 'Correct answer!' }) : t({ bn: `সঠিক উত্তর: ${keyAnswer.correctLetter} — ${keyAnswer.correctText}`, en: `Correct answer: ${keyAnswer.correctLetter} — ${keyAnswer.correctText}` })}
                 </div>
-                <p style={{ margin: 0, color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+                <p style={{ margin: 0, color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
                   {t({ bn: 'ব্যাখ্যা:', en: 'Explanation:' })} {keyAnswer.explanation}
                 </p>
               </div>
@@ -497,7 +497,7 @@ export default function JobPracticePage() {
 
           {confirming ? (
             <Card style={{ marginTop: 12 }}>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{t({ bn: 'জমা দিতে চান?', en: 'Submit?' })}</div>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{t({ bn: 'জমা দিতে চান?', en: 'Submit?' })}</div>
               <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: `${progress.answered}/${total}টি উত্তর দেওয়া হয়েছে`, en: `${progress.answered}/${total} answered` })}
                 {total - progress.answered > 0 ? t({ bn: ` — ${total - progress.answered}টি উত্তর দেওয়া হয়নি (০ নম্বর পাবে)`, en: ` — ${total - progress.answered} unanswered (scores 0)` }) : t({ bn: ' — সব প্রশ্নের উত্তর দেওয়া হয়েছে', en: ' — all questions answered' })}।
@@ -524,7 +524,7 @@ export default function JobPracticePage() {
         {/* Palette column */}
         <div>
           <Card>
-            <div style={{ fontWeight: 700, color: '#142B3B', marginBottom: 4 }}>{t({ bn: 'প্রশ্ন-তালিকা', en: 'Question list' })}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', marginBottom: 4 }}>{t({ bn: 'প্রশ্ন-তালিকা', en: 'Question list' })}</div>
             <p style={{ margin: '0 0 12px', color: MUTED, fontSize: 13 }}>
               {t({ bn: 'সবুজ = সঠিক · লাল = ভুল · ধূসর = উত্তর দেওয়া হয়নি · হলুদ চিহ্ন = পরে দেখব', en: 'Green = correct · Red = wrong · Grey = unanswered · Yellow star = review later' })}
             </p>
@@ -546,7 +546,7 @@ export default function JobPracticePage() {
                       height: 44,
                       borderRadius: 8,
                       border: isCurrent ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                      background: answered ? (correct ? '#E6F4F2' : '#FDECEC') : '#fff',
+                      background: answered ? (correct ? 'var(--ok-teal-bg)' : 'var(--error-bg)') : 'var(--card)',
                       color: answered ? (correct ? CORRECT : WRONG) : '#142B3B',
                       fontWeight: 700,
                       cursor: 'pointer',

@@ -449,7 +449,7 @@ export default function ContributePage() {
           {mySubmissions.map((r) => (
             <div key={r.id} style={{ borderTop: '1px solid #eee', padding: '10px 0' }}>
               <p style={{ fontSize: 13, margin: '0 0 4px' }}>{r.questionText}</p>
-              <p style={{ fontSize: 12, color: '#666', margin: 0 }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>
                 {STATUS_BN[r.status]}
                 {r.status === 'approved' && typeof r.pointsAwarded === 'number' ? ` — ${r.pointsAwarded} পয়েন্ট` : ''}
                 {r.status === 'approved' && r.couponCode ? ` — কুপন: ${r.couponCode}` : ''}

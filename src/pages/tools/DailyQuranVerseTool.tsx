@@ -48,7 +48,7 @@ export function DailyQuranVerseTool() {
           style={{
             fontSize: '1.6rem',
             lineHeight: 2,
-            color: 'var(--teal-deep)',
+            color: 'var(--teal-text)',
             margin: '12px 0',
             textAlign: 'right',
           }}

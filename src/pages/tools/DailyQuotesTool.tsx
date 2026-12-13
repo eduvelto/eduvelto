@@ -37,7 +37,7 @@ export function DailyQuotesTool() {
           {isToday ? t({ bn: 'আজকের উক্তি', en: "Today's quote" }) : t({ bn: 'উক্তি', en: 'Quote' })}
         </p>
         <p style={{ margin: 0, fontSize: 20, lineHeight: 1.7, fontFamily: 'var(--font-head)' }}>“{current.text}”</p>
-        <p style={{ margin: '12px 0 0', fontSize: 15, fontWeight: 700, color: 'var(--teal-deep)' }}>— {current.author}</p>
+        <p style={{ margin: '12px 0 0', fontSize: 15, fontWeight: 700, color: 'var(--teal-text)' }}>— {current.author}</p>
         <ButtonRow>
           <CopyButton text={`“${current.text}” — ${current.author}`} labelBn="উক্তি কপি করুন" labelEn="Copy quote" />
         </ButtonRow>

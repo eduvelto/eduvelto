@@ -71,7 +71,7 @@ function ghCss(): string {
 .gh-body p { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0; }
 .gh-foot { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--card); }
 .gh-cat { font-size: 11px; font-weight: 700; color: var(--muted); }
-.gh-play { font-size: 13px; font-weight: 800; color: #0f766e; }
+.gh-play { font-size: 13px; font-weight: 800; color: var(--teal-text); }
 .gh-share { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 30px; text-align: center; }
 .gh-share h3 { font-size: 18px; margin: 0 0 4px; color: var(--heading); }
 .gh-share p { font-size: 13px; color: var(--muted); margin: 0; }

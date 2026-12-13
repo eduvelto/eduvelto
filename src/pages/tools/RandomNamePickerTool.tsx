@@ -133,7 +133,7 @@ export function RandomNamePickerTool() {
       {picked ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'বাছা হয়েছে', en: 'Picked' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{display(picked)}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{display(picked)}</p>
           <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `বাকি আছে ${queue.length} জন — সবার পালা শেষ হলে আবার নতুন ঘূর্ণন শুরু হবে।`, en: `${queue.length} left — a new round starts when everyone has had a turn.` })}</p>
           <ButtonRow><CopyButton text={display(picked)} labelBn="নাম কপি করুন" labelEn="Copy name" /></ButtonRow>
         </div>

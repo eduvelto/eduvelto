@@ -17,7 +17,7 @@ export function NuQuestionWorkbenchGuard(props: { children: ReactNode }) {
   if (loading) {
     return (
       <PageShell titleBn="প্রশ্নব্যাংক" titleEn="Question bank">
-        <p aria-live="polite" style={{ color: '#57616A' }}>
+        <p aria-live="polite" style={{ color: 'var(--muted)' }}>
           {t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}
         </p>
       </PageShell>

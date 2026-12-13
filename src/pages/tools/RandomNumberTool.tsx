@@ -105,7 +105,7 @@ export function RandomNumberTool() {
       {numbers.length > 0 ? (
         <>
           <div style={resultStyle} role="status">
-            <p style={{ margin: 0, fontSize: '1.8rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)', wordBreak: 'break-word' }}>{numbers.join(', ')}</p>
+            <p style={{ margin: 0, fontSize: '1.8rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)', wordBreak: 'break-word' }}>{numbers.join(', ')}</p>
           </div>
           <Tiles items={[
             { labelBn: 'সংখ্যা', labelEn: 'Count', value: String(numbers.length) },

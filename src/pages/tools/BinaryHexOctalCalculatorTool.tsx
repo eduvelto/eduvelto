@@ -47,7 +47,7 @@ export function BinaryHexOctalCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'দশমিক মান', en: 'Decimal value' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{converted.decimal}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{converted.decimal}</p>
           </div>
           <Tiles items={[
             { labelBn: 'বাইনারি', labelEn: 'Binary', value: converted.binary },

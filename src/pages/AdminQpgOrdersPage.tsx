@@ -183,7 +183,7 @@ export default function AdminQpgOrdersPage() {
     <div className="ev-qpg-theme" style={{ padding: '4px 0' }}>
       <AdminBackLink />
       <h1 style={{ fontSize: 22, margin: '8px 0 4px' }}>প্রশ্নপত্র জেনারেটর — অর্ডার</h1>
-      <p style={{ fontSize: 13, color: '#555', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 12px' }}>
         TrxID হাতে যাচাই করুন (bKash/Nagad অ্যাপে টাকা + পাঠানো নম্বরের শেষ ৩ সংখ্যা মিলিয়ে) — তারপর অনুমোদন
         দিন। কুপন থাকলে যাচাই ছাড়া অনুমোদন করবেন না।
       </p>
@@ -217,7 +217,7 @@ export default function AdminQpgOrdersPage() {
                 {o.senderWhatsapp ? ` · WhatsApp: ${o.senderWhatsapp}` : ''}
                 {o.couponCode ? ` · কুপন: ${o.couponCode}` : ''}
               </p>
-              <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
                 ক্রেতা: {o.uid.slice(0, 8)}… · জমা: {new Date(o.createdAt).toLocaleString('bn-BD')}
               </p>
               {findDuplicateTrxIdOrders(orders, o.trxId, o.id).length > 0 ? (
@@ -266,7 +266,7 @@ export default function AdminQpgOrdersPage() {
                 ক্রেতা: {o.buyerName}
                 {o.buyerWhatsapp ? ` (${o.buyerWhatsapp})` : ''} · মোট নম্বর: {o.totalMarks} · প্রয়োজন: {o.dateNeeded}
               </p>
-              <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px' }}>
                 অধ্যায়: {o.chapters || '—'} · ধরন: {o.questionTypes || '—'}
                 {o.instructions ? ` · নির্দেশনা: ${o.instructions}` : ''} · জমা:{' '}
                 {new Date(o.submittedAt).toLocaleDateString('bn-BD')}

@@ -348,7 +348,7 @@ export default function JobMockPage() {
     return (
       <PageShell titleBn="মক টেস্ট" titleEn="Mock Test" wide>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'মক দিতে লগইন করুন', en: 'Log in to take the mock' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'মক দিতে লগইন করুন', en: 'Log in to take the mock' })}</div>
           <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'মক টেস্ট শুধু লগইন করা শিক্ষার্থীদের জন্য — আপনার উত্তর ও সময় সংরক্ষিত হয়।', en: 'Mock tests are only for logged-in students — your answers and time are saved.' })}
           </p>
@@ -403,7 +403,7 @@ export default function JobMockPage() {
     return (
       <PageShell titleBn={mock.titleBn} titleEn={mock.titleEn} wide maxWidth={1240}>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 19 }}>{lang === 'bn' ? mock.titleBn : mock.titleEn}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 19 }}>{lang === 'bn' ? mock.titleBn : mock.titleEn}</div>
           <p style={{ margin: '8px 0', color: MUTED, fontSize: 15, lineHeight: 1.7 }}>{patternSummary}</p>
           {mock.rulesSnapshot.passPercent !== null ? (
             <p style={{ margin: '0 0 8px', color: MUTED, fontSize: 14 }}>
@@ -426,7 +426,7 @@ export default function JobMockPage() {
           </AlertBox>
           {resumable ? (
             <div style={{ marginTop: 12 }}>
-              <div style={{ fontWeight: 700, color: '#142B3B' }}>{t({ bn: 'চলমান মক আছে — আগের সেশনটি ফিরে পাবেন', en: 'A mock is in progress — you will get the previous session back' })}</div>
+              <div style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'চলমান মক আছে — আগের সেশনটি ফিরে পাবেন', en: 'A mock is in progress — you will get the previous session back' })}</div>
               <p style={{ margin: '6px 0 12px', color: MUTED, fontSize: 14 }}>
                 {resumable.session.questionRefs.length}{lang === 'bn' ? 'টি প্রশ্ন' : ' questions'} ·{' '}
                 {resumableAnsweredCount > 0
@@ -443,7 +443,7 @@ export default function JobMockPage() {
               </span>
               {confirmingAbandon ? (
                 <Card style={{ marginTop: 12 }}>
-                  <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 15 }}>{t({ bn: 'আগের মকটি বাতিল করবেন?', en: 'Cancel the previous mock?' })}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 15 }}>{t({ bn: 'আগের মকটি বাতিল করবেন?', en: 'Cancel the previous mock?' })}</div>
                   <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
                     {t({ bn: 'আগের সেশনের উত্তরগুলো মুছে যাবে — সেটি আর ফেরানো যাবে না। বাতিল করলে নতুন মক শুরু হবে।', en: 'The previous session’s answers will be deleted — they cannot be recovered. Cancelling will start a new mock.' })}
                   </p>
@@ -470,7 +470,7 @@ export default function JobMockPage() {
 
         {history.length > 0 ? (
           <Card style={{ marginTop: 16 }}>
-            <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'আগের ফলাফল', en: 'Previous results' })}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'আগের ফলাফল', en: 'Previous results' })}</div>
             <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
               {history.map((h) => (
                 <div key={h.docId} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontSize: 14 }}>
@@ -646,7 +646,7 @@ export default function JobMockPage() {
       {/* Sticky top bar: timer + progress + autosave state. */}
       <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--surface, #fff)', padding: '10px 0 8px', borderBottom: '1px solid #E3E8EF', marginBottom: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{lang === 'bn' ? mock.titleBn : mock.titleEn}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{lang === 'bn' ? mock.titleBn : mock.titleEn}</div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, color: MUTED }}>
             <Chip tone={timerUrgent ? 'gold' : 'outline'}>
               {t({ bn: 'বাকি সময়:', en: 'Time left:' })} {remaining === null ? '—' : formatRemaining(remaining)}
@@ -677,7 +677,7 @@ export default function JobMockPage() {
         <div>
           <Card>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontWeight: 700, color: '#142B3B' }}>{t({ bn: `প্রশ্ন ${currentQ.n} / ${total}`, en: `Question ${currentQ.n} / ${total}` })}</span>
+              <span style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: `প্রশ্ন ${currentQ.n} / ${total}`, en: `Question ${currentQ.n} / ${total}` })}</span>
               <button
                 type="button"
                 onClick={toggleMark}
@@ -695,7 +695,7 @@ export default function JobMockPage() {
                 {currentAnswer.markedForReview ? t({ bn: '★ পরে দেখব', en: '★ Review later' }) : t({ bn: '☆ পরে দেখব', en: '☆ Review later' })}
               </button>
             </div>
-            <p style={{ margin: '0 0 16px', fontSize: 17, lineHeight: 1.8, color: '#142B3B', fontWeight: 600 }}>
+            <p style={{ margin: '0 0 16px', fontSize: 17, lineHeight: 1.8, color: 'var(--heading)', fontWeight: 600 }}>
               {currentQ.questionText}
             </p>
             <div style={{ display: 'grid', gap: 10 }}>
@@ -710,13 +710,13 @@ export default function JobMockPage() {
                     style={{
                       textAlign: 'left',
                       border: selected ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                      background: selected ? '#E8EFFA' : '#fff',
+                      background: selected ? 'var(--hover)' : 'var(--card)',
                       borderRadius: 10,
                       padding: '12px 14px',
                       cursor: 'pointer',
                       fontSize: 15,
                       lineHeight: 1.7,
-                      color: '#142B3B',
+                      color: 'var(--heading)',
                     }}
                   >
                     <span style={{ fontWeight: 700, marginRight: 8 }}>{o.letter}.</span>
@@ -749,7 +749,7 @@ export default function JobMockPage() {
 
           {confirming ? (
             <Card style={{ marginTop: 12 }}>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{t({ bn: 'জমা দিতে চান?', en: 'Submit?' })}</div>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{t({ bn: 'জমা দিতে চান?', en: 'Submit?' })}</div>
               <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
                 {answeredCount}/{total}{lang === 'bn' ? 'টি উত্তর দেওয়া হয়েছে' : ' answered'}
                 {total - answeredCount > 0 ? t({ bn: ` — ${total - answeredCount}টি উত্তর দেওয়া হয়নি (০ নম্বর পাবে)`, en: ` — ${total - answeredCount} unanswered (0 marks)` }) : t({ bn: ' — সব প্রশ্নের উত্তর দেওয়া হয়েছে', en: ' — all questions answered' })}।
@@ -775,7 +775,7 @@ export default function JobMockPage() {
 
         <div>
           <Card>
-            <div style={{ fontWeight: 700, color: '#142B3B', marginBottom: 4 }}>{t({ bn: 'প্রশ্ন-তালিকা', en: 'Question list' })}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', marginBottom: 4 }}>{t({ bn: 'প্রশ্ন-তালিকা', en: 'Question list' })}</div>
             <p style={{ margin: '0 0 12px', color: MUTED, fontSize: 13 }}>
               {t({ bn: 'নীল = উত্তর দেওয়া হয়েছে · সাদা = উত্তর দেওয়া হয়নি · হলুদ চিহ্ন = পরে দেখব', en: 'Blue = answered · White = unanswered · Yellow mark = review later' })}
             </p>
@@ -795,8 +795,8 @@ export default function JobMockPage() {
                       height: 44,
                       borderRadius: 8,
                       border: isCurrent ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                      background: answered ? '#E8EFFA' : '#fff',
-                      color: '#142B3B',
+                      background: answered ? 'var(--hover)' : 'var(--card)',
+                      color: 'var(--heading)',
                       fontWeight: 700,
                       cursor: 'pointer',
                       position: 'relative',

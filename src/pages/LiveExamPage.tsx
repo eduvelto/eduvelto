@@ -172,7 +172,7 @@ export default function LiveExamPage() {
 
   return (
     <PageShell titleBn="জাতীয় লাইভ পরীক্ষা" titleEn="National Live Exam" wide maxWidth={1240}>
-      <p style={{ margin: '0 0 16px', color: '#57616A', fontSize: 15, lineHeight: 1.7 }}>
+      <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 15, lineHeight: 1.7 }}>
         {t({
           bn: 'সারা দেশের শিক্ষার্থীরা একই সময়ে একই পরীক্ষা দেয় — নির্ধারিত সময়েই শুধু প্রবেশ করা যায়, সময় শেষ হলে মেধাতালিকা দেখা যায়। সব সময় ঢাকা সময়।',
           en: 'Students across the country take the same exam at the same time — entry is only possible inside the scheduled window, and the merit list appears after it ends. All times are Dhaka time.',
@@ -195,12 +195,12 @@ export default function LiveExamPage() {
               onClick={() => setCategory(c)}
               aria-pressed={active}
               style={{
-                border: active ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                background: active ? '#E8EFFA' : '#fff',
+                border: active ? '2px solid var(--heading)' : '1px solid var(--line-strong)',
+                background: active ? 'var(--hover)' : 'var(--card)',
                 borderRadius: 8,
                 padding: '8px 12px',
                 fontWeight: 600,
-                color: '#142B3B',
+                color: 'var(--heading)',
                 cursor: 'pointer',
                 fontSize: 14,
               }}
@@ -213,7 +213,7 @@ export default function LiveExamPage() {
 
       {loading ? (
         <Card>
-          <p style={{ margin: 0, color: '#57616A', fontSize: 14 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
+          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
         </Card>
       ) : loadError ? (
         <Card>
@@ -221,10 +221,10 @@ export default function LiveExamPage() {
         </Card>
       ) : exams.length === 0 ? (
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
             {t({ bn: 'এখনো কোনো জাতীয় লাইভ পরীক্ষা নির্ধারিত হয়নি', en: 'No national live exam is scheduled yet' })}
           </div>
-          <p style={{ margin: '8px 0 12px', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+          <p style={{ margin: '8px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
               bn: 'প্রকাশিত দৈনিক/সাপ্তাহিক মক বা ঘোষিত জাতীয় পরীক্ষা থাকলেই এখানে সময়সূচি আসবে। আপাতত চাকরির মক আর অনুশীলন দিয়ে প্রস্তুতি নিন।',
               en: 'The schedule appears here once a daily/weekly mock is published or a national exam is announced. For now, prepare with the Job mocks and practice sets.',
@@ -236,13 +236,13 @@ export default function LiveExamPage() {
         </Card>
       ) : visible.length === 0 ? (
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
             {t({
               bn: `এই বিভাগে এখনো কোনো জাতীয় লাইভ পরীক্ষা নির্ধারিত হয়নি`,
               en: `No national live exam is scheduled in this category yet`,
             })}
           </div>
-          <p style={{ margin: '8px 0 0', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+          <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
               bn: 'এই বিভাগের লাইভ পরীক্ষা ঘোষণা হলে এখানে সময়সূচি আসবে।',
               en: 'The schedule will appear here once a live exam is announced for this category.',
@@ -260,14 +260,14 @@ export default function LiveExamPage() {
               <Reveal key={exam.id} delayMs={i * 40}>
                 <Card>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                    <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>
+                    <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
                       {lang === 'bn' ? exam.titleBn : exam.titleEn}
                     </div>
                     <Chip tone={status === 'live' ? 'gold' : status === 'ended' ? 'outline' : 'blue'}>
                       {lang === 'bn' ? NATIONAL_LIVE_EXAM_STATUS_BN[status] : NATIONAL_LIVE_EXAM_STATUS_EN[status]}
                     </Chip>
                   </div>
-                  <p style={{ margin: '6px 0', color: '#57616A', fontSize: 14 }}>
+                  <p style={{ margin: '6px 0', color: 'var(--muted)', fontSize: 14 }}>
                     {lang === 'bn' ? LIVE_EXAM_CATEGORY_BN[exam.category] : LIVE_EXAM_CATEGORY_EN[exam.category]}
                     {' · '}
                     {formatLiveExamInstant(exam.window.startAtMillis, lang)}
@@ -275,7 +275,7 @@ export default function LiveExamPage() {
                     {formatLiveExamInstant(exam.window.endAtMillis, lang)}
                   </p>
                   {status !== 'ended' ? (
-                    <p style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 700, color: '#0A1F44' }}>
+                    <p style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 700, color: 'var(--heading)' }}>
                       {status === 'upcoming'
                         ? t({ bn: 'শুরু হতে ', en: 'Starts in ' })
                         : t({ bn: 'শেষ হতে ', en: 'Ends in ' })}
@@ -291,15 +291,15 @@ export default function LiveExamPage() {
                       {t({ bn: 'লগইন করে পরীক্ষা দিন →', en: 'Log in to take the exam →' })}
                     </LinkButton>
                   ) : decision.reason === 'login-required' ? (
-                    <p style={{ margin: '0 0 4px', color: '#57616A', fontSize: 14 }}>
+                    <p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: 'প্রবেশ করতে লগইন লাগবে — সময় হলে লগইন করে ঢুকুন।', en: 'You will need to log in to enter — log in when the time comes.' })}
                     </p>
                   ) : status === 'upcoming' ? (
-                    <p style={{ margin: '0 0 4px', color: '#57616A', fontSize: 14 }}>
+                    <p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: 'নির্ধারিত সময়ের আগে প্রবেশ করা যাবে না।', en: 'Entry is not possible before the scheduled time.' })}
                     </p>
                   ) : (
-                    <p style={{ margin: '0 0 4px', color: '#57616A', fontSize: 14 }}>
+                    <p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: 'এই পরীক্ষার সময় শেষ — আর প্রবেশ করা যাবে না।', en: 'This exam has ended — entry is no longer possible.' })}
                     </p>
                   )}
@@ -313,7 +313,7 @@ export default function LiveExamPage() {
                   {status !== 'upcoming' ? (
                     <div style={{ marginTop: 12, borderTop: '1px solid #E3E8F0', paddingTop: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 15 }}>
+                        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 15 }}>
                           {t({ bn: 'মেধাতালিকা', en: 'Merit list' })}
                         </div>
                         <button
@@ -325,11 +325,11 @@ export default function LiveExamPage() {
                         </button>
                       </div>
                       {merit === undefined ? (
-                        <p style={{ margin: '6px 0 0', color: '#57616A', fontSize: 14 }}>
+                        <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
                           {t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}
                         </p>
                       ) : merit === null ? (
-                        <p style={{ margin: '6px 0 0', color: '#57616A', fontSize: 14 }}>
+                        <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
                           {t({ bn: 'মেধাতালিকা এখনো প্রকাশিত হয়নি।', en: 'The merit list has not been published yet.' })}
                         </p>
                       ) : (

@@ -196,7 +196,7 @@ export default function AdminUserDetailPage() {
               {typeof user.publicIdNumber === 'number' ? (
                 <code>{formatPublicId(user.publicIdNumber)}</code>
               ) : (
-                <span style={{ color: '#555' }}>{t({ bn: 'এখনো দেওয়া হয়নি', en: 'Not assigned yet' })}</span>
+                <span style={{ color: 'var(--ink-soft)' }}>{t({ bn: 'এখনো দেওয়া হয়নি', en: 'Not assigned yet' })}</span>
               )}
             </p>
             <p style={{ margin: '4px 0', color: 'var(--ink-soft)', fontSize: 14 }}>

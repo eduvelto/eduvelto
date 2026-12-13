@@ -154,7 +154,7 @@ export default function LastMomentSection({ chapters }: { chapters: Chapter[] | 
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenTopic(open ? null : block.topic)}
-                style={{ width: '100%', textAlign: 'left', padding: '12px 14px', minHeight: 48, background: open ? '#f7f5ef' : '#fff', border: 0, cursor: 'pointer', fontSize: 16, fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
+                style={{ width: '100%', textAlign: 'left', padding: '12px 14px', minHeight: 48, background: open ? 'var(--surface-muted)' : 'var(--card)', border: 0, cursor: 'pointer', fontSize: 16, fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
               >
                 <span>{block.topic}</span>
                 <span aria-hidden="true" style={{ color: 'var(--ink-soft)', fontSize: 18 }}>{open ? '−' : '+'}</span>

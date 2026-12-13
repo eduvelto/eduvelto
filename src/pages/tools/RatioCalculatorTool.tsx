@@ -63,7 +63,7 @@ export function RatioCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সরল অনুপাত', en: 'Simplified ratio' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{simplified.text}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{simplified.text}</p>
           </div>
           <Tiles items={[
             { labelBn: 'আসল অনুপাত', labelEn: 'Original ratio', value: `${a} : ${b}` },
@@ -76,7 +76,7 @@ export function RatioCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'অনুপস্থিত পদ', en: 'Missing term' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{solved}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{solved}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${a} : ${b} = ${c} : ${solved}`, en: `${a} : ${b} = ${c} : ${solved}` })}</p>
           </div>
           <ButtonRow><CopyButton text={`${a}:${b} = ${c}:${solved}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>

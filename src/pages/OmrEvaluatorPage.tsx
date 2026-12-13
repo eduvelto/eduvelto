@@ -140,7 +140,7 @@ export default function OmrEvaluatorPage() {
       {key.length > 0 ? (
         <Card style={{ marginBottom: 16 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>২. ছাত্রের উত্তর বসান (বাবল গ্রিড)</h2>
-          <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+          <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 10px' }}>
             প্রতিটি প্রশ্নে একটি বাবল চাপুন। একই প্রশ্নে দুটি বাবল চাপলে “একাধিক দাগ” ধরা হবে (ভুল হিসেবে
             গণনা + চিহ্নিত)।
           </p>

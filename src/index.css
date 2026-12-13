@@ -130,6 +130,17 @@ html[lang='en'] {
   --home-tint-amber-border: #ffe0b2;
   --skeleton-a: #eae6db;
   --skeleton-b: #f4f1e9;
+  /* Widget tokens (13 Dec 2026 dark audit): var(--hatch-widget-*) was
+     used ~78 times but NEVER defined, so dark mode fell back to the
+     light fallbacks (white option cards with near-white heading text
+     on the English course, 1.25:1) or to nothing (borders). Defined
+     here + dark twins below; light values equal the old fallbacks. */
+  --hatch-widget-surface: #ffffff;
+  --hatch-widget-surface-muted: #f7f5ef;
+  --hatch-widget-border: #e5e8e5;
+  --hatch-widget-text: #202b33;
+  --hatch-widget-muted: #57616a;
+  --hatch-widget-accent: #12766e;
 }
 
 /* ---- Dark mode (22 Nov 2026, owner: "dark mode ta o tik kore daw") ----
@@ -139,6 +150,9 @@ html[lang='en'] {
    (AA on the new backgrounds). Light mode is unchanged: every light
    value above equals the old hardcoded value. */
 html[data-theme="dark"] {
+  /* Native controls (select dropdowns, date/time pickers, scrollbars)
+     must render dark too, or they stay white with dark text. */
+  color-scheme: dark;
   --bg: #0f1b24;
   --brand-green: #7cc9a5;
   --card: #1a2b38;
@@ -153,7 +167,11 @@ html[data-theme="dark"] {
   --ink-soft: #b9c6cf;
   --line: #2e4252;
   --line-strong: #43586a;
-  --teal: #2fb3a6;
+  /* --teal is a BUTTON background with white text in ~40 tools; the
+     old dark value #2fb3a6 gave white text only 2.59:1 (13 Dec 2026
+     audit). #147d72 keeps white at 4.99:1; teal TEXT uses
+     --teal-text below, which stays bright. */
+  --teal: #147d72;
   --teal-text: #5cc8b8;
   --teal-soft: #17393a;
   --teal-softer: #122a2c;
@@ -189,6 +207,12 @@ html[data-theme="dark"] {
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --hatch-widget-surface: #1a2b38;
+  --hatch-widget-surface-muted: #22394a;
+  --hatch-widget-border: #2e4252;
+  --hatch-widget-text: #e8eef2;
+  --hatch-widget-muted: #9fb0ba;
+  --hatch-widget-accent: #5cc8b8;
 }
 
 /* ---- Dark-mode contrast fixes (24 Nov 2026, brand-SEO wave 8) ----
@@ -205,6 +229,29 @@ html[data-theme="dark"] .ev-btn-gold {
 }
 html[data-theme="dark"] .ev-step-num {
   color: #142b3b;
+}
+/* Same amber-bg + heading-text pair in the Speak course (13 Dec 2026
+   audit): continue/check buttons and the done node. */
+html[data-theme="dark"] .ev-speak-continue,
+html[data-theme="dark"] .ev-speak-check,
+html[data-theme="dark"] .ev-speak-node__circle--done {
+  color: #142b3b;
+}
+/* Speak answer states: light green/red fills would glare with the
+   now-light heading text; dark tints keep the meaning. */
+html[data-theme="dark"] .ev-speak-option--right,
+html[data-theme="dark"] .ev-speak-option--ok,
+html[data-theme="dark"] .ev-speak-feedback--ok {
+  background: #173329;
+}
+html[data-theme="dark"] .ev-speak-option--wrong,
+html[data-theme="dark"] .ev-speak-feedback--wrong {
+  background: #3d1a1a;
+}
+/* Navy chip: the job theme lightens --forest in dark mode (#5b8bc0),
+   dropping white chip text to 3.56:1. Keep the chip navy. */
+html[data-theme="dark"] .ev-chip-navy {
+  background: #1e3a5f;
 }
 /* Dark-mode readability (1 Dec 2026, owner screenshot): the header
    wordmark + tagline are hardcoded dark green (#0a3d2c) on the dark
@@ -4835,6 +4882,17 @@ html[data-theme="dark"] .ev-qm-mockup-o {
 }
 html[data-theme="dark"] .ev-qm-mockup-meta {
   color: #999;
+}
+/* QM hero text (13 Dec 2026 audit): eyebrow #14532d measured 1.63:1
+   and gold #b45309 2.95:1 on the dark hero; watermark was black. */
+html[data-theme="dark"] .ev-qm-eyebrow {
+  color: #a7d7b8;
+}
+html[data-theme="dark"] .ev-qm-gold {
+  color: #f0cd7a;
+}
+html[data-theme="dark"] .ev-qm-mockup-wm {
+  color: rgba(255, 255, 255, 0.08);
 }
 
 /* ------------------------------------------------------------------ */

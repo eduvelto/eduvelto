@@ -35,7 +35,7 @@ export function FullFormsTool() {
       <div>
         {results.map((item) => (
           <div key={item.short} style={rowStyle}>
-            <span style={{ fontWeight: 800, minWidth: 72, color: 'var(--teal-deep)' }}>{item.short}</span>
+            <span style={{ fontWeight: 800, minWidth: 72, color: 'var(--teal-text)' }}>{item.short}</span>
             <span style={{ fontSize: 15 }}>{item.full}</span>
           </div>
         ))}

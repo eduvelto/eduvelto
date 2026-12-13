@@ -558,7 +558,7 @@ export function LabTestResultCheckerTool() {
                     <span style={{ display: 'block', color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>
                       {lang === 'bn' ? test.whyBn : test.whyEn}
                     </span>
-                    <span style={{ display: 'block', fontSize: 13, marginTop: 8, color: 'var(--teal-deep)' }}>
+                    <span style={{ display: 'block', fontSize: 13, marginTop: 8, color: 'var(--teal-text)' }}>
                       {t({ bn: 'স্বাভাবিক সীমা: ', en: 'Normal range: ' })}
                       {lang === 'bn' ? test.rangeTextBn : test.rangeTextEn}
                     </span>
@@ -659,7 +659,7 @@ export function LabTestResultCheckerTool() {
                 {/* Ads rollout B3 (27 Nov 2026): history CSV is a light export — 15s, not the 30s default. The summary PDF gate below stays 30s. */}
                 <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={handleExportHistory} />
                 {exportedNote ? (
-                  <span style={{ color: 'var(--teal-deep)', fontSize: 14 }}>
+                  <span style={{ color: 'var(--teal-text)', fontSize: 14 }}>
                     {t({ bn: 'CSV ফাইল ডাউনলোড হয়েছে।', en: 'CSV file downloaded.' })}
                   </span>
                 ) : null}
@@ -840,7 +840,7 @@ function ResultCard(props: {
           </button>
         ) : null}
         {savedNote ? (
-          <span style={{ color: 'var(--teal-deep)', fontSize: 14 }}>
+          <span style={{ color: 'var(--teal-text)', fontSize: 14 }}>
             {t({ bn: 'সংরক্ষিত হয়েছে — শুধু এই ব্রাউজারেই থাকবে।', en: 'Saved — stays only in this browser.' })}
           </span>
         ) : null}

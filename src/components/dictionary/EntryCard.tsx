@@ -18,7 +18,6 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
-import { DICTIONARY_BRAND } from '../../lib/dictionaryWorld';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
 import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
@@ -229,7 +228,7 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
           {t({ bn: 'শব্দের নিজের পাতা →', en: 'Open the word page →' })}
         </Link>
       </p>
-      <p style={{ fontSize: 12, color: DICTIONARY_BRAND.green, margin: '6px 0 0' }}>
+      <p style={{ fontSize: 12, color: 'var(--brand-green)', margin: '6px 0 0' }}>
         {t({
           bn: 'Eduvelto World Dictionary — গভীর সবুজ ও সোনালি',
           en: 'Eduvelto World Dictionary',

@@ -55,7 +55,7 @@ export default function CeoGrowthPage() {
       {tab === 'users' ? (
         <div>
           <div className="ev-ceo-card" style={{ textAlign: 'center', padding: '24px 16px', marginTop: 12 }}>
-            <span style={{ color: '#12766E' }} aria-hidden="true">
+            <span style={{ color: 'var(--teal-text)' }} aria-hidden="true">
               <svg {...CEO_ICON} width={34} height={34}>
                 <circle cx="9" cy="8" r="3.5" />
                 <path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1" />
@@ -63,7 +63,7 @@ export default function CeoGrowthPage() {
                 <path d="M17.5 13.6a6.5 6.5 0 0 1 4 5.4v1" />
               </svg>
             </span>
-            <div style={{ fontSize: 36, fontWeight: 800, color: '#142B3B', lineHeight: 1.2 }}>
+            <div style={{ fontSize: 36, fontWeight: 800, color: 'var(--heading)', lineHeight: 1.2 }}>
               {counts?.users === null || counts?.users === undefined
                 ? '—'
                 : lang === 'bn'

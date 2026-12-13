@@ -44,11 +44,11 @@ export function CeoEmpty(props: { bn: string; en: string; nextBn?: string; nextE
   const { lang, t } = useLanguage();
   return (
     <div className="ev-ceo-empty">
-      <p style={{ margin: 0, fontWeight: 600, color: '#142B3B' }}>
+      <p style={{ margin: 0, fontWeight: 600, color: 'var(--heading)' }}>
         {lang === 'bn' ? props.bn : props.en}
       </p>
       {props.nextBn ? (
-        <p style={{ margin: '8px 0 0', color: '#57616A', fontSize: 14 }}>
+        <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
           {t({ bn: 'পরবর্তী পদক্ষেপ: ', en: 'Next step: ' })}
           {lang === 'bn' ? props.nextBn : props.nextEn}
         </p>

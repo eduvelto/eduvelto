@@ -56,7 +56,7 @@ export function DogAgeCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মানুষের হিসাবে বয়স (আনুমানিক)', en: 'Human-equivalent age (approximate)' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.humanYears} {t({ bn: 'বছর', en: 'years' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.humanYears} {t({ bn: 'বছর', en: 'years' })}</p>
           </div>
           <Tiles items={[
             { labelBn: 'কুকুরের বয়স', labelEn: "Dog's age", value: `${a ?? 0} ${t({ bn: 'বছর', en: 'years' })}` },

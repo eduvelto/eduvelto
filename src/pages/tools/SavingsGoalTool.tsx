@@ -101,7 +101,7 @@ export function SavingsGoalTool() {
           <>
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'প্রতি মাসে জমাতে হবে', en: 'Save per month' })}</p>
-              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.monthlyNeeded)}</p>
+              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.monthlyNeeded)}</p>
               <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: 'মাসিক জমার অঙ্ক পরের পূর্ণ টাকায় ধরা হয়েছে — ভগ্নাংশ কম পড়লে লক্ষ্য ছুঁতে পারবেন না।', en: 'The monthly figure is rounded up to the next whole taka — a fraction short would miss the goal.' })}</p>
             </div>
             <Tiles items={[
@@ -116,7 +116,7 @@ export function SavingsGoalTool() {
       {mode === 'reverse' && reverseMonths !== null ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'লক্ষ্যে পৌঁছাতে সময় লাগবে', en: 'Time to reach the goal' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{reverseMonths} {t({ bn: 'মাস', en: 'months' })}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{reverseMonths} {t({ bn: 'মাস', en: 'months' })}</p>
         </div>
       ) : null}
       {((mode === 'goal' && !result) || (mode === 'reverse' && reverseMonths === null)) ? (

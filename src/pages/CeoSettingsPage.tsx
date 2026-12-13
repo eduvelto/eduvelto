@@ -28,7 +28,7 @@ export default function CeoSettingsPage() {
       <div className="ev-ceo-card" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <img src="/founder-photo.jpg" alt="" className="ev-ceo-avatar" style={{ width: 56, height: 56 }} />
         <div>
-          <div style={{ fontSize: 18, fontWeight: 700, color: '#142B3B' }}>
+          <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--heading)' }}>
             {profile?.displayName || 'Ali Hasan Mohammed Mizan'}
           </div>
           <div style={{ fontSize: 14, color: '#68747B' }}>

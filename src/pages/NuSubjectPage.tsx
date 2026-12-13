@@ -93,10 +93,10 @@ export default function NuSubjectPage() {
         </p>
       </div>
 
-      <h2 style={{ margin: '0 0 6px', fontSize: 22, color: '#142B3B' }}>
+      <h2 style={{ margin: '0 0 6px', fontSize: 22, color: 'var(--heading)' }}>
         {t({ bn: subj.nameBn, en: subj.nameEn })}
       </h2>
-      <p style={{ margin: '0 0 16px', color: '#57616A', lineHeight: 1.8 }}>
+      <p style={{ margin: '0 0 16px', color: 'var(--muted)', lineHeight: 1.8 }}>
         {t({
           bn: `এই বিষয়ে ${subj.marks} নম্বর — বিজ্ঞপ্তি থেকে যাচাইকৃত। উৎস: ${subj.syllabusSource}। অধ্যায় ${chapters.length}টি · টপিক ${topicsTotal}টি।`,
           en: `${subj.marks} marks in this subject — verified from the circular. Source: ${subj.syllabusSource}. ${chapters.length} chapters · ${topicsTotal} topics.`,
@@ -107,10 +107,10 @@ export default function NuSubjectPage() {
         const topics = nuSyllabusTopicsForChapter(ch.id);
         return (
           <section key={ch.id} style={{ marginBottom: 20 }}>
-            <h3 style={{ fontSize: 18, color: '#142B3B', margin: '0 0 4px' }}>
+            <h3 style={{ fontSize: 18, color: 'var(--heading)', margin: '0 0 4px' }}>
               {t({ bn: `${ch.order}. ${ch.nameBn}`, en: `${ch.order}. ${ch.nameEn}` })}
             </h3>
-            <p style={{ color: '#57616A', fontSize: 13, margin: '0 0 10px', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 10px', lineHeight: 1.7 }}>
               {t({ bn: `উৎস: ${ch.syllabusSource}`, en: `Source: ${ch.syllabusSource}` })}
             </p>
             <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
@@ -118,11 +118,11 @@ export default function NuSubjectPage() {
                 <Card key={topic.id}>
                   <Link
                     to={nuTopicRoute(groupSlug, subj.slug, topic.slug)}
-                    style={{ fontWeight: 700, fontSize: 15, color: '#142B3B', textDecoration: 'none' }}
+                    style={{ fontWeight: 700, fontSize: 15, color: 'var(--heading)', textDecoration: 'none' }}
                   >
                     {t({ bn: topic.nameBn, en: topic.nameBn })}
                   </Link>
-                  <p style={{ color: '#57616A', fontSize: 13, lineHeight: 1.7, margin: '6px 0 0' }}>
+                  <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.7, margin: '6px 0 0' }}>
                     {topic.detailBn}
                   </p>
                 </Card>
@@ -132,7 +132,7 @@ export default function NuSubjectPage() {
         );
       })}
 
-      <p style={{ color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+      <p style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
         {t({
           bn: 'এই শাখার অন্যান্য বিষয়: ',
           en: 'Other subjects in this group: ',

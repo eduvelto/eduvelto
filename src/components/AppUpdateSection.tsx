@@ -30,7 +30,7 @@ const sectionStyle: CSSProperties = {
   borderRadius: 8,
   padding: '16px',
   margin: '20px 0',
-  background: '#FFF6D6',
+  background: 'var(--amber-soft)',
 };
 
 export default function AppUpdateSection() {
@@ -72,7 +72,7 @@ export default function AppUpdateSection() {
         <p style={{ margin: '0 0 4px', lineHeight: 1.7 }}>
           {t({ bn: 'আপনার ভার্সন:', en: 'Your version:' })} <strong>v{APP_VERSION}</strong>
         </p>
-        <p style={{ margin: '0 0 8px', color: '#57616A' }}>
+        <p style={{ margin: '0 0 8px', color: 'var(--muted)' }}>
           {t({ bn: 'আপনি Eduvelto অ্যাপ ব্যবহার করছেন।', en: 'You are using the Eduvelto app.' })}
         </p>
       </section>
@@ -93,11 +93,11 @@ export default function AppUpdateSection() {
         ) : null}
       </p>
       {failed ? (
-        <p style={{ margin: '0 0 8px', color: '#57616A' }}>
+        <p style={{ margin: '0 0 8px', color: 'var(--muted)' }}>
           {t({ bn: 'সর্বশেষ ভার্সনের তথ্য এখন আনা যায়নি (অফলাইন হতে পারে) — পরে আবার দেখুন।', en: 'The latest version info could not be loaded right now (you may be offline) — check again later.' })}
         </p>
       ) : !config ? (
-        <p style={{ margin: '0 0 8px', color: '#57616A' }}>{t({ bn: 'সর্বশেষ ভার্সনের তথ্য আনা হচ্ছে…', en: 'Loading the latest version info…' })}</p>
+        <p style={{ margin: '0 0 8px', color: 'var(--muted)' }}>{t({ bn: 'সর্বশেষ ভার্সনের তথ্য আনা হচ্ছে…', en: 'Loading the latest version info…' })}</p>
       ) : status === 'blocked' ? (
         <p style={{ margin: '0 0 8px', color: '#b00020', fontWeight: 700 }}>
           {t({ bn: 'আপনার ভার্সনটি আর ব্যবহার করা যাবে না — নতুন ভার্সন ডাউনলোড করুন।', en: 'This version can no longer be used — download the new version.' })}
@@ -111,8 +111,8 @@ export default function AppUpdateSection() {
         <p style={{ margin: '0 0 8px' }}>{t({ bn: 'আপনি সর্বশেষ ভার্সনটি ব্যবহার করছেন।', en: 'You are using the latest version.' })}</p>
       )}
       <LinkButton to="/install">{t({ bn: 'অ্যাপ ডাউনলোড / আপডেট →', en: 'Download / update the app →' })}</LinkButton>
-      <span style={{ display: 'block', marginTop: 8, fontSize: 13, color: '#57616A' }}>
-        <Link to="/install" style={{ color: '#57616A' }}>
+      <span style={{ display: 'block', marginTop: 8, fontSize: 13, color: 'var(--muted)' }}>
+        <Link to="/install" style={{ color: 'var(--muted)' }}>
           {t({ bn: 'ডাউনলোডের লিংক সবসময় /install পাতায় থাকে।', en: 'The download link is always on the /install page.' })}
         </Link>
       </span>

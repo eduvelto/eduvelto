@@ -108,7 +108,7 @@ function PlanItemRow({ item }: { item: PlanDayItem }) {
         <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 15 }}>
           {lang === 'bn' ? item.label : item.labelEn}
           {item.done ? (
-            <span style={{ color: 'var(--teal)', fontSize: 13, fontWeight: 600 }}>{t({ bn: ' · সম্পন্ন', en: ' · done' })}</span>
+            <span style={{ color: 'var(--teal-text)', fontSize: 13, fontWeight: 600 }}>{t({ bn: ' · সম্পন্ন', en: ' · done' })}</span>
           ) : null}
           {item.slid ? (
             <span style={{ color: 'var(--muted)', fontSize: 13, fontWeight: 400 }}>{t({ bn: ' · আগের দিন থেকে এসেছে', en: ' · carried over from the previous day' })}</span>
@@ -422,7 +422,7 @@ export default function JobPlannerPage() {
                 <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
                   {t({ bn: day.labelBn, en: day.labelEn })}
                   {day.isToday ? (
-                    <span style={{ color: 'var(--teal)', fontSize: 13, fontWeight: 600 }}>{t({ bn: ' · আজ', en: ' · Today' })}</span>
+                    <span style={{ color: 'var(--teal-text)', fontSize: 13, fontWeight: 600 }}>{t({ bn: ' · আজ', en: ' · Today' })}</span>
                   ) : null}
                 </div>
                 <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>

@@ -78,7 +78,7 @@ export function IdealWeightTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'স্বাস্থ্যকর ওজনের সীমা (BMI ১৮.৫–২৪.৯)', en: 'Healthy weight range (BMI 18.5–24.9)' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.healthyRangeKg.min}–{result.healthyRangeKg.max} {t({ bn: 'কেজি', en: 'kg' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.healthyRangeKg.min}–{result.healthyRangeKg.max} {t({ bn: 'কেজি', en: 'kg' })}</p>
             {result.toBmi25Kg !== null && result.toBmi25Kg > 0 ? (
               <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `BMI ২৫-এ পৌঁছাতে কমাতে হবে প্রায় ${result.toBmi25Kg} কেজি`, en: `Lose about ${result.toBmi25Kg} kg to reach BMI 25` })}</p>
             ) : null}

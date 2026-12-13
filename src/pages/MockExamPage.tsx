@@ -308,7 +308,7 @@ export default function MockExamPage() {
       titleEn="Mock Exam"
       wide
     >
-      <p style={{ color: '#5A6478', margin: '0 0 20px' }}>
+      <p style={{ color: 'var(--muted)', margin: '0 0 20px' }}>
         {t({
           bn: 'অনুশীলন প্রশ্নে নিজের গতিতে মক পরীক্ষা দিন — সময় শেষ হলে উত্তর জমা হয়ে যাবে।',
           en: 'Take a self-paced mock exam on practice questions — answers submit when the time ends.',
@@ -335,7 +335,7 @@ export default function MockExamPage() {
             <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>
               {t({ bn: 'চাকরি', en: 'Job' })}
             </h2>
-            <p style={{ margin: '0 0 12px', color: '#5A6478' }}>
+            <p style={{ margin: '0 0 12px', color: 'var(--muted)' }}>
               {t({
                 bn: 'বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ — চাকরির মক চলে চাকরি প্রস্তুতির নিজস্ব ইঞ্জিনে।',
                 en: 'BCS, Bank, Primary, NTRCA — job mocks run on the Job Preparation engine.',
@@ -350,7 +350,7 @@ export default function MockExamPage() {
               </LinkButton>
             </div>
             {grouped.job.length > 0 ? (
-              <p style={{ margin: '12px 0 0', color: '#5A6478' }}>
+              <p style={{ margin: '12px 0 0', color: 'var(--muted)' }}>
                 {t({
                   bn: `চাকরির বান্ডেল: ${grouped.job.length}টি — এগুলো চাকরি প্রস্তুতির মক ইঞ্জিনেই চলে।`,
                   en: `Job bundles: ${grouped.job.length} — these run on the Job mock engine.`,
@@ -368,10 +368,10 @@ export default function MockExamPage() {
                 </h2>
                 {list.length === 0 ? (
                   <>
-                    <p style={{ margin: '0 0 4px', color: '#5A6478' }}>
+                    <p style={{ margin: '0 0 4px', color: 'var(--muted)' }}>
                       {t({ bn: cat.emptyBn, en: cat.emptyEn })}
                     </p>
-                    <p style={{ margin: 0, color: '#5A6478', fontSize: 14 }}>
+                    <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
                       {t({
                         bn: cat.category === 'admission'
                           ? '৯৭৭টি ভর্তির খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।'
@@ -394,7 +394,7 @@ export default function MockExamPage() {
                       >
                         <div>
                           <div style={{ fontWeight: 700 }}>{lang === 'bn' ? b.titleBn : b.titleEn}</div>
-                          <div style={{ color: '#5A6478', fontSize: 14 }}>
+                          <div style={{ color: 'var(--muted)', fontSize: 14 }}>
                             {t({ bn: `${b.questionCount}টি প্রশ্ন · ${timeMinutesFor(b.questionCount)} মিনিট`, en: `${b.questionCount} questions · ${timeMinutesFor(b.questionCount)} min` })}
                             {' '}
                             {cat.category === 'academic' ? (
@@ -423,14 +423,14 @@ export default function MockExamPage() {
       {user && phase === 'intro' && bundle && meta ? (
         <Card>
           <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>{lang === 'bn' ? meta.titleBn : meta.titleEn}</h2>
-          <p style={{ margin: '0 0 6px', color: '#5A6478' }}>
+          <p style={{ margin: '0 0 6px', color: 'var(--muted)' }}>
             {t({
               bn: `${bundle.questions.length}টি অনুশীলন প্রশ্ন · ${timeMinutesFor(bundle.questions.length)} মিনিট · প্রতি প্রশ্নে ১ নম্বর`,
               en: `${bundle.questions.length} practice questions · ${timeMinutesFor(bundle.questions.length)} minutes · 1 mark per question`,
             })}
           </p>
           {fromCache ? (
-            <p style={{ margin: '0 0 12px', color: '#5A6478', fontSize: 14 }}>
+            <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14 }}>
               {t({
                 bn: 'প্রশ্নগুলো আপনার ডিভাইসের ক্যাশ থেকে লোড হয়েছে — নতুন করে পড়া হয়নি।',
                 en: 'Questions were loaded from your device cache — not re-read.',
@@ -453,7 +453,7 @@ export default function MockExamPage() {
               </Button>
             ))}
           </div>
-          <p style={{ margin: '0 0 16px', color: '#5A6478', fontSize: 14 }}>
+          <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: negativeMarking === 0
                 ? 'ভুল উত্তরে কোনো নম্বর কাটা যাবে না।'
@@ -482,7 +482,7 @@ export default function MockExamPage() {
               <strong>
                 {t({ bn: 'বাকি সময়', en: 'Time left' })}: {remaining === null ? '—' : formatRemaining(remaining)}
               </strong>
-              <span style={{ color: '#5A6478' }}>
+              <span style={{ color: 'var(--muted)' }}>
                 {t({ bn: `প্রশ্ন ${current + 1} / ${bundle.questions.length}`, en: `Question ${current + 1} / ${bundle.questions.length}` })}
               </span>
             </div>
@@ -575,7 +575,7 @@ export default function MockExamPage() {
               );
             })()}
           </Card>
-          <p style={{ color: '#5A6478', fontSize: 14 }}>
+          <p style={{ color: 'var(--muted)', fontSize: 14 }}>
             {t({
               bn: 'উত্তরের চাবি জমা দেওয়ার পরেই পড়া হয় — পরীক্ষা চলাকালীন সঠিক/ভুল দেখানো হয় না।',
               en: 'The answer key is only read after you submit — no correct/wrong is shown during the exam.',
@@ -588,7 +588,7 @@ export default function MockExamPage() {
       {user && phase === 'result' && result && analytics && bundle ? (
         <div style={{ display: 'grid', gap: 16 }}>
           <Card>
-            <p style={{ margin: '0 0 4px', color: '#5A6478', fontSize: 14 }}>
+            <p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>
               {lang === 'bn' ? JOB_PRACTICE_RESULT_LABEL : JOB_PRACTICE_RESULT_LABEL_EN}
             </p>
             <h2 style={{ margin: '0 0 8px', fontSize: 24 }}>
@@ -606,7 +606,7 @@ export default function MockExamPage() {
                 en: `Accuracy ${result.accuracy}% · Negative deduction ${result.negativeDeduction} · Total time ${result.timeSpentSeconds}s · Avg ${analytics.avgTimeSeconds}s per question`,
               })}
             </p>
-            <p style={{ margin: '8px 0 0', color: '#5A6478', fontSize: 14 }}>
+            <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
               {t({
                 bn: 'এই ফলাফল শুধু এই পাতায় দেখা যাবে — সংরক্ষণ করা হয়নি।',
                 en: 'This result is shown on this page only — it is not saved.',
@@ -622,7 +622,7 @@ export default function MockExamPage() {
               {analytics.perSubject.map((s) => (
                 <div key={s.subjectId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '6px 0', borderTop: '1px solid var(--line)' }}>
                   <span>{lang === 'bn' ? s.label : s.labelEn}</span>
-                  <span style={{ color: '#5A6478' }}>
+                  <span style={{ color: 'var(--muted)' }}>
                     {t({ bn: `${s.questions}টি প্রশ্ন · গড় ${Math.round(s.avgTimeSeconds)} সেকেন্ড`, en: `${s.questions} questions · avg ${Math.round(s.avgTimeSeconds)}s` })}
                   </span>
                 </div>
@@ -630,7 +630,7 @@ export default function MockExamPage() {
               {analytics.perTopic.map((tp) => (
                 <div key={tp.topicId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '6px 0', borderTop: '1px solid var(--line)' }}>
                   <span>{lang === 'bn' ? tp.label : tp.labelEn}</span>
-                  <span style={{ color: '#5A6478' }}>
+                  <span style={{ color: 'var(--muted)' }}>
                     {t({ bn: `${tp.correct}/${tp.total} সঠিক (${tp.accuracy}%)`, en: `${tp.correct}/${tp.total} correct (${tp.accuracy}%)` })}
                   </span>
                 </div>
@@ -646,7 +646,7 @@ export default function MockExamPage() {
               {analytics.weakAreas.map((w) => (
                 <div key={w.topicId} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}>
                   <div style={{ fontWeight: 700 }}>{lang === 'bn' ? w.label : w.labelEn}</div>
-                  <div style={{ color: '#5A6478', fontSize: 14 }}>
+                  <div style={{ color: 'var(--muted)', fontSize: 14 }}>
                     {t({ bn: `${w.wrong}/${w.total} ভুল · নির্ভুলতা ${w.accuracy}%`, en: `${w.wrong}/${w.total} wrong · accuracy ${w.accuracy}%` })}
                   </div>
                   {w.badge ? (

@@ -457,7 +457,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.examSlug}
                   onChange={(e) => setFilter('examSlug', e.target.value)}
                   aria-label={t({ bn: 'পরীক্ষা অনুযায়ী দেখুন', en: 'Filter by exam' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব পরীক্ষা', en: 'All exams' })}</option>
                   {examOptions.map((s) => (
@@ -471,7 +471,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.subjectId}
                   onChange={(e) => setFilter('subjectId', e.target.value)}
                   aria-label={t({ bn: 'বিষয় অনুযায়ী দেখুন', en: 'Filter by subject' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব বিষয়', en: 'All subjects' })}</option>
                   {subjectOptions.map((s) => (
@@ -485,7 +485,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.topicId}
                   onChange={(e) => setFilter('topicId', e.target.value)}
                   aria-label={t({ bn: 'টপিক অনুযায়ী দেখুন', en: 'Filter by topic' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব টপিক', en: 'All topics' })}</option>
                   {topicOptions.map((s) => (
@@ -499,7 +499,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.streak}
                   onChange={(e) => setFilter('streak', e.target.value as NotebookFilters['streak'])}
                   aria-label={t({ bn: 'পরপর সঠিক অনুযায়ী দেখুন', en: 'Filter by consecutive correct' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব', en: 'All' })}</option>
                   <option value="0">{t({ bn: '০/২ — এখনো একবারও সঠিক হয়নি', en: '0/2 — not correct even once yet' })}</option>
@@ -512,7 +512,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.source}
                   onChange={(e) => setFilter('source', e.target.value as NotebookFilters['source'])}
                   aria-label={t({ bn: 'উৎস অনুযায়ী দেখুন', en: 'Filter by source' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব', en: 'All' })}</option>
                   <option value="practice">{t({ bn: 'অনুশীলন থেকে', en: 'From practice' })}</option>
@@ -525,7 +525,7 @@ export default function JobWrongAnswersPage() {
                   value={filters.status}
                   onChange={(e) => setFilter('status', e.target.value as NotebookFilters['status'])}
                   aria-label={t({ bn: 'সর্বশেষ ফল অনুযায়ী দেখুন', en: 'Filter by latest result' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: '#fff', cursor: 'pointer' }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 600, background: 'var(--card)', cursor: 'pointer' }}
                 >
                   <option value="all">{t({ bn: 'সব', en: 'All' })}</option>
                   <option value="wrong">{t({ bn: 'ভুল উত্তর', en: 'Wrong answer' })}</option>
@@ -540,7 +540,7 @@ export default function JobWrongAnswersPage() {
                   onChange={(e) => setFilter('query', e.target.value)}
                   placeholder={t({ bn: 'প্রশ্নের লেখা দিয়ে খুঁজুন…', en: 'Search by question text…' })}
                   aria-label={t({ bn: 'প্রশ্নের লেখা দিয়ে খুঁজুন', en: 'Search by question text' })}
-                  style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '8px 10px', fontWeight: 400 }}
+                  style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '8px 10px', fontWeight: 400 }}
                 />
               </label>
               {filtersActive ? (
@@ -585,7 +585,7 @@ export default function JobWrongAnswersPage() {
                     <button
                       type="button"
                       onClick={() => setFilters(EMPTY_NOTEBOOK_FILTERS)}
-                      style={{ background: 'none', border: 'none', color: 'var(--teal)', fontWeight: 700, cursor: 'pointer', padding: 0, fontSize: 14 }}
+                      style={{ background: 'none', border: 'none', color: 'var(--teal-text)', fontWeight: 700, cursor: 'pointer', padding: 0, fontSize: 14 }}
                     >
                       {t({ bn: 'ফিল্টার পরিষ্কার করুন', en: 'Clear filters' })}
                     </button>

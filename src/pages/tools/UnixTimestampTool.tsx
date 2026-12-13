@@ -62,7 +62,7 @@ export function UnixTimestampTool() {
       <ToolHero titleBn="ইউনিক্স টাইমস্ট্যাম্প কনভার্টার" titleEn="Unix Timestamp Converter" descBn="টাইমস্ট্যাম্প থেকে তারিখ ও সময়, অথবা তারিখ-সময় থেকে টাইমস্ট্যাম্প বের করুন।" descEn="Convert a Unix timestamp to a date and time, or a date and time to a timestamp." chipBn="১০ অঙ্ক = সেকেন্ড, ১৩ অঙ্ক = মিলিসেকেন্ড" chipEn="10 digits = seconds, 13 digits = milliseconds" />
       <div style={resultStyle} role="status">
         <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'এখনকার টাইমস্ট্যাম্প', en: 'Current timestamp' })}</p>
-        <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{nowSec}</p>
+        <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{nowSec}</p>
         <ButtonRow><CopyButton text={String(nowSec)} labelBn="এখনকার টাইমস্ট্যাম্প কপি করুন" labelEn="Copy current timestamp" /></ButtonRow>
       </div>
       <div style={{ marginTop: 14 }}>
@@ -105,7 +105,7 @@ export function UnixTimestampTool() {
       {'seconds' in reverse ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'টাইমস্ট্যাম্প', en: 'Timestamp' })}</p>
-          <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{reverse.seconds}</p>
+          <p style={{ margin: 0, fontSize: '1.6rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{reverse.seconds}</p>
           <ButtonRow><CopyButton text={String(reverse.seconds)} labelBn="টাইমস্ট্যাম্প কপি করুন" labelEn="Copy timestamp" /></ButtonRow>
         </div>
       ) : (

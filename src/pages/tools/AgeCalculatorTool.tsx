@@ -58,7 +58,7 @@ export function AgeCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'বয়স', en: 'Age' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>
               {result.years} {t({ bn: 'বছর', en: 'years' })} {result.months} {t({ bn: 'মাস', en: 'months' })} {result.days} {t({ bn: 'দিন', en: 'days' })}
             </p>
           </div>

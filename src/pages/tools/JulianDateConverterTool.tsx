@@ -85,7 +85,7 @@ export function JulianDateConverterTool() {
           <>
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'জুলিয়ান দিন সংখ্যা', en: 'Julian day number' })}</p>
-              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{jdResult.toLocaleString('en-US')}</p>
+              <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{jdResult.toLocaleString('en-US')}</p>
               <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${y}-${mo}-${d} তারিখের জুলিয়ান দিন সংখ্যা`, en: `Julian day number of ${y}-${mo}-${d}` })}</p>
             </div>
             <Tiles items={[
@@ -102,7 +102,7 @@ export function JulianDateConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ইংরেজি তারিখ', en: 'Calendar date' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{dateResult.year}-{dateResult.month}-{dateResult.day}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{dateResult.year}-{dateResult.month}-{dateResult.day}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `জুলিয়ান দিন ${jdNum} এর তারিখ`, en: `Date of Julian day ${jdNum}` })}</p>
           </div>
           <ButtonRow><CopyButton text={`Julian day ${jdNum} = ${dateResult.year}-${dateResult.month}-${dateResult.day}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>

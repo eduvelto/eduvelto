@@ -70,7 +70,7 @@ export function DownPaymentCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ডাউন পেমেন্ট', en: 'Down payment' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.downPayment)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.downPayment)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `বাকি ঋণ: ${fmtMoney(result.loanAmount)}`, en: `Remaining loan: ${fmtMoney(result.loanAmount)}` })}</p>
           </div>
           <Tiles items={[

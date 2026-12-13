@@ -189,7 +189,7 @@ export default function JobResultPage() {
     return (
       <PageShell titleBn="ফলাফল" titleEn="Result" wide>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{tr({ bn: 'ফলাফল দেখতে লগইন করুন', en: 'Log in to see the result' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{tr({ bn: 'ফলাফল দেখতে লগইন করুন', en: 'Log in to see the result' })}</div>
           <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
             {tr({ bn: 'ফলাফল শুধু লগইন করা শিক্ষার্থীরা দেখতে পারে।', en: 'Only logged-in students can see results.' })}
           </p>
@@ -317,12 +317,12 @@ export default function JobResultPage() {
       aria-pressed={filter === f}
       style={{
         border: filter === f ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-        background: filter === f ? '#E8EFFA' : '#fff',
+        background: filter === f ? 'var(--hover)' : 'var(--card)',
         borderRadius: 8,
         padding: '6px 12px',
         cursor: 'pointer',
         fontWeight: 600,
-        color: '#142B3B',
+        color: 'var(--heading)',
       }}
     >
       {label}
@@ -336,7 +336,7 @@ export default function JobResultPage() {
 
       {/* Live Exam header (design §6 item 15) — full mocks only. */}
       {liveExamVariantId !== null && mockDef && liveExamPattern ? (
-        <p style={{ margin: '12px 0 0', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+        <p style={{ margin: '12px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
           {tr({
             bn: `লাইভ পরীক্ষা — শেয়ার্ড সেট, ভ্যারিয়েন্ট ${liveExamVariantId}${liveExamIsPartial ? ` · আংশিক মক — ${mockDef.rulesSnapshot.questionCount}/${liveExamPattern.questionCount} প্রশ্ন (এই স্কোর পূর্ণাঙ্গ ${liveExamPattern.questionCount}-প্রশ্নের মকের স্কোর নয়)` : ` · পূর্ণাঙ্গ মক — ${mockDef.rulesSnapshot.questionCount} প্রশ্ন`}`,
             en: `Live Exam — shared set, variant ${liveExamVariantId}${liveExamIsPartial ? ` · partial mock — ${mockDef.rulesSnapshot.questionCount}/${liveExamPattern.questionCount} questions (this score is not a full ${liveExamPattern.questionCount}-question mock score)` : ` · full mock — ${mockDef.rulesSnapshot.questionCount} questions`}`,
@@ -356,8 +356,8 @@ export default function JobResultPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, marginTop: 16, alignItems: 'start' }}>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{tr({ bn: 'সারাংশ', en: 'Summary' })}</div>
-          <div style={{ fontSize: 34, fontWeight: 800, color: '#142B3B', marginTop: 8 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{tr({ bn: 'সারাংশ', en: 'Summary' })}</div>
+          <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--heading)', marginTop: 8 }}>
             {score}
             <span style={{ fontSize: 16, color: MUTED, fontWeight: 600 }}> / {totalMarks} {tr({ bn: 'নম্বর', en: 'marks' })}</span>
           </div>
@@ -384,7 +384,7 @@ export default function JobResultPage() {
               question count, marking rule and time taken sit
               with it. */}
           <div style={{ marginTop: 12, background: 'var(--bg)', borderRadius: 8, padding: '10px 12px', fontSize: 14, lineHeight: 1.8 }}>
-            <div style={{ fontWeight: 700, color: '#142B3B' }}>{tr({ bn: 'নম্বর ভাঙন', en: 'Score breakdown' })}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)' }}>{tr({ bn: 'নম্বর ভাঙন', en: 'Score breakdown' })}</div>
             <div>{marking.formula}</div>
             {marking.costLine ? <div style={{ color: WRONG, fontWeight: 600 }}>{marking.costLine}</div> : null}
             {/* ChatGPT §1: never show one percentage unexplained —
@@ -395,7 +395,7 @@ export default function JobResultPage() {
             </div>
             {/* ChatGPT §3: the three-second summary, generated
                 from this attempt's actual data. */}
-            <div style={{ color: '#142B3B', fontWeight: 600 }}>{resultObservation(summary, lang)}</div>
+            <div style={{ color: 'var(--heading)', fontWeight: 600 }}>{resultObservation(summary, lang)}</div>
             {negativeMarkingDisabled ? (
               <div style={{ color: MUTED }}>{tr({ bn: 'নেগেটিভ মার্কিং বন্ধ — বিজ্ঞপ্তি যাচাই বাকি, তাই ভুল উত্তরে নম্বর কাটা হয়নি।', en: 'Negative marking is off — notice verification pending, so no marks were cut for wrong answers.' })}</div>
             ) : null}
@@ -421,7 +421,7 @@ export default function JobResultPage() {
         </Card>
 
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{tr({ bn: 'দুর্বল টপিক', en: 'Weak topics' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{tr({ bn: 'দুর্বল টপিক', en: 'Weak topics' })}</div>
           {weakTopics.length === 0 ? (
             <p style={{ margin: '8px 0 0', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
               {/* N5: the old copy led with "all correct" even for a
@@ -431,7 +431,7 @@ export default function JobResultPage() {
                 : tr({ bn: 'কোনো ভুল উত্তর নেই — সব প্রশ্নের উত্তর সঠিক হয়েছে।', en: 'No wrong answers — every answered question was correct.' })}
             </p>
           ) : (
-            <ul style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.9, color: '#142B3B' }}>
+            <ul style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.9, color: 'var(--heading)' }}>
               {weakTopics.map((t) => {
                 const badge = topicActionBadge(t);
                 const link = weakTopicPracticeLink(summary, t.topicId);
@@ -488,7 +488,7 @@ export default function JobResultPage() {
           a text level (ভালো / মাঝারি / এই পরীক্ষায় দুর্বল) —
           never colour alone, never a permanent ability label. */}
       <Card style={{ marginTop: 16 }}>
-        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'টপিক অনুযায়ী ফলাফল', en: 'Results by topic' })}</div>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'টপিক অনুযায়ী ফলাফল', en: 'Results by topic' })}</div>
         {topicStats.length === 0 ? (
           <p style={{ margin: 0, color: MUTED, fontSize: 14 }}>{tr({ bn: 'কোনো প্রশ্নের উত্তর দেওয়া হয়নি — টপিক অনুযায়ী ফলাফল নির্ণয় করা যায়নি।', en: 'No question was answered — results by topic could not be determined.' })}</p>
         ) : (
@@ -506,7 +506,7 @@ export default function JobResultPage() {
               <tbody>
                 {topicStatsWeakestFirst.map((t) => (
                   <tr key={t.topicId} style={{ borderBottom: '1px solid #EEF1F5' }}>
-                    <td style={{ padding: '6px 8px', fontWeight: 600, color: '#142B3B' }}>{lang === 'bn' ? t.label : t.labelEn}</td>
+                    <td style={{ padding: '6px 8px', fontWeight: 600, color: 'var(--heading)' }}>{lang === 'bn' ? t.label : t.labelEn}</td>
                     <td style={{ padding: '6px 8px' }}>{t.correct}/{t.total}</td>
                     <td style={{ padding: '6px 8px' }}>{t.accuracy}%</td>
                     <td style={{ padding: '6px 8px' }}>{(lang === 'bn' ? TOPIC_LEVEL_BN : TOPIC_LEVEL_EN)[topicLevel(t.accuracy, t.total)]}</td>
@@ -521,16 +521,16 @@ export default function JobResultPage() {
 
       {subjectTimes.length > 1 ? (
         <Card style={{ marginTop: 16 }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'বিষয় অনুযায়ী সময়', en: 'Time by subject' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'বিষয় অনুযায়ী সময়', en: 'Time by subject' })}</div>
           {/* ChatGPT §2B: time on correct vs wrong answers — with
               the caveat that time alone is no judgement (a hard
               question honestly takes longer than an easy one). */}
           {cwTime.wrongCount > 0 && cwTime.correctCount > 0 ? (
-            <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+            <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
               {tr({ bn: `ভুল উত্তরে গড়ে ${Math.round(cwTime.avgWrongSeconds)} সেকেন্ড, সঠিক উত্তরে গড়ে ${Math.round(cwTime.avgCorrectSeconds)} সেকেন্ড — তবে সময় একা বিচার নয়, কঠিন প্রশ্নে সময় বেশি লাগা স্বাভাবিক।`, en: `Wrong answers took ${Math.round(cwTime.avgWrongSeconds)} seconds on average, correct answers ${Math.round(cwTime.avgCorrectSeconds)} seconds — but time alone is no judgement; a hard question honestly takes longer.` })}
             </p>
           ) : null}
-          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.9, color: '#142B3B' }}>
+          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.9, color: 'var(--heading)' }}>
             {subjectTimes.map((s) => (
               <li key={s.subjectId}>
                 {tr({ bn: `${s.label} — ${formatDuration(s.timeSeconds, 'bn')} (${s.questions}টি প্রশ্ন, গড় ${Math.round(s.avgTimeSeconds)} সেকেন্ড/প্রশ্ন)`, en: `${s.labelEn} — ${formatDuration(s.timeSeconds, 'en')} (${s.questions} question(s), avg ${Math.round(s.avgTimeSeconds)} sec/question)` })}
@@ -543,7 +543,7 @@ export default function JobResultPage() {
       {/* Per-question review */}
       <div id="review">
       <Card style={{ marginTop: 16 }}>
-        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'প্রশ্ন-পর্যালোচনা', en: 'Question review' })}</div>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'প্রশ্ন-পর্যালোচনা', en: 'Question review' })}</div>
         {/* Step 9: a mock key opens only within 10 minutes of
             submit — after that the explanations hide, but the
             stored correct answers above still show. */}
@@ -565,7 +565,7 @@ export default function JobResultPage() {
             value={topicFilter}
             onChange={(e) => setTopicFilter(e.target.value)}
             aria-label={tr({ bn: 'টপিক অনুযায়ী দেখুন', en: 'Filter by topic' })}
-            style={{ border: '1px solid #C9D2E0', borderRadius: 8, padding: '6px 10px', fontWeight: 600, color: '#142B3B', background: '#fff', cursor: 'pointer' }}
+            style={{ border: '1px solid var(--line-strong)', borderRadius: 8, padding: '6px 10px', fontWeight: 600, color: 'var(--heading)', background: 'var(--card)', cursor: 'pointer' }}
           >
             <option value="all">{tr({ bn: 'সব টপিক', en: 'All topics' })}</option>
             {topicStats.map((t) => (
@@ -582,7 +582,7 @@ export default function JobResultPage() {
               return (
               <div key={a.n} style={{ border: '1px solid #E3E8EF', borderRadius: 10, padding: '12px 14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 700, color: '#142B3B' }}>
+                  <span style={{ fontWeight: 700, color: 'var(--heading)' }}>
                     {tr({ bn: `প্রশ্ন ${a.n}`, en: `Question ${a.n}` })}
                     {markedSet.has(a.n) ? <span style={{ color: '#8A6100' }}>{tr({ bn: ' ★ পরে দেখব', en: ' ★ Review later' })}</span> : ''}
                   </span>
@@ -591,7 +591,7 @@ export default function JobResultPage() {
                     {` · ${a.marks > 0 ? `+${a.marks}` : a.marks} ${lang === 'bn' ? 'নম্বর' : 'marks'}`}
                   </span>
                 </div>
-                <p style={{ margin: '8px 0', fontSize: 15, lineHeight: 1.7, color: '#142B3B' }}>{questionText(a)}</p>
+                <p style={{ margin: '8px 0', fontSize: 15, lineHeight: 1.7, color: 'var(--heading)' }}>{questionText(a)}</p>
                 <p style={{ margin: '4px 0', fontSize: 14, color: MUTED }}>
                   {tr({ bn: 'আপনার উত্তর:', en: 'Your answer:' })} {a.selected === null ? '—' : `${a.selected}`}
                   {' · '}{tr({ bn: 'সঠিক উত্তর:', en: 'Correct answer:' })} {a.correctText ?? '—'}
@@ -602,7 +602,7 @@ export default function JobResultPage() {
                   {' · '}{(lang === 'bn' ? ANSWER_TIME_BUCKET_BN : ANSWER_TIME_BUCKET_EN)[classifyAnswerTime(a, perAnswerAvgSeconds)]}
                 </p>
                 {explanation ? (
-                  <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.7, color: '#142B3B' }}>
+                  <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.7, color: 'var(--heading)' }}>
                     {tr({ bn: 'ব্যাখ্যা:', en: 'Explanation:' })} {explanation}
                   </p>
                 ) : null}
@@ -621,10 +621,10 @@ export default function JobResultPage() {
           the wrong questions are one anchor away, not a new
           feature (the Step 13 notebook owns the collection). */}
       <Card style={{ marginTop: 16 }}>
-        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'পরবর্তী পদক্ষেপ', en: 'Next step' })}</div>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 8 }}>{tr({ bn: 'পরবর্তী পদক্ষেপ', en: 'Next step' })}</div>
         {weakestTopic ? (
           <>
-            <p style={{ margin: '0 0 8px', color: '#142B3B', fontSize: 14, lineHeight: 1.7 }}>
+            <p style={{ margin: '0 0 8px', color: 'var(--heading)', fontSize: 14, lineHeight: 1.7 }}>
               {tr({ bn: `১ম অগ্রাধিকার: ${weakestTopic.label} — ${weakestTopic.wrong}/${weakestTopic.total}টি ভুল।`, en: `1st priority: ${weakestTopic.labelEn} — ${weakestTopic.wrong}/${weakestTopic.total} wrong.` })}
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

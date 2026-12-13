@@ -177,8 +177,8 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
     return (
       <Reveal>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'পরিসর ঠিক হচ্ছে', en: 'Scope being decided' })}</div>
-          <p style={{ margin: '8px 0 0', color: '#57616A', fontSize: 14, lineHeight: 1.8 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'পরিসর ঠিক হচ্ছে', en: 'Scope being decided' })}</div>
+          <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.8 }}>
             {t({ bn: 'কোন পদগুলো এর ভেতরে থাকবে, তা ঠিক হচ্ছে — সরকারি IT পদ, বেসরকারি IT চাকরি, নাকি পেশাগত সনদ? সিদ্ধান্ত হলে বিজ্ঞপ্তি যাচাই করে তবে বিষয় তালিকা লেখা হবে। এখানে কোনো বিষয় তালিকা লেখা হয়নি।', en: 'Which posts belong here is being decided — government IT posts, private IT jobs, or professional certificates? Once decided, the subject list will be written only after verification from the circular. No subject list is written here.' })}
           </p>
         </Card>
@@ -208,7 +208,7 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
                 card IS the button — no plain "দেখুন →" text link. */}
             <Link to={`/jobs/${def.slug}/subjects/${s.slug}`} className="ev-job-nav-card-link">
               <Card>
-                <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{lang === 'bn' ? s.nameBn : s.nameEn}</div>
+                <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{lang === 'bn' ? s.nameBn : s.nameEn}</div>
                 <p style={{ margin: '6px 0 0', color: '#68747B', fontSize: 14 }}>
                   {s.marks !== null ? t({ bn: `${bnNum(s.marks)} নম্বর`, en: `${s.marks} marks` }) : t({ bn: 'নম্বর যাচাই হয়নি', en: 'Marks not verified' })}
                 </p>
@@ -254,7 +254,7 @@ function JobHubResultsTab({ def }: { def: JobExamDef }) {
     return (
       <Reveal>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'ফলাফল দেখতে লগইন করুন', en: 'Log in to see results' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'ফলাফল দেখতে লগইন করুন', en: 'Log in to see results' })}</div>
           <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'ফলাফল শুধু লগইন করা শিক্ষার্থীরা দেখতে পারে।', en: 'Results are only visible to logged-in students.' })}
           </p>
@@ -282,7 +282,7 @@ function JobHubResultsTab({ def }: { def: JobExamDef }) {
     return (
       <Reveal>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'এখনো কোনো ফলাফল নেই', en: 'No results yet' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'এখনো কোনো ফলাফল নেই', en: 'No results yet' })}</div>
           <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'এখনো কোনো মক টেস্ট দেওয়া হয়নি — মক দিলে ফলাফল ও দুর্বল টপিকের বিশ্লেষণ এখানে দেখাবে।', en: 'No mock test has been taken yet — once you take a mock, results and weak-topic analysis will show here.' })}
           </p>
@@ -798,7 +798,7 @@ export default function JobHubPage() {
                   tells them up front instead of letting the cards
                   promise a test they cannot take yet. */}
               {!user ? (
-                <p style={{ margin: '0 0 20px', color: '#57616A', fontSize: 14 }}>
+                <p style={{ margin: '0 0 20px', color: 'var(--muted)', fontSize: 14 }}>
                   {t({
                     bn: 'সময়ভিত্তিক মক ও মডেল টেস্ট দিতে লগইন করতে হবে — ',
                     en: 'You need to sign in to take timed mocks and model tests — ',

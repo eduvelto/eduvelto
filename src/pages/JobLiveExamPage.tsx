@@ -176,17 +176,17 @@ export default function JobLiveExamPage() {
   return (
     <PageShell titleBn={`${def.bn} — লাইভ পরীক্ষা`} titleEn={`${def.en} — Live Exam`} wide maxWidth={1240}>
       <Card>
-        <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 19 }}>
+        <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 19 }}>
           {lang === 'bn' ? def.bn : def.en} — {t({ bn: 'লাইভ পরীক্ষা', en: 'Live Exam' })}
         </div>
-        <p style={{ margin: '8px 0', color: '#57616A', fontSize: 15, lineHeight: 1.7 }}>
+        <p style={{ margin: '8px 0', color: 'var(--muted)', fontSize: 15, lineHeight: 1.7 }}>
           {liveExamPatternLineBn(pattern)}
           {passMark ? ` · ${lang === 'bn' ? passMark.labelBn : passMark.labelEn}` : ''}
         </p>
-        <p style={{ margin: '0 0 8px', color: '#57616A', fontSize: 14 }}>
+        <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>
           {t({ bn: `সময়সূচি: ${liveExamWindowLabelBn(windowState, null)}`, en: `Schedule: ${windowState === 'on-demand' ? 'available any time' : windowState}` })}
         </p>
-        <p style={{ margin: 0, color: '#57616A', fontSize: 14 }}>
+        <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
           {liveExamSetKindLabel('shared', lang)}
         </p>
         {showSmallBankNotice ? (
@@ -198,8 +198,8 @@ export default function JobLiveExamPage() {
 
       {examSlug === 'bank' ? (
         <Card style={{ marginTop: 16 }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>{t({ bn: 'পদ বেছে নিন', en: 'Choose the post' })}</div>
-          <p style={{ margin: '6px 0 12px', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{t({ bn: 'পদ বেছে নিন', en: 'Choose the post' })}</div>
+          <p style={{ margin: '6px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'পদভেদে ধরন ভিন্ন — অফিসার/ক্যাশের বিষয়-বিন্যাস সিনিয়র অফিসার ও সহকারী পরিচালকের মতো নয়।', en: 'The pattern differs by post — the Officer/Cash subject split is not the Senior Officer / Assistant Director one.' })}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -211,11 +211,11 @@ export default function JobLiveExamPage() {
                   to={`/jobs/live-exam/bank?post=${o.slug}`}
                   style={{
                     border: active ? '2px solid #0A1F44' : '1px solid #C9D2E0',
-                    background: active ? '#E8EFFA' : '#fff',
+                    background: active ? 'var(--hover)' : 'var(--card)',
                     borderRadius: 8,
                     padding: '8px 12px',
                     fontWeight: 600,
-                    color: '#142B3B',
+                    color: 'var(--heading)',
                     textDecoration: 'none',
                     fontSize: 14,
                   }}
@@ -230,7 +230,7 @@ export default function JobLiveExamPage() {
 
       {loading ? (
         <Card style={{ marginTop: 16 }}>
-          <p style={{ margin: 0, color: '#57616A', fontSize: 14 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
+          <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
         </Card>
       ) : loadError ? (
         <Card style={{ marginTop: 16 }}>
@@ -238,8 +238,8 @@ export default function JobLiveExamPage() {
         </Card>
       ) : mocks.length === 0 ? (
         <Card style={{ marginTop: 16 }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'এই পরীক্ষার মক এখনো তৈরি হয়নি', en: 'No mock for this exam yet' })}</div>
-          <p style={{ margin: '8px 0 12px', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'এই পরীক্ষার মক এখনো তৈরি হয়নি', en: 'No mock for this exam yet' })}</div>
+          <p style={{ margin: '8px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
               bn: 'আসল ধরনে সময়ভিত্তিক পূর্ণ মক (নম্বর, সময়, নেগেটিভ মার্কিং) প্রশ্নব্যাংক প্রস্তুত হলে এখানে আসবে। প্রশ্নব্যাংক এখনো ছোট, তাই এখন অনুশীলন সেট আর দৈনিক মক দিয়ে প্রস্তুতি নিন।',
               en: 'A timed full mock in the real pattern (marks, time, negative marking) will appear here once the question bank is ready. The bank is still small, so prepare with practice sets and the daily mock for now.',
@@ -267,11 +267,11 @@ export default function JobLiveExamPage() {
             return (
               <Reveal key={m.docId} delayMs={i * 40}>
                 <Card>
-                  <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 16 }}>
+                  <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
                     {lang === 'bn' ? m.titleBn : m.titleEn}
                     {isRecommended ? ` · ${t({ bn: 'আপনার জন্য সেরা', en: 'Best for you' })}` : ''}
                   </div>
-                  <p style={{ margin: '6px 0 10px', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+                  <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                     {jobMockPatternSummary(m.rulesSnapshot, undefined, lang)}
                     {isPartial ? (
                       <>
@@ -290,7 +290,7 @@ export default function JobLiveExamPage() {
                     {m.rulesSnapshot.passPercent !== null ? t({ bn: ` · পাস ${m.rulesSnapshot.passPercent}% (অনুশীলন হিসাব)`, en: ` · Pass ${m.rulesSnapshot.passPercent}% (practice calculation)` }) : ''}
                   </p>
                   {user && overlap !== null ? (
-                    <p style={{ margin: '0 0 10px', color: '#57616A', fontSize: 13 }}>
+                    <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 13 }}>
                       {overlap === 0
                         ? t({ bn: 'এই সেটের কোনো প্রশ্ন আপনি আগে দেখেননি।', en: 'You have not seen any question in this set before.' })
                         : t({ bn: `এই সেটের ${overlap}টি প্রশ্ন আপনি আগে দেখেছেন।`, en: `You have seen ${overlap} question(s) in this set before.` })}
@@ -314,17 +314,17 @@ export default function JobLiveExamPage() {
 
       {report && report.attempts > 0 ? (
         <Card style={{ marginTop: 16 }}>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'লাইভ পরীক্ষার ফলাফল — এই পরীক্ষা', en: 'Live Exam results — this exam' })}</div>
-          <p style={{ margin: '8px 0', color: '#57616A', fontSize: 14, lineHeight: 1.7 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'লাইভ পরীক্ষার ফলাফল — এই পরীক্ষা', en: 'Live Exam results — this exam' })}</div>
+          <p style={{ margin: '8px 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
               bn: `${report.attempts}টি পূর্ণ মক · সর্বশেষ ${report.latestScore ?? 0}/${report.latestTotalMarks ?? 0} · সেরা ${report.bestScore ?? 0}/${report.bestTotalMarks ?? 0}`,
               en: `${report.attempts} full mock(s) · latest ${report.latestScore ?? 0}/${report.latestTotalMarks ?? 0} · best ${report.bestScore ?? 0}/${report.bestTotalMarks ?? 0}`,
             })}
             {report.partialAttempts > 0 ? t({ bn: ` · এর মধ্যে ${report.partialAttempts}টি আংশিক মক`, en: ` · including ${report.partialAttempts} partial mock(s)` }) : ''}
           </p>
-          <p style={{ margin: '0 0 8px', color: '#57616A', fontSize: 14 }}>{report.trend.sentence}</p>
+          <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>{report.trend.sentence}</p>
           {report.weakestSubject ? (
-            <p style={{ margin: '0 0 8px', color: '#57616A', fontSize: 14 }}>
+            <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14 }}>
               {t({ bn: `দুর্বল বিষয়: ${report.weakestSubject.label} (${report.weakestSubject.accuracy}%)`, en: `Weakest subject: ${report.weakestSubject.label} (${report.weakestSubject.accuracy}%)` })}
             </p>
           ) : null}

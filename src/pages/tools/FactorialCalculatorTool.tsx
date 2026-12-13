@@ -35,7 +35,7 @@ export function FactorialCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${num}!-এর মান`, en: `Value of ${num}!` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)', wordBreak: 'break-all' }}>{result.toLocaleString('en-US')}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)', wordBreak: 'break-all' }}>{result.toLocaleString('en-US')}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{num <= 10 ? t({ bn: `${num}! = ${Array.from({ length: num }, (_, i) => i + 1).join(' × ')}${num === 0 ? ' (সংজ্ঞা অনুযায়ী ০! = ১)' : ''}`, en: `${num}! = ${Array.from({ length: num }, (_, i) => i + 1).join(' × ')}${num === 0 ? ' (by definition 0! = 1)' : ''}` }) : null}</p>
           </div>
           <Tiles items={[

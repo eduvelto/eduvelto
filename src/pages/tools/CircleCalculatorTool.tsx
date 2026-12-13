@@ -50,7 +50,7 @@ export function CircleCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'বৃত্তের ক্ষেত্রফল', en: 'Area of the circle' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.area}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.area}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `পরিধি: ${result.circumference} • ব্যাস: ${result.diameter}`, en: `Circumference: ${result.circumference} • Diameter: ${result.diameter}` })}</p>
           </div>
           <Tiles items={[

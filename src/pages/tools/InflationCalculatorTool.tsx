@@ -74,7 +74,7 @@ export function InflationCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: direction === 'future' ? 'ভবিষ্যতে মূল্য হবে' : 'অতীতে মূল্য ছিল', en: direction === 'future' ? 'Value in the future' : 'Value in the past' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{fmtMoney(result.result)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.result)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `পরিবর্তন: ${result.changePercent > 0 ? '+' : ''}${result.changePercent.toFixed(2)}%`, en: `Change: ${result.changePercent > 0 ? '+' : ''}${result.changePercent.toFixed(2)}%` })}</p>
           </div>
           <Tiles items={[

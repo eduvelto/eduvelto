@@ -24,7 +24,7 @@ function CeoBadge() {
       style={{
         display: 'inline-block',
         background: '#D9A441',
-        color: 'var(--heading)',
+        color: '#142b3b',
         fontWeight: 800,
         fontSize: 13,
         letterSpacing: 1,

@@ -54,7 +54,7 @@ export function LoveCompatibilityCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মিলের শতাংশ (মজার হিসাব)', en: 'Compatibility % (just for fun)' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.percent}%</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.percent}%</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{bandText}</p>
           </div>
           <Tiles items={[

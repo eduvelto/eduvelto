@@ -55,7 +55,7 @@ export function LinearEquationSolverTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: result.kind === 'unique' ? 'সমাধান' : result.kind === 'infinite' ? 'অসংখ্য সমাধান' : 'কোনো সমাধান নেই', en: result.kind === 'unique' ? 'Solution' : result.kind === 'infinite' ? 'Infinitely many solutions' : 'No solution' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.kind === 'unique' ? `x = ${result.x}` : result.kind === 'infinite' ? t({ bn: 'সব x-ই সমাধান', en: 'Every x is a solution' }) : t({ bn: 'সমাধান নেই', en: 'No solution' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.kind === 'unique' ? `x = ${result.x}` : result.kind === 'infinite' ? t({ bn: 'সব x-ই সমাধান', en: 'Every x is a solution' }) : t({ bn: 'সমাধান নেই', en: 'No solution' })}</p>
             {result.steps.map((s) => (
               <p key={s} style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{s}</p>
             ))}

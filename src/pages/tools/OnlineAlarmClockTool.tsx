@@ -128,14 +128,14 @@ export function OnlineAlarmClockTool() {
       {armed && !ringing ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'অ্যালার্ম সেট হয়েছে', en: 'Alarm set' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{h !== null && m !== null ? `${pad(h)}:${pad(m)}` : ''}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{h !== null && m !== null ? `${pad(h)}:${pad(m)}` : ''}</p>
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `বাজতে বাকি: ${remaining ?? '…'}`, en: `Rings in: ${remaining ?? '…'}` })}</p>
         </div>
       ) : null}
       {ringing ? (
         <div style={resultStyle} role="alert">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'অ্যালার্ম বাজছে!', en: 'Alarm ringing!' })}</p>
-          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{t({ bn: 'সময় হয়েছে!', en: "Time's up!" })}</p>
+          <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: 'সময় হয়েছে!', en: "Time's up!" })}</p>
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `এখন ${h !== null && m !== null ? `${pad(h)}:${pad(m)}` : ''} — অ্যালার্ম বন্ধ করতে নিচের বোতাম চাপুন।`, en: `It is now ${h !== null && m !== null ? `${pad(h)}:${pad(m)}` : ''} — press the button below to stop the alarm.` })}</p>
           <ButtonRow><button type="button" style={primaryButtonStyle} onClick={cancel}>{t({ bn: 'অ্যালার্ম থামান', en: 'Stop alarm' })}</button></ButtonRow>
         </div>

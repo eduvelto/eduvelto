@@ -30,7 +30,7 @@ export function MedianModeCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মধ্যমা', en: 'Median' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.median}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.median}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `প্রচুরক: ${result.modes.length > 0 ? result.modes.join(', ') : 'নেই — কোনো সংখ্যাই একাধিকবার আসেনি'}`, en: `Mode: ${result.modes.length > 0 ? result.modes.join(', ') : 'none — no number repeats'}` })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সাজানো তালিকা: ${result.sorted.join(', ')}`, en: `Sorted list: ${result.sorted.join(', ')}` })}</p>
           </div>

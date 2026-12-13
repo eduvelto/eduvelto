@@ -54,7 +54,7 @@ export default function JobTopicPage() {
     return (
       <PageShell titleBn="বিষয়টি পাওয়া যায়নি" titleEn="Subject not found" wide>
         <Card>
-          <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'বিষয়টি পাওয়া যায়নি', en: 'Subject not found' })}</div>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'বিষয়টি পাওয়া যায়নি', en: 'Subject not found' })}</div>
           <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'এই ঠিকানার বিষয়টি খুঁজে পাওয়া যায়নি — হয় পরীক্ষা বা বিষয়ের নাম ভুল, নয় বিষয়টি এখনো প্রকাশিত হয়নি।', en: 'This subject could not be found at this address — either the exam or subject name is wrong, or the subject has not been published yet.' })}
           </p>
@@ -77,7 +77,7 @@ export default function JobTopicPage() {
   return (
     <PageShell titleBn={subj.nameBn} titleEn={subj.nameEn} wide maxWidth={1240}>
       {/* Breadcrumb: hub ← subjects tab ← subject ← this topic. */}
-      <nav aria-label={t({ bn: 'ব্রেডক্রাম্ব', en: 'Breadcrumb' })} style={{ margin: '0 0 12px', color: '#57616A', fontSize: 14 }}>
+      <nav aria-label={t({ bn: 'ব্রেডক্রাম্ব', en: 'Breadcrumb' })} style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14 }}>
         <Link to="/jobs" style={{ fontWeight: 600 }}>
           {t({ bn: 'চাকরির প্রস্তুতি', en: 'Job Preparation' })}
         </Link>
@@ -94,10 +94,10 @@ export default function JobTopicPage() {
           {lang === 'bn' ? subj.nameBn : subj.nameEn}
         </Link>
         {' › '}
-        <span style={{ color: '#142B3B', fontWeight: 600 }}>{t({ bn: 'টপিক', en: 'Topic' })}</span>
+        <span style={{ color: 'var(--heading)', fontWeight: 600 }}>{t({ bn: 'টপিক', en: 'Topic' })}</span>
       </nav>
 
-      <h2 style={{ color: '#142B3B', fontSize: 24, margin: '0 0 4px' }}>{lang === 'bn' ? subj.nameBn : subj.nameEn}</h2>
+      <h2 style={{ color: 'var(--heading)', fontSize: 24, margin: '0 0 4px' }}>{lang === 'bn' ? subj.nameBn : subj.nameEn}</h2>
       <p style={{ color: '#68747B', margin: '0 0 20px', fontSize: 13 }}>{t({ bn: `উৎস: ${subj.syllabusSource ?? 'যাচাই চলছে'}`, en: `Source: ${subj.syllabusSource ?? 'Verification in progress'}` })}</p>
 
       {topicDef === null ? (
@@ -105,7 +105,7 @@ export default function JobTopicPage() {
           {/* No topics exist in Step 6 — honest empty state. */}
           <Reveal>
             <Card style={{ marginBottom: 12 }}>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'এই টপিকটি এখনো তৈরি হয়নি', en: 'This topic has not been created yet' })}</div>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'এই টপিকটি এখনো তৈরি হয়নি', en: 'This topic has not been created yet' })}</div>
               <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: 'এই টপিকটি এখনো তৈরি হয়নি — অফিসিয়াল সিলেবাস থেকে যাচাই করে প্রকাশিত হবে।', en: 'This topic has not been created yet — it will be published after verification against the official syllabus.' })}
               </p>
@@ -116,7 +116,7 @@ export default function JobTopicPage() {
               in Step 7/8; no practice flow is built here. */}
           <Reveal delayMs={80}>
             <Card>
-              <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{t({ bn: 'অনুশীলন', en: 'Practice' })}</div>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'অনুশীলন', en: 'Practice' })}</div>
               <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: 'প্রশ্ন তৈরি হলে এখানে অনুশীলন শুরু করা যাবে — এখনো কোনো প্রশ্ন তৈরি হয়নি।', en: 'Once questions are ready, practice will start here — no questions have been created yet.' })}
               </p>
@@ -128,7 +128,7 @@ export default function JobTopicPage() {
         // real topic. Lessons / practice plug in here.
         <Reveal>
           <Card>
-            <div style={{ fontWeight: 700, color: '#142B3B', fontSize: 17 }}>{lang === 'bn' ? topicDef.nameBn : topicDef.nameEn}</div>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{lang === 'bn' ? topicDef.nameBn : topicDef.nameEn}</div>
             <p style={{ margin: '8px 0 12px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
               {t({ bn: 'এই টপিকের পাঠ ও অনুশীলন এখানে প্রকাশিত হবে।', en: 'Lessons and practice for this topic will be published here.' })}
             </p>

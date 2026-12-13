@@ -53,7 +53,7 @@ export function CpmCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সিপিএম — প্রতি ১,০০০ ইমপ্রেশনে খরচ', en: 'CPM — cost per 1,000 impressions' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>৳{result.cpm.toLocaleString('en-US', { maximumFractionDigits: 2 })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>৳{result.cpm.toLocaleString('en-US', { maximumFractionDigits: 2 })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: সিপিএম = খরচ ÷ ইমপ্রেশন × ১,০০০`, en: 'Formula: CPM = spend ÷ impressions × 1,000' })}</p>
           </div>
           <Tiles items={[

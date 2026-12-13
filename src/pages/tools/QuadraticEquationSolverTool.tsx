@@ -57,7 +57,7 @@ export function QuadraticEquationSolverTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: natureBn, en: natureEn })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>x = {formatRoot(result.roots[0].re, result.roots[0].im)}{result.nature === 'two-real' || result.nature === 'complex' ? `, ${formatRoot(result.roots[1].re, result.roots[1].im)}` : ''}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>x = {formatRoot(result.roots[0].re, result.roots[0].im)}{result.nature === 'two-real' || result.nature === 'complex' ? `, ${formatRoot(result.roots[1].re, result.roots[1].im)}` : ''}</p>
             {result.steps.map((s) => (
               <p key={s} style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{s}</p>
             ))}

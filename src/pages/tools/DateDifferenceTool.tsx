@@ -90,7 +90,7 @@ export function DateDifferenceTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'দিনের পার্থক্য', en: 'Difference in days' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{diff.days} {t({ bn: 'দিন', en: 'days' })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{diff.days} {t({ bn: 'দিন', en: 'days' })}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `ক্যালেন্ডার হিসাব: ${diff.calendar.years} বছর ${diff.calendar.months} মাস ${diff.calendar.days} দিন`, en: `Calendar breakdown: ${diff.calendar.years}y ${diff.calendar.months}m ${diff.calendar.days}d` })}</p>
             {diff.days < 0 ? <p style={{ margin: '4px 0 0', fontSize: 14, color: '#b3261e' }}>{t({ bn: 'শেষের তারিখ শুরুর আগে — মানটি ঋণাত্মক দেখানো হচ্ছে।', en: 'The end date is before the start — the value is shown as negative.' })}</p> : null}
           </div>

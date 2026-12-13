@@ -122,7 +122,7 @@ function exampleChipStyle(): CSSProperties {
     minHeight: 36,
     border: '1px solid var(--teal)',
     background: 'var(--card)',
-    color: 'var(--teal-deep)',
+    color: 'var(--teal-text)',
     fontWeight: 600,
     fontSize: 14,
     cursor: 'pointer',

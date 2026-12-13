@@ -95,7 +95,7 @@ export function TasbihCounterTool() {
         </div>
       </div>
       <div style={resultStyle} role="status">
-        <p dir="rtl" lang="ar" style={{ fontSize: '1.8rem', lineHeight: 1.8, color: 'var(--teal-deep)', margin: '0 0 4px', textAlign: 'center' }}>
+        <p dir="rtl" lang="ar" style={{ fontSize: '1.8rem', lineHeight: 1.8, color: 'var(--teal-text)', margin: '0 0 4px', textAlign: 'center' }}>
           {dhikr.arabic}
         </p>
         <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--heading)', margin: '0 0 4px' }}>

@@ -233,7 +233,7 @@ export default function JobCalendarPage() {
                   {eventsOnDay(upcoming, dayKey).slice(0, 2).map((e) => (
                     <div
                       key={e.id}
-                      style={{ fontSize: 11, lineHeight: 1.4, color: 'var(--teal)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                      style={{ fontSize: 11, lineHeight: 1.4, color: 'var(--teal-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                     >
                       {lang === 'bn' ? EVENT_TYPE_BN[e.type] : EVENT_TYPE_EN[e.type]}
                     </div>

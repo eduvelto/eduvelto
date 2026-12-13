@@ -168,7 +168,7 @@ const stepNumStyle: CSSProperties = {
   height: 28,
   borderRadius: '50%',
   background: 'var(--amber)',
-  color: '#142b3b',
+  color: 'var(--heading)',
   fontSize: 15,
   fontWeight: 800,
   lineHeight: 1,

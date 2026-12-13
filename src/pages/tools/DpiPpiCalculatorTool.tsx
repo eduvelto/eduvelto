@@ -63,7 +63,7 @@ export function DpiPpiCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'পিক্সেল ঘনত্ব', en: 'Pixel density' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{ppi.toFixed(2)} PPI</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{ppi.toFixed(2)} PPI</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: √(প্রস্থ² + উচ্চতা²) ÷ ডায়াগোনাল`, en: 'Formula: √(width² + height²) ÷ diagonal' })}</p>
           </div>
           <Tiles items={[

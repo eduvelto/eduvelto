@@ -30,7 +30,7 @@ export function AverageCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'গড়', en: 'Mean' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-deep)' }}>{result.mean}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.mean}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: সব সংখ্যার যোগফল ÷ সংখ্যার পরিমাণ = ${result.sum} ÷ ${result.count}`, en: `Formula: sum of all numbers ÷ count = ${result.sum} ÷ ${result.count}` })}</p>
           </div>
           <Tiles items={[
