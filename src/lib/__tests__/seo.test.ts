@@ -128,6 +128,7 @@ import { synonymRecordFor } from '../dictionarySynonyms';
 import { cefrRecordFor } from '../dictionaryCefr';
 import { bnExampleRecordFor } from '../dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../dictionaryWordFamily';
+import { collocationRecordFor } from '../dictionaryCollocations';
 import { STORE_BDT, STORE_PRODUCTS, type StoreProductId } from '../store';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
@@ -2985,8 +2986,9 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
 
 describe('resolveRouteSeo — thin dictionary words are noindexed but stay in the sitemap (item H, 7 Dec 2026)', () => {
   it('a thin word page carries noindex in both languages', () => {
-    // 'coordinator' has none of the 5 enrichment fields (IPA /
-    // synonyms / CEFR / Bangla example / word family), so it is thin.
+    // 'coordinator' has none of the 6 enrichment fields (IPA /
+    // synonyms / CEFR / Bangla example / word family / collocations),
+    // so it is thin.
     // (The previous example, 'abandon', left the thin set on
     // 7 Dec 2026 when Bangla-examples batch-02 gave it its 4th field.)
     for (const path of ['/bn/dictionary/coordinator', '/en/dictionary/coordinator']) {
@@ -3029,7 +3031,9 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
       if (cefrRecordFor(w.w)?.level) present += 1;
       if (bnExampleRecordFor(w.w)) present += 1;
       if (wordFamilyRecordFor(w.w)) present += 1;
-      if (5 - present >= 2) recomputed.add(w.w.toLowerCase());
+      if (collocationRecordFor(w.w)) present += 1;
+      // Complete definition v2 (14 Dec 2026): present >= 4 of 6.
+      if (present <= 3) recomputed.add(w.w.toLowerCase());
     }
     expect([...THIN_DICTIONARY_WORDS].sort()).toEqual([...recomputed].sort());
     expect(THIN_DICTIONARY_WORD_COUNT).toBe(THIN_DICTIONARY_WORDS.size);
@@ -3182,7 +3186,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(2323);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(2298);
   });
 });
 

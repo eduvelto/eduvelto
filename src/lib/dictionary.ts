@@ -138,8 +138,8 @@ export function dictionaryRoutes(): string[] {
 
 /** The word-page paths that get prerendered HTML: the first
  *  DICTIONARY_PRERENDER_LIMIT routes in data-file order (the most
- *  frequent words) MINUS thin words (missing >= 2 of the 5 enrichment
- *  fields — see THIN_DICTIONARY_WORDS). Thin word pages are NOT
+ *  frequent words) MINUS thin words (present <= 3 of the 6 enrichment
+ *  fields, complete definition v2 — see THIN_DICTIONARY_WORDS). Thin word pages are NOT
  *  prerendered (Cloudflare Pages 20,000-file limit + prerender-slice
  *  heap — coordinator #13, 7 Dec 2026): they stay live, stay out of
  *  the sitemap, render client-side, and carry robots noindex until

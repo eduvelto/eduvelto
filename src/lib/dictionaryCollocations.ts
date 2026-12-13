@@ -1,0 +1,46 @@
+// Eduvelto — Collocations lookup (missing==4 pilot, 14 Dec 2026).
+//
+// Collocations are the sixth enrichment field. Complete definition
+// v2 (14 Dec 2026): a word is complete when at least 4 of the 6
+// fields {IPA, synonyms, CEFR, Bangla example, word family,
+// collocations} are present; thin = present <= 3 of 6. No word that
+// was complete under the old 5-field rule drops (present >= 4 of 5
+// implies >= 4 of 6).
+//
+// Every record here is AI-generated (status 'ai-generated'),
+// sense-checked against the seed definition, and labelled in the UI
+// as human-verification-pending — exactly like AI synonyms. They are
+// NEVER counted as verified. CEFR and word family stay verified-only;
+// AI never writes them. A word with no record returns undefined —
+// the page then shows no collocations, never invented ones.
+//
+// Batch 01 (14 Dec 2026): 25 pilot words (number..pumpkin), the
+// first missing==4 words (only IPA present before enrichment).
+
+import COLLOCATIONS_BATCH_01 from './dictionary/collocations-batch-01.json';
+
+export interface CollocationRecord {
+  w: string;
+  /** 2–3 common collocations containing the headword. */
+  collocations: string[];
+  /** Named source the record was checked against. */
+  source: string;
+  checkedAt: string;
+  /** 'ai-generated' = AI collocations, human verification pending. */
+  status: 'ai-generated';
+}
+
+const COLLOCATION_MAP: ReadonlyMap<string, CollocationRecord> = new Map(
+  ([...COLLOCATIONS_BATCH_01] as unknown as CollocationRecord[]).map((r) => [
+    r.w.toLowerCase(),
+    r,
+  ]),
+);
+
+/** AI-generated collocation record for a word, if one exists. */
+export function collocationRecordFor(word: string): CollocationRecord | undefined {
+  return COLLOCATION_MAP.get(word.trim().toLowerCase());
+}
+
+/** Total collocation records (all AI-generated, none verified). */
+export const COLLOCATION_RECORD_COUNT = COLLOCATION_MAP.size;

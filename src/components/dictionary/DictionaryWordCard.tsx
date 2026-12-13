@@ -20,8 +20,10 @@
 //   100 verified words (Open English WordNet + Wiktionary, two
 //   sources agreeing); every other word shows the honest
 //   not-recorded note, never an invented form.
-// - Synonyms: the synonym batch is empty (0 records), so the tab says
-//   so plainly. Antonyms: no data anywhere — same honest state.
+// - Synonyms: verified batches 01-02 plus AI-generated batches 03+,
+//   the AI ones labelled human-verification-pending. Collocations
+//   (14 Dec 2026 pilot): AI-generated only, same pending label,
+//   shown in the Related tab only when a record exists.
 // - Audio is the browser's generated text-to-speech, labelled as such.
 // - Save / Favorite / Learned write to the existing My Vocabulary
 //   store (dictionaryVocab.ts) — no schema change: Favorite and
@@ -41,6 +43,7 @@ import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { cefrRecordFor } from '../../lib/dictionaryCefr';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
+import { collocationRecordFor } from '../../lib/dictionaryCollocations';
 import {
   addVocabToList,
   loadLocalVocabStore,
@@ -102,6 +105,9 @@ export function DictionaryWordCard({
   // Step 4 (1 Dec 2026): verified word-family forms, ONLY for the
   // 26 verified words that have them — two sources agreeing.
   const familyRecord = wordFamilyRecordFor(entry.headword);
+  // Missing==4 pilot (14 Dec 2026): AI-generated collocations,
+  // labelled human-verification-pending, never counted as verified.
+  const collocationRecord = collocationRecordFor(entry.headword);
   const vRecord = verificationRecordFor(entry.headword);
   const examples = entry.meanings.flatMap((m) => m.examples ?? []);
 
@@ -415,6 +421,22 @@ export function DictionaryWordCard({
               })}
             </p>
           )}
+          {collocationRecord?.collocations && collocationRecord.collocations.length > 0 ? (
+            <div>
+              <p className="ev-dict-note" style={{ marginBottom: 8 }}>
+                <strong>{t({ bn: 'শব্দ-জোট (collocation): ', en: 'Collocations: ' })}</strong>
+                {t({
+                  bn: 'শব্দ-জোট — মানুষের যাচাই চলছে',
+                  en: 'Collocations — human verification pending',
+                })}
+              </p>
+              <div className="ev-dict-related">
+                {collocationRecord.collocations.map((c) => (
+                  <span key={c}>{c}</span>
+                ))}
+              </div>
+            </div>
+          ) : null}
           {related.length > 0 ? (
             <div className="ev-dict-related">
               {related.map((r) => (

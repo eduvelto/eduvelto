@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "প্রজাপতিটি ফুলের উপর বসে আছে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The butterfly sits on the flower.",
+    "status": "ai-translated",
+    "w": "butterfly"
+  },
+  {
+    "bn": "আমরা মাছ দিয়ে বাঁধাকপি রান্না করি।",
+    "checkedAt": "2026-12-14",
+    "ex": "We cook cabbage with fish.",
+    "status": "ai-translated",
+    "w": "cabbage"
+  },
+  {
+    "bn": "কাঁকড়াটি সৈকতে হাঁটে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The crab walks on the beach.",
+    "status": "ai-translated",
+    "w": "crab"
+  },
+  {
+    "bn": "কাকটি গাছের ওপর বসে আছে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The crow sits on the tree.",
+    "status": "ai-translated",
+    "w": "crow"
+  },
+  {
+    "bn": "হরিণটি বনে দৌড়ায়।",
+    "checkedAt": "2026-12-14",
+    "ex": "The deer runs in the forest.",
+    "status": "ai-translated",
+    "w": "deer"
+  },
+  {
+    "bn": "ঈগল পাখিটি খুব উঁচুতে ওড়ে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The eagle flies very high.",
+    "status": "ai-translated",
+    "w": "eagle"
+  },
+  {
+    "bn": "শিয়ালটি রাতে মুরগি চুরি করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The fox steals hens at night.",
+    "status": "ai-translated",
+    "w": "fox"
+  },
+  {
+    "bn": "ছাগলটি মাঠে ঘাস খাচ্ছে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The goat eats grass in the field.",
+    "status": "ai-translated",
+    "w": "goat"
+  },
+  {
+    "bn": "আঙুরগুলো মিষ্টি ও রসালো।",
+    "checkedAt": "2026-12-14",
+    "ex": "Grapes are sweet and juicy.",
+    "status": "ai-translated",
+    "w": "grape"
+  },
+  {
+    "bn": "মুরগিটি প্রতিদিন ডিম পাড়ে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The hen lays eggs every day.",
+    "status": "ai-translated",
+    "w": "hen"
+  },
+  {
+    "bn": "আমটি খুব মিষ্টি।",
+    "checkedAt": "2026-12-14",
+    "ex": "The mango is very sweet.",
+    "status": "ai-translated",
+    "w": "mango"
+  },
+  {
+    "bn": "প্রতিদিন এক গ্লাস দুধ খাও।",
+    "checkedAt": "2026-12-14",
+    "ex": "Drink a glass of milk daily.",
+    "status": "ai-translated",
+    "w": "milk"
+  },
+  {
+    "bn": "মশা রাতে কামড়ায়।",
+    "checkedAt": "2026-12-14",
+    "ex": "The mosquito bites at night.",
+    "status": "ai-translated",
+    "w": "mosquito"
+  },
+  {
+    "bn": "কথায় দশ সংখ্যাটি লেখো।",
+    "checkedAt": "2026-12-14",
+    "ex": "Write the number ten in words.",
+    "status": "ai-translated",
+    "w": "number"
+  },
+  {
+    "bn": "পেঁচাটি রাতে ওড়ে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The owl flies at night.",
+    "status": "ai-translated",
+    "w": "owl"
+  },
+  {
+    "bn": "টিয়া পাখিটি সবুজ ও লাল রঙের।",
+    "checkedAt": "2026-12-14",
+    "ex": "The parrot is green and red.",
+    "status": "ai-translated",
+    "w": "parrot"
+  },
+  {
+    "bn": "ময়ূরটি তার লেজ মেলে ধরে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The peacock opens its tail.",
+    "status": "ai-translated",
+    "w": "peacock"
+  },
+  {
+    "bn": "আমি ফোনে আমার বন্ধুকে কল করি।",
+    "checkedAt": "2026-12-14",
+    "ex": "I call my friend on the phone.",
+    "status": "ai-translated",
+    "w": "phone"
+  },
+  {
+    "bn": "আমরা চালের সাথে মিষ্টি কুমড়া রান্না করি।",
+    "checkedAt": "2026-12-14",
+    "ex": "We cook pumpkin with rice.",
+    "status": "ai-translated",
+    "w": "pumpkin"
+  },
+  {
+    "bn": "হাঙ্গরটি গভীর সমুদ্রে সাঁতার কাটে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The shark swims in the deep sea.",
+    "status": "ai-translated",
+    "w": "shark"
+  },
+  {
+    "bn": "পালং শাক স্বাস্থ্যের জন্য ভালো।",
+    "checkedAt": "2026-12-14",
+    "ex": "Spinach is good for health.",
+    "status": "ai-translated",
+    "w": "spinach"
+  },
+  {
+    "bn": "বাঘটি সুন্দরবনে বাস করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The tiger lives in the Sundarbans.",
+    "status": "ai-translated",
+    "w": "tiger"
+  },
+  {
+    "bn": "তিমি হলো সবচেয়ে বড় প্রাণী।",
+    "checkedAt": "2026-12-14",
+    "ex": "The whale is the largest animal.",
+    "status": "ai-translated",
+    "w": "whale"
+  },
+  {
+    "bn": "আজ বাতাস খুব জোরালো।",
+    "checkedAt": "2026-12-14",
+    "ex": "The wind is very strong today.",
+    "status": "ai-translated",
+    "w": "wind"
+  },
+  {
+    "bn": "নেকড়েটি রাতে শিকার করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The wolf hunts at night.",
+    "status": "ai-translated",
+    "w": "wolf"
+  }
+]

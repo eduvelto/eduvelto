@@ -1,7 +1,11 @@
 // Generate src/lib/dictionaryThinWords.ts — the set of dictionary words
-// that are THIN (missing 2 or more of: IPA / synonyms / CEFR level /
-// Bangla example translation / word family) — Dictionary thin-content
-// work, item H (7 Dec 2026, coordinator #8).
+// that are THIN. Complete definition v2 (14 Dec 2026, missing==4
+// collocations pilot): complete = present >= 4 of the 6 enrichment
+// fields {IPA, synonyms, CEFR level, Bangla example translation,
+// word family, collocations}; thin = present <= 3 of 6. No word
+// complete under the old 5-field rule drops. Collocations are
+// AI-generated and labelled human-verification-pending in the UI,
+// never counted as verified — same status as AI synonyms.
 //
 // A thin word page stays LIVE for users and STAYS in the sitemap, but
 // carries robots 'noindex, nofollow' (see isThinDictionaryWord() in
@@ -12,7 +16,7 @@
 //   node scripts/generate-dictionary-thin-words.mjs --check  # exit 1 if the
 //     committed file differs from a fresh regeneration (drift guard).
 // Re-run after EVERY enrichment batch lands (synonyms / CEFR /
-// Bn examples / word family / IPA) — the set only shrinks when the
+// Bn examples / word family / collocations / IPA) — the set only shrinks when the
 // data does. Never hand-edit the generated file.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -125,6 +129,7 @@ export function computeThinWords() {
     'synonyms-batch-75.json',
     'synonyms-batch-76.json',
     'synonyms-batch-77.json',
+    'synonyms-batch-78.json',
   ]);
   const cefrRows = [
     ...(readJson('cefr-batch-01.json') ?? []),
@@ -133,12 +138,13 @@ export function computeThinWords() {
   const cefr = new Set(
     cefrRows.filter((r) => typeof r?.level === 'string').map((r) => r.w.toLowerCase()),
   );
-  const bnEx = wordsWith(['bn-examples-batch-01.json', 'bn-examples-batch-02.json', 'bn-examples-batch-03.json', 'bn-examples-batch-04.json', 'bn-examples-batch-05.json', 'bn-examples-batch-06.json', 'bn-examples-batch-07.json', 'bn-examples-batch-08.json', 'bn-examples-batch-09.json', 'bn-examples-batch-10.json', 'bn-examples-batch-11.json', 'bn-examples-batch-12.json', 'bn-examples-batch-13.json', 'bn-examples-batch-14.json', 'bn-examples-batch-15.json', 'bn-examples-batch-16.json', 'bn-examples-batch-17.json', 'bn-examples-batch-18.json', 'bn-examples-batch-19.json', 'bn-examples-batch-20.json', 'bn-examples-batch-21.json', 'bn-examples-batch-22.json', 'bn-examples-batch-23.json', 'bn-examples-batch-24.json', 'bn-examples-batch-25.json', 'bn-examples-batch-26.json', 'bn-examples-batch-27.json', 'bn-examples-batch-28.json', 'bn-examples-batch-29.json', 'bn-examples-batch-30.json', 'bn-examples-batch-31.json', 'bn-examples-batch-32.json', 'bn-examples-batch-33.json', 'bn-examples-batch-34.json', 'bn-examples-batch-35.json', 'bn-examples-batch-36.json', 'bn-examples-batch-37.json', 'bn-examples-batch-38.json', 'bn-examples-batch-39.json', 'bn-examples-batch-40.json', 'bn-examples-batch-41.json', 'bn-examples-batch-42.json', 'bn-examples-batch-43.json', 'bn-examples-batch-44.json', 'bn-examples-batch-45.json', 'bn-examples-batch-46.json', 'bn-examples-batch-47.json', 'bn-examples-batch-48.json', 'bn-examples-batch-49.json', 'bn-examples-batch-50.json', 'bn-examples-batch-51.json', 'bn-examples-batch-52.json', 'bn-examples-batch-53.json', 'bn-examples-batch-54.json', 'bn-examples-batch-55.json', 'bn-examples-batch-56.json', 'bn-examples-batch-57.json', 'bn-examples-batch-58.json', 'bn-examples-batch-59.json', 'bn-examples-batch-60.json', 'bn-examples-batch-61.json', 'bn-examples-batch-62.json', 'bn-examples-batch-63.json', 'bn-examples-batch-64.json', 'bn-examples-batch-65.json', 'bn-examples-batch-66.json', 'bn-examples-batch-67.json', 'bn-examples-batch-68.json', 'bn-examples-batch-69.json', 'bn-examples-batch-70.json', 'bn-examples-batch-71.json', 'bn-examples-batch-72.json', 'bn-examples-batch-73.json', 'bn-examples-batch-74.json', 'bn-examples-batch-75.json', 'bn-examples-batch-76.json', 'bn-examples-batch-77.json', 'bn-examples-batch-78.json', 'bn-examples-batch-79.json', 'bn-examples-batch-80.json', 'bn-examples-batch-81.json', 'bn-examples-batch-82.json', 'bn-examples-batch-83.json', 'bn-examples-batch-84.json', 'bn-examples-batch-85.json', 'bn-examples-batch-86.json', 'bn-examples-batch-87.json', 'bn-examples-batch-88.json', 'bn-examples-batch-89.json', 'bn-examples-batch-90.json', 'bn-examples-batch-91.json', 'bn-examples-batch-92.json', 'bn-examples-batch-93.json', 'bn-examples-batch-94.json', 'bn-examples-batch-95.json', 'bn-examples-batch-96.json', 'bn-examples-batch-97.json', 'bn-examples-batch-98.json', 'bn-examples-batch-99.json', 'bn-examples-batch-100.json', 'bn-examples-batch-101.json', 'bn-examples-batch-102.json', 'bn-examples-batch-103.json', 'bn-examples-batch-104.json', 'bn-examples-batch-105.json', 'bn-examples-batch-106.json', 'bn-examples-batch-107.json', 'bn-examples-batch-108.json', 'bn-examples-batch-109.json', 'bn-examples-batch-110.json', 'bn-examples-batch-111.json', 'bn-examples-batch-112.json', 'bn-examples-batch-113.json', 'bn-examples-batch-114.json', 'bn-examples-batch-115.json', 'bn-examples-batch-116.json', 'bn-examples-batch-117.json', 'bn-examples-batch-118.json', 'bn-examples-batch-119.json', 'bn-examples-batch-120.json', 'bn-examples-batch-121.json', 'bn-examples-batch-122.json', 'bn-examples-batch-123.json', 'bn-examples-batch-124.json', 'bn-examples-batch-125.json', 'bn-examples-batch-126.json', 'bn-examples-batch-127.json', 'bn-examples-batch-128.json', 'bn-examples-batch-129.json', 'bn-examples-batch-130.json', 'bn-examples-batch-131.json', 'bn-examples-batch-132.json', 'bn-examples-batch-133.json', 'bn-examples-batch-134.json', 'bn-examples-batch-135.json', 'bn-examples-batch-136.json', 'bn-examples-batch-137.json', 'bn-examples-batch-138.json', 'bn-examples-batch-139.json', 'bn-examples-batch-140.json', 'bn-examples-batch-141.json', 'bn-examples-batch-142.json', 'bn-examples-batch-143.json', 'bn-examples-batch-144.json', 'bn-examples-batch-145.json', 'bn-examples-batch-146.json', 'bn-examples-batch-147.json', 'bn-examples-batch-148.json', 'bn-examples-batch-149.json', 'bn-examples-batch-150.json', 'bn-examples-batch-151.json', 'bn-examples-batch-152.json', 'bn-examples-batch-153.json', 'bn-examples-batch-154.json', 'bn-examples-batch-155.json', 'bn-examples-batch-156.json', 'bn-examples-batch-157.json', 'bn-examples-batch-158.json']);
+  const bnEx = wordsWith(['bn-examples-batch-01.json', 'bn-examples-batch-02.json', 'bn-examples-batch-03.json', 'bn-examples-batch-04.json', 'bn-examples-batch-05.json', 'bn-examples-batch-06.json', 'bn-examples-batch-07.json', 'bn-examples-batch-08.json', 'bn-examples-batch-09.json', 'bn-examples-batch-10.json', 'bn-examples-batch-11.json', 'bn-examples-batch-12.json', 'bn-examples-batch-13.json', 'bn-examples-batch-14.json', 'bn-examples-batch-15.json', 'bn-examples-batch-16.json', 'bn-examples-batch-17.json', 'bn-examples-batch-18.json', 'bn-examples-batch-19.json', 'bn-examples-batch-20.json', 'bn-examples-batch-21.json', 'bn-examples-batch-22.json', 'bn-examples-batch-23.json', 'bn-examples-batch-24.json', 'bn-examples-batch-25.json', 'bn-examples-batch-26.json', 'bn-examples-batch-27.json', 'bn-examples-batch-28.json', 'bn-examples-batch-29.json', 'bn-examples-batch-30.json', 'bn-examples-batch-31.json', 'bn-examples-batch-32.json', 'bn-examples-batch-33.json', 'bn-examples-batch-34.json', 'bn-examples-batch-35.json', 'bn-examples-batch-36.json', 'bn-examples-batch-37.json', 'bn-examples-batch-38.json', 'bn-examples-batch-39.json', 'bn-examples-batch-40.json', 'bn-examples-batch-41.json', 'bn-examples-batch-42.json', 'bn-examples-batch-43.json', 'bn-examples-batch-44.json', 'bn-examples-batch-45.json', 'bn-examples-batch-46.json', 'bn-examples-batch-47.json', 'bn-examples-batch-48.json', 'bn-examples-batch-49.json', 'bn-examples-batch-50.json', 'bn-examples-batch-51.json', 'bn-examples-batch-52.json', 'bn-examples-batch-53.json', 'bn-examples-batch-54.json', 'bn-examples-batch-55.json', 'bn-examples-batch-56.json', 'bn-examples-batch-57.json', 'bn-examples-batch-58.json', 'bn-examples-batch-59.json', 'bn-examples-batch-60.json', 'bn-examples-batch-61.json', 'bn-examples-batch-62.json', 'bn-examples-batch-63.json', 'bn-examples-batch-64.json', 'bn-examples-batch-65.json', 'bn-examples-batch-66.json', 'bn-examples-batch-67.json', 'bn-examples-batch-68.json', 'bn-examples-batch-69.json', 'bn-examples-batch-70.json', 'bn-examples-batch-71.json', 'bn-examples-batch-72.json', 'bn-examples-batch-73.json', 'bn-examples-batch-74.json', 'bn-examples-batch-75.json', 'bn-examples-batch-76.json', 'bn-examples-batch-77.json', 'bn-examples-batch-78.json', 'bn-examples-batch-79.json', 'bn-examples-batch-80.json', 'bn-examples-batch-81.json', 'bn-examples-batch-82.json', 'bn-examples-batch-83.json', 'bn-examples-batch-84.json', 'bn-examples-batch-85.json', 'bn-examples-batch-86.json', 'bn-examples-batch-87.json', 'bn-examples-batch-88.json', 'bn-examples-batch-89.json', 'bn-examples-batch-90.json', 'bn-examples-batch-91.json', 'bn-examples-batch-92.json', 'bn-examples-batch-93.json', 'bn-examples-batch-94.json', 'bn-examples-batch-95.json', 'bn-examples-batch-96.json', 'bn-examples-batch-97.json', 'bn-examples-batch-98.json', 'bn-examples-batch-99.json', 'bn-examples-batch-100.json', 'bn-examples-batch-101.json', 'bn-examples-batch-102.json', 'bn-examples-batch-103.json', 'bn-examples-batch-104.json', 'bn-examples-batch-105.json', 'bn-examples-batch-106.json', 'bn-examples-batch-107.json', 'bn-examples-batch-108.json', 'bn-examples-batch-109.json', 'bn-examples-batch-110.json', 'bn-examples-batch-111.json', 'bn-examples-batch-112.json', 'bn-examples-batch-113.json', 'bn-examples-batch-114.json', 'bn-examples-batch-115.json', 'bn-examples-batch-116.json', 'bn-examples-batch-117.json', 'bn-examples-batch-118.json', 'bn-examples-batch-119.json', 'bn-examples-batch-120.json', 'bn-examples-batch-121.json', 'bn-examples-batch-122.json', 'bn-examples-batch-123.json', 'bn-examples-batch-124.json', 'bn-examples-batch-125.json', 'bn-examples-batch-126.json', 'bn-examples-batch-127.json', 'bn-examples-batch-128.json', 'bn-examples-batch-129.json', 'bn-examples-batch-130.json', 'bn-examples-batch-131.json', 'bn-examples-batch-132.json', 'bn-examples-batch-133.json', 'bn-examples-batch-134.json', 'bn-examples-batch-135.json', 'bn-examples-batch-136.json', 'bn-examples-batch-137.json', 'bn-examples-batch-138.json', 'bn-examples-batch-139.json', 'bn-examples-batch-140.json', 'bn-examples-batch-141.json', 'bn-examples-batch-142.json', 'bn-examples-batch-143.json', 'bn-examples-batch-144.json', 'bn-examples-batch-145.json', 'bn-examples-batch-146.json', 'bn-examples-batch-147.json', 'bn-examples-batch-148.json', 'bn-examples-batch-149.json', 'bn-examples-batch-150.json', 'bn-examples-batch-151.json', 'bn-examples-batch-152.json', 'bn-examples-batch-153.json', 'bn-examples-batch-154.json', 'bn-examples-batch-155.json', 'bn-examples-batch-156.json', 'bn-examples-batch-157.json', 'bn-examples-batch-158.json', 'bn-examples-batch-159.json']);
   const fam = wordsWith(['word-family-batch-01.json', 'word-family-batch-02.json']);
+  const col = wordsWith(['collocations-batch-01.json']);
 
   const thin = [];
   const complete = [];
-  const byMissing = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const byMissing = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
   for (const w of words) {
     let present = 0;
     if (typeof w.ipa === 'string' && w.ipa.trim() !== '') present += 1;
@@ -147,10 +153,11 @@ export function computeThinWords() {
     if (cefr.has(key)) present += 1;
     if (bnEx.has(key)) present += 1;
     if (fam.has(key)) present += 1;
-    const missing = 5 - present;
+    if (col.has(key)) present += 1;
+    const missing = 6 - present;
     byMissing[missing] += 1;
     // Slugs are lowercase (dictionarySlug) — store lowercase keys.
-    if (missing >= 2) thin.push(w.w.toLowerCase());
+    if (present <= 3) thin.push(w.w.toLowerCase());
     else complete.push(w.w.toLowerCase());
   }
   thin.sort();
@@ -166,6 +173,7 @@ export function computeThinWords() {
       cefr: cefr.size,
       bnExamples: bnEx.size,
       wordFamily: fam.size,
+      collocations: col.size,
     },
   };
 }
@@ -183,7 +191,7 @@ function render(result) {
       result.thin.length +
       ' thin of ' +
       result.words +
-      ' words (missing >= 2 of IPA / synonyms / CEFR / Bangla example / word family).',
+      ' words (present <= 3 of 6 fields: IPA / synonyms / CEFR / Bangla example / word family / collocations).',
     '// Coverage at generation: IPA ' +
       c.ipa +
       ', synonyms ' +
@@ -194,13 +202,15 @@ function render(result) {
       c.bnExamples +
       ', word family ' +
       c.wordFamily +
+      ', collocations ' +
+      c.collocations +
       '.',
     '// By missing-count: ' + JSON.stringify(result.byMissing) + '.',
   ];
   return (
     headerLines.join('\n') +
     '\n' +
-    '/** Dictionary words that are thin (missing >= 2 of the 5 enrichment fields). */\n' +
+    '/** Dictionary words that are thin (present <= 3 of the 6 enrichment fields, v2). */\n' +
     'export const THIN_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
     entries +
     '\n]);\n\n' +
@@ -208,7 +218,7 @@ function render(result) {
     'export const THIN_DICTIONARY_WORD_COUNT = ' +
     result.thin.length +
     ';\n\n' +
-    '/** Complete words (missing <= 1 field) — gates DefinedTerm schema in seo.ts\n' +
+    '/** Complete words (present >= 4 of 6 fields, v2) — gates DefinedTerm schema in seo.ts\n' +
     ' *  so only real, indexable word pages emit it (12 Dec 2026 SEO order). */\n' +
     'export const COMPLETE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
     result.complete.map((w) => '  ' + JSON.stringify(w) + ',').join('\n') +

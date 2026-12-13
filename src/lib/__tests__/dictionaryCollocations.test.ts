@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import {
+  COLLOCATION_RECORD_COUNT,
+  collocationRecordFor,
+} from '../dictionaryCollocations';
+import COLLOCATIONS_BATCH_01 from '../dictionary/collocations-batch-01.json';
+
+interface Rec {
+  w: string;
+  collocations: string[];
+  source: string;
+  checkedAt: string;
+  status: string;
+}
+const RECORDS = COLLOCATIONS_BATCH_01 as unknown as Rec[];
+
+describe('dictionaryCollocations (missing==4 pilot, 14 Dec 2026)', () => {
+  it('batch 01 covers exactly the 25 pilot words, one record each', () => {
+    expect(COLLOCATION_RECORD_COUNT).toBe(25);
+    expect(RECORDS).toHaveLength(25);
+    const words = RECORDS.map((r) => r.w.toLowerCase());
+    expect(new Set(words).size).toBe(25);
+    for (const w of words) expect(collocationRecordFor(w)).toBeDefined();
+  });
+
+  it('every record is honestly labelled ai-generated, never verified', () => {
+    for (const r of RECORDS) {
+      expect(r.status).toBe('ai-generated');
+      expect(r.source).toContain('human verification pending');
+      expect(r.checkedAt).toBe('2026-12-14');
+    }
+  });
+
+  it('each word has 2–3 collocations containing the headword', () => {
+    for (const r of RECORDS) {
+      expect(r.collocations.length).toBeGreaterThanOrEqual(2);
+      expect(r.collocations.length).toBeLessThanOrEqual(3);
+      expect(new Set(r.collocations).size).toBe(r.collocations.length);
+      for (const c of r.collocations) {
+        expect(c).toMatch(/^[a-z][a-z \-']*$/);
+        expect(new RegExp(`\\b${r.w}s?\\b`).test(c)).toBe(true);
+      }
+    }
+  });
+
+  it('a word with no record returns undefined (never invented)', () => {
+    expect(collocationRecordFor('abandon')).toBeUndefined();
+    expect(collocationRecordFor('coordinator')).toBeUndefined();
+  });
+});

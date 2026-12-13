@@ -1233,8 +1233,8 @@ export function getDictionaryWordPaths(wordsJson) {
 
 /** Thin dictionary slugs (coordinator #13, 7 Dec 2026): the URL slugs
  *  of the words in src/lib/dictionaryThinWords.ts (generated — never
- *  hand-edit; missing >= 2 of IPA / synonyms / CEFR / Bangla example /
- *  word family). Takes the GENERATED TS SOURCE and parses only the
+ *  hand-edit; present <= 3 of 6 fields IPA / synonyms / CEFR / Bangla
+ *  example / word family / collocations, complete definition v2). Takes the GENERATED TS SOURCE and parses only the
  *  `new Set([...])` block — the header comment carries quoted numbers
  *  (by-missing counts) that must NOT be read as words. The slug formula
  *  is identical to getDictionaryWordPaths above (the thin set stores
