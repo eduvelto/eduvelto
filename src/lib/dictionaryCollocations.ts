@@ -18,9 +18,12 @@
 // first missing==4 words (only IPA present before enrichment).
 // Batch 02 (14 Dec 2026): next 25 missing==4 words
 // (cucumber..allocation), dictionary batch 158.
+// Batch 02 (14 Dec 2026): next 25 missing==4 words
+// (cucumber..allocation), dictionary batch 158.
 
 import COLLOCATIONS_BATCH_01 from './dictionary/collocations-batch-01.json';
 import COLLOCATIONS_BATCH_02 from './dictionary/collocations-batch-02.json';
+import COLLOCATIONS_BATCH_03 from './dictionary/collocations-batch-03.json';
 
 export interface CollocationRecord {
   w: string;
@@ -34,7 +37,7 @@ export interface CollocationRecord {
 }
 
 const COLLOCATION_MAP: ReadonlyMap<string, CollocationRecord> = new Map(
-  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02] as unknown as CollocationRecord[]).map((r) => [
+  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03] as unknown as CollocationRecord[]).map((r) => [
     r.w.toLowerCase(),
     r,
   ]),
