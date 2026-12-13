@@ -191,6 +191,9 @@ const stepLabelStyle: CSSProperties = {
 export const NETWORK_TOOL_SLUGS: ReadonlySet<string> = new Set([
   'translate',
   'ai-pdf-summarizer',
+  'ai-grammar-checker',
+  'ai-math-solver',
+  'ai-resume-tailor',
   'weather',
   'crypto-converter',
   'ip-checker',
