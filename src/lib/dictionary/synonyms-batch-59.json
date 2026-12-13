@@ -1,0 +1,37 @@
+[
+  {
+    "w": "writing",
+    "synonyms": [
+      "composition",
+      "authorship"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "w": "written",
+    "synonyms": [
+      "recorded",
+      "documented",
+      "set down"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "w": "youth",
+    "synonyms": [
+      "young person",
+      "youngster",
+      "adolescent"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
+    "checkedAt": "2026-12-13"
+  }
+]

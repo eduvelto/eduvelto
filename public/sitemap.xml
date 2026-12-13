@@ -33315,6 +33315,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/wrist" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/dictionary/writing</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/writing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/writing" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/written</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/written" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/written" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/written" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/dictionary/yell</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/yell" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/yell" />
@@ -33325,6 +33337,12 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/yield" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/yield" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/yield" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/dictionary/youth</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/youth" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/youth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/youth" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/zone</loc>
