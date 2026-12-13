@@ -13,10 +13,13 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { redactText, type RedactKind, type RedactResult, type RedactStyle } from '../../lib/tools/textRedactor';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
-const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
-const textareaStyle: CSSProperties = { width: '100%', minHeight: 150, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 14, fontFamily: 'monospace', lineHeight: 1.6, resize: 'vertical' };
+const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--brand-green)' };
+const textareaStyle: CSSProperties = { width: '100%', minHeight: 150, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 14, fontFamily: 'monospace', lineHeight: 1.6, resize: 'vertical' };
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
-const checkRowStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 15, color: 'var(--heading)' };
+const checkRowStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 10, minHeight: 44, fontSize: 15, color: 'var(--heading)', cursor: 'pointer' };
+// 20px box/radio with a mid-green accent: the native 13px control was
+// hard to tap and its tick vanished on the dark card (13 Dec 2026 QA).
+const checkInputStyle: CSSProperties = { width: 20, height: 20, flex: '0 0 auto', accentColor: '#1a7f64', cursor: 'pointer' };
 const buttonStyle: CSSProperties = { minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 };
 const hintStyle: CSSProperties = { margin: '8px 0', fontSize: 15, lineHeight: 1.7, color: 'var(--heading)' };
 
@@ -74,6 +77,8 @@ export function TextRedactorTool() {
       <PdfBatchLayout
         hasFile={input.trim().length > 0}
         onRemoveFiles={() => { setInput(''); setResult(null); }}
+        removeLabelBn="মুছুন"
+        removeLabelEn="Clear"
         onRun={() => run(input, enabled, style)}
         runDisabled={input.trim().length === 0}
         runLabelBn="লুকান"
@@ -102,28 +107,32 @@ export function TextRedactorTool() {
           </div>
         }
         options={
+          <>
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'কী লুকাবেন', en: 'What to hide' })}</legend>
             {KIND_LABELS.map((item) => (
               <label key={item.kind} style={checkRowStyle}>
-                <input type="checkbox" checked={enabled[item.kind]} onChange={() => toggleKind(item.kind)} />
+                <input type="checkbox" style={checkInputStyle} checked={enabled[item.kind]} onChange={() => toggleKind(item.kind)} />
                 {t({ bn: item.bn, en: item.en })}
               </label>
             ))}
+          </fieldset>
+          <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={{ ...optionLabelStyle, marginTop: 16 }}>{t({ bn: 'কীভাবে লুকাবেন', en: 'How to hide it' })}</legend>
             <label style={checkRowStyle}>
-              <input type="radio" name="redact-style" checked={style === 'label'} onChange={() => changeStyle('label')} />
+              <input type="radio" style={checkInputStyle} name="redact-style" checked={style === 'label'} onChange={() => changeStyle('label')} />
               {t({ bn: 'লেবেল — [EMAIL], [PHONE] (লেখা পড়া যায়)', en: 'Labels — [EMAIL], [PHONE] (text stays readable)' })}
             </label>
             <label style={checkRowStyle}>
-              <input type="radio" name="redact-style" checked={style === 'redacted'} onChange={() => changeStyle('redacted')} />
+              <input type="radio" style={checkInputStyle} name="redact-style" checked={style === 'redacted'} onChange={() => changeStyle('redacted')} />
               {t({ bn: '[REDACTED] — সবকিছু এক লেবেলে', en: '[REDACTED] — one label for everything' })}
             </label>
             <label style={checkRowStyle}>
-              <input type="radio" name="redact-style" checked={style === 'block'} onChange={() => changeStyle('block')} />
+              <input type="radio" style={checkInputStyle} name="redact-style" checked={style === 'block'} onChange={() => changeStyle('block')} />
               {t({ bn: 'কালো ব্লক — আসল দৈর্ঘ্য একই থাকে', en: 'Solid blocks — original length is kept' })}
             </label>
           </fieldset>
+          </>
         }
       >
         {result ? (

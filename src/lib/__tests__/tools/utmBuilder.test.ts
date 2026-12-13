@@ -85,4 +85,21 @@ describe('buildUtmUrl', () => {
     expect(r.url).toBeNull();
     expect(r.error).toBe('url-invalid');
   });
+
+  it('rejects non-web schemes and bare words (13 Dec 2026 QA)', () => {
+    for (const url of ['javascript:alert(1)', 'data:text/html,hi', 'mailto:a@b.com', 'ftp://example.com/f', 'hello', 'https://', 'example.com/path with space']) {
+      const r = buildUtmUrl({ url, source: 'x', medium: '', campaign: '' });
+      expect(r.url, url).toBeNull();
+      expect(r.error, url).toBe('url-invalid');
+    }
+  });
+
+  it('accepts host:port without a scheme and localhost', () => {
+    expect(buildUtmUrl({ url: 'example.com:8080/offer', source: 'x', medium: '', campaign: '' }).url).toBe(
+      'https://example.com:8080/offer?utm_source=x',
+    );
+    expect(buildUtmUrl({ url: 'http://localhost:5173/', source: 'x', medium: '', campaign: '' }).url).toBe(
+      'http://localhost:5173/?utm_source=x',
+    );
+  });
 });

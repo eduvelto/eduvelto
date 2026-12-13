@@ -54,15 +54,30 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_c
 export function buildUtmUrl(fields: UtmFields, normalize = true): BuildUtmResult {
   const urlRaw = fields.url.trim();
   if (urlRaw.length === 0) return { url: null, error: 'url-required' };
+  // A tagged link is pasted into posts and messages, so only real
+  // web addresses are accepted: http/https with a dotted host (or
+  // localhost). Without this, "javascript:…", "mailto:…" and bare
+  // words like "hello" were happily "tagged" (13 Dec 2026 QA).
+  if (/\s/.test(urlRaw)) return { url: null, error: 'url-invalid' };
   let parsed: URL;
   try {
     parsed = new URL(urlRaw);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      // "example.com:8080/x" parses with protocol "example.com:" —
+      // that is a host:port typed without a scheme, not a scheme.
+      if (!/^[^\s/:]+:\d+(\/|$)/.test(urlRaw)) return { url: null, error: 'url-invalid' };
+      parsed = new URL(`https://${urlRaw}`);
+    }
   } catch {
     try {
       parsed = new URL(`https://${urlRaw}`);
     } catch {
       return { url: null, error: 'url-invalid' };
     }
+  }
+  const host = parsed.hostname;
+  if (host !== 'localhost' && !host.includes('.') && !host.includes(':')) {
+    return { url: null, error: 'url-invalid' };
   }
   const value = (v: string): string => (normalize ? normalizeUtmValue(v) : v.trim());
   const source = value(fields.source);

@@ -17,7 +17,7 @@ import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
-  color: '#b3261e',
+  color: 'var(--error)',
   fontSize: 14,
 };
 
@@ -26,7 +26,7 @@ const optionLabelStyle: CSSProperties = {
   margin: '12px 0 4px',
   fontSize: 14,
   fontWeight: 600,
-  color: 'var(--tool-primary, #0a3d2c)',
+  color: 'var(--brand-green)',
 };
 
 const inputStyle: CSSProperties = {
@@ -35,7 +35,7 @@ const inputStyle: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
   border: '1px solid var(--line)',
-  background: '#ffffff',
+  background: 'var(--surface)',
   color: 'var(--heading)',
   fontSize: 15,
 };
@@ -51,11 +51,24 @@ const resultStyle: CSSProperties = {
 const checkboxRowStyle: CSSProperties = {
   display: 'flex',
   alignItems: 'flex-start',
-  gap: 8,
+  gap: 10,
   marginTop: 14,
+  minHeight: 44,
   fontSize: 14,
   lineHeight: 1.6,
   color: 'var(--heading)',
+  cursor: 'pointer',
+};
+
+// 20px box with a mid-green accent: the native 13px box was hard to
+// tap and its tick vanished against the dark card (13 Dec 2026 QA).
+const checkboxStyle: CSSProperties = {
+  width: 20,
+  height: 20,
+  flex: '0 0 auto',
+  marginTop: 2,
+  accentColor: '#1a7f64',
+  cursor: 'pointer',
 };
 
 export function UtmBuilderTool() {
@@ -113,6 +126,8 @@ export function UtmBuilderTool() {
       <PdfBatchLayout
         hasFile={url.length > 0}
         onRemoveFiles={() => { setUrl(''); setSource(''); setMedium(''); setCampaign(''); setTerm(''); setContent(''); clearResults(); }}
+        removeLabelBn="মুছুন"
+        removeLabelEn="Clear"
         onRun={handleRun}
         runDisabled={url.length === 0}
         runLabelBn="ট্যাগ করা লিংক বানান"
@@ -130,6 +145,10 @@ export function UtmBuilderTool() {
               id="utm-builder-url"
               style={inputStyle}
               type="text"
+              inputMode="url"
+              autoComplete="off"
+              aria-invalid={error !== null}
+              aria-describedby={error ? 'utm-builder-error' : undefined}
               value={url}
               placeholder="https://example.com/offer"
               onChange={(e) => { setUrl(e.target.value); clearResults(); }}
@@ -147,6 +166,9 @@ export function UtmBuilderTool() {
               id="utm-builder-source"
               style={inputStyle}
               type="text"
+              autoComplete="off"
+              required
+              aria-describedby={error ? 'utm-builder-error' : undefined}
               value={source}
               placeholder="newsletter"
               onChange={(e) => { setSource(e.target.value); clearResults(); }}
@@ -207,6 +229,7 @@ export function UtmBuilderTool() {
             <label style={checkboxRowStyle}>
               <input
                 type="checkbox"
+                style={checkboxStyle}
                 checked={normalize}
                 onChange={(e) => { setNormalize(e.target.checked); clearResults(); }}
               />
@@ -226,7 +249,7 @@ export function UtmBuilderTool() {
           </>
         }
       >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {error ? <p id="utm-builder-error" style={errorStyle} role="alert">{error}</p> : null}
         {result !== null ? (
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>
@@ -236,7 +259,7 @@ export function UtmBuilderTool() {
               aria-label={t({ bn: 'ট্যাগ করা লিংক', en: 'Tagged link' })}
               readOnly
               value={result}
-              style={{ ...inputStyle, minHeight: 90, resize: 'vertical', background: '#ffffff' }}
+              style={{ ...inputStyle, minHeight: 90, resize: 'vertical' }}
             />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <CopyButton text={result} />

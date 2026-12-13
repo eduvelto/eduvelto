@@ -256,6 +256,11 @@ export function PdfBatchLayout(props: {
   /** Show the "Remove files" button (a file is loaded). */
   hasFile: boolean;
   onRemoveFiles: () => void;
+  /** Override the remove-button label — non-file tools (UTM Builder,
+   * Text Redactor) clear typed input, so "Remove files" is a stray,
+   * wrong label there; they pass "Clear" instead (13 Dec 2026 QA). */
+  removeLabelBn?: string;
+  removeLabelEn?: string;
   onRun: () => void;
   runDisabled?: boolean;
   busy?: boolean;
@@ -283,7 +288,7 @@ export function PdfBatchLayout(props: {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
             {props.hasFile ? (
               <button type="button" style={ghostButtonStyle} onClick={props.onRemoveFiles}>
-                {t({ bn: 'ফাইল সরান', en: 'Remove files' })}
+                {t({ bn: props.removeLabelBn ?? 'ফাইল সরান', en: props.removeLabelEn ?? 'Remove files' })}
               </button>
             ) : null}
             <button
