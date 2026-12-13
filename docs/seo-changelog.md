@@ -5,6 +5,50 @@ Console CTR can be compared before/after (check ~2 weeks after each
 entry). Baseline (GSC, 3 months to 11 Dec 2026): 827 clicks, 346K
 impressions, CTR 0.2%, average position 12.3.
 
+## 2026-12-13 — Phase 3 (content engine), branch seo/phase1-technical
+
+Compare CTR/indexing around 2026-12-27 (2 weeks after this lands
+live; count from the live date).
+
+- Dictionary word pages (en): title "<word> Meaning in Bengali |
+  Eduvelto" → "<word> Meaning in Bengali (<বাংলা অর্থ>) | Eduvelto"
+  when the first Bangla sense fits the 60-char limit (4,016 of
+  4,237 complete words, 94.8%); meta descriptions (bn+en) now carry
+  the meaning too. The meaning comes from a lookup the dictionary
+  chunk registers in seoCore — word data stays out of the seo
+  chunk; slug-only formula remains the fallback.
+- Dictionary word card: all five tab panels (Dictionary, Examples,
+  Synonyms, Antonyms, Related Words) now stay in the DOM, inactive
+  ones hidden — synonyms/antonyms/word-family/related links are in
+  the prerendered HTML instead of existing only after a tab click.
+- Bangla text cluster: Bijoy↔Unicode converters, number-to-words
+  and unicode-inspector now interlink in Related tools (curated
+  same-category slugs; unicode-inspector moved developer → text so
+  its curated converter links surface). Bangla date converter now
+  curates calendar-3-in-1. Both converters gained a Nirmala
+  UI/SutonnyMJ FAQ (bn+en, FAQPage schema) — Nirmala UI is
+  Microsoft's Unicode Bangla font and SutonnyMJ is the Bijoy
+  encoding, so the existing converters already cover those
+  queries; no separate converter was built.
+- Tool content: details sections (about/what-it-does/steps/why/
+  FAQ, bn+en) added for scientific-calculator (179→535 EN words),
+  number-to-words-converter (161→510), heic-to-jpg (198→486) and
+  image-resizer (210→504). Two wrong guide claims fixed against
+  the tool code: number-to-words DOES support decimals (and shows
+  both languages together); scientific calculator has no equals
+  button (result as you type) and supports asin/acos/atan/abs/e.
+- Guides: government-application guides can now carry an official
+  application link + deadline at the TOP of the page (template
+  fields officialUrl/deadlineBn/deadlineEn). VWB guide is the
+  first: dwavwb.gov.bd + 1–31 Dec 2026 window from its cited DWA
+  notice; its internal links went 1 → 4 (age calculator, Bangla
+  date converter, news, guides hub).
+- Exam hubs (BCS/bank/NTRCA/primary/grade-11-20/ministries): home
+  tab now links the circulars list, the matching store question
+  banks (/store#pXX) and preparation guides. Admissions hub links
+  GST/DU/GPA guides + news (store banner and free practice were
+  already linked).
+
 ## 2026-12-13 — Phase 2 (titles & CTR), branch seo/phase1-technical
 
 Compare CTR around 2026-12-27 (2 weeks after this lands live; the

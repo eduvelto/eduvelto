@@ -1,10 +1,11 @@
 // Eduvelto — Word Family card tests (Dictionary Gaps Step 4, 1 Dec 2026).
 //
 // Pins DictionaryWordCard around the Related Words tab, where the
-// verified word-family forms live: the tab button renders, and the
-// family forms do NOT leak into the default Dictionary tab (they
-// only appear when the Related tab opens — verified live with
-// Playwright, same as the synonyms/antonyms tabs).
+// verified word-family forms live. Since SEO Phase 3 (13 Dec 2026)
+// all five tab panels stay in the DOM (inactive ones hidden) so
+// synonyms/antonyms/family/related links are in the prerendered
+// HTML — the family forms are present but inside the hidden
+// Related panel, never visible in the default Dictionary tab.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -59,16 +60,18 @@ describe('DictionaryWordCard word family (Step 4, 1 Dec 2026)', () => {
     expect(html).toContain('সম্পর্কিত শব্দ');
   });
 
-  it("family forms do not leak into the default Dictionary tab (bn)", async () => {
+  it("family forms sit in the hidden Related panel, not the visible Dictionary tab (bn)", async () => {
     const html = await renderCard('time', 'bn');
     expect(html).toContain('What time is it now?');
-    expect(html).not.toContain('timely');
-    expect(html).not.toContain('শব্দ-পরিবার');
+    // Present for crawlers (Phase 3), inside a hidden tabpanel.
+    expect(html).toContain('timely');
+    expect(html).toContain('শব্দ-পরিবার');
+    expect(html).toMatch(/role="tabpanel"[^>]*hidden/);
   });
 
-  it("unverified 'elephant' has no family content anywhere on the card (bn)", async () => {
+  it("'elephant' shows the honest no-family empty state (bn)", async () => {
     const html = await renderCard('elephant', 'bn');
     expect(html).toContain('The elephant is very strong.');
-    expect(html).not.toContain('শব্দ-পরিবার');
+    expect(html).toContain('শব্দ-পরিবার এখনো রেকর্ড হয়নি');
   });
 });

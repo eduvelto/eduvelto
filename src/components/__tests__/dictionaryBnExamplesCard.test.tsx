@@ -3,9 +3,11 @@
 //
 // Pins DictionaryWordCard's Dictionary tab: verified word 'time'
 // shows its Bangla example translation with the honest "অনুবাদ —
-// মানুষের যাচাই চলছে" label; unverified word 'elephant' shows its English
-// example and NO translation and NO label. The Examples tab content
-// is client-side tab state — verified live with Playwright.
+// মানুষের যাচাই চলছে" label. 'elephant' gained a Bangla example in
+// bn-examples batch 90, so it now shows the translation + label
+// too (the old no-translation assertion predates that batch and
+// only passed while tab panels were click-only; since SEO Phase 3,
+// 13 Dec 2026, all panels are in the DOM, inactive ones hidden).
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -68,10 +70,9 @@ describe('DictionaryWordCard Bangla example translation (Step 3, 1 Dec 2026)', (
     expect(html).toContain('Translation — human verification in progress');
   });
 
-  it("unverified 'elephant' shows its example and NO translation, NO label (bn)", async () => {
+  it("'elephant' shows its example with translation and label (bn-examples batch 90)", async () => {
     const html = await renderCard('elephant', 'bn');
     expect(html).toContain('The elephant is very strong.');
-    expect(html).not.toContain('অনুবাদ — মানুষের যাচাই চলছে');
-    expect(html).not.toContain('Translation — human verification in progress');
+    expect(html).toContain('অনুবাদ — মানুষের যাচাই চলছে');
   });
 });

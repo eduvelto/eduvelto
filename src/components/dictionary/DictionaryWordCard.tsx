@@ -226,8 +226,11 @@ export function DictionaryWordCard({
         ))}
       </div>
 
-      {tab === 'dictionary' ? (
-        <div>
+      {/* All five panels stay in the DOM (inactive ones hidden) so
+          synonyms, antonyms, word family and related-word links are
+          in the prerendered HTML for crawlers — previously they only
+          existed after a tab click (SEO Phase 3, 13 Dec 2026). */}
+      <div role="tabpanel" hidden={tab !== 'dictionary'}>
           {entry.meanings.map((meaning) => (
             <section key={meaning.n}>
               <p className="ev-dict-meaning" style={{ fontSize: baseFont }}>
@@ -281,11 +284,9 @@ export function DictionaryWordCard({
               {t({ bn: 'এই শব্দের অর্থ এখনো রেকর্ড হয়নি।', en: 'No meaning recorded for this word yet.' })}
             </p>
           ) : null}
-        </div>
-      ) : null}
+      </div>
 
-      {tab === 'examples' ? (
-        <div>
+      <div role="tabpanel" hidden={tab !== 'examples'}>
           {examples.length > 0 ? (
             <>
               <p className="ev-dict-note">
@@ -323,11 +324,9 @@ export function DictionaryWordCard({
               {t({ bn: 'এই শব্দের কোনো উদাহরণ এখনো রেকর্ড হয়নি।', en: 'No examples recorded for this word yet.' })}
             </p>
           )}
-        </div>
-      ) : null}
+      </div>
 
-      {tab === 'synonyms' ? (
-        <div>
+      <div role="tabpanel" hidden={tab !== 'synonyms'}>
           {record?.synonyms && record.synonyms.length > 0 ? (
             <div className="ev-dict-related">
               {record.synonyms.map((w) =>
@@ -361,11 +360,9 @@ export function DictionaryWordCard({
               {t({ bn: 'সমার্থক ও বিপরীত শব্দের পাতা →', en: 'Open the Synonyms & Antonyms page →' })}
             </Link>
           </p>
-        </div>
-      ) : null}
+      </div>
 
-      {tab === 'antonyms' ? (
-        <div>
+      <div role="tabpanel" hidden={tab !== 'antonyms'}>
           {record?.antonyms && record.antonyms.length > 0 ? (
             <div className="ev-dict-related">
               {record.antonyms.map((w) =>
@@ -386,11 +383,9 @@ export function DictionaryWordCard({
               })}
             </p>
           )}
-        </div>
-      ) : null}
+      </div>
 
-      {tab === 'related' ? (
-        <div>
+      <div role="tabpanel" hidden={tab !== 'related'}>
           {familyRecord?.forms && familyRecord.forms.length > 0 ? (
             <div>
               <p className="ev-dict-note" style={{ marginBottom: 8 }}>
@@ -440,8 +435,7 @@ export function DictionaryWordCard({
               en: 'Related words are same-letter and neighbouring words.',
             })}
           </p>
-        </div>
-      ) : null}
+      </div>
 
       {showWordPageLink ? (
         <p style={{ fontSize: 14, marginTop: 14 }}>

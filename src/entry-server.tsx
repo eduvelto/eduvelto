@@ -34,12 +34,20 @@ import { parseLangSegment } from './lib/langRouting';
 import { ThemeProvider } from './lib/theme';
 import { resolveFallbackSeo, resolveRouteSeo } from './lib/seo';
 import { registerSeoResolvers } from './lib/seoCore';
+import { registerDictionaryBnLookupForSeo } from './lib/dictionary';
 import { setServerInitialData } from './lib/initialData';
 
 // Entry-chunk refactor (12 Dec 2026): RouteSeo lazy-loads lib/seo
 // on the client; SSR registers the resolvers synchronously so
 // prerender helmet head tags are unchanged.
 registerSeoResolvers({ resolveRouteSeo, resolveFallbackSeo });
+
+// Phase 3 (13 Dec 2026): register the dictionary Bangla-meaning
+// lookup synchronously so prerendered word-page titles carry the
+// meaning ("<word> Meaning in Bengali (<বাংলা>) | Eduvelto").
+// SSR-bundle only — the client registers it when the dictionary
+// chunk loads, keeping the word data out of the seo chunk.
+registerDictionaryBnLookupForSeo();
 
 export function render(
   url: string,

@@ -49,6 +49,16 @@ export interface PublicGuideMeta {
   readTimeMinutes?: number;
   /** ISO date the article was published/updated. */
   updatedAt?: string;
+  /** Official application/source URL for government-application
+   *  guides (SEO Phase 3, 13 Dec 2026) — rendered as a clickable
+   *  link at the TOP of the guide, above the body. Only ever the
+   *  verified official site named in the guide's own sources. */
+  officialUrl?: string;
+  /** Application deadline line for the same guides, shown with the
+   *  official link at the top. Copied from the guide body — never
+   *  a date the body does not already state. */
+  deadlineBn?: string;
+  deadlineEn?: string;
   /** Passages resting on facts not yet verified against an official
    *  source — recorded in the data, never silently published as
    *  fact. Empty means every factual claim is either verified or
@@ -1673,7 +1683,16 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     readTimeMinutes: 6,
     updatedAt: '2026-12-13',
     needsReview: [],
+    // Official application site + deadline from the guide body
+    // (DWA notice 26 Nov 2026, cited at the end of the body) —
+    // rendered at the top of the page (SEO Phase 3, 13 Dec 2026).
+    officialUrl: 'https://dwavwb.gov.bd',
+    deadlineBn: 'আবেদনের সময়: ১–৩১ ডিসেম্বর ২০২৬ (শেষ তারিখ ৩১ ডিসেম্বর ২০২৬)',
+    deadlineEn: 'Application window: 1–31 December 2026 (deadline 31 December 2026)',
     links: [
+      { to: '/tools/age-calculator', bn: 'বয়স হিসাব করুন (২০–৫০ বছর)', en: 'Check your age (20–50 years)' },
+      { to: '/tools/bangla-date-converter', bn: 'বাংলা তারিখ কনভার্টার', en: 'Bangla Date Converter' },
+      { to: '/news', bn: 'শিক্ষা ও নিয়োগের খবর', en: 'Education and recruitment news' },
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },

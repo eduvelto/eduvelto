@@ -80,3 +80,41 @@ export function registerSeoResolvers(resolvers: SeoResolvers): void {
 export function registeredSeoResolvers(): SeoResolvers | null {
   return registered;
 }
+
+// Dictionary Bangla-meaning lookup (SEO Phase 3, 13 Dec 2026).
+//
+// Word-page titles want the Bangla meaning ("<word> Meaning in
+// Bengali (<বাংলা>) | Eduvelto"), but the word data (6,795 entries)
+// must stay out of the seo chunk — importing it there would add
+// ~170 KB raw / ~44 KB gzip for complete words alone. Instead the
+// dictionary module (lib/dictionary.ts, already lazy-loaded with
+// the dictionary pages) registers a slug → first-Bangla-sense
+// lookup here when its chunk loads; entry-server registers it
+// synchronously for SSR/prerender. resolveRouteSeo consults it
+// when present and falls back to the slug-only formula otherwise,
+// so a word page reached before the dictionary chunk loads still
+// gets a correct (just less rich) title. RouteSeo subscribes so
+// the title upgrades in place once registration lands.
+export type DictionaryBnLookup = (slug: string) => string | undefined;
+
+let dictionaryBnLookup: DictionaryBnLookup | null = null;
+const dictionaryBnListeners = new Set<() => void>();
+
+export function registerDictionaryBnLookup(lookup: DictionaryBnLookup): void {
+  if (dictionaryBnLookup === lookup) return;
+  dictionaryBnLookup = lookup;
+  for (const listener of dictionaryBnListeners) listener();
+}
+
+export function dictionaryBnForSlug(slug: string): string | undefined {
+  return dictionaryBnLookup?.(slug.toLowerCase());
+}
+
+/** Subscribe to lookup registration (RouteSeo re-render). Returns
+ *  an unsubscribe function. */
+export function onDictionaryBnLookupRegistered(listener: () => void): () => void {
+  dictionaryBnListeners.add(listener);
+  return () => {
+    dictionaryBnListeners.delete(listener);
+  };
+}

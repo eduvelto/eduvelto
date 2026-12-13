@@ -30,6 +30,7 @@ import WORDS_BATCH_04 from './dictionary/words-batch-04.json';
 import WORDS_BATCH_05 from './dictionary/words-batch-05.json';
 import WORDS_BATCH_06 from './dictionary/words-batch-06.json';
 import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
+import { registerDictionaryBnLookup } from './seoCore';
 
 export interface DictionaryWord {
   /** The English word (lowercase, URL-safe). */
@@ -151,6 +152,36 @@ export function dictionaryPrerenderRoutes(): string[] {
     .slice(0, DICTIONARY_PRERENDER_LIMIT)
     .filter((route) => !thinSlugs.has(route.slice('/dictionary/'.length)));
 }
+
+/** First Bangla sense of a meaning string, for SEO titles
+ *  (Phase 3, 13 Dec 2026): meanings list senses separated by ';'
+ *  or ',' — the title takes the first one only, trimmed of
+ *  trailing punctuation. Returns undefined when nothing usable
+ *  remains (the caller then keeps the slug-only title). */
+export function dictionaryFirstBnSense(bn: string): string | undefined {
+  const first = bn.split(/[;,]/)[0]?.trim().replace(/[।.]+$/, '').trim();
+  return first ? first : undefined;
+}
+
+let bnLookupRegistered = false;
+
+/** Register the slug → first-Bangla-sense lookup with seoCore so
+ *  resolveRouteSeo can put the meaning in the word-page title
+ *  without importing this data module into the seo chunk.
+ *  Idempotent; called at module load (client: when a dictionary
+ *  page chunk loads) and explicitly by entry-server (SSR). */
+export function registerDictionaryBnLookupForSeo(): void {
+  if (bnLookupRegistered) return;
+  bnLookupRegistered = true;
+  const bySlug = new Map<string, string>();
+  for (const entry of DICTIONARY_WORDS) {
+    const sense = dictionaryFirstBnSense(entry.bn);
+    if (sense) bySlug.set(dictionarySlug(entry.w), sense);
+  }
+  registerDictionaryBnLookup((slug) => bySlug.get(slug));
+}
+
+registerDictionaryBnLookupForSeo();
 
 /** Neighbour entries in data-file order, for the prev/next links on
  *  a word page. Either side may be undefined (first/last word). */

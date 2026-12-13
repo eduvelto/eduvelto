@@ -237,6 +237,22 @@ export default function AdmissionsIndexPage() {
         <SuggestionPdfCard />
       </div>
 
+      {/* Preparation guides + news (SEO Phase 3, 13 Dec 2026): the
+          admission guides and education news had no internal link
+          from this hub. Store products are linked by the banner
+          above; free practice by the buttons at the top. */}
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
+        {t({ bn: 'ভর্তি প্রস্তুতির গাইড ও খবর', en: 'Admission preparation guides and news' })}
+      </h2>
+      <JobNavButtons
+        items={[
+          { to: '/guides/gst-admission-preparation', bn: 'GST ভর্তি প্রস্তুতি গাইড', en: 'GST admission preparation guide' },
+          { to: '/guides/du-admission-preparation', bn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', en: 'Dhaka University admission preparation' },
+          { to: '/guides/ssc-hsc-gpa-calculation-guide', bn: 'SSC ও HSC GPA হিসাবের নিয়ম', en: 'How to calculate SSC and HSC GPA' },
+          { to: '/news', bn: 'ভর্তি ও শিক্ষার খবর', en: 'Admission and education news' },
+        ]}
+      />
+
       <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
         {t({ bn: 'কীভাবে শুরু করবেন', en: 'How to start' })}
       </h2>

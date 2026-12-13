@@ -65,7 +65,7 @@ import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from 
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
 import { toolWebApplicationJsonLd } from './toolSeo';
-import { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, ogLocaleForLang, type SeoData } from './seoCore';
+import { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, dictionaryBnForSlug, ogLocaleForLang, type SeoData } from './seoCore';
 
 export { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, ogLocaleForLang };
 export type { SeoData };
@@ -5139,25 +5139,50 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   }
   if (!entry) {
     // /dictionary/:word (World Dictionary, 30 Nov 2026) — one page
-    // per word in src/lib/dictionary/words-batch-01.json. SEO is a
-    // slug formula only: importing the word list here would put
-    // ~198 KB of JSON in the entry chunk. Unknown/non-slug words
-    // resolve to null (not a page — the UI shows the honest
-    // not-found state, but it must never look indexable).
+    // per word in src/lib/dictionary/words-batch-01.json. The word
+    // list itself is never imported here (it would bloat this
+    // chunk); since Phase 3 (13 Dec 2026) the Bangla meaning comes
+    // from the lookup lib/dictionary.ts registers in seoCore when
+    // its chunk loads (entry-server registers it for prerender).
+    // Without the lookup — or when the meaning would push the
+    // title past 60 chars — the slug-only formula stands.
+    // Unknown/non-slug words resolve to null (not a page — the UI
+    // shows the honest not-found state, but it must never look
+    // indexable).
     const dictMatch = path.match(/^\/dictionary\/([^/]+)$/);
     if (dictMatch) {
       const word = dictMatch[1];
       if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(word)) {
+        const bnSense = dictionaryBnForSlug(word);
+        // GSC 13 Dec 2026: India/global searchers use the exact
+        // phrase "<word> meaning in bengali" (infection/humble/
+        // administrator…) — the EN title matches that query wording,
+        // with the Bangla meaning itself in brackets when it fits
+        // (Phase 3): searchers see the answer in the result title.
+        const titleEnWithBn = bnSense
+          ? `${word} Meaning in Bengali (${bnSense}) | Eduvelto`
+          : null;
+        const descriptionEnWithBn = bnSense
+          ? `Meaning of "${word}" in Bengali (Bangla): ${bnSense} — definition, example sentence and pronunciation. Free Eduvelto Dictionary.`
+          : null;
+        const descriptionBnWithBn = bnSense
+          ? `${word} শব্দের বাংলা অর্থ: ${bnSense}। সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`
+          : null;
         entry = {
           title: `${word} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`,
-          description: `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
+          description:
+            descriptionBnWithBn && descriptionBnWithBn.length <= 160
+              ? descriptionBnWithBn
+              : `${word} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`,
           crumb: word,
-          // GSC 13 Dec 2026: India/global searchers use the exact
-          // phrase "<word> meaning in bengali" (infection/humble/
-          // administrator…) — the EN title now matches that query
-          // wording instead of "Bangla Meaning".
-          titleEn: `${word} Meaning in Bengali | Eduvelto`,
-          descriptionEn: `Meaning of "${word}" in Bengali (Bangla), with definition, example sentence and pronunciation — free Eduvelto Dictionary.`,
+          titleEn:
+            titleEnWithBn && titleEnWithBn.length <= 60
+              ? titleEnWithBn
+              : `${word} Meaning in Bengali | Eduvelto`,
+          descriptionEn:
+            descriptionEnWithBn && descriptionEnWithBn.length <= 160
+              ? descriptionEnWithBn
+              : `Meaning of "${word}" in Bengali (Bangla), with definition, example sentence and pronunciation — free Eduvelto Dictionary.`,
           crumbEn: word,
         };
         crumbs = lang === 'bn' ? ['অভিধান', word] : ['Dictionary', word];

@@ -60,6 +60,46 @@ import {
 import { jobSubjectsForExam } from '../lib/jobContent';
 import { PRACTICE_GROUPS, practiceGroupPath } from '../lib/practiceGroupSeo';
 
+/** Circular / store / guide links per exam hub (SEO Phase 3,
+ *  13 Dec 2026). The hub already linked the official circular site,
+ *  subjects and practice, but never Eduvelto's own circulars list,
+ *  the matching store question banks, or the preparation guides —
+ *  so those pages had no internal link from the exam hub. Only
+ *  real routes/products/guides are listed; exams without a matching
+ *  product or guide get the circulars + news links only. Store
+ *  anchors follow the /store#pXX pattern NewsArticlePage uses. */
+const EXAM_RESOURCE_LINKS: Record<string, { to: string; bn: string; en: string }[]> = {
+  bcs: [
+    { to: '/store#p13', bn: 'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক (স্টোর)', en: 'BCS Preliminary Question Bank (Store)' },
+    { to: '/store#p26', bn: 'বিসিএস লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'BCS Written Question Bank (Store)' },
+    { to: '/guides/bcs-english-preparation', bn: 'বিসিএস ইংরেজি প্রস্তুতি গাইড', en: 'BCS English preparation guide' },
+    { to: '/guides/bcs-exam-pattern-strategy-guide', bn: 'বিসিএস পরীক্ষার ধরন ও কৌশল', en: 'BCS exam pattern and strategy' },
+  ],
+  bank: [
+    { to: '/store#p14', bn: 'ব্যাংক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Bank Recruitment Question Bank (Store)' },
+    { to: '/store#p27', bn: 'ব্যাংক লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'Bank Written Question Bank (Store)' },
+    { to: '/guides/bank-math-preparation', bn: 'ব্যাংক গণিত প্রস্তুতি গাইড', en: 'Bank math preparation guide' },
+    { to: '/guides/bank-english-gk-preparation', bn: 'ব্যাংক ইংরেজি ও সাধারণ জ্ঞান গাইড', en: 'Bank English and GK guide' },
+  ],
+  ntrca: [
+    { to: '/store#p15', bn: 'NTRCA শিক্ষক নিবন্ধন প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Teacher Registration Question Bank (Store)' },
+    { to: '/store#p28', bn: 'NTRCA লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Written Question Bank (Store)' },
+    { to: '/guides/ntrca-written-exam-preparation', bn: 'NTRCA লিখিত পরীক্ষার প্রস্তুতি', en: 'NTRCA written exam preparation' },
+    { to: '/guides/ntrca-viva-subject-preparation', bn: 'NTRCA ভাইভা ও বিষয় প্রস্তুতি', en: 'NTRCA viva and subject preparation' },
+  ],
+  'primary-teacher': [
+    { to: '/store#p10', bn: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Primary Teacher Recruitment Question Bank (Store)' },
+    { to: '/guides/primary-bangla-english-preparation', bn: 'প্রাইমারি বাংলা ও ইংরেজি প্রস্তুতি', en: 'Primary Bangla and English preparation' },
+    { to: '/guides/primary-math-gk-preparation', bn: 'প্রাইমারি গণিত ও সাধারণ জ্ঞান প্রস্তুতি', en: 'Primary math and GK preparation' },
+  ],
+  'grade-11-20': [
+    { to: '/store#p12', bn: '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Grade 11–20 Recruitment Question Bank (Store)' },
+  ],
+  ministries: [
+    { to: '/store#p16', bn: 'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Ministries Recruitment Question Bank (Store)' },
+  ],
+};
+
 /** Honest empty copy per content tab — no fake readiness anywhere. */
 const TAB_EMPTY: Record<Exclude<JobTabSlug, 'home'>, { bn: string; en: string; noteBn: string; noteEn: string }> = {
   subjects: {
@@ -459,6 +499,26 @@ export default function JobHubPage() {
           "যাচাই চলছে" (sales gate in lib/orders.ts + the card's
           `available` prop). */}
       <SuggestionPdfCard examName={def.bn} available={def.slug === 'ministries'} />
+      {/* Circulars + store + guides (SEO Phase 3, 13 Dec 2026):
+          internal links from the exam hub to Eduvelto's circulars
+          list, the matching store question banks and preparation
+          guides. Home tab only — practice/mock tabs stay focused. */}
+      {activeTab === 'home' ? (
+        <Card style={{ marginBottom: 20 }}>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
+            {t({ bn: 'বিজ্ঞপ্তি, প্রশ্নব্যাংক ও গাইড', en: 'Circulars, question banks and guides' })}
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <JobNavButtons
+              items={[
+                { to: '/jobs/circulars', bn: 'চলমান নিয়োগ বিজ্ঞপ্তি', en: 'Current recruitment circulars' },
+                ...(EXAM_RESOURCE_LINKS[def.slug] ?? []),
+                { to: '/news', bn: 'শিক্ষা ও নিয়োগের খবর', en: 'Education and recruitment news' },
+              ]}
+            />
+          </div>
+        </Card>
+      ) : null}
       {/* NEW job template (5 Dec 2026) — circular status + age
           calculator + 3-step prep + salary & grade + trend + digest +
           document checklist. Home tab only; all current content below

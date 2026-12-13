@@ -27,7 +27,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
-import { registeredSeoResolvers, type SeoResolvers } from '../lib/seoCore';
+import {
+  onDictionaryBnLookupRegistered,
+  registeredSeoResolvers,
+  type SeoResolvers,
+} from '../lib/seoCore';
 import { stripLangPrefix } from '../lib/langRouting';
 import { SeoHead } from './SeoHead';
 
@@ -57,6 +61,15 @@ export function RouteSeo() {
   const { lang } = useLanguage();
   const sync = registeredSeoResolvers() ?? clientResolvers;
   const [, setLoaded] = useState(false);
+  // Phase 3 (13 Dec 2026): when the dictionary chunk registers its
+  // Bangla-meaning lookup after this component already rendered a
+  // slug-only word title (SPA navigation to a word page), re-render
+  // so the title upgrades to include the meaning.
+  const [, setBnLookupVersion] = useState(0);
+  useEffect(
+    () => onDictionaryBnLookupRegistered(() => setBnLookupVersion((v) => v + 1)),
+    [],
+  );
   const firstPath = useRef(location.pathname);
   useEffect(() => {
     if (!sync) {

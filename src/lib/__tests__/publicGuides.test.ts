@@ -328,6 +328,9 @@ const REAL_ROUTES = new Set([
   '/guides/bmr-tdee-calorie-guide',
   '/guides/digital-signature-maker-guide',
   '/tools/discount-vat-profit-calculator',
+  // SEO Phase 3 (13 Dec 2026): VWB guide links the news hub
+  // (real route: App.tsx "news" → NewsHubPage).
+  '/news',
   '/tools/image-resizer',
   '/tools/percentage-converter',
   '/tools/signature-maker',
@@ -636,8 +639,9 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       expect(g.descriptionBn!.length).toBeGreaterThan(40);
       expect(g.descriptionEn!.length).toBeGreaterThan(40);
       expect(g.readTimeMinutes).toBe(6);
-      // Phase 2 wave (25 Nov 2026) + trust/content batch (28 Nov 2026) + PDF guides (6 Dec 2026).
-      expect(['2026-11-25', '2026-11-28', '2026-12-06']).toContain(g.updatedAt);
+      // Phase 2 wave (25 Nov 2026) + trust/content batch (28 Nov 2026)
+      // + PDF guides (6 Dec 2026) + VWB application guide (13 Dec 2026).
+      expect(['2026-11-25', '2026-11-28', '2026-12-06', '2026-12-13']).toContain(g.updatedAt);
       expect(Array.isArray(g.needsReview)).toBe(true);
       // Only the GST/DU articles rest on a deliberate omission
       // (no verifiable dates/fees/marks split); the other 13 are
@@ -652,6 +656,11 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
 
   it('no new article makes a forbidden claim', () => {
     const FORBIDDEN = ['আবেদন চলছে', '100% কমন', 'নিশ্চিত কমন'];
+    // Sole exception: the VWB application guide (13 Dec 2026) states
+    // a real, dated application window (1–31 Dec 2026) from the
+    // Department of Women Affairs notice cited in its body — the
+    // guard exists to stop invented "applications are open" claims,
+    // and this one is sourced and deadline-bound.
     for (const g of PHASE2_GUIDES) {
       const text = [
         g.titleBn,
@@ -664,6 +673,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
         g.warningEn ?? '',
       ].join(' ');
       for (const f of FORBIDDEN) {
+        if (g.slug === 'vwb-application-guide' && f === 'আবেদন চলছে') continue;
         expect(text, `${g.slug} contains ${f}`).not.toContain(f);
       }
     }

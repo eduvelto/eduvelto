@@ -67,6 +67,27 @@ export default function PublicGuidePage({ guide }: { guide: string }) {
           {warning}
         </AlertBox>
       ) : null}
+      {/* Government-application guides (SEO Phase 3, 13 Dec 2026):
+          the official application link and the deadline at the TOP,
+          above the body — the two things an applicant needs first.
+          Only guides whose meta carries the verified official URL
+          (from the guide's own cited sources) render this box. */}
+      {data.officialUrl ? (
+        <AlertBox tone="info">
+          <strong>
+            {lang === 'bn' ? 'অফিসিয়াল আবেদনের ঠিকানা: ' : 'Official application site: '}
+          </strong>
+          <a href={data.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 700 }}>
+            {data.officialUrl.replace(/^https?:\/\//, '')}
+          </a>
+          {data.deadlineBn || data.deadlineEn ? (
+            <>
+              <br />
+              {lang === 'bn' ? data.deadlineBn : data.deadlineEn}
+            </>
+          ) : null}
+        </AlertBox>
+      ) : null}
       <p style={{ fontSize: 14, color: 'var(--muted-ivory)', margin: '0 0 16px' }}>
         {lang === 'bn' ? 'Eduvelto — ফ্রি শিক্ষা প্ল্যাটফর্ম' : 'Eduvelto — Free education platform'}
         {data.readTimeMinutes ? (

@@ -1062,9 +1062,24 @@ describe('resolveRouteSeo — public routes', () => {
     expect(bn.title.length).toBeLessThanOrEqual(60);
     expect(bn.description.length).toBeLessThanOrEqual(160);
     const en = resolveRouteSeo('/dictionary/international', 'en')!;
-    expect(en.title).toBe('international Meaning in Bengali | Eduvelto');
+    // Phase 3 (13 Dec 2026): this test imports DICTIONARY_WORDS, so
+    // the Bangla-meaning lookup is registered and the EN title
+    // carries the meaning itself. Without the lookup (dictionary
+    // chunk not loaded yet) the slug-only formula stands — the
+    // unknown-word case below proves the fallback.
+    expect(en.title).toBe('international Meaning in Bengali (আন্তর্জাতিক) | Eduvelto');
+    expect(en.description).toContain('আন্তর্জাতিক');
     expect(en.title.length).toBeLessThanOrEqual(60);
     expect(en.description.length).toBeLessThanOrEqual(160);
+    // A meaning too long for the 60-char title keeps the slug-only
+    // title but still appears in the description.
+    const accelerate = resolveRouteSeo('/dictionary/accelerate', 'en')!;
+    expect(accelerate.title).toBe('accelerate Meaning in Bengali | Eduvelto');
+    expect(accelerate.description).toContain('উত্তরোত্তর গতি বৃদ্ধি করা');
+    // Unknown word: no lookup entry, slug-only formula, no invented
+    // meaning.
+    const unknown = resolveRouteSeo('/dictionary/notawordxyz', 'en')!;
+    expect(unknown.title).toBe('notawordxyz Meaning in Bengali | Eduvelto');
     // A real word whose headword is capitalised still resolves by slug.
     expect(resolveRouteSeo('/dictionary/english')).not.toBeNull();
     // A slug with a digit segment is a real word-page shape
@@ -2194,8 +2209,23 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
     for (const path of SITEMAP_URLS) {
       const seo = resolveRouteSeo(path, 'en');
       expect(seo, path).not.toBeNull();
-      expect(seo!.title, path).not.toMatch(BN);
-      expect(seo!.description, path).not.toMatch(BN);
+      // Sole exception (SEO Phase 3, 13 Dec 2026): dictionary word
+      // pages carry the Bangla meaning itself in the EN title and
+      // description ("<word> Meaning in Bengali (<বাংলা>)") — the
+      // meaning IS the answer those searchers want. Every other
+      // English title/description stays Bangla-free.
+      const DICTIONARY_TABS = new Set([
+        'translator', 'pronunciation', 'explorer', 'synonyms', 'idioms',
+        'academic-dictionary', 'my-vocabulary', 'my-history',
+        'word-of-the-day', 'voice-search', 'specialized-dictionaries',
+        'submit-word',
+      ]);
+      const dictSlug = path.match(/^\/dictionary\/([a-z0-9-]+)$/)?.[1];
+      const isDictionaryWord = dictSlug !== undefined && !DICTIONARY_TABS.has(dictSlug);
+      if (!isDictionaryWord) {
+        expect(seo!.title, path).not.toMatch(BN);
+        expect(seo!.description, path).not.toMatch(BN);
+      }
       // Bare-canonical app routes (23:00 check, 25 Nov 2026): the
       // canonical is the bare URL in English too, not /en/... .
       const expectedCanonical =

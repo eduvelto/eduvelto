@@ -1464,7 +1464,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Bijoy to Unicode',
     seoTitleBn: 'বিজয় থেকে ইউনিকোড কনভার্টার অনলাইনে — ফ্রি',
     seoTitleEn: 'Bijoy to Unicode Converter Online — Free',
-    relatedSlugs: ['unicode-to-bijoy-converter', 'unicode-inspector', 'word-counter'],
+    relatedSlugs: ['unicode-to-bijoy-converter', 'number-to-words-converter', 'unicode-inspector'],
   },
   {
     slug: 'unicode-to-bijoy-converter',
@@ -1477,7 +1477,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Unicode to Bijoy',
     seoTitleBn: 'ইউনিকোড থেকে বিজয় কনভার্টার অনলাইনে — ফ্রি',
     seoTitleEn: 'Unicode to Bijoy Converter Online — Free',
-    relatedSlugs: ['bijoy-to-unicode-converter', 'unicode-inspector', 'character-counter'],
+    relatedSlugs: ['bijoy-to-unicode-converter', 'number-to-words-converter', 'unicode-inspector'],
   },
   {
   slug: 'word-counter',
@@ -1556,7 +1556,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Write a number out in English and Bangla words, for example an amount in taka.',
     crumbBn: 'সংখ্যা থেকে শব্দ',
     crumbEn: 'Number to Words',
-    relatedSlugs: ['word-counter', 'text-case-converter', 'citation-generator'],
+    relatedSlugs: ['bijoy-to-unicode-converter', 'unicode-to-bijoy-converter', 'words-to-number-converter'],
   },
   {
     slug: 'lorem-ipsum-generator',
@@ -1985,7 +1985,11 @@ export const TOOLS_META: ToolMeta[] = [
 },
   {
   slug: 'unicode-inspector',
-  category: 'developer',
+  // Category 'text' (SEO Phase 3, 13 Dec 2026): its audience is
+  // Bangla-text users checking characters, and relatedToolsFor only
+  // surfaces curated same-category slugs — as 'developer' its
+  // curated Bijoy-converter links never appeared in Related tools.
+  category: 'text',
   titleBn: 'ইউনিকোড ইনস্পেক্টর',
   titleEn: 'Unicode Character Inspector',
   descriptionBn: 'লেখার প্রতিটি অক্ষরের কোড পয়েন্ট, ধরন ও বাইট দেখুন — লুকানো অক্ষরসহ।',
@@ -4194,7 +4198,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert between Gregorian dates and Bangla (Bengali calendar) dates, both ways.',
     crumbBn: 'বাংলা তারিখ কনভার্টার',
     crumbEn: 'Bangla Date Converter',
-    relatedSlugs: ['hijri-date-converter', 'world-date-converter', 'date-difference-calculator'],
+    relatedSlugs: ['calendar-3-in-1', 'hijri-date-converter', 'date-difference-calculator'],
   },
   // Finance/Health batch (15, 27 Nov 2026)
   {
