@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমার বাবার স্ট্রোক হওয়ার পর, তিনি যখনই কথা বলার চেষ্টা করতেন, মনে হতো যেন তিনি আবোলতাবোল বকছেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "After my father had a stroke, every time he tried to talk, it sounded like nonsense.",
+    "status": "ai-translated",
+    "w": "nonsense"
+  },
+  {
+    "bn": "ব্যাংকে তার স্বাক্ষরিত দলিলে আমাকেও সহ-স্বাক্ষর করতে হয়েছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "I had to co-sign his note at the bank",
+    "status": "ai-translated",
+    "w": "note"
+  },
+  {
+    "bn": "একটি স্কুলের নোটবুক।",
+    "checkedAt": "2026-12-13",
+    "ex": "a school notebook",
+    "status": "ai-translated",
+    "w": "notebook"
+  },
+  {
+    "bn": "একজন বিখ্যাত ঔপন্যাসিক।",
+    "checkedAt": "2026-12-13",
+    "ex": "a famous novelist",
+    "status": "ai-translated",
+    "w": "novelist"
+  },
+  {
+    "bn": "পারমাণবিক যুদ্ধ।",
+    "checkedAt": "2026-12-13",
+    "ex": "nuclear war",
+    "status": "ai-translated",
+    "w": "nuclear"
+  },
+  {
+    "bn": "সে তার পর্যবেক্ষণগুলো মেয়রকে জানিয়েছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "he reported his observations to the mayor",
+    "status": "ai-translated",
+    "w": "observation"
+  },
+  {
+    "bn": "বেশিরভাগ নিরপেক্ষ পর্যবেক্ষক একমত হয়েছেন যে সামপ্রাস ভালো সার্ভিস করতে পারেননি।",
+    "checkedAt": "2026-12-13",
+    "ex": "Most impartial observers agreed that Sampras had not served well.",
+    "status": "ai-translated",
+    "w": "observer"
+  },
+  {
+    "bn": "ম্যানুয়ালটি বোঝার ক্ষেত্রে একটি বড় বাধা ছিল যে এটি জাপানি থেকে অত্যন্ত খারাপভাবে অনূদিত হয়েছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "A big obstacle to understanding the manual was that it had been poorly translated from the Japanese.",
+    "status": "ai-translated",
+    "w": "obstacle"
+  },
+  {
+    "bn": "এই পর্যায়ে সে নিজের পর্যবেক্ষণ তুলে ধরার সুযোগটি লুফে নিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "At this point, she seized the occasion to make her own observation.",
+    "status": "ai-translated",
+    "w": "occasion"
+  },
+  {
+    "bn": "সে মাঝেমধ্যে এক গ্লাস ওয়াইন খেত।",
+    "checkedAt": "2026-12-13",
+    "ex": "He took an occasional glass of wine.",
+    "status": "ai-translated",
+    "w": "occasional"
+  },
+  {
+    "bn": "সে আমার পেশার লোক নয়।",
+    "checkedAt": "2026-12-13",
+    "ex": "he's not in my line of business",
+    "status": "ai-translated",
+    "w": "occupation"
+  },
+  {
+    "bn": "একজন তরুণ অপরাধী।",
+    "checkedAt": "2026-12-13",
+    "ex": "a young offender",
+    "status": "ai-translated",
+    "w": "offender"
+  },
+  {
+    "bn": "একজন কর্মকর্তা তার অধীনস্থদের জীবনের জন্য দায়ী।",
+    "checkedAt": "2026-12-13",
+    "ex": "an officer is responsible for the lives of his men",
+    "status": "ai-translated",
+    "w": "officer"
+  },
+  {
+    "bn": "তুমি কি মনে কর যে রাতের জন্য এখানে থাকা ঠিক হবে?",
+    "checkedAt": "2026-12-13",
+    "ex": "Do you think it's OK to stay here for the night?",
+    "status": "ai-translated",
+    "w": "ok"
+  },
+  {
+    "bn": "আমি অনলাইন সংবাদপত্র পড়তে পছন্দ করি।",
+    "checkedAt": "2026-12-13",
+    "ex": "I prefer to read online newspapers.",
+    "status": "ai-translated",
+    "w": "online"
+  },
+  {
+    "bn": "‘বিল কী কিনতে চায় বলে সে বলেছিল?’ বাক্যে ‘কী’ একটি অপারেটর, যা একটি ধ্বনিগতভাবে শূন্য চলককে যুক্ত করে।",
+    "checkedAt": "2026-12-13",
+    "ex": "In the sentence \"What did Bill say he wants to buy?\", \"what\" is an operator, binding a phonetically empty variable.",
+    "status": "ai-translated",
+    "w": "operator"
+  },
+  {
+    "bn": "আমি আপনার মতের সঙ্গে একমত নই।",
+    "checkedAt": "2026-12-13",
+    "ex": "I am not of your persuasion",
+    "status": "ai-translated",
+    "w": "opinion"
+  },
+  {
+    "bn": "দমন অভিযানের সময় শাসকগোষ্ঠীর অনেক প্রতিপক্ষকে গ্রেপ্তার করা হয়েছিল।",
+    "checkedAt": "2026-12-13",
+    "ex": "During the crackdown, many opponents of the regime were arrested.",
+    "status": "ai-translated",
+    "w": "opponent"
+  },
+  {
+    "bn": "ঊনবিংশ শতাব্দীর ধাঁচের নৃত্যশালায় অর্কেস্ট্রা নৃত্যশিল্পীদের জন্য সংগীত পরিবেশন করে।",
+    "checkedAt": "2026-12-13",
+    "ex": "The orchestra plays music for the dancers to dance to in the 19th century-styled dance hall",
+    "status": "ai-translated",
+    "w": "orchestra"
+  },
+  {
+    "bn": "জনশুমারি ব্যুরো বাণিজ্য বিভাগের একটি অঙ্গ।",
+    "checkedAt": "2026-12-13",
+    "ex": "The Census Bureau is an organ of the Commerce Department",
+    "status": "ai-translated",
+    "w": "organ"
+  },
+  {
+    "bn": "তার সাংগঠনিক দক্ষতার অভাব রয়েছে।",
+    "checkedAt": "2026-12-13",
+    "ex": "He lacks organizational skills.",
+    "status": "ai-translated",
+    "w": "organizational"
+  },
+  {
+    "bn": "তোমার কাজের টেবিলটি ভীষণ পরিপাটি ও গোছানো—এর আগে এত গোছানো কাউকে দেখিনি!",
+    "checkedAt": "2026-12-13",
+    "ex": "Your work desk is so neat and tidy - I've never met someone so organized before!",
+    "status": "ai-translated",
+    "w": "organized"
+  },
+  {
+    "bn": "তিনি মিটিংয়ের আয়োজক ছিলেন।",
+    "checkedAt": "2026-12-13",
+    "ex": "she was the organizer of the meeting",
+    "status": "ai-translated",
+    "w": "organizer"
+  },
+  {
+    "bn": "যেকোনো মহামারির প্রাদুর্ভাব স্বাভাবিকভাবেই আতঙ্ক সৃষ্টি করে।",
+    "checkedAt": "2026-12-13",
+    "ex": "Any epidemic outbreak causes understandable panic.",
+    "status": "ai-translated",
+    "w": "outbreak"
+  },
+  {
+    "bn": "একটি মানসম্মত গাড়ি হলো দক্ষ প্রকৌশলী এবং হাজার হাজার শ্রমিকের কাজের ফল।",
+    "checkedAt": "2026-12-13",
+    "ex": "A quality automobile is the outcome of the work of skilled engineers and thousands of workers.",
+    "status": "ai-translated",
+    "w": "outcome"
+  }
+]
