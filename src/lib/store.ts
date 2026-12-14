@@ -638,7 +638,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     landingPath: '/store/medical-last-minute-note',
     nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
     marketPriceBdt: 500,
-    pdfPath: '/products/p46-4a1f8a256527934e582a.pdf',
+    pdfPath: '/products/p46-93af32f4ec59863bf7cb.pdf',
     pdfFilename: 'Medical-Last-Minute-Note.pdf',
     lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট (পরীক্ষা ১৮ ডিসেম্বর ২০২৬) — বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য।',
     lineEn: 'Medical admission (MBBS & BDS) last-minute preparation note (exam 18 December 2026) — selected questions from the most-tested chapters in the official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information.',
