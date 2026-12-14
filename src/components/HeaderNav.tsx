@@ -54,15 +54,18 @@ type MenuItem = {
   en: string;
   /** No real content yet — links to the honest status page (/dictionary/specialized-dictionaries). */
   soon?: boolean;
+  /** Keep the /:lang prefix (News/Games/Store were bare localized tabs). */
+  localized?: boolean;
 };
-type Menu = { id: string; bn: string; en: string; items: MenuItem[] };
+type MenuSection = { bn: string; en: string; items: MenuItem[] };
+type Menu = { id: string; bn: string; en: string; sections: MenuSection[] };
 
 /** True when the current route lives under any of the menu's
  *  destinations — the menu button then shows the gold active state
  *  (same identity as the Home pill). */
 function menuIsActive(menu: Menu, pathname: string): boolean {
   const { path } = stripLangPrefix(pathname);
-  return menu.items.some((item) => path === item.to || path.startsWith(`${item.to}/`));
+  return menu.sections.some((section) => section.items.some((item) => path === item.to || path.startsWith(`${item.to}/`)));
 }
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -348,156 +351,166 @@ function AvatarLink() {
   );
 }
 
+// Simplified top menu (14 Dec 2026, owner feedback: ~20 top links
+// felt heavy for new visitors). Six top-level entries only — Home
+// (bare link in the nav below) + these five dropdowns. Every former
+// destination is preserved inside a labelled submenu section; no
+// route changed. Grouping: Learn (Library/English/Dictionary),
+// Jobs & Admission, Tools (incl. Question Maker), Discover
+// (News/Store/Games/Opportunities), More (former secondary pages).
 const MENUS: Menu[] = [
   {
-    // 30 Nov 2026 (verified per-page plan, Q1+Q8): the 8-item nav is
-    // Home | Library | English | Dictionary | Jobs | Admission |
-    // Tools | Question Maker — Home is the logo-row link above, the
-    // other seven are these menus in this order. Library holds the
-    // library hub + class selector; Question Maker holds the
-    // generator + its landing page. Only LIVE destinations.
-    id: 'library',
-    bn: 'লাইব্রেরি',
-    en: 'Library',
-    items: [
-      { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
-      { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
+    id: 'learn',
+    bn: 'পড়াশোনা',
+    en: 'Learn',
+    sections: [
+      {
+        bn: 'লাইব্রেরি',
+        en: 'Library',
+        items: [
+          { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
+          { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
+        ],
+      },
+      {
+        bn: 'ইংরেজি',
+        en: 'English',
+        items: [
+          { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
+          { to: '/english-course/speak/lesson/alphabet-sounds-1', bn: 'প্রথম পাঠ — বর্ণমালা', en: 'First Lesson — Alphabet' },
+        ],
+      },
+      {
+        // Dictionary items decluttered 13 Dec 2026: one entry per real
+        // page; categories with no real content yet link to the honest
+        // status page with a "শীঘ্রই আসছে" chip.
+        bn: 'ডিকশনারি',
+        en: 'Dictionary',
+        items: [
+          { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
+          { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
+          { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
+          { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
+          { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
+          { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
+          { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
+          { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
+          { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases' },
+          { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
+          { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms' },
+          { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
+          { to: '/dictionary/my-vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
+          { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
+        ],
+      },
     ],
   },
   {
-    // 30 Nov 2026 (verified plan): the nav item is "English", not
-    // "Language Academy" — the page subtitle carries "English
-    // Language Academy". Only LIVE destinations — English L2–L5 are
-    // titles-only, never listed; every dictionary page below is live.
-    id: 'english',
-    bn: 'ইংরেজি',
-    en: 'English',
-    items: [
-      { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
-      { to: '/english-course/speak/lesson/alphabet-sounds-1', bn: 'প্রথম পাঠ — বর্ণমালা', en: 'First Lesson — Alphabet' },
+    id: 'career',
+    bn: 'চাকরি ও ভর্তি',
+    en: 'Jobs & Admission',
+    sections: [
+      {
+        bn: 'চাকরি',
+        en: 'Jobs',
+        items: [
+          { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
+          { to: '/jobs/bcs', bn: 'BCS প্রস্তুতি', en: 'BCS Preparation' },
+          { to: '/jobs/bank', bn: 'ব্যাংক চাকরি', en: 'Bank Jobs' },
+          { to: '/jobs/primary-teacher', bn: 'প্রাইমারি শিক্ষক', en: 'Primary Teacher' },
+          { to: '/jobs/ntrca', bn: 'NTRCA প্রস্তুতি', en: 'NTRCA Preparation' },
+          { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
+          { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
+        ],
+      },
+      {
+        bn: 'ভর্তি',
+        en: 'Admission',
+        items: [
+          { to: '/admissions', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission' },
+          { to: '/admissions/medical/mbbs', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
+          { to: '/admissions/engineering/buet', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
+          { to: '/admissions/nursing/bsc', bn: 'নার্সিং ভর্তি', en: 'Nursing Admission' },
+          { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
+        ],
+      },
     ],
   },
   {
-    // Dictionary menu (decluttered 13 Dec 2026, Gemini vXPU: duplicate
-    // destinations removed — one entry per real page).
-    // Live destinations link to their pages; the six categories with
-    // no real content yet (English to English, Business, Medical,
-    // Science, Technology, Phrasal Verbs) link to /dictionary/specialized-dictionaries
-    // — the honest status page — with a "শীঘ্রই আসছে" chip, never to
-    // an empty or fake list. Pronunciation, Word of the Day and Voice
-    // Search stay reachable from the 12-tab bar on every dictionary
-    // page and from the hub sidebar.
-    id: 'dictionary',
-    bn: 'ডিকশনারি',
-    en: 'Dictionary',
-    items: [
-      { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
-      { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
-      { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
-      { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
-      { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
-      { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
-      { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
-      { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
-      { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases' },
-      { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
-      { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms' },
-      { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
-      { to: '/dictionary/my-vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
-      { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
-    ],
-  },
-  {
-    id: 'jobs',
-    bn: 'চাকরি',
-    en: 'Jobs',
-    items: [
-      // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
-      // 24 Nov 2026 homepage redesign; the audit's P0-2).
-      { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
-      { to: '/jobs/bcs', bn: 'BCS প্রস্তুতি', en: 'BCS Preparation' },
-      { to: '/jobs/bank', bn: 'ব্যাংক চাকরি', en: 'Bank Jobs' },
-      { to: '/jobs/primary-teacher', bn: 'প্রাইমারি শিক্ষক', en: 'Primary Teacher' },
-      { to: '/jobs/ntrca', bn: 'NTRCA প্রস্তুতি', en: 'NTRCA Preparation' },
-      { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
-      { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
-    ],
-  },
-  {
-    id: 'admissions',
-    bn: 'ভর্তি',
-    en: 'Admission',
-    items: [
-      // LIVE since 22 Nov 2026 — no "শীঘ্রই আসছে" chips (removed
-      // 24 Nov 2026 homepage redesign; the audit's P0-2).
-      { to: '/admissions', bn: 'বিশ্ববিদ্যালয় ভর্তি', en: 'University Admission' },
-      // 13 Dec 2026 (Gemini/Claude gap audit): Medical/Engineering
-      // pointed at the same hub as University — distinct unit pages
-      // exist, so link straight to them.
-      { to: '/admissions/medical/mbbs', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
-      { to: '/admissions/engineering/buet', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
-      { to: '/admissions/nursing/bsc', bn: 'নার্সিং ভর্তি', en: 'Nursing Admission' },
-      { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
-    ],
-  },
-  {
-    // 30 Nov 2026 (owner mockup): Tools is a dropdown, not a bare
-    // link — first item is the hub, then the six Popular Tools
-    // (same six as the homepage Popular Tools row; PDF Tools is
-    // the live /life/pdf-tools hub page).
     id: 'tools',
     bn: 'টুলস',
     en: 'Tools',
-    items: [
-      { to: '/tools', bn: 'সব টুল দেখুন', en: 'All Tools' },
-      { to: '/tools/ssc-hsc-gpa-calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
-      { to: '/tools/word-counter', bn: 'শব্দ গণনা', en: 'Word Counter' },
-      { to: '/tools/percentage-converter', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
-      { to: '/life/pdf-tools', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
-      { to: '/tools/age-calculator', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
-      { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+    sections: [
+      {
+        bn: 'টুলস',
+        en: 'Tools',
+        items: [
+          { to: '/tools', bn: 'সব টুল দেখুন', en: 'All Tools' },
+          { to: '/tools/ssc-hsc-gpa-calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
+          { to: '/tools/word-counter', bn: 'শব্দ গণনা', en: 'Word Counter' },
+          { to: '/tools/percentage-converter', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
+          { to: '/life/pdf-tools', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
+          { to: '/tools/age-calculator', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
+          { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+        ],
+      },
+      {
+        bn: 'প্রশ্নপত্র তৈরি',
+        en: 'Question Maker',
+        items: [
+          { to: '/question-paper-generator', bn: 'প্রশ্নপত্র জেনারেটর', en: 'Question Paper Generator' },
+          { to: '/question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
+        ],
+      },
     ],
   },
   {
-    // 30 Nov 2026 (verified per-page plan, Q7): Question Maker is a
-    // top-level nav item — the full product page first, then the
-    // landing page. Both live. Free watermarked paper; clean paper
-    // ৳49 via manual bKash/Nagad Send Money + TrxID check.
-    id: 'question-maker',
-    bn: 'প্রশ্নপত্র তৈরি',
-    en: 'Question Maker',
-    items: [
-      { to: '/question-paper-generator', bn: 'প্রশ্নপত্র জেনারেটর', en: 'Question Paper Generator' },
-      { to: '/question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
+    id: 'discover',
+    bn: 'আবিষ্কার',
+    en: 'Discover',
+    sections: [
+      {
+        bn: 'খবর ও স্টোর',
+        en: 'News & Store',
+        items: [
+          { to: '/news', bn: 'খবর', en: 'News', localized: true },
+          { to: '/store', bn: 'স্টোর', en: 'Store', localized: true },
+          { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
+        ],
+      },
+      {
+        bn: 'গেমস',
+        en: 'Games',
+        items: [{ to: '/games', bn: 'গেমস', en: 'Games', localized: true }],
+      },
     ],
   },
-  // 30 Nov 2026 (verified per-page plan): the 8-item nav above is
-  // the whole top nav — no separate Academic Learning menu. /class
-  // and /library live in the Library menu; the homepage sections
-  // and the footer link them too.
-  // 28 Nov 2026 (completeness audit): the Professional Skills menu
-  // group is hidden — the /skills section does not exist yet and
-  // every item in it showed a "coming soon" chip.
+  {
+    id: 'more',
+    bn: 'আরও',
+    en: 'More',
+    sections: [
+      {
+        bn: 'আরও',
+        en: 'More',
+        items: [
+          { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
+          { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
+          { to: '/routine', bn: 'রুটিন', en: 'Study Routine' },
+          { to: '/progress', bn: 'অগ্রগতি', en: 'Progress' },
+          { to: '/health', bn: 'স্বাস্থ্য', en: 'Health' },
+          { to: '/life', bn: 'জীবন সেবা', en: 'Life Services' },
+          { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
+          { to: '/founder', bn: 'প্রতিষ্ঠাতা', en: 'Founder' },
+          { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
+          { to: '/support', bn: 'Eduvelto-কে সহায়তা করুন', en: 'Support Eduvelto' },
+          { to: '/privacy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
+        ],
+      },
+    ],
+  },
 ];
 
-// Secondary pages — reachable from the mobile menu (and the footer).
-// /library and /class live in the Library menu above, so they are not
-// repeated here.
-const SECONDARY: MenuItem[] = [
-  { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
-  { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
-  { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
-  { to: '/routine', bn: 'রুটিন', en: 'Study Routine' },
-  { to: '/progress', bn: 'অগ্রগতি', en: 'Progress' },
-  { to: '/health', bn: 'স্বাস্থ্য', en: 'Health' },
-  { to: '/life', bn: 'জীবন সেবা', en: 'Life Services' },
-  { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
-  { to: '/founder', bn: 'প্রতিষ্ঠাতা', en: 'Founder' },
-  { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
-  // Phase 3 (25 Nov 2026): Support Eduvelto — real page + quick modal.
-  { to: '/support', bn: 'Eduvelto-কে সহায়তা করুন', en: 'Support Eduvelto' },
-  { to: '/privacy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
-];
 
 /**
  * Header actions: real search box + bell + avatar.
@@ -697,24 +710,7 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
           </NavLink>
-          {/* Eduvelto News (2 Dec 2026): a bare tab like Home — the
-              news hub is a top-level section, not a dropdown. */}
-          <NavLink to={langUrl('/news', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-            {tTab({ bn: 'খবর', en: 'News' })}
-          </NavLink>
-          {/* Live-score tab removed 13 Dec 2026 (owner: feed unreliable). Dictionary dropdown + News tab cover the slot. */}
-          {/* Eduvelto Games (2 Dec 2026): a bare tab like Sports —
-              the Brain Games hub (Wordle + Circle) is a top-level
-              section, not a dropdown. */}
-          <NavLink to={langUrl('/games', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-            {tTab({ bn: 'গেমস', en: 'Games' })}
-          </NavLink>
-          {/* Digital Store (4 Dec 2026, owner order: highlight the
-              store) — a bare tab like News/Sports/Games: the store
-              is a top-level section, not a dropdown. */}
-          <NavLink to={langUrl('/store', tabLang)} className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
-            {tTab({ bn: 'স্টোর', en: 'Store' })}
-          </NavLink>
+          {/* Six top-level entries (14 Dec 2026): Home + five dropdowns. News/Games/Store live under Discover. */}
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menuIsActive(menu, location.pathname);
@@ -731,15 +727,27 @@ export default function HeaderNav() {
                 </button>
                 {open ? (
                   <div className="ev-hnav-panel" role="menu">
-                    {menu.items.map((item) => (
-                      <NavLink key={`${item.to}-${item.bn}`} to={item.to} className="ev-hnav-panel-link" role="menuitem">
-                        <span>{t({ bn: item.bn, en: item.en })}</span>
-                        {item.soon ? (
-                          <span className="ev-hnav-soon-chip">
-                            {t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}
-                          </span>
+                    {menu.sections.map((section) => (
+                      <div key={section.en} className="ev-hnav-section">
+                        {menu.sections.length > 1 ? (
+                          <div className="ev-hnav-section-title">{t({ bn: section.bn, en: section.en })}</div>
                         ) : null}
-                      </NavLink>
+                        {section.items.map((item) => (
+                          <NavLink
+                            key={`${item.to}-${item.bn}`}
+                            to={item.localized ? langUrl(item.to, tabLang) : item.to}
+                            className="ev-hnav-panel-link"
+                            role="menuitem"
+                          >
+                            <span>{t({ bn: item.bn, en: item.en })}</span>
+                            {item.soon ? (
+                              <span className="ev-hnav-soon-chip">
+                                {t({ bn: 'শীঘ্রই আসছে', en: 'Coming soon' })}
+                              </span>
+                            ) : null}
+                          </NavLink>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 ) : null}
@@ -747,14 +755,9 @@ export default function HeaderNav() {
             );
           })}
 
-          {/* Secondary pages — desktop keeps them out of the mockup nav;
-              they stay reachable from the mobile menu + footer. */}
+          {/* Secondary pages now live in the More dropdown (14 Dec 2026);
+              only the owner/admin link stays here (mobile menu). */}
           <span className="ev-hnav-secondary">
-            {SECONDARY.map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`}>
-                {tTab({ bn: item.bn, en: item.en })}
-              </NavLink>
-            ))}
             {profile?.role === 'owner' || profile?.role === 'admin' ? (
               <NavLink to="/admin" className={({ isActive }) => `ev-navlink${isActive ? ' ev-navlink-active' : ''}`} style={{ color: 'var(--amber-deep)', fontWeight: 700 }}>
                 {tTab({ bn: 'অ্যাডমিন', en: 'Admin' })}

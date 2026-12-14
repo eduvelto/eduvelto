@@ -1165,6 +1165,8 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   .ev-header-wrap.ev-header-en .ev-hnav-panel {
     position: static;
     min-width: 0;
+    max-height: none;
+    overflow-y: visible;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -2185,13 +2187,30 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  min-width: 240px;
+  min-width: 260px;
+  max-height: min(70dvh, 560px);
+  overflow-y: auto;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   box-shadow: 0 8px 24px rgba(13, 30, 41, 0.16);
   z-index: 60;
+}
+/* Submenu section heading inside a grouped dropdown (14 Dec 2026
+   simplified top menu: Learn/Jobs & Admission/Tools/Discover). */
+.ev-hnav-section + .ev-hnav-section {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.ev-hnav-section-title {
+  padding: 6px 12px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .ev-hnav-panel-link {
   display: flex;
@@ -2440,6 +2459,8 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   .ev-hnav-panel {
     position: static;
     min-width: 0;
+    max-height: none;
+    overflow-y: visible;
     border: 0;
     border-radius: 0;
     box-shadow: none;

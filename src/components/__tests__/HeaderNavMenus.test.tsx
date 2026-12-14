@@ -25,64 +25,44 @@ function menusBlock(): string {
 }
 
 describe('header nav menus', () => {
-  it('has the seven dropdown menus in verified-plan order, no academic menu', () => {
+  it('has five dropdown menus (six top entries with Home), in order', () => {
     const ids = [...menusBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-    expect(ids).toEqual(['library', 'english', 'dictionary', 'jobs', 'admissions', 'tools', 'question-maker']);
-    expect(NAV_SRC).not.toContain("id: 'academic'");
-    expect(NAV_SRC).not.toContain("id: 'spoken'");
+    expect(ids).toEqual(['learn', 'career', 'tools', 'discover', 'more']);
   });
 
-  it('library menu links to the library hub and the class selector', () => {
-    const menus = menusBlock();
-    const entry = menus.match(/id: 'library',([\s\S]*?)\n  \},\n  \{/);
-    expect(entry, 'library menu not found').not.toBeNull();
-    expect(entry![1]).toContain("to: '/library'");
-    expect(entry![1]).toContain("to: '/class'");
-    expect(entry![1]).toContain("bn: 'লাইব্রেরি'");
-    expect(entry![1]).toContain("en: 'Library'");
+  it('learn menu holds library, class, English and dictionary', () => {
+    const entry = menusBlock().match(/id: 'learn',([\s\S]*?)\n  \},\n  \{/);
+    expect(entry).not.toBeNull();
+    for (const to of ['/library', '/class', '/english-course', '/dictionary']) {
+      expect(entry![1]).toContain(`to: '${to}'`);
+    }
+    expect(entry![1]).toContain("en: 'Learn'");
   });
 
-  it('english menu uses the verified-plan label and links only to live English course pages', () => {
-    const menus = menusBlock();
-    const entry = menus.match(/id: 'english',([\s\S]*?)\n  \},\n  \{/);
-    expect(entry, 'english menu not found').not.toBeNull();
-    expect(entry![1]).toContain("to: '/english-course'");
-    expect(entry![1]).toContain("to: '/english-course/speak/lesson/alphabet-sounds-1'");
-    expect(entry![1]).toContain("bn: 'ইংরেজি'");
-    expect(entry![1]).toContain("en: 'English'");
-    expect(entry![1]).not.toContain('level-2');
+  it('career menu holds jobs and admissions', () => {
+    const entry = menusBlock().match(/id: 'career',([\s\S]*?)\n  \},\n  \{/);
+    expect(entry).not.toBeNull();
+    for (const to of ['/jobs', '/jobs/bcs', '/admissions', '/admissions/nursing/bsc']) {
+      expect(entry![1]).toContain(`to: '${to}'`);
+    }
   });
 
-  it('jobs menu uses the verified-plan label', () => {
+  it('discover holds news, store and games; tools holds question maker', () => {
     const menus = menusBlock();
-    const entry = menus.match(/id: 'jobs',([\s\S]*?)\n  \},\n  \{/);
-    expect(entry, 'jobs menu not found').not.toBeNull();
-    expect(entry![1]).toContain("en: 'Jobs'");
-    expect(entry![1]).toContain("bn: 'চাকরি'");
-    expect(entry![1]).toContain("to: '/jobs'");
+    for (const to of ['/news', '/store', '/games', '/question-paper-generator', '/question-maker']) {
+      expect(menus).toContain(`to: '${to}'`);
+    }
   });
 
-  it('question-maker menu links to the generator and its landing page', () => {
+  it('dictionary section items, coming ones flagged soon', () => {
     const menus = menusBlock();
-    const entry = menus.match(/id: 'question-maker',([\s\S]*?)\n  \},\n/);
-    expect(entry, 'question-maker menu not found').not.toBeNull();
-    expect(entry![1]).toContain("to: '/question-paper-generator'");
-    expect(entry![1]).toContain("to: '/question-maker'");
-    expect(entry![1]).toContain("bn: 'প্রশ্নপত্র তৈরি'");
-    expect(entry![1]).toContain("en: 'Question Maker'");
-  });
-
-  it('dictionary menu lists the brief §2 sixteen items, coming ones flagged soon', () => {
-    const menus = menusBlock();
-    const entry = menus.match(/id: 'dictionary',([\s\S]*?)\n  \},\n  \{/);
+    const entry = menus.match(/id: 'learn',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'dictionary menu not found').not.toBeNull();
     const text = entry![1];
     for (const label of [
-      "en: 'Dictionary Home'",
       "en: 'English to Bangla'",
       "en: 'Bangla to English'",
       "en: 'English to English'",
-      "en: 'Multilingual Dictionary'",
       "en: 'Academic Dictionary'",
       "en: 'Business Dictionary'",
       "en: 'Medical Dictionary'",
@@ -112,17 +92,10 @@ describe('header nav menus', () => {
     expect(NAV_SRC).toContain('stripLangPrefix');
   });
 
-  it('admissions menu uses the verified-plan label', () => {
-    const menus = menusBlock();
-    const entry = menus.match(/id: 'admissions',([\s\S]*?)\n  \},\n  \{/);
-    expect(entry, 'admissions menu not found').not.toBeNull();
-    expect(entry![1]).toContain("en: 'Admission'");
-    expect(entry![1]).toContain("to: '/admissions/nursing/bsc'");
-  });
 
   it('tools menu lists the hub plus the six Useful Tools', () => {
     const menus = menusBlock();
-    const entry = menus.match(/id: 'tools',([\s\S]*?)\n  \},\n/);
+    const entry = menus.match(/id: 'tools',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'tools menu not found').not.toBeNull();
     const text = entry![1];
     expect(text).toContain("bn: 'টুলস'");
@@ -140,14 +113,12 @@ describe('header nav menus', () => {
     }
   });
 
-  it('/class and /library live in the Library menu, not the secondary list', () => {
+  it('more menu holds former secondary pages', () => {
     const menus = menusBlock();
-    expect(menus).toContain("to: '/class'");
-    expect(menus).toContain("to: '/library'");
-    const secondary = NAV_SRC.match(/const SECONDARY: MenuItem\[\] = \[([\s\S]*?)\n\];/);
-    expect(secondary, 'SECONDARY not found').not.toBeNull();
-    expect(secondary![1]).not.toContain("to: '/class'");
-    expect(secondary![1]).not.toContain("to: '/library'");
+    for (const to of ['/directory', '/routine', '/progress', '/health', '/life', '/about', '/privacy']) {
+      expect(menus).toContain(`to: '${to}'`);
+    }
+    expect(NAV_SRC).not.toContain('const SECONDARY');
   });
 
   it('header has a real search box, bell and avatar — and the top bar has date, help, language and Register', () => {
