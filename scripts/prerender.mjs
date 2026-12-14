@@ -979,7 +979,8 @@ export function langsForPath(barePath) {
  *  the page itself; the sitemap must not advertise a noindexed
  *  alternate. A vitest test asserts the two agree
  *  (src/lib/__tests__/seo.test.ts). bn: every path. en: every path
- *  except the Bangla-only QPG pages. es: only /privacy-policy.
+ *  except the Bangla-only QPG pages. es: /privacy-policy and the
+ *  /tools hub (owner order 15 Dec 2026).
  *  hi/ar/pt/fr/id: no path yet. */
 const SITEMAP_BANGLA_ONLY_PATHS = new Set([
   '/custom-paper',
@@ -997,7 +998,7 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
 export function indexableLangsForPath(barePath) {
   const langs = ['bn'];
   if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath)) langs.push('en');
-  if (barePath === '/privacy-policy') langs.push('es');
+  if (barePath === '/privacy-policy' || barePath === '/tools') langs.push('es');
   return langs;
 }
 

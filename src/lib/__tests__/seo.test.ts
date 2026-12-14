@@ -2985,11 +2985,16 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     }
   });
 
-  it('/es/privacy-policy is indexable with a Spanish title; every other /es/ page is noindexed', () => {
+  it('/es/privacy-policy and /es/tools are indexable with Spanish titles; every other /es/ page is noindexed', () => {
     const es = resolveRouteSeo('/es/privacy-policy')!;
     expect(es.robots).toBeUndefined();
     expect(es.title).toBe('Política de privacidad — Eduvelto');
     expect(es.canonical).toBe(`${SITE_URL}/es/privacy-policy`);
+    const esTools = resolveRouteSeo('/es/tools')!;
+    expect(esTools.robots).toBeUndefined();
+    expect(esTools.title).toContain('Herramientas gratis');
+    expect(esTools.description).not.toContain('141');
+    expect(esTools.canonical).toBe(`${SITE_URL}/es/tools`);
     for (const path of ['/tools/printable-paper-generator', '/', '/about', '/support', '/terms']) {
       expect(resolveRouteSeo(`/es${path}`)!.robots, path).toBe('noindex, nofollow');
     }

@@ -438,11 +438,12 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
 
   it('indexableLangsForPath matches the seo.ts locale rule (5 Dec 2026, locale-noindex build)', () => {
     // bn everywhere; en everywhere except the Bangla-only QPG pages;
-    // es only for the real Spanish policy; the other phased
-    // languages have no complete page yet.
+    // es for the real Spanish policy and the tools hub (15 Dec 2026);
+    // the other phased languages have no complete page yet.
     expect(indexableLangsForPath('/')).toEqual(['bn', 'en']);
     expect(indexableLangsForPath('/tools/printable-paper-generator')).toEqual(['bn', 'en']);
     expect(indexableLangsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
+    expect(indexableLangsForPath('/tools')).toEqual(['bn', 'en', 'es']);
     for (const p of [
       '/custom-paper',
       '/pricing',

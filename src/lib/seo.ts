@@ -4359,10 +4359,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
  *    /en/omr-evaluator. (Real English body verified on /en/store,
  *    /en/support, /en/about, /en/contact, /en/free-quiz, /en/tools,
  *    /en/tools/printable-paper-generator and /en/privacy-policy.)
- *  - es is complete ONLY for /privacy-policy (real Spanish policy
- *    written in this build). Every other /es/ page mixes Spanish
- *    chrome with an English body (e.g. /es/tools/
- *    printable-paper-generator) — noindex until translated.
+ *  - es is indexable for /privacy-policy (real Spanish policy) and,
+ *    from 15 Dec 2026 (owner order), the /tools hub: its SEO, hero,
+ *    search, category headings/blurbs and top-tool card descriptions
+ *    are Spanish; tool names stay English by the display-name rule
+ *    and the remaining card descriptions still fall back to English.
+ *    Every other /es/ page mixes Spanish chrome with an English body
+ *    (e.g. /es/tools/printable-paper-generator) — noindex until
+ *    translated.
  *  - hi, ar, pt, fr, id have NO complete page yet: their chrome is
  *    translated (phasedStrings) but every body is English/Bangla,
  *    so every URL in those languages is noindexed for now.
@@ -4380,14 +4384,14 @@ const BANGLA_ONLY_PATHS = new Set([
   '/question-maker',
   '/omr-evaluator',
 ]);
-const SPANISH_COMPLETE_PATHS = new Set(['/privacy-policy']);
+const SPANISH_INDEXABLE_PATHS = new Set(['/privacy-policy', '/tools']);
 
 /** True when the page at this bare path is genuinely written in the
  *  URL's language and may be indexed in it. */
 export function isIndexableLocale(path: string, lang: SupportedLang): boolean {
   if (lang === 'bn') return true;
   if (lang === 'en') return !BANGLA_ONLY_PATHS.has(path);
-  if (lang === 'es') return SPANISH_COMPLETE_PATHS.has(path);
+  if (lang === 'es') return SPANISH_INDEXABLE_PATHS.has(path);
   return false;
 }
 

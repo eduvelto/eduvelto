@@ -107,6 +107,7 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect([...langsForBarePath('/tools/bmi-calculator')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/free-quiz')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/privacy-policy')]).toEqual(['bn', 'en', 'es']);
+    expect([...langsForBarePath('/tools')]).toEqual(['bn', 'en', 'es']);
     const h = hreflangUrlsForPage('/tools/bmi-calculator', 'bn');
     expect('hi' in h).toBe(false);
     expect('ar' in h).toBe(false);
@@ -115,6 +116,10 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect(h.xDefault).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
     const hp = hreflangUrlsForPage('/privacy-policy', 'bn');
     expect(hp.es).toBe('https://eduvelto.com/es/privacy-policy');
+    const ht = hreflangUrlsForPage('/tools', 'es');
+    expect(ht.es).toBe('https://eduvelto.com/es/tools');
+    expect(ht.bn).toBe('https://eduvelto.com/bn/tools');
+    expect(ht.en).toBe('https://eduvelto.com/en/tools');
     expect(hp.xDefault).toBe('https://eduvelto.com/bn/privacy-policy');
   });
 

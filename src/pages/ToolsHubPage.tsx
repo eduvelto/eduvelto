@@ -37,6 +37,32 @@ import { readRecentTools } from '../lib/recentTools';
 // x 10 tools + 5 video/music tools).
 const CATEGORIES = TOOL_CATEGORY_META;
 
+// Spanish hub copy (15 Dec 2026, owner order: /es/tools indexable).
+// The phased dictionary requires identical key sets in all six phased
+// languages, so the Spanish-only hub strings live here instead.
+// Tool names stay English (display-name rule); card descriptions use
+// the Spanish overlay where one exists (toolsMetaI18n) and otherwise
+// fall back to English.
+const CATEGORY_ES: Record<string, { title: string; blurb: string }> = {
+  pdf: { title: 'PDF y documentos', blurb: 'Unir, dividir, comprimir: todo para tus PDF' },
+  image: { title: 'Imágenes y gráficos', blurb: 'Comprime, cambia el tamaño y quita fondos' },
+  finance: { title: 'Finanzas y préstamos', blurb: 'Préstamos, cuotas, ahorros y presupuestos' },
+  health: { title: 'Salud y forma física', blurb: 'IMC, calorías y bienestar diario' },
+  education: { title: 'Educación y estudiantes', blurb: 'GPA, CGPA y cálculos de estudio' },
+  job: { title: 'Empleo y carrera', blurb: 'Currículums, mecanografía y preparación laboral' },
+  teacher: { title: 'Docentes e instituciones', blurb: 'Certificados, resultados y trabajo en clase' },
+  text: { title: 'Texto, idioma y escritura', blurb: 'Bijoy–Unicode, contadores y herramientas de escritura' },
+  developer: { title: 'Desarrollo y web', blurb: 'JSON, colores y pequeñas tareas web' },
+  data: { title: 'Datos y conversión de archivos', blurb: 'CSV, JSON, Excel y conversión de datos' },
+  design: { title: 'Diseño e imágenes', blurb: 'Imágenes de relleno y pequeñas tareas de diseño' },
+  business: { title: 'Negocios y documentos', blurb: 'Presupuestos, facturas y documentos comerciales' },
+  privacy: { title: 'Privacidad y seguridad', blurb: 'Contraseñas, cifrado y texto seguro' },
+  social: { title: 'Redes sociales', blurb: 'Textos, hilos y ayuda con enlaces' },
+  calc: { title: 'Calculadora de fechas', blurb: 'Suma días a fechas y calcula tiempos' },
+  utility: { title: 'Vida diaria y utilidades', blurb: 'Horarios de oración, números de emergencia y ayuda diaria' },
+  video: { title: 'Vídeo y música', blurb: 'Comprime, recorta y extrae audio de vídeos' },
+};
+
 // Accent cycles teal → forest → amber (palette only, no new colours).
 // Each entry: gradient underline + count-badge colours. Badge text
 // uses theme-aware vars (--teal-text / --heading / --amber-dark-text)
@@ -75,6 +101,10 @@ export function toolMatchesHubQuery(tool: ToolMeta, lang: string, rawQuery: stri
 
 export default function ToolsHubPage() {
   const { lang, t } = useLanguage();
+  // Spanish hub strings (see CATEGORY_ES above); every other language
+  // keeps the existing bn/en + phased-dictionary behaviour.
+  const tx = (bn: string, en: string, es: string) =>
+    lang === 'es' ? es : t({ bn, en });
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
   // Recent tools (12 Dec 2026): read after mount (browser-only
@@ -132,16 +162,18 @@ export default function ToolsHubPage() {
           {t({ bn: 'ফ্রি অনলাইন টুলস', en: 'Free Online Tools' })}
         </h1>
         <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, opacity: 0.95, maxWidth: 640 }}>
-          {t({
-            bn: 'পড়াশোনা, চাকরির প্রস্তুতি আর দৈনন্দিন জীবনের দরকারি কাজের জন্য ফ্রি টুল এক জায়গায় — পিডিএফ, ছবি, হিসাব, স্বাস্থ্য, সিভি, লেখা ও আরও অনেক কিছু।',
-            en: 'Free tools in one place for study, job preparation and everyday life — PDF, images, calculators, health, CVs, writing and more.',
-          })}
+          {tx(
+            'পড়াশোনা, চাকরির প্রস্তুতি আর দৈনন্দিন জীবনের দরকারি কাজের জন্য ফ্রি টুল এক জায়গায় — পিডিএফ, ছবি, হিসাব, স্বাস্থ্য, সিভি, লেখা ও আরও অনেক কিছু।',
+            'Free tools in one place for study, job preparation and everyday life — PDF, images, calculators, health, CVs, writing and more.',
+            'Herramientas gratis en un solo lugar para estudiar, preparar el empleo y la vida diaria: PDF, imágenes, calculadoras, salud, currículums, escritura y más.',
+          )}
         </p>
         <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, opacity: 0.85, maxWidth: 640 }}>
-          {t({
-            bn: 'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়। হিসাব-নিকাশ আপনার ডিভাইসেই হয় — আপনার ফাইল বা তথ্য কোনো সার্ভারে পাঠানো হয় না।',
-            en: 'All tools are completely free and need no login. Computation happens on your device — your files and data are never sent to any server.',
-          })}
+          {tx(
+            'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়। হিসাব-নিকাশ আপনার ডিভাইসেই হয় — আপনার ফাইল বা তথ্য কোনো সার্ভারে পাঠানো হয় না।',
+            'All tools are completely free and need no login. Computation happens on your device — your files and data are never sent to any server.',
+            'Todas las herramientas son totalmente gratis y no necesitan inicio de sesión. Los cálculos se hacen en tu dispositivo: tus archivos y datos nunca se envían a ningún servidor.',
+          )}
         </p>
       </section>
 
@@ -186,7 +218,7 @@ export default function ToolsHubPage() {
       {q === '' && recentTools.length > 0 && (
         <section aria-labelledby="tools-recent">
           <h2 id="tools-recent" style={{ fontFamily: 'var(--font-head)', fontSize: 20, color: 'var(--heading)', margin: '28px 0 10px' }}>
-            {t({ bn: 'সাম্প্রতিক ব্যবহৃত টুল', en: 'Recently used tools' })}
+            {tx('সাম্প্রতিক ব্যবহৃত টুল', 'Recently used tools', 'Herramientas usadas recientemente')}
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {recentTools.map((tool) => (
@@ -206,10 +238,11 @@ export default function ToolsHubPage() {
 
       {sections.length === 0 ? (
         <p style={{ color: 'var(--muted)', fontSize: 16, margin: '28px 2px', textAlign: 'center' }}>
-          {t({
-            bn: 'দুঃখিত, এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখুন।',
-            en: 'Sorry, no tool matches that name. Try a different search.',
-          })}
+          {tx(
+            'দুঃখিত, এই নামে কোনো টুল পাওয়া যায়নি। অন্য কিছু লিখে খুঁজে দেখুন।',
+            'Sorry, no tool matches that name. Try a different search.',
+            'Lo siento, ninguna herramienta coincide con ese nombre. Prueba otra búsqueda.',
+          )}
         </p>
       ) : (
         sections.map(({ category, tools }, index) => {
@@ -221,12 +254,12 @@ export default function ToolsHubPage() {
                   id={`tools-${category.key}`}
                   style={{ fontFamily: 'var(--font-head)', fontSize: 20, color: 'var(--heading)', margin: 0 }}
                 >
-                  {t({ bn: category.titleBn, en: category.titleEn })}
+                  {tx(category.titleBn, category.titleEn, CATEGORY_ES[category.key]?.title ?? category.titleEn)}
                 </h2>
               </div>
               <div aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 2, background: accent.bar, margin: '0 0 6px' }} />
               <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
-                {t({ bn: category.blurbBn, en: category.blurbEn })}
+                {tx(category.blurbBn, category.blurbEn, CATEGORY_ES[category.key]?.blurb ?? category.blurbEn)}
               </p>
               <div
                 style={{
