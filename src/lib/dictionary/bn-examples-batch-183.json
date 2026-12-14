@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "আমি বসন্ত সেমিস্টারের শেষে স্নাতক হব।",
+    "checkedAt": "2026-12-14",
+    "ex": "I will graduate at the end of the spring semester",
+    "status": "ai-translated",
+    "w": "semester"
+  },
+  {
+    "bn": "সংবেদী নিউরন।",
+    "checkedAt": "2026-12-14",
+    "ex": "sensory neurons",
+    "status": "ai-translated",
+    "w": "sensory"
+  },
+  {
+    "bn": "শাটল বাসটি কেন্দ্রীয় স্টেশন থেকে প্রতি আধ ঘণ্টায় বিমানবন্দরের দিকে যাতায়াত করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The shuttle bus runs to the airport on a half-hourly basis from the central station",
+    "status": "ai-translated",
+    "w": "shuttle"
+  },
+  {
+    "bn": "আগামী সপ্তাহে তারা স্লাবটি ঢালাই করবে যার ওপর শেডটি বসবে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Next week they'll pour the slab that the shed will sit on",
+    "status": "ai-translated",
+    "w": "slab"
+  },
+  {
+    "bn": "সোডিয়াম একটি নরম ধাতু যা পানির সাথে বিক্রিয়া করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Sodium is a soft metal that reacts with water.",
+    "status": "ai-translated",
+    "w": "sodium"
+  },
+  {
+    "bn": "লবণাক্ত পানিতে লবণ হলো দ্রবীভূত পদার্থ।",
+    "checkedAt": "2026-12-14",
+    "ex": "Salt is the solute in salt water.",
+    "status": "ai-translated",
+    "w": "solute"
+  },
+  {
+    "bn": "তিনি একজন জগৎ-অভিজ্ঞ ব্যক্তি, যিনি সারা পৃথিবী ঘুরেছেন।",
+    "checkedAt": "2026-12-14",
+    "ex": "She is a sophisticate who has travelled the world.",
+    "status": "ai-translated",
+    "w": "sophisticate"
+  },
+  {
+    "bn": "তারা সামগ্রিকভাবে ভালো রান্না করে, তবে তাদের আসল বিশেষত্ব হলো পাস্তা।",
+    "checkedAt": "2026-12-14",
+    "ex": "They cook well overall, but their true specialty is pasta.",
+    "status": "ai-translated",
+    "w": "specialty"
+  },
+  {
+    "bn": "নাবিক ঢেউয়ের পানির ছাঁট অনুভব করতে পারছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "The sailor could feel the spray from the waves.",
+    "status": "ai-translated",
+    "w": "spray"
+  },
+  {
+    "bn": "আমরা শহরের জনসংখ্যার একটি অংশের কাছে তাদের মতামত জানতে চেয়েছিলাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "We asked a subset of the population of the town for their opinion.",
+    "status": "ai-translated",
+    "w": "subset"
+  },
+  {
+    "bn": "সংগীতটি ক্রমে উচ্চতর পর্যায়ে পৌঁছাল।",
+    "checkedAt": "2026-12-14",
+    "ex": "The music swelled to a crescendo",
+    "status": "ai-translated",
+    "w": "swell"
+  },
+  {
+    "bn": "তাকে বিশ্ববিদ্যালয়ের একটি নতুন প্রোগ্রামে ভর্তি করা হয়েছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "he was admitted to a new program at the university",
+    "status": "ai-translated",
+    "w": "syllabus"
+  },
+  {
+    "bn": "নাইলন হলো পোশাকে ব্যবহৃত একটি কৃত্রিম উপাদান।",
+    "checkedAt": "2026-12-14",
+    "ex": "Nylon is a synthetic used in clothing.",
+    "status": "ai-translated",
+    "w": "synthetic"
+  },
+  {
+    "bn": "আমি এই সমস্ত নতুন প্রযুক্তি বুঝতে পারছি না।",
+    "checkedAt": "2026-12-14",
+    "ex": "I can't understand all this new tech",
+    "status": "ai-translated",
+    "w": "tech"
+  },
+  {
+    "bn": "গতকাল শব্দটি বাক্যটিতে সময়বাচক ভূমিকা পালন করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "In the sentence, 'yesterday' has a temporal role.",
+    "status": "ai-translated",
+    "w": "temporal"
+  },
+  {
+    "bn": "পাইথাগোরাসের উপপাদ্য একটি সমকোণী ত্রিভুজের বাহুগুলোকে পরস্পরের সাথে সম্পর্কিত করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Pythagoras' theorem relates the sides of a right-angled triangle.",
+    "status": "ai-translated",
+    "w": "theorem"
+  },
+  {
+    "bn": "সে যখন উঠানে পৌঁছাল, তখন বাজপাখিটি ঊর্ধ্বমুখী বায়ুপ্রবাহের বিরুদ্ধে জোরে ডানা ঝাপটে তার উষ্ণ বায়ুস্তম্ভে উঠে গিয়েছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "The hawk had mounted its thermal by the time he got to the yard, flapping its wings violently against the updraft",
+    "status": "ai-translated",
+    "w": "thermal"
+  },
+  {
+    "bn": "সমুদ্রের একটি অনাবিষ্কৃত বিস্তৃত অঞ্চল।",
+    "checkedAt": "2026-12-14",
+    "ex": "an unexplored tract of sea",
+    "status": "ai-translated",
+    "w": "tract"
+  },
+  {
+    "bn": "রকেটটি একটি বাঁকা পথ অনুসরণ করেছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "The rocket followed a curved trajectory.",
+    "status": "ai-translated",
+    "w": "trajectory"
+  },
+  {
+    "bn": "সে শব্দরোধী একটি বুথ থেকে রেকর্ডিংটি দেখছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "she watched the recording from a sound-proof booth",
+    "status": "ai-translated",
+    "w": "transcription"
+  },
+  {
+    "bn": "তার একটি কিডনি প্রতিস্থাপন করা হয়েছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "he had a kidney transplant",
+    "status": "ai-translated",
+    "w": "transplant"
+  },
+  {
+    "bn": "মেইন এবং ওরিগনের উপকূলের সাম্প্রতিক ভূ-উত্থান বড় উপত্যকাগুলোকে পানিমুক্ত করার জন্য যথেষ্ট হয়নি; উপকূলরেখাগুলো এখনও নিমজ্জিত।",
+    "checkedAt": "2026-12-14",
+    "ex": "Recent uplift of the Maine and Oregon coasts has not been enough to \"undrown\" the larger valleys; the shorelines are still submergent",
+    "status": "ai-translated",
+    "w": "uplift"
+  },
+  {
+    "bn": "তার উচ্চারণ ভালো।",
+    "checkedAt": "2026-12-14",
+    "ex": "He has a good utterance.",
+    "status": "ai-translated",
+    "w": "utterance"
+  },
+  {
+    "bn": "মশা ম্যালেরিয়া এবং পীত জ্বরের বাহক।",
+    "checkedAt": "2026-12-14",
+    "ex": "mosquitos are vectors of malaria and yellow fever",
+    "status": "ai-translated",
+    "w": "vector"
+  },
+  {
+    "bn": "বনে প্রচুর পরিমাণে উদ্ভিদ বা গাছপালা ছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "There were large amounts of vegetation in the forest.",
+    "status": "ai-translated",
+    "w": "vegetation"
+  }
+]
