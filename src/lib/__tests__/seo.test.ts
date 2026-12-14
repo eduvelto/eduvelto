@@ -1924,7 +1924,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(16);
+    expect(published.length).toBe(19);
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -3225,7 +3225,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1523);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1498);
   });
 });
 

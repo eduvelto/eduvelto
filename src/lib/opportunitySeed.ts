@@ -506,7 +506,7 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'au-emerging-global-leader-2027', type: 'scholarship',
-    titleBn: 'AU Emerging Global Leader বৃত্তি ২০২৭ — যুক্তরাষ্ট্র',
+    titleBn: 'AU Emerging Global Leader বৃত্তি ২০২৭',
     titleEn: 'AU Emerging Global Leader Scholarship 2027',
     organizationBn: 'American University, ওয়াশিংটন ডিসি', organizationEn: 'American University, Washington, DC',
     countryBn: 'যুক্তরাষ্ট্র (আন্তর্জাতিক শিক্ষার্থী)', countryEn: 'United States (international students)',
