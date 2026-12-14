@@ -3,11 +3,13 @@
 // medical note gets its OWN link; clicking it shows THIS note only,
 // not the whole store with every product).
 //
-// One product only (store p46): what is inside, the free 2-page
-// sample previewed on the page, exam information, and the same
-// bKash/Nagad buy flow as the Digital Store (PaymentModal /
-// ReceiptCard / ComplaintModal are reused from StorePage, so the
-// payment, receipt and complaint behaviour can never drift).
+// The medical note (store p46) comes first: what is inside, the
+// free 2-page sample previewed on the page, exam information, and
+// the same bKash/Nagad buy flow as the Digital Store. Below it,
+// every other store PDF/note is listed too (owner, later the same
+// day: "ai page ar niche baki ki ki pdf ache agola o rhako") —
+// reusing StorePage's ProductCard + DISPLAY_PRODUCTS order so the
+// cards, prices, samples and buy flow can never drift from /store.
 // No question count anywhere public, no common-question guarantee.
 
 import { useEffect, useState } from 'react';
@@ -21,9 +23,18 @@ import {
   type StoreProduct,
   type StoreReceipt,
 } from '../lib/store';
-import { ComplaintModal, PaymentModal, ReceiptCard, bnNum } from './StorePage';
+import {
+  ComplaintModal,
+  DISPLAY_PRODUCTS,
+  PaymentModal,
+  ProductCard,
+  ReceiptCard,
+  bnNum,
+} from './StorePage';
 
 const PRODUCT = storeProductById('p46');
+/** Every other store product, in the store's own display order. */
+const OTHER_PRODUCTS = DISPLAY_PRODUCTS.filter((p) => p.id !== PRODUCT.id);
 
 const SUBJECTS: { bn: string; en: string; marksBn: string; marksEn: string; topicsBn: string; topicsEn: string }[] = [
   {
@@ -71,7 +82,7 @@ const SUBJECTS: { bn: string; en: string; marksBn: string; marksEn: string; topi
 export default function MedicalNotePage() {
   const { t, lang } = useLanguage();
   const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
-  const [buying, setBuying] = useState(false);
+  const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
   const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
   const priceBdt = STORE_BDT[PRODUCT.id];
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
@@ -86,7 +97,7 @@ export default function MedicalNotePage() {
   }, []);
 
   function onOrderSuccess(receipt: StoreReceipt) {
-    setBuying(false);
+    setBuyProduct(null);
     setReceipts((prev) => [receipt, ...prev]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -138,7 +149,7 @@ export default function MedicalNotePage() {
             type="button"
             className="ev-btn"
             data-buy={PRODUCT.id}
-            onClick={() => setBuying(true)}
+            onClick={() => setBuyProduct(PRODUCT)}
             style={{ fontWeight: 700 }}
           >
             {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
@@ -296,8 +307,40 @@ export default function MedicalNotePage() {
         </p>
       </section>
 
-      {buying ? (
-        <PaymentModal product={PRODUCT} onClose={() => setBuying(false)} onSuccess={onOrderSuccess} />
+      {/* Every other PDF/note below the medical note (owner order
+          14 Dec 2026). Same cards as /store — name, what is inside,
+          price, free sample where one exists, and the same
+          bKash/Nagad buy + complaint flow, without leaving the page. */}
+      <section aria-label={t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })} style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 20 }}>
+          {t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })}
+        </h2>
+        <p style={{ lineHeight: 1.8 }}>
+          {t({
+            bn: 'মেডিকেল নোটের পাশাপাশি ডিজিটাল স্টোরের বাকি সব PDF ও নোটও এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
+            en: 'Alongside the medical note, every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+          })}
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 14,
+          }}
+        >
+          {OTHER_PRODUCTS.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onBuy={setBuyProduct}
+              onComplaint={setComplaintProduct}
+            />
+          ))}
+        </div>
+      </section>
+
+      {buyProduct ? (
+        <PaymentModal product={buyProduct} onClose={() => setBuyProduct(null)} onSuccess={onOrderSuccess} />
       ) : null}
       {complaintProduct ? (
         <ComplaintModal product={complaintProduct} onClose={() => setComplaintProduct(null)} />

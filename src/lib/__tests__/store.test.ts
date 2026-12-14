@@ -70,6 +70,23 @@ describe('store prices + products', () => {
   });
 });
 
+describe('medical note page lists the other PDFs below (owner 14 Dec 2026)', () => {
+  it('reuses the store cards/order for every product except p46', () => {
+    const src = readFileSync(
+      resolve(__dirname, '../../pages/MedicalNotePage.tsx'),
+      'utf8',
+    );
+    expect(src).toContain(
+      'DISPLAY_PRODUCTS.filter((p) => p.id !== PRODUCT.id)',
+    );
+    expect(src).toContain('OTHER_PRODUCTS.map((product) => (');
+    expect(src).toContain('<ProductCard');
+    expect(src).toContain('onBuy={setBuyProduct}');
+    // All 41 remaining products are covered by the filter above.
+    expect(STORE_PRODUCTS.filter((p) => p.id !== 'p46')).toHaveLength(41);
+  });
+});
+
 describe('check (a): payment mobile', () => {
   it('accepts 11 digits starting 013–019', () => {
     for (const n of ['01312345678', '01412345678', '01512345678', '01612345678', '01712345678', '01812345678', '01912345678']) {

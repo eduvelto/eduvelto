@@ -733,7 +733,7 @@ export function ReceiptCard({
   );
 }
 
-function ProductCard({
+export function ProductCard({
   product,
   onBuy,
   onComplaint,
@@ -828,7 +828,7 @@ function ProductCard({
  *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
  *  untouched — only the page's display order changes. */
 const STORE_DISPLAY_ORDER: StoreProductId[] = ['p46', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
-const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
+export const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
 
 export default function StorePage() {
   const { t, lang } = useLanguage();
