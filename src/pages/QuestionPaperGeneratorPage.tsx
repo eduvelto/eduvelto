@@ -157,10 +157,42 @@ import {
   type QpgSavedPaper,
   type QpgStructure,
 } from '../lib/qpgWorkspace';
+import {
+  parseQpgRichText,
+  qpgRichEnabled,
+  stripQpgRichText,
+  toggleQpgRichSelection,
+  type QpgRichKind,
+} from '../lib/qpgRichText';
 import '../components/question-paper-print.css';
 
 function fieldStyle(): React.CSSProperties {
   return { width: '100%', padding: 8, boxSizing: 'border-box', marginTop: 4 };
+}
+
+/** Rich-text render (Editing Mode, 14 Dec 2026): **bold** *italic*
+ *  __underline__ ==highlight== — honoured only for teacher-edited /
+ *  teacher-custom questions; bank text renders literally. */
+function QpgRichText(props: { text: string; rich: boolean }) {
+  if (!props.rich) return <>{props.text}</>;
+  return (
+    <>
+      {parseQpgRichText(props.text).map((seg, i) => (
+        <span
+          key={i}
+          style={{
+            fontWeight: seg.bold ? 700 : undefined,
+            fontStyle: seg.italic ? 'italic' : undefined,
+            textDecoration: seg.underline ? 'underline' : undefined,
+            backgroundColor: seg.highlight ? '#fff3a3' : undefined,
+            color: seg.highlight ? '#111111' : undefined,
+          }}
+        >
+          {seg.text}
+        </span>
+      ))}
+    </>
+  );
 }
 
 /**
@@ -301,6 +333,15 @@ export default function QuestionPaperGeneratorPage() {
   // edits stored per question id; the paper renders the edited text.
   const [edits, setEdits] = useState<Record<string, QpgQuestion>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Rich-text Editing Mode: last text selection inside the inline
+  // editor, so the B/I/U/highlight toolbar formats that field.
+  const [richSel, setRichSel] = useState<{
+    qid: string;
+    field: 'question' | 'option' | 'part';
+    index: number;
+    start: number;
+    end: number;
+  } | null>(null);
   // Teacher's own questions for THIS paper only (Phase 2, 11 Dec 2026):
   // never added to the bank, marked শিক্ষক-সম্পাদিত, kept in memory.
   const [customQuestions, setCustomQuestions] = useState<QpgQuestion[]>([]);
@@ -734,7 +775,7 @@ export default function QuestionPaperGeneratorPage() {
   // list — the selection itself is untouched.
   const displayedQuestions = searchText.trim()
     ? availableQuestions.filter((q) =>
-        `${q.questionText} ${q.topicNameBn} ${q.topicNameEn}`
+        `${qpgRichEnabled(q) ? stripQpgRichText(q.questionText) : q.questionText} ${q.topicNameBn} ${q.topicNameEn}`
           .toLowerCase()
           .includes(searchText.trim().toLowerCase()),
       )
@@ -2588,7 +2629,7 @@ export default function QuestionPaperGeneratorPage() {
                           checked={selectedIds.includes(q.id)}
                           onChange={() => toggleQuestion(q.id)}
                         />{' '}
-                        <strong>{i + 1}.</strong> {shown.questionText}{' '}
+                        <strong>{i + 1}.</strong> <QpgRichText text={shown.questionText} rich={qpgRichEnabled(shown)} />{' '}
                         <Chip tone="outline">{shown.topicNameBn}</Chip>
                         {isCqQuestion(shown) ? (
                           <Chip tone="outline">সৃজনশীল (CQ) • ১০ নম্বর</Chip>
@@ -2597,13 +2638,15 @@ export default function QuestionPaperGeneratorPage() {
                       </label>
                       {isCqQuestion(shown) && shown.parts ? (
                         <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, paddingLeft: 24 }}>
-                          {shown.parts
-                            .map((p) => `${p.label}. ${p.question} (${p.marks} নম্বর)`)
-                            .join('   ')}
+                          {shown.parts.map((p) => (
+                            <span key={p.label} style={{ marginRight: 12 }}>
+                              {p.label}. <QpgRichText text={p.question} rich={qpgRichEnabled(shown)} /> ({p.marks} নম্বর)
+                            </span>
+                          ))}
                         </div>
                       ) : (
                         <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, paddingLeft: 24 }}>
-                          {(shown.options ?? []).map((o) => `( ${o.letter} ) ${o.text}`).join('   ')}
+                          {(shown.options ?? []).map((o) => (<span key={o.letter} style={{ marginRight: 12 }}>( {o.letter} ) <QpgRichText text={o.text} rich={qpgRichEnabled(shown)} /></span>))}
                         </div>
                       )}
                       <div style={{ marginTop: 6, paddingLeft: 24, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -2658,11 +2701,56 @@ export default function QuestionPaperGeneratorPage() {
                             এক্সপোর্টের আগে প্রশ্ন সম্পাদনা করা যায় (পেপার তৈরির অংশ — ফ্রি)। সম্পাদিত প্রশ্নে
                             “শিক্ষক-সম্পাদিত” চিহ্ন থাকবে।
                           </p>
+                          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '0 0 8px' }} aria-label="Rich text toolbar">
+                            {([
+                              ['bold', 'B', 'মোটা (Bold)'],
+                              ['italic', 'I', 'বাঁকা (Italic)'],
+                              ['underline', 'U', 'আন্ডারলাইন (Underline)'],
+                              ['highlight', 'H', 'হাইলাইট (Highlight)'],
+                            ] as Array<[QpgRichKind, string, string]>).map(([kind, label, title]) => (
+                              <Button
+                                key={kind}
+                                variant="outline"
+                                size="sm"
+                                title={title}
+                                onClick={() => {
+                                  const sel = richSel && richSel.qid === q.id ? richSel : null;
+                                  const field = sel?.field ?? 'question';
+                                  const index = sel?.index ?? 0;
+                                  const current =
+                                    field === 'option'
+                                      ? (shown.options ?? [])[index]?.text ?? ''
+                                      : field === 'part'
+                                        ? (shown.parts ?? [])[index]?.question ?? ''
+                                        : shown.questionText;
+                                  const next = toggleQpgRichSelection(current, sel?.start ?? 0, sel?.end ?? 0, kind);
+                                  if (next === current) return;
+                                  setEdits((prev) => {
+                                    if (field === 'option') {
+                                      const nextOptions = (shown.options ?? []).map((op, j) => (j === index ? { ...op, text: next } : op));
+                                      return { ...prev, [q.id]: { ...shown, options: nextOptions, edited: true } };
+                                    }
+                                    if (field === 'part') {
+                                      const nextParts = (shown.parts ?? []).map((pp, j) => (j === index ? { ...pp, question: next } : pp));
+                                      return { ...prev, [q.id]: { ...shown, stimulus: shown.questionText, parts: nextParts, edited: true } };
+                                    }
+                                    return { ...prev, [q.id]: { ...shown, questionText: next, stimulus: isCqQuestion(shown) ? next : shown.stimulus, edited: true } };
+                                  });
+                                }}
+                              >
+                                <span style={{ fontWeight: kind === 'bold' ? 800 : undefined, fontStyle: kind === 'italic' ? 'italic' : undefined, textDecoration: kind === 'underline' ? 'underline' : undefined, backgroundColor: kind === 'highlight' ? '#fff3a3' : undefined, color: kind === 'highlight' ? '#111111' : undefined, padding: kind === 'highlight' ? '0 4px' : undefined }}>{label}</span>
+                              </Button>
+                            ))}
+                            <span style={{ fontSize: 12, color: 'var(--muted)', alignSelf: 'center' }}>
+                              লেখা সিলেক্ট করে B / I / U / H চাপুন — প্রিভিউ, PDF ও Word-এ দেখা যাবে।
+                            </span>
+                          </div>
                           <label style={{ fontSize: 13, display: 'block' }}>
                             প্রশ্ন
                             <input
                               type="text"
                               value={shown.questionText}
+                              onSelect={(e) => setRichSel({ qid: q.id, field: 'question', index: 0, start: e.currentTarget.selectionStart ?? 0, end: e.currentTarget.selectionEnd ?? 0 })}
                               onChange={(e) =>
                                 setEdits((prev) => ({
                                   ...prev,
@@ -2680,6 +2768,7 @@ export default function QuestionPaperGeneratorPage() {
                                   <input
                                     type="text"
                                     value={part.question}
+                                    onSelect={(e) => setRichSel({ qid: q.id, field: 'part', index: pi, start: e.currentTarget.selectionStart ?? 0, end: e.currentTarget.selectionEnd ?? 0 })}
                                     onChange={(e) =>
                                       setEdits((prev) => {
                                         const nextParts = (shown.parts ?? []).map((pp, j) =>
@@ -2738,6 +2827,7 @@ export default function QuestionPaperGeneratorPage() {
                               <input
                                 type="text"
                                 value={o.text}
+                                onSelect={(e) => setRichSel({ qid: q.id, field: 'option', index: oi, start: e.currentTarget.selectionStart ?? 0, end: e.currentTarget.selectionEnd ?? 0 })}
                                 onChange={(e) =>
                                   setEdits((prev) => {
                                     const nextOptions = (shown.options ?? []).map((op, j) =>
@@ -2787,7 +2877,7 @@ export default function QuestionPaperGeneratorPage() {
                                     key={c.id}
                                     style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}
                                   >
-                                    <span style={{ fontSize: 13, flex: 1 }}>{c.questionText}</span>
+                                    <span style={{ fontSize: 13, flex: 1 }}><QpgRichText text={c.questionText} rich={qpgRichEnabled(c)} /></span>
                                     <Button
                                       size="sm"
                                       onClick={() => {
@@ -3247,7 +3337,8 @@ export default function QuestionPaperGeneratorPage() {
             <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)</h2>
             <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
               নিজের বানানো MCQ বা সৃজনশীল (উদ্দীপকসহ) প্রশ্ন এই পেপারেই আসবে — প্রশ্নব্যাংকে যাবে না।
-              যোগ করা প্রশ্ন: {customQuestions.length}টি।
+              যোগ করা প্রশ্ন: {customQuestions.length}টি। সাজাতে চাইলে লিখুন **মোটা**, *বাঁকা*,
+              __আন্ডারলাইন__, ==হাইলাইট==।
             </p>
             <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
               <Button size="sm" variant={customKind === 'mcq' ? 'primary' : 'outline'} onClick={() => setCustomKind('mcq')}>MCQ</Button>
@@ -3334,7 +3425,7 @@ export default function QuestionPaperGeneratorPage() {
                 {customQuestions.map((q) => (
                   <div key={q.id} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
                     <span style={{ fontSize: 13, flex: 1 }}>
-                      {q.type === 'cq' ? 'সৃজনশীল: ' : 'MCQ: '}{q.questionText}
+                      {q.type === 'cq' ? 'সৃজনশীল: ' : 'MCQ: '}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
                     </span>
                     <Button size="sm" variant="ghost" onClick={() => setCustomQuestions((prev) => prev.filter((x) => x.id !== q.id))}>
                       সরান
@@ -3837,7 +3928,7 @@ export default function QuestionPaperGeneratorPage() {
                         style={{ border: '1px solid #eee', borderRadius: 8, padding: 8, marginBottom: 6 }}
                       >
                         <div style={{ fontSize: 13 }}>
-                          <strong>{globalIndex}.</strong> {shown.questionText}{' '}
+                          <strong>{globalIndex}.</strong> <QpgRichText text={shown.questionText} rich={qpgRichEnabled(shown)} />{' '}
                           {isCqQuestion(shown) ? (
                             <Chip tone="outline">সৃজনশীল (CQ) • ১০ নম্বর</Chip>
                           ) : null}
@@ -3904,7 +3995,7 @@ export default function QuestionPaperGeneratorPage() {
                                 key={c.id}
                                 style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}
                               >
-                                <span style={{ fontSize: 13, flex: 1 }}>{c.questionText}</span>
+                                <span style={{ fontSize: 13, flex: 1 }}><QpgRichText text={c.questionText} rich={qpgRichEnabled(c)} /></span>
                                 <Button
                                   size="sm"
                                   onClick={() => {
@@ -3950,7 +4041,7 @@ export default function QuestionPaperGeneratorPage() {
                           key={c.id}
                           style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}
                         >
-                          <span style={{ fontSize: 13, flex: 1 }}>{c.questionText}</span>
+                          <span style={{ fontSize: 13, flex: 1 }}><QpgRichText text={c.questionText} rich={qpgRichEnabled(c)} /></span>
                           <Button
                             size="sm"
                             onClick={() => {
@@ -4049,7 +4140,7 @@ export default function QuestionPaperGeneratorPage() {
               {examQuestions.map((q, i) => (
                 <div key={q.id} style={{ borderTop: '1px solid #eee', padding: '10px 0' }}>
                   <p style={{ margin: '0 0 6px', fontSize: 14 }}>
-                    <strong>{i + 1}.</strong> {q.questionText}
+                    <strong>{i + 1}.</strong> <QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
                   </p>
                   {q.type === 'mcq' ? (
                     <div style={{ display: 'grid', gap: 6 }}>
@@ -4062,7 +4153,7 @@ export default function QuestionPaperGeneratorPage() {
                             disabled={examSubmitted}
                             onChange={() => setExamAnswers((prev) => ({ ...prev, [q.id]: o.letter }))}
                           />{' '}
-                          ({o.letter}) {o.text}
+                          ({o.letter}) <QpgRichText text={o.text} rich={qpgRichEnabled(q)} />
                           {examSubmitted && q.correctLetter === o.letter ? ' ✓ সঠিক' : ''}
                           {examSubmitted && examAnswers[q.id] === o.letter && q.correctLetter !== o.letter ? ' ✗' : ''}
                         </label>
@@ -4071,7 +4162,7 @@ export default function QuestionPaperGeneratorPage() {
                   ) : (
                     <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
                       লিখিত প্রশ্ন — খাতায় উত্তর লিখুন; স্বয়ংক্রিয় নম্বর দেওয়া হয় না।
-                      {(q.parts ?? []).map((part) => ` ${part.label}. ${part.question} (${part.marks})`).join('')}
+                      {(q.parts ?? []).map((part) => (<span key={part.label}> {part.label}. <QpgRichText text={part.question} rich={qpgRichEnabled(q)} /> ({part.marks})</span>))}
                     </p>
                   )}
                   {examSubmitted && q.explanation ? (
@@ -4162,7 +4253,7 @@ export default function QuestionPaperGeneratorPage() {
                       checked={selectedIds.includes(q.id)}
                       onChange={() => toggleQuestion(q.id)}
                     />{' '}
-                    {q.type === 'cq' ? '[সৃজনশীল] ' : ''}{q.questionText}
+                    {q.type === 'cq' ? '[সৃজনশীল] ' : ''}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
                     {setup.showChapterTags ? <Chip tone="outline">{q.chapterNameBn}</Chip> : null}
                   </label>
                 ))}

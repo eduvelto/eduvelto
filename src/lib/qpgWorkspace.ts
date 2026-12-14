@@ -7,6 +7,7 @@
 // owner decides on account sync.
 
 import type { QpgPaper, QpgQuestion } from './questionPaper';
+import { qpgRichEnabled, stripQpgRichText } from './qpgRichText';
 
 // ---------------------------------------------------------------------
 // Structure: per-type count × marks + answer-X-of-Y
@@ -314,11 +315,11 @@ export function qpgPaperExportText(paper: QpgPaper): string {
     '',
   ].filter((l) => l !== '');
   paper.questions.forEach((q, i) => {
-    lines.push(`${i + 1}. ${q.questionText}`);
+    lines.push(`${i + 1}. ${qpgRichEnabled(q) ? stripQpgRichText(q.questionText) : q.questionText}`);
     if (q.type === 'cq' && q.parts) {
-      for (const p of q.parts) lines.push(`   ${p.label}. ${p.question} (${p.marks} নম্বর)`);
+      for (const p of q.parts) lines.push(`   ${p.label}. ${qpgRichEnabled(q) ? stripQpgRichText(p.question) : p.question} (${p.marks} নম্বর)`);
     } else {
-      for (const o of q.options ?? []) lines.push(`   (${o.letter}) ${o.text}`);
+      for (const o of q.options ?? []) lines.push(`   (${o.letter}) ${qpgRichEnabled(q) ? stripQpgRichText(o.text) : o.text}`);
     }
     lines.push('');
   });

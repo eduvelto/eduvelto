@@ -18,6 +18,7 @@
 // ZERO SERVER STORAGE: generation is 100% client-side; the .docx is
 // built in memory and downloaded via a blob URL. No server cost.
 import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgLayoutOf, qpgOptionLabel, qpgPaperSections, type QpgPaper } from './questionPaper';
+import { parseQpgRichText, qpgRichEnabled } from './qpgRichText';
 
 export interface QpgDocxOptions {
   /** Pro gate — must be true or the export throws. */
@@ -30,6 +31,33 @@ function safeDocxFileName(paper: QpgPaper): string {
   const base =
     paper.setup.title.replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40) || 'question-paper';
   return `${base}-pro-clean.docx`;
+}
+
+/** Rich-text runs (Editing Mode): prefix plain, text markup honoured
+ *  only for teacher-edited/custom questions; bank text literal. */
+function richRuns(
+  TextRun: typeof import('docx').TextRun,
+  prefix: string,
+  text: string,
+  rich: boolean,
+  baseBold = false,
+): import('docx').TextRun[] {
+  const runs: import('docx').TextRun[] = [];
+  if (prefix) runs.push(new TextRun({ text: prefix, bold: baseBold }));
+  if (!rich) {
+    runs.push(new TextRun({ text, bold: baseBold }));
+    return runs;
+  }
+  for (const seg of parseQpgRichText(text)) {
+    runs.push(new TextRun({
+      text: seg.text,
+      bold: baseBold || seg.bold,
+      italics: seg.italic,
+      underline: seg.underline ? {} : undefined,
+      highlight: seg.highlight ? 'yellow' : undefined,
+    }));
+  }
+  return runs;
 }
 
 function headerLine(paper: QpgPaper): string {
@@ -129,7 +157,7 @@ export async function buildPaperDocxDocument(
         // গ 3, ঘ 4 = 10). No options, no correct letter.
         children.push(
           new Paragraph({
-            children: [new TextRun({ text: `${globalIndex}. ${q.stimulus ?? q.questionText}`, bold: true })],
+            children: richRuns(TextRun, `${globalIndex}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), true),
           }),
         );
         children.push(
@@ -139,18 +167,18 @@ export async function buildPaperDocxDocument(
         );
         for (const p of q.parts) {
           children.push(
-            new Paragraph({ text: `${p.label}. ${p.question} (${p.marks} নম্বর)` }),
+            new Paragraph({ children: richRuns(TextRun, `${p.label}. `, `${p.question} (${p.marks} নম্বর)`, qpgRichEnabled(q)) }),
           );
         }
         continue;
       }
       children.push(
         new Paragraph({
-          children: [new TextRun({ text: `${globalIndex}. ${q.questionText}`, bold: true })],
+          children: richRuns(TextRun, `${globalIndex}. `, q.questionText, qpgRichEnabled(q), true),
         }),
       );
       (q.options ?? []).forEach((o) => {
-        children.push(new Paragraph({ text: `${qpgOptionLabel(qpgLayoutOf(paper.setup), o.letter)} ${o.text}` }));
+        children.push(new Paragraph({ children: richRuns(TextRun, `${qpgOptionLabel(qpgLayoutOf(paper.setup), o.letter)} `, o.text, qpgRichEnabled(q)) }));
       });
     }
     if (section.questionIds.length === 0) {

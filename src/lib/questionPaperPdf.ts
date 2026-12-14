@@ -53,6 +53,7 @@ import {
   type QpgPaper,
   type QpgPaperSection,
 } from './questionPaper';
+import { parseQpgRichText, qpgRichEnabled } from './qpgRichText';
 
 /** A4 portrait ratio (height / width). */
 export const QPG_A4_RATIO = 297 / 210;
@@ -171,6 +172,37 @@ function el(
   node.textContent = text;
   Object.assign(node.style, style);
   if (className) node.className = className;
+  return node;
+}
+
+/** Rich-text line (Editing Mode, 14 Dec 2026): `prefix` is plain
+ *  (number / label), `text` carries **bold** *italic* __underline__
+ *  ==highlight== markup — honoured only when `rich` (teacher-edited
+ *  / teacher-custom question); bank text renders literally. Spans
+ *  are built with textContent only — never innerHTML. */
+function richEl(
+  tag: string,
+  prefix: string,
+  text: string,
+  rich: boolean,
+  style: Partial<CSSStyleDeclaration>,
+): HTMLElement {
+  const node = document.createElement(tag);
+  Object.assign(node.style, style);
+  if (prefix) node.appendChild(document.createTextNode(prefix));
+  if (!rich) {
+    node.appendChild(document.createTextNode(text));
+    return node;
+  }
+  for (const seg of parseQpgRichText(text)) {
+    const span = document.createElement('span');
+    span.textContent = seg.text;
+    if (seg.bold) span.style.fontWeight = '700';
+    if (seg.italic) span.style.fontStyle = 'italic';
+    if (seg.underline) span.style.textDecoration = 'underline';
+    if (seg.highlight) span.style.backgroundColor = '#fff3a3';
+    node.appendChild(span);
+  }
   return node;
 }
 
@@ -420,7 +452,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       // letter — CQ is written work. The whole block never splits
       // across pages (same rule as MCQ blocks).
       qBlock.appendChild(
-        el('div', `${qi + 1}. ${q.stimulus ?? q.questionText}`, { fontWeight: '600' }),
+        richEl('div', `${qi + 1}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), { fontWeight: '600' }),
       );
       qBlock.appendChild(
         el('div', 'উদ্দীপকটি পড়ে নিচের প্রশ্নগুলোর উত্তর দাও।', {
@@ -433,14 +465,14 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       } as Partial<CSSStyleDeclaration>);
       q.parts.forEach((p) => {
         qParts.appendChild(
-          el('div', `${p.label}. ${p.question} (${p.marks} নম্বর)`, {
+          richEl('div', `${p.label}. `, `${p.question} (${p.marks} নম্বর)`, qpgRichEnabled(q), {
             fontSize: optFontSize, marginTop: '4px',
           } as Partial<CSSStyleDeclaration>),
         );
       });
       qBlock.appendChild(qParts);
     } else {
-      qBlock.appendChild(el('div', `${qi + 1}. ${q.questionText}`, { fontWeight: '600' }));
+      qBlock.appendChild(richEl('div', `${qi + 1}. `, q.questionText, qpgRichEnabled(q), { fontWeight: '600' }));
       const qOpts = document.createElement('div');
       Object.assign(qOpts.style, {
         display: 'grid',
@@ -448,7 +480,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
         gap: '2px 18px', marginTop: '4px', paddingLeft: '22px',
       } as Partial<CSSStyleDeclaration>);
       (q.options ?? []).forEach((o) => {
-        qOpts.appendChild(el('div', `${qpgOptionLabel(layout, o.letter)} ${o.text}`, { fontSize: optFontSize }));
+        qOpts.appendChild(richEl('div', `${qpgOptionLabel(layout, o.letter)} `, o.text, qpgRichEnabled(q), { fontSize: optFontSize }));
       });
       qBlock.appendChild(qOpts);
     }
@@ -951,7 +983,7 @@ export function buildAnswerKeyDom(
     for (const { i, q } of hints) {
       const block = document.createElement('div');
       Object.assign(block.style, { fontSize: '13px', lineHeight: '1.6', marginBottom: '10px' } as Partial<CSSStyleDeclaration>);
-      block.appendChild(el('div', `${i + 1}. ${q.questionText}`, { fontWeight: '600' }));
+      block.appendChild(richEl('div', `${i + 1}. `, q.questionText, qpgRichEnabled(q), { fontWeight: '600' }));
       for (const part of q.parts ?? []) {
         if (part.answerOutline?.trim()) {
           block.appendChild(el('div', `${part.label}. ${part.answerOutline}`, { paddingLeft: '18px' }));
