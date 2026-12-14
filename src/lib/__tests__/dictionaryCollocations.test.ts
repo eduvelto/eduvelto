@@ -31,6 +31,7 @@ import COLLOCATIONS_BATCH_25 from '../dictionary/collocations-batch-25.json';
 import COLLOCATIONS_BATCH_26 from '../dictionary/collocations-batch-26.json';
 import COLLOCATIONS_BATCH_27 from '../dictionary/collocations-batch-27.json';
 import COLLOCATIONS_BATCH_28 from '../dictionary/collocations-batch-28.json';
+import COLLOCATIONS_BATCH_29 from '../dictionary/collocations-batch-29.json';
 
 interface Rec {
   w: string;
@@ -39,14 +40,14 @@ interface Rec {
   checkedAt: string;
   status: string;
 }
-const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17, ...COLLOCATIONS_BATCH_18, ...COLLOCATIONS_BATCH_19, ...COLLOCATIONS_BATCH_20, ...COLLOCATIONS_BATCH_21, ...COLLOCATIONS_BATCH_22, ...COLLOCATIONS_BATCH_23, ...COLLOCATIONS_BATCH_24, ...COLLOCATIONS_BATCH_25, ...COLLOCATIONS_BATCH_26, ...COLLOCATIONS_BATCH_27, ...COLLOCATIONS_BATCH_28] as unknown as Rec[];
+const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17, ...COLLOCATIONS_BATCH_18, ...COLLOCATIONS_BATCH_19, ...COLLOCATIONS_BATCH_20, ...COLLOCATIONS_BATCH_21, ...COLLOCATIONS_BATCH_22, ...COLLOCATIONS_BATCH_23, ...COLLOCATIONS_BATCH_24, ...COLLOCATIONS_BATCH_25, ...COLLOCATIONS_BATCH_26, ...COLLOCATIONS_BATCH_27, ...COLLOCATIONS_BATCH_28, ...COLLOCATIONS_BATCH_29] as unknown as Rec[];
 
 describe('dictionaryCollocations (missing==4, 14 Dec 2026)', () => {
-  it('batches 01-28 cover exactly 700 words, one record each', () => {
-    expect(COLLOCATION_RECORD_COUNT).toBe(700);
-    expect(RECORDS).toHaveLength(700);
+  it('batches 01-29 cover exactly 725 words, one record each', () => {
+    expect(COLLOCATION_RECORD_COUNT).toBe(725);
+    expect(RECORDS).toHaveLength(725);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(700);
+    expect(new Set(words).size).toBe(725);
     for (const w of words) expect(collocationRecordFor(w)).toBeDefined();
   });
 
