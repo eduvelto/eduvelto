@@ -145,7 +145,12 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'brri-scientific-officer-recruitment-2026' ||
       data.slug === 'brri-recruitment-circular-02-2026' ||
       data.slug === 'lged-recruitment-263-posts-2026' ||
-      data.slug === 'land-ministry-surveyor-recruitment-2026' ? (
+      data.slug === 'land-ministry-surveyor-recruitment-2026' ||
+      data.slug === 'pmo-directorate-recruitment-746-posts-2026' ||
+      data.slug === 'bepza-recruitment-332-posts-2026' ||
+      data.slug === 'postal-central-circle-recruitment-490-posts-2026' ||
+      data.slug === 'acc-recruitment-159-posts-2026' ||
+      data.slug === 'bwdb-recruitment-879-posts-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
             to={
@@ -163,7 +168,17 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                           ? '/store#p40'
                         : data.slug === 'lged-recruitment-263-posts-2026'
                           ? '/store#p38'
-                          : '/store#p39'
+                          : data.slug === 'land-ministry-surveyor-recruitment-2026'
+                            ? '/store#p39'
+                            : data.slug === 'pmo-directorate-recruitment-746-posts-2026'
+                              ? '/store#p41'
+                              : data.slug === 'bepza-recruitment-332-posts-2026'
+                                ? '/store#p42'
+                                : data.slug === 'postal-central-circle-recruitment-490-posts-2026'
+                                  ? '/store#p43'
+                                  : data.slug === 'acc-recruitment-159-posts-2026'
+                                    ? '/store#p44'
+                                    : '/store#p45'
             }
             style={{ fontWeight: 700 }}
           >

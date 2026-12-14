@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39' | 'p40';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39' | 'p40' | 'p41' | 'p42' | 'p43' | 'p44' | 'p45';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -114,6 +114,11 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p38: 150,
   p39: 150,
   p40: 150,
+  p41: 150,
+  p42: 150,
+  p43: 150,
+  p44: 150,
+  p45: 150,
 };
 
 export interface StoreProduct {
@@ -571,6 +576,56 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfFilename: 'BRRI-Notice-02-Note.pdf',
     lineBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) নিয়োগ বিজ্ঞপ্তি নং-০২-এর প্রস্তুতি নোট (৪৫টি পদ, আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭) — ধান ও কৃষি গবেষণা, অফিস-হিসাব ও কম্পিউটারের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ। পদভেদে বিষয়ভিত্তিক গভীর অংশ নিজের বই অনুযায়ী পড়তে হবে।',
     lineEn: 'Bangladesh Rice Research Institute (BRRI) recruitment circular No. 02 preparation note (45 posts, applications close 11 January 2027) — rice and agricultural research, office accounts and computer fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation. Post-wise subject depth must be studied from your own books.',
+  },
+  {
+    id: 'p41',
+    samplePath: '/samples/p41-sample.pdf',
+    nameEn: "Prime Minister's Office Directorate Recruitment Note — Questions with Answers",
+    marketPriceBdt: 500,
+    pdfPath: '/products/p41-4cc4fb3b3c422c62a7aa.pdf',
+    pdfFilename: 'PMO-Directorate-746-Note.pdf',
+    lineBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তর নিয়োগ প্রস্তুতি নোট (৭৪৬টি পদ, আবেদনের শেষ তারিখ ২৩ ডিসেম্বর ২০২৬ রাত ৮টা) — অফিস ও প্রশাসন, ICT ও কম্পিউটারের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান ও বিজ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: "Prime Minister's Office subordinate directorate recruitment preparation note (746 posts, applications close 23 December 2026 at 8 PM) — office & administration and ICT fundamentals, Bangla, English, Math, General Knowledge and Science — every question with answer and explanation.",
+  },
+  {
+    id: 'p42',
+    samplePath: '/samples/p42-sample.pdf',
+    nameEn: 'BEPZA Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p42-d53769fe24b188b48417.pdf',
+    pdfFilename: 'BEPZA-332-Note.pdf',
+    lineBn: 'বেপজা (BEPZA) নিয়োগ প্রস্তুতি নোট (৩৩২টি পদ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬) — EPZ ও রপ্তানি শিল্প, নিরাপত্তা ও অফিস কাজের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'BEPZA recruitment preparation note (332 posts, applications close 24 December 2026) — EPZ and export-industry, security and office-work fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
+  },
+  {
+    id: 'p43',
+    samplePath: '/samples/p43-sample.pdf',
+    nameEn: 'Postal Department Central Circle Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p43-79921bfb5e91b4316516.pdf',
+    pdfFilename: 'Postal-Central-Circle-490-Note.pdf',
+    lineBn: 'ডাক বিভাগ কেন্দ্রীয় সার্কেল নিয়োগ প্রস্তুতি নোট (৪৯০টি পদ, আবেদনের শেষ তারিখ ৩০ ডিসেম্বর ২০২৬; জেলা/ইউনিটভিত্তিক) — ডাক সেবা ও অফিস কাজের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Postal Department Central Circle recruitment preparation note (490 posts, applications close 30 December 2026; district/unit-restricted) — postal services and office-work fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
+  },
+  {
+    id: 'p44',
+    samplePath: '/samples/p44-sample.pdf',
+    nameEn: 'ACC 159-Post Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p44-ac3254c00be5c8ccc8cc.pdf',
+    pdfFilename: 'ACC-159-Note.pdf',
+    lineBn: 'দুর্নীতি দমন কমিশন (ACC) ১৫৯ পদ নিয়োগ প্রস্তুতি নোট (আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬) — ডাটা এন্ট্রি, টাইপিং, অফিস ও ICT-তে জোর, বাংলা, English, গণিত, সাধারণ জ্ঞান ও বিজ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Anti-Corruption Commission (ACC) 159-post recruitment preparation note (applications close 31 December 2026) — data entry, typing, office and ICT emphasis, Bangla, English, Math, General Knowledge and Science — every question with answer and explanation.',
+  },
+  {
+    id: 'p45',
+    samplePath: '/samples/p45-sample.pdf',
+    nameEn: 'Bangladesh Water Development Board (BWDB) Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p45-0062c4f75ee6e6538743.pdf',
+    pdfFilename: 'BWDB-879-Note.pdf',
+    lineBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ প্রস্তুতি নোট (৮৭৯টি পদ, আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭) — পানি সম্পদ, নদী, বন্যা ও সেচের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Bangladesh Water Development Board (BWDB) recruitment preparation note (879 posts, applications close 4 January 2027) — water resources, rivers, flood and irrigation fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
   },
 ];
 
