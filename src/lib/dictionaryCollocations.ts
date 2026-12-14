@@ -42,12 +42,12 @@
 // (provincial..saving), dictionary batch 169.
 // Batch 14 (14 Dec 2026): next 25 missing==4 words
 // (screening..spam), dictionary batch 170.
-// Batch 16 (14 Dec 2026): next 25 missing==4 words
-// (testing..unprecedented), dictionary batch 172.
 // Batch 15 (14 Dec 2026): next 25 missing==4 words
 // (span..terms), dictionary batch 171.
 // Batch 16 (14 Dec 2026): next 25 missing==4 words
 // (testing..unprecedented), dictionary batch 172.
+// Batch 17 (14 Dec 2026): next 25 missing==4 words
+// (unveil..damn), dictionary batch 173.
 
 import COLLOCATIONS_BATCH_01 from './dictionary/collocations-batch-01.json';
 import COLLOCATIONS_BATCH_02 from './dictionary/collocations-batch-02.json';
@@ -65,6 +65,7 @@ import COLLOCATIONS_BATCH_13 from './dictionary/collocations-batch-13.json';
 import COLLOCATIONS_BATCH_14 from './dictionary/collocations-batch-14.json';
 import COLLOCATIONS_BATCH_15 from './dictionary/collocations-batch-15.json';
 import COLLOCATIONS_BATCH_16 from './dictionary/collocations-batch-16.json';
+import COLLOCATIONS_BATCH_17 from './dictionary/collocations-batch-17.json';
 
 export interface CollocationRecord {
   w: string;
@@ -78,7 +79,7 @@ export interface CollocationRecord {
 }
 
 const COLLOCATION_MAP: ReadonlyMap<string, CollocationRecord> = new Map(
-  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16] as unknown as CollocationRecord[]).map((r) => [
+  ([...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17] as unknown as CollocationRecord[]).map((r) => [
     r.w.toLowerCase(),
     r,
   ]),
