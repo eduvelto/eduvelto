@@ -1128,6 +1128,45 @@ describe('resolveRouteSeo — public routes', () => {
     expect(typesOf('/dictionary/abandonment-xyz')).not.toContain('DefinedTerm');
   });
 
+  it('circular JobPosting carries full address + baseSalary (14 Dec 2026 GSC fix)', () => {
+    // Search Console flagged missing postalCode/baseSalary/
+    // streetAddress/addressRegion on every JobPosting — all four
+    // must stay present, with a real monthly BDT range.
+    const slugs = [
+      'acc-constable-office-support-recruitment-2026',
+      'brri-scientific-officer-recruitment-2026',
+      'brri-recruitment-circular-02-2026',
+      'sadharan-bima-corporation-recruitment-2026',
+      'lged-recruitment-263-posts-2026',
+      'pmo-directorate-recruitment-746-posts-2026',
+      'bangladesh-bank-assistant-director-recruitment-2026',
+      'bwdb-recruitment-879-posts-2026',
+      'acc-recruitment-159-posts-2026',
+      'bepza-recruitment-332-posts-2026',
+      'postal-central-circle-recruitment-490-posts-2026',
+      'land-ministry-surveyor-recruitment-2026',
+    ];
+    for (const slug of slugs) {
+      const seo = resolveRouteSeo(`/news/${slug}`)!;
+      const job = (seo.jsonLd as Array<Record<string, any>>).find(
+        (o) => o['@type'] === 'JobPosting',
+      )!;
+      expect(job, slug).toBeTruthy();
+      const addr = job.jobLocation.address;
+      expect(addr.streetAddress, slug).toBeTruthy();
+      expect(addr.addressLocality, slug).toBeTruthy();
+      expect(addr.addressRegion, slug).toBe('Dhaka');
+      expect(addr.postalCode, slug).toMatch(/^\d{4}$/);
+      expect(addr.addressCountry, slug).toBe('BD');
+      expect(job.baseSalary.currency, slug).toBe('BDT');
+      expect(job.baseSalary.value.unitText, slug).toBe('MONTH');
+      expect(job.baseSalary.value.minValue, slug).toBeGreaterThan(0);
+      expect(job.baseSalary.value.maxValue, slug).toBeGreaterThan(
+        job.baseSalary.value.minValue,
+      );
+    }
+  });
+
   it('every sitemap URL is covered by a firebase.json hosting rewrite (24 Nov 2026)', () => {
     // Caught live 24 Nov 2026: the 4 new policy pages were in the sitemap
     // and in App.tsx but NOT in firebase.json rewrites, so Hosting served
@@ -3186,7 +3225,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1648);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1623);
   });
 });
 
