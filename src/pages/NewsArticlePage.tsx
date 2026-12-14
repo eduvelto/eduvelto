@@ -150,7 +150,9 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'bepza-recruitment-332-posts-2026' ||
       data.slug === 'postal-central-circle-recruitment-490-posts-2026' ||
       data.slug === 'acc-recruitment-159-posts-2026' ||
-      data.slug === 'bwdb-recruitment-879-posts-2026' ? (
+      data.slug === 'bwdb-recruitment-879-posts-2026' ||
+      data.slug === 'medical-admission-test-18-december-2026' ||
+      data.slug === 'medical-admission-no-deadline-extension' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
             to={
@@ -178,13 +180,15 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                                   ? '/store#p43'
                                   : data.slug === 'acc-recruitment-159-posts-2026'
                                     ? '/store#p44'
-                                    : '/store#p45'
+                                    : data.slug === 'bwdb-recruitment-879-posts-2026'
+                                      ? '/store#p45'
+                                      : '/store#p46'
             }
             style={{ fontWeight: 700 }}
           >
             {viewLang === 'bn'
-              ? 'এই নিয়োগের প্রস্তুতি নোট (উত্তরসহ) — ডিজিটাল স্টোরে দেখুন'
-              : 'Preparation note for this recruitment (with answers) — see it in the Digital Store'}
+              ? 'শেষ মুহূর্তের প্রস্তুতি নোট (উত্তরসহ) — ডিজিটাল স্টোরে দেখুন'
+              : 'Last-minute preparation note (with answers) — see it in the Digital Store'}
           </Link>
         </p>
       ) : null}

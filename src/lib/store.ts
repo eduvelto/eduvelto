@@ -67,7 +67,7 @@ export interface StringStorage {
   setItem(key: string, value: string): void;
 }
 
-export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39' | 'p40' | 'p41' | 'p42' | 'p43' | 'p44' | 'p45';
+export type StoreProductId = 'p3' | 'p5' | 'p7' | 'p8' | 'p9' | 'p10' | 'p11' | 'p12' | 'p13' | 'p14' | 'p15' | 'p16' | 'p17' | 'p18' | 'p19' | 'p20' | 'p21' | 'p22' | 'p23' | 'p24' | 'p25' | 'p26' | 'p27' | 'p28' | 'p29' | 'p30' | 'p31' | 'p32' | 'p33' | 'p34' | 'p35' | 'p36' | 'p37' | 'p38' | 'p39' | 'p40' | 'p41' | 'p42' | 'p43' | 'p44' | 'p45' | 'p46';
 export type PaymentMethod = 'bkash' | 'nagad';
 
 export const STORE_ORDERS_COLLECTION = 'storeOrders';
@@ -119,6 +119,7 @@ export const STORE_BDT: Record<StoreProductId, number> = {
   p43: 150,
   p44: 150,
   p45: 150,
+  p46: 150,
 };
 
 export interface StoreProduct {
@@ -626,6 +627,16 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfFilename: 'BWDB-879-Note.pdf',
     lineBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ প্রস্তুতি নোট (৮৭৯টি পদ, আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭) — পানি সম্পদ, নদী, বন্যা ও সেচের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
     lineEn: 'Bangladesh Water Development Board (BWDB) recruitment preparation note (879 posts, applications close 4 January 2027) — water resources, rivers, flood and irrigation fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
+  },
+  {
+    id: 'p46',
+    samplePath: '/samples/p46-sample.pdf',
+    nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p46-4a1f8a256527934e582a.pdf',
+    pdfFilename: 'Medical-Last-Minute-Note.pdf',
+    lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট (পরীক্ষা ১৮ ডিসেম্বর ২০২৬) — বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য।',
+    lineEn: 'Medical admission (MBBS & BDS) last-minute preparation note (exam 18 December 2026) — selected questions from the most-tested chapters in the official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information.',
   },
 ];
 
