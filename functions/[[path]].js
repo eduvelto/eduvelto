@@ -322,6 +322,10 @@ const NEWS_SLUGS = new Set([
   'gates-cambridge-scholarship-january-2027',
   'kaist-fall-2027-graduate-admission-scholarship',
   'medical-admit-card-download-14-december-2026',
+  'du-iba-bba-first-phase-result-communication-assessment-2026',
+  'stipendium-hungaricum-scholarship-2027-bangladesh',
+  'queen-elizabeth-commonwealth-scholarships-2027',
+  'american-university-emerging-global-leader-scholarship-2027',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
