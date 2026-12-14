@@ -175,6 +175,7 @@ import SYNONYMS_BATCH_130 from './dictionary/synonyms-batch-130.json';
 import SYNONYMS_BATCH_131 from './dictionary/synonyms-batch-131.json';
 import SYNONYMS_BATCH_132 from './dictionary/synonyms-batch-132.json';
 import SYNONYMS_BATCH_133 from './dictionary/synonyms-batch-133.json';
+import SYNONYMS_BATCH_134 from './dictionary/synonyms-batch-134.json';
 
 export interface SynonymRecord {
   w: string;
@@ -324,6 +325,7 @@ const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
       ...SYNONYMS_BATCH_131,
       ...SYNONYMS_BATCH_132,
       ...SYNONYMS_BATCH_133,
+      ...SYNONYMS_BATCH_134,
     ] as unknown as SynonymRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
