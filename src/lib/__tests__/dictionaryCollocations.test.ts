@@ -20,6 +20,7 @@ import COLLOCATIONS_BATCH_14 from '../dictionary/collocations-batch-14.json';
 import COLLOCATIONS_BATCH_15 from '../dictionary/collocations-batch-15.json';
 import COLLOCATIONS_BATCH_16 from '../dictionary/collocations-batch-16.json';
 import COLLOCATIONS_BATCH_17 from '../dictionary/collocations-batch-17.json';
+import COLLOCATIONS_BATCH_18 from '../dictionary/collocations-batch-18.json';
 
 interface Rec {
   w: string;
@@ -28,14 +29,14 @@ interface Rec {
   checkedAt: string;
   status: string;
 }
-const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17] as unknown as Rec[];
+const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17, ...COLLOCATIONS_BATCH_18] as unknown as Rec[];
 
 describe('dictionaryCollocations (missing==4, 14 Dec 2026)', () => {
-  it('batches 01-17 cover exactly 425 words, one record each', () => {
-    expect(COLLOCATION_RECORD_COUNT).toBe(425);
-    expect(RECORDS).toHaveLength(425);
+  it('batches 01-18 cover exactly 450 words, one record each', () => {
+    expect(COLLOCATION_RECORD_COUNT).toBe(450);
+    expect(RECORDS).toHaveLength(450);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(425);
+    expect(new Set(words).size).toBe(450);
     for (const w of words) expect(collocationRecordFor(w)).toBeDefined();
   });
 
