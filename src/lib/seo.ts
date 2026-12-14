@@ -5443,19 +5443,23 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // circulars only — verified deadline/organisation from the
     // static news item; apply link is the official Teletalk portal
     // named in the story, never Eduvelto (directApply false).
-    const JOB_POSTINGS: Record<string, { validThrough: string; localityBn: string; localityEn: string; employmentType: string; applyUrl: string }> = {
-      'acc-constable-office-support-recruitment-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://acc.teletalk.com.bd' },
-      'brri-scientific-officer-recruitment-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
-      'brri-recruitment-circular-02-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd' },
-      'sadharan-bima-corporation-recruitment-2026': { validThrough: '2027-01-05T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://sbc.teletalk.com.bd' },
-      'lged-recruitment-263-posts-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://lged.teletalk.com.bd' },
-      'pmo-directorate-recruitment-746-posts-2026': { validThrough: '2026-12-23T20:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://ndr.teletalk.com.bd' },
-      'bangladesh-bank-assistant-director-recruitment-2026': { validThrough: '2026-12-27T23:59:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://erecruitment.bb.org.bd' },
-      'bwdb-recruitment-879-posts-2026': { validThrough: '2027-01-04T16:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://jobs.bwdb.gov.bd' },
-      'acc-recruitment-159-posts-2026': { validThrough: '2026-12-31T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://acc.teletalk.com.bd' },
-      'bepza-recruitment-332-posts-2026': { validThrough: '2026-12-24T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://bepza.teletalk.com.bd' },
-      'postal-central-circle-recruitment-490-posts-2026': { validThrough: '2026-12-30T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://pmgcc.teletalk.com.bd' },
-      'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd' },
+    // street/postal = hiring organisation's head-office address
+    // (official site/letterhead); salary = monthly basic-pay range
+    // across the circular's grades under the National Pay Scale
+    // 2026 (lowest grade minimum to highest grade maximum).
+    const JOB_POSTINGS: Record<string, { validThrough: string; localityBn: string; localityEn: string; employmentType: string; applyUrl: string; street: string; postalCode: string; salaryMin: number; salaryMax: number }> = {
+      'acc-constable-office-support-recruitment-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://acc.teletalk.com.bd', street: '1 Segunbagicha', postalCode: '1000', salaryMin: 20000, salaryMax: 51900 },
+      'brri-scientific-officer-recruitment-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd', street: 'Joydebpur', postalCode: '1701', salaryMin: 44000, salaryMax: 105900 },
+      'brri-recruitment-circular-02-2026': { validThrough: '2027-01-11T17:00:00+06:00', localityBn: 'গাজীপুর', localityEn: 'Gazipur', employmentType: 'FULL_TIME', applyUrl: 'https://brri.teletalk.com.bd', street: 'Joydebpur', postalCode: '1701', salaryMin: 20000, salaryMax: 77300 },
+      'sadharan-bima-corporation-recruitment-2026': { validThrough: '2027-01-05T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'TEMPORARY', applyUrl: 'https://sbc.teletalk.com.bd', street: '33 Dilkusha Commercial Area', postalCode: '1000', salaryMin: 20000, salaryMax: 52900 },
+      'lged-recruitment-263-posts-2026': { validThrough: '2027-01-14T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://lged.teletalk.com.bd', street: 'LGED Bhaban, Agargaon, Sher-e-Bangla Nagar', postalCode: '1207', salaryMin: 21900, salaryMax: 56800 },
+      'pmo-directorate-recruitment-746-posts-2026': { validThrough: '2026-12-23T20:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://ndr.teletalk.com.bd', street: 'Old Sangsad Bhaban, Tejgaon', postalCode: '1215', salaryMin: 20000, salaryMax: 105900 },
+      'bangladesh-bank-assistant-director-recruitment-2026': { validThrough: '2026-12-27T23:59:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://erecruitment.bb.org.bd', street: 'Motijheel Commercial Area', postalCode: '1000', salaryMin: 44000, salaryMax: 105900 },
+      'bwdb-recruitment-879-posts-2026': { validThrough: '2027-01-04T16:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://jobs.bwdb.gov.bd', street: 'WAPDA Building, Motijheel Commercial Area', postalCode: '1000', salaryMin: 20000, salaryMax: 105900 },
+      'acc-recruitment-159-posts-2026': { validThrough: '2026-12-31T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://acc.teletalk.com.bd', street: '1 Segunbagicha', postalCode: '1000', salaryMin: 21900, salaryMax: 60500 },
+      'bepza-recruitment-332-posts-2026': { validThrough: '2026-12-24T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://bepza.teletalk.com.bd', street: 'BEPZA Complex, House 19/D, Road 6, Dhanmondi', postalCode: '1205', salaryMin: 20000, salaryMax: 105900 },
+      'postal-central-circle-recruitment-490-posts-2026': { validThrough: '2026-12-30T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://pmgcc.teletalk.com.bd', street: 'Old Postal Building, Dhaka GPO Campus', postalCode: '1000', salaryMin: 20000, salaryMax: 56800 },
+      'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd', street: 'Building 4, Bangladesh Secretariat', postalCode: '1000', salaryMin: 23500, salaryMax: 56800 },
     };
     const job = JOB_POSTINGS[item.slug];
     if (job) {
@@ -5478,8 +5482,21 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           '@type': 'Place',
           address: {
             '@type': 'PostalAddress',
+            streetAddress: job.street,
             addressLocality: lang === 'bn' ? job.localityBn : job.localityEn,
+            addressRegion: 'Dhaka',
+            postalCode: job.postalCode,
             addressCountry: 'BD',
+          },
+        },
+        baseSalary: {
+          '@type': 'MonetaryAmount',
+          currency: 'BDT',
+          value: {
+            '@type': 'QuantitativeValue',
+            minValue: job.salaryMin,
+            maxValue: job.salaryMax,
+            unitText: 'MONTH',
           },
         },
         directApply: false,
