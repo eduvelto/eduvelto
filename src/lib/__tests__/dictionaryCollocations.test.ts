@@ -26,6 +26,7 @@ import COLLOCATIONS_BATCH_20 from '../dictionary/collocations-batch-20.json';
 import COLLOCATIONS_BATCH_21 from '../dictionary/collocations-batch-21.json';
 import COLLOCATIONS_BATCH_22 from '../dictionary/collocations-batch-22.json';
 import COLLOCATIONS_BATCH_23 from '../dictionary/collocations-batch-23.json';
+import COLLOCATIONS_BATCH_24 from '../dictionary/collocations-batch-24.json';
 
 interface Rec {
   w: string;
@@ -34,14 +35,14 @@ interface Rec {
   checkedAt: string;
   status: string;
 }
-const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17, ...COLLOCATIONS_BATCH_18, ...COLLOCATIONS_BATCH_19, ...COLLOCATIONS_BATCH_20, ...COLLOCATIONS_BATCH_21, ...COLLOCATIONS_BATCH_22, ...COLLOCATIONS_BATCH_23] as unknown as Rec[];
+const RECORDS = [...COLLOCATIONS_BATCH_01, ...COLLOCATIONS_BATCH_02, ...COLLOCATIONS_BATCH_03, ...COLLOCATIONS_BATCH_04, ...COLLOCATIONS_BATCH_05, ...COLLOCATIONS_BATCH_06, ...COLLOCATIONS_BATCH_07, ...COLLOCATIONS_BATCH_08, ...COLLOCATIONS_BATCH_09, ...COLLOCATIONS_BATCH_10, ...COLLOCATIONS_BATCH_11, ...COLLOCATIONS_BATCH_12, ...COLLOCATIONS_BATCH_13, ...COLLOCATIONS_BATCH_14, ...COLLOCATIONS_BATCH_15, ...COLLOCATIONS_BATCH_16, ...COLLOCATIONS_BATCH_17, ...COLLOCATIONS_BATCH_18, ...COLLOCATIONS_BATCH_19, ...COLLOCATIONS_BATCH_20, ...COLLOCATIONS_BATCH_21, ...COLLOCATIONS_BATCH_22, ...COLLOCATIONS_BATCH_23, ...COLLOCATIONS_BATCH_24] as unknown as Rec[];
 
 describe('dictionaryCollocations (missing==4, 14 Dec 2026)', () => {
-  it('batches 01-23 cover exactly 575 words, one record each', () => {
-    expect(COLLOCATION_RECORD_COUNT).toBe(575);
-    expect(RECORDS).toHaveLength(575);
+  it('batches 01-24 cover exactly 600 words, one record each', () => {
+    expect(COLLOCATION_RECORD_COUNT).toBe(600);
+    expect(RECORDS).toHaveLength(600);
     const words = RECORDS.map((r) => r.w.toLowerCase());
-    expect(new Set(words).size).toBe(575);
+    expect(new Set(words).size).toBe(600);
     for (const w of words) expect(collocationRecordFor(w)).toBeDefined();
   });
 
