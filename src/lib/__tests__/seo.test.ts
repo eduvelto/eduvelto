@@ -2932,6 +2932,28 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect((byId['p11']['offers'] as Record<string, unknown>)['price']).toBe(90);
     }
   });
+
+  it('medical note landing page (14 Dec 2026) resolves bn+en with one Product (p46, ৳150) and FAQ', () => {
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = resolveRouteSeo(`/${lang}/store/medical-last-minute-note`, lang)!;
+      expect(seo.title.length).toBeLessThanOrEqual(60);
+      expect(seo.description.length).toBeLessThanOrEqual(160);
+      expect(seo.canonical).toBe(`${SITE_URL}/${lang}/store/medical-last-minute-note`);
+      expect(seo.robots).toBeUndefined();
+      const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
+        (o) => o['@type'] === 'Product',
+      );
+      expect(products).toHaveLength(1);
+      expect(products[0]['sku']).toBe('p46');
+      expect(products[0]['url']).toBe(seo.canonical);
+      const offer = products[0]['offers'] as Record<string, unknown>;
+      expect(offer['price']).toBe(150);
+      expect(offer['priceCurrency']).toBe('BDT');
+      expect(jsonLdTypes(seo)).toContain('FAQPage');
+    }
+    const p46 = STORE_PRODUCTS.find((p) => p.id === 'p46')!;
+    expect(p46.landingPath).toBe('/store/medical-last-minute-note');
+  });
 });
 
 describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 2026, owner order 16:11)', () => {

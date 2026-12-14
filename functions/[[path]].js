@@ -116,7 +116,7 @@ const LANG_EXACT = new Set([
   'life', 'life/budget', 'life/calculators', 'life/converters', 'life/planner',
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
-  'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
+  'store', 'store/medical-last-minute-note', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
   'certificate-policy', 'disclaimer',
   // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
   // and in the sitemap, but were missing here — the matcher 404ed

@@ -1009,6 +1009,19 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Recruitment notes & question banks at ৳150 with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. bKash/Nagad PDF.',
     crumbEn: 'Digital Store',
   },
+  // Medical last-minute note landing page (owner 14 Dec 2026): the
+  // note's own link shows that note only — sample preview, exam
+  // info and the same buy flow, without the whole store grid.
+  '/store/medical-last-minute-note': {
+    title: 'মেডিকেল ভর্তি শেষ মুহূর্তের নোট MBBS/BDS ৳১৫০ | Eduvelto',
+    description:
+      'MBBS ও BDS ভর্তি পরীক্ষা ১৮ ডিসেম্বর ২০২৬ — বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন উত্তর ও ব্যাখ্যাসহ। ফ্রি নমুনা দেখে ৳১৫০-এ PDF ডাউনলোড করুন।',
+    crumb: 'মেডিকেল শেষ মুহূর্তের নোট',
+    titleEn: 'Medical Admission Last-Minute Note MBBS/BDS ৳150 | Eduvelto',
+    descriptionEn:
+      'MBBS & BDS test 18 Dec 2026 — selected questions from the most-tested chapters, with answers and explanations. Free sample, PDF download ৳150.',
+    crumbEn: 'Medical Last-Minute Note',
+  },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
   // /privacy URL 301-redirects to it (see langRouting.ts).
   '/privacy-policy': {
@@ -6251,6 +6264,57 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         },
       });
     }
+  }
+  if (path === '/store/medical-last-minute-note') {
+    // Product + FAQPage (14 Dec 2026, medical note landing page):
+    // built from the same STORE_PRODUCTS p46 the page renders, so
+    // name/price can never drift; FAQ mirrors the page's own FAQ.
+    const product = STORE_PRODUCTS.find((p) => p.id === 'p46')!;
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.nameEn,
+      description: lang === 'bn' ? product.lineBn : product.lineEn,
+      url: canonical,
+      image: OG_IMAGE_URL,
+      brand: { '@type': 'Brand', name: 'Eduvelto' },
+      sku: product.id,
+      offers: {
+        '@type': 'Offer',
+        url: canonical,
+        priceCurrency: 'BDT',
+        price: STORE_BDT[product.id],
+        availability: 'https://schema.org/InStock',
+      },
+    });
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: lang,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'নোটটির দাম কত এবং কীভাবে পাবো?' : 'How much does the note cost and how do I get it?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'দাম ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'It costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'কেনার আগে নোটটি দেখা যাবে?' : 'Can I see the note before buying?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'হ্যাঁ — এই পেজেই ফ্রি নমুনা পৃষ্ঠা দেখা যাচ্ছে, “ফ্রি নমুনা দেখুন” বোতামে আলাদাভাবেও খোলা যায়।' : 'Yes — the free sample pages are shown on this page, and the “View free sample” button opens them separately.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'প্রশ্নগুলো কি পরীক্ষায় কমন পড়বে?' : 'Will these questions appear in the test?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'কমন পড়ার গ্যারান্টি কেউ দিতে পারে না। নোটের প্রশ্ন বিগত বছরের ধারায় বেশি-আসা অধ্যায় থেকে বাছাই করা, যাতে শেষ মুহূর্তের অনুশীলন সবচেয়ে কাজের জায়গায় হয়।' : 'Nobody can guarantee that. The questions are selected from the chapters that have appeared most in past years, so last-minute practice goes where it helps most.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'ডাউনলোডে সমস্যা হলে কী করবো?' : 'What if the download fails?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'এই পেজের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান অথবা WhatsApp-এ মেসেজ করুন — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে।' : 'Use the “File a Complaint” button on this page with payment proof, or message us on WhatsApp — after checking, we will provide the correct file again.' },
+        },
+      ],
+    });
   }
   if (path === '/learn/bcs-english-tense' || path === '/learn/bcs-english-preposition') {
     // Article (24 Nov 2026, SEO pass): the two lesson pages are real

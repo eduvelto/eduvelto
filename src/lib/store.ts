@@ -148,6 +148,10 @@ export interface StoreProduct {
    *  them, and none is invented. */
   marketPriceBdt?: number;
   samplePath?: string;
+  /** Dedicated landing page for this one product (owner 14 Dec 2026,
+   *  medical note: its link shows that note only, not the whole
+   *  store). ABSENT for products sold from the store grid only. */
+  landingPath?: string;
   lineBn: string;
   lineEn: string;
 }
@@ -631,6 +635,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p46',
     samplePath: '/samples/p46-sample.pdf',
+    landingPath: '/store/medical-last-minute-note',
     nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
     marketPriceBdt: 500,
     pdfPath: '/products/p46-4a1f8a256527934e582a.pdf',

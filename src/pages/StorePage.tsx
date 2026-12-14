@@ -57,7 +57,7 @@ import {
   type StoreReceipt,
 } from '../lib/store';
 
-function bnNum(n: number): string {
+export function bnNum(n: number): string {
   return String(n)
     .split('')
     .map((d) => '০১২৩৪৫৬৭৮৯'[Number(d)])
@@ -184,7 +184,7 @@ const inputStyle: React.CSSProperties = {
   boxSizing: 'border-box',
 };
 
-function PaymentModal({
+export function PaymentModal({
   product,
   onClose,
   onSuccess,
@@ -405,7 +405,7 @@ function PaymentModal({
   );
 }
 
-function ComplaintModal({
+export function ComplaintModal({
   product,
   onClose,
 }: {
@@ -659,7 +659,7 @@ function ComplaintModal({
   );
 }
 
-function ReceiptCard({
+export function ReceiptCard({
   receipt,
   onComplaint,
 }: {
@@ -794,6 +794,11 @@ function ProductCard({
           <a className="ev-btn ev-btn-sm" data-sample={product.id} href={product.samplePath} target="_blank" rel="noopener noreferrer">
             {t({ bn: 'ফ্রি স্যাম্পল দেখুন', en: 'View free sample' })}
           </a>
+        ) : null}
+        {product.landingPath ? (
+          <Link className="ev-btn ev-btn-sm" data-landing={product.id} to={product.landingPath}>
+            {t({ bn: 'নোটটি আলাদা পেজে দেখুন', en: 'View this note on its own page' })}
+          </Link>
         ) : null}
         <button
           type="button"

@@ -152,7 +152,8 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'acc-recruitment-159-posts-2026' ||
       data.slug === 'bwdb-recruitment-879-posts-2026' ||
       data.slug === 'medical-admission-test-18-december-2026' ||
-      data.slug === 'medical-admission-no-deadline-extension' ? (
+      data.slug === 'medical-admission-no-deadline-extension' ||
+      data.slug === 'medical-admit-card-download-14-december-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
             to={
@@ -182,13 +183,13 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                                     ? '/store#p44'
                                     : data.slug === 'bwdb-recruitment-879-posts-2026'
                                       ? '/store#p45'
-                                      : '/store#p46'
+                                      : '/store/medical-last-minute-note'
             }
             style={{ fontWeight: 700 }}
           >
             {viewLang === 'bn'
-              ? 'শেষ মুহূর্তের প্রস্তুতি নোট (উত্তরসহ) — ডিজিটাল স্টোরে দেখুন'
-              : 'Last-minute preparation note (with answers) — see it in the Digital Store'}
+              ? 'শেষ মুহূর্তের প্রস্তুতি নোট (উত্তরসহ) — নোটটি দেখুন'
+              : 'Last-minute preparation note (with answers) — view the note'}
           </Link>
         </p>
       ) : null}

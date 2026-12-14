@@ -173,6 +173,9 @@ export const PRERENDER_STATIC_PATHS = [
   // Digital Store (owner order 29 Nov 2026, 06:32): the 4
   // Gumroad products sold in BDT — public, bn + en.
   '/store',
+  // Medical last-minute note landing page (14 Dec 2026) — one
+  // product, sample preview + buy flow, bn + en.
+  '/store/medical-last-minute-note',
   '/learn/bcs-english-tense',
   '/learn/bcs-english-preposition',
   '/learn/bcs-preparation-guide',

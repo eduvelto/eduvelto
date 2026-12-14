@@ -235,6 +235,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/store/medical-last-minute-note</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/medical-last-minute-note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/medical-last-minute-note" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store/medical-last-minute-note" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/learn/bcs-english-tense</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/learn/bcs-english-tense" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/learn/bcs-english-tense" />
