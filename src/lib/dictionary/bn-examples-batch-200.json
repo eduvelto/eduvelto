@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "এলিনর একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Eleanor is a common first name.",
+    "status": "ai-translated",
+    "w": "Eleanor"
+  },
+  {
+    "bn": "ভোট গণনা করা হয়েছে এবং ভোটাররা তাদের রায় জানিয়েছে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The votes have been counted and the electorate has spoken.",
+    "status": "ai-translated",
+    "w": "electorate"
+  },
+  {
+    "bn": "এলিজাবেথ একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Elizabeth is a common first name.",
+    "status": "ai-translated",
+    "w": "Elizabeth"
+  },
+  {
+    "bn": "এলেন একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Ellen is a common first name.",
+    "status": "ai-translated",
+    "w": "Ellen"
+  },
+  {
+    "bn": "এমিলি একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Emily is a common first name.",
+    "status": "ai-translated",
+    "w": "Emily"
+  },
+  {
+    "bn": "এমা একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Emma is a common first name.",
+    "status": "ai-translated",
+    "w": "Emma"
+  },
+  {
+    "bn": "কুয়াশা বাড়িটিকে ঢেকে ফেলেছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "Fog enveloped the house",
+    "status": "ai-translated",
+    "w": "enclose"
+  },
+  {
+    "bn": "আমরা ব্রিটেনে আমাদের ছুটি খুব উপভোগ করেছি। আমরা ইংল্যান্ড, ওয়েলস এবং স্কটল্যান্ড ভ্রমণ করেছি।",
+    "checkedAt": "2026-12-14",
+    "ex": "We thoroughly enjoyed our vacation in Britain. We visited England, Wales, and Scotland",
+    "status": "ai-translated",
+    "w": "England"
+  },
+  {
+    "bn": "তিনি একজন ইংরেজ।",
+    "checkedAt": "2026-12-14",
+    "ex": "He is an Englishman.",
+    "status": "ai-translated",
+    "w": "Englishman"
+  },
+  {
+    "bn": "ভালো সঙ্গীদের সঙ্গে খাওয়া প্রাণভরা খাবারের আনন্দকে খুব কম কাজই ছাড়িয়ে যেতে পারে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Few activities better the enjoyment of a hearty meal eaten in good company.",
+    "status": "ai-translated",
+    "w": "enjoyment"
+  },
+  {
+    "bn": "তার বইটির নাম 'মাই অটোবায়োগ্রাফি'।",
+    "checkedAt": "2026-12-14",
+    "ex": "Her book is entitled 'My Autobiography'.",
+    "status": "ai-translated",
+    "w": "entitled"
+  },
+  {
+    "bn": "তুমি কি তাকে রাষ্ট্রপতি হিসেবে কল্পনা করতে পারো?",
+    "checkedAt": "2026-12-14",
+    "ex": "Can you conceive of him as the president?",
+    "status": "ai-translated",
+    "w": "envisage"
+  },
+  {
+    "bn": "তাকে ইমার্জেন্সি রুমে (ইআর) নিয়ে যাওয়া হয়েছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "She was taken to the ER.",
+    "status": "ai-translated",
+    "w": "ER"
+  },
+  {
+    "bn": "এরিক একটি সাধারণ প্রথম নাম।",
+    "checkedAt": "2026-12-14",
+    "ex": "Eric is a common first name.",
+    "status": "ai-translated",
+    "w": "Eric"
+  },
+  {
+    "bn": "এসেক্স ইংল্যান্ডের একটি কাউন্টি।",
+    "checkedAt": "2026-12-14",
+    "ex": "Essex is a county in England.",
+    "status": "ai-translated",
+    "w": "Essex"
+  },
+  {
+    "bn": "প্রতিষ্ঠಿತ সামাজিক ব্যবস্থা",
+    "checkedAt": "2026-12-14",
+    "ex": "the established social order",
+    "status": "ai-translated",
+    "w": "established"
+  },
+  {
+    "bn": "তিনি ব্রিটেনকে ইউরোপীয় ইউনিয়নে নিয়ে যাওয়ার চেষ্টা করেছিলেন।",
+    "checkedAt": "2026-12-14",
+    "ex": "he tried to take Britain into the European Union",
+    "status": "ai-translated",
+    "w": "Europe"
+  },
+  {
+    "bn": "ইভান্স একটি পদবি।",
+    "checkedAt": "2026-12-14",
+    "ex": "Evans is a surname.",
+    "status": "ai-translated",
+    "w": "Evans"
+  },
+  {
+    "bn": "চূড়ান্ত উদ্ধারের আশা",
+    "checkedAt": "2026-12-14",
+    "ex": "hope of eventual (or ultimate) rescue",
+    "status": "ai-translated",
+    "w": "eventual"
+  },
+  {
+    "bn": "রাজা একটি সাধারণ ক্ষমা ঘোষণা করবেন।",
+    "checkedAt": "2026-12-14",
+    "ex": "The King will proclaim an amnesty",
+    "status": "ai-translated",
+    "w": "exclaim"
+  },
+  {
+    "bn": "ফা হলো স্কেলের চতুর্থ নোট।",
+    "checkedAt": "2026-12-14",
+    "ex": "Fa is the fourth note of the scale.",
+    "status": "ai-translated",
+    "w": "fa"
+  },
+  {
+    "bn": "ফেব হলো ফেব্রুয়ারির সংক্ষিপ্ত রূপ।",
+    "checkedAt": "2026-12-14",
+    "ex": "Feb is short for February.",
+    "status": "ai-translated",
+    "w": "Feb"
+  },
+  {
+    "bn": "ফেডারেশন গঠনের ১০৬ বছর পার হয়েছে।",
+    "checkedAt": "2026-12-14",
+    "ex": "It is 106 years since federation.",
+    "status": "ai-translated",
+    "w": "federation"
+  },
+  {
+    "bn": "ফার্গুসন একটি পদবি।",
+    "checkedAt": "2026-12-14",
+    "ex": "Ferguson is a surname.",
+    "status": "ai-translated",
+    "w": "Ferguson"
+  },
+  {
+    "bn": "দ্বীপের বাসিন্দাদের সাধারণত মূল ভূখণ্ড থেকে ফেরিতে ওঠার জন্য আধা ঘণ্টা লাইনে দাঁড়াতে হয়।",
+    "checkedAt": "2026-12-14",
+    "ex": "Islanders normally have to queue for half an hour to get on the ferry from the mainland",
+    "status": "ai-translated",
+    "w": "ferry"
+  }
+]
