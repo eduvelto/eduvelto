@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "ইয়র্ক ইংল্যান্ডের একটি শহর।",
+    "checkedAt": "2026-12-15",
+    "ex": "York is a city in England.",
+    "status": "ai-translated",
+    "w": "York"
+  },
+  {
+    "bn": "ইয়র্কশায়ার ইংল্যান্ডের একটি কাউন্টি।",
+    "checkedAt": "2026-12-15",
+    "ex": "Yorkshire is a county in England.",
+    "status": "ai-translated",
+    "w": "Yorkshire"
+  },
+  {
+    "bn": "যুগোস্লাভিয়া আর একটি দেশ হিসেবে বিদ্যমান নেই।",
+    "checkedAt": "2026-12-15",
+    "ex": "Yugoslavia no longer exists as a country.",
+    "status": "ai-translated",
+    "w": "Yugoslavia"
+  },
+  {
+    "bn": "জিল্যান্ড ডেনমার্কের বৃহত্তম দ্বীপ।",
+    "checkedAt": "2026-12-15",
+    "ex": "Zealand is the largest island of Denmark.",
+    "status": "ai-translated",
+    "w": "Zealand"
+  },
+  {
+    "bn": "সে এখন বিদেশে থাকে।",
+    "checkedAt": "2026-12-15",
+    "ex": "He lives abroad now.",
+    "status": "ai-translated",
+    "w": "abroad"
+  },
+  {
+    "bn": "অধ্যাপিকা হঠাৎ তাঁর বক্তৃতা থামিয়ে দিলেন, যখন তিনি দেখলেন কেউ একজন আসন থেকে পড়ে গেছে।",
+    "checkedAt": "2026-12-15",
+    "ex": "The professor stopped her lecture abruptly when she noticed someone fall off their seat.",
+    "status": "ai-translated",
+    "w": "abruptly"
+  },
+  {
+    "bn": "ফলস্বরূপ, সে এটি করেনি।",
+    "checkedAt": "2026-12-15",
+    "ex": "consequently, he didn't do it",
+    "status": "ai-translated",
+    "w": "accordingly"
+  },
+  {
+    "bn": "সে সক্রিয়ভাবে শুনছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "He was actively listening.",
+    "status": "ai-translated",
+    "w": "actively"
+  },
+  {
+    "bn": "তিনি সিইও হিসেবেও দায়িত্ব পালন করেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "he serves additionally as the CEO",
+    "status": "ai-translated",
+    "w": "additionally"
+  },
+  {
+    "bn": "দয়া করে এটি আবার ধীরে ধীরে পড়ুন।",
+    "checkedAt": "2026-12-15",
+    "ex": "Please read it again slowly.",
+    "status": "ai-translated",
+    "w": "again"
+  },
+  {
+    "bn": "আমি দুই দিন আগে এখানে এসেছি।",
+    "checkedAt": "2026-12-15",
+    "ex": "I came here two days ago.",
+    "status": "ai-translated",
+    "w": "ago"
+  },
+  {
+    "bn": "খেলাটি নাকি বেশ রোমাঞ্চকর।",
+    "checkedAt": "2026-12-15",
+    "ex": "The game is allegedly exciting.",
+    "status": "ai-translated",
+    "w": "allegedly"
+  },
+  {
+    "bn": "আহোই! তোমার নৌকাটা আমার নৌকার পাশে আনো।",
+    "checkedAt": "2026-12-15",
+    "ex": "Ahoy! Bring your boat alongside mine.",
+    "status": "ai-translated",
+    "w": "alongside"
+  },
+  {
+    "bn": "আমি ইতিমধ্যেই আমার কাজ শেষ করেছি।",
+    "checkedAt": "2026-12-15",
+    "ex": "I have already finished my work.",
+    "status": "ai-translated",
+    "w": "already"
+  },
+  {
+    "bn": "সব মিলিয়ে, এটি ঘটে যাওয়ার জন্য আমি দুঃখিত।",
+    "checkedAt": "2026-12-15",
+    "ex": "Altogether, I'm sorry it happened.",
+    "status": "ai-translated",
+    "w": "altogether"
+  },
+  {
+    "bn": "সবসময় সত্যি কথা বলো।",
+    "checkedAt": "2026-12-15",
+    "ex": "Always speak the truth.",
+    "status": "ai-translated",
+    "w": "always"
+  },
+  {
+    "bn": "চলো সকাল ১১টায় দেখা করি।",
+    "checkedAt": "2026-12-15",
+    "ex": "let's meet at 11 A.M.",
+    "status": "ai-translated",
+    "w": "am"
+  },
+  {
+    "bn": "ভিয়েনায় একজন বিখ্যাত মনোরোগ বিশেষজ্ঞ আমাকে বিশ্লেষণ করেছিলেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "I was analyzed in Vienna by a famous psychiatrist",
+    "status": "ai-translated",
+    "w": "analyse"
+  },
+  {
+    "bn": "সে রাগের সাথে অভিযোগটি অস্বীকার করল।",
+    "checkedAt": "2026-12-15",
+    "ex": "he angrily denied the accusation",
+    "status": "ai-translated",
+    "w": "angrily"
+  },
+  {
+    "bn": "এলিস আর এখানে থাকে না।",
+    "checkedAt": "2026-12-15",
+    "ex": "Alice doesn't live here anymore",
+    "status": "ai-translated",
+    "w": "anymore"
+  },
+  {
+    "bn": "আমি জানি না আমার চাবিগুলো কোথায় রেখেছি। সেগুলো যেকোনো জায়গায় থাকতে পারে।",
+    "checkedAt": "2026-12-15",
+    "ex": "I don't know where I left my keys. They could be anywhere.",
+    "status": "ai-translated",
+    "w": "anywhere"
+  },
+  {
+    "bn": "আমি যতটা সহ্য করতে পারি, প্রায় ততটাই সহ্য করেছি।",
+    "checkedAt": "2026-12-15",
+    "ex": "I've had about all I can stand",
+    "status": "ai-translated",
+    "w": "approximately"
+  },
+  {
+    "bn": "বলা যায়, সে-ই সেরা।",
+    "checkedAt": "2026-12-15",
+    "ex": "she is arguably the best",
+    "status": "ai-translated",
+    "w": "arguably"
+  },
+  {
+    "bn": "সে যান্ত্রিকভাবে উত্তর দিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "he answered automatically",
+    "status": "ai-translated",
+    "w": "automatically"
+  },
+  {
+    "bn": "\"হ্যাঁ,\" সে মাথা নেড়ে বলল।",
+    "checkedAt": "2026-12-15",
+    "ex": "Aye, he said, nodding.",
+    "status": "ai-translated",
+    "w": "aye"
+  }
+]
