@@ -317,6 +317,11 @@ const NEWS_SLUGS = new Set([
   'ens-paris-international-selection-deadline-15-december-2026',
   'national-taiwan-university-admissions-september-2027',
   'erasmus-mundus-joint-masters-applications-2027',
+  'eiffel-excellence-scholarship-france-2027',
+  'swedish-institute-scholarships-2027-bangladesh',
+  'gates-cambridge-scholarship-january-2027',
+  'kaist-fall-2027-graduate-admission-scholarship',
+  'medical-admit-card-download-14-december-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

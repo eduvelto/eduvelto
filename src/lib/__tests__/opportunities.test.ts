@@ -307,18 +307,23 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(11);
+    expect(OPPORTUNITY_SEED).toHaveLength(16);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(11);
+    expect(rendered).toHaveLength(16);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'bpsc-non-cadre-2026',
       'commonwealth-shared-2027',
+      'eiffel-excellence-scholarship-2027',
       'ens-paris-international-selection-2027',
       'epfl-excellence-fellowship-2027',
       'erasmus-mundus-joint-masters-2027',
+      'gates-cambridge-2027',
       'google-skillshop',
       'kaggle-learn',
+      'kaist-fall-2027',
       'ntu-taiwan-admissions-september-2027',
+      'si-global-professionals-2027',
+      'si-pioneering-women-stem-2027',
       'undrr-intern-pm-2026',
       'unicef-writer-editor-2026',
       'upwork',
