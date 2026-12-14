@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "কোনো ল্যাটিসকে পূর্ণসংখ্যা-ল্যাটিস বলা হয়, যদি এর গ্র্যাম ম্যাট্রিক্সের সহগগুলো পূর্ণসংখ্যা হয়।",
+    "checkedAt": "2026-12-14",
+    "ex": "Definition 3.7. A lattice Λ is called an integral lattice if its Gram matrix has coefficients in ℤ",
+    "status": "ai-translated",
+    "w": "coefficient"
+  },
+  {
+    "bn": "তালিকার আইটেমগুলো আলাদা করতে কমা ব্যবহার করুন।",
+    "checkedAt": "2026-12-14",
+    "ex": "Use a comma to separate the items in a list.",
+    "status": "ai-translated",
+    "w": "comma"
+  },
+  {
+    "bn": "শপিং মল, বাড়ি ও রাস্তা মিলে গড়া সমষ্টিটি একটি নতুন শহর তৈরি করেছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "the complex of shopping malls, houses, and roads created a new town",
+    "status": "ai-translated",
+    "w": "composite"
+  },
+  {
+    "bn": "ধাতু তাপ সঞ্চালন করতে পারে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Metals allow the conduction of heat.",
+    "status": "ai-translated",
+    "w": "conduction"
+  },
+  {
+    "bn": "এই প্রশ্নগুলো এমনকি বিশেষজ্ঞদেরও বিভ্রান্ত করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "These questions confuse even the experts",
+    "status": "ai-translated",
+    "w": "confound"
+  },
+  {
+    "bn": "দুটি ত্রিভুজ আকৃতি ও মাপে সর্বসম।",
+    "checkedAt": "2026-12-14",
+    "ex": "The two triangles are congruent in shape and size.",
+    "status": "ai-translated",
+    "w": "congruent"
+  },
+  {
+    "bn": "সে সংযোগস্থলটি সোল্ডার করেছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "he soldered the connection",
+    "status": "ai-translated",
+    "w": "connector"
+  },
+  {
+    "bn": "‘ভোরের তারা’ ও ‘সন্ধ্যার তারা’ অভিব্যক্তি দুটির অন্তর্নিহিত অর্থ ভিন্ন হলেও আক্ষরিক অর্থ একই, অর্থাৎ শুক্র গ্রহ।",
+    "checkedAt": "2026-12-14",
+    "ex": "The two expressions \"the morning star\" and \"the evening star\" have different connotations but the same denotation (i.e. the planet Venus).",
+    "status": "ai-translated",
+    "w": "connotation"
+  },
+  {
+    "bn": "এটি লোকাল ট্রেনটিকে আটকে রাখে যতক্ষণ না এক্সপ্রেসের যাত্রীরা ট্রেন বদল করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "This holds the local until the express passengers change trains",
+    "status": "ai-translated",
+    "w": "constrain"
+  },
+  {
+    "bn": "সে তাদের আকারগুলো সবেমাত্র দেখতে পাচ্ছিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "he could barely make out their shapes",
+    "status": "ai-translated",
+    "w": "contour"
+  },
+  {
+    "bn": "সে আঙুলের চারপাশে কিছু দড়ি পেঁচিয়ে নিল।",
+    "checkedAt": "2026-12-14",
+    "ex": "He looped some cord around his fingers.",
+    "status": "ai-translated",
+    "w": "cord"
+  },
+  {
+    "bn": "ম্যানির গত সপ্তাহে হার্ট অ্যাটাক হয়েছিল, এরপর তার ট্রিপল বাইপাস করা হয়।",
+    "checkedAt": "2026-12-14",
+    "ex": "Manny had a coronary last week, followed by a triple bypass",
+    "status": "ai-translated",
+    "w": "coronary"
+  },
+  {
+    "bn": "তিনি হেমিংওয়ের রচনাসমগ্র সম্পাদনা করেছিলেন।",
+    "checkedAt": "2026-12-14",
+    "ex": "he edited the Hemingway corpus",
+    "status": "ai-translated",
+    "w": "corpus"
+  },
+  {
+    "bn": "প্রধান মহাসড়ক থেকে একটি বিচ্যুতি।",
+    "checkedAt": "2026-12-14",
+    "ex": "a diversion from the main highway",
+    "status": "ai-translated",
+    "w": "deflection"
+  },
+  {
+    "bn": "নদীর মোহনায় গড়ে ওঠা বদ্বীপকে ডেল্টা বলা হয়।",
+    "checkedAt": "2026-12-14",
+    "ex": "This will slow the main code path down, but only by delta.",
+    "status": "ai-translated",
+    "w": "delta"
+  },
+  {
+    "bn": "শিক্ষা-সহকারী ক্লাসকে দেখালেন পরীক্ষাটি কীভাবে কাজ করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "The demonstrator showed the class how the experiment works.",
+    "status": "ai-translated",
+    "w": "demonstrator"
+  },
+  {
+    "bn": "তিন-চতুর্থাংশ ভগ্নাংশটিতে হর হলো চার।",
+    "checkedAt": "2026-12-14",
+    "ex": "In the fraction 3/4, the denominator is 4.",
+    "status": "ai-translated",
+    "w": "denominator"
+  },
+  {
+    "bn": "‘ইলেকট্রিসিটি’ শব্দটি ‘ইলেকট্রিক’ থেকে উদ্ভূত।",
+    "checkedAt": "2026-12-14",
+    "ex": "‘electricity’ is a derivative of ‘electric’",
+    "status": "ai-translated",
+    "w": "derivative"
+  },
+  {
+    "bn": "একটি শব্দের পরিবর্তিত রূপগুলোকে একটি মূল শব্দ এবং যুক্ত করার জন্য রূপান্তরগুলোর একটি তালিকা দিয়ে প্রকাশ করা যেতে পারে।",
+    "checkedAt": "2026-12-14",
+    "ex": "the inflected forms of a word can be represented by a stem and a list of inflections to be attached",
+    "status": "ai-translated",
+    "w": "descriptor"
+  },
+  {
+    "bn": "বিকাশমূলক মনোবিজ্ঞান শিশু ও কিশোররা বড় হওয়ার সাথে সাথে তাদের মন কীভাবে গঠিত হয় তা নিয়ে গবেষণা করে।",
+    "checkedAt": "2026-12-14",
+    "ex": "Developmental psychology studies how the mind forms as children and adolescents grow.",
+    "status": "ai-translated",
+    "w": "developmental"
+  },
+  {
+    "bn": "একটি নির্ণায়ক পঠন পরীক্ষা।",
+    "checkedAt": "2026-12-14",
+    "ex": "a diagnostic reading test",
+    "status": "ai-translated",
+    "w": "diagnostic"
+  },
+  {
+    "bn": "দুটি অনুরূপ জিনিসের মধ্যে গুণগত বা পরিমাণগত পার্থক্যই ডিফারেনশিয়াল।",
+    "checkedAt": "2026-12-14",
+    "ex": "If f(x) = x^2, the differential of f is the function \\operatorname{d",
+    "status": "ai-translated",
+    "w": "differential"
+  },
+  {
+    "bn": "সৈন্যদের ছড়িয়ে পড়া।",
+    "checkedAt": "2026-12-14",
+    "ex": "the dispersion of the troops",
+    "status": "ai-translated",
+    "w": "diffusion"
+  },
+  {
+    "bn": "একটি লঘু, নিরপেক্ষ পরিষ্কারক দিয়ে প্যানেলটি পরিষ্কার করুন।",
+    "checkedAt": "2026-12-14",
+    "ex": "Clean the panel with a dilute, neutral cleaner.",
+    "status": "ai-translated",
+    "w": "dilute"
+  },
+  {
+    "bn": "সে কখনো মাত্রাযুক্ত চরিত্র হিসেবে পরিপক্ব হয় না; সে ফ্যাকাশে, নীরস ও মুখহীন।",
+    "checkedAt": "2026-12-14",
+    "ex": "never matures as a dimensional character: he is pasty, bland, faceless",
+    "status": "ai-translated",
+    "w": "dimensional"
+  }
+]
