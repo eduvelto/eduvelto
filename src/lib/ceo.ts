@@ -16,6 +16,7 @@
 
 import { collection, getCountFromServer, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 import type { CollectionReference, Firestore, Query, DocumentData } from 'firebase/firestore';
+import { recordReads } from './usage';
 
 /** Last verified 30 Nov 2026 (Honours deletion — counts re-verified
  * against the post-delete Firestore backup: books 170, quizzes 492,
@@ -50,6 +51,7 @@ async function tryCount(
 ): Promise<number | null> {
   try {
     const snap = await getCountFromServer(q);
+    recordReads(1);
     return snap.data().count;
   } catch {
     // count() fails live when the Spark daily quota is exhausted
@@ -373,4 +375,11 @@ export async function getOwnerSummary(db: Firestore): Promise<OwnerSummary> {
     backup: LAST_VERIFIED_BACKUP,
     backupSource: { kind: 'last-checked', checkedBn: LAST_VERIFIED_BACKUP.checkedBn, checkedEn: LAST_VERIFIED_BACKUP.checkedEn },
   };
+}
+
+/** Real new-user count for a period (users.createdAt, Admin Analytics
+ *  14 Dec 2026). Null when the count fails — never a fake 0. */
+export async function getNewUsersCount(db: Firestore, days: number, now = new Date()): Promise<number | null> {
+  const start = new Date(now.getTime() - days * 86400000);
+  return tryCount(query(collection(db, 'users'), where('createdAt', '>=', start)));
 }

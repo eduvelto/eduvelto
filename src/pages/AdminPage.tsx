@@ -66,12 +66,12 @@ const QUICK_ACTIONS: Array<{
 }> = [
   { id: 'add-course', bn: 'কোর্স যোগ করুন', en: 'Add Course', bg: '#E3F2F0', fg: '#12766E', glyph: '▤' },
   { id: 'add-exam', bn: 'পরীক্ষা যোগ করুন', en: 'Add Exam', bg: '#E7F6E7', fg: '#2E7D32', glyph: '✓' },
-  { id: 'add-job', bn: 'চাকরির বিজ্ঞপ্তি যোগ করুন', en: 'Add Job Circular', bg: '#FBF3E2', fg: '#8A6100', glyph: '▣' },
+  { id: 'add-job', to: '/admin/jobs/circulars/new', bn: 'চাকরির বিজ্ঞপ্তি যোগ করুন', en: 'Add Job Circular', bg: '#FBF3E2', fg: '#8A6100', glyph: '▣' },
   { id: 'add-university', bn: 'বিশ্ববিদ্যালয় যোগ করুন', en: 'Add University', bg: '#F1EAFB', fg: '#6B4FA1', glyph: '▦' },
   { id: 'manage-users', to: '/admin/users', bn: 'ব্যবহারকারী পরিচালনা', en: 'Manage Users', bg: '#E3F2F0', fg: '#12766E', glyph: '◉' },
   { id: 'app-version', to: '/admin/app-version', bn: 'অ্যাপ আপডেট (ভার্সন)', en: 'App Update (Version)', bg: '#E3F2F0', fg: '#12766E', glyph: '⇪' },
   { id: 'view-reports', to: '/admin/audit', bn: 'রিপোর্ট দেখুন', en: 'View Reports', bg: '#E7F6E7', fg: '#2E7D32', glyph: '↗' },
-  { id: 'update-content', bn: 'কনটেন্ট হালনাগাদ', en: 'Update Content', bg: '#F1EAFB', fg: '#6B4FA1', glyph: '↻' },
+  { id: 'update-content', to: '/admin/content', bn: 'কনটেন্ট হালনাগাদ', en: 'Update Content', bg: '#F1EAFB', fg: '#6B4FA1', glyph: '↻' },
   { id: 'settings', to: '/admin/settings', bn: 'সেটিংস', en: 'Settings', bg: '#FBF3E2', fg: '#8A6100', glyph: '⚙' },
 ];
 
@@ -450,7 +450,9 @@ export default function AdminPage() {
             <ProgressBar value={perc.firestoreReads} label={lang === 'bn' ? `পড়া ${perc.firestoreReads.toFixed(1)}%` : `Reads ${perc.firestoreReads.toFixed(1)}%`} />
           </span>
           <span className="ev-dash-row-pct">
-            {lang === 'bn' ? formatBnNumber(usage.firestoreReads) : usage.firestoreReads} / {lang === 'bn' ? formatBnNumber(QUOTAS.firestoreReadsPerDay) : QUOTAS.firestoreReadsPerDay} ({perc.firestoreReads.toFixed(1)}%)
+{usage.firestoreReads === 0
+              ? t({ bn: 'এই ব্রাউজারে মাপা হয়নি — কনসোল দেখুন', en: 'Not measured in this browser — check console' })
+              : `${lang === 'bn' ? formatBnNumber(usage.firestoreReads) : usage.firestoreReads} / ${lang === 'bn' ? formatBnNumber(QUOTAS.firestoreReadsPerDay) : QUOTAS.firestoreReadsPerDay} (${perc.firestoreReads.toFixed(1)}% ${t({ bn: 'সর্বনিম্ন', en: 'minimum' })})`}
           </span>
         </div>
         <div className="ev-dash-row" style={{ marginBottom: 0 }}>
@@ -459,7 +461,9 @@ export default function AdminPage() {
             <ProgressBar value={perc.firestoreWrites} label={lang === 'bn' ? `লেখা ${perc.firestoreWrites.toFixed(1)}%` : `Writes ${perc.firestoreWrites.toFixed(1)}%`} />
           </span>
           <span className="ev-dash-row-pct">
-            {lang === 'bn' ? formatBnNumber(usage.firestoreWrites) : usage.firestoreWrites} / {lang === 'bn' ? formatBnNumber(QUOTAS.firestoreWritesPerDay) : QUOTAS.firestoreWritesPerDay} ({perc.firestoreWrites.toFixed(1)}%)
+{usage.firestoreWrites === 0
+              ? t({ bn: 'এই ব্রাউজারে মাপা হয়নি — কনসোল দেখুন', en: 'Not measured in this browser — check console' })
+              : `${lang === 'bn' ? formatBnNumber(usage.firestoreWrites) : usage.firestoreWrites} / ${lang === 'bn' ? formatBnNumber(QUOTAS.firestoreWritesPerDay) : QUOTAS.firestoreWritesPerDay} (${perc.firestoreWrites.toFixed(1)}% ${t({ bn: 'সর্বনিম্ন', en: 'minimum' })})`}
           </span>
         </div>
         <p className="ev-muted" style={{ fontSize: 14, margin: '12px 0 0' }}>

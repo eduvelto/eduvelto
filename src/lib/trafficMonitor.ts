@@ -242,10 +242,21 @@ export interface TrafficEvaluation {
 }
 
 export function evaluateTrafficSnapshot(input: TrafficInput): TrafficEvaluation {
+  // Analytics mismatch fix (14 Dec 2026): a local counter of 0 does NOT
+  // mean the site used 0 — it means this browser recorded nothing (the
+  // old dashboard showed 451 visitors beside Firestore 0 / 0.0% / OK).
+  // Local counters are therefore KNOWN MINIMUMS: shown only when > 0,
+  // otherwise null/unknown (console check needed), never a fake 0%.
+  // Writes have a real site-wide minimum: every counted unique visitor
+  // is exactly one dailyStats increment write, so writes >= visitors.
+  const knownReads = input.localUsage.firestoreReads > 0 ? input.localUsage.firestoreReads : null;
+  const knownDeletes = input.localUsage.firestoreDeletes > 0 ? input.localUsage.firestoreDeletes : null;
+  const knownWritesRaw = Math.max(input.localUsage.firestoreWrites, input.uniqueVisitors ?? 0);
+  const knownWrites = knownWritesRaw > 0 ? knownWritesRaw : null;
   const metrics: MetricStatus[] = [
-    evaluateMetric('firestoreReads', input.localUsage.firestoreReads, FREE_TIER_QUOTAS.firestoreReadsPerDay, 'app-measured'),
-    evaluateMetric('firestoreWrites', input.localUsage.firestoreWrites, FREE_TIER_QUOTAS.firestoreWritesPerDay, 'app-measured'),
-    evaluateMetric('firestoreDeletes', input.localUsage.firestoreDeletes, FREE_TIER_QUOTAS.firestoreDeletesPerDay, 'app-measured'),
+    evaluateMetric('firestoreReads', knownReads, FREE_TIER_QUOTAS.firestoreReadsPerDay, 'estimate'),
+    evaluateMetric('firestoreWrites', knownWrites, FREE_TIER_QUOTAS.firestoreWritesPerDay, 'estimate'),
+    evaluateMetric('firestoreDeletes', knownDeletes, FREE_TIER_QUOTAS.firestoreDeletesPerDay, 'estimate'),
     evaluateMetric('uniqueVisitors', input.uniqueVisitors, null, 'app-measured'),
     evaluateMetric('firestoreStorage', null, FREE_TIER_QUOTAS.firestoreStorageGiB, 'console-only'),
     evaluateMetric('firestoreEgress', null, FREE_TIER_QUOTAS.firestoreEgressGiBPerMonth, 'console-only'),
@@ -253,8 +264,16 @@ export function evaluateTrafficSnapshot(input: TrafficInput): TrafficEvaluation 
     evaluateMetric('authMau', null, FREE_TIER_QUOTAS.authMau, 'console-only'),
     evaluateMetric('hostingTransfer', null, null, 'console-only'),
   ];
-  const measurable = metrics.filter((m) => m.source === 'app-measured' && m.quota !== null);
-  const overallLevel = worstLevel(measurable.map((m) => m.level));
+  const measurable = metrics.filter((m) => m.source !== 'console-only' && m.quota !== null && m.used !== null);
+  const worstMeasurable = worstLevel(measurable.map((m) => m.level));
+  // Overall is only a real level when a known minimum crosses a
+  // threshold; below that the true site-wide total is still unknown
+  // (console-only), so 'OK' would be false assurance.
+  const overallLevel =
+    worstMeasurable === 'warn' || worstMeasurable === 'watch' ||
+    worstMeasurable === 'critical' || worstMeasurable === 'emergency'
+      ? worstMeasurable
+      : 'unknown';
   const activeAlerts = metrics
     .filter((m) => m.level !== 'ok' && m.level !== 'unknown')
     .map(
@@ -265,7 +284,7 @@ export function evaluateTrafficSnapshot(input: TrafficInput): TrafficEvaluation 
     metrics,
     overallLevel,
     activeAlerts,
-    degradation: degradationFor(overallLevel === 'unknown' ? 'ok' : overallLevel),
+    degradation: degradationFor(worstMeasurable === 'unknown' ? 'ok' : worstMeasurable),
     measuredKeys: APP_MEASURED_METRICS,
     consoleOnlyKeys: metrics.filter((m) => m.source === 'console-only').map((m) => m.key),
   };

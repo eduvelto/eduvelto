@@ -8,13 +8,15 @@
 // is omitted entirely — there is nothing to average.
 
 import { useEffect, useState } from 'react';
-import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
+import { getCeoCounts, getNewUsersCount, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { formatBnNumber } from '../lib/admin';
 import {
   dhakaDateKey,
   getTodayUniqueVisitors,
+  getVisitorHistory,
   getYesterdayUniqueVisitors,
   yesterdayDateKey,
+  type VisitorDay,
 } from '../lib/visitCounter';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EmptyAdminBox, requireDb } from '../components/AdminShared';
@@ -32,6 +34,9 @@ export default function AdminAnalyticsPage() {
   // Free visitor counter (29 Nov 2026): unique browsers per Dhaka
   // day. Null = not loaded yet; a loaded day with no doc is 0.
   const [visits, setVisits] = useState<{ today: number; yesterday: number } | null>(null);
+  // Real period data (14 Dec 2026): visitor history + new users.
+  const [history, setHistory] = useState<VisitorDay[] | null>(null);
+  const [newUsers, setNewUsers] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,6 +76,21 @@ export default function AdminAnalyticsPage() {
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    const days = period === '30d' ? 30 : period === '3m' ? 90 : 365;
+    void (async () => {
+      try {
+        const db = requireDb();
+        const [h, n] = await Promise.all([getVisitorHistory(db, days), getNewUsersCount(db, days)]);
+        if (!cancelled) { setHistory(h); setNewUsers(n); }
+      } catch {
+        if (!cancelled) { setHistory(null); setNewUsers(null); }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [period]);
+
   const periodLabel =
     period === '30d'
       ? t({ bn: '৩০ দিন', en: 'Last 30 Days' })
@@ -100,8 +120,8 @@ export default function AdminAnalyticsPage() {
       </div>
       <p className="ev-admin-note">
         {t({
-          bn: `সময়ভিত্তিক ভাগ (${periodLabel}) এখনো তৈরি হয়নি — নিচে সব সময়ের আসল মোট দেখানো হচ্ছে। সাফল্যের হার দেখানো হয়নি, কারণ ফলাফলের তথ্য এখনো জমা হয়নি।`,
-          en: `A per-period breakdown (${periodLabel}) is not built yet — the real all-time totals are shown below. No success rate is shown, because no result data has been collected yet.`,
+          bn: `${periodLabel}: নিচের দর্শক-ধারা ও নতুন ব্যবহারকারী এই সময়ের আসল তথ্য (দর্শক গণনা ২৯ নভেম্বর ২০২৬ থেকে, তাই আগের সময়ের তথ্য নেই)। মোট সংখ্যাগুলো সব সময়ের। সাফল্যের হার দেখানো হয়নি, কারণ ফলাফলের তথ্য এখনো জমা হয়নি।`,
+          en: `${periodLabel}: the visitor trend and new users below are real data for this period (visitor counting started 29 Nov 2026, so earlier days have no data). Totals are all-time. No success rate is shown, because no result data has been collected yet.`,
         })}
       </p>
 
@@ -164,20 +184,50 @@ export default function AdminAnalyticsPage() {
         />
       </div>
 
-      <CeoSectionHead bn="ব্যবহারকারী বৃদ্ধি" en="User Growth" />
-      <CeoEmpty
-        bn="সময়ের সাথে ব্যবহারকারী বৃদ্ধির তথ্য এখনো জমা হয়নি।"
-        en="No user-growth-over-time data has been collected yet."
-        nextBn="ব্যবহারকারী বাড়লে এখানে আসল মাসিক সংখ্যা দেখা যাবে।"
-        nextEn="Real monthly numbers will appear here as users grow."
-      />
+      <CeoSectionHead bn="দর্শক ধারা ও নতুন ব্যবহারকারী" en="Visitor Trend & New Users" />
+      {history === null ? (
+        <CeoEmpty
+          bn="দর্শকের ইতিহাস লোড করা যায়নি।"
+          en="Visitor history could not be loaded."
+          nextBn="পরে আবার চেষ্টা করুন — ভুয়া সংখ্যা দেখানো হয় না।"
+          nextEn="Try again later — no fake numbers are shown."
+        />
+      ) : history.length === 0 ? (
+        <CeoEmpty
+          bn="এই সময়ে দর্শকের তথ্য নেই।"
+          en="No visitor data in this period."
+          nextBn="দর্শক গণনা ২৯ নভেম্বর ২০২৬ থেকে শুরু।"
+          nextEn="Visitor counting started 29 Nov 2026."
+        />
+      ) : (
+        <div className="ev-ceo-card" style={{ padding: 16 }}>
+          <p className="ev-admin-note" style={{ marginTop: 0 }}>
+            {t({
+              bn: `${periodLabel}: মোট দর্শক ${formatBnNumber(history.reduce((a, d) => a + d.visitors, 0))} জন (${formatBnNumber(history.length)} দিনের তথ্য), নতুন ব্যবহারকারী ${newUsers === null ? '—' : formatBnNumber(newUsers)} জন।`,
+              en: `${periodLabel}: ${history.reduce((a, d) => a + d.visitors, 0)} visitors over ${history.length} recorded days, ${newUsers === null ? '—' : newUsers} new users.`,
+            })}
+          </p>
+          {history.slice(-14).map((d) => {
+            const max = Math.max(...history.map((x) => x.visitors), 1);
+            return (
+              <div key={d.date} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, marginBottom: 4 }}>
+                <span style={{ width: 82, flexShrink: 0 }}>{d.date}</span>
+                <span style={{ flex: 1, background: 'var(--surface-muted, #EEF2F0)', borderRadius: 4, height: 12 }}>
+                  <span style={{ display: 'block', height: 12, borderRadius: 4, background: '#12766E', width: `${Math.max(2, (d.visitors / max) * 100)}%` }} />
+                </span>
+                <span style={{ width: 56, textAlign: 'right' }}>{lang === 'bn' ? formatBnNumber(d.visitors) : d.visitors}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <CeoSectionHead bn="সেরা বিভাগ" en="Top Performing Sections" />
       <EmptyAdminBox
-        bn="কোন বিভাগ কত দেখা হয়েছে, তার তথ্য এখনো জমা হয়নি।"
-        en="No view data has been collected for any section yet."
-        nextBn="দেখার সংখ্যা গোনা শুরু হলে এখানে আসল তালিকা দেখা যাবে।"
-        nextEn="The real ranking will appear here once views are tracked."
+        bn="বিভাগভিত্তিক দেখা গোনা এখনো চালু হয়নি — প্রতিটি পেজ দেখায় Firestore-এ লিখলে ফ্রি কোটা দ্রুত শেষ হবে।"
+        en="Section-view tracking is not enabled — writing to Firestore on every page view would burn the free quota."
+        nextBn="চালু করতে Firestore rules বদল ও মালিকের অনুমতি লাগবে; ততদিন ভুয়া তালিকা দেখানো হয় না।"
+        nextEn="Enabling it needs a Firestore rules change and owner approval; until then no fake ranking is shown."
       />
     </div>
   );

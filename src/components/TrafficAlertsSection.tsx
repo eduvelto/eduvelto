@@ -97,11 +97,19 @@ function metricRow(m: MetricStatus, lang: string): React.ReactNode {
         : String(m.quota);
   const percent = m.percent === null ? '—' : `${m.percent.toFixed(1)}%`;
   const source =
-    m.source === 'console-only'
+    m.used === null
       ? lang === 'bn'
         ? 'কনসোলেই দেখতে হবে'
         : 'console check needed'
-      : m.key === 'uniqueVisitors'
+      : m.source === 'estimate'
+        ? m.key === 'firestoreWrites'
+          ? lang === 'bn'
+            ? 'জানা সর্বনিম্ন (দর্শক = লেখা)'
+            : 'known minimum (visitors = writes)'
+          : lang === 'bn'
+            ? 'জানা সর্বনিম্ন (এই ব্রাউজার)'
+            : 'known minimum (this browser)'
+        : m.key === 'uniqueVisitors'
         ? lang === 'bn'
           ? 'অ্যাপে মাপা (সাইটজুড়ে)'
           : 'app-measured (site-wide)'
@@ -117,7 +125,7 @@ function metricRow(m: MetricStatus, lang: string): React.ReactNode {
       <td style={levelStyle(m.level)}>{lang === 'bn' ? level.bn : level.en}</td>
       <td style={{ fontSize: 13, color: 'var(--muted)' }}>
         {source}
-        {m.source === 'console-only' ? ` — ${m.consolePath}` : ''}
+        {m.used === null ? ` — ${m.consolePath}` : ''}
       </td>
     </tr>
   );

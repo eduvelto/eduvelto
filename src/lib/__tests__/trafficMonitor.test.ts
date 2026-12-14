@@ -105,7 +105,7 @@ describe('evaluateTrafficSnapshot', () => {
       uniqueVisitors: 120,
       concurrentUsersEst: 1,
     });
-    expect(ev.overallLevel).toBe('watch'); // reads at 72%
+    expect(ev.overallLevel).toBe('watch'); // known-minimum reads at 72%
     expect(ev.metrics.find((m) => m.key === 'aiProxyRequests')?.level).toBe('unknown');
     expect(ev.metrics.find((m) => m.key === 'firestoreStorage')?.level).toBe('unknown');
     expect(ev.metrics.find((m) => m.key === 'uniqueVisitors')?.used).toBe(120);
@@ -115,15 +115,30 @@ describe('evaluateTrafficSnapshot', () => {
     expect(ev.measuredKeys).toContain('firestoreReads');
   });
 
-  it('is unknown when nothing measurable has a quota number', () => {
+  it('is unknown (never fake 0% OK) when local counters recorded nothing', () => {
     const ev = evaluateTrafficSnapshot({
       localUsage: { date: '2026-11-30', firestoreReads: 0, firestoreWrites: 0, firestoreDeletes: 0 },
       uniqueVisitors: null,
       concurrentUsersEst: null,
     });
-    expect(ev.overallLevel).toBe('ok');
+    expect(ev.overallLevel).toBe('unknown');
+    expect(ev.metrics.find((m) => m.key === 'firestoreReads')?.used).toBeNull();
+    expect(ev.metrics.find((m) => m.key === 'firestoreReads')?.percent).toBeNull();
     expect(ev.activeAlerts).toEqual([]);
     expect(ev.degradation.level).toBe('ok');
+  });
+
+  it('writes known minimum equals counted visitors (451 visitors != 0 writes)', () => {
+    const ev = evaluateTrafficSnapshot({
+      localUsage: { date: '2026-12-14', firestoreReads: 0, firestoreWrites: 0, firestoreDeletes: 0 },
+      uniqueVisitors: 451,
+      concurrentUsersEst: 3,
+    });
+    const writes = ev.metrics.find((m) => m.key === 'firestoreWrites');
+    expect(writes?.used).toBe(451);
+    expect(writes?.percent).toBeCloseTo(2.255);
+    expect(ev.metrics.find((m) => m.key === 'firestoreReads')?.used).toBeNull();
+    expect(ev.overallLevel).toBe('unknown'); // true total still console-only
   });
 });
 

@@ -24,13 +24,20 @@
 // broadcast reports "yesterday" in the owner's timezone.
 
 import {
+  collection,
   doc,
+  documentId,
   getDoc,
+  getDocs,
   increment,
+  limit,
+  orderBy,
+  query,
   serverTimestamp,
   setDoc,
   type Firestore,
 } from 'firebase/firestore';
+import { recordReads, recordWrites } from './usage';
 import { db } from '../firebase';
 
 export const DAILY_STATS_COLLECTION = 'dailyStats';
@@ -103,6 +110,7 @@ export async function recordDailyVisit(
       { uniqueVisitors: increment(1), updatedAt: serverTimestamp() },
       { merge: true },
     );
+    recordWrites(1); // this browser's known-minimum counter (usage.ts)
   } catch {
     return { counted: false, reason: 'unavailable' };
   }
@@ -126,6 +134,7 @@ export async function getDailyUniqueVisitors(
   if (!firestoreDb) return null;
   try {
     const snap = await getDoc(doc(firestoreDb, DAILY_STATS_COLLECTION, dateKey));
+    recordReads(1);
     if (!snap.exists()) return null;
     const n = snap.data()?.uniqueVisitors;
     return typeof n === 'number' ? n : null;
@@ -146,4 +155,28 @@ export async function getTodayUniqueVisitors(
   now: Date = new Date(),
 ): Promise<number | null> {
   return getDailyUniqueVisitors(dhakaDateKey(now), firestoreDb);
+}
+
+export interface VisitorDay { date: string; visitors: number }
+
+/** Real visitor history for Admin Analytics (14 Dec 2026): the last
+ *  `days` dailyStats docs, oldest first. Admin-only list (rules);
+ *  reads = docs returned (data starts 29 Nov 2026, so early periods
+ *  are partial and the UI must say so). Null on failure — never []. */
+export async function getVisitorHistory(
+  firestoreDb: Firestore | null = db,
+  days = 30,
+): Promise<VisitorDay[] | null> {
+  if (!firestoreDb) return null;
+  try {
+    const snap = await getDocs(
+      query(collection(firestoreDb, DAILY_STATS_COLLECTION), orderBy(documentId(), 'desc'), limit(days)),
+    );
+    recordReads(snap.docs.length);
+    return snap.docs
+      .map((d) => ({ date: d.id, visitors: typeof d.data()?.uniqueVisitors === 'number' ? d.data().uniqueVisitors : 0 }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  } catch {
+    return null;
+  }
 }
