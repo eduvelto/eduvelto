@@ -1496,6 +1496,14 @@ export default function App() {
         <Route path="news/stipendium-hungaricum-scholarship-2027-bangladesh" element={<NewsArticlePage slug="stipendium-hungaricum-scholarship-2027-bangladesh" />} />
         <Route path="news/queen-elizabeth-commonwealth-scholarships-2027" element={<NewsArticlePage slug="queen-elizabeth-commonwealth-scholarships-2027" />} />
         <Route path="news/american-university-emerging-global-leader-scholarship-2027" element={<NewsArticlePage slug="american-university-emerging-global-leader-scholarship-2027" />} />
+        <Route path="news/mopga-fellowship-france-deadline-15-december-2026" element={<NewsArticlePage slug="mopga-fellowship-france-deadline-15-december-2026" />} />
+        <Route path="news/university-of-sydney-rtp-scholarships-deadline-18-december-2026" element={<NewsArticlePage slug="university-of-sydney-rtp-scholarships-deadline-18-december-2026" />} />
+        <Route path="news/kth-scholarship-sweden-2027" element={<NewsArticlePage slug="kth-scholarship-sweden-2027" />} />
+        <Route path="news/ku-leuven-inspiring-outstanding-scholarship-2027" element={<NewsArticlePage slug="ku-leuven-inspiring-outstanding-scholarship-2027" />} />
+        <Route path="news/unsw-international-scholarships-term-2-2027" element={<NewsArticlePage slug="unsw-international-scholarships-term-2-2027" />} />
+        <Route path="news/bitac-recruitment-69-posts-2026" element={<NewsArticlePage slug="bitac-recruitment-69-posts-2026" />} />
+        <Route path="news/dc-office-shariatpur-recruitment-26-posts-2026" element={<NewsArticlePage slug="dc-office-shariatpur-recruitment-26-posts-2026" />} />
+        <Route path="news/bangladesh-admission-deadlines-15-december-2026" element={<NewsArticlePage slug="bangladesh-admission-deadlines-15-december-2026" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
         <Route path="services" element={<ServicesHubPage />} />

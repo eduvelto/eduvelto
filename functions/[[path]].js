@@ -326,6 +326,14 @@ const NEWS_SLUGS = new Set([
   'stipendium-hungaricum-scholarship-2027-bangladesh',
   'queen-elizabeth-commonwealth-scholarships-2027',
   'american-university-emerging-global-leader-scholarship-2027',
+  'mopga-fellowship-france-deadline-15-december-2026',
+  'university-of-sydney-rtp-scholarships-deadline-18-december-2026',
+  'kth-scholarship-sweden-2027',
+  'ku-leuven-inspiring-outstanding-scholarship-2027',
+  'unsw-international-scholarships-term-2-2027',
+  'bitac-recruitment-69-posts-2026',
+  'dc-office-shariatpur-recruitment-26-posts-2026',
+  'bangladesh-admission-deadlines-15-december-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
