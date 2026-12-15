@@ -1,0 +1,37 @@
+[
+  {
+    "bn": "তুমি কোন পথে যাচ্ছ?",
+    "checkedAt": "2026-12-15",
+    "ex": "Whereby goest thou?",
+    "status": "ai-translated",
+    "w": "whereby"
+  },
+  {
+    "bn": "সারা জীবন তুমি কোথায় ছিলে?",
+    "checkedAt": "2026-12-15",
+    "ex": "Wherever have you been all my life?",
+    "status": "ai-translated",
+    "w": "wherever"
+  },
+  {
+    "bn": "তোমার অপেক্ষা করার সময় এক কাপ চা খাও।",
+    "checkedAt": "2026-12-15",
+    "ex": "Whilst you wait, have a cup of tea.",
+    "status": "ai-translated",
+    "w": "whilst"
+  },
+  {
+    "bn": "সে অনেক দেশে ঘুরে বেড়িয়েছে।",
+    "checkedAt": "2026-12-15",
+    "ex": "wandered wide through many lands",
+    "status": "ai-translated",
+    "w": "widely"
+  },
+  {
+    "bn": "গতকাল বৃষ্টি হয়েছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "It rained yesterday.",
+    "status": "ai-translated",
+    "w": "yesterday"
+  }
+]
