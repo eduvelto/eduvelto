@@ -25,6 +25,12 @@ import { pathToFileURL } from 'node:url';
 /** Cloudflare Pages maximum size for a single site asset, in bytes. */
 export const PAGES_MAX_ASSET_BYTES = 25 * 1024 * 1024;
 
+/** Cloudflare Pages maximum files in one deployment (free plan).
+ *  Crossed silently on 14 Dec 2026 (dictionary complete words
+ *  pushed dist past 20,000): every build failed validation and
+ *  production stayed stale for ~16 batches. Fail loudly here. */
+export const PAGES_MAX_FILES = 20000;
+
 /**
  * Walk `dir` recursively and return every file over `limitBytes`,
  * largest first: [{ path, size }]. `path` is relative to `dir`.
@@ -112,6 +118,12 @@ if (isMain) {
         }
         console.error(
           'Move oversized assets to R2 (or exclude them from the build) — Pages will reject this deployment.',
+        );
+        process.exitCode = 1;
+      } else if (result.total > PAGES_MAX_FILES) {
+        console.error(
+          `check-dist-size: FAILED — ${result.total} files in ${dir} exceeds the Cloudflare Pages ${PAGES_MAX_FILES}-file deployment limit. ` +
+            'Pages will reject this deployment; reduce prerendered/generated files.',
         );
         process.exitCode = 1;
       } else {

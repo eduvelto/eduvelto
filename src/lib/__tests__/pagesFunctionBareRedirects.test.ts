@@ -4,7 +4,7 @@
 // isKnownRoute itself is untouched (bare paths stay "unknown" to the
 // matcher — the redirect fires first).
 import { describe, expect, it } from 'vitest';
-import { isKnownRoute, onRequest } from '../../../functions/[[path]].js';
+import { __resetDictionaryCacheForTests, isKnownRoute, onRequest } from '../../../functions/[[path]].js';
 import { PRACTICE_GROUPS } from '../practiceGroupSeo';
 
 function mockContext(url: string) {
@@ -532,5 +532,70 @@ describe('/dictionary/vocabulary tab moved to /dictionary/my-vocabulary (F2, 8 D
   it('the new tab route is a known route', () => {
     expect(isKnownRoute('/bn/dictionary/my-vocabulary')).toBe(true);
     expect(isKnownRoute('/en/dictionary/my-vocabulary')).toBe(true);
+  });
+});
+
+describe('dictionary word pages served by the Function (15 Dec 2026, 20k file limit)', () => {
+  const DATA = {
+    infection: ['infection', 'n', 'the spread of a disease', 'সংক্রমণ; সংক্রামণ', 'The infection spread quickly.', '/ɪnˈfekʃn/', 0],
+    color: ['color', 'n', 'the appearance of things', 'রং', 'Red is a color.', '/ˈkʌlər/', 1],
+  };
+  const SHELL =
+    '<!doctype html>\n<html lang="bn">\n  <head>\n    <!--DICT_HEAD-->\n  </head>\n  <body>\n    <div id="root">\n<!--DICT_BODY-->\n    </div>\n    <script type="module" src="/assets/index.js"></script>\n  </body>\n</html>';
+  function dictContext(url: string) {
+    return {
+      request: { url, headers: { get: () => '' }, cf: {} },
+      env: {
+        ASSETS: {
+          fetch: async (u: URL) => {
+            const p = String(u);
+            if (p.endsWith('/dictionary-words.json')) return Response.json(DATA);
+            if (p.endsWith('/dictionary-shell.html')) return new Response(SHELL, { status: 200 });
+            if (p.endsWith('/index.html')) return new Response('<html>shell</html>', { status: 200 });
+            return new Response('not found', { status: 404 });
+          },
+        },
+      },
+    } as any;
+  }
+
+  it('en complete word: 200, query-matching title, canonical, hreflang, DefinedTerm, visible meaning', async () => {
+    __resetDictionaryCacheForTests();
+    const res = await onRequest(dictContext('https://eduvelto.com/en/dictionary/infection'));
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<html lang="en"');
+    expect(html).toContain('<title>infection Meaning in Bengali (সংক্রমণ) | Eduvelto</title>');
+    expect(html).toContain('<link rel="canonical" href="https://eduvelto.com/en/dictionary/infection" />');
+    expect(html).toContain('hreflang="x-default" href="https://eduvelto.com/bn/dictionary/infection"');
+    expect(html).toContain('"@type":"DefinedTerm"');
+    expect(html).toContain('Bengali meaning: সংক্রমণ; সংক্রামণ');
+    expect(html).not.toContain('noindex');
+    expect(html).not.toContain('DICT_HEAD');
+  });
+
+  it('bn thin word: 200 with robots noindex and no DefinedTerm', async () => {
+    __resetDictionaryCacheForTests();
+    const res = await onRequest(dictContext('https://eduvelto.com/bn/dictionary/color'));
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).not.toContain('DefinedTerm');
+    expect(html).toContain('বাংলা অর্থ: রং');
+  });
+
+  it('unknown word slug is a real 404', async () => {
+    __resetDictionaryCacheForTests();
+    const res = await onRequest(dictContext('https://eduvelto.com/en/dictionary/notawordxyz'));
+    expect(res.status).toBe(404);
+    expect(res.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+
+  it('dictionary tabs are not treated as words', async () => {
+    __resetDictionaryCacheForTests();
+    const res = await onRequest(dictContext('https://eduvelto.com/en/dictionary/translator'));
+    // Prerender lookup misses in this mock, so the SPA shell serves —
+    // the point is it is not a dictionary-word 404.
+    expect(res.status).toBe(200);
   });
 });

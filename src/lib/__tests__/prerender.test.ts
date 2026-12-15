@@ -17,6 +17,8 @@ import {
   buildBookHead,
   buildBookSummary,
   buildBookSummaryHtml,
+  buildDictionaryShell,
+  buildDictionaryWordsData,
   buildHubLinksHtml,
   buildClassIndexPayload,
   buildClassLevelCounts,
@@ -371,6 +373,31 @@ describe('buildHubLinksHtml (12 Dec 2026 SEO audit)', () => {
   it('non-hub pages get no link block', () => {
     expect(buildHubLinksHtml('/tools/pdf-merger', 'bn')).toBeUndefined();
     expect(buildHubLinksHtml('/', 'bn')).toBeUndefined();
+  });
+});
+
+describe('dictionary Function-serving data + shell (15 Dec 2026, 20k file limit)', () => {
+  it('buildDictionaryWordsData keys by slug with the thin flag', () => {
+    const data = buildDictionaryWordsData(
+      [
+        { w: 'infection', pos: 'n', def: 'spread of disease', bn: 'সংক্রমণ', ex: 'It spread.', ipa: '/x/' },
+        { w: 'ice cream', pos: 'n', def: 'frozen dessert', bn: 'আইসক্রিম', ex: '', ipa: '' },
+      ],
+      new Set(['ice-cream']),
+    );
+    expect(data.infection).toEqual(['infection', 'n', 'spread of disease', 'সংক্রমণ', 'It spread.', '/x/', 0]);
+    expect(data['ice-cream'][6]).toBe(1);
+  });
+
+  it('buildDictionaryShell strips home SEO and leaves both markers', () => {
+    const template =
+      '<!doctype html>\n<html lang="bn">\n  <head>\n    <title>Home</title>\n    <link rel="canonical" href="https://eduvelto.com/" />\n  </head>\n  <body>\n    <div id="root">loader</div>\n    <script>var x = 1;</script>\n    <script type="module" src="/assets/index.js"></script>\n  </body>\n</html>';
+    const shell = buildDictionaryShell(template);
+    expect(shell).toContain('<!--DICT_HEAD-->');
+    expect(shell).toContain('<!--DICT_BODY-->');
+    expect(shell).not.toContain('<title>Home</title>');
+    expect(shell).not.toContain('rel="canonical"');
+    expect(shell).toContain('/assets/index.js');
   });
 });
 

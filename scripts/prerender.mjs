@@ -2253,6 +2253,76 @@ export function stripShellSeo(headInner) {
     .replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, '');
 }
 
+/** Dictionary word pages are served by the Pages Function, not as
+ *  prerendered files (15 Dec 2026): complete words passed ~6,100, so
+ *  bn+en word HTML alone was 12,244 files and dist crossed
+ *  Cloudflare Pages' 20,000-file deployment limit — every build
+ *  from dictionary batch 207 on failed validation and production
+ *  silently stayed on batch 206. The prerender now writes ONE
+ *  dist/dictionary-words.json (slug -> [word, pos, def, bn, example,
+ *  ipa, thinFlag]) plus ONE dist/dictionary-shell.html with
+ *  <!--DICT_HEAD--> / <!--DICT_BODY--> markers; functions/[[path]].js
+ *  injects the same title/meta/canonical/hreflang/JSON-LD the SSR
+ *  helmet produced, plus a visible meaning block, per request.
+ *  Sitemap membership is unchanged (complete words only). */
+export function dictionarySlugOf(word) {
+  return String(word ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function buildDictionaryWordsData(words, thinSlugs) {
+  const data = {};
+  for (const entry of words) {
+    const slug = dictionarySlugOf(entry.w);
+    if (!slug || data[slug]) continue;
+    data[slug] = [
+      String(entry.w ?? ''),
+      String(entry.pos ?? ''),
+      String(entry.def ?? ''),
+      String(entry.bn ?? ''),
+      String(entry.ex ?? ''),
+      String(entry.ipa ?? ''),
+      thinSlugs.has(slug) ? 1 : 0,
+    ];
+  }
+  return data;
+}
+
+/** The dictionary shell: the pristine vite template with its static
+ *  home SEO stripped and markers where the Function injects the
+ *  per-word head + body. The first-paint loader inside #root is
+ *  replaced by the body marker (React replaces #root on boot, as
+ *  with every prerendered page). */
+export function buildDictionaryShell(template) {
+  const headStart = template.indexOf('<head>');
+  const headEnd = template.indexOf('</head>');
+  const rootMarker = '<div id="root">';
+  const rootStart = template.indexOf(rootMarker);
+  const rootCloseMarker = '</div>\n    <script>';
+  const rootClose = template.indexOf(rootCloseMarker, rootStart);
+  if (headStart === -1 || headEnd === -1 || rootStart === -1 || rootClose === -1) {
+    throw new Error('dictionary shell: template shape changed');
+  }
+  const headInner = stripShellSeo(template.slice(headStart + '<head>'.length, headEnd));
+  let out =
+    template.slice(0, headStart + '<head>'.length) +
+    headInner +
+    '\n    <!--DICT_HEAD-->\n  ' +
+    template.slice(headEnd);
+  const outRootStart = out.indexOf(rootMarker);
+  const outRootClose = out.indexOf(rootCloseMarker, outRootStart);
+  out =
+    out.slice(0, outRootStart + rootMarker.length) +
+    '\n<!--DICT_BODY-->\n    ' +
+    out.slice(outRootClose);
+  return out;
+}
+
 function writeFile(outDir, relPath, content) {
   const full = join(outDir, relPath);
   mkdirSync(dirname(full), { recursive: true });
@@ -2492,6 +2562,7 @@ async function main() {
   // its pages by adding its file to this list — no prerender-list
   // edit per word.
   let dictionaryWordPaths = [];
+  let dictionaryWordEntries = [];
   let thinDictionarySlugs = new Set();
   try {
     const wordsJson = [
@@ -2503,15 +2574,17 @@ async function main() {
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-06.json'), 'utf8')),
     ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
+    dictionaryWordEntries = wordsJson.slice(0, DICTIONARY_PRERENDER_LIMIT);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);
     thinDictionarySlugs = getThinDictionarySlugs(readFileSync(join(root, 'src/lib/dictionaryThinWords.ts'), 'utf8'));
     const completeCount = dictionaryWordPaths.filter((p) => !thinDictionarySlugs.has(p.slice('/dictionary/'.length))).length;
-    console.log(`Dictionary prerender: ${completeCount} complete word pages rendered, ${dictionaryWordPaths.length - completeCount} thin word pages not in sitemap (client-rendered, noindex)`);
+    console.log(`Dictionary: ${completeCount} complete word pages in sitemap (Function-served, 15 Dec 2026), ${dictionaryWordPaths.length - completeCount} thin word pages not in sitemap (noindex)`);
   } catch (err) {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
 
   const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths];
+  const dictionaryWordPathSet = new Set(dictionaryWordPaths);
   const slice = parseSlice(process.env.PRERENDER_SLICE);
   const inSlice = (i) => !slice || i % slice.of === slice.at;
   if (slice) console.log(`Prerender slice ${slice.at}/${slice.of} (memory workaround — sitemap still written in full)`);
@@ -2629,7 +2702,12 @@ async function main() {
     // not be submitted).
     const isThinDictionaryPath =
       barePath.startsWith('/dictionary/') && thinDictionarySlugs.has(barePath.slice('/dictionary/'.length));
-    if (inSlice(si) && !isThinDictionaryPath) {
+    // 15 Dec 2026: NO dictionary word page is rendered to a file —
+    // the Pages Function serves them from dictionary-words.json
+    // (20,000-file deployment limit, see buildDictionaryWordsData).
+    // Sitemap handling below is unchanged.
+    const isDictionaryWordPath = dictionaryWordPathSet.has(barePath);
+    if (inSlice(si) && !isThinDictionaryPath && !isDictionaryWordPath) {
       for (const lang of langs) {
         const url = withLangPrefix(barePath, lang);
         // Phase 2b: hub payloads. /books + /library carry page 1 (50
@@ -2742,6 +2820,15 @@ async function main() {
   };
   writeFile(distDir, 'book-search-index.json', `${JSON.stringify(searchIndex)}\n`);
   console.log(`Book search index: ${searchIndex.count} entries -> dist/book-search-index.json`);
+
+  // --- dictionary word data + shell (15 Dec 2026) ---
+  // One JSON + one shell replace ~12k prerendered word files; the
+  // Pages Function injects head/body per word. Written in full by
+  // every slice run, like the sitemap.
+  const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, thinDictionarySlugs);
+  writeFile(distDir, 'dictionary-words.json', `${JSON.stringify(dictionaryData)}\n`);
+  writeFile(distDir, 'dictionary-shell.html', buildDictionaryShell(template));
+  console.log(`Dictionary data: ${Object.keys(dictionaryData).length} words -> dist/dictionary-words.json + dictionary-shell.html`);
 
   console.log(`Rendered pages: ${rendered} (${staticPaths.length} static paths (${phasedStatic} phased x 8 langs, rest x 2 langs) + ${books.length} books x 2 langs)`);
   console.log(`Sitemap URLs: ${sitemapUrls.length} locs (${phasedStatic} phased rendered x 8 langs; sitemap alternates limited to indexable locales, 5 Dec 2026)`);

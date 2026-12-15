@@ -601,6 +601,168 @@ export function isKnownRoute(cleanPath) {
   return isKnownBare(segs);
 }
 
+// Dictionary word pages (15 Dec 2026): complete words passed ~6,100,
+// so bn+en prerendered word HTML alone was 12,244 files and dist
+// crossed Cloudflare Pages' 20,000-file deployment limit — every
+// build from dictionary batch 207 on failed validation and
+// production silently stayed on batch 206. Word pages are now
+// served here from ONE dist/dictionary-words.json + ONE
+// dist/dictionary-shell.html (both written by scripts/prerender.mjs):
+// the head below mirrors src/lib/seo.ts's /dictionary/:word branch
+// (title/description formulas, canonical, hreflang bn/en/x-default,
+// DefinedTerm for complete words, noindex for thin words) and the
+// body carries the real meaning/definition/example as visible text.
+// Unknown slugs get a real 404. Any data/shell fetch failure falls
+// back to the SPA shell (200) — this branch must never 500 a word
+// page that worked before.
+const DICTIONARY_TABS = new Set([
+  'translator', 'pronunciation', 'explorer', 'synonyms', 'idioms',
+  'academic-dictionary', 'my-vocabulary', 'my-history',
+  'word-of-the-day', 'voice-search', 'specialized-dictionaries',
+  'submit-word',
+]);
+let dictionaryCache = null;
+export function __resetDictionaryCacheForTests() {
+  dictionaryCache = null;
+}
+async function loadDictionaryAssets(context, url) {
+  if (!dictionaryCache) {
+    dictionaryCache = (async () => {
+      const [dataRes, shellRes] = await Promise.all([
+        context.env.ASSETS.fetch(new URL('/dictionary-words.json', url)),
+        context.env.ASSETS.fetch(new URL('/dictionary-shell.html', url)),
+      ]);
+      if (!dataRes.ok || !shellRes.ok) throw new Error('dictionary assets missing');
+      const data = await dataRes.json();
+      const shell = await shellRes.text();
+      if (!shell.includes('<!--DICT_HEAD-->') || !shell.includes('<!--DICT_BODY-->')) {
+        throw new Error('dictionary shell markers missing');
+      }
+      return { data, shell };
+    })();
+    // A failed load must not poison the isolate for its lifetime.
+    dictionaryCache.catch(() => { dictionaryCache = null; });
+  }
+  return dictionaryCache;
+}
+const escapeHtml = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const DICT_ORG_JSON_LD = {
+  '@context': 'https://schema.org', '@type': 'Organization',
+  '@id': 'https://eduvelto.com#organization', name: 'Eduvelto',
+  alternateName: 'এডুভেল্টো', url: 'https://eduvelto.com',
+  logo: 'https://eduvelto.com/logo.png', slogan: 'Learn • Grow • Achieve',
+  description: 'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
+  foundingDate: '2026',
+  foundingLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'BD', addressLocality: "Cox's Bazar" } },
+  founder: { '@type': 'Person', '@id': 'https://eduvelto.com/founder#person', name: 'Ali Hasan Mohammed Mizan', jobTitle: 'Founder & CEO' },
+  areaServed: { '@type': 'Country', name: 'Bangladesh' },
+  knowsAbout: ['Free education in Bangladesh', 'BCS preparation', 'Bank job preparation', 'Primary teacher recruitment preparation', 'NTRCA teacher registration preparation', 'National University admission preparation'],
+  sameAs: ['https://www.youtube.com/@EduveltoBD', 'https://www.linkedin.com/company/eduvelto', 'https://www.facebook.com/EduveltoBD'],
+};
+const DICT_WEBSITE_JSON_LD = {
+  '@context': 'https://schema.org', '@type': 'WebSite',
+  '@id': 'https://eduvelto.com#website', name: 'Eduvelto',
+  alternateName: 'এডুভেল্টো', url: 'https://eduvelto.com',
+  description: 'A Smarter World of Learning — a free digital education platform from Bangladesh.',
+  inLanguage: ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'],
+  publisher: { '@id': 'https://eduvelto.com#organization' },
+};
+export function buildDictionaryWordPage(shell, lang, slug, entry) {
+  const [word, pos, def, bn, example, ipa, thinFlag] = entry;
+  const thin = thinFlag === 1;
+  const bnSense = (bn.split(/[;,]/)[0] || '').trim().replace(/[।.]+$/, '').trim() || null;
+  const canonical = `https://eduvelto.com/${lang}/dictionary/${slug}`;
+  let title;
+  let description;
+  if (lang === 'bn') {
+    title = `${slug} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`;
+    const withBn = bnSense
+      ? `${slug} শব্দের বাংলা অর্থ: ${bnSense}। সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`
+      : null;
+    description = withBn && withBn.length <= 160
+      ? withBn
+      : `${slug} শব্দের বাংলা অর্থ, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`;
+  } else {
+    const titleWithBn = bnSense ? `${slug} Meaning in Bengali (${bnSense}) | Eduvelto` : null;
+    title = titleWithBn && titleWithBn.length <= 60 ? titleWithBn : `${slug} Meaning in Bengali | Eduvelto`;
+    const descWithBn = bnSense
+      ? `Meaning of "${slug}" in Bengali (Bangla): ${bnSense} — definition, example sentence and pronunciation. Free Eduvelto Dictionary.`
+      : null;
+    description = descWithBn && descWithBn.length <= 160
+      ? descWithBn
+      : `Meaning of "${slug}" in Bengali (Bangla), with definition, example sentence and pronunciation — free Eduvelto Dictionary.`;
+  }
+  const jsonLd = [
+    DICT_ORG_JSON_LD,
+    DICT_WEBSITE_JSON_LD,
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage',
+      '@id': `${canonical}#webpage`, url: canonical, name: title,
+      description, inLanguage: [lang],
+      isPartOf: { '@id': 'https://eduvelto.com#website' },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: lang === 'bn' ? 'হোম' : 'Home', item: `https://eduvelto.com/${lang}/` },
+        { '@type': 'ListItem', position: 2, name: lang === 'bn' ? 'অভিধান' : 'Dictionary', item: `https://eduvelto.com/${lang}/dictionary` },
+        { '@type': 'ListItem', position: 3, name: slug, item: canonical },
+      ],
+    },
+  ];
+  if (!thin) {
+    jsonLd.push({
+      '@context': 'https://schema.org', '@type': 'DefinedTerm',
+      '@id': `${canonical}#term`, name: slug, description,
+      inLanguage: lang, url: canonical,
+      inDefinedTermSet: {
+        '@type': 'DefinedTermSet',
+        name: lang === 'bn' ? 'Eduvelto অভিধান' : 'Eduvelto Dictionary',
+        url: `https://eduvelto.com/${lang}/dictionary`,
+      },
+    });
+  }
+  const head = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    thin ? '<meta name="robots" content="noindex" />' : '',
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
+    `<link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/${slug}" />`,
+    `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="Eduvelto" />',
+    `<meta property="og:locale" content="${lang === 'bn' ? 'bn_BD' : 'en_US'}" />`,
+    `<meta property="og:locale:alternate" content="${lang === 'bn' ? 'en_US' : 'bn_BD'}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
+    '<meta property="og:image" content="https://eduvelto.com/og-image.jpg" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    '<meta name="twitter:image" content="https://eduvelto.com/og-image.jpg" />',
+    ...jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`),
+  ].filter(Boolean).join('\n    ');
+  const body = [
+    '<main>',
+    `<h1>${escapeHtml(word)}${lang === 'bn' ? ' — বাংলা অর্থ' : ' Meaning in Bengali'}</h1>`,
+    bn ? `<p>${lang === 'bn' ? 'বাংলা অর্থ' : 'Bengali meaning'}: ${escapeHtml(bn)}</p>` : '',
+    pos || ipa ? `<p>${escapeHtml([pos, ipa].filter(Boolean).join(' · '))}</p>` : '',
+    def ? `<p>${escapeHtml(def)}</p>` : '',
+    example ? `<p>${lang === 'bn' ? 'উদাহরণ' : 'Example'}: ${escapeHtml(example)}</p>` : '',
+    `<p><a href="/${lang}/dictionary">${lang === 'bn' ? 'Eduvelto অভিধান' : 'Eduvelto Dictionary'}</a></p>`,
+    '</main>',
+  ].filter(Boolean).join('\n');
+  return shell
+    .replace('<html lang="bn">', `<html lang="${lang}" dir="ltr">`)
+    .replace('<!--DICT_HEAD-->', head)
+    .replace('<!--DICT_BODY-->', body);
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // Host unification FIRST, before any asset/prerender/SPA logic:
@@ -1013,6 +1175,42 @@ export async function onRequest(context) {
         'Cache-Control': 'no-store',
       },
     });
+  }
+  // Dictionary word page (15 Dec 2026) — Function-served from
+  // dictionary-words.json + dictionary-shell.html (see
+  // buildDictionaryWordPage above). Tabs keep their prerendered
+  // files below; unknown slugs 404; asset failure falls back to
+  // the SPA shell so a word page never 500s.
+  const dictMatch = cleanPath.match(/^\/(bn|en)\/dictionary\/([^/]+)$/);
+  if (dictMatch && !DICTIONARY_TABS.has(dictMatch[2])) {
+    try {
+      const { data, shell } = await loadDictionaryAssets(context, url);
+      const entry = data[dictMatch[2]];
+      if (!entry) {
+        const shellRes = await context.env.ASSETS.fetch(new URL('/index.html', url));
+        return new Response(await shellRes.text(), {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Robots-Tag': 'noindex',
+            'Cache-Control': 'no-store',
+          },
+        });
+      }
+      return new Response(buildDictionaryWordPage(shell, dictMatch[1], dictMatch[2], entry), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()',
+          'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+        },
+      });
+    } catch {
+      return context.env.ASSETS.fetch(new URL('/index.html', url));
+    }
   }
   // Prerendered page for this route (e.g. /bn/tools/weather ->
   // /bn/tools/weather/index.html) — serve it when it exists so crawlers
