@@ -57,6 +57,12 @@ describe('NuCgpaTool rendered HTML', () => {
     expect(html).toContain('মুছুন');
     expect(html).toContain('value="A+"');
     expect(html).toContain('4.00');
+    expect(html).toContain('id="cgpa-preset"');
+    expect(html).toContain('English Honours');
+    expect(html).toContain('বইয়ের নামসহ');
+    expect(html).toContain('id="cgpa-name-1"');
+    expect(html).toContain('বই / কোর্সের নাম');
+    expect(html).toContain('ফল কপি করুন');
     expect(html).not.toContain('<h1');
   });
 

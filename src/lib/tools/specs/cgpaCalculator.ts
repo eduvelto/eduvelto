@@ -121,8 +121,8 @@ export const cgpaCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট গ্রেড পয়েন্ট', en: 'Total grade points' }, value: fmt(totalPoints) },
       ],
       note: {
-        bn: '৪.০০ স্কেলের সিজিপিএ। জাতীয় বিশ্ববিদ্যালয়ের ফরম্যাটের জন্য এনইউ সিজিপিএ টুলটি ব্যবহার করুন।',
-        en: 'CGPA on the 4.00 scale. Use the NU CGPA tool for the National University format.',
+        bn: '৪.০০ স্কেলের সিজিপিএ। জাতীয় বিশ্ববিদ্যালয়ের English Honours হলে NU CGPA টুলে বর্ষ বাছুন — বইয়ের নাম, কোড ও ক্রেডিট বসে যাবে।',
+        en: 'CGPA on the 4.00 scale. For National University English Honours, pick your year in the NU CGPA tool — book names, codes and credits fill in.',
       },
       copyText: `CGPA: (${fmt(credits[0])}×${fmt(grades[0])} + ${fmt(credits[1])}×${fmt(grades[1])} + ${fmt(credits[2])}×${fmt(grades[2])}) / ${fmt(totalCredits)} = ${fmt(cgpa)}.`,
     };

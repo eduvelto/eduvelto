@@ -11,6 +11,11 @@ import {
   NU_GRADE_POINTS,
   type NuGradeLetter,
 } from '../../lib/tools/nuCgpa';
+import {
+  NU_ENGLISH_ALL_YEARS,
+  NU_ENGLISH_YEARS,
+  type NuEnglishCourse,
+} from '../../lib/tools/nuEnglishCourses';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -77,8 +82,23 @@ const GRADE_LETTERS = Object.keys(NU_GRADE_POINTS) as NuGradeLetter[];
 
 interface CourseRow {
   id: number;
+  name: string;
   grade: NuGradeLetter;
   credit: string;
+}
+
+type Preset = 'general' | 'english-1' | 'english-2' | 'english-3' | 'english-4' | 'english-all';
+
+const GENERAL_ROWS: Omit<CourseRow, 'id'>[] = [
+  { name: '', grade: 'A', credit: '3' },
+  { name: '', grade: 'A', credit: '3' },
+  { name: '', grade: 'A', credit: '3' },
+];
+
+function presetCourses(preset: Preset): NuEnglishCourse[] | null {
+  if (preset === 'general') return null;
+  if (preset === 'english-all') return NU_ENGLISH_ALL_YEARS;
+  return NU_ENGLISH_YEARS[Number(preset.slice(-1)) as 1 | 2 | 3 | 4];
 }
 
 function parseCredit(raw: string): number | null {
@@ -90,11 +110,31 @@ function parseCredit(raw: string): number | null {
 export function NuCgpaTool() {
   const { t } = useLanguage();
   const nextId = useRef(4);
-  const [rows, setRows] = useState<CourseRow[]>([
-    { id: 1, grade: 'A', credit: '3' },
-    { id: 2, grade: 'A', credit: '3' },
-    { id: 3, grade: 'A', credit: '3' },
-  ]);
+  const [preset, setPreset] = useState<Preset>('general');
+  const [copied, setCopied] = useState(false);
+  const [rows, setRows] = useState<CourseRow[]>(
+    GENERAL_ROWS.map((row, i) => ({ ...row, id: i + 1 })),
+  );
+
+  const applyPreset = (next: Preset) => {
+    setPreset(next);
+    setCopied(false);
+    const courses = presetCourses(next);
+    const base: Omit<CourseRow, 'id'>[] = courses
+      ? courses.map((course) => ({
+          name: `${course.code} — ${course.title}`,
+          grade: 'A' as NuGradeLetter,
+          credit: String(course.credit),
+        }))
+      : GENERAL_ROWS;
+    setRows(
+      base.map((row) => {
+        const id = nextId.current;
+        nextId.current += 1;
+        return { ...row, id };
+      }),
+    );
+  };
 
   const credits = rows.map((row) => parseCredit(row.credit));
   const allValid = credits.every((c) => c !== null && c > 0);
@@ -123,11 +163,30 @@ export function NuCgpaTool() {
   const addRow = () => {
     const id = nextId.current;
     nextId.current += 1;
-    setRows((prev) => [...prev, { id, grade: 'A', credit: '3' }]);
+    setRows((prev) => [...prev, { id, name: '', grade: 'A', credit: '3' }]);
   };
 
   const removeRow = (id: number) => {
     setRows((prev) => (prev.length <= 1 ? prev : prev.filter((row) => row.id !== id)));
+  };
+
+  const copyResult = async () => {
+    if (!result) return;
+    const lines = rows.map(
+      (row, i) =>
+        `${row.name.trim() || `${t({ bn: 'কোর্স', en: 'Course' })} ${i + 1}`}: ${row.grade} (${NU_GRADE_POINTS[row.grade].toFixed(2)}) × ${row.credit} ${t({ bn: 'ক্রেডিট', en: 'credits' })}`,
+    );
+    const text = [
+      ...lines,
+      `${t({ bn: 'মোট ক্রেডিট', en: 'Total credits' })}: ${result.totalCredits}`,
+      `CGPA: ${result.cgpa.toFixed(2)} (4.00)`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -141,8 +200,59 @@ export function NuCgpaTool() {
           en: 'Enter each course grade and credit — the CGPA is weighted by credit. Everything is computed on your device.',
         })}
       </p>
+      <div style={{ marginBottom: 14 }}>
+        <label style={labelStyle} htmlFor="cgpa-preset">
+          {t({ bn: 'বিভাগ ও বর্ষ বাছুন', en: 'Choose department and year' })}
+        </label>
+        <select
+          id="cgpa-preset"
+          style={inputStyle}
+          value={preset}
+          onChange={(e) => applyPreset(e.target.value as Preset)}
+        >
+          <option value="general">
+            {t({ bn: 'সাধারণ — নিজে কোর্স বসান', en: 'General — enter courses yourself' })}
+          </option>
+          <option value="english-1">
+            {t({ bn: 'English Honours — ১ম বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 1st Year (with book names)' })}
+          </option>
+          <option value="english-2">
+            {t({ bn: 'English Honours — ২য় বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 2nd Year (with book names)' })}
+          </option>
+          <option value="english-3">
+            {t({ bn: 'English Honours — ৩য় বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 3rd Year (with book names)' })}
+          </option>
+          <option value="english-4">
+            {t({ bn: 'English Honours — ৪র্থ বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 4th Year (with book names)' })}
+          </option>
+          <option value="english-all">
+            {t({ bn: 'English Honours — সব বর্ষ একসাথে (মোট CGPA)', en: 'English Honours — all years together (total CGPA)' })}
+          </option>
+        </select>
+        {preset !== 'general' ? (
+          <p style={formulaStyle}>
+            {t({
+              bn: 'বইয়ের নাম, কোড ও ক্রেডিট ২০১৩–১৪ সেশন থেকে কার্যকর সিলেবাস অনুযায়ী বসানো। “/” দেওয়া সারিতে যেকোনো একটি বই ধরুন। ২০২৪–২৫ সেশনের নতুন সিলেবাস হলে নিজের সেশনের তালিকার সঙ্গে মিলিয়ে নিন — প্রতিটি সারি বদলানো যায়।',
+              en: 'Book names, codes and credits follow the syllabus effective from the 2013–14 session. On a row with “/”, count only one of the alternatives. On the new 2024–25 syllabus, check against your own session list — every row can be edited.',
+            })}
+          </p>
+        ) : null}
+      </div>
       {rows.map((row, index) => (
         <div key={row.id} style={{ ...gridStyle, marginBottom: 12 }}>
+          <div style={{ gridColumn: '1 / -1' }}>
+            <label style={labelStyle} htmlFor={`cgpa-name-${row.id}`}>
+              {t({ bn: 'বই / কোর্সের নাম', en: 'Book / course name' })} {index + 1}
+            </label>
+            <input
+              id={`cgpa-name-${row.id}`}
+              style={inputStyle}
+              type="text"
+              value={row.name}
+              placeholder={t({ bn: 'যেমন: 231111 — Victorian Poetry', en: 'e.g. 231111 — Victorian Poetry' })}
+              onChange={(e) => updateRow(row.id, { name: e.target.value })}
+            />
+          </div>
           <div>
             <label style={labelStyle} htmlFor={`cgpa-grade-${row.id}`}>
               {t({ bn: 'কোর্স', en: 'Course' })} {index + 1} — {t({ bn: 'গ্রেড', en: 'Grade' })}
@@ -210,6 +320,15 @@ export function NuCgpaTool() {
               en: 'Formula: CGPA = Σ(grade point × credit) ÷ total credits.',
             })}
           </p>
+          <button
+            type="button"
+            style={{ ...buttonStyle, marginTop: 12 }}
+            onClick={() => void copyResult()}
+          >
+            {copied
+              ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
+              : t({ bn: 'ফল কপি করুন', en: 'Copy result' })}
+          </button>
         </div>
       ) : anyInvalid ? (
         <p style={errorStyle} role="alert">

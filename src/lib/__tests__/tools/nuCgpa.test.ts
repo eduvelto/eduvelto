@@ -2,6 +2,7 @@
 // Every expected value below is hand-computed; see the comments.
 import { describe, it, expect } from 'vitest';
 import { calculateNuCgpa, NU_GRADE_POINTS } from '../../tools/nuCgpa';
+import { NU_ENGLISH_ALL_YEARS, NU_ENGLISH_YEARS } from '../../tools/nuEnglishCourses';
 
 describe('calculateNuCgpa', () => {
   it('computes the credit-weighted CGPA: (11.25 + 12 + 7) / 8 = 3.78, 8 credits', () => {
@@ -67,5 +68,32 @@ describe('calculateNuCgpa', () => {
   it('rejects non-positive credits', () => {
     expect(() => calculateNuCgpa([{ gradePoint: 4, credit: 0 }])).toThrow(/positive number/);
     expect(() => calculateNuCgpa([{ gradePoint: 4, credit: -2 }])).toThrow(/positive number/);
+  });
+});
+
+describe('NU English Honours presets (2013–14 syllabus)', () => {
+  it('year credits total 24 / 24 / 32 / 40 and 120 overall', () => {
+    const totals = ([1, 2, 3, 4] as const).map((year) =>
+      NU_ENGLISH_YEARS[year].reduce((sum, course) => sum + course.credit, 0),
+    );
+    expect(totals).toEqual([24, 24, 32, 40]);
+    expect(NU_ENGLISH_ALL_YEARS.reduce((sum, course) => sum + course.credit, 0)).toBe(120);
+    expect(NU_ENGLISH_ALL_YEARS).toHaveLength(30);
+  });
+
+  it('3rd year carries the eight book names with codes, Victorian Poetry included', () => {
+    expect(NU_ENGLISH_YEARS[3].map((course) => course.code)).toEqual([
+      '231101', '231103', '231105', '231107', '231109', '231111', '231113', '231115',
+    ]);
+    expect(NU_ENGLISH_YEARS[3].find((course) => course.code === '231111')?.title).toBe(
+      'Victorian Poetry',
+    );
+  });
+
+  it('alternative rows count once at 4 credits', () => {
+    for (const course of NU_ENGLISH_ALL_YEARS) {
+      expect(course.credit).toBe(4);
+      expect(course.title.length).toBeGreaterThan(0);
+    }
   });
 });
