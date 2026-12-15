@@ -5,3 +5,4 @@
 
 export function isKnownRoute(cleanPath: string): boolean;
 export function onRequest(context: any): Promise<Response>;
+export function __resetDictionaryCacheForTests(): void;

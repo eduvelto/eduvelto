@@ -357,7 +357,7 @@ describe('dictionary word page — first paint (both languages)', () => {
       if (entry.ipa) {
         expect(html, `${word} (${lang}) pronunciation`).toContain(entry.ipa);
       }
-      expect(html, `${word} (${lang}) index link`).toContain('href="/dictionary"');
+      expect(html, `${word} (${lang}) index link`).toContain(`href="/${lang}/dictionary"`);
       if (verified) {
         // A verified word MUST show its verified badge — and never the
         // unreviewed badge. NOTE (Step 3, 1 Dec 2026; label reword,
@@ -389,7 +389,7 @@ describe('dictionary word page — first paint (both languages)', () => {
   it('unknown slug renders the honest not-found state', async () => {
     const bn = await renderAt('bn', '/bn/dictionary/not-a-real-word', '/:lang/dictionary/:word', '../../pages/DictionaryWordPage');
     expect(bn).toContain('শব্দ পাওয়া যায়নি');
-    expect(bn).toContain('href="/dictionary"');
+    expect(bn).toContain('href="/bn/dictionary"');
     const en = await renderAt('en', '/en/dictionary/not-a-real-word', '/:lang/dictionary/:word', '../../pages/DictionaryWordPage');
     expect(en).toContain('Word not found');
   });

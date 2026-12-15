@@ -145,3 +145,8 @@ export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: strin
 export function buildRobotsTxt(): string;
 export function stripShellSeo(headInner: string): string;
 export function buildHubLinksHtml(barePath: string, lang: string): string | undefined;
+export function buildDictionaryWordsData(
+  words: Array<{ w: string; pos?: string; def?: string; bn?: string; ex?: string; ipa?: string }>,
+  thinSlugs: Set<string>,
+): Record<string, [string, string, string, string, string, string, number]>;
+export function buildDictionaryShell(template: string): string;
