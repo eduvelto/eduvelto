@@ -1,0 +1,51 @@
+[
+  {
+    "bn": "তার ভঙ্গি তার কথাগুলোকে জোরদার করেছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "Her gesture emphasized her words",
+    "status": "ai-translated",
+    "w": "emphasise"
+  },
+  {
+    "bn": "তার ভূমিকায় অধ্যাপক ক্লার্ক এটি স্পষ্টভাবে বলেছেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "in his foreword Professor Clark puts it explicitly",
+    "status": "ai-translated",
+    "w": "explicitly"
+  },
+  {
+    "bn": "আমরা দোকানে গিয়েছিলাম কিন্তু সেখানে কেউ ছিল না।",
+    "checkedAt": "2026-12-15",
+    "ex": "We went to the store but no one was there.",
+    "status": "ai-translated",
+    "w": "no-one"
+  },
+  {
+    "bn": "একটি অরৈখিক কাহিনিবিন্যাসের চলচ্চিত্র।",
+    "checkedAt": "2026-12-15",
+    "ex": "a film with a nonlinear plot",
+    "status": "ai-translated",
+    "w": "nonlinear"
+  },
+  {
+    "bn": "একটি অলাভজনক প্রতিষ্ঠানের কর্মীরা বাণিজ্যিক জগতের লোভী সহকর্মীদের মতো ততটা আয় কদাচিৎই করেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "Employees of a nonprofit rarely make as much as greedy counterparts in the commercial world.",
+    "status": "ai-translated",
+    "w": "nonprofit"
+  },
+  {
+    "bn": "ট্রেনটি ধীরে ধীরে সামনে এগিয়ে গেল।",
+    "checkedAt": "2026-12-15",
+    "ex": "the train moved ahead slowly",
+    "status": "ai-translated",
+    "w": "onwards"
+  },
+  {
+    "bn": "ডাক্তাররা একটি টিউমার খুঁজে পেয়েছিলেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "The doctors found a tumour.",
+    "status": "ai-translated",
+    "w": "tumour"
+  }
+]
