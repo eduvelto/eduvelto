@@ -3,7 +3,7 @@
 // All styling lives in index.css classes; these components only compose them.
 
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 /** True when the OS asks for reduced motion — animations then jump to the end state. */

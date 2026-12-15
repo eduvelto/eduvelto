@@ -17,7 +17,7 @@
 // (muted-ivory / heading / muted) — light values are identical, dark
 // mode now keeps AA contrast (was 1.2:1–3.02:1).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

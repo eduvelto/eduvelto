@@ -22,7 +22,8 @@
 //   backlinks. SSR-safe: no window/document access at render time.
 
 import { Suspense, useEffect } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SeoHead } from '../components/SeoHead';
 import { toolBySlug } from '../lib/toolsMeta';

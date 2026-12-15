@@ -11,7 +11,7 @@
 // speaking exercises are never banked (self-assessed, no score).
 
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell, EmptyState } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { AlertBox, Button, LinkButton } from '../../components/ui';

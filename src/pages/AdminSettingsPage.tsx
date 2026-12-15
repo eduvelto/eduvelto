@@ -6,7 +6,7 @@
 // the ones with no admin UI yet are honest Coming Soon rows — never
 // dead buttons that pretend to open a settings page.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 

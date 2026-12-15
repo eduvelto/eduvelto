@@ -19,7 +19,7 @@
 // only and keep rendering them in both languages. The breadcrumb
 // hub follows the guide's own path (/guides or /learn).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import EditorialBadge, { EditorialReviewBadge } from '../components/EditorialBadge';

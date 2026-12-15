@@ -14,7 +14,8 @@
 // owner-approved spend) — see AppAiArtPage.
 
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { TOOLS_META, type ToolCategory, type ToolMeta } from '../../lib/toolsMeta';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';

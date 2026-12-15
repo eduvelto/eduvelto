@@ -15,7 +15,8 @@
 // "(লগইন প্রয়োজন)" and point at the real published topic bundle
 // doc IDs (bundles audit 22 Nov 2026, read-back 13/13).
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import type { Lang } from '../i18n/strings';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';

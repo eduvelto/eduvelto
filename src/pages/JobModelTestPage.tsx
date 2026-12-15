@@ -14,7 +14,8 @@
 // (previously-asked / new-about-tested-topic / syllabus-gap).
 
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PageShell } from '../components/PageShell';

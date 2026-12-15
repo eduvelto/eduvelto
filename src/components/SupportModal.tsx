@@ -9,7 +9,7 @@
 // Escape, on the overlay click, or on the close button.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { langUrl } from '../lib/langRouting';
 import DonationMethods from './DonationMethods';

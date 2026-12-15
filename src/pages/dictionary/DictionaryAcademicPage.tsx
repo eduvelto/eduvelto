@@ -6,7 +6,7 @@
 // for levelled words. Academic definitions and collocations are a
 // later batch; the page says so plainly.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';

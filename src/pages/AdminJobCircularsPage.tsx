@@ -12,7 +12,8 @@
 // reviewStatus + reviewNote (see the Step 15 report).
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AlertBox, Card, Chip } from '../components/ui';
 import { EmptyAdminBox, LoadingBox } from '../components/AdminShared';

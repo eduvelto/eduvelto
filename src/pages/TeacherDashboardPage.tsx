@@ -8,7 +8,8 @@
 // change request (teacherChanges.ts) — pending until an Admin
 // approves; the old approved subjects stay visible meanwhile.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../firebase';

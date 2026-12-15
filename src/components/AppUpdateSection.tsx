@@ -13,7 +13,7 @@
 // (saves a read). Browser/PWA behaviour is unchanged.
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { db } from '../firebase';
 import {
   APP_VERSION,

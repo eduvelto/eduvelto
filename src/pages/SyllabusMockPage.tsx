@@ -43,7 +43,8 @@
 // live exams and practice screens classify as 'exam').
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

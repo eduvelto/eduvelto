@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Shared page shell — every page renders through this, so the header

@@ -6,7 +6,8 @@
 // teaching elements is public; writing + submitting needs sign-in
 // (same auth-gating as practice/mocks).
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card, LinkButton, Reveal } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

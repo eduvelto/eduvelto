@@ -14,7 +14,7 @@
 // in-app confirmation (the link only reaches this queue after the
 // child confirmed it, or is still pending that confirmation).
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { db } from '../firebase';
 import { PageShell } from '../components/PageShell';
 import { Button, Card } from '../components/ui';

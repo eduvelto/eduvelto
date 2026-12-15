@@ -18,7 +18,8 @@
 // (profile: admissionTargetInstitution + admissionTargetGroup);
 // switching the target never deletes progress.
 
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { useState } from 'react';
 import { PageShell } from '../components/PageShell';

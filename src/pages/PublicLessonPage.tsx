@@ -12,7 +12,7 @@
 // draft label on the page. (The SEO meta descriptions in lib/seo.ts
 // still carry the draft wording — test-guarded honesty policy.)
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, LinkButton } from '../components/ui';

@@ -16,7 +16,8 @@
 // employer or scholarship ever asks for money to apply.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, Chip, ChipButton, LinkButton, Skeleton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

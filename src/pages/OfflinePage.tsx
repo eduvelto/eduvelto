@@ -9,7 +9,7 @@
 // Static content only — no login, no Firestore reads. Not in the
 // sitemap and disallowed in robots.txt (utility page, not content).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

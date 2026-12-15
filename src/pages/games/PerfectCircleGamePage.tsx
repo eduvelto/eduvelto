@@ -7,7 +7,7 @@
 // Best score lives in localStorage key 'eduvelto_circle_best' (raw float).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';

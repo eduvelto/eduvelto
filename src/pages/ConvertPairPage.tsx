@@ -21,7 +21,8 @@
 // exact constant-based conversions, not verified claims.
 
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';

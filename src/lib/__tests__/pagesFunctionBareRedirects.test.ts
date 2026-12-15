@@ -139,6 +139,11 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/smartboard', '/bn/smartboard'],
     ['/smartboard/abc123', '/bn/smartboard/abc123'],
     ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],
+    // Phase 1 links fix (15 Dec 2026): footer policy pages + store/convert subpaths 404ed bare.
+    ['/faq', '/bn/faq'],
+    ['/accessibility', '/bn/accessibility'],
+    ['/copyright-policy', '/bn/copyright-policy'],
+    ['/store/medical-last-minute-note', '/bn/store/medical-last-minute-note'],
   ])('%s 301s to %s', async (bare, target) => {
     const res = await onRequest(mockContext(`https://eduvelto.com${bare}`));
     expect(res.status).toBe(301);

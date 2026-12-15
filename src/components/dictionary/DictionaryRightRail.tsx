@@ -10,7 +10,7 @@
 // - Learning Tools + Related Learning Resources: links to real pages.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../LangLink';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { dictionaryPosLabel, dictionaryWordPath } from '../../lib/dictionaryPaths';

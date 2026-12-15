@@ -9,7 +9,7 @@
 // published modelTests, not a second store.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AlertBox, Card, Chip } from '../components/ui';
 import { EmptyAdminBox, LoadingBox } from '../components/AdminShared';

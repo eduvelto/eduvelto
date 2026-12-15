@@ -9,7 +9,7 @@
 // (src/lib/amarJibon3d.ts) — the existing 2D Amar Jibon game and
 // its saved progress are completely untouched.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';

@@ -32,7 +32,7 @@
 //   Vocabulary page's "save from a word page" copy true.
 
 import { Fragment, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../LangLink';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { dictionaryPosLabel } from '../../lib/dictionaryPaths';

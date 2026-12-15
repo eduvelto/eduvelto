@@ -21,7 +21,8 @@
 // (rejected, with a reason) and stays readable by moderators.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
 import { AlertBox, Button, Card } from '../components/ui';

@@ -15,7 +15,7 @@
 // watermark protection, not DRM. A determined reader can screenshot.
 // Do not present it as DRM anywhere user-facing.
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useAuth } from '../lib/auth';
 import { AlertBox, Card, Skeleton } from './ui';
 import { useLanguage } from '../i18n/LanguageContext';

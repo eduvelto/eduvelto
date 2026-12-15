@@ -23,7 +23,8 @@
 
 import { useMemo, useState } from 'react';
 import type { Lang } from '../i18n/strings';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';

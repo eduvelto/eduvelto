@@ -31,7 +31,7 @@
 //   link.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
 import { Card, LinkButton, ProgressBar, SkeletonCards } from '../components/ui';

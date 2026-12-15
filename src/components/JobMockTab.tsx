@@ -11,7 +11,8 @@
 // titles and pattern lines come from the lib's En variants.
 
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { Card, LinkButton, Reveal } from './ui';
 import { useAuth } from '../lib/auth';

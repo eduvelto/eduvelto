@@ -8,7 +8,7 @@
 // only — zero Firestore reads, no login. Present tense only
 // (28 Nov 2026 AdSense cleanup): no draft label on the hub.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

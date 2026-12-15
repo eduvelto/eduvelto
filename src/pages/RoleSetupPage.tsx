@@ -9,7 +9,8 @@
 // Nobody can pick admin / moderator / owner here — those roles are not
 // offered, and the rules reject them at creation anyway.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { db } from '../firebase';
 import { PageShell } from '../components/PageShell';
 import { strings } from '../i18n/strings';

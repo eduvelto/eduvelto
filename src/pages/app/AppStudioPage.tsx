@@ -22,7 +22,8 @@
 // sepia via canvas filter — never AI enhancement).
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import './appStudioFonts.css';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
 import { downloadBlobInApp } from '../../lib/nativeFileDownload';

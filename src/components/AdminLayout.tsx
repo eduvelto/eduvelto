@@ -14,7 +14,8 @@
 // real user search (/admin/users?email=…).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from './LangLink';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getEnrolledFactors, hasTotpFactor } from '../lib/ownerMfa';

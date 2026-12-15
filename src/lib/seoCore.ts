@@ -15,7 +15,7 @@
 // loads RouteSeo renders null, leaving the prerendered head tags
 // untouched (no fallback flash overwriting correct tags).
 
-import { SUPPORTED_LANGS, type SupportedLang } from './langRouting';
+import type { SupportedLang } from './langRouting';
 
 export type SeoData = {
   title: string;
@@ -58,9 +58,14 @@ export const OG_LOCALE_FOR_LANG: Record<SupportedLang, string> = {
 
 export function ogLocaleForLang(lang: SupportedLang): { locale: string; alternates: string[] } {
   const locale = OG_LOCALE_FOR_LANG[lang] ?? 'en_US';
+  // Phase 1 links fix (15 Dec 2026): alternates only for the indexable
+  // languages (bn/en) — listing hi/ar/es/pt/fr/id (noindexed) as
+  // og:locale:alternate contradicted hreflang/sitemap. A page actually
+  // in one of those languages still gets its own correct og:locale.
+  const indexable: SupportedLang[] = ['bn', 'en'];
   return {
     locale,
-    alternates: SUPPORTED_LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE_FOR_LANG[l]),
+    alternates: indexable.filter((l) => l !== lang).map((l) => OG_LOCALE_FOR_LANG[l]),
   };
 }
 

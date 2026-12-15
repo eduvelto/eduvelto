@@ -9,7 +9,7 @@
 // displayed counts (owner no-numbers rule, 1 Dec 2026).
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { ClassCard } from '../components/ClassCards';
 import { Card, SkeletonCards } from '../components/ui';

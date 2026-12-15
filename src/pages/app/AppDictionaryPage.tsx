@@ -10,7 +10,8 @@
 // Pronunciation is the browser's own text-to-speech — free, on-device.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { dictionarySlug, dictionaryWordBySlug, type DictionaryWord } from '../../lib/dictionary';
 import SEARCH_INDEX from '../../lib/dictionary/search-index.json';
 import { searchDictionaryIndex, type SearchIndexEntry, type SearchResult } from '../../lib/dictionarySearch';

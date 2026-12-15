@@ -26,7 +26,7 @@
 // carries the banner and there is no hydration mismatch.
 
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 /** LocalStorage key for the cookie-consent choice. */

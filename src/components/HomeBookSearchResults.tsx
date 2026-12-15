@@ -15,7 +15,7 @@
 //   goes to the full /search page for the same query.
 
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   BOOK_SEARCH_MAX_RESULTS,

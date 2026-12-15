@@ -5,7 +5,7 @@
 // shown with their real status, not as working sections. Strategic
 // Actions list real, current work — never a fake "On Track" plan.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CeoSectionHead, CeoSoonPill } from '../components/CeoShared';
 

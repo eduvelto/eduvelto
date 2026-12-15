@@ -6,7 +6,7 @@
 // them yet (no payments, no update pipeline) — Coming Soon, never a
 // dead button that pretends to work.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CeoSoonPill } from '../components/CeoShared';

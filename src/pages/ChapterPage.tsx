@@ -10,7 +10,8 @@
 // is never fetched-then-hidden, and the rules deny the read too.
 
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Skeleton } from '../components/ui';
 import LessonReader from '../components/LessonReader';

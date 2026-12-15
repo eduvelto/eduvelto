@@ -16,7 +16,7 @@
 // PDF is listed: a PDF appears here ONLY after it is actually
 // verified — never from a claim — with the owner's written approval.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

@@ -1042,6 +1042,14 @@ export const LINK_REWRITE_SEGMENTS = [
   'guides',
   'support',
   'suggestions',
+  // Phase 1 links fix (15 Dec 2026): segments missing here stayed bare
+  // in prerendered HTML (54/196 homepage hrefs) and bounced to /bn.
+  'question-maker', 'question-paper-generator', 'pricing', 'omr-evaluator',
+  'custom-paper', 'dictionary', 'english-course', 'verified-answers',
+  'store', 'news', 'games', 'faq', 'accessibility', 'copyright-policy',
+  'convert', 'services', 'sports', 'sheet-builder', 'smartboard',
+  'contribute', 'my-orders', 'whatsapp', 'exam', 'progress', 'routine',
+  'social', 'free-quiz', 'mock-exam', 'live-exam',
 ];
 
 // ---------------------------------------------------------------------------
@@ -2176,7 +2184,7 @@ export function buildHomePayload(path, books) {
 export function rewriteInternalHrefs(html, lang) {
   const seg = LINK_REWRITE_SEGMENTS.join('|');
   return html
-    .replace(new RegExp(`href="/(${seg})(?=/|")`, 'g'), `href="/${lang}/$1`)
+    .replace(new RegExp(`href="/(${seg})(?=/|"|\\?|#)`, 'g'), `href="/${lang}/$1`)
     .replace(/href="\/"/g, `href="/${lang}"`);
 }
 

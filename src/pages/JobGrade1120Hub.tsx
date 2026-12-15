@@ -12,7 +12,8 @@
 // actually opened and checked (GRADE_11_20_CONFIGS is empty).
 
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { Card, LinkButton, Reveal } from '../components/ui';
 import { JobNavButtons } from '../components/JobNavButtons';
 import { useLanguage } from '../i18n/LanguageContext';

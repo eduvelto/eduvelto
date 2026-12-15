@@ -11,7 +11,8 @@
 // /search), so gated content never leaks to crawlers via search.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 import { globalSearch, globalSearchStatic, type GlobalSearchResults, type SearchKind, type SearchResult } from '../lib/globalSearch';

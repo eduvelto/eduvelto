@@ -11,7 +11,7 @@
 // shown as "not ready" and nothing is submitted anywhere.
 
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AlertBox, Card } from '../components/ui';
 

@@ -23,7 +23,7 @@
 // on a gradient 3D-style tile — never a letter.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { ToolIcon } from '../components/ToolIcon';

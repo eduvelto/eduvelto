@@ -16,7 +16,7 @@
 // "Studio Designs", not "Canva Designs".
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
 import {
   clearLibrary,

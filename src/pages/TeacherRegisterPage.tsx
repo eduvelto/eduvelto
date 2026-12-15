@@ -7,7 +7,7 @@
 // 'pending' meanwhile, and the Teacher Dashboard shows NO teaching
 // content until approval. A rejected teacher may re-apply.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { db } from '../firebase';
 import { PageShell } from '../components/PageShell';
 import { strings } from '../i18n/strings';

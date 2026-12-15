@@ -294,6 +294,13 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   'pricing',
   'omr-evaluator',
   'custom-paper',
+  // Phase 1 links fix (15 Dec 2026): these sections only exist under
+  // /:lang, but bare links to them 404ed (faq/accessibility/
+  // copyright-policy) or bounced to /bn losing the language.
+  'dictionary', 'english-course', 'verified-answers', 'store', 'news',
+  'games', 'faq', 'accessibility', 'copyright-policy', 'convert',
+  'services', 'sports', 'sheet-builder', 'smartboard', 'contribute',
+  'my-orders',
 ];
 
 /** Short legacy aliases that never existed as routes but were used

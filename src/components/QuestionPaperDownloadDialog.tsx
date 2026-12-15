@@ -33,7 +33,7 @@
 // reopened dialog re-derives the status — the credit is already spent.)
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { AlertBox, Button, Card } from './ui';
 import { CopyNumberButton } from './DonationMethods';
 import { useLanguage } from '../i18n/LanguageContext';

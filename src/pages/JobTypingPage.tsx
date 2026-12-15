@@ -3,7 +3,7 @@
 // /jobs/grade-11-20/typing — the standalone typing simulator
 // (also embedded in the post-family pages that need it).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import EditorialBadge from '../components/EditorialBadge';
 import ShareButton from '../components/ShareButton';

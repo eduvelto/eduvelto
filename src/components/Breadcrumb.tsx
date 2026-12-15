@@ -18,7 +18,7 @@
 // (muted-ivory / heading) — light values are identical, dark mode now
 // keeps AA contrast (was 1.2:1 / 2.76:1).
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export type BreadcrumbItem = { label: string; to?: string };

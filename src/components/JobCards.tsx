@@ -14,7 +14,7 @@
 // yet (the first verified bank batch — 35 BCS English questions —
 // sits in the database, served once practice ships).
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { Reveal } from './ui';
 import { T, useLanguage } from '../i18n/LanguageContext';
 import { type JobExamDef } from '../lib/jobExams';

@@ -8,7 +8,8 @@
 // on /ceo* routes (App.tsx) so the two bars never double up.
 
 import type { ReactNode } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const BOTTOM_ITEMS = [

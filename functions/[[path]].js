@@ -853,8 +853,10 @@ export async function onRequest(context) {
   const BARE_LANG_REDIRECTS = new Set([
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
+    // Phase 1 links fix (15 Dec 2026): footer policy pages 404ed bare.
+    'faq', 'accessibility', 'copyright-policy',
   ]);
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -862,7 +864,9 @@ export async function onRequest(context) {
     if (bareSegs.length === 1 && BARE_LANG_REDIRECTS.has(bareFirst)) {
       bareTarget = `/bn/${bareFirst}`;
     } else if (BARE_PREFIX_REDIRECTS.has(bareFirst)) {
-      if (bareFirst === 'dictionary' && bareSegs.length <= 2) {
+      if ((bareFirst === 'store' || bareFirst === 'convert') && bareSegs.length <= 2) {
+        bareTarget = `/bn${cleanPath}`;
+      } else if (bareFirst === 'dictionary' && bareSegs.length <= 2) {
         bareTarget = `/bn${cleanPath}`;
       } else if (bareFirst === 'smartboard' && bareSegs.length <= 2) {
         bareTarget = `/bn${cleanPath}`;
@@ -982,7 +986,7 @@ export async function onRequest(context) {
       return new Response(null, {
         status: 302,
         headers: {
-          Location: `/${geoLang}/${url.search}`,
+          Location: `/${geoLang}${url.search}`,
           'Set-Cookie': `eduvelto-lang=${geoLang}; Path=/; Max-Age=31536000; SameSite=Lax`,
         },
       });

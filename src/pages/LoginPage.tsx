@@ -6,7 +6,8 @@
 // Google provider stays enabled in the console so the change is
 // reversible and existing linked accounts are not destroyed.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { strings } from '../i18n/strings';
 import { useAuth } from '../lib/auth';

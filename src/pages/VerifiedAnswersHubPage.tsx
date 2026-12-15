@@ -7,7 +7,7 @@
 // No displayed counts (owner no-numbers rule, 1 Dec 2026).
 
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, Chip } from '../components/ui';

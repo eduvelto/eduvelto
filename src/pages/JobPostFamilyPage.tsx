@@ -8,7 +8,8 @@
 //
 // Route: /jobs/grade-11-20/posts/:postSlug (before /jobs/:exam/:tab).
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card, LinkButton, Reveal } from '../components/ui';
 import JobTypingSimulator from '../components/JobTypingSimulator';

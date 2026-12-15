@@ -18,7 +18,8 @@
 // isActive stay out. Daily goals default to null (undecided) — never a
 // fake default (Step 3 §12.3 item 5).
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import JobModeSwitch from '../components/JobModeSwitch';

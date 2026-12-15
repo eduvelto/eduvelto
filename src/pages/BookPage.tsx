@@ -2,7 +2,8 @@
 // (ui/premium-polish: book hero card, chapter cards, skeletons, retry.)
 
 import { Fragment, useEffect, useState } from 'react';
-import { Link, useParams, useLocation } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import AdSlot from '../components/AdSlot';

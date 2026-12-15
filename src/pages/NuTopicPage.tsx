@@ -10,7 +10,8 @@
 // page: its card on the group page is not a link, and an unknown slug
 // shows an honest "not found" card (design §5.2's wrong-slug pattern).
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

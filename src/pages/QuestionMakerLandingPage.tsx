@@ -20,7 +20,7 @@
 // they do not have). Scoped .ev-qm-* CSS in index.css.
 
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
 import {

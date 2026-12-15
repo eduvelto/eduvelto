@@ -12,7 +12,7 @@
 // syllabus, verified exam pattern, job guarantee or income
 // promise. No "Verified" badge anywhere.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card } from '../components/ui';

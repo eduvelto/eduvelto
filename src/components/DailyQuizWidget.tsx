@@ -9,7 +9,7 @@
 // "Share on Facebook" button (standard sharer.php link).
 
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   DAILY_QUIZ_COUNT,

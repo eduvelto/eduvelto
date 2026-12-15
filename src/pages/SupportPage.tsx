@@ -11,7 +11,7 @@
 // SSR-safe: the wall + form fetch Firestore in effects only, so
 // the prerendered page is the static shell + methods.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

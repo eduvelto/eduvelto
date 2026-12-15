@@ -11,7 +11,7 @@
 // Use this for every link LIST on job/admission pages. Single inline
 // links inside prose are not lists and stay as they are.
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export interface JobNavButtonItem {

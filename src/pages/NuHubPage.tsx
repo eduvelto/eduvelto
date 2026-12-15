@@ -18,7 +18,8 @@
 // in. No rank, no leaderboard, no "verified" result class, no exam
 // date, no prohibited wording (§15.1).
 
-import { Link, Navigate, useParams, useLocation } from 'react-router-dom';
+import { Navigate, useParams, useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Card, LinkButton } from '../components/ui';

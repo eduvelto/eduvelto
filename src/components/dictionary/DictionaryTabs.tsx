@@ -11,7 +11,7 @@
 // at /dictionary/my-history so /dictionary/history keeps resolving to
 // the word page for "history".
 
-import { Link } from 'react-router-dom';
+import { Link } from '../LangLink';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 // Tab styles live with the tab bar, not with the hub/word pages: every

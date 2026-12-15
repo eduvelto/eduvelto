@@ -8,7 +8,7 @@
 // and the official source link + verification date, always visible.
 // No displayed counts (owner no-numbers rule, 1 Dec 2026).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, LinkButton } from '../components/ui';

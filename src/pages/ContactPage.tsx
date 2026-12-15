@@ -8,7 +8,8 @@
 // links instead. No private-tuition line anywhere (owner rule 22:54).
 
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { submitContactMessage } from '../lib/feedback';
 import { useAuth } from '../lib/auth';

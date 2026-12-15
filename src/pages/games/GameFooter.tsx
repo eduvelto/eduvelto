@@ -7,7 +7,7 @@
 // share card + percentile + instant restart + study banner.
 
 import { useEffect, useState, type RefObject } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 
 export interface GameFooterProps {
   lang: 'bn' | 'en';

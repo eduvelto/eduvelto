@@ -12,7 +12,8 @@
 // so this page verifies the data carried in the link itself — it
 // never claims a server lookup.
 
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Button, Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

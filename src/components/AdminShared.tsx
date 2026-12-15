@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import type { Firestore } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useLanguage } from '../i18n/LanguageContext';

@@ -26,7 +26,8 @@
 // (design plan §1.4).
 
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useParams, useLocation } from 'react-router-dom';
+import { Navigate, useParams, useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Card, LinkButton, Reveal } from '../components/ui';

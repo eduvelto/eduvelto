@@ -14,7 +14,7 @@
 // popular, but no usage data supports it — and Class 6–8 has zero books —
 // so no popularity claim is shown anywhere.
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { Reveal } from './ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { ClassLevelDef } from '../lib/classLevels';

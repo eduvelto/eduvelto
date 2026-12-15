@@ -11,7 +11,7 @@
 // and are never listed here. No percentiles, no leaderboards.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useLanguage } from '../i18n/LanguageContext';

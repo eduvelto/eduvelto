@@ -14,7 +14,7 @@
 // Available vs Coming-soon is stated explicitly (AI Teacher + Routine
 // are coming soon, not live). Contact page itself is unchanged.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 

@@ -9,7 +9,7 @@
 // reporterUid == uid()).
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AlertBox, Button } from './ui';

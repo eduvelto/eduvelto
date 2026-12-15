@@ -29,7 +29,8 @@
 // as text is free; the custom LOGO image is Pro.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip } from '../components/ui';
 import { useAuth } from '../lib/auth';

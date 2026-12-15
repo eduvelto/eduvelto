@@ -24,7 +24,8 @@
 // build Phase-2 tool UIs here; they come in a later step.
 
 import { lazy, Suspense, useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import type { CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell, EmptyState } from '../components/PageShell';

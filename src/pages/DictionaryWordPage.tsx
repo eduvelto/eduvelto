@@ -16,7 +16,8 @@
 // An unknown slug renders the honest not-found state, never a guessed entry.
 
 import { useEffect, useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { LinkButton } from '../components/ui';

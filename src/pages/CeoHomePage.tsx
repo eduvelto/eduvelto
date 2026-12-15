@@ -4,7 +4,7 @@
 // a metric). No fake numbers on this screen — the four tiles link to
 // the real CEO screens.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 

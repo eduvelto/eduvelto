@@ -27,7 +27,8 @@
 // Ministries PDF, so the owner fulfils every order with it.
 
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { SUPPORT_BKASH_NAGAD_NUMBER } from '../lib/donations';
 import { CopyNumberButton } from './DonationMethods';

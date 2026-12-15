@@ -26,7 +26,8 @@
 // loaded at once. Enter/Search on an exact match opens the word page.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useLanguage } from '../i18n/LanguageContext';

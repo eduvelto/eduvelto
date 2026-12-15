@@ -8,7 +8,7 @@
 // the cards and screen titles (appLabels.ts). The centre FAB opens
 // the Edu Scanner.
 
-import { NavLink } from 'react-router-dom';
+import { NavLink } from './LangLink';
 import { APP_COLORS, APP_GRADIENT_MAIN } from '../pages/app/appStyles';
 
 function HomeIcon() {

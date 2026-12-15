@@ -12,7 +12,8 @@
 // here at any time. Rejected/revoked links are shown as history, not
 // hidden — the child can see what happened to each request.
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { db } from '../firebase';
 import { PageShell } from '../components/PageShell';

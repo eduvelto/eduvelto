@@ -20,7 +20,7 @@
 // channel (guests and rule-not-deployed fall back to WhatsApp only).
 // No delivery time is promised anywhere on this page.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { CopyNumberButton } from '../components/DonationMethods';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';

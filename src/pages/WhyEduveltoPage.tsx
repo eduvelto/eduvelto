@@ -14,7 +14,7 @@
 //    NU admission prep follows the verified 100-MCQ pattern; exams
 //    are MCQ-only and need login (auth-gating live 22 Nov 2026).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 

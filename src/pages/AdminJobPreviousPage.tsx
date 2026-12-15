@@ -10,7 +10,7 @@
 // question; NEVER label a guess as previous-year.
 
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useLanguage } from '../i18n/LanguageContext';

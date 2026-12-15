@@ -12,7 +12,8 @@
 // exists yet. It links to what DOES exist today (the NU hub, the
 // profile). It never shows a fake streak, score or rank.
 
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { LinkButton } from '../components/ui';

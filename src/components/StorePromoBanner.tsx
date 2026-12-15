@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { STORE_BDT } from '../lib/store';
 

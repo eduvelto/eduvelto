@@ -16,7 +16,8 @@
 // ?view=files is the one scanner URL that does NOT redirect to the
 // camera (held bundle, 11 Dec 2026).
 
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { ScanToPdfTool } from '../tools/ScanToPdfTool';
 import { APP_COLORS } from './appStyles';
 import './appTool.css';

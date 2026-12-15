@@ -14,7 +14,8 @@
 // only — never on Practice, Tests, Results, or during an exam.
 
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { Button, Card, Chip, LinkButton, ProgressBar, SkeletonCards } from '../components/ui';
 import { EmptyState } from '../components/PageShell';

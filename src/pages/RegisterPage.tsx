@@ -9,7 +9,8 @@
 // dashboard, and guardian links need child confirmation + Admin
 // activation.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { strings } from '../i18n/strings';
 import { isRoleSetupHoldStored, useAuth } from '../lib/auth';

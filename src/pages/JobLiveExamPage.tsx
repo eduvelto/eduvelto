@@ -27,7 +27,8 @@
 // LANGUAGE: UI text is Bangla + English via useLanguage().
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, LinkButton, Reveal } from '../components/ui';

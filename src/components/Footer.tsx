@@ -15,7 +15,7 @@
 // UNVERIFIED — no icons for them.
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
 import { isValidNewsletterEmail, subscribeNewsletter } from '../lib/newsletter';

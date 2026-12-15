@@ -6,7 +6,7 @@
 // form it resolves to (e.g. "running" → "run"), related terms,
 // spelling corrections, and the Missing Word Submission link.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../LangLink';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import type { NoResultGuidance } from '../../lib/dictionarySearch';

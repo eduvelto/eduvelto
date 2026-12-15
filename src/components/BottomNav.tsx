@@ -17,7 +17,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { langUrl, stripLangPrefix } from '../lib/langRouting';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';

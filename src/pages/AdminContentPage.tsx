@@ -7,7 +7,7 @@
 // published through the library loader, not from this dashboard —
 // the note says so plainly.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useEffect, useState } from 'react';
 import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { formatBnNumber } from '../lib/admin';

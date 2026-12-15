@@ -1,6 +1,6 @@
 // Eduvelto Speak — shared game summary screen.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../LangLink';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SPEAK_ACHIEVEMENTS } from '../../lib/speakAchievements';
 import MithuMascot from './MithuMascot';

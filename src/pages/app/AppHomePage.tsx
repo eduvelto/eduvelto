@@ -17,7 +17,8 @@
 // is gated behind it.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { useAuth } from '../../lib/auth';
 import { verifiedWordOfDayForDate } from '../../lib/dictionaryWordOfDay';
 import { wordOfDayEntryFor, type WordOfDayEntry } from '../../lib/wordOfDayEntries';

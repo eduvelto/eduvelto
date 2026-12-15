@@ -4,7 +4,7 @@
 // counts (owner no-numbers rule, 1 Dec 2026).
 // Visual-only — no data logic lives here.
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { Card, Chip } from './ui';
 import type { Book } from '../lib/content';
 

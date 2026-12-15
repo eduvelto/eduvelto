@@ -9,7 +9,7 @@
 // circularHistory and (for published circulars) as an amendment.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
 import { AlertBox, Button, Card } from '../components/ui';

@@ -18,7 +18,8 @@
 // are labelled "from your practice attempts".
 
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { useAuth } from '../lib/auth';
 import { AlertBox, Button } from './ui';

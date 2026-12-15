@@ -464,7 +464,8 @@ function LangLayout() {
     // A non-language first segment reached the :lang route (a legacy
     // URL the static redirect routes did not outrank): send it
     // through the legacy mapping, else to /bn + the same path.
-    const target = legacyRedirectTarget(location.pathname) ?? `/bn${location.pathname}`;
+    const stored = getStoredLanguage();
+    const target = legacyRedirectTarget(location.pathname, isSupportedLang(stored) ? stored : 'bn') ?? `/${isSupportedLang(stored) ? stored : 'bn'}${location.pathname}`;
     return <Navigate to={`${target}${location.search}`} replace />;
   }
   return <Outlet />;
@@ -477,7 +478,8 @@ function LegacyRedirect() {
   // language — the param is consumed here, never passed through.
   const params = new URLSearchParams(location.search);
   const queryLang = params.get('lang');
-  const lang = isSupportedLang(queryLang) ? queryLang : 'bn';
+  const stored = getStoredLanguage();
+  const lang = isSupportedLang(queryLang) ? queryLang : isSupportedLang(stored) ? stored : 'bn';
   params.delete('lang');
   const suffix = params.toString() ? `?${params.toString()}` : '';
   const target = legacyRedirectTarget(location.pathname, lang) ?? '/bn';
@@ -787,7 +789,7 @@ export default function App() {
         {/* Class-wise navigation (stage 3): Select Class → Class Dashboard → Tab → Subject → Book → Chapter. */}
         {/* Classes 1–5 were removed from the platform 27 Nov 2026
             (owner order) — old links redirect to the class index. */}
-        <Route path="class/class-1-5/*" element={<Navigate to="/class" replace />} />
+        <Route path="class/class-1-5/*" element={<Navigate to="../class" replace />} />
         <Route path="class/:slug/subjects/:dept" element={<ClassSubjectPage />} />
         <Route path="class/:slug/:tab" element={<ClassDashboardPage />} />
         <Route path="class/:slug" element={<ClassDashboardPage />} />
@@ -979,11 +981,11 @@ export default function App() {
             below — lesson routes to their matching Speak unit page.
             Explicit routes, slug/prop pattern. */}
         <Route path="english-course" element={<EnglishCourseHubPage />} />
-        <Route path="english-course/grammar" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/certificate" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/grammar" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/certificate" element={<Navigate to="../english-course" replace />} />
         {/* Eduvelto Speak — Duolingo-style game course (1 Dec 2026).
             Explicit routes, slug/prop pattern. */}
-        <Route path="english-course/speak" element={<Navigate to="/english-course" replace />} />
+        <Route path="english-course/speak" element={<Navigate to="../english-course" replace />} />
         <Route path="english-course/speak/unit/greetings" element={<SpeakUnitPage unit="greetings" />} />
         <Route path="english-course/speak/lesson/greetings-1" element={<SpeakLessonPage lesson="greetings-1" />} />
         <Route path="english-course/speak/lesson/greetings-2" element={<SpeakLessonPage lesson="greetings-2" />} />
@@ -1157,40 +1159,40 @@ export default function App() {
         <Route path="english-course/speak/games/word-catch" element={<WordCatchGame />} />
         <Route path="english-course/speak/games/speed-quiz" element={<SpeedQuizGame />} />
         <Route path="english-course/speak/games/adventure-path" element={<AdventurePathGame />} />
-        <Route path="english-course/level-1" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-2" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-3" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-4" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-5" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/picture-description" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/challenges" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/exam" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-2/exam" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/lesson" element={<Navigate to="/english-course" replace />} />
-        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<Navigate to="/english-course/speak/unit/alphabet-sounds" replace />} />
-        <Route path="english-course/level-1/lesson/greetings" element={<Navigate to="/english-course/speak/unit/greetings" replace />} />
-        <Route path="english-course/level-1/lesson/introducing-yourself" element={<Navigate to="/english-course/speak/unit/introducing-yourself" replace />} />
-        <Route path="english-course/level-1/lesson/numbers-time-days" element={<Navigate to="/english-course/speak/unit/numbers-time-days" replace />} />
-        <Route path="english-course/level-1/lesson/my-family-my-home" element={<Navigate to="/english-course/speak/unit/my-family-my-home" replace />} />
-        <Route path="english-course/level-1/lesson/daily-routine" element={<Navigate to="/english-course/speak/unit/daily-routine" replace />} />
-        <Route path="english-course/level-1/lesson/simple-present" element={<Navigate to="/english-course/speak/unit/simple-present" replace />} />
-        <Route path="english-course/level-1/lesson/simple-past" element={<Navigate to="/english-course/speak/unit/simple-past" replace />} />
-        <Route path="english-course/level-1/lesson/asking-questions" element={<Navigate to="/english-course/speak/unit/asking-questions" replace />} />
-        <Route path="english-course/level-1/lesson/shopping-market" element={<Navigate to="/english-course/speak/unit/shopping-market" replace />} />
-        <Route path="english-course/level-1/lesson/directions-places" element={<Navigate to="/english-course/speak/unit/directions-places" replace />} />
-        <Route path="english-course/level-1/lesson/picture-description-basics" element={<Navigate to="/english-course/speak/unit/picture-description-basics" replace />} />
-        <Route path="english-course/level-2/lesson/present-continuous" element={<Navigate to="/english-course/speak/unit/present-continuous" replace />} />
-        <Route path="english-course/level-2/lesson/future-plans" element={<Navigate to="/english-course/speak/unit/plans-and-future" replace />} />
-        <Route path="english-course/level-2/lesson/making-comparisons" element={<Navigate to="/english-course/speak/unit/making-comparisons" replace />} />
-        <Route path="english-course/level-2/lesson/giving-opinions" element={<Navigate to="/english-course/speak/unit/polite-requests-opinions" replace />} />
-        <Route path="english-course/level-2/lesson/talking-on-the-phone" element={<Navigate to="/english-course/speak/unit/small-talk-conversations" replace />} />
-        <Route path="english-course/level-2/lesson/invitations-suggestions" element={<Navigate to="/english-course/speak/unit/small-talk-conversations" replace />} />
-        <Route path="english-course/level-2/lesson/past-experiences" element={<Navigate to="/english-course/speak/unit/past-experiences" replace />} />
-        <Route path="english-course/level-2/lesson/everyday-problems" element={<Navigate to="/english-course/speak/unit/everyday-problems" replace />} />
-        <Route path="english-course/level-2/lesson/ordering-food" element={<Navigate to="/english-course/speak/unit/ordering-food" replace />} />
-        <Route path="english-course/level-2/lesson/talking-about-travel" element={<Navigate to="/english-course/speak/unit/talking-about-travel" replace />} />
-        <Route path="english-course/level-2/lesson/talking-about-weather" element={<Navigate to="/english-course/speak/unit/talking-about-weather" replace />} />
-        <Route path="english-course/level-2/lesson/short-story" element={<Navigate to="/english-course/speak/unit/short-story" replace />} />
+        <Route path="english-course/level-1" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-2" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-3" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-4" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-5" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-1/picture-description" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-1/challenges" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-1/exam" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-2/exam" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-1/lesson" element={<Navigate to="../english-course" replace />} />
+        <Route path="english-course/level-1/lesson/alphabet-sounds" element={<Navigate to="../english-course/speak/unit/alphabet-sounds" replace />} />
+        <Route path="english-course/level-1/lesson/greetings" element={<Navigate to="../english-course/speak/unit/greetings" replace />} />
+        <Route path="english-course/level-1/lesson/introducing-yourself" element={<Navigate to="../english-course/speak/unit/introducing-yourself" replace />} />
+        <Route path="english-course/level-1/lesson/numbers-time-days" element={<Navigate to="../english-course/speak/unit/numbers-time-days" replace />} />
+        <Route path="english-course/level-1/lesson/my-family-my-home" element={<Navigate to="../english-course/speak/unit/my-family-my-home" replace />} />
+        <Route path="english-course/level-1/lesson/daily-routine" element={<Navigate to="../english-course/speak/unit/daily-routine" replace />} />
+        <Route path="english-course/level-1/lesson/simple-present" element={<Navigate to="../english-course/speak/unit/simple-present" replace />} />
+        <Route path="english-course/level-1/lesson/simple-past" element={<Navigate to="../english-course/speak/unit/simple-past" replace />} />
+        <Route path="english-course/level-1/lesson/asking-questions" element={<Navigate to="../english-course/speak/unit/asking-questions" replace />} />
+        <Route path="english-course/level-1/lesson/shopping-market" element={<Navigate to="../english-course/speak/unit/shopping-market" replace />} />
+        <Route path="english-course/level-1/lesson/directions-places" element={<Navigate to="../english-course/speak/unit/directions-places" replace />} />
+        <Route path="english-course/level-1/lesson/picture-description-basics" element={<Navigate to="../english-course/speak/unit/picture-description-basics" replace />} />
+        <Route path="english-course/level-2/lesson/present-continuous" element={<Navigate to="../english-course/speak/unit/present-continuous" replace />} />
+        <Route path="english-course/level-2/lesson/future-plans" element={<Navigate to="../english-course/speak/unit/plans-and-future" replace />} />
+        <Route path="english-course/level-2/lesson/making-comparisons" element={<Navigate to="../english-course/speak/unit/making-comparisons" replace />} />
+        <Route path="english-course/level-2/lesson/giving-opinions" element={<Navigate to="../english-course/speak/unit/polite-requests-opinions" replace />} />
+        <Route path="english-course/level-2/lesson/talking-on-the-phone" element={<Navigate to="../english-course/speak/unit/small-talk-conversations" replace />} />
+        <Route path="english-course/level-2/lesson/invitations-suggestions" element={<Navigate to="../english-course/speak/unit/small-talk-conversations" replace />} />
+        <Route path="english-course/level-2/lesson/past-experiences" element={<Navigate to="../english-course/speak/unit/past-experiences" replace />} />
+        <Route path="english-course/level-2/lesson/everyday-problems" element={<Navigate to="../english-course/speak/unit/everyday-problems" replace />} />
+        <Route path="english-course/level-2/lesson/ordering-food" element={<Navigate to="../english-course/speak/unit/ordering-food" replace />} />
+        <Route path="english-course/level-2/lesson/talking-about-travel" element={<Navigate to="../english-course/speak/unit/talking-about-travel" replace />} />
+        <Route path="english-course/level-2/lesson/talking-about-weather" element={<Navigate to="../english-course/speak/unit/talking-about-weather" replace />} />
+        <Route path="english-course/level-2/lesson/short-story" element={<Navigate to="../english-course/speak/unit/short-story" replace />} />
         {/* Verified Answers Hub (Day 4 + Batch 01, 1 Dec 2026): hub +
             one explicit route per answer (see src/lib/verifiedAnswers.ts). */}
         <Route path="verified-answers" element={<VerifiedAnswersHubPage />} />
@@ -1774,6 +1776,32 @@ export default function App() {
         <Route path="/install" element={<LegacyRedirect />} />
         <Route path="/ai-teacher" element={<LegacyRedirect />} />
         <Route path="/ai-assistant" element={<LegacyRedirect />} />
+        <Route path="/dictionary" element={<LegacyRedirect />} />
+        <Route path="/dictionary/*" element={<LegacyRedirect />} />
+        <Route path="/english-course" element={<LegacyRedirect />} />
+        <Route path="/english-course/*" element={<LegacyRedirect />} />
+        <Route path="/verified-answers" element={<LegacyRedirect />} />
+        <Route path="/verified-answers/*" element={<LegacyRedirect />} />
+        <Route path="/store" element={<LegacyRedirect />} />
+        <Route path="/store/*" element={<LegacyRedirect />} />
+        <Route path="/news" element={<LegacyRedirect />} />
+        <Route path="/news/*" element={<LegacyRedirect />} />
+        <Route path="/games" element={<LegacyRedirect />} />
+        <Route path="/games/*" element={<LegacyRedirect />} />
+        <Route path="/convert" element={<LegacyRedirect />} />
+        <Route path="/convert/*" element={<LegacyRedirect />} />
+        <Route path="/services" element={<LegacyRedirect />} />
+        <Route path="/services/*" element={<LegacyRedirect />} />
+        <Route path="/sports" element={<LegacyRedirect />} />
+        <Route path="/sports/*" element={<LegacyRedirect />} />
+        <Route path="/smartboard" element={<LegacyRedirect />} />
+        <Route path="/smartboard/*" element={<LegacyRedirect />} />
+        <Route path="/faq" element={<LegacyRedirect />} />
+        <Route path="/accessibility" element={<LegacyRedirect />} />
+        <Route path="/copyright-policy" element={<LegacyRedirect />} />
+        <Route path="/sheet-builder" element={<LegacyRedirect />} />
+        <Route path="/contribute" element={<LegacyRedirect />} />
+        <Route path="/my-orders" element={<LegacyRedirect />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/register/role" element={<RoleSetupPage />} />
         <Route path="/login" element={<LoginPage />} />

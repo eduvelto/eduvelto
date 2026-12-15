@@ -9,7 +9,8 @@
 // LANGUAGE: UI follows the selected language (24 Nov 2026 language system).
 
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { Card, LinkButton, Reveal } from './ui';
 import { useAuth } from '../lib/auth';

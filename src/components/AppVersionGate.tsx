@@ -19,7 +19,8 @@
 //   /admin/* — the owner lowers minVersion again from /admin/app-version
 import { useCallback, useEffect, useState } from 'react';
 import { stripLangPrefix } from '../lib/langRouting';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LangLink';
 import { db } from '../firebase';
 import {
   APP_VERSION,

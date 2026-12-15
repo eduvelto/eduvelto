@@ -19,7 +19,7 @@
 // knowledge those lessons taught.
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { AlertBox, Button, Card, LinkButton, ProgressBar } from '../../components/ui';

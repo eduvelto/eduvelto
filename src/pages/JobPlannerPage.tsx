@@ -29,7 +29,8 @@
 // Load errors show a retry card, never fake "no data".
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, LinkButton, Reveal, Skeleton } from '../components/ui';

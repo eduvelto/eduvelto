@@ -4,7 +4,7 @@
 // path hub (a lesson unlocks when the previous one is complete).
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { PageShell, EmptyState } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { Card, LinkButton } from '../../components/ui';

@@ -13,7 +13,8 @@
 // Practice quiz only — never a real exam or a mock.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, ProgressBar } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

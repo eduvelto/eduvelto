@@ -2632,39 +2632,11 @@ describe('SEO review (24 Nov 2026, owner order "SEO korco j sob review koro")', 
     expect(WEBSITE_JSON_LD.url).toBe(SITE_URL);
   });
 
-  it('og:locale follows the page language, with the other 7 as alternates (IMP-34; 8-language rollout, 28 Nov 2026)', () => {
-    expect(ogLocaleForLang('bn')).toEqual({
-      locale: 'bn_BD',
-      alternates: ['en_US', 'hi_IN', 'ar_EG', 'es_ES', 'pt_BR', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('en')).toEqual({
-      locale: 'en_US',
-      alternates: ['bn_BD', 'hi_IN', 'ar_EG', 'es_ES', 'pt_BR', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('ar')).toEqual({
-      locale: 'ar_EG',
-      alternates: ['bn_BD', 'en_US', 'hi_IN', 'es_ES', 'pt_BR', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('hi')).toEqual({
-      locale: 'hi_IN',
-      alternates: ['bn_BD', 'en_US', 'ar_EG', 'es_ES', 'pt_BR', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('es')).toEqual({
-      locale: 'es_ES',
-      alternates: ['bn_BD', 'en_US', 'hi_IN', 'ar_EG', 'pt_BR', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('pt')).toEqual({
-      locale: 'pt_BR',
-      alternates: ['bn_BD', 'en_US', 'hi_IN', 'ar_EG', 'es_ES', 'fr_FR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('fr')).toEqual({
-      locale: 'fr_FR',
-      alternates: ['bn_BD', 'en_US', 'hi_IN', 'ar_EG', 'es_ES', 'pt_BR', 'id_ID'],
-    });
-    expect(ogLocaleForLang('id')).toEqual({
-      locale: 'id_ID',
-      alternates: ['bn_BD', 'en_US', 'hi_IN', 'ar_EG', 'es_ES', 'pt_BR', 'fr_FR'],
-    });
+  it('og:locale follows the page language; alternates are indexable bn/en only (Phase 1, 15 Dec 2026)', () => {
+    expect(ogLocaleForLang('bn')).toEqual({ locale: 'bn_BD', alternates: ['en_US'] });
+    expect(ogLocaleForLang('en')).toEqual({ locale: 'en_US', alternates: ['bn_BD'] });
+    expect(ogLocaleForLang('id')).toEqual({ locale: 'id_ID', alternates: ['bn_BD', 'en_US'] });
+    expect(ogLocaleForLang('bn').alternates).not.toContain('id_ID');
   });
 });
 

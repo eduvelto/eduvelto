@@ -18,7 +18,7 @@
 // structural (২.১, ২.২ …), never the book's question text.
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card } from '../components/ui';
 import { useAuth } from '../lib/auth';

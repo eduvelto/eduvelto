@@ -13,7 +13,8 @@
 // takes the canonical English subject name from the lib (lib data,
 // not a new content string) for titleEn.
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card, Reveal } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

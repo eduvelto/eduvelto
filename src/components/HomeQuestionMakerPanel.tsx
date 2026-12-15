@@ -10,7 +10,7 @@
 // invented claims, no invented numbers, no competitor names (owner
 // rule 25 Nov 17:28).
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getInitialData } from '../lib/questionMakerInitialData';
 import { QPG_CUSTOM_PAPER_BDT, QPG_PRICE_CLAIM_EN } from '../lib/qpgPricing';

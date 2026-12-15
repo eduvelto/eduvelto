@@ -18,7 +18,7 @@
 // LessonPage / QuizPage / ExamPage / LoginPage.
 // The CTA links to /contact (advertise with us) — a real page.
 
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export type AdSlotVariant =

@@ -5,7 +5,7 @@
 // two are honest Coming Soon rows (there is no exam-settings UI and
 // no results analytics yet).
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useEffect, useState } from 'react';
 import { getCeoCounts, LAST_VERIFIED_INVENTORY, type CeoCounts } from '../lib/ceo';
 import { formatBnNumber } from '../lib/admin';

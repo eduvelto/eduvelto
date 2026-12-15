@@ -7,7 +7,8 @@
 // preview (or the visitor is signed in).
 
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Skeleton } from '../components/ui';
 import LessonReader from '../components/LessonReader';

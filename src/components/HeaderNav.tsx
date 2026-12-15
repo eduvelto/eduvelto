@@ -37,7 +37,8 @@
 // under Tools (no separate স্বাস্থ্য top tab).
 
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from './LangLink';
 import { loginState } from '../lib/loginReturn';
 import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';

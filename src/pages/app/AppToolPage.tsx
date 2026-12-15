@@ -13,7 +13,8 @@
 // shows an honest in-app "coming soon" state, never a link out.
 
 import { Suspense } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { resolveToolSlug, toolBySlug } from '../../lib/toolsMeta';
 import { toolMetaFull } from '../../lib/toolsMetaDetails';
 import { TOOL_COMPONENTS } from '../tools/toolComponents';

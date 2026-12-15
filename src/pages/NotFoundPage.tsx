@@ -22,7 +22,8 @@
 // route family (e.g. /jobs/not-an-exam), where a rewrite cannot tell a
 // bad slug from a good one, and for in-app navigation to unknown paths.
 
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';

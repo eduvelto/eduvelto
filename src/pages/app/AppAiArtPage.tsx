@@ -12,7 +12,7 @@
 // "Edu Studio", not "Canva Studio").
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/LangLink';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
 

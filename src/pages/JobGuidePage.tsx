@@ -19,7 +19,7 @@
 // multi-column tables on narrow screens.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton, Reveal } from '../components/ui';
 import { JobNavButtons } from '../components/JobNavButtons';

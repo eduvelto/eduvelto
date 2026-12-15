@@ -7,7 +7,8 @@
 // to its lessons. No new chapter UI is built here.
 
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, Reveal, SkeletonCards } from '../components/ui';
 import { getAllPublishedBooksCached, listBooksForClassPage, type Book, type ClassListCursor } from '../lib/content';

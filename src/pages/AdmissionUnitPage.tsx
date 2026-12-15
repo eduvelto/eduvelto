@@ -16,7 +16,8 @@
 // "not verified" notice — nothing is invented. (National University
 // keeps its own verified hub and has no page here.)
 
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import {
   AdmissionActions,

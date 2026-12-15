@@ -18,7 +18,8 @@
 // is free. The board canvas stays WHITE (black-on-white, like paper).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import RewardedAdButton from '../components/RewardedAdButton';
 import { PageShell } from '../components/PageShell';

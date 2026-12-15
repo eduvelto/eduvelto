@@ -30,7 +30,8 @@
 // LANGUAGE: bilingual Bangla + English (useLanguage).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import LoginWall from '../components/LoginWall';
 import { AlertBox, Button, Card, Chip, LinkButton, ProgressBar, SkeletonCards } from '../components/ui';

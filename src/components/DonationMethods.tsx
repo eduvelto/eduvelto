@@ -28,7 +28,7 @@
 // suggestionsStore.test.ts).
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LangLink';
 import { DONATION_METHODS, type DonationMethod } from '../lib/donations';
 import { useLanguage } from '../i18n/LanguageContext';
 

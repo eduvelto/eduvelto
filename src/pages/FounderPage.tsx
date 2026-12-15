@@ -36,7 +36,7 @@
 // - No awards, honours, follower counts or other claims are made:
 //   the page states plainly that none are claimed.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const DARK_NAVY = '#041742';

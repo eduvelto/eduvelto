@@ -36,7 +36,7 @@
 //  - Local counsel review is advisable for the enforceability of the
 //    liability/disputes wording.
 
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
