@@ -6,7 +6,12 @@
 // pin the dictionary's shape: identical key sets across all six
 // languages, no empty strings, and the fallback chain.
 import { describe, expect, it } from 'vitest';
-import { PHASED_LANGS, PHASED_STRINGS, isPhasedLang, phasedString } from '../phasedStrings';
+import { PHASED_LANGS, isPhasedLang, phasedString, registerPhasedStrings } from '../phasedStrings';
+import { PHASED_STRINGS } from '../phased/all';
+
+// Speed split (15 Dec 2026): tables live per-language; tests register
+// them synchronously exactly like entry-server does for prerender.
+registerPhasedStrings(PHASED_STRINGS);
 
 describe('phasedStrings — 6-language UI dictionary (28 Nov 2026)', () => {
   it('covers exactly the six new languages', () => {
@@ -21,9 +26,9 @@ describe('phasedStrings — 6-language UI dictionary (28 Nov 2026)', () => {
     expect(isPhasedLang('ko')).toBe(false);
   });
 
-  it('has identical key sets in all six languages (214 keys — 216 before the 30 Nov 2026 Honours sweep removed the 2 dead Honours keys)', () => {
+  it('has identical key sets in all six languages (263 keys — CGPA all-universities strings added 15 Dec 2026)', () => {
     const keySets = PHASED_LANGS.map((lang) => Object.keys(PHASED_STRINGS[lang]).sort());
-    expect(keySets[0].length).toBe(214);
+    expect(keySets[0].length).toBe(263);
     for (const keys of keySets.slice(1)) {
       expect(keys).toEqual(keySets[0]);
     }

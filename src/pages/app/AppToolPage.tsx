@@ -12,14 +12,18 @@
 // contains zero website links. A tool with no app component yet
 // shows an honest in-app "coming soon" state, never a link out.
 
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { Link } from '../../components/LangLink';
 import { resolveToolSlug, toolBySlug } from '../../lib/toolsMeta';
-import { toolMetaFull } from '../../lib/toolsMetaDetails';
 import { TOOL_COMPONENTS } from '../tools/toolComponents';
-import { GeneratedToolPage } from '../tools/GeneratedToolPage';
-import { generatedToolBySlug } from '../../lib/tools/specs/index';
+import { hasGeneratedTool } from '../../lib/tools/specs/loaders';
+
+// Speed split (15 Dec 2026): see ToolsDetailPage — generated specs
+// load per slug only, hand-built tools download none of them.
+const GeneratedToolPage = lazy(() =>
+  import('../tools/GeneratedToolPage').then((m) => ({ default: m.GeneratedToolPage })),
+);
 import { APP_COLORS } from './appStyles';
 import './appTool.css';
 
@@ -49,9 +53,9 @@ export default function AppToolPage() {
   const canonical = resolveToolSlug(slug);
   if (canonical !== slug) return <Navigate to={`/app/tools/${canonical}`} replace />;
 
-  const meta = toolMetaFull(slug) ?? toolBySlug(slug);
+  const meta = toolBySlug(slug); // slim meta is enough in-app (speed, 15 Dec 2026)
   const ToolUI = meta
-    ? TOOL_COMPONENTS[meta.slug] ?? (generatedToolBySlug(meta.slug) ? GeneratedToolPage : undefined)
+    ? TOOL_COMPONENTS[meta.slug] ?? (hasGeneratedTool(meta.slug) ? GeneratedToolPage : undefined)
     : undefined;
 
   if (!meta) {

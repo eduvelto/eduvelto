@@ -82,22 +82,18 @@ export function RouteSeo() {
       // 12 Dec 2026 perf: the seo chunk is ~194 KB gz and was
       // downloading+parsing during first paint on every landing,
       // even though the prerendered head tags are already correct
-      // for the initial route. Defer the first load to idle; an SPA
-      // navigation before then loads it immediately (new route =
-      // new tags needed now).
-      let idleId: number | undefined;
-      let timer: ReturnType<typeof setTimeout> | undefined;
+      // for the initial route.
+      // 15 Dec 2026 speed: load ONLY on SPA navigation. The initial
+      // route's head is already correct from prerender, so a visitor
+      // who reads one page and leaves never downloads the seo chunk
+      // (+ its toolsMeta/news imports, ~356 KB brotli measured).
+      // A navigation (incl. language switch, which rewrites the
+      // pathname) loads it immediately — new route = new tags now.
       if (location.pathname !== firstPath.current) {
         load();
-      } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(load, { timeout: 4000 });
-      } else {
-        timer = setTimeout(load, 2500);
       }
       return () => {
         alive = false;
-        if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-        if (timer !== undefined) clearTimeout(timer);
       };
     }
   }, [sync, location.pathname]);

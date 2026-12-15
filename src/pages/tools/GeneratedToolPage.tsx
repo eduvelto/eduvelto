@@ -3,16 +3,16 @@
 // ONE component renders every spec-driven tool: fields from the spec,
 // compute on every change, headline result + tiles + copy + example.
 // No per-tool page file exists — the spec IS the tool. ToolsDetailPage
-// renders this component for any slug in GENERATED_TOOL_SPECS.
+// renders this component for any slug in the spec loaders registry.
 //
 // Number fields: blank input shows a neutral "fill in the values"
 // prompt (not an error). compute() returning ok:false shows its
 // localised error. All labels come from the spec (bn/en via useLanguage).
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { generatedToolBySlug } from '../../lib/tools/specs/index';
+import { loadGeneratedTool } from '../../lib/tools/specs/loaders';
 import { toolDisplayName } from './toolPageShell';
 import type { SpecField, SpecInputs, GeneratedToolSpec } from '../../lib/tools/specs/types';
 
@@ -114,10 +114,25 @@ function fieldInput(field: SpecField, value: string | boolean, onChange: (v: str
 export function GeneratedToolPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useLanguage();
-  const spec = slug ? generatedToolBySlug(slug) : undefined;
-  const [values, setValues] = useState<Record<string, string | boolean>>(() =>
-    spec ? initialState(spec) : {},
-  );
+  // Speed split (15 Dec 2026): only this slug's spec chunk downloads
+  // (loaders.ts), not all 170 specs. Until it arrives the tool shell
+  // above already shows the name/description; this renders nothing.
+  const [spec, setSpec] = useState<GeneratedToolSpec | undefined>(undefined);
+  const [values, setValues] = useState<Record<string, string | boolean>>({});
+  useEffect(() => {
+    let live = true;
+    if (!slug) return;
+    loadGeneratedTool(slug)
+      .then((loaded) => {
+        if (!live || !loaded) return;
+        setSpec(loaded);
+        setValues(initialState(loaded));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [slug]);
 
   // The slug never changes while this page is mounted (one tool per
   // route); the spec is resolved once per render from the URL.

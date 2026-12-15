@@ -9,6 +9,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
 
+// Speed split (15 Dec 2026): phased tables load on demand in the
+// browser; renderToString runs no effects, so register them
+// synchronously exactly like entry-server does for prerender.
+import { registerPhasedStrings } from '../phasedStrings';
+import { PHASED_STRINGS } from '../phased/all';
+registerPhasedStrings(PHASED_STRINGS);
+
 vi.mock('../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
 }));
@@ -59,6 +66,11 @@ async function renderProbe(
 ): Promise<{ html: string; fake: FakeWindow }> {
   const fake = setupWindow(opts);
   vi.resetModules();
+  // Speed split (15 Dec 2026): register phased tables in THIS module
+  // registry (resetModules clears the top-level registration).
+  const phased = await import('../phasedStrings');
+  const all = await import('../phased/all');
+  phased.registerPhasedStrings(all.PHASED_STRINGS);
   const mod = await import('../LanguageContext');
   const { LanguageProvider, useLanguage, T } = mod;
   function Probe() {

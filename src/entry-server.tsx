@@ -36,6 +36,8 @@ import { resolveFallbackSeo, resolveRouteSeo } from './lib/seo';
 import { registerSeoResolvers } from './lib/seoCore';
 import { registerDictionaryBnLookupForSeo } from './lib/dictionary';
 import { setServerInitialData } from './lib/initialData';
+import { registerPhasedStrings } from './i18n/phasedStrings';
+import { PHASED_STRINGS } from './i18n/phased/all';
 
 // Entry-chunk refactor (12 Dec 2026): RouteSeo lazy-loads lib/seo
 // on the client; SSR registers the resolvers synchronously so
@@ -48,6 +50,11 @@ registerSeoResolvers({ resolveRouteSeo, resolveFallbackSeo });
 // SSR-bundle only — the client registers it when the dictionary
 // chunk loads, keeping the word data out of the seo chunk.
 registerDictionaryBnLookupForSeo();
+
+// Speed split (15 Dec 2026): client loads phased tables on demand;
+// SSR registers all six synchronously so prerendered /es, /ar, …
+// pages keep translated chrome in static HTML.
+registerPhasedStrings(PHASED_STRINGS);
 
 export function render(
   url: string,

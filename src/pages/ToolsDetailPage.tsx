@@ -23,7 +23,7 @@
 // detail page renders it in place of the coming-soon box. Do NOT
 // build Phase-2 tool UIs here; they come in a later step.
 
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import type { CSSProperties } from 'react';
@@ -31,10 +31,10 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, LinkButton } from '../components/ui';
-import { resolveToolSlug } from '../lib/toolsMeta';
-import { toolMetaFull } from '../lib/toolsMetaDetails';
+import { resolveToolSlug, toolBySlug } from '../lib/toolsMeta';
+import type { FullToolMeta } from '../lib/toolsMetaDetails';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
-import { toolGuideBySlug, toolGuideSectionsBySlug } from '../lib/toolsGuides';
+import type { ToolGuideSections } from '../lib/toolsGuides';
 import { faqPageJsonLd, relatedToolsFor } from '../lib/toolSeo';
 import { langUrl, SITE_URL } from '../lib/langRouting';
 import { ToolIcon } from '../components/ToolIcon';
@@ -46,14 +46,20 @@ import ToolGuide from './tools/ToolGuide';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
 // The dispatch below falls back to it for any spec slug.
-import { GeneratedToolPage } from './tools/GeneratedToolPage';
-import { generatedToolBySlug } from '../lib/tools/specs/index';
+import { hasGeneratedTool } from '../lib/tools/specs/loaders';
 import { ToolPageHeader, ToolPageSections, ToolGuideCards, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
 import { TOOL_COMPONENTS } from './tools/toolComponents';
 import { recordRecentTool } from '../lib/recentTools';
 // Re-exported so existing importers (embed.test.tsx) keep working;
 // EmbedToolPage imports the registry from ./tools/toolComponents.
 export { TOOL_COMPONENTS };
+
+// Speed split (15 Dec 2026): generated-tool renderer + specs load
+// only on generated-tool slugs — hand-built tools (Translate, PDF…)
+// no longer download all 170 specs (~438 KB brotli) to open.
+const GeneratedToolPage = lazy(() =>
+  import('./tools/GeneratedToolPage').then((m) => ({ default: m.GeneratedToolPage })),
+);
 
 // Alias hub pages (6 Dec 2026, code-split): default exports, so a
 // plain lazy() works. Rendered only for alias slugs, inside
@@ -115,10 +121,45 @@ export default function ToolsDetailPage() {
   if (slug && resolveToolSlug(slug) !== slug) {
     return <Navigate to={langUrl(`/tools/${resolveToolSlug(slug)}`, lang)} replace />;
   }
-  // Full meta (6 Dec 2026, performance split): the slim registry
-  // entry plus the page-section details from toolsMetaDetails.ts.
-  // The slim toolBySlug alone would lose About / How-to / FAQ.
-  const meta = slug ? toolMetaFull(slug) : undefined;
+  // Speed (15 Dec 2026): slim registry meta renders the tool at
+  // once; the heavy below-fold prose (toolsMetaDetails ~268 KB gz +
+  // toolsGuides) dynamic-imports at idle and merges in. Before, both
+  // blocked the tool UI itself on every tool page.
+  const slimMeta = slug ? toolBySlug(slug) : undefined;
+  const [fullMeta, setFullMeta] = useState<FullToolMeta | undefined>(undefined);
+  const [guide, setGuide] = useState<{ guideBn: string; guideEn: string } | undefined>(undefined);
+  const [guideSections, setGuideSections] = useState<ToolGuideSections | undefined>(undefined);
+  const [detailsLoaded, setDetailsLoaded] = useState(false);
+  useEffect(() => {
+    if (!slug) return;
+    let live = true;
+    const load = () => {
+      Promise.all([import('../lib/toolsMetaDetails'), import('../lib/toolsGuides')])
+        .then(([details, guides]) => {
+          if (!live) return;
+          setFullMeta(details.toolMetaFull(slug));
+          setGuide(guides.toolGuideBySlug(slug));
+          setGuideSections(guides.toolGuideSectionsBySlug(slug));
+          setDetailsLoaded(true);
+        })
+        .catch(() => {
+          if (live) setDetailsLoaded(true);
+        });
+    };
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(load, { timeout: 3000 });
+    } else {
+      timer = setTimeout(load, 1500);
+    }
+    return () => {
+      live = false;
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [slug]);
+  const meta: FullToolMeta | undefined = fullMeta ?? slimMeta;
 
   if (!meta) {
     return (
@@ -172,8 +213,6 @@ export default function ToolsDetailPage() {
       break;
   }
 
-  const guide = toolGuideBySlug(meta.slug);
-  const guideSections = toolGuideSectionsBySlug(meta.slug);
   // Guides stay bn/en in this phase (28 Nov 2026): Bangla for bn,
   // English for every other language (the honest fallback).
   const guideText = guide ? (lang === 'bn' ? guide.guideBn : guide.guideEn) : null;
@@ -187,7 +226,7 @@ export default function ToolsDetailPage() {
     : undefined;
   const ToolUI =
     TOOL_COMPONENTS[meta.slug] ??
-    (generatedToolBySlug(meta.slug) ? GeneratedToolPage : undefined);
+    (hasGeneratedTool(meta.slug) ? GeneratedToolPage : undefined);
   // Phased 8-language rollout (28 Nov 2026): the top-20 tools resolve
   // their title/description/crumb through the overlay; other tools
   // fall back to English.
@@ -296,7 +335,7 @@ export default function ToolsDetailPage() {
           content from the tool's toolsMeta fields, shell fallbacks
           when a tool has none yet. Related tools (already icon +
           name + one-liner cards) follow below, then guide cards. */}
-      <ToolPageSections meta={meta} kind={toolStepsKind(meta)} />
+      {detailsLoaded ? <ToolPageSections meta={meta} kind={toolStepsKind(meta)} /> : null}
       {faqJsonLd ? (
         // dangerouslySetInnerHTML on purpose: a plain {JSON.stringify(..)}
         // child renders HTML-escaped (&quot;) inside <script>, which is
@@ -338,7 +377,7 @@ export default function ToolsDetailPage() {
           Eduvelto public guide exists for this tool — otherwise
           nothing renders. The global footer already carries the
           site's link columns, so no tool-page footer block here. */}
-      <ToolGuideCards meta={meta} />
+      {detailsLoaded ? <ToolGuideCards meta={meta} /> : null}
       {/* Editorial verification badge (owner order 28 Nov 2026):
           tool pages only — never on question banks, books or exam
           pages. One component covers all 275 tools. EXCEPTION:

@@ -23,17 +23,17 @@
 /*.css
   Cache-Control: no-cache
 /*.png
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.jpg
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.jpeg
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.svg
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.webp
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.ico
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
 /*.woff
   Cache-Control: public, max-age=86400
 /*.woff2
@@ -48,6 +48,12 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+# Speed (15 Dec 2026): root images cache 7 days (was 1) — hero/logo/
+# symbol change rarely and repeat visitors should not re-download
+# them daily. /fonts/site.css caches 1 day (font files below are
+# immutable; the css only changes when the font set changes).
+/fonts/site.css
+  Cache-Control: public, max-age=86400
 # Self-hosted site fonts (Phase 1, 13 Dec 2026): file names carry
 # family+weight+subset and content never changes under a name.
 # /fonts/site.css itself stays short-cached by default.

@@ -93,10 +93,12 @@ import DailyQuizWidget from '../components/DailyQuizWidget';
 import HomeTabs, { HOME_TABS, type HomeTabId } from '../components/HomeTabs';
 import HomeQuestionMakerPanel from '../components/HomeQuestionMakerPanel';
 import { useLanguage } from '../i18n/LanguageContext';
-import { listQuizAttempts, listSubjectProgress } from '../lib/progress';
-import { getAllPublishedBooksCached, type Book } from '../lib/content';
+// Speed (15 Dec 2026): progress/content/opportunitiesData are only
+// used inside effects below, so they dynamic-import there — the
+// opportunity seed alone is 70 KB source that every homepage visitor
+// used to download in the entry chunk before first paint.
+import type { Book } from '../lib/content';
 import { readHomePayload, type HomePayload } from '../lib/initialData';
-import { loadHubOpportunities } from '../lib/opportunitiesData';
 import type { Opportunity, OpportunityType } from '../lib/opportunities';
 import { CLASS_LEVELS } from '../lib/classLevels';
 // Verified live counts (30 Nov 2026, verified per-page plan) —
@@ -715,7 +717,10 @@ export default function HomePage() {
     }
     let live = true;
     setProgressLoading(true);
-    Promise.all([listSubjectProgress(user.uid), listQuizAttempts(user.uid)])
+    import('../lib/progress')
+      .then(({ listQuizAttempts, listSubjectProgress }) =>
+        Promise.all([listSubjectProgress(user.uid), listQuizAttempts(user.uid)]),
+      )
       .then(([rows, attempts]) => {
         if (!live) return;
         const lessons = rows.reduce((s, r) => s + r.lessonsRead.length, 0);
@@ -750,7 +755,8 @@ export default function HomePage() {
     // replaying the same failure. Only after the retry fails does
     // the widget show its error state.
     const loadBooks = (attempt: number) => {
-      getAllPublishedBooksCached()
+      import('../lib/content')
+        .then(({ getAllPublishedBooksCached }) => getAllPublishedBooksCached())
         .then((list) => {
           if (live) setBooks(list);
         })
@@ -775,7 +781,8 @@ export default function HomePage() {
     // never competes with first paint. The trio renders the static
     // guides first and merges opportunities in when they arrive.
     const loadOpportunities = () => {
-      loadHubOpportunities()
+      import('../lib/opportunitiesData')
+        .then(({ loadHubOpportunities }) => loadHubOpportunities())
         .then(({ items }) => {
           if (live) setOpportunities(items);
         })

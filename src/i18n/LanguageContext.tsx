@@ -51,7 +51,7 @@ import { isNativeApp } from '../lib/isNativeApp';
 // LIVE_LANGS are bn, en, hi, ar, es, pt, fr, id — de/ja stay NOT live.
 import { LIVE_LANGS, resolveLang } from './languages';
 import { isRtl } from './languages';
-import { phasedString } from './phasedStrings';
+import { loadPhasedStrings, onPhasedStringsLoaded, phasedString } from './phasedStrings';
 import {
   isSupportedLang,
   langSwitchTarget,
@@ -303,6 +303,16 @@ export function LanguageProvider({
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr';
+  }, [lang]);
+
+  // Speed split (15 Dec 2026): phased tables load on demand — only
+  // the active language's chunk downloads, never all six. Until it
+  // arrives t() falls back to English; the arrival re-renders the
+  // tree with the translated chrome. bn/en load nothing.
+  const [, setPhasedVersion] = useState(0);
+  useEffect(() => onPhasedStringsLoaded(() => setPhasedVersion((v) => v + 1)), []);
+  useEffect(() => {
+    void loadPhasedStrings(lang);
   }, [lang]);
 
   /** App shell entry (v0.2.5): force English WITHOUT persisting the

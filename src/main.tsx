@@ -46,7 +46,11 @@ if (typeof window !== 'undefined') {
 // serve the worker's offline page instead of its own Connection
 // Required screen. Registration failure is swallowed: the site works
 // fully without the worker.
-if (!isNativeApp()) {
+// Speed (15 Dec 2026): register after load + idle — SW install
+// precaches the shell and must not compete with the first page's
+// own downloads on a slow connection. Repeat visits are unaffected
+// (the worker is already installed by then).
+function registerServiceWorkerDeferred(): void {
   import('virtual:pwa-register')
     .then(({ registerSW }) => {
       registerSW({
@@ -66,6 +70,20 @@ if (!isNativeApp()) {
       });
     })
     .catch(() => undefined);
+}
+
+if (!isNativeApp() && typeof window !== 'undefined') {
+  const schedule = (): void => {
+    const idle = (
+      window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
+      }
+    ).requestIdleCallback;
+    if (idle) idle(registerServiceWorkerDeferred, { timeout: 8000 });
+    else setTimeout(registerServiceWorkerDeferred, 4000);
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
 }
 
 // Admin chunk prefetch (11 Dec 2026, admin-speed fix): on an /admin

@@ -17,10 +17,26 @@ export function VisitCounter() {
     // non-essential write (1/unique visitor/day). The localStorage
     // guard is NOT set when skipped, so the visit retries on the
     // next load once degradation clears.
-    void (async () => {
-      if (shouldSkipNonEssentialWrite(await getCurrentDegradation())) return;
-      await recordDailyVisit();
-    })();
+    // Speed (15 Dec 2026): the counter write is non-essential —
+    // run it at idle so its Firestore round-trip never competes
+    // with first paint / the tool the visitor came for.
+    const run = () => {
+      void (async () => {
+        if (shouldSkipNonEssentialWrite(await getCurrentDegradation())) return;
+        await recordDailyVisit();
+      })();
+    };
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(run, { timeout: 8000 });
+    } else {
+      timer = setTimeout(run, 4000);
+    }
+    return () => {
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, []);
   return null;
 }
