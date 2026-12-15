@@ -33,17 +33,18 @@
    digit is recognisable at any size. This @font-face maps ONLY the
    Bengali digit block (U+09E6–09EF) to Noto Serif Bengali — every
    other character falls through to the next family in the stack, so
-   body/headings text is untouched. The woff2 is the SAME file the
-   headings already download (Noto Serif Bengali Bengali subset),
-   so this costs zero extra bytes; if it ever 404s, digits fall
-   back to Hind Siliguri. Listed first in --font-body/--font-head
-   (both bn and en stacks) as 'EduDigits'. */
+   body/headings text is untouched. Speed (15 Dec 2026): this used
+   to point at Google Fonts' full 187 KB Noto Serif Bengali file —
+   a different URL from the self-hosted heading font, so Bangla
+   pages downloaded it IN ADDITION. Now a local digits-only subset
+   (2.9 KB, same typeface/weights). Listed first in
+   --font-body/--font-head (both bn and en stacks) as 'EduDigits'. */
 @font-face {
   font-family: 'EduDigits';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url(https://fonts.gstatic.com/s/notoserifbengali/v31/hYkhPvggTvnzO14VSXltirUdnnkt1pwmWrprmO7RjE0a5BtdKyg8JCJZ.woff2) format('woff2');
+  src: url(/fonts/site/edu-digits.woff2) format('woff2');
   unicode-range: U+09E6-09EF;
 }
 
