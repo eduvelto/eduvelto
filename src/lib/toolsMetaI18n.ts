@@ -229,6 +229,26 @@ export const TOOL_META_I18N: Record<string, Partial<Record<PhasedLang, Localised
     fr: { title: 'Convertisseur Bijoy vers Unicode en ligne — Gratuit', description: 'Convertissez du texte bengali en police Bijoy vers Unicode : collez le texte et copiez le résultat Unicode aussitôt, sur votre appareil.', crumb: 'Bijoy vers Unicode' },
     id: { title: 'Konverter Bijoy ke Unicode Online — Gratis', description: 'Ubah teks Bangla font Bijoy menjadi Unicode — tempel teks dan salin hasil Unicode seketika, langsung di perangkat Anda.', crumb: 'Bijoy ke Unicode' },
   },
+  // CGPA for all universities + other languages (owner order
+  // 15 Dec 2026): the calculator UI is translated in phasedStrings.ts;
+  // this overlay gives its title/description in the same 6 languages.
+  // Overlay only — locale-noindex policy is unchanged.
+  'nu-cgpa-calculator': {
+    hi: { title: 'CGPA कैलकुलेटर — सभी विश्वविद्यालय', description: 'अपना विश्वविद्यालय चुनें और उसी के ग्रेडिंग स्केल से CGPA निकालें — राष्ट्रीय, सरकारी और निजी सभी विश्वविद्यालय।', crumb: 'CGPA — सभी विश्वविद्यालय' },
+    ar: { title: 'حاسبة CGPA — جميع الجامعات', description: 'اختر جامعتك واحسب CGPA بمقياس درجاتها — الجامعة الوطنية والحكومية والخاصة جميعاً.', crumb: 'CGPA — جميع الجامعات' },
+    es: { title: 'Calculadora de CGPA — Todas las universidades', description: 'Elige tu universidad y calcula tu CGPA con su escala de calificaciones: nacional, públicas y privadas.', crumb: 'CGPA — Todas las universidades' },
+    pt: { title: 'Calculadora de CGPA — Todas as universidades', description: 'Escolha sua universidade e calcule o CGPA com a escala dela — nacional, públicas e privadas.', crumb: 'CGPA — Todas as universidades' },
+    fr: { title: 'Calculateur de CGPA — Toutes les universités', description: 'Choisissez votre université et calculez votre CGPA avec son échelle de notation — nationale, publiques et privées.', crumb: 'CGPA — Toutes les universités' },
+    id: { title: 'Kalkulator CGPA — Semua Universitas', description: 'Pilih universitas Anda dan hitung CGPA dengan skala penilaiannya — nasional, negeri, dan swasta.', crumb: 'CGPA — Semua Universitas' },
+  },
+  'cgpa-calculator': {
+    hi: { title: 'CGPA कैलकुलेटर', description: 'तीन कोर्स के क्रेडिट और ग्रेड पॉइंट डालकर 4.00 स्केल पर CGPA निकालें।', crumb: 'CGPA' },
+    ar: { title: 'حاسبة CGPA', description: 'أدخل الساعات المعتمدة ونقاط الدرجات لثلاثة مقررات لحساب CGPA على مقياس 4.00.', crumb: 'CGPA' },
+    es: { title: 'Calculadora de CGPA', description: 'Ingresa los créditos y puntos de nota de tres cursos para calcular tu CGPA en la escala de 4.00.', crumb: 'CGPA' },
+    pt: { title: 'Calculadora de CGPA', description: 'Insira os créditos e pontos de nota de três disciplinas para calcular o CGPA na escala de 4.00.', crumb: 'CGPA' },
+    fr: { title: 'Calculateur de CGPA', description: 'Saisissez les crédits et points de note de trois cours pour calculer votre CGPA sur l’échelle de 4.00.', crumb: 'CGPA' },
+    id: { title: 'Kalkulator CGPA', description: 'Masukkan kredit dan poin nilai tiga mata kuliah untuk menghitung CGPA pada skala 4.00.', crumb: 'CGPA' },
+  },
 };
 
 // ---------------------------------------------------------------------------

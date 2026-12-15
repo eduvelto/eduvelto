@@ -121,8 +121,8 @@ export const cgpaCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট গ্রেড পয়েন্ট', en: 'Total grade points' }, value: fmt(totalPoints) },
       ],
       note: {
-        bn: '৪.০০ স্কেলের সিজিপিএ। জাতীয় বিশ্ববিদ্যালয়ের সব বিভাগের জন্য NU CGPA টুলে বিভাগ ও বর্ষ বাছুন।',
-        en: 'CGPA on the 4.00 scale. For any National University department, pick your department and year in the NU CGPA tool.',
+        bn: '৪.০০ স্কেলের সিজিপিএ। সব বিশ্ববিদ্যালয়ের জন্য CGPA টুলে নিজের বিশ্ববিদ্যালয় বাছুন — সেই বিশ্ববিদ্যালয়ের স্কেলেই হিসাব হবে।',
+        en: 'CGPA on the 4.00 scale. For any university, choose your university in the CGPA tool — it calculates on that university\'s scale.',
       },
       copyText: `CGPA: (${fmt(credits[0])}×${fmt(grades[0])} + ${fmt(credits[1])}×${fmt(grades[1])} + ${fmt(credits[2])}×${fmt(grades[2])}) / ${fmt(totalCredits)} = ${fmt(cgpa)}.`,
     };

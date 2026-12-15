@@ -1718,8 +1718,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   },
   'nu-cgpa-calculator': {
     bn: {
-      title: `জাতীয় বিশ্ববিদ্যালয় সিজিপিএ ক্যালকুলেটর`,
-      intro: `এই ক্যালকুলেটর জাতীয় বিশ্ববিদ্যালয়ের (NU) ৪.০০ স্কেলে সিজিপিএ বের করে। সব বিভাগের জন্যই চলবে — বিভাগ ও বর্ষ বাছুন। English Honours-এর বর্ষ বাছলে সেই বর্ষের বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে; অন্য বিভাগে নিজের বইয়ের নাম, গ্রেড ও ক্রেডিট লিখুন।`,
+      title: `সব বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর`,
+      intro: `এই ক্যালকুলেটর সব বিশ্ববিদ্যালয়ের জন্য — আগে নিজের বিশ্ববিদ্যালয় বাছুন, সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই সিজিপিএ বের হবে। জাতীয় বিশ্ববিদ্যালয় ও সরকারি বিশ্ববিদ্যালয়ে UGC স্কেল; NSU, BRAC, AIUB, UIU, ULAB-এর নিজস্ব স্কেলও আছে। NU-তে বিভাগ ও বর্ষ বাছা যায়; English Honours-এর বর্ষ বাছলে বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে।`,
       howTo: [
         `প্রতিটি কোর্সের গ্রেড বেছে নিন (A+ থেকে F)।`,
         `সেই কোর্সের ক্রেডিট লিখুন।`,
@@ -1736,8 +1736,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
     en: {
-      title: `NU CGPA Calculator`,
-      intro: `This calculator works out your CGPA on National University's (NU) 4.00 scale. It works for every department — pick your department and year. For English Honours that year's book names, codes and credits fill in; for other departments, enter your own book names, grades and credits.`,
+      title: `CGPA Calculator — All Universities`,
+      intro: `This calculator is for every university — first choose your university and the CGPA is worked out on its own grading scale. National University and public universities use the UGC scale; NSU, BRAC, AIUB, UIU and ULAB have their own scales here too. For NU you can pick department and year; for English Honours that year's book names, codes and credits fill in.`,
       howTo: [
         `Choose each course's grade (A+ to F).`,
         `Enter that course's credit.`,

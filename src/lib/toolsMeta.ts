@@ -1106,12 +1106,12 @@ export const TOOLS_META: ToolMeta[] = [
   {
     slug: 'nu-cgpa-calculator',
     category: 'education',
-    titleBn: 'জাতীয় বিশ্ববিদ্যালয় সিজিপিএ ক্যালকুলেটর',
-    titleEn: 'NU CGPA Calculator',
-    descriptionBn: 'জাতীয় বিশ্ববিদ্যালয়ের ৪.০০ স্কেলে সিজিপিএ হিসাব করুন।',
-    descriptionEn: 'Calculate CGPA on the National University 4.00 scale.',
-    crumbBn: 'জাতীয় বিশ্ববিদ্যালয় সিজিপিএ',
-    crumbEn: 'NU CGPA',
+    titleBn: 'সব বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর',
+    titleEn: 'CGPA Calculator — All Universities',
+    descriptionBn: 'নিজের বিশ্ববিদ্যালয় বেছে সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলে সিজিপিএ হিসাব করুন — জাতীয়, সরকারি ও বেসরকারি সব বিশ্ববিদ্যালয়।',
+    descriptionEn: 'Choose your university and calculate CGPA on its own grading scale — National University, public and private universities.',
+    crumbBn: 'সব বিশ্ববিদ্যালয়ের সিজিপিএ',
+    crumbEn: 'CGPA — All Universities',
     relatedSlugs: ['ssc-hsc-gpa-calculator', 'cgpa-to-percentage-converter', 'international-gpa-calculator'],
   },
   {

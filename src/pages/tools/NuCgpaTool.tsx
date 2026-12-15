@@ -1,16 +1,22 @@
-// Eduvelto — NU CGPA Calculator tool UI (100-Tools Project, Phase 2, Wave 3).
+// Eduvelto — CGPA Calculator for all universities (owner order
+// 15 Dec 2026: not only NU — every university).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Pure calculation lives in src/lib/tools/nuCgpa.ts: credit-weighted CGPA
-// on the National University 4.00 scale (A+ 4.00 … D 2.00, F 0.00).
+// The university selector picks the grading scale that university
+// publishes (src/lib/tools/universityCgpa.ts): UGC uniform scale for
+// National University, public universities and many private ones, and
+// the verified own scales of NSU/IUB, BRAC, AIUB, UIU and ULAB.
+// National University keeps its department + year selectors and the
+// English Honours book-name presets.
 
 import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
-  calculateNuCgpa,
-  NU_GRADE_POINTS,
-  type NuGradeLetter,
-} from '../../lib/tools/nuCgpa';
+  calculateCgpa,
+  CGPA_SCALES,
+  findUniversity,
+  UNIVERSITY_GROUPS,
+} from '../../lib/tools/universityCgpa';
 import {
   NU_ENGLISH_ALL_YEARS,
   NU_ENGLISH_YEARS,
@@ -82,12 +88,10 @@ const buttonStyle: CSSProperties = {
   cursor: 'pointer',
 };
 
-const GRADE_LETTERS = Object.keys(NU_GRADE_POINTS) as NuGradeLetter[];
-
 interface CourseRow {
   id: number;
   name: string;
-  grade: NuGradeLetter;
+  grade: string;
   credit: string;
 }
 
@@ -126,12 +130,36 @@ function parseCredit(raw: string): number | null {
 export function NuCgpaTool() {
   const { t } = useLanguage();
   const nextId = useRef(4);
+  const [university, setUniversity] = useState('nu');
   const [department, setDepartment] = useState('general');
   const [year, setYear] = useState<YearChoice>('manual');
   const [copied, setCopied] = useState(false);
   const [rows, setRows] = useState<CourseRow[]>(
     GENERAL_ROWS.map((row, i) => ({ ...row, id: i + 1 })),
   );
+
+  const chosenUniversity = findUniversity(university);
+  const scale = CGPA_SCALES[chosenUniversity?.scale ?? 'ugc'];
+  const gradePoints = new Map<string, number>(scale.grades);
+  const isNu = university === 'nu';
+
+  const resetRows = (base: Omit<CourseRow, 'id'>[]) => {
+    resetRows(base);
+  };
+
+  const applyUniversity = (nextUniversity: string) => {
+    setUniversity(nextUniversity);
+    setCopied(false);
+    if (nextUniversity === 'nu') {
+      applyChoice(department, year);
+    } else {
+      // Other universities: blank editable rows for the student's own
+      // courses; grades follow that university's published scale.
+      resetRows(
+        Array.from({ length: 5 }, () => ({ name: '', grade: 'A', credit: '3' })),
+      );
+    }
+  };
 
   const applyChoice = (nextDepartment: string, nextYear: YearChoice) => {
     setDepartment(nextDepartment);
@@ -142,7 +170,7 @@ export function NuCgpaTool() {
     if (courses) {
       base = courses.map((course) => ({
         name: `${course.code} — ${course.title}`,
-        grade: 'A' as NuGradeLetter,
+        grade: 'A',
         credit: String(course.credit),
       }));
     } else if (nextYear === 'manual') {
@@ -154,17 +182,11 @@ export function NuCgpaTool() {
       // practical courses.
       base = Array.from({ length: STARTING_ROWS[nextYear] }, () => ({
         name: '',
-        grade: 'A' as NuGradeLetter,
+        grade: 'A',
         credit: '4',
       }));
     }
-    setRows(
-      base.map((row) => {
-        const id = nextId.current;
-        nextId.current += 1;
-        return { ...row, id };
-      }),
-    );
+    resetRows(base);
   };
 
   const credits = rows.map((row) => parseCredit(row.credit));
@@ -175,9 +197,9 @@ export function NuCgpaTool() {
   const result = useMemo(() => {
     if (!allValid) return null;
     try {
-      return calculateNuCgpa(
+      return calculateCgpa(
         rows.map((row, i) => ({
-          gradePoint: NU_GRADE_POINTS[row.grade],
+          gradePoint: gradePoints.get(row.grade) ?? 0,
           credit: credits[i] as number,
         })),
       );
@@ -185,7 +207,7 @@ export function NuCgpaTool() {
       return null;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allValid, rows]);
+  }, [allValid, rows, university]);
 
   const updateRow = (id: number, patch: Partial<CourseRow>) => {
     setRows((prev) => prev.map((row) => (row.id === id ? { ...row, ...patch } : row)));
@@ -196,7 +218,7 @@ export function NuCgpaTool() {
     nextId.current += 1;
     setRows((prev) => [
       ...prev,
-      { id, name: '', grade: 'A', credit: year === 'manual' ? '3' : '4' },
+      { id, name: '', grade: 'A', credit: isNu && year !== 'manual' ? '4' : '3' },
     ]);
   };
 
@@ -208,14 +230,19 @@ export function NuCgpaTool() {
     if (!result) return;
     const lines = rows.map(
       (row, i) =>
-        `${row.name.trim() || `${t({ bn: 'কোর্স', en: 'Course' })} ${i + 1}`}: ${row.grade} (${NU_GRADE_POINTS[row.grade].toFixed(2)}) × ${row.credit} ${t({ bn: 'ক্রেডিট', en: 'credits' })}`,
+        `${row.name.trim() || `${t({ bn: 'কোর্স', en: 'Course' })} ${i + 1}`}: ${row.grade} (${(gradePoints.get(row.grade) ?? 0).toFixed(2)}) × ${row.credit} ${t({ bn: 'ক্রেডিট', en: 'credits' })}`,
     );
-    const chosen = findNuDepartment(department);
-    const header = chosen
-      ? [
-          `${t({ bn: 'বিভাগ', en: 'Department' })}: ${t({ bn: chosen.bn, en: chosen.en })}${year !== 'manual' ? ` — ${year === 'all' ? t({ bn: 'সব বর্ষ', en: 'All years' }) : `${year} ${t({ bn: 'বর্ষ', en: 'Year' })}`}` : ''}`,
-        ]
-      : [];
+    const chosen = isNu ? findNuDepartment(department) : undefined;
+    const header = [
+      ...(chosenUniversity
+        ? [`${t({ bn: 'বিশ্ববিদ্যালয়', en: 'University' })}: ${t({ bn: chosenUniversity.bn, en: chosenUniversity.en })}`]
+        : []),
+      ...(chosen
+        ? [
+            `${t({ bn: 'বিভাগ', en: 'Department' })}: ${t({ bn: chosen.bn, en: chosen.en })}${year !== 'manual' ? ` — ${year === 'all' ? t({ bn: 'সব বর্ষ', en: 'All years' }) : `${year} ${t({ bn: 'বর্ষ', en: 'Year' })}`}` : ''}`,
+          ]
+        : []),
+    ];
     const text = [
       ...header,
       ...lines,
@@ -233,14 +260,44 @@ export function NuCgpaTool() {
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="cgpa-title">
       <h2 id="cgpa-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 4px' }}>
-        {t({ bn: 'জাতীয় বিশ্ববিদ্যালয় সিজিপিএ ক্যালকুলেটর', en: 'NU CGPA Calculator' })}
+        {t({ bn: 'সব বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর', en: 'CGPA Calculator — All Universities' })}
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'প্রতিটি কোর্সের গ্রেড ও ক্রেডিট দিন — ক্রেডিট অনুযায়ী ওজন করে সিজিপিএ বের হবে। সব হিসাব আপনার ডিভাইসেই হয়।',
-          en: 'Enter each course grade and credit — the CGPA is weighted by credit. Everything is computed on your device.',
+          bn: 'আগে নিজের বিশ্ববিদ্যালয় বাছুন — সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই হিসাব হবে। তারপর প্রতিটি কোর্সের গ্রেড ও ক্রেডিট দিন। সব হিসাব আপনার ডিভাইসেই হয়।',
+          en: 'First choose your university — the calculation uses that university\'s grading scale. Then enter each course grade and credit. Everything is computed on your device.',
         })}
       </p>
+      <div style={{ marginBottom: 14 }}>
+        <label style={labelStyle} htmlFor="cgpa-university">
+          {t({ bn: 'বিশ্ববিদ্যালয় বাছুন', en: 'Choose university' })}
+        </label>
+        <select
+          id="cgpa-university"
+          style={inputStyle}
+          value={university}
+          onChange={(e) => applyUniversity(e.target.value)}
+        >
+          {UNIVERSITY_GROUPS.map((group) => (
+            <optgroup key={group.id} label={t({ bn: group.bn, en: group.en })}>
+              {group.universities.map((uni) => (
+                <option key={uni.id} value={uni.id}>
+                  {t({ bn: uni.bn, en: uni.en })}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <p style={{ ...formulaStyle, margin: '6px 0 0' }}>
+          {t({ bn: 'গ্রেডিং স্কেল: ', en: 'Grading scale: ' })}
+          {t({ bn: scale.bn, en: scale.en })}
+          {t({
+            bn: ' — নিজের ট্রান্সক্রিপ্টের স্কেলের সঙ্গে মিলিয়ে নিন।',
+            en: ' — check it against the scale on your transcript.',
+          })}
+        </p>
+      </div>
+      {isNu ? (
       <div style={{ ...gridStyle, marginBottom: 14 }}>
         <div>
           <label style={labelStyle} htmlFor="cgpa-department">
@@ -295,14 +352,15 @@ export function NuCgpaTool() {
           </select>
         </div>
       </div>
-      {department === 'english' && year !== 'manual' ? (
+      ) : null}
+      {isNu && department === 'english' && year !== 'manual' ? (
         <p style={{ ...formulaStyle, margin: '0 0 14px' }}>
           {t({
             bn: 'বইয়ের নাম, কোড ও ক্রেডিট ২০১৩–১৪ সেশন থেকে কার্যকর সিলেবাস অনুযায়ী বসানো। “/” দেওয়া সারিতে যেকোনো একটি বই ধরুন। ২০২৪–২৫ সেশনের নতুন সিলেবাস হলে নিজের সেশনের তালিকার সঙ্গে মিলিয়ে নিন — প্রতিটি সারি বদলানো যায়।',
             en: 'Book names, codes and credits follow the syllabus effective from the 2013–14 session. On a row with “/”, count only one of the alternatives. On the new 2024–25 syllabus, check against your own session list — every row can be edited.',
           })}
         </p>
-      ) : department !== 'general' && year !== 'manual' ? (
+      ) : isNu && department !== 'general' && year !== 'manual' ? (
         <p style={{ ...formulaStyle, margin: '0 0 14px' }}>
           {t({
             bn: 'সব বিভাগের জন্যই এই হিসাব চলবে। এই বিভাগের বইয়ের নাম এখনো বসানো হয়নি — নিজের বইয়ের নাম লিখুন, দরকারমতো সারি যোগ করুন বা মুছুন, আর ব্যবহারিক কোর্সের ক্রেডিট মিলিয়ে নিন।',
@@ -333,11 +391,11 @@ export function NuCgpaTool() {
               id={`cgpa-grade-${row.id}`}
               style={inputStyle}
               value={row.grade}
-              onChange={(e) => updateRow(row.id, { grade: e.target.value as NuGradeLetter })}
+              onChange={(e) => updateRow(row.id, { grade: e.target.value })}
             >
-              {GRADE_LETTERS.map((letter) => (
+              {scale.grades.map(([letter, point]) => (
                 <option key={letter} value={letter}>
-                  {letter} ({NU_GRADE_POINTS[letter].toFixed(2)})
+                  {letter} ({point.toFixed(2)})
                 </option>
               ))}
             </select>

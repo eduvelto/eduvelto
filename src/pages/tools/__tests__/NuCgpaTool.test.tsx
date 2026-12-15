@@ -57,6 +57,11 @@ describe('NuCgpaTool rendered HTML', () => {
     expect(html).toContain('মুছুন');
     expect(html).toContain('value="A+"');
     expect(html).toContain('4.00');
+    expect(html).toContain('id="cgpa-university"');
+    expect(html).toContain('বিশ্ববিদ্যালয় বাছুন');
+    expect(html).toContain('ঢাকা বিশ্ববিদ্যালয়');
+    expect(html).toContain('নর্থ সাউথ বিশ্ববিদ্যালয়');
+    expect(html).toContain('সব বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর');
     expect(html).toContain('id="cgpa-department"');
     expect(html).toContain('id="cgpa-year"');
     expect(html).toContain('বিভাগ বাছুন');
@@ -77,6 +82,17 @@ describe('NuCgpaTool rendered HTML', () => {
     expect(html).toContain('Add course');
     expect(html).toContain('Remove');
     expect(html).not.toContain('ক্রেডিট');
+  });
+
+  it('renders in the other phased languages (es/hi/ar)', async () => {
+    const es = await renderTool('es');
+    expect(es).toContain('Elige la universidad');
+    expect(es).toContain('Calculadora de CGPA — Todas las universidades');
+    expect(es).toContain('+ Agregar curso');
+    const hi = await renderTool('hi');
+    expect(hi).toContain('विश्वविद्यालय चुनें');
+    const ar = await renderTool('ar');
+    expect(ar).toContain('اختر الجامعة');
   });
 
   it('initial rows are valid, so the result region shows CGPA 3.75 over 9 credits', async () => {
