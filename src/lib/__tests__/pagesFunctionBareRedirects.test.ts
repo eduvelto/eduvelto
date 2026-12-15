@@ -144,6 +144,7 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/accessibility', '/bn/accessibility'],
     ['/copyright-policy', '/bn/copyright-policy'],
     ['/store/medical-last-minute-note', '/bn/store/medical-last-minute-note'],
+    ['/store/bcs-preliminary-question-bank', '/bn/store/bcs-preliminary-question-bank'],
   ])('%s 301s to %s', async (bare, target) => {
     const res = await onRequest(mockContext(`https://eduvelto.com${bare}`));
     expect(res.status).toBe(301);

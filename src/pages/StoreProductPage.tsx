@@ -1,0 +1,256 @@
+// Eduvelto — one landing page per store product (owner order
+// 15 Dec 2026, extending the 14 Dec medical-note rule to every
+// PDF/product: each product's own link shows THAT product first —
+// what is inside, its real price, its free sample previewed on the
+// page where one exists, FAQ, and the same bKash/Nagad buy flow as
+// the Digital Store — with every other product listed below, the
+// same arrangement the owner ordered for the medical page).
+//
+// The medical note keeps its own richer page (MedicalNotePage,
+// routed before this one); every other product renders here from
+// the same STORE_PRODUCTS data the store cards use, so name, price,
+// sample and buy flow can never drift from /store. No question
+// counts, no verification labels, no guarantees anywhere.
+
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LangLink';
+import { EmptyState, PageShell } from '../components/PageShell';
+import { useLanguage } from '../i18n/LanguageContext';
+import {
+  loadStoreReceipts,
+  STORE_BDT,
+  type StoreProduct,
+  type StoreReceipt,
+} from '../lib/store';
+import {
+  storeLandingFaq,
+  storeLandingMeta,
+  storeProductByLandingSlug,
+} from '../lib/storeLanding';
+import {
+  ComplaintModal,
+  DISPLAY_PRODUCTS,
+  PaymentModal,
+  ProductCard,
+  ReceiptCard,
+  bnNum,
+} from './StorePage';
+
+export default function StoreProductPage() {
+  const { slug = '' } = useParams<{ slug: string }>();
+  const product = storeProductByLandingSlug(slug);
+  if (!product) {
+    return (
+      <PageShell titleBn="প্রোডাক্ট পাওয়া যায়নি" titleEn="Product not found">
+        <EmptyState
+          bn="এই লিংকে কোনো প্রোডাক্ট নেই। ডিজিটাল স্টোরে সব নোট ও PDF দেখুন।"
+          en="There is no product at this link. See every note and PDF in the Digital Store."
+        />
+        <p style={{ textAlign: 'center', marginTop: 16 }}>
+          <Link to="/store" style={{ fontWeight: 700 }}>
+            Digital Store
+          </Link>
+        </p>
+      </PageShell>
+    );
+  }
+  return <StoreProductLanding product={product} />;
+}
+
+function StoreProductLanding({ product }: { product: StoreProduct }) {
+  const { t, lang } = useLanguage();
+  const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
+  const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
+  const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
+  const meta = storeLandingMeta(product);
+  const priceBdt = STORE_BDT[product.id];
+  const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
+  const marketShown = product.marketPriceBdt
+    ? lang === 'bn'
+      ? `৳${bnNum(product.marketPriceBdt)}`
+      : `৳${product.marketPriceBdt}`
+    : null;
+  const kind = product.fileKind === 'zip' ? 'ZIP' : 'PDF';
+  const otherProducts = DISPLAY_PRODUCTS.filter((p) => p.id !== product.id);
+
+  useEffect(() => {
+    setReceipts(loadStoreReceipts().filter((r) => r.productId === product.id));
+  }, [product.id]);
+
+  function onOrderSuccess(receipt: StoreReceipt) {
+    setBuyProduct(null);
+    setReceipts((prev) => [receipt, ...prev]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  return (
+    <PageShell titleBn={meta.titleBn} titleEn={meta.titleEn} wide>
+      <p style={{ lineHeight: 1.8, fontSize: 17 }}>
+        {t({ bn: product.lineBn, en: product.lineEn })}
+      </p>
+
+      {receipts.length > 0 ? (
+        <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />
+      ) : null}
+
+      {/* Price + buy + sample — this one product, its price, and the
+          buy button, without the rest of the store around it. */}
+      <section
+        aria-label={t({ bn: 'দাম ও কেনা', en: 'Price and buying' })}
+        style={{
+          border: '2px solid var(--teal)',
+          borderRadius: 14,
+          padding: 16,
+          margin: '16px 0 20px',
+          background: 'var(--teal-soft)',
+        }}
+      >
+        <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
+          {priceShown}
+          {marketShown ? (
+            <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
+              {' '}
+              {t({ bn: 'বাজার মূল্য', en: 'Market price' })}{' '}
+              <span style={{ textDecoration: 'line-through' }}>{marketShown}</span>
+            </span>
+          ) : null}
+          <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
+            {t({ bn: ` — ${kind} ডাউনলোড`, en: ` — ${kind} download` })}
+          </span>
+        </p>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
+          <button
+            type="button"
+            className="ev-btn"
+            data-buy={product.id}
+            onClick={() => setBuyProduct(product)}
+            style={{ fontWeight: 700 }}
+          >
+            {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+          </button>
+          {product.samplePath ? (
+            <a
+              className="ev-btn ev-btn-sm"
+              data-sample={product.id}
+              href={product.samplePath}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t({ bn: 'ফ্রি নমুনা দেখুন', en: 'View free sample' })}
+            </a>
+          ) : null}
+          <button
+            type="button"
+            className="ev-btn ev-btn-sm"
+            data-complaint={product.id}
+            onClick={() => setComplaintProduct(product)}
+          >
+            {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+          </button>
+        </div>
+        <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: 15 }}>
+          {t({
+            bn: `কেনার ধাপ: “বিকাশ/নগদে কিনুন” চাপুন — পেমেন্টের নম্বর দেখাবে; Send Money করে TrxID দিন — যাচাই শেষে ${kind} তৎক্ষণাৎ ডাউনলোড করুন। সমস্যা হলে `,
+            en: `How to buy: tap “Buy with bKash/Nagad” — it shows the payment number; send the money and enter the TrxID — download the ${kind} right after the check. If anything goes wrong, `,
+          })}
+          <Link to="/whatsapp" style={{ fontWeight: 700 }}>
+            {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
+          </Link>
+          {t({ bn: '।', en: '.' })}
+        </p>
+        {product.gumroadUrl && product.priceUsd ? (
+          <p style={{ margin: '8px 0 0', fontSize: 15 }}>
+            <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
+              {t({
+                bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
+                en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
+              })}
+            </a>
+          </p>
+        ) : null}
+      </section>
+
+      {/* Free sample previewed on the page itself, where one exists.
+          The open-in-new-tab button above stays for phones whose PDF
+          viewer will not embed. Products without a sample say so
+          plainly in the FAQ — no sample is ever faked. */}
+      {product.samplePath ? (
+        <section aria-label={t({ bn: 'ফ্রি নমুনা', en: 'Free sample' })} style={{ marginBottom: 20 }}>
+          <h2 style={{ fontSize: 20 }}>
+            {t({ bn: 'ফ্রি নমুনা — প্রথম পৃষ্ঠাগুলো', en: 'Free sample — the first pages' })}
+          </h2>
+          <p style={{ lineHeight: 1.8 }}>
+            {t({
+              bn: 'কেনার আগে নমুনা পৃষ্ঠা এখানেই দেখে নিন। পুরো ফাইলে একইভাবে সাজানো আছে।',
+              en: 'See the sample pages right here before buying. The full file is arranged the same way.',
+            })}
+          </p>
+          <iframe
+            title={t({ bn: `${meta.titleBn} — ফ্রি নমুনা`, en: `${meta.titleEn} — free sample` })}
+            src={product.samplePath}
+            style={{
+              width: '100%',
+              height: 560,
+              border: '1px solid var(--line)',
+              borderRadius: 12,
+              background: 'var(--surface, #fff)',
+            }}
+          />
+        </section>
+      ) : null}
+
+      <section aria-label={t({ bn: 'সাধারণ প্রশ্ন', en: 'Frequently asked questions' })} style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 20 }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Frequently asked questions' })}</h2>
+        {storeLandingFaq(product).map((item, i) => (
+          <details key={i} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: '10px 12px', marginBottom: 8 }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>{t(item.q)}</summary>
+            <p style={{ lineHeight: 1.8, margin: '8px 0 0' }}>{t(item.a)}</p>
+          </details>
+        ))}
+        <p style={{ lineHeight: 1.8 }}>
+          {t({ bn: 'আরও দেখুন: ', en: 'See also: ' })}
+          <Link to="/store" style={{ fontWeight: 700 }}>
+            {t({ bn: 'ডিজিটাল স্টোরের সব নোট ও PDF', en: 'All notes and PDFs in the Digital Store' })}
+          </Link>
+        </p>
+      </section>
+
+      {/* Every other PDF/note below this one — the same arrangement
+          the owner ordered for the medical page. Same cards as
+          /store, each linking to its own landing page. */}
+      <section aria-label={t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })} style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 20 }}>{t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })}</h2>
+        <p style={{ lineHeight: 1.8 }}>
+          {t({
+            bn: 'ডিজিটাল স্টোরের বাকি সব PDF ও নোটও এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
+            en: 'Every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+          })}
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 14,
+          }}
+        >
+          {otherProducts.map((other) => (
+            <ProductCard
+              key={other.id}
+              product={other}
+              onBuy={setBuyProduct}
+              onComplaint={setComplaintProduct}
+            />
+          ))}
+        </div>
+      </section>
+
+      {buyProduct ? (
+        <PaymentModal product={buyProduct} onClose={() => setBuyProduct(null)} onSuccess={onOrderSuccess} />
+      ) : null}
+      {complaintProduct ? (
+        <ComplaintModal product={complaintProduct} onClose={() => setComplaintProduct(null)} />
+      ) : null}
+    </PageShell>
+  );
+}

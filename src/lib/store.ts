@@ -148,10 +148,6 @@ export interface StoreProduct {
    *  them, and none is invented. */
   marketPriceBdt?: number;
   samplePath?: string;
-  /** Dedicated landing page for this one product (owner 14 Dec 2026,
-   *  medical note: its link shows that note only, not the whole
-   *  store). ABSENT for products sold from the store grid only. */
-  landingPath?: string;
   lineBn: string;
   lineEn: string;
 }
@@ -172,6 +168,7 @@ export interface StoreProduct {
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p3',
+    samplePath: '/samples/p3-sample.pdf',
     nameEn: 'BCS English Premium Question Bank — with Bangla Explanations',
     priceUsd: 15,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/gvtniz',
@@ -184,6 +181,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p5',
+    samplePath: '/samples/p5-sample.pdf',
     nameEn: '1,000 Essential English Words for IELTS, BCS & Bank Jobs',
     priceUsd: 12,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/tiiohd',
@@ -196,6 +194,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p7',
+    samplePath: '/samples/p7-sample.pdf',
     nameEn: '90-Day Study Planner for BCS, Bank & Admission Aspirants',
     priceUsd: 9,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/qbmea',
@@ -208,6 +207,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p8',
+    samplePath: '/samples/p8-sample.pdf',
     nameEn: '100 ChatGPT Prompts for BCS, Bank & Admission Aspirants',
     priceUsd: 7,
     gumroadUrl: 'https://bindoorah.gumroad.com/l/nlhmet',
@@ -232,6 +232,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p10',
+    samplePath: '/samples/p10-sample.pdf',
     nameEn: 'Primary Teacher Recruitment Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p10-660519be89b805556ad9.pdf',
@@ -262,6 +263,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   // label, never a pass guarantee.
   {
     id: 'p12',
+    samplePath: '/samples/p12-sample.pdf',
     nameEn: 'Grade 11–20 Recruitment Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p12-841440bec27e90e2a136.pdf',
@@ -273,6 +275,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p13',
+    samplePath: '/samples/p13-sample.pdf',
     nameEn: 'BCS Preliminary Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p13-7f98558130ae7b5153cf.pdf',
@@ -284,6 +287,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p14',
+    samplePath: '/samples/p14-sample.pdf',
     nameEn: 'Bank Recruitment Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p14-23bc17f4723948cf2080.pdf',
@@ -295,6 +299,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p15',
+    samplePath: '/samples/p15-sample.pdf',
     nameEn: 'NTRCA Teacher Registration Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p15-878c22e49f46ca0101e4.pdf',
@@ -306,6 +311,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p16',
+    samplePath: '/samples/p16-sample.pdf',
     nameEn: 'Ministries Recruitment Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p16-39beb015a164a85f3751.pdf',
@@ -317,6 +323,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p17',
+    samplePath: '/samples/p17-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (Science)',
     marketPriceBdt: 500,
     pdfPath: '/products/p17-3a31b8fc232fdf965955.pdf',
@@ -328,6 +335,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p18',
+    samplePath: '/samples/p18-sample.pdf',
     nameEn: 'Rajshahi University Admission Question Bank (Unit A)',
     marketPriceBdt: 500,
     pdfPath: '/products/p18-e8c66ec88fb373c89de6.pdf',
@@ -339,6 +347,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p19',
+    samplePath: '/samples/p19-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
     pdfPath: '/products/p19-b097378a3df96a4ebacc.pdf',
@@ -350,6 +359,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p20',
+    samplePath: '/samples/p20-sample.pdf',
     nameEn: 'Jahangirnagar University Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
     pdfPath: '/products/p20-fa23e7d1393dfccd116a.pdf',
@@ -361,6 +371,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p21',
+    samplePath: '/samples/p21-sample.pdf',
     nameEn: 'GST Admission Question Bank (Unit B)',
     marketPriceBdt: 500,
     pdfPath: '/products/p21-337f4f2608eb34bc58cb.pdf',
@@ -372,6 +383,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p22',
+    samplePath: '/samples/p22-sample.pdf',
     nameEn: 'KUET Admission Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p22-b3d81aa8c640b106e0af.pdf',
@@ -383,6 +395,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p23',
+    samplePath: '/samples/p23-sample.pdf',
     nameEn: 'Medical Admission Question Bank (MBBS/BDS)',
     marketPriceBdt: 500,
     pdfPath: '/products/p23-c24233cbcd8dc058f203.pdf',
@@ -394,6 +407,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p24',
+    samplePath: '/samples/p24-sample.pdf',
     nameEn: 'Nursing Admission Question Bank (BSc)',
     marketPriceBdt: 500,
     pdfPath: '/products/p24-e2af94e40e067da54b10.pdf',
@@ -405,6 +419,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p25',
+    samplePath: '/samples/p25-sample.pdf',
     nameEn: 'National University Admission Question Bank (Honours Science)',
     marketPriceBdt: 500,
     pdfPath: '/products/p25-e041176e3882748a7759.pdf',
@@ -424,6 +439,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   // stay in SEPARATE PDFs (owner rule 3 Dec 2026).
   {
     id: 'p26',
+    samplePath: '/samples/p26-sample.pdf',
     nameEn: 'BCS Written Question Bank — 900 Marks + Viva 200',
     marketPriceBdt: 500,
     pdfPath: '/products/p26-ac944da896e227f595e7.pdf',
@@ -435,6 +451,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p27',
+    samplePath: '/samples/p27-sample.pdf',
     nameEn: 'Bank Written Question Bank (Senior Officer)',
     marketPriceBdt: 500,
     pdfPath: '/products/p27-f8034094c9b9f27a5572.pdf',
@@ -446,6 +463,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p28',
+    samplePath: '/samples/p28-sample.pdf',
     nameEn: 'NTRCA Written Question Bank',
     marketPriceBdt: 500,
     pdfPath: '/products/p28-7817e416b8b7e72d46ac.pdf',
@@ -457,6 +475,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p29',
+    samplePath: '/samples/p29-sample.pdf',
     nameEn: 'Dhaka University Written Question Bank (Unit Ka)',
     marketPriceBdt: 500,
     pdfPath: '/products/p29-0ca280032567aa6918cf.pdf',
@@ -468,6 +487,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p30',
+    samplePath: '/samples/p30-sample.pdf',
     nameEn: 'Rajshahi University Written Question Bank (Unit A, English)',
     marketPriceBdt: 500,
     pdfPath: '/products/p30-fc7a3674631173bd841b.pdf',
@@ -515,7 +535,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p34',
-    samplePath: '/samples/p31-sample.pdf',
+    samplePath: '/samples/p34-sample.pdf',
     nameEn: 'Current Recruitment Notes Bundle — BIAM, Police SI & Bangladesh Bank AD',
     pdfPath: '/products/p34-4c76ebdbf88ed293ccec.pdf',
     pdfFilename: 'Current-Recruitment-Notes-Bundle.pdf',
@@ -635,7 +655,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p46',
     samplePath: '/samples/p46-sample.pdf',
-    landingPath: '/store/medical-last-minute-note',
     nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
     marketPriceBdt: 500,
     pdfPath: '/products/p46-93af32f4ec59863bf7cb.pdf',

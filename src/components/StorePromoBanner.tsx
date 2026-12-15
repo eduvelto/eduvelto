@@ -1,6 +1,7 @@
 import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
-import { STORE_BDT } from '../lib/store';
+import { STORE_BDT, storeProductById, type StoreProductId } from '../lib/store';
+import { storeLandingPath } from '../lib/storeLanding';
 
 export default function StorePromoBanner({ kind }: { kind: 'job' | 'admission' }) {
   const { t, lang } = useLanguage();
@@ -28,7 +29,7 @@ export default function StorePromoBanner({ kind }: { kind: 'job' | 'admission' }
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {items.map((item) => (
-          <Link key={item.id} to={`/store#${item.id}`} style={{ background: 'var(--surface-muted)', color: 'var(--heading)', borderRadius: 10, padding: '9px 12px', fontWeight: 700, textDecoration: 'none' }}>
+          <Link key={item.id} to={storeLandingPath(storeProductById(item.id as StoreProductId))} style={{ background: 'var(--surface-muted)', color: 'var(--heading)', borderRadius: 10, padding: '9px 12px', fontWeight: 700, textDecoration: 'none' }}>
             {t(item)} · {price(STORE_BDT[item.id as keyof typeof STORE_BDT])}
           </Link>
         ))}

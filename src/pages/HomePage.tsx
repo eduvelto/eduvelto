@@ -114,7 +114,8 @@ import { GAMES } from '../lib/games';
 // Wordle, Math Duel (গণিতের লড়াই), Sudoku, Map Pin. The full
 // list stays on /games; the hub is untouched.
 const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', 'map-pin'];
-import { STORE_BDT, type StoreProductId } from '../lib/store';
+import { STORE_BDT, storeProductById, type StoreProductId } from '../lib/store';
+import { storeLandingPath } from '../lib/storeLanding';
 import '../components/home-redesign.css';
 
 
@@ -1292,7 +1293,7 @@ export default function HomePage() {
           </p>
           <div className="ev-home-store">
             {STORE_NEW.map((p) => (
-              <Link key={p.id} to={`/store#${p.id}`} className="ev-home-store-item">
+              <Link key={p.id} to={storeLandingPath(storeProductById(p.id))} className="ev-home-store-item">
                 <span className="ev-home-store-new">{t({ bn: 'নতুন', en: 'New' })}</span>
                 <span className="ev-home-store-title">{t({ bn: p.bn, en: p.en })}</span>
                 <span className="ev-home-store-price">

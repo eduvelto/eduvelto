@@ -57,6 +57,7 @@ import {
   type StoreProductId,
   type StoreReceipt,
 } from '../lib/store';
+import { storeLandingPath } from '../lib/storeLanding';
 
 export function bnNum(n: number): string {
   return String(n)
@@ -796,11 +797,9 @@ export function ProductCard({
             {t({ bn: 'ফ্রি স্যাম্পল দেখুন', en: 'View free sample' })}
           </a>
         ) : null}
-        {product.landingPath ? (
-          <Link className="ev-btn ev-btn-sm" data-landing={product.id} to={product.landingPath}>
-            {t({ bn: 'নোটটি আলাদা পেজে দেখুন', en: 'View this note on its own page' })}
-          </Link>
-        ) : null}
+        <Link className="ev-btn ev-btn-sm" data-landing={product.id} to={storeLandingPath(product)}>
+          {t({ bn: 'আলাদা পেজে দেখুন', en: 'View on its own page' })}
+        </Link>
         <button
           type="button"
           className="ev-btn ev-btn-sm"

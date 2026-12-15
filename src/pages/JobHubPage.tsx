@@ -71,33 +71,33 @@ import { PRACTICE_GROUPS, practiceGroupPath } from '../lib/practiceGroupSeo';
  *  anchors follow the /store#pXX pattern NewsArticlePage uses. */
 const EXAM_RESOURCE_LINKS: Record<string, { to: string; bn: string; en: string }[]> = {
   bcs: [
-    { to: '/store#p13', bn: 'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক (স্টোর)', en: 'BCS Preliminary Question Bank (Store)' },
-    { to: '/store#p26', bn: 'বিসিএস লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'BCS Written Question Bank (Store)' },
+    { to: '/store/bcs-preliminary-question-bank', bn: 'বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক (স্টোর)', en: 'BCS Preliminary Question Bank (Store)' },
+    { to: '/store/bcs-written-question-bank', bn: 'বিসিএস লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'BCS Written Question Bank (Store)' },
     { to: '/guides/bcs-english-preparation', bn: 'বিসিএস ইংরেজি প্রস্তুতি গাইড', en: 'BCS English preparation guide' },
     { to: '/guides/bcs-exam-pattern-strategy-guide', bn: 'বিসিএস পরীক্ষার ধরন ও কৌশল', en: 'BCS exam pattern and strategy' },
   ],
   bank: [
-    { to: '/store#p14', bn: 'ব্যাংক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Bank Recruitment Question Bank (Store)' },
-    { to: '/store#p27', bn: 'ব্যাংক লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'Bank Written Question Bank (Store)' },
+    { to: '/store/bank-recruitment-question-bank', bn: 'ব্যাংক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Bank Recruitment Question Bank (Store)' },
+    { to: '/store/bank-written-question-bank-senior-officer', bn: 'ব্যাংক লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'Bank Written Question Bank (Store)' },
     { to: '/guides/bank-math-preparation', bn: 'ব্যাংক গণিত প্রস্তুতি গাইড', en: 'Bank math preparation guide' },
     { to: '/guides/bank-english-gk-preparation', bn: 'ব্যাংক ইংরেজি ও সাধারণ জ্ঞান গাইড', en: 'Bank English and GK guide' },
   ],
   ntrca: [
-    { to: '/store#p15', bn: 'NTRCA শিক্ষক নিবন্ধন প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Teacher Registration Question Bank (Store)' },
-    { to: '/store#p28', bn: 'NTRCA লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Written Question Bank (Store)' },
+    { to: '/store/ntrca-teacher-registration-question-bank', bn: 'NTRCA শিক্ষক নিবন্ধন প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Teacher Registration Question Bank (Store)' },
+    { to: '/store/ntrca-written-question-bank', bn: 'NTRCA লিখিত প্রশ্নব্যাংক (স্টোর)', en: 'NTRCA Written Question Bank (Store)' },
     { to: '/guides/ntrca-written-exam-preparation', bn: 'NTRCA লিখিত পরীক্ষার প্রস্তুতি', en: 'NTRCA written exam preparation' },
     { to: '/guides/ntrca-viva-subject-preparation', bn: 'NTRCA ভাইভা ও বিষয় প্রস্তুতি', en: 'NTRCA viva and subject preparation' },
   ],
   'primary-teacher': [
-    { to: '/store#p10', bn: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Primary Teacher Recruitment Question Bank (Store)' },
+    { to: '/store/primary-teacher-recruitment-question-bank', bn: 'প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Primary Teacher Recruitment Question Bank (Store)' },
     { to: '/guides/primary-bangla-english-preparation', bn: 'প্রাইমারি বাংলা ও ইংরেজি প্রস্তুতি', en: 'Primary Bangla and English preparation' },
     { to: '/guides/primary-math-gk-preparation', bn: 'প্রাইমারি গণিত ও সাধারণ জ্ঞান প্রস্তুতি', en: 'Primary math and GK preparation' },
   ],
   'grade-11-20': [
-    { to: '/store#p12', bn: '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Grade 11–20 Recruitment Question Bank (Store)' },
+    { to: '/store/grade-11-20-recruitment-question-bank', bn: '১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Grade 11–20 Recruitment Question Bank (Store)' },
   ],
   ministries: [
-    { to: '/store#p16', bn: 'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Ministries Recruitment Question Bank (Store)' },
+    { to: '/store/ministries-recruitment-question-bank', bn: 'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক (স্টোর)', en: 'Ministries Recruitment Question Bank (Store)' },
   ],
 };
 

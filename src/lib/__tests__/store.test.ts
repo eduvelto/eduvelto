@@ -8,7 +8,7 @@
 // concatenation in the guard test below, exactly like the Bearer
 // rule in AGENTS.md.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -33,6 +33,15 @@ import {
   withTimeout,
   type StoreReceipt,
 } from '../store';
+import {
+  STORE_LANDING,
+  STORE_LANDING_PATHS,
+  storeLandingFaq,
+  storeLandingPath,
+  storeLandingSeoDescription,
+  storeLandingSeoTitle,
+  storeProductByLandingSlug,
+} from '../storeLanding';
 
 describe('store prices + products', () => {
   it('BDT prices are the owner-decided figures, USD stays secondary', () => {
@@ -84,6 +93,64 @@ describe('medical note page lists the other PDFs below (owner 14 Dec 2026)', () 
     expect(src).toContain('onBuy={setBuyProduct}');
     // All 41 remaining products are covered by the filter above.
     expect(STORE_PRODUCTS.filter((p) => p.id !== 'p46')).toHaveLength(41);
+  });
+});
+
+describe('one landing page per product (owner 15 Dec 2026)', () => {
+  it('every product has a unique slug, path and short bn/en title', () => {
+    expect(STORE_LANDING_PATHS).toHaveLength(42);
+    expect(new Set(STORE_LANDING_PATHS).size).toBe(42);
+    for (const p of STORE_PRODUCTS) {
+      const meta = STORE_LANDING[p.id];
+      expect(meta.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(storeLandingPath(p)).toBe(`/store/${meta.slug}`);
+      expect(storeProductByLandingSlug(meta.slug)?.id).toBe(p.id);
+      expect(meta.titleBn.length).toBeGreaterThan(3);
+      expect(meta.titleEn.length).toBeGreaterThan(3);
+      // SEO title/description rules hold for every product.
+      for (const lang of ['bn', 'en'] as const) {
+        expect(storeLandingSeoTitle(p, lang).length, `${p.id} ${lang} title`).toBeLessThanOrEqual(60);
+        expect(storeLandingSeoDescription(p, lang).length, `${p.id} ${lang} description`).toBeLessThanOrEqual(160);
+      }
+      // FAQ answers carry the real price; sample wording matches reality.
+      const faq = storeLandingFaq(p);
+      expect(faq.length).toBeGreaterThanOrEqual(3);
+      if (!p.samplePath) {
+        expect(faq[1].a.en).toContain('no free sample');
+      }
+    }
+    expect(storeProductByLandingSlug('no-such-product')).toBeNull();
+    // The medical note keeps its established URL.
+    expect(STORE_LANDING.p46.slug).toBe('medical-last-minute-note');
+  });
+
+  it('every PDF product has a real free sample file; ZIP packs honestly have none', () => {
+    for (const p of STORE_PRODUCTS) {
+      if (p.fileKind === 'zip') {
+        expect(p.samplePath, p.id).toBeUndefined();
+      } else {
+        expect(p.samplePath, p.id).toBe(`/samples/${p.id}-sample.pdf`);
+        expect(
+          existsSync(resolve(__dirname, '../../../public', p.samplePath!.slice(1))),
+          p.id,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it('prerender list, Pages Function matcher and App route cover every slug', () => {
+    const prerender = readFileSync(resolve(__dirname, '../../../scripts/prerender.mjs'), 'utf8');
+    const fn = readFileSync(resolve(__dirname, '../../../functions/[[path]].js'), 'utf8');
+    const app = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
+    for (const p of STORE_PRODUCTS) {
+      expect(prerender, p.id).toContain(`'${storeLandingPath(p)}'`);
+      expect(fn, p.id).toContain(`'${STORE_LANDING[p.id].slug}'`);
+    }
+    expect(app).toContain('path="store/:slug"');
+    expect(app).toContain('path="store/medical-last-minute-note"');
+    // Store cards link every product to its own page.
+    const storePage = readFileSync(resolve(__dirname, '../../pages/StorePage.tsx'), 'utf8');
+    expect(storePage).toContain('to={storeLandingPath(product)}');
   });
 });
 

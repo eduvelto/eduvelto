@@ -1,10 +1,8 @@
-// Primary 720 landing page removed (4 Dec 2026, owner order
-// "landing page ar dorkar nai"): no landing pages anymore —
-// everything lives together in the store. The old landing URL must
-// 301 to the p10 product card on the store (/bn/store#p10,
-// /en/store#p10, bare -> /bn/store#p10), the matcher must no longer
-// know the route, the route must have no SEO entry and no prerender
-// entry, and p10 itself must be untouched (720-MCQ PDF at ৳150).
+// Old Primary landing URL (removed 4 Dec 2026) 301s to p10's own
+// landing page (every product got one again, owner order 15 Dec
+// 2026): /bn/store/primary-teacher-recruitment-question-bank. The
+// old slug itself stays unknown to the matcher, with no SEO entry
+// and no prerender entry, and p10 itself is untouched (৳150).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -37,27 +35,29 @@ function mockContext(url: string) {
 const ROUTE = '/store/primary-question-bank';
 const P10 = storeProductById('p10');
 
-describe('removed Primary landing page 301s to the store p10 card', () => {
+describe('old Primary landing URL 301s to the p10 landing page', () => {
   it.each([
-    ['/store/primary-question-bank', 'https://eduvelto.com/bn/store#p10'],
-    ['/bn/store/primary-question-bank', 'https://eduvelto.com/bn/store#p10'],
-    ['/en/store/primary-question-bank', 'https://eduvelto.com/en/store#p10'],
+    ['/store/primary-question-bank', 'https://eduvelto.com/bn/store/primary-teacher-recruitment-question-bank'],
+    ['/bn/store/primary-question-bank', 'https://eduvelto.com/bn/store/primary-teacher-recruitment-question-bank'],
+    ['/en/store/primary-question-bank', 'https://eduvelto.com/en/store/primary-teacher-recruitment-question-bank'],
   ] as const)('%s 301s to %s', async (src, target) => {
     const res = await onRequest(mockContext(`https://eduvelto.com${src}`));
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe(target);
   });
 
-  it('a query string is preserved before the fragment', async () => {
+  it('a query string is preserved', async () => {
     const res = await onRequest(mockContext('https://eduvelto.com/bn/store/primary-question-bank?x=1'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/store?x=1#p10');
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/store/primary-teacher-recruitment-question-bank?x=1');
   });
 
   it('the matcher no longer knows the route, in either language', () => {
     expect(isKnownRoute('/bn/store/primary-question-bank')).toBe(false);
     expect(isKnownRoute('/en/store/primary-question-bank')).toBe(false);
     expect(isKnownRoute('/bn/store')).toBe(true);
+    expect(isKnownRoute('/bn/store/primary-teacher-recruitment-question-bank')).toBe(true);
+    expect(isKnownRoute('/bn/store/no-such-product')).toBe(false);
   });
 
   it('has no SEO entry and no prerender entry', () => {

@@ -116,7 +116,7 @@ const LANG_EXACT = new Set([
   'life', 'life/budget', 'life/calculators', 'life/converters', 'life/planner',
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
-  'store', 'store/medical-last-minute-note', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
+  'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
   'certificate-policy', 'disclaimer',
   // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
   // and in the sitemap, but were missing here — the matcher 404ed
@@ -168,6 +168,25 @@ const GUIDE_SLUGS = new Set([
   'pdf-remove-pages-guide', 'pdf-watermark-guide', 'pdf-protect-guide',
   'scan-to-pdf-guide', 'pdf-sign-guide', 'pdf-ocr-guide',
   'vwb-application-guide',
+]);
+// store/<slug> landing pages (one per store product, 15 Dec 2026).
+// MUST match src/lib/storeLanding.ts slugs — the parity test in
+// store.test.ts asserts this. Unknown slugs 404.
+const STORE_SLUGS = new Set([
+  'bcs-english-premium-question-bank', 'essential-english-words', '90-day-study-planner',
+  'chatgpt-prompts-for-exam-preparation', 'bangla-excel-hisab-template-pack', 'primary-teacher-recruitment-question-bank',
+  'cv-template-pack', 'grade-11-20-recruitment-question-bank', 'bcs-preliminary-question-bank',
+  'bank-recruitment-question-bank', 'ntrca-teacher-registration-question-bank', 'ministries-recruitment-question-bank',
+  'dhaka-university-admission-question-bank-science', 'rajshahi-university-admission-question-bank-unit-a', 'chittagong-university-admission-question-bank-unit-b',
+  'jahangirnagar-university-admission-question-bank-unit-b', 'gst-admission-question-bank-unit-b', 'kuet-admission-question-bank',
+  'medical-admission-question-bank', 'nursing-admission-question-bank-bsc', 'national-university-admission-question-bank-honours-science',
+  'bcs-written-question-bank', 'bank-written-question-bank-senior-officer', 'ntrca-written-question-bank',
+  'dhaka-university-written-question-bank-unit-ka', 'rajshahi-university-written-question-bank-unit-a-english', 'biam-foundation-teacher-recruitment-note',
+  'police-cadet-sub-inspector-note', 'bangladesh-bank-assistant-director-note', 'current-recruitment-notes-bundle',
+  'acc-constable-office-support-note', 'sadharan-bima-office-assistant-note', 'brri-scientific-officer-audit-officer-note',
+  'lged-surveyor-accountant-uda-note', 'ministry-of-land-surveyor-note', 'brri-circular-02-recruitment-note',
+  'prime-ministers-office-directorate-recruitment-note', 'bepza-recruitment-note', 'postal-department-central-circle-recruitment-note',
+  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note',
 ]);
 // verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match
@@ -537,6 +556,9 @@ function isKnownLangPrefixed(rest) {
       }
       return false;
     }
+    case 'store':
+      // Hub (1) + one landing page per known product slug (2).
+      return rest.length === 1 || (rest.length === 2 && STORE_SLUGS.has(b));
     case 'verified-answers':
       // Day 4 (1 Dec 2026): hub (1) + one page per known slug (2).
       // Unknown slugs render the not-found card, so they must 404.
@@ -819,9 +841,9 @@ export async function onRequest(context) {
     // Primary 720 landing page is removed — no landing pages anymore,
     // everything lives together in the store. The old URL 301s to the
     // p10 product card on the store (bare + both languages).
-    '/store/primary-question-bank': '/bn/store#p10',
-    '/bn/store/primary-question-bank': '/bn/store#p10',
-    '/en/store/primary-question-bank': '/en/store#p10',
+    '/store/primary-question-bank': '/bn/store/primary-teacher-recruitment-question-bank',
+    '/bn/store/primary-question-bank': '/bn/store/primary-teacher-recruitment-question-bank',
+    '/en/store/primary-question-bank': '/en/store/primary-teacher-recruitment-question-bank',
     // 1 Dec 2026 (AdSense fix): English Course levels 3–5 are not
     // published — their URLs 301 to the course hub (bare + both
     // languages). The client router Navigate-redirects them too.

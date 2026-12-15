@@ -345,6 +345,9 @@ const StorePage = lazy(() => import('./pages/StorePage'));
 // Medical last-minute note landing page (owner 14 Dec 2026): the
 // note's own link shows that note only, not the whole store.
 const MedicalNotePage = lazy(() => import('./pages/MedicalNotePage'));
+// One landing page per store product (owner order 15 Dec 2026):
+// every PDF/product gets its own link, like the medical note.
+const StoreProductPage = lazy(() => import('./pages/StoreProductPage'));
 // STAGING MERGE (scale #4): FounderPage added as lazy — the scale branch
 // was based on f112b5c (pre-founder) and had no /founder route at all;
 // main 054c230 + the live site do, so the route is restored here.
@@ -1679,6 +1682,7 @@ export default function App() {
             download. /digital-products 301-redirects here. */}
         <Route path="store" element={<StorePage />} />
         <Route path="store/medical-last-minute-note" element={<MedicalNotePage />} />
+        <Route path="store/:slug" element={<StoreProductPage />} />
         <Route path="privacy-policy" element={<PrivacyPage />} />
         <Route path="terms" element={<TermsPage />} />
         {/* Brand-SEO wave 1 (24 Nov 2026, F-08): trust/policy pages

@@ -130,6 +130,7 @@ import { bnExampleRecordFor } from '../dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../dictionaryWordFamily';
 import { collocationRecordFor } from '../dictionaryCollocations';
 import { STORE_BDT, STORE_PRODUCTS, type StoreProductId } from '../store';
+import { STORE_LANDING } from '../storeLanding';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
 
@@ -2877,7 +2878,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         const product = STORE_PRODUCTS[i];
         expect(p['name']).toBe(product.nameEn);
         expect(p['description']).toBe(lang === 'bn' ? product.lineBn : product.lineEn);
-        expect(p['url']).toBe(`${SITE_URL}/${lang}/store#${product.id}`);
+        expect(p['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
         // Merchant listings (5 Dec 2026, GSC live test): every
         // Product needs an image (the one required field), a
         // brand and a sku. No per-product images exist — the
@@ -2890,13 +2891,11 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(offer['priceCurrency']).toBe('BDT');
         expect(offer['price']).toBe(STORE_BDT[product.id]);
         expect(offer['availability']).toBe('https://schema.org/InStock');
-        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store#${product.id}`);
+        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
       });
       // Spot-check the listed prices: the older products keep
       // their own prices; every bank is ৳150.
-      const byId = Object.fromEntries(
-        products.map((p) => [String(p['url']).split('#')[1], p]),
-      );
+      const byId = Object.fromEntries(products.map((p) => [String(p['sku']), p]));
       expect((byId['p3']['offers'] as Record<string, unknown>)['price']).toBe(149);
       expect((byId['p5']['offers'] as Record<string, unknown>)['price']).toBe(79);
       expect((byId['p7']['offers'] as Record<string, unknown>)['price']).toBe(49);
@@ -2923,8 +2922,33 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect(offer['priceCurrency']).toBe('BDT');
       expect(jsonLdTypes(seo)).toContain('FAQPage');
     }
-    const p46 = STORE_PRODUCTS.find((p) => p.id === 'p46')!;
-    expect(p46.landingPath).toBe('/store/medical-last-minute-note');
+    expect(STORE_LANDING.p46.slug).toBe('medical-last-minute-note');
+  });
+
+  it('every product landing page (15 Dec 2026) resolves bn+en with one Product + FAQ; unknown slug is null', () => {
+    for (const product of STORE_PRODUCTS) {
+      const slug = STORE_LANDING[product.id].slug;
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(`/${lang}/store/${slug}`, lang)!;
+        expect(seo, `${product.id} ${lang}`).not.toBeNull();
+        expect(seo.title.length, `${product.id} ${lang} title`).toBeLessThanOrEqual(60);
+        expect(seo.description.length, `${product.id} ${lang} description`).toBeLessThanOrEqual(160);
+        expect(seo.canonical).toBe(`${SITE_URL}/${lang}/store/${slug}`);
+        expect(seo.robots).toBeUndefined();
+        const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
+          (o) => o['@type'] === 'Product',
+        );
+        expect(products).toHaveLength(1);
+        expect(products[0]['sku']).toBe(product.id);
+        expect(products[0]['url']).toBe(seo.canonical);
+        const offer = products[0]['offers'] as Record<string, unknown>;
+        expect(offer['price']).toBe(STORE_BDT[product.id]);
+        expect(offer['priceCurrency']).toBe('BDT');
+        expect(jsonLdTypes(seo)).toContain('FAQPage');
+      }
+    }
+    expect(resolveRouteSeo('/bn/store/no-such-product', 'bn')).toBeNull();
+    expect(resolveRouteSeo('/en/store/no-such-product', 'en')).toBeNull();
   });
 });
 

@@ -61,6 +61,14 @@ import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
 import { STORE_BDT, STORE_PRODUCTS } from './store';
+import {
+  storeLandingFaq,
+  storeLandingMeta,
+  storeLandingPath,
+  storeLandingSeoDescription,
+  storeLandingSeoTitle,
+  storeProductByLandingSlug,
+} from './storeLanding';
 import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from './toolsMetaI18n';
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
@@ -4950,6 +4958,33 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   }
 
   if (!entry) {
+    // /store/:slug (one landing page per store product, owner order
+    // 15 Dec 2026). Dynamic from STORE_LANDING — a new product gets
+    // SEO automatically. The medical note keeps its static entry
+    // above; an unknown slug resolves to null (not a page — it must
+    // never look indexable).
+    const storeMatch = path.match(/^\/store\/([^/]+)$/);
+    if (storeMatch) {
+      const product = storeProductByLandingSlug(storeMatch[1]);
+      if (product) {
+        const meta = storeLandingMeta(product);
+        entry = {
+          title: storeLandingSeoTitle(product, 'bn'),
+          description: storeLandingSeoDescription(product, 'bn'),
+          crumb: meta.titleBn,
+          titleEn: storeLandingSeoTitle(product, 'en'),
+          descriptionEn: storeLandingSeoDescription(product, 'en'),
+          crumbEn: meta.titleEn,
+        };
+        crumbs =
+          lang === 'bn'
+            ? ['ডিজিটাল স্টোর', meta.titleBn]
+            : ['Digital Store', meta.titleEn];
+      }
+    }
+  }
+
+  if (!entry) {
     // /sports/match/:sport/:id (Eduvelto Sports, 2 Dec 2026).
     // Generic SEO — match ids are TheSportsDB event ids, not
     // content slugs, so there is no per-match entry. An unknown
@@ -6250,18 +6285,21 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       ],
     });
     for (const product of STORE_PRODUCTS) {
+      // Each product's own landing page (15 Dec 2026) is its URL —
+      // no longer the store-grid anchor.
+      const landingUrl = `${SITE_URL}/${lang}${storeLandingPath(product)}`;
       jsonLd.push({
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: product.nameEn,
         description: lang === 'bn' ? product.lineBn : product.lineEn,
-        url: `${canonical}#${product.id}`,
+        url: landingUrl,
         image: OG_IMAGE_URL,
         brand: { '@type': 'Brand', name: 'Eduvelto' },
         sku: product.id,
         offers: {
           '@type': 'Offer',
-          url: `${canonical}#${product.id}`,
+          url: landingUrl,
           priceCurrency: 'BDT',
           price: STORE_BDT[product.id],
           availability: 'https://schema.org/InStock',
@@ -6269,11 +6307,17 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       });
     }
   }
-  if (path === '/store/medical-last-minute-note') {
-    // Product + FAQPage (14 Dec 2026, medical note landing page):
-    // built from the same STORE_PRODUCTS p46 the page renders, so
-    // name/price can never drift; FAQ mirrors the page's own FAQ.
-    const product = STORE_PRODUCTS.find((p) => p.id === 'p46')!;
+  const storeLandingMatch = path.match(/^\/store\/([^/]+)$/);
+  const storeLandingProduct = storeLandingMatch
+    ? storeProductByLandingSlug(storeLandingMatch[1])
+    : null;
+  if (storeLandingProduct) {
+    // Product + FAQPage (medical note 14 Dec 2026; every product
+    // 15 Dec 2026): built from the same STORE_PRODUCTS row the page
+    // renders, so name/price can never drift; FAQ mirrors the
+    // page's own FAQ (the medical page keeps its richer FAQ below,
+    // every other page uses the shared storeLandingFaq builder).
+    const product = storeLandingProduct;
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -6296,7 +6340,16 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,
       inLanguage: lang,
-      mainEntity: [
+      mainEntity: product.id !== 'p46'
+        ? storeLandingFaq(product).map((item) => ({
+            '@type': 'Question',
+            name: lang === 'bn' ? item.q.bn : item.q.en,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: lang === 'bn' ? item.a.bn : item.a.en,
+            },
+          }))
+        : [
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'নোটটির দাম কত এবং কীভাবে পাবো?' : 'How much does the note cost and how do I get it?',
