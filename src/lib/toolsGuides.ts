@@ -1830,6 +1830,44 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'time-use-calculator': {
+    bn: {
+      title: `আপনার সময় কোথায় যাচ্ছে?`,
+      intro: `দিনের ২৪ ঘণ্টা সবার জন্যই সমান, কিন্তু কোথায় যায় তা আমরা প্রায়ই জানি না। এই টুলে ঘুম, নামাজ বা ধ্যান, পড়াশোনা বা কাজ, ব্যায়াম, পরিবার আর ফোনে কত সময় যায় তা বসালেই দেখা যায় কতটুকু বাকি থাকে, আর ফোনের সময় বছরে ও স্মার্টফোন ব্যবহারের বছরগুলোতে কত দিনে দাঁড়ায়।`,
+      howTo: [
+        `বয়স ও কত বছর ধরে স্মার্টফোন ব্যবহার করছেন তা বসান।`,
+        `স্লাইডার টেনে প্রতিদিনের ঘুম, পড়াশোনা বা কাজ ও ফোনের সময় ঠিক করুন।`,
+        `নামাজ বা ধ্যান, ব্যায়াম ও পরিবারকে দেওয়া সময় বসান।`,
+        `বাকি সময়, বছরে ফোনে যাওয়া দিন আর ফলাফল শেয়ার করার বোতাম দেখুন।`,
+      ],
+      formula: `নিয়ম: বাকি সময় = ২৪ ঘণ্টা − (ঘুম + নামাজ/ধ্যান + পড়াশোনা/কাজ + ব্যায়াম + পরিবার + ফোন)। বছরের হিসাব ৩৬৫ দিন ধরে: প্রতিদিনের ঘণ্টা × ৩৬৫ ÷ ২৪ = বছরে দিন।`,
+      example: `উদাহরণ: ঘুম ৭ ঘণ্টা, নামাজ ৩০ মিনিট, পড়াশোনা ৫ ঘণ্টা, ব্যায়াম ১৫ মিনিট, পরিবার ১ ঘণ্টা আর ফোন ৪ ঘণ্টা হলে বাকি থাকে ৬ ঘণ্টা ১৫ মিনিট। ফোনের ৪ ঘণ্টা বছরে দাঁড়ায় প্রায় ৬০.৮ দিনে, আর ৭ বছরে প্রায় ১.১৭ বছরে।`,
+      faq: [
+        { q: `বাকি সময়ে কী কী ধরা হয়?`, a: `খাওয়া, যাতায়াত, আড্ডা, গোসলসহ বাকি সব কাজ। তাই বাকি সময় মানেই ফাঁকা সময় নয়।` },
+        { q: `ফোনের সময়ে পড়াশোনার ফোন ধরা হবে?`, a: `না, শুধু পড়াশোনা ও কাজের বাইরের ফোন আর সোশ্যাল মিডিয়ার সময় বসান।` },
+        { q: `প্রতিদিন ফোন ১ ঘণ্টা কমালে কী হবে?`, a: `বছরে প্রায় ১৫.২ দিন সময় বাঁচবে, যা পড়াশোনা, পরিবার বা ঘুমে দেওয়া যায়।` },
+        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়। কোনো তথ্য সংরক্ষণ বা পাঠানো হয় না।` },
+      ],
+    },
+    en: {
+      title: `Where Does Your Time Go?`,
+      intro: `Everyone gets the same 24 hours, but few of us know where they go. Enter your sleep, prayer or meditation, study or work, exercise, family time and phone time, and this tool shows how much of the day is left — and how many days a year, and over your smartphone years, the phone quietly takes.`,
+      howTo: [
+        `Set your age and how many years you have used a smartphone.`,
+        `Drag the sliders for daily sleep, study or work, and phone time.`,
+        `Add prayer or meditation, exercise and family time.`,
+        `Read the time left, the phone days per year, and share your result.`,
+      ],
+      formula: `Rule: remaining = 24 hours − (sleep + prayer/meditation + study/work + exercise + family + phone). Yearly figures use 365 days: hours per day × 365 ÷ 24 = days per year.`,
+      example: `Example: sleep 7 hours, prayer 30 minutes, study 5 hours, exercise 15 minutes, family 1 hour and phone 4 hours leaves 6 hours 15 minutes. The 4 phone hours add up to about 60.8 days a year, and about 1.17 years over 7 smartphone years.`,
+      faq: [
+        { q: `What counts as remaining time?`, a: `Eating, travel, socialising, bathing and everything else — so remaining time is not all free time.` },
+        { q: `Should study phone use count?`, a: `No. Enter only phone and social-media time outside study and work.` },
+        { q: `What if I cut phone time by 1 hour a day?`, a: `You save about 15.2 days a year, which can go to study, family or sleep.` },
+        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated on your device; nothing is stored or sent.` },
+      ],
+    },
+  },
   'pomodoro-timer': {
     bn: {
       title: `পোমোডোরো পড়ার টাইমার`,

@@ -56,7 +56,8 @@ describe('TOOLS_META', () => {
     // handwritten slug still fails here (448 is the handwritten baseline).
     // 8 Dec 2026: +1 testimonial-certificate-maker (school প্রত্যয়নপত্র).
     // 12 Dec 2026: +2 pdf-to-excel, pdf-to-ppt (S12 audit gap).
-    expect(TOOLS_META.length).toBe(450 + GENERATED_TOOL_SPECS.length);
+    // 15 Dec 2026: +1 time-use-calculator (owner order, time test).
+    expect(TOOLS_META.length).toBe(451 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {

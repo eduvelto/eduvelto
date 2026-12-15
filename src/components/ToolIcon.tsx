@@ -934,6 +934,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'cgpa-to-percentage-converter': 'convert',
   'exam-countdown-timer': 'clock',
   'pomodoro-timer': 'hourglass',
+  'time-use-calculator': 'clock',
   'study-routine-maker': 'calendarCheck',
   'grade-analyzer': 'chartCheck',
   'attendance-calculator': 'clipboardCheck',

@@ -144,6 +144,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'cgpa-to-percentage-converter': lazy(() => import('./CgpaToPercentageTool').then((m) => ({ default: m.CgpaToPercentageTool }))),
   'exam-countdown-timer': lazy(() => import('./ExamCountdownTool').then((m) => ({ default: m.ExamCountdownTool }))),
   'pomodoro-timer': lazy(() => import('./PomodoroTool').then((m) => ({ default: m.PomodoroTool }))),
+  'time-use-calculator': lazy(() => import('./TimeUseCalculatorTool').then((m) => ({ default: m.TimeUseCalculatorTool }))),
   'study-routine-maker': lazy(() => import('./StudyRoutineTool').then((m) => ({ default: m.StudyRoutineTool }))),
   'grade-analyzer': lazy(() => import('./GradeAnalyzerTool').then((m) => ({ default: m.GradeAnalyzerTool }))),
   'attendance-calculator': lazy(() => import('./AttendanceTool').then((m) => ({ default: m.AttendanceTool }))),
