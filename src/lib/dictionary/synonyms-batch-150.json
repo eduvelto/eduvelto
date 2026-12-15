@@ -1,0 +1,48 @@
+[
+  {
+    "w": "something",
+    "synonyms": [
+      "some object",
+      "an item",
+      "a thing"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "such",
+    "synonyms": [
+      "this type of",
+      "that kind of",
+      "like this"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "to",
+    "synonyms": [
+      "toward",
+      "in the direction of"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "with",
+    "synonyms": [
+      "accompanied by",
+      "using"
+    ],
+    "antonyms": [],
+    "status": "ai-generated",
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  }
+]

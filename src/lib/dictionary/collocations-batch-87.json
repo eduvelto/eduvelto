@@ -1,0 +1,57 @@
+[
+  {
+    "w": "something",
+    "collocations": [
+      "something new",
+      "something special",
+      "something else"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "such",
+    "collocations": [
+      "such a day",
+      "such a thing",
+      "such people"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "to",
+    "collocations": [
+      "go to",
+      "walk to",
+      "talk to"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "will",
+    "collocations": [
+      "will help",
+      "will go",
+      "will be"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "with",
+    "collocations": [
+      "with friends",
+      "with care",
+      "together with"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
+    "checkedAt": "2026-12-15"
+  }
+]
