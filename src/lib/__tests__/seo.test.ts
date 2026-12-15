@@ -3049,12 +3049,12 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
 
 describe('resolveRouteSeo — thin dictionary words are noindexed but stay in the sitemap (item H, 7 Dec 2026)', () => {
   it('a thin word page carries noindex in both languages', () => {
-    // 'coordinator' has none of the 6 enrichment fields (IPA /
+    // 'aah' has none of the 6 enrichment fields (IPA /
     // synonyms / CEFR / Bangla example / word family / collocations),
     // so it is thin.
     // (The previous example, 'abandon', left the thin set on
     // 7 Dec 2026 when Bangla-examples batch-02 gave it its 4th field.)
-    for (const path of ['/bn/dictionary/coordinator', '/en/dictionary/coordinator']) {
+    for (const path of ['/bn/dictionary/aah', '/en/dictionary/aah']) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
       expect(seo!.robots, path).toBe('noindex, nofollow');
@@ -3249,7 +3249,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(156);
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(131);
   });
 });
 
