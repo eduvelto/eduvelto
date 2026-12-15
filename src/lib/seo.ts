@@ -5512,6 +5512,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       'bepza-recruitment-332-posts-2026': { validThrough: '2026-12-24T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://bepza.teletalk.com.bd', street: 'BEPZA Complex, House 19/D, Road 6, Dhanmondi', postalCode: '1205', salaryMin: 20000, salaryMax: 105900 },
       'postal-central-circle-recruitment-490-posts-2026': { validThrough: '2026-12-30T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://pmgcc.teletalk.com.bd', street: 'Old Postal Building, Dhaka GPO Campus', postalCode: '1000', salaryMin: 20000, salaryMax: 56800 },
       'land-ministry-surveyor-recruitment-2026': { validThrough: '2027-01-12T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://minlandir.teletalk.com.bd', street: 'Building 4, Bangladesh Secretariat', postalCode: '1000', salaryMin: 23500, salaryMax: 56800 },
+      'bbs-recruitment-196-posts-2026': { validThrough: '2026-12-31T17:00:00+06:00', localityBn: 'ঢাকা', localityEn: 'Dhaka', employmentType: 'FULL_TIME', applyUrl: 'https://bbs.teletalk.com.bd', street: 'Parishankhan Bhaban, E-27/A, Agargaon', postalCode: '1207', salaryMin: 20000, salaryMax: 58000 },
     };
     const job = JOB_POSTINGS[item.slug];
     if (job) {

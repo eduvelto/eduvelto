@@ -151,6 +151,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'postal-central-circle-recruitment-490-posts-2026' ||
       data.slug === 'acc-recruitment-159-posts-2026' ||
       data.slug === 'bwdb-recruitment-879-posts-2026' ||
+      data.slug === 'bbs-recruitment-196-posts-2026' ||
       data.slug === 'medical-admission-test-18-december-2026' ||
       data.slug === 'medical-admission-no-deadline-extension' ||
       data.slug === 'medical-admit-card-download-14-december-2026' ? (
@@ -183,6 +184,8 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                                     ? '/store/acc-recruitment-note-december-2026'
                                     : data.slug === 'bwdb-recruitment-879-posts-2026'
                                       ? '/store/bwdb-recruitment-note'
+                                      : data.slug === 'bbs-recruitment-196-posts-2026'
+                                        ? '/store/bbs-recruitment-note'
                                       : '/store/medical-last-minute-note'
             }
             style={{ fontWeight: 700 }}

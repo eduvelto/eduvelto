@@ -487,6 +487,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store/bwdb-recruitment-note" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/store/bbs-recruitment-note</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/bbs-recruitment-note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/bbs-recruitment-note" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/store/bbs-recruitment-note" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/learn/bcs-english-tense</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/learn/bcs-english-tense" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/learn/bcs-english-tense" />
@@ -4015,6 +4021,12 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/news/bwdb-recruitment-879-posts-2026" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/news/bwdb-recruitment-879-posts-2026" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/news/bwdb-recruitment-879-posts-2026" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/news/bbs-recruitment-196-posts-2026</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/news/bbs-recruitment-196-posts-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/news/bbs-recruitment-196-posts-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/news/bbs-recruitment-196-posts-2026" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/news/acc-recruitment-159-posts-2026</loc>

@@ -186,7 +186,7 @@ const STORE_SLUGS = new Set([
   'acc-constable-office-support-note', 'sadharan-bima-office-assistant-note', 'brri-scientific-officer-audit-officer-note',
   'lged-surveyor-accountant-uda-note', 'ministry-of-land-surveyor-note', 'brri-circular-02-recruitment-note',
   'prime-ministers-office-directorate-recruitment-note', 'bepza-recruitment-note', 'postal-department-central-circle-recruitment-note',
-  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note',
+  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note',
 ]);
 // verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match
@@ -327,6 +327,7 @@ const NEWS_SLUGS = new Set([
   'pmo-directorate-recruitment-746-posts-2026',
   'bangladesh-bank-assistant-director-recruitment-2026',
   'bwdb-recruitment-879-posts-2026',
+  'bbs-recruitment-196-posts-2026',
   'acc-recruitment-159-posts-2026',
   'bepza-recruitment-332-posts-2026',
   'postal-central-circle-recruitment-490-posts-2026',

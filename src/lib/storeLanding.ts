@@ -71,6 +71,7 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p44: { slug: 'acc-recruitment-note-december-2026', titleBn: 'দুদক নিয়োগ নোট (ডিসেম্বর ২০২৬)', titleEn: 'ACC Recruitment Note (December 2026)' },
   p45: { slug: 'bwdb-recruitment-note', titleBn: 'পানি উন্নয়ন বোর্ড নিয়োগ নোট', titleEn: 'BWDB Recruitment Note' },
   p46: { slug: 'medical-last-minute-note', titleBn: 'মেডিকেল শেষ মুহূর্তের নোট MBBS/BDS', titleEn: 'Medical Last-Minute Note MBBS/BDS' },
+  p47: { slug: 'bbs-recruitment-note', titleBn: 'পরিসংখ্যান ব্যুরো (BBS) নিয়োগ নোট', titleEn: 'BBS Recruitment Note' },
 };
 
 export function storeLandingMeta(product: StoreProduct): StoreLandingMeta {

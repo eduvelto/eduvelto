@@ -999,6 +999,26 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceUrl: 'https://pmgcc.bdpost.gov.bd', verifiedDate: '2026-12-14',
   },
   {
+    slug: 'bbs-recruitment-196-posts-2026',
+    categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-14',
+    headlineBn: 'পরিসংখ্যান ব্যুরোতে ১৯৬ পদে নিয়োগ, আবেদনের শেষ তারিখ ৩১ ডিসেম্বর',
+    headlineEn: 'Bangladesh Bureau of Statistics Recruiting for 196 Posts; Deadline 31 December',
+    summaryBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) ১৭টি ক্যাটাগরিতে ১৯৬ জন নিয়োগ দেবে। অনলাইনে আবেদন ১৭ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ৩১ ডিসেম্বর বিকেল ৫টা পর্যন্ত।',
+    summaryEn: 'The Bangladesh Bureau of Statistics (BBS) will recruit 196 people in 17 categories. Online applications run from 10:00 am on 17 December 2026 to 5:00 pm on 31 December.',
+    storyBn: [
+      'বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) রাজস্ব খাতের ১৭টি ক্যাটাগরিতে মোট ১৯৬টি শূন্য পদে নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে (১৪ ডিসেম্বর ২০২৬)। বড় পদগুলো হলো চেইনম্যান ৪৯, জুনিয়র পরিসংখ্যান সহকারী ৪৫, পরিসংখ্যান সহকারী ২৪, অফিস সহকারী কাম-কম্পিউটার মুদ্রাক্ষরিক ২১, অফিস সহায়ক ১৬ ও কম্পিউটার মুদ্রাক্ষরিক ১৩ জন। এছাড়া এডিটিং অ্যান্ড কোডিং অ্যাসিস্ট্যান্ট, কম্পিউটার অপারেটর, নকশাবিদ, হিসাবরক্ষক, সাঁট-মুদ্রাক্ষরিক কাম-কম্পিউটার অপারেটর, জুনিয়র নকশাবিদ, টেকনিক্যাল অপারেটর, স্টোর কিপার, ইলেকট্রিশিয়ান, গাড়িচালক ও মেশিনম্যান কাম ক্লিনার পদ রয়েছে। পদগুলো ১৩ থেকে ২০তম গ্রেডের। এটি আগে বিজ্ঞাপিত পদগুলোর অতিরিক্ত বিজ্ঞপ্তি।',
+      '১ ডিসেম্বর ২০২৬ তারিখে বয়স ১৮ থেকে ৩২ বছরের মধ্যে হতে হবে; বয়স প্রমাণে কোনো অ্যাফিডেভিট গ্রহণযোগ্য নয়। পরিসংখ্যান সহকারী ও জুনিয়র পরিসংখ্যান সহকারী পদে পরিসংখ্যান, অর্থনীতি বা গণিতসহ স্নাতক লাগবে; অন্যান্য পদের যোগ্যতা পদভেদে আলাদা — কম্পিউটারভিত্তিক পদে টাইপিংয়ের গতি ও সংশ্লিষ্ট টেস্টে উত্তীর্ণ হতে হবে।',
+      'আবেদন করা যাবে শুধু অনলাইনে, টেলিটক পোর্টাল bbs.teletalk.com.bd-এর মাধ্যমে — ১৭ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ৩১ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত। ফি ১ থেকে ১৪ নম্বর পদের জন্য ১১২ টাকা এবং ১৫ থেকে ১৭ নম্বর পদ ও অনগ্রসর শ্রেণির প্রার্থীদের জন্য ৫৬ টাকা (সার্ভিস চার্জসহ), টেলিটক প্রিপেইড এসএমএসে আবেদনের ৭২ ঘণ্টার মধ্যে জমা দিতে হবে। আবেদনের আগে ব্যুরোর অফিসিয়াল ওয়েবসাইট www.bbs.gov.bd থেকে পূর্ণ বিজ্ঞপ্তি যাচাই করে নেওয়া উচিত।',
+    ],
+    storyEn: [
+      'The Bangladesh Bureau of Statistics (BBS) has published a recruitment notice dated 14 December 2026 for 196 vacant revenue posts in 17 categories. The largest categories are 49 chainmen, 45 junior statistical assistants, 24 statistical assistants, 21 office assistant-cum-computer typists, 16 office support staff and 13 computer typists. The notice also includes editing and coding assistant, computer operator, draftsman, accountant, steno-typist-cum-computer operator, junior draftsman, technical operator, store keeper, electrician, driver and machineman-cum-cleaner posts, from the 13th to the 20th grade. These posts are additional to those advertised earlier.',
+      'Candidates must be between 18 and 32 years old on 1 December 2026; affidavits are not accepted as proof of age. Statistical assistant and junior statistical assistant posts require a bachelor\u2019s degree with statistics, economics or mathematics; qualifications for other posts differ, and computer-based posts require typing speed and passing the relevant test.',
+      'Applications must be submitted online only, through the Teletalk portal bbs.teletalk.com.bd, from 10:00 am on 17 December 2026 until 5:00 pm on 31 December 2026. The fee is Tk 112 for posts 1 to 14 and Tk 56 for posts 15 to 17 and underprivileged candidates, including service charge, payable by Teletalk prepaid SMS within 72 hours. Before applying, candidates should check the full circular on the bureau\u2019s official website, www.bbs.gov.bd.',
+    ],
+    sourceNameBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো', sourceNameEn: 'Bangladesh Bureau of Statistics',
+    sourceUrl: 'https://www.bbs.gov.bd', verifiedDate: '2026-12-15',
+  },
+  {
     slug: 'chattogram-port-recruitment-closed-2026',
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-10-25',
     headlineBn: 'চট্টগ্রাম বন্দরের ৩৯৩ পদের আবেদন শেষ হয়েছে ৮ ডিসেম্বর',
