@@ -652,6 +652,7 @@ import BN_EXAMPLES_BATCH_229 from './dictionary/bn-examples-batch-229.json';
 import BN_EXAMPLES_BATCH_230 from './dictionary/bn-examples-batch-230.json';
 import BN_EXAMPLES_BATCH_231 from './dictionary/bn-examples-batch-231.json';
 import BN_EXAMPLES_BATCH_232 from './dictionary/bn-examples-batch-232.json';
+import BN_EXAMPLES_BATCH_233 from './dictionary/bn-examples-batch-233.json';
 
 export type BnExampleStatus = 'ai-translated' | 'verified';
 
@@ -899,6 +900,7 @@ const BN_EXAMPLE_MAP: ReadonlyMap<string, BnExampleRecord> = new Map(
     ...(BN_EXAMPLES_BATCH_230 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_231 as unknown as BnExampleRecord[]),
     ...(BN_EXAMPLES_BATCH_232 as unknown as BnExampleRecord[]),
+    ...(BN_EXAMPLES_BATCH_233 as unknown as BnExampleRecord[]),
   ]).map((r) => [r.w.toLowerCase(), r]),
 );
 
