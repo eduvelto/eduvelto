@@ -1,0 +1,177 @@
+[
+  {
+    "bn": "এটি শারীরিকভাবে অসম্ভব।",
+    "checkedAt": "2026-12-15",
+    "ex": "it is physically impossible",
+    "status": "ai-translated",
+    "w": "physically"
+  },
+  {
+    "bn": "সে ইতিবাচক মনোভাব নিয়ে ইন্টারভিউতে অংশ নিয়েছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "He approached the interview positively.",
+    "status": "ai-translated",
+    "w": "positively"
+  },
+  {
+    "bn": "সে সম্ভাব্যভাবে বিপজ্জনক হতে পারে।",
+    "checkedAt": "2026-12-15",
+    "ex": "he is potentially dangerous",
+    "status": "ai-translated",
+    "w": "potentially"
+  },
+  {
+    "bn": "সে প্রায় শিক্ষাহীন ছিল, একটি সাধারণ বাক্য পড়া বা লেখার মতো যোগ্যতা তার ছিল না বললেই চলে।",
+    "checkedAt": "2026-12-15",
+    "ex": "He was practically uneducated, barely able to read and write a simple sentence.",
+    "status": "ai-translated",
+    "w": "practically"
+  },
+  {
+    "bn": "সদস্যদের অধিকাংশই বয়স্ক, ৯০ শতাংশেরই বয়স ৬০ বছরের বেশি।",
+    "checkedAt": "2026-12-15",
+    "ex": "The membership is predominantly elderly, 90% are over age 60.",
+    "status": "ai-translated",
+    "w": "predominantly"
+  },
+  {
+    "bn": "ডাক্তার শীঘ্রই এখানে আসবেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "the doctor will soon be here",
+    "status": "ai-translated",
+    "w": "presently"
+  },
+  {
+    "bn": "সে এর আগে শিকাগোতে থাকত।",
+    "checkedAt": "2026-12-15",
+    "ex": "she had previously lived in Chicago",
+    "status": "ai-translated",
+    "w": "previously"
+  },
+  {
+    "bn": "আজ সম্ভবত বৃষ্টি হবে।",
+    "checkedAt": "2026-12-15",
+    "ex": "It will probably rain today.",
+    "status": "ai-translated",
+    "w": "probably"
+  },
+  {
+    "bn": "আমরা কেবল কাজের কথাই বলেছিলাম।",
+    "checkedAt": "2026-12-15",
+    "ex": "we talked strictly business",
+    "status": "ai-translated",
+    "w": "purely"
+  },
+  {
+    "bn": "আস্তে কথা বলো, কিন্তু শক্ত অবস্থান নাও।",
+    "checkedAt": "2026-12-15",
+    "ex": "speak softly but carry a big stick",
+    "status": "ai-translated",
+    "w": "quietly"
+  },
+  {
+    "bn": "গল্পটি বেশ আকর্ষণীয়।",
+    "checkedAt": "2026-12-15",
+    "ex": "The story is quite interesting.",
+    "status": "ai-translated",
+    "w": "quite"
+  },
+  {
+    "bn": "আমি আজ বরং বাড়িতেই থাকতে পছন্দ করব।",
+    "checkedAt": "2026-12-15",
+    "ex": "I would rather stay home today.",
+    "status": "ai-translated",
+    "w": "rather"
+  },
+  {
+    "bn": "সন্দেহভাজন ব্যক্তি পুলিশ কর্মকর্তাদের সব প্রশ্নের উত্তর সানন্দে দিয়েছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "The suspect readily answered all questions the police officers asked him.",
+    "status": "ai-translated",
+    "w": "readily"
+  },
+  {
+    "bn": "তারা তাদের মতবিরোধ যুক্তিসংগতভাবে সামলাতে পেরেছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "They were able handle their disagreements reasonably.",
+    "status": "ai-translated",
+    "w": "reasonably"
+  },
+  {
+    "bn": "সে সম্প্রতি প্যারিসে ছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "he was in Paris recently",
+    "status": "ai-translated",
+    "w": "recently"
+  },
+  {
+    "bn": "তার সন্তানদের কাছ থেকে নিয়মিত চিঠি আসত।",
+    "checkedAt": "2026-12-15",
+    "ex": "letters arrived regularly from his children",
+    "status": "ai-translated",
+    "w": "regularly"
+  },
+  {
+    "bn": "সে তার সফলতার পরিমাপ করেছিল আপেক্ষিকভাবে, অর্থাৎ প্রতিযোগিতামূলকভাবে।",
+    "checkedAt": "2026-12-15",
+    "ex": "He measured his success relatively, that is, competitively.",
+    "status": "ai-translated",
+    "w": "relatively"
+  },
+  {
+    "bn": "সে বাড়িতে একটি আরামদায়ক রাত কাটিয়েছিল।",
+    "checkedAt": "2026-12-15",
+    "ex": "she spent a restful night at home",
+    "status": "ai-translated",
+    "w": "relaxing"
+  },
+  {
+    "bn": "নেটওয়ার্কের শরতের অনুষ্ঠানসূচিতে আধা ঘণ্টার কোনো স্ক্রিপ্টভিত্তিক কমেডি লক্ষণীয়ভাবে অনুপস্থিত।",
+    "checkedAt": "2026-12-15",
+    "ex": "Notably missing from the network's fall line-up are any half-hour scripted comedies",
+    "status": "ai-translated",
+    "w": "remarkably"
+  },
+  {
+    "bn": "সে বারবার আদালতের আদেশ অমান্য করেছে, এবং এখন তাকে শাস্তি দেওয়া হবে।",
+    "checkedAt": "2026-12-15",
+    "ex": "He repeatedly violated the court order, and shall now be punished.",
+    "status": "ai-translated",
+    "w": "repeatedly"
+  },
+  {
+    "bn": "খবর অনুযায়ী, তিনি বহু বছর ধরে তাঁর প্রেমিকা ছিলেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "she was reportedly his mistress for many years",
+    "status": "ai-translated",
+    "w": "reportedly"
+  },
+  {
+    "bn": "২০১০ সালের অস্ট্রেলীয় ওপেনে সেরেনা উইলিয়ামস এবং রজার ফেদেরার যথাক্রমে নারী ও পুরুষ এককে শিরোপা জয় করেন।",
+    "checkedAt": "2026-12-15",
+    "ex": "Serena Williams and Roger Federer won the women's and men's singles titles, respectively, at the 2010 Australian Open.",
+    "status": "ai-translated",
+    "w": "respectively"
+  },
+  {
+    "bn": "আমার সহ্য করার ক্ষমতা প্রায় শেষ হয়ে গেছে।",
+    "checkedAt": "2026-12-15",
+    "ex": "I've had about all I can stand",
+    "status": "ai-translated",
+    "w": "roughly"
+  },
+  {
+    "bn": "আপনি যদি মনে করেন যে এখান থেকে জীবিত বের হতে পারবেন, তবে আপনি দুঃখজনকভাবে ভুল করছেন, আমার বন্ধু।",
+    "checkedAt": "2026-12-15",
+    "ex": "If you think you’re getting out of this place alive, you are sadly mistaken, my friend.",
+    "status": "ai-translated",
+    "w": "sadly"
+  },
+  {
+    "bn": "আমরা নিরাপদে সেখান থেকে বেরিয়ে এসেছি।",
+    "checkedAt": "2026-12-15",
+    "ex": "we are safely out of there",
+    "status": "ai-translated",
+    "w": "safely"
+  }
+]
