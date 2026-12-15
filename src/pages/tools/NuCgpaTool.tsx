@@ -16,6 +16,10 @@ import {
   NU_ENGLISH_YEARS,
   type NuEnglishCourse,
 } from '../../lib/tools/nuEnglishCourses';
+import {
+  NU_DEPARTMENT_GROUPS,
+  findNuDepartment,
+} from '../../lib/tools/nuDepartments';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -87,7 +91,7 @@ interface CourseRow {
   credit: string;
 }
 
-type Preset = 'general' | 'english-1' | 'english-2' | 'english-3' | 'english-4' | 'english-all';
+type YearChoice = 'manual' | '1' | '2' | '3' | '4' | 'all';
 
 const GENERAL_ROWS: Omit<CourseRow, 'id'>[] = [
   { name: '', grade: 'A', credit: '3' },
@@ -95,10 +99,22 @@ const GENERAL_ROWS: Omit<CourseRow, 'id'>[] = [
   { name: '', grade: 'A', credit: '3' },
 ];
 
-function presetCourses(preset: Preset): NuEnglishCourse[] | null {
-  if (preset === 'general') return null;
-  if (preset === 'english-all') return NU_ENGLISH_ALL_YEARS;
-  return NU_ENGLISH_YEARS[Number(preset.slice(-1)) as 1 | 2 | 3 | 4];
+// Starting row counts for departments without a book-name preset.
+// These are only a starting point — the student adds or removes rows
+// to match their own course list; nothing here claims to be that
+// department's official course count.
+const STARTING_ROWS: Record<Exclude<YearChoice, 'manual'>, number> = {
+  '1': 7,
+  '2': 7,
+  '3': 8,
+  '4': 10,
+  all: 32,
+};
+
+function englishCourses(year: YearChoice): NuEnglishCourse[] | null {
+  if (year === 'manual') return null;
+  if (year === 'all') return NU_ENGLISH_ALL_YEARS;
+  return NU_ENGLISH_YEARS[Number(year) as 1 | 2 | 3 | 4];
 }
 
 function parseCredit(raw: string): number | null {
@@ -110,23 +126,38 @@ function parseCredit(raw: string): number | null {
 export function NuCgpaTool() {
   const { t } = useLanguage();
   const nextId = useRef(4);
-  const [preset, setPreset] = useState<Preset>('general');
+  const [department, setDepartment] = useState('general');
+  const [year, setYear] = useState<YearChoice>('manual');
   const [copied, setCopied] = useState(false);
   const [rows, setRows] = useState<CourseRow[]>(
     GENERAL_ROWS.map((row, i) => ({ ...row, id: i + 1 })),
   );
 
-  const applyPreset = (next: Preset) => {
-    setPreset(next);
+  const applyChoice = (nextDepartment: string, nextYear: YearChoice) => {
+    setDepartment(nextDepartment);
+    setYear(nextYear);
     setCopied(false);
-    const courses = presetCourses(next);
-    const base: Omit<CourseRow, 'id'>[] = courses
-      ? courses.map((course) => ({
-          name: `${course.code} — ${course.title}`,
-          grade: 'A' as NuGradeLetter,
-          credit: String(course.credit),
-        }))
-      : GENERAL_ROWS;
+    const courses = nextDepartment === 'english' ? englishCourses(nextYear) : null;
+    let base: Omit<CourseRow, 'id'>[];
+    if (courses) {
+      base = courses.map((course) => ({
+        name: `${course.code} — ${course.title}`,
+        grade: 'A' as NuGradeLetter,
+        credit: String(course.credit),
+      }));
+    } else if (nextYear === 'manual') {
+      base = GENERAL_ROWS;
+    } else {
+      // Every other department: blank editable rows to fill in with
+      // their own book names. Credit starts at 4 (the common NU
+      // Honours theory-course credit) and stays editable, e.g. for
+      // practical courses.
+      base = Array.from({ length: STARTING_ROWS[nextYear] }, () => ({
+        name: '',
+        grade: 'A' as NuGradeLetter,
+        credit: '4',
+      }));
+    }
     setRows(
       base.map((row) => {
         const id = nextId.current;
@@ -163,7 +194,10 @@ export function NuCgpaTool() {
   const addRow = () => {
     const id = nextId.current;
     nextId.current += 1;
-    setRows((prev) => [...prev, { id, name: '', grade: 'A', credit: '3' }]);
+    setRows((prev) => [
+      ...prev,
+      { id, name: '', grade: 'A', credit: year === 'manual' ? '3' : '4' },
+    ]);
   };
 
   const removeRow = (id: number) => {
@@ -176,7 +210,14 @@ export function NuCgpaTool() {
       (row, i) =>
         `${row.name.trim() || `${t({ bn: 'কোর্স', en: 'Course' })} ${i + 1}`}: ${row.grade} (${NU_GRADE_POINTS[row.grade].toFixed(2)}) × ${row.credit} ${t({ bn: 'ক্রেডিট', en: 'credits' })}`,
     );
+    const chosen = findNuDepartment(department);
+    const header = chosen
+      ? [
+          `${t({ bn: 'বিভাগ', en: 'Department' })}: ${t({ bn: chosen.bn, en: chosen.en })}${year !== 'manual' ? ` — ${year === 'all' ? t({ bn: 'সব বর্ষ', en: 'All years' }) : `${year} ${t({ bn: 'বর্ষ', en: 'Year' })}`}` : ''}`,
+        ]
+      : [];
     const text = [
+      ...header,
       ...lines,
       `${t({ bn: 'মোট ক্রেডিট', en: 'Total credits' })}: ${result.totalCredits}`,
       `CGPA: ${result.cgpa.toFixed(2)} (4.00)`,
@@ -200,44 +241,75 @@ export function NuCgpaTool() {
           en: 'Enter each course grade and credit — the CGPA is weighted by credit. Everything is computed on your device.',
         })}
       </p>
-      <div style={{ marginBottom: 14 }}>
-        <label style={labelStyle} htmlFor="cgpa-preset">
-          {t({ bn: 'বিভাগ ও বর্ষ বাছুন', en: 'Choose department and year' })}
-        </label>
-        <select
-          id="cgpa-preset"
-          style={inputStyle}
-          value={preset}
-          onChange={(e) => applyPreset(e.target.value as Preset)}
-        >
-          <option value="general">
-            {t({ bn: 'সাধারণ — নিজে কোর্স বসান', en: 'General — enter courses yourself' })}
-          </option>
-          <option value="english-1">
-            {t({ bn: 'English Honours — ১ম বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 1st Year (with book names)' })}
-          </option>
-          <option value="english-2">
-            {t({ bn: 'English Honours — ২য় বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 2nd Year (with book names)' })}
-          </option>
-          <option value="english-3">
-            {t({ bn: 'English Honours — ৩য় বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 3rd Year (with book names)' })}
-          </option>
-          <option value="english-4">
-            {t({ bn: 'English Honours — ৪র্থ বর্ষ (বইয়ের নামসহ)', en: 'English Honours — 4th Year (with book names)' })}
-          </option>
-          <option value="english-all">
-            {t({ bn: 'English Honours — সব বর্ষ একসাথে (মোট CGPA)', en: 'English Honours — all years together (total CGPA)' })}
-          </option>
-        </select>
-        {preset !== 'general' ? (
-          <p style={formulaStyle}>
-            {t({
-              bn: 'বইয়ের নাম, কোড ও ক্রেডিট ২০১৩–১৪ সেশন থেকে কার্যকর সিলেবাস অনুযায়ী বসানো। “/” দেওয়া সারিতে যেকোনো একটি বই ধরুন। ২০২৪–২৫ সেশনের নতুন সিলেবাস হলে নিজের সেশনের তালিকার সঙ্গে মিলিয়ে নিন — প্রতিটি সারি বদলানো যায়।',
-              en: 'Book names, codes and credits follow the syllabus effective from the 2013–14 session. On a row with “/”, count only one of the alternatives. On the new 2024–25 syllabus, check against your own session list — every row can be edited.',
-            })}
-          </p>
-        ) : null}
+      <div style={{ ...gridStyle, marginBottom: 14 }}>
+        <div>
+          <label style={labelStyle} htmlFor="cgpa-department">
+            {t({ bn: 'বিভাগ বাছুন', en: 'Choose department' })}
+          </label>
+          <select
+            id="cgpa-department"
+            style={inputStyle}
+            value={department}
+            onChange={(e) => applyChoice(e.target.value, year)}
+          >
+            <option value="general">
+              {t({ bn: 'সাধারণ — নিজে কোর্স বসান', en: 'General — enter courses yourself' })}
+            </option>
+            {NU_DEPARTMENT_GROUPS.map((group) => (
+              <optgroup key={group.id} label={t({ bn: group.bn, en: group.en })}>
+                {group.departments.map((dept) => (
+                  <option key={dept.id} value={dept.id}>
+                    {t({ bn: dept.bn, en: dept.en })}
+                    {dept.id === 'english'
+                      ? t({ bn: ' (বইয়ের নামসহ)', en: ' (with book names)' })
+                      : ''}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+            <option value="other">
+              {t({ bn: 'অন্যান্য (ডিগ্রি / পাস / অন্য বিভাগ)', en: 'Other (Degree / Pass / another department)' })}
+            </option>
+          </select>
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="cgpa-year">
+            {t({ bn: 'বর্ষ বাছুন', en: 'Choose year' })}
+          </label>
+          <select
+            id="cgpa-year"
+            style={inputStyle}
+            value={year}
+            onChange={(e) => applyChoice(department, e.target.value as YearChoice)}
+          >
+            <option value="manual">
+              {t({ bn: 'নিজে কোর্স বসাব', en: 'I will enter courses myself' })}
+            </option>
+            <option value="1">{t({ bn: '১ম বর্ষ', en: '1st Year' })}</option>
+            <option value="2">{t({ bn: '২য় বর্ষ', en: '2nd Year' })}</option>
+            <option value="3">{t({ bn: '৩য় বর্ষ', en: '3rd Year' })}</option>
+            <option value="4">{t({ bn: '৪র্থ বর্ষ', en: '4th Year' })}</option>
+            <option value="all">
+              {t({ bn: 'সব বর্ষ একসাথে (মোট CGPA)', en: 'All years together (total CGPA)' })}
+            </option>
+          </select>
+        </div>
       </div>
+      {department === 'english' && year !== 'manual' ? (
+        <p style={{ ...formulaStyle, margin: '0 0 14px' }}>
+          {t({
+            bn: 'বইয়ের নাম, কোড ও ক্রেডিট ২০১৩–১৪ সেশন থেকে কার্যকর সিলেবাস অনুযায়ী বসানো। “/” দেওয়া সারিতে যেকোনো একটি বই ধরুন। ২০২৪–২৫ সেশনের নতুন সিলেবাস হলে নিজের সেশনের তালিকার সঙ্গে মিলিয়ে নিন — প্রতিটি সারি বদলানো যায়।',
+            en: 'Book names, codes and credits follow the syllabus effective from the 2013–14 session. On a row with “/”, count only one of the alternatives. On the new 2024–25 syllabus, check against your own session list — every row can be edited.',
+          })}
+        </p>
+      ) : department !== 'general' && year !== 'manual' ? (
+        <p style={{ ...formulaStyle, margin: '0 0 14px' }}>
+          {t({
+            bn: 'সব বিভাগের জন্যই এই হিসাব চলবে। এই বিভাগের বইয়ের নাম এখনো বসানো হয়নি — নিজের বইয়ের নাম লিখুন, দরকারমতো সারি যোগ করুন বা মুছুন, আর ব্যবহারিক কোর্সের ক্রেডিট মিলিয়ে নিন।',
+            en: 'This calculator works for every department. Book names are not pre-filled for this department yet — write your own book names, add or remove rows as needed, and check the credit for practical courses.',
+          })}
+        </p>
+      ) : null}
       {rows.map((row, index) => (
         <div key={row.id} style={{ ...gridStyle, marginBottom: 12 }}>
           <div style={{ gridColumn: '1 / -1' }}>

@@ -1719,7 +1719,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'nu-cgpa-calculator': {
     bn: {
       title: `জাতীয় বিশ্ববিদ্যালয় সিজিপিএ ক্যালকুলেটর`,
-      intro: `এই ক্যালকুলেটর জাতীয় বিশ্ববিদ্যালয়ের (NU) ৪.০০ স্কেলে সিজিপিএ বের করে। English Honours-এর বর্ষ বাছলে সেই বর্ষের বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে — শুধু গ্রেড বাছলেই হয়। অন্য বিভাগে কোর্সের নাম, গ্রেড ও ক্রেডিট নিজে লিখুন।`,
+      intro: `এই ক্যালকুলেটর জাতীয় বিশ্ববিদ্যালয়ের (NU) ৪.০০ স্কেলে সিজিপিএ বের করে। সব বিভাগের জন্যই চলবে — বিভাগ ও বর্ষ বাছুন। English Honours-এর বর্ষ বাছলে সেই বর্ষের বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে; অন্য বিভাগে নিজের বইয়ের নাম, গ্রেড ও ক্রেডিট লিখুন।`,
       howTo: [
         `প্রতিটি কোর্সের গ্রেড বেছে নিন (A+ থেকে F)।`,
         `সেই কোর্সের ক্রেডিট লিখুন।`,
@@ -1737,7 +1737,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `NU CGPA Calculator`,
-      intro: `This calculator works out your CGPA on National University's (NU) 4.00 scale. Pick an English Honours year and that year's book names, codes and credits fill in — you only choose the grades. For other departments, enter each course name, grade and credit yourself.`,
+      intro: `This calculator works out your CGPA on National University's (NU) 4.00 scale. It works for every department — pick your department and year. For English Honours that year's book names, codes and credits fill in; for other departments, enter your own book names, grades and credits.`,
       howTo: [
         `Choose each course's grade (A+ to F).`,
         `Enter that course's credit.`,

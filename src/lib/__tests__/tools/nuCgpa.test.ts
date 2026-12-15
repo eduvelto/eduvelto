@@ -3,6 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateNuCgpa, NU_GRADE_POINTS } from '../../tools/nuCgpa';
 import { NU_ENGLISH_ALL_YEARS, NU_ENGLISH_YEARS } from '../../tools/nuEnglishCourses';
+import { NU_DEPARTMENTS, NU_DEPARTMENT_GROUPS, findNuDepartment } from '../../tools/nuDepartments';
 
 describe('calculateNuCgpa', () => {
   it('computes the credit-weighted CGPA: (11.25 + 12 + 7) / 8 = 3.78, 8 credits', () => {
@@ -95,5 +96,19 @@ describe('NU English Honours presets (2013–14 syllabus)', () => {
       expect(course.credit).toBe(4);
       expect(course.title.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('NU departments (all departments, not only English)', () => {
+  it('lists all 31 Honours departments across BA, BSS, BSc, BBA and Music', () => {
+    expect(NU_DEPARTMENTS).toHaveLength(31);
+    expect(NU_DEPARTMENT_GROUPS.map((g) => g.departments.length)).toEqual([9, 5, 12, 4, 1]);
+    const ids = NU_DEPARTMENTS.map((d) => d.id);
+    expect(new Set(ids).size).toBe(31);
+    for (const id of ['bangla', 'english', 'political-science', 'economics', 'accounting', 'mathematics', 'physics', 'music']) {
+      expect(findNuDepartment(id)).toBeDefined();
+    }
+    expect(findNuDepartment('accounting')?.bn).toBe('হিসাববিজ্ঞান');
+    expect(findNuDepartment('no-such-department')).toBeUndefined();
   });
 });
