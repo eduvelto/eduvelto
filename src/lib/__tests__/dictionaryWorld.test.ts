@@ -453,6 +453,8 @@ describe('translator (EN↔BN live)', () => {
     const result = translateWord('book', 'en-bn', entries);
     expect(result.found).toBe(true);
     expect(result.translations).toContain('বই');
+    expect(result.slug).toBe('book');
+    expect(result.example).toBeTruthy();
   });
 
   it('translates BN→EN', () => {

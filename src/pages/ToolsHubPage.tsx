@@ -215,6 +215,23 @@ export default function ToolsHubPage() {
         )}
       </div>
 
+      {q === '' && (
+        <p style={{ margin: '18px 2px 0', fontSize: 15, lineHeight: 1.7, color: 'var(--ink)' }}>
+          {tx(
+            'গণিতের হিসাব এক জায়গায়: ',
+            'Mathematics in one place: ',
+            'Matemáticas en un solo lugar: ',
+          )}
+          <Link to="/tools/math-calculators" style={{ color: 'var(--teal-text)', fontWeight: 700 }}>
+            {tx(
+              'গণিত ক্যালকুলেটর — গুণনীয়ক, মৌলিক সংখ্যা, সমানুপাত, লসাগু ও গসাগু',
+              'Math Calculators — factors, primes, proportion, LCM & GCF',
+              'Calculadoras de matemáticas: factores, primos, proporción, MCM y MCD',
+            )}
+          </Link>
+        </p>
+      )}
+
       {q === '' && recentTools.length > 0 && (
         <section aria-labelledby="tools-recent">
           <h2 id="tools-recent" style={{ fontFamily: 'var(--font-head)', fontSize: 20, color: 'var(--heading)', margin: '28px 0 10px' }}>

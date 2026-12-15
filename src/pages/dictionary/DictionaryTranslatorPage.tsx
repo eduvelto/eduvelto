@@ -13,6 +13,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { PageShell } from '../../components/PageShell';
+import { Link } from '../../components/LangLink';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { DictionaryWord } from '../../lib/dictionary';
@@ -159,11 +160,28 @@ export default function DictionaryTranslatorPage() {
                 {t({ bn: 'অনুবাদ', en: 'Translation' })}
               </h2>
               {result.words.map((w, i) => (
-                <p key={`${w.word}-${i}`} style={{ fontSize: 16, lineHeight: 1.7, margin: '8px 0' }}>
-                  <strong>{w.word}</strong>
-                  {' → '}
-                  {w.found ? w.translations.join('; ') : t({ bn: '(অনুবাদ পাওয়া যায়নি)', en: '(no translation found)' })}
-                </p>
+                <div key={`${w.word}-${i}`} style={{ margin: '10px 0' }}>
+                  <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>
+                    <strong>{w.word}</strong>
+                    {w.ipa ? <span style={{ color: 'var(--muted)' }}>{` /${w.ipa.replace(/^\/|\/$/g, '')}/`}</span> : null}
+                    {' → '}
+                    {w.found ? w.translations.join('; ') : t({ bn: '(অনুবাদ পাওয়া যায়নি)', en: '(no translation found)' })}
+                    {w.slug ? (
+                      <>
+                        {' · '}
+                        <Link to={`/dictionary/${w.slug}`} style={{ color: 'var(--teal-text)', fontWeight: 700 }}>
+                          {t({ bn: 'শব্দের পাতা', en: 'Word page' })}
+                        </Link>
+                      </>
+                    ) : null}
+                  </p>
+                  {w.example ? (
+                    <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--muted)', margin: '2px 0 0' }}>
+                      {t({ bn: 'উদাহরণ: ', en: 'Example: ' })}
+                      {w.example}
+                    </p>
+                  ) : null}
+                </div>
               ))}
               {result.untranslated.length > 0 ? (
                 <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>
@@ -190,6 +208,57 @@ export default function DictionaryTranslatorPage() {
           )}
         </>
       )}
+
+      <section style={{ ...dictCardStyle, marginTop: 20 }}>
+        <h2 style={{ fontSize: 18, margin: '0 0 10px' }}>
+          {t({ bn: 'উদাহরণ বাক্য ও উচ্চারণ', en: 'Example sentences and pronunciation' })}
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: 20, fontSize: 15, lineHeight: 1.8 }}>
+          <li>Good morning (গুড মর্নিং) — শুভ সকাল।</li>
+          <li>How are you? (হাউ আর ইউ?) — আপনি কেমন আছেন?</li>
+          <li>Thank you very much (থ্যাংক ইউ ভেরি মাচ) — আপনাকে অনেক ধন্যবাদ।</li>
+          <li>Where is the station? (হোয়্যার ইজ দা স্টেশন?) — স্টেশনটি কোথায়?</li>
+          <li>I want to learn English (আই ওয়ান্ট টু লার্ন ইংলিশ) — আমি ইংরেজি শিখতে চাই।</li>
+        </ul>
+        <p style={{ fontSize: 15, lineHeight: 1.75, margin: '12px 0 0' }}>
+          {t({
+            bn: 'পুরো বাক্য অনুবাদের জন্য ',
+            en: 'For full-sentence translation, use the ',
+          })}
+          <Link to="/tools/translate" style={{ color: 'var(--teal-text)', fontWeight: 700 }}>
+            {t({ bn: 'ইংরেজি থেকে বাংলা অনুবাদক টুল', en: 'English to Bangla Translator tool' })}
+          </Link>
+          {t({
+            bn: ' ব্যবহার করুন। শব্দের উচ্চারণ অনুশীলনের জন্য দেখুন ',
+            en: '. To practise pronunciation, see the ',
+          })}
+          <Link to="/dictionary/pronunciation" style={{ color: 'var(--teal-text)', fontWeight: 700 }}>
+            {t({ bn: 'উচ্চারণ পাতা', en: 'Pronunciation page' })}
+          </Link>
+          {t({ bn: '।', en: '.' })}
+        </p>
+        <h2 style={{ fontSize: 18, margin: '20px 0 10px' }}>
+          {t({ bn: 'সাধারণ প্রশ্ন', en: 'Common questions' })}
+        </h2>
+        <h3 style={{ fontSize: 16, margin: '0 0 4px' }}>
+          {t({ bn: 'এই অনুবাদক কীভাবে কাজ করে?', en: 'How does this translator work?' })}
+        </h3>
+        <p style={{ fontSize: 15, lineHeight: 1.75, margin: '0 0 14px' }}>
+          {t({
+            bn: 'এটি Eduvelto অভিধানের রেকর্ড করা অর্থ থেকে শব্দ ধরে ধরে অনুবাদ করে — প্রতিটি শব্দের সব রেকর্ড করা বাংলা অর্থ, IPA উচ্চারণ (থাকলে) ও উদাহরণ বাক্য দেখানো হয়। তালিকায় না থাকা শব্দ অনুমান করে অনুবাদ করা হয় না; সেগুলো আলাদা করে জানানো হয়।',
+            en: 'It translates word by word from the recorded meanings in the Eduvelto dictionary — every recorded Bangla meaning of each word is shown, with IPA pronunciation (where recorded) and an example sentence. Words that are not in the list are never guessed; they are listed separately.',
+          })}
+        </p>
+        <h3 style={{ fontSize: 16, margin: '0 0 4px' }}>
+          {t({ bn: 'বাক্য অনুবাদ আর শব্দ অনুবাদের পার্থক্য কী?', en: 'What is the difference between sentence and word translation?' })}
+        </h3>
+        <p style={{ fontSize: 15, lineHeight: 1.75, margin: 0 }}>
+          {t({
+            bn: 'শব্দ অনুবাদে প্রতিটি শব্দের অর্থ আলাদা করে পাওয়া যায় — শেখার জন্য ভালো। পুরো বাক্যের স্বাভাবিক অনুবাদের জন্য উপরের অনুবাদক টুলটি ব্যবহার করুন, কারণ বাক্যে শব্দের অর্থ প্রসঙ্গ অনুযায়ী বদলায়।',
+            en: 'Word translation shows the meaning of each word separately — good for learning. For a natural translation of a whole sentence, use the translator tool linked above, because a word’s meaning changes with context.',
+          })}
+        </p>
+      </section>
     </PageShell>
   );
 }

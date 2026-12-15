@@ -20,14 +20,14 @@ import {
 import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto Services hub data', () => {
-  it('lists all 40 top searches, each separately, plus the 999 emergency entry', () => {
-    expect(SERVICE_HUB_ITEMS.length).toBe(40);
+  it('lists all 40 top searches plus govt school admission, each separately, plus the 999 emergency entry', () => {
+    expect(SERVICE_HUB_ITEMS.length).toBe(41);
     const ranks = SERVICE_HUB_ITEMS.map((s) => s.rank);
-    expect(new Set(ranks).size).toBe(40);
+    expect(new Set(ranks).size).toBe(41);
     expect(Math.min(...ranks)).toBe(1);
-    expect(Math.max(...ranks)).toBe(50);
+    expect(Math.max(...ranks)).toBe(51);
     const names = SERVICE_HUB_ITEMS.map((s) => s.nameBn);
-    expect(new Set(names).size).toBe(40);
+    expect(new Set(names).size).toBe(41);
     expect(SERVICE_EMERGENCY_EXTRA.rank).toBe(0);
     expect(SERVICE_EMERGENCY_EXTRA.category).toBe('emergency');
   });
@@ -51,8 +51,8 @@ describe('Eduvelto Services hub data', () => {
     }
   });
 
-  it('has 18 guides with unique slugs and resolves every route', () => {
-    expect(SERVICE_GUIDES.length).toBe(18);
+  it('has 19 guides with unique slugs and resolves every route', () => {
+    expect(SERVICE_GUIDES.length).toBe(19);
     const slugs = SERVICE_GUIDES.map((g) => g.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(SERVICE_ROUTES).toContain('/services');

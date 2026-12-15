@@ -919,6 +919,8 @@ export const PRERENDER_STATIC_PATHS = [
   '/services/khatian-namjari',
   '/services/nid-correction',
   '/services/e-passport-guide',
+  '/services/government-school-admission-2027',
+  '/tools/math-calculators',
   '/services/birth-registration',
   '/services/train-ticket',
   '/services/driving-licence-guide',

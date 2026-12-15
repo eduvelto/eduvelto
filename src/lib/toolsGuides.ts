@@ -9613,8 +9613,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   },
 'translate': {
     bn: {
-      title: `অনুবাদক`,
-      intro: `অনুবাদক টুল ইংরেজি থেকে বাংলা ও বাংলা থেকে ইংরেজিতে অনুবাদ করে। এটি MyMemory-এর ফ্রি সেবা ব্যবহার করে, কোনো চাবি লাগে না। তবে এটি অফলাইন টুল নয় — অনুবাদের জন্য ইন্টারনেট লাগবে। অনুবাদ কমিউনিটির দেওয়া, তাই মান বদলাতে পারে; ফলাফলের সঙ্গে একটি মিলের স্কোরও দেখায়।`,
+      title: `ইংরেজি থেকে বাংলা অনুবাদক`,
+      intro: `ইংরেজি থেকে বাংলা অনুবাদক টুল ইংরেজি বাক্য বাংলায় ও বাংলা বাক্য ইংরেজিতে অনুবাদ করে — বাংলাদেশ, ভারত, যুক্তরাষ্ট্র ও উপসাগরীয় দেশে থাকা বাংলা ভাষাভাষীদের দৈনন্দিন কাজ, পড়াশোনা ও চাকরির জন্য। এটি MyMemory-এর ফ্রি সেবা ব্যবহার করে, কোনো চাবি লাগে না। তবে এটি অফলাইন টুল নয় — অনুবাদের জন্য ইন্টারনেট লাগবে। অনুবাদ কমিউনিটির দেওয়া, তাই মান বদলাতে পারে; ফলাফলের সঙ্গে একটি মিলের স্কোরও দেখায়।`,
       howTo: [
         `লেখার ঘরে অনুবাদ করতে চাওয়া লেখাটি লিখুন (৫০০ অক্ষরের মধ্যে)।`,
         `দিক বাছুন — ইংরেজি থেকে বাংলা, নাকি বাংলা থেকে ইংরেজি।`,
@@ -9622,17 +9622,19 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মিলের স্কোর দেখে অনুবাদটি কতটা মিলেছে তা বুঝুন।`,
       ],
       formula: `নিয়ম: লেখা ৫০০ অক্ষরের বেশি হলে অনুবাদ হবে না। ফ্রি সেবার দৈনিক সীমা আছে — সীমা শেষ হলে পরের দিন আবার চেষ্টা করতে বলা হয়। ইংরেজি থেকে বাংলায় অনুবাদে সেবা একই লেখা ফেরত দিলে জানানো হয় যে বাংলা অনুবাদ পাওয়া যায়নি। অনুবাদের মান যাচাই করে ব্যবহার করুন।`,
-      example: `উদাহরণ: ‘Good morning’ লিখে ইংরেজি থেকে বাংলা বাছুন। ফলাফলে বাংলা অনুবাদ ও একটি মিলের স্কোর দেখাবে। লেখা ৫০০ অক্ষরের বেশি হলে প্রথমে ছোট করে নিন, তারপর আবার চেষ্টা করুন।`,
+      example: `উদাহরণ: ‘Good morning’ (গুড মর্নিং) মানে ‘শুভ সকাল’; ‘How are you?’ (হাউ আর ইউ?) মানে ‘আপনি কেমন আছেন?’; ‘Thank you very much’ (থ্যাংক ইউ ভেরি মাচ) মানে ‘আপনাকে অনেক ধন্যবাদ’। নিজের বাক্য লিখে ইংরেজি থেকে বাংলা বাছুন — ফলাফলে বাংলা অনুবাদ ও একটি মিলের স্কোর দেখাবে। শব্দ ধরে ধরে অর্থ, IPA উচ্চারণ ও উদাহরণ বাক্যের জন্য অভিধানের শব্দ অনুবাদক ব্যবহার করুন। লেখা ৫০০ অক্ষরের বেশি হলে প্রথমে ছোট করে নিন, তারপর আবার চেষ্টা করুন।`,
       faq: [
         { q: `এই টুল কি অফলাইনে চলবে?`, a: `না, অনুবাদ MyMemory সেবা থেকে আনা হয়, তাই ইন্টারনেট লাগবে।` },
         { q: `কোন ভাষা থেকে কোন ভাষায় অনুবাদ হয়?`, a: `শুধু ইংরেজি থেকে বাংলা ও বাংলা থেকে ইংরেজি — অন্য ভাষা এই টুলে নেই।` },
         { q: `লেখা কত বড় হতে পারে?`, a: `সর্বোচ্চ ৫০০ অক্ষর। এর বেশি লিখলে অনুবাদ হবে না।` },
         { q: `দৈনিক সীমা শেষ হলে কী হবে?`, a: `সেবা থেকে সীমার বার্তা আসবে; পরের দিন আবার চেষ্টা করতে হবে।` },
+        { q: `শব্দের বাংলা অর্থ ও উচ্চারণ কোথায় পাব?`, a: `অভিধানের শব্দ অনুবাদকে প্রতিটি শব্দের সব রেকর্ড করা বাংলা অর্থ, IPA উচ্চারণ (থাকলে) ও উদাহরণ বাক্য দেখানো হয়। এই টুলটি পুরো বাক্যের অনুবাদের জন্য।` },
+        { q: `অনুবাদ কি সবসময় নির্ভুল?`, a: `না। অনুবাদ কমিউনিটির দেওয়া, তাই মান বদলাতে পারে। গুরুত্বপূর্ণ লেখায় ফলাফল যাচাই করে ব্যবহার করুন এবং মিলের স্কোর দেখুন।` },
       ],
     },
     en: {
-      title: `Translator`,
-      intro: `The Translator tool translates between English and Bangla, both ways. It uses the free MyMemory service, with no key needed. It is not an offline tool — it needs the internet to translate. The translations come from the community, so quality can vary; the result also shows a match score.`,
+      title: `English to Bangla Translator`,
+      intro: `The English to Bangla Translator translates English sentences into Bangla and Bangla sentences into English — for everyday work, study and jobs for Bangla speakers in Bangladesh, India, the USA and the Gulf. It uses the free MyMemory service, with no key needed. It is not an offline tool — it needs the internet to translate. The translations come from the community, so quality can vary; the result also shows a match score.`,
       howTo: [
         `Type the text you want to translate (under 500 characters).`,
         `Pick the direction — English to Bangla, or Bangla to English.`,
@@ -9640,12 +9642,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the match score to see how close the translation is.`,
       ],
       formula: `Rule: text longer than 500 characters will not be translated. The free service has a daily limit — when it is reached, you are asked to try again tomorrow. For English to Bangla, if the service returns the same text back, it says no Bangla translation was found. Check the translation before using it.`,
-      example: `Example: type “Good morning” and pick English to Bangla. The result shows the Bangla translation and a match score. If your text is over 500 characters, shorten it first and try again.`,
+      example: `Example: “Good morning” (গুড মর্নিং) means শুভ সকাল; “How are you?” (হাউ আর ইউ?) means আপনি কেমন আছেন?; “Thank you very much” (থ্যাংক ইউ ভেরি মাচ) means আপনাকে অনেক ধন্যবাদ. Type your own sentence and pick English to Bangla — the result shows the Bangla translation and a match score. For word-by-word meanings, IPA pronunciation and example sentences, use the dictionary word translator. If your text is over 500 characters, shorten it first and try again.`,
       faq: [
         { q: `Does this tool work offline?`, a: `No, translations come from the MyMemory service, so it needs the internet.` },
         { q: `Which languages does it translate?`, a: `Only English to Bangla and Bangla to English — no other languages.` },
         { q: `How long can the text be?`, a: `At most 500 characters. Longer text will not be translated.` },
         { q: `What happens when the daily limit ends?`, a: `The service shows a limit message; try again the next day.` },
+        { q: `Where can I find a word’s Bangla meaning and pronunciation?`, a: `The dictionary word translator shows every recorded Bangla meaning of each word, with IPA pronunciation (where recorded) and an example sentence. This tool is for whole-sentence translation.` },
+        { q: `Is the translation always exact?`, a: `No. The translations come from the community, so quality can vary. Check the result before using it for anything important, and look at the match score.` },
       ],
     },
   },

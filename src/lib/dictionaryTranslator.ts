@@ -21,6 +21,12 @@ export interface WordTranslation {
   translations: string[];
   /** The seed entry it came from (undefined when untranslated). */
   found: boolean;
+  /** IPA pronunciation of the English entry, when recorded. */
+  ipa?: string;
+  /** Example sentence from the English entry, when recorded. */
+  example?: string;
+  /** Dictionary word-page slug for the English entry, when found. */
+  slug?: string;
 }
 
 export interface PhraseTranslation {
@@ -53,7 +59,14 @@ export function translateWord(
   if (direction === 'en-bn') {
     const hit = entries.find((e) => e.w.toLowerCase() === q.toLowerCase());
     return hit
-      ? { word: q, translations: banglaVariants(hit.bn), found: true }
+      ? {
+          word: q,
+          translations: banglaVariants(hit.bn),
+          found: true,
+          ipa: hit.ipa,
+          example: hit.ex || undefined,
+          slug: hit.w,
+        }
       : { word: q, translations: [], found: false };
   }
   // bn-en: match any Bangla variant exactly, or as a prefix of a variant.
@@ -63,10 +76,24 @@ export function translateWord(
       banglaVariants(e.bn).some((v) => v.startsWith(q)),
     );
     return prefix.length > 0
-      ? { word: q, translations: prefix.map((e) => e.w), found: true }
+      ? {
+          word: q,
+          translations: prefix.map((e) => e.w),
+          found: true,
+          ipa: prefix[0].ipa,
+          example: prefix[0].ex || undefined,
+          slug: prefix[0].w,
+        }
       : { word: q, translations: [], found: false };
   }
-  return { word: q, translations: hits.map((e) => e.w), found: true };
+  return {
+    word: q,
+    translations: hits.map((e) => e.w),
+    found: true,
+    ipa: hits[0].ipa,
+    example: hits[0].ex || undefined,
+    slug: hits[0].w,
+  };
 }
 
 /** Translate a short phrase word by word. Unknown words are listed in

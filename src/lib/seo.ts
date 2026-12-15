@@ -1431,6 +1431,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       `Free tools — PDF, images, calculators, health, study and job preparation. Everything runs in your browser; files are never uploaded. Eduvelto.`,
     crumbEn: 'Tools',
   },
+  '/tools/math-calculators': {
+    title: 'গণিত ক্যালকুলেটর — গুণনীয়ক, মৌলিক সংখ্যা, সমানুপাত, লসাগু ও গসাগু | Eduvelto',
+    description:
+      'গুণনীয়ক, মৌলিক সংখ্যা পরীক্ষক, সমানুপাত ও লসাগু-গসাগু (GCF/HCF) ক্যালকুলেটর এক জায়গায় — ধাপে ধাপে উদাহরণসহ, ফ্রি। Eduvelto।',
+    crumb: 'গণিত ক্যালকুলেটর',
+    titleEn: 'Math Calculators — Factors, Primes, Proportion, LCM & GCF | Eduvelto',
+    descriptionEn:
+      'Factor calculator, prime number checker, proportion calculator and LCM & GCF/HCF calculator in one place — step-by-step examples, free. Eduvelto.',
+    crumbEn: 'Math Calculators',
+  },
   '/free-quiz': {
     title: 'ফ্রি কুইজ — ১০টি প্রশ্ন, প্রশ্নভাণ্ডার | Eduvelto',
     description:
@@ -1747,11 +1757,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Dictionary',
   },
   '/dictionary/translator': {
-    title: 'অনুবাদক — ইংরেজি–বাংলা অনুবাদ | Eduvelto',
-    description: 'ইংরেজি–বাংলা অনুবাদ — শব্দ ও বাক্যের অর্থ প্রসঙ্গসহ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    title: 'ইংরেজি–বাংলা অনুবাদক — অর্থ, উচ্চারণ ও উদাহরণ | Eduvelto',
+    description: 'ইংরেজি শব্দের সব রেকর্ড করা বাংলা অর্থ, IPA উচ্চারণ ও উদাহরণ বাক্য — অভিধান থেকে শব্দ ধরে ধরে অনুবাদ, ফ্রি। Eduvelto।',
     crumb: 'অনুবাদক',
-    titleEn: 'Translator — English–Bangla | Eduvelto',
-    descriptionEn: 'English–Bangla translation — word and sentence meanings with context. Completely free. Eduvelto.',
+    titleEn: 'English–Bangla Translator — IPA & Examples | Eduvelto',
+    descriptionEn: 'Every recorded Bangla meaning of an English word, with IPA pronunciation and an example sentence — word-by-word dictionary translation, free. Eduvelto.',
     crumbEn: 'Translator',
   },
   '/dictionary/pronunciation': {
@@ -4233,11 +4243,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/vwb-application-guide': {
     title: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম | Eduvelto',
     description:
-      'ভিডব্লিউবি কার্ডে আবেদন ১–৩১ ডিসেম্বর ২০২৬ — মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; dwavwb.gov.bd-তে আবেদন। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ভিডব্লিউবি আবেদন চলছে, শেষ ৩১ ডিসেম্বর ২০২৬ — মাসে ৩০ কেজি চাল, বয়স ২০–৫০, এনআইডি আবশ্যক; dwavwb.gov.bd। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
     crumb: 'ভিডব্লিউবি আবেদন',
     titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month | Eduvelto',
     descriptionEn:
-      'How to apply for the VWB card, 1–31 December 2026 — 30 kg of rice a month for 21 months, age 20–50, NID required. Verified: Eduvelto Education & Research Team.',
+      'VWB applications open until 31 December 2026 — 30 kg rice a month, age 20–50, NID required; dwavwb.gov.bd. Verified: Eduvelto Education & Research Team.',
     crumbEn: 'VWB Application',
   },
   '/guides/cv-writing-freshers-guide': {

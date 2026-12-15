@@ -3291,3 +3291,39 @@ describe('NCTB textbook SEO (Dec 2026)', () => {
     expect(bookSeoData(qb, 'bn').description).toContain('সম্পূর্ণ ফ্রি');
   });
 });
+
+describe('SEO items 15 Dec 2026 (translate / math hub / govt guides / VWB)', () => {
+  it('translate tool carries the exact English-to-Bangla title', () => {
+    const en = resolveRouteSeo('/tools/translate', 'en')!;
+    expect(en.title).toBe('English to Bangla Translator – Free Online Translation | Eduvelto');
+    const bn = resolveRouteSeo('/tools/translate', 'bn')!;
+    expect(bn.title).toContain('ইংরেজি থেকে বাংলা অনুবাদক');
+  });
+
+  it('math calculators hub resolves with its own SEO', () => {
+    const en = resolveRouteSeo('/tools/math-calculators', 'en')!;
+    expect(en.title).toContain('Math Calculators');
+    expect(en.title).toContain('LCM & GCF');
+    const bn = resolveRouteSeo('/tools/math-calculators', 'bn')!;
+    expect(bn.title).toContain('গণিত ক্যালকুলেটর');
+    expect(bn.robots).toBeUndefined();
+  });
+
+  it('factor and LCM/GCF tools carry keyword titles', () => {
+    expect(resolveRouteSeo('/tools/factor-calculator', 'en')!.title).toContain('Factor Calculator');
+    expect(resolveRouteSeo('/tools/lcm-hcf-calculator', 'en')!.title).toContain('LCM & GCF Calculator');
+  });
+
+  it('government school admission guide resolves', () => {
+    const en = resolveRouteSeo('/services/government-school-admission-2027', 'en')!;
+    expect(en.title).toContain('Government School Admission 2027');
+    expect(en.description).toContain('closed on 11 December 2026');
+  });
+
+  it('VWB guide description says applications are open with the deadline', () => {
+    const en = resolveRouteSeo('/guides/vwb-application-guide', 'en')!;
+    expect(en.description).toContain('31 December 2026');
+    const bn = resolveRouteSeo('/guides/vwb-application-guide', 'bn')!;
+    expect(bn.description).toContain('আবেদন চলছে');
+  });
+});

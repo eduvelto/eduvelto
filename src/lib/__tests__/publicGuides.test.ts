@@ -641,7 +641,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       expect(g.readTimeMinutes).toBe(6);
       // Phase 2 wave (25 Nov 2026) + trust/content batch (28 Nov 2026)
       // + PDF guides (6 Dec 2026) + VWB application guide (13 Dec 2026).
-      expect(['2026-11-25', '2026-11-28', '2026-12-06', '2026-12-13']).toContain(g.updatedAt);
+      expect(['2026-11-25', '2026-11-28', '2026-12-06', '2026-12-13', '2026-12-15']).toContain(g.updatedAt);
       expect(Array.isArray(g.needsReview)).toBe(true);
       // Only the GST/DU articles rest on a deliberate omission
       // (no verifiable dates/fees/marks split); the other 13 are

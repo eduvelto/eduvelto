@@ -359,7 +359,7 @@ const NEWS_SLUGS = new Set([
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
 // test in services.test.ts asserts this.
 const SERVICES_SLUGS = new Set([
-  'khatian-namjari', 'nid-correction', 'e-passport-guide',
+  'khatian-namjari', 'nid-correction', 'e-passport-guide', 'government-school-admission-2027',
   'birth-registration', 'train-ticket', 'driving-licence-guide',
   'land-tax-guide', 'police-clearance', 'trade-licence',
   'mygov-guide', 'germany-student-visa', 'flight-ticket',

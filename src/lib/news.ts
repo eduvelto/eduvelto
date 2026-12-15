@@ -222,20 +222,20 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'ভর্তি',
     categoryEn: 'Admissions',
     date: '2026-12-03',
-    headlineBn: 'সরকারি স্কুলে ভর্তি ২০২৭: আবেদন শুরু ৩ ডিসেম্বর',
-    headlineEn: 'Government School Admission 2027: Applications Open on 3 December',
+    headlineBn: 'সরকারি স্কুলে ভর্তি ২০২৭: আবেদন শেষ, লটারি ১৫ ডিসেম্বর বিকেল ৩টায়',
+    headlineEn: 'Government School Admission 2027: Applications Closed, Lottery at 3 pm on 15 December',
     summaryBn:
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন ৩ ডিসেম্বর ২০২৬ শুরু হয়ে ১১ ডিসেম্বর শেষ হবে। প্রথম শ্রেণির ডিজিটাল লটারি হবে ১৫ ডিসেম্বর এবং ঢাকায় দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা ১৭ থেকে ১৯ ডিসেম্বর।',
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির ডিজিটাল লটারি ১৫ ডিসেম্বর বিকেল ৩টায়, প্রবেশপত্র ১৪ ডিসেম্বর দুপুর ২টা থেকে, আর ঢাকায় দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা ১৭ থেকে ১৯ ডিসেম্বর।',
     summaryEn:
-      'Online applications for admission to government schools for the 2027 academic year open on 3 December 2026 and close on 11 December. The Class 1 digital lottery will be held on 15 December, and written tests for Classes 2 to 9 in Dhaka will take place from 17 to 19 December.',
+      'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. The Class 1 digital lottery is at 3:00 pm on 15 December, admit cards are available from 2:00 pm on 14 December, and written tests for Classes 2 to 9 in Dhaka take place from 17 to 19 December.',
     storyBn: [
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন বৃহস্পতিবার, ৩ ডিসেম্বর ২০২৬ শুরু হয়ে ১১ ডিসেম্বর শেষ হবে। আবেদন করতে হবে কেন্দ্রীয় জিএসএ পোর্টাল gsa.teletalk.com.bd-এর মাধ্যমে, যেখানে প্রথম থেকে নবম শ্রেণি পর্যন্ত সরকারি স্কুলের ভর্তি হয়।',
-      'প্রথম শ্রেণির ডিজিটাল লটারি হবে ১৫ ডিসেম্বর ২০২৬ সকাল ১১টায় — সরকারি ও বেসরকারি উভয় ধরনের স্কুলের জন্য। লটারি কেন্দ্রীয়ভাবে পরিচালনা করে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (ডিএসএইচই)। ঢাকায় সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা হবে ১৭ থেকে ১৯ ডিসেম্বর — গ্রুপ এ-র পরীক্ষা ১৭ ডিসেম্বর, গ্রুপ বি ১৮ ডিসেম্বর এবং গ্রুপ সি ১৯ ডিসেম্বর। ঢাকার বাইরের স্কুলগুলোতে পরীক্ষা হবে ২১ থেকে ২৩ ডিসেম্বর। দ্বিতীয় থেকে পঞ্চম শ্রেণির পরীক্ষা ৫০ নম্বরের — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০ — সময় এক ঘণ্টা। ষষ্ঠ থেকে নবম শ্রেণির পরীক্ষা ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০ — সময় দুই ঘণ্টা। আবেদন ফি প্রথম শ্রেণির জন্য সর্বোচ্চ ১১০ টাকা এবং দ্বিতীয় থেকে নবম শ্রেণির জন্য সর্বোচ্চ ২৫০ টাকা।',
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন ৩ ডিসেম্বর ২০২৬ শুরু হয়ে ১১ ডিসেম্বর শেষ হয়েছে — নতুন আবেদন আর নেওয়া হচ্ছে না। আবেদন হয়েছিল কেন্দ্রীয় জিএসএ পোর্টাল gsa.teletalk.com.bd-এর মাধ্যমে, যেখানে প্রথম থেকে নবম শ্রেণি পর্যন্ত সরকারি স্কুলের ভর্তি হয়। ২য় থেকে ৯ম শ্রেণির প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে একই পোর্টালে।',
+      'প্রথম শ্রেণির ডিজিটাল লটারি হবে ১৫ ডিসেম্বর ২০২৬ বিকেল ৩টায়, শিক্ষা মন্ত্রণালয়ের সভাকক্ষে — সরকারি ও বেসরকারি উভয় ধরনের স্কুলের জন্য। লটারি কেন্দ্রীয়ভাবে পরিচালনা করে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (ডিএসএইচই)। ঢাকায় সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা হবে ১৭ থেকে ১৯ ডিসেম্বর — গ্রুপ এ-র পরীক্ষা ১৭ ডিসেম্বর, গ্রুপ বি ১৮ ডিসেম্বর এবং গ্রুপ সি ১৯ ডিসেম্বর। ঢাকার বাইরে একই জেলা সদর বা উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হবে — ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে স্থানীয় কমিটির ঠিক করা দিনে। দ্বিতীয় থেকে পঞ্চম শ্রেণির পরীক্ষা ৫০ নম্বরের — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০ — সময় এক ঘণ্টা। ষষ্ঠ থেকে নবম শ্রেণির পরীক্ষা ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০ — সময় দুই ঘণ্টা। আবেদন ফি প্রথম শ্রেণির জন্য সর্বোচ্চ ১১০ টাকা এবং দ্বিতীয় থেকে নবম শ্রেণির জন্য সর্বোচ্চ ২৫০ টাকা।',
       'সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির ফল ২৬ ডিসেম্বর প্রকাশিত হওয়ার কথা; অপেক্ষমাণ তালিকার ভর্তি ২৯ থেকে ৩১ ডিসেম্বর। নতুন শিক্ষাবর্ষ শুরু হবে ১ জানুয়ারি ২০২৭। ফল দেখা যাবে জিএসএ পোর্টালে আবেদনকারীর ইউজার আইডি ও পাসওয়ার্ড দিয়ে, অথবা এসএমএসে — টেলিটক নম্বর থেকে ১৬২২২-এ "GSA Result [User ID]" লিখে পাঠাতে হবে। মেধা ও অপেক্ষমাণ তালিকা ডিএসএইচই ও স্কুলের ওয়েবসাইট এবং স্কুলের নোটিশ বোর্ডেও প্রকাশ করা হয়।',
     ],
     storyEn: [
-      'Online applications for admission to government schools for the 2027 academic year open on Thursday, 3 December 2026, and close on 11 December. Applications are submitted through the central GSA portal at gsa.teletalk.com.bd, which covers government schools for Classes 1 to 9.',
-      'The Class 1 digital lottery will be held on 15 December 2026 at 11:00 am, covering both government and non-government schools. The lottery is conducted centrally by the Directorate of Secondary and Higher Education (DSHE). Written tests for government school Classes 2 to 9 in Dhaka will be held from 17 to 19 December. In Dhaka city, Group A tests are on 17 December, Group B on 18 December and Group C on 19 December; schools outside Dhaka will hold their tests from 21 to 23 December. For Classes 2 to 5 the test is worth 50 marks — Bangla 15, English 15 and Mathematics 20 — in one hour. For Classes 6 to 9 it is worth 100 marks — Bangla 30, English 30 and Mathematics 40 — in two hours. The application fee is capped at Tk 110 for Class 1 and Tk 250 for Classes 2 to 9.',
+      'Online applications for admission to government schools for the 2027 academic year opened on 3 December 2026 and closed on 11 December — no new applications are being taken. Applications were submitted through the central GSA portal at gsa.teletalk.com.bd, which covers government schools for Classes 1 to 9. Admit cards for Classes 2 to 9 are available from 2:00 pm on 14 December on the same portal.',
+      'The Class 1 digital lottery will be held on 15 December 2026 at 3:00 pm in the Ministry of Education conference room, covering both government and non-government schools. The lottery is conducted centrally by the Directorate of Secondary and Higher Education (DSHE). Written tests for government school Classes 2 to 9 in Dhaka will be held from 17 to 19 December. In Dhaka city, Group A tests are on 17 December, Group B on 18 December and Group C on 19 December; schools outside Dhaka will test on one common day per district headquarters or upazila between 17 and 26 December, fixed by the local committee. For Classes 2 to 5 the test is worth 50 marks — Bangla 15, English 15 and Mathematics 20 — in one hour. For Classes 6 to 9 it is worth 100 marks — Bangla 30, English 30 and Mathematics 40 — in two hours. The application fee is capped at Tk 110 for Class 1 and Tk 250 for Classes 2 to 9.',
       'Results for government school Classes 2 to 9 are expected on 26 December, with waiting-list admissions from 29 to 31 December. The new academic year begins on 1 January 2027. Results can be checked on the GSA portal with the applicant\u2019s user ID and password, or by SMS: send "GSA Result [User ID]" to 16222 from a Teletalk number. Merit and waiting lists are also published on the DSHE and school websites and on school notice boards.',
     ],
     uncertaintyBn:
@@ -245,7 +245,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceNameBn: 'জিএসএ পোর্টাল (ডিএসএইচই)',
     sourceNameEn: 'GSA Portal (DSHE)',
     sourceUrl: 'https://gsa.teletalk.com.bd',
-    verifiedDate: '2026-12-02',
+    verifiedDate: '2026-12-15',
   },
   {
     slug: 'stipend-programme-nearly-one-crore-students',
@@ -591,25 +591,25 @@ export const NEWS_ITEMS: NewsItem[] = [
     headlineBn: 'সরকারি স্কুলে ভর্তির আবেদন শেষ ১১ ডিসেম্বর, প্রথম শ্রেণির লটারি ১৫ ডিসেম্বর',
     headlineEn: 'Government School Admission Applications Close on 11 December; Class 1 Lottery on 15 December',
     summaryBn:
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হচ্ছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির আসন পূরণ হবে ১৫ ডিসেম্বরের ডিজিটাল লটারিতে, আর ঢাকার বাইরের সরকারি স্কুলগুলোতে ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা হবে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে একই দিনে।',
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির আসন পূরণ হবে ১৫ ডিসেম্বর বিকেল ৩টার ডিজিটাল লটারিতে, প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে, আর ঢাকার বাইরের সরকারি স্কুলগুলোতে ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা হবে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে একই দিনে।',
     summaryEn:
-      'Online applications for admission to government schools for the 2027 academic year close on 11 December 2026. Class 1 seats will be filled through the digital lottery on 15 December, while government schools outside Dhaka will hold their Class 2 to 9 admission tests on one common day between 17 and 26 December.',
+      'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. Class 1 seats will be filled through the digital lottery at 3:00 pm on 15 December, admit cards are available from 2:00 pm on 14 December, and government schools outside Dhaka will hold their Class 2 to 9 admission tests on one common day between 17 and 26 December.',
     storyBn: [
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হচ্ছে শুক্রবার, ১১ ডিসেম্বর ২০২৬। আবেদন চলছে ৩ ডিসেম্বর থেকে gsa.teletalk.com.bd পোর্টালে, আর একটি আবেদনে সর্বোচ্চ পাঁচটি স্কুল বেছে নেওয়া যায়। প্রথম শ্রেণির আসন পূরণ হবে মঙ্গলবার, ১৫ ডিসেম্বর অনুষ্ঠেয় ডিজিটাল লটারির মাধ্যমে; ২য় থেকে ৯ম শ্রেণিতে ভর্তি হবে লিখিত পরীক্ষার মাধ্যমে।',
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। আবেদন চলেছিল ৩ ডিসেম্বর থেকে gsa.teletalk.com.bd পোর্টালে, আর একটি আবেদনে সর্বোচ্চ পাঁচটি স্কুল বেছে নেওয়া গেছে। প্রথম শ্রেণির আসন পূরণ হবে মঙ্গলবার, ১৫ ডিসেম্বর বিকেল ৩টায় অনুষ্ঠেয় ডিজিটাল লটারির মাধ্যমে; ২য় থেকে ৯ম শ্রেণিতে ভর্তি হবে লিখিত পরীক্ষার মাধ্যমে, যার প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে।',
       'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (মাউশি) ৬ ডিসেম্বরের এক চিঠিতে ঢাকার বাইরের সরকারি স্কুলগুলোর পরীক্ষার সময়সূচি বদলেছে। নতুন নিয়ম অনুযায়ী, ঢাকা মহানগরীর বাইরের সরকারি মাধ্যমিক স্কুলগুলোকে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে যেকোনো একদিন ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা নিতে হবে — তবে একই জেলা সদর বা একই উপজেলার সব সরকারি স্কুলে পরীক্ষা হবে একই দিনে। আগে স্কুলগুলো নিজেদের সুবিধামতো আলাদা দিন বেছে নিতে পারত; সেই সুযোগ আর থাকছে না।',
       'ঢাকা মহানগরীর ৪৯টি সরকারি স্কুলকে তিনটি গ্রুপে ভাগ করা হয়েছে: গ্রুপ এ-র পরীক্ষা বৃহস্পতিবার, ১৭ ডিসেম্বর; গ্রুপ বি-র পরীক্ষা শুক্রবার, ১৮ ডিসেম্বর; আর গ্রুপ সি-র পরীক্ষা শনিবার, ১৯ ডিসেম্বর। ২য় থেকে ৫ম শ্রেণির পরীক্ষা হবে ৫০ নম্বরের এক ঘণ্টার — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০। ৬ষ্ঠ থেকে ৯ম শ্রেণির পরীক্ষা হবে ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০। প্রতিটি স্কুল নিজেই প্রশ্নপত্র তৈরি করবে।',
       'নতুন নিয়মের ব্যবহারিক অর্থ হলো, একই উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হওয়ায় একটি শিশু ওই উপজেলার মাত্র একটি সরকারি স্কুলেই পরীক্ষা দিতে পারবে — তাই আবেদনের শেষ দিনের আগেই স্কুল বাছাইয়ে সতর্ক থাকতে হবে। ঢাকার বাইরের অভিভাবকদের স্কুলের নোটিশ বোর্ড ও স্থানীয় শিক্ষা অফিসের দিকে নজর রাখতে বলা হয়েছে, কারণ জেলা সদর ও উপজেলাভিত্তিক চূড়ান্ত তারিখ স্থানীয় ভর্তি কমিটি ঠিক করবে।',
     ],
     storyEn: [
-      'Online applications for admission to government schools for the 2027 academic year close on Friday, 11 December 2026. Applications have been open since 3 December on the gsa.teletalk.com.bd portal, and each application can list up to five schools. Class 1 seats will be filled through the digital lottery on Tuesday, 15 December, while admission to Classes 2 to 9 will be through a written test.',
+      'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. Applications were open from 3 December on the gsa.teletalk.com.bd portal, and each application could list up to five schools. Class 1 seats will be filled through the digital lottery at 3:00 pm on Tuesday, 15 December, while admission to Classes 2 to 9 will be through a written test, with admit cards available from 2:00 pm on 14 December.',
       'The Directorate of Secondary and Higher Education (DSHE) changed the test schedule for government schools outside the capital in a letter dated 6 December. Under the new rule, government secondary schools outside Dhaka city must hold their Class 2 to 9 admission tests on one day between 17 and 26 December — but all government schools in the same district headquarters or the same upazila must test on the same day. Schools could previously pick different days to suit themselves; that option is now gone.',
       'The 49 government schools in Dhaka city have been divided into three groups: Group A tests on Thursday, 17 December; Group B on Friday, 18 December; and Group C on Saturday, 19 December. Classes 2 to 5 will sit a 50-mark, one-hour test — Bangla 15, English 15 and Mathematics 20. Classes 6 to 9 will sit a 100-mark test — Bangla 30, English 30 and Mathematics 40. Each school will set its own question paper.',
       'The practical effect of the new rule is that, with all government schools in one upazila testing on the same day, a child can sit the test at only one government school in that upazila — so school choices must be made carefully before the application deadline. Parents outside Dhaka have been asked to watch school notice boards and the local education office, as local admission committees will fix the exact date for each district headquarters and upazila.',
     ],
-    sourceNameBn: 'নিউজব্লগ বিডি',
-    sourceNameEn: 'NewsBlog BD',
-    sourceUrl: 'https://newsblog.bd/govt-school-admission/',
-    verifiedDate: '2026-12-11',
+    sourceNameBn: 'জিএসএ পোর্টাল (ডিএসএইচই)',
+    sourceNameEn: 'GSA Portal (DSHE)',
+    sourceUrl: 'https://gsa.teletalk.com.bd',
+    verifiedDate: '2026-12-15',
   },
   {
     slug: 'ntrca-teacher-circular-target-31-december-2026',

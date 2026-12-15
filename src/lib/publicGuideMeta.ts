@@ -1677,18 +1677,18 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     crumbBn: 'ভিডব্লিউবি আবেদন',
     category: 'government',
     descriptionBn:
-      'ভিডব্লিউবি (আগে ভিজিডি) কার্ডের আবেদন চলছে — শেষ তারিখ ৩১ ডিসেম্বর ২০২৬ (আবেদনের সময় ১–৩১ ডিসেম্বর), মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; আবেদন শুধু dwavwb.gov.bd, ভিডব্লিউবি অ্যাপ বা ইউনিয়ন ডিজিটাল সেন্টারে।',
+      'ভিডব্লিউবি (আগে ভিজিডি) কার্ডের আবেদন এখন চলছে — শেষ তারিখ ৩১ ডিসেম্বর ২০২৬ (আবেদনের সময় ১–৩১ ডিসেম্বর), মাসে ৩০ কেজি চাল ২১ মাস, বয়স ২০–৫০, এনআইডি আবশ্যক; আবেদন শুধু dwavwb.gov.bd, ভিডব্লিউবি অ্যাপ বা ইউনিয়ন ডিজিটাল সেন্টারে। শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬।',
     descriptionEn:
-      'How to apply for the VWB card (formerly VGD) — applications are open, deadline 31 December 2026 (window 1–31 December), 30 kg of rice a month for 21 months, age 20–50, NID required; apply only on dwavwb.gov.bd, the VWB app or at a Union Digital Centre.',
+      'How to apply for the VWB card (formerly VGD) — applications are open now, deadline 31 December 2026 (window 1–31 December), 30 kg of rice a month for 21 months, age 20–50, NID required; apply only on dwavwb.gov.bd, the VWB app or at a Union Digital Centre. Last updated: 15 December 2026.',
     readTimeMinutes: 6,
-    updatedAt: '2026-12-13',
+    updatedAt: '2026-12-15',
     needsReview: [],
     // Official application site + deadline from the guide body
     // (DWA notice 26 Nov 2026, cited at the end of the body) —
     // rendered at the top of the page (SEO Phase 3, 13 Dec 2026).
     officialUrl: 'https://dwavwb.gov.bd',
-    deadlineBn: 'আবেদনের সময়: ১–৩১ ডিসেম্বর ২০২৬ (শেষ তারিখ ৩১ ডিসেম্বর ২০২৬)',
-    deadlineEn: 'Application window: 1–31 December 2026 (deadline 31 December 2026)',
+    deadlineBn: 'আবেদন এখন চলছে: ১–৩১ ডিসেম্বর ২০২৬ (শেষ তারিখ ৩১ ডিসেম্বর ২০২৬) — শেষ হালনাগাদ ১৫ ডিসেম্বর ২০২৬',
+    deadlineEn: 'Applications are open now: 1–31 December 2026 (deadline 31 December 2026) — last updated 15 December 2026',
     links: [
       { to: '/tools/age-calculator', bn: 'বয়স হিসাব করুন (২০–৫০ বছর)', en: 'Check your age (20–50 years)' },
       { to: '/tools/bangla-date-converter', bn: 'বাংলা তারিখ কনভার্টার', en: 'Bangla Date Converter' },

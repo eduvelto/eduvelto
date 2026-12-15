@@ -325,6 +325,7 @@ const LifeServicesPage = lazy(() => import('./pages/LifeServicesPage'));
 // detail page (one component for all 105 tools; the 8 existing
 // tools render their own page via the aliasPage dispatch).
 const ToolsHubPage = lazy(() => import('./pages/ToolsHubPage'));
+const MathCalculatorsPage = lazy(() => import('./pages/MathCalculatorsPage'));
 const ToolsDetailPage = lazy(() => import('./pages/ToolsDetailPage'));
 // Growth batch (28 Nov 2026, items 3+4): converter pair pages +
 // chrome-free embed pages.
@@ -1514,6 +1515,7 @@ export default function App() {
         <Route path="services/khatian-namjari" element={<ServicesDetailPage slug="khatian-namjari" />} />
         <Route path="services/nid-correction" element={<ServicesDetailPage slug="nid-correction" />} />
         <Route path="services/e-passport-guide" element={<ServicesDetailPage slug="e-passport-guide" />} />
+        <Route path="services/government-school-admission-2027" element={<ServicesDetailPage slug="government-school-admission-2027" />} />
         <Route path="services/birth-registration" element={<ServicesDetailPage slug="birth-registration" />} />
         <Route path="services/train-ticket" element={<ServicesDetailPage slug="train-ticket" />} />
         <Route path="services/driving-licence-guide" element={<ServicesDetailPage slug="driving-licence-guide" />} />
@@ -1660,6 +1662,7 @@ export default function App() {
         {/* 100-Tools Project, Phase 1 (26 Nov 2026): /:lang/tools hub
             + slug-driven detail page (one component, all 105 tools). */}
         <Route path="tools" element={<ToolsHubPage />} />
+        <Route path="tools/math-calculators" element={<MathCalculatorsPage />} />
         <Route path="tools/:slug" element={<ToolsDetailPage />} />
         {/* Growth batch, item 3 (28 Nov 2026): one rankable page per
             ordered unit pair — /{lang}/convert/kg-to-lb etc. The pair

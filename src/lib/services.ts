@@ -496,6 +496,18 @@ export const SERVICE_HUB_ITEMS: ServiceHubItem[] = [
     kind: 'internal',
     href: '/news',
   },
+  {
+    // Added 15 Dec 2026 (owner SEO order): government school
+    // admission 2027 was searched on the site; guide below.
+    rank: 51,
+    nameBn: 'সরকারি স্কুলে ভর্তি ২০২৭',
+    nameEn: 'Government School Admission 2027',
+    descBn: 'আবেদন শেষ — প্রথম শ্রেণির লটারি, প্রবেশপত্র ও পরীক্ষার তারিখ।',
+    descEn: 'Applications closed — Class 1 lottery, admit card and test dates.',
+    category: 'government',
+    kind: 'guide',
+    href: '/services/government-school-admission-2027',
+  },
 ];
 
 /** Extra emergency entry (NOT one of the top 50 searches): the
@@ -516,6 +528,58 @@ export const SERVICE_EMERGENCY_EXTRA: ServiceHubItem = {
 // ---------------------------------------------------------------------------
 
 export const SERVICE_GUIDES: ServiceGuide[] = [
+  {
+    slug: 'government-school-admission-2027',
+    titleBn: 'সরকারি স্কুলে ভর্তি ২০২৭: লটারি, প্রবেশপত্র ও পরীক্ষা',
+    titleEn: 'Government School Admission 2027: Lottery, Admit Card & Tests',
+    summaryBn:
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির ডিজিটাল লটারি ১৫ ডিসেম্বর বিকেল ৩টায়, প্রবেশপত্র ১৪ ডিসেম্বর দুপুর ২টা থেকে, ঢাকায় ২য়–৯ম শ্রেণির পরীক্ষা ১৭–১৯ ডিসেম্বর। শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬।',
+    summaryEn:
+      'Applications for government school admission for the 2027 academic year closed on 11 December 2026. The Class 1 digital lottery is at 3:00 pm on 15 December, admit cards are available from 2:00 pm on 14 December, and Class 2–9 tests in Dhaka run 17–19 December. Last updated: 15 December 2026.',
+    category: 'government',
+    stepsBn: [
+      'বর্তমান অবস্থা: অনলাইন আবেদন ৩–১১ ডিসেম্বর ২০২৬ চলেছে এবং এখন শেষ। নতুন আবেদন আর নেওয়া হচ্ছে না।',
+      'প্রথম শ্রেণি: আসন পূরণ হবে ডিজিটাল লটারিতে — ১৫ ডিসেম্বর ২০২৬ বিকেল ৩টা, শিক্ষা মন্ত্রণালয়ের সভাকক্ষে।',
+      '২য়–৯ম শ্রেণি: ভর্তি লিখিত পরীক্ষায়। প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর ২০২৬ দুপুর ২টা থেকে অফিসিয়াল পোর্টালে।',
+      'ঢাকা মহানগরীতে পরীক্ষা: গ্রুপ এ ১৭ ডিসেম্বর, গ্রুপ বি ১৮ ডিসেম্বর, গ্রুপ সি ১৯ ডিসেম্বর ২০২৬।',
+      'ঢাকার বাইরে: একই জেলা সদর বা উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা — ১৭–২৬ ডিসেম্বরের মধ্যে স্থানীয় কমিটির ঠিক করা দিনে। স্কুলের নোটিশ বোর্ড দেখুন।',
+      'ফল: অফিসিয়াল পোর্টালে ইউজার আইডি ও পাসওয়ার্ড দিয়ে, অথবা টেলিটক নম্বর থেকে ১৬২২২-এ "GSA Result [User ID]" এসএমএস করে।',
+    ],
+    stepsEn: [
+      'Current status: online applications ran 3–11 December 2026 and are now closed. No new applications are being taken.',
+      'Class 1: seats are filled by digital lottery — 3:00 pm on 15 December 2026, in the Ministry of Education conference room.',
+      'Classes 2–9: admission is by written test. Admit cards are available from 2:00 pm on 14 December 2026 on the official portal.',
+      'Tests in Dhaka city: Group A on 17 December, Group B on 18 December and Group C on 19 December 2026.',
+      'Outside Dhaka: all government schools in the same district headquarters or upazila test on one common day between 17 and 26 December, fixed by the local committee. Check the school notice board.',
+      'Results: on the official portal with the applicant user ID and password, or by SMS — send "GSA Result [User ID]" to 16222 from a Teletalk number.',
+    ],
+    documentsBn: [
+      'আবেদনকারীর ইউজার আইডি ও পাসওয়ার্ড (ফল দেখার জন্য)',
+      'প্রবেশপত্র — ২য়–৯ম শ্রেণির পরীক্ষার দিন সঙ্গে নিন',
+    ],
+    documentsEn: [
+      'Applicant user ID and password (for checking results)',
+      'Admit card — take it to the Class 2–9 test',
+    ],
+    feesBn: [
+      'আবেদন ফি ছিল: প্রথম শ্রেণি সর্বোচ্চ ১১০ টাকা, ২য়–৯ম শ্রেণি সর্বোচ্চ ২৫০ টাকা। আবেদন এখন শেষ।',
+    ],
+    feesEn: [
+      'The application fee was capped at Tk 110 for Class 1 and Tk 250 for Classes 2–9. Applications are now closed.',
+    ],
+    officialLinks: [
+      { labelBn: 'অফিসিয়াল ভর্তি পোর্টাল (জিএসএ)', labelEn: 'Official Admission Portal (GSA)', url: 'https://gsa.teletalk.com.bd' },
+    ],
+    relatedTools: [
+      { slug: 'age-calculator', labelBn: 'বয়স হিসাব করুন', labelEn: 'Age Calculator' },
+      { slug: 'govt-service-links', labelBn: 'সরকারি সেবার লিংক', labelEn: 'Government Service Links' },
+    ],
+    verifiedDate: '2026-12-15',
+    sourceNoteBn:
+      'লটারির তারিখ ও সময় (১৫ ডিসেম্বর ২০২৬ বিকেল ৩টা) এবং প্রবেশপত্রের সময় (১৪ ডিসেম্বর দুপুর ২টা থেকে) অফিসিয়াল জিএসএ পোর্টালের নোটিশ থেকে ১৫ ডিসেম্বর ২০২৬ তারিখে মিলিয়ে দেখা হয়েছে। ২য়–৯ম শ্রেণির ফলের তারিখ এখনো চূড়ান্ত বিজ্ঞপ্তিতে নিশ্চিত হয়নি — পোর্টালে দেখুন।',
+    sourceNoteEn:
+      'The lottery date and time (3:00 pm, 15 December 2026) and admit-card time (from 2:00 pm, 14 December) were checked against the official GSA portal notice on 15 December 2026. The Class 2–9 result date is not yet confirmed in a final notice — check the portal.',
+  },
   {
     slug: 'khatian-namjari',
     titleBn: 'জমির খতিয়ান / নামজারি',
@@ -650,12 +714,12 @@ export const SERVICE_GUIDES: ServiceGuide[] = [
   },
   {
     slug: 'e-passport-guide',
-    titleBn: 'ই-পাসপোর্ট',
-    titleEn: 'e-Passport',
+    titleBn: 'ই-পাসপোর্ট আবেদনের নিয়ম',
+    titleEn: 'e-Passport Application Guide (Bangladesh)',
     summaryBn:
-      'ই-পাসপোর্টের অনলাইন আবেদন — ফরম পূরণ, ফি জমা, অ্যাপয়েন্টমেন্ট ও বায়োমেট্রিক। পুলিশ ভেরিফিকেশন এখন আর লাগে না।',
+      'ই-পাসপোর্টের অনলাইন আবেদন ধাপে ধাপে — ফরম পূরণ, ফি জমা, অ্যাপয়েন্টমেন্ট ও বায়োমেট্রিক। আবেদন সারা বছর খোলা, কোনো শেষ তারিখ নেই। শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬।',
     summaryEn:
-      'Online application for an e-passport — form, fee payment, appointment and biometrics. Police verification is no longer required.',
+      'How to apply for a Bangladesh e-passport online, step by step — form, fee payment, appointment and biometrics. Applications stay open all year; there is no deadline. Last updated: 15 December 2026.',
     category: 'government',
     stepsBn: [
       'epassport.gov.bd-এ গিয়ে আপনার জেলায় ই-পাসপোর্ট চালু আছে কিনা দেখুন, তারপর Apply Online-এ যান।',
@@ -714,11 +778,11 @@ export const SERVICE_GUIDES: ServiceGuide[] = [
       { slug: 'passport-visa-photo-maker', labelBn: 'পাসপোর্ট ছবি', labelEn: 'Passport Photo Maker' },
       { slug: 'govt-service-links', labelBn: 'সরকারি সেবার লিংক', labelEn: 'Government Service Links' },
     ],
-    verifiedDate: '2026-12-03',
+    verifiedDate: '2026-12-15',
     sourceNoteBn:
-      'ফি অফিসিয়াল ফির পাতা থেকে নেওয়া (১৫% ভ্যাটসহ, ৩ ডিসেম্বর ২০২৬)। ২০২৫ সালের ১৮ ফেব্রুয়ারির সার্কুলারে পুলিশ ভেরিফিকেশন তুলে দেওয়া হয়েছে — ই-পাসপোর্ট এখন NID-এর তথ্যেই হয়।',
+      'ফি ও ডেলিভারির সময় অফিসিয়াল ফির পাতা থেকে ১৫ ডিসেম্বর ২০২৬ তারিখে আবার মিলিয়ে দেখা হয়েছে (১৫% ভ্যাটসহ) — আগের তালিকার সঙ্গে মিলেছে। ২০২৫ সালের ১৮ ফেব্রুয়ারির সার্কুলারে পুলিশ ভেরিফিকেশন তুলে দেওয়া হয়েছে — ই-পাসপোর্ট এখন NID-এর তথ্যেই হয়।',
     sourceNoteEn:
-      'Fees are from the official fee page (including 15% VAT, 3 December 2026). A circular dated 18 February 2025 removed police verification — e-passports are now issued on NID information alone.',
+      'Fees and delivery times were checked again against the official fee page on 15 December 2026 (including 15% VAT) and matched the list above. A circular dated 18 February 2025 removed police verification — e-passports are now issued on NID information alone.',
   },
   {
     slug: 'birth-registration',
