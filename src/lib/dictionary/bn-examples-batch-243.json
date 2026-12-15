@@ -1,0 +1,100 @@
+[
+  {
+    "bn": "আমাকে আরও এক গ্লাস পানি দাও।",
+    "checkedAt": "2026-12-15",
+    "ex": "Give me another glass of water.",
+    "status": "ai-translated",
+    "w": "another"
+  },
+  {
+    "bn": "কেউ কি বাড়িতে আছে?",
+    "checkedAt": "2026-12-15",
+    "ex": "Is anybody at home?",
+    "status": "ai-translated",
+    "w": "anybody"
+  },
+  {
+    "bn": "এর কি কেউ উত্তর দিতে পারবে?",
+    "checkedAt": "2026-12-15",
+    "ex": "Can anyone answer this?",
+    "status": "ai-translated",
+    "w": "anyone"
+  },
+  {
+    "bn": "তোমার কি কিছু লাগবে?",
+    "checkedAt": "2026-12-15",
+    "ex": "Do you want anything?",
+    "status": "ai-translated",
+    "w": "anything"
+  },
+  {
+    "bn": "দুই ভাই-ই ছাত্র।",
+    "checkedAt": "2026-12-15",
+    "ex": "Both brothers are students.",
+    "status": "ai-translated",
+    "w": "both"
+  },
+  {
+    "bn": "প্রত্যেক শিক্ষার্থী একটি করে বই পায়।",
+    "checkedAt": "2026-12-15",
+    "ex": "Each student gets one book.",
+    "status": "ai-translated",
+    "w": "each"
+  },
+  {
+    "bn": "বই দুটির যেকোনোটি তোমার জন্য ভালো।",
+    "checkedAt": "2026-12-15",
+    "ex": "Either book is good for you.",
+    "status": "ai-translated",
+    "w": "either"
+  },
+  {
+    "bn": "সবাই একটি ভালো গল্প পছন্দ করে।",
+    "checkedAt": "2026-12-15",
+    "ex": "Everybody likes a good story.",
+    "status": "ai-translated",
+    "w": "everybody"
+  },
+  {
+    "bn": "হ্যালো, সবাই!",
+    "checkedAt": "2026-12-15",
+    "ex": "Hello, everyone!",
+    "status": "ai-translated",
+    "w": "everyone"
+  },
+  {
+    "bn": "এখন সবকিছু প্রস্তুত।",
+    "checkedAt": "2026-12-15",
+    "ex": "Everything is ready now.",
+    "status": "ai-translated",
+    "w": "everything"
+  },
+  {
+    "bn": "তোমার যতটুকু দরকার, সবচেয়ে কম পরিমাণটাই নাও।",
+    "checkedAt": "2026-12-15",
+    "ex": "Take the least amount you need.",
+    "status": "ai-translated",
+    "w": "least"
+  },
+  {
+    "bn": "দুটি উত্তরের কোনোটিই সঠিক নয়।",
+    "checkedAt": "2026-12-15",
+    "ex": "Neither answer is right.",
+    "status": "ai-translated",
+    "w": "neither"
+  },
+  {
+    "bn": "সভায় কেউ আসেনি।",
+    "checkedAt": "2026-12-15",
+    "ex": "Nobody came to the meeting.",
+    "status": "ai-translated",
+    "w": "nobody"
+  },
+  {
+    "bn": "শিক্ষার্থীদের কেউ দেরিতে আসেনি।",
+    "checkedAt": "2026-12-15",
+    "ex": "None of the students came late.",
+    "status": "ai-translated",
+    "w": "none"
+  }
+]
