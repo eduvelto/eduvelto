@@ -200,6 +200,9 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'resistor-color-code-calculator': () => import('./resistorColorCodeCalculator').then((m) => m.resistorColorCodeCalculatorSpec),
   'leave-accrual-calculator': () => import('./leaveAccrualCalculator').then((m) => m.leaveAccrualCalculatorSpec),
   'child-height-predictor': () => import('./childHeightPredictor').then((m) => m.childHeightPredictorSpec),
+  // New tools slice E (17 Dec 2026).
+  'fertilizer-dose-calculator': () => import('./fertilizerDoseCalculator').then((m) => m.fertilizerDoseCalculatorSpec),
+  'wedding-guest-food-calculator': () => import('./weddingGuestFoodCalculator').then((m) => m.weddingGuestFoodCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {

@@ -1454,6 +1454,8 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'resistor-color-code-calculator': 'bolt',
   'leave-accrual-calculator': 'calendarCheck',
   'child-height-predictor': 'growth',
+  'fertilizer-dose-calculator': 'field',
+  'wedding-guest-food-calculator': 'cake',
   // GENERATED TOOLS — END
   // Handwritten tools (16 Dec 2026) — MUST stay outside the
   // GENERATED TOOLS block above; the generator rewrites that block

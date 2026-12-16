@@ -19,6 +19,7 @@ export const RELATED_DISCOVERY: Record<string, string> = {
   'exif-viewer-remover': 'remove-ai-metadata',
   'extract-emails': 'text-repeater',
   'factor-calculator': 'circle-calculator',
+  'fitra-calculator': 'fertilizer-dose-calculator',
   'freelancer-hourly-rate-calculator': 'business-name-generator',
   'generator-fuel-calculator': 'steel-weight-calculator',
   'gold-value-calculator': 'dividend-yield-calculator',
