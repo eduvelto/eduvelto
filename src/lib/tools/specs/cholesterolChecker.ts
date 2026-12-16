@@ -81,7 +81,7 @@ export const cholesterolCheckerSpec: GeneratedToolSpec = {
     const total = Number(inputs.total);
     const ldl = Number(inputs.ldl);
     const hdl = Number(inputs.hdl);
-    if (![total, ldl, hdl].every((v) => Number.isFinite(v) && v >= 0)) {
+    if (![total, ldl, hdl].every((v) => Number.isFinite(v) && v > 0 && v <= 2000)) {
       return {
         ok: false,
         error: {

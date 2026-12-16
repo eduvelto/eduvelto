@@ -88,7 +88,7 @@ export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (months < 3 || months > 24) {
+    if (months < 3 || months > 24 || !Number.isInteger(months)) {
       return {
         ok: false,
         error: {

@@ -82,7 +82,7 @@ export const bazarBudgetCalculatorSpec: GeneratedToolSpec = {
           },
         };
       }
-      if (qty < 0 || price < 0) {
+      if (qty < 0 || qty > 1000 || price < 0 || price > 100000) {
         return {
           ok: false,
           error: {

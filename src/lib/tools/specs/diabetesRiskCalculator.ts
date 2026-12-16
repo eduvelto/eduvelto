@@ -143,7 +143,9 @@ export const diabetesRiskCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (age < 18 || age > 100 || weight < 20 || weight > 300 || height < 100 || height > 250 || waist < 40 || waist > 200) {
+    if (age < 18 || age > 100 || weight < 20 || weight > 300 || height < 100 || height > 250 || waist < 40 || waist > 200
+      || (sex !== 'male' && sex !== 'female') || (activity !== 'yes' && activity !== 'no')
+      || (family !== 'none' && family !== 'second' && family !== 'first')) {
       return {
         ok: false,
         error: {

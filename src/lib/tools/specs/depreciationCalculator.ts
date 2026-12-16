@@ -69,7 +69,7 @@ export const depreciationCalculatorSpec: GeneratedToolSpec = {
     const salvage = Number(inputs.salvage);
     const life = Number(inputs.life);
     const method = String(inputs.method ?? 'straight-line');
-    if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || salvage < 0 || life < 1
+    if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || cost > 1e12 || salvage < 0 || life < 1 || life > 100
       || (method !== 'straight-line' && method !== 'double-declining')) {
       return {
         ok: false,
@@ -90,7 +90,7 @@ export const depreciationCalculatorSpec: GeneratedToolSpec = {
     }
     const depreciation = method === 'straight-line'
       ? (cost - salvage) / life
-      : (2 / life) * cost;
+      : Math.min((2 / life) * cost, cost - salvage);
     const bookValue = cost - depreciation;
     const depreciable = cost - salvage;
     const methodName = method === 'straight-line' ? 'Straight-line' : 'Double-declining-balance';

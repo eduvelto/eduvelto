@@ -61,7 +61,7 @@ export const classPercentileCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (total <= 0) {
+    if (total <= 0 || total > 1000000000) {
       return {
         ok: false,
         error: {

@@ -85,7 +85,8 @@ export const bloodAlcoholCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (drinks < 1 || drinks > 20 || weightKg < 30 || weightKg > 200 || hours < 0 || hours > 24) {
+    if (drinks < 1 || drinks > 20 || weightKg < 30 || weightKg > 200 || hours < 0 || hours > 24
+      || (gender !== 'male' && gender !== 'female')) {
       return {
         ok: false,
         error: {

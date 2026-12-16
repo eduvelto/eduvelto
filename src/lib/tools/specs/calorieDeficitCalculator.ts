@@ -69,7 +69,7 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (tdee <= 0) {
+    if (tdee <= 0 || tdee > 20000) {
       return {
         ok: false,
         error: {
@@ -78,7 +78,7 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (lossKg <= 0) {
+    if (lossKg <= 0 || lossKg > 500) {
       return {
         ok: false,
         error: {
@@ -87,7 +87,7 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (deficit <= 0) {
+    if (deficit < 1) {
       return {
         ok: false,
         error: {

@@ -103,6 +103,16 @@ export const conceptionDateCalculatorSpec: GeneratedToolSpec = {
       conceptionMs = dueMs - 266 * DAY_MS;
       dueOutMs = dueMs;
     }
+    const conceptionYear = new Date(conceptionMs).getUTCFullYear();
+    if (conceptionYear < 1900 || conceptionYear > 2200) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তারিখটি বাস্তবসম্মত সীমার বাইরে — সঠিক তারিখ বসান।',
+          en: 'The date is outside a realistic range — enter a valid date.',
+        },
+      };
+    }
     const windowStartMs = conceptionMs - 5 * DAY_MS;
     return {
       ok: true,

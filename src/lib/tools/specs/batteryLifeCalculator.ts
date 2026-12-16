@@ -78,7 +78,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (capacity <= 0 || voltage <= 0) {
+    if (capacity <= 0 || capacity > 10000000 || voltage <= 0 || voltage > 1000) {
       return {
         ok: false,
         error: {
@@ -87,7 +87,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (load <= 0) {
+    if (load < 0.001 || load > 1000000) {
       return {
         ok: false,
         error: {

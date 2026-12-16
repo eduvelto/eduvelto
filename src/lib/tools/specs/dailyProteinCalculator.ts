@@ -61,7 +61,7 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const weight = Number(inputs.weight);
     const level = LEVELS[String(inputs.activity ?? 'moderate')];
-    if (!Number.isFinite(weight) || weight <= 0 || !level) {
+    if (!Number.isFinite(weight) || weight < 1 || weight > 500 || !level) {
       return {
         ok: false,
         error: {

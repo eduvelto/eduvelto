@@ -79,7 +79,7 @@ export const downloadTimeCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (size <= 0) {
+    if (size <= 0 || size > 1000000) {
       return {
         ok: false,
         error: {
@@ -88,7 +88,7 @@ export const downloadTimeCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (speed <= 0) {
+    if (speed < 0.01 || speed > 1000000) {
       return {
         ok: false,
         error: {

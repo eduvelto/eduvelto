@@ -60,7 +60,7 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
     const dividend = Number(inputs.dividend);
     const price = Number(inputs.price);
     const shares = Number(inputs.shares);
-    if (!Number.isFinite(dividend) || !Number.isFinite(price) || !Number.isFinite(shares) || dividend < 0 || shares < 0) {
+    if (!Number.isFinite(dividend) || !Number.isFinite(price) || !Number.isFinite(shares) || dividend < 0 || dividend > 1e9 || shares < 0 || shares > 1e12) {
       return {
         ok: false,
         error: {
@@ -69,7 +69,7 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (price <= 0) {
+    if (price < 0.01 || price > 1e9) {
       return {
         ok: false,
         error: {

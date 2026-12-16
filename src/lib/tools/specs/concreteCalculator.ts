@@ -81,6 +81,7 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
     const mix = MIXES[String(inputs.mix ?? '1:2:4')];
     if (
       ![length, width, thickness].every((v) => Number.isFinite(v) && v > 0) || !mix
+      || length > 1000 || width > 1000 || thickness > 1000
     ) {
       return {
         ok: false,

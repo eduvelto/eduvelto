@@ -76,7 +76,7 @@ export const emailValidatorSpec: GeneratedToolSpec = {
       } else {
         const labels = domain.split('.');
         tld = labels[labels.length - 1];
-        if (labels.some((l) => !/^[A-Za-z0-9-]+$/.test(l))) {
+        if (labels.some((l) => !/^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$/.test(l))) {
           reason = problem('ডোমেইনে শুধু অক্ষর, সংখ্যা ও হাইফেন চলবে।', 'The domain may only use letters, digits and hyphens.');
         } else if (!/^[A-Za-z]{2,}$/.test(tld)) {
           reason = problem('ডোমেইনের শেষ অংশে (টিএলডি) কমপক্ষে ২টি অক্ষর থাকতে হবে।', 'The last part of the domain (TLD) needs at least 2 letters.');

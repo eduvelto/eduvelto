@@ -79,6 +79,15 @@ export const decibelCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const ratio = v1 / v2;
+    if (!Number.isFinite(ratio) || ratio <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'দুটি মানের অনুপাত অনেক বড় — কাছাকাছি মান বসান।',
+          en: 'The ratio of the two values is too large — enter closer values.',
+        },
+      };
+    }
     const db = mode === 'power' ? 10 * Math.log10(ratio) : 20 * Math.log10(ratio);
     const formula = mode === 'power' ? `10·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})` : `20·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})`;
     return {
