@@ -88,7 +88,7 @@ export function PdfPageReorderTool() {
       const count = await getPdfPageCount(next);
       setPageCount(count);
       setPlan(createOrganizePlan(count));
-      // Small page previews (rendered in the browser, never uploaded).
+      // Small page previews.
       // A failure here must not block organizing — rows still work.
       setLoadingThumbs(true);
       try {
