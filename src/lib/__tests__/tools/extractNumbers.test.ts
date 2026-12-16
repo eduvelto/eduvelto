@@ -51,6 +51,10 @@ describe('extractNumbers', () => {
     expect(extractNumbers('rate .5').items).toEqual(['.5']);
   });
 
+  it('finds Bangla digits, normalised to ASCII', () => {
+    expect(extractNumbers('সাল ২০২৬, দাম ১,২৫০ টাকা').items).toEqual(['2026', '1,250']);
+  });
+
   it('finds nothing in empty text', () => {
     expect(extractNumbers('')).toEqual({ items: [], found: 0, duplicatesRemoved: 0 });
   });

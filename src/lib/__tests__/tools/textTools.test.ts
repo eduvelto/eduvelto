@@ -5,8 +5,12 @@ import {
   COMMON_MISSPELLINGS,
   findSpellingIssues,
   fixSpelling,
+  generateHashtags,
+  keywordDensity,
+  readabilityScore,
   splitSentences,
   summarizeText,
+  wordFrequencies,
 } from '../../tools/textTools';
 
 describe('splitSentences', () => {
@@ -132,5 +136,50 @@ describe('fixSpelling', () => {
 
   it('leaves clean text untouched', () => {
     expect(fixSpelling('Nothing wrong here.')).toBe('Nothing wrong here.');
+  });
+});
+
+// Bangla handling regressions (tools QA fix, 16 Dec 2026): vowel signs
+// (\p{M}) and the danda । must not break Bangla text tools.
+describe('Bangla text handling', () => {
+  it('splitSentences splits on the Bangla danda', () => {
+    expect(splitSentences('প্রথম বাক্য। দ্বিতীয় বাক্য। তৃতীয় বাক্য।')).toEqual([
+      'প্রথম বাক্য।',
+      'দ্বিতীয় বাক্য।',
+      'তৃতীয় বাক্য।',
+    ]);
+  });
+
+  it('keywordDensity counts a Bangla keyword (ASCII \\b never matched)', () => {
+    const r = keywordDensity('বাংলা আমার ভাষা। বাংলা সুন্দর ভাষা।', 'বাংলা');
+    expect(r?.count).toBe(2);
+    expect(r?.density).toBe(33.33);
+  });
+
+  it('keywordDensity still counts an English keyword whole-word only', () => {
+    expect(keywordDensity('cat cats cat', 'cat')?.count).toBe(2);
+  });
+
+  it('wordFrequencies keeps Bangla words whole', () => {
+    expect(wordFrequencies('বাংলা বাংলা ভাষা')).toEqual([
+      { word: 'বাংলা', count: 2, density: 66.67 },
+      { word: 'ভাষা', count: 1, density: 33.33 },
+    ]);
+  });
+
+  it('generateHashtags keeps Bangla vowel signs', () => {
+    expect(generateHashtags('বাংলা ভাষা, শিক্ষা')).toEqual(['#বাংলাভাষা', '#শিক্ষা']);
+  });
+
+  it('readabilityScore refuses Bangla text instead of inventing a score', () => {
+    const bn =
+      'আমি প্রতিদিন স্কুলে যাই এবং বই পড়ি। আমার বন্ধুরা আমার সঙ্গে খেলে এবং গল্প করে। শিক্ষক আমাদের নতুন নতুন বিষয় শেখান প্রতিদিন।';
+    expect(readabilityScore(bn)).toBeNull();
+  });
+
+  it('readabilityScore still scores English text', () => {
+    const en =
+      'The cat sat on the mat. The dog ran to the park. The sun was warm and bright. The children played all day long.';
+    expect(readabilityScore(en)).not.toBeNull();
   });
 });

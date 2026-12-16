@@ -35,7 +35,7 @@ export function ReadabilityScoreCheckerTool() {
           { labelBn: 'সিলেবল', labelEn: 'Syllables', value: String(result.syllables) },
         ]} />
       ) : (
-        <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>{t({ bn: 'স্কোর পেতে অন্তত ১০টি শব্দের লেখা দিন।', en: 'Enter at least 10 words of text to get a score.' })}</p>
+        <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>{t({ bn: 'স্কোর পেতে অন্তত ১০টি শব্দের ইংরেজি লেখা দিন — Flesch সূত্র বাংলা লেখায় কাজ করে না।', en: 'Enter at least 10 words of English text to get a score — the Flesch formulas do not work on Bangla.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'Flesch সূত্র ইংরেজি লেখার জন্য তৈরি — বাংলা লেখায় এর স্কোর ঠিক নয়। ৯০–১০০ মানে খুব সহজ, ০–৩০ মানে খুব কঠিন।', en: 'The Flesch formulas are calibrated for English text — they are not accurate for Bangla. 90–100 means very easy, 0–30 means very difficult.' })}</p>
     </section>

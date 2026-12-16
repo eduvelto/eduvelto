@@ -14,7 +14,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
   category: 'utility',
   titleBn: 'শতাংশ ক্যালকুলেটর',
   titleEn: 'Percentage Calculator',
-  descriptionBn: 'X-এর Y শতাংশ কত, X, Y-এর কত শতাংশ, আর দুটি সংখ্যার মধ্যে শতাংশ পরিবর্তন হিসাব করুন।',
+  descriptionBn: 'Y-এর X শতাংশ কত, X, Y-এর কত শতাংশ, আর দুটি সংখ্যার মধ্যে শতাংশ পরিবর্তন হিসাব করুন।',
   descriptionEn: 'Work out X% of Y, what percentage X is of Y, and the percentage change between two numbers.',
   crumbBn: 'শতাংশ',
   crumbEn: 'Percentage',
@@ -34,7 +34,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
       kind: 'select',
       label: { bn: 'কী হিসাব করবেন', en: 'What to calculate' },
       options: [
-        { value: 'of', label: { bn: 'X-এর Y%', en: 'X% of Y' } },
+        { value: 'of', label: { bn: 'Y-এর X%', en: 'X% of Y' } },
         { value: 'is', label: { bn: 'X, Y-এর কত%', en: 'X is what % of Y' } },
         { value: 'change', label: { bn: 'শতাংশ পরিবর্তন', en: 'Percentage change' } },
       ],
@@ -61,7 +61,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
     const mode = String(inputs.mode ?? 'of');
     const x = Number(inputs.x);
     const y = Number(inputs.y);
-    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0) {
       return {
         ok: false,
         error: {
@@ -75,7 +75,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: true,
         headline: fmt(result),
-        headlineLabel: { bn: `${x}-এর ${y}%`, en: `${x}% of ${y}` },
+        headlineLabel: { bn: `${y}-এর ${x}%`, en: `${x}% of ${y}` },
         tiles: [
           { label: { bn: 'শতাংশ', en: 'Percentage' }, value: `${fmt(x)}%` },
           { label: { bn: 'যার শতাংশ', en: 'Of' }, value: fmt(y) },

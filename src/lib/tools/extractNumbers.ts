@@ -43,7 +43,10 @@ export function extractNumbers(text: string, options?: ExtractNumbersOptions): E
   const dedupe = options?.dedupe ?? false;
   const sortByValue = options?.sortByValue ?? false;
   const stripSeparators = options?.stripSeparators ?? false;
-  const raw = text.match(NUMBER_RE) ?? [];
+  // Bangla digits (০-৯) are normalised to ASCII first, so numbers in
+  // Bangla text (সাল ২০২৬, দাম ১,২৫০) are found instead of missed.
+  const normalised = text.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  const raw = normalised.match(NUMBER_RE) ?? [];
   const display = raw.map((n) => (stripSeparators ? n.replace(/,/g, '') : n));
   let items = [...display];
   let duplicatesRemoved = 0;

@@ -455,13 +455,19 @@ export function keywordDensity(text: string, keyword: string): KeywordDensity | 
   const total = countWords(text);
   if (total === 0) return null;
   const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const matches = text.toLowerCase().match(new RegExp(`\\b${escaped}\\b`, 'g'));
+  // Unicode-aware boundaries: ASCII \b never matches around Bangla
+  // words, so a Bangla keyword always counted 0.
+  const matches = text.toLowerCase().match(
+    new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, 'gu'),
+  );
   const count = matches ? matches.length : 0;
   return { keyword: kw, count, totalWords: total, density: Math.round((count / total) * 10000) / 100 };
 }
 
 export function wordFrequencies(text: string, limit = 10): Array<{ word: string; count: number; density: number }> {
-  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  // \p{M} keeps Bangla vowel signs attached — without it বাংলা
+  // shatters into single letters (ব, ল) in the frequency list.
+  const words = text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
   if (words.length === 0) return [];
   const counts = new Map<string, number>();
   for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
@@ -515,10 +521,14 @@ export function countSyllables(word: string): number {
 }
 
 export function readabilityScore(text: string): ReadabilityResult | null {
-  const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter((s) => s !== '');
+  const sentences = text.split(/[.!?।]+/).map((s) => s.trim()).filter((s) => s !== '');
   const words = text.match(/[\p{L}\p{N}']+/gu) ?? [];
   if (sentences.length === 0 || words.length < 10) return null;
   const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
+  // Flesch is calibrated for English; Bangla (or other non-Latin) text
+  // yields 0 syllables and an invented score (ease > 150, "Very easy").
+  // Refuse instead of fabricating a result.
+  if (syllables === 0) return null;
   const wps = words.length / sentences.length;
   const spw = syllables / words.length;
   const ease = Math.round((206.835 - 1.015 * wps - 84.6 * spw) * 10) / 10;
@@ -564,7 +574,7 @@ export function generateHashtags(keywords: string): string[] {
   const parts = keywords.split(/[,\n]+/).map((p) => p.trim()).filter((p) => p !== '');
   const tags: string[] = [];
   for (const part of parts) {
-    const words = part.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, '')).filter((w) => w !== '');
+    const words = part.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')).filter((w) => w !== '');
     if (words.length === 0) continue;
     const tag = `#${words.map((w, i) => (i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join('')}`;
     if (!tags.includes(tag)) tags.push(tag);
@@ -818,7 +828,7 @@ export const SUMMARIZER_STOPWORDS: ReadonlySet<string> = new Set([
 /** Splits text into sentences on . ! ? followed by whitespace. Empty text → []. */
 export function splitSentences(text: string): string[] {
   return text
-    .split(/(?<=[.!?])\s+/)
+    .split(/(?<=[.!?।])\s+/)
     .map((s) => s.trim())
     .filter((s) => s !== '');
 }
@@ -846,14 +856,14 @@ export function summarizeText(text: string, maxSentences = 3): SummaryResult {
   if (sentences.length <= wanted) return { summary: sentences, totalSentences: sentences.length };
   const frequencies = new Map<string, number>();
   for (const sentence of sentences) {
-    const words = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const words = sentence.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
     for (const word of words) {
       if (SUMMARIZER_STOPWORDS.has(word)) continue;
       frequencies.set(word, (frequencies.get(word) ?? 0) + 1);
     }
   }
   const scored = sentences.map((sentence, index) => {
-    const words = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const words = sentence.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
     let score = 0;
     for (const word of words) {
       if (SUMMARIZER_STOPWORDS.has(word)) continue;
