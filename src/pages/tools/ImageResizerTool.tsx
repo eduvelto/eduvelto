@@ -21,9 +21,11 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   IMAGE_RESIZE_PRESETS,
+  MAX_RESIZE_PX,
   resizeImageDetailed,
   type ImageResizePresetName,
 } from '../../lib/tools/imageResizer';
+import { normalizeBanglaDigits } from '../../lib/tools/pdfSplitter';
 import {
   assertImageFile,
   type ImageDomDeps,
@@ -159,6 +161,10 @@ export function ImageResizerTool() {
   const [resultTargetKb, setResultTargetKb] = useState<number | null>(null);
   const [resultDeliveredOriginal, setResultDeliveredOriginal] = useState(false);
   const [resultSize, setResultSize] = useState<number | null>(null);
+  // True right after a preset click: the output must be exactly the
+  // preset pixels (job forms reject other sizes), so lock-aspect,
+  // don't-enlarge and never-bigger are all off until the user edits.
+  const [exactPreset, setExactPreset] = useState(false);
 
   function handleFileChange(next: File | null): void {
     setResultUrl(null);
@@ -191,14 +197,27 @@ export function ImageResizerTool() {
     const preset = IMAGE_RESIZE_PRESETS[name];
     setWidth(String(preset.width));
     setHeight(String(preset.height));
+    // A preset promises exact pixels: with lock-aspect on, a Teletalk
+    // 300x300 photo preset on an 800x600 photo gave 300x225.
+    setLockAspect(false);
+    setDontEnlarge(false);
+    setExactPreset(true);
   }
 
   async function handleResize(): Promise<void> {
     if (!file) return;
-    const targetWidth = Number(width);
-    const targetHeight = Number(height);
-    if (!Number.isFinite(targetWidth) || targetWidth <= 0 || !Number.isFinite(targetHeight) || targetHeight <= 0) {
+    const targetWidth = Number(normalizeBanglaDigits(width));
+    const targetHeight = Number(normalizeBanglaDigits(height));
+    if (
+      !Number.isInteger(targetWidth) || targetWidth < 1 || targetWidth > MAX_RESIZE_PX ||
+      !Number.isInteger(targetHeight) || targetHeight < 1 || targetHeight > MAX_RESIZE_PX
+    ) {
       setError('bad-size');
+      return;
+    }
+    const targetKbCheck = Number(normalizeBanglaDigits(targetKb));
+    if (targetEnabled && (!Number.isFinite(targetKbCheck) || targetKbCheck <= 0)) {
+      setError('bad-target');
       return;
     }
     setBusy(true);
@@ -210,7 +229,7 @@ export function ImageResizerTool() {
     setResultDeliveredOriginal(false);
     setResultSize(null);
     try {
-      const targetKbValue = Number(targetKb);
+      const targetKbValue = Number(normalizeBanglaDigits(targetKb));
       const targetBytes =
         targetEnabled && Number.isFinite(targetKbValue) && targetKbValue > 0
           ? Math.floor(targetKbValue * 1024)
@@ -223,7 +242,7 @@ export function ImageResizerTool() {
           lockAspectRatio: lockAspect,
           targetBytes: targetBytes ?? undefined,
           dontEnlarge,
-          neverBigger: true,
+          neverBigger: !exactPreset,
         },
         realImageDeps(),
       );
@@ -289,7 +308,7 @@ export function ImageResizerTool() {
             step="1"
             inputMode="numeric"
             value={width}
-            onChange={(e) => setWidth(e.target.value)}
+            onChange={(e) => { setWidth(e.target.value); setExactPreset(false); }}
             placeholder="300"
           />
         </div>
@@ -306,7 +325,7 @@ export function ImageResizerTool() {
             step="1"
             inputMode="numeric"
             value={height}
-            onChange={(e) => setHeight(e.target.value)}
+            onChange={(e) => { setHeight(e.target.value); setExactPreset(false); }}
             placeholder="300"
           />
         </div>
@@ -315,7 +334,7 @@ export function ImageResizerTool() {
             <input
               type="checkbox"
               checked={lockAspect}
-              onChange={(e) => setLockAspect(e.target.checked)}
+              onChange={(e) => { setLockAspect(e.target.checked); setExactPreset(false); }}
             />
             {t({ bn: 'অনুপাত ঠিক রাখুন', en: 'Keep aspect ratio' })}
           </label>
@@ -326,7 +345,7 @@ export function ImageResizerTool() {
           <input
             type="checkbox"
             checked={dontEnlarge}
-            onChange={(e) => setDontEnlarge(e.target.checked)}
+            onChange={(e) => { setDontEnlarge(e.target.checked); setExactPreset(false); }}
           />
           {t({ bn: 'ছোট ছবি বড় করবেন না', en: 'Don’t enlarge small images' })}
         </label>
@@ -368,7 +387,9 @@ export function ImageResizerTool() {
             : error === 'not-image'
               ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
               : error === 'bad-size'
-                ? t({ bn: 'সঠিক প্রস্থ ও উচ্চতা দিন — দুটোই ০-এর বেশি হতে হবে।', en: 'Enter a valid width and height — both must be above 0.' })
+                ? t({ bn: 'সঠিক প্রস্থ ও উচ্চতা দিন — দুটোই ১ থেকে ৮০০০ পিক্সেলের মধ্যে পূর্ণ সংখ্যা হতে হবে।', en: 'Enter a valid width and height — both must be whole numbers between 1 and 8000 pixels.' })
+              : error === 'bad-target'
+                ? t({ bn: 'লক্ষ্য আকার ঠিক নেই — ০-এর বেশি KB দিন (যেমন 100), অথবা লক্ষ্য আকারের টিক তুলে দিন।', en: 'The target size is not valid — enter a KB value above 0 (e.g. 100), or untick the target size.' })
                 : t({ bn: 'ছবির আকার বদলানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not resize this image — it may be corrupt or in an unsupported format.' })}
         </p>
       ) : null}

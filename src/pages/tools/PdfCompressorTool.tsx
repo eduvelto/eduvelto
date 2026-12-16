@@ -24,6 +24,7 @@ import {
   type PdfCompressionLevel,
   type PdfCompressPreset,
 } from '../../lib/tools/pdfCompressor';
+import { normalizeBanglaDigits } from '../../lib/tools/pdfSplitter';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -146,6 +147,8 @@ export function PdfCompressorTool({
     setTargetEnabled(true);
     setPreset('custom');
     setQuality(90);
+    setLevel('light');
+    setMaxDpi(300);
   }
 
   function clearTarget(): void {
@@ -183,12 +186,19 @@ export function PdfCompressorTool({
 
   async function handleCompress(): Promise<void> {
     if (!file) return;
+    // An enabled-but-invalid target (empty, 0, negative) must not
+    // silently become "no target" while the user thinks it applied.
+    const targetCheck = Number(normalizeBanglaDigits(targetValue));
+    if (targetEnabled && (!Number.isFinite(targetCheck) || targetCheck <= 0)) {
+      setError('bad-target');
+      return;
+    }
     setBusy(true);
     setError(null);
     setResultUrl(null);
     setTargetMet(null);
     try {
-      const value = Number(targetValue);
+      const value = Number(normalizeBanglaDigits(targetValue));
       const target =
         targetEnabled && Number.isFinite(value) && value > 0
           ? Math.floor(value * (targetUnit === 'MB' ? 1024 * 1024 : 1024))
@@ -481,7 +491,9 @@ export function PdfCompressorTool({
       </div>
       {error ? (
         <p style={errorStyle} role="alert">
-          {error === 'not-pdf'
+          {error === 'bad-target'
+            ? t({ bn: 'লক্ষ্য আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 500 KB), অথবা "লক্ষ্য ছাড়া" বাছুন।', en: 'The target size is not valid — enter a number above 0 (e.g. 500 KB), or choose "No target".' })
+            : error === 'not-pdf'
             ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
             : t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })}
         </p>

@@ -186,13 +186,16 @@ export function PassportVisaPhotoTool() {
     try {
       const canvas = renderPhotoCanvas();
       if (!canvas) throw new Error('render failed');
-      const ext = format === 'image/png' ? 'png' : 'jpg';
+      // A preset with a portal size limit (BD visa) requires JPEG:
+      // PNG would skip the max-KB rule and be rejected by the portal.
+      const effectiveFormat = preset.maxKb ? 'image/jpeg' : format;
+      const ext = effectiveFormat === 'image/png' ? 'png' : 'jpg';
       const name = `passport-photo-${preset.id}-${preset.widthPx}x${preset.heightPx}.${ext}`;
       let blob: Blob | null = null;
       let qualityUsed: number | null = null;
-      if (format === 'image/png' || !preset.maxKb) {
-        blob = await canvasToBlob(canvas, format, 0.92);
-        qualityUsed = format === 'image/png' ? null : 0.92;
+      if (effectiveFormat === 'image/png' || !preset.maxKb) {
+        blob = await canvasToBlob(canvas, effectiveFormat, 0.92);
+        qualityUsed = effectiveFormat === 'image/png' ? null : 0.92;
       } else {
         // Visa preset: lower the JPEG quality step by step until the file
         // fits the portal's size limit, and report the final size.
@@ -286,7 +289,7 @@ export function PassportVisaPhotoTool() {
           {PRESET_IDS.map((id) => (
             <button key={id} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
               aria-pressed={presetId === id}
-              onClick={() => { setPresetId(id); setZoom(1); setPan({ x: 0, y: 0 }); setResult(null); }}>
+              onClick={() => { setPresetId(id); if (id === 'bd-visa') setFormat('image/jpeg'); setZoom(1); setPan({ x: 0, y: 0 }); setResult(null); }}>
               {presetName(id, t)}
             </button>
           ))}
@@ -355,10 +358,18 @@ export function PassportVisaPhotoTool() {
           </div>
           <div style={{ marginTop: 12 }}>
             <label style={labelStyle} htmlFor="pv-format">{t({ bn: 'ডাউনলোড ফরম্যাট', en: 'Download format' })}</label>
-            <select id="pv-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+            <select id="pv-format" style={inputStyle} value={preset?.maxKb ? 'image/jpeg' : format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
               <option value="image/jpeg">JPEG</option>
-              <option value="image/png">PNG</option>
+              <option value="image/png" disabled={preset?.maxKb !== undefined}>PNG</option>
             </select>
+            {preset?.maxKb !== undefined ? (
+              <p style={noteStyle}>
+                {t({
+                  bn: `এই ভিসা পোর্টালে শুধু JPEG ছবি চলবে, সর্বোচ্চ ${preset.maxKb} KB — তাই PNG বন্ধ রাখা হয়েছে এবং আকার সীমার নিচে রাখা হবে।`,
+                  en: `This visa portal accepts JPEG only, up to ${preset.maxKb} KB — so PNG is disabled and the file size will be kept under the limit.`,
+                })}
+              </p>
+            ) : null}
           </div>
           <p style={noteStyle}>
             {t({

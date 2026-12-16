@@ -48,6 +48,10 @@ export function PdfToJpgTool() {
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<RenderedJpg[]>([]);
+  // Snapshot of format/scale the current results were made with, so
+  // changing chips afterwards cannot relabel JPG results as PNG.
+  const [resultFormat, setResultFormat] = useState<'jpeg' | 'png'>('jpeg');
+  const [resultScale, setResultScale] = useState(1.5);
   // Ads rollout B3 (27 Nov 2026): one hidden anchor per page row, so
   // each page's JPG download goes through its own 15s rewarded gate
   // (one gate per download action, never two on the same file).
@@ -67,14 +71,20 @@ export function PdfToJpgTool() {
     setResults([]);
   }
 
-  async function renderAll(pdf: File, renderScale: number, renderQuality: number): Promise<void> {
+  async function renderAll(
+    pdf: File,
+    renderScale: number,
+    renderQuality: number,
+    docPageCount: number,
+    rangeText: string,
+  ): Promise<void> {
     setBusy(true);
     setError(null);
     clearResults();
     setProgress('');
     try {
-      const pages = pageRange.trim()
-        ? parsePageSelection(pageRange, info?.pageCount ?? PDF_TO_JPG_MAX_PAGES)
+      const pages = rangeText.trim()
+        ? parsePageSelection(rangeText, docPageCount)
         : undefined;
       const rendered: RenderedPage[] = await renderPdfToJpegs(
         pdf,
@@ -95,15 +105,26 @@ export function PdfToJpgTool() {
           width: p.width,
           height: p.height,
           url,
-          name: imageFileName(base, p.pageNumber, rendered.length, format),
+          name: imageFileName(base, p.pageNumber, docPageCount, format),
           bytes: p.blob.size,
           blob: p.blob,
         };
       });
       setResults(made);
+      setResultFormat(format);
+      setResultScale(renderScale);
       setProgress('');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+      const message = e instanceof Error ? e.message : 'failed';
+      setError(
+        message.includes('converts up to')
+          ? 'too-many-pages'
+          : message.includes('password-protected')
+            ? 'password-protected'
+            : message.includes('Invalid') || message.includes('out of range') || message.includes('Select at least')
+              ? 'bad-range'
+              : 'failed',
+      );
     } finally {
       setBusy(false);
     }
@@ -130,6 +151,7 @@ export function PdfToJpgTool() {
   async function handleFile(next: File | null): Promise<void> {
     setError(null);
     setInfo(null);
+    setPageRange('');
     clearResults();
     setProgress('');
     if (!next) {
@@ -149,12 +171,14 @@ export function PdfToJpgTool() {
     setFile(next);
     try {
       const pdfInfo = await getPdfInfo(next);
+      setInfo(pdfInfo);
       if (pdfInfo.pageCount > PDF_TO_JPG_MAX_PAGES) {
-        setError('too-many-pages');
+        // Too many to convert all at once — show the range box and
+        // let the user pick up to 50 pages instead of refusing.
+        setError('pick-range');
         return;
       }
-      setInfo(pdfInfo);
-      await renderAll(next, scale, quality);
+      await renderAll(next, scale, quality, pdfInfo.pageCount, '');
     } catch (e) {
       const message = e instanceof Error ? e.message : 'failed';
       setError(
@@ -175,7 +199,7 @@ export function PdfToJpgTool() {
         <h2 id="pdf-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতাগুলোকে JPG ছবিতে রূপান্তর করুন।', en: 'Convert PDF pages into JPG images.' })}</p>
         <span style={trustChipStyle}>PDF.js (Mozilla) • 5.4.624</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
+        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, একবারে সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages at a time' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="pdf-jpg-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
@@ -271,7 +295,7 @@ export function PdfToJpgTool() {
             />
           </div>
           <div style={{ marginTop: 14 }}>
-            <Button onClick={() => file && info && void renderAll(file, scale, quality)} loading={busy} disabled={!file || !info}>
+            <Button onClick={() => file && info && void renderAll(file, scale, quality, info.pageCount, pageRange)} loading={busy} disabled={!file || !info}>
               {t({ bn: 'আবার রূপান্তর করুন', en: 'Convert again' })}
             </Button>
             {busy && progress ? (
@@ -288,7 +312,9 @@ export function PdfToJpgTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
             : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
-            : error === 'too-many-pages' ? t({ bn: 'এই পিডিএফে ৫০টির বেশি পাতা আছে — একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করা যায়।', en: 'This PDF has more than 50 pages — at most 50 pages can be converted at once.' })
+            : error === 'pick-range' ? t({ bn: 'এই পিডিএফে ৫০টির বেশি পাতা আছে — নিচে পাতার পরিসর লিখে একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করুন (যেমন 1-50)।', en: 'This PDF has more than 50 pages — enter a page range below to convert up to 50 pages at a time (e.g. 1-50).' })
+            : error === 'too-many-pages' ? t({ bn: 'একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করা যায় — ৫০ পাতা বা তার কমের পরিসর বাছুন (যেমন 1-50)।', en: 'At most 50 pages can be converted at once — choose a range of 50 pages or fewer (e.g. 1-50).' })
+            : error === 'bad-range' ? t({ bn: 'পাতার পরিসর ঠিক নেই — এই পিডিএফের পাতা অনুযায়ী যেমন "1-3, 5" বা "১-৩, ৫" লিখুন।', en: 'The page range is not valid — write it like "1-3, 5" within this PDF’s pages.' })
             : error === 'password-protected' ? t({ bn: 'এই পিডিএফে পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।', en: 'This PDF is password-protected — remove the password first.' })
             : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
             : t({ bn: 'রূপান্তর করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not convert — please try again.' })}
@@ -296,12 +322,12 @@ export function PdfToJpgTool() {
       ) : null}
       {results.length > 0 ? (
         <div style={resultStyle} role="status">
-          <p style={headlineLabelStyle}>{t({ bn: format === 'png' ? 'PNG ছবি তৈরি হয়েছে' : 'JPG ছবি তৈরি হয়েছে', en: format === 'png' ? 'PNG images created' : 'JPG images created' })}</p>
+          <p style={headlineLabelStyle}>{t({ bn: resultFormat === 'png' ? 'PNG ছবি তৈরি হয়েছে' : 'JPG ছবি তৈরি হয়েছে', en: resultFormat === 'png' ? 'PNG images created' : 'JPG images created' })}</p>
           <p style={headlineStyle}>{results.length}</p>
           <div style={tileGridStyle}>
             <Tile label={t({ bn: 'পাতা', en: 'Pages' })} value={results.length} />
-            <Tile label={t({ bn: format === 'png' ? 'মোট PNG আকার' : 'মোট JPG আকার', en: format === 'png' ? 'Total PNG size' : 'Total JPG size' })} value={`${(totalJpgBytes / 1024).toFixed(1)} KB`} />
-            <Tile label={t({ bn: 'ছবির মান', en: 'Quality' })} value={`${Math.round(scale * 72)} DPI`} />
+            <Tile label={t({ bn: resultFormat === 'png' ? 'মোট PNG আকার' : 'মোট JPG আকার', en: resultFormat === 'png' ? 'Total PNG size' : 'Total JPG size' })} value={`${(totalJpgBytes / 1024).toFixed(1)} KB`} />
+            <Tile label={t({ bn: 'ছবির মান', en: 'Quality' })} value={`${Math.round(resultScale * 72)} DPI`} />
           </div>
           <ol style={{ listStyle: 'none', padding: 0, margin: '14px 0 0', display: 'grid', gap: 10 }}>
             {results.map((r) => (

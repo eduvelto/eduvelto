@@ -36,11 +36,15 @@ export function ImageFormatConverterTool() {
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  // Snapshot of the format the result was actually made in, so
+  // changing the select afterwards cannot relabel a PNG blob as .jpg.
+  const [resultFormat, setResultFormat] = useState<ConvertOutputFormat | null>(null);
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
   function handleFile(next: File | null): void {
     setResultUrl(null);
+    setResultFormat(null);
     setDims(null);
     setError(null);
     if (!next) {
@@ -68,6 +72,7 @@ export function ImageFormatConverterTool() {
     setDims(null);
     try {
       const result = await convertImageFormat(file, { format, quality: quality / 100 });
+      setResultFormat(format);
       setResultBytes(result.blob.size);
       setDims({ width: result.width, height: result.height });
       setResultUrl(URL.createObjectURL(result.blob));
@@ -78,7 +83,7 @@ export function ImageFormatConverterTool() {
     }
   }
 
-  const downloadName = file ? outputFileName(file.name, format) : `image.${OUTPUT_FORMATS[format].ext}`;
+  const downloadName = file && resultFormat ? outputFileName(file.name, resultFormat) : `image.${OUTPUT_FORMATS[resultFormat ?? format].ext}`;
   const showsQuality = OUTPUT_FORMATS[format].supportsQuality;
 
   return (
@@ -131,7 +136,7 @@ export function ImageFormatConverterTool() {
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
               {t({ bn: 'তৈরি হয়েছে: ', en: 'Ready: ' })}
-              {OUTPUT_FORMATS[format].ext.toUpperCase()} — {dims.width}×{dims.height}
+              {OUTPUT_FORMATS[resultFormat ?? format].ext.toUpperCase()} — {dims.width}×{dims.height}
               {t({ bn: ' পিক্সেল', en: ' px' })}
             </strong>
           </p>
@@ -140,7 +145,7 @@ export function ImageFormatConverterTool() {
             <Tile label={t({ bn: 'নতুন আকার', en: 'New size' })} value={formatBytes(resultBytes)} />
             <Tile label={t({ bn: 'আকার (পিক্সেল)', en: 'Dimensions (px)' })} value={`${dims.width}×${dims.height}`} />
           </div>
-          {format !== 'ico' ? (
+          {(resultFormat ?? format) !== 'ico' ? (
             <img src={resultUrl} alt={t({ bn: 'রূপান্তর করা ছবির প্রিভিউ', en: 'Preview of the converted image' })} style={previewStyle} />
           ) : null}
           <a ref={downloadRef} href={resultUrl} download={downloadName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
