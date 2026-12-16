@@ -39,7 +39,10 @@ describe('checkQrLength', () => {
   it('rejects empty payloads and over-long payloads', () => {
     expect(() => checkQrLength('', 'M')).toThrow(/empty/);
     expect(() => checkQrLength('x'.repeat(2000), 'H')).toThrow(/too long/);
-    expect(() => checkQrLength('x'.repeat(4296), 'L')).not.toThrow();
+    // Byte-aware guard (17 Dec 2026): lowercase is byte mode, so the
+    // level-L ceiling is 2,953 bytes — 4,296 only fits alphanumeric.
+    expect(() => checkQrLength('x'.repeat(2953), 'L')).not.toThrow();
+    expect(() => checkQrLength('X'.repeat(4296), 'L')).not.toThrow();
   });
   it('flags low-contrast colour pairs', () => {
     expect(qrContrastOk('#000000', '#ffffff')).toBe(true);
