@@ -58,13 +58,12 @@ export function decodeHtmlEntity(body: string): string {
     const digits = hex ? body.slice(2) : body.slice(1);
     if (/^[0-9a-fA-F]+$/.test(digits) && digits.length > 0) {
       const code = parseInt(digits, hex ? 16 : 10);
-      if (Number.isFinite(code) && code >= 0 && code <= 0x10ffff) {
-        try {
-          return String.fromCodePoint(code);
-        } catch {
-          return `&${body};`;
-        }
+      // NUL / lone surrogates become the replacement character, as in
+      // a browser — never raw bytes that break copying the result.
+      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)) {
+        return String.fromCodePoint(code);
       }
+      return '\uFFFD';
     }
     return `&${body};`;
   }
@@ -76,20 +75,31 @@ export function stripHtmlTags(html: string, options?: StripHtmlOptions): string 
   const decodeEntities = options?.decodeEntities ?? true;
   let out = html;
 
-  // Comments and <!...> declarations (doctype, CDATA) carry no readable text.
+  // CDATA content is readable text — protect it from the tag stripper
+  // (it may contain "<world>") and restore it at the end.
+  const cdataParts: string[] = [];
+  out = out.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_m, content: string) => {
+    cdataParts.push(content);
+    return `\u0000${cdataParts.length - 1}\u0000`;
+  });
+  // Comments and <!...> declarations (doctype) carry no readable text.
   out = out.replace(/<!--[\s\S]*?-->/g, '');
   out = out.replace(/<![^>]*>/g, '');
-  // Scripts, styles and the whole head go with their contents.
-  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
-  out = out.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
-  out = out.replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, '');
+  // Scripts, styles and the whole head go with their contents — even
+  // when the closing tag is missing (contents run to the end).
+  // Attribute values may contain ">", so quoted parts are matched whole.
+  const ATTRS = String.raw`(?:[^>"']|"[^"]*"|'[^']*')*`;
+  out = out.replace(new RegExp(`<script\\b${ATTRS}>[\\s\\S]*?(?:<\\/script\\s*>|$)`, 'gi'), '');
+  out = out.replace(new RegExp(`<style\\b${ATTRS}>[\\s\\S]*?(?:<\\/style\\s*>|$)`, 'gi'), '');
+  out = out.replace(new RegExp(`<head\\b${ATTRS}>[\\s\\S]*?(?:<\\/head\\s*>|$)`, 'gi'), '');
   // Block elements become line breaks so paragraphs and lists do not run together.
-  out = out.replace(/<\/?([A-Za-z][A-Za-z0-9]*)\b[^>]*>/g, (_tag, name: string) =>
-    BLOCK_TAGS.has(name.toLowerCase()) ? '\n' : '',
+  out = out.replace(
+    new RegExp(`<\\/?([A-Za-z][A-Za-z0-9]*)\\b${ATTRS}>`, 'g'),
+    (_tag, name: string) => (BLOCK_TAGS.has(name.toLowerCase()) ? '\n' : ''),
   );
   // Whatever tag-shaped text is left (e.g. an unclosed <span) is dropped;
   // a "<" followed by a space or digit is ordinary text and survives.
-  out = out.replace(/<\/?[A-Za-z][^>]*>/g, '');
+  out = out.replace(new RegExp(`<\\/?[A-Za-z]${ATTRS}>`, 'g'), '');
   if (decodeEntities) {
     out = out.replace(/&(#(?:[xX][0-9a-fA-F]+|\d+)|[A-Za-z][A-Za-z0-9]+);/g, (_m, body: string) =>
       decodeHtmlEntity(body),
@@ -105,5 +115,6 @@ export function stripHtmlTags(html: string, options?: StripHtmlOptions): string 
   } else {
     out = out.replace(/\s+/g, ' ').trim();
   }
+  out = out.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => cdataParts[Number(i)] ?? '');
   return out;
 }

@@ -60,13 +60,22 @@ export function buildClamp(opts: ClampOptions): ClampResult {
   const maxRem = opts.maxPx / root;
   const slopeVw = ((opts.maxPx - opts.minPx) / (opts.maxVw - opts.minVw)) * 100;
   const interceptRem = minRem - (slopeVw * opts.minVw) / 100 / root;
+  // clamp() bounds must be low..high even when the size decreases as
+  // the screen grows — clamp(2rem, …, 1rem) is a constant 2rem in CSS.
+  const lowRem = Math.min(minRem, maxRem);
+  const highRem = Math.max(minRem, maxRem);
+  const slopeText =
+    slopeVw < 0
+      ? `${formatClampNumber(interceptRem)}rem - ${formatClampNumber(-slopeVw)}vw`
+      : `${formatClampNumber(interceptRem)}rem + ${formatClampNumber(slopeVw)}vw`;
   const value =
-    `clamp(${formatClampNumber(minRem)}rem, ` +
-    `${formatClampNumber(interceptRem)}rem + ${formatClampNumber(slopeVw)}vw, ` +
-    `${formatClampNumber(maxRem)}rem)`;
+    `clamp(${formatClampNumber(lowRem)}rem, ${slopeText}, ${formatClampNumber(highRem)}rem)`;
   const midWidthPx = (opts.minVw + opts.maxVw) / 2;
   const midSizePx = opts.minPx + ((opts.maxPx - opts.minPx) * (midWidthPx - opts.minVw)) / (opts.maxVw - opts.minVw);
   const property = (opts.property ?? 'font-size').trim() || 'font-size';
+  if (!/^(--)?[a-zA-Z][a-zA-Z0-9-]*$/.test(property)) {
+    throw new Error('সঠিক CSS প্রপার্টির নাম দিন, যেমন font-size।');
+  }
   return {
     css: `${property}: ${value};`,
     value,

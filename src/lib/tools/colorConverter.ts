@@ -38,12 +38,15 @@ export function rgbToHsl({ r, g, b }: Rgb): Hsl {
   if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
   else if (max === gn) h = ((bn - rn) / d + 2) * 60;
   else h = ((rn - gn) / d + 4) * 60;
-  return { h: Math.round(h), s: Math.round(s * 1000) / 10, l: Math.round(l * 1000) / 10 };
+  // 359.6° rounds to 360 — report it as 0, the same hue.
+  return { h: Math.round(h) % 360, s: Math.round(s * 1000) / 10, l: Math.round(l * 1000) / 10 };
 }
 
-export function hslToRgb({ h, s, l }: Hsl): Rgb {
-  const sn = s / 100;
-  const ln = l / 100;
+export function hslToRgb({ h: rawH, s, l }: Hsl): Rgb {
+  // Hue wraps around the circle; saturation/lightness clamp to 0–100.
+  const h = ((rawH % 360) + 360) % 360;
+  const sn = Math.max(0, Math.min(100, s)) / 100;
+  const ln = Math.max(0, Math.min(100, l)) / 100;
   const c = (1 - Math.abs(2 * ln - 1)) * sn;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = ln - c / 2;
@@ -92,10 +95,10 @@ export function parseColorInput(input: string): Rgb | null {
     if ([r, g, b].every((v) => v >= 0 && v <= 255)) return { r, g, b };
     return null;
   }
-  const hslMatch = /^hsl\(\s*(\d{1,3})\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%\s*\)$/i.exec(trimmed);
+  const hslMatch = /^hsl\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)%\s*,\s*(\d+(?:\.\d+)?)%\s*\)$/i.exec(trimmed);
   if (hslMatch) {
     const [h, s, l] = [Number(hslMatch[1]), Number(hslMatch[2]), Number(hslMatch[3])];
-    if (h <= 360 && s <= 100 && l <= 100) return hslToRgb({ h, s, l });
+    if (s <= 100 && l <= 100) return hslToRgb({ h, s, l });
   }
   return null;
 }

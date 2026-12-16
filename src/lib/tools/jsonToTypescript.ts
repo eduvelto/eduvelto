@@ -19,7 +19,9 @@ interface FieldInfo {
 function toPascalCase(name: string): string {
   const words = name.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return 'Value';
-  return words.map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+  const joined = words.map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+  // An interface name cannot start with a digit ("123abc" is invalid TS).
+  return /^[0-9]/.test(joined) ? `N${joined}` : joined;
 }
 
 function singular(name: string): string {
@@ -35,7 +37,7 @@ export function convertJsonToTypescript(text: string, opts: JsonToTypescriptOpti
   if (text.trim() === '') throw new Error('Empty input — paste some JSON first.');
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
   } catch (err) {
     throw new Error(err instanceof Error ? err.message : 'Invalid JSON.');
   }

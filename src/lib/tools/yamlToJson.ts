@@ -17,5 +17,14 @@ export function convertYamlToJson(text: string, indent: YamlToJsonIndent = 2): s
     if (err instanceof YamlParseError) throw err;
     throw new Error(err instanceof Error ? err.message : 'Invalid YAML.');
   }
+  // JSON has no Infinity/NaN — stringify would silently write null.
+  const checkFinite = (value: unknown): void => {
+    if (typeof value === 'number' && !Number.isFinite(value)) {
+      throw new Error('YAML .inf / .nan values have no JSON equivalent — replace them with a number or a quoted string.');
+    }
+    if (Array.isArray(value)) value.forEach(checkFinite);
+    else if (value !== null && typeof value === 'object') Object.values(value).forEach(checkFinite);
+  };
+  checkFinite(parsed);
   return indent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
 }

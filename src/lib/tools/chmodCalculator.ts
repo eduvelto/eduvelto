@@ -97,7 +97,13 @@ export function modeToRwx(mode: ChmodMode): string {
 
 /** Ready command, e.g. "chmod 644 filename". */
 export function chmodCommand(mode: ChmodMode, filename = 'filename'): string {
-  return `chmod ${modeToOctal(mode)} ${filename}`;
+  const name = filename.trim() || 'filename';
+  // Quote names with spaces/shell characters so the copied command
+  // cannot run anything beyond the chmod itself.
+  const safe = /^[A-Za-z0-9_@%+=:,./-]+$/.test(name)
+    ? name
+    : `'${name.replace(/'/g, `'\\''`)}'`;
+  return `chmod ${modeToOctal(mode)} ${safe}`;
 }
 
 export type PermAction = 'read' | 'write' | 'execute';

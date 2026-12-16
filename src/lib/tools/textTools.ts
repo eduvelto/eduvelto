@@ -92,10 +92,13 @@ export function addPrefixSuffix(text: string, prefix: string, suffix: string): s
 export function listToCsv(text: string, delimiter = ','): string {
   if (text === '') return '';
   const lines = text.split('\n').map((l) => l.trim()).filter((l) => l !== '');
-  const quote = (field: string): string =>
-    field.includes(delimiter) || field.includes('"') || field.includes('\n')
-      ? `"${field.replace(/"/g, '""')}"`
-      : field;
+  const quote = (field: string): string => {
+    const guarded =
+      /^[=+\-@]/.test(field) && !/^-\d+(\.\d+)?$/.test(field) ? `'${field}` : field;
+    return guarded.includes(delimiter) || guarded.includes('"') || guarded.includes('\n')
+      ? `"${guarded.replace(/"/g, '""')}"`
+      : guarded;
+  };
   return lines.map(quote).join(delimiter);
 }
 
@@ -395,7 +398,12 @@ export function isPalindrome(text: string): boolean {
 // ---------------------------------------------------------------------------
 
 function sortedLetters(word: string): string {
-  return [...word.toLowerCase()].filter((ch) => /[a-z]/.test(ch)).sort().join('');
+  // Unicode letters/marks, so Bangla anagrams work too; NFC first so
+  // equivalent spellings compare equal.
+  return [...word.normalize('NFC').toLowerCase()]
+    .filter((ch) => /[\p{L}\p{M}]/u.test(ch))
+    .sort()
+    .join('');
 }
 
 export function isAnagram(a: string, b: string): boolean {

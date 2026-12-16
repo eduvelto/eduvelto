@@ -16,6 +16,7 @@ export interface CornerRadii {
 
 /** Format a radius number without trailing zeros. */
 export function formatRadius(n: number): string {
+  if (!Number.isFinite(n)) throw new Error('কোণার মান সঠিক সংখ্যা হতে হবে।');
   return Number(n.toFixed(2)).toString();
 }
 

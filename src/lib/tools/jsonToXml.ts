@@ -13,6 +13,10 @@ export interface JsonToXmlOptions {
 
 function escapeXmlText(value: string): string {
   return value
+    // Characters XML 1.0 forbids (most controls, lone surrogates)
+    // would make the output not well-formed — replace them visibly.
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '\uFFFD')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '\uFFFD')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
@@ -54,6 +58,8 @@ function writeValue(name: string, value: unknown, depth: number, indent: number,
     return;
   }
   if (Array.isArray(value)) {
+    // An empty array still gets its element — dropping it loses the key.
+    if (value.length === 0) lines.push(`${pad}<${safeName}/>`);
     for (const item of value) writeValue(name, item, depth, indent, lines);
     return;
   }
@@ -62,8 +68,20 @@ function writeValue(name: string, value: unknown, depth: number, indent: number,
     return;
   }
   const attrs = isPlainObject(value['@attr']) ? (value['@attr'] as Record<string, unknown>) : {};
+  // Two keys can sanitise to the same attribute name ("a b" / "a_b");
+  // duplicate attributes are not well-formed XML, so suffix repeats.
+  const usedAttrNames = new Set<string>();
   const attrText = Object.entries(attrs)
-    .map(([k, v]) => ` ${sanitizeXmlName(k)}="${escapeXmlAttr(v === null || v === undefined ? '' : String(v))}"`)
+    .map(([k, v]) => {
+      let attrName = sanitizeXmlName(k);
+      if (usedAttrNames.has(attrName)) {
+        let n = 2;
+        while (usedAttrNames.has(`${attrName}_${n}`)) n += 1;
+        attrName = `${attrName}_${n}`;
+      }
+      usedAttrNames.add(attrName);
+      return ` ${attrName}="${escapeXmlAttr(v === null || v === undefined ? '' : String(v))}"`;
+    })
     .join('');
   const text = value['#text'];
   const children = Object.entries(value).filter(([k]) => k !== '@attr' && k !== '#text');
@@ -88,7 +106,7 @@ export function convertJsonToXml(text: string, opts: JsonToXmlOptions = {}): str
   if (text.trim() === '') throw new Error('Empty input — paste some JSON first.');
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
   } catch (err) {
     throw new Error(err instanceof Error ? err.message : 'Invalid JSON.');
   }

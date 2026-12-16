@@ -13,8 +13,10 @@ export interface DiffResult {
 }
 
 export function lineDiff(a: string, b: string): DiffResult {
-  const aLines = a === '' ? [] : a.split('\n');
-  const bLines = b === '' ? [] : b.split('\n');
+  // CRLF / CR / LF all end a line, so the same text saved with
+  // different line endings diffs as unchanged.
+  const aLines = a === '' ? [] : a.split(/\r\n|\r|\n/);
+  const bLines = b === '' ? [] : b.split(/\r\n|\r|\n/);
   const m = aLines.length;
   const n = bLines.length;
   const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));

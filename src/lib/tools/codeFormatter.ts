@@ -11,14 +11,31 @@ export function minifyCode(code: string, lang: CodeLanguage): string {
   let out = code;
   if (lang === 'javascript' || lang === 'css') {
     out = out.replace(/\/\*[\s\S]*?\*\//g, '');
-    if (lang === 'javascript') out = out.replace(/(^|\s)\/\/[^\n]*/g, '$1');
+    if (lang === 'javascript') {
+      out = out.replace(/(^|\s)\/\/[^\n]*/g, '$1');
+      // Preserve automatic-semicolon-insertion meaning: a newline
+      // after return/break/continue ends the statement, and a line
+      // starting ++/-- is a new statement, not a postfix operator.
+      out = out.replace(/\b(return|break|continue)[ \t]*\r?\n/g, '$1;\n');
+      out = out.replace(/\r?\n[ \t]*(\+\+|--)/g, ';\n$1');
+    }
   }
   if (lang === 'html') out = out.replace(/<!--[\s\S]*?-->/g, '');
-  return out
-    .replace(/\s+/g, ' ')
-    .replace(/\s*([{}();,:<>])\s*/g, '$1')
-    .replace(/;\}/g, '}')
-    .trim();
+  out = out.replace(/\s+/g, ' ');
+  if (lang === 'css') {
+    // Keep the space before ':' (a :hover is a descendant selector,
+    // a:hover is not) and before '(' after media-query keywords
+    // ("and (" is required; "and(" is invalid).
+    out = out
+      .replace(/\b(and|or|not|only) \(/g, '$1\u0000(')
+      .replace(/\s*([{}();,<>])\s*/g, '$1')
+      .replace(/:\s+/g, ':')
+      .replace(/\s+([{}();,<>])/g, '$1')
+      .replace(/\u0000/g, ' ');
+  } else {
+    out = out.replace(/\s*([{}();,:<>])\s*/g, '$1');
+  }
+  return out.replace(/;\}/g, '}').trim();
 }
 
 export function beautifyCode(code: string, lang: CodeLanguage): string {
@@ -64,8 +81,8 @@ export function beautifyCode(code: string, lang: CodeLanguage): string {
     return lines.join('\n');
   }
   // CSS / JavaScript: indent by brace depth, one statement per line.
+  // Comments are kept — beautifying must not delete the user's notes.
   const spaced = code
-    .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s*([{};])\s*/g, '$1\n')
     .replace(/\n\s*\n/g, '\n');
   const lines: string[] = [];

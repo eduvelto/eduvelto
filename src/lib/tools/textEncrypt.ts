@@ -44,7 +44,9 @@ export function base64Encode(bytes: Uint8Array): string {
 export function base64Decode(input: string): Uint8Array {
   const clean = input.replace(/\s+/g, '');
   if (clean.length === 0) throw new Error('The encrypted block is empty.');
-  if (clean.length % 4 !== 0) throw new Error('The encrypted block is not valid Base64.');
+  if (clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) {
+    throw new Error('The encrypted block is not valid Base64.');
+  }
   const rev = new Map<string, number>();
   for (let i = 0; i < B64_ALPHABET.length; i += 1) rev.set(B64_ALPHABET[i], i);
   const pad = clean.endsWith('==') ? 2 : clean.endsWith('=') ? 1 : 0;

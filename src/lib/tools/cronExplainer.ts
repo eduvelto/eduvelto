@@ -161,7 +161,12 @@ function parseField(
       // '*' with a step keeps the full range; '*' alone is the wildcard.
       if (tokens.length === 1 && stepValue === null) isWildcard = true;
     } else if (base.includes('-')) {
-      const [a, b] = base.split('-');
+      const rangeParts = base.split('-');
+      if (rangeParts.length !== 2) {
+        errors.push({ field: kind, code: 'bad-range', detail: token });
+        continue;
+      }
+      const [a, b] = rangeParts;
       const pa = parseNumberToken(a, kind);
       const pb = parseNumberToken(b, kind);
       if (pa.value === null) { errors.push({ field: kind, code: pa.code ?? 'invalid-number', detail: token }); continue; }
@@ -173,7 +178,9 @@ function parseField(
       const p = parseNumberToken(base, kind);
       if (p.value === null) { errors.push({ field: kind, code: p.code ?? 'invalid-number', detail: token }); continue; }
       rangeMin = p.value;
-      rangeMax = p.value;
+      // "5/15" means 5, 20, 35, 50 — a stepped single value runs
+      // from that value to the field maximum (standard cron).
+      rangeMax = stepValue !== null ? max : p.value;
     }
     const stepN = stepValue ?? 1;
     for (let v = rangeMin; v <= rangeMax; v += stepN) values.add(v);

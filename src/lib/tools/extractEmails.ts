@@ -33,12 +33,22 @@ export interface ExtractEmailsResult {
  * `[\p{L}]{2,}` keeps a sentence-final full stop out of the match —
  * "mail ana@example.com." matches "ana@example.com", not the dot.
  */
-const EMAIL_RE = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu;
+// \p{M} (combining marks) included so Bangla addresses match whole.
+const EMAIL_RE = /[\p{L}\p{M}\p{N}._%+-]+@[\p{L}\p{M}\p{N}.-]+\.[\p{L}]{2,}/gu;
+
+function isPlausibleEmail(email: string): boolean {
+  const [local, domain] = email.split('@');
+  if (!local || !domain) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  return domain
+    .split('.')
+    .every((label) => label !== '' && !label.startsWith('-') && !label.endsWith('-'));
+}
 
 export function extractEmails(text: string, options?: ExtractEmailsOptions): ExtractEmailsResult {
   const dedupe = options?.dedupe ?? true;
   const sort = options?.sort ?? 'none';
-  const found = text.match(EMAIL_RE) ?? [];
+  const found = (text.match(EMAIL_RE) ?? []).filter(isPlausibleEmail);
   let items = [...found];
   let duplicatesRemoved = 0;
   if (dedupe) {

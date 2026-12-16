@@ -37,7 +37,7 @@ export interface GeneratedPassphrase {
 
 /** Unbiased random integer in [0, bound) from crypto.getRandomValues. */
 export function cryptoInt(bound: number, randomValues?: (buf: Uint32Array) => void): number {
-  if (!Number.isInteger(bound) || bound <= 0) {
+  if (!Number.isInteger(bound) || bound <= 0 || bound > 0x100000000) {
     throw new Error('Bound must be a positive integer');
   }
   const getRandom = randomValues ?? ((buf: Uint32Array) => {
@@ -47,7 +47,7 @@ export function cryptoInt(bound: number, randomValues?: (buf: Uint32Array) => vo
     }
     cryptoObj.getRandomValues(buf);
   });
-  const range = 0xffffffff;
+  const range = 0x100000000;
   const limit = range - (range % bound);
   const buf = new Uint32Array(1);
   for (;;) {

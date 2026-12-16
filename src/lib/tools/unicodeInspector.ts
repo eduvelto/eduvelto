@@ -124,6 +124,8 @@ export function unicodeCategory(char: string): string {
 
 /** UTF-8 bytes for a code point, computed directly (no TextEncoder needed). */
 export function utf8BytesOf(codePoint: number): number[] {
+  // A lone surrogate has no UTF-8 encoding; encoders emit U+FFFD.
+  if (codePoint >= 0xd800 && codePoint <= 0xdfff) return [0xef, 0xbf, 0xbd];
   if (codePoint <= 0x7f) return [codePoint];
   if (codePoint <= 0x7ff) {
     return [0xc0 | (codePoint >> 6), 0x80 | (codePoint & 0x3f)];
@@ -144,7 +146,9 @@ function inspectOne(char: string, index: number): UnicodeCharInfo {
   const utf8Bytes = utf8BytesOf(codePoint);
   const utf16Units: number[] = [];
   for (let i = 0; i < char.length; i += 1) utf16Units.push(char.charCodeAt(i));
-  const name = KNOWN_INVISIBLE_NAMES[codePoint] ?? null;
+  const name =
+    KNOWN_INVISIBLE_NAMES[codePoint] ??
+    (codePoint >= 0xd800 && codePoint <= 0xdfff ? 'Lone surrogate (invalid)' : null);
   const kind = unicodeCategory(char);
   const isInvisible =
     name !== null || kind === 'Cc' || kind === 'Cf' || kind === 'Zl' || kind === 'Zp';
@@ -171,20 +175,23 @@ function inspectOne(char: string, index: number): UnicodeCharInfo {
 export function inspectUnicode(text: string, limit: number = UNICODE_INSPECT_LIMIT): InspectUnicodeResult {
   const codePoints = [...text];
   const total = codePoints.length;
-  const shown = codePoints.slice(0, limit);
+  const safeLimit = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : UNICODE_INSPECT_LIMIT;
+  const shown = codePoints.slice(0, safeLimit);
   const chars = shown.map((char, index) => inspectOne(char, index));
   const totalUtf8Bytes = codePoints.reduce((sum, char) => sum + utf8BytesOf(char.codePointAt(0) ?? 0).length, 0);
   return {
     chars,
     total,
-    truncated: total > limit,
+    truncated: total > safeLimit,
     totalUtf8Bytes,
     jsLength: text.length,
   };
 }
 
 function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const guarded =
+    /^[=+\-@]/.test(value) && !/^-\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+  return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
 /** CSV export of the table: index, character, code point, kind, UTF-8 bytes, UTF-16 units, HTML code. */

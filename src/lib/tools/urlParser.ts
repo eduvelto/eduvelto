@@ -55,6 +55,12 @@ export function parseUrl(raw: string): ParsedUrl | null {
   if (input.length === 0) return null;
   let url = tryParse(input);
   let assumedScheme = false;
+  // "example.com:8080/x" parses as protocol "example.com:" — that is
+  // a host:port typed without a scheme, not a scheme.
+  if (url && url.protocol !== 'http:' && url.protocol !== 'https:' && /^[^\s/:]+:\d+(\/|$)/.test(input)) {
+    url = tryParse(`https://${input}`);
+    assumedScheme = true;
+  }
   if (!url) {
     url = tryParse(`https://${input}`);
     assumedScheme = true;
@@ -82,7 +88,9 @@ export function parseUrl(raw: string): ParsedUrl | null {
 }
 
 function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const guarded =
+    /^[=+\-@]/.test(value) && !/^-\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+  return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
 /** CSV export of the parts table plus one row per query parameter. */
@@ -101,7 +109,7 @@ export function urlPartsToCsv(parts: ParsedUrl): string {
     lines.push(`${part},${csvCell(value)}`);
   }
   for (const p of parts.params) {
-    lines.push(`param:${p.name},${csvCell(p.value)}`);
+    lines.push(`${csvCell(`param:${p.name}`)},${csvCell(p.value)}`);
   }
   return lines.join('\n');
 }

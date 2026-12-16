@@ -20,7 +20,8 @@ describe('buildClamp', () => {
   it('allows a decreasing clamp when the largest size is smaller', () => {
     const result = buildClamp({ minPx: 32, maxPx: 16, minVw: 320, maxVw: 1280 });
     expect(result.slopeVw).toBeLessThan(0);
-    expect(result.value).toBe('clamp(2rem, 2.3333rem + -1.6667vw, 1rem)');
+    // Bounds stay low..high: clamp(2rem, …, 1rem) is a constant 2rem in CSS.
+    expect(result.value).toBe('clamp(1rem, 2.3333rem - 1.6667vw, 2rem)');
   });
 
   it('uses a custom root size and property', () => {
