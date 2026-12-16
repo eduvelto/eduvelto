@@ -4812,7 +4812,7 @@ export const TOOLS_META: ToolMeta[] = [
     titleBn: 'পিডিএফ থেকে টেক্সট',
     titleEn: 'PDF to Text Converter',
     descriptionBn: 'পিডিএফ ফাইলের সব লেখা বের করে টেক্সট হিসেবে কপি করুন',
-    descriptionEn: 'Extract all text from a PDF and copy it, the file never uploads.',
+    descriptionEn: 'Extract all text from a PDF and copy it as plain text.',
     crumbBn: 'পিডিএফ থেকে টেক্সট',
     crumbEn: 'PDF to Text',
     relatedSlugs: ['ai-pdf-summarizer', 'pdf-to-word', 'text-to-pdf'],
