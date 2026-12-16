@@ -19,7 +19,7 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   groupPagesEveryN, groupPagesEveryPage, parsePageSelection, parseSplitGroups,
-  splitFileName, splitPdf, splitPdfIntoFiles,
+  normalizeBanglaDigits, splitPdf, splitPdfIntoFiles, uniqueSplitFileNames,
 } from '../../lib/tools/pdfSplitter';
 
 const inputStyle: CSSProperties = {
@@ -169,16 +169,17 @@ export function PdfSplitterTool() {
       }
       const groups =
         mode === 'every-n'
-          ? groupPagesEveryN(pageCount, Number(everyN))
+          ? groupPagesEveryN(pageCount, Number(normalizeBanglaDigits(everyN)))
           : mode === 'every-page'
             ? groupPagesEveryPage(pageCount)
             : parseSplitGroups(multiRanges, pageCount);
       const blobs = await splitPdfIntoFiles(file, groups);
       const base = baseNameOf(file.name);
+      const names = uniqueSplitFileNames(base, groups);
       const made: SplitFile[] = blobs.map((blob, i) => {
         const url = URL.createObjectURL(blob);
         urlsRef.current.push(url);
-        return { name: splitFileName(base, groups[i]), pages: groups[i], url, blob };
+        return { name: names[i], pages: groups[i], url, blob };
       });
       setSplitFiles(made);
     } catch (e) {
@@ -210,7 +211,7 @@ export function PdfSplitterTool() {
     !file ||
     pageCount === null ||
     (mode === 'custom' && selection.trim() === '') ||
-    (mode === 'every-n' && (!Number.isInteger(Number(everyN)) || Number(everyN) < 1)) ||
+    (mode === 'every-n' && (!Number.isInteger(Number(normalizeBanglaDigits(everyN))) || Number(normalizeBanglaDigits(everyN)) < 1)) ||
     (mode === 'multi' && multiRanges.trim() === '');
 
   return (
@@ -350,7 +351,10 @@ export function PdfSplitterTool() {
               ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
               : error === 'failed'
                 ? t({ bn: 'ভাগ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not split — please try again.' })
-                : error}
+                : t({
+                    bn: 'পাতা বাছাই ঠিক নেই — এই পিডিএফের পাতা অনুযায়ী যেমন "1,3-5" বা "১,৩-৫" লিখুন।',
+                    en: error,
+                  })}
         </p>
       ) : null}
       {resultUrl ? (

@@ -37,11 +37,14 @@ export function MergePhotoSignatureTool() {
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  // Snapshot of the output type the result was made in (stale-label guard).
+  const [resultExt, setResultExt] = useState<'jpg' | 'png' | null>(null);
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
   function handleFile(next: File | null, which: 'photo' | 'signature'): void {
     setResultUrl(null);
+    setResultExt(null);
     setDims(null);
     setError(null);
     if (!next) {
@@ -74,6 +77,7 @@ export function MergePhotoSignatureTool() {
         outputType,
       });
       setResultBytes(result.blob.size);
+      setResultExt(outputType === 'image/png' ? 'png' : 'jpg');
       setDims({ width: result.width, height: result.height });
       setResultUrl(URL.createObjectURL(result.blob));
     } catch {
@@ -83,7 +87,7 @@ export function MergePhotoSignatureTool() {
     }
   }
 
-  const ext = outputType === 'image/png' ? 'png' : 'jpg';
+  const ext = resultExt ?? (outputType === 'image/png' ? 'png' : 'jpg');
   const downloadName = photo ? `${baseName(photo.name)}-with-signature.${ext}` : `photo-with-signature.${ext}`;
 
   return (

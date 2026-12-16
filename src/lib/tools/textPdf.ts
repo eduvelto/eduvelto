@@ -480,7 +480,18 @@ export async function buildImagesPdf(
     if (i > 0) {
       doc.addPage([page.pageW, page.pageH], page.pageW > page.pageH ? 'landscape' : 'portrait');
     }
-    const format = img.dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+    // Never declare other bytes (e.g. WebP renamed .jpg) as JPEG —
+    // that embeds a corrupt image. Only real PNG/JPEG data URLs embed.
+    const format = img.dataUrl.startsWith('data:image/png')
+      ? 'PNG'
+      : img.dataUrl.startsWith('data:image/jpeg') || img.dataUrl.startsWith('data:image/jpg')
+        ? 'JPEG'
+        : null;
+    if (format === null) {
+      throw new Error(
+        'One image is not really a JPG or PNG file (its contents are a different format) — convert it to JPG or PNG first',
+      );
+    }
     doc.addImage(img.dataUrl, format, page.x, page.y, page.w, page.h);
   });
   const out = doc.output('arraybuffer');

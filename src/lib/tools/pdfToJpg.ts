@@ -236,12 +236,17 @@ export async function renderPdfToJpegs(
     }
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
-  if (doc.numPages > maxPages) {
+  const wanted = options.pages ?? Array.from({ length: doc.numPages }, (_, i) => i + 1);
+  if (wanted.length === 0) {
+    throw new Error('Select at least one page to convert');
+  }
+  // The cap is on pages CONVERTED, not document length: a 51-page PDF
+  // with pages [1] converts fine; converting all 51 at once does not.
+  if (wanted.length > maxPages) {
     throw new Error(
-      `This PDF has ${doc.numPages} pages — this tool converts up to ${maxPages} pages at a time`,
+      `This PDF has ${doc.numPages} pages — this tool converts up to ${maxPages} pages at a time; select a page range of ${maxPages} pages or fewer`,
     );
   }
-  const wanted = options.pages ?? Array.from({ length: doc.numPages }, (_, i) => i + 1);
   wanted.forEach((p) => {
     if (!Number.isInteger(p) || p < 1 || p > doc.numPages) {
       throw new Error(

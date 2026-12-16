@@ -76,8 +76,9 @@ export function PdfPasswordProtectorTool() {
     }
     try {
       validateProtectOptions(userPassword, ownerPassword);
-    } catch {
-      setError('short');
+    } catch (e) {
+      const message = e instanceof Error ? e.message : '';
+      setError(message.includes('too long') ? 'too-long' : message.includes('start with') ? 'starts-dash' : 'short');
       return;
     }
     setBusy(true);
@@ -167,6 +168,8 @@ export function PdfPasswordProtectorTool() {
             : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
             : error === 'mismatch' ? t({ bn: 'দুইবার লেখা পাসওয়ার্ড মিলছে না — আবার লিখুন।', en: 'The two passwords do not match — please type them again.' })
             : error === 'short' ? t({ bn: `পাসওয়ার্ড কমপক্ষে ${PDF_PROTECT_MIN_PASSWORD} অক্ষরের হতে হবে।`, en: `The password must be at least ${PDF_PROTECT_MIN_PASSWORD} characters.` })
+            : error === 'too-long' ? t({ bn: 'পাসওয়ার্ডটি বেশি লম্বা — সর্বোচ্চ প্রায় ১২৭টি ইংরেজি অক্ষর বা ৪২টি বাংলা অক্ষর চলবে। এর চেয়ে লম্বা পাসওয়ার্ড দিলে ফাইলটি আর খোলা যাবে না, তাই ছোট পাসওয়ার্ড দিন।', en: 'The password is too long — at most about 127 English characters or 42 Bangla characters work. A longer password would make a file that cannot be opened, so please use a shorter one.' })
+            : error === 'starts-dash' ? t({ bn: 'পাসওয়ার্ড "-" দিয়ে শুরু করা যাবে না — অন্য পাসওয়ার্ড দিন।', en: 'The password must not start with "-" — please choose a different password.' })
             : error === 'verify-failed' ? t({ bn: 'সুরক্ষা যাচাই করা যায়নি — ফাইলটি ডাউনলোড করবেন না, আবার চেষ্টা করুন।', en: 'Protection could not be verified — do not download the file, please try again.' })
             : t({ bn: 'সুরক্ষা দেওয়া যায়নি — ফাইলটি নষ্ট হতে পারে বা এতে আগেই পাসওয়ার্ড দেওয়া আছে। আবার চেষ্টা করুন।', en: 'Could not protect — the file may be corrupt or already password-protected. Please try again.' })}
         </p>

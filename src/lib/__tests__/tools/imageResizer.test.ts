@@ -90,8 +90,8 @@ describe('computeResizeDimensions', () => {
 
   it('rejects missing targets and non-positive values', () => {
     expect(() => computeResizeDimensions(800, 600, {})).toThrow(/width, a target height/);
-    expect(() => computeResizeDimensions(800, 600, { width: 0 })).toThrow(/positive number/);
-    expect(() => computeResizeDimensions(800, 600, { height: -10 })).toThrow(/positive number/);
+    expect(() => computeResizeDimensions(800, 600, { width: 0 })).toThrow(/between 1 and 8000/);
+    expect(() => computeResizeDimensions(800, 600, { height: -10 })).toThrow(/between 1 and 8000/);
     expect(() => computeResizeDimensions(0, 600, { width: 100 })).toThrow(/positive numbers/);
   });
 
