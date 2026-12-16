@@ -23,6 +23,7 @@ import {
   compressPdf,
   type PdfCompressionLevel,
   type PdfCompressPreset,
+  type PdfCompressProgress,
 } from '../../lib/tools/pdfCompressor';
 import { normalizeBanglaDigits } from '../../lib/tools/pdfSplitter';
 
@@ -128,8 +129,41 @@ export function PdfCompressorTool({
   // Advanced options (5 Dec 2026, pi7 model, owner order).
   const [stripMetadata, setStripMetadata] = useState(false);
   const [grayscale, setGrayscale] = useState(false);
+  // Depth slice (17 Dec 2026): drag & drop, real progress stages,
+  // clear/reset, and stale-result invalidation on any option change.
+  const [dragOver, setDragOver] = useState(false);
+  const [progress, setProgress] = useState<PdfCompressProgress | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const resultUrlRef = useRef<string | null>(null);
+
+  function invalidateResult(): void {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = null;
+    setResultUrl(null);
+    setTargetMet(null);
+    setTargetBytes(null);
+  }
+
+  function clearAll(): void {
+    invalidateResult();
+    setFile(null);
+    setError(null);
+    setProgress(null);
+    setLevel('light');
+    setQuality(85);
+    setMaxDpi(300);
+    setPreset('print');
+    setTargetEnabled(false);
+    setTargetValue('');
+    setTargetUnit('MB');
+    setStripMetadata(false);
+    setGrayscale(false);
+    setFineTune(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
 
   function applyPreset(next: PdfCompressPreset): void {
+    invalidateResult();
     const p = PDF_COMPRESS_PRESETS[next];
     setPreset(next);
     setTargetEnabled(false);
@@ -142,6 +176,7 @@ export function PdfCompressorTool({
   // target mode on with that size. Target mode starts at the best
   // quality (90%) and only steps down as far as the target forces.
   function applyTargetPreset(value: number, unit: 'KB' | 'MB'): void {
+    invalidateResult();
     setTargetValue(String(value));
     setTargetUnit(unit);
     setTargetEnabled(true);
@@ -152,11 +187,13 @@ export function PdfCompressorTool({
   }
 
   function clearTarget(): void {
+    invalidateResult();
     setTargetEnabled(false);
     setTargetValue('');
   }
 
   function applyLevel(next: PdfCompressionLevel): void {
+    invalidateResult();
     const l = PDF_COMPRESSION_LEVELS[next];
     setPreset('custom');
     setLevel(next);
@@ -168,10 +205,9 @@ export function PdfCompressorTool({
   }
 
   function handleFileChange(next: File | null): void {
-    setResultUrl(null);
+    invalidateResult();
     setError(null);
-    setTargetMet(null);
-    setTargetBytes(null);
+    setProgress(null);
     if (!next) {
       setFile(null);
       return;
@@ -195,8 +231,8 @@ export function PdfCompressorTool({
     }
     setBusy(true);
     setError(null);
-    setResultUrl(null);
-    setTargetMet(null);
+    invalidateResult();
+    setProgress({ stage: 'reading', attempt: 0, attemptsTotal: 1, pagesDone: 0, pagesTotal: 0 });
     try {
       const value = Number(normalizeBanglaDigits(targetValue));
       const target =
@@ -210,6 +246,7 @@ export function PdfCompressorTool({
         targetBytes: target,
         stripMetadata,
         grayscale,
+        onProgress: setProgress,
       });
       setOriginalBytes(result.originalBytes);
       setNewBytes(result.newBytes);
@@ -218,11 +255,14 @@ export function PdfCompressorTool({
       setTargetBytes(result.targetBytes);
       setImagesProcessed(result.imagesProcessed);
       setImagesSkipped(result.imagesSkipped);
-      setResultUrl(URL.createObjectURL(result.blob));
+      const url = URL.createObjectURL(result.blob);
+      resultUrlRef.current = url;
+      setResultUrl(url);
     } catch {
       setError('failed');
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -237,17 +277,52 @@ export function PdfCompressorTool({
           en: 'The PDF is re-saved, dropping unused parts.',
         })}
       </p>
-      <div>
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          handleFileChange(e.dataTransfer.files?.[0] ?? null);
+        }}
+        style={{
+          border: `2px dashed ${dragOver ? 'var(--teal)' : 'var(--line)'}`,
+          borderRadius: 10,
+          padding: '14px 12px',
+          background: dragOver ? 'var(--teal-soft)' : undefined,
+        }}
+      >
         <label style={labelStyle} htmlFor="pdf-compress-file">
           {t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}
         </label>
         <input
           id="pdf-compress-file"
+          ref={fileInputRef}
           style={inputStyle}
           type="file"
           accept="application/pdf,.pdf"
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
+        <p style={noteStyle}>
+          {t({
+            bn: 'ফাইলটি এখানে টেনে এনে ছেড়েও দিতে পারেন।',
+            en: 'You can also drag and drop the file here.',
+          })}
+        </p>
+        {file ? (
+          <p style={{ margin: '10px 0 0', fontSize: 14, color: 'var(--heading)' }} role="status">
+            <strong>{file.name}</strong>
+            {' · '}
+            {fmtBytes(file.size)}
+          </p>
+        ) : null}
+        {file || resultUrl ? (
+          <div style={{ marginTop: 10 }}>
+            <button type="button" style={chipStyle(false)} onClick={clearAll} disabled={busy}>
+              {t({ bn: 'সব মুছে আবার শুরু করুন', en: 'Clear and start again' })}
+            </button>
+          </div>
+        ) : null}
       </div>
       {/* Target size (5 Dec 2026, pi7 model, owner order): always
           visible at the top — the old "Custom size" chip hid it and
@@ -294,6 +369,7 @@ export function PdfCompressorTool({
             inputMode="decimal"
             value={targetValue}
             onChange={(e) => {
+              invalidateResult();
               setTargetValue(e.target.value);
               if (e.target.value) setTargetEnabled(true);
             }}
@@ -303,7 +379,7 @@ export function PdfCompressorTool({
           <select
             style={{ ...inputStyle, maxWidth: 110 }}
             value={targetUnit}
-            onChange={(e) => setTargetUnit(e.target.value as 'KB' | 'MB')}
+            onChange={(e) => { invalidateResult(); setTargetUnit(e.target.value as 'KB' | 'MB'); }}
             aria-label={t({ bn: 'একক', en: 'Unit' })}
           >
             <option value="KB">KB</option>
@@ -420,7 +496,7 @@ export function PdfCompressorTool({
             max="95"
             value={quality}
             disabled={level === 'lossless'}
-            onChange={(e) => { setQuality(Number(e.target.value)); setPreset('custom'); }}
+            onChange={(e) => { invalidateResult(); setQuality(Number(e.target.value)); setPreset('custom'); }}
           />
           <p style={noteStyle}>
             {level === 'lossless'
@@ -437,7 +513,7 @@ export function PdfCompressorTool({
             style={inputStyle}
             value={maxDpi}
             disabled={level === 'lossless'}
-            onChange={(e) => { setMaxDpi(Number(e.target.value)); setPreset('custom'); }}
+            onChange={(e) => { invalidateResult(); setMaxDpi(Number(e.target.value)); setPreset('custom'); }}
           >
             <option value={72}>72 DPI — {t({ bn: 'স্ক্রিনের জন্য', en: 'for screens' })}</option>
             <option value={150}>150 DPI — {t({ bn: 'ওয়েবের জন্য', en: 'for web' })}</option>
@@ -457,7 +533,7 @@ export function PdfCompressorTool({
           <input
             type="checkbox"
             checked={stripMetadata}
-            onChange={(e) => setStripMetadata(e.target.checked)}
+            onChange={(e) => { invalidateResult(); setStripMetadata(e.target.checked); }}
             style={{ marginTop: 4 }}
           />
           <span>
@@ -471,7 +547,7 @@ export function PdfCompressorTool({
           <input
             type="checkbox"
             checked={grayscale}
-            onChange={(e) => setGrayscale(e.target.checked)}
+            onChange={(e) => { invalidateResult(); setGrayscale(e.target.checked); }}
             style={{ marginTop: 4 }}
           />
           <span>
@@ -489,6 +565,44 @@ export function PdfCompressorTool({
           {t({ bn: 'ছোট করুন', en: 'Compress PDF' })}
         </Button>
       </div>
+      {busy && progress ? (
+        <div style={{ marginTop: 14 }} role="status" aria-live="polite">
+          <div
+            role="progressbar"
+            aria-label={t({ bn: 'কমপ্রেশনের অগ্রগতি', en: 'Compression progress' })}
+            aria-valuemin={0}
+            aria-valuemax={progress.pagesTotal > 0 ? progress.pagesTotal : undefined}
+            aria-valuenow={progress.pagesTotal > 0 ? progress.pagesDone : undefined}
+            style={{ height: 8, borderRadius: 999, background: 'var(--line)', overflow: 'hidden' }}
+          >
+            <div
+              style={{
+                height: '100%',
+                width: progress.pagesTotal > 0
+                  ? `${Math.min(100, Math.round((progress.pagesDone / progress.pagesTotal) * 100))}%`
+                  : '40%',
+                background: 'var(--teal)',
+                transition: 'width 200ms ease',
+              }}
+            />
+          </div>
+          <p style={noteStyle}>
+            {progress.stage === 'reading'
+              ? t({ bn: 'ফাইল পড়া হচ্ছে…', en: 'Reading the file…' })
+              : progress.stage === 'saving'
+                ? t({ bn: 'নতুন পিডিএফ তৈরি হচ্ছে…', en: 'Building the new PDF…' })
+                : progress.stage === 'done'
+                  ? t({ bn: 'শেষ হচ্ছে…', en: 'Finishing…' })
+                  : t({ bn: 'ছোট করা হচ্ছে…', en: 'Compressing…' })}
+            {progress.attemptsTotal > 1 && progress.attempt > 0
+              ? ` ${t({ bn: `চেষ্টা ${progress.attempt}/${progress.attemptsTotal}`, en: `Attempt ${progress.attempt} of up to ${progress.attemptsTotal}` })}`
+              : ''}
+            {progress.pagesTotal > 0
+              ? ` · ${t({ bn: `পাতা ${progress.pagesDone}/${progress.pagesTotal}`, en: `Page ${progress.pagesDone} of ${progress.pagesTotal}` })}`
+              : ''}
+          </p>
+        </div>
+      ) : null}
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'bad-target'

@@ -190,6 +190,23 @@ export interface PdfCompressOptions {
   /** Advanced option: re-encode embedded images as grayscale.
    *  Default false. */
   grayscale?: boolean;
+  /** Optional progress callback (17 Dec 2026 depth slice): real
+   *  stages only — reading, then per-attempt compressing with page
+   *  counts from the image pass, saving, done. No invented percent:
+   *  target mode may stop before the last attempt. */
+  onProgress?: (progress: PdfCompressProgress) => void;
+}
+
+export interface PdfCompressProgress {
+  stage: 'reading' | 'compressing' | 'saving' | 'done';
+  /** Current attempt (1-based); 0 while reading. */
+  attempt: number;
+  /** Attempts that may run in total (target mode: the ladder length). */
+  attemptsTotal: number;
+  /** Pages whose images have been visited in this attempt. */
+  pagesDone: number;
+  /** Pages in the document (0 until known). */
+  pagesTotal: number;
 }
 
 export interface PdfCompressionResult {
@@ -309,13 +326,17 @@ async function imagePass(
   quality: number,
   maxDpi: number,
   grayscale = false,
+  onPage?: (pagesDone: number, pagesTotal: number) => void,
 ): Promise<ImagePassCounts> {
   const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
   let processed = 0;
   let skipped = 0;
 
   const pages = doc.getPages();
+  let pagesDone = 0;
   for (const page of pages) {
+    pagesDone += 1;
+    onPage?.(pagesDone, pages.length);
     let resources: unknown = null;
     try {
       resources = page.node.Resources();
@@ -533,6 +554,9 @@ async function compressOnce(
   settings: PdfCompressSettings,
   pdfLib: PdfLib,
   advanced: AdvancedCompressOptions = { stripMetadata: false, grayscale: false },
+  onProgress?: (progress: PdfCompressProgress) => void,
+  attempt = 1,
+  attemptsTotal = 1,
 ): Promise<CompressOnceResult> {
   const { PDFDocument } = pdfLib;
   const doc = await PDFDocument.load(pdfBytes);
@@ -551,6 +575,8 @@ async function compressOnce(
         settings.imageQuality,
         settings.maxDpi,
         advanced.grayscale,
+        (pagesDone, pagesTotal) =>
+          onProgress?.({ stage: 'compressing', attempt, attemptsTotal, pagesDone, pagesTotal }),
       );
       imagesProcessed = counts.processed;
       imagesSkipped = counts.skipped;
@@ -560,6 +586,13 @@ async function compressOnce(
     }
   }
 
+  onProgress?.({
+    stage: 'saving',
+    attempt,
+    attemptsTotal,
+    pagesDone: doc.getPageCount(),
+    pagesTotal: doc.getPageCount(),
+  });
   // updateMetadata:false when stripping, so pdf-lib's save() does not
   // re-add Producer/Creator/dates to the info dict it just cleared.
   const saveOptions = { useObjectStreams: true, updateMetadata: !advanced.stripMetadata };
@@ -610,6 +643,8 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
       ? Math.floor(options.targetBytes)
       : null;
 
+  const onProgress = options.onProgress;
+  onProgress?.({ stage: 'reading', attempt: 0, attemptsTotal: 1, pagesDone: 0, pagesTotal: 0 });
   // Lazy-load only: pdf-lib is fetched when the user actually compresses.
   const pdfLib = (await import('pdf-lib')) as PdfLib;
   const pdfBytes = new Uint8Array(await pdf.arrayBuffer());
@@ -638,15 +673,32 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   let attempts = 0;
   for (const step of qualities) {
     attempts += 1;
+    onProgress?.({
+      stage: 'compressing',
+      attempt: attempts,
+      attemptsTotal: qualities.length,
+      pagesDone: 0,
+      pagesTotal: 0,
+    });
     const attempt = await compressOnce(
       pdfBytes,
       { ...settings, imageQuality: step.imageQuality, maxDpi: step.maxDpi },
       pdfLib,
       advanced,
+      onProgress,
+      attempts,
+      qualities.length,
     );
     if (!best || attempt.blob.size < best.blob.size) best = attempt;
     if (effectiveTarget !== null && attempt.blob.size <= effectiveTarget) break;
   }
+  onProgress?.({
+    stage: 'done',
+    attempt: attempts,
+    attemptsTotal: qualities.length,
+    pagesDone: 0,
+    pagesTotal: 0,
+  });
   const winner = best as CompressOnceResult;
   const targetMet = targetBytes === null ? null : winner.blob.size <= targetBytes;
 

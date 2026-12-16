@@ -9,18 +9,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import {
-  BD_VISA_MAX_KB,
-  PRINT_SHEET_HEIGHT_PX,
-  PRINT_SHEET_WIDTH_PX,
   computeCropBox,
   customPreset,
+  effectiveMaxKb,
   formatKb,
   getPreset,
-  sheetLayout,
+  getPrintSheet,
+  sheetCopyPositions,
+  sheetLayoutFor,
   type PhotoPreset,
+  type PrintSheetId,
 } from '../../lib/tools/passportPhoto';
+import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
 
-type ErrorKey = 'not-image' | 'unreadable' | 'custom-invalid' | 'render-failed' | null;
+type ErrorKey = 'not-image' | 'unreadable' | 'custom-invalid' | 'render-failed' | 'bad-target' | null;
 
 interface PhotoResult {
   kind: 'photo' | 'sheet';
@@ -29,6 +31,11 @@ interface PhotoResult {
   height: number;
   quality: number | null;
   copies: number;
+  /** Max-KB limit the photo was made under (null = no limit). */
+  targetKb: number | null;
+  /** Sheet the print sheet was made for (null for a single photo). */
+  sheetId: PrintSheetId | null;
+  sheetFormat: 'jpg' | 'pdf' | null;
 }
 
 const PRESET_IDS = ['mrp', 'bd-visa', 'us-visa', 'schengen'] as const;
@@ -68,6 +75,12 @@ export function PassportVisaPhotoTool() {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [downloadName, setDownloadName] = useState('');
   const [busy, setBusy] = useState(false);
+  // Depth slice (17 Dec 2026): A4 sheet + PDF sheet, optional exact-KB
+  // target for the single photo, stale-result invalidation.
+  const [sheetId, setSheetId] = useState<PrintSheetId>('4x6');
+  const [sheetFormat, setSheetFormat] = useState<'jpg' | 'pdf'>('jpg');
+  const [targetKbInput, setTargetKbInput] = useState('');
+  const downloadUrlRef = useRef<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dragRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
 
@@ -91,9 +104,15 @@ export function PassportVisaPhotoTool() {
     }
   }, [imgEl, preset, zoom, pan]);
 
-  function handleFile(next: File | null): void {
+  function invalidateResult(): void {
+    if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    downloadUrlRef.current = null;
     setResult(null);
     setDownloadUrl(null);
+  }
+
+  function handleFile(next: File | null): void {
+    invalidateResult();
     setError(null);
     setImgEl(null);
     setZoom(1);
@@ -145,6 +164,7 @@ export function PassportVisaPhotoTool() {
     if (rect.width === 0) return;
     // The canvas shows exactly the crop region, so a drag across the
     // canvas width is a pan of one full crop width.
+    invalidateResult();
     setPan({
       x: drag.panX + (e.clientX - drag.x) / rect.width,
       y: drag.panY + (e.clientY - drag.y) / rect.width,
@@ -168,6 +188,10 @@ export function PassportVisaPhotoTool() {
   }
 
   function triggerDownload(url: string, name: string): void {
+    if (downloadUrlRef.current && downloadUrlRef.current !== url) {
+      URL.revokeObjectURL(downloadUrlRef.current);
+    }
+    downloadUrlRef.current = url;
     setDownloadUrl(url);
     setDownloadName(name);
     const a = document.createElement('a');
@@ -180,40 +204,43 @@ export function PassportVisaPhotoTool() {
 
   async function handleDownload(): Promise<void> {
     if (!imgEl || !preset) return;
+    const parsed = parseMaxKbInput(targetKbInput);
+    if (parsed.invalid) {
+      setError('bad-target');
+      return;
+    }
     setBusy(true);
     setError(null);
-    setResult(null);
+    invalidateResult();
     try {
       const canvas = renderPhotoCanvas();
       if (!canvas) throw new Error('render failed');
-      // A preset with a portal size limit (BD visa) requires JPEG:
-      // PNG would skip the max-KB rule and be rejected by the portal.
-      const effectiveFormat = preset.maxKb ? 'image/jpeg' : format;
+      // A size limit (portal preset or the user's own exact-KB target)
+      // requires JPEG: PNG has no quality to step down.
+      const limitKb = effectiveMaxKb(preset.maxKb, parsed.kb);
+      const effectiveFormat = limitKb !== undefined ? 'image/jpeg' : format;
       const ext = effectiveFormat === 'image/png' ? 'png' : 'jpg';
       const name = `passport-photo-${preset.id}-${preset.widthPx}x${preset.heightPx}.${ext}`;
       let blob: Blob | null = null;
       let qualityUsed: number | null = null;
-      if (effectiveFormat === 'image/png' || !preset.maxKb) {
+      if (limitKb === undefined) {
         blob = await canvasToBlob(canvas, effectiveFormat, 0.92);
         qualityUsed = effectiveFormat === 'image/png' ? null : 0.92;
       } else {
-        // Visa preset: lower the JPEG quality step by step until the file
-        // fits the portal's size limit, and report the final size.
-        const limitBytes = preset.maxKb * 1024;
-        let quality = 0.92;
-        for (;;) {
+        // Step JPEG quality down at the exact pixel size until the
+        // file fits the limit; report honestly when it cannot.
+        const encoded = await encodeUnderTarget(async (quality) => {
           const candidate = await canvasToBlob(canvas, 'image/jpeg', quality);
           if (!candidate) throw new Error('render failed');
-          blob = candidate;
-          qualityUsed = quality;
-          if (candidate.size <= limitBytes || quality <= 0.5) break;
-          quality = Math.round((quality - 0.05) * 100) / 100;
-        }
+          return candidate;
+        }, limitKb * 1024);
+        blob = encoded.blob;
+        qualityUsed = encoded.quality;
       }
       if (!blob) throw new Error('render failed');
       const url = URL.createObjectURL(blob);
       triggerDownload(url, name);
-      setResult({ kind: 'photo', bytes: blob.size, width: preset.widthPx, height: preset.heightPx, quality: qualityUsed, copies: 1 });
+      setResult({ kind: 'photo', bytes: blob.size, width: preset.widthPx, height: preset.heightPx, quality: qualityUsed, copies: 1, targetKb: limitKb ?? null, sheetId: null, sheetFormat: null });
     } catch {
       setError('render-failed');
     } finally {
@@ -225,33 +252,38 @@ export function PassportVisaPhotoTool() {
     if (!imgEl || !preset) return;
     setBusy(true);
     setError(null);
-    setResult(null);
+    invalidateResult();
     try {
       const photoCanvas = renderPhotoCanvas();
       if (!photoCanvas) throw new Error('render failed');
-      const layout = sheetLayout(preset.widthPx, preset.heightPx);
+      const spec = getPrintSheet(sheetId);
+      const layout = sheetLayoutFor(sheetId, preset.widthPx, preset.heightPx);
       if (layout.total === 0) throw new Error('render failed');
       const sheet = document.createElement('canvas');
-      sheet.width = PRINT_SHEET_WIDTH_PX;
-      sheet.height = PRINT_SHEET_HEIGHT_PX;
+      sheet.width = spec.widthPx;
+      sheet.height = spec.heightPx;
       const ctx = sheet.getContext('2d');
       if (!ctx) throw new Error('render failed');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, sheet.width, sheet.height);
-      for (let row = 0; row < layout.rows; row += 1) {
-        for (let col = 0; col < layout.cols; col += 1) {
-          ctx.drawImage(
-            photoCanvas,
-            60 + col * (preset.widthPx + layout.gapPx),
-            60 + row * (preset.heightPx + layout.gapPx),
-          );
-        }
+      for (const pos of sheetCopyPositions(layout, preset.widthPx, preset.heightPx, spec.marginPx)) {
+        ctx.drawImage(photoCanvas, pos.x, pos.y);
       }
-      const blob = await canvasToBlob(sheet, 'image/jpeg', 0.92);
-      if (!blob) throw new Error('render failed');
+      const jpgBlob = await canvasToBlob(sheet, 'image/jpeg', 0.92);
+      if (!jpgBlob) throw new Error('render failed');
+      let blob: Blob = jpgBlob;
+      if (sheetFormat === 'pdf') {
+        // Lazy-load pdf-lib only for a PDF sheet — never in the entry bundle.
+        const { PDFDocument } = await import('pdf-lib');
+        const doc = await PDFDocument.create();
+        const image = await doc.embedJpg(new Uint8Array(await jpgBlob.arrayBuffer()));
+        const page = doc.addPage([spec.widthPt, spec.heightPt]);
+        page.drawImage(image, { x: 0, y: 0, width: spec.widthPt, height: spec.heightPt });
+        blob = new Blob([await doc.save() as BlobPart], { type: 'application/pdf' });
+      }
       const url = URL.createObjectURL(blob);
-      triggerDownload(url, `passport-photo-sheet-${preset.id}-4x6.jpg`);
-      setResult({ kind: 'sheet', bytes: blob.size, width: PRINT_SHEET_WIDTH_PX, height: PRINT_SHEET_HEIGHT_PX, quality: 0.92, copies: layout.total });
+      triggerDownload(url, `passport-photo-sheet-${preset.id}-${sheetId}.${sheetFormat}`);
+      setResult({ kind: 'sheet', bytes: blob.size, width: spec.widthPx, height: spec.heightPx, quality: 0.92, copies: layout.total, targetKb: null, sheetId, sheetFormat });
     } catch {
       setError('render-failed');
     } finally {
@@ -259,7 +291,8 @@ export function PassportVisaPhotoTool() {
     }
   }
 
-  const overLimit = result !== null && preset?.maxKb !== undefined && result.kind === 'photo' && result.bytes > preset.maxKb * 1024;
+  const overLimit = result !== null && result.targetKb !== null && result.kind === 'photo' && result.bytes > result.targetKb * 1024;
+  const sheetLayoutPreview = preset ? sheetLayoutFor(sheetId, preset.widthPx, preset.heightPx) : null;
 
   return (
     <ToolSection id="passport-visa-photo-title" titleBn="পাসপোর্ট ও ভিসার ছবি বানান" titleEn="Passport & Visa Photo Maker"
@@ -289,13 +322,13 @@ export function PassportVisaPhotoTool() {
           {PRESET_IDS.map((id) => (
             <button key={id} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
               aria-pressed={presetId === id}
-              onClick={() => { setPresetId(id); if (id === 'bd-visa') setFormat('image/jpeg'); setZoom(1); setPan({ x: 0, y: 0 }); setResult(null); }}>
+              onClick={() => { invalidateResult(); setPresetId(id); if (id === 'bd-visa') setFormat('image/jpeg'); setZoom(1); setPan({ x: 0, y: 0 }); }}>
               {presetName(id, t)}
             </button>
           ))}
           <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
             aria-pressed={presetId === 'custom'}
-            onClick={() => { setPresetId('custom'); setZoom(1); setPan({ x: 0, y: 0 }); setResult(null); }}>
+            onClick={() => { invalidateResult(); setPresetId('custom'); setZoom(1); setPan({ x: 0, y: 0 }); }}>
             {presetName('custom', t)}
           </button>
         </div>
@@ -305,11 +338,11 @@ export function PassportVisaPhotoTool() {
         <div style={gridStyle}>
           <div>
             <label style={labelStyle} htmlFor="pv-custom-w">{t({ bn: 'প্রস্থ (মিমি)', en: 'Width (mm)' })}</label>
-            <input id="pv-custom-w" style={inputStyle} type="number" min="1" max="200" step="any" value={customW} onChange={(e) => setCustomW(e.target.value)} />
+            <input id="pv-custom-w" style={inputStyle} type="number" min="1" max="200" step="any" value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
           </div>
           <div>
             <label style={labelStyle} htmlFor="pv-custom-h">{t({ bn: 'উচ্চতা (মিমি)', en: 'Height (mm)' })}</label>
-            <input id="pv-custom-h" style={inputStyle} type="number" min="1" max="200" step="any" value={customH} onChange={(e) => setCustomH(e.target.value)} />
+            <input id="pv-custom-h" style={inputStyle} type="number" min="1" max="200" step="any" value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
           </div>
         </div>
       )}
@@ -348,19 +381,19 @@ export function PassportVisaPhotoTool() {
               {t({ bn: 'জুম', en: 'Zoom' })}: {zoom.toFixed(2)}×
             </label>
             <input id="pv-zoom" style={inputStyle} type="range" min="1" max="3" step="0.05" value={zoom}
-              onChange={(e) => setZoom(Number(e.target.value))} />
+              onChange={(e) => { invalidateResult(); setZoom(Number(e.target.value)); }} />
           </div>
           <div style={{ marginTop: 12 }}>
             <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
-              onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>
+              onClick={() => { invalidateResult(); setZoom(1); setPan({ x: 0, y: 0 }); }}>
               {t({ bn: 'জুম ও অবস্থান রিসেট করুন', en: 'Reset zoom and position' })}
             </button>
           </div>
           <div style={{ marginTop: 12 }}>
             <label style={labelStyle} htmlFor="pv-format">{t({ bn: 'ডাউনলোড ফরম্যাট', en: 'Download format' })}</label>
-            <select id="pv-format" style={inputStyle} value={preset?.maxKb ? 'image/jpeg' : format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+            <select id="pv-format" style={inputStyle} value={preset?.maxKb || targetKbInput.trim() ? 'image/jpeg' : format} onChange={(e) => { invalidateResult(); setFormat(e.target.value as 'image/jpeg' | 'image/png'); }}>
               <option value="image/jpeg">JPEG</option>
-              <option value="image/png" disabled={preset?.maxKb !== undefined}>PNG</option>
+              <option value="image/png" disabled={preset?.maxKb !== undefined || targetKbInput.trim() !== ''}>PNG</option>
             </select>
             {preset?.maxKb !== undefined ? (
               <p style={noteStyle}>
@@ -371,6 +404,51 @@ export function PassportVisaPhotoTool() {
               </p>
             ) : null}
           </div>
+          <div style={{ marginTop: 12 }}>
+            <label style={labelStyle} htmlFor="pv-target-kb">
+              {t({ bn: 'সর্বোচ্চ ফাইল আকার (KB) — ঐচ্ছিক', en: 'Maximum file size (KB) — optional' })}
+            </label>
+            <input id="pv-target-kb" style={inputStyle} type="text" inputMode="decimal" placeholder="100"
+              value={targetKbInput}
+              onChange={(e) => { invalidateResult(); setTargetKbInput(e.target.value); }} />
+            <p style={noteStyle}>
+              {t({
+                bn: 'চাকরি বা পরীক্ষার ফর্মে যেমন ১০০ KB-এর নিচে ছবি চায় — মাপ (পিক্সেল) ঠিক রেখে JPEG মান কমিয়ে আকার সীমার নিচে আনা হবে। ফাঁকা রাখলে কোনো সীমা থাকবে না।',
+                en: 'Job and exam forms often ask for a photo under e.g. 100 KB — the pixel size stays exact and the JPEG quality is lowered to fit. Leave blank for no limit.',
+              })}
+            </p>
+          </div>
+          <div style={gridStyle}>
+            <div>
+              <label style={labelStyle} htmlFor="pv-sheet-size">{t({ bn: 'প্রিন্ট শিটের কাগজ', en: 'Print sheet paper' })}</label>
+              <select id="pv-sheet-size" style={inputStyle} value={sheetId}
+                onChange={(e) => { invalidateResult(); setSheetId(e.target.value as PrintSheetId); }}>
+                <option value="4x6">{t({ bn: '৪ × ৬ ইঞ্চি (ল্যাব)', en: '4 × 6 inch (lab)' })}</option>
+                <option value="a4">{t({ bn: 'A4 (বাসা/অফিস প্রিন্টার)', en: 'A4 (home/office printer)' })}</option>
+              </select>
+            </div>
+            <div>
+              <label style={labelStyle} htmlFor="pv-sheet-format">{t({ bn: 'প্রিন্ট শিটের ফরম্যাট', en: 'Print sheet format' })}</label>
+              <select id="pv-sheet-format" style={inputStyle} value={sheetFormat}
+                onChange={(e) => { invalidateResult(); setSheetFormat(e.target.value as 'jpg' | 'pdf'); }}>
+                <option value="jpg">JPG</option>
+                <option value="pdf">PDF</option>
+              </select>
+            </div>
+          </div>
+          {sheetLayoutPreview ? (
+            <p style={noteStyle}>
+              {sheetLayoutPreview.total > 0
+                ? t({
+                    bn: `এই কাগজে এই মাপের ছবি ${sheetLayoutPreview.total} কপি বসবে (${sheetLayoutPreview.cols} × ${sheetLayoutPreview.rows})। প্রিন্টের সময় আসল মাপে (100% / Actual size) প্রিন্ট করুন, কাগজে মিলিয়ে বড়-ছোট করবেন না।`,
+                    en: `${sheetLayoutPreview.total} copies of this size fit on this sheet (${sheetLayoutPreview.cols} × ${sheetLayoutPreview.rows}). Print at actual size (100%), not fit-to-page.`,
+                  })
+                : t({
+                    bn: 'এই মাপের ছবি এই কাগজে বসবে না — বড় কাগজ বাছুন।',
+                    en: 'A photo of this size does not fit on this sheet — choose a larger sheet.',
+                  })}
+            </p>
+          ) : null}
           <p style={noteStyle}>
             {t({
               bn: `মূল ছবি: ${imgEl.naturalWidth}×${imgEl.naturalHeight} পিক্সেল। ডাউনলোডের ছবি হবে ঠিক ${preset?.widthPx ?? '—'}×${preset?.heightPx ?? '—'} পিক্সেল।`,
@@ -381,14 +459,14 @@ export function PassportVisaPhotoTool() {
             <button type="button" className="ev-btn ev-btn-primary" style={{ minHeight: 44 }} disabled={busy || !preset} onClick={() => void handleDownload()}>
               {busy ? t({ bn: 'তৈরি হচ্ছে…', en: 'Preparing…' }) : t({ bn: 'ছবি ডাউনলোড করুন', en: 'Download photo' })}
             </button>
-            <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} disabled={busy || !preset} onClick={() => void handlePrintSheet()}>
-              {t({ bn: 'প্রিন্ট শিট ডাউনলোড করুন (৪ × ৬)', en: 'Download print sheet (4 × 6)' })}
+            <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} disabled={busy || !preset || (sheetLayoutPreview?.total ?? 0) === 0} onClick={() => void handlePrintSheet()}>
+              {t({ bn: 'প্রিন্ট শিট ডাউনলোড করুন', en: 'Download print sheet' })}
             </button>
           </div>
           <p style={noteStyle}>
             {t({
-              bn: 'প্রিন্ট শিটে ৪ × ৬ ইঞ্চির কাগজে একই ছবির একাধিক কপি থাকে — ল্যাবে প্রিন্টের জন্য।',
-              en: 'The print sheet repeats the same photo on a 4 × 6 inch sheet — for printing at a lab.',
+              bn: 'প্রিন্ট শিটে একই ছবির একাধিক কপি থাকে — কেটে আলাদা করে ব্যবহারের জন্য।',
+              en: 'The print sheet repeats the same photo — cut the copies apart to use them.',
             })}
           </p>
         </>
@@ -398,7 +476,9 @@ export function PassportVisaPhotoTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'unreadable'
+            : error === 'bad-target'
+              ? t({ bn: 'সর্বোচ্চ আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 100), অথবা ফাঁকা রাখুন।', en: 'The maximum size is not valid — enter a number above 0 (e.g. 100), or leave it blank.' })
+              : error === 'unreadable'
               ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
               : t({ bn: 'ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the photo — please try again.' })}
         </p>
@@ -421,11 +501,19 @@ export function PassportVisaPhotoTool() {
               ? [{ label: t({ bn: 'JPEG মান', en: 'JPEG quality' }), value: `${Math.round(result.quality * 100)}%` }]
               : []),
           ]} />
+          {result.kind === 'photo' && result.targetKb !== null && !overLimit ? (
+            <p style={{ margin: '10px 0 0', fontSize: 14 }}>
+              {t({
+                bn: `আকার ${result.targetKb} KB সীমার নিচে আছে (${formatKb(result.bytes)})।`,
+                en: `The file is under the ${result.targetKb} KB limit (${formatKb(result.bytes)}).`,
+              })}
+            </p>
+          ) : null}
           {overLimit && (
             <p style={{ ...errorStyle, margin: '10px 0 0' }}>
               {t({
-                bn: `সতর্কতা: ফাইলটি এখনো ${preset?.maxKb ?? BD_VISA_MAX_KB} KB-এর বেশি (${formatKb(result.bytes)}) — সর্বনিম্ন মানে নামিয়েও সীমার নিচে আনা যায়নি। ছোট বা কম বিস্তারিত ছবি দিয়ে আবার চেষ্টা করুন।`,
-                en: `Warning: the file is still over ${preset?.maxKb ?? BD_VISA_MAX_KB} KB (${formatKb(result.bytes)}) — even at the lowest quality it could not be brought under the limit. Try again with a smaller or less detailed photo.`,
+                bn: `সতর্কতা: ফাইলটি এখনো ${result.targetKb} KB-এর বেশি (${formatKb(result.bytes)}) — সর্বনিম্ন মানে নামিয়েও সীমার নিচে আনা যায়নি। ছোট বা কম বিস্তারিত ছবি দিয়ে আবার চেষ্টা করুন।`,
+                en: `Warning: the file is still over ${result.targetKb} KB (${formatKb(result.bytes)}) — even at the lowest quality it could not be brought under the limit. Try again with a smaller or less detailed photo.`,
               })}
             </p>
           )}
