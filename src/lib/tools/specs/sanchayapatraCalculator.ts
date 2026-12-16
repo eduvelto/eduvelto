@@ -81,12 +81,12 @@ export const sanchayapatraCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (amount <= 0) {
+    if (amount < 10000) {
       return {
         ok: false,
         error: {
-          bn: 'জমার পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The investment amount must be more than ৳0.',
+          bn: 'জমার পরিমাণ কমপক্ষে ১০,০০০ টাকা হতে হবে।',
+          en: 'The investment amount must be at least ৳10,000.',
         },
       };
     }

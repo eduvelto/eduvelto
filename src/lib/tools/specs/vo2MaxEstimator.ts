@@ -53,7 +53,7 @@ export const vo2MaxEstimatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const age = Number(inputs.age);
     const rest = Number(inputs.restingHr);
-    if (!Number.isFinite(age) || !Number.isFinite(rest) || age < 10 || age > 90 || rest <= 0) {
+    if (!Number.isFinite(age) || !Number.isFinite(rest) || age < 10 || age > 90 || rest < 30 || rest > 120) {
       return {
         ok: false,
         error: {

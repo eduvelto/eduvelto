@@ -80,7 +80,7 @@ export const tileCalculatorSpec: GeneratedToolSpec = {
     const wastage = Number(inputs.wastage);
     if (
       ![length, width, tileLength, tileWidth, wastage].every((v) => Number.isFinite(v) && v >= 0) ||
-      length <= 0 || width <= 0 || tileLength <= 0 || tileWidth <= 0
+      length <= 0 || width <= 0 || tileLength <= 0 || tileWidth <= 0 || wastage > 100
     ) {
       return {
         ok: false,
@@ -94,6 +94,15 @@ export const tileCalculatorSpec: GeneratedToolSpec = {
     const tileArea = (tileLength / 100) * (tileWidth / 100);
     const base = floorArea / tileArea;
     const total = Math.ceil(base * (1 + wastage / 100));
+    if (!Number.isFinite(total) || !Number.isFinite(floorArea)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো মাপ ঠিকভাবে বসান।',
+          en: 'Enter all the measurements correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: fmt(total),

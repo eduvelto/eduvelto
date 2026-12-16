@@ -69,7 +69,7 @@ export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (percent <= -100) {
+    if (percent <= -100 || percent > 1000) {
       return {
         ok: false,
         error: {
@@ -80,6 +80,15 @@ export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
     }
     const newSalary = oldSalary * (1 + percent / 100);
     const monthlyRise = newSalary - oldSalary;
+    if (!Number.isFinite(newSalary) || !Number.isFinite(newSalary * 12)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'বেতন ও শতাংশ ঠিকভাবে বসান।',
+          en: 'Enter the salary and percentage correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(newSalary)}`,

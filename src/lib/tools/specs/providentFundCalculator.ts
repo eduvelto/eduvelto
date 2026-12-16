@@ -85,7 +85,8 @@ export const providentFundCalculatorSpec: GeneratedToolSpec = {
     if (
       !Number.isFinite(basic) || !Number.isFinite(empPct) || !Number.isFinite(emprPct)
       || !Number.isFinite(rate) || !Number.isFinite(years)
-      || basic < 0 || empPct < 0 || emprPct < 0 || rate < 0 || years <= 0
+      || basic < 0 || empPct < 0 || empPct > 100 || emprPct < 0 || emprPct > 100
+      || rate < 0 || rate > 30 || years < 1 || years > 40
     ) {
       return {
         ok: false,
@@ -99,6 +100,15 @@ export const providentFundCalculatorSpec: GeneratedToolSpec = {
     const months = Math.round(years * 12);
     const r = rate / 100 / 12;
     const balance = r === 0 ? monthly * months : monthly * ((Math.pow(1 + r, months) - 1) / r);
+    if (!Number.isFinite(balance) || !Number.isFinite(monthly)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো মান ঠিকভাবে বসান — মেয়াদ ০ বছরের বেশি হতে হবে।',
+          en: 'Enter all values correctly — the duration must be more than 0 years.',
+        },
+      };
+    }
     const contributed = monthly * months;
     const interest = balance - contributed;
     return {

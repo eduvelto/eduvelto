@@ -74,13 +74,29 @@ export const receiptMakerSpec: GeneratedToolSpec = {
     const receiver = String(inputs.receiverName ?? '').trim() || '—';
     const amount = Number(inputs.amount);
     const date = String(inputs.receiptDate ?? '').trim() || '—';
-    const purpose = String(inputs.purpose ?? '').trim() || '—';
-    if (!Number.isFinite(amount) || amount <= 0) {
+    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    const dateValid = dateMatch !== null && (() => {
+      const d = new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3])));
+      return d.getUTCFullYear() === Number(dateMatch[1])
+        && d.getUTCMonth() === Number(dateMatch[2]) - 1
+        && d.getUTCDate() === Number(dateMatch[3]);
+    })();
+    if (date !== '—' && !dateValid) {
       return {
         ok: false,
         error: {
-          bn: 'টাকার পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The amount must be more than ৳0.',
+          bn: 'তারিখ ঠিকভাবে বসান।',
+          en: 'Enter a valid date.',
+        },
+      };
+    }
+    const purpose = String(inputs.purpose ?? '').trim() || '—';
+    if (!Number.isFinite(amount) || amount < 1 || amount > 100000000) {
+      return {
+        ok: false,
+        error: {
+          bn: 'টাকার পরিমাণ ১ থেকে ১০,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The amount must be between ৳1 and ৳100,000,000.',
         },
       };
     }

@@ -142,7 +142,7 @@ export const rentVsBuyCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (tenure < 1 || tenure > 40 || years < 1 || years > 40) {
+    if (!Number.isInteger(tenure) || !Number.isInteger(years) || tenure < 1 || tenure > 40 || years < 1 || years > 40) {
       return {
         ok: false,
         error: {
@@ -164,7 +164,19 @@ export const rentVsBuyCalculatorSpec: GeneratedToolSpec = {
       emi = (loan * r * f) / (f - 1);
     }
     const rentCost = rent * months;
-    const buyCost = downPayment + emi * months + maintenance * months;
+    // EMI is only paid while the loan runs — not for the whole
+    // comparison period when that is longer than the tenure.
+    const emiMonths = Math.min(months, n);
+    const buyCost = downPayment + emi * emiMonths + maintenance * months;
+    if (!Number.isFinite(emi) || !Number.isFinite(buyCost) || !Number.isFinite(rentCost)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter all the numbers correctly.',
+        },
+      };
+    }
     const rentCheaper = rentCost <= buyCost;
     const monthlySaving = Math.abs(rentCost - buyCost) / months;
     return {

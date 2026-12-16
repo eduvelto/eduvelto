@@ -63,21 +63,21 @@ export const savingsRateCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (income <= 0) {
+    if (income < 1 || income > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক আয় ০ টাকার বেশি হতে হবে।',
-          en: 'Monthly income must be more than ৳0.',
+          bn: 'মাসিক আয় ১ থেকে ১০,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Monthly income must be between ৳1 and ৳100,000,000.',
         },
       };
     }
-    if (expenses < 0) {
+    if (expenses < 0 || expenses > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক খরচ ০ টাকার কম হতে পারবে না।',
-          en: 'Monthly expenses cannot be less than ৳0.',
+          bn: 'মাসিক খরচ ০ থেকে ১০,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Monthly expenses must be between ৳0 and ৳100,000,000.',
         },
       };
     }

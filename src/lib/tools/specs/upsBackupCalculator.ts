@@ -98,6 +98,15 @@ export const upsBackupCalculatorSpec: GeneratedToolSpec = {
     const usableWh = totalWh * (dod / 100) * (efficiency / 100);
     const hours = usableWh / loadWatts;
     const minutes = Math.round(hours * 60);
+    if (!Number.isFinite(hours) || !Number.isFinite(totalWh)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter all the numbers correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(hours)} ঘণ্টা`,

@@ -21331,7 +21331,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `আঙুলের পরিধি মিলিমিটারে দিলে মার্কিন, ব্রিটিশ, ইউরোপীয় ও জাপানি আংটির আকার দেখায় এই টুল। প্রকাশিত আকার-তালিকার সবচেয়ে কাছের সারিটি দেখানো হয়, তাই মাপ তালিকার দুই সারির মাঝখানে পড়লে কাছেরটাই আসে। জাপানি আকারটি আনুমানিক — ব্র্যান্ডভেদে প্রায় এক সাইজের পার্থক্য হতে পারে।`,
       howTo: [
         `আঙুলের চারপাশে ফিতা বা কাগজের টুকরো পেঁচিয়ে পরিধি মাপুন।`,
-        `পরিধি মিলিমিটারে লিখুন; ৪০ থেকে ৭৫ মিমির মধ্যে হতে হবে, শুরুতে ৫২ থাকে।`,
+        `পরিধি মিলিমিটারে লিখুন; তালিকার সীমা অনুযায়ী ৪৩.৫ থেকে ৭০.৪ মিমির মধ্যে হতে হবে, শুরুতে ৫২ থাকে।`,
         `মার্কিন আকারটি মূল ফলে পড়ুন।`,
         `সঙ্গে ব্রিটিশ, ইউরোপীয় ও জাপানি আকার মিলিয়ে নিন।`,
       ],
@@ -21340,7 +21340,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `মাপ দুই সারির মাঝখানে পড়লে কী হয়?`, a: `কাছের সারিটাই দেখায়; আরাম চাইলে বড় সাইজের দিকেই ঝোঁকা ভালো, তবে দোকানে মেপে নেওয়াই নিশ্চিত উপায়।` },
         { q: `জাপানি আকার কতটা নির্ভরযোগ্য?`, a: `আনুমানিক; ব্র্যান্ডভেদে প্রায় এক সাইজ এদিক-ওদিক হতে পারে।` },
-        { q: `৪০ মিমির কম বা ৭৫ মিমির বেশি হলে?`, a: `হিসাব করা যায় না বলে জানায়; এই সীমার বাইরের মাপ টুলটি নেয় না।` },
+        { q: `৪৩.৫ মিমির কম বা ৭০.৪ মিমির বেশি হলে?`, a: `হিসাব করা যায় না বলে জানায়; প্রকাশিত তালিকার বাইরের মাপ টুলটি নেয় না, যাতে ভুল আকার না দেখায়।` },
         { q: `আঙুল মাপার সেরা সময় কখন?`, a: `আঙুল দিনভেদে ফুলতে পারে, তাই ঠান্ডা হাতে মাপলে আংটি টাইট হতে পারে; স্বাভাবিক অবস্থায় মাপুন।` },
       ],
     },
@@ -21349,7 +21349,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Enter your finger circumference in millimetres to see the US, UK, European and Japanese ring sizes. The nearest row of the published size table is shown, so a measurement between two rows returns the closer one. The Japanese size is approximate — brands can differ by about one size.`,
       howTo: [
         `Wrap a tape or a strip of paper around the finger to measure its circumference.`,
-        `Enter the circumference in mm, between 40 and 75; it starts at 52.`,
+        `Enter the circumference in mm, between 43.5 and 70.4 (the published table's range); it starts at 52.`,
         `Read the US size as the main result.`,
         `Check the UK, European and Japanese sizes alongside it.`,
       ],
@@ -21358,7 +21358,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `What if my measurement falls between rows?`, a: `The nearer row is shown; for comfort lean larger, but being measured in a shop is the sure way.` },
         { q: `How reliable is the Japanese size?`, a: `Approximate; brands can differ by about one size.` },
-        { q: `What about under 40 mm or over 75 mm?`, a: `The tool cannot convert it; measurements outside that range are not accepted.` },
+        { q: `What about under 43.5 mm or over 70.4 mm?`, a: `The tool cannot convert it; measurements outside the published table are not accepted, so it never shows a wrong size.` },
         { q: `When is the best time to measure?`, a: `Fingers swell through the day, so a cold-hand measurement can make a ring tight; measure in normal conditions.` },
       ],
     },

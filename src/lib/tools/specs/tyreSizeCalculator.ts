@@ -79,6 +79,15 @@ export const tyreSizeCalculatorSpec: GeneratedToolSpec = {
     const sidewall = (width * aspect) / 100;
     const diameter = rim * 25.4 + 2 * sidewall;
     const circumference = Math.PI * diameter;
+    if (!Number.isFinite(diameter) || !Number.isFinite(circumference)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'টায়ারের মাপ ঠিকভাবে বসান।',
+          en: 'Enter the tyre size correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(diameter)} mm`,

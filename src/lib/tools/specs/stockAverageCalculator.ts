@@ -107,6 +107,15 @@ export const stockAverageCalculatorSpec: GeneratedToolSpec = {
     }
     const totalCost = lots.reduce((sum, lot) => sum + lot.shares * lot.price, 0);
     const average = totalCost / totalShares;
+    if (!Number.isFinite(totalCost) || !Number.isFinite(average)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'শেয়ার ও দাম ঠিকভাবে বসান।',
+          en: 'Enter the shares and prices correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(average)}`,

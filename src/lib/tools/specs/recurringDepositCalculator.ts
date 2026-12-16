@@ -76,12 +76,12 @@ export const recurringDepositCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (monthly <= 0) {
+    if (monthly < 500 || monthly > 1000000) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক জমা ০ টাকার বেশি হতে হবে।',
-          en: 'The monthly deposit must be more than ৳0.',
+          bn: 'মাসিক জমা ৫০০ থেকে ১০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The monthly deposit must be between ৳500 and ৳1,000,000.',
         },
       };
     }
@@ -94,7 +94,7 @@ export const recurringDepositCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (months < 6 || months > 120) {
+    if (!Number.isInteger(months) || months < 6 || months > 120) {
       return {
         ok: false,
         error: {

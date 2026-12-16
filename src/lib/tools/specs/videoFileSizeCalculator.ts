@@ -71,6 +71,15 @@ export const videoFileSizeCalculatorSpec: GeneratedToolSpec = {
     const seconds = durationMin * 60;
     const sizeMB = (bitrate * seconds) / 8;
     const sizeGB = sizeMB / 1024;
+    if (!Number.isFinite(sizeMB)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'বিটরেট ও সময় ঠিকভাবে বসান।',
+          en: 'Enter the bitrate and duration correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: sizeMB >= 1024 ? `${fmt(sizeGB)} GB` : `${fmt(sizeMB)} MB`,

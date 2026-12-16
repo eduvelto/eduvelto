@@ -73,12 +73,12 @@ export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (salary <= 0) {
+    if (salary < 1000 || salary > 10000000) {
       return {
         ok: false,
         error: {
-          bn: 'বর্তমান বেতন ০ টাকার বেশি হতে হবে।',
-          en: 'The current salary must be more than ৳0.',
+          bn: 'বর্তমান বেতন ১,০০০ থেকে ১,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The current salary must be between ৳1,000 and ৳10,000,000.',
         },
       };
     }
@@ -91,7 +91,7 @@ export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 40) {
+    if (!Number.isInteger(years) || years < 1 || years > 40) {
       return {
         ok: false,
         error: {

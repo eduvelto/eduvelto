@@ -102,6 +102,15 @@ export const stepsToDistanceCalculatorSpec: GeneratedToolSpec = {
     const stepLengthCm = height * factor;
     const km = (steps * stepLengthCm) / 100000;
     const miles = km / 1.60934;
+    if (!Number.isFinite(km)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ধাপের সংখ্যা ও উচ্চতা ঠিকভাবে বসান।',
+          en: 'Enter the steps and height correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(km)} km`,

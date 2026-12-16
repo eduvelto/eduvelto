@@ -82,6 +82,15 @@ export const tuitionFeeCalculatorSpec: GeneratedToolSpec = {
     const semesterTotal = recurring + admission;
     const perYear = recurring * 2 + admission;
     const fourYear = recurring * 8 + admission;
+    if (!Number.isFinite(semesterTotal) || !Number.isFinite(fourYear)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো ফি ঠিকভাবে বসান।',
+          en: 'Enter all the fees correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(semesterTotal)}`,

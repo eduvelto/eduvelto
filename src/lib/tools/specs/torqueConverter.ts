@@ -95,6 +95,15 @@ export const torqueConverterSpec: GeneratedToolSpec = {
       };
     }
     const result = (value * from.factor) / to.factor;
+    if (!Number.isFinite(result)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'টর্কের মান ঠিকভাবে বসান।',
+          en: 'Enter the torque value correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: fmt(result),

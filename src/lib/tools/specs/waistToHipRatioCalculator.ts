@@ -62,7 +62,7 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
     const waist = Number(inputs.waistCm);
     const hip = Number(inputs.hipCm);
     const sex = String(inputs.sex ?? 'male');
-    if (!Number.isFinite(waist) || !Number.isFinite(hip) || waist <= 0 || hip <= 0 || (sex !== 'male' && sex !== 'female')) {
+    if (!Number.isFinite(waist) || !Number.isFinite(hip) || waist < 30 || waist > 300 || hip < 30 || hip > 300 || (sex !== 'male' && sex !== 'female')) {
       return {
         ok: false,
         error: {

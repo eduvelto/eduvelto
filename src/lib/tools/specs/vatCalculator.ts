@@ -61,7 +61,7 @@ export const vatCalculatorSpec: GeneratedToolSpec = {
     const mode = String(inputs.mode ?? 'add');
     const amount = Number(inputs.amount);
     const rate = Number(inputs.rate);
-    if (!Number.isFinite(amount) || !Number.isFinite(rate) || amount < 0 || rate < 0) {
+    if (!Number.isFinite(amount) || !Number.isFinite(rate) || amount < 0 || rate < 0 || rate > 100 || (mode !== 'add' && mode !== 'remove')) {
       return {
         ok: false,
         error: {
@@ -91,6 +91,15 @@ export const vatCalculatorSpec: GeneratedToolSpec = {
     }
     const vat = (amount * rate) / 100;
     const total = amount + vat;
+    if (!Number.isFinite(total)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'টাকার পরিমাণ ও হার ঠিকভাবে বসান।',
+          en: 'Enter the amount and rate correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(total)}`,

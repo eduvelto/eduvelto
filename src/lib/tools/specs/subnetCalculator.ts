@@ -15,6 +15,8 @@ function parseIp(text: string): number[] | null {
   const octets: number[] = [];
   for (const part of parts) {
     if (!/^\d+$/.test(part)) return null;
+    // Leading zeros are ambiguous (octal in some parsers) — reject.
+    if (part.length > 1 && part.startsWith('0')) return null;
     const n = Number(part);
     if (!Number.isInteger(n) || n < 0 || n > 255) return null;
     octets.push(n);
