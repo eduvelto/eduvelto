@@ -1440,6 +1440,10 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'acronym-generator': 'paragraph',
   'vision-acuity-converter': 'gauge',
   'scholarship-eligibility-checker': 'gradCap',
+  'bike-mileage-calculator': 'gauge',
+  'print-cost-calculator': 'doc',
+  'unit-price-comparison-calculator': 'scale',
+  'exam-time-per-question-calculator': 'stopwatch',
   // GENERATED TOOLS — END
 };
 

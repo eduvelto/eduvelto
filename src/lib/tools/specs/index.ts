@@ -192,6 +192,11 @@ import { characterFrequencyCounterSpec } from './characterFrequencyCounter';
 import { acronymGeneratorSpec } from './acronymGenerator';
 import { visionAcuityConverterSpec } from './visionAcuityConverter';
 import { scholarshipEligibilityCheckerSpec } from './scholarshipEligibilityChecker';
+// Tools + guides increment (16 Dec 2026): daily-life / study specs.
+import { bikeMileageCalculatorSpec } from './bikeMileageCalculator';
+import { printCostCalculatorSpec } from './printCostCalculator';
+import { unitPriceComparisonCalculatorSpec } from './unitPriceComparisonCalculator';
+import { examTimePerQuestionCalculatorSpec } from './examTimePerQuestionCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -367,6 +372,11 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   acronymGeneratorSpec,
   visionAcuityConverterSpec,
   scholarshipEligibilityCheckerSpec,
+  // Tools + guides increment (16 Dec 2026).
+  bikeMileageCalculatorSpec,
+  printCostCalculatorSpec,
+  unitPriceComparisonCalculatorSpec,
+  examTimePerQuestionCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

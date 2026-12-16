@@ -9190,6 +9190,138 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/daily-horoscope" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/tools/time-use-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/time-use-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/time-use-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/time-use-calculator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/quote-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/quote-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/quote-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/quote-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/purchase-order-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/purchase-order-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/purchase-order-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/purchase-order-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/packing-slip-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/packing-slip-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/packing-slip-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/packing-slip-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/credit-note-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/credit-note-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/credit-note-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/credit-note-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/timesheet-invoice</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/timesheet-invoice" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/timesheet-invoice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/timesheet-invoice" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/add-days-to-date</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/add-days-to-date" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/add-days-to-date" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/add-days-to-date" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/passphrase-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/passphrase-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/passphrase-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/passphrase-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/encrypt-text</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/encrypt-text" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/encrypt-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/encrypt-text" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/decrypt-text</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/decrypt-text" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/decrypt-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/decrypt-text" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/text-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/text-redactor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/text-redactor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/text-redactor" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/totp-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/totp-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/totp-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/totp-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/instagram-line-breaks</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/instagram-line-breaks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/instagram-line-breaks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/instagram-line-breaks" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/thread-splitter</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/thread-splitter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/thread-splitter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/thread-splitter" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/url-cleaner</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/url-cleaner" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/url-cleaner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/url-cleaner" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/utm-builder</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/utm-builder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/utm-builder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/utm-builder" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/og-image-maker</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/og-image-maker" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/og-image-maker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/og-image-maker" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/audio-trimmer</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-trimmer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-trimmer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-trimmer" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/audio-volume-booster</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-volume-booster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-volume-booster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-volume-booster" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/audio-speed-changer</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-speed-changer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-speed-changer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-speed-changer" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/noise-generator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/noise-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/noise-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/noise-generator" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/video-to-gif</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/video-to-gif" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/video-to-gif" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/video-to-gif" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/tools/percentage-calculator</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/percentage-calculator" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/percentage-calculator" />
@@ -9266,12 +9398,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/study-hours-planner" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/study-hours-planner" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/study-hours-planner" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/time-use-calculator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/time-use-calculator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/time-use-calculator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/time-use-calculator" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/tools/tuition-fee-calculator</loc>
@@ -10216,130 +10342,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/scholarship-eligibility-checker" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/tools/quote-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/quote-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/quote-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/quote-generator" />
+    <loc>https://eduvelto.com/bn/tools/bike-mileage-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/bike-mileage-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/bike-mileage-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/bike-mileage-calculator" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/tools/purchase-order-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/purchase-order-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/purchase-order-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/purchase-order-generator" />
+    <loc>https://eduvelto.com/bn/tools/print-cost-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/print-cost-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/print-cost-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/print-cost-calculator" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/tools/packing-slip-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/packing-slip-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/packing-slip-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/packing-slip-generator" />
+    <loc>https://eduvelto.com/bn/tools/unit-price-comparison-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/unit-price-comparison-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/unit-price-comparison-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/unit-price-comparison-calculator" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/tools/credit-note-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/credit-note-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/credit-note-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/credit-note-generator" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/timesheet-invoice</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/timesheet-invoice" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/timesheet-invoice" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/timesheet-invoice" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/add-days-to-date</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/add-days-to-date" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/add-days-to-date" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/add-days-to-date" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/passphrase-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/passphrase-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/passphrase-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/passphrase-generator" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/encrypt-text</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/encrypt-text" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/encrypt-text" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/encrypt-text" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/decrypt-text</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/decrypt-text" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/decrypt-text" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/decrypt-text" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/text-redactor</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/text-redactor" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/text-redactor" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/text-redactor" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/totp-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/totp-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/totp-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/totp-generator" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/instagram-line-breaks</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/instagram-line-breaks" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/instagram-line-breaks" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/instagram-line-breaks" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/thread-splitter</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/thread-splitter" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/thread-splitter" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/thread-splitter" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/url-cleaner</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/url-cleaner" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/url-cleaner" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/url-cleaner" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/utm-builder</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/utm-builder" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/utm-builder" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/utm-builder" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/og-image-maker</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/og-image-maker" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/og-image-maker" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/og-image-maker" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/audio-trimmer</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-trimmer" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-trimmer" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-trimmer" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/audio-volume-booster</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-volume-booster" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-volume-booster" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-volume-booster" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/audio-speed-changer</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/audio-speed-changer" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/audio-speed-changer" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/audio-speed-changer" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/noise-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/noise-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/noise-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/noise-generator" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/video-to-gif</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/video-to-gif" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/video-to-gif" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/video-to-gif" />
+    <loc>https://eduvelto.com/bn/tools/exam-time-per-question-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/exam-time-per-question-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/exam-time-per-question-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/exam-time-per-question-calculator" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/dictionary/be</loc>
