@@ -1,12 +1,26 @@
-// Eduvelto — PDF Page Reorder tool UI (Batch 3, 27 Nov 2026).
+// Eduvelto — PDF Page Reorder / Organizer tool UI (Batch 3,
+// 27 Nov 2026; organizer upgrade 16 Dec 2026, quality batch B).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy). File stays on device.
+// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy): the plan may
+// reorder, rotate, delete/restore and duplicate pages, then build.
+// File stays on device; thumbnails render in the browser.
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount, movePageInOrder, reorderPdfPages } from '../../lib/tools/pdfPageOps';
+import {
+  createOrganizePlan,
+  duplicateOrganizeItem,
+  getPdfPageCount,
+  movePageInOrder,
+  organizePdfPages,
+  reverseOrganizePlan,
+  rotateOrganizeItem,
+  setOrganizeItemDeleted,
+  summarizeOrganizePlan,
+  type OrganizePageItem,
+} from '../../lib/tools/pdfPageOps';
 import { renderPdfThumbnails } from '../../lib/tools/pdfToJpg';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
@@ -14,22 +28,56 @@ import {
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle,
 } from './toolShared';
 
+const smallBtnStyle = (disabled = false): CSSProperties => ({
+  minHeight: 36,
+  minWidth: 36,
+  padding: '0 10px',
+  borderRadius: 8,
+  border: '1px solid var(--line)',
+  background: 'var(--surface)',
+  color: 'var(--heading)',
+  cursor: disabled ? 'default' : 'pointer',
+  opacity: disabled ? 0.55 : 1,
+  fontSize: 14,
+});
+
+let copyCounter = 0;
+
 export function PdfPageReorderTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState<number | null>(null);
-  const [order, setOrder] = useState<number[]>([]);
-  const [rotations, setRotations] = useState<Record<number, number>>({});
+  const [plan, setPlan] = useState<OrganizePageItem[]>([]);
   const [thumbs, setThumbs] = useState<Record<number, string>>({});
   const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [fileDragOver, setFileDragOver] = useState(false);
+  const [loadingThumbs, setLoadingThumbs] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  const [builtOrder, setBuiltOrder] = useState<number[]>([]);
+
+  const summary = summarizeOrganizePlan(plan);
+
+  function clearAll(): void {
+    setFile(null);
+    setPageCount(null);
+    setPlan([]);
+    setThumbs({});
+    setResultUrl(null);
+    setProgress(null);
+    setError(null);
+    setBuiltOrder([]);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
 
   async function handleFile(next: File | null): Promise<void> {
-    setResultUrl(null); setOrder([]); setRotations({}); setThumbs({}); setPageCount(null); setError(null);
+    setResultUrl(null); setPlan([]); setThumbs({}); setPageCount(null); setError(null);
+    setProgress(null); setBuiltOrder([]);
     if (!next) { setFile(null); return; }
     if (next.type !== 'application/pdf' && !next.name.toLowerCase().endsWith('.pdf')) {
       setFile(null); setError('not-pdf'); return;
@@ -39,16 +87,19 @@ export function PdfPageReorderTool() {
     try {
       const count = await getPdfPageCount(next);
       setPageCount(count);
-      setOrder(Array.from({ length: count }, (_, i) => i + 1));
+      setPlan(createOrganizePlan(count));
       // Small page previews (rendered in the browser, never uploaded).
-      // A failure here must not block reordering — rows still work.
+      // A failure here must not block organizing — rows still work.
+      setLoadingThumbs(true);
       try {
         const rendered = await renderPdfThumbnails(next);
         const map: Record<number, string> = {};
-        rendered.forEach((t) => { if (t.dataUrl) map[t.pageNumber] = t.dataUrl; });
+        rendered.forEach((thumb) => { if (thumb.dataUrl) map[thumb.pageNumber] = thumb.dataUrl; });
         setThumbs(map);
       } catch {
         // No previews; the list still works with arrows and drag.
+      } finally {
+        setLoadingThumbs(false);
       }
     } catch {
       setFile(null); setError('unreadable');
@@ -56,7 +107,7 @@ export function PdfPageReorderTool() {
   }
 
   function move(index: number, dir: -1 | 1): void {
-    setOrder((prev) => {
+    setPlan((prev) => {
       const j = index + dir;
       if (j < 0 || j >= prev.length) return prev;
       return movePageInOrder(prev, index, j);
@@ -65,21 +116,29 @@ export function PdfPageReorderTool() {
 
   function handleDrop(targetIndex: number): void {
     if (dragIndex === null || dragIndex === targetIndex) return;
-    setOrder((prev) => movePageInOrder(prev, dragIndex, targetIndex));
+    setPlan((prev) => movePageInOrder(prev, dragIndex, targetIndex));
     setDragIndex(null);
   }
 
-  async function handleReorder(): Promise<void> {
-    if (!file || order.length === 0) return;
+  function duplicate(index: number): void {
+    copyCounter += 1;
+    setPlan((prev) => duplicateOrganizeItem(prev, index, `copy-${Date.now()}-${copyCounter}`));
+  }
+
+  async function handleBuild(): Promise<void> {
+    if (!file || summary.kept === 0) return;
     setBusy(true); setError(null); setResultUrl(null);
+    setProgress({ done: 0, total: summary.kept });
     try {
-      const blob = await reorderPdfPages(file, order, rotations);
+      const blob = await organizePdfPages(file, plan, (done, total) => setProgress({ done, total }));
       setResultBytes(blob.size);
+      setBuiltOrder(plan.filter((item) => !item.deleted).map((item) => item.sourcePage));
       setResultUrl(URL.createObjectURL(blob));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'failed');
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -87,56 +146,175 @@ export function PdfPageReorderTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="pdf-page-reorder-title">
       <div style={heroStyle}>
         <h2 id="pdf-page-reorder-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা সাজানো', en: 'PDF Page Reorder' })}</h2>
-        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতার ক্রম বদলে বা ঘুরিয়ে নতুনভাবে সাজান।', en: 'Rearrange or rotate the pages of a PDF into a new order.' })}</p>
+        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতা টেনে সাজান, ঘোরান, মুছুন বা কপি করুন — তারপর নতুন PDF বানান।', en: 'Drag PDF pages into a new order, rotate, delete or duplicate them — then build the new PDF.' })}</p>
+        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
-      <div>
+      <div
+        onDragOver={(e) => { e.preventDefault(); setFileDragOver(true); }}
+        onDragLeave={() => setFileDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setFileDragOver(false);
+          void handleFile(e.dataTransfer.files?.[0] ?? null);
+        }}
+        style={{
+          border: `2px dashed ${fileDragOver ? 'var(--teal)' : 'var(--line)'}`,
+          borderRadius: 12,
+          padding: '14px 12px',
+          background: fileDragOver ? 'var(--teal-soft)' : 'transparent',
+        }}
+      >
         <label style={labelStyle} htmlFor="pdf-reorder-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-reorder-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
+        <input
+          ref={fileInputRef}
+          id="pdf-reorder-file"
+          style={inputStyle}
+          type="file"
+          accept="application/pdf,.pdf"
+          onChange={(e) => void handleFile(e.target.files?.[0] ?? null)}
+        />
+        <p style={{ ...noteStyle, margin: '8px 0 0' }}>
+          {file
+            ? `${file.name} · ${(file.size / 1024).toFixed(1)} KB`
+            : t({ bn: 'অথবা PDF ফাইলটি এখানে টেনে ছাড়ুন।', en: 'Or drag and drop the PDF file here.' })}
+        </p>
       </div>
       {pageCount !== null && file ? (
         <div style={{ marginTop: 14 }}>
-          <p style={noteStyle}>{t({ bn: 'পাতা টেনে ক্রম বদলান, বা তীর চিহ্ন ব্যবহার করুন; প্রয়োজনে কোনো পাতা ঘোরান।', en: 'Drag pages to change the order, or use the arrows; rotate a page if needed.' })}</p>
+          <p style={noteStyle}>
+            {t({
+              bn: 'পাতা টেনে ক্রম বদলান, বা তীর চিহ্ন ব্যবহার করুন। ঘোরানো, কপি করা ও মোছা পাতা বানানোর আগ পর্যন্ত ফেরত আনা যায়।',
+              en: 'Drag pages to change the order, or use the arrows. Rotated, copied and deleted pages can be undone any time before you build.',
+            })}
+            {loadingThumbs ? ` ${t({ bn: 'ছোট ছবি তৈরি হচ্ছে…', en: 'Loading page previews…' })}` : ''}
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }} role="group" aria-label={t({ bn: 'সাজানোর অপশন', en: 'Organizer options' })}>
+            <button type="button" style={smallBtnStyle()} onClick={() => setPlan((prev) => reverseOrganizePlan(prev))}>
+              {t({ bn: 'ক্রম উল্টান', en: 'Reverse order' })}
+            </button>
+            <button type="button" style={smallBtnStyle()} onClick={() => setPlan(createOrganizePlan(pageCount))}>
+              {t({ bn: 'আগের অবস্থায় ফেরান', en: 'Reset to original' })}
+            </button>
+            <button type="button" style={{ ...smallBtnStyle(), color: '#b3261e' }} onClick={clearAll}>
+              {t({ bn: 'ফাইল সরান', en: 'Remove file' })}
+            </button>
+            <span style={{ alignSelf: 'center', fontSize: 14, color: 'var(--muted)' }} role="status">
+              {t({
+                bn: `থাকবে ${summary.kept} পাতা${summary.deleted > 0 ? `, মোছা ${summary.deleted}` : ''}${summary.rotated > 0 ? `, ঘোরানো ${summary.rotated}` : ''}`,
+                en: `${summary.kept} page(s) kept${summary.deleted > 0 ? `, ${summary.deleted} deleted` : ''}${summary.rotated > 0 ? `, ${summary.rotated} rotated` : ''}`,
+              })}
+            </span>
+          </div>
           <ol style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8 }}>
-            {order.map((page, i) => (
+            {plan.map((item, i) => (
               <li
-                key={page}
-                draggable
+                key={item.id}
+                draggable={!item.deleted}
                 onDragStart={(e) => { setDragIndex(i); e.dataTransfer.effectAllowed = 'move'; }}
                 onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
                 onDrop={(e) => { e.preventDefault(); handleDrop(i); }}
                 onDragEnd={() => setDragIndex(null)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', border: '1px solid var(--line)', borderRadius: 8,
-                  padding: '8px 10px', background: dragIndex === i ? 'var(--teal-soft)' : 'var(--surface)', cursor: 'grab',
+                  padding: '8px 10px',
+                  background: dragIndex === i ? 'var(--teal-soft)' : 'var(--surface)',
+                  cursor: item.deleted ? 'default' : 'grab',
+                  opacity: item.deleted ? 0.55 : 1,
                 }}
               >
-                {thumbs[page] ? (
-                  <img src={thumbs[page]} alt={t({ bn: `পাতা ${page}-এর ছোট ছবি`, en: `Thumbnail of page ${page}` })} style={{ width: 48, height: 64, objectFit: 'contain', borderRadius: 4, border: '1px solid var(--line)', background: '#fff', flexShrink: 0 }} />
+                {thumbs[item.sourcePage] ? (
+                  <img
+                    src={thumbs[item.sourcePage]}
+                    alt={t({ bn: `পাতা ${item.sourcePage}-এর ছোট ছবি`, en: `Thumbnail of page ${item.sourcePage}` })}
+                    style={{
+                      width: 48, height: 64, objectFit: 'contain', borderRadius: 4,
+                      border: '1px solid var(--line)', background: '#fff', flexShrink: 0,
+                      transform: item.rotation ? `rotate(${item.rotation}deg)` : undefined,
+                    }}
+                  />
                 ) : null}
-                <span style={{ fontWeight: 700, minWidth: 90 }}>{t({ bn: 'পাতা ', en: 'Page ' })}{page}</span>
-                <span style={{ color: 'var(--muted)', fontSize: 13 }}>{t({ bn: 'নতুন অবস্থান ', en: 'New position ' })}{i + 1}</span>
+                <span style={{ fontWeight: 700, minWidth: 90, textDecoration: item.deleted ? 'line-through' : undefined }}>
+                  {t({ bn: 'পাতা ', en: 'Page ' })}{item.sourcePage}
+                </span>
+                <span style={{ color: 'var(--muted)', fontSize: 13 }}>
+                  {item.deleted
+                    ? t({ bn: 'মোছা — নতুন PDF-এ থাকবে না', en: 'Deleted — left out of the new PDF' })
+                    : `${t({ bn: 'নতুন অবস্থান ', en: 'New position ' })}${plan.slice(0, i + 1).filter((p) => !p.deleted).length}`}
+                  {item.rotation !== 0 ? ` · ${item.rotation}°` : ''}
+                </span>
                 <span style={{ flex: 1 }} />
-                <select
-                  aria-label={t({ bn: `পাতা ${page} ঘোরান`, en: `Rotate page ${page}` })}
-                  style={{ ...inputStyle, width: 110, minHeight: 36, padding: '6px 8px' }}
-                  value={rotations[page] ?? 0}
-                  onChange={(e) => setRotations((prev) => ({ ...prev, [page]: Number(e.target.value) }))}
+                <button
+                  type="button"
+                  style={smallBtnStyle(item.deleted)}
+                  disabled={item.deleted}
+                  onClick={() => setPlan((prev) => rotateOrganizeItem(prev, i, 90))}
+                  aria-label={t({ bn: `পাতা ${item.sourcePage} ৯০° ঘোরান`, en: `Rotate page ${item.sourcePage} by 90 degrees` })}
                 >
-                  <option value={0}>{t({ bn: 'ঘোরাবেন না', en: 'No rotation' })}</option>
-                  <option value={90}>90°</option>
-                  <option value={180}>180°</option>
-                  <option value={270}>270°</option>
-                </select>
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: i === 0 ? 'default' : 'pointer' }}>↑</button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === order.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={{ minHeight: 36, minWidth: 36, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: i === order.length - 1 ? 'default' : 'pointer' }}>↓</button>
+                  ⟳ 90°
+                </button>
+                <button
+                  type="button"
+                  style={smallBtnStyle(item.deleted)}
+                  disabled={item.deleted}
+                  onClick={() => duplicate(i)}
+                  aria-label={t({ bn: `পাতা ${item.sourcePage} কপি করুন`, en: `Duplicate page ${item.sourcePage}` })}
+                >
+                  {t({ bn: 'কপি', en: 'Duplicate' })}
+                </button>
+                {item.deleted ? (
+                  <button
+                    type="button"
+                    style={smallBtnStyle()}
+                    onClick={() => setPlan((prev) => setOrganizeItemDeleted(prev, i, false))}
+                    aria-label={t({ bn: `পাতা ${item.sourcePage} ফেরত আনুন`, en: `Restore page ${item.sourcePage}` })}
+                  >
+                    {t({ bn: 'ফেরত আনুন', en: 'Restore' })}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    style={{ ...smallBtnStyle(), color: '#b3261e' }}
+                    onClick={() => setPlan((prev) => setOrganizeItemDeleted(prev, i, true))}
+                    aria-label={t({ bn: `পাতা ${item.sourcePage} মুছুন`, en: `Delete page ${item.sourcePage}` })}
+                  >
+                    {t({ bn: 'মুছুন', en: 'Delete' })}
+                  </button>
+                )}
+                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t({ bn: 'ওপরে নিন', en: 'Move up' })} style={smallBtnStyle(i === 0)}>↑</button>
+                <button type="button" onClick={() => move(i, 1)} disabled={i === plan.length - 1} aria-label={t({ bn: 'নিচে নিন', en: 'Move down' })} style={smallBtnStyle(i === plan.length - 1)}>↓</button>
               </li>
             ))}
           </ol>
+          {summary.kept === 0 ? (
+            <p style={errorStyle} role="alert">
+              {t({ bn: 'সব পাতা মোছা হয়েছে — PDF বানাতে অন্তত একটি পাতা ফেরত আনুন।', en: 'Every page is deleted — restore at least one page to build a PDF.' })}
+            </p>
+          ) : null}
           <div style={{ marginTop: 14 }}>
-            <Button onClick={() => void handleReorder()} loading={busy} disabled={order.length === 0}>
+            <Button onClick={() => void handleBuild()} loading={busy} disabled={summary.kept === 0}>
               {t({ bn: 'নতুন ক্রমে পিডিএফ বানান', en: 'Build PDF in new order' })}
             </Button>
           </div>
+          {progress ? (
+            <div style={{ marginTop: 12 }} role="status" aria-live="polite">
+              <p style={{ ...noteStyle, margin: '0 0 6px' }}>
+                {t({
+                  bn: `PDF বানানো হচ্ছে… ${progress.done}/${progress.total} পাতা`,
+                  en: `Building your PDF… ${progress.done}/${progress.total} pages`,
+                })}
+              </p>
+              <div style={{ height: 10, borderRadius: 999, background: 'var(--teal-soft)', overflow: 'hidden' }}>
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0}%`,
+                    background: 'var(--teal-deep)',
+                    transition: 'width 150ms ease',
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
       <PrivacyNote />
@@ -151,13 +329,14 @@ export function PdfPageReorderTool() {
       {resultUrl ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'নতুন ক্রম', en: 'New order' })}</p>
-          <p style={headlineStyle}>{order.join(' → ')}</p>
+          <p style={headlineStyle}>{builtOrder.join(' → ')}</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'পাতার সংখ্যা', en: 'Pages' })} value={pageCount ?? '—'} />
-            <Tile label={t({ bn: 'ঘোরানো পাতা', en: 'Rotated pages' })} value={Object.values(rotations).filter((r) => r !== 0).length} />
+            <Tile label={t({ bn: 'পাতার সংখ্যা', en: 'Pages' })} value={builtOrder.length} />
+            <Tile label={t({ bn: 'মোছা পাতা', en: 'Deleted pages' })} value={summary.deleted} />
+            <Tile label={t({ bn: 'ঘোরানো পাতা', en: 'Rotated pages' })} value={summary.rotated} />
             <Tile label={t({ bn: 'নতুন ফাইলের আকার', en: 'New file size' })} value={`${(resultBytes / 1024).toFixed(1)} KB`} />
           </div>
-          <a ref={downloadRef} href={resultUrl} download="reordered.pdf" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download="organized.pdf" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
