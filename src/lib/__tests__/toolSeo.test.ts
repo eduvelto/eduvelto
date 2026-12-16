@@ -9,10 +9,12 @@ import { describe, expect, it } from 'vitest';
 import { TOOLS_META, toolBySlug } from '../toolsMeta';
 import {
   applicationCategoryFor,
+  computeDiscoveryAssignments,
   faqPageJsonLd,
   relatedToolsFor,
   toolWebApplicationJsonLd,
 } from '../toolSeo';
+import { RELATED_DISCOVERY } from '../relatedDiscovery';
 
 describe('applicationCategoryFor', () => {
   it('maps every tool category to a schema.org application category', () => {
@@ -106,6 +108,24 @@ describe('relatedToolsFor', () => {
       .filter((m) => m && m.category === meta.category)
       .map((m) => m!.slug);
     expect(related.slice(0, curatedSame.length).map((m) => m.slug)).toEqual(curatedSame);
+  });
+
+  it('gives every tool at least one inbound related link (16 Dec 2026 orphan fix)', () => {
+    const inbound = new Map<string, number>(TOOLS_META.map((m) => [m.slug, 0]));
+    for (const meta of TOOLS_META) {
+      for (const related of relatedToolsFor(meta, 5)) {
+        inbound.set(related.slug, (inbound.get(related.slug) ?? 0) + 1);
+      }
+    }
+    const orphans = [...inbound].filter(([, n]) => n === 0).map(([slug]) => slug);
+    expect(orphans).toEqual([]);
+  });
+
+  it('keeps the generated discovery map in sync with the registry', () => {
+    const computed = Object.fromEntries(
+      [...computeDiscoveryAssignments()].map(([host, orphan]) => [host, orphan.slug]),
+    );
+    expect(RELATED_DISCOVERY).toEqual(computed);
   });
 
   it('ranks the same-category fill by title/description overlap (7 Dec 2026)', () => {

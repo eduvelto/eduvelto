@@ -22,6 +22,7 @@
 //   same-category + 1 cross-category fill; every other tool gets 5
 //   same-category.
 import { TOOLS_META, toolBySlug, type ToolCategory, type ToolMeta } from './toolsMeta';
+import { RELATED_DISCOVERY } from './relatedDiscovery';
 
 /** Schema.org application category per Eduvelto tool category. */
 export function applicationCategoryFor(category: ToolCategory): string {
@@ -148,15 +149,17 @@ function tokenWeights(meta: ToolMeta): Map<string, number> {
 
 /** Shared-token score between two tools (title words count on both sides). */
 function relevanceScore(a: Map<string, number>, b: Map<string, number>): number {
+  const [small, big] = a.size <= b.size ? [a, b] : [b, a];
   let score = 0;
-  for (const [tok, w] of a) {
-    const wb = b.get(tok);
+  for (const [tok, w] of small) {
+    const wb = big.get(tok);
     if (wb !== undefined) score += w + wb;
   }
   return score;
 }
 
-export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
+/** Full relevance ranking for one tool (curated same-category first). */
+function rankedRelated(meta: ToolMeta): ToolMeta[] {
   const picked: ToolMeta[] = [];
   const seen = new Set<string>([meta.slug]);
   const push = (candidate: ToolMeta | undefined): void => {
@@ -175,16 +178,83 @@ export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
   const selfTokens = tokenWeights(meta);
   const sameCategory = TOOLS_META.map((m, idx) => ({ m, idx }))
     .filter(({ m }) => m.category === meta.category && !seen.has(m.slug))
-    .sort((a, b) => {
-      const diff =
-        relevanceScore(selfTokens, tokenWeights(b.m)) -
-        relevanceScore(selfTokens, tokenWeights(a.m));
-      return diff !== 0 ? diff : a.idx - b.idx;
-    });
+    .map((entry) => ({
+      ...entry,
+      score: relevanceScore(selfTokens, tokenWeights(entry.m)),
+    }))
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
   for (const { m } of sameCategory) push(m);
   // 3. curated cross-category slugs.
   for (const m of curated) push(m);
   // 4. anything else, registry order.
   for (const m of TOOLS_META) push(m);
-  return picked.slice(0, count);
+  return picked;
+}
+
+/**
+ * Orphan-discovery assignment (16 Dec 2026, quality audit): with the
+ * plain top-5 ranking, 42 of 629 tools appeared in NO other tool's
+ * related list, so they got no internal links from tool pages at all.
+ * The 5th slot is therefore reserved as a discovery slot: the first
+ * four picks stay exactly as ranked (curated first), and each tool
+ * that would otherwise receive zero inbound related links is assigned
+ * to the most relevant same-category page whose discovery slot is
+ * still free. Pages with no assignment keep their ranked 5th pick.
+ * Assignments are precomputed into relatedDiscovery.ts by
+ * scripts/generate-related-discovery.ts (computing them in the
+ * browser cost ~300 ms on first tool-page render); the test suite
+ * fails if the generated map goes stale against the registry.
+ */
+export function computeDiscoveryAssignments(): Map<string, ToolMeta> {
+  const basePicks = new Map<string, ToolMeta[]>();
+  const inbound = new Map<string, number>(TOOLS_META.map((m) => [m.slug, 0]));
+  for (const meta of TOOLS_META) {
+    const base = rankedRelated(meta).slice(0, 4);
+    basePicks.set(meta.slug, base);
+    for (const pick of base) inbound.set(pick.slug, (inbound.get(pick.slug) ?? 0) + 1);
+  }
+  const assigned = new Map<string, ToolMeta>();
+  const categorySizes = new Map<string, number>();
+  for (const m of TOOLS_META) {
+    categorySizes.set(m.category, (categorySizes.get(m.category) ?? 0) + 1);
+  }
+  const orphans = TOOLS_META.filter((m) => (inbound.get(m.slug) ?? 0) === 0);
+  for (const orphan of orphans) {
+    const orphanTokens = tokenWeights(orphan);
+    const eligible = (m: ToolMeta): boolean =>
+      m.slug !== orphan.slug &&
+      !assigned.has(m.slug) &&
+      !(basePicks.get(m.slug) ?? []).some((p) => p.slug === orphan.slug);
+    const rankSources = (pool: ToolMeta[]): ToolMeta[] =>
+      pool
+        .map((m, idx) => ({ m, idx, score: relevanceScore(orphanTokens, tokenWeights(m)) }))
+        .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx))
+        .map(({ m }) => m);
+    let sources = rankSources(
+      TOOLS_META.filter((m) => m.category === orphan.category && eligible(m)),
+    );
+    if (sources.length === 0) {
+      // Orphan in a one-tool category (e.g. 'calc'): host it on a page
+      // from a category of five or fewer tools, whose 5th slot is
+      // already a cross-category fill, so no same-category link is lost.
+      sources = rankSources(
+        TOOLS_META.filter(
+          (m) => (categorySizes.get(m.category) ?? 0) <= 5 && eligible(m),
+        ),
+      );
+    }
+    if (sources.length > 0) assigned.set(sources[0].slug, orphan);
+  }
+  return assigned;
+}
+
+export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
+  const ranked = rankedRelated(meta);
+  if (count !== 5) return ranked.slice(0, count);
+  const discoverySlug = RELATED_DISCOVERY[meta.slug];
+  const discovery = discoverySlug ? toolBySlug(discoverySlug) : undefined;
+  if (!discovery || ranked.slice(0, 4).some((m) => m.slug === discovery.slug)) {
+    return ranked.slice(0, 5);
+  }
+  return [...ranked.slice(0, 4), discovery];
 }
