@@ -72,9 +72,18 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('লক্ষ্য আকার');
     expect(html).toContain('id="img-compress-target"');
     expect(html).toContain('লক্ষ্য ছাড়া');
+    // Exact-KB presets (16 Dec 2026) + the older larger ones:
+    expect(html).toContain('২০ KB');
+    expect(html).toContain('৫০ KB');
+    expect(html).toContain('১০০ KB');
     expect(html).toContain('২০০ KB');
     expect(html).toContain('৫০০ KB');
-    expect(html).toContain('লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে');
+    expect(html).toContain('লক্ষ্য দিলে টুলটি সবচেয়ে ভালো মান থেকে শুরু করে');
+    // Drag/drop + paste hint and clear/reset (16 Dec 2026):
+    expect(html).toContain('টেনে এনে ছাড়তে বা পেস্টও');
+    expect(html).toContain('মুছে আবার শুরু করুন');
+    // The banned privacy line must never appear:
+    expect(html).not.toContain('সব কাজ ব্রাউজারেই হয়, ফাইল আপলোড হয় না');
   });
 
   it('empty state shows no download link, preview or result', async () => {
@@ -97,7 +106,12 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('Target size');
     expect(html).toContain('id="img-compress-target"');
     expect(html).toContain('No target');
+    expect(html).toContain('20 KB');
+    expect(html).toContain('50 KB');
+    expect(html).toContain('100 KB');
     expect(html).toContain('200 KB');
+    expect(html).toContain('drag &amp; drop');
+    expect(html).toContain('Clear / reset');
   });
 });
 

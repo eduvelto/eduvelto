@@ -11,6 +11,11 @@ import {
   computeTargetDimensions,
   assertImageFile,
   imageTargetQualitySteps,
+  imageTargetSizeSteps,
+  nextBinaryQuality,
+  parseTargetBytes,
+  IMAGE_TARGET_PRESETS_KB,
+  IMAGE_TARGET_MIN_QUALITY,
   type ImageDomDeps,
   type MinimalCanvas,
 } from '../../tools/imageCompressor';
@@ -208,69 +213,180 @@ describe('imageTargetQualitySteps', () => {
   });
 });
 
+describe('exact-KB pure target logic (16 Dec 2026)', () => {
+  it('offers the 20/50/100/200 KB presets forms ask for', () => {
+    expect([...IMAGE_TARGET_PRESETS_KB]).toEqual([20, 50, 100, 200]);
+    expect(IMAGE_TARGET_MIN_QUALITY).toBe(0.3);
+  });
+
+  it('parses typed custom targets and rejects invalid ones', () => {
+    expect(parseTargetBytes('20', 'KB')).toBe(20 * 1024);
+    expect(parseTargetBytes(50, 'KB')).toBe(50 * 1024);
+    expect(parseTargetBytes(' 100 ', 'KB')).toBe(100 * 1024);
+    expect(parseTargetBytes('1.5', 'MB')).toBe(Math.floor(1.5 * 1024 * 1024));
+    expect(parseTargetBytes('', 'KB')).toBeNull();
+    expect(parseTargetBytes('abc', 'KB')).toBeNull();
+    expect(parseTargetBytes('0', 'KB')).toBeNull();
+    expect(parseTargetBytes(-5, 'KB')).toBeNull();
+    expect(parseTargetBytes(Number.NaN, 'MB')).toBeNull();
+  });
+
+  it('size steps go deep enough for 20 KB and stop at form-photo size', () => {
+    const steps = imageTargetSizeSteps(1920, 1440);
+    expect(steps[0]).toEqual({ width: 1920, height: 1440 });
+    expect(steps[1]).toEqual({ width: 1440, height: 1080 });
+    expect(steps[2]).toEqual({ width: 1200, height: 900 });
+    // Deep steps the old 0.5x floor never reached:
+    expect(steps).toContainEqual({ width: 480, height: 360 });
+    expect(steps).toContainEqual({ width: 240, height: 180 });
+    expect(steps[steps.length - 1]).toEqual({ width: 77, height: 58 });
+    // Strictly shrinking, aspect preserved within rounding:
+    for (let i = 1; i < steps.length; i += 1) {
+      expect(steps[i].width).toBeLessThan(steps[i - 1].width);
+    }
+  });
+
+  it('size steps dedupe and stop early for tiny images', () => {
+    expect(imageTargetSizeSteps(60, 40)).toEqual([{ width: 60, height: 40 }]);
+    expect(imageTargetSizeSteps(100, 80)).toEqual([
+      { width: 100, height: 80 },
+      { width: 75, height: 60 },
+    ]);
+    expect(() => imageTargetSizeSteps(0, 40)).toThrow(/positive numbers/);
+  });
+
+  it('binary-search midpoint rounds to 2 decimals between the bounds', () => {
+    expect(nextBinaryQuality(0.3, 0.95)).toBe(0.63);
+    expect(nextBinaryQuality(0.63, 0.95)).toBe(0.79);
+    expect(nextBinaryQuality(0.3, 0.63)).toBe(0.47);
+    expect(nextBinaryQuality(0.69, 0.71)).toBe(0.7);
+  });
+});
+
 describe('compressImage target-size mode', () => {
   it('hits the target at the best quality that fits (1920x1440, target 2000 B)', async () => {
     const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
-    // Binary search converges on q0.69 (1908 B) — just under the
+    // Probes q0.95 (2627, too big) then q0.3 (829, fits), then the
+    // binary search converges on q0.70 (1935 B) — just under the
     // effective target (2000 - 40 margin = 1960).
     const result = await compressImage(makeImageFile(5000), { targetBytes: 2000 }, deps);
     expect(result.targetMet).toBe(true);
     expect(result.targetBytes).toBe(2000);
-    expect(result.newBytes).toBe(1908);
-    expect(result.attempts).toBe(5);
-    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.63, 0.79, 0.71, 0.67, 0.69]);
+    expect(result.newBytes).toBe(1935);
+    expect(result.newBytes).toBeLessThanOrEqual(2000);
+    expect(result.qualityUsed).toBe(0.7);
+    expect(result.attempts).toBe(8);
+    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.95, 0.3, 0.63, 0.79, 0.71, 0.67, 0.69, 0.7]);
+  });
+
+  it('a generous target fits at top quality in a single encode', async () => {
+    const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
+    // q0.95 at 1920x1440 is 2627 B, under the 3000 B target.
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 3000 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(2627);
+    expect(result.qualityUsed).toBe(0.95);
+    expect(result.attempts).toBe(1);
+    expect(toBlobArgs.map((a) => a.quality)).toEqual([0.95]);
   });
 
   it('steps dimensions down when no quality fits at the current size (target 800 B)', async () => {
     const { deps, toBlobArgs } = fakeDepsSized(4000, 3000);
     // Even q0.3 at 1920x1440 is 829 > 784 (effective target); the
-    // 0.75x step (1440x1080) binary-searches to q0.49 with 762.
+    // 0.75x step (1440x1080) binary-searches to q0.50 with 778.
     const result = await compressImage(makeImageFile(5000), { targetBytes: 800 }, deps);
     expect(result.targetMet).toBe(true);
-    expect(result.newBytes).toBe(762);
+    expect(result.newBytes).toBe(778);
     expect(result.width).toBe(1440);
     expect(result.height).toBe(1080);
+    expect(result.qualityUsed).toBe(0.5);
     expect(result.attempts).toBe(10);
     expect(toBlobArgs.map((a) => a.quality)).toEqual([
-      0.63, 0.47, 0.39, 0.35, 0.32, 0.63, 0.47, 0.55, 0.51, 0.49,
+      0.95, 0.3, 0.3, 0.95, 0.63, 0.47, 0.55, 0.51, 0.49, 0.5,
     ]);
   });
 
   it('uses the 0.625x step when it is the size that fits (target 400 B)', async () => {
     const { deps } = fakeDepsSized(4000, 3000);
     // 1440x1080 bottoms out at 467 (q0.3) > 392; the 0.625x step
-    // (1200x900) fits at q0.35 with 378. Without this step the 100 KB
-    // ask on a real photo landed at 45 KB (45% of target).
+    // (1200x900) fits at q0.36 with 389.
     const result = await compressImage(makeImageFile(5000), { targetBytes: 400 }, deps);
     expect(result.targetMet).toBe(true);
-    expect(result.newBytes).toBe(378);
+    expect(result.newBytes).toBe(389);
     expect(result.width).toBe(1200);
     expect(result.height).toBe(900);
-    expect(result.attempts).toBe(15);
+    expect(result.qualityUsed).toBe(0.36);
+    expect(result.attempts).toBe(11);
   });
 
   it('steps dimensions from the CURRENT size, not maxDimension (small image, target 150 B)', async () => {
     // 900x600 image: the old 0.75x step was computed from maxDimension
     // 1920, so it re-encoded the SAME 900x600 and never fit (69 KB in
-    // the report). The new step is 675x450 and fits at q0.47.
+    // the report). The new step is 675x450 and fits at q0.48.
     const { deps } = fakeDepsSized(900, 600);
     const result = await compressImage(makeImageFile(1000), { targetBytes: 150 }, deps);
     expect(result.targetMet).toBe(true);
-    expect(result.newBytes).toBe(143);
+    expect(result.newBytes).toBe(146);
     expect(result.width).toBe(675);
     expect(result.height).toBe(450);
+    expect(result.qualityUsed).toBe(0.48);
     expect(result.attempts).toBe(10);
   });
 
-  it('reports targetMet false and delivers the smallest attempt when unreachable (target 100 B)', async () => {
+  it('deep downscale reaches a tight target the old 0.5x floor missed (target 100 B)', async () => {
     const { deps } = fakeDepsSized(4000, 3000);
-    // Smallest attempt is the 0.5x step (960x720, q0.32) at 221 B.
+    // The old search stopped at 960x720 (221 B, target missed). The
+    // deep steps reach 614x461, where q0.34 gives 96 B.
     const result = await compressImage(makeImageFile(5000), { targetBytes: 100 }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(96);
+    expect(result.width).toBe(614);
+    expect(result.height).toBe(461);
+    expect(result.qualityUsed).toBe(0.34);
+    expect(result.attempts).toBe(14);
+  });
+
+  it('hits a 20 KB target on a large photo, landing just under it', async () => {
+    // Denser fake encoder (size = q*w*h/10): a 4000x3000 photo
+    // whose 1920px q0.3 encode alone is ~83 KB.
+    const { deps } = fakeDepsSized(4000, 3000, (q, w, h) => Math.round((q * w * h) / 10));
+    const target = parseTargetBytes('20', 'KB');
+    expect(target).toBe(20480);
+    const result = await compressImage(makeImageFile(500000), { targetBytes: target }, deps);
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBeLessThanOrEqual(20480);
+    // Just under, not a tiny fraction of the target:
+    expect(result.newBytes).toBeGreaterThan(19000);
+    expect(result.width).toBe(768);
+    expect(result.height).toBe(576);
+    expect(result.qualityUsed).toBe(0.45);
+    expect(result.attempts).toBe(13);
+  });
+
+  it('PNG downscales step by step until it fits (quality does not apply)', async () => {
+    const { deps } = fakeDepsSized(4000, 3000, (_q, w, h) => Math.round((w * h) / 100));
+    const result = await compressImage(
+      makeImageFile(50000),
+      { targetBytes: 2000, outputType: 'image/png' },
+      deps,
+    );
+    expect(result.targetMet).toBe(true);
+    expect(result.newBytes).toBe(1728);
+    expect(result.width).toBe(480);
+    expect(result.height).toBe(360);
+    expect(result.qualityUsed).toBeNull();
+    expect(result.attempts).toBe(7);
+  });
+
+  it('reports targetMet false and delivers the smallest attempt when unreachable', async () => {
+    // Encoder with a 500 B floor: no size can reach 400 B.
+    const { deps } = fakeDepsSized(4000, 3000, (q, w, h) => 500 + Math.round((q * w * h) / 1000));
+    const result = await compressImage(makeImageFile(5000), { targetBytes: 400 }, deps);
     expect(result.targetMet).toBe(false);
-    expect(result.newBytes).toBe(221);
-    expect(result.width).toBe(960);
-    expect(result.height).toBe(720);
-    expect(result.attempts).toBe(20);
+    expect(result.newBytes).toBe(501);
+    expect(result.width).toBe(77);
+    expect(result.height).toBe(58);
+    expect(result.attempts).toBe(16);
   });
 
   it('delivers the original untouched when it already fits the target', async () => {
@@ -281,6 +397,7 @@ describe('compressImage target-size mode', () => {
     expect(result.newBytes).toBe(1000);
     expect(result.blob).toBe(file);
     expect(result.attempts).toBe(0);
+    expect(result.qualityUsed).toBeNull();
     expect(toBlobArgs).toEqual([]);
   });
 
