@@ -185,6 +185,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'print-cost-calculator': () => import('./printCostCalculator').then((m) => m.printCostCalculatorSpec),
   'unit-price-comparison-calculator': () => import('./unitPriceComparisonCalculator').then((m) => m.unitPriceComparisonCalculatorSpec),
   'exam-time-per-question-calculator': () => import('./examTimePerQuestionCalculator').then((m) => m.examTimePerQuestionCalculatorSpec),
+  // New tools slice B (17 Dec 2026).
+  'rainwater-harvesting-calculator': () => import('./rainwaterHarvestingCalculator').then((m) => m.rainwaterHarvestingCalculatorSpec),
+  'septic-tank-size-calculator': () => import('./septicTankSizeCalculator').then((m) => m.septicTankSizeCalculatorSpec),
+  'inventory-eoq-calculator': () => import('./inventoryEoqCalculator').then((m) => m.inventoryEoqCalculatorSpec),
+  'chess-elo-calculator': () => import('./chessEloCalculator').then((m) => m.chessEloCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {

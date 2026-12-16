@@ -1268,6 +1268,13 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'url-cleaner': 'link',
   'utm-builder': 'tag',
   'og-image-maker': 'imageText',
+  // Handwritten tools (16 Dec 2026 batch). They MUST stay outside the
+  // GENERATED TOOLS block below — the generator rewrites that block
+  // from specs only and would delete them (caught 17 Dec 2026, slice B).
+  'mess-meal-rate-calculator': 'users',
+  'freelance-platform-fee-calculator': 'growth',
+  'ielts-pte-toefl-score-converter': 'globe',
+  'application-deadline-tracker': 'calendarCheck',
   // GENERATED TOOLS (tools-generator) — BEGIN
   'percentage-calculator': 'tagPercent',
   'vat-calculator': 'receipt',
@@ -1442,10 +1449,10 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'print-cost-calculator': 'doc',
   'unit-price-comparison-calculator': 'scale',
   'exam-time-per-question-calculator': 'stopwatch',
-  'mess-meal-rate-calculator': 'users',
-  'freelance-platform-fee-calculator': 'growth',
-  'ielts-pte-toefl-score-converter': 'globe',
-  'application-deadline-tracker': 'calendarCheck',
+  'rainwater-harvesting-calculator': 'droplet',
+  'septic-tank-size-calculator': 'home',
+  'inventory-eoq-calculator': 'clipboardCheck',
+  'chess-elo-calculator': 'trophy',
   // GENERATED TOOLS — END
 };
 
