@@ -27,6 +27,9 @@ function writeAscii(view: DataView, offset: number, text: string): void {
  * empty channel list or mismatched channel lengths.
  */
 export function encodeWavPcm(channels: Float32Array[], sampleRate: number): Blob {
+  if (!Number.isInteger(sampleRate) || sampleRate <= 0) {
+    throw new Error(`Sample rate must be a positive whole number, got ${sampleRate}`);
+  }
   if (channels.length < 1 || channels.length > 2) {
     throw new Error('WAV export needs 1 or 2 channels');
   }
@@ -88,6 +91,9 @@ export function encodeMp3Pcm(
   bitrateKbps: number,
   Mp3Encoder: Mp3EncoderCtor,
 ): Uint8Array {
+  if (!Number.isInteger(sampleRate) || sampleRate <= 0) {
+    throw new Error(`Sample rate must be a positive whole number, got ${sampleRate}`);
+  }
   if (channels.length < 1 || channels.length > 2) {
     throw new Error('MP3 export needs 1 or 2 channels');
   }

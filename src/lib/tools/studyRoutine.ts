@@ -34,7 +34,16 @@ export function buildRoutine(
   days: string[],
   startHour: number,
 ): RoutineResult {
-  const clean = subjects.filter((s) => s.name.trim() !== '' && s.hoursPerWeek > 0);
+  // Merge same-name subjects: the per-name maps below would otherwise
+  // overwrite each other and silently drop one subject's hours.
+  const merged = new Map<string, number>();
+  for (const s of subjects) {
+    const name = s.name.trim();
+    if (name !== '' && Number.isFinite(s.hoursPerWeek) && s.hoursPerWeek > 0) {
+      merged.set(name, (merged.get(name) ?? 0) + s.hoursPerWeek);
+    }
+  }
+  const clean = [...merged].map(([name, hoursPerWeek]) => ({ name, hoursPerWeek }));
   if (clean.length === 0) throw new Error('Add at least one subject with weekly hours');
   if (days.length === 0) throw new Error('Choose at least one study day');
   if (!Number.isFinite(startHour) || startHour < 0 || startHour > 23) {
@@ -75,7 +84,8 @@ export function buildRoutine(
 
 /** "16:00" from an hour number (supports halves, e.g. 16.5 -> 16:30). */
 export function formatRoutineHour(hour: number): string {
-  const h = Math.floor(hour);
-  const m = Math.round((hour - h) * 60);
+  const totalMinutes = Math.max(0, Math.round(hour * 60));
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }

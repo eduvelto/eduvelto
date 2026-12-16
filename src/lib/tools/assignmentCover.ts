@@ -4,6 +4,8 @@
  * Pure functions only: no network, no storage, no DOM.
  */
 
+import { parseIsoDate } from './addDaysToDate';
+
 export interface AssignmentCoverData {
   studentName: string;
   studentId: string;
@@ -20,7 +22,7 @@ export function validateAssignmentCover(data: AssignmentCoverData): string[] {
   if (data.courseTitle.trim() === '') missing.push('courseTitle');
   if (data.assignmentTitle.trim() === '') missing.push('assignmentTitle');
   if (data.institution.trim() === '') missing.push('institution');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || Number.isNaN(Date.parse(data.date))) missing.push('date');
+  if (!parseIsoDate(data.date)) missing.push('date');
   return missing;
 }
 

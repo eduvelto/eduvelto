@@ -44,6 +44,8 @@ export function dedupeEntryNames(names: string[]): string[] {
       used.add(name);
       return name;
     }
+    // Keep counting up until the suffixed name is free too — a plain
+    // per-name counter collides when "a (2).txt" was already an input.
     const { stem, ext } = splitExt(name);
     let n = 2;
     let candidate = `${stem} (${n})${ext}`;

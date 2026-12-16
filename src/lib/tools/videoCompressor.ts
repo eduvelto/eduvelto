@@ -263,7 +263,9 @@ export function computeTargetResolution(
   const scale = Math.min(1, maxHeight / height);
   const toEven = (n: number): number => {
     const rounded = Math.round(n);
-    return rounded % 2 === 0 ? rounded : rounded + 1;
+    // Never 0: an extreme aspect (1x4000) rounded the width to 0 and
+    // the canvas creation failed.
+    return Math.max(2, rounded % 2 === 0 ? rounded : rounded + 1);
   };
   return { width: toEven(width * scale), height: toEven(height * scale) };
 }

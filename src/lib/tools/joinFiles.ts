@@ -23,8 +23,10 @@ export interface JoinPartInput {
 export interface JoinPlan {
   /** Parts in the order they will be joined. */
   parts: JoinPartInput[];
-  /** Missing part numbers between the lowest and highest found. */
+  /** Missing part numbers from 1 up to the highest found. */
   missing: number[];
+  /** Part numbers supplied more than once. */
+  duplicates: number[];
   /** The name the joined file will be saved as. */
   outputName: string;
   totalBytes: number;
@@ -68,14 +70,13 @@ export function joinedFileName(firstPartName: string): string {
   return firstPartName.replace(/\.(\d+)$/, '') || 'joined-file';
 }
 
-/** Numbers in the sequence that no part covers, e.g. [4] for 1,2,3,5. */
+/** Numbers in the sequence that no part covers, e.g. [4] for 1,2,3,5; [1] for 2,3. */
 export function findMissingParts(numbers: number[]): number[] {
   if (numbers.length === 0) return [];
   const have = new Set(numbers);
-  const min = Math.min(...numbers);
   const max = Math.max(...numbers);
   const missing: number[] = [];
-  for (let n = min; n <= max; n += 1) {
+  for (let n = 1; n <= max; n += 1) {
     if (!have.has(n)) missing.push(n);
   }
   return missing;
@@ -94,9 +95,11 @@ export function joinPlan(files: JoinPartInput[], order: JoinOrder): JoinPlan {
   else parts.sort((a, b) => a.addedIndex - b.addedIndex);
   const numbers = parts.map((p) => parsePartNumber(p.name)).filter((n): n is number => n !== null);
   const missing = findMissingParts(numbers);
+  const duplicates = [...new Set(numbers.filter((n, i) => numbers.indexOf(n) !== i))].sort((a, b) => a - b);
   return {
     parts,
     missing,
+    duplicates,
     outputName: joinedFileName(parts[0].name),
     totalBytes: parts.reduce((sum, p) => sum + p.size, 0),
   };

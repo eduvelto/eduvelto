@@ -8,6 +8,7 @@
 // ("75.5") or minutes:seconds ("1:15.5").
 
 import { assertAudioFile } from './videoCommon';
+import { normalizeBanglaDigits } from './banglaDigits';
 import {
   encodeWavPcm16,
   type DecodedAudio,
@@ -24,7 +25,7 @@ export { encodeWavPcm16 };
  * "1:02:30" -> 3750; "" / "abc" / "1:60" / "-5" / "1:2:3:4" throw.
  */
 export function parseTimeInput(text: string): number {
-  const trimmed = text.trim();
+  const trimmed = normalizeBanglaDigits(text.trim());
   if (trimmed.length === 0) {
     throw new Error('Type a time, in seconds (75.5) or as minutes:seconds (1:15.5)');
   }
@@ -33,7 +34,8 @@ export function parseTimeInput(text: string): number {
     throw new Error(`Cannot read the time "${text}" — use seconds (75.5) or minutes:seconds (1:15.5)`);
   }
   const numbers = parts.map((part) => {
-    if (part.trim().length === 0) return Number.NaN;
+    // Plain decimal only: Number() alone would accept "0x10" / "1e2".
+    if (!/^\d+(\.\d+)?$/.test(part.trim())) return Number.NaN;
     return Number(part);
   });
   if (numbers.some((n) => !Number.isFinite(n) || n < 0)) {
@@ -46,6 +48,9 @@ export function parseTimeInput(text: string): number {
     }
   }
   const seconds = numbers[numbers.length - 1] as number;
+  if (numbers.length === 3 && (numbers[1] as number) >= 60) {
+    throw new Error(`Cannot read the time "${text}" — minutes must be under 60 in hours:minutes:seconds`);
+  }
   if (numbers.length > 1 && seconds >= 60) {
     throw new Error(`Cannot read the time "${text}" — seconds must be under 60 in minutes:seconds`);
   }

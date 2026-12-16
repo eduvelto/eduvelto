@@ -74,7 +74,8 @@ describe('parsePartNumber / joinedFileName / findMissingParts', () => {
     expect(findMissingParts([1, 2, 3, 5])).toEqual([4]);
     expect(findMissingParts([1, 2, 3])).toEqual([]);
     expect(findMissingParts([])).toEqual([]);
-    expect(findMissingParts([2, 4])).toEqual([3]);
+    // A missing first part counts too: parts start at 001.
+    expect(findMissingParts([2, 4])).toEqual([1, 3]);
   });
 });
 
