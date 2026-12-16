@@ -59,12 +59,12 @@ export const marksPercentageCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (total <= 0) {
+    if (total <= 0 || total > 10000) {
       return {
         ok: false,
         error: {
-          bn: 'মোট নম্বর ০-এর বেশি হতে হবে।',
-          en: 'Total marks must be more than 0.',
+          bn: 'মোট নম্বর ০-এর বেশি ও সর্বোচ্চ ১০,০০০ হতে হবে।',
+          en: 'Total marks must be more than 0 and at most 10,000.',
         },
       };
     }

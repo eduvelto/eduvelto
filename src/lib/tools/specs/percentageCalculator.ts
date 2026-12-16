@@ -119,6 +119,15 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
         copyText: `${x} is ${fmt(result)}% of ${y}`,
       };
     }
+    if (mode !== 'change') {
+      return {
+        ok: false,
+        error: {
+          bn: 'হিসাবের ধরন ঠিকভাবে বেছে নিন।',
+          en: 'Choose the calculation type correctly.',
+        },
+      };
+    }
     // change: % change from x (old) to y (new)
     if (x === 0) {
       return {

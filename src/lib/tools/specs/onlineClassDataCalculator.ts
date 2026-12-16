@@ -87,25 +87,25 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (hours <= 0) {
+    if (hours <= 0 || hours > 168) {
       return {
         ok: false,
         error: {
-          bn: 'সপ্তাহে ক্লাসের ঘণ্টা ০-এর বেশি হতে হবে।',
-          en: 'Class hours per week must be greater than 0.',
+          bn: 'সপ্তাহে ক্লাসের ঘণ্টা ০-এর বেশি ও সর্বোচ্চ ১৬৮ হতে হবে।',
+          en: 'Class hours per week must be greater than 0 and at most 168.',
         },
       };
     }
-    if (weeks <= 0 || !Number.isInteger(weeks)) {
+    if (weeks <= 0 || weeks > 52 || !Number.isInteger(weeks)) {
       return {
         ok: false,
         error: {
-          bn: 'সপ্তাহের সংখ্যা ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে।',
-          en: 'The number of weeks must be a whole number of 1 or more.',
+          bn: 'সপ্তাহের সংখ্যা ১ থেকে ৫২-এর মধ্যে পূর্ণসংখ্যা হতে হবে।',
+          en: 'The number of weeks must be a whole number between 1 and 52.',
         },
       };
     }
-    if (rateMB <= 0) {
+    if (!QUALITY_OPTIONS.some((o) => o.value === String(inputs.quality))) {
       return {
         ok: false,
         error: {

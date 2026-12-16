@@ -72,12 +72,12 @@ export const personalLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (loan <= 0) {
+    if (loan <= 0 || loan > 5000000) {
       return {
         ok: false,
         error: {
-          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The loan amount must be more than ৳0.',
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি ও সর্বোচ্চ ৫০ লাখ টাকা হতে হবে।',
+          en: 'The loan amount must be more than ৳0 and at most ৳5,000,000.',
         },
       };
     }

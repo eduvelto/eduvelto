@@ -52,7 +52,7 @@ export const oneRepMaxCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const weight = Number(inputs.weightKg);
     const reps = Number(inputs.reps);
-    if (!Number.isFinite(weight) || !Number.isFinite(reps) || weight <= 0 || reps < 1 || reps > 12) {
+    if (!Number.isFinite(weight) || !Number.isFinite(reps) || weight <= 0 || weight > 1000 || reps < 1 || reps > 12 || !Number.isInteger(reps)) {
       return {
         ok: false,
         error: {

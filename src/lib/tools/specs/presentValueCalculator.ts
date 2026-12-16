@@ -70,12 +70,12 @@ export const presentValueCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (future < 0) {
+    if (future < 0 || future > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'ভবিষ্যৎ মূল্য শূন্য বা তার বেশি হতে হবে।',
-          en: 'The future value must be zero or more.',
+          bn: 'ভবিষ্যৎ মূল্য শূন্য থেকে সর্বোচ্চ ১০ কোটি টাকা হতে হবে।',
+          en: 'The future value must be between ৳0 and ৳100,000,000.',
         },
       };
     }

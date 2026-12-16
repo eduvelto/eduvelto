@@ -10,6 +10,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 export const festivalBonusCalculatorSpec: GeneratedToolSpec = {
   slug: 'festival-bonus-calculator',
   category: 'finance',
@@ -64,6 +70,7 @@ export const festivalBonusCalculatorSpec: GeneratedToolSpec = {
     }
     const perBonus = basic;
     const yearlyTotal = basic * count;
+    if (!Number.isFinite(yearlyTotal)) return { ok: false, error: TOO_LARGE };
     return {
       ok: true,
       headline: `৳${fmt(yearlyTotal)}`,

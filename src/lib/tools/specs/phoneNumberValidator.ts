@@ -31,12 +31,12 @@ const DIAL_CODES = new Set(
     + '960 961 962 963 964 965 966 967 968 970 971 972 973 974 975 976 977 978 979 992 993 994 995 996 997 998').split(' '),
 );
 
-function dialCodeFor(digits: string): string {
+function dialCodeFor(digits: string): string | null {
   for (const len of [3, 2, 1]) {
     const prefix = digits.slice(0, len);
     if (DIAL_CODES.has(prefix)) return prefix;
   }
-  return digits.slice(0, 2);
+  return null;
 }
 
 export const phoneNumberValidatorSpec: GeneratedToolSpec = {
@@ -107,7 +107,7 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
         headlineLabel: { bn: 'আন্তর্জাতিক নম্বর', en: 'International number' },
         tiles: [
           { label: { bn: 'নম্বর', en: 'Number' }, value: cleaned },
-          { label: { bn: 'দেশের কোড', en: 'Country dial code' }, value: `+${code}` },
+          { label: { bn: 'দেশের কোড', en: 'Country dial code' }, value: code ? `+${code}` : '—' },
           { label: { bn: 'ধরন', en: 'Format' }, value: 'International · আন্তর্জাতিক' },
           { label: { bn: 'অঙ্কের সংখ্যা', en: 'Digits' }, value: fmt(digits.length) },
         ],
@@ -115,7 +115,9 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
           bn: 'নম্বরটি আন্তর্জাতিক গঠন মেনে চলে (+ দিয়ে শুরু, ৭–১৫ অঙ্ক)। এটি শুধু গঠন যাচাই — নম্বরটি চালু আছে কি না তা এখানে জানা যায় না।',
           en: 'The number follows the international format (starts with +, 7–15 digits). This checks the format only — it cannot tell whether the number is active.',
         },
-        copyText: `Phone number ${cleaned} is a valid international number (dial code +${code}).`,
+        copyText: code
+          ? `Phone number ${cleaned} is a valid international number (dial code +${code}).`
+          : `Phone number ${cleaned} follows the international format; its country dial code was not recognised.`,
       };
     }
     return invalid;

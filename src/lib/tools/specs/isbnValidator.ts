@@ -67,12 +67,12 @@ export const isbnValidatorSpec: GeneratedToolSpec = {
       valid = raw[9] === expected;
     } else if (raw.length === 13) {
       kind = 'ISBN-13';
-      if (!/^\d{13}$/.test(raw)) {
+      if (!/^97[89]\d{10}$/.test(raw)) {
         return {
           ok: false,
           error: {
-            bn: 'ISBN-13-এ ১৩টি সংখ্যা থাকতে হবে।',
-            en: 'An ISBN-13 needs 13 digits.',
+            bn: 'ISBN-13-এ ৯৭৮ বা ৯৭৯ দিয়ে শুরু হওয়া ১৩টি সংখ্যা থাকতে হবে।',
+            en: 'An ISBN-13 needs 13 digits starting with 978 or 979.',
           },
         };
       }

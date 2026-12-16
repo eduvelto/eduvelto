@@ -108,7 +108,8 @@ export const moonPhaseCalculatorSpec: GeneratedToolSpec = {
     const phase = phaseForAge(age);
     const illumination = ((1 - Math.cos((2 * Math.PI * age) / SYNODIC_MONTH)) / 2) * 100;
     const remaining = (((FULL_MOON_AGE - age) % SYNODIC_MONTH) + SYNODIC_MONTH) % SYNODIC_MONTH;
-    const nextFull = new Date(noonMs + remaining * 86400000).toISOString().slice(0, 10);
+    const nextFullDate = new Date(noonMs + remaining * 86400000);
+    const nextFull = `${nextFullDate.getUTCFullYear()}-${String(nextFullDate.getUTCMonth() + 1).padStart(2, '0')}-${String(nextFullDate.getUTCDate()).padStart(2, '0')}`;
     return {
       ok: true,
       headline: phase.en,

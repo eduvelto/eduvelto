@@ -8,6 +8,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 export const hourlyToSalaryConverterSpec: GeneratedToolSpec = {
   slug: 'hourly-to-salary-converter',
   category: 'finance',
@@ -71,6 +77,7 @@ export const hourlyToSalaryConverterSpec: GeneratedToolSpec = {
       };
     }
     const yearly = rate * hours * weeks;
+    if (!Number.isFinite(yearly)) return { ok: false, error: TOO_LARGE };
     const monthly = yearly / 12;
     const weekly = rate * hours;
     return {

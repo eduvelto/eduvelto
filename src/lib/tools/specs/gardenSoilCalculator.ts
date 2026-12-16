@@ -5,6 +5,9 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny results must not display as 0: switch to significant digits.
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 

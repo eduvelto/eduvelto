@@ -11,6 +11,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 function emiFor(principal: number, monthlyRate: number, months: number): number {
   if (monthlyRate === 0) return principal / months;
   const f = Math.pow(1 + monthlyRate, months);
@@ -121,7 +127,7 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (tenure < 1 || tenure > 600) {
+    if (tenure < 1 || tenure > 600 || !Number.isInteger(tenure)) {
       return {
         ok: false,
         error: {
@@ -141,6 +147,7 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
     }
     const r = rate / 12 / 100;
     const emi = emiFor(amount, r, tenure);
+    if (!Number.isFinite(emi)) return { ok: false, error: TOO_LARGE };
     const [baseMonths, baseInterest] = simulate(amount, r, emi);
     const [newMonths, newInterest] = simulate(amount, r, emi + extra);
     const monthsSaved = baseMonths - newMonths;

@@ -10,6 +10,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 export const gratuityCalculatorSpec: GeneratedToolSpec = {
   slug: 'gratuity-calculator',
   category: 'finance',
@@ -51,8 +57,10 @@ export const gratuityCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { monthlyBasic: 30000, years: 12 }, headline: '৳540,000' },
   compute: (inputs) => {
     const basic = Number(inputs.monthlyBasic);
-    const years = Math.floor(Number(inputs.years));
-    if (!Number.isFinite(basic) || !Number.isFinite(Number(inputs.years)) || basic < 0 || Number(inputs.years) < 0) {
+    // Labour Act: a part of a year over six months counts as a full year.
+    const rawYears = Number(inputs.years);
+    const years = Math.floor(rawYears) + (rawYears - Math.floor(rawYears) > 0.5 ? 1 : 0);
+    if (!Number.isFinite(basic) || !Number.isFinite(rawYears) || basic < 0 || rawYears < 0 || rawYears > 60) {
       return {
         ok: false,
         error: {
@@ -73,6 +81,7 @@ export const gratuityCalculatorSpec: GeneratedToolSpec = {
     const daysPerYear = years > 10 ? 45 : 30;
     const perYear = (basic * daysPerYear) / 30;
     const total = perYear * years;
+    if (!Number.isFinite(total)) return { ok: false, error: TOO_LARGE };
     return {
       ok: true,
       headline: `৳${fmt(total)}`,

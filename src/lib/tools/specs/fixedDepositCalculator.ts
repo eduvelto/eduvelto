@@ -84,12 +84,12 @@ export const fixedDepositCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (principal <= 0) {
+    if (principal <= 0 || principal > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'জমার পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The deposit amount must be more than ৳0.',
+          bn: 'জমার পরিমাণ ০ টাকার বেশি ও সর্বোচ্চ ১০ কোটি টাকা হতে হবে।',
+          en: 'The deposit amount must be more than ৳0 and at most ৳100,000,000.',
         },
       };
     }
