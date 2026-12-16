@@ -1,9 +1,9 @@
 // Eduvelto — Age Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// D-02 fix (preferred): standalone page reusing calculateAge() in src/lib/lifeCalculators.ts — the hub page keeps its own Age widget. 100% in-browser; nothing is uploaded.
+// D-02 fix (preferred): standalone page reusing calculateAge() in src/lib/lifeCalculators.ts — the hub page keeps its own Age widget.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, Tiles, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, Tiles, CopyButton, ShareButton, WorkedSteps, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateAge } from '../../lib/lifeCalculators';
 
 const resultStyle: CSSProperties = {
@@ -41,6 +41,21 @@ export function AgeCalculatorTool() {
     return calculateAge(parsed, ref);
   }, [dob, asOf]);
 
+  const nextBirthday = useMemo(() => {
+    if (!result || !dob || !asOf) return null;
+    const birth = new Date(`${dob}T00:00:00`);
+    const ref = new Date(`${asOf}T00:00:00`);
+    if (Number.isNaN(birth.getTime()) || Number.isNaN(ref.getTime())) return null;
+    // Feb 29 birthdays fall on Mar 1 in non-leap years (Date rollover).
+    let next = new Date(ref.getFullYear(), birth.getMonth(), birth.getDate());
+    if (next.getTime() <= ref.getTime()) {
+      next = new Date(ref.getFullYear() + 1, birth.getMonth(), birth.getDate());
+    }
+    const inDays = Math.round((next.getTime() - ref.getTime()) / 86_400_000);
+    const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+    return { iso, inDays, turning: next.getFullYear() - birth.getFullYear() };
+  }, [result, dob, asOf]);
+
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="বয়স ক্যালকুলেটর" titleEn="Age Calculator" descBn="জন্মতারিখ দিয়ে বয়স বছর, মাস ও দিনে হিসাব করুন।" descEn="Calculate age in years, months and days from a date of birth." />
@@ -67,7 +82,25 @@ export function AgeCalculatorTool() {
             { labelBn: 'মোট মাস (আনুমানিক)', labelEn: 'Total months (approx.)', value: String(Math.floor(result.totalDays / 30.44)) },
             { labelBn: 'মোট সপ্তাহ', labelEn: 'Total weeks', value: String(Math.floor(result.totalDays / 7)) },
           ]} />
-          <ButtonRow><CopyButton text={`${result.years} years ${result.months} months ${result.days} days (${result.totalDays} days in total)`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
+          <WorkedSteps
+            stepsBn={[
+              `জন্মতারিখ ${dob} থেকে ${asOf} পর্যন্ত মোট ${result.totalDays} দিন।`,
+              `পূর্ণ বছর ${result.years}, তারপর পূর্ণ মাস ${result.months}, তারপর বাকি দিন ${result.days}।`,
+              `মোট সপ্তাহ = ${result.totalDays} ÷ 7 = ${Math.floor(result.totalDays / 7)} পূর্ণ সপ্তাহ, বাকি ${result.totalDays % 7} দিন।`,
+              nextBirthday
+                ? `পরবর্তী জন্মদিন ${nextBirthday.iso} — আরও ${nextBirthday.inDays} দিন পর, তখন বয়স হবে ${nextBirthday.turning} বছর।`
+                : 'পরবর্তী জন্মদিন হিসাব করা যায়নি।',
+            ]}
+            stepsEn={[
+              `From ${dob} to ${asOf} is ${result.totalDays} days in total.`,
+              `That is ${result.years} full years, then ${result.months} full months, then ${result.days} remaining days.`,
+              `Total weeks = ${result.totalDays} ÷ 7 = ${Math.floor(result.totalDays / 7)} full weeks and ${result.totalDays % 7} days.`,
+              nextBirthday
+                ? `Next birthday is ${nextBirthday.iso} — in ${nextBirthday.inDays} days, turning ${nextBirthday.turning}.`
+                : 'Next birthday could not be worked out.',
+            ]}
+          />
+          <ButtonRow><CopyButton text={`Age: ${result.years} years ${result.months} months ${result.days} days (${result.totalDays} days in total) as of ${asOf}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ShareButton text={`Age: ${result.years} years ${result.months} months ${result.days} days (${result.totalDays} days in total) as of ${asOf}`} /></ButtonRow>
         </>
       ) : (
         <p style={errorStyle} role="alert">{t({ bn: 'সঠিক জন্মতারিখ দিন — জন্মতারিখ ভবিষ্যতের হতে পারবে না।', en: 'Enter a valid date of birth — it cannot be in the future.' })}</p>

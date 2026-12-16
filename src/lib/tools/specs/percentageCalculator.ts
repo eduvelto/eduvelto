@@ -92,6 +92,10 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
           { label: { bn: 'যার শতাংশ', en: 'Of' }, value: fmt(y) },
           { label: { bn: 'সূত্র', en: 'Formula' }, value: `(${fmt(x)} ÷ 100) × ${fmt(y)}` },
         ],
+        note: {
+          bn: `ধাপে ধাপে: ${fmt(x)}% মানে ${fmt(x)} ÷ 100 = ${fmt(x / 100)}। তারপর ${fmt(x / 100)} × ${fmt(y)} = ${fmt(result)}।`,
+          en: `Step by step: ${fmt(x)}% means ${fmt(x)} ÷ 100 = ${fmt(x / 100)}. Then ${fmt(x / 100)} × ${fmt(y)} = ${fmt(result)}.`,
+        },
         copyText: `${x}% of ${y} = ${fmt(result)}`,
       };
     }
@@ -116,6 +120,10 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
           { label: { bn: 'মোট', en: 'Whole' }, value: fmt(y) },
           { label: { bn: 'সূত্র', en: 'Formula' }, value: `(${fmt(x)} ÷ ${fmt(y)}) × 100` },
         ],
+        note: {
+          bn: `ধাপে ধাপে: অংশ ÷ মোট = ${fmt(x)} ÷ ${fmt(y)} = ${fmt(x / y)}। শতাংশে নিতে × 100 = ${fmt(result)}%।`,
+          en: `Step by step: part ÷ whole = ${fmt(x)} ÷ ${fmt(y)} = ${fmt(x / y)}. Multiply by 100 for percent: ${fmt(result)}%.`,
+        },
         copyText: `${x} is ${fmt(result)}% of ${y}`,
       };
     }

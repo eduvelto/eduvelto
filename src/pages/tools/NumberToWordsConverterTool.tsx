@@ -2,12 +2,11 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { numberToEnglishWords, numberToBanglaWords, parseNumberInput } from '../../lib/tools/numberWords';
+import { ToolHero, CopyButton, ShareButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { numberToEnglishWords, numberToBanglaWords, parseNumberInput, takaChequeWords, formatSouthAsianAmount } from '../../lib/tools/numberWords';
 
 
 const resultStyle: CSSProperties = {
@@ -33,6 +32,7 @@ export function NumberToWordsConverterTool() {
   const parsed = useMemo(() => parseNumberInput(raw), [raw]);
   const en = useMemo(() => (parsed === null ? '' : numberToEnglishWords(parsed)), [parsed]);
   const bn = useMemo(() => (parsed === null ? '' : numberToBanglaWords(parsed)), [parsed]);
+  const cheque = useMemo(() => (parsed === null ? null : takaChequeWords(parsed)), [parsed]);
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="সংখ্যা থেকে শব্দ কনভার্টার" titleEn="Number to Words Converter" descBn="সংখ্যাকে ইংরেজি ও বাংলা শব্দে লিখুন, যেমন টাকার অঙ্ক।" descEn="Write a number out in English and Bangla words, for example an amount in taka." />
@@ -55,6 +55,29 @@ export function NumberToWordsConverterTool() {
           <div style={{ marginTop: 6 }}><CopyButton text={bn} /></div>
         </div>
       </div>
+      {parsed !== null ? (
+        <div style={resultStyle} role="status">
+          <div style={{ fontSize: 13, color: 'var(--muted)' }}>
+            {t({ bn: 'চেকের জন্য টাকার অঙ্ক কথায়', en: 'Taka amount in words, cheque style' })}
+            {' — '}৳{formatSouthAsianAmount(parsed)}
+          </div>
+          {cheque ? (
+            <>
+              <div style={{ fontSize: 18, fontWeight: 700, marginTop: 6, textTransform: 'capitalize' }}>{cheque.en}</div>
+              <div style={{ marginTop: 6 }}><CopyButton text={cheque.en} /></div>
+              <div style={{ fontSize: 18, fontWeight: 700, marginTop: 12 }}>{cheque.bn}</div>
+              <div style={{ marginTop: 6, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <CopyButton text={cheque.bn} />
+                <ShareButton text={`${cheque.en} / ${cheque.bn}`} />
+              </div>
+            </>
+          ) : (
+            <p style={{ margin: '8px 0 0', fontSize: 14 }}>
+              {t({ bn: 'চেকের অঙ্ক ঋণাত্মক হতে পারে না — ০ বা তার বেশি সংখ্যা লিখুন।', en: 'A cheque amount cannot be negative — enter 0 or more.' })}
+            </p>
+          )}
+        </div>
+      ) : null}
       <ButtonRow>
         <ExampleButton onLoad={() => setRaw('123456')} />
         <ClearButton onClear={() => setRaw('')} disabled={raw === ''} />

@@ -17,6 +17,7 @@ import {
   type SscHscGradeLetter,
   type SscHscLevel,
 } from '../../lib/tools/sscHscGpa';
+import { CopyButton, ShareButton, WorkedSteps, ButtonRow } from './toolUi';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -129,7 +130,7 @@ export function SscHscGpaTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: `${bnCount(mainCount)}টি মূল বিষয়ের গ্রেড দিন — চতুর্থ বিষয়ের গ্রেড থাকলে সেটিও দিন। সব হিসাব আপনার ডিভাইসেই হয়।`,
+          bn: `${bnCount(mainCount)}টি মূল বিষয়ের গ্রেড দিন — চতুর্থ বিষয়ের গ্রেড থাকলে সেটিও দিন।`,
           en: `Enter the grades of the ${mainCount} main subjects — and the 4th subject grade if there is one.`,
         })}
       </p>
@@ -212,6 +213,36 @@ export function SscHscGpaTool() {
               en: `Formula: GPA = (main-subject total ${fmt(mainSum)} + 4th-subject extra ${fmt(fourthExtra)}) ÷ ${mainCount}; 4th-subject extra is capped at 3.0 and GPA at 5.0.`,
             })}
           </p>
+          <WorkedSteps
+            stepsBn={[
+              `মূল বিষয়গুলোর গ্রেড পয়েন্ট: ${main.join(', ')} — মোট ${fmt(mainSum)}।`,
+              fourth === ''
+                ? 'চতুর্থ বিষয় দেওয়া হয়নি — অতিরিক্ত ০.০০।'
+                : `চতুর্থ বিষয় ${fourth} — অতিরিক্ত = সর্বোচ্চ(০, গ্রেড পয়েন্ট − ২), সর্বোচ্চ ৩.০ পর্যন্ত = ${fmt(fourthExtra)}।`,
+              result.passed
+                ? `জিপিএ = (${fmt(mainSum)} + ${fmt(fourthExtra)}) ÷ ${bnCount(mainCount)} = ${fmt(result.gpa)} (সর্বোচ্চ ৫.০)।`
+                : 'কোনো মূল বিষয়ে F থাকায় জিপিএ ০.০০ — ফল ফেল।',
+            ]}
+            stepsEn={[
+              `Main-subject grades: ${main.join(', ')} — total grade points ${fmt(mainSum)}.`,
+              fourth === ''
+                ? 'No 4th subject entered — extra is 0.00.'
+                : `4th subject ${fourth} — extra = max(0, grade point − 2), capped at 3.0 = ${fmt(fourthExtra)}.`,
+              result.passed
+                ? `GPA = (${fmt(mainSum)} + ${fmt(fourthExtra)}) ÷ ${mainCount} = ${fmt(result.gpa)} (capped at 5.0).`
+                : 'An F in a main subject makes the GPA 0.00 — result: fail.',
+            ]}
+          />
+          <ButtonRow>
+            <CopyButton
+              text={`${level.toUpperCase()} GPA: ${fmt(result.gpa)} (grade ${result.gradeLetter}, ${result.passed ? 'pass' : 'fail'}) — main total ${fmt(mainSum)} + 4th-subject extra ${fmt(fourthExtra)}, divided by ${mainCount}`}
+              labelBn="ফলাফল কপি করুন"
+              labelEn="Copy result"
+            />
+            <ShareButton
+              text={`${level.toUpperCase()} GPA: ${fmt(result.gpa)} (grade ${result.gradeLetter}, ${result.passed ? 'pass' : 'fail'}) — main total ${fmt(mainSum)} + 4th-subject extra ${fmt(fourthExtra)}, divided by ${mainCount}`}
+            />
+          </ButtonRow>
         </div>
       ) : filled ? (
         <p style={errorStyle} role="alert">
