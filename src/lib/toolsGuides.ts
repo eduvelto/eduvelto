@@ -23719,6 +23719,158 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'rainwater-harvesting-calculator': {
+    bn: {
+      title: `বৃষ্টির পানি সংগ্রহ ক্যালকুলেটর`,
+      intro: `বৃষ্টির পানি সংগ্রহ ক্যালকুলেটর ছাদের ক্ষেত্রফল ও বৃষ্টিপাত থেকে কত লিটার পানি সংগ্রহ করা যাবে তা হিসাব করে। ট্যাংকের আকার বসালে ট্যাংক কত শতাংশ ভরবে, আর দৈনিক ব্যবহার বসালে পানি কত দিন চলবে তাও দেখা যায়। বর্ষার আগে ট্যাংকের আকার ঠিক করতে বা বাগান ও ঘরের কাজে বৃষ্টির পানি ব্যবহারের পরিকল্পনায় এটি কাজে লাগে।`,
+      howTo: [
+        `ছাদের ক্ষেত্রফল বসান এবং একক বাছুন — বর্গমিটার বা বর্গফুট।`,
+        `বৃষ্টিপাত মিলিমিটারে বসান — একবারের বৃষ্টি, এক মাস বা এক মৌসুমের মোট, যেটির হিসাব চান।`,
+        `রানঅফ সহগ বসান; ০.৮ শুধু শুরুর অনুমান, নিজের ছাদ অনুযায়ী বদলে নিন।`,
+        `চাইলে ট্যাংকের আকার ও দৈনিক ব্যবহার বসিয়ে সংগ্রহের লিটার, ট্যাংক ভরার শতাংশ ও কত দিন চলবে তা দেখুন।`,
+      ],
+      formula: `সূত্র: লিটার = ছাদের ক্ষেত্রফল (বর্গমিটার) × বৃষ্টিপাত (মিমি) × রানঅফ সহগ। কারণ ১ বর্গমিটারে ১ মিমি বৃষ্টি মানে ঠিক ১ লিটার পানি। বর্গফুট বসালে আগে ০.০৯২৯০৩০৪ দিয়ে গুণ করে বর্গমিটারে বদলে নেওয়া হয়। রানঅফ সহগ হলো ছাদে পড়া পানির কত অংশ আসলে ট্যাংকে পৌঁছায় তার অনুমান।`,
+      example: `উদাহরণ: ছাদ ১০০ বর্গমিটার, বৃষ্টিপাত ৫০ মিমি ও রানঅফ সহগ ০.৮ হলে সংগ্রহ = ১০০ × ৫০ × ০.৮ = ৪,০০০ লিটার। ট্যাংক ৫,০০০ লিটারের হলে তা ৮০% ভরবে, আর দিনে ২০০ লিটার ব্যবহার করলে পানি চলবে ২০ দিন।`,
+      faq: [
+        { q: `রানঅফ সহগ কত বসাব?`, a: `এটি আপনার অনুমান। মসৃণ ছাদে বেশি অংশ পৌঁছায়, শোষণ করে এমন বা ফুটো ছাদে কম। সন্দেহ থাকলে কম মান বসিয়ে হিসাব করুন, তাহলে প্রত্যাশা বাস্তবের কাছাকাছি থাকবে।` },
+        { q: `বৃষ্টিপাতের পরিমাণ কোথায় পাব?`, a: `আবহাওয়া দপ্তরের প্রকাশিত তথ্য বা নিজের এলাকার বৃষ্টি মাপার যন্ত্র থেকে নিন। এক মাসের মোট বসালে মাসের সংগ্রহ, একবারের বৃষ্টি বসালে সেই বৃষ্টির সংগ্রহ পাবেন।` },
+        { q: `আসল সংগ্রহ হিসাবের চেয়ে কম হয় কেন?`, a: `প্রথম বৃষ্টির পানি ছাদের ময়লা ধুয়ে আনে বলে অনেকে তা ফেলে দেন, আর ট্যাংক ভরে গেলে বাড়তি পানি উপচে যায়। তাই আসল সংগ্রহ কিছুটা কম হতে পারে।` },
+        { q: `সংগ্রহ করা পানি কি পান করা যায়?`, a: `শোধন ছাড়া পান করবেন না। বাগান, ধোয়া বা ফ্লাশের মতো কাজে ব্যবহারের আগে ছাঁকনি ও নিয়মিত ট্যাংক পরিষ্কার রাখা জরুরি।` },
+      ],
+    },
+    en: {
+      title: `Rainwater Harvesting Calculator`,
+      intro: `The Rainwater Harvesting Calculator works out how many litres of rain you can collect from your roof area and the rainfall. Add a tank size to see how full the tank gets, and daily use to see how many days the water lasts. It helps when choosing a tank before the rainy season or planning rainwater use for the garden and household work.`,
+      howTo: [
+        `Enter the roof area and choose the unit — square metres or square feet.`,
+        `Enter the rainfall in millimetres — for one shower, a month or a season, whichever you want.`,
+        `Enter the runoff coefficient; 0.8 is only a starting assumption, so change it for your roof.`,
+        `Optionally add the tank size and daily use, then read the litres harvested, tank percentage and days of supply.`,
+      ],
+      formula: `Formula: litres = roof area (m²) × rainfall (mm) × runoff coefficient, because 1 mm of rain on 1 m² is exactly 1 litre. Square feet are first converted to square metres by multiplying by 0.09290304. The runoff coefficient is your estimate of the share of roof rain that actually reaches the tank.`,
+      example: `Example: a 100 m² roof, 50 mm of rain and a runoff coefficient of 0.8 gives 100 × 50 × 0.8 = 4,000 litres. That fills 80% of a 5,000 litre tank, and at 200 litres a day the water lasts 20 days.`,
+      faq: [
+        { q: `What runoff coefficient should I enter?`, a: `It is your own estimate. A smooth roof delivers more of the rain; an absorbent or leaky roof delivers less. If unsure, enter a lower value so the estimate stays close to reality.` },
+        { q: `Where do I find the rainfall amount?`, a: `Use published weather office figures or a rain gauge in your area. A monthly total gives the monthly harvest; a single shower gives that shower's harvest.` },
+        { q: `Why is the real harvest less than the estimate?`, a: `The first rain washes dirt off the roof and is often discarded, and a full tank overflows. So the real collection can be a little less.` },
+        { q: `Can I drink the harvested water?`, a: `Do not drink it without treatment. For garden, washing or flushing use, keep a filter fitted and clean the tank regularly.` },
+      ],
+    },
+  },
+  'septic-tank-size-calculator': {
+    bn: {
+      title: `সেপটিক ট্যাংক আকার ক্যালকুলেটর`,
+      intro: `সেপটিক ট্যাংক আকার ক্যালকুলেটর ব্যবহারকারীর সংখ্যা, মাথাপিছু বর্জ্য পানি ও ধারণের দিন থেকে ট্যাংকের প্রয়োজনীয় আয়তন লিটার ও ঘনফুটে হিসাব করে। গভীরতা বসালে দৈর্ঘ্য ও প্রস্থের একটি সাজানো মাপও পাওয়া যায়। বাড়ি বানানোর আগে জায়গা ও খরচের প্রাথমিক ধারণা নিতে এটি কাজে লাগে, তবে এটি নির্মাণের নকশা নয়।`,
+      howTo: [
+        `কতজন মানুষ ট্যাংকটি ব্যবহার করবেন তা বসান।`,
+        `মাথাপিছু দৈনিক বর্জ্য পানি লিটারে বসান — এটি আপনার অনুমান, কোনো সরকারি মান নয়।`,
+        `ধারণের দিন ও কাদার জন্য বাড়তি শতাংশ বসান, দুটিই নিজের ধারণা অনুযায়ী ঠিক করুন।`,
+        `ট্যাংকের গভীরতা ফুটে বসিয়ে প্রয়োজনীয় আয়তন ও সাজানো দৈর্ঘ্য-প্রস্থ-গভীরতা দেখুন।`,
+      ],
+      formula: `সূত্র: আয়তন (লিটার) = ব্যবহারকারী × মাথাপিছু বর্জ্য পানি × ধারণের দিন × (১ + বাড়তি শতাংশ ÷ ১০০)। ঘনফুট পেতে লিটারকে ২৮.৩১৬৮৪৬৫৯২ দিয়ে ভাগ করা হয়। সাজানো মাপে আপনার দেওয়া গভীরতায় দৈর্ঘ্য প্রস্থের দ্বিগুণ ধরা হয়, অর্থাৎ ২ × প্রস্থ² = আয়তন ÷ গভীরতা।`,
+      example: `উদাহরণ: ১০ জন ব্যবহারকারী, মাথাপিছু দিনে ১০০ লিটার, ধারণ ২ দিন ও কাদার বাড়তি ২৫% হলে আয়তন = ১০ × ১০০ × ২ × ১.২৫ = ২,৫০০ লিটার, অর্থাৎ প্রায় ৮৮.২৯ ঘনফুট। গভীরতা ৫ ফুট ধরলে সাজানো মাপ প্রায় ৫.৯৪ × ২.৯৭ × ৫ ফুট।`,
+      faq: [
+        { q: `মাথাপিছু পানির মানটি কি সরকারি নিয়ম?`, a: `না, এটি শুধু শুরুর অনুমান। আপনার বাড়িতে পানি ব্যবহার বেশি বা কম হলে মান বদলে নিন, আর স্থানীয় নিয়মে কোনো মান থাকলে সেটিই অনুসরণ করুন।` },
+        { q: `সাজানো মাপ দিয়েই কি ট্যাংক বানানো যাবে?`, a: `না, এটি শুধু আয়তনের ধারণা। মাটির ধরন, ভূগর্ভস্থ পানির স্তর ও কুয়া থেকে দূরত্ব অনুযায়ী আসল নকশা বদলায় — প্রকৌশলীর পরামর্শ নিন।` },
+        { q: `কাদার বাড়তি অংশ কেন রাখা হয়?`, a: `সময়ের সঙ্গে ট্যাংকের তলায় কাদা জমে কার্যকর জায়গা কমে। বাড়তি অংশ রাখলে সেই জমা কাদার পরেও ধারণের জায়গা থাকে।` },
+        { q: `ট্যাংক ছোট হলে কী সমস্যা হয়?`, a: `পানি যথেষ্ট সময় না থেকে বেরিয়ে যায়, ফলে পরিশোধন কম হয় এবং ঘন ঘন পরিষ্কার করতে হয়। সন্দেহ থাকলে বড় আকারের দিকে হিসাব করুন।` },
+      ],
+    },
+    en: {
+      title: `Septic Tank Size Calculator`,
+      intro: `The Septic Tank Size Calculator works out the required tank volume in litres and cubic feet from the number of users, wastewater per person and retention days. Enter a depth and it also suggests a length and width. It helps with early space and cost planning before building a house, but it is not a construction design.`,
+      howTo: [
+        `Enter how many people will use the tank.`,
+        `Enter wastewater per person per day in litres — your own assumption, not an official standard.`,
+        `Enter the retention days and the extra percentage for sludge, as you judge them.`,
+        `Enter the tank depth in feet, then read the required volume and the suggested length, width and depth.`,
+      ],
+      formula: `Formula: volume (litres) = users × wastewater per person × retention days × (1 + extra percentage ÷ 100). Cubic feet come from dividing litres by 28.316846592. The suggested size assumes, at your depth, a length twice the width, so 2 × width² = volume ÷ depth.`,
+      example: `Example: 10 users, 100 litres per person per day, 2 retention days and a 25% sludge allowance gives 10 × 100 × 2 × 1.25 = 2,500 litres, about 88.29 cubic feet. At 5 feet deep, the suggested size is about 5.94 × 2.97 × 5 feet.`,
+      faq: [
+        { q: `Is the per-person figure an official rule?`, a: `No, it is only a starting assumption. Change it if your home uses more or less water, and follow any figure in your local rules where one exists.` },
+        { q: `Can I build the tank to the suggested size?`, a: `No, it is a volume estimate only. Soil type, groundwater level and distance from wells change the real design — take an engineer's advice.` },
+        { q: `Why keep an extra allowance for sludge?`, a: `Sludge settles at the bottom over time and reduces the working space. The extra allowance keeps retention room even after sludge builds up.` },
+        { q: `What goes wrong if the tank is too small?`, a: `Water leaves before it has settled long enough, so treatment is poorer and cleaning is needed more often. If in doubt, size upwards.` },
+      ],
+    },
+  },
+  'inventory-eoq-calculator': {
+    bn: {
+      title: `মজুত EOQ ক্যালকুলেটর`,
+      intro: `মজুত EOQ ক্যালকুলেটর বার্ষিক চাহিদা, প্রতি অর্ডারের খরচ ও এককপ্রতি বার্ষিক ধারণ খরচ থেকে একবারে কত একক অর্ডার করা সবচেয়ে সাশ্রয়ী তা হিসাব করে। বেশি অর্ডার করলে ধারণ খরচ বাড়ে, ঘন ঘন অর্ডার করলে অর্ডার খরচ বাড়ে — EOQ সেই দুই খরচের ভারসাম্যের পরিমাণ। দোকান, গুদাম বা ছোট ব্যবসার মজুত পরিকল্পনায় এটি কাজে লাগে।`,
+      howTo: [
+        `এক বছরে মোট কত একক বিক্রি বা ব্যবহার হয় তা বসান।`,
+        `একবার অর্ডার দিতে পরিবহনসহ মোট কত টাকা খরচ হয় তা বসান।`,
+        `এক একক পণ্য এক বছর মজুত রাখতে কত টাকা খরচ হয় তা বসান।`,
+        `ফলাফলে EOQ, বছরে অর্ডারের সংখ্যা, দুই অর্ডারের মাঝের দিন ও মোট বার্ষিক খরচ দেখুন।`,
+      ],
+      formula: `সূত্র: EOQ = √(২ × বার্ষিক চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। বছরে অর্ডার = চাহিদা ÷ EOQ, আর দুই অর্ডারের মাঝের দিন = ৩৬৫ ÷ বছরে অর্ডার। EOQ পরিমাণে অর্ডার করলে বার্ষিক অর্ডার খরচ ও বার্ষিক ধারণ খরচ সমান হয়, আর মোট খরচ সবচেয়ে কম থাকে।`,
+      example: `উদাহরণ: বার্ষিক চাহিদা ১০,০০০ একক, অর্ডার খরচ ৫০০ টাকা ও ধারণ খরচ এককপ্রতি বছরে ১০ টাকা হলে EOQ = √(২ × ১০,০০০ × ৫০০ ÷ ১০) = ১,০০০ একক। বছরে অর্ডার ১০ বার, প্রতি ৩৬.৫ দিনে একবার, আর অর্ডার ও ধারণ মিলিয়ে মোট খরচ বছরে ১০,০০০ টাকা।`,
+      faq: [
+        { q: `ধারণ খরচে কী কী ধরা হয়?`, a: `গুদাম ভাড়ার অংশ, পণ্যে আটকে থাকা টাকার সুদ, বিমা ও নষ্ট হওয়ার ঝুঁকি — এক একক এক বছর রাখার মোট খরচের ধারণা বসান।` },
+        { q: `চাহিদা মৌসুম অনুযায়ী বদলালে কী হবে?`, a: `EOQ ধরে নেয় চাহিদা সারা বছর প্রায় সমান। মৌসুমি পণ্যে ফলাফল শুরুর ধারণা হিসেবে নিয়ে ব্যস্ত মৌসুমে বেশি মজুত রাখুন।` },
+        { q: `বেশি কিনলে ছাড় পেলে হিসাব বদলাবে কি?`, a: `হ্যাঁ, পরিমাণভিত্তিক ছাড় এই হিসাবে নেই। ছাড়ের সাশ্রয় বাড়তি ধারণ খরচের চেয়ে বেশি হলে বড় অর্ডারই লাভজনক হতে পারে।` },
+        { q: `EOQ ভগ্নাংশ এলে কী করব?`, a: `কাছাকাছি পূর্ণ সংখ্যায় বা সরবরাহকারীর প্যাকের মাপে গোল করে নিন। কাছাকাছি পরিমাণে মোট খরচ প্রায় একই থাকে।` },
+      ],
+    },
+    en: {
+      title: `Inventory EOQ Calculator`,
+      intro: `The Inventory EOQ Calculator works out the most economical quantity to order each time from annual demand, the cost per order and the holding cost per unit per year. Ordering more raises holding cost; ordering often raises ordering cost — the EOQ is the quantity where the two balance. It helps with stock planning for a shop, warehouse or small business.`,
+      howTo: [
+        `Enter how many units you sell or use in a year.`,
+        `Enter the full cost of placing one order, including delivery.`,
+        `Enter what it costs to keep one unit in stock for a year.`,
+        `Read the EOQ, orders per year, days between orders and total annual cost.`,
+      ],
+      formula: `Formula: EOQ = √(2 × annual demand × order cost ÷ holding cost). Orders per year = demand ÷ EOQ, and days between orders = 365 ÷ orders per year. At the EOQ, annual ordering cost equals annual holding cost and the total cost is at its lowest.`,
+      example: `Example: annual demand of 10,000 units, an order cost of ৳500 and holding cost of ৳10 per unit per year gives EOQ = √(2 × 10,000 × 500 ÷ 10) = 1,000 units. That is 10 orders a year, one every 36.5 days, with ordering plus holding costing ৳10,000 a year in total.`,
+      faq: [
+        { q: `What counts in holding cost?`, a: `A share of warehouse rent, interest on money tied up in stock, insurance and spoilage risk — enter your estimate of keeping one unit for a year.` },
+        { q: `What if demand changes by season?`, a: `The EOQ model assumes fairly steady demand all year. For seasonal goods, treat the result as a starting point and hold more stock in the busy season.` },
+        { q: `Does a bulk discount change the answer?`, a: `Yes, quantity discounts are not in this model. If the discount saving beats the extra holding cost, a larger order can still pay.` },
+        { q: `What if the EOQ is not a whole number?`, a: `Round to a whole number or your supplier pack size. A nearby quantity keeps the total cost almost the same.` },
+      ],
+    },
+  },
+  'chess-elo-calculator': {
+    bn: {
+      title: `দাবা ইলো রেটিং ক্যালকুলেটর`,
+      intro: `দাবা ইলো রেটিং ক্যালকুলেটর আপনার ও প্রতিপক্ষের রেটিং, খেলার ফল এবং K ফ্যাক্টর থেকে এক খেলার পর আপনার নতুন রেটিং হিসাব করে। শক্তিশালী প্রতিপক্ষকে হারালে রেটিং বেশি বাড়ে, দুর্বল প্রতিপক্ষের কাছে হারলে বেশি কমে — প্রত্যাশিত স্কোর দিয়েই তা ঠিক হয়। টুর্নামেন্ট বা অনলাইন খেলার আগে সম্ভাব্য পরিবর্তন জানতে এটি কাজে লাগে।`,
+      howTo: [
+        `আপনার বর্তমান রেটিং বসান।`,
+        `প্রতিপক্ষের রেটিং বসান।`,
+        `খেলার ফল বাছুন — জয়, ড্র বা হার।`,
+        `K ফ্যাক্টর বাছুন; K যত বড়, এক খেলায় রেটিং তত বেশি বদলায়। তারপর প্রত্যাশিত স্কোর, পরিবর্তন ও নতুন রেটিং দেখুন।`,
+      ],
+      formula: `সূত্র: প্রত্যাশিত স্কোর = ১ ÷ (১ + ১০^(−(আপনার রেটিং − প্রতিপক্ষের রেটিং) ÷ ৪০০))। রেটিং পরিবর্তন = K × (আসল স্কোর − প্রত্যাশিত স্কোর), যেখানে জয়ে স্কোর ১, ড্রয়ে ০.৫ ও হারে ০। নতুন রেটিং = আগের রেটিং + পরিবর্তন।`,
+      example: `উদাহরণ: দুজনের রেটিংই ১,৬০০ হলে প্রত্যাশিত স্কোর ০.৫। K = ২০ নিয়ে জিতলে পরিবর্তন = ২০ × (১ − ০.৫) = +১০, নতুন রেটিং ১,৬১০। একই খেলায় প্রতিপক্ষ ১,৮০০ হলে প্রত্যাশিত স্কোর প্রায় ০.২৪, জয়ে পরিবর্তন প্রায় +১৫.১৯।`,
+      faq: [
+        { q: `K ফ্যাক্টর কোনটি বাছব?`, a: `আপনার ফেডারেশন বা প্ল্যাটফর্মের নিয়মে যা আছে তাই বাছুন। সাধারণভাবে নতুন খেলোয়াড়ের রেটিং দ্রুত ঠিক জায়গায় পৌঁছাতে বড় K, আর প্রতিষ্ঠিত খেলোয়াড়ের ক্ষেত্রে ছোট K ব্যবহার হয়।` },
+        { q: `ড্র করলে রেটিং বাড়তে পারে কি?`, a: `হ্যাঁ, প্রতিপক্ষ শক্তিশালী হলে প্রত্যাশিত স্কোর ০.৫-এর কম থাকে, তাই ড্রয়ের ০.৫ স্কোরেও রেটিং কিছুটা বাড়ে।` },
+        { q: `প্রত্যাশিত স্কোর মানে কী?`, a: `দুই রেটিংয়ের পার্থক্য থেকে হিসাব করা সম্ভাব্য ফল। সমান রেটিংয়ে তা ০.৫, আপনি এগিয়ে থাকলে ০.৫-এর বেশি, পিছিয়ে থাকলে কম।` },
+        { q: `অনেক খেলার রেটিং একসঙ্গে হিসাব করা যাবে?`, a: `এই টুল এক খেলার হিসাব করে। পরের খেলার জন্য নতুন রেটিংটি বসিয়ে আবার হিসাব করুন, এভাবে ধাপে ধাপে এগোন।` },
+      ],
+    },
+    en: {
+      title: `Chess Elo Rating Calculator`,
+      intro: `The Chess Elo Rating Calculator works out your new rating after one game from your rating, the opponent rating, the result and the K factor. Beating a stronger opponent gains more rating, and losing to a weaker one costs more — the expected score decides it. It helps you see the possible change before a tournament or online game.`,
+      howTo: [
+        `Enter your current rating.`,
+        `Enter the opponent rating.`,
+        `Choose the game result — win, draw or loss.`,
+        `Choose the K factor; a larger K moves the rating more per game. Then read the expected score, the change and your new rating.`,
+      ],
+      formula: `Formula: expected score = 1 ÷ (1 + 10^(−(your rating − opponent rating) ÷ 400)). Rating change = K × (actual score − expected score), where a win scores 1, a draw 0.5 and a loss 0. New rating = previous rating + change.`,
+      example: `Example: with both ratings at 1,600, the expected score is 0.5. Winning with K = 20 gives a change of 20 × (1 − 0.5) = +10, for a new rating of 1,610. Against an 1,800 opponent instead, the expected score is about 0.24, so a win gains about +15.19.`,
+      faq: [
+        { q: `Which K factor should I choose?`, a: `Choose the one in your federation or platform rules. In general, a larger K is used so a new player rating settles quickly, and a smaller K for established players.` },
+        { q: `Can a draw raise my rating?`, a: `Yes. Against a stronger opponent your expected score is below 0.5, so the 0.5 from a draw still gains a little rating.` },
+        { q: `What does expected score mean?`, a: `The likely result worked out from the rating difference. It is 0.5 for equal ratings, above 0.5 when you are ahead and below when you are behind.` },
+        { q: `Can I calculate many games at once?`, a: `This tool works out one game. Enter the new rating for the next game and calculate again, step by step.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {

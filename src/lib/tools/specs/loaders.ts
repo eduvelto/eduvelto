@@ -190,6 +190,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'shared-electricity-bill-splitter': () => import('./sharedElectricityBillSplitter').then((m) => m.sharedElectricityBillSplitterSpec),
   'irregular-plot-area': () => import('./irregularPlotArea').then((m) => m.irregularPlotAreaSpec),
   'corrugated-tin-sheet-calculator': () => import('./corrugatedTinSheetCalculator').then((m) => m.corrugatedTinSheetCalculatorSpec),
+  // New tools slice B (17 Dec 2026).
+  'rainwater-harvesting-calculator': () => import('./rainwaterHarvestingCalculator').then((m) => m.rainwaterHarvestingCalculatorSpec),
+  'septic-tank-size-calculator': () => import('./septicTankSizeCalculator').then((m) => m.septicTankSizeCalculatorSpec),
+  'inventory-eoq-calculator': () => import('./inventoryEoqCalculator').then((m) => m.inventoryEoqCalculatorSpec),
+  'chess-elo-calculator': () => import('./chessEloCalculator').then((m) => m.chessEloCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {

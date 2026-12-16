@@ -1446,10 +1446,17 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'shared-electricity-bill-splitter': 'bolt',
   'irregular-plot-area': 'field',
   'corrugated-tin-sheet-calculator': 'home',
+  'rainwater-harvesting-calculator': 'droplet',
+  'septic-tank-size-calculator': 'home',
+  'inventory-eoq-calculator': 'clipboardCheck',
+  'chess-elo-calculator': 'trophy',
   // GENERATED TOOLS — END
   // Handwritten tools (16 Dec 2026) — MUST stay outside the
   // GENERATED TOOLS block above; the generator rewrites that block
   // from specs only and would delete these entries.
+  // Handwritten tools (16 Dec 2026 batch). They MUST stay outside the
+  // GENERATED TOOLS block below — the generator rewrites that block
+  // from specs only and would delete them (caught 17 Dec 2026, slice B).
   'mess-meal-rate-calculator': 'users',
   'freelance-platform-fee-calculator': 'growth',
   'ielts-pte-toefl-score-converter': 'globe',

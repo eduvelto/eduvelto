@@ -201,6 +201,11 @@ import { cashNoteCounterSpec } from './cashNoteCounter';
 import { sharedElectricityBillSplitterSpec } from './sharedElectricityBillSplitter';
 import { irregularPlotAreaSpec } from './irregularPlotArea';
 import { corrugatedTinSheetCalculatorSpec } from './corrugatedTinSheetCalculator';
+// New tools slice B (17 Dec 2026): home / inventory / chess specs.
+import { rainwaterHarvestingCalculatorSpec } from './rainwaterHarvestingCalculator';
+import { septicTankSizeCalculatorSpec } from './septicTankSizeCalculator';
+import { inventoryEoqCalculatorSpec } from './inventoryEoqCalculator';
+import { chessEloCalculatorSpec } from './chessEloCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -385,6 +390,11 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   sharedElectricityBillSplitterSpec,
   irregularPlotAreaSpec,
   corrugatedTinSheetCalculatorSpec,
+  // New tools slice B (17 Dec 2026).
+  rainwaterHarvestingCalculatorSpec,
+  septicTankSizeCalculatorSpec,
+  inventoryEoqCalculatorSpec,
+  chessEloCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {
