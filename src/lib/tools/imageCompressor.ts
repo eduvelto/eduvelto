@@ -19,14 +19,14 @@ export interface ImageCompressionOptions {
   quality?: number;
   /** Output format (default image/jpeg). */
   outputType?: 'image/jpeg' | 'image/webp' | 'image/png';
-  /** Target-size mode: try to get under this many bytes. Null = off.
-   *  In target mode the quality ladder starts at the best quality
-   *  (0.95, or the chosen quality when higher) and only steps down
-   *  as far as the target forces; when quality alone cannot reach
-   *  the target, the dimensions step down (0.75x, 0.625x, then 0.5x
-   *  of the CURRENT size). The first encode at or under the target
-   *  wins — the highest quality that fits — and the aim is 2 KB under
-   *  the named target (Pi7 safety margin). */
+  /** Target-size mode: try to get at or under this many bytes.
+   *  Null = off. Quality is binary-searched at each size for the
+   *  highest quality that fits (starting from 0.95, or the chosen
+   *  quality when higher, down to a 0.3 floor); when no quality fits
+   *  at a size, the dimensions step down geometrically (see
+   *  imageTargetSizeSteps — deep enough for a 20 KB target) and the
+   *  search runs again. The first size with a fit wins, and the aim
+   *  is a safety margin under the named target (Pi7). */
   targetBytes?: number | null;
 }
 
@@ -51,6 +51,77 @@ export interface ImageCompressionResult {
   /** How many encodes ran (1 without a target, 0 when the original
    *  already met the target and was delivered untouched). */
   attempts: number;
+  /** Encode quality of the delivered image (0–1). Null for PNG
+   *  (quality does not apply) and when the original was delivered
+   *  untouched. */
+  qualityUsed: number | null;
+}
+
+/** One-tap exact-KB presets (16 Dec 2026 quality batch): the sizes
+ *  government forms and job portals actually ask for. A custom
+ *  target can always be typed instead. */
+export const IMAGE_TARGET_PRESETS_KB = [20, 50, 100, 200] as const;
+
+/** Lowest encode quality target mode will use. Below ~0.3 a JPEG
+ *  turns visibly blocky, so a tighter target downscales the image
+ *  further instead of destroying quality at a large size. */
+export const IMAGE_TARGET_MIN_QUALITY = 0.3;
+
+/**
+ * Parse a typed target size into bytes. Pure: '20' KB -> 20480,
+ * 1.5 MB -> 1572864. Returns null for empty, non-numeric, zero or
+ * negative input so the UI can show an honest error instead of
+ * silently compressing with no target.
+ */
+export function parseTargetBytes(
+  value: string | number,
+  unit: 'KB' | 'MB',
+): number | null {
+  const num = typeof value === 'string' ? Number(value.trim()) : value;
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const bytes = Math.floor(num * (unit === 'MB' ? 1024 * 1024 : 1024));
+  return bytes >= 1 ? bytes : null;
+}
+
+/**
+ * Dimension steps for target mode, largest first. Pure.
+ *
+ * Scales are relative to the CURRENT (already max-dimension-capped)
+ * size and go deep — down to 0.04x — because a 20 KB target on a
+ * phone photo cannot be reached at 0.5x no matter the quality.
+ * Steps stop once the longest side is at most 80 px (smaller than
+ * any form photo) and duplicate sizes (tiny inputs) are dropped.
+ */
+export function imageTargetSizeSteps(
+  width: number,
+  height: number,
+): Array<{ width: number; height: number }> {
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error(`Image dimensions must be positive numbers, got ${width}x${height}`);
+  }
+  const steps: Array<{ width: number; height: number }> = [];
+  for (const scale of [1, 0.75, 0.625, 0.5, 0.4, 0.32, 0.25, 0.2, 0.16, 0.125, 0.1, 0.08, 0.0625, 0.05, 0.04]) {
+    const dims = {
+      width: Math.max(1, Math.round(width * scale)),
+      height: Math.max(1, Math.round(height * scale)),
+    };
+    const prev = steps[steps.length - 1];
+    if (!prev || prev.width !== dims.width || prev.height !== dims.height) {
+      steps.push(dims);
+    }
+    if (Math.max(dims.width, dims.height) <= 80) break;
+  }
+  return steps;
+}
+
+/**
+ * Next quality to try in the binary search: the midpoint of the
+ * known-fitting `lo` and known-too-big `hi`, rounded to 2 decimals.
+ * Pure. The caller stops when the result is not strictly between
+ * the bounds (search converged to within 0.01 quality).
+ */
+export function nextBinaryQuality(lo: number, hi: number): number {
+  return Math.round(((lo + hi) / 2) * 100) / 100;
 }
 
 /**
@@ -159,10 +230,10 @@ function defaultCreateCanvas(width: number, height: number): MinimalCanvas {
  * `quality`. Returns the real byte counts — no ratio is promised.
  *
  * Target-size mode (`targetBytes`): quality is binary-searched at each
- * size for the highest quality that fits just under the target (aimed
- * 2 KB under it, Pi7 safety margin); when no quality fits at a size,
- * the dimensions step down (0.75x, 0.625x, then 0.5x of the current
- * size) and the search runs again, so the delivered image is the
+ * size for the highest quality that fits just under the target (Pi7
+ * safety margin); when no quality fits at a size, the dimensions step
+ * down geometrically (imageTargetSizeSteps, deep enough for 20 KB)
+ * and the search runs again, so the delivered image is the
  * largest size at the best quality that fits. The delivered image is
  * the smallest attempt — or the ORIGINAL file when every attempt
  * would make it bigger (a compressor must never deliver a bigger
@@ -214,6 +285,7 @@ export async function compressImage(
       targetMet: true,
       targetBytes,
       attempts: 0,
+      qualityUsed: null,
     };
   }
 
@@ -251,80 +323,108 @@ export async function compressImage(
       targetMet: null,
       targetBytes: null,
       attempts: 1,
+      qualityUsed: outputType === 'image/png' ? null : quality,
     };
   }
 
-  // Target mode: binary-search quality at each size (7 Dec 2026).
-  // The fixed ladder floor (q=0.6) left big gaps between dimension
-  // steps — a 100 KB ask landed at 45 KB (45% of target) because
-  // 1440x960 could not go below q=0.6, while the next step down
-  // (960x640) fit at top quality. Searching quality at each size
-  // lands just under the target instead. PNG ignores quality, so it
-  // gets one attempt per size. Aim is 2 KB under the named target
-  // (Pi7 safety margin); targetMet is still reported against the
-  // named target.
+  // Target mode (exact-KB, upgraded 16 Dec 2026): binary-search
+  // quality at each size, downscale geometrically when no quality
+  // fits. The old search stopped at 0.5x dimensions, so a 20 KB
+  // target on a phone photo failed outright; the steps now go deep
+  // enough (imageTargetSizeSteps) while the 0.3 quality floor keeps
+  // the delivered image from turning blocky — a tight target gets a
+  // smaller image at decent quality, not a huge image at q=0.05.
+  //
+  // Probe order keeps encodes cheap: at the first size the top
+  // quality is tried first (a generous target fits in ONE encode);
+  // at smaller sizes the floor quality is tried first (one encode
+  // proves the size cannot fit). Only the winning size pays for the
+  // full binary search. PNG ignores quality, so it gets one attempt
+  // per size. The aim is a safety margin under the named target
+  // (Pi7); targetMet is reported against the named target.
   const startQuality = Math.min(1, Math.max(quality, 0.95));
+  const minQuality = Math.min(IMAGE_TARGET_MIN_QUALITY, startQuality);
   const effectiveTarget = effectiveTargetBytes(targetBytes);
   const baseDims = computeTargetDimensions(naturalWidth, naturalHeight, maxDimension);
-  // Dimension steps are ×0.75 / ×0.625 / ×0.5 of the CURRENT size
-  // (7 Dec 2026): the old steps were computed from maxDimension
-  // (1920), so for every image ≤1920 px they re-encoded the SAME
-  // dimensions and tight targets failed that should have succeeded.
-  // The 0.625 step closes the gap between 0.75x and 0.5x — without
-  // it a 100 KB ask landed at 45 KB (45% of target) because 1440x960
-  // could not go below q0.3 while 960x640 fit at top quality; the
-  // pixel ratio between consecutive steps stays under ~1.8x so the
-  // quality range always overlaps.
-  const sizeSteps: Array<{ width: number; height: number }> = [baseDims];
-  for (const scale of [0.75, 0.625, 0.5]) {
-    sizeSteps.push({
-      width: Math.max(1, Math.round(baseDims.width * scale)),
-      height: Math.max(1, Math.round(baseDims.height * scale)),
-    });
+  const sizeSteps = imageTargetSizeSteps(baseDims.width, baseDims.height);
+
+  interface Candidate {
+    blob: Blob;
+    width: number;
+    height: number;
+    quality: number | null;
   }
   // The FIRST size with a fit wins: it is the largest size that can
   // hold the target, at the highest quality that fits there. Fall
   // back to the smallest attempt when nothing fits anywhere.
-  let smallest: { blob: Blob; width: number; height: number } | null = null;
-  let winner: { blob: Blob; width: number; height: number } | null = null;
+  let smallest: Candidate | null = null;
+  let winner: Candidate | null = null;
   let attempts = 0;
-  for (const dims of sizeSteps) {
-    if (outputType === 'image/png') {
+
+  for (let step = 0; step < sizeSteps.length; step += 1) {
+    const dims = sizeSteps[step];
+    const encodeAt = async (q: number): Promise<Candidate> => {
       attempts += 1;
-      const blob = await encode(dims.width, dims.height, quality);
-      if (smallest === null || blob.size < smallest.blob.size) {
-        smallest = { blob, width: dims.width, height: dims.height };
-      }
-      if (blob.size <= effectiveTarget) {
-        winner = { blob, width: dims.width, height: dims.height };
+      const blob = await encode(dims.width, dims.height, q);
+      const candidate: Candidate = {
+        blob,
+        width: dims.width,
+        height: dims.height,
+        quality: outputType === 'image/png' ? null : q,
+      };
+      if (smallest === null || blob.size < smallest.blob.size) smallest = candidate;
+      return candidate;
+    };
+    const fits = (c: Candidate): boolean => c.blob.size <= effectiveTarget;
+
+    if (outputType === 'image/png') {
+      const candidate = await encodeAt(quality);
+      if (fits(candidate)) {
+        winner = candidate;
         break;
       }
       continue;
     }
-    let lo = 0.3;
-    let hi = startQuality;
-    let bestFit: { blob: Blob; width: number; height: number } | null = null;
-    const tried = new Set<number>();
-    for (let i = 0; i < 5; i += 1) {
-      const q = Math.round(((lo + hi) / 2) * 100) / 100;
-      if (tried.has(q)) break;
-      tried.add(q);
-      attempts += 1;
-      const blob = await encode(dims.width, dims.height, q);
-      if (smallest === null || blob.size < smallest.blob.size) {
-        smallest = { blob, width: dims.width, height: dims.height };
+
+    let bestFit: Candidate | null = null;
+    if (step === 0) {
+      // Generous target: top quality may fit immediately.
+      const top = await encodeAt(startQuality);
+      if (fits(top)) {
+        winner = top;
+        break;
       }
-      if (blob.size <= effectiveTarget) {
-        bestFit = { blob, width: dims.width, height: dims.height };
+      const low = await encodeAt(minQuality);
+      if (!fits(low)) continue;
+      bestFit = low;
+    } else {
+      // One floor-quality encode proves whether this size can fit.
+      const low = await encodeAt(minQuality);
+      if (!fits(low)) continue;
+      bestFit = low;
+      const top = await encodeAt(startQuality);
+      if (fits(top)) {
+        winner = top;
+        break;
+      }
+    }
+    // Binary search: minQuality fits, startQuality does not. Find
+    // the highest quality that still fits, to within 0.01.
+    let lo = minQuality;
+    let hi = startQuality;
+    for (let i = 0; i < 6 && hi - lo > 0.01; i += 1) {
+      const q = nextBinaryQuality(lo, hi);
+      if (q <= lo || q >= hi) break;
+      const candidate = await encodeAt(q);
+      if (fits(candidate)) {
+        bestFit = candidate;
         lo = q;
       } else {
         hi = q;
       }
     }
-    if (bestFit !== null) {
-      winner = bestFit;
-      break;
-    }
+    winner = bestFit;
+    break;
   }
   if (winner === null) {
     if (smallest === null) throw new Error('Compression produced no output');
@@ -342,6 +442,7 @@ export async function compressImage(
       targetMet: false,
       targetBytes,
       attempts,
+      qualityUsed: null,
     };
   }
   return {
@@ -354,5 +455,6 @@ export async function compressImage(
     targetMet: winner.blob.size <= targetBytes,
     targetBytes,
     attempts,
+    qualityUsed: winner.quality,
   };
 }

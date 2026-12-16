@@ -14,13 +14,15 @@
 // Real-browser canvas encoding itself was not verified in Node (no DOM
 // there) — a live-browser encode check is still owed before ship.
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   assertImageFile,
   compressImage,
+  parseTargetBytes,
+  IMAGE_TARGET_PRESETS_KB,
   type ImageDomDeps,
   type MinimalCanvas,
 } from '../../lib/tools/imageCompressor';
@@ -102,6 +104,11 @@ function fmtBytes(n: number): string {
   return `${(n / 1024 / 1024).toFixed(2)} MB`;
 }
 
+/** Latin digits -> Bangla digits, for preset chip labels. */
+function toBnDigits(n: number): string {
+  return String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+}
+
 /** HEIC/HEIF is not supported yet (no converter) — fail honestly, never pretend. */
 function isHeicFile(file: File): boolean {
   const name = file.name.toLowerCase();
@@ -150,6 +157,9 @@ export function ImageCompressorTool() {
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [qualityUsed, setQualityUsed] = useState<number | null>(null);
   const [originalBytes, setOriginalBytes] = useState(0);
   const [newBytes, setNewBytes] = useState(0);
   const [savedPercent, setSavedPercent] = useState(0);
@@ -174,11 +184,19 @@ export function ImageCompressorTool() {
     setTargetValue('');
   }
 
-  function handleFileChange(next: File | null): void {
-    setResultUrl(null);
+  function clearResult(): void {
+    setResultUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
     setResultDims(null);
     setTargetMet(null);
     setTargetBytes(null);
+    setQualityUsed(null);
+  }
+
+  function handleFileChange(next: File | null): void {
+    clearResult();
     setError(null);
     if (!next) {
       setFile(null);
@@ -199,19 +217,47 @@ export function ImageCompressorTool() {
     setFile(next);
   }
 
+  /** Clear/reset: back to the empty state, target and format included. */
+  function handleClear(): void {
+    handleFileChange(null);
+    clearTarget();
+    setTargetUnit('KB');
+    setOutputType('image/jpeg');
+    setOriginalBytes(0);
+    setNewBytes(0);
+    setSavedPercent(0);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
+
+  // Paste an image anywhere on the tool (16 Dec 2026): only when the
+  // clipboard actually carries a file, so pasting text into the
+  // target-size input keeps working normally.
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const pasted = e.clipboardData?.files?.[0];
+      if (!pasted) return;
+      e.preventDefault();
+      handleFileChange(pasted);
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+    // handleFileChange only sets state; safe to bind once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function handleCompress(): Promise<void> {
     if (!file) return;
+    // A typed-but-invalid target must fail honestly, never silently
+    // compress with no target and hand back an oversized file.
+    const target = targetEnabled ? parseTargetBytes(targetValue, targetUnit) : null;
+    if (targetEnabled && target === null) {
+      setError('bad-target');
+      return;
+    }
     setBusy(true);
     setError(null);
-    setResultUrl(null);
-    setResultDims(null);
-    setTargetMet(null);
+    clearResult();
     try {
-      const value = Number(targetValue);
-      const target =
-        targetEnabled && Number.isFinite(value) && value > 0
-          ? Math.floor(value * (targetUnit === 'MB' ? 1024 * 1024 : 1024))
-          : null;
       // Option cut (P2-1, 7 Dec 2026): target KB + format only. The
       // quality slider and max-dimension input are gone — target mode
       // starts at the best quality (0.95) and steps down only as far
@@ -233,6 +279,7 @@ export function ImageCompressorTool() {
       setResultDims({ width: result.width, height: result.height });
       setTargetMet(result.targetMet);
       setTargetBytes(result.targetBytes);
+      setQualityUsed(result.qualityUsed);
       setResultUrl(URL.createObjectURL(result.blob));
     } catch {
       setError('failed');
@@ -248,8 +295,8 @@ export function ImageCompressorTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'ছবি ছোট করে JPG/WebP-তে রূপান্তর করুন।',
-          en: 'Shrink an image and convert it to JPG/WebP.',
+          bn: 'ছবি ছোট করে JPG/WebP-তে রূপান্তর করুন — ২০, ৫০, ১০০, ২০০ KB বা নিজের মতো লক্ষ্য আকারে।',
+          en: 'Shrink an image and convert it to JPG/WebP — to 20, 50, 100, 200 KB or your own custom target size.',
         })}
       </p>
       {/* Target size (5 Dec 2026, pi7 model, owner order): always
@@ -269,8 +316,14 @@ export function ImageCompressorTool() {
           </button>
           {(
             [
-              { value: 100, unit: 'KB', labelBn: '১০০ KB', labelEn: '100 KB' },
-              { value: 200, unit: 'KB', labelBn: '২০০ KB', labelEn: '200 KB' },
+              // Exact-KB presets (16 Dec 2026): the sizes forms ask
+              // for, then the older larger presets kept as they were.
+              ...IMAGE_TARGET_PRESETS_KB.map((kb) => ({
+                value: kb,
+                unit: 'KB' as const,
+                labelBn: `${toBnDigits(kb)} KB`,
+                labelEn: `${kb} KB`,
+              })),
               { value: 300, unit: 'KB', labelBn: '৩০০ KB', labelEn: '300 KB' },
               { value: 500, unit: 'KB', labelBn: '৫০০ KB', labelEn: '500 KB' },
               { value: 1, unit: 'MB', labelBn: '১ MB', labelEn: '1 MB' },
@@ -314,23 +367,51 @@ export function ImageCompressorTool() {
         </div>
         <p style={noteStyle}>
           {t({
-            bn: 'লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে লক্ষ্যে পৌঁছানোর চেষ্টা করে — সবচেয়ে ভালো মান থেকে শুরু করে, যতটুকু কমানো দরকার ততটুকুই কমায়। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
-            en: 'With a target, the tool steps the quality down to try to hit it — starting from the best quality and lowering only as far as needed. If it cannot, it gives the smallest version and says so.',
+            bn: 'লক্ষ্য দিলে টুলটি সবচেয়ে ভালো মান থেকে শুরু করে মান কমিয়ে, প্রয়োজনে ছবির মাপও ছোট করে লক্ষ্যের নিচে আনার চেষ্টা করে — যতটুকু কমানো দরকার ততটুকুই কমায়। নিজের মতো আকার চাইলে ওপরে সংখ্যাটি লিখুন। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
+            en: 'With a target, the tool starts from the best quality and lowers it — shrinking the image dimensions too when needed — to get under your target, only as far as necessary. Type your own size above for a custom target. If it cannot reach it, it gives the smallest version and says so.',
           })}
         </p>
       </div>
       <div style={gridStyle}>
-        <div>
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            handleFileChange(e.dataTransfer.files?.[0] ?? null);
+          }}
+          style={
+            dragOver
+              ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 }
+              : undefined
+          }
+        >
           <label style={labelStyle} htmlFor="img-compress-file">
             {t({ bn: 'ছবির ফাইল', en: 'Image file' })}
           </label>
           <input
             id="img-compress-file"
+            ref={fileInputRef}
             style={inputStyle}
             type="file"
             accept="image/*"
             onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
           />
+          <p style={noteStyle}>
+            {t({
+              bn: 'ছবি টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।',
+              en: 'You can also drag & drop an image here, or paste one (Ctrl+V).',
+            })}
+          </p>
+          {file ? (
+            <p style={noteStyle} role="status">
+              {file.name} — {fmtBytes(file.size)}
+            </p>
+          ) : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="img-compress-format">
@@ -348,10 +429,18 @@ export function ImageCompressorTool() {
           </select>
         </div>
       </div>
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleCompress()} loading={busy} disabled={!file}>
           {t({ bn: 'ছোট করুন', en: 'Compress image' })}
         </Button>
+        <button
+          type="button"
+          style={chipStyle(false)}
+          onClick={handleClear}
+          disabled={busy || (!file && !resultUrl && !targetEnabled && !error)}
+        >
+          {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
+        </button>
       </div>
       {error ? (
         <p style={errorStyle} role="alert">
@@ -362,7 +451,12 @@ export function ImageCompressorTool() {
               })
             : error === 'not-image'
               ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-              : t({ bn: 'ছবিটি ছোট করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not compress this image — it may be corrupt or in an unsupported format.' })}
+              : error === 'bad-target'
+                ? t({
+                    bn: 'লক্ষ্য আকার ঠিকমতো লিখুন — যেমন ২০, ৫০, ১০০ বা ২০০ KB।',
+                    en: 'Enter a valid target size — for example 20, 50, 100 or 200 KB.',
+                  })
+                : t({ bn: 'ছবিটি ছোট করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not compress this image — it may be corrupt or in an unsupported format.' })}
         </p>
       ) : null}
       {resultUrl && resultDims ? (
@@ -383,6 +477,18 @@ export function ImageCompressorTool() {
             {savedPercent > 0
               ? ` · ${t({ bn: 'সাশ্রয়: ', en: 'Saved: ' })}${savedPercent}%`
               : ` · ${t({ bn: 'আর ছোট হয়নি', en: 'No bytes saved' })}`}
+            {qualityUsed !== null
+              ? ` · ${t({ bn: 'মান: ', en: 'Quality: ' })}${Math.round(qualityUsed * 100)}%`
+              : ''}
+          </p>
+          <p style={{ margin: '0 0 6px', fontSize: 15 }}>
+            <strong>
+              {t({ bn: 'অর্জিত আকার: ', en: 'Achieved size: ' })}
+              {fmtBytes(newBytes)}
+              {targetBytes !== null
+                ? ` (${t({ bn: 'লক্ষ্য: ', en: 'target: ' })}${fmtBytes(targetBytes)})`
+                : ''}
+            </strong>
           </p>
           {targetMet === false && targetBytes !== null ? (
             <p style={{ margin: '0 0 6px', fontSize: 15, color: 'var(--danger, #b42318)' }}>
