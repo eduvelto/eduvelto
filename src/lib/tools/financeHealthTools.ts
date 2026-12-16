@@ -19,7 +19,9 @@ export function emiMonthly(loanAmount: number, annualRatePercent: number, months
   if (annualRatePercent === 0) return round2(loanAmount / months);
   const r = annualRatePercent / 100 / 12;
   const factor = Math.pow(1 + r, months);
-  return round2((loanAmount * r * factor) / (factor - 1));
+  // Overflow limit: factor/(factor-1) tends to 1 (interest-only).
+  const emi = Number.isFinite(factor) ? (loanAmount * r * factor) / (factor - 1) : loanAmount * r;
+  return Number.isFinite(emi) ? round2(emi) : null;
 }
 
 // ---------------------------------------------------------------- ROI (#149)
@@ -36,9 +38,11 @@ export function calculateRoi(cost: number, gain: number, years?: number): RoiRes
   const roiPercent = round2(((gain - cost) / cost) * 100);
   let annualizedRoiPercent: number | null = null;
   if (years !== undefined && years !== null) {
-    if (!isValid(years) || years <= 0 || gain <= 0) return null;
-    annualizedRoiPercent = round2((Math.pow(gain / cost, 1 / years) - 1) * 100);
+    if (!isValid(years) || years <= 0) return null;
+    // gain 0 is a total loss: annualized ROI is -100%, not "no result".
+    annualizedRoiPercent = gain === 0 ? -100 : round2((Math.pow(gain / cost, 1 / years) - 1) * 100);
   }
+  if (!Number.isFinite(roiPercent) || (annualizedRoiPercent !== null && !Number.isFinite(annualizedRoiPercent))) return null;
   return { profit, roiPercent, annualizedRoiPercent };
 }
 
@@ -118,23 +122,24 @@ export function calculateWorkingDays(
     const d = parseIsoDate(h.trim());
     if (d) holidaySet.add(d.toISOString().slice(0, 10));
   }
-  let totalDays = 0;
-  let weekendDays = 0;
-  let holidayDays = 0;
-  let workingDays = 0;
-  const cursor = new Date(startDate.getTime());
-  while (cursor.getTime() <= endDate.getTime()) {
-    totalDays += 1;
-    const key = cursor.toISOString().slice(0, 10);
-    if (weekendDaysOfWeek.has(cursor.getUTCDay())) {
-      weekendDays += 1;
-    } else if (holidaySet.has(key)) {
-      holidayDays += 1;
-    } else {
-      workingDays += 1;
-    }
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  // Arithmetic count, not a day-by-day loop: a 0001-9999 range used to
+  // iterate 3.65M days (~3s freeze) from two date inputs.
+  const totalDays = Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
+  const fullWeeks = Math.floor(totalDays / 7);
+  let weekendDays = fullWeeks * 2;
+  const startDow = startDate.getUTCDay();
+  for (let i = 0; i < totalDays % 7; i += 1) {
+    if (weekendDaysOfWeek.has((startDow + i) % 7)) weekendDays += 1;
   }
+  let holidayDays = 0;
+  for (const key of holidaySet) {
+    const d = parseIsoDate(key);
+    if (d && d.getTime() >= startDate.getTime() && d.getTime() <= endDate.getTime()
+      && !weekendDaysOfWeek.has(d.getUTCDay())) {
+      holidayDays += 1;
+    }
+  }
+  const workingDays = totalDays - weekendDays - holidayDays;
   return { workingDays, totalDays, weekendDays, holidayDays };
 }
 
@@ -222,7 +227,8 @@ export function calculateDownPayment(
     if (annualRatePercent === undefined || years === undefined) return null;
     if (!isValid(annualRatePercent) || !isValid(years)) return null;
     if (annualRatePercent < 0 || years <= 0) return null;
-    monthlyEmi = emiMonthly(loanAmount, annualRatePercent, Math.round(years * 12));
+    if (!Number.isInteger(years * 12)) return null;
+    monthlyEmi = emiMonthly(loanAmount, annualRatePercent, years * 12);
   }
   return { downPayment, loanAmount, monthlyEmi };
 }
@@ -244,7 +250,8 @@ export function calculateAutoLoan(
   if (!isValid(price) || !isValid(downPayment) || !isValid(annualRatePercent) || !isValid(years)) return null;
   if (price <= 0 || downPayment < 0 || downPayment >= price || annualRatePercent < 0 || years <= 0) return null;
   const loanAmount = round2(price - downPayment);
-  const months = Math.round(years * 12);
+  if (!Number.isInteger(years * 12)) return null;
+  const months = years * 12;
   const monthlyPayment = emiMonthly(loanAmount, annualRatePercent, months);
   if (monthlyPayment === null) return null;
   const totalPayment = round2(monthlyPayment * months);
@@ -270,6 +277,7 @@ export function calculateInflation(
   if (direction !== 'future' && direction !== 'past') return null;
   const factor = Math.pow(1 + ratePercent / 100, years);
   const result = direction === 'future' ? round2(amount * factor) : round2(amount / factor);
+  if (!Number.isFinite(result)) return null;
   const changePercent = round2(((result - amount) / (amount === 0 ? 1 : amount)) * 100);
   return { result, changePercent: amount === 0 ? 0 : changePercent };
 }

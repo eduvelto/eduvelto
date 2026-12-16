@@ -18,9 +18,10 @@
 // - Unit conversion: mg/dL ↔ mmol/L — divide / multiply by 18.
 // Pure logic: no React, no network, no storage.
 
-export type BloodPressureCategory = 'normal' | 'elevated' | 'stage1' | 'stage2' | 'crisis';
+export type BloodPressureCategory = 'low' | 'normal' | 'elevated' | 'stage1' | 'stage2' | 'crisis';
 
 export const BP_CATEGORY_LABELS: Record<BloodPressureCategory, { bn: string; en: string }> = {
+  low: { bn: 'কম রক্তচাপ', en: 'Low blood pressure' },
   normal: { bn: 'স্বাভাবিক', en: 'Normal' },
   elevated: { bn: 'কিছুটা উচ্চ (এলিভেটেড)', en: 'Elevated' },
   stage1: { bn: 'স্টেজ ১ উচ্চ রক্তচাপ', en: 'Stage 1 hypertension' },
@@ -30,6 +31,10 @@ export const BP_CATEGORY_LABELS: Record<BloodPressureCategory, { bn: string; en:
 
 /** Plain-language meaning shown with each blood-pressure category. */
 export const BP_CATEGORY_MEANINGS: Record<BloodPressureCategory, { bn: string; en: string }> = {
+  low: {
+    bn: 'এই রিডিং স্বাভাবিকের চেয়ে কম (৯০/৬০-এর নিচে)। মাথা ঘোরা, দুর্বলতা বা অজ্ঞান ভাব থাকলে ডাক্তারের পরামর্শ নিন; সংখ্যা দুটো উল্টে লিখেছেন কিনা যাচাই করুন।',
+    en: 'This reading is below the usual range (under 90/60). If you feel dizzy, weak or faint, see a doctor; also check the two numbers are not swapped.',
+  },
   normal: {
     bn: 'আপনার রক্তচাপ স্বাভাবিক সীমার মধ্যে আছে। স্বাস্থ্যকর খাবার ও নিয়মিত হাঁটাচলা চালিয়ে যান।',
     en: 'Your blood pressure is within the normal range. Keep up healthy eating and regular walking.',
@@ -71,6 +76,9 @@ export function classifyBloodPressure(systolic: number, diastolic: number): Bloo
   if (!Number.isFinite(diastolic) || diastolic <= 0 || diastolic > 300) {
     throw new Error('diastolic must be a number above 0');
   }
+  if (systolic <= diastolic) {
+    throw new Error('systolic (upper number) must be higher than diastolic (lower number) — check the numbers are not swapped');
+  }
   let category: BloodPressureCategory;
   if (systolic > 180 || diastolic > 120) {
     category = 'crisis';
@@ -80,6 +88,8 @@ export function classifyBloodPressure(systolic: number, diastolic: number): Bloo
     category = 'stage1';
   } else if (systolic >= 120) {
     category = 'elevated';
+  } else if (systolic < 90 || diastolic < 60) {
+    category = 'low';
   } else {
     category = 'normal';
   }
@@ -88,9 +98,10 @@ export function classifyBloodPressure(systolic: number, diastolic: number): Bloo
 
 export type SugarTestType = 'fasting' | 'ogtt' | 'hba1c';
 
-export type SugarCategory = 'normal' | 'prediabetes' | 'diabetes';
+export type SugarCategory = 'low' | 'normal' | 'prediabetes' | 'diabetes';
 
 export const SUGAR_CATEGORY_LABELS: Record<SugarCategory, { bn: string; en: string }> = {
+  low: { bn: 'কম সুগার (লো)', en: 'Low sugar' },
   normal: { bn: 'স্বাভাবিক', en: 'Normal' },
   prediabetes: { bn: 'প্রি-ডায়াবেটিস সীমা', en: 'Prediabetes range' },
   diabetes: { bn: 'ডায়াবেটিস সীমা', en: 'Diabetes range' },
@@ -98,6 +109,10 @@ export const SUGAR_CATEGORY_LABELS: Record<SugarCategory, { bn: string; en: stri
 
 /** Plain-language meaning shown with each blood-sugar category. */
 export const SUGAR_CATEGORY_MEANINGS: Record<SugarCategory, { bn: string; en: string }> = {
+  low: {
+    bn: 'এই মাত্রা কম সুগারের সীমায় (৭০ mg/dL-এর নিচে)। কাঁপুনি, ঘাম বা দুর্বলতা থাকলে দ্রুত কিছু মিষ্টি খান এবং ডাক্তারের পরামর্শ নিন।',
+    en: 'This level is in the low-sugar range (below 70 mg/dL). If you feel shaky, sweaty or weak, take something sweet quickly and see a doctor.',
+  },
   normal: {
     bn: 'আপনার সুগার স্বাভাবিক সীমার মধ্যে আছে।',
     en: 'Your sugar is within the normal range.',
@@ -158,15 +173,19 @@ export function classifyBloodSugar(
     if (unit !== 'mgDl' && value > 20) {
       throw new Error('HbA1c is entered as a percentage');
     }
-    if (value > 20) {
-      throw new Error('HbA1c must be a percentage below 20');
+    if (value <= 0 || value > 20) {
+      throw new Error('HbA1c must be a percentage above 0 and below 20');
     }
     const category: SugarCategory = value >= 6.5 ? 'diabetes' : value >= 5.7 ? 'prediabetes' : 'normal';
     return { testType, valueMgDl: value, valueMmolL: null, category };
   }
   const valueMgDl = unit === 'mmolL' ? mmolLToMgDl(value) : value;
   let category: SugarCategory;
-  if (testType === 'fasting') {
+  // Below 70 mg/dL is the standard low-sugar alert level — it must
+  // never be reported as "normal".
+  if (valueMgDl < 70) {
+    category = 'low';
+  } else if (testType === 'fasting') {
     category = valueMgDl >= 126 ? 'diabetes' : valueMgDl >= 100 ? 'prediabetes' : 'normal';
   } else {
     category = valueMgDl >= 200 ? 'diabetes' : valueMgDl >= 140 ? 'prediabetes' : 'normal';

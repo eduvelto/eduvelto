@@ -66,8 +66,8 @@ export function BloodPressureCheckerTool() {
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — সিস্টোলিক ও ডায়াস্টোলিক দুটোই ০-এর বেশি সংখ্যা হতে হবে।',
-              en: 'Could not check — systolic and diastolic must both be numbers above 0.',
+              bn: 'হিসাব করা যায়নি — দুটোই ০-এর বেশি সংখ্যা হতে হবে, এবং উপরের সংখ্যা (সিস্টোলিক) নিচের সংখ্যার (ডায়াস্টোলিক) চেয়ে বড় হতে হবে। সংখ্যা দুটো উল্টে লিখেছেন কিনা দেখুন।',
+              en: 'Could not check — both must be numbers above 0, and the upper number (systolic) must be higher than the lower number (diastolic). Check the numbers are not swapped.',
             })}
           </p>
         ) : (

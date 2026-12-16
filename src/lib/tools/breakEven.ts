@@ -82,12 +82,16 @@ function validateBreakEven(input: BreakEvenInput): void {
  */
 export function calculateBreakEven(input: BreakEvenInput): BreakEvenResult {
   validateBreakEven(input);
-  const margin = roundMoney(input.sellingPricePerUnit - input.variableCostPerUnit);
+  // Decide possibility/units from the RAW margin (like unitsForTargetProfit):
+  // rounding first turned a real 0.004 margin into "impossible" here while
+  // the what-if mode happily returned 12,750,000 units for the same input.
+  const rawMargin = input.sellingPricePerUnit - input.variableCostPerUnit;
+  const margin = roundMoney(rawMargin);
   const ratio =
     input.sellingPricePerUnit === 0
       ? 0
-      : Math.round((margin / input.sellingPricePerUnit) * 10000) / 100;
-  if (margin <= 0) {
+      : Math.round((rawMargin / input.sellingPricePerUnit) * 10000) / 100;
+  if (rawMargin <= 0) {
     return {
       possible: false,
       contributionMarginPerUnit: margin,
@@ -96,7 +100,7 @@ export function calculateBreakEven(input: BreakEvenInput): BreakEvenResult {
       breakEvenRevenue: null,
     };
   }
-  const units = Math.ceil(input.fixedCosts / margin);
+  const units = Math.ceil(input.fixedCosts / rawMargin);
   return {
     possible: true,
     contributionMarginPerUnit: margin,

@@ -12,6 +12,8 @@
 //   - Time = distance / walking speed.
 //   - Calories ≈ distance (km) × weight (kg) × 0.53 (kcal).
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export const STRIDE_FROM_HEIGHT_FACTOR = 0.414;
 export const CALORIES_PER_KM_PER_KG = 0.53;
 export const DEFAULT_STEPS = 10000;
@@ -97,9 +99,12 @@ export function calculateWalking(input: WalkingInput): WalkingResult {
   if (!Number.isFinite(speedKmh) || speedKmh <= 0) {
     throw new Error(`speedKmh must be a finite number > 0, got ${speedKmh}`);
   }
-  const distanceKm = round2((steps * (strideCm / 100)) / 1000);
-  const caloriesKcal = round2(distanceKm * weightKg * CALORIES_PER_KM_PER_KG);
-  const timeMinutes = speedKmh > 0 ? (distanceKm / speedKmh) * 60 : 0;
+  const rawDistanceKm = (steps * (strideCm / 100)) / 1000;
+  const distanceKm = round2(rawDistanceKm);
+  // Calories/time from the unrounded distance: rounding first made
+  // 10 steps show 0.01 km and overstated calories by ~30%.
+  const caloriesKcal = round2(rawDistanceKm * weightKg * CALORIES_PER_KM_PER_KG);
+  const timeMinutes = speedKmh > 0 ? (rawDistanceKm / speedKmh) * 60 : 0;
   const { hours, minutes } = splitMinutes(timeMinutes);
   return {
     steps,
@@ -136,7 +141,7 @@ export function goalTable(input: Omit<WalkingInput, 'steps'>): GoalRow[] {
  */
 export function parseWalkingField(raw: string, allowZero: boolean): number | null {
   if (raw.trim() === '') return null;
-  const value = Number(raw);
+  const value = Number(normalizeBanglaDigits(raw.trim()));
   if (!Number.isFinite(value)) return null;
   if (allowZero ? value < 0 : value <= 0) return null;
   return value;

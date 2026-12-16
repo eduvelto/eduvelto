@@ -106,6 +106,23 @@ export function calculateElectricityBill(
   if (!Number.isFinite(sanctionedLoadKw) || sanctionedLoadKw < 0) {
     throw new Error(`sanctioned load must be a non-negative number, got ${sanctionedLoadKw}`);
   }
+  // Rates are user-editable in the UI: a typed negative rate used to
+  // produce a negative bill instead of an error.
+  const tariffNumbers: Array<[string, number]> = [
+    ['lifelineMaxUnits', tariff.lifelineMaxUnits],
+    ['lifelineRate', tariff.lifelineRate],
+    ['demandChargePerKw', tariff.demandChargePerKw],
+    ['meterRent', tariff.meterRent],
+    ...tariff.slabs.map((s, i): [string, number] => [`slabs[${i}].rate`, s.rate]),
+  ];
+  for (const [name, value] of tariffNumbers) {
+    if (!Number.isFinite(value) || value < 0) {
+      throw new Error(`${name} must be a non-negative number, got ${value}`);
+    }
+  }
+  if (!Number.isFinite(tariff.vatPercent) || tariff.vatPercent < 0 || tariff.vatPercent > 100) {
+    throw new Error(`vatPercent must be between 0 and 100, got ${tariff.vatPercent}`);
+  }
   const breakdown: SlabBreakdown[] = [];
   let energyCharge = 0;
   let lifelineApplied = false;

@@ -124,8 +124,8 @@ function validateTerms(principal: number, annualRatePercent: number, months: num
   if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0) {
     throw new Error('annualRatePercent must be a number of 0 or more');
   }
-  if (!Number.isFinite(months) || months <= 0 || !Number.isInteger(months)) {
-    throw new Error('months must be a positive integer');
+  if (!Number.isFinite(months) || months <= 0 || !Number.isInteger(months) || months > 1200) {
+    throw new Error('months must be a positive integer up to 1200');
   }
 }
 

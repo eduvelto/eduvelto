@@ -111,6 +111,8 @@ export function calculateGoldValue(input: GoldValueInput): GoldValueResult {
   const grams = weightToGrams(input);
   const bhori = gramsToBhori(grams);
   const effectiveRatePerBhori = Math.round((input.ratePerBhori * purityFactor + Number.EPSILON) * 100) / 100;
-  const valueBdt = Math.round((bhori * input.ratePerBhori * purityFactor + Number.EPSILON) * 100) / 100;
+  // Value from grams, not the 4-decimal rounded bhori: for tiny weights
+  // the rounded bhori overstated value by double-digit percent.
+  const valueBdt = Math.round(((grams / GRAMS_PER_BHORI) * input.ratePerBhori * purityFactor + Number.EPSILON) * 100) / 100;
   return { grams, bhori, purityFactor, effectiveRatePerBhori, valueBdt };
 }

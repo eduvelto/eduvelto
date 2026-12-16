@@ -14,6 +14,7 @@ import {
   sanitizePdfText,
   splitLines,
 } from './businessDocs';
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export interface TimeEntry {
   /** Printed exactly as typed, except an ISO date is printed as "1 Dec 2026". */
@@ -50,7 +51,7 @@ export interface TimesheetInvoiceResult {
  * 7h30 — all three mean seven and a half hours. Throws on a bad value.
  */
 export function parseHours(text: string): number {
-  const value = text.trim();
+  const value = normalizeBanglaDigits(text.trim());
   const decimal = /^(\d+(?:\.\d+)?)$/.exec(value);
   if (decimal) return Number(decimal[1]);
   const colon = /^(\d+):(\d{1,2})$/.exec(value);

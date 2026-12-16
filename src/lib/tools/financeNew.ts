@@ -133,10 +133,10 @@ export function savingsGoalMonthly(input: SavingsGoalInput): SavingsGoalResult {
   const { target, months } = input;
   const rate = input.annualRatePercent ?? 0;
   const saved = input.alreadySaved ?? 0;
-  if (!(target > 0)) throw new Error(`Target must be more than 0, got ${target}`);
-  if (!Number.isInteger(months) || months < 1) throw new Error(`Months must be a whole number of 1 or more, got ${months}`);
-  if (!(rate >= 0)) throw new Error(`Annual rate must be 0 or more, got ${rate}`);
-  if (!(saved >= 0)) throw new Error(`Already saved must be 0 or more, got ${saved}`);
+  if (!(target > 0) || !Number.isFinite(target)) throw new Error(`Target must be more than 0, got ${target}`);
+  if (!Number.isInteger(months) || months < 1 || months > 1200) throw new Error(`Months must be a whole number from 1 to 1200, got ${months}`);
+  if (!(rate >= 0) || rate > 100) throw new Error(`Annual rate must be from 0 to 100, got ${rate}`);
+  if (!(saved >= 0) || !Number.isFinite(saved)) throw new Error(`Already saved must be 0 or more, got ${saved}`);
   if (saved >= target) {
     return { monthlyNeeded: 0, totalContributions: 0, interestEarned: 0, goalAlreadyReached: true };
   }
@@ -146,8 +146,15 @@ export function savingsGoalMonthly(input: SavingsGoalInput): SavingsGoalResult {
     monthly = (target - saved) / months;
   } else {
     const growth = Math.pow(1 + r, months);
+    // Savings already held can grow past the target on their own
+    // (e.g. 90,000 saved toward 100,000 at 20% for a year): then no
+    // monthly deposit is needed — never report a negative one.
+    if (saved * growth >= target) {
+      return { monthlyNeeded: 0, totalContributions: 0, interestEarned: Math.round((saved * growth - saved) * 100) / 100, goalAlreadyReached: true };
+    }
     monthly = ((target - saved * growth) * r) / (growth - 1);
   }
+  if (!Number.isFinite(monthly)) throw new Error('Result is too large to show exactly');
   monthly = Math.ceil(monthly);
   const totalContributions = monthly * months;
   // Interest earned = final balance - already saved - contributions.
@@ -166,7 +173,13 @@ export interface SavingsProjectionRow {
 
 /** Month-by-month balance for the chart/table (same math as savingsGoalMonthly). */
 export function savingsGoalProjection(input: SavingsGoalInput, monthly: number): SavingsProjectionRow[] {
-  const r = (input.annualRatePercent ?? 0) / 12 / 100;
+  if (!Number.isInteger(input.months) || input.months < 1 || input.months > 1200) {
+    throw new Error(`Months must be a whole number from 1 to 1200, got ${input.months}`);
+  }
+  if (!Number.isFinite(monthly) || monthly < 0) throw new Error(`Monthly saving must be 0 or more, got ${monthly}`);
+  const rate = input.annualRatePercent ?? 0;
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw new Error(`Annual rate must be from 0 to 100, got ${rate}`);
+  const r = rate / 12 / 100;
   const rows: SavingsProjectionRow[] = [];
   let balance = input.alreadySaved ?? 0;
   for (let m = 1; m <= input.months; m += 1) {
@@ -178,8 +191,14 @@ export function savingsGoalProjection(input: SavingsGoalInput, monthly: number):
 
 /** Reverse: "I can save X/month — how many months to reach the target?" */
 export function monthsToReachTarget(target: number, monthly: number, annualRatePercent = 0, alreadySaved = 0): number {
-  if (!(target > 0)) throw new Error(`Target must be more than 0, got ${target}`);
-  if (!(monthly > 0)) throw new Error(`Monthly saving must be more than 0, got ${monthly}`);
+  if (!(target > 0) || !Number.isFinite(target)) throw new Error(`Target must be more than 0, got ${target}`);
+  if (!(monthly > 0) || !Number.isFinite(monthly)) throw new Error(`Monthly saving must be more than 0, got ${monthly}`);
+  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 100) {
+    throw new Error(`Annual rate must be from 0 to 100, got ${annualRatePercent}`);
+  }
+  if (!Number.isFinite(alreadySaved) || alreadySaved < 0) {
+    throw new Error(`Already saved must be 0 or more, got ${alreadySaved}`);
+  }
   if (alreadySaved >= target) return 0;
   const r = annualRatePercent / 12 / 100;
   if (r === 0) return Math.ceil((target - alreadySaved) / monthly);
