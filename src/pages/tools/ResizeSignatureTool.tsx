@@ -12,6 +12,7 @@ import { formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { computeSignatureDims, getSignaturePresetDims, signatureDimsFromMm, type SignaturePresetName } from '../../lib/tools/resizeSignature';
 import { resizeImage } from '../../lib/tools/imageResizer';
+import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
 
 const PRESETS: { name: SignaturePresetName; bn: string; en: string }[] = [
   { name: 'sixCmTwoCm', bn: '৬ সেমি × ২ সেমি @৩০০ DPI (৭০৯×২৩৬)', en: '6cm × 2cm @300 DPI (709×236)' },
@@ -33,11 +34,25 @@ export function ResizeSignatureTool() {
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number } | null>(null);
+  // Depth slice (17 Dec 2026): optional exact-KB target at the exact
+  // pixel size, stale-result invalidation, result-format snapshot.
+  const [targetKbInput, setTargetKbInput] = useState('');
+  const [resultTarget, setResultTarget] = useState<{ kb: number; met: boolean } | null>(null);
+  const [resultExt, setResultExt] = useState<'png' | 'jpg' | null>(null);
+  const resultUrlRef = useRef<string | null>(null);
+
+  function invalidateResult(): void {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = null;
+    setResultUrl(null);
+    setResultInfo(null);
+    setResultTarget(null);
+    setResultExt(null);
+  }
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
   function handleFile(next: File | null): void {
-    setResultUrl(null);
-    setResultInfo(null);
+    invalidateResult();
     setError(null);
     if (!next) {
       setFile(null);
@@ -73,20 +88,40 @@ export function ResizeSignatureTool() {
       setError('bad-size');
       return;
     }
+    const parsed = parseMaxKbInput(targetKbInput);
+    if (parsed.invalid) {
+      setError('bad-target');
+      return;
+    }
+    if (parsed.kb !== null && format === 'image/png') {
+      // PNG has no quality to step down — say so instead of faking a fit.
+      setError('target-needs-jpg');
+      return;
+    }
     setBusy(true);
     setError(null);
-    setResultUrl(null);
-    setResultInfo(null);
+    invalidateResult();
     try {
       const img = await loadImageFromFile(file);
       const dims = computeSignatureDims(img.naturalWidth, img.naturalHeight, target.width, target.height, keepAspect);
-      const blob = await resizeImage(
+      const encode = (quality: number) => resizeImage(
         file,
-        { width: dims.width, height: dims.height, lockAspectRatio: false, outputType: format, quality: 0.92 },
+        { width: dims.width, height: dims.height, lockAspectRatio: false, outputType: format, quality },
         realImageDeps(),
       );
+      let blob: Blob;
+      if (parsed.kb !== null) {
+        const encoded = await encodeUnderTarget(encode, parsed.kb * 1024);
+        blob = encoded.blob;
+        setResultTarget({ kb: parsed.kb, met: encoded.met });
+      } else {
+        blob = await encode(0.92);
+      }
       setResultInfo({ width: dims.width, height: dims.height, size: blob.size });
-      setResultUrl(URL.createObjectURL(blob));
+      setResultExt(format === 'image/png' ? 'png' : 'jpg');
+      const url = URL.createObjectURL(blob);
+      resultUrlRef.current = url;
+      setResultUrl(url);
     } catch {
       setError('failed');
     } finally {
@@ -109,7 +144,7 @@ export function ResizeSignatureTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-preset">{t({ bn: 'প্রিসেট', en: 'Preset' })}</label>
-          <select id="sig-preset" style={inputStyle} value={preset} disabled={useCustom} onChange={(e) => setPreset(e.target.value as SignaturePresetName)}>
+          <select id="sig-preset" style={inputStyle} value={preset} disabled={useCustom} onChange={(e) => { invalidateResult(); setPreset(e.target.value as SignaturePresetName); }}>
             {PRESETS.map((p) => (
               <option key={p.name} value={p.name}>{t({ bn: p.bn, en: p.en })}</option>
             ))}
@@ -117,21 +152,21 @@ export function ResizeSignatureTool() {
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 4 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
-            <input type="checkbox" checked={useCustom} onChange={(e) => setUseCustom(e.target.checked)} />
+            <input type="checkbox" checked={useCustom} onChange={(e) => { invalidateResult(); setUseCustom(e.target.checked); }} />
             {t({ bn: 'নিজের মাপ (মিমি) দিন', en: 'Use custom size (mm)' })}
           </label>
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-w">{t({ bn: 'প্রস্থ (মিমি)', en: 'Width (mm)' })}</label>
-          <input id="sig-w" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customW} onChange={(e) => setCustomW(e.target.value)} />
+          <input id="sig-w" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-h">{t({ bn: 'উচ্চতা (মিমি)', en: 'Height (mm)' })}</label>
-          <input id="sig-h" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customH} onChange={(e) => setCustomH(e.target.value)} />
+          <input id="sig-h" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-dpi">{t({ bn: 'DPI', en: 'DPI' })}</label>
-          <select id="sig-dpi" style={inputStyle} value={dpi} onChange={(e) => setDpi(e.target.value)}>
+          <select id="sig-dpi" style={inputStyle} value={dpi} onChange={(e) => { invalidateResult(); setDpi(e.target.value); }}>
             <option value="150">150</option>
             <option value="300">300</option>
             <option value="600">600</option>
@@ -139,19 +174,33 @@ export function ResizeSignatureTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-format">{t({ bn: 'ফরম্যাট', en: 'Format' })}</label>
-          <select id="sig-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/png' | 'image/jpeg')}>
+          <select id="sig-format" style={inputStyle} value={format} onChange={(e) => { invalidateResult(); setFormat(e.target.value as 'image/png' | 'image/jpeg'); }}>
             <option value="image/png">PNG</option>
             <option value="image/jpeg">JPG</option>
           </select>
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 4 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
-            <input type="checkbox" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} />
+            <input type="checkbox" checked={keepAspect} onChange={(e) => { invalidateResult(); setKeepAspect(e.target.checked); }} />
             {t({ bn: 'অনুপাত ঠিক রাখুন (ফিট)', en: 'Keep aspect ratio (fit)' })}
           </label>
         </div>
       </div>
       <p style={noteStyle}>{t({ bn: 'অনুপাত ঠিক রাখলে ছবিটি বাক্সের ভেতরে ফিট হবে; বন্ধ করলে ঠিক মাপে টেনে বসানো হবে।', en: 'With aspect kept, the image fits inside the box; off, it is stretched to the exact size.' })}</p>
+      <div style={{ marginTop: 12 }}>
+        <label style={labelStyle} htmlFor="sig-target-kb">
+          {t({ bn: 'সর্বোচ্চ ফাইল আকার (KB) — ঐচ্ছিক', en: 'Maximum file size (KB) — optional' })}
+        </label>
+        <input id="sig-target-kb" style={inputStyle} type="text" inputMode="decimal" placeholder="60"
+          value={targetKbInput}
+          onChange={(e) => { invalidateResult(); setTargetKbInput(e.target.value); }} />
+        <p style={noteStyle}>
+          {t({
+            bn: 'অনেক আবেদনে স্বাক্ষর যেমন ৬০ KB-এর নিচে চায় — পিক্সেল মাপ ঠিক রেখে JPG মান কমিয়ে আকার সীমার নিচে আনা হবে (PNG-তে এই সীমা দেওয়া যায় না)। ফাঁকা রাখলে কোনো সীমা থাকবে না।',
+            en: 'Many applications ask for a signature under e.g. 60 KB — the pixel size stays exact and the JPG quality is lowered to fit (this limit cannot be applied to PNG). Leave blank for no limit.',
+          })}
+        </p>
+      </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleResize()} loading={busy} disabled={!file}>
           {t({ bn: 'আকার বদলান', en: 'Resize signature' })}
@@ -163,7 +212,11 @@ export function ResizeSignatureTool() {
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG or similar).' })
             : error === 'too-big'
               ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-              : error === 'bad-dpi'
+              : error === 'bad-target'
+                ? t({ bn: 'সর্বোচ্চ আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 60), অথবা ফাঁকা রাখুন।', en: 'The maximum size is not valid — enter a number above 0 (e.g. 60), or leave it blank.' })
+                : error === 'target-needs-jpg'
+                  ? t({ bn: 'KB সীমা দিলে ফরম্যাট JPG বাছুন — PNG-র মান কমিয়ে আকার ছোট করা যায় না।', en: 'Choose JPG format when setting a KB limit — a PNG cannot be shrunk by lowering quality.' })
+                  : error === 'bad-dpi'
                 ? t({ bn: 'সঠিক DPI দিন।', en: 'Enter a valid DPI.' })
                 : error === 'bad-size'
                   ? t({ bn: 'সঠিক প্রস্থ ও উচ্চতা (মিমি) দিন — দুটোই ০-এর বেশি হতে হবে।', en: 'Enter a valid width and height in mm — both must be above 0.' })
@@ -180,8 +233,15 @@ export function ResizeSignatureTool() {
               {formatBytes(resultInfo.size)}
             </strong>
           </p>
+          {resultTarget ? (
+            <p style={{ margin: '0 0 6px', fontSize: 14, color: resultTarget.met ? undefined : '#b3261e' }}>
+              {resultTarget.met
+                ? t({ bn: `আকার ${resultTarget.kb} KB সীমার নিচে আছে।`, en: `The file is under the ${resultTarget.kb} KB limit.` })
+                : t({ bn: `সতর্কতা: সর্বনিম্ন মানেও ফাইলটি ${resultTarget.kb} KB-এর নিচে আনা যায়নি — এটাই সবচেয়ে ছোট সংস্করণ।`, en: `Warning: even at the lowest quality the file could not be brought under ${resultTarget.kb} KB — this is the smallest version.` })}
+            </p>
+          ) : null}
           <img src={resultUrl} alt={t({ bn: 'স্বাক্ষরের প্রিভিউ', en: 'Signature preview' })} style={{ display: 'block', maxWidth: '100%', maxHeight: 200, marginTop: 12, borderRadius: 8, border: '1px solid var(--line)', background: '#fff' }} />
-          <a ref={downloadRef} href={resultUrl} download={format === 'image/png' ? 'signature.png' : 'signature.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={resultExt === 'png' ? 'signature.png' : 'signature.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

@@ -174,4 +174,14 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).not.toContain('Lossless');
     expect(html).toContain('Balanced');
   });
+
+  it('shows the drag-and-drop hint, no clear button or progress before a file (17 Dec 2026)', async () => {
+    const bn = await renderTool();
+    expect(bn).toContain('টেনে এনে ছেড়েও দিতে পারেন');
+    expect(bn).not.toContain('সব মুছে আবার শুরু করুন');
+    expect(bn).not.toContain('role="progressbar"');
+    const en = await renderTool('en');
+    expect(en).toContain('drag and drop');
+    expect(en).not.toContain('Clear and start again');
+  });
 });

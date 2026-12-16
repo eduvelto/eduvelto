@@ -11,9 +11,13 @@ import {
   customPreset,
   formatKb,
   getPreset,
+  effectiveMaxKb,
+  getPrintSheet,
   mmToPx,
   pxToMm,
+  sheetCopyPositions,
   sheetLayout,
+  sheetLayoutFor,
 } from '../../tools/passportPhoto';
 
 describe('mmToPx / pxToMm', () => {
@@ -225,5 +229,58 @@ describe('formatKb', () => {
 
   it('rejects negative bytes', () => {
     expect(() => formatKb(-1)).toThrow(/bytes/);
+  });
+});
+
+describe('print sheets: A4 + 4x6 (17 Dec 2026 depth slice)', () => {
+  it('A4 sheet is 2480x3508 px with a true-size PDF page', () => {
+    const a4 = getPrintSheet('a4');
+    expect(a4.widthPx).toBe(2480);
+    expect(a4.heightPx).toBe(3508);
+    // 210 mm = 595.28 pt, 297 mm = 841.89 pt.
+    expect(a4.widthPt).toBeCloseTo(595.28, 1);
+    expect(a4.heightPt).toBeCloseTo(841.89, 1);
+    const lab = getPrintSheet('4x6');
+    expect(lab.widthPt).toBe(288);
+    expect(lab.heightPt).toBe(432);
+    expect(() => getPrintSheet('a3')).toThrow(/unknown print sheet/);
+  });
+
+  it('BD visa photo (413x531) fits 5x6 = 30 copies on A4', () => {
+    // Usable 2360x3388. Cols: 2384/437 = 5.45 -> 5. Rows: 3412/555 = 6.14 -> 6.
+    expect(sheetLayoutFor('a4', 413, 531)).toEqual({ cols: 5, rows: 6, total: 30, gapPx: 24 });
+  });
+
+  it('MRP photo (531x650) fits 4x5 = 20 copies on A4, 2 on 4x6', () => {
+    // A4 cols: 2384/555 = 4.29 -> 4. Rows: 3412/674 = 5.06 -> 5.
+    expect(sheetLayoutFor('a4', 531, 650).total).toBe(20);
+    expect(sheetLayoutFor('4x6', 531, 650).total).toBe(2);
+  });
+
+  it('copy positions start at the margin and step by photo + gap', () => {
+    const layout = sheetLayout(413, 531); // 2 cols x 3 rows on 4x6
+    const positions = sheetCopyPositions(layout, 413, 531, 60);
+    expect(positions).toHaveLength(6);
+    expect(positions[0]).toEqual({ x: 60, y: 60 });
+    expect(positions[1]).toEqual({ x: 497, y: 60 }); // 60 + 413 + 24
+    expect(positions[2]).toEqual({ x: 60, y: 615 }); // 60 + 531 + 24
+    expect(positions[5]).toEqual({ x: 497, y: 1170 }); // 60 + 2*(531+24)
+    // Every copy stays inside the sheet.
+    for (const pos of positions) {
+      expect(pos.x + 413).toBeLessThanOrEqual(1200 - 60);
+      expect(pos.y + 531).toBeLessThanOrEqual(1800 - 60);
+    }
+  });
+});
+
+describe('effectiveMaxKb (portal limit vs user exact-KB target)', () => {
+  it('takes the stricter of the two limits', () => {
+    expect(effectiveMaxKb(300, 100)).toBe(100);
+    expect(effectiveMaxKb(300, 500)).toBe(300);
+  });
+  it('falls back to whichever limit is set', () => {
+    expect(effectiveMaxKb(300, null)).toBe(300);
+    expect(effectiveMaxKb(undefined, 60)).toBe(60);
+    expect(effectiveMaxKb(undefined, null)).toBeUndefined();
   });
 });

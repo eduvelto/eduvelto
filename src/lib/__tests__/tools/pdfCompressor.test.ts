@@ -17,6 +17,7 @@ import {
   resolveCompressSettings,
   targetLadderSteps,
   targetQualitySteps,
+  type PdfCompressProgress,
 } from '../../tools/pdfCompressor';
 
 /** Build a PDF fixture with text on several pages. */
@@ -280,5 +281,34 @@ describe('compression levels and presets (pure)', () => {
     expect(fitWithin(4000, 3000, 1000)).toEqual({ width: 1000, height: 750 });
     // Already small enough: unchanged.
     expect(fitWithin(800, 600, 1000)).toEqual({ width: 800, height: 600 });
+  });
+});
+
+describe('compressPdf progress callback (17 Dec 2026 depth slice)', () => {
+  it('reports reading -> compressing -> saving -> done with real attempt counts', async () => {
+    const pdf = await makePdf(2);
+    const seen: PdfCompressProgress[] = [];
+    await compressPdf(pdf, { onProgress: (p) => seen.push(p) });
+    expect(seen[0].stage).toBe('reading');
+    expect(seen[seen.length - 1].stage).toBe('done');
+    const stages = seen.map((p) => p.stage);
+    expect(stages).toContain('compressing');
+    expect(stages).toContain('saving');
+    // No target: exactly one attempt may run.
+    expect(Math.max(...seen.map((p) => p.attemptsTotal))).toBe(1);
+    // Saving knows the real page count.
+    const saving = seen.find((p) => p.stage === 'saving');
+    expect(saving?.pagesTotal).toBe(2);
+    expect(saving?.pagesDone).toBe(2);
+  });
+
+  it('target mode reports the ladder length as attemptsTotal', async () => {
+    const pdf = await makePdf(1);
+    const seen: PdfCompressProgress[] = [];
+    // Unreachable target: the whole ladder runs.
+    const result = await compressPdf(pdf, { targetBytes: 10, onProgress: (p) => seen.push(p) });
+    expect(result.attempts).toBeGreaterThan(1);
+    expect(Math.max(...seen.map((p) => p.attemptsTotal))).toBe(result.attempts);
+    expect(Math.max(...seen.map((p) => p.attempt))).toBe(result.attempts);
   });
 });

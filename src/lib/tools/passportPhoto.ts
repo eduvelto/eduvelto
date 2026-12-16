@@ -25,6 +25,105 @@ export const BD_VISA_MAX_KB = 300;
 export const PRINT_SHEET_WIDTH_PX = 1200;
 export const PRINT_SHEET_HEIGHT_PX = 1800;
 
+/** A4 print sheet at 300 dpi: 210 x 297 mm = 2480 x 3508 px. */
+export const A4_SHEET_WIDTH_PX = 2480;
+export const A4_SHEET_HEIGHT_PX = 3508;
+
+export type PrintSheetId = '4x6' | 'a4';
+
+export interface PrintSheetSpec {
+  id: PrintSheetId;
+  /** Sheet size in px at DEFAULT_DPI. */
+  widthPx: number;
+  heightPx: number;
+  /** Sheet size in PDF points (1/72 inch) for a true-size PDF page. */
+  widthPt: number;
+  heightPt: number;
+  /** Edge margin and gap between copies, in px at DEFAULT_DPI. */
+  marginPx: number;
+  gapPx: number;
+}
+
+/**
+ * Print-sheet choices (17 Dec 2026 depth slice): the existing 4 x 6
+ * inch lab sheet, plus A4 for home/office printing. Margins/gaps are
+ * in 300-dpi px (60 px = 5.08 mm edge, 24 px = 2.03 mm between
+ * copies — enough to cut with scissors).
+ */
+export const PRINT_SHEETS: Record<PrintSheetId, PrintSheetSpec> = {
+  '4x6': {
+    id: '4x6',
+    widthPx: PRINT_SHEET_WIDTH_PX,
+    heightPx: PRINT_SHEET_HEIGHT_PX,
+    widthPt: 4 * 72,
+    heightPt: 6 * 72,
+    marginPx: 60,
+    gapPx: 24,
+  },
+  a4: {
+    id: 'a4',
+    widthPx: A4_SHEET_WIDTH_PX,
+    heightPx: A4_SHEET_HEIGHT_PX,
+    widthPt: (210 / MM_PER_INCH) * 72,
+    heightPt: (297 / MM_PER_INCH) * 72,
+    marginPx: 60,
+    gapPx: 24,
+  },
+};
+
+/** Look up a print-sheet spec; throws on an unknown id. */
+export function getPrintSheet(id: string): PrintSheetSpec {
+  const spec = PRINT_SHEETS[id as PrintSheetId];
+  if (!spec) {
+    throw new Error(`unknown print sheet: ${id}`);
+  }
+  return spec;
+}
+
+/** Copies of a photo that fit on the named sheet. */
+export function sheetLayoutFor(
+  sheetId: PrintSheetId,
+  photoWidthPx: number,
+  photoHeightPx: number,
+): SheetLayout {
+  const spec = getPrintSheet(sheetId);
+  return sheetLayout(photoWidthPx, photoHeightPx, spec.widthPx, spec.heightPx, spec.marginPx, spec.gapPx);
+}
+
+/** Top-left position of every copy on the sheet, row by row. Pure. */
+export function sheetCopyPositions(
+  layout: SheetLayout,
+  photoWidthPx: number,
+  photoHeightPx: number,
+  marginPx: number,
+): Array<{ x: number; y: number }> {
+  const positions: Array<{ x: number; y: number }> = [];
+  for (let row = 0; row < layout.rows; row += 1) {
+    for (let col = 0; col < layout.cols; col += 1) {
+      positions.push({
+        x: marginPx + col * (photoWidthPx + layout.gapPx),
+        y: marginPx + row * (photoHeightPx + layout.gapPx),
+      });
+    }
+  }
+  return positions;
+}
+
+/**
+ * The max-KB limit that actually applies to a single photo: the
+ * stricter of the preset's portal limit and the user's own target
+ * (e.g. a job form's 100 KB). Undefined when neither is set. Pure.
+ */
+export function effectiveMaxKb(
+  presetMaxKb: number | undefined,
+  userTargetKb: number | null,
+): number | undefined {
+  const limits = [presetMaxKb, userTargetKb ?? undefined].filter(
+    (v): v is number => v !== undefined && Number.isFinite(v) && v > 0,
+  );
+  return limits.length ? Math.min(...limits) : undefined;
+}
+
 /** Maximum custom photo size (mm) — a passport-style photo is never bigger. */
 export const MAX_CUSTOM_MM = 200;
 
