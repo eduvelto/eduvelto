@@ -116,10 +116,11 @@ export function dateDifference(fromISO: string, toISO: string, weekendDays: numb
   let years = end.getFullYear() - start.getFullYear();
   let months = end.getMonth() - start.getMonth();
   let d = end.getDate() - start.getDate();
-  if (d < 0) {
+  let borrowCursor = new Date(end.getFullYear(), end.getMonth(), 0);
+  while (d < 0) {
     months -= 1;
-    const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-    d += prevMonth.getDate();
+    d += borrowCursor.getDate();
+    borrowCursor = new Date(borrowCursor.getFullYear(), borrowCursor.getMonth(), 0);
   }
   if (months < 0) {
     years -= 1;

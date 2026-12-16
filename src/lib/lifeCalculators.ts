@@ -128,11 +128,13 @@ export function calculateAge(dob: Date, asOf: Date = new Date()): AgeResult | nu
   let years = ref.getFullYear() - birth.getFullYear();
   let months = ref.getMonth() - birth.getMonth();
   let days = ref.getDate() - birth.getDate();
-  if (days < 0) {
+  // Borrow month lengths until non-negative (Jan 31 -> Mar 1 needs two
+  // borrows; one leaves -2 days). Same fix as tools/ageEngine.ts.
+  let borrowCursor = new Date(ref.getFullYear(), ref.getMonth(), 0);
+  while (days < 0) {
     months -= 1;
-    // Days in the month before the reference month.
-    const prevMonth = new Date(ref.getFullYear(), ref.getMonth(), 0);
-    days += prevMonth.getDate();
+    days += borrowCursor.getDate();
+    borrowCursor = new Date(borrowCursor.getFullYear(), borrowCursor.getMonth(), 0);
   }
   if (months < 0) {
     years -= 1;

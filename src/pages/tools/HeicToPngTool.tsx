@@ -82,7 +82,7 @@ export function HeicToPngTool() {
     clearResults();
     setBusy(true);
     try {
-      const blob = await convertHeicToPng(file);
+      const blob = await convertHeicToPng(file, file.name);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
       setResultUrl(url);

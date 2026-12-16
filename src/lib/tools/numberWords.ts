@@ -9,7 +9,7 @@
 const EN_ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
   'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const EN_SCALES = ['', 'thousand', 'million', 'billion', 'trillion'];
+const EN_SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion'];
 
 function enBelow1000(n: number): string {
   const parts: string[] = [];
@@ -48,7 +48,7 @@ export function numberToEnglishWords(value: number): string {
   let out = groups.join(' ');
   if (fracPart > 0) {
     const digits = String(abs).split('.')[1] ?? '';
-    out += ` point ${[...digits].map((d) => EN_ONES[Number(d)]).join(' ')}`;
+    out += ` point ${[...digits].map((d) => (d === '0' ? 'zero' : EN_ONES[Number(d)])).join(' ')}`;
   }
   return negative ? `negative ${out}` : out;
 }

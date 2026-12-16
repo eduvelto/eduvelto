@@ -485,7 +485,9 @@ export async function mergePdfs(files: MergeFileInput[]): Promise<MergeResult> {
         if (![90, 180, 270].includes(rot)) {
           throw new Error(`Rotation for page ${wanted[i]} must be 90, 180 or 270 degrees, got ${rot}`);
         }
-        page.setRotation(degrees(rot));
+        // Additive, like the organizer: a page already rotated 90°
+        // plus "rotate 90°" must end at 180°, not stay at 90°.
+        page.setRotation(degrees(normalizeRotation(page.getRotation().angle + rot)));
       }
       output.addPage(page);
     });

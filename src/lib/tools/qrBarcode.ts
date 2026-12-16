@@ -26,7 +26,11 @@ export function buildQrPayload(kind: QrContentKind, fields: Record<string, strin
       const encryption = fields.encryption ?? 'WPA';
       if (ssid === '') throw new Error('Wi-Fi network name (SSID) cannot be empty');
       const hidden = fields.hidden === 'true' ? 'H:true;' : '';
-      return `WIFI:T:${encryption};S:${ssid};P:${password};${hidden};`;
+      // ZXing Wi-Fi format: escape \ ; , : " inside SSID/password, or a
+      // semicolon in either breaks the payload into bogus fields.
+      const esc = (s: string) => s.replace(/([\\;,:"])/g, '\\$1');
+      const passField = encryption === 'nopass' ? '' : `P:${esc(password)};`;
+      return `WIFI:T:${encryption};S:${esc(ssid)};${passField}${hidden};`;
     }
     case 'tel': {
       if ((fields.phone ?? '').trim() === '') throw new Error('Phone number cannot be empty');

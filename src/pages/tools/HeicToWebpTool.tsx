@@ -92,7 +92,7 @@ export function HeicToWebpTool() {
     clearResults();
     setBusy(true);
     try {
-      const blob = await convertHeicToWebp(file, quality);
+      const blob = await convertHeicToWebp(file, quality, file.name);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
       setResultUrl(url);

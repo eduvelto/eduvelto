@@ -28,10 +28,15 @@ export function calculateAge(dobIso: string, asOf: Date = new Date()): AgeResult
   let years = ref.getFullYear() - birth.getFullYear();
   let months = ref.getMonth() - birth.getMonth();
   let days = ref.getDate() - birth.getDate();
-  if (days < 0) {
+  // Borrow month lengths until days is non-negative. One borrow is not
+  // always enough: DOB Jan 31, asOf Mar 1 -> days -30, borrowing
+  // February's 28 still leaves -2, so borrow January's 31 as well
+  // (26y 0m 29d, never a negative day count).
+  let borrowCursor = new Date(ref.getFullYear(), ref.getMonth(), 0);
+  while (days < 0) {
     months -= 1;
-    const prevMonth = new Date(ref.getFullYear(), ref.getMonth(), 0);
-    days += prevMonth.getDate();
+    days += borrowCursor.getDate();
+    borrowCursor = new Date(borrowCursor.getFullYear(), borrowCursor.getMonth(), 0);
   }
   if (months < 0) {
     years -= 1;

@@ -13,6 +13,10 @@ describe('calculateAge', () => {
     expect(a.months).toBe(0);
     expect(a.days).toBe(28);
   });
+  it('never returns negative days: DOB 2000-01-31 at 2026-03-01 -> 26y 0m 29d', () => {
+    const a = calculateAge('2000-01-31', new Date(2026, 2, 1));
+    expect(a).toEqual(expect.objectContaining({ years: 26, months: 0, days: 29 }));
+  });
   it('throws on a future DOB and on a bad format', () => {
     expect(() => calculateAge('2030-01-01', new Date(2026, 10, 27))).toThrow();
     expect(() => calculateAge('15-01-2000')).toThrow();

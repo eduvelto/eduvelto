@@ -144,7 +144,13 @@ export function NuCgpaTool() {
   const isNu = university === 'nu';
 
   const resetRows = (base: Omit<CourseRow, 'id'>[]) => {
-    resetRows(base);
+    setRows(
+      base.map((row) => {
+        const id = nextId.current;
+        nextId.current += 1;
+        return { ...row, id };
+      }),
+    );
   };
 
   const applyUniversity = (nextUniversity: string) => {

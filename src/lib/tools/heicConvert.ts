@@ -49,16 +49,16 @@ async function convertHeic(blob: Blob, toType: string, quality?: number): Promis
 }
 
 /** Convert an iPhone HEIC/HEIF photo to a PNG Blob (exact pixels). */
-export async function convertHeicToPng(blob: Blob): Promise<Blob> {
-  if (!isHeicFile(blob)) {
+export async function convertHeicToPng(blob: Blob, name?: string): Promise<Blob> {
+  if (!isHeicFile(blob, name)) {
     throw new Error('Only HEIC/HEIF photos work — choose a .heic or .heif file');
   }
   return convertHeic(blob, 'image/png');
 }
 
 /** Convert an iPhone HEIC/HEIF photo to a WebP Blob. */
-export async function convertHeicToWebp(blob: Blob, quality = 0.85): Promise<Blob> {
-  if (!isHeicFile(blob)) {
+export async function convertHeicToWebp(blob: Blob, quality = 0.85, name?: string): Promise<Blob> {
+  if (!isHeicFile(blob, name)) {
     throw new Error('Only HEIC/HEIF photos work — choose a .heic or .heif file');
   }
   validateHeicWebpQuality(quality);

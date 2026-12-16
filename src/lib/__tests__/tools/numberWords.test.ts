@@ -6,6 +6,7 @@ describe('numberToEnglishWords', () => {
     [0, 'zero'], [5, 'five'], [21, 'twenty-one'], [100, 'one hundred'],
     [1000, 'one thousand'], [123456, 'one hundred twenty-three thousand four hundred fifty-six'],
     [1000000, 'one million'], [-7, 'negative seven'],
+    [1.05, 'one point zero five'], [1000000000000000, 'one quadrillion'],
   ])('%s -> %s', (n, words) => {
     expect(numberToEnglishWords(n)).toBe(words);
   });

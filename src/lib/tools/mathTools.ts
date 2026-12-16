@@ -165,7 +165,7 @@ export function simplifyRatio(a: number, b: number): RatioResult | null {
 
 /** Solve a/b = c/x for x. */
 export function solveRatio(a: number, b: number, c: number): number | null {
-  if (![a, b, c].every((v) => Number.isFinite(v)) || a === 0) return null;
+  if (![a, b, c].every((v) => Number.isFinite(v)) || a === 0 || b === 0 || c === 0) return null;
   const x = (b * c) / a;
   return Number.isFinite(x) ? round6(x) : null;
 }
@@ -519,14 +519,19 @@ export function circleFromCircumference(circumference: number): CircleResult | n
 // ---------------------------------------------------------------- primes / factors
 export const PRIME_LIMIT = 1_000_000_000_000;
 
-export function isPrime(n: number): boolean {
-  if (!isInt(n) || n < 2 || n > PRIME_LIMIT) return false;
+function isPrimeRaw(n: number): boolean {
+  if (!isInt(n) || n < 2) return false;
   if (n === 2 || n === 3) return true;
   if (n % 2 === 0 || n % 3 === 0) return false;
   for (let i = 5; i * i <= n; i += 6) {
     if (n % i === 0 || n % (i + 2) === 0) return false;
   }
   return true;
+}
+
+export function isPrime(n: number): boolean {
+  if (n > PRIME_LIMIT) return false;
+  return isPrimeRaw(n);
 }
 
 export interface PrimeCheckResult {
@@ -548,7 +553,9 @@ export function primeCheck(n: number): PrimeCheckResult | null {
   }
   let next = n + 1;
   if (n < 2) next = 2;
-  while (!isPrime(next)) next++;
+  // Raw check: the next prime above PRIME_LIMIT itself must be findable,
+  // otherwise this loop never ends for n at/near the limit.
+  while (!isPrimeRaw(next)) next++;
   return { value: n, isPrime: isPrime(n), prevPrime: prev, nextPrime: next };
 }
 
