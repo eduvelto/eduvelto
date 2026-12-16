@@ -244,7 +244,7 @@ describe('homepage pillar cards', () => {
     // 5 Dec 2026 redesign (owner-verified Gemini audit): the titles
     // were hardcoded English (<h3>{p.titleEn}</h3>) so /bn showed
     // "Language Academy" etc. Now the locale helper picks titleBn.
-    expect(PAGE_SRC).toContain('<h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>');
+    expect(PAGE_SRC).toContain('<h2>{t({ bn: p.titleBn, en: p.titleEn })}</h2>');
     expect(PAGE_SRC).not.toContain('<h3>{p.titleEn}</h3>');
     const pillars = pillarsBlock();
     for (const titleBn of ['ভাষা একাডেমি', 'ওয়ার্ল্ড ডিকশনারি', 'প্রশ্নপত্র তৈরি', 'যাচাইকৃত উত্তর']) {
@@ -256,8 +256,9 @@ describe('homepage pillar cards', () => {
     // 5 Dec 2026 redesign (owner-verified Gemini audit): all 17
     // games on the homepage buried the study focus. The section
     // now filters by the allow-list; /games keeps everything.
-    expect(PAGE_SRC).toContain("const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', 'map-pin'];");
-    expect(PAGE_SRC).toContain('GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id))');
+    // 16 Dec 2026 PageSpeed: the 4 games come from generated
+    // HOME_GAMES (homeSlim drift test pins the allow-list).
+    expect(PAGE_SRC).toContain('{HOME_GAMES.map((g) => (');
     expect(PAGE_SRC).toContain("bn: 'সব গেম →'");
   });
 

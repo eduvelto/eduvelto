@@ -309,6 +309,13 @@ a {
 a:hover {
   text-decoration: underline;
 }
+/* Inline prose links must not rely on colour alone (PageSpeed a11y,
+   16 Dec 2026). Card/nav links are not inside paragraphs, so their
+   designed no-underline treatment is unchanged. */
+p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* ---- Section heading used on the homepage (replaces inline h2 styles) ---- */
 .ev-section-h2 {

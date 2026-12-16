@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_GUIDES, HOME_NEWS } from '../homeSlim';
+import { HOME_GAMES, HOME_GUIDES, HOME_JOB_GROUPS, HOME_NEWS, HOME_STORE } from '../homeSlim';
+import { jobCategoryGroups } from '../jobProfile';
+import { GAMES } from '../games';
+import { STORE_BDT } from '../storePrices';
+import { storeLandingPathById } from '../storeLandingMeta';
 import { newsSorted } from '../news';
 import { PUBLIC_GUIDE_META } from '../publicGuideMeta';
 
@@ -24,5 +28,29 @@ describe('homeSlim', () => {
         ...(g.category ? { category: g.category } : {}), updatedAt: g.updatedAt,
       }));
     expect(HOME_GUIDES).toEqual(expected);
+  });
+  it('HOME_JOB_GROUPS matches slim jobCategoryGroups', () => {
+    const expected = jobCategoryGroups().map((g) => ({
+      category: { slug: g.category.slug, bn: g.category.bn, en: g.category.en },
+      exams: g.exams.map((d) => ({
+        slug: d.slug, bn: d.bn, en: d.en, orgBn: d.orgBn, orgEn: d.orgEn,
+        stepsBn: d.stepsBn, stepsEn: d.stepsEn, accent: d.accent,
+      })),
+    }));
+    expect(HOME_JOB_GROUPS).toEqual(expected);
+  });
+  it('HOME_GAMES matches the 4 homepage games', () => {
+    const expected = GAMES
+      .filter((g) => ['wordle', 'math-duel', 'sudoku', 'map-pin'].includes(g.id))
+      .map((g) => ({
+        id: g.id, path: g.path, icon: g.icon, nameBn: g.nameBn,
+        nameEn: g.nameEn, descBn: g.descBn, descEn: g.descEn,
+      }));
+    expect(HOME_GAMES).toEqual(expected);
+  });
+  it('HOME_STORE matches landing paths + prices', () => {
+    for (const id of ['p34', 'p32', 'p33'] as const) {
+      expect(HOME_STORE[id]).toEqual({ path: storeLandingPathById(id), price: STORE_BDT[id] });
+    }
   });
 });

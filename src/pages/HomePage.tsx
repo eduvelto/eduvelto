@@ -81,7 +81,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
-import AdSlot from '../components/AdSlot';
+// AdSlot is lazy: ad code must not block first paint (PageSpeed, 16 Dec 2026).
+const AdSlot = lazy(() => import('../components/AdSlot'));
 // Audit fix (5 Dec 2026, slow pages): the ticker pulls TOOLS_META
 // (~489 tool entries) into the main bundle, but it renders only here
 // and below the hero — lazy-load it so the first paint does not wait
@@ -108,16 +109,8 @@ import { CLASS_LEVELS } from '../lib/classLevels';
 import { QPG_PRO_PER_PAPER_BDT } from '../lib/qpgPricing';
 // Perf (12 Dec 2026): slim homepage rows only — full news/guide
 // data (168 KB + 137 KB) stays in lazy routes, out of entry bundle.
-import { HOME_GUIDES, HOME_NEWS } from '../lib/homeSlim';
+import { HOME_GAMES, HOME_GUIDES, HOME_JOB_GROUPS, HOME_NEWS, HOME_STORE } from '../lib/homeSlim';
 import type { PublicGuideCategory } from '../lib/publicGuideMeta';
-import { GAMES } from '../lib/games';
-// Homepage games allow-list (5 Dec 2026 redesign, owner-verified
-// Gemini audit): only these 4 brain games on the homepage —
-// Wordle, Math Duel (গণিতের লড়াই), Sudoku, Map Pin. The full
-// list stays on /games; the hub is untouched.
-const HOMEPAGE_GAME_IDS: readonly string[] = ['wordle', 'math-duel', 'sudoku', 'map-pin'];
-import { STORE_BDT, storeProductById, type StoreProductId } from '../lib/store';
-import { storeLandingPath } from '../lib/storeLanding';
 import '../components/home-redesign.css';
 
 
@@ -561,7 +554,7 @@ const TRIO_TOOLS: { slug: string; icon: string; bn: string; en: string }[] = [
 // three of the 5 written banks (p26–p28, store listing order); short factual
 // names for the homepage cards; prices come from STORE_BDT at render
 // time, never hard-coded here.
-const STORE_NEW: { id: StoreProductId; bn: string; en: string }[] = [
+const STORE_NEW: { id: string; bn: string; en: string }[] = [
   { id: 'p34', bn: 'চলমান নিয়োগ নোট বান্ডল', en: 'Current Recruitment Notes Bundle' },
   { id: 'p32', bn: 'পুলিশ ক্যাডেট SI নোট', en: 'Police Cadet SI Note' },
   { id: 'p33', bn: 'বাংলাদেশ ব্যাংক AD নোট', en: 'Bangladesh Bank AD Note' },
@@ -998,7 +991,7 @@ export default function HomePage() {
     // at /question-maker. The builder itself is NOT embedded here.
     'question-maker': <HomeQuestionMakerPanel />,
     // Job Preparation section — preserved verbatim (Step 5 regrouping).
-    jobs: <JobsSection />,
+    jobs: <JobsSection groups={HOME_JOB_GROUPS} />,
     admissions: (
       <>
         <section className="ev-rd-section" aria-label={t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}>
@@ -1153,7 +1146,7 @@ export default function HomePage() {
         <picture>
           <source
             type="image/webp"
-            srcSet="/hero-campus-800.webp 800w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
+            srcSet="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
             sizes="100vw"
           />
           <img
@@ -1272,7 +1265,7 @@ export default function HomePage() {
                 <span className="ev-rd-hub-icon" aria-hidden="true">
                   {p.icon}
                 </span>
-                <h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>
+                <h2>{t({ bn: p.titleBn, en: p.titleEn })}</h2>
                 <p>{t({ bn: p.descBn, en: p.descEn })}</p>
                 {p.statBn ? <span className="ev-rd-hub-stat">{t({ bn: p.statBn, en: p.statEn })}</span> : null}
               </Link>
@@ -1300,11 +1293,11 @@ export default function HomePage() {
           </p>
           <div className="ev-home-store">
             {STORE_NEW.map((p) => (
-              <Link key={p.id} to={storeLandingPath(storeProductById(p.id))} className="ev-home-store-item">
+              <Link key={p.id} to={HOME_STORE[p.id].path} className="ev-home-store-item">
                 <span className="ev-home-store-new">{t({ bn: 'নতুন', en: 'New' })}</span>
                 <span className="ev-home-store-title">{t({ bn: p.bn, en: p.en })}</span>
                 <span className="ev-home-store-price">
-                  {lang === 'bn' ? `৳${bnNum(STORE_BDT[p.id])}` : `৳${STORE_BDT[p.id]}`}
+                  {lang === 'bn' ? `৳${bnNum(HOME_STORE[p.id].price)}` : `৳${HOME_STORE[p.id].price}`}
                 </span>
                 <span className="ev-home-store-cta">{t({ bn: 'স্টোরে দেখুন →', en: 'See in store →' })}</span>
               </Link>
@@ -1378,7 +1371,11 @@ export default function HomePage() {
               </Link>
             </div>
             <picture style={{ display: 'contents' }}>
-              <source type="image/webp" srcSet="/hero-graduation-960.webp" />
+              <source
+                type="image/webp"
+                srcSet="/hero-graduation-640.webp 640w, /hero-graduation-960.webp 960w"
+                sizes="(max-width: 768px) 100vw, 420px"
+              />
               <img
                 className="ev-home-trio-promo-img"
                 src="/hero-graduation.jpg"
@@ -1454,7 +1451,7 @@ export default function HomePage() {
             <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
           </div>
           <div className="ev-home-games">
-            {GAMES.filter((g) => HOMEPAGE_GAME_IDS.includes(g.id)).map((g) => (
+            {HOME_GAMES.map((g) => (
               <Link key={g.id} to={g.path} className="ev-home-game-item">
                 <span className="ev-home-game-icon" aria-hidden="true">
                   {g.icon}
@@ -1533,7 +1530,9 @@ export default function HomePage() {
         {/* Top banner ad — home only (ads placement plan 22 Nov 2026).
             Renders nothing until AdSense is configured; in preview it
             shows a labelled placeholder. */}
-        <AdSlot placement="top-banner" />
+        <Suspense fallback={null}>
+          <AdSlot placement="top-banner" />
+        </Suspense>
 
         {/* Four section cards — preserved verbatim (21 Nov redesign).
             Sections audit (24 Nov 2026): the WHOLE card is the link —
@@ -1789,13 +1788,22 @@ export default function HomePage() {
           aria-label={t({ bn: 'প্রতিষ্ঠাতার বার্তা', en: "Founder's message" })}
           style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start', padding: 20, marginTop: 24, background: 'var(--card)' }}
         >
-          <img
-            src="/founder-photo.jpg"
-            alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
-            loading="lazy"
-            decoding="async"
-            style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
-          />
+          <picture style={{ display: 'contents' }}>
+            <source
+              type="image/webp"
+              srcSet="/founder-photo-240.webp 240w, /founder-photo-360.webp 360w"
+              sizes="120px"
+            />
+            <img
+              src="/founder-photo.jpg"
+              width={120}
+              height={120}
+              alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
+              loading="lazy"
+              decoding="async"
+              style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
+            />
+          </picture>
           <div style={{ flex: '1 1 320px', minWidth: 260 }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 20 }}>{t({ bn: 'প্রতিষ্ঠাতার বার্তা', en: "Founder's message" })}</h2>
             <p style={{ lineHeight: 1.7, margin: 0 }}>

@@ -12,6 +12,7 @@ import { PageShell } from '../components/PageShell';
 import { Card, LinkButton, Reveal } from '../components/ui';
 import { JobNavButtons } from '../components/JobNavButtons';
 import { CommonPrepCard, JobCategoryGroups, JobNonAffiliationNote } from '../components/JobCards';
+import { jobCategoryGroups } from '../lib/jobProfile';
 import JobModeSwitch from '../components/JobModeSwitch';
 import JobOnboarding from '../components/JobOnboarding';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
@@ -205,7 +206,7 @@ export default function JobsPage() {
           </button>
         ) : null}
       </div>
-      <JobCategoryGroups query={examQuery} />
+      <JobCategoryGroups query={examQuery} groups={jobCategoryGroups()} />
 
       <div style={grid}>
         <CommonPrepCard />

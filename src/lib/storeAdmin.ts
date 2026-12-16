@@ -13,7 +13,7 @@ import {
   type Timestamp,
 } from 'firebase/firestore';
 import { getDownloadURL, ref, type FirebaseStorage } from 'firebase/storage';
-import { storage } from '../firebase';
+import { storage } from '../firebase-storage';
 import { COMPLAINT_TYPE_LABELS, type ComplaintType, type PaymentMethod, type StoreProductId } from './store';
 
 export interface StoreOrderRow {

@@ -1,7 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { loginState } from './lib/loginReturn';
-import { strings } from './i18n/strings';
 import { useAuth } from './lib/auth';
 import {
   adsActive,
@@ -10,7 +9,8 @@ import {
   getBottomNavOffsetPx,
   isPreviewHost,
 } from './lib/adsConfig';
-import AdSlot from './components/AdSlot';
+// AdSlot is lazy: ad code must not block first paint (PageSpeed, 16 Dec 2026).
+const AdSlot = lazy(() => import('./components/AdSlot'));
 import BottomNav from './components/BottomNav';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import HeaderNav from './components/HeaderNav';
@@ -689,8 +689,11 @@ export default function App() {
       {suspended ? (
         <main style={{ maxWidth: 720, margin: '0 auto', padding: '24px 16px', fontFamily: 'system-ui, sans-serif' }}>
           <div style={{ border: '1px solid var(--error)', borderRadius: 8, padding: '20px 16px', background: 'var(--error-bg)' }}>
-            <h1 style={{ marginTop: 0, color: 'var(--error)', fontSize: 24 }}>{t(strings.profile.suspendedTitle)}</h1>
-            <p>{t(strings.profile.suspendedBody)}</p>
+            <h1 style={{ marginTop: 0, color: 'var(--error)', fontSize: 24 }}>{t({ bn: 'অ্যাকাউন্টটি স্থগিত আছে', en: 'This account is suspended' })}</h1>
+            <p>{t({
+                bn: 'অ্যাডমিন আপনার অ্যাকাউন্টটি স্থগিত করেছেন। লগইন কাজ করলেও অ্যাপ ব্যবহার করা যাবে না। সাহায্যের জন্য অ্যাডমিনের সঙ্গে যোগাযোগ করুন।',
+                en: 'An admin has suspended your account. Sign-in still works, but the app cannot be used. Contact an admin for help.',
+              })}</p>
             {profile?.suspendedReason ? (
               <p>
                 <strong>{t({ bn: 'স্থগিতের কারণ', en: 'Reason' })}:</strong> {profile.suspendedReason}
@@ -704,7 +707,7 @@ export default function App() {
               onClick={() => void signOut()}
               style={{ padding: '10px 18px', minHeight: 48, fontSize: 16, borderRadius: 6, border: 'none', background: '#142B3B', color: '#fff', cursor: 'pointer' }}
             >
-              <T bn={strings.nav.logout.bn} en={strings.nav.logout.en} />
+              <T bn="লগআউট" en="Log out" />
             </button>
           </div>
         </main>
@@ -1965,7 +1968,11 @@ export default function App() {
         {isAdminShell ? null : (
           <BottomNav bottomOffsetPx={effectiveBannerReservePx} />
         )}
-        {bannerPlacement && !isAdminShell ? <AdSlot placement={bannerPlacement} onUnfilled={handleBottomBannerUnfilled} onFilled={handleBottomBannerFilled} /> : null}
+        {bannerPlacement && !isAdminShell ? (
+          <Suspense fallback={null}>
+            <AdSlot placement={bannerPlacement} onUnfilled={handleBottomBannerUnfilled} onFilled={handleBottomBannerFilled} />
+          </Suspense>
+        ) : null}
         {/* Cookie consent banner (owner order 28 Nov 2026): first
             visit only, LocalStorage-gated inside the component.
             Hidden on /admin* and /ceo* like the Footer/BottomNav. */}

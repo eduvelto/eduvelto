@@ -63,3 +63,12 @@
 # AI background-remover models (versioned filenames, immutable)
 /models/*
   Cache-Control: public, max-age=31536000, immutable
+# Homepage photography changes rarely; 30 days avoids the short-cache
+# penalty without pinning a same-name file for a year. Rename the file
+# if the picture itself is replaced sooner.
+/hero-campus*.webp
+  Cache-Control: public, max-age=2592000
+/hero-graduation*.webp
+  Cache-Control: public, max-age=2592000
+/founder-photo-*.webp
+  Cache-Control: public, max-age=2592000

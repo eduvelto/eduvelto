@@ -2744,7 +2744,13 @@ async function main() {
     // A failed render yields no helmet tags at all — then keep the
     // shell's static home head rather than shipping a title-less page.
     const headInner = headTags ? stripShellSeo(shellHeadInner) : shellHeadInner;
-    let out = template.slice(0, headStart + '<head>'.length) + headInner + '\n    ' + headTags + '\n  ' + template.slice(headEnd);
+    // Homepage LCP: preload the hero WebP (responsive candidates) so
+    // discovery does not wait for body parsing (PageSpeed, 16 Dec 2026).
+    // Home routes only — other pages must not download the hero.
+    const heroPreload = /^\/(bn|en)\/?$/.test(url)
+      ? '\n    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w" imagesizes="100vw" />'
+      : '';
+    let out = template.slice(0, headStart + '<head>'.length) + headInner + '\n    ' + headTags + heroPreload + '\n  ' + template.slice(headEnd);
     out = out.replace('<html lang="bn">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`);
     const rewritten = rewriteInternalHrefs(appHtml, lang);
     const body = (prependHtml ?? '') + rewritten;

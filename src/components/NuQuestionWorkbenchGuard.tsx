@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { PageShell } from './PageShell';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
-import { canAuthorNuQuestion } from '../lib/nuQuestionFlow';
+import { canAuthorNuQuestion } from '../lib/nuAuthor';
 
 // Route guard for /admin/admissions/questions (NU-7) — Owner,
 // Admin, or a VERIFIED teacher. Deliberately NOT AdminGuard: the

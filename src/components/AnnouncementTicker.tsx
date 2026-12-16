@@ -225,7 +225,15 @@ function SpeakerIcon() {
   );
 }
 
-function TickerItem({ item, lang }: { item: AnnouncementTickerItem; lang: Lang }) {
+function TickerItem({
+  item,
+  lang,
+  duplicate = false,
+}: {
+  item: AnnouncementTickerItem;
+  lang: Lang;
+  duplicate?: boolean;
+}) {
   if (item.kind === 'ayat') {
     // Arabic ONLY (owner 25 Nov 18:01) — no translation, no attribution,
     // and no badge: the Arabic text alone, as the mockup-4 rule requires.
@@ -249,7 +257,11 @@ function TickerItem({ item, lang }: { item: AnnouncementTickerItem; lang: Lang }
       <span className="ev-ticker-badge ev-ticker-badge-tools">TOOLS</span>
     ) : null;
   return (
-    <a className={`ev-ticker-item ev-ticker-item-${item.kind}`} href={item.href}>
+    <a
+      className={`ev-ticker-item ev-ticker-item-${item.kind}`}
+      href={item.href}
+      tabIndex={duplicate ? -1 : undefined}
+    >
       {badge}
       {lang === 'bn' ? item.bn : item.en}
     </a>
@@ -287,7 +299,7 @@ export default function AnnouncementTicker() {
             >
               {ANNOUNCEMENT_TICKER_ITEMS.map((item) => (
                 <span key={item.id} className="ev-ticker-slot">
-                  <TickerItem item={item} lang={lang} />
+                  <TickerItem item={item} lang={lang} duplicate={copy > 0} />
                   <span className="ev-ticker-chevron" aria-hidden="true">
                     ›
                   </span>

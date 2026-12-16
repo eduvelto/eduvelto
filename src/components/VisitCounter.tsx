@@ -7,8 +7,6 @@
 // that do not run the app with a persistent localStorage are never
 // counted.
 import { useEffect } from 'react';
-import { recordDailyVisit } from '../lib/visitCounter';
-import { getCurrentDegradation, shouldSkipNonEssentialWrite } from '../lib/trafficMonitor';
 
 export function VisitCounter() {
   useEffect(() => {
@@ -22,6 +20,10 @@ export function VisitCounter() {
     // with first paint / the tool the visitor came for.
     const run = () => {
       void (async () => {
+        // Counter + traffic-monitor code loads at idle with the write,
+        // not in the entry bundle (PageSpeed, 16 Dec 2026).
+        const [{ recordDailyVisit }, { getCurrentDegradation, shouldSkipNonEssentialWrite }] =
+          await Promise.all([import('../lib/visitCounter'), import('../lib/trafficMonitor')]);
         if (shouldSkipNonEssentialWrite(await getCurrentDegradation())) return;
         await recordDailyVisit();
       })();

@@ -18,7 +18,6 @@ import { useState } from 'react';
 import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../lib/auth';
-import { isValidNewsletterEmail, subscribeNewsletter } from '../lib/newsletter';
 import SupportButton from './SupportModal';
 import './home-redesign.css';
 
@@ -52,6 +51,11 @@ function NewsletterForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // Newsletter Firestore code loads only on submit, not in the
+    // entry bundle every visitor parses (PageSpeed, 16 Dec 2026).
+    const { isValidNewsletterEmail, subscribeNewsletter } = await import(
+      '../lib/newsletter'
+    );
     if (!isValidNewsletterEmail(email)) {
       setError(t({ bn: 'সঠিক ইমেইল ঠিকানা লিখুন।', en: 'Please enter a valid email address.' }));
       setStatus('error');

@@ -1,8 +1,6 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, type Firestore } from 'firebase/firestore';
-import { getStorage, type FirebaseStorage } from 'firebase/storage';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import { firebaseConfig, isFirebaseConfigured } from './firebase-config';
 
 // Single Firebase app instance. If the owner has not pasted the real config
@@ -12,7 +10,6 @@ import { firebaseConfig, isFirebaseConfigured } from './firebase-config';
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
-let storage: FirebaseStorage | null = null;
 
 if (isFirebaseConfigured) {
   app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
@@ -34,15 +31,23 @@ if (isFirebaseConfigured) {
   // in the Firebase console → App Check → Manage debug tokens.
   const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
   const useEmulators = import.meta.env.VITE_USE_FIREBASE_EMULATORS === '1';
-  if (!useEmulators && recaptchaSiteKey) {
+  if (!useEmulators && recaptchaSiteKey && typeof window !== 'undefined') {
     if (import.meta.env.DEV) {
       (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
     }
-    initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
-      isTokenAutoRefreshEnabled: true,
-    });
-  } else if (!useEmulators && typeof console !== 'undefined') {
+    // PageSpeed (16 Dec 2026): App Check is attestation only, so load
+    // its SDK asynchronously instead of parsing it in the entry bundle
+    // on every page. It still initialises immediately after boot.
+    const appForCheck = app;
+    void import('firebase/app-check')
+      .then(({ initializeAppCheck, ReCaptchaV3Provider }) => {
+        initializeAppCheck(appForCheck, {
+          provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+          isTokenAutoRefreshEnabled: true,
+        });
+      })
+      .catch(() => undefined);
+  } else if (!useEmulators && !recaptchaSiteKey && typeof console !== 'undefined') {
     console.warn(
       '[Eduvelto] App Check is OFF: VITE_RECAPTCHA_SITE_KEY is not set. ' +
         'The app still works (Auth + rules enforce access); set the site key to enable attestation.',
@@ -50,12 +55,8 @@ if (isFirebaseConfigured) {
   }
   auth = getAuth(app);
   db = getFirestore(app);
-  // Firebase Storage (29 Nov 2026, Digital Store complaints): buyers
-  // upload ONE payment-proof picture (jpg/png, max 5 MB) with a
-  // complaint. The bucket is eduvelto.firebasestorage.app (see
-  // firebase-config.ts). No emulator is wired for Storage — the
-  // rules are verified by a live upload test after deploy.
-  storage = getStorage(app);
+  // Firebase Storage lives in src/firebase-storage.ts (store complaint
+  // uploads only) so its SDK stays out of the entry bundle.
   // DEV/STAGING ONLY: point the app at the local Firebase emulators so
   // dashboards can be screenshotted and tested without touching the
   // live project. Enabled ONLY by the explicit build flag
@@ -82,5 +83,5 @@ if (isFirebaseConfigured) {
   );
 }
 
-export { app, auth, db, storage, isFirebaseConfigured };
+export { app, auth, db, isFirebaseConfigured };
 export { firebaseConfig };

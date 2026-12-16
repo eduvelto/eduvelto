@@ -17,8 +17,7 @@
 import { Link } from './LangLink';
 import { Reveal } from './ui';
 import { T, useLanguage } from '../i18n/LanguageContext';
-import { type JobExamDef } from '../lib/jobExams';
-import { jobCategoryGroups } from '../lib/jobProfile';
+import type { HomeJobCard, HomeJobGroup } from '../lib/homeSlim';
 
 /** Bangla digits for group numbers on Bangla pages ("১ · BCS ও BPSC");
  *  English pages use Western digits ("1 · BCS & BPSC"). */
@@ -55,12 +54,12 @@ export function JobNonAffiliationNote() {
  * Group headings use the canonical category name with its
  * number ("১ · BCS ও BPSC" in Bangla, "1 · BCS & BPSC" in English).
  */
-export function JobCategoryGroups({ query = '' }: { query?: string }) {
+export function JobCategoryGroups({ query = '', groups: groupsProp }: { query?: string; groups?: HomeJobGroup[] }) {
   const { lang, t } = useLanguage();
   const q = query.trim().toLowerCase();
   // 13 Dec 2026 (Gemini gap audit): hub search — filter exam cards by
   // name (bn/en/full), recruiting body, slug or category name.
-  const groups = jobCategoryGroups()
+  const groups = (groupsProp ?? [])
     .map((g) => ({
       ...g,
       exams: q
@@ -240,7 +239,7 @@ function ExamIcon({ slug }: { slug: string }) {
   }
 }
 
-export function JobCard({ def, delayMs = 0 }: { def: JobExamDef; delayMs?: number }) {
+export function JobCard({ def, delayMs = 0 }: { def: HomeJobCard; delayMs?: number }) {
   const { lang, t } = useLanguage();
   // 28 Nov 2026 (completeness audit): every card says "View
   // structure" only — the old "Coming soon" chip is removed. No
@@ -383,7 +382,7 @@ export function CommonPrepCard({ delayMs = 0 }: { delayMs?: number }) {
  * Step 5: grouped by the 10 categories (same JobCategoryGroups as
  * /jobs), then the common-preparation card.
  */
-export function JobsSection() {
+export function JobsSection({ groups }: { groups: HomeJobGroup[] }) {
   const { t } = useLanguage();
   // auto-fit: the single common-preparation card fills its row (see
   // JobCategoryGroups above — auto-fill left a blank area beside it).
@@ -400,7 +399,7 @@ export function JobsSection() {
       </Reveal>
       <p style={{ color: 'var(--muted-ivory)', margin: '-8px 0 14px', fontSize: 14 }}>
         {t({ bn: 'চাকরির পরীক্ষার প্রস্তুতি — সিলেবাস, MCQ ব্যাংক, মক টেস্ট ও ভাইভা প্রস্তুতি এক জায়গায়।', en: 'Preparation for job exams — syllabus, MCQ bank, mock tests and viva preparation in one place.' })}      </p>
-      <JobCategoryGroups />
+      <JobCategoryGroups groups={groups} />
       <div style={grid}>
         <CommonPrepCard />
       </div>

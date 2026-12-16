@@ -51,6 +51,19 @@ import { NU_CIRCULAR_VERSION } from './nuExamConfig';
 import { isNuGroupSlug, type NuGroupSlug } from './nuProfile';
 import type { UserProfile } from './profile';
 import {
+  canAuthorNuQuestion,
+  canReviewNuQuestion,
+  isNuAdminProfile,
+  isVerifiedTeacherProfile,
+} from './nuAuthor';
+
+export {
+  canAuthorNuQuestion,
+  canReviewNuQuestion,
+  isNuAdminProfile,
+  isVerifiedTeacherProfile,
+};
+import {
   buildNuQuestionBundle,
   buildNuQuestionKeys,
   canTransitionQuestion,
@@ -73,33 +86,6 @@ import {
 // ---------------------------------------------------------------------------
 // Roles (UI-level mirror of the rules helpers)
 // ---------------------------------------------------------------------------
-
-export function isNuAdminProfile(profile: UserProfile | null | undefined): boolean {
-  return profile?.role === 'owner' || profile?.role === 'admin';
-}
-
-/** A teacher counts as verified ONLY while verificationStatus is
- * 'verified' right now — the rules check the same current value
- * (§19.3.2 isVerifiedTeacher). */
-export function isVerifiedTeacherProfile(profile: UserProfile | null | undefined): boolean {
-  return profile?.role === 'teacher' && profile?.verificationStatus === 'verified';
-}
-
-/** Who may write a question: Owner, Admin, or a verified teacher. */
-export function canAuthorNuQuestion(profile: UserProfile | null | undefined): boolean {
-  return isNuAdminProfile(profile) || isVerifiedTeacherProfile(profile);
-}
-
-/** Who may review a question: Owner, Admin, or a verified teacher
- * who is NOT the question's author (§19.6.1 — no self-review). */
-export function canReviewNuQuestion(
-  profile: UserProfile | null | undefined,
-  actorUid: string,
-  authorUid: string,
-): boolean {
-  if (actorUid === authorUid) return false;
-  return isNuAdminProfile(profile) || isVerifiedTeacherProfile(profile);
-}
 
 // ---------------------------------------------------------------------------
 // Errors — short codes the page maps to Bangla messages

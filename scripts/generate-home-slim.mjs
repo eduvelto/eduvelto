@@ -22,18 +22,31 @@ try {
   const entry = join(tmp, 'entry.ts');
   writeFileSync(entry,
     `export { newsSorted } from ${JSON.stringify(join(repoRoot, 'src/lib/news.ts'))};\n` +
-    `export { PUBLIC_GUIDE_META } from ${JSON.stringify(join(repoRoot, 'src/lib/publicGuideMeta.ts'))};\n`);
+    `export { PUBLIC_GUIDE_META } from ${JSON.stringify(join(repoRoot, 'src/lib/publicGuideMeta.ts'))};\n` +
+    `export { jobCategoryGroups } from ${JSON.stringify(join(repoRoot, 'src/lib/jobProfile.ts'))};\n` +
+    `export { GAMES } from ${JSON.stringify(join(repoRoot, 'src/lib/games.ts'))};\n` +
+    `export { STORE_BDT } from ${JSON.stringify(join(repoRoot, 'src/lib/storePrices.ts'))};\n` +
+    `export { storeLandingPathById } from ${JSON.stringify(join(repoRoot, 'src/lib/storeLandingMeta.ts'))};\n`);
   const bundle = join(tmp, 'bundle.mjs');
   execFileSync(join(repoRoot, 'node_modules/.bin/esbuild'),
     [entry, '--bundle', '--format=esm', `--outfile=${bundle}`, '--log-level=error'],
     { stdio: 'inherit' });
-  const { newsSorted, PUBLIC_GUIDE_META } = await import(bundle);
+  const { newsSorted, PUBLIC_GUIDE_META, jobCategoryGroups, GAMES, STORE_BDT, storeLandingPathById } = await import(bundle);
   const news = newsSorted().slice(0, 4);
   const guides = PUBLIC_GUIDE_META
     .filter((g) => g.updatedAt && !Number.isNaN(Date.parse(g.updatedAt)))
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
     .slice(0, 6);
   if (news.length !== 4 || guides.length !== 6) throw new Error('unexpected slim row counts — refusing to emit');
+
+  const jobGroups = jobCategoryGroups().map((g) => ({
+    category: { slug: g.category.slug, bn: g.category.bn, en: g.category.en },
+    exams: g.exams.map((d) => ({ slug: d.slug, bn: d.bn, en: d.en, orgBn: d.orgBn, orgEn: d.orgEn, stepsBn: d.stepsBn, stepsEn: d.stepsEn, accent: d.accent })),
+  }));
+  const homeGames = GAMES.filter((g) => ['wordle', 'math-duel', 'sudoku', 'map-pin'].includes(g.id))
+    .map((g) => ({ id: g.id, path: g.path, icon: g.icon, nameBn: g.nameBn, nameEn: g.nameEn, descBn: g.descBn, descEn: g.descEn }));
+  const homeStore = Object.fromEntries(['p34', 'p32', 'p33'].map((id) => [id, { path: storeLandingPathById(id), price: STORE_BDT[id] }]));
+  if (homeGames.length !== 4 || jobGroups.length === 0) throw new Error('unexpected slim job/game counts — refusing to emit');
 
   const content = `// Eduvelto — homepage SLIM data (GENERATED — DO NOT EDIT).
 // Derived by scripts/generate-home-slim.mjs from lib/news.ts +
@@ -72,6 +85,29 @@ export interface HomeGuideItem {
 export const HOME_GUIDES: HomeGuideItem[] = [
 ${guides.map((g) => `  { slug: ${sq(g.slug)}, path: ${sq(g.path)}, titleBn: ${sq(g.titleBn)}, titleEn: ${sq(g.titleEn)},${g.category ? ` category: ${sq(g.category)},` : ''} updatedAt: ${sq(g.updatedAt)} },`).join('\n')}
 ];
+
+export interface HomeJobCard {
+  slug: string; bn: string; en: string; orgBn: string; orgEn: string;
+  stepsBn: string; stepsEn: string; accent: string;
+  fullBn?: string; fullEn?: string;
+}
+export interface HomeJobGroup {
+  category: { slug: string; bn: string; en: string };
+  exams: HomeJobCard[];
+}
+/** Slim job category groups for the homepage Jobs tab (full job
+ *  catalogue stays in the lazy /jobs routes). */
+export const HOME_JOB_GROUPS: HomeJobGroup[] = ${JSON.stringify(jobGroups, null, 2)};
+
+export interface HomeGame {
+  id: string; path: string; icon: string;
+  nameBn: string; nameEn: string; descBn: string; descEn: string;
+}
+/** The 4 homepage brain games (full registry stays on /games). */
+export const HOME_GAMES: HomeGame[] = ${JSON.stringify(homeGames, null, 2)};
+
+/** Homepage store cards: landing path + price for p34/p32/p33. */
+export const HOME_STORE: Record<string, { path: string; price: number }> = ${JSON.stringify(homeStore, null, 2)};
 `;
   const outPath = join(repoRoot, 'src/lib/homeSlim.ts');
   const existing = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
