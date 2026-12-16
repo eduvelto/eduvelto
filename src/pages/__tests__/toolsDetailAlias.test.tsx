@@ -69,7 +69,7 @@ function renderTool(path: string): string {
 
 describe('tool slug aliases', () => {
   it('pdf-resizer aliases to the canonical pdf-page-resizer slug', () => {
-    expect(TOOL_SLUG_ALIASES).toEqual({ 'pdf-resizer': 'pdf-page-resizer' });
+    expect(TOOL_SLUG_ALIASES).toEqual({ 'pdf-resizer': 'pdf-page-resizer', 'reverse-text-generator': 'reverse-text', 'readability-score-calculator': 'readability-score-checker' });
     expect(resolveToolSlug('pdf-resizer')).toBe('pdf-page-resizer');
   });
 

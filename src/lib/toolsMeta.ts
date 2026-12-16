@@ -7451,6 +7451,8 @@ export function toolBySlug(slug: string): ToolMeta | undefined {
  *  lands on the PDF Resizer (slug pdf-page-resizer). */
 export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'pdf-resizer': 'pdf-page-resizer',
+  'reverse-text-generator': 'reverse-text',
+  'readability-score-calculator': 'readability-score-checker',
 };
 
 /** Resolve an alias to its canonical slug (identity for real slugs). */

@@ -7809,7 +7809,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   },
 'readability-score-checker': {
     bn: {
-      title: `পাঠযোগ্যতা স্কোর পরীক্ষক`,
+      title: `পঠনযোগ্যতা স্কোর পরীক্ষক`,
       intro: `এই টুলটি Flesch সূত্র দিয়ে ইংরেজি লেখা কতটা সহজে পড়া যায় তা মাপে। ফলাফলে Flesch Reading Ease স্কোর, Flesch-Kincaid গ্রেড, শব্দ, বাক্য ও সিলেবল সংখ্যা এবং স্তর দেখায়। লেখায় কমপক্ষে ১০টি শব্দ থাকতে হয়।`,
       howTo: [
         `বড় ঘরে আপনার ইংরেজি লেখাটি পেস্ট করুন।`,
@@ -12982,7 +12982,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `লেখাটি বসান — যেকোনো দৈর্ঘ্য, যেকোনো ভাষা চলবে।`,
         `“কী উল্টাবেন” থেকে বাছুন — অক্ষর, শব্দের ক্রম, প্রতিটি শব্দের অক্ষর, অথবা লাইনের ক্রম।`,
-        `চালান বোতাম চাপুন — উল্টানো লেখা নিচে দেখা যায়। লিখতে লিখতে নিজে থেকে বদলায় না।`,
+        `উল্টানো লেখা নিচে সঙ্গে সঙ্গে দেখা যায় — লিখলেই বা মোড বদলালেই ফল বদলায়।`,
         `ফলাফল কপি করুন অথবা .txt ফাইল হিসেবে ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: অক্ষর মোডে পুরো লেখার অক্ষরের ক্রম উল্টে যায়। শব্দ মোডে শব্দগুলোর ক্রম বদলায়, প্রতিটি শব্দ আস্ত থাকে। প্রতিটি শব্দ মোডে শব্দের ক্রম একই থাকে, ভেতরের অক্ষর উল্টে যায়। লাইন মোডে শেষ লাইন প্রথমে আসে। ফাঁকা জায়গা ও যতিচিহ্ন লেখার সঙ্গেই সরে, মোছা হয় না।`,
@@ -12991,7 +12991,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `উল্টো লেখা আর আয়নার লেখা কি এক?`, a: `ঠিক এক নয় — অক্ষরগুলোর ক্রম বদলায়, কিন্তু প্রতিটি অক্ষর আগের মতোই সোজা থাকে, আয়নার মতো উল্টো মুখ হয় না।` },
         { q: `ইমোজি ভেঙে যাবে কি?`, a: `না, পতাকা বা ত্বকের রঙসহ ইমোজির মতো একাধিক অংশের অক্ষর এক একক হিসেবে উল্টে যায়, তাই ভেঙে যায় না।` },
         { q: `ডান-থেকে-বাম লেখায় (যেমন আরবি) কি কাজ করে?`, a: `হ্যাঁ — সংরক্ষিত অক্ষরের ক্রমটাই উল্টে যায়, তবে ফলাফল কীভাবে দেখাবে তা আপনার অ্যাপের ওপর নির্ভর করে।` },
-        { q: `লিখতে লিখতেই কি ফল বদলায়?`, a: `না, মোড বেছে চালান বোতাম চাপতে হয়। তারপর ফলাফল কপি বা ডাউনলোড করা যায়।` },
+        { q: `লিখতে লিখতেই কি ফল বদলায়?`, a: `হ্যাঁ, লেখা বা মোড বদলালেই ফল সঙ্গে সঙ্গে বদলায়। তারপর কপি বা ডাউনলোড করা যায়।` },
       ],
     },
     en: {
@@ -13000,7 +13000,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Paste your text — any length, any language.`,
         `Under “What to reverse”, choose characters, word order, the letters in each word, or line order.`,
-        `Press the run button — the reversed text appears below. It does not update as you type.`,
+        `The reversed text appears below and updates as you type or change mode.`,
         `Copy the result, or download it as a .txt file.`,
       ],
       formula: `Rule: characters mode reverses the order of every character in the whole text. Words mode reverses the order of the words, each word kept whole. Each-word mode keeps the word order and reverses the letters inside each word. Lines mode puts the last line first. Spaces and punctuation move along with the text; they are never removed.`,
@@ -13009,7 +13009,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is reversed text the same as mirror writing?`, a: `Not quite. The order of the characters changes, but each letter still faces the normal way, not mirrored.` },
         { q: `Will emoji break apart?`, a: `No. Characters made of several parts, such as flags and skin-tone emoji, are reversed as one unit, so they stay whole.` },
         { q: `Does it work with right-to-left scripts, such as Arabic?`, a: `Yes, it reverses the stored order of the characters, though how the result displays depends on your app.` },
-        { q: `Does the result update as I type?`, a: `No. Choose a mode and press the run button, then copy or download the result.` },
+        { q: `Does the result update as I type?`, a: `Yes. It updates as you type or change mode, then you can copy or download it.` },
       ],
     },
   },
