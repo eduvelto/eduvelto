@@ -33,7 +33,7 @@ const inputStyle: CSSProperties = {
   padding: '0 12px',
   borderRadius: 10,
   border: '1px solid var(--line)',
-  background: '#ffffff',
+  background: 'var(--surface)',
   color: 'var(--heading)',
   fontSize: 15,
   boxSizing: 'border-box',

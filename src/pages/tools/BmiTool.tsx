@@ -192,7 +192,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
           <input
             id="bmi-weight"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.1"
             inputMode="decimal"
@@ -231,7 +231,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
                 <input
                   id="bmi-height-feet"
                   style={inputStyle}
-                  type="number"
+                  type="text"
                   min="0"
                   step="1"
                   inputMode="numeric"
@@ -247,7 +247,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
                 <input
                   id="bmi-height-inches"
                   style={inputStyle}
-                  type="number"
+                  type="text"
                   min="0"
                   max="11"
                   step="1"
@@ -262,7 +262,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
             <input
               id="bmi-height"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.1"
               inputMode="decimal"
@@ -279,7 +279,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
           <input
             id="bmi-target"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.1"
             inputMode="decimal"
@@ -377,6 +377,15 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
               {t({ bn: 'নারী', en: 'Female' })}
             </button>
           </div>
+          {!ideal.formulasApplicable ? (
+            <p style={{ margin: '0 0 10px', fontSize: 14, color: 'var(--muted)' }}>
+              {t({
+                bn: 'Devine/Robinson/Miller/Hamwi সূত্রগুলো ৫ ফুট (১৫২.৪ সেমি) বা তার বেশি উচ্চতার জন্য তৈরি — এই উচ্চতায় সেগুলো দেখানো হচ্ছে না। নিচের স্বাস্থ্যকর পরিসরটি ব্যবহার করুন।',
+                en: 'The Devine/Robinson/Miller/Hamwi formulas are defined for heights of 5 ft (152.4 cm) and above, so they are not shown at this height. Use the healthy range below.',
+              })}
+            </p>
+          ) : null}
+          {ideal.formulasApplicable ? (
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'Devine', en: 'Devine' })}</p>
@@ -395,6 +404,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
               <p style={tileValueStyle}>{fmtNum(ideal.hamwiKg, 1)} {t({ bn: 'কেজি', en: 'kg' })}</p>
             </div>
           </div>
+          ) : null}
           <p style={{ margin: '10px 0 0', fontSize: 15 }}>
             {t({
               bn: `স্বাস্থ্যকর পরিসর (BMI ১৮.৫–২৪.৯): ${fmtNum(ideal.healthyRangeKg.min, 1)}–${fmtNum(ideal.healthyRangeKg.max, 1)} কেজি।`,

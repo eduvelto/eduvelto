@@ -140,7 +140,7 @@ interface LineImage {
  * points. Browser-only: throws a clear error without a DOM/canvas.
  * The canvas is 1.5x the font size tall, matching the PDF line height.
  */
-export function renderLineImage(line: string, fontSizePt: number): LineImage {
+export function renderLineImage(line: string, fontSizePt: number, color = '#000000'): LineImage {
   if (typeof document === 'undefined') {
     throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
   }
@@ -157,7 +157,7 @@ export function renderLineImage(line: string, fontSizePt: number): LineImage {
   canvas.height = Math.max(1, heightPx);
   // Resizing resets the context state — set the font again.
   ctx.font = `${fontPx}px ${CANVAS_FONT_FAMILY}`;
-  ctx.fillStyle = '#000000';
+  ctx.fillStyle = color;
   ctx.textBaseline = 'top';
   ctx.fillText(line, 0, 0);
   return {
@@ -480,7 +480,18 @@ export async function buildImagesPdf(
     if (i > 0) {
       doc.addPage([page.pageW, page.pageH], page.pageW > page.pageH ? 'landscape' : 'portrait');
     }
-    const format = img.dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+    // Never declare other bytes (e.g. WebP renamed .jpg) as JPEG —
+    // that embeds a corrupt image. Only real PNG/JPEG data URLs embed.
+    const format = img.dataUrl.startsWith('data:image/png')
+      ? 'PNG'
+      : img.dataUrl.startsWith('data:image/jpeg') || img.dataUrl.startsWith('data:image/jpg')
+        ? 'JPEG'
+        : null;
+    if (format === null) {
+      throw new Error(
+        'One image is not really a JPG or PNG file (its contents are a different format) — convert it to JPG or PNG first',
+      );
+    }
     doc.addImage(img.dataUrl, format, page.x, page.y, page.w, page.h);
   });
   const out = doc.output('arraybuffer');

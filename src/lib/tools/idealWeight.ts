@@ -18,6 +18,12 @@ export interface IdealWeightResult {
   toBmi25Kg: number | null;
   /** kg to lose/gain to reach BMI 22 (mid-healthy); null when no current weight. */
   toBmi22Kg: number | null;
+  /**
+   * The four formulas are defined from 5 ft (152.4 cm) upward; below
+   * that they extrapolate to impossible (even negative) weights, so
+   * the UI must hide them and show only the healthy BMI range.
+   */
+  formulasApplicable: boolean;
 }
 
 function round1(n: number): number {
@@ -55,6 +61,7 @@ export function idealWeight(input: IdealWeightInput): IdealWeightResult {
     return round1(input.currentWeightKg - targetBmi * heightM * heightM);
   };
   return {
+    formulasApplicable: heightCm >= 152.4,
     healthyRangeKg,
     devineKg,
     robinsonKg,

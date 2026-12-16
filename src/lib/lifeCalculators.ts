@@ -21,6 +21,8 @@ export function calculateEmi(
 ): EmiResult | null {
   if (!Number.isFinite(principal) || !Number.isFinite(annualRatePercent) || !Number.isFinite(tenureMonths)) return null;
   if (principal <= 0 || tenureMonths <= 0 || annualRatePercent < 0) return null;
+  // Whole months only — 12.6 must not be silently treated as 13.
+  if (!Number.isInteger(tenureMonths)) return null;
   if (tenureMonths > 600) return null; // 50 years is the sane cap
   const monthlyRate = annualRatePercent / 100 / 12;
   let emi: number;

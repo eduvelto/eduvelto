@@ -62,13 +62,15 @@ export function IncomeTaxTool() {
   const [rate3, setRate3] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[2].ratePercent));
   const [rate4, setRate4] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[3].ratePercent));
   const [rate5, setRate5] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[4].ratePercent));
+  const [limit6, setLimit6] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[5].upTo));
   const [rate6, setRate6] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[5].ratePercent));
+  const [rate7, setRate7] = useState(String(DEFAULT_BD_TAX_SLABS_2025_26[6].ratePercent));
   const { copied, copyText } = useCopyText();
 
   const incomeV = parseAmount(income);
-  const limits = [parseAmount(taxFree), parseAmount(limit2), parseAmount(limit3), parseAmount(limit4), parseAmount(limit5)];
-  const rates = [parseAmount(rate2), parseAmount(rate3), parseAmount(rate4), parseAmount(rate5), parseAmount(rate6)];
-  const slabRaws = [taxFree, limit2, limit3, limit4, limit5, rate2, rate3, rate4, rate5, rate6];
+  const limits = [parseAmount(taxFree), parseAmount(limit2), parseAmount(limit3), parseAmount(limit4), parseAmount(limit5), parseAmount(limit6)];
+  const rates = [parseAmount(rate2), parseAmount(rate3), parseAmount(rate4), parseAmount(rate5), parseAmount(rate6), parseAmount(rate7)];
+  const slabRaws = [taxFree, limit2, limit3, limit4, limit5, limit6, rate2, rate3, rate4, rate5, rate6, rate7];
   const slabVals = [...limits, ...rates];
   const limitsAscending =
     limits.every((v) => v !== null && v > 0) &&
@@ -90,7 +92,8 @@ export function IncomeTaxTool() {
           { upTo: limits[2], ratePercent: rates[1] as number },
           { upTo: limits[3], ratePercent: rates[2] as number },
           { upTo: limits[4], ratePercent: rates[3] as number },
-          { upTo: null, ratePercent: rates[4] as number },
+          { upTo: limits[5], ratePercent: rates[4] as number },
+          { upTo: null, ratePercent: rates[5] as number },
         ]
       : null;
 
@@ -185,6 +188,7 @@ export function IncomeTaxTool() {
             { limit: limit3, setLimit: setLimit3, rate: rate3, setRate: setRate3, label: '3' },
             { limit: limit4, setLimit: setLimit4, rate: rate4, setRate: setRate4, label: '4' },
             { limit: limit5, setLimit: setLimit5, rate: rate5, setRate: setRate5, label: '5' },
+            { limit: limit6, setLimit: setLimit6, rate: rate6, setRate: setRate6, label: '6' },
           ].map((row) => (
             <tr key={row.label}>
               <td style={cellStyle}>
@@ -228,8 +232,8 @@ export function IncomeTaxTool() {
                 step="0.01"
                 inputMode="decimal"
                 aria-label={t({ bn: 'সর্বোচ্চ ধাপের হার', en: 'Top slab rate' })}
-                value={rate6}
-                onChange={(e) => setRate6(e.target.value)}
+                value={rate7}
+                onChange={(e) => setRate7(e.target.value)}
               />
             </td>
           </tr>

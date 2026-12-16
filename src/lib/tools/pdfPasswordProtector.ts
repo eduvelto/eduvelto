@@ -92,6 +92,15 @@ export function isPdfFile(file: Blob, name?: string): boolean {
   );
 }
 
+/** PDF (AES-256 SASLprep) passwords are capped at 127 UTF-8 bytes:
+ *  qpdf silently truncates longer ones, producing a file the full
+ *  password cannot open. Bangla characters are 3 bytes each. */
+export const PDF_PROTECT_MAX_PASSWORD_BYTES = 127;
+
+export function passwordByteLength(password: string): number {
+  return new TextEncoder().encode(password).length;
+}
+
 export function validateProtectOptions(userPassword: string, ownerPassword: string): void {
   if (typeof userPassword !== 'string' || userPassword.length < PDF_PROTECT_MIN_PASSWORD) {
     throw new Error(`Password must be at least ${PDF_PROTECT_MIN_PASSWORD} characters`);
@@ -101,6 +110,20 @@ export function validateProtectOptions(userPassword: string, ownerPassword: stri
   }
   if (ownerPassword.length > 0 && ownerPassword.length < PDF_PROTECT_MIN_PASSWORD) {
     throw new Error(`Owner password must be at least ${PDF_PROTECT_MIN_PASSWORD} characters`);
+  }
+  for (const [label, password] of [
+    ['Password', userPassword],
+    ['Owner password', ownerPassword],
+  ] as const) {
+    if (password.length === 0) continue;
+    if (passwordByteLength(password) > PDF_PROTECT_MAX_PASSWORD_BYTES) {
+      throw new Error(
+        `${label} is too long: at most ${PDF_PROTECT_MAX_PASSWORD_BYTES} bytes (about 127 English characters or 42 Bangla characters) — a longer password would make a file that cannot be opened`,
+      );
+    }
+    if (password.startsWith('-')) {
+      throw new Error(`${label} must not start with "-" — please choose a different password`);
+    }
   }
 }
 

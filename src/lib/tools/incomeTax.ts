@@ -33,7 +33,12 @@ export interface TaxSlab {
  * Default slabs (STARTING VALUES ONLY — editable in the UI).
  * General individual taxpayer: first ৳350,000 tax-free, then 5% up
  * to ৳450,000, 10% up to ৳850,000, 15% up to ৳1,350,000, 20% up to
- * ৳1,850,000, 25% above. Different categories (women, senior
+ * ৳1,850,000, 25% on the next ৳2,000,000 (up to ৳3,850,000), and
+ * 30% on the remainder. This is the ONE slab table for the site:
+ * the salary-net-pay spec imports it too, so the two tools cannot
+ * drift apart (they disagreed above ৳38.5 lakh before 17 Dec 2026
+ * because this table was missing the 30% top slab).
+ * Different categories (women, senior
  * citizens, third gender, persons with disabilities, gazetted
  * freedom fighters) have different tax-free limits — the UI's
  * editable first slab covers that.
@@ -44,7 +49,8 @@ export const DEFAULT_BD_TAX_SLABS_2025_26: TaxSlab[] = [
   { upTo: 850000, ratePercent: 10 },
   { upTo: 1350000, ratePercent: 15 },
   { upTo: 1850000, ratePercent: 20 },
-  { upTo: null, ratePercent: 25 },
+  { upTo: 3850000, ratePercent: 25 },
+  { upTo: null, ratePercent: 30 },
 ];
 
 export interface IncomeTaxInput {

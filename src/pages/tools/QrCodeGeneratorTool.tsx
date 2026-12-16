@@ -1,11 +1,11 @@
 // Eduvelto — QR Code Generator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: buildQrPayload() + generateQrDataUrl()/generateQrSvg() in src/lib/tools/qrBarcode.ts; qrcode loads via dynamic import() only. 100% in-browser; nothing is uploaded.
+// Engine: buildQrPayload() + generateQrDataUrl()/generateQrSvg() in src/lib/tools/qrBarcode.ts; qrcode loads via dynamic import() only.
 import { useRef, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {ToolHero, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { buildQrPayload, checkQrLength, qrContrastOk, type QrContentKind, type QrErrorCorrection } from '../../lib/tools/qrBarcode';
+import { buildQrPayload, checkQrLength, qrContrastOk, qrRenderKey, currentQrDataUrl, type QrContentKind, type QrErrorCorrection } from '../../lib/tools/qrBarcode';
 import { generateQrDataUrl, generateQrSvg } from '../../lib/tools/qrBarcode';
 
 
@@ -54,7 +54,7 @@ export function QrCodeGeneratorTool() {
   const [level, setLevel] = useState<QrErrorCorrection>('M');
   const [dark, setDark] = useState('#000000');
   const [light, setLight] = useState('#ffffff');
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
+  const [storedQr, setStoredQr] = useState<{ key: string; url: string } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,23 +66,29 @@ export function QrCodeGeneratorTool() {
     }
   }, [kind, text, ssid, wifiPass, encryption, phone, message, email, subject, name]);
 
+  // The displayed/downloadable QR must match the CURRENT payload and
+  // options. Keying the stored image makes any edit invalidate the
+  // old QR at once (including during the debounce and after errors).
+  const renderKey = payload === null ? '' : qrRenderKey(payload, size, level, dark, light);
+  const dataUrl = currentQrDataUrl(storedQr, renderKey);
+
   useEffect(() => {
-    if (payload === null) { setDataUrl(null); setError(null); return; }
+    if (payload === null) { setStoredQr(null); setError(null); return; }
     let cancelled = false;
     const id = window.setTimeout(() => {
       try {
         checkQrLength(payload, level);
         void generateQrDataUrl(payload, { sizePx: size, errorCorrection: level, darkColor: dark, lightColor: light }).then((url) => {
-          if (!cancelled) { setDataUrl(url); setError(null); }
+          if (!cancelled) { setStoredQr({ key: renderKey, url }); setError(null); }
         }).catch((e: unknown) => {
-          if (!cancelled) setError(e instanceof Error ? e.message : 'Could not draw the QR code');
+          if (!cancelled) { setStoredQr(null); setError(e instanceof Error ? e.message : 'Could not draw the QR code'); }
         });
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : 'Could not draw the QR code');
+        if (!cancelled) { setStoredQr(null); setError(e instanceof Error ? e.message : 'Could not draw the QR code'); }
       }
     }, 300);
     return () => { cancelled = true; window.clearTimeout(id); };
-  }, [payload, size, level, dark, light]);
+  }, [payload, size, level, dark, light, renderKey]);
 
   const contrastOk = qrContrastOk(dark, light);
 

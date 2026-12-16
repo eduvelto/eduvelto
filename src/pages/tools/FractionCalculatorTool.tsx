@@ -80,7 +80,7 @@ export function FractionCalculatorTool() {
           <ButtonRow><CopyButton text={`${aNum}/${aDen} ${OP_SYMBOL[op]} ${bNum}/${bDen} = ${result.text} (${result.decimal})`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক পূর্ণসংখ্যা দিন — হর ০ হতে পারবে না, আর ভাগের ক্ষেত্রে দ্বিতীয় ভগ্নাংশের লবও ০ হতে পারবে না।', en: 'Enter whole numbers — denominators cannot be 0, and for division the second numerator cannot be 0 either.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক পূর্ণসংখ্যা দিন — হর ০ হতে পারবে না, ভাগের ক্ষেত্রে দ্বিতীয় ভগ্নাংশের লবও ০ হতে পারবে না, আর সংখ্যা খুব বড় হলে ফল ঠিকভাবে দেখানো যায় না।', en: 'Enter whole numbers — denominators cannot be 0, for division the second numerator cannot be 0 either, and very large numbers cannot be shown exactly.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'ফলাফল সর্বদা সবচেয়ে ছোট আকারে সরল করা হয়। যেমন ২/৪ লিখলে ফলাফলে ১/২ দেখাবে।', en: 'The result is always simplified to lowest terms. For example 2/4 is shown as 1/2.' })}</p>
     </section>

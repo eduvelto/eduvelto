@@ -91,6 +91,9 @@ export const IMAGE_RESIZE_PRESETS = {
 
 export type ImageResizePresetName = keyof typeof IMAGE_RESIZE_PRESETS;
 
+/** Largest output side the resizer will make (matches the UI max). */
+export const MAX_RESIZE_PX = 8000;
+
 /**
  * Target dimensions for a resize. Pure.
  *
@@ -113,11 +116,11 @@ export function computeResizeDimensions(
     throw new Error(`Image dimensions must be positive numbers, got ${sourceWidth}x${sourceHeight}`);
   }
   const { width, height, lockAspectRatio = false, dontEnlarge = false } = options;
-  if (width !== undefined && (!Number.isFinite(width) || width <= 0)) {
-    throw new Error(`width must be a positive number, got ${width}`);
+  if (width !== undefined && (!Number.isFinite(width) || width < 1 || width > MAX_RESIZE_PX)) {
+    throw new Error(`width must be between 1 and ${MAX_RESIZE_PX} pixels, got ${width}`);
   }
-  if (height !== undefined && (!Number.isFinite(height) || height <= 0)) {
-    throw new Error(`height must be a positive number, got ${height}`);
+  if (height !== undefined && (!Number.isFinite(height) || height < 1 || height > MAX_RESIZE_PX)) {
+    throw new Error(`height must be between 1 and ${MAX_RESIZE_PX} pixels, got ${height}`);
   }
   if (width === undefined && height === undefined) {
     throw new Error('resize needs a target width, a target height, or both');
@@ -148,6 +151,12 @@ export function computeResizeDimensions(
       height: Math.min(result.height, sourceHeight),
     };
   }
+  // A very wide/short source can round the other side to 0 px
+  // (10000x1 -> width 10 gives height 0); a 0-px canvas cannot encode.
+  result = {
+    width: Math.max(1, Math.min(MAX_RESIZE_PX, result.width)),
+    height: Math.max(1, Math.min(MAX_RESIZE_PX, result.height)),
+  };
   return result;
 }
 

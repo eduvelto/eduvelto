@@ -18,7 +18,13 @@
  * @param pageCount total pages in the PDF (for bounds checking).
  * @throws on empty/invalid syntax or a page number outside 1..pageCount.
  */
+/** Normalise Bangla digits (০-৯) to ASCII so "১,৩-৫" parses like "1,3-5". */
+export function normalizeBanglaDigits(text: string): string {
+  return text.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+}
+
 export function parsePageSelection(selection: string, pageCount: number): number[] {
+  if (typeof selection === 'string') selection = normalizeBanglaDigits(selection);
   if (typeof selection !== 'string' || selection.trim() === '') {
     throw new Error('Page selection must not be empty (e.g. "1,3-5")');
   }
@@ -152,6 +158,7 @@ export function groupPagesEveryPage(pageCount: number): number[][] {
  * rules apply (duplicates removed, order kept).
  */
 export function parseSplitGroups(input: string, pageCount: number): number[][] {
+  if (typeof input === 'string') input = normalizeBanglaDigits(input);
   if (typeof input !== 'string' || input.trim() === '') {
     throw new Error('Page ranges must not be empty (e.g. "1-3; 4-6")');
   }
@@ -191,6 +198,22 @@ export function splitFileName(baseName: string, pages: number[]): string {
   const first = pages[0];
   const last = pages[pages.length - 1];
   return first === last ? `${safe}-p${first}.pdf` : `${safe}-p${first}-${last}.pdf`;
+}
+
+/**
+ * Unique output names for several split groups. Groups [1,3] and
+ * [1,2,3] both name to "base-p1-3.pdf" (first–last only); without
+ * de-duplication a ZIP silently keeps only one of them. Later
+ * duplicates get a "-2", "-3", … suffix before ".pdf".
+ */
+export function uniqueSplitFileNames(baseName: string, groups: number[][]): string[] {
+  const seen = new Map<string, number>();
+  return groups.map((pages) => {
+    const name = splitFileName(baseName, pages);
+    const count = (seen.get(name) ?? 0) + 1;
+    seen.set(name, count);
+    return count === 1 ? name : name.replace(/\.pdf$/i, `-${count}.pdf`);
+  });
 }
 
 /**

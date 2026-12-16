@@ -60,14 +60,29 @@ export function computeMergeLayout(
   if (!Number.isFinite(signatureWidthPct) || signatureWidthPct < 10 || signatureWidthPct > 100) {
     throw new Error(`Signature width must be between 10% and 100% of the photo width, got ${signatureWidthPct}`);
   }
-  const sigW = Math.round((photoWidth * signatureWidthPct) / 100);
-  const sigH = Math.max(1, Math.round((sigHeight * sigW) / sigWidth));
+  let sigW = Math.round((photoWidth * signatureWidthPct) / 100);
+  let sigH = Math.max(1, Math.round((sigHeight * sigW) / sigWidth));
   if (arrangement === 'overlay-bottom-right') {
-    const pad = 12;
+    // Keep the whole signature inside the photo: a tall signature at
+    // 100% width used to land mostly off-canvas (y = -2712 on a
+    // 300x300 photo). Scale down (aspect kept) to fit within padding.
+    const pad = Math.min(12, Math.floor(Math.min(photoWidth, photoHeight) / 4));
+    const maxW = Math.max(1, photoWidth - 2 * pad);
+    const maxH = Math.max(1, photoHeight - 2 * pad);
+    if (sigW > maxW || sigH > maxH) {
+      const scale = Math.min(maxW / sigW, maxH / sigH);
+      sigW = Math.max(1, Math.floor(sigW * scale));
+      sigH = Math.max(1, Math.floor(sigH * scale));
+    }
     return {
       canvas: { width: photoWidth, height: photoHeight },
       photo: { x: 0, y: 0, w: photoWidth, h: photoHeight },
-      signature: { x: photoWidth - sigW - pad, y: photoHeight - sigH - pad, w: sigW, h: sigH },
+      signature: {
+        x: Math.max(pad, photoWidth - sigW - pad),
+        y: Math.max(pad, photoHeight - sigH - pad),
+        w: sigW,
+        h: sigH,
+      },
     };
   }
   return {

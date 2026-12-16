@@ -73,8 +73,8 @@ export function JpgToPdfTool() {
       const blob = await buildImagesPdf(images);
       setResultBytes(blob.size);
       setResultUrl(URL.createObjectURL(blob));
-    } catch {
-      setError('failed');
+    } catch (e) {
+      setError(e instanceof Error && e.message.includes('not really') ? 'not-really-jpg' : 'failed');
     } finally {
       setBusy(false);
     }
@@ -120,6 +120,7 @@ export function JpgToPdfTool() {
           {error === 'not-jpg' ? t({ bn: 'শুধু JPG ছবি চলবে — .jpg বা .jpeg ফাইল বাছুন।', en: 'Only JPG images work — choose .jpg or .jpeg files.' })
             : error === 'too-big' ? t({ bn: 'একটি ছবি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One image is over 10 MB — choose a smaller image.' })
             : error === 'unreadable' ? t({ bn: 'একটি ছবি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'One image could not be read — it may be corrupt or unsupported.' })
+            : error === 'not-really-jpg' ? t({ bn: 'একটি ছবি আসলে JPG নয় — ভেতরে অন্য ধরনের ছবি (যেমন WebP) আছে। আগে ছবিটিকে JPG-তে রূপান্তর করে আবার চেষ্টা করুন।', en: 'One image is not really a JPG — inside it is a different format (such as WebP). Convert it to JPG first, then try again.' })
             : t({ bn: 'পিডিএফ বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the PDF — please try again.' })}
         </p>
       ) : null}

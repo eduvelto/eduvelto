@@ -81,6 +81,31 @@ export function checkQrLength(payload: string, level: QrErrorCorrection): void {
   }
 }
 
+/** Identity of one QR render: payload + every option that changes the image. */
+export function qrRenderKey(
+  payload: string,
+  sizePx: number,
+  level: QrErrorCorrection,
+  darkColor: string,
+  lightColor: string,
+): string {
+  return JSON.stringify([payload, sizePx, level, darkColor, lightColor]);
+}
+
+/**
+ * The stored QR image is only current when it was rendered for the
+ * exact current key. Any payload/option change (or a render error,
+ * which stores nothing new) therefore invalidates the old QR and its
+ * download immediately — a stale QR can never be downloaded under
+ * new text.
+ */
+export function currentQrDataUrl(
+  stored: { key: string; url: string } | null,
+  currentKey: string,
+): string | null {
+  return stored !== null && stored.key === currentKey ? stored.url : null;
+}
+
 /** Contrast guard: warn when dark/light colours are too close to scan reliably. */
 export function qrContrastOk(dark: string, light: string): boolean {
   const lum = (hex: string): number => {

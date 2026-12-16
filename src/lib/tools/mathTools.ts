@@ -3,6 +3,7 @@
 // Every function returns null on invalid user input — never throws.
 // Limits are honest: they exist where a plain double would overflow
 // or a loop would run too long, and the UI states them.
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export function gcd(a: number, b: number): number {
   let x = Math.abs(a);
@@ -22,7 +23,7 @@ export function lcmTwo(a: number, b: number): number {
 
 /** Parse a pasted list of numbers (commas, spaces or new lines). */
 export function parseNumberList(text: string): number[] | null {
-  const parts = text.split(/[\s,;]+/).filter((p) => p.length > 0);
+  const parts = normalizeBanglaDigits(text).split(/[\s,;]+/).filter((p) => p.length > 0);
   if (parts.length === 0) return null;
   const nums: number[] = [];
   for (const p of parts) {
@@ -51,40 +52,76 @@ export interface FractionResult {
   decimal: number;
 }
 
-function simplifyFraction(num: number, den: number): FractionResult | null {
-  if (!isInt(num) || !isInt(den) || den === 0) return null;
-  if (num === 0) return { num: 0, den: 1, text: '0', decimal: 0 };
-  const g = gcd(num, den);
+function gcdBig(a: bigint, b: bigint): bigint {
+  let x = a < 0n ? -a : a;
+  let y = b < 0n ? -b : b;
+  while (y !== 0n) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x;
+}
+
+/**
+ * Simplify with exact BigInt arithmetic: products of large inputs
+ * overflow a double past 2^53 and used to simplify to a silently
+ * wrong fraction. If the exact simplified numerator/denominator
+ * still exceeds the safe-integer range, return null (honest error)
+ * rather than a wrong answer.
+ */
+function simplifyFraction(num: bigint, den: bigint): FractionResult | null {
+  if (den === 0n) return null;
+  if (num === 0n) return { num: 0, den: 1, text: '0', decimal: 0 };
+  const g = gcdBig(num, den);
   let n = num / g;
   let d = den / g;
-  if (d < 0) {
+  if (d < 0n) {
     n = -n;
     d = -d;
   }
-  const whole = Math.trunc(n / d);
-  const rem = Math.abs(n % d);
-  const text = d === 1 ? `${n}` : whole !== 0 ? `${whole} ${rem}/${d}` : `${n}/${d}`;
-  return { num: n, den: d, text, decimal: round6(n / d) };
+  const maxSafe = BigInt(Number.MAX_SAFE_INTEGER);
+  if (n > maxSafe || n < -maxSafe || d > maxSafe) return null;
+  const nNum = Number(n);
+  const dNum = Number(d);
+  const whole = Math.trunc(nNum / dNum);
+  const rem = Math.abs(nNum % dNum);
+  const text = dNum === 1 ? `${nNum}` : whole !== 0 ? `${whole} ${rem}/${dNum}` : `${nNum}/${dNum}`;
+  // 6-dp decimal, but never display a non-zero value as 0
+  // (1/3000000 falls back to significant digits).
+  const rawDecimal = nNum / dNum;
+  const rounded = round6(rawDecimal);
+  const decimal = rounded === 0 && rawDecimal !== 0 ? Number(rawDecimal.toPrecision(4)) : rounded;
+  return { num: nNum, den: dNum, text, decimal };
+}
+
+function toBigIntExact(n: number): bigint | null {
+  return isInt(n) && Math.abs(n) <= Number.MAX_SAFE_INTEGER ? BigInt(n) : null;
 }
 
 export function fractionAdd(aNum: number, aDen: number, bNum: number, bDen: number): FractionResult | null {
-  if (!isInt(aNum) || !isInt(aDen) || !isInt(bNum) || !isInt(bDen) || aDen === 0 || bDen === 0) return null;
-  return simplifyFraction(aNum * bDen + bNum * aDen, aDen * bDen);
+  const [an, ad, bn, bd] = [aNum, aDen, bNum, bDen].map(toBigIntExact);
+  if (an === null || ad === null || bn === null || bd === null || ad === 0n || bd === 0n) return null;
+  return simplifyFraction(an * bd + bn * ad, ad * bd);
 }
 
 export function fractionSubtract(aNum: number, aDen: number, bNum: number, bDen: number): FractionResult | null {
-  if (!isInt(aNum) || !isInt(aDen) || !isInt(bNum) || !isInt(bDen) || aDen === 0 || bDen === 0) return null;
-  return simplifyFraction(aNum * bDen - bNum * aDen, aDen * bDen);
+  const [an, ad, bn, bd] = [aNum, aDen, bNum, bDen].map(toBigIntExact);
+  if (an === null || ad === null || bn === null || bd === null || ad === 0n || bd === 0n) return null;
+  return simplifyFraction(an * bd - bn * ad, ad * bd);
 }
 
 export function fractionMultiply(aNum: number, aDen: number, bNum: number, bDen: number): FractionResult | null {
-  if (!isInt(aNum) || !isInt(aDen) || !isInt(bNum) || !isInt(bDen) || aDen === 0 || bDen === 0) return null;
-  return simplifyFraction(aNum * bNum, aDen * bDen);
+  const [an, ad, bn, bd] = [aNum, aDen, bNum, bDen].map(toBigIntExact);
+  if (an === null || ad === null || bn === null || bd === null || ad === 0n || bd === 0n) return null;
+  return simplifyFraction(an * bn, ad * bd);
 }
 
 export function fractionDivide(aNum: number, aDen: number, bNum: number, bDen: number): FractionResult | null {
-  if (!isInt(aNum) || !isInt(aDen) || !isInt(bNum) || !isInt(bDen) || aDen === 0 || bDen === 0 || bNum === 0) return null;
-  return simplifyFraction(aNum * bDen, aDen * bNum);
+  const [an, ad, bn, bd] = [aNum, aDen, bNum, bDen].map(toBigIntExact);
+  if (an === null || ad === null || bn === null || bd === null || ad === 0n || bd === 0n) return null;
+  if (bn === 0n) return null;
+  return simplifyFraction(an * bd, ad * bn);
 }
 
 // ---------------------------------------------------------------- statistics

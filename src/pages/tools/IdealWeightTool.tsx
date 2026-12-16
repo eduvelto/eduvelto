@@ -86,13 +86,17 @@ export function IdealWeightTool() {
               <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `BMI ২৫-এর নিচে আছেন — বাড়াতে পারেন প্রায় ${-result.toBmi25Kg} কেজি`, en: `You are below BMI 25 — you could gain about ${-result.toBmi25Kg} kg` })}</p>
             ) : null}
           </div>
-          <Tiles items={[
-            { labelBn: 'ডিভাইন (১৯৭৪)', labelEn: 'Devine (1974)', value: `${result.devineKg} kg` },
-            { labelBn: 'রবিনসন (১৯৮৩)', labelEn: 'Robinson (1983)', value: `${result.robinsonKg} kg` },
-            { labelBn: 'মিলার (১৯৮৩)', labelEn: 'Miller (1983)', value: `${result.millerKg} kg` },
-            { labelBn: 'হামউই (১৯৬৪)', labelEn: 'Hamwi (1964)', value: `${result.hamwiKg} kg` },
-            { labelBn: 'BMI ২২-এর জন্য পার্থক্য', labelEn: 'Difference to BMI 22', value: result.toBmi22Kg === null ? '—' : `${result.toBmi22Kg > 0 ? '+' : ''}${result.toBmi22Kg} kg` },
-          ]} />
+          {result.formulasApplicable ? (
+            <Tiles items={[
+              { labelBn: 'ডিভাইন (১৯৭৪)', labelEn: 'Devine (1974)', value: `${result.devineKg} kg` },
+              { labelBn: 'রবিনসন (১৯৮৩)', labelEn: 'Robinson (1983)', value: `${result.robinsonKg} kg` },
+              { labelBn: 'মিলার (১৯৮৩)', labelEn: 'Miller (1983)', value: `${result.millerKg} kg` },
+              { labelBn: 'হামউই (১৯৬৪)', labelEn: 'Hamwi (1964)', value: `${result.hamwiKg} kg` },
+              { labelBn: 'BMI ২২-এর জন্য পার্থক্য', labelEn: 'Difference to BMI 22', value: result.toBmi22Kg === null ? '—' : `${result.toBmi22Kg > 0 ? '+' : ''}${result.toBmi22Kg} kg` },
+            ]} />
+          ) : (
+            <p style={noteStyle}>{t({ bn: 'Devine/Robinson/Miller/Hamwi সূত্রগুলো ৫ ফুট (১৫২.৪ সেমি) বা তার বেশি উচ্চতার জন্য — এই উচ্চতায় শুধু উপরের স্বাস্থ্যকর পরিসরটি প্রযোজ্য।', en: 'The Devine/Robinson/Miller/Hamwi formulas apply from 5 ft (152.4 cm) upward — at this height only the healthy range above applies.' })}</p>
+          )}
         </>
       ) : (
         <p style={errorStyle} role="alert">{t({ bn: 'সঠিক উচ্চতা দিন (১–৩০০ সেমি)।', en: 'Enter a valid height (1–300 cm).' })}</p>

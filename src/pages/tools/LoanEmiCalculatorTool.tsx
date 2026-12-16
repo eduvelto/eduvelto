@@ -1,10 +1,11 @@
 // Eduvelto — Loan EMI Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// D-02 fix (preferred): standalone page reusing calculateEmi() in src/lib/lifeCalculators.ts. 100% in-browser; nothing is uploaded.
+// D-02 fix (preferred): standalone page reusing calculateEmi() in src/lib/lifeCalculators.ts. Pure logic in src/lib/lifeCalculators.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateEmi } from '../../lib/lifeCalculators';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -22,7 +23,7 @@ const errorStyle: CSSProperties = {
 
 function parseNum(s: string): number | null {
   if (s.trim() === '') return null;
-  const n = Number(s);
+  const n = Number(normalizeBanglaDigits(s));
   return Number.isFinite(n) ? n : null;
 }
 
@@ -38,7 +39,7 @@ export function LoanEmiCalculatorTool() {
   const p = parseNum(principal);
   const r = parseNum(rate);
   const m = parseNum(months);
-  const result = useMemo(() => (p !== null && r !== null && m !== null ? calculateEmi(p, r, Math.round(m)) : null), [p, r, m]);
+  const result = useMemo(() => (p !== null && r !== null && m !== null ? calculateEmi(p, r, m) : null), [p, r, m]);
 
   return (
     <section className="ev-card" style={cardStyle}>
@@ -54,7 +55,7 @@ export function LoanEmiCalculatorTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="emi-months">{t({ bn: 'মেয়াদ (মাস)', en: 'Tenure (months)' })}</label>
-          <input id="emi-months" style={inputStyle} type="number" min="1" max="600" inputMode="numeric" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="12" />
+          <input id="emi-months" style={inputStyle} type="number" min="1" max="600" step="1" inputMode="numeric" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="12" />
         </div>
       </div>
       {result ? (
@@ -72,7 +73,7 @@ export function LoanEmiCalculatorTool() {
           <ButtonRow><CopyButton text={`EMI ${fmtMoney(result.emi)} per month, total ${fmtMoney(result.totalPayment)}, interest ${fmtMoney(result.totalInterest)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — পরিমাণ ও মেয়াদ ০-এর বেশি হতে হবে, সুদের হার ০ বা তার বেশি।', en: 'Enter valid values — amount and tenure must be above 0, rate 0 or above.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — পরিমাণ ০-এর বেশি, মেয়াদ পূর্ণ মাসে ১–৬০০ হতে হবে (ভগ্নাংশ মাস নয়), সুদের হার ০ বা তার বেশি।', en: 'Enter valid values — amount above 0, tenure a whole number of months from 1 to 600 (no fractional months), rate 0 or above.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'এটি একটি আনুমানিক হিসাব — ব্যাংকের আসল কিস্তি প্রসেসিং ফি, বীমা বা অন্যান্য চার্জে আলাদা হতে পারে। ঋণ নেওয়ার আগে ব্যাংকের শর্ত যাচাই করুন।', en: 'This is an estimate — a bank actual instalment can differ with processing fees, insurance or other charges. Check the bank terms before borrowing.' })}</p>
     </section>

@@ -890,7 +890,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Calculate the monthly instalment (EMI) from a loan amount, interest rate and term.',
     crumbBn: 'লোন ইএমআই',
     crumbEn: 'Loan EMI',
-    relatedSlugs: ['mortgage-calculator', 'bank-emi-dps-fdr-calculator', 'credit-card-payoff-calculator'],
+    relatedSlugs: ['personal-loan-emi-calculator', 'loan-emi-comparison-calculator', 'bank-emi-dps-fdr-calculator'],
   },
   {
     slug: 'credit-card-payoff-calculator',
@@ -923,7 +923,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Work out how much to save each month to reach a retirement goal.',
     crumbBn: 'অবসর সঞ্চয়',
     crumbEn: 'Retirement Savings',
-    relatedSlugs: ['compound-interest-calculator', 'bank-emi-dps-fdr-calculator', 'income-tax-calculator'],
+    relatedSlugs: ['retirement-corpus-calculator', 'savings-goal-calculator', 'compound-interest-calculator'],
   },
   {
     slug: 'income-tax-calculator',
@@ -3218,7 +3218,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Work out how much to save each month to reach your goal.',
     crumbBn: 'সঞ্চয় লক্ষ্য',
     crumbEn: 'Savings Goal',
-    relatedSlugs: ['retirement-savings-planner', 'simple-interest-calculator', 'compound-interest-calculator'],
+    relatedSlugs: ['retirement-savings-planner', 'retirement-corpus-calculator', 'compound-interest-calculator'],
   },
   {
     slug: 'fuel-cost-calculator',
