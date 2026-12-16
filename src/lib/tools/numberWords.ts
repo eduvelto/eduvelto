@@ -106,3 +106,99 @@ export function parseNumberInput(raw: string): number | null {
   const n = Number(latin);
   return Number.isFinite(n) ? n : null;
 }
+
+/**
+ * Cheque-style taka amount in words (depth upgrade 17 Dec 2026).
+ *
+ * Banks in Bangladesh write the amount in words on a cheque as e.g.
+ * "Taka one lakh twenty-three thousand four hundred fifty-six only"
+ * (South Asian lakh/crore grouping, not million) and in Bangla
+ * "এক লক্ষ তেইশ হাজার চার শত ছাপ্পান্ন টাকা মাত্র". Poisha (the
+ * fractional part, rounded to 2 decimals) is spoken when present:
+ * "… and poisha fifty only" / "… টাকা পঞ্চাশ পয়সা মাত্র".
+ *
+ * Returns null for negative or non-finite amounts — a cheque amount
+ * cannot be negative, so the UI shows an honest message instead.
+ */
+const EN_SA_ONES = EN_ONES;
+
+function enBelow100(n: number): string {
+  if (n < 20) return EN_SA_ONES[n];
+  return EN_TENS[Math.floor(n / 10)] + (n % 10 ? `-${EN_SA_ONES[n % 10]}` : '');
+}
+
+function enSouthAsian(n: number): string {
+  if (n === 0) return 'zero';
+  if (n < 100) return enBelow100(n);
+  if (n < 1000) {
+    const rest = n % 100;
+    return rest === 0
+      ? `${EN_SA_ONES[Math.floor(n / 100)]} hundred`
+      : `${EN_SA_ONES[Math.floor(n / 100)]} hundred ${enBelow100(rest)}`;
+  }
+  const crore = Math.floor(n / 10000000);
+  const lakh = Math.floor((n % 10000000) / 100000);
+  const thousand = Math.floor((n % 100000) / 1000);
+  const rest = n % 1000;
+  const parts: string[] = [];
+  if (crore > 0) parts.push(`${enSouthAsian(crore)} crore`);
+  if (lakh > 0) parts.push(`${enBelow100(lakh)} lakh`);
+  if (thousand > 0) parts.push(`${enBelow100(thousand)} thousand`);
+  if (rest > 0) parts.push(enSouthAsian(rest));
+  return parts.join(' ');
+}
+
+export interface TakaChequeWords {
+  /** e.g. "Taka one lakh twenty-three thousand only" */
+  en: string;
+  /** e.g. "এক লক্ষ তেইশ হাজার টাকা মাত্র" */
+  bn: string;
+  /** Amount rounded to poisha (2 decimals), as shown on the cheque. */
+  roundedAmount: number;
+}
+
+export function takaChequeWords(value: number): TakaChequeWords | null {
+  if (!Number.isFinite(value) || value < 0) return null;
+  const roundedAmount = Math.round(value * 100) / 100;
+  if (!Number.isFinite(roundedAmount)) return null;
+  const taka = Math.floor(roundedAmount);
+  const poisha = Math.round((roundedAmount - taka) * 100);
+  const en =
+    poisha > 0
+      ? `Taka ${enSouthAsian(taka)} and poisha ${enBelow100(poisha)} only`
+      : `Taka ${enSouthAsian(taka)} only`;
+  const bn =
+    poisha > 0
+      ? `${bnInt(taka)} টাকা ${BN_WORDS[poisha]} পয়সা মাত্র`
+      : `${bnInt(taka)} টাকা মাত্র`;
+  return { en, bn, roundedAmount };
+}
+
+/**
+ * South Asian digit grouping for display: 1234567 -> "12,34,567"
+ * (lakh/crore style used in Bangladesh), keeping up to 2 decimals.
+ * Returns "—" for non-finite input so Infinity/NaN never display.
+ */
+export function formatSouthAsianAmount(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  const negative = value < 0;
+  const abs = Math.round(Math.abs(value) * 100) / 100;
+  const intPart = String(Math.floor(abs));
+  const frac = Math.round((abs - Math.floor(abs)) * 100);
+  let grouped: string;
+  if (intPart.length <= 3) {
+    grouped = intPart;
+  } else {
+    const last3 = intPart.slice(-3);
+    let rest = intPart.slice(0, -3);
+    const pairs: string[] = [];
+    while (rest.length > 2) {
+      pairs.unshift(rest.slice(-2));
+      rest = rest.slice(0, -2);
+    }
+    if (rest) pairs.unshift(rest);
+    grouped = `${pairs.join(',')},${last3}`;
+  }
+  const fracText = frac > 0 ? `.${String(frac).padStart(2, '0')}` : '';
+  return `${negative ? '-' : ''}${grouped}${fracText}`;
+}

@@ -13,6 +13,7 @@ import { useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { loadGeneratedTool } from '../../lib/tools/specs/loaders';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { toolDisplayName } from './toolPageShell';
 import type { SpecField, SpecInputs, GeneratedToolSpec } from '../../lib/tools/specs/types';
 
@@ -97,14 +98,18 @@ function fieldInput(field: SpecField, value: string | boolean, onChange: (v: str
       />
     );
   }
+  // Depth upgrade 17 Dec 2026: type="number" silently rejects
+  // Bangla digits (০-৯) in browsers, so numeric fields are text
+  // inputs with a decimal keypad hint; parseLocalizedNumber below
+  // accepts Bangla digits and thousand-separator commas. Range
+  // checks stay in each spec's compute(), as before.
   return (
     <input
       id={id}
       style={inputStyle}
-      type="number"
-      min={field.min}
-      max={field.max}
-      step={field.step ?? 'any'}
+      type="text"
+      inputMode="decimal"
+      autoComplete="off"
       value={String(value)}
       onChange={(e) => onChange(e.target.value)}
     />
@@ -144,7 +149,8 @@ export function GeneratedToolPage() {
     const inputs: SpecInputs = {};
     for (const field of spec.fields) {
       const raw = values[field.key];
-      inputs[field.key] = field.kind === 'number' ? Number(raw) : (raw ?? '');
+      inputs[field.key] =
+        field.kind === 'number' ? (parseLocalizedNumber(String(raw ?? '')) ?? Number.NaN) : (raw ?? '');
     }
     try {
       const result = spec.compute(inputs);

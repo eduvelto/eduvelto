@@ -275,3 +275,60 @@ export function AiQuotaNotice() {
     </p>
   );
 }
+
+/**
+ * Share result summary (depth upgrade 17 Dec 2026): uses the device
+ * share sheet when available, otherwise copies the summary text.
+ */
+export function ShareButton(props: { text: string; disabled?: boolean }) {
+  const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    if (!props.text) return;
+    try {
+      const nav = typeof navigator !== 'undefined'
+        ? (navigator as Navigator & { share?: (data: { text: string }) => Promise<void> })
+        : undefined;
+      if (nav?.share) {
+        await nav.share({ text: props.text });
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(props.text);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // User dismissed the share sheet — nothing to do.
+    }
+  };
+  return (
+    <button type="button" style={buttonStyle} onClick={() => void share()} disabled={props.disabled ?? props.text === ''}>
+      {copied
+        ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
+        : t({ bn: 'ফলাফল শেয়ার করুন', en: 'Share result' })}
+    </button>
+  );
+}
+
+/**
+ * Step-by-step worked explanation (depth upgrade 17 Dec 2026):
+ * numbered lines showing how the result was reached, bn/en.
+ */
+export function WorkedSteps(props: { stepsBn: string[]; stepsEn: string[] }) {
+  const { t } = useLanguage();
+  const steps = t({ bn: props.stepsBn.join('\n'), en: props.stepsEn.join('\n') }).split('\n');
+  if (steps.length === 0 || steps[0] === '') return null;
+  return (
+    <div style={{ marginTop: 14, padding: '14px 16px', borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--line)' }}>
+      <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 700, color: 'var(--heading)' }}>
+        {t({ bn: 'ধাপে ধাপে হিসাব', en: 'Step-by-step working' })}
+      </p>
+      <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.7, color: 'var(--heading)' }}>
+        {steps.map((step, i) => (
+          <li key={i}>{step}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
