@@ -54,7 +54,7 @@ describe('PdfPageReorderTool rendered HTML', () => {
     expect(html).toContain('পিডিএফ পাতা সাজানো');
     expect(html).toContain('পিডিএফ ফাইল');
     expect(html).toContain('id="pdf-reorder-file"');
-    expect(html).toContain('সার্ভারে যায় না');
+    expect(html).not.toContain('সার্ভারে যায় না');
   });
 
   it('shows the drag-and-drop hint and organizer description (16 Dec 2026)', async () => {
