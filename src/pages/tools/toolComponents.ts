@@ -504,4 +504,9 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'url-cleaner': lazy(() => import('./UrlCleanerTool').then((m) => ({ default: m.UrlCleanerTool }))),
   'utm-builder': lazy(() => import('./UtmBuilderTool').then((m) => ({ default: m.UtmBuilderTool }))),
   'og-image-maker': lazy(() => import('./OgImageMakerTool').then((m) => ({ default: m.OgImageMakerTool }))),
+  // New tools batch (16 Dec 2026).
+  'mess-meal-rate-calculator': lazy(() => import('./MessMealRateTool').then((m) => ({ default: m.MessMealRateTool }))),
+  'freelance-platform-fee-calculator': lazy(() => import('./FreelanceFeeTool').then((m) => ({ default: m.FreelanceFeeTool }))),
+  'ielts-pte-toefl-score-converter': lazy(() => import('./EnglishTestScoreTool').then((m) => ({ default: m.EnglishTestScoreTool }))),
+  'application-deadline-tracker': lazy(() => import('./DeadlineTrackerTool').then((m) => ({ default: m.DeadlineTrackerTool }))),
 };

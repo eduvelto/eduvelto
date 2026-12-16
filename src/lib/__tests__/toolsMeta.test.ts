@@ -57,7 +57,9 @@ describe('TOOLS_META', () => {
     // 8 Dec 2026: +1 testimonial-certificate-maker (school প্রত্যয়নপত্র).
     // 12 Dec 2026: +2 pdf-to-excel, pdf-to-ppt (S12 audit gap).
     // 15 Dec 2026: +1 time-use-calculator (owner order, time test).
-    expect(TOOLS_META.length).toBe(451 + GENERATED_TOOL_SPECS.length);
+    // 16 Dec 2026: +4 new tools batch (mess meal rate, freelance
+    // platform fee, IELTS/PTE/TOEFL converter, deadline tracker).
+    expect(TOOLS_META.length).toBe(455 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {

@@ -1444,6 +1444,10 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'print-cost-calculator': 'doc',
   'unit-price-comparison-calculator': 'scale',
   'exam-time-per-question-calculator': 'stopwatch',
+  'mess-meal-rate-calculator': 'users',
+  'freelance-platform-fee-calculator': 'growth',
+  'ielts-pte-toefl-score-converter': 'globe',
+  'application-deadline-tracker': 'calendarCheck',
   // GENERATED TOOLS — END
 };
 

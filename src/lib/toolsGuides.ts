@@ -12423,6 +12423,158 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'mess-meal-rate-calculator': {
+    bn: {
+      title: `মেস মিল রেট ক্যালকুলেটর`,
+      intro: `মেস বা হোস্টেলে মাস শেষে সবচেয়ে বড় ঝামেলা মিলের হিসাব। কে কয় মিল খেয়েছে, কে কত জমা দিয়েছে, বুয়া আর গ্যাসের খরচ কার ভাগে কত — এই টুলে মাসের মোট বাজার খরচ, যৌথ খরচ আর প্রত্যেক সদস্যের মিল ও জমা বসালেই মিল রেট বের হয়ে আসে, সঙ্গে কার কত টাকা ফেরত পাওয়ার কথা আর কাকে আরও কত দিতে হবে।`,
+      howTo: [
+        `মাসের মোট বাজার খরচ টাকায় বসান।`,
+        `বুয়ার বেতন, গ্যাস, পানির মতো যৌথ খরচ থাকলে তা বসান — এটি সবার মধ্যে সমান ভাগ হবে।`,
+        `প্রত্যেক সদস্যের নাম, মিল সংখ্যা আর জমা দেওয়া টাকা বসান; প্রয়োজনে সদস্য যোগ বা বাদ দিন।`,
+        `মিল রেট আর প্রত্যেকের ফেরত বা বাকির হিসাব দেখুন, চাইলে কপি করে মেসের গ্রুপে পাঠান।`,
+      ],
+      formula: `নিয়ম: মিল রেট = মোট বাজার খরচ ÷ মোট মিল। প্রত্যেকের খরচ = নিজের মিল × মিল রেট + যৌথ খরচ ÷ সদস্য সংখ্যা। জমা − খরচ ধনাত্মক হলে ফেরত, ঋণাত্মক হলে আরও দিতে হবে।`,
+      example: `উদাহরণ: বাজার ১৮,০০০ টাকা, যৌথ খরচ ৩,০০০ টাকা, তিন সদস্যের মিল যথাক্রমে ৬০, ৫০ ও ৪০ — মোট ১৫০ মিল, তাই মিল রেট ১২০ টাকা। যৌথ খরচ জনপ্রতি ১,০০০ টাকা। ৬০ মিল খাওয়া সদস্যের খরচ ৮,২০০ টাকা; জমা ৪,০০০ টাকা হলে তাকে আরও ৪,২০০ টাকা দিতে হবে।`,
+      faq: [
+        { q: `অর্ধেক মিল ধরা যাবে কি?`, a: `হ্যাঁ, মিলের ঘরে ৪২.৫-এর মতো ভগ্নাংশ বসানো যায়।` },
+        { q: `যৌথ খরচ কেন সমান ভাগ হয়?`, a: `বুয়া, গ্যাস বা পানির সুবিধা সবাই সমান পায়, তাই মেসে সাধারণত এই খরচ মাথাপিছু সমান ভাগ হয়।` },
+        { q: `কেউ মাঝমাসে মেস ছাড়লে কী হবে?`, a: `তার প্রকৃত মিল আর জমা বসান; হিসাব একই নিয়মে বের হবে। যৌথ খরচের ভাগ নিয়ে মেসের নিজস্ব সিদ্ধান্ত থাকলে সেটি আলাদা করে মিলিয়ে নিন।` },
+        { q: `আমার হিসাব কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
+      ],
+    },
+    en: {
+      title: `Mess Meal Rate Calculator`,
+      intro: `The hardest part of mess or hostel life is the month-end meal account: who ate how many meals, who deposited how much, and how the cook's salary and gas bill are shared. Enter the month's total bazar cost, the shared costs, and each member's meals and deposit, and this tool gives the meal rate plus who gets money back and who still owes.`,
+      howTo: [
+        `Enter the month's total bazar (grocery) cost in taka.`,
+        `Add shared costs such as the cook, gas and water — these are split equally.`,
+        `Enter each member's name, meals eaten and deposit paid; add or remove members as needed.`,
+        `Read the meal rate and each member's refund or due, and copy the account to your mess group if you like.`,
+      ],
+      formula: `Rule: meal rate = total bazar cost ÷ total meals. Each member pays meals × rate + shared cost ÷ number of members. Deposit − cost is positive for a refund and negative for money still owed.`,
+      example: `Example: bazar 18,000 taka, shared cost 3,000 taka, and three members eating 60, 50 and 40 meals — 150 meals in total, so the rate is 120 taka. The shared cost is 1,000 taka each. The member who ate 60 meals owes 8,200 taka in total; against a 4,000 taka deposit, they still owe 4,200 taka.`,
+      faq: [
+        { q: `Can I enter half meals?`, a: `Yes, fractions such as 42.5 are accepted in the meals field.` },
+        { q: `Why is the shared cost split equally?`, a: `Everyone benefits equally from the cook, gas and water, so messes usually split these costs per head.` },
+        { q: `What if someone leaves mid-month?`, a: `Enter their actual meals and deposit; the same rule applies. If your mess has its own decision on the shared share, settle that part separately.` },
+        { q: `Is my account sent anywhere?`, a: `No. Everything is calculated on your device.` },
+      ],
+    },
+  },
+  'freelance-platform-fee-calculator': {
+    bn: {
+      title: `ফ্রিল্যান্স প্ল্যাটফর্ম ফি ক্যালকুলেটর`,
+      intro: `অর্ডারের দাম আর হাতে পাওয়া টাকা এক নয়। Fiverr প্রতিটি অর্ডার থেকে সমান ২০ শতাংশ কেটে নেয়, আর Upwork-এর ফি প্রতিটি কন্ট্রাক্টে আলাদা করে ঠিক হয় — নতুন কন্ট্রাক্টে ০ থেকে ১৫ শতাংশের মধ্যে। এর ওপর থাকে উইথড্র খরচ আর ডলারের রেট। এই টুলে অর্ডারের পরিমাণ, ফি, উইথড্র খরচ আর রেট বসালেই দেখা যায় আসলে কত ডলার ও কত টাকা হাতে থাকে।`,
+      howTo: [
+        `Fiverr, Upwork উদাহরণ বা সরাসরি ক্লায়েন্ট বোতামে ফি বসান, অথবা নিজের হার লিখুন।`,
+        `অর্ডারের পরিমাণ ডলারে বসান।`,
+        `উইথড্র ফি আর আজকের ডলারের রেট বসান।`,
+        `হাতে থাকা ডলার ও টাকা দেখুন; নির্দিষ্ট টাকা পেতে চাইলে সেই লক্ষ্য বসিয়ে প্রয়োজনীয় দাম জানুন।`,
+      ],
+      formula: `নিয়ম: হাতে থাকে = অর্ডার − (অর্ডার × ফি ÷ ১০০) − উইথড্র ফি। টাকার হিসাব = হাতে থাকা ডলার × আপনার বসানো রেট। লক্ষ্যের টাকা পেতে দাম = (লক্ষ্য + উইথড্র ফি) ÷ (১ − ফি ÷ ১০০)।`,
+      example: `উদাহরণ: Fiverr-এ ১০০ ডলারের অর্ডারে ফি ২০ ডলার, হাতে থাকে ৮০ ডলার। রেট ১২০ টাকা হলে তা প্রায় ৯,৬০০ টাকা। হাতে পুরো ১০০ ডলার পেতে চাইলে দাম ধরতে হবে ১২৫ ডলার, কারণ ১২৫-এর ৮০ শতাংশই ১০০।`,
+      faq: [
+        { q: `Upwork-এর ফি কত বসাব?`, a: `আপনার কন্ট্রাক্টের অফারে যে হার দেখায়, সেটাই বসান। নতুন কন্ট্রাক্টে হার ০–১৫ শতাংশের মধ্যে থাকে এবং কন্ট্রাক্ট শুরুর সময় ঠিক হয়ে যায়।` },
+        { q: `টিপস বা গিগ এক্সট্রার ওপরও কি ফি কাটে?`, a: `Fiverr-এ হ্যাঁ — অর্ডার, এক্সট্রা ও টিপস সবকিছুর ওপর ২০ শতাংশ কাটে। মোট পরিমাণ একসঙ্গে বসান।` },
+        { q: `ডলারের রেট কোথায় পাব?`, a: `যে মাধ্যমে টাকা তুলবেন, তাদের আজকের রেট বসান। রেট বদলালে টাকার অঙ্কও বদলাবে, ডলারের হিসাব একই থাকবে।` },
+        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
+      ],
+    },
+    en: {
+      title: `Freelance Platform Fee Calculator`,
+      intro: `The order price is not what lands in your hand. Fiverr takes a flat 20 percent of every order, while Upwork sets its freelancer fee per contract — between 0 and 15 percent for new contracts. On top of that come the withdrawal cost and the dollar rate. Enter the order amount, fee, withdrawal cost and rate to see what you actually keep, in dollars and in taka.`,
+      howTo: [
+        `Tap the Fiverr, Upwork example or direct-client button to fill the fee, or type your own rate.`,
+        `Enter the order amount in dollars.`,
+        `Enter the withdrawal fee and today's dollar rate.`,
+        `Read what you keep; add a take-home target to see the price you need to charge.`,
+      ],
+      formula: `Rule: you keep = order − (order × fee ÷ 100) − withdrawal fee. Taka = dollars kept × the rate you entered. Price for a target = (target + withdrawal fee) ÷ (1 − fee ÷ 100).`,
+      example: `Example: on a 100-dollar Fiverr order the fee is 20 dollars and you keep 80 dollars — about 9,600 taka at a rate of 120. To take home a full 100 dollars you must charge 125 dollars, because 80 percent of 125 is 100.`,
+      faq: [
+        { q: `What fee should I enter for Upwork?`, a: `The rate shown on your own contract offer. For new contracts it falls between 0 and 15 percent and is fixed when the contract starts.` },
+        { q: `Is the fee charged on tips and extras too?`, a: `On Fiverr, yes — 20 percent comes off the order, extras and tips alike. Enter the combined amount.` },
+        { q: `Where do I get the dollar rate?`, a: `Use today's rate from the service you withdraw through. The taka figure moves with the rate; the dollar figure stays the same.` },
+        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated on your device.` },
+      ],
+    },
+  },
+  'ielts-pte-toefl-score-converter': {
+    bn: {
+      title: `IELTS, PTE, TOEFL ও Duolingo স্কোর কনভার্টার`,
+      intro: `বিদেশি বিশ্ববিদ্যালয়গুলো একেকটি একেক পরীক্ষার স্কোর চায় — কোথাও IELTS ৬.৫, কোথাও PTE, কোথাও TOEFL বা Duolingo। এই টুলে যেকোনো একটি পরীক্ষার স্কোর বসালে বাকিগুলোতে তা আনুমানিক কত দাঁড়ায় আর CEFR স্তর কী, তা একসঙ্গে দেখা যায়। TOEFL-এর নতুন ১–৬ স্কেল ও পুরোনো ০–১২০ স্কেল দুটোই দেওয়া আছে।`,
+      howTo: [
+        `আপনার পরীক্ষাটি বেছে নিন — IELTS, PTE, TOEFL বা Duolingo।`,
+        `নিজের স্কোর বসান; TOEFL হলে পরীক্ষার তারিখ অনুযায়ী নতুন বা পুরোনো স্কেল বাছুন।`,
+        `বাকি পরীক্ষাগুলোর আনুমানিক স্কোর আর CEFR স্তর দেখুন।`,
+        `আবেদনের আগে বিশ্ববিদ্যালয়ের নিজস্ব শর্ত মিলিয়ে নিন।`,
+      ],
+      formula: `নিয়ম: এই মিলগুলো পরীক্ষা-প্রতিষ্ঠানগুলোর প্রকাশিত তুলনামূলক তালিকা থেকে নেওয়া আনুমানিক হিসাব। এই পরীক্ষাগুলোর মধ্যে কোনো অফিসিয়াল রূপান্তর নেই, তাই একটি স্কোর অন্যটির নিশ্চিত সমান নয়।`,
+      example: `উদাহরণ: IELTS ৬.৫ আনুমানিক PTE ৫৫–৬২, TOEFL নতুন স্কেলে ৪.৫ ও পুরোনো স্কেলে ৮১–৯০, আর Duolingo ১২০–১২৫-এর সমান ধরা হয়; CEFR স্তর B2 থেকে C1-এর দিকে। কোনো বিশ্ববিদ্যালয় PTE ৫৮ চাইলে এই হিসাব বলছে আপনার IELTS ৬.৫ সেই সীমার মধ্যে পড়ে — তবে গ্রহণযোগ্যতা বিশ্ববিদ্যালয়ই ঠিক করবে।`,
+      faq: [
+        { q: `এই রূপান্তর কি অফিসিয়াল?`, a: `না। পরীক্ষাগুলোর মধ্যে অফিসিয়াল রূপান্তর নেই; তালিকাগুলো গবেষণাভিত্তিক আনুমানিক তুলনা।` },
+        { q: `TOEFL-এর দুটি স্কেল কেন?`, a: `২০২৬ সালের ২১ জানুয়ারি থেকে TOEFL iBT-এর ফল ১–৬ ব্যান্ড স্কেলে দেওয়া হয়; আগের পরীক্ষার ফল ছিল ০–১২০ স্কেলে। আপনার রিপোর্টে যে স্কেল আছে, সেটি বাছুন।` },
+        { q: `ভিসার জন্য এই হিসাব চলবে কি?`, a: `ভিসা কর্তৃপক্ষ নিজস্ব তালিকা অনুসরণ করে। আবেদনের আগে তাদের প্রকাশিত শর্ত দেখে নিন।` },
+        { q: `আমার স্কোর কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
+      ],
+    },
+    en: {
+      title: `IELTS, PTE, TOEFL & Duolingo Score Converter`,
+      intro: `Universities abroad each ask for a different test — IELTS 6.5 here, a PTE score there, TOEFL or Duolingo somewhere else. Enter your score in any one of these tests and see what it roughly equals in the others, with the CEFR level. Both TOEFL scales are included: the new 1–6 band scale and the former 0–120 scale.`,
+      howTo: [
+        `Choose your test — IELTS, PTE, TOEFL or Duolingo.`,
+        `Enter your score; for TOEFL, pick the new or former scale by your test date.`,
+        `Read the approximate scores in the other tests and the CEFR level.`,
+        `Check the university's own requirement before you apply.`,
+      ],
+      formula: `Rule: these matches come from the test owners' published comparison tables and are approximate. There is no official conversion between these tests, so one score is never a guaranteed equal of another.`,
+      example: `Example: IELTS 6.5 is roughly PTE 55–62, TOEFL 4.5 on the new scale and 81–90 on the former scale, and Duolingo 120–125, around CEFR B2 to C1. If a university asks for PTE 58, this comparison puts an IELTS 6.5 inside that range — but the university itself decides what it accepts.`,
+      faq: [
+        { q: `Is this conversion official?`, a: `No. There is no official conversion between these tests; the tables are research-based approximate comparisons.` },
+        { q: `Why two TOEFL scales?`, a: `From 21 January 2026, TOEFL iBT reports use a 1–6 band scale; earlier tests were reported on the 0–120 scale. Choose the scale on your own report.` },
+        { q: `Can I use this for a visa application?`, a: `Visa authorities follow their own lists. Check their published requirement before applying.` },
+        { q: `Is my score sent anywhere?`, a: `No. Everything is calculated on your device.` },
+      ],
+    },
+  },
+  'application-deadline-tracker': {
+    bn: {
+      title: `আবেদনের শেষ তারিখ ট্র্যাকার`,
+      intro: `একই সময়ে কয়েকটি চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন চললে কোনটির শেষ তারিখ কবে, তা মনে রাখা কঠিন। এক দিন দেরি মানেই সুযোগ শেষ। এই টুলে সব আবেদনের নাম আর শেষ তারিখ বসিয়ে রাখলে যেটি আগে শেষ হবে সেটি আগে দেখায়, আর প্রতিটির কত দিন বাকি তাও পরিষ্কার জানা যায়। তালিকাটি আপনার নিজের ব্রাউজারেই থাকে।`,
+      howTo: [
+        `আবেদনের নাম লিখুন, যেমন কোন পদের বা কোন বিশ্ববিদ্যালয়ের আবেদন।`,
+        `সার্কুলার বা বিজ্ঞপ্তিতে দেওয়া শেষ তারিখটি বসান।`,
+        `যোগ করুন বোতামে চাপ দিন; এভাবে সব আবেদন একে একে যোগ করুন।`,
+        `তালিকায় দেখুন কোনটির কত দিন বাকি; শেষ হয়ে গেলে বাদ দিয়ে দিন।`,
+      ],
+      formula: `নিয়ম: বাকি দিন = শেষ তারিখ − আজকের তারিখ। ৭ দিন বা তার কম বাকি থাকলে আবেদনটি “শীঘ্রই শেষ” হিসেবে দেখায়, শেষ দিন আজ হলে আলাদা করে জানায়, আর তারিখ পেরিয়ে গেলে তা তালিকার শেষে চলে যায়।`,
+      example: `উদাহরণ: আজ ১৬ ডিসেম্বর হলে ২০ ডিসেম্বর শেষ হওয়া আবেদনের বাকি ৪ দিন — এটি “শীঘ্রই শেষ” দেখাবে। ৩১ ডিসেম্বরের আবেদনের বাকি ১৫ দিন, তাই সেটি পরে আসবে। ১০ ডিসেম্বরে শেষ হয়ে যাওয়া আবেদনটি “সময় শেষ” লিখে সবার শেষে থাকবে।`,
+      faq: [
+        { q: `তালিকাটি কি পরের বারও থাকবে?`, a: `হ্যাঁ, একই ব্রাউজারে আবার এলে তালিকাটি পাবেন। ব্রাউজারের তথ্য মুছে ফেললে তালিকাটিও মুছে যাবে।` },
+        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, তালিকাটি শুধু আপনার ডিভাইসের ব্রাউজারেই থাকে।` },
+        { q: `শেষ তারিখ কোথায় পাব?`, a: `সার্কুলার, ভর্তি বিজ্ঞপ্তি বা বৃত্তির ঘোষণায় দেওয়া আবেদনের শেষ দিনটি বসান। সময়সীমা ঘণ্টা ধরে দেওয়া থাকলে সেদিনই আবেদন শেষ করার লক্ষ্য রাখুন।` },
+        { q: `একই নামে দুটি আবেদন রাখা যাবে কি?`, a: `যাবে, তারিখ আলাদা হলে দুটোই থাকবে। একই নাম ও একই তারিখের দুটি থাকলে বাদ দেওয়ার সময় দুটোই বাদ যাবে।` },
+      ],
+    },
+    en: {
+      title: `Application Deadline Tracker`,
+      intro: `When several job circulars, admission forms and scholarship applications run at the same time, remembering which closes when is hard — and one day late means the chance is gone. Add each application's name and last date here, and the soonest closing one comes first, with the days left for every entry. The list stays in your own browser.`,
+      howTo: [
+        `Type the application name, such as the post or the university.`,
+        `Enter the last date given in the circular or notice.`,
+        `Tap Add, and repeat for every application you are tracking.`,
+        `Check the days left for each one, and remove entries once they close.`,
+      ],
+      formula: `Rule: days left = last date − today's date. Seven days or fewer shows as closing soon, a deadline falling today is called out separately, and passed deadlines sink to the end of the list.`,
+      example: `Example: if today is 16 December, an application closing on 20 December has 4 days left and shows as closing soon. One closing on 31 December has 15 days left, so it comes later. An application that closed on 10 December is marked closed and sits at the end.`,
+      faq: [
+        { q: `Will my list still be here next time?`, a: `Yes, in the same browser. Clearing the browser's site data removes the list too.` },
+        { q: `Is my information sent anywhere?`, a: `No. The list lives only in your device's browser.` },
+        { q: `Where do I find the last date?`, a: `Use the closing date in the circular, admission notice or scholarship announcement. If a closing time of day is given, aim to finish that day.` },
+        { q: `Can I track two applications with the same name?`, a: `Yes, as long as the dates differ. Two entries with the same name and date are removed together.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {
