@@ -196,6 +196,11 @@ import { bikeMileageCalculatorSpec } from './bikeMileageCalculator';
 import { printCostCalculatorSpec } from './printCostCalculator';
 import { unitPriceComparisonCalculatorSpec } from './unitPriceComparisonCalculator';
 import { examTimePerQuestionCalculatorSpec } from './examTimePerQuestionCalculator';
+// New tools slice A (17 Dec 2026).
+import { cashNoteCounterSpec } from './cashNoteCounter';
+import { sharedElectricityBillSplitterSpec } from './sharedElectricityBillSplitter';
+import { irregularPlotAreaSpec } from './irregularPlotArea';
+import { corrugatedTinSheetCalculatorSpec } from './corrugatedTinSheetCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -375,6 +380,11 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   printCostCalculatorSpec,
   unitPriceComparisonCalculatorSpec,
   examTimePerQuestionCalculatorSpec,
+  // New tools slice A (17 Dec 2026).
+  cashNoteCounterSpec,
+  sharedElectricityBillSplitterSpec,
+  irregularPlotAreaSpec,
+  corrugatedTinSheetCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

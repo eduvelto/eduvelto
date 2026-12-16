@@ -185,6 +185,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'print-cost-calculator': () => import('./printCostCalculator').then((m) => m.printCostCalculatorSpec),
   'unit-price-comparison-calculator': () => import('./unitPriceComparisonCalculator').then((m) => m.unitPriceComparisonCalculatorSpec),
   'exam-time-per-question-calculator': () => import('./examTimePerQuestionCalculator').then((m) => m.examTimePerQuestionCalculatorSpec),
+  // New tools slice A (17 Dec 2026).
+  'cash-note-counter': () => import('./cashNoteCounter').then((m) => m.cashNoteCounterSpec),
+  'shared-electricity-bill-splitter': () => import('./sharedElectricityBillSplitter').then((m) => m.sharedElectricityBillSplitterSpec),
+  'irregular-plot-area': () => import('./irregularPlotArea').then((m) => m.irregularPlotAreaSpec),
+  'corrugated-tin-sheet-calculator': () => import('./corrugatedTinSheetCalculator').then((m) => m.corrugatedTinSheetCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {
