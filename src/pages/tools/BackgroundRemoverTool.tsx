@@ -23,7 +23,13 @@ import {
   toleranceSliderToDistance,
   validateBackgroundImageFile,
 } from '../../lib/tools/backgroundRemover';
-import { BG_ONNX_CONFIG, loadBgModel, removeBackgroundAI } from '../../lib/tools/bgRemoverOnnx';
+import {
+  BG_MODELS,
+  isBgModelLoaded,
+  loadBgModel,
+  removeBackgroundAI,
+  type BgModelId,
+} from '../../lib/tools/bgRemoverOnnx';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -201,11 +207,14 @@ export function BackgroundRemoverTool() {
     height: number;
   } | null>(null);
   // AI mode (A-tools spec-07, landed 27 Nov 2026).
-  const [mode, setMode] = useState<'simple' | 'ai'>('simple');
+  const [mode, setMode] = useState<'simple' | 'ai'>('ai');
+  const [aiModel, setAiModel] = useState<BgModelId>('smart');
+  const [aiBgColor, setAiBgColor] = useState('');
+  const aiCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [aiStatus, setAiStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [aiLoadedBytes, setAiLoadedBytes] = useState(0);
   const [aiTotalBytes, setAiTotalBytes] = useState<number | null>(null);
-  const [aiFeather, setAiFeather] = useState(2);
+  const [aiFeather, setAiFeather] = useState(0);
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiResultUrl, setAiResultUrl] = useState<string | null>(null);
@@ -252,6 +261,7 @@ export function BackgroundRemoverTool() {
       imageRef.current = img;
       setFile(next);
       setOriginalUrl(URL.createObjectURL(next));
+      if (mode === 'ai') void handleAiRemove(img, aiModel);
     } catch {
       setError('unreadable');
     }
@@ -277,20 +287,26 @@ export function BackgroundRemoverTool() {
   }
 
   /** AI mode: load the model once (with progress), then run it on the image. */
-  async function handleAiRemove(): Promise<void> {
-    const img = imageRef.current;
+  async function handleAiRemove(
+    imgArg?: HTMLImageElement,
+    modelArg?: BgModelId,
+  ): Promise<void> {
+    const img = imgArg ?? imageRef.current;
+    const model = modelArg ?? aiModel;
     if (!img || aiBusy) return;
     setAiBusy(true);
     setAiError(null);
     setAiResultUrl(null);
     setAiResultBytes(null);
     try {
-      if (aiStatus !== 'ready') {
+      if (!isBgModelLoaded(model)) {
         setAiStatus('loading');
+        setAiLoadedBytes(0);
+        setAiTotalBytes(BG_MODELS[model].approxBytes);
         await loadBgModel((p) => {
           setAiLoadedBytes(p.loadedBytes);
-          setAiTotalBytes(p.totalBytes);
-        });
+          setAiTotalBytes(p.totalBytes ?? BG_MODELS[model].approxBytes);
+        }, model);
         setAiStatus('ready');
       }
       const canvas = document.createElement('canvas');
@@ -299,7 +315,8 @@ export function BackgroundRemoverTool() {
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('No 2d canvas context');
       ctx.drawImage(img, 0, 0);
-      const out = await removeBackgroundAI(canvas, { featherPx: aiFeather });
+      const out = await removeBackgroundAI(canvas, { model, featherPx: aiFeather });
+      aiCanvasRef.current = out;
       const blob = await new Promise<Blob>((resolve, reject) => {
         out.toBlob(
           (result) => (result ? resolve(result) : reject(new Error('Canvas export failed'))),
@@ -313,6 +330,42 @@ export function BackgroundRemoverTool() {
       setAiError(e instanceof Error ? e.message : 'AI model could not be loaded');
     } finally {
       setAiBusy(false);
+    }
+  }
+
+  async function downloadAiWithBackground(format: 'png' | 'jpg'): Promise<void> {
+    const cut = aiCanvasRef.current;
+    if (!cut || !aiBgColor || bgDownloadBusy) return;
+    setBgDownloadBusy(true);
+    setBgDownloadError(null);
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = cut.width;
+      canvas.height = cut.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('No 2d canvas context');
+      ctx.fillStyle = aiBgColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cut, 0, 0);
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (result) => (result ? resolve(result) : reject(new Error('Canvas export failed'))),
+          format === 'jpg' ? 'image/jpeg' : 'image/png',
+          format === 'jpg' ? 0.92 : undefined,
+        );
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `background-changed-ai.${format}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setBgDownloadError('failed');
+    } finally {
+      setBgDownloadBusy(false);
     }
   }
 
@@ -412,8 +465,8 @@ export function BackgroundRemoverTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'একরঙা ব্যাকগ্রাউন্ডের ছবি থেকে ব্যাকগ্রাউন্ড সরান — সম্পূর্ণ ফ্রি, ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না। সাদা বা সবুজ ব্যাকগ্রাউন্ডের ছবিতে সবচেয়ে ভালো কাজ করে।',
-            en: 'Remove a solid-colour background from an image — completely free, the image stays on your device and is never uploaded. Works best on photos with a white or green background.',
+            bn: 'স্মার্ট AI দিয়ে যেকোনো ছবির ব্যাকগ্রাউন্ড সরান — মানুষ, পণ্য বা পোষা প্রাণী। সম্পূর্ণ ফ্রি, ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
+            en: 'Smart AI removes the background from any photo — people, products or pets. Completely free, the image stays on your device and is never uploaded.',
           })}
         </p>
         <span style={trustChipStyle}>
@@ -424,25 +477,35 @@ export function BackgroundRemoverTool() {
         <button
           type="button"
           role="tab"
+          aria-selected={mode === 'ai'}
+          style={mode === 'ai' ? presetChipActiveStyle : presetChipStyle}
+          onClick={() => setMode('ai')}
+        >
+          {t({ bn: 'স্মার্ট AI (যেকোনো ব্যাকগ্রাউন্ড)', en: 'Smart AI (any background)' })}
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={mode === 'simple'}
           style={mode === 'simple' ? presetChipActiveStyle : presetChipStyle}
           onClick={() => setMode('simple')}
         >
           {t({ bn: 'সাধারণ (একরঙা)', en: 'Simple (solid colour)' })}
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'ai'}
-          style={mode === 'ai' ? presetChipActiveStyle : presetChipStyle}
-          onClick={() => setMode('ai')}
-        >
-          {t({ bn: 'AI (যেকোনো ব্যাকগ্রাউন্ড) — বিটা', en: 'AI (any background) — beta' })}
-        </button>
       </div>
-      <div>
+      <div
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          void handleFileChange(e.dataTransfer.files?.[0] ?? null);
+        }}
+        onPaste={(e) => {
+          const f = e.clipboardData.files?.[0];
+          if (f) void handleFileChange(f);
+        }}
+      >
         <label style={labelStyle} htmlFor="bg-file">
-          {t({ bn: 'ছবির ফাইল (সর্বোচ্চ ১০ MB)', en: 'Image file (max 10 MB)' })}
+          {t({ bn: 'ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)', en: 'Choose, drag & drop or paste an image (max 10 MB)' })}
         </label>
         <input
           id="bg-file"
@@ -735,10 +798,28 @@ export function BackgroundRemoverTool() {
         <div style={{ marginTop: 14 }}>
           <p style={noteStyle}>
             {t({
-              bn: `AI সংস্করণ যেকোনো ব্যাকগ্রাউন্ড সরায় — মানুষ, পণ্য বা পোষা প্রাণীর ছবিতে ভালো কাজ করে। মডেল: ${BG_ONNX_CONFIG.modelName}। প্রথমবার মডেলটি ডাউনলোড হয় (~২৫ MB), তারপর একই পাতায় আবার ডাউনলোড লাগে না।`,
-              en: `The AI version removes any background — best on photos of people, products or pets. Model: ${BG_ONNX_CONFIG.modelName}. The model downloads once (~25 MB) on first use, then not again on the same page.`,
+              bn: 'ছবি বাছলেই AI নিজে থেকে ব্যাকগ্রাউন্ড সরিয়ে দেবে। স্মার্ট মডেল (৪.৪ MB) মানুষ, পণ্য, পোষা প্রাণী — সবকিছুর জন্য; পোর্ট্রেট মডেল (২৫ MB) মানুষের চুলের কিনারা আরও নিখুঁত করে। মডেল একবারই ডাউনলোড হয়, ছবি কখনো আপলোড হয় না।',
+              en: 'Pick a photo and the AI removes its background automatically. The Smart model (4.4 MB) handles people, products and pets; the Portrait model (25 MB) cuts hair edges more finely. Models download once; your photo is never uploaded.',
             })}
           </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }} role="group" aria-label={t({ bn: 'AI মডেল বাছুন', en: 'Choose AI model' })}>
+            <button
+              type="button"
+              style={aiModel === 'smart' ? presetChipActiveStyle : presetChipStyle}
+              aria-pressed={aiModel === 'smart'}
+              onClick={() => { setAiModel('smart'); if (imageRef.current) void handleAiRemove(imageRef.current, 'smart'); }}
+            >
+              {t({ bn: 'স্মার্ট (সব ছবি, ৪.৪ MB)', en: 'Smart (all photos, 4.4 MB)' })}
+            </button>
+            <button
+              type="button"
+              style={aiModel === 'portrait' ? presetChipActiveStyle : presetChipStyle}
+              aria-pressed={aiModel === 'portrait'}
+              onClick={() => { setAiModel('portrait'); if (imageRef.current) void handleAiRemove(imageRef.current, 'portrait'); }}
+            >
+              {t({ bn: 'পোর্ট্রেট (চুল নিখুঁত, ২৫ MB)', en: 'Portrait (fine hair, 25 MB)' })}
+            </button>
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 12 }}>
             <div>
               <label style={labelStyle} htmlFor="bg-ai-feather">
@@ -792,9 +873,7 @@ export function BackgroundRemoverTool() {
             >
               {aiBusy
                 ? t({ bn: 'AI কাজ করছে…', en: 'AI is working…' })
-                : aiStatus === 'ready'
-                  ? t({ bn: 'AI দিয়ে ব্যাকগ্রাউন্ড সরান', en: 'Remove background with AI' })
-                  : t({ bn: 'AI মডেল ডাউনলোড করে ব্যাকগ্রাউন্ড সরান', en: 'Download AI model & remove background' })}
+                : t({ bn: 'আবার AI দিয়ে সরান', en: 'Remove again with AI' })}
             </button>
           </div>
           {aiError ? (
@@ -818,30 +897,66 @@ export function BackgroundRemoverTool() {
                   <p style={statValueStyle}>{formatBytes(aiResultBytes)}</p>
                 </div>
               </div>
-              <div style={{ ...checkerStyle, borderRadius: 8, padding: 4, marginTop: 12 }}>
-                <img
-                  src={aiResultUrl}
-                  alt={t({ bn: 'AI দিয়ে ব্যাকগ্রাউন্ড ছাড়া ছবি', en: 'Image without background (AI)' })}
-                  style={{ maxWidth: '100%', borderRadius: 4, display: 'block' }}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 12 }}>
+                {originalUrl ? (
+                  <div>
+                    <p style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 600, color: 'var(--heading)' }}>{t({ bn: 'আগে', en: 'Before' })}</p>
+                    <img src={originalUrl} alt={t({ bn: 'আসল ছবি', en: 'Original image' })} style={{ maxWidth: '100%', borderRadius: 8, display: 'block' }} />
+                  </div>
+                ) : null}
+                <div>
+                  <p style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 600, color: 'var(--heading)' }}>{t({ bn: 'পরে', en: 'After' })}</p>
+                  <div style={{ ...(aiBgColor ? { backgroundColor: aiBgColor } : checkerStyle), borderRadius: 8, padding: 4 }}>
+                    <img
+                      src={aiResultUrl}
+                      alt={t({ bn: 'AI দিয়ে ব্যাকগ্রাউন্ড ছাড়া ছবি', en: 'Image without background (AI)' })}
+                      style={{ maxWidth: '100%', borderRadius: 4, display: 'block' }}
+                    />
+                  </div>
+                </div>
+              </div>
+              <p style={{ ...labelStyle, marginTop: 14 }}>{t({ bn: 'নতুন ব্যাকগ্রাউন্ড বাছুন', en: 'Choose a new background' })}</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'নতুন ব্যাকগ্রাউন্ড', en: 'New background' })}>
+                <button type="button" style={aiBgColor === '' ? presetChipActiveStyle : presetChipStyle} aria-pressed={aiBgColor === ''} onClick={() => setAiBgColor('')}>
+                  {t({ bn: 'স্বচ্ছ', en: 'Transparent' })}
+                </button>
+                {(['#ffffff', '#000000', '#2563eb', '#16a34a', '#dc2626', '#f59e0b'] as const).map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-label={c}
+                    aria-pressed={aiBgColor === c}
+                    onClick={() => setAiBgColor(c)}
+                    style={{ width: 40, height: 40, borderRadius: 999, background: c, cursor: 'pointer', border: aiBgColor === c ? '3px solid var(--teal)' : '1px solid var(--line)' }}
+                  />
+                ))}
+                <input
+                  type="color"
+                  aria-label={t({ bn: 'নিজের রং', en: 'Custom colour' })}
+                  value={aiBgColor || '#ffffff'}
+                  onChange={(e) => setAiBgColor(e.target.value)}
+                  style={{ width: 44, height: 40, padding: 2, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)' }}
                 />
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
                 <a ref={aiDownloadRef} href={aiResultUrl} download="background-removed-ai.png" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
                 {/* Ads rollout B3 (27 Nov 2026): this AI-result PNG download goes through its own RewardedAdButton (15s) — a different file from the local result above, so its own gate is one per download action, not a stack. */}
                 <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => aiDownloadRef.current?.click()} />
-                <button
-                  type="button"
-                  style={{ ...downloadStyle, background: 'var(--muted)', cursor: 'not-allowed', border: 'none' }}
-                  disabled
-                  title={t({ bn: 'HD আউটপুট ৩০ সেকেন্ডের Rewarded Ad দেখার পর চালু হবে — AdSense অনুমোদনের পর।', en: 'HD output unlocks after a 30-second Rewarded Ad — after AdSense approval.' })}
-                >
-                  {t({ bn: 'HD ডাউনলোড', en: 'HD download' })}
-                </button>
+                {aiBgColor ? (
+                  <>
+                    <button type="button" style={{ ...downloadStyle, border: 'none', cursor: bgDownloadBusy ? 'wait' : 'pointer', fontSize: 14 }} onClick={() => void downloadAiWithBackground('png')} disabled={bgDownloadBusy}>
+                      {t({ bn: 'PNG ডাউনলোড (নতুন ব্যাকগ্রাউন্ডসহ)', en: 'Download PNG (with new background)' })}
+                    </button>
+                    <button type="button" style={{ ...downloadStyle, border: 'none', cursor: bgDownloadBusy ? 'wait' : 'pointer', fontSize: 14 }} onClick={() => void downloadAiWithBackground('jpg')} disabled={bgDownloadBusy}>
+                      {t({ bn: 'JPG ডাউনলোড (নতুন ব্যাকগ্রাউন্ডসহ)', en: 'Download JPG (with new background)' })}
+                    </button>
+                  </>
+                ) : null}
               </div>
               <p style={noteStyle}>
                 {t({
-                  bn: 'স্ট্যান্ডার্ড PNG ফ্রি। HD আউটপুট ৩০ সেকেন্ডের Rewarded Ad দেখার পর চালু হবে — AdSense অনুমোদনের পর।',
-                  en: 'Standard PNG is free. HD output unlocks after a 30-second Rewarded Ad — after AdSense approval.',
+                  bn: 'স্বচ্ছ PNG সম্পূর্ণ ফ্রি, আসল ছবির আকারেই (সর্বোচ্চ ২০৪৮px)। কিনারা আরও নিখুঁত চাইলে পোর্ট্রেট মডেলটি চালান।',
+                  en: 'The transparent PNG is completely free at your photo size (up to 2048px). For finer edges, run the Portrait model.',
                 })}
               </p>
             </div>

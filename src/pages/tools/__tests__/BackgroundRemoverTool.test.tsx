@@ -48,36 +48,24 @@ async function renderTool(stored?: string | null): Promise<string> {
 }
 
 describe('BackgroundRemoverTool rendered HTML', () => {
-  it('renders the form in Bangla with white default colour and tolerance 20', async () => {
+  it('renders Smart AI by default in Bangla (16 Dec 2026 remove.bg-style)', async () => {
     const html = await renderTool();
     expect(html).toContain('id="bg-file"');
-    expect(html).toContain('id="bg-color"');
-    expect(html).toContain('id="bg-tolerance"');
-    expect(html).toContain('ব্যাকগ্রাউন্ড সরান');
-    expect(html).toContain('ছবির ফাইল');
-    expect(html).toContain('ব্যাকগ্রাউন্ডের রং');
-    expect(html).toContain('সহনশীলতা');
-    expect(html).toContain('value="#ffffff"');
-    expect(html).toContain('value="20"');
+    expect(html).toContain('স্মার্ট AI');
+    expect(html).toContain('ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন');
+    expect(html).toContain('স্মার্ট (সব ছবি, ৪.৪ MB)');
+    expect(html).toContain('পোর্ট্রেট (চুল নিখুঁত, ২৫ MB)');
     expect(html).toContain('১০ MB');
-    // New-background picker (owner order, 27 Nov 2026): renders with the
-    // form; "Keep transparent" is the default (no colour chosen yet).
-    expect(html).toContain('id="bg-new-color"');
-    expect(html).toContain('নতুন ব্যাকগ্রাউন্ডের রং');
-    expect(html).toContain('স্বচ্ছ রাখুন');
     expect(html).not.toContain('<h1');
   });
 
   it('renders the same form in English', async () => {
     const html = await renderTool('en');
     expect(html).toContain('Background Remover');
-    expect(html).toContain('Image file');
-    expect(html).toContain('Background colour');
-    expect(html).toContain('Tolerance');
-    expect(html).toContain('Remove background');
-    expect(html).toContain('id="bg-new-color"');
-    expect(html).toContain('New background colour');
-    expect(html).toContain('Keep transparent');
+    expect(html).toContain('Smart AI (any background)');
+    expect(html).toContain('Choose, drag &amp; drop or paste an image');
+    expect(html).toContain('Smart (all photos, 4.4 MB)');
+    expect(html).toContain('Portrait (fine hair, 25 MB)');
     expect(html).not.toContain('ব্যাকগ্রাউন্ড সরান');
   });
 

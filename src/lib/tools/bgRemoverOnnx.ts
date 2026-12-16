@@ -1,130 +1,163 @@
-// Eduvelto — AI Background Remover engine (ONNX version, landed 27 Nov 2026, A-tools).
+// Eduvelto — Smart AI Background Remover engine (ONNX, in-browser).
 //
-// Loader + pre/post-processing ONLY. onnxruntime-web loads via dynamic
-// import() inside loadBgModel (never a static import, never in the main
-// bundle). The import uses the 'onnxruntime-web/wasm' subpath — the
-// wasm-backend-only bundle — so the build emits the 14.8 MB plain
-// threaded wasm, not the 29.5 MB jsep wasm the full 'onnxruntime-web'
-// entry pulls in. Cloudflare Pages rejects any single site asset over
-// 25 MiB, and the jsep wasm failed the deploy twice (27 Nov 2026);
-// scripts/check-dist-size.mjs guards dist/ against that limit.
-// never committed as a binary — served from /models/<name>.onnx.
+// Two real models ship with the site (16 Dec 2026, owner order
+// "Remove.bg-এর মতো স্মার্ট করো"):
+//   smart    — U²-Netp (Apache-2.0), 4.4 MB, 320×320, general salient
+//              subject: people, products, pets, objects. Fast download.
+//   portrait — MODNet (Apache-2.0), 24.7 MB, up to 512px keeping the
+//              photo's aspect ratio; finer hair/edge matting for people.
+// Both run 100% in the browser via onnxruntime-web (dynamic import of
+// the '/wasm' subpath only — the full bundle emits the 29.5 MB jsep
+// wasm, over Cloudflare Pages' 25 MiB single-asset limit; MODNet at
+// 25,888,640 bytes is under that limit). The photo never uploads.
 //
-// MODEL DECISION — FLAGGED FOR OWNER CONFIRMATION (spec-07):
-// default below is a MODNet-class small model (~25 MB) at 320x320 input.
-// Alternatives: quantised U2Net (~40 MB), U2Net/ISNet/RMBG-1.4 (~170 MB).
-// Do NOT swap the model URL / inputSize / mean / std independently —
-// wrong normalisation silently wrecks mask quality. No model file is
-// shipped in this landing: /models/bg-remover-v1.onnx does not exist
-// yet, so loadBgModel fails honestly today and the UI offers the
-// simple solid-colour remover on the same page (spec-07 fallback).
-// HD output sits behind the 30 s Rewarded Ad per the standing rule;
-// AdSense is still in review, so the HD unlock stays DISABLED with
-// honest copy until approval — standard-resolution output is free.
+// Mask handling is remove.bg-style soft alpha: the model's per-pixel
+// confidence becomes the alpha channel directly (hair strands stay
+// semi-transparent instead of being chopped by a hard threshold).
 
 export type BgModelStatus = 'not-loaded' | 'loading' | 'ready' | 'failed';
+export type BgModelId = 'smart' | 'portrait';
 
 export interface ModelProgress {
   loadedBytes: number;
   totalBytes: number | null;
 }
 
-/** Model + runtime constants — change together, never one without the other. */
-export const BG_ONNX_CONFIG = {
-  /** Hosted asset URL (versioned filename). NOT SHIPPED YET — owner to confirm the model. */
-  modelUrl: '/models/bg-remover-v1.onnx',
-  /** Recommended default: MODNet-class small model (~25 MB). Owner confirms. */
-  modelName: 'MODNet-class small model (recommended default, ~25 MB)',
-  /** Expected model input size (square). Set from the chosen model. */
-  inputSize: 320,
-  /** Normalisation for the chosen model (ImageNet mean/std). */
-  mean: [0.485, 0.456, 0.406],
-  std: [0.229, 0.224, 0.225],
-  /** Max input dimension (long edge) for phase 1. */
-  maxInputEdgePx: 2048,
-  /** Load timeout: after this, show the honest fallback (simple remover). */
-  loadTimeoutMs: 60_000,
+export interface BgModelConfig {
+  id: BgModelId;
+  modelUrl: string;
+  modelName: string;
+  /** Long-edge input size fed to the model. */
+  inputSize: number;
+  /** true: keep aspect ratio (dims rounded to a multiple of 32). */
+  keepAspect: boolean;
+  mean: [number, number, number];
+  std: [number, number, number];
+  /** U²-Net outputs need min-max normalisation (as in rembg). */
+  minMaxNormalise: boolean;
+  approxBytes: number;
+}
+
+export const BG_MODELS: Record<BgModelId, BgModelConfig> = {
+  smart: {
+    id: 'smart',
+    modelUrl: '/models/u2netp.onnx',
+    modelName: 'U²-Netp',
+    inputSize: 320,
+    keepAspect: false,
+    mean: [0.485, 0.456, 0.406],
+    std: [0.229, 0.224, 0.225],
+    minMaxNormalise: true,
+    approxBytes: 4_574_861,
+  },
+  portrait: {
+    id: 'portrait',
+    modelUrl: '/models/modnet.onnx',
+    modelName: 'MODNet',
+    inputSize: 512,
+    keepAspect: true,
+    mean: [0.5, 0.5, 0.5],
+    std: [0.5, 0.5, 0.5],
+    minMaxNormalise: false,
+    approxBytes: 25_888_640,
+  },
 };
 
-/** Module-level session cache: the model downloads once per page load. */
-let cachedSession: unknown = null;
+/** Back-compat alias (older UI/tests). */
+export const BG_ONNX_CONFIG = {
+  modelUrl: BG_MODELS.smart.modelUrl,
+  modelName: BG_MODELS.smart.modelName,
+  inputSize: BG_MODELS.smart.inputSize,
+  mean: BG_MODELS.smart.mean,
+  std: BG_MODELS.smart.std,
+  maxInputEdgePx: 2048,
+  loadTimeoutMs: 120_000,
+};
+
+const LOAD_TIMEOUT_MS = 120_000;
+
+/** Session cache per model: each model downloads once per page load. */
+const sessions = new Map<BgModelId, unknown>();
+const loading = new Map<BgModelId, Promise<void>>();
+
+export function isBgModelLoaded(id: BgModelId): boolean {
+  return sessions.has(id);
+}
 
 /**
- * Load onnxruntime-web (dynamic import only) + the model, with progress.
- * Fetches the model with a progress reader (NOT the session call), then
- * creates the session from the downloaded bytes. Throws on timeout /
- * 404 / no-WebAssembly. The UI MUST catch the throw and offer the
- * simple remover on the same page. Never a spinner that never ends.
+ * Load a model (dynamic onnxruntime-web/wasm import) with download
+ * progress. Throws honestly on timeout / HTTP error / no WebAssembly;
+ * the UI catches and offers the simple solid-colour remover.
  */
-export async function loadBgModel(onProgress: (p: ModelProgress) => void): Promise<void> {
-  if (cachedSession) return;
-  if (typeof WebAssembly === 'undefined') {
-    throw new Error('This browser cannot run the AI model (WebAssembly is unavailable) — use the simple remover instead');
-  }
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), BG_ONNX_CONFIG.loadTimeoutMs);
-  let modelBytes: ArrayBuffer;
-  try {
-    const response = await fetch(BG_ONNX_CONFIG.modelUrl, { signal: controller.signal });
-    if (!response.ok) {
-      throw new Error(
-        `The AI model file is not available yet (HTTP ${response.status} for ${BG_ONNX_CONFIG.modelUrl}) — the model choice is still awaiting confirmation, so use the simple remover on this page for now`,
-      );
+export function loadBgModel(
+  onProgress: (p: ModelProgress) => void,
+  id: BgModelId = 'smart',
+): Promise<void> {
+  if (sessions.has(id)) return Promise.resolve();
+  const inFlight = loading.get(id);
+  if (inFlight) return inFlight;
+  const promise = (async () => {
+    if (typeof WebAssembly === 'undefined') {
+      throw new Error('This browser cannot run the AI model (WebAssembly is unavailable) — use the simple remover instead');
     }
-    const total = response.headers.get('content-length');
-    const totalBytes = total ? Number(total) : null;
-    if (!response.body) {
-      modelBytes = await response.arrayBuffer();
-    } else {
-      const reader = response.body.getReader();
-      const chunks: Uint8Array[] = [];
-      let loaded = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value) {
-          chunks.push(value);
-          loaded += value.length;
-          onProgress({ loadedBytes: loaded, totalBytes });
+    const config = BG_MODELS[id];
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
+    let modelBytes: ArrayBuffer;
+    try {
+      const response = await fetch(config.modelUrl, { signal: controller.signal });
+      if (!response.ok) {
+        throw new Error(
+          `The AI model file is not available yet (HTTP ${response.status} for ${config.modelUrl}) — use the simple remover on this page for now`,
+        );
+      }
+      const total = response.headers.get('content-length');
+      const totalBytes = total ? Number(total) : null;
+      if (!response.body) {
+        modelBytes = await response.arrayBuffer();
+      } else {
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let loaded = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            loaded += value.length;
+            onProgress({ loadedBytes: loaded, totalBytes });
+          }
         }
+        const merged = new Uint8Array(loaded);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.length;
+        }
+        modelBytes = merged.buffer as ArrayBuffer;
       }
-      const merged = new Uint8Array(loaded);
-      let offset = 0;
-      for (const chunk of chunks) {
-        merged.set(chunk, offset);
-        offset += chunk.length;
+      onProgress({ loadedBytes: modelBytes.byteLength, totalBytes: totalBytes ?? modelBytes.byteLength });
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        throw new Error('The AI model took too long to download — check your connection and try again, or use the simple remover');
       }
-      modelBytes = merged.buffer as ArrayBuffer;
+      throw err;
+    } finally {
+      clearTimeout(timeout);
     }
-    onProgress({ loadedBytes: modelBytes.byteLength, totalBytes: totalBytes ?? modelBytes.byteLength });
-  } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') {
-      throw new Error('The AI model took too long to download (60 s) — use the simple remover on this page for now');
+    const ort = await import('onnxruntime-web/wasm');
+    try {
+      const session = await ort.InferenceSession.create(modelBytes, {
+        executionProviders: ['wasm'],
+      });
+      sessions.set(id, session);
+    } catch {
+      throw new Error('The AI model could not start in this browser — use the simple remover on this page for now');
     }
-    throw err;
-  } finally {
-    clearTimeout(timeout);
-  }
-  // onnxruntime-web loads lazily here only, via the '/wasm' subpath —
-  // the wasm-backend-only bundle (27 Nov 2026, Pages 25 MiB fix). The
-  // default 'onnxruntime-web' entry is the full bundle (wasm + WebGL +
-  // WebGPU) whose wasm backend loads the 29.5 MB jsep wasm
-  // (ort-wasm-simd-threaded.jsep.wasm); Vite emits that file into
-  // dist/, and Cloudflare Pages rejects any single asset over 25 MiB,
-  // which failed the deploy twice. The '/wasm' subpath ships the same
-  // wasm backend with the plain threaded wasm (14.8 MB, under the
-  // limit), and the loader below still uses executionProviders
-  // ['wasm'] — no provider switch. The wasm resolves relative to the
-  // bundled chunk by default; if the deploy ever serves it from a
-  // different path, set ort.env.wasm.wasmPaths first.
-  const ort = await import('onnxruntime-web/wasm');
-  try {
-    cachedSession = await ort.InferenceSession.create(modelBytes, {
-      executionProviders: ['wasm'],
-    });
-  } catch {
-    throw new Error('The AI model could not start in this browser — use the simple remover on this page for now');
-  }
+  })();
+  loading.set(id, promise);
+  promise.catch(() => loading.delete(id));
+  return promise;
 }
 
 /** Downscale helper: keep aspect ratio, cap the long edge. Pure math. */
@@ -135,17 +168,28 @@ export function fitWithin(width: number, height: number, maxEdge: number): { wid
   return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
 
+/** Model input dims: square, or aspect-kept with both sides ×32. */
+export function modelInputDims(
+  width: number,
+  height: number,
+  config: BgModelConfig,
+): { width: number; height: number } {
+  if (!config.keepAspect) return { width: config.inputSize, height: config.inputSize };
+  const fitted = fitWithin(width, height, config.inputSize);
+  const round32 = (v: number) => Math.max(32, Math.round(v / 32) * 32);
+  return { width: round32(fitted.width), height: round32(fitted.height) };
+}
+
 /**
- * Apply a model mask (0-255 per pixel) to image alpha, with a threshold and
- * feathering. mask.length must equal w*h. Pure pixel math (no DOM).
- * threshold: mask values below this become transparent (default 128).
- * featherPx: box-blur radius on the mask edge (default 1).
+ * Apply a model mask (0-255 per pixel) as soft alpha. Values under
+ * `floor` snap to 0 so faint background haze disappears; everything
+ * above keeps its confidence (smooth hair edges). Pure pixel math.
  */
 export function applyMaskToImage(
   image: { data: Uint8ClampedArray; width: number; height: number },
   mask: Uint8ClampedArray,
-  threshold = 128,
-  featherPx = 1,
+  floor = 12,
+  featherPx = 0,
 ): void {
   const { data, width, height } = image;
   if (mask.length !== width * height) {
@@ -153,7 +197,9 @@ export function applyMaskToImage(
   }
   const soft = featherMask(mask, width, height, featherPx);
   for (let i = 0; i < width * height; i += 1) {
-    data[i * 4 + 3] = soft[i] < threshold ? 0 : soft[i];
+    const v = soft[i];
+    // Rescale floor..255 -> 0..255 so edges stay smooth, haze is gone.
+    data[i * 4 + 3] = v <= floor ? 0 : Math.round(((v - floor) / (255 - floor)) * 255);
   }
 }
 
@@ -184,64 +230,76 @@ export function featherMask(mask: Uint8ClampedArray, w: number, h: number, radiu
   return out;
 }
 
+/** Raw model output -> 0..255 mask (min-max for U²-Net, clamp else). */
+export function maskFromRaw(raw: ArrayLike<number>, minMax: boolean): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(raw.length);
+  let min = Infinity;
+  let max = -Infinity;
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw[i] < min) min = raw[i];
+    if (raw[i] > max) max = raw[i];
+  }
+  const range = max - min;
+  for (let i = 0; i < raw.length; i += 1) {
+    const v = minMax && range > 0 ? (raw[i] - min) / range : raw[i];
+    out[i] = Math.round(Math.max(0, Math.min(1, v)) * 255);
+  }
+  return out;
+}
+
 /**
- * Run the loaded model on a canvas and return a new canvas with the
- * background removed (transparent PNG-ready). Requires loadBgModel()
- * first. The model sees a 320x320 (inputSize) square; its mask is
- * resized back to the original size, then applied with threshold +
- * feathering. All image bytes stay in the browser.
+ * Run a loaded model on a canvas; returns a new canvas (same size as
+ * the source, capped at 2048px long edge) with soft-alpha cutout.
+ * Requires loadBgModel() for that model first. All bytes stay local.
  */
 export async function removeBackgroundAI(
   source: HTMLCanvasElement,
-  opts: { threshold?: number; featherPx?: number } = {},
+  opts: { model?: BgModelId; featherPx?: number } = {},
 ): Promise<HTMLCanvasElement> {
-  if (!cachedSession) {
+  const id = opts.model ?? 'smart';
+  const sessionUnknown = sessions.get(id);
+  if (!sessionUnknown) {
     throw new Error('The AI model is not loaded yet — load it first');
   }
-  // Same '/wasm' subpath as loadBgModel (see the note there): the
-  // wasm-backend-only bundle, so only the 14.8 MB plain threaded wasm
-  // ships in dist/ — never the 29.5 MB jsep wasm.
+  const config = BG_MODELS[id];
   const ort = await import('onnxruntime-web/wasm');
-  const session = cachedSession as Awaited<ReturnType<typeof ort.InferenceSession.create>>;
-  const size = BG_ONNX_CONFIG.inputSize;
+  const session = sessionUnknown as Awaited<ReturnType<typeof ort.InferenceSession.create>>;
+  const dims = modelInputDims(source.width, source.height, config);
   const small = document.createElement('canvas');
-  small.width = size;
-  small.height = size;
+  small.width = dims.width;
+  small.height = dims.height;
   const sctx = small.getContext('2d');
   if (!sctx) throw new Error('Canvas is unavailable in this browser');
-  sctx.drawImage(source, 0, 0, size, size);
-  const smallData = sctx.getImageData(0, 0, size, size).data;
-  const input = new Float32Array(3 * size * size);
-  const { mean, std } = BG_ONNX_CONFIG;
-  for (let i = 0; i < size * size; i += 1) {
+  sctx.imageSmoothingEnabled = true;
+  sctx.imageSmoothingQuality = 'high';
+  sctx.drawImage(source, 0, 0, dims.width, dims.height);
+  const smallData = sctx.getImageData(0, 0, dims.width, dims.height).data;
+  const plane = dims.width * dims.height;
+  const input = new Float32Array(3 * plane);
+  const { mean, std } = config;
+  for (let i = 0; i < plane; i += 1) {
     input[i] = (smallData[i * 4] / 255 - mean[0]) / std[0];
-    input[size * size + i] = (smallData[i * 4 + 1] / 255 - mean[1]) / std[1];
-    input[2 * size * size + i] = (smallData[i * 4 + 2] / 255 - mean[2]) / std[2];
+    input[plane + i] = (smallData[i * 4 + 1] / 255 - mean[1]) / std[1];
+    input[2 * plane + i] = (smallData[i * 4 + 2] / 255 - mean[2]) / std[2];
   }
-  const tensor = new ort.Tensor('float32', input, [1, 3, size, size]);
-  const inputName = session.inputNames[0];
-  const feeds: Record<string, unknown> = { [inputName]: tensor };
+  const tensor = new ort.Tensor('float32', input, [1, 3, dims.height, dims.width]);
+  const feeds: Record<string, unknown> = { [session.inputNames[0]]: tensor };
   const results = await session.run(feeds as never);
-  const outputName = session.outputNames[0];
-  const output = results[outputName];
-  const raw = (output.data as Float32Array | Uint8Array) ?? null;
-  if (!raw || raw.length !== size * size) {
+  const output = results[session.outputNames[0]];
+  const raw = (output.data as Float32Array) ?? null;
+  if (!raw || raw.length !== plane) {
     throw new Error('The AI model returned an unexpected result — use the simple remover on this page for now');
   }
-  // Normalise the mask to 0-255 (some models return 0..1 floats).
-  let max = 0;
-  for (let i = 0; i < raw.length; i += 1) if (raw[i] > max) max = raw[i];
-  const maskSmall = new Uint8ClampedArray(size * size);
-  const scale = max > 1.01 ? 1 : 255;
-  for (let i = 0; i < raw.length; i += 1) maskSmall[i] = Math.round(Math.max(0, Math.min(255, raw[i] * scale)));
-  // Resize the mask back to the original image size via a canvas draw.
+  const maskSmall = maskFromRaw(raw, config.minMaxNormalise);
+  // Upscale mask to output size (bilinear via canvas) = smooth edges.
+  const outSize = fitWithin(source.width, source.height, BG_ONNX_CONFIG.maxInputEdgePx);
   const maskCanvas = document.createElement('canvas');
-  maskCanvas.width = size;
-  maskCanvas.height = size;
+  maskCanvas.width = dims.width;
+  maskCanvas.height = dims.height;
   const mctx = maskCanvas.getContext('2d');
   if (!mctx) throw new Error('Canvas is unavailable in this browser');
-  const maskImage = mctx.createImageData(size, size);
-  for (let i = 0; i < size * size; i += 1) {
+  const maskImage = mctx.createImageData(dims.width, dims.height);
+  for (let i = 0; i < plane; i += 1) {
     maskImage.data[i * 4] = maskSmall[i];
     maskImage.data[i * 4 + 1] = maskSmall[i];
     maskImage.data[i * 4 + 2] = maskSmall[i];
@@ -249,22 +307,26 @@ export async function removeBackgroundAI(
   }
   mctx.putImageData(maskImage, 0, 0);
   const full = document.createElement('canvas');
-  full.width = source.width;
-  full.height = source.height;
+  full.width = outSize.width;
+  full.height = outSize.height;
   const fctx = full.getContext('2d');
   if (!fctx) throw new Error('Canvas is unavailable in this browser');
-  fctx.drawImage(source, 0, 0);
-  const fullData = fctx.getImageData(0, 0, full.width, full.height);
+  fctx.imageSmoothingEnabled = true;
+  fctx.imageSmoothingQuality = 'high';
+  fctx.drawImage(source, 0, 0, outSize.width, outSize.height);
+  const fullData = fctx.getImageData(0, 0, outSize.width, outSize.height);
   const bigMaskCanvas = document.createElement('canvas');
-  bigMaskCanvas.width = full.width;
-  bigMaskCanvas.height = full.height;
+  bigMaskCanvas.width = outSize.width;
+  bigMaskCanvas.height = outSize.height;
   const bctx = bigMaskCanvas.getContext('2d');
   if (!bctx) throw new Error('Canvas is unavailable in this browser');
-  bctx.drawImage(maskCanvas, 0, 0, full.width, full.height);
-  const bigMaskData = bctx.getImageData(0, 0, full.width, full.height).data;
-  const bigMask = new Uint8ClampedArray(full.width * full.height);
+  bctx.imageSmoothingEnabled = true;
+  bctx.imageSmoothingQuality = 'high';
+  bctx.drawImage(maskCanvas, 0, 0, outSize.width, outSize.height);
+  const bigMaskData = bctx.getImageData(0, 0, outSize.width, outSize.height).data;
+  const bigMask = new Uint8ClampedArray(outSize.width * outSize.height);
   for (let i = 0; i < bigMask.length; i += 1) bigMask[i] = bigMaskData[i * 4];
-  applyMaskToImage(fullData, bigMask, opts.threshold ?? 128, opts.featherPx ?? 1);
+  applyMaskToImage(fullData, bigMask, 12, opts.featherPx ?? 0);
   fctx.putImageData(fullData, 0, 0);
   return full;
 }

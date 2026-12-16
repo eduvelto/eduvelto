@@ -117,3 +117,20 @@ describe('dist-size guard (scripts/check-dist-size.mjs)', () => {
     expect(result.output).toMatch(/OK/);
   });
 });
+
+describe('smart AI models shipped (16 Dec 2026)', () => {
+  it('both model files exist and fit the Pages 25 MiB asset limit', async () => {
+    const { statSync } = await import('node:fs');
+    const { BG_MODELS, maskFromRaw, modelInputDims } = await import('../../tools/bgRemoverOnnx');
+    for (const cfg of Object.values(BG_MODELS)) {
+      const size = statSync(join(process.cwd(), 'public', cfg.modelUrl)).size;
+      expect(size).toBe(cfg.approxBytes);
+      expect(size).toBeLessThan(PAGES_LIMIT_BYTES);
+    }
+    // U2-Net min-max normalisation stretches 0.2..0.8 to 0..255.
+    expect([...maskFromRaw(new Float32Array([0.2, 0.5, 0.8]), true)]).toEqual([0, 127, 255]);
+    // MODNet keeps aspect, dims multiple of 32.
+    expect(modelInputDims(1000, 500, BG_MODELS.portrait)).toEqual({ width: 512, height: 256 });
+    expect(modelInputDims(1000, 500, BG_MODELS.smart)).toEqual({ width: 320, height: 320 });
+  });
+});

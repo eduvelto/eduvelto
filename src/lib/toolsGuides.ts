@@ -1601,18 +1601,18 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'background-remover': {
     bn: {
       title: `ছবির পটভূমি মোছা`,
-      intro: `এই টুল দিয়ে ছবির পটভূমি মুছে স্বচ্ছ PNG বানানো যায়। পাসপোর্ট ছবি, পণ্যের ছবি বা প্রোফাইল ছবির পেছন পরিষ্কার করতে এটি কাজে লাগে। সব কাজ আপনার ব্রাউজারেই হয়; ছবি কোথাও আপলোড হয় না।`,
+      intro: `স্মার্ট AI দিয়ে যেকোনো ছবির পটভূমি মুছে স্বচ্ছ PNG বানানো যায় — মানুষ, পণ্য বা পোষা প্রাণী, পেছনে যাই থাকুক। ছবি বাছলেই AI নিজে থেকে কাজ করে। সব কাজ আপনার ব্রাউজারেই হয়; ছবি কোথাও আপলোড হয় না।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
-        `পটভূমি মোছার বোতামে চাপ দিন।`,
+        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `AI নিজে থেকে পটভূমি মুছে দেবে; চুলের কিনারা নিখুঁত চাইলে পোর্ট্রেট মডেল চালান।`,
         `স্বচ্ছ ছবির প্রিভিউ দেখুন।`,
         `PNG ছবি ডাউনলোড করুন।`,
         `নতুন রঙের পটভূমি চাইলে "নতুন ব্যাকগ্রাউন্ডের রং" বাছুন — সেই রংসহ ছবিটি PNG বা JPG হিসেবে ডাউনলোড করা যায়।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। পটভূমি মোছার ফল ছবির ওপর নির্ভর করে — একরঙা ও পরিষ্কার পটভূমিতে সবচেয়ে ভালো হয়। ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
+      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। স্মার্ট AI মডেল প্রথমবার ৪.৪ MB ডাউনলোড হয়, পোর্ট্রেট মডেল ২৫ MB; তারপর ব্রাউজারেই চলে। ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
       example: `উদাহরণ: সাদা দেয়ালের সামনে তোলা ছবির পটভূমি মুছলে শুধু মানুষটি থাকে, পেছন স্বচ্ছ হয়। সেই PNG যেকোনো রঙের পটভূমিতে বসানো যায়।`,
       faq: [
-        { q: `সব ছবির পটভূমি কি ভালোভাবে মুছবে?`, a: `না, জটিল বা মানুষের সঙ্গে মিশে যাওয়া পটভূমিতে ভুল হতে পারে। একরঙা পরিষ্কার পটভূমিতে সবচেয়ে ভালো হয়।` },
+        { q: `সব ছবির পটভূমি কি ভালোভাবে মুছবে?`, a: `স্মার্ট AI বেশিরভাগ ছবিতেই ভালো করে — মানুষ, পণ্য, পোষা প্রাণী। খুব জটিল বা বিষয়ের সঙ্গে মিশে যাওয়া পটভূমিতে সামান্য ভুল থাকতে পারে; মানুষের ছবিতে পোর্ট্রেট মডেল আরও নিখুঁত।` },
         { q: `ফলাফল কি JPG হবে?`, a: `না, ফলাফল PNG হয়, কারণ স্বচ্ছতা শুধু PNG-তেই থাকে। তবে নতুন রঙের পটভূমি বাছলে সেই রংসহ ছবিটি JPG হিসেবেও ডাউনলোড করা যায়।` },
         { q: `মুছে যাওয়া অংশ কি ফেরত পাব?`, a: `না, ডাউনলোড করা ছবিতে পটভূমি থাকে না। মূল ছবি আলাদাভাবে সংরক্ষণ করে রাখুন।` },
         { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
@@ -1620,18 +1620,18 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Background Remover`,
-      intro: `This tool removes the background from a photo and makes a transparent PNG. It is handy for cleaning up a passport photo, a product photo or a profile picture. Everything happens in your browser; the photo is never uploaded.`,
+      intro: `Smart AI removes the background from any photo — people, products or pets, whatever is behind them — and makes a transparent PNG. Pick a photo and the AI works automatically. Everything happens in your browser; the photo is never uploaded.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
-        `Tap the remove-background button.`,
+        `Choose, drag & drop or paste an image (at most 10 MB).`,
+        `The AI removes the background automatically; run the Portrait model for finer hair edges.`,
         `Check the transparent preview.`,
         `Download the PNG image.`,
         `For a new coloured background, pick "New background colour" — the image with that colour can be downloaded as PNG or JPG.`,
       ],
-      formula: `Rule: the file may be at most 10 MB. The result depends on the photo — a plain, clear background works best. The result is a PNG, because JPG cannot hold transparency.`,
+      formula: `Rule: the file may be at most 10 MB. The Smart AI model downloads once (4.4 MB), the Portrait model 25 MB; then both run in your browser. The result is a PNG, because JPG cannot hold transparency.`,
       example: `Example: removing the background from a photo taken against a white wall leaves only the person, with a transparent back. That PNG can be placed on any coloured background.`,
       faq: [
-        { q: `Will every background be removed well?`, a: `No. A busy background, or one that blends with the person, can leave mistakes. A plain background works best.` },
+        { q: `Will every background be removed well?`, a: `The Smart AI handles most photos well — people, products and pets. A very busy background that blends with the subject can leave small mistakes; for people, the Portrait model is finer.` },
         { q: `Is the result a JPG?`, a: `No, the result is a PNG, because only PNG keeps transparency. But if you pick a new background colour, the image with that colour can also be downloaded as a JPG.` },
         { q: `Can I get the removed part back?`, a: `No, the downloaded image has no background. Keep a copy of the original separately.` },
         { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
