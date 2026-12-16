@@ -69,9 +69,18 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { mode: 'words', words: 650, slides: 10, minutesPerSlide: 2 }, headline: '5 মিনিট' },
   compute: (inputs) => {
     const mode = String(inputs.mode ?? 'words');
+    if (mode !== 'words' && mode !== 'slides') {
+      return {
+        ok: false,
+        error: {
+          bn: 'হিসাবের ধরন বাছুন।',
+          en: 'Choose how to calculate.',
+        },
+      };
+    }
     if (mode === 'words') {
       const words = Number(inputs.words);
-      if (!Number.isFinite(words) || words <= 0) {
+      if (!Number.isFinite(words) || words <= 0 || !Number.isInteger(words)) {
         return {
           ok: false,
           error: {
@@ -81,6 +90,15 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
         };
       }
       const minutes = words / 130;
+      if (!Number.isFinite(minutes)) {
+        return {
+          ok: false,
+          error: {
+            bn: 'শব্দের সংখ্যা ঠিকভাবে বসান।',
+            en: 'Enter the word count correctly.',
+          },
+        };
+      }
       return {
         ok: true,
         headline: `${fmt(minutes)} মিনিট`,
@@ -99,7 +117,7 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
     }
     const slides = Number(inputs.slides);
     const perSlide = Number(inputs.minutesPerSlide);
-    if (!Number.isFinite(slides) || slides <= 0 || !Number.isFinite(perSlide) || perSlide <= 0) {
+    if (!Number.isFinite(slides) || slides <= 0 || !Number.isInteger(slides) || !Number.isFinite(perSlide) || perSlide <= 0) {
       return {
         ok: false,
         error: {
@@ -109,6 +127,15 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const minutes = slides * perSlide;
+    if (!Number.isFinite(minutes)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'স্লাইডের সংখ্যা ও প্রতি স্লাইডের মিনিট ঠিকভাবে বসান।',
+          en: 'Enter the slide count and minutes per slide correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(minutes)} মিনিট`,

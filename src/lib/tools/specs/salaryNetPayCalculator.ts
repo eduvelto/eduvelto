@@ -48,7 +48,7 @@ export const salaryNetPayCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { monthlyGross: 50000 }, headline: '৳48,333.33' },
   compute: (inputs) => {
     const monthly = Number(inputs.monthlyGross);
-    if (!Number.isFinite(monthly) || monthly < 0) {
+    if (!Number.isFinite(monthly) || monthly < 0 || monthly > 1000000000000) {
       return {
         ok: false,
         error: {

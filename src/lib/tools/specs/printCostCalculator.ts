@@ -86,7 +86,7 @@ export const printCostCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (pages < 1 || pages > 100000 || copies < 1 || copies > 10000
+    if (!Number.isInteger(pages) || !Number.isInteger(copies) || pages < 1 || pages > 100000 || copies < 1 || copies > 10000
       || pricePerPage < 0 || pricePerPage > 1000 || binding < 0 || binding > 100000) {
       return {
         ok: false,

@@ -103,6 +103,15 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
     const invested = monthly * n;
     const fv = i === 0 ? invested : monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
     const returns = fv - invested;
+    if (!Number.isFinite(fv) || !Number.isFinite(invested)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক জমা, হার ও মেয়াদ ঠিকভাবে বসান।',
+          en: 'Enter the monthly amount, rate and duration correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(fv)}`,

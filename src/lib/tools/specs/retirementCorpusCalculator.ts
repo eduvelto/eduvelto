@@ -64,12 +64,12 @@ export const retirementCorpusCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (expenses <= 0) {
+    if (expenses < 1000 || expenses > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'বার্ষিক খরচ ০ টাকার বেশি হতে হবে।',
-          en: 'Yearly spending must be more than ৳0.',
+          bn: 'বার্ষিক খরচ ১,০০০ থেকে ১০,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Yearly spending must be between ৳1,000 and ৳100,000,000.',
         },
       };
     }

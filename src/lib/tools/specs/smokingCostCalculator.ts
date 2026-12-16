@@ -122,6 +122,15 @@ export const smokingCostCalculatorSpec: GeneratedToolSpec = {
     const minutesPerCigarette = sex === 'male' ? 17 : 22;
     const minutesLost = totalCigarettes * minutesPerCigarette;
     const daysLost = minutesLost / 1440;
+    if (!Number.isFinite(totalSpent) || !Number.isFinite(totalCigarettes)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter all the numbers correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(totalSpent)}`,

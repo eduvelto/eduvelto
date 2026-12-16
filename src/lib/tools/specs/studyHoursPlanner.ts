@@ -79,6 +79,15 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
         },
       };
     }
+    if (!Number.isInteger(total) || !Number.isInteger(completed) || total > 100000) {
+      return {
+        ok: false,
+        error: {
+          bn: 'অধ্যায়ের সংখ্যা পূর্ণ সংখ্যায় বসান।',
+          en: 'Enter the chapter counts as whole numbers.',
+        },
+      };
+    }
     if (completed > total) {
       return {
         ok: false,
@@ -117,6 +126,15 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
     }
     const perDay = remaining / days;
     const hoursPerDay = perDay * hoursPer;
+    if (!Number.isFinite(perDay) || !Number.isFinite(hoursPerDay)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter all the numbers correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: fmt(perDay),

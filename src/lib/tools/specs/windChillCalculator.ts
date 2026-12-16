@@ -54,7 +54,7 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const tempC = Number(inputs.tempC);
     const windKmh = Number(inputs.windKmh);
-    if (!Number.isFinite(tempC) || !Number.isFinite(windKmh) || windKmh < 0) {
+    if (!Number.isFinite(tempC) || !Number.isFinite(windKmh) || tempC < -50 || tempC > 50 || windKmh < 0 || windKmh > 300) {
       return {
         ok: false,
         error: {

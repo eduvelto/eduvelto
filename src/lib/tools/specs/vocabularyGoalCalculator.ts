@@ -79,6 +79,15 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
     }
     const perDay = words / days;
     const perWeek = perDay * 7;
+    if (!Number.isFinite(perDay) || !Number.isFinite(perWeek)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'শব্দ ও দিনের সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter the words and days correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(perDay)} শব্দ/দিন`,

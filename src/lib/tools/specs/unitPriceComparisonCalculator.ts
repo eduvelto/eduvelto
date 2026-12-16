@@ -105,7 +105,7 @@ export const unitPriceComparisonCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (priceA < 0 || priceB < 0 || quantityA <= 0 || quantityB <= 0) {
+    if (priceA < 0 || priceA > 10000000 || priceB < 0 || priceB > 10000000 || quantityA < 0.01 || quantityA > 1000000 || quantityB < 0.01 || quantityB > 1000000) {
       return {
         ok: false,
         error: {

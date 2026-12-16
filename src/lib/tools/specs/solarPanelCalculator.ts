@@ -63,7 +63,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
     const sunHours = Number(inputs.sunHours);
     const panelWatts = Number(inputs.panelWatts);
     if (
-      ![dailyKwh, sunHours, panelWatts].every((v) => Number.isFinite(v) && v > 0)
+      ![dailyKwh, sunHours, panelWatts].every((v) => Number.isFinite(v) && v > 0) || sunHours > 24
     ) {
       return {
         ok: false,
@@ -76,6 +76,15 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
     const kwNeeded = dailyKwh / sunHours;
     const panels = Math.ceil((kwNeeded * 1000) / panelWatts);
     const totalKw = (panels * panelWatts) / 1000;
+    if (!Number.isFinite(panels) || !Number.isFinite(totalKw)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
+          en: 'Enter all the numbers correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(panels)}টি প্যানেল`,

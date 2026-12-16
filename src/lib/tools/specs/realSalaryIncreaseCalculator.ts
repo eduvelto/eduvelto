@@ -89,18 +89,27 @@ export const realSalaryIncreaseCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (inflation <= -100 || inflation > 1000) {
+    if (inflation < -90 || inflation > 1000) {
       return {
         ok: false,
         error: {
-          bn: 'মূল্যস্ফীতি −১০০%-এর বেশি ও ১০০০%-এর মধ্যে হতে হবে।',
-          en: 'Inflation must be greater than −100% and up to 1000%.',
+          bn: 'মূল্যস্ফীতি −৯০% থেকে ১০০০%-এর মধ্যে হতে হবে।',
+          en: 'Inflation must be between −90% and 1000%.',
         },
       };
     }
     const realRaise = ((1 + raise / 100) / (1 + inflation / 100) - 1) * 100;
     const realSalary = (salary * (1 + raise / 100)) / (1 + inflation / 100);
     const nominalSalary = salary * (1 + raise / 100);
+    if (!Number.isFinite(realSalary) || !Number.isFinite(nominalSalary)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তিনটি সংখ্যাই ঠিকভাবে বসান।',
+          en: 'Enter all three numbers correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(realRaise)}%`,

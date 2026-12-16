@@ -9,7 +9,12 @@ function fmt(n: number): string {
 }
 
 function countSentences(text: string): number {
-  const hits = text.match(/[^.!?]+[.!?]+["')\]]*/g);
+  // Decimals (3.50) and common abbreviations (Mr., Dr., e.g.) contain
+  // full stops that do not end a sentence — mask them before matching.
+  const masked = text
+    .replace(/(\d)\.(\d)/g, '$1\u0001$2')
+    .replace(/\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, '$1\u0001');
+  const hits = masked.match(/[^.!?]+[.!?]+["')\]]*/g);
   if (!hits) return 0;
   return hits.length;
 }

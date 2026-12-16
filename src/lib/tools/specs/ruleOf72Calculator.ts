@@ -43,12 +43,12 @@ export const ruleOf72CalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { rate: 8 }, headline: '9' },
   compute: (inputs) => {
     const rate = Number(inputs.rate);
-    if (!Number.isFinite(rate) || rate <= 0) {
+    if (!Number.isFinite(rate) || rate < 0.1 || rate > 100) {
       return {
         ok: false,
         error: {
-          bn: 'সুদের হার ০-এর বেশি হতে হবে।',
-          en: 'The interest rate must be greater than 0.',
+          bn: 'সুদের হার ০.১% থেকে ১০০%-এর মধ্যে হতে হবে।',
+          en: 'The interest rate must be between 0.1% and 100%.',
         },
       };
     }

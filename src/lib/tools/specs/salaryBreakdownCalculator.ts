@@ -124,6 +124,15 @@ export const salaryBreakdownCalculatorSpec: GeneratedToolSpec = {
     const gross = values.basicPay + values.houseRent + values.medicalAllowance + values.conveyanceAllowance + values.otherAllowances;
     const deductions = values.taxDeduction + values.pfDeduction;
     const net = gross - deductions;
+    if (net < 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'কাটছাঁট মোট বেতনের বেশি হতে পারে না — সংখ্যাগুলো মিলিয়ে নিন।',
+          en: 'Deductions cannot be more than the gross pay — check the figures.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(net)}`,

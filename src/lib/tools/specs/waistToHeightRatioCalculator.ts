@@ -54,7 +54,7 @@ export const waistToHeightRatioCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const waist = Number(inputs.waistCm);
     const height = Number(inputs.heightCm);
-    if (!Number.isFinite(waist) || !Number.isFinite(height) || waist <= 0 || height <= 0) {
+    if (!Number.isFinite(waist) || !Number.isFinite(height) || waist < 30 || waist > 300 || height < 50 || height > 250) {
       return {
         ok: false,
         error: {

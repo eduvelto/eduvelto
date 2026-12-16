@@ -75,12 +75,28 @@ export const rentReceiptGeneratorSpec: GeneratedToolSpec = {
     const month = String(inputs.rentMonth ?? '').trim() || '—';
     const amount = Number(inputs.amount);
     const date = String(inputs.receiptDate ?? '').trim() || '—';
-    if (!Number.isFinite(amount) || amount <= 0) {
+    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    const dateValid = dateMatch !== null && (() => {
+      const d = new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3])));
+      return d.getUTCFullYear() === Number(dateMatch[1])
+        && d.getUTCMonth() === Number(dateMatch[2]) - 1
+        && d.getUTCDate() === Number(dateMatch[3]);
+    })();
+    if (date !== '—' && !dateValid) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক ভাড়া ০ টাকার বেশি হতে হবে।',
-          en: 'The monthly rent must be more than ৳0.',
+          bn: 'তারিখ ঠিকভাবে বসান।',
+          en: 'Enter a valid date.',
+        },
+      };
+    }
+    if (!Number.isFinite(amount) || amount < 1 || amount > 10000000) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাসিক ভাড়া ১ থেকে ১,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The monthly rent must be between ৳1 and ৳10,000,000.',
         },
       };
     }

@@ -83,7 +83,7 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isFinite(topics) || topics < 1 || topics > 100) {
+    if (!Number.isFinite(topics) || !Number.isInteger(topics) || topics < 1 || topics > 100) {
       return {
         ok: false,
         error: {

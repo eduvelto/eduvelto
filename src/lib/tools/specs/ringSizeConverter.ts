@@ -82,12 +82,14 @@ export const ringSizeConverterSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (circ < 40 || circ > 75) {
+    // The published table spans 44.2–69.7 mm; outside roughly half a
+    // step beyond its ends the nearest row would mislabel the size.
+    if (circ < 43.5 || circ > 70.4) {
       return {
         ok: false,
         error: {
-          bn: 'পরিধি ৪০ থেকে ৭৫ মিমির মধ্যে হতে হবে।',
-          en: 'The circumference must be between 40 and 75 mm.',
+          bn: 'এই তালিকায় পরিধি ৪৩.৫ থেকে ৭০.৪ মিমির মধ্যে হতে হবে।',
+          en: 'For this table the circumference must be between 43.5 and 70.4 mm.',
         },
       };
     }

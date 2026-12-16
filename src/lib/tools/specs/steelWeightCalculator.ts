@@ -94,7 +94,7 @@ export const steelWeightCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (qty < 1 || qty > 1000) {
+    if (!Number.isInteger(qty) || qty < 1 || qty > 1000) {
       return {
         ok: false,
         error: {

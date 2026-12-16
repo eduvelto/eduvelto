@@ -81,7 +81,7 @@ export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (nights < 1 || nights > 365) {
+    if (!Number.isInteger(nights) || nights < 1 || nights > 365) {
       return {
         ok: false,
         error: {

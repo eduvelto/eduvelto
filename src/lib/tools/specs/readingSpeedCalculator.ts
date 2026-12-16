@@ -78,12 +78,12 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isFinite(minutes) || minutes <= 0 || minutes > 600) {
+    if (!Number.isFinite(minutes) || minutes < 0.1 || minutes > 600) {
       return {
         ok: false,
         error: {
-          bn: 'সময় ০-এর বেশি এবং ৬০০ মিনিটের মধ্যে হতে হবে।',
-          en: 'Time must be greater than 0 and up to 600 minutes.',
+          bn: 'সময় ০.১ থেকে ৬০০ মিনিটের মধ্যে হতে হবে।',
+          en: 'Time must be between 0.1 and 600 minutes.',
         },
       };
     }

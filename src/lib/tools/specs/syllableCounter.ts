@@ -59,16 +59,26 @@ export const syllableCounterSpec: GeneratedToolSpec = {
         },
       };
     }
-    const counts = words.map((w) => countSyllables(w));
+    const letterWords = words.filter((w) => /[A-Za-z]/.test(w));
+    if (letterWords.length === 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ইংরেজি শব্দ বসান।',
+          en: 'Enter some English words.',
+        },
+      };
+    }
+    const counts = letterWords.map((w) => countSyllables(w));
     const total = counts.reduce((sum, c) => sum + c, 0);
-    const average = total / words.length;
-    const breakdown = words.map((w, i) => `${w.replace(/[^A-Za-z]/g, '')}: ${counts[i]}`).join(' · ');
+    const average = total / letterWords.length;
+    const breakdown = letterWords.slice(0, 30).map((w, i) => `${w.replace(/[^A-Za-z]/g, '').slice(0, 24)}: ${counts[i]}`).join(' · ') + (letterWords.length > 30 ? ' …' : '');
     return {
       ok: true,
       headline: fmt(total),
       headlineLabel: { bn: 'মোট সিলেবল', en: 'Total syllables' },
       tiles: [
-        { label: { bn: 'শব্দ সংখ্যা', en: 'Words' }, value: fmt(words.length) },
+        { label: { bn: 'শব্দ সংখ্যা', en: 'Words' }, value: fmt(letterWords.length) },
         { label: { bn: 'প্রতি শব্দে গড় সিলেবল', en: 'Average syllables per word' }, value: fmt(average) },
         { label: { bn: 'শব্দভিত্তিক হিসাব', en: 'Per-word count' }, value: breakdown },
       ],
@@ -76,7 +86,7 @@ export const syllableCounterSpec: GeneratedToolSpec = {
         bn: 'সিলেবল গোনা হয় স্বরধ্বনির দল ধরে — শেষের নীরব "e" বাদ দেওয়া হয়। বিরল বা বিদেশি শব্দে হিসাব একটু এদিক-ওদিক হতে পারে।',
         en: 'Syllables are counted by vowel groups, minus a trailing silent “e”. Rare or foreign words can shift the count slightly.',
       },
-      copyText: `Syllable count: ${fmt(total)} syllables in ${fmt(words.length)} words (average ${fmt(average)} per word). ${breakdown}.`,
+      copyText: `Syllable count: ${fmt(total)} syllables in ${fmt(letterWords.length)} words (average ${fmt(average)} per word). ${breakdown}.`,
     };
   },
 };
