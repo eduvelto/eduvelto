@@ -81,7 +81,7 @@ export const childEducationFundCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (cost <= 0) {
+    if (cost <= 0 || cost > 1e12) {
       return {
         ok: false,
         error: {

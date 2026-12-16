@@ -87,6 +87,15 @@ export const cagrCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const cagr = (Math.pow(end / start, 1 / years) - 1) * 100;
+    if (!Number.isFinite(cagr) || start > 1e15 || end > 1e15 || years > 200) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মানগুলো অনেক বড় বা মেয়াদ অনেক ছোট — বাস্তবসম্মত মান বসান।',
+          en: 'The values are too large or the period too short — enter realistic values.',
+        },
+      };
+    }
     const totalGrowth = ((end - start) / start) * 100;
     return {
       ok: true,

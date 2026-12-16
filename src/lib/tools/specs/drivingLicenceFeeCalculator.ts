@@ -78,7 +78,7 @@ export const drivingLicenceFeeCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (lateYears < 0 || lateYears > 10) {
+    if (lateYears < 0 || lateYears > 10 || !Number.isInteger(lateYears)) {
       return {
         ok: false,
         error: {

@@ -79,6 +79,15 @@ export const angularVelocityConverterSpec: GeneratedToolSpec = {
       };
     }
     const result = (value * from.factor) / to.factor;
+    if (!Number.isFinite(result)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মানটি অনেক বড় — ছোট মান বসান।',
+          en: 'The value is too large — enter a smaller value.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(result)} ${to.symbol}`,

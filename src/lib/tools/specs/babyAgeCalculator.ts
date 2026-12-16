@@ -92,6 +92,15 @@ export const babyAgeCalculatorSpec: GeneratedToolSpec = {
       months += 12;
     }
     const totalDays = Math.round((asOfMs - birthMs) / 86400000);
+    if (totalDays > 150 * 366) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তারিখ দুটির ব্যবধান অনেক বেশি — জন্মতারিখ ঠিক আছে কি না দেখুন।',
+          en: 'The gap between the two dates is too large — check the birth date.',
+        },
+      };
+    }
     const totalMonths = years * 12 + months;
     const totalWeeks = totalDays / 7;
     return {

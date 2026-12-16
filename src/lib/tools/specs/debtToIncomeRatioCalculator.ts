@@ -66,7 +66,7 @@ export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (debt < 0) {
+    if (debt < 0 || debt > 10000000) {
       return {
         ok: false,
         error: {
@@ -75,7 +75,7 @@ export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (income <= 0) {
+    if (income < 1 || income > 100000000) {
       return {
         ok: false,
         error: {

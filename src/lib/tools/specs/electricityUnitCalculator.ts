@@ -89,7 +89,7 @@ export const electricityUnitCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (qty < 1 || qty > 100) {
+    if (qty < 1 || qty > 100 || !Number.isInteger(qty)) {
       return {
         ok: false,
         error: {

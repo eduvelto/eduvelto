@@ -63,6 +63,15 @@ export const acronymGeneratorSpec: GeneratedToolSpec = {
       };
     }
     const acronym = used.map((w) => w.replace(/[^A-Za-z]/g, '').charAt(0).toUpperCase()).join('');
+    if (acronym.length === 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ইংরেজি অক্ষর দিয়ে নাম বা বাক্যাংশ লিখুন — সংখ্যা বা চিহ্ন দিয়ে সংক্ষিপ্ত নাম হয় না।',
+          en: 'Write the name or phrase in English letters — numbers or symbols cannot make an acronym.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: acronym,
@@ -70,13 +79,13 @@ export const acronymGeneratorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'সংক্ষিপ্ত নাম', en: 'Acronym' }, value: acronym },
         { label: { bn: 'শব্দের সংখ্যা', en: 'Word count' }, value: fmt(words.length) },
-        { label: { bn: 'ব্যবহৃত অক্ষর', en: 'Letters used' }, value: fmt(used.length) },
+        { label: { bn: 'ব্যবহৃত অক্ষর', en: 'Letters used' }, value: fmt(acronym.length) },
       ],
       note: {
         bn: 'of, and, the, a ও an শব্দগুলো বাদ দেওয়া হয়েছে। শুধু ইংরেজি লেখার জন্য কাজ করে।',
         en: 'The words of, and, the, a and an were skipped. Works for English input only.',
       },
-      copyText: `Acronym for "${text}": ${acronym} (${used.length} letters from ${words.length} words).`,
+      copyText: `Acronym for "${text}": ${acronym} (${acronym.length} letters from ${words.length} words).`,
     };
   },
 };

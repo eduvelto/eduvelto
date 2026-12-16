@@ -93,7 +93,7 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (loan <= 0) {
+    if (loan <= 0 || loan > 50000000) {
       return {
         ok: false,
         error: {
@@ -111,7 +111,7 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (moratorium < 0 || moratorium > 60) {
+    if (moratorium < 0 || moratorium > 60 || !Number.isInteger(moratorium)) {
       return {
         ok: false,
         error: {
@@ -120,7 +120,7 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (tenure < 6 || tenure > 360) {
+    if (tenure < 6 || tenure > 360 || !Number.isInteger(tenure)) {
       return {
         ok: false,
         error: {

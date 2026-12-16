@@ -77,7 +77,7 @@ export const calorieBurnCalculatorSpec: GeneratedToolSpec = {
     const met = METS[activity];
     const weight = Number(inputs.weightKg);
     const minutes = Number(inputs.durationMinutes);
-    if (met === undefined || !Number.isFinite(weight) || !Number.isFinite(minutes) || weight <= 0 || minutes <= 0) {
+    if (met === undefined || !Number.isFinite(weight) || !Number.isFinite(minutes) || weight < 1 || weight > 300 || minutes < 1 || minutes > 1440) {
       return {
         ok: false,
         error: {

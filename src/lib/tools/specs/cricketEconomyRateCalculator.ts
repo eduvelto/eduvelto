@@ -60,7 +60,7 @@ export const cricketEconomyRateCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (runs < 0 || runs > 500 || balls < 1 || balls > 600) {
+    if (runs < 0 || runs > 500 || balls < 1 || balls > 600 || !Number.isInteger(runs) || !Number.isInteger(balls)) {
       return {
         ok: false,
         error: {

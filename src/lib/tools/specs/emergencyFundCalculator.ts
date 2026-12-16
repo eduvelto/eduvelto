@@ -61,7 +61,7 @@ export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (expenses <= 0) {
+    if (expenses <= 0 || expenses > 1e12) {
       return {
         ok: false,
         error: {

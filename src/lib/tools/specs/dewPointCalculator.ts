@@ -52,7 +52,7 @@ export const dewPointCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const tempC = Number(inputs.tempC);
     const rh = Number(inputs.humidity);
-    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || rh <= 0 || rh > 100) {
+    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || tempC < -40 || tempC > 60 || rh <= 0 || rh > 100) {
       return {
         ok: false,
         error: {

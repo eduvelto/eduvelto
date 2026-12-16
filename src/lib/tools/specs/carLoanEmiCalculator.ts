@@ -71,7 +71,7 @@ export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (loan <= 0) {
+    if (loan <= 0 || loan > 10000000) {
       return {
         ok: false,
         error: {
@@ -89,7 +89,7 @@ export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 7) {
+    if (years < 1 || years > 7 || !Number.isInteger(years)) {
       return {
         ok: false,
         error: {

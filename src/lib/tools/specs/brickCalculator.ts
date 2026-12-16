@@ -63,6 +63,7 @@ export const brickCalculatorSpec: GeneratedToolSpec = {
     const thickness = Number(inputs.thickness);
     if (
       ![length, height, thickness].every((v) => Number.isFinite(v) && v > 0)
+      || length > 1000 || height > 1000 || (thickness !== 0.1 && thickness !== 0.25)
     ) {
       return {
         ok: false,

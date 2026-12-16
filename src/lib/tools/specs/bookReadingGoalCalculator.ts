@@ -49,7 +49,7 @@ export const bookReadingGoalCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const books = Number(inputs.books);
     const pages = Number(inputs.pages);
-    if (!Number.isFinite(books) || !Number.isFinite(pages) || books <= 0 || pages <= 0) {
+    if (!Number.isFinite(books) || !Number.isFinite(pages) || books <= 0 || books > 10000 || pages <= 0 || pages > 100000) {
       return {
         ok: false,
         error: {

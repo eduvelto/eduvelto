@@ -72,7 +72,7 @@ export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (loan <= 0) {
+    if (loan <= 0 || loan > 1000000) {
       return {
         ok: false,
         error: {
@@ -90,7 +90,7 @@ export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 5) {
+    if (years < 1 || years > 5 || !Number.isInteger(years)) {
       return {
         ok: false,
         error: {
