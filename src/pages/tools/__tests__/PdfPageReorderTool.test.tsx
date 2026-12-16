@@ -57,8 +57,18 @@ describe('PdfPageReorderTool rendered HTML', () => {
     expect(html).toContain('সার্ভারে যায় না');
   });
 
+  it('shows the drag-and-drop hint and organizer description (16 Dec 2026)', async () => {
+    const html = await renderTool();
+    expect(html).toContain('টেনে ছাড়ুন');
+    expect(html).toContain('মুছুন বা কপি করুন');
+    const en = await renderTool('en');
+    expect(en).toContain('drag and drop');
+    expect(en).toContain('delete or duplicate');
+  });
+
   it('empty state shows no page list, no download link and no result', async () => {
     const html = await renderTool();
+    expect(html).not.toContain('organized.pdf');
     expect(html).not.toContain('reordered.pdf');
     expect(html).not.toContain('ডাউনলোড করুন');
     expect(html).not.toContain('নতুন ক্রমে পিডিএফ বানান');

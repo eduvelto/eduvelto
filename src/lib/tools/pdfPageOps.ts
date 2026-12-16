@@ -150,6 +150,172 @@ export async function reorderPdfPages(
 }
 
 /**
+ * Page-organizer plan (16 Dec 2026, quality batch B): one item per
+ * output slot. Unlike reorderPdfPages (every page exactly once), a
+ * plan may DROP pages (deleted items are skipped, restorable in the
+ * UI until build) and DUPLICATE a page (two items, same sourcePage,
+ * different ids). Rotation is ADDITIVE: it is added to the source
+ * page's existing rotation, so a page that already carries a 90°
+ * rotation in the file turns a further 90° — the thumbnail preview
+ * shows the same added turn.
+ */
+export interface OrganizePageItem {
+  /** Stable UI key; duplicates of one source page get distinct ids. */
+  id: string;
+  /** 1-based page number in the source PDF. */
+  sourcePage: number;
+  /** Extra clockwise rotation: 0 / 90 / 180 / 270. */
+  rotation: number;
+  /** Deleted items stay visible (dimmed) but are left out of the output. */
+  deleted: boolean;
+}
+
+/** Fresh plan: every page once, in order, unrotated, nothing deleted. */
+export function createOrganizePlan(pageCount: number): OrganizePageItem[] {
+  if (!Number.isInteger(pageCount) || pageCount < 1) {
+    throw new Error(`createOrganizePlan needs a page count of 1 or more, got ${pageCount}`);
+  }
+  return Array.from({ length: pageCount }, (_, i) => ({
+    id: `page-${i + 1}`,
+    sourcePage: i + 1,
+    rotation: 0,
+    deleted: false,
+  }));
+}
+
+function checkOrganizeIndex(plan: OrganizePageItem[], index: number): void {
+  if (!Number.isInteger(index) || index < 0 || index >= plan.length) {
+    throw new Error(`Organizer index ${index} is outside 0..${plan.length - 1}`);
+  }
+}
+
+/** Normalise any degree value to 0 / 90 / 180 / 270 (clockwise). */
+export function normalizeRotation(deg: number): number {
+  if (!Number.isFinite(deg)) throw new Error(`Rotation must be a number, got ${deg}`);
+  const snapped = Math.round(deg / 90) * 90;
+  return ((snapped % 360) + 360) % 360;
+}
+
+/** Rotate one plan item by `delta` degrees (default +90 clockwise). Pure. */
+export function rotateOrganizeItem(
+  plan: OrganizePageItem[],
+  index: number,
+  delta = 90,
+): OrganizePageItem[] {
+  checkOrganizeIndex(plan, index);
+  return plan.map((item, i) =>
+    i === index ? { ...item, rotation: normalizeRotation(item.rotation + delta) } : item,
+  );
+}
+
+/** Mark one plan item deleted (or restore it with deleted=false). Pure. */
+export function setOrganizeItemDeleted(
+  plan: OrganizePageItem[],
+  index: number,
+  deleted: boolean,
+): OrganizePageItem[] {
+  checkOrganizeIndex(plan, index);
+  return plan.map((item, i) => (i === index ? { ...item, deleted } : item));
+}
+
+/**
+ * Duplicate one plan item directly after itself. The copy keeps the
+ * source page and rotation, is never born deleted, and gets the
+ * caller-supplied fresh id (the UI owns id uniqueness). Pure.
+ */
+export function duplicateOrganizeItem(
+  plan: OrganizePageItem[],
+  index: number,
+  newId: string,
+): OrganizePageItem[] {
+  checkOrganizeIndex(plan, index);
+  if (!newId || plan.some((item) => item.id === newId)) {
+    throw new Error('duplicateOrganizeItem needs a fresh, unused id');
+  }
+  const copy: OrganizePageItem = { ...plan[index], id: newId, deleted: false };
+  return [...plan.slice(0, index + 1), copy, ...plan.slice(index + 1)];
+}
+
+/** Reverse the whole plan (deleted items keep their flag). Pure. */
+export function reverseOrganizePlan(plan: OrganizePageItem[]): OrganizePageItem[] {
+  return [...plan].reverse();
+}
+
+export interface OrganizePlanSummary {
+  total: number;
+  kept: number;
+  deleted: number;
+  rotated: number;
+  duplicated: number;
+}
+
+/** Counts for the organizer toolbar / result tiles. Pure. */
+export function summarizeOrganizePlan(plan: OrganizePageItem[]): OrganizePlanSummary {
+  const keptItems = plan.filter((item) => !item.deleted);
+  const seen = new Set<number>();
+  let duplicated = 0;
+  for (const item of keptItems) {
+    if (seen.has(item.sourcePage)) duplicated += 1;
+    seen.add(item.sourcePage);
+  }
+  return {
+    total: plan.length,
+    kept: keptItems.length,
+    deleted: plan.length - keptItems.length,
+    rotated: keptItems.filter((item) => item.rotation !== 0).length,
+    duplicated,
+  };
+}
+
+/**
+ * Build the organized PDF from a plan: kept items in plan order,
+ * duplicates copied as separate pages, rotation added to each source
+ * page's existing rotation. `onProgress(done, total)` fires after
+ * each copied page so the UI can show a real progress bar.
+ *
+ * @throws when every page is deleted, a source page is out of range,
+ * or a rotation is not a multiple of 90.
+ */
+export async function organizePdfPages(
+  pdf: Blob,
+  plan: OrganizePageItem[],
+  onProgress?: (done: number, total: number) => void,
+): Promise<Blob> {
+  const source = await loadSource(pdf);
+  const pageCount = source.getPageCount();
+  const kept = plan.filter((item) => !item.deleted);
+  if (kept.length === 0) {
+    throw new Error('Every page is deleted — restore at least one page to build a PDF');
+  }
+  for (const item of kept) {
+    if (!Number.isInteger(item.sourcePage) || item.sourcePage < 1 || item.sourcePage > pageCount) {
+      throw new Error(
+        `Page ${item.sourcePage} is out of range: this PDF has ${pageCount} page(s), use pages 1-${pageCount}`,
+      );
+    }
+    if (![0, 90, 180, 270].includes(item.rotation)) {
+      throw new Error(
+        `Rotation for page ${item.sourcePage} must be 0, 90, 180 or 270 degrees, got ${item.rotation}`,
+      );
+    }
+  }
+  const { PDFDocument, degrees } = await import('pdf-lib');
+  const output = await PDFDocument.create();
+  // Copy page by page (not one copyPages call) so progress is real
+  // and a duplicated source page becomes independent page objects.
+  for (let i = 0; i < kept.length; i += 1) {
+    const item = kept[i];
+    const [page] = await output.copyPages(source, [item.sourcePage - 1]);
+    const existing = page.getRotation().angle;
+    const finalRotation = normalizeRotation(existing + item.rotation);
+    if (finalRotation !== existing) page.setRotation(degrees(finalRotation));
+    output.addPage(page);
+    onProgress?.(i + 1, kept.length);
+  }
+  return saveDoc(output);
+}
+
+/**
  * Stamp a text watermark on the chosen pages (default: every page).
  * The text is drawn with the built-in Helvetica font (Latin letters
  * and digits only — Bangla glyphs are not available in pdf-lib's
