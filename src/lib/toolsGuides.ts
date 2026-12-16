@@ -23871,6 +23871,158 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'nd-filter-exposure-calculator': {
+    bn: {
+      title: `ND ফিল্টার এক্সপোজার ক্যালকুলেটর`,
+      intro: `ND ফিল্টার এক্সপোজার ক্যালকুলেটর ক্যামেরার সামনে ND ফিল্টার লাগালে শাটার স্পিড কতটা ধীর করতে হবে তা হিসাব করে। দিনের আলোয় ঝরনা বা নদীর পানি মসৃণ দেখাতে, ভিড়ের মানুষ ঝাপসা করতে কিংবা উজ্জ্বল আলোয় বড় অ্যাপারচার ব্যবহার করতে লং এক্সপোজার দরকার হয়। ফিল্টার ছাড়া ক্যামেরা যে স্পিড মাপে, ফিল্টারের স্টপ অনুযায়ী সেটি বাড়িয়ে এই টুল নতুন স্পিড বলে দেয়।`,
+      howTo: [
+        `ফিল্টার ছাড়া ক্যামেরায় মাপা শাটার স্পিড তালিকা থেকে বেছে নিন।`,
+        `স্পিড তালিকায় না থাকলে “নিজে সেকেন্ডে লিখব” বেছে সেকেন্ডে লিখুন।`,
+        `ফিল্টারের স্টপ বেছে নিন — ND64 মানে ৬ স্টপ, ND1000 মানে প্রায় ১০ স্টপ।`,
+        `নতুন শাটার স্পিড, ND নম্বর ও হুবহু সময় দেখে ক্যামেরায় বসান।`,
+      ],
+      formula: `নিয়ম: প্রতিটি স্টপ আলো অর্ধেক করে, তাই শাটার দ্বিগুণ সময় খোলা রাখতে হয়। নতুন সময় = আগের সময় × ২^স্টপ, আর ND নম্বর = ২^স্টপ। যেমন ৬ স্টপে গুণক ৬৪, ফিল্টারটি ND64। ক্যামেরার স্ট্যান্ডার্ড স্পিড নামমাত্র মান, তাই ফলাফল কাছের স্ট্যান্ডার্ড স্পিডে দেখানো হয়।`,
+      example: `উদাহরণ: ফিল্টার ছাড়া স্পিড 1/60s আর ফিল্টার ৬ স্টপের (ND64) হলে নতুন সময় = 1/60 × ৬৪ ≈ ১.০৭ সেকেন্ড, ক্যামেরায় বসাবেন 1s। আলো কমে আগের প্রায় ১.৫৬ শতাংশে নেমে আসে। একই ফিল্টারে 1/250s থেকে শুরু করলে পাবেন প্রায় ১/৪ সেকেন্ড।`,
+      faq: [
+        { q: `ND64 আর ৬ স্টপ কি একই কথা?`, a: `হ্যাঁ। ND নম্বর হলো ২^স্টপ — ২^৬ = ৬৪, তাই ND64 মানেই ৬ স্টপ। ND8 মানে ৩ স্টপ, ND1000 প্রায় ১০ স্টপ।` },
+        { q: `অ্যাপারচার বা ISO বদলালে কী হবে?`, a: `এই হিসাব অ্যাপারচার ও ISO একই ধরে করা। অ্যাপারচার এক স্টপ বন্ধ করলে শাটার আরও দ্বিগুণ ধীর হবে, ISO দ্বিগুণ করলে অর্ধেক।` },
+        { q: `ক্যামেরা নিজেই তো মিটার করে, হিসাব কেন?`, a: `ঘন ND ফিল্টারে ক্যামেরার মিটার ও অটোফোকাস অনেক সময় কাজ করে না। আগে ফিল্টার ছাড়া মেপে হিসাব করে ম্যানুয়াল মোডে বসানোই নির্ভরযোগ্য উপায়।` },
+        { q: `লম্বা এক্সপোজারে আর কী খেয়াল রাখব?`, a: `শক্ত ট্রাইপড ব্যবহার করুন, টাইমার বা রিমোটে শাটার ছাড়ুন যাতে হাতের নড়াচড়ায় ছবি না কাঁপে, আর ৩০ সেকেন্ডের বেশি হলে বাল্ব মোডে সময় ধরে রাখুন।` },
+      ],
+    },
+    en: {
+      title: `ND Filter Exposure Calculator`,
+      intro: `The ND Filter Exposure Calculator works out how much slower your shutter speed must be once an ND filter goes on the lens. Long exposures smooth waterfall and river water in daylight, blur moving crowds, or let you use a wide aperture in bright light. From the speed your camera meters without the filter and the filter's stops, this tool gives the new speed to set.`,
+      howTo: [
+        `Pick the shutter speed metered without the filter from the list.`,
+        `If your speed is not listed, choose “Type it in seconds” and type it.`,
+        `Choose the filter stops — ND64 means 6 stops, ND1000 about 10 stops.`,
+        `Read the new shutter speed, ND number and exact time, then set your camera.`,
+      ],
+      formula: `Rule: each stop halves the light, so the shutter stays open twice as long. New time = base time × 2^stops, and the ND number = 2^stops. Six stops means a factor of 64, an ND64 filter. Standard camera speeds are nominal markings, so the result is shown as the nearest standard speed.`,
+      example: `Example: a base speed of 1/60s with a 6-stop (ND64) filter gives 1/60 × 64 ≈ 1.07 seconds, set as 1s on the camera. The light falls to about 1.56 percent of the original. Starting from 1/250s with the same filter gives about 1/4 second.`,
+      faq: [
+        { q: `Are ND64 and 6 stops the same thing?`, a: `Yes. The ND number is 2^stops — 2^6 = 64, so ND64 means 6 stops. ND8 is 3 stops and ND1000 is about 10 stops.` },
+        { q: `What if I change aperture or ISO?`, a: `This calculation keeps aperture and ISO fixed. Closing the aperture by one stop doubles the shutter time again; doubling ISO halves it.` },
+        { q: `Why calculate when the camera meters?`, a: `With a dense ND filter the camera meter and autofocus often stop working. Meter first without the filter, calculate, then set the speed in manual mode.` },
+        { q: `What else matters for long exposures?`, a: `Use a sturdy tripod, release the shutter with a timer or remote so your hand does not shake the camera, and use bulb mode with a timer beyond 30 seconds.` },
+      ],
+    },
+  },
+  'resistor-color-code-calculator': {
+    bn: {
+      title: `রেজিস্টর কালার কোড ক্যালকুলেটর`,
+      intro: `রেজিস্টর কালার কোড ক্যালকুলেটর রেজিস্টরের গায়ের রঙিন ব্যান্ড দেখে তার রোধের মান ও টলারেন্স বের করে। স্কুল-কলেজের ইলেকট্রনিক্স ল্যাব, সার্কিট মেরামত কিংবা শখের প্রজেক্টে হাতে থাকা রেজিস্টরের মান জানতে এটি কাজে লাগে। ৪ ব্যান্ড ও ৫ ব্যান্ড — দুই ধরনের রেজিস্টরই এখানে হিসাব করা যায়, আর ফলাফল ওহম, কিলোওহম ও মেগাওহমে দেখানো হয়।`,
+      howTo: [
+        `রেজিস্টরে কয়টি ব্যান্ড আছে তা বেছে নিন — ৪টি নাকি ৫টি।`,
+        `টলারেন্সের ব্যান্ড থেকে দূরের দিক থেকে পড়ে অঙ্কের ব্যান্ডগুলোর রঙ বেছে নিন।`,
+        `গুণক ব্যান্ডের রঙ বেছে নিন; সোনালি মানে ×০.১, রুপালি মানে ×০.০১।`,
+        `শেষে টলারেন্স ব্যান্ড বেছে মান ও সর্বনিম্ন–সর্বোচ্চ সীমা দেখুন।`,
+      ],
+      formula: `নিয়ম: অঙ্কের রঙ কালো ০ থেকে সাদা ৯। ৪ ব্যান্ডে মান = (প্রথম অঙ্ক × ১০ + দ্বিতীয় অঙ্ক) × গুণক। ৫ ব্যান্ডে তিনটি অঙ্ক মিলে সংখ্যা হয়। গুণক ব্যান্ড: কালো ×১, বাদামি ×১০, লাল ×১০০, এভাবে বাড়ে; সোনালি ×০.১ ও রুপালি ×০.০১। টলারেন্স: সোনালি ±৫%, রুপালি ±১০%, ব্যান্ড না থাকলে ±২০%।`,
+      example: `উদাহরণ: বাদামি–কালো–লাল–সোনালি রেজিস্টরে অঙ্ক ১ ও ০, গুণক লাল মানে ×১০০, তাই মান = ১০ × ১০০ = ১০০০ ওহম = 1 kΩ। সোনালি টলারেন্স ±৫% বলে আসল মান ৯৫০ থেকে ১০৫০ ওহমের মধ্যে থাকার কথা।`,
+      faq: [
+        { q: `কোন দিক থেকে পড়া শুরু করব?`, a: `টলারেন্সের ব্যান্ডটি সাধারণত বাকিগুলো থেকে একটু দূরে থাকে এবং প্রায়ই সোনালি বা রুপালি হয়। উল্টো দিক, অর্থাৎ অঙ্কের ব্যান্ডের দিক থেকে পড়ুন।` },
+        { q: `প্রথম ব্যান্ড কালো হলে কী বুঝব?`, a: `প্রথম অঙ্ক কালো (০) হতে পারে না। এমন দেখলে সম্ভবত রেজিস্টরটি উল্টো করে ধরা হয়েছে — ঘুরিয়ে আবার পড়ুন।` },
+        { q: `টলারেন্স মানে কী?`, a: `তৈরির সময় মানের অনুমোদিত কমবেশি। ±৫% টলারেন্সের 1 kΩ রেজিস্টরের আসল মান ৯৫০–১০৫০ ওহমের মধ্যে থাকতে পারে।` },
+        { q: `রঙ বুঝতে না পারলে কী করব?`, a: `পুরনো রেজিস্টরে রঙ ফিকে হয়ে যায়। তখন মাল্টিমিটারের ওহম মোডে মেপে নেওয়াই নিশ্চিত উপায়; মাপার আগে সার্কিট থেকে এক পা তুলে নিন।` },
+      ],
+    },
+    en: {
+      title: `Resistor Colour Code Calculator`,
+      intro: `The Resistor Colour Code Calculator reads the coloured bands on a resistor and gives its resistance value and tolerance. It helps in school and college electronics labs, circuit repair and hobby projects when you need the value of a resistor in hand. Both 4-band and 5-band resistors are covered, with results shown in ohms, kilohms and megohms.`,
+      howTo: [
+        `Choose how many bands the resistor has — 4 or 5.`,
+        `Reading from the end away from the tolerance band, pick the digit colours.`,
+        `Pick the multiplier colour; gold means ×0.1 and silver means ×0.01.`,
+        `Pick the tolerance band last, then read the value and its minimum–maximum range.`,
+      ],
+      formula: `Rule: digit colours run black 0 to white 9. For 4 bands, value = (first digit × 10 + second digit) × multiplier. For 5 bands, three digits form the number. Multiplier colours: black ×1, brown ×10, red ×100, rising by tens; gold ×0.1 and silver ×0.01. Tolerance: gold ±5%, silver ±10%, no band ±20%.`,
+      example: `Example: a brown–black–red–gold resistor has digits 1 and 0, and the red multiplier means ×100, so the value = 10 × 100 = 1000 ohms = 1 kΩ. The gold ±5% tolerance means the real value should lie between 950 and 1050 ohms.`,
+      faq: [
+        { q: `Which end do I start reading from?`, a: `The tolerance band usually sits a little apart from the others and is often gold or silver. Start from the opposite end, the digit bands.` },
+        { q: `What if the first band looks black?`, a: `The first digit cannot be black (0). You are probably holding the resistor backwards — turn it around and read again.` },
+        { q: `What does tolerance mean?`, a: `It is the allowed manufacturing variation. A 1 kΩ resistor with ±5% tolerance may really measure between 950 and 1050 ohms.` },
+        { q: `What if I cannot tell the colours apart?`, a: `Colours fade on old resistors. Measure with a multimeter on its ohms range instead, lifting one leg out of the circuit first.` },
+      ],
+    },
+  },
+  'leave-accrual-calculator': {
+    bn: {
+      title: `ছুটি জমার হিসাব ক্যালকুলেটর`,
+      intro: `ছুটি জমার হিসাব ক্যালকুলেটর বছরের মাঝখানে চাকরি শুরু করলে বা ছুটির বছর শেষ হওয়ার আগেই কত দিন ছুটি জমেছে তা আনুপাতিক হিসাব করে। বার্ষিক ছুটির পরিমাণ আপনার নিয়োগপত্র বা অফিসের নীতি থেকে বসাতে হবে — এই টুল কোনো আইনি ছুটির পরিমাণ ধরে নেয় না। জমা ছুটি থেকে নেওয়া ছুটি বাদ দিয়ে বাকি ব্যালেন্সও দেখা যায়।`,
+      howTo: [
+        `বছরে মোট কত দিন ছুটি পান তা নিয়োগপত্র বা অফিসের নীতি দেখে বসান।`,
+        `কাজের সময় মাস হিসেবে বসান, অথবা শুরুর ও শেষের তারিখ বেছে নিন।`,
+        `এর মধ্যে কত দিন ছুটি নিয়েছেন তা বসান।`,
+        `জমা ছুটি, বাকি ব্যালেন্স ও প্রতি মাসে কত দিন জমে তা দেখুন।`,
+      ],
+      formula: `নিয়ম: জমা ছুটি = বার্ষিক ছুটি × (কাজের সময় ÷ পুরো বছর)। মাস হিসেবে দিলে কাজের মাসকে ১২ দিয়ে, তারিখ দিলে কাজের দিনকে ৩৬৫ দিয়ে ভাগ করা হয়। বাকি ব্যালেন্স = জমা ছুটি − নেওয়া ছুটি। প্রতি মাসে জমে বার্ষিক ছুটি ÷ ১২ দিন।`,
+      example: `উদাহরণ: বছরে ছুটি ২০ দিন হলে ৬ মাস কাজে জমে ২০ × ৬ ÷ ১২ = ১০ দিন। এর মধ্যে ৩ দিন ছুটি নেওয়া থাকলে বাকি ব্যালেন্স ৭ দিন। প্রতি মাসে জমে প্রায় ১.৬৭ দিন করে।`,
+      faq: [
+        { q: `বার্ষিক ছুটি কত দিন বসাব?`, a: `আপনার নিয়োগপত্র, চাকরির বিধি বা অফিসের নীতিতে যত দিন লেখা আছে তত। এই টুল নিজে থেকে কোনো পরিমাণ ধরে নেয় না।` },
+        { q: `ব্যালেন্স ঋণাত্মক এলে কী বুঝব?`, a: `জমা ছুটির চেয়ে বেশি ছুটি নেওয়া হয়েছে। অনেক অফিসে আগাম ছুটির আলাদা নিয়ম থাকে, তাই অফিস থেকে জেনে নিন।` },
+        { q: `ছুটি পরের বছরে নেওয়া যাবে কি?`, a: `সেটি অফিসের নীতির ওপর নির্ভর করে — কোথাও ছুটি জমিয়ে রাখা যায়, কোথাও বছর শেষে বাতিল হয়। এই হিসাব শুধু জমার পরিমাণ বলে।` },
+        { q: `গোল করা বা অর্ধদিনের নিয়ম কী?`, a: `অফিস অনুযায়ী বদলায়। ফলাফল ভগ্নাংশে এলে অফিস কীভাবে গোল করে তা জেনে আবেদন করুন।` },
+      ],
+    },
+    en: {
+      title: `Leave Accrual Calculator`,
+      intro: `The Leave Accrual Calculator works out, pro-rata, how much leave has built up when you join part-way through a year or before the leave year ends. You enter the annual leave from your own contract or office policy — this tool does not assume any legal entitlement. It also subtracts leave already taken to show your remaining balance.`,
+      howTo: [
+        `Enter your annual leave days from your contract or office policy.`,
+        `Give the time worked in months, or pick a start and end date.`,
+        `Enter how many days of leave you have already taken.`,
+        `Read the accrued leave, remaining balance and accrual per month.`,
+      ],
+      formula: `Rule: accrued leave = annual leave × (time worked ÷ full year). Months are divided by 12; dates give days divided by 365. Remaining balance = accrued leave − leave taken. Each month accrues annual leave ÷ 12 days.`,
+      example: `Example: with 20 days of annual leave, six months of work accrues 20 × 6 ÷ 12 = 10 days. If 3 days have been taken, the remaining balance is 7 days. About 1.67 days accrue each month.`,
+      faq: [
+        { q: `What annual leave figure should I enter?`, a: `The days stated in your contract, service rules or office policy. This tool does not assume any figure for you.` },
+        { q: `What does a negative balance mean?`, a: `More leave has been taken than has accrued so far. Many offices have separate rules for advance leave, so check with yours.` },
+        { q: `Can leave be carried into next year?`, a: `That depends on employer policy — some offices allow carry-over, others cancel unused leave at year end. This calculation only shows the accrued amount.` },
+        { q: `How are rounding and half days handled?`, a: `Rules vary by office. If the result is a fraction, check how your office rounds it before applying.` },
+      ],
+    },
+  },
+  'child-height-predictor': {
+    bn: {
+      title: `সন্তানের উচ্চতা অনুমান`,
+      intro: `সন্তানের উচ্চতা অনুমান টুলটি বাবা ও মায়ের উচ্চতা থেকে সন্তান প্রাপ্তবয়স্ক হলে কতটা লম্বা হতে পারে তার একটি ধারণা দেয়। এটি মিড-প্যারেন্টাল উচ্চতা পদ্ধতি ব্যবহার করে, যা চিকিৎসকেরা প্রাথমিক ধারণার জন্য ব্যবহার করেন। ফলাফল একটি অনুমান মাত্র — পুষ্টি, স্বাস্থ্য ও বংশগতির অন্যান্য দিকও উচ্চতায় বড় ভূমিকা রাখে।`,
+      howTo: [
+        `উচ্চতার একক বেছে নিন — সেন্টিমিটার অথবা ফুট ও ইঞ্চি।`,
+        `বাবার উচ্চতা বসান।`,
+        `মায়ের উচ্চতা বসান।`,
+        `সন্তান ছেলে নাকি মেয়ে বেছে আনুমানিক উচ্চতা ও সম্ভাব্য সীমা দেখুন।`,
+      ],
+      formula: `নিয়ম: ছেলের আনুমানিক উচ্চতা = (বাবা + মা + ১৩) ÷ ২ সেমি, মেয়ের = (বাবা + মা − ১৩) ÷ ২ সেমি। ১৩ সেমি হলো প্রাপ্তবয়স্ক নারী-পুরুষের গড় উচ্চতার পার্থক্যের প্রচলিত মান। অনুমানের চারপাশে প্রায় ±৮.৫ সেমি সীমার মধ্যে বেশিরভাগ সন্তানের উচ্চতা থাকে বলে প্রচলিত আছে।`,
+      example: `উদাহরণ: বাবা ১৭৫ সেমি ও মা ১৬০ সেমি হলে ছেলের অনুমান = (১৭৫ + ১৬০ + ১৩) ÷ ২ = ১৭৪ সেমি, সম্ভাব্য সীমা প্রায় ১৬৫.৫–১৮২.৫ সেমি। একই বাবা-মায়ের মেয়ের অনুমান হতো (১৭৫ + ১৬০ − ১৩) ÷ ২ = ১৬১ সেমি।`,
+      faq: [
+        { q: `এই অনুমান কতটা নির্ভুল?`, a: `এটি একটি মোটামুটি ধারণা। বেশিরভাগ সন্তান ±৮.৫ সেমি সীমার মধ্যে থাকে, তবে কেউ কেউ এর বাইরেও যেতে পারে। নিশ্চিত করে বলা যায় না।` },
+        { q: `উচ্চতায় আর কী প্রভাব ফেলে?`, a: `পুষ্টি, ঘুম, শারীরিক কার্যকলাপ, অসুস্থতা ও বংশগতির অন্যান্য দিক। সুষম খাবার ও পর্যাপ্ত ঘুম স্বাভাবিক বৃদ্ধিতে সাহায্য করে।` },
+        { q: `বাবা-মায়ের একজন না থাকলে কী হবে?`, a: `এই পদ্ধতিতে দুজনের উচ্চতাই লাগে। একজনের তথ্য থাকলে অনুমান নির্ভরযোগ্য হয় না; চিকিৎসক বৃদ্ধির চার্ট দেখে ধারণা দিতে পারেন।` },
+        { q: `সন্তানের বৃদ্ধি নিয়ে চিন্তা হলে কী করব?`, a: `শিশু চিকিৎসকের কাছে যান। তিনি বৃদ্ধির চার্টে উচ্চতা ও ওজন মিলিয়ে দেখবেন। এই টুল চিকিৎসা পরামর্শ নয়।` },
+      ],
+    },
+    en: {
+      title: `Child Height Predictor`,
+      intro: `The Child Height Predictor estimates how tall a child may be as an adult from the father's and mother's heights. It uses the mid-parental height method, which doctors use for a first rough idea. The result is only an estimate — nutrition, health and other inherited factors also play a large part in final height.`,
+      howTo: [
+        `Choose the height unit — centimetres, or feet and inches.`,
+        `Enter the father's height.`,
+        `Enter the mother's height.`,
+        `Choose boy or girl, then read the estimated height and likely range.`,
+      ],
+      formula: `Rule: a boy's estimated height = (father + mother + 13) ÷ 2 cm; a girl's = (father + mother − 13) ÷ 2 cm. The 13 cm is the commonly used average height difference between adult men and women. Most children end up within about ±8.5 cm of the estimate.`,
+      example: `Example: with a father of 175 cm and a mother of 160 cm, a son's estimate = (175 + 160 + 13) ÷ 2 = 174 cm, with a likely range of about 165.5–182.5 cm. A daughter of the same parents would estimate at (175 + 160 − 13) ÷ 2 = 161 cm.`,
+      faq: [
+        { q: `How accurate is this estimate?`, a: `It is a rough guide. Most children finish within the ±8.5 cm range, but some grow outside it. It cannot be stated with certainty.` },
+        { q: `What else affects height?`, a: `Nutrition, sleep, physical activity, illness and other inherited factors. Balanced food and enough sleep support normal growth.` },
+        { q: `What if one parent's height is unknown?`, a: `This method needs both heights. With only one, the estimate is unreliable; a doctor can use growth charts instead.` },
+        { q: `What if I am worried about my child's growth?`, a: `See a paediatrician, who will check height and weight against growth charts. This tool is not medical advice.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {

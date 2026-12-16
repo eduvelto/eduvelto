@@ -1450,13 +1450,14 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'septic-tank-size-calculator': 'home',
   'inventory-eoq-calculator': 'clipboardCheck',
   'chess-elo-calculator': 'trophy',
+  'nd-filter-exposure-calculator': 'filter',
+  'resistor-color-code-calculator': 'bolt',
+  'leave-accrual-calculator': 'calendarCheck',
+  'child-height-predictor': 'growth',
   // GENERATED TOOLS — END
   // Handwritten tools (16 Dec 2026) — MUST stay outside the
   // GENERATED TOOLS block above; the generator rewrites that block
   // from specs only and would delete these entries.
-  // Handwritten tools (16 Dec 2026 batch). They MUST stay outside the
-  // GENERATED TOOLS block below — the generator rewrites that block
-  // from specs only and would delete them (caught 17 Dec 2026, slice B).
   'mess-meal-rate-calculator': 'users',
   'freelance-platform-fee-calculator': 'growth',
   'ielts-pte-toefl-score-converter': 'globe',

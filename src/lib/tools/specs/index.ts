@@ -206,6 +206,11 @@ import { rainwaterHarvestingCalculatorSpec } from './rainwaterHarvestingCalculat
 import { septicTankSizeCalculatorSpec } from './septicTankSizeCalculator';
 import { inventoryEoqCalculatorSpec } from './inventoryEoqCalculator';
 import { chessEloCalculatorSpec } from './chessEloCalculator';
+// New verified tools slice C (17 Dec 2026): photo / electronics / job / health specs.
+import { ndFilterExposureCalculatorSpec } from './ndFilterExposureCalculator';
+import { resistorColorCodeCalculatorSpec } from './resistorColorCodeCalculator';
+import { leaveAccrualCalculatorSpec } from './leaveAccrualCalculator';
+import { childHeightPredictorSpec } from './childHeightPredictor';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -395,6 +400,11 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   septicTankSizeCalculatorSpec,
   inventoryEoqCalculatorSpec,
   chessEloCalculatorSpec,
+  // New verified tools slice C (17 Dec 2026).
+  ndFilterExposureCalculatorSpec,
+  resistorColorCodeCalculatorSpec,
+  leaveAccrualCalculatorSpec,
+  childHeightPredictorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

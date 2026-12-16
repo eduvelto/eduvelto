@@ -195,6 +195,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'septic-tank-size-calculator': () => import('./septicTankSizeCalculator').then((m) => m.septicTankSizeCalculatorSpec),
   'inventory-eoq-calculator': () => import('./inventoryEoqCalculator').then((m) => m.inventoryEoqCalculatorSpec),
   'chess-elo-calculator': () => import('./chessEloCalculator').then((m) => m.chessEloCalculatorSpec),
+  // New verified tools slice C (17 Dec 2026).
+  'nd-filter-exposure-calculator': () => import('./ndFilterExposureCalculator').then((m) => m.ndFilterExposureCalculatorSpec),
+  'resistor-color-code-calculator': () => import('./resistorColorCodeCalculator').then((m) => m.resistorColorCodeCalculatorSpec),
+  'leave-accrual-calculator': () => import('./leaveAccrualCalculator').then((m) => m.leaveAccrualCalculatorSpec),
+  'child-height-predictor': () => import('./childHeightPredictor').then((m) => m.childHeightPredictorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {
