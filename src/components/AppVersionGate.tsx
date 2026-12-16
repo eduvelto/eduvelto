@@ -21,7 +21,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { stripLangPrefix } from '../lib/langRouting';
 import { useLocation } from 'react-router-dom';
 import { Link } from './LangLink';
-import { db } from '../firebase';
+// NOTE: '../firebase' is imported dynamically inside check() — a static
+// import here pulled the ~505KB vendor-firebase chunk into every public
+// page's modulepreload (speed phase 2, 17 Dec 2026).
 import {
   APP_VERSION,
   DEFAULT_DOWNLOAD_URL,
@@ -53,12 +55,13 @@ export function useAppVersionGate(): { status: GateStatus; config: AppVersionCon
   const [config, setConfig] = useState<AppVersionConfig | null>(null);
 
   const check = useCallback(async () => {
-    if (!db) {
-      // Firebase not configured: fail open.
-      setStatus('current');
-      return;
-    }
     try {
+      const { db } = await import('../firebase');
+      if (!db) {
+        // Firebase not configured: fail open.
+        setStatus('current');
+        return;
+      }
       const cfg = await fetchAppVersionConfig(db);
       setConfig(cfg);
       setStatus(checkAppVersion(cfg, APP_VERSION));
@@ -70,7 +73,20 @@ export function useAppVersionGate(): { status: GateStatus; config: AppVersionCon
   }, []);
 
   useEffect(() => {
-    void check();
+    // Native app: gate immediately (blocking old versions is its job).
+    // Web: defer to idle — the check drags in the Firebase chunk, and on
+    // the web it only drives an update banner (fail-open either way).
+    if (isNativeApp()) {
+      void check();
+      return;
+    }
+    const ric = window.requestIdleCallback?.bind(window);
+    if (ric) {
+      const id = ric(() => void check(), { timeout: 10000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => void check(), 10000);
+    return () => window.clearTimeout(t);
   }, [check]);
 
   useEffect(() => {

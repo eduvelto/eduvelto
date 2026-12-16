@@ -30,7 +30,10 @@
 //   admin fix), /admin/* (the owner must be able to lower minVersion).
 //   Without them a too-high minVersion would be unfixable from the app.
 
-import { doc, getDocFromServer, type Firestore } from 'firebase/firestore';
+// Type-only: this module is in the entry bundle (AppVersionGate), so the
+// Firestore SDK itself must stay out of it — fetchAppVersionConfig loads
+// it dynamically (speed phase 2, 17 Dec 2026).
+import type { Firestore } from 'firebase/firestore';
 
 // Single source of truth for the bundled version — keep in step with
 // package.json "version" (both are 0.2.0 today). The next real release
@@ -98,6 +101,7 @@ export function checkAppVersion(
  * (offline / unreachable) — callers fail open on throw, too.
  */
 export async function fetchAppVersionConfig(db: Firestore): Promise<AppVersionConfig | null> {
+  const { doc, getDocFromServer } = await import('firebase/firestore');
   const snap = await getDocFromServer(doc(db, 'config', APP_VERSION_DOC));
   if (!snap.exists()) return null;
   const d = snap.data();
