@@ -181,7 +181,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'acronym-generator': () => import('./acronymGenerator').then((m) => m.acronymGeneratorSpec),
   'vision-acuity-converter': () => import('./visionAcuityConverter').then((m) => m.visionAcuityConverterSpec),
   'scholarship-eligibility-checker': () => import('./scholarshipEligibilityChecker').then((m) => m.scholarshipEligibilityCheckerSpec),
-
+  // Tools + guides increment (16 Dec 2026).
+  'bike-mileage-calculator': () => import('./bikeMileageCalculator').then((m) => m.bikeMileageCalculatorSpec),
+  'print-cost-calculator': () => import('./printCostCalculator').then((m) => m.printCostCalculatorSpec),
+  'unit-price-comparison-calculator': () => import('./unitPriceComparisonCalculator').then((m) => m.unitPriceComparisonCalculatorSpec),
+  'exam-time-per-question-calculator': () => import('./examTimePerQuestionCalculator').then((m) => m.examTimePerQuestionCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {
