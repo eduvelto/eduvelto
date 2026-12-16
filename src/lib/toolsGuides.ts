@@ -15016,7 +15016,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `If the level looks low, can I drive?`, a: `No. Never drive after drinking — this tool's estimate must not be used for that decision.` },
       ],
     },
-  },  'blood-donation-eligibility-checker': {
+  },
+  'blood-donation-eligibility-checker': {
     bn: {
       title: `রক্তদান যোগ্যতা পরীক্ষক`,
       intro: `রক্ত দেওয়ার আগে মৌলিক নিয়মগুলো মিলছে কি না, এই টুল দিয়ে আগেই দেখে নেওয়া যায়। বয়স, ওজন, লিঙ্গ ও শেষ রক্তদানের পর কত দিন পেরিয়েছে বসালে টুলটি বিশ্ব স্বাস্থ্য সংস্থার (WHO) মৌলিক শর্তের সঙ্গে মিলিয়ে যোগ্য কি না জানায়। তবে স্বাস্থ্য, ওষুধ ও অন্যান্য বিষয় রক্তদান কেন্দ্রেই যাচাই করা হয়, তাই এটি চূড়ান্ত সিদ্ধান্ত নয়।`,
@@ -15167,7 +15168,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Who is this tool for?`, a: `Adults aged 18–100. If you already have a diabetes diagnosis, this score is not needed.` },
       ],
     },
-  },  'lean-body-mass-calculator': {
+  },
+  'lean-body-mass-calculator': {
     bn: {
       title: `লিন বডি মাস ক্যালকুলেটর`,
       intro: `শরীরের মোট ওজনের মধ্যে চর্বি বাদে বাকি অংশ — পেশি, হাড়, পানি ও অঙ্গ — হলো লিন বডি মাস বা চর্বিমুক্ত ভর। এই ক্যালকুলেটর ওজন ও উচ্চতা থেকে বোর (Boer) সূত্রে সেই ভরের অনুমান দেয়, সঙ্গে আনুমানিক চর্বির ভর ও শতাংশও দেখায়। এটি জনসংখ্যার গড় থেকে অনুমান, সরাসরি মাপ নয়।`,
@@ -15318,7 +15320,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does it show gain week by week?`, a: `No — this tool shows only the recommended total range for the whole pregnancy.` },
       ],
     },
-  },  'resting-heart-rate-checker': {
+  },
+  'resting-heart-rate-checker': {
     bn: {
       title: `বিশ্রাম হৃদস্পন্দন পরীক্ষক`,
       intro: `শান্ত অবস্থায় প্রতি মিনিটে হৃদস্পন্দন কত, তা বয়সের গ্রুপ অনুযায়ী স্বাভাবিক সীমার মধ্যে আছে কি না এই টুল জানায়। সকালে ঘুম থেকে উঠে শান্তভাবে বসে বা শুয়ে মাপা হারই সবচেয়ে নির্ভরযোগ্য। এটি সাধারণ তথ্য — অসুস্থ বোধ করলে বা বুকে ব্যথা, শ্বাসকষ্ট থাকলে চিকিৎসকের কাছে যান।`,
@@ -15469,7 +15472,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does it show calories burned?`, a: `No — this tool calculates distance only. There is a separate steps-to-calories tool for calories.` },
       ],
     },
-  },  'vision-acuity-converter': {
+  },
+  'vision-acuity-converter': {
     bn: {
       title: `দৃষ্টিশক্তি রূপান্তরকারী`,
       intro: `চোখের পরীক্ষার রিপোর্টে দৃষ্টিশক্তি প্রায়ই স্নেলেন ভগ্নাংশে লেখা থাকে, যেমন ২০/৪০। কোনো কোনো রিপোর্টে আবার দশমিক বা লগমার (logMAR) একক ব্যবহার হয়। এই টুল স্নেলেন মান বেছে নিলে সেটিকে দশমিক ও লগমার এককে রূপান্তর করে দেয়। এটি শুধু এককের রূপান্তর — চোখের পরীক্ষার বিকল্প নয়।`,
