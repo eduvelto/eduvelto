@@ -4,6 +4,8 @@
  * Pure functions only: no network, no storage, no DOM.
  */
 
+import { parseIsoDate } from './addDaysToDate';
+
 export type AcademicEventType = 'exam' | 'holiday' | 'event';
 
 export interface AcademicEvent {
@@ -16,7 +18,7 @@ export const ACADEMIC_EVENT_TYPES: readonly AcademicEventType[] = ['exam', 'holi
 
 export function validateAcademicEvent(event: AcademicEvent): string[] {
   const missing: string[] = [];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date) || Number.isNaN(Date.parse(event.date))) missing.push('date');
+  if (!parseIsoDate(event.date)) missing.push('date');
   if (event.title.trim() === '') missing.push('title');
   if (!ACADEMIC_EVENT_TYPES.includes(event.type)) missing.push('type');
   return missing;

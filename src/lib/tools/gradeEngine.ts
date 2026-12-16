@@ -6,6 +6,8 @@
  * Pure functions only: no network, no storage, no DOM.
  */
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export const BD_PASS_MARK = 33;
 
 export interface SubjectGrade {
@@ -16,6 +18,9 @@ export interface SubjectGrade {
 }
 
 export function gradeLetterForMarks(marks: number, passMark: number = BD_PASS_MARK): string {
+  // A custom pass mark above a band floor must still fail below it
+  // (passMark 50, marks 45 is F, not C).
+  if (marks < passMark) return 'F';
   if (marks >= 80) return 'A+';
   if (marks >= 70) return 'A';
   if (marks >= 60) return 'A-';
@@ -95,15 +100,18 @@ export function parseStudentRows(text: string): StudentRow[] {
     if (!line) continue;
     const parts = line.split(/[,;\t]+/).flatMap((p) => p.trim().split(/\s+/)).filter(Boolean);
     if (parts.length < 2) continue;
-    const name = parts[0].replace(/:$/, '');
-    const marks: number[] = [];
-    let valid = true;
-    for (const token of parts.slice(1)) {
-      const n = Number(token);
-      if (!Number.isFinite(n) || n < 0 || n > 100) { valid = false; break; }
-      marks.push(n);
-    }
-    if (valid && marks.length > 0) rows.push({ name, marks });
+    // Marks are the trailing numeric tokens (Bangla digits count);
+    // everything before them is the name, so "Rahim Uddin, 85, 72"
+    // keeps its two-word name instead of being silently skipped.
+    const isMark = (token: string): boolean => {
+      const t = normalizeBanglaDigits(token);
+      return /^\d+(\.\d+)?$/.test(t) && Number(t) <= 100;
+    };
+    let split = parts.length;
+    while (split > 0 && isMark(parts[split - 1])) split -= 1;
+    const name = parts.slice(0, split).join(' ').replace(/:$/, '').trim();
+    const marks = parts.slice(split).map((t) => Number(normalizeBanglaDigits(t)));
+    if (name !== '' && marks.length > 0) rows.push({ name, marks });
   }
   if (rows.length === 0) throw new Error('No valid student rows found — use one line per student, e.g. "Rahim, 85, 72, 65"');
   return rows;

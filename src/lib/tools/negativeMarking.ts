@@ -39,8 +39,8 @@ export function calculateNegativeMarking(input: NegativeMarkingInput): NegativeM
   if (!Number.isInteger(correct) || correct < 0 || correct > attempted) {
     throw new Error('Correct answers cannot exceed attempted');
   }
-  if (marksPerQuestion <= 0) throw new Error('Marks per question must be positive');
-  if (negativePerWrong < 0) throw new Error('Negative marking cannot be negative');
+  if (!Number.isFinite(marksPerQuestion) || marksPerQuestion <= 0) throw new Error('Marks per question must be positive');
+  if (!Number.isFinite(negativePerWrong) || negativePerWrong < 0) throw new Error('Negative marking cannot be negative');
   const wrong = attempted - correct;
   const unattempted = totalQuestions - attempted;
   const rawScore = correct * marksPerQuestion;

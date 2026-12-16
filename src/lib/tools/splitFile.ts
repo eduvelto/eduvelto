@@ -10,6 +10,8 @@
 // holds the plan, the names and the validation so it is
 // unit-testable in Node. Nothing is uploaded.
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export const SPLIT_MAX_PARTS = 999;
 export const SPLIT_MIN_PART_BYTES = 1;
 
@@ -38,9 +40,13 @@ export function partFileName(baseName: string, partNumber: number): string {
 
 /** Parse the "part size in MB" field. Returns bytes, or null. */
 export function parsePartSizeMB(text: string): number | null {
-  const value = Number(text);
+  const normalized = normalizeBanglaDigits(text.trim());
+  if (!/^\d+(\.\d+)?$/.test(normalized)) return null;
+  const value = Number(normalized);
   if (!Number.isFinite(value) || value <= 0) return null;
-  return Math.round(value * 1024 * 1024);
+  const bytes = Math.round(value * 1024 * 1024);
+  // A size so small it rounds to 0 bytes is not a usable part size.
+  return bytes >= 1 ? bytes : null;
 }
 
 /**

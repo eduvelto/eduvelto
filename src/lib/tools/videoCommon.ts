@@ -38,12 +38,31 @@ export function isMp4RecordingSupported(): boolean {
   }
 }
 
+const VIDEO_EXTENSIONS = new Set(['mp4','m4v','mov','webm','mkv','avi','wmv','flv','3gp','3gpp','mpg','mpeg','ts','mts','ogv']);
+const AUDIO_EXTENSIONS = new Set(['mp3','wav','wave','ogg','oga','opus','m4a','aac','flac','wma','aiff','aif','amr','mid','midi']);
+
+/**
+ * True when the MIME type says video/audio, or the type is missing /
+ * generic (empty on many Windows/Android picks, octet-stream from some
+ * file managers — the HEIC bug class) and the file name's extension
+ * says so. A concrete wrong MIME type is still rejected.
+ */
+function hasMediaKind(file: Blob, kind: 'video' | 'audio', extensions: Set<string>): boolean {
+  const type = typeof file.type === 'string' ? file.type.toLowerCase() : '';
+  if (type.startsWith(`${kind}/`)) return true;
+  if (type !== '' && type !== 'application/octet-stream') return false;
+  const name = (file as { name?: unknown }).name;
+  if (typeof name !== 'string') return false;
+  const ext = name.split('.').pop()?.toLowerCase() ?? '';
+  return extensions.has(ext);
+}
+
 /** Throw unless the file is a non-empty video file within the size limit. */
 export function assertVideoFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('A video file is required (got an empty or missing file)');
   }
-  if (typeof file.type !== 'string' || !file.type.startsWith('video/')) {
+  if (!hasMediaKind(file, 'video', VIDEO_EXTENSIONS)) {
     throw new Error(
       `Expected a video file, got "${(file as Blob).type || 'unknown type'}" — choose an MP4, WebM or similar video`,
     );
@@ -60,7 +79,7 @@ export function assertAudioFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('An audio file is required (got an empty or missing file)');
   }
-  if (typeof file.type !== 'string' || !file.type.startsWith('audio/')) {
+  if (!hasMediaKind(file, 'audio', AUDIO_EXTENSIONS)) {
     throw new Error(
       `Expected an audio file, got "${(file as Blob).type || 'unknown type'}" — choose an MP3, WAV, OGG or similar audio file`,
     );

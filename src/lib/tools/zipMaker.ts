@@ -35,14 +35,24 @@ function splitExt(name: string): { stem: string; ext: string } {
  * before the extension: ["a.txt", "a.txt"] -> ["a.txt", "a (2).txt"].
  */
 export function dedupeEntryNames(names: string[]): string[] {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
   return names.map((raw) => {
     const name = sanitizeZipEntryName(raw);
-    const count = seen.get(name) ?? 0;
-    seen.set(name, count + 1);
-    if (count === 0) return name;
+    if (!used.has(name)) {
+      used.add(name);
+      return name;
+    }
+    // Keep counting up until the suffixed name is free too — a plain
+    // per-name counter collides when "a (2).txt" was already an input.
     const { stem, ext } = splitExt(name);
-    return `${stem} (${count + 1})${ext}`;
+    let n = 2;
+    let candidate = `${stem} (${n})${ext}`;
+    while (used.has(candidate)) {
+      n += 1;
+      candidate = `${stem} (${n})${ext}`;
+    }
+    used.add(candidate);
+    return candidate;
   });
 }
 

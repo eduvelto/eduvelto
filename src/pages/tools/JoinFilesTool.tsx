@@ -109,6 +109,15 @@ export function JoinFilesTool() {
       const plan = joinPlan(inputs, order);
       setMissing(plan.missing);
       setOutputName(plan.outputName);
+      if (plan.duplicates.length > 0) {
+        setError(
+          t({
+            bn: `একই নম্বরের অংশ একাধিকবার দেওয়া হয়েছে — ${plan.duplicates.map((n) => String(n).padStart(3, '0')).join(', ')} নম্বর অংশটি দুইবার আছে। একটি সরিয়ে আবার চেষ্টা করুন।`,
+            en: `A part number was added more than once — part ${plan.duplicates.map((n) => String(n).padStart(3, '0')).join(', ')} appears twice. Remove one copy and try again.`,
+          }),
+        );
+        return;
+      }
       if (plan.missing.length > 0) {
         setError(
           t({

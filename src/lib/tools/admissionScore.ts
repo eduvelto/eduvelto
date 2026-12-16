@@ -13,6 +13,8 @@
 // that caveat and shows only the DU and Medical formulas above.
 
 /** The two admission systems this tool covers. */
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export type AdmissionSystem = 'du' | 'medical';
 
 export const MAX_GPA = 5;
@@ -143,7 +145,8 @@ export interface ParsedNumber {
  */
 export function parseGpaInput(raw: string): ParsedNumber {
   if (raw.trim() === '') return { value: null, invalid: false };
-  const value = Number(raw);
+  const text = normalizeBanglaDigits(raw.trim());
+  const value = /^\d+(\.\d+)?$/.test(text) ? Number(text) : Number.NaN;
   if (!Number.isFinite(value) || value < 0 || value > MAX_GPA) {
     return { value: null, invalid: true };
   }
@@ -157,7 +160,8 @@ export function parseGpaInput(raw: string): ParsedNumber {
  */
 export function parseTestScoreInput(raw: string): ParsedNumber {
   if (raw.trim() === '') return { value: null, invalid: false };
-  const value = Number(raw);
+  const text = normalizeBanglaDigits(raw.trim());
+  const value = /^\d+(\.\d+)?$/.test(text) ? Number(text) : Number.NaN;
   if (!Number.isFinite(value) || value < 0 || value > MAX_TEST_SCORE) {
     return { value: null, invalid: true };
   }

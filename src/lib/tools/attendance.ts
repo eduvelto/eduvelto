@@ -23,10 +23,13 @@ export function calculateAttendance(attended: number, total: number, target: num
   if (!Number.isInteger(attended) || attended < 0) throw new Error('Attended classes must be 0 or more');
   if (!Number.isInteger(total) || total <= 0) throw new Error('Total classes must be more than 0');
   if (attended > total) throw new Error('Attended classes cannot exceed total classes');
-  if (target <= 0 || target >= 100) throw new Error('Target must be between 1 and 99');
+  if (!Number.isFinite(target) || target <= 0 || target >= 100) throw new Error('Target must be between 1 and 99');
   const percentage = Math.round((attended / total) * 1000) / 10;
   const p = target / 100;
-  const classesNeeded = percentage >= target ? 0 : Math.ceil((p * total - attended) / (1 - p));
-  const classesCanMiss = percentage < target ? 0 : Math.max(0, Math.floor(attended / p - total));
+  // Compare the exact ratio, not the rounded display percentage:
+  // 1499/2000 = 74.95% displays as 75.0 but is still below a 75 target.
+  const exact = attended / total;
+  const classesNeeded = exact >= p ? 0 : Math.ceil((p * total - attended) / (1 - p));
+  const classesCanMiss = exact < p ? 0 : Math.max(0, Math.floor(attended / p - total));
   return { attended, total, percentage, classesNeeded, classesCanMiss, target };
 }

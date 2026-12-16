@@ -26,10 +26,10 @@ export interface ApplicationFeeResult {
  */
 export function calculateApplicationFee(input: ApplicationFeeInput): ApplicationFeeResult {
   const { feePerApplication, copies, vatRate, serviceCharge } = input;
-  if (feePerApplication < 0) throw new Error('Fee cannot be negative');
+  if (!Number.isFinite(feePerApplication) || feePerApplication < 0) throw new Error('Fee cannot be negative');
   if (!Number.isInteger(copies) || copies < 1) throw new Error('Copies must be at least 1');
-  if (vatRate < 0 || vatRate > 100) throw new Error('VAT rate must be 0–100');
-  if (serviceCharge < 0) throw new Error('Service charge cannot be negative');
+  if (!Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) throw new Error('VAT rate must be 0–100');
+  if (!Number.isFinite(serviceCharge) || serviceCharge < 0) throw new Error('Service charge cannot be negative');
   const baseTotal = Math.round(feePerApplication * copies * 100) / 100;
   const vat = Math.round(baseTotal * (vatRate / 100) * 100) / 100;
   const grandTotal = Math.round((baseTotal + vat + serviceCharge) * 100) / 100;

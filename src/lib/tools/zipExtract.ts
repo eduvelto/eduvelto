@@ -144,7 +144,10 @@ export function zipStem(fileName: string): string {
 export async function extractZipEntry(data: ArrayBuffer, entryName: string): Promise<Blob> {
   const { default: JSZip } = await import('jszip');
   const zip = await JSZip.loadAsync(data);
-  const entry = zip.file(entryName);
+  // JSZip resolves "../" segments away when loading, so a traversal
+  // entry is stored under its resolved path.
+  const resolved = entryName.split(/[\\/]/).filter((seg) => seg !== '' && seg !== '.' && seg !== '..').join('/');
+  const entry = zip.file(entryName) ?? (resolved ? zip.file(resolved) : null);
   if (!entry) throw new Error('That file is no longer in the archive — load the ZIP again');
   return entry.async('blob');
 }
@@ -160,11 +163,30 @@ export async function extractAllToZip(
   const { default: JSZip } = await import('jszip');
   const zip = await JSZip.loadAsync(data);
   const out = new JSZip();
+  const used = new Set<string>();
   for (const entry of entries) {
     if (!entry.extractable) continue;
-    const file = zip.file(entry.name);
+    const resolved = entry.name.split(/[\\/]/).filter((seg) => seg !== '' && seg !== '.' && seg !== '..').join('/');
+    const file = zip.file(entry.name) ?? (resolved ? zip.file(resolved) : null);
     if (!file) continue;
-    out.file(entry.name, await file.async('uint8array'));
+    // Keep the folder layout but strip traversal segments ("../",
+    // absolute roots) so the repacked archive cannot carry a
+    // Zip-Slip path onward; duplicate names get a suffix instead of
+    // silently overwriting each other.
+    const safePath =
+      entry.name
+        .split(/[\\/]/)
+        .filter((seg) => seg !== '' && seg !== '.' && seg !== '..')
+        .join('/') || 'file';
+    let candidate = safePath;
+    let n = 2;
+    while (used.has(candidate)) {
+      const dot = safePath.lastIndexOf('.');
+      candidate = dot > 0 ? `${safePath.slice(0, dot)} (${n})${safePath.slice(dot)}` : `${safePath} (${n})`;
+      n += 1;
+    }
+    used.add(candidate);
+    out.file(candidate, await file.async('uint8array'));
   }
   return out.generateAsync({ type: 'blob' });
 }

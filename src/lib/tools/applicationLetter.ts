@@ -39,14 +39,28 @@ const CLOSING_TEXT: Record<ClosingChoice, string> = {
   sincerely: 'Sincerely',
 };
 
-export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+export function todayIso(now: Date = new Date()): string {
+  // Local calendar day, not UTC: at 03:00 in Dhaka the UTC date is
+  // still yesterday, which dated early-morning letters a day early.
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${m}-${d}`;
 }
 
 /** "2026-11-28" → "28 November 2026" (en) / "২৮ নভেম্বর ২০২৬" (bn). */
 export function formatLetterDate(dateIso: string, lang: LetterLanguage): string {
   const parsed = new Date(`${dateIso.trim()}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return dateIso.trim();
+  // Reject roll-overs: 2026-02-30 parses as 2 March in JS.
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso.trim());
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    (parts !== null &&
+      (parsed.getFullYear() !== Number(parts[1]) ||
+        parsed.getMonth() !== Number(parts[2]) - 1 ||
+        parsed.getDate() !== Number(parts[3])))
+  ) {
+    return dateIso.trim();
+  }
   try {
     return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
       day: 'numeric',

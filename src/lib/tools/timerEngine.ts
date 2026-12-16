@@ -20,7 +20,21 @@ export interface CountdownParts {
  * now 2026-11-27T00:00 -> 4 days, 0h 0m 0s.
  */
 export function countdownParts(targetIso: string, now: Date = new Date()): CountdownParts {
-  const target = new Date(targetIso);
+  // A date-only target ("2026-12-18" from a date input) means local
+  // midnight at the start of that day — new Date() would parse it as
+  // UTC midnight, shifting the countdown by the timezone offset.
+  // Impossible dates (2026-02-30) are rejected, not rolled over.
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(targetIso.trim());
+  let target: Date;
+  if (dateOnly) {
+    const [y, m, d] = [Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3])];
+    target = new Date(y, m - 1, d);
+    if (target.getFullYear() !== y || target.getMonth() !== m - 1 || target.getDate() !== d) {
+      throw new Error(`Invalid target date: ${targetIso}`);
+    }
+  } else {
+    target = new Date(targetIso);
+  }
   if (Number.isNaN(target.getTime())) throw new Error(`Invalid target date: ${targetIso}`);
   const totalMs = target.getTime() - now.getTime();
   const abs = Math.max(0, totalMs);
@@ -33,7 +47,7 @@ export function countdownParts(targetIso: string, now: Date = new Date()): Count
 
 /** "04:23:11" from a seconds count (hours may exceed 24). */
 export function formatHMS(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
+  const s = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
@@ -42,7 +56,7 @@ export function formatHMS(totalSeconds: number): string {
 
 /** Stopwatch display "MM:SS.t" from milliseconds. */
 export function formatStopwatch(ms: number): string {
-  const total = Math.max(0, Math.floor(ms));
+  const total = Number.isFinite(ms) ? Math.max(0, Math.floor(ms)) : 0;
   const m = Math.floor(total / 60000);
   const s = Math.floor((total % 60000) / 1000);
   const t = Math.floor((total % 1000) / 100);
