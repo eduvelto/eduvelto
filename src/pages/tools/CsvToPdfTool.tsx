@@ -5,13 +5,16 @@
 // import). A CSV table becomes a PDF that is easier to send, print
 // or archive. Pages are A4; a wide table is shrunk to fit the page
 // width. Text is drawn as real text, so it stays selectable and
-// searchable. The file is read in the browser; nothing is uploaded.
+// searchable. Bangla (non-Latin-1) cells are canvas-drawn images so
+// they shape correctly — the UI warns they are not selectable and
+// offers CSV-to-Excel instead (see csvToPdf.ts header).
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { csvTextToPdfBytes } from '../../lib/tools/csvToPdf';
+import { csvTextHasNonLatin1, csvTextToPdfBytes } from '../../lib/tools/csvToPdf';
+import { langUrl } from '../../lib/langRouting';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -135,6 +138,21 @@ export function CsvToPdfTool() {
           </fieldset>
         }
       >
+        {csvTextHasNonLatin1(input, title) ? (
+          <div style={{ marginTop: 14, padding: '14px 16px', borderRadius: 12, background: '#fff7e6', border: '1px solid #d9a441', fontSize: 14, lineHeight: 1.7 }} role="note">
+            <p style={{ margin: 0 }}>
+              {t({
+                bn: 'আপনার CSV-তে বাংলা (বা অন্য অ-লাতিন) লেখা আছে। PDF-এ তা ঠিকভাবে দেখাবে, তবে ছবি হিসেবে থাকবে — সিলেক্ট বা সার্চ করা যাবে না। লেখা হিসেবে রাখতে চাইলে CSV থেকে Excel টুল ব্যবহার করুন।',
+                en: 'Your CSV contains Bangla (or other non-Latin) text. In the PDF it will display correctly, but as an image — it cannot be selected or searched. To keep it as real text, use the CSV to Excel tool instead.',
+              })}
+            </p>
+            <p style={{ margin: '8px 0 0' }}>
+              <a href={langUrl('/tools/csv-to-excel', lang)}>
+                {t({ bn: 'CSV থেকে Excel →', en: 'CSV to Excel →' })}
+              </a>
+            </p>
+          </div>
+        ) : null}
         {error ? <p style={errorStyle} role="alert">{error}</p> : null}
         {done && pdfBytes ? (
           <div style={resultStyle} role="status">
@@ -163,7 +181,7 @@ export function CsvToPdfTool() {
         </details>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'PDF-এর লেখা কি সিলেক্ট বা সার্চ করা যায়?', en: 'Can I select or search text in the PDF?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। এই টুল লেখা আসল টেক্সট হিসেবে আঁকে, তাই সিলেক্ট করা যায় আর সার্চও করা যায়।', en: 'Yes. This tool draws the text as real text, so it can be selected and searched.' })}</p>
+          <p style={faqAnswerStyle}>{t({ bn: 'ইংরেজি (লাতিন) লেখা আসল টেক্সট হিসেবে আঁকা হয়, তাই সিলেক্ট ও সার্চ করা যায়। বাংলা লেখা ঠিকভাবে দেখানোর জন্য ছবি হিসেবে আঁকা হয়, তাই তা সিলেক্ট করা যায় না — লেখা হিসেবে রাখতে CSV থেকে Excel ব্যবহার করুন।', en: 'Latin text is drawn as real text, so it can be selected and searched. Bangla text is drawn as an image so it displays correctly, so it cannot be selected — use CSV to Excel to keep it as text.' })}</p>
         </details>
       </div>
     </section>

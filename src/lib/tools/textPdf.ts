@@ -140,7 +140,7 @@ interface LineImage {
  * points. Browser-only: throws a clear error without a DOM/canvas.
  * The canvas is 1.5x the font size tall, matching the PDF line height.
  */
-export function renderLineImage(line: string, fontSizePt: number): LineImage {
+export function renderLineImage(line: string, fontSizePt: number, color = '#000000'): LineImage {
   if (typeof document === 'undefined') {
     throw new Error('Bangla lines need a browser canvas — this PDF cannot be built here.');
   }
@@ -157,7 +157,7 @@ export function renderLineImage(line: string, fontSizePt: number): LineImage {
   canvas.height = Math.max(1, heightPx);
   // Resizing resets the context state — set the font again.
   ctx.font = `${fontPx}px ${CANVAS_FONT_FAMILY}`;
-  ctx.fillStyle = '#000000';
+  ctx.fillStyle = color;
   ctx.textBaseline = 'top';
   ctx.fillText(line, 0, 0);
   return {
