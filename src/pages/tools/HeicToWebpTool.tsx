@@ -120,7 +120,7 @@ export function HeicToWebpTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="এইচইআইসি থেকে ওয়েবপি" titleEn="HEIC to WebP" descBn="আইফোনের HEIC ছবিকে ছোট WebP ছবিতে রূপান্তর করুন — ওয়েবসাইট ও অ্যাপের জন্য, কোয়ালিটি নিজের মতো করে।" descEn="Convert iPhone HEIC photos to smaller WebP images for websites and apps. Choose the quality, and never upload the originals." />
+      <ToolHero titleBn="এইচইআইসি থেকে ওয়েবপি" titleEn="HEIC to WebP" descBn="আইফোনের HEIC ছবিকে ছোট WebP ছবিতে রূপান্তর করুন — ওয়েবসাইট ও অ্যাপের জন্য, কোয়ালিটি নিজের মতো করে।" descEn="Convert iPhone HEIC photos to smaller WebP images for websites and apps. Choose the quality to balance detail and file size." />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={removeFiles}
