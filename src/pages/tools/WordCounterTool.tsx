@@ -2,7 +2,7 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
+// Presentation only.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -38,7 +38,8 @@ export function WordCounterTool() {
       </ButtonRow>
       <Tiles items={[
         { labelBn: 'শব্দ', labelEn: 'Words', value: String(counts.words) },
-        { labelBn: 'অক্ষর', labelEn: 'Characters', value: String(counts.characters) },
+        { labelBn: 'দৃশ্যমান অক্ষর', labelEn: 'Visible letters', value: String(counts.graphemes) },
+        { labelBn: 'অক্ষর (কোড পয়েন্ট)', labelEn: 'Characters (code points)', value: String(counts.characters) },
         { labelBn: 'ফাঁকা ছাড়া অক্ষর', labelEn: 'Chars (no spaces)', value: String(counts.charactersNoSpaces) },
         { labelBn: 'বাক্য', labelEn: 'Sentences', value: String(counts.sentences) },
         { labelBn: 'অনুচ্ছেদ', labelEn: 'Paragraphs', value: String(counts.paragraphs) },
@@ -48,7 +49,7 @@ export function WordCounterTool() {
         <strong>{t({ bn: 'পড়ার সময়', en: 'Reading time' })}: </strong>{reading}
         <span style={{ color: 'var(--muted)' }}> ({t({ bn: 'প্রায় ২০০ শব্দ/মিনিট', en: 'about 200 words per minute' })})</span>
       </div>
-      <p style={noteStyle}>{t({ bn: 'শব্দ গোনা হয় ফাঁকা জায়গা দিয়ে ভাগ করে; পড়ার সময় একটি অনুমান।', en: 'Words are counted by splitting on whitespace; reading time is an estimate.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'শব্দ গোনা হয় ফাঁকা জায়গা দিয়ে ভাগ করে; পড়ার সময় একটি অনুমান। “দৃশ্যমান অক্ষর” যুক্তাক্ষরকে এক অক্ষর ধরে (যেমন “আমি” = ২), আর কোড পয়েন্ট গণনায় “আমি” = ৩।', en: 'Words are counted by splitting on whitespace; reading time is an estimate. “Visible letters” counts a combined letter as one (“আমি” = 2), while the code-point count gives “আমি” = 3.' })}</p>
     </section>
   );
 }
