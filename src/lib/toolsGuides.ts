@@ -489,7 +489,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'cgpa-to-percentage-converter': {
     bn:     {
       title: `সিজিপিএ থেকে শতাংশ কনভার্টার`,
-      intro: `চাকরির আবেদন বা ভর্তির ফরমে অনেক সময় সিজিপিএর বদলে শতাংশ চাওয়া হয়। এই টুল আপনার সিজিপিএকে শতাংশে রূপান্তর করে—সূত্রটি আপনি নিজে বেছে নিতে পারবেন, কারণ কোনো একক সর্বজনীন সূত্র নেই।`,
+      intro: `চাকরির আবেদন বা ভর্তির ফরমে অনেক সময় সিজিপিএর বদলে শতাংশ চাওয়া হয়। এই টুল আপনার সিজিপিএকে শতাংশে রূপান্তর করে—সূত্রটি আপনি নিজে বেছে নিতে পারবেন, কারণ কোনো একক সর্বজনীন সূত্র নেই। উল্টো হিসাবের জন্য Percentage to GPA Calculator দেখুন।`,
       howTo: [
         `সিজিপিএ ঘরে আপনার সিজিপিএ লিখুন, যেমন ৩.৫।`,
         `স্কেল বাছুন—৪.০০, ৫.০০ বা ১০.০০।`,
@@ -507,7 +507,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en:     {
       title: `CGPA to Percentage Converter`,
-      intro: `Job applications and admission forms often ask for a percentage instead of a CGPA. This tool converts your CGPA into a percentage — and you choose the formula yourself, because there is no single universal formula.`,
+      intro: `Job applications and admission forms often ask for a percentage instead of a CGPA. This tool converts your CGPA into a percentage — and you choose the formula yourself, because there is no single universal formula. For the reverse, use Percentage to GPA.`,
       howTo: [
         `Enter your CGPA, for example 3.5.`,
         `Choose the scale — 4.00, 5.00 or 10.00.`,
@@ -1671,7 +1671,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'nu-cgpa-calculator': {
     bn: {
       title: `সব বিশ্ববিদ্যালয়ের সিজিপিএ ক্যালকুলেটর`,
-      intro: `এই ক্যালকুলেটর সব বিশ্ববিদ্যালয়ের জন্য — আগে নিজের বিশ্ববিদ্যালয় বাছুন, সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই সিজিপিএ বের হবে। জাতীয় বিশ্ববিদ্যালয় ও সরকারি বিশ্ববিদ্যালয়ে UGC স্কেল; NSU, BRAC, AIUB, UIU, ULAB-এর নিজস্ব স্কেলও আছে। NU-তে বিভাগ ও বর্ষ বাছা যায়; English Honours-এর বর্ষ বাছলে বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে।`,
+      intro: `এই ক্যালকুলেটর সব বিশ্ববিদ্যালয়ের জন্য — আগে নিজের বিশ্ববিদ্যালয় বাছুন, সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই সিজিপিএ বের হবে। জাতীয় বিশ্ববিদ্যালয় ও সরকারি বিশ্ববিদ্যালয়ে UGC স্কেল; NSU, BRAC, AIUB, UIU, ULAB-এর নিজস্ব স্কেলও আছে। NU-তে বিভাগ ও বর্ষ বাছা যায়; English Honours-এর বর্ষ বাছলে বইয়ের নাম, কোড ও ক্রেডিট নিজে থেকে বসে। এটি মূল টুল যখন আপনার বিশ্ববিদ্যালয়ের নিজস্ব গ্রেডিং স্কেল দরকার; শুধু তিনটি কোর্সের দ্রুত হিসাবের জন্য সাধারণ CGPA Calculator, আর লক্ষ্য ঠিক করতে CGPA Target Planner ব্যবহার করুন।`,
       howTo: [
         `প্রতিটি কোর্সের গ্রেড বেছে নিন (A+ থেকে F)।`,
         `সেই কোর্সের ক্রেডিট লিখুন।`,
@@ -1689,7 +1689,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `CGPA Calculator — All Universities`,
-      intro: `This calculator is for every university — first choose your university and the CGPA is worked out on its own grading scale. National University and public universities use the UGC scale; NSU, BRAC, AIUB, UIU and ULAB have their own scales here too. For NU you can pick department and year; for English Honours that year's book names, codes and credits fill in.`,
+      intro: `This calculator is for every university — first choose your university and the CGPA is worked out on its own grading scale. National University and public universities use the UGC scale; NSU, BRAC, AIUB, UIU and ULAB have their own scales here too. For NU you can pick department and year; for English Honours that year's book names, codes and credits fill in. Use this as the main tool when your university's own grading scale matters; for a quick three-course check use the plain CGPA Calculator, and to plan a target use the CGPA Target Planner.`,
       howTo: [
         `Choose each course's grade (A+ to F).`,
         `Enter that course's credit.`,
@@ -1709,7 +1709,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'international-gpa-calculator': {
     bn: {
       title: `আন্তর্জাতিক জিপিএ ক্যালকুলেটর`,
-      intro: `এই ক্যালকুলেটর বিদেশের বিশ্ববিদ্যালয়ের আবেদনে ব্যবহৃত ৪.০ ও ৫.০ স্কেলে জিপিএ বের করে। প্রতিটি কোর্সের গ্রেড ও ক্রেডিট লিখুন, স্কেল বেছে নিন — টুলটি ক্রেডিট অনুযায়ী গড় বের করে। এক স্কেল থেকে অন্য স্কেলে রূপান্তরও করা যায়।`,
+      intro: `এই ক্যালকুলেটর বিদেশের বিশ্ববিদ্যালয়ের আবেদনে ব্যবহৃত ৪.০ ও ৫.০ স্কেলে জিপিএ বের করে। প্রতিটি কোর্সের গ্রেড ও ক্রেডিট লিখুন, স্কেল বেছে নিন — টুলটি ক্রেডিট অনুযায়ী গড় বের করে। এক স্কেল থেকে অন্য স্কেলে রূপান্তরও করা যায়। এটি বিদেশে আবেদনের স্কেলের জন্য; দেশের বিশ্ববিদ্যালয়ের নিজস্ব স্কেলে হিসাবের জন্য সব বিশ্ববিদ্যালয়ের CGPA Calculator ব্যবহার করুন।`,
       howTo: [
         `স্কেল বেছে নিন — ৪.০ বা ৫.০।`,
         `প্রতিটি কোর্সের গ্রেড বেছে নিন।`,
@@ -1727,7 +1727,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `International GPA Calculator`,
-      intro: `This calculator works out a GPA on the 4.0 and 5.0 scales used in university applications abroad. Enter each course's grade and credit, pick a scale, and the tool takes a credit-weighted average. It can also convert a GPA from one scale to the other.`,
+      intro: `This calculator works out a GPA on the 4.0 and 5.0 scales used in university applications abroad. Enter each course's grade and credit, pick a scale, and the tool takes a credit-weighted average. It can also convert a GPA from one scale to the other. This is for the scales used in applications abroad; for your own university's scale at home use the CGPA Calculator for All Universities.`,
       howTo: [
         `Choose a scale — 4.0 or 5.0.`,
         `Choose each course's grade.`,
@@ -5015,7 +5015,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'savings-goal-calculator': {
     bn: {
       title: `সঞ্চয় লক্ষ্য ক্যালকুলেটর`,
-      intro: `সঞ্চয় লক্ষ্য ক্যালকুলেটর বলে দেয় লক্ষ্য পূরণে প্রতি মাসে কত জমাতে হবে। লক্ষ্যের টাকা, মাসের সংখ্যা, এখন পর্যন্ত জমানো টাকা ও সুদের হার লিখুন — মাসিক জমার পরিমাণ বেরিয়ে আসবে। সুদের হার ডিফল্টে ০ ধরা হয়, কারণ কোনো নির্দিষ্ট ডিপিএস হারের নিশ্চয়তা নেই। উল্টো হিসাবও আছে — মাসিক জমা থেকে কত মাসে লক্ষ্য পূরণ হবে তা বের করা যায়।`,
+      intro: `সঞ্চয় লক্ষ্য ক্যালকুলেটর বলে দেয় লক্ষ্য পূরণে প্রতি মাসে কত জমাতে হবে। লক্ষ্যের টাকা, মাসের সংখ্যা, এখন পর্যন্ত জমানো টাকা ও সুদের হার লিখুন — মাসিক জমার পরিমাণ বেরিয়ে আসবে। সুদের হার ডিফল্টে ০ ধরা হয়, কারণ কোনো নির্দিষ্ট ডিপিএস হারের নিশ্চয়তা নেই। উল্টো হিসাবও আছে — মাসিক জমা থেকে কত মাসে লক্ষ্য পূরণ হবে তা বের করা যায়। এটি যেকোনো নির্দিষ্ট লক্ষ্যের জন্য — ফোন, ভ্রমণ বা জরুরি তহবিল; অবসরের দীর্ঘমেয়াদি পরিকল্পনার জন্য Retirement Savings Planner ব্যবহার করুন।`,
       howTo: [
         `লক্ষ্যের পরিমাণ (টাকা) লিখুন।`,
         `কত মাসে লক্ষ্য পূরণ করতে চান তা লিখুন।`,
@@ -5034,7 +5034,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Savings Goal Calculator`,
-      intro: `The savings goal calculator tells you how much to save each month to reach your goal. Enter the target amount, the number of months, what you have already saved, and the interest rate — the monthly saving is worked out. The interest rate defaults to 0, because no specific DPS rate can be guaranteed. A reverse mode is also available — find how many months a monthly saving takes to reach the goal.`,
+      intro: `The savings goal calculator tells you how much to save each month to reach your goal. Enter the target amount, the number of months, what you have already saved, and the interest rate — the monthly saving is worked out. The interest rate defaults to 0, because no specific DPS rate can be guaranteed. A reverse mode is also available — find how many months a monthly saving takes to reach the goal. This is for any specific target — a phone, a trip or an emergency fund; for long-term retirement planning use the Retirement Savings Planner.`,
       howTo: [
         `Enter the target amount (taka).`,
         `Enter how many months you have to reach it.`,
@@ -5751,7 +5751,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'loan-emi-calculator': {
     bn: {
       title: `লোন ইএমআই ক্যালকুলেটর`,
-      intro: `লোন ইএমআই ক্যালকুলেটর দিয়ে লোনের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (EMI) বের করা যায়। সঙ্গে মোট পরিশোধ ও মোট সুদও দেখানো হয়। এটি একটি আনুমানিক হিসাব — ব্যাংকের আসল কিস্তি প্রসেসিং ফি, বীমা বা অন্যান্য চার্জে আলাদা হতে পারে। ঋণ নেওয়ার আগে ব্যাংকের শর্ত যাচাই করুন।`,
+      intro: `লোন ইএমআই ক্যালকুলেটর দিয়ে লোনের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (EMI) বের করা যায়। সঙ্গে মোট পরিশোধ ও মোট সুদও দেখানো হয়। এটি একটি আনুমানিক হিসাব — ব্যাংকের আসল কিস্তি প্রসেসিং ফি, বীমা বা অন্যান্য চার্জে আলাদা হতে পারে। ঋণ নেওয়ার আগে ব্যাংকের শর্ত যাচাই করুন। এটি সাধারণ ঋণের হিসাব; নির্দিষ্ট ধরনের ঋণের জন্য Personal Loan, Bike Loan, Home Loan বা Education Loan EMI Calculator, আর কয়েকটি প্রস্তাব তুলনা করতে Loan & EMI Comparison Calculator ব্যবহার করুন।`,
       howTo: [
         `ঋণের পরিমাণ (টাকা) লিখুন।`,
         `বার্ষিক সুদের হার (%) লিখুন।`,
@@ -5770,7 +5770,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Loan EMI Calculator`,
-      intro: `The loan EMI calculator finds the monthly instalment (EMI) from a loan amount, annual interest rate and term. Total payment and total interest are also shown. This is an estimate — a bank actual instalment can differ with processing fees, insurance or other charges. Check the bank terms before borrowing.`,
+      intro: `The loan EMI calculator finds the monthly instalment (EMI) from a loan amount, annual interest rate and term. Total payment and total interest are also shown. This is an estimate — a bank actual instalment can differ with processing fees, insurance or other charges. Check the bank terms before borrowing. This is the general loan calculator; for a specific loan type use the Personal, Bike, Home or Education Loan EMI Calculator, and to compare several offers use the Loan & EMI Comparison Calculator.`,
       howTo: [
         `Enter the loan amount (taka).`,
         `Enter the annual interest rate (%).`,
@@ -6788,7 +6788,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'retirement-savings-planner': {
     bn: {
       title: `অবসর সঞ্চয় পরিকল্পনাকারী`,
-      intro: `এই পরিকল্পনাকারী দেখায় প্রতি মাসে কত জমাতে হবে, যাতে অবসরের সময় যথেষ্ট টাকা থাকে। নিয়মিত জমা চক্রবৃদ্ধি হারে বহু বছর ধরে বাড়ে। আপনি যে লাভের হার লিখবেন তা একটি ধারণা, কোনো নিশ্চয়তা নয়।`,
+      intro: `এই পরিকল্পনাকারী দেখায় প্রতি মাসে কত জমাতে হবে, যাতে অবসরের সময় যথেষ্ট টাকা থাকে। নিয়মিত জমা চক্রবৃদ্ধি হারে বহু বছর ধরে বাড়ে। আপনি যে লাভের হার লিখবেন তা একটি ধারণা, কোনো নিশ্চয়তা নয়। এটি অবসর পর্যন্ত দীর্ঘমেয়াদি পরিকল্পনা; যেকোনো স্বল্পমেয়াদি লক্ষ্যের জন্য Savings Goal Calculator, আর অবসরে মোট কত তহবিল লাগবে তা জানতে Retirement Corpus Calculator ব্যবহার করুন।`,
       howTo: [
         `বর্তমান বয়স ও অবসরের বয়স লিখুন।`,
         `এখন কত সঞ্চয় আছে তা লিখুন।`,
@@ -6806,7 +6806,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Retirement Savings Planner`,
-      intro: `This planner shows how much to save each month to have enough money when you retire. Regular deposits grow by compound interest over many years. The return rate you enter is an assumption, never a guarantee.`,
+      intro: `This planner shows how much to save each month to have enough money when you retire. Regular deposits grow by compound interest over many years. The return rate you enter is an assumption, never a guarantee. This is the long-term plan up to retirement; for any shorter-term target use the Savings Goal Calculator, and to find the total fund you need at retirement use the Retirement Corpus Calculator.`,
       howTo: [
         `Enter your current age and retirement age.`,
         `Enter how much you have saved already.`,
@@ -6826,7 +6826,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'bank-emi-dps-fdr-calculator': {
     bn: {
       title: `ব্যাংক ইএমআই, ডিপিএস ও এফডিআর ক্যালকুলেটর`,
-      intro: `এই ক্যালকুলেটর ব্যাংকের তিনটি প্রচলিত পণ্যের হিসাব এক জায়গায় দেয়: ঋণের ইএমআই, মাসিক সঞ্চয়ের ডিপিএস ও এককালীন জমার এফডিআর। আপনার নিজের ব্যাংকের হার লিখুন, কারণ ব্যাংকভেদে হার আলাদা হয়।`,
+      intro: `এই ক্যালকুলেটর ব্যাংকের তিনটি প্রচলিত পণ্যের হিসাব এক জায়গায় দেয়: ঋণের ইএমআই, মাসিক সঞ্চয়ের ডিপিএস ও এককালীন জমার এফডিআর। আপনার নিজের ব্যাংকের হার লিখুন, কারণ ব্যাংকভেদে হার আলাদা হয়। তিনটি ব্যাংক পণ্য একসাথে দেখার জন্যই এটি; শুধু ঋণের কিস্তির বিস্তারিত হিসাবের জন্য Loan EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `ইএমআই, ডিপিএস বা এফডিআর বেছে নিন।`,
         `ঋণের টাকা, মাসিক জমা বা এককালীন জমা লিখুন।`,
@@ -6844,7 +6844,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Bank EMI, DPS and FDR Calculator`,
-      intro: `This calculator covers three common bank products in one place: loan EMI, monthly-saving DPS, and lump-sum FDR. Enter your own bank's rate, because rates differ between banks.`,
+      intro: `This calculator covers three common bank products in one place: loan EMI, monthly-saving DPS, and lump-sum FDR. Enter your own bank's rate, because rates differ between banks. This is for seeing three bank products together; for a detailed loan-instalment calculation alone use the Loan EMI Calculator.`,
       howTo: [
         `Choose EMI, DPS, or FDR.`,
         `Enter the loan amount, monthly deposit, or lump sum.`,
@@ -9860,7 +9860,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'cgpa-calculator': {
     bn: {
       title: `সিজিপিএ ক্যালকুলেটর`,
-      intro: `এই টুল দিয়ে তিনটি কোর্সের ক্রেডিট ও গ্রেড পয়েন্ট বসিয়ে ৪.০০ স্কেলে সিজিপিএ বের করা যায়। বিশ্ববিদ্যালয়ে প্রতিটি কোর্সের ক্রেডিট আলাদা, তাই সাধারণ গড়ে সিজিপিএ হয় না — ক্রেডিট অনুযায়ী ওজন দিয়ে হিসাব করতে হয়।`,
+      intro: `এই টুল দিয়ে তিনটি কোর্সের ক্রেডিট ও গ্রেড পয়েন্ট বসিয়ে ৪.০০ স্কেলে সিজিপিএ বের করা যায়। বিশ্ববিদ্যালয়ে প্রতিটি কোর্সের ক্রেডিট আলাদা, তাই সাধারণ গড়ে সিজিপিএ হয় না — ক্রেডিট অনুযায়ী ওজন দিয়ে হিসাব করতে হয়। এটি দ্রুত হিসাবের টুল — নিজের বিশ্ববিদ্যালয়ের স্কেল অনুযায়ী পূর্ণ হিসাবের জন্য সব বিশ্ববিদ্যালয়ের CGPA Calculator, আর শতাংশে বদলাতে CGPA to Percentage Converter ব্যবহার করুন।`,
       howTo: [
         `প্রতিটি কোর্সের ক্রেডিট লিখুন (যেমন ৩, ৩, ২)।`,
         `প্রতিটি কোর্সের গ্রেড পয়েন্ট লিখুন (০ থেকে ৪.০০)।`,
@@ -9877,7 +9877,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `CGPA Calculator`,
-      intro: `Enter the credits and grade points of three courses to work out your CGPA on the 4.00 scale. University courses carry different credits, so a plain average is wrong — each grade point must be weighted by its credit.`,
+      intro: `Enter the credits and grade points of three courses to work out your CGPA on the 4.00 scale. University courses carry different credits, so a plain average is wrong — each grade point must be weighted by its credit. This is the quick-check tool — for a full calculation on your university's own scale use the CGPA Calculator for All Universities, and to convert the result use the CGPA to Percentage Converter.`,
       howTo: [
         `Enter each course's credits (for example 3, 3, 2).`,
         `Enter each course's grade point (0 to 4.00).`,
@@ -11250,7 +11250,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'home-loan-emi-calculator': {
     bn: {
       title: `হোম লোন ইএমআই ক্যালকুলেটর`,
-      intro: `হোম লোন ইএমআই ক্যালকুলেটর বাড়ির ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি ও মোট সুদ হিসাব করে। বাড়ি বা ফ্ল্যাট কেনার আগে মাসে কত টাকা দিতে হবে তা জানতে এটি কাজে লাগে। হার ও মেয়াদ আপনার দেওয়া, ব্যাংকের শর্তের সঙ্গে মিলিয়ে নিন।`,
+      intro: `হোম লোন ইএমআই ক্যালকুলেটর বাড়ির ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি ও মোট সুদ হিসাব করে। বাড়ি বা ফ্ল্যাট কেনার আগে মাসে কত টাকা দিতে হবে তা জানতে এটি কাজে লাগে। হার ও মেয়াদ আপনার দেওয়া, ব্যাংকের শর্তের সঙ্গে মিলিয়ে নিন। বাড়ি বা ফ্ল্যাটের দীর্ঘমেয়াদি ঋণের জন্যই এটি; ভাড়া বনাম কেনার তুলনায় Rent vs Buy Calculator, আর একাধিক ব্যাংকের প্রস্তাব তুলনায় Loan & EMI Comparison Calculator দেখুন।`,
       howTo: [
         `ঋণের পরিমাণের ঘরে কত টাকা ঋণ নেবেন তা লিখুন।`,
         `বার্ষিক সুদের হারের ঘরে ব্যাংকের হার শতাংশে লিখুন।`,
@@ -11268,7 +11268,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Home Loan EMI Calculator`,
-      intro: `The Home Loan EMI Calculator works out the monthly instalment and total interest from the loan amount, annual interest rate and tenure. It shows what you would pay each month before buying a house or flat. The rate and tenure are yours to enter, so check them against the bank's terms.`,
+      intro: `The Home Loan EMI Calculator works out the monthly instalment and total interest from the loan amount, annual interest rate and tenure. It shows what you would pay each month before buying a house or flat. The rate and tenure are yours to enter, so check them against the bank's terms. This is for long-term house or flat loans; to weigh renting against buying see the Rent vs Buy Calculator, and to compare bank offers the Loan & EMI Comparison Calculator.`,
       howTo: [
         `Enter the amount you plan to borrow.`,
         `Enter the bank's annual interest rate as a percentage.`,
@@ -11554,7 +11554,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'loan-emi-comparison-calculator': {
     bn: {
       title: `লোন ও ইএমআই তুলনা ক্যালকুলেটর`,
-      intro: `লোন ও ইএমআই তুলনা ক্যালকুলেটর সর্বোচ্চ তিনটি লোন পাশাপাশি তুলনা করে — মাসিক কিস্তি, মোট সুদ ও প্রসেসিং ফিসহ মোট খরচ। ব্যাংকের দেওয়া রেট বসিয়ে কোন লোনটি সস্তা তা সহজে বোঝা যায়। সুদ কমতে থাকা বকেয়ার ওপর ধরা হয়।`,
+      intro: `লোন ও ইএমআই তুলনা ক্যালকুলেটর সর্বোচ্চ তিনটি লোন পাশাপাশি তুলনা করে — মাসিক কিস্তি, মোট সুদ ও প্রসেসিং ফিসহ মোট খরচ। ব্যাংকের দেওয়া রেট বসিয়ে কোন লোনটি সস্তা তা সহজে বোঝা যায়। সুদ কমতে থাকা বকেয়ার ওপর ধরা হয়। একটি ঋণের হিসাবের জন্য Loan EMI Calculator-ই যথেষ্ট; এটি তখনই দরকার যখন হাতে দুই-তিনটি ব্যাংকের প্রস্তাব তুলনা করতে হয়।`,
       howTo: [
         `প্রতিটি লোনের পরিমাণ লিখুন।`,
         `প্রতিটির বার্ষিক সুদের হার লিখুন।`,
@@ -11572,7 +11572,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Loan & EMI Comparison Calculator`,
-      intro: `The Loan & EMI Comparison Calculator compares up to three loans side by side — monthly instalment, total interest and total cost including the processing fee. Enter the rates banks offered you to see which loan is cheaper. Interest is charged on the reducing balance.`,
+      intro: `The Loan & EMI Comparison Calculator compares up to three loans side by side — monthly instalment, total interest and total cost including the processing fee. Enter the rates banks offered you to see which loan is cheaper. Interest is charged on the reducing balance. For a single loan the Loan EMI Calculator is enough; this one is for when you have two or three bank offers to compare.`,
       howTo: [
         `Enter the amount of each loan.`,
         `Enter each loan's annual interest rate.`,
@@ -11706,7 +11706,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'cgpa-target-planner': {
     bn: {
       title: `সিজিপিএ লক্ষ্য পরিকল্পনাকারী`,
-      intro: `সিজিপিএ লক্ষ্য পরিকল্পনাকারী বের করে লক্ষ্য সিজিপিএ পেতে বাকি সেমিস্টারগুলোতে গড়ে কত জিপিএ দরকার। লক্ষ্য অসম্ভব হলে সর্বোচ্চ কত সিজিপিএ পৌঁছানো যায় তাও দেখায়। হিসাবটি ক্রেডিট-ভিত্তিক, তাই ক্রেডিট সংখ্যা ঠিকমতো বসানো জরুরি।`,
+      intro: `সিজিপিএ লক্ষ্য পরিকল্পনাকারী বের করে লক্ষ্য সিজিপিএ পেতে বাকি সেমিস্টারগুলোতে গড়ে কত জিপিএ দরকার। লক্ষ্য অসম্ভব হলে সর্বোচ্চ কত সিজিপিএ পৌঁছানো যায় তাও দেখায়। হিসাবটি ক্রেডিট-ভিত্তিক, তাই ক্রেডিট সংখ্যা ঠিকমতো বসানো জরুরি। এটি ভবিষ্যতের পরিকল্পনার টুল, বর্তমান CGPA বের করার নয় — বর্তমান হিসাবের জন্য সব বিশ্ববিদ্যালয়ের CGPA Calculator ব্যবহার করুন।`,
       howTo: [
         `বর্তমান সিজিপিএ লিখুন (০–৪.০০)।`,
         `সম্পন্ন ক্রেডিটের সংখ্যা লিখুন।`,
@@ -11724,7 +11724,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `CGPA Target Planner`,
-      intro: `The CGPA Target Planner works out the average GPA you need in your remaining semesters to reach a target CGPA. If the target is impossible, it shows the highest CGPA you can still reach. The calculation is credit-based, so enter credit numbers carefully.`,
+      intro: `The CGPA Target Planner works out the average GPA you need in your remaining semesters to reach a target CGPA. If the target is impossible, it shows the highest CGPA you can still reach. The calculation is credit-based, so enter credit numbers carefully. This plans the future rather than calculating your current CGPA — for the current figure use the CGPA Calculator for All Universities.`,
       howTo: [
         `Enter your current CGPA (0–4.00).`,
         `Enter the credits you have completed.`,
@@ -11896,7 +11896,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'car-loan-emi-calculator': {
     bn: {
       title: `গাড়ির ঋণ ইএমআই ক্যালকুলেটর`,
-      intro: `গাড়ির ঋণ ইএমআই ক্যালকুলেটর ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (EMI) ও মোট সুদ হিসাব করে। গাড়ি কেনার আগে কোন ব্যাংকের প্রস্তাবে মাসে কত দিতে হবে তা তুলনা করতে এটি কাজে লাগে। হার ও মেয়াদ আপনার দেওয়া, ব্যাংকের প্রস্তাবের সঙ্গে মিলিয়ে নিন।`,
+      intro: `গাড়ির ঋণ ইএমআই ক্যালকুলেটর ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (EMI) ও মোট সুদ হিসাব করে। গাড়ি কেনার আগে কোন ব্যাংকের প্রস্তাবে মাসে কত দিতে হবে তা তুলনা করতে এটি কাজে লাগে। হার ও মেয়াদ আপনার দেওয়া, ব্যাংকের প্রস্তাবের সঙ্গে মিলিয়ে নিন। গাড়ি কেনার ঋণের জন্যই এটি — ডাউন পেমেন্ট বাদ দিয়ে ঋণের অঙ্ক বসান; বাইকের জন্য Bike Loan EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `ঋণের পরিমাণের ঘরে ব্যাংক থেকে কত টাকা ঋণ নেবেন তা লিখুন।`,
         `বার্ষিক সুদের হারের ঘরে ব্যাংকের হার শতাংশে লিখুন।`,
@@ -11914,7 +11914,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Car Loan EMI Calculator`,
-      intro: `The Car Loan EMI Calculator works out the monthly instalment (EMI) and total interest from the loan amount, annual interest rate and tenure. It helps you compare bank offers before buying a car. The rate and tenure are yours to enter, so check them against the bank's offer.`,
+      intro: `The Car Loan EMI Calculator works out the monthly instalment (EMI) and total interest from the loan amount, annual interest rate and tenure. It helps you compare bank offers before buying a car. The rate and tenure are yours to enter, so check them against the bank's offer. This is for buying a car — enter the loan amount after your down payment; for a motorcycle use the Bike Loan EMI Calculator.`,
       howTo: [
         `Enter how much you will borrow from the bank.`,
         `Enter the bank's annual interest rate as a percentage.`,
@@ -14222,7 +14222,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'bike-loan-emi-calculator': {
     bn: {
       title: `বাইক ঋণ ইএমআই ক্যালকুলেটর`,
-      intro: `বাইক ঋণ ইএমআই ক্যালকুলেটর মোটরবাইক ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (ইএমআই), মোট সুদ ও মোট পরিশোধের অঙ্ক বের করে। ঋণ নেওয়ার আগে মাসিক খরচের ধারণা পেতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংকভেদে এগুলো বদলায়।`,
+      intro: `বাইক ঋণ ইএমআই ক্যালকুলেটর মোটরবাইক ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (ইএমআই), মোট সুদ ও মোট পরিশোধের অঙ্ক বের করে। ঋণ নেওয়ার আগে মাসিক খরচের ধারণা পেতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংকভেদে এগুলো বদলায়। মোটরবাইক কেনার ঋণের জন্যই এটি — ডাউন পেমেন্ট বাদ দিয়ে ঋণের অঙ্ক বসান; গাড়ির জন্য Car Loan EMI, আর সাধারণ ঋণের জন্য Loan EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `ঋণের পরিমাণ টাকায় লিখুন।`,
         `বার্ষিক সুদের হার শতকরায় লিখুন।`,
@@ -14240,7 +14240,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Bike Loan EMI Calculator`,
-      intro: `The Bike Loan EMI Calculator works out the monthly instalment (EMI), total interest and total repayment on a motorcycle loan from the loan amount, annual interest rate and tenure. It helps you estimate the monthly cost before taking a loan. The rate and tenure are your own entries — they vary from bank to bank.`,
+      intro: `The Bike Loan EMI Calculator works out the monthly instalment (EMI), total interest and total repayment on a motorcycle loan from the loan amount, annual interest rate and tenure. It helps you estimate the monthly cost before taking a loan. The rate and tenure are your own entries — they vary from bank to bank. This is for buying a motorcycle — enter the loan amount after your down payment; for a car use the Car Loan EMI Calculator, and for a general loan the Loan EMI Calculator.`,
       howTo: [
         `Enter the loan amount in taka.`,
         `Enter the annual interest rate in percent.`,
@@ -14260,7 +14260,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'credit-card-emi-calculator': {
     bn: {
       title: `ক্রেডিট কার্ড ইএমআই ক্যালকুলেটর`,
-      intro: `ক্রেডিট কার্ড ইএমআই ক্যালকুলেটর বলে দেয় কার্ডের কেনাকাটা কিস্তিতে (ইএমআই) নিলে মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ কত হবে। কেনাকাটা কিস্তিতে নেওয়ার আগে আসল খরচ বুঝতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংক ও অফারভেদে এগুলো বদলায়।`,
+      intro: `ক্রেডিট কার্ড ইএমআই ক্যালকুলেটর বলে দেয় কার্ডের কেনাকাটা কিস্তিতে (ইএমআই) নিলে মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ কত হবে। কেনাকাটা কিস্তিতে নেওয়ার আগে আসল খরচ বুঝতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংক ও অফারভেদে এগুলো বদলায়। এটি কার্ডের কেনাকাটা কিস্তিতে বদলানোর হিসাব, নতুন ঋণ নয়; কার্ডের পুরো বকেয়া শোধের পরিকল্পনায় Credit Card Payoff Calculator ব্যবহার করুন।`,
       howTo: [
         `কেনাকাটার অঙ্ক টাকায় লিখুন।`,
         `বার্ষিক সুদের হার শতকরায় লিখুন।`,
@@ -14278,7 +14278,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Credit Card EMI Calculator`,
-      intro: `The Credit Card EMI Calculator shows the monthly instalment, total payment and total interest when you convert a credit card purchase into EMI. It helps you see the real cost before choosing instalments. The rate and tenure are your own entries — they vary by bank and offer.`,
+      intro: `The Credit Card EMI Calculator shows the monthly instalment, total payment and total interest when you convert a credit card purchase into EMI. It helps you see the real cost before choosing instalments. The rate and tenure are your own entries — they vary by bank and offer. This converts a card purchase into instalments — it is not a new loan; to plan paying off a whole card balance use the Credit Card Payoff Calculator.`,
       howTo: [
         `Enter the purchase amount in taka.`,
         `Enter the annual interest rate in percent.`,
@@ -14374,7 +14374,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'percentage-to-gpa-calculator': {
     bn: {
       title: `শতাংশ থেকে জিপিএ ক্যালকুলেটর`,
-      intro: `পরীক্ষায় শতাংশে নম্বর পেলে সেটিকে জিপিএতে বদলে দেখতে এই ক্যালকুলেটর ব্যবহার করুন। শতাংশ বসালেই ৫.০০ স্কেল ও ৪.০০ স্কেল — দুটি মানই একসঙ্গে দেখায়। আবেদন ফর্মে শতাংশের বদলে জিপিএ চাইলে প্রাথমিক ধারণা পেতে এটি কাজে লাগে।`,
+      intro: `পরীক্ষায় শতাংশে নম্বর পেলে সেটিকে জিপিএতে বদলে দেখতে এই ক্যালকুলেটর ব্যবহার করুন। শতাংশ বসালেই ৫.০০ স্কেল ও ৪.০০ স্কেল — দুটি মানই একসঙ্গে দেখায়। আবেদন ফর্মে শতাংশের বদলে জিপিএ চাইলে প্রাথমিক ধারণা পেতে এটি কাজে লাগে। এটি শতাংশ থেকে GPA-র প্রাথমিক ধারণা দেয়; CGPA থেকে শতাংশের উল্টো হিসাবের জন্য CGPA to Percentage Converter, আর স্কুলের বোর্ড GPA-র জন্য SSC/HSC GPA Calculator ব্যবহার করুন।`,
       howTo: [
         `শতাংশের ঘরে আপনার পাওয়া শতাংশ বসান, যেমন ৮৫।`,
         `ফলাফলে ৫.০০ স্কেলের জিপিএ বড় করে দেখুন।`,
@@ -14392,7 +14392,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Percentage to GPA Calculator`,
-      intro: `Use this calculator to turn a percentage score into a GPA. Enter the percentage and it shows the value on both the 5.00 scale and the 4.00 scale at once. It is handy for a first estimate when an application form asks for a GPA instead of a percentage.`,
+      intro: `Use this calculator to turn a percentage score into a GPA. Enter the percentage and it shows the value on both the 5.00 scale and the 4.00 scale at once. It is handy for a first estimate when an application form asks for a GPA instead of a percentage. This gives a first GPA estimate from a percentage; for the reverse direction use the CGPA to Percentage Converter, and for school board GPA use the SSC/HSC GPA Calculator.`,
       howTo: [
         `Enter your percentage in the percentage field, for example 85.`,
         `Read the GPA on the 5.00 scale as the main result.`,
@@ -14640,7 +14640,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'gold-loan-calculator': {
     bn: {
       title: `স্বর্ণ ঋণ ক্যালকুলেটর`,
-      intro: `স্বর্ণ বন্ধক রেখে সর্বোচ্চ কত টাকা ঋণ পাওয়া যেতে পারে, তা এই ক্যালকুলেটর দিয়ে আগেই ধারণা করা যায়। স্বর্ণের ওজন, প্রতি গ্রামের চলতি দাম ও ঋণদাতার ঋণের হার (LTV) বসালে স্বর্ণের মোট মূল্য ও সর্বোচ্চ ঋণের পরিমাণ দেখায়।`,
+      intro: `স্বর্ণ বন্ধক রেখে সর্বোচ্চ কত টাকা ঋণ পাওয়া যেতে পারে, তা এই ক্যালকুলেটর দিয়ে আগেই ধারণা করা যায়। স্বর্ণের ওজন, প্রতি গ্রামের চলতি দাম ও ঋণদাতার ঋণের হার (LTV) বসালে স্বর্ণের মোট মূল্য ও সর্বোচ্চ ঋণের পরিমাণ দেখায়। এটি কিস্তির হিসাব নয় — স্বর্ণের বিপরীতে সর্বোচ্চ কত ঋণ মিলতে পারে তা বের করে; সেই ঋণের মাসিক কিস্তির জন্য Loan EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `স্বর্ণের ওজন গ্রামে বসান (১ ভরি = ১১.৬৬৪ গ্রাম)।`,
         `প্রতি গ্রামের চলতি বাজারদর টাকায় বসান।`,
@@ -14658,7 +14658,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Gold Loan Calculator`,
-      intro: `This calculator gives an early idea of the largest loan you could get against pledged gold. Enter the gold weight, the current price per gram and the lender's loan ratio (LTV), and it shows the total gold value and the maximum loan amount.`,
+      intro: `This calculator gives an early idea of the largest loan you could get against pledged gold. Enter the gold weight, the current price per gram and the lender's loan ratio (LTV), and it shows the total gold value and the maximum loan amount. This does not work out an instalment — it finds the largest loan your gold could secure; for that loan's monthly EMI use the Loan EMI Calculator.`,
       howTo: [
         `Enter the gold weight in grams (1 bhori = 11.664 grams).`,
         `Enter the current market price per gram in taka.`,
@@ -14754,7 +14754,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'personal-loan-emi-calculator': {
     bn: {
       title: `ব্যক্তিগত ঋণ ইএমআই ক্যালকুলেটর`,
-      intro: `ব্যক্তিগত ঋণ নেওয়ার আগে মাসে কত টাকা কিস্তি (ইএমআই) দিতে হবে এবং মোট কত সুদ যাবে, তা এই ক্যালকুলেটর দিয়ে আগেই জানা যায়। ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ বসালে মাসিক ইএমআই, মোট সুদ, মোট পরিশোধ ও কিস্তির সংখ্যা দেখায়।`,
+      intro: `ব্যক্তিগত ঋণ নেওয়ার আগে মাসে কত টাকা কিস্তি (ইএমআই) দিতে হবে এবং মোট কত সুদ যাবে, তা এই ক্যালকুলেটর দিয়ে আগেই জানা যায়। ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ বসালে মাসিক ইএমআই, মোট সুদ, মোট পরিশোধ ও কিস্তির সংখ্যা দেখায়। জামানত ছাড়া ব্যক্তিগত ঋণের জন্যই এটি; গাড়ি বা বাইকের ঋণে Car/Bike Loan EMI, আর কার্ডের কেনাকাটা কিস্তিতে নিলে Credit Card EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `ঋণের পরিমাণ টাকায় বসান।`,
         `বার্ষিক সুদের হার শতাংশে বসান।`,
@@ -14772,7 +14772,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Personal Loan EMI Calculator`,
-      intro: `Before taking a personal loan, this calculator shows the monthly instalment (EMI) and the total interest you will pay. Enter the loan amount, the annual interest rate and the tenure to see the monthly EMI, total interest, total repayment and number of instalments.`,
+      intro: `Before taking a personal loan, this calculator shows the monthly instalment (EMI) and the total interest you will pay. Enter the loan amount, the annual interest rate and the tenure to see the monthly EMI, total interest, total repayment and number of instalments. This is specifically for unsecured personal loans; for a car or bike use the Car/Bike Loan EMI Calculator, and for card purchases on instalments use the Credit Card EMI Calculator.`,
       howTo: [
         `Enter the loan amount in taka.`,
         `Enter the annual interest rate in percent.`,
@@ -22088,7 +22088,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'retirement-corpus-calculator': {
     bn: {
       title: `অবসর তহবিল ক্যালকুলেটর`,
-      intro: `অবসরে বছরে কত খরচ করতে চান, তা থেকে কত টাকার তহবিল জমাতে হবে তার ধারণা দেয় এই টুল, পরিচিত ৪% নিয়ম অনুযায়ী। এটি অভিজ্ঞতালব্ধ ধারণা মাত্র, কোনো নিশ্চয়তা নয়; মূল্যস্ফীতি, কর ও বাজারের ওঠানামা হিসাবে ধরা হয়নি।`,
+      intro: `অবসরে বছরে কত খরচ করতে চান, তা থেকে কত টাকার তহবিল জমাতে হবে তার ধারণা দেয় এই টুল, পরিচিত ৪% নিয়ম অনুযায়ী। এটি অভিজ্ঞতালব্ধ ধারণা মাত্র, কোনো নিশ্চয়তা নয়; মূল্যস্ফীতি, কর ও বাজারের ওঠানামা হিসাবে ধরা হয়নি। এটি লক্ষ্য তহবিলের অঙ্ক বের করে, মাসে কত জমাতে হবে তা নয় — সেই হিসাবের জন্য Retirement Savings Planner ব্যবহার করুন।`,
       howTo: [
         `বার্ষিক খরচ টাকায় লিখুন; শুরুতে ৬,০০,০০০ থাকে।`,
         `বার্ষিক উত্তোলনের হার শতাংশে লিখুন, ৩ থেকে ৬-এর মধ্যে; শুরুতে ৪ থাকে।`,
@@ -22106,7 +22106,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Retirement Corpus Calculator`,
-      intro: `From the yearly spending you want in retirement, this tool estimates the corpus you need to build, using the well-known 4% rule. It is a rule of thumb, not a guarantee; inflation, tax and market swings are not counted.`,
+      intro: `From the yearly spending you want in retirement, this tool estimates the corpus you need to build, using the well-known 4% rule. It is a rule of thumb, not a guarantee; inflation, tax and market swings are not counted. This finds the size of the target fund, not the monthly saving — for that calculation use the Retirement Savings Planner.`,
       howTo: [
         `Enter your yearly spending in taka; it starts at 600,000.`,
         `Enter the yearly withdrawal rate as a percentage, 3 to 6; it starts at 4.`,
@@ -22126,7 +22126,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'education-loan-emi-calculator': {
     bn: {
       title: `শিক্ষাঋণ ইএমআই ক্যালকুলেটর`,
-      intro: `শিক্ষাঋণে পড়াশোনার সময় ইএমআই দিতে হয় না, কিন্তু সেই মোরাটোরিয়ামে সুদ জমতে থাকে; এই টুল সেই জমা সুদ মূলধনে যোগ করে আসল মাসিক ইএমআই বের করে। হিসাবটি মোরাটোরিয়ামে সরল সুদ ধরে; নিজের ঋণদাতার শর্তের সঙ্গে মিলিয়ে নিন, কারণ শর্ত প্রতিষ্ঠানভেদে বদলায়।`,
+      intro: `শিক্ষাঋণে পড়াশোনার সময় ইএমআই দিতে হয় না, কিন্তু সেই মোরাটোরিয়ামে সুদ জমতে থাকে; এই টুল সেই জমা সুদ মূলধনে যোগ করে আসল মাসিক ইএমআই বের করে। হিসাবটি মোরাটোরিয়ামে সরল সুদ ধরে; নিজের ঋণদাতার শর্তের সঙ্গে মিলিয়ে নিন, কারণ শর্ত প্রতিষ্ঠানভেদে বদলায়। মোরাটোরিয়ামে জমা সুদসহ হিসাব করাই এর বিশেষত্ব, যা সাধারণ Loan EMI Calculator-এ নেই; পড়াশোনার তহবিল জমানোর পরিকল্পনায় Child Education Fund Calculator দেখুন।`,
       howTo: [
         `ঋণের পরিমাণ টাকায় লিখুন; শুরুতে ৫,০০,০০০ থাকে।`,
         `বার্ষিক সুদের হার শতাংশে লিখুন, ০ থেকে ৩০-এর মধ্যে; শুরুতে ১০ থাকে।`,
@@ -22144,7 +22144,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Education Loan EMI Calculator`,
-      intro: `During an education loan moratorium no EMI is due, but interest keeps building; this tool adds that interest to the principal and works out the real monthly EMI. It assumes simple interest during the moratorium, so check your own lender's terms, which vary.`,
+      intro: `During an education loan moratorium no EMI is due, but interest keeps building; this tool adds that interest to the principal and works out the real monthly EMI. It assumes simple interest during the moratorium, so check your own lender's terms, which vary. Its special point is the moratorium interest, which the general Loan EMI Calculator does not add; to save up for study costs instead, see the Child Education Fund Calculator.`,
       howTo: [
         `Enter the loan amount in taka; it starts at 500,000.`,
         `Enter the annual interest rate as a percentage, 0 to 30; it starts at 10.`,
