@@ -4,6 +4,9 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny results must not display as 0: switch to significant digits.
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -68,12 +71,12 @@ export const ohmsLawCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (resistance <= 0 || resistance > 1000000) {
+    if (resistance < 0.01 || resistance > 1000000) {
       return {
         ok: false,
         error: {
-          bn: 'রোধ ০-এর বেশি এবং ১,০০০,০০০ Ω-এর মধ্যে হতে হবে।',
-          en: 'Resistance must be greater than 0 and up to 1,000,000 Ω.',
+          bn: 'রোধ ০.০১ থেকে ১,০০০,০০০ Ω-এর মধ্যে হতে হবে।',
+          en: 'Resistance must be between 0.01 and 1,000,000 Ω.',
         },
       };
     }

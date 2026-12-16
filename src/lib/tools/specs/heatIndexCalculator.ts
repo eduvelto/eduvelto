@@ -56,7 +56,7 @@ export const heatIndexCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const tempC = Number(inputs.tempC);
     const rh = Number(inputs.humidity);
-    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || rh < 0 || rh > 100) {
+    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || tempC > 50 || rh < 0 || rh > 100) {
       return {
         ok: false,
         error: {
@@ -115,7 +115,7 @@ export const heatIndexCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'হিট ইনডেক্স (°ফা)', en: 'Heat index (°F)' }, value: `${fmt(hi)}°F` },
         { label: { bn: 'বাতাসের তাপমাত্রা', en: 'Air temperature' }, value: `${fmt(tempC)}°C` },
         { label: { bn: 'আপেক্ষিক আর্দ্রতা', en: 'Relative humidity' }, value: `${fmt(rh)}%` },
-        { label: { bn: 'সতর্কতার মাত্রা', en: 'Danger level' }, value: category.bn },
+        { label: { bn: 'সতর্কতার মাত্রা', en: 'Danger level' }, value: `${category.bn} / ${category.en}` },
       ],
       note: {
         bn: `আর্দ্রতার কারণে ${fmt(hiC - tempC)}°সে বেশি গরম অনুভূত হচ্ছে — NWS মাত্রা: ${category.bn}। ছায়া ও হালকা বাতাসের হিসাব; রোদে আরও গরম লাগতে পারে।`,

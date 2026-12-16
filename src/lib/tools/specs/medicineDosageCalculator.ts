@@ -93,7 +93,7 @@ export const medicineDosageCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (doses < 1 || doses > 6) {
+    if (doses < 1 || doses > 6 || !Number.isInteger(doses)) {
       return {
         ok: false,
         error: {

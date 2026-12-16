@@ -67,7 +67,7 @@ export const plasterCalculatorSpec: GeneratedToolSpec = {
     const thickness = Number(inputs.thicknessMm);
     const mix = String(inputs.mixRatio);
     const parts = mix.split(':').map(Number);
-    if (!Number.isFinite(area) || !Number.isFinite(thickness) || parts.length !== 2 || parts.some((p) => !Number.isFinite(p) || p <= 0)) {
+    if (!Number.isFinite(area) || !Number.isFinite(thickness) || !['1:4', '1:5', '1:6'].includes(mix)) {
       return {
         ok: false,
         error: {

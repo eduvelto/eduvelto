@@ -111,8 +111,8 @@ export const finalGradeCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'লক্ষ্য গ্রেড', en: 'Target grade' }, value: `${fmt(desired)}%` },
       ],
       note: {
-        bn: 'ফাইনালে এই নম্বর পেলে মোট গ্রেড লক্ষ্যে পৌঁছাবে। ফাইনালের ওজন বেশি হলে দরকারি নম্বর কমে, কম হলে বাড়ে।',
-        en: 'Scoring this on the final brings the total grade to your target. A heavier final lowers the score you need; a lighter one raises it.',
+        bn: 'ফাইনালে এই নম্বর পেলে মোট গ্রেড লক্ষ্যে পৌঁছাবে। লক্ষ্য বর্তমান গ্রেডের চেয়ে বেশি হলে ফাইনালের ওজন বেশি হলে দরকারি নম্বর কমে।',
+        en: 'Scoring this on the final brings the total grade to your target. When the target is above your current grade, a heavier final lowers the score you need.',
       },
       copyText: `Final grade: current ${fmt(current)}%, target ${fmt(desired)}%, final weight ${fmt(weightPct)}% → need ${fmt(needed)}% on the final.`,
     };

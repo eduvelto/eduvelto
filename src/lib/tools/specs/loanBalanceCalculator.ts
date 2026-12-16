@@ -90,7 +90,7 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (n <= 0 || k < 0 || k > n) {
+    if (n <= 0 || n > 600 || k < 0 || k > n || !Number.isInteger(n) || !Number.isInteger(k)) {
       return {
         ok: false,
         error: {
@@ -99,7 +99,7 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (annualRate < 0) {
+    if (annualRate < 0 || annualRate > 100) {
       return {
         ok: false,
         error: {
@@ -124,7 +124,7 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'অবশিষ্ট ঋণের ব্যালান্স', en: 'Remaining loan balance' },
       tiles: [
         { label: { bn: 'মাসিক কিস্তি (EMI)', en: 'Monthly payment (EMI)' }, value: `৳${fmt(emi)}` },
-        { label: { bn: 'শোধ হয়েছে (আসল)', en: 'Principal repaid' }, value: `৳${fmt(principal - balance)}` },
+        { label: { bn: 'শোধ হয়েছে (আসল)', en: 'Principal repaid' }, value: `৳${fmt(Math.max(0, principal - balance))}` },
         { label: { bn: 'বাকি কিস্তি', en: 'Payments left' }, value: fmt(n - k) },
       ],
       note: {

@@ -63,12 +63,12 @@ export const netWorthCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (assets < 0 || liabilities < 0) {
+    if (assets < 0 || liabilities < 0 || assets > 1000000000 || liabilities > 1000000000) {
       return {
         ok: false,
         error: {
-          bn: 'সম্পদ ও দায় ০ টাকার কম হতে পারবে না।',
-          en: 'Assets and liabilities cannot be less than ৳0.',
+          bn: 'সম্পদ ও দায় ০ থেকে সর্বোচ্চ ১০০ কোটি টাকার মধ্যে হতে হবে।',
+          en: 'Assets and liabilities must be between ৳0 and ৳1,000,000,000.',
         },
       };
     }

@@ -11,6 +11,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 export const paintNeededCalculatorSpec: GeneratedToolSpec = {
   slug: 'paint-needed-calculator',
   category: 'utility',
@@ -62,7 +68,7 @@ export const paintNeededCalculatorSpec: GeneratedToolSpec = {
     const area = Number(inputs.area);
     const coats = Number(inputs.coats);
     const coverage = Number(inputs.coverage);
-    if (![area, coats, coverage].every((v) => Number.isFinite(v)) || area <= 0 || coats <= 0 || coverage <= 0) {
+    if (![area, coats, coverage].every((v) => Number.isFinite(v)) || area <= 0 || coats <= 0 || !Number.isInteger(coats) || coverage <= 0) {
       return {
         ok: false,
         error: {
@@ -72,6 +78,7 @@ export const paintNeededCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const exact = (area * coats) / coverage;
+    if (!Number.isFinite(exact)) return { ok: false, error: TOO_LARGE };
     const litres = Math.ceil(exact);
     const cans = Math.ceil(litres / 5);
     return {

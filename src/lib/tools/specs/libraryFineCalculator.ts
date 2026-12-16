@@ -9,6 +9,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
+
+
 export const libraryFineCalculatorSpec: GeneratedToolSpec = {
   slug: 'library-fine-calculator',
   category: 'education',
@@ -70,6 +76,7 @@ export const libraryFineCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const raw = days * rate;
+    if (!Number.isFinite(raw)) return { ok: false, error: TOO_LARGE };
     const capped = cap > 0 && raw > cap;
     const total = capped ? cap : raw;
     return {

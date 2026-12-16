@@ -104,7 +104,7 @@ export const leanBodyMassCalculatorSpec: GeneratedToolSpec = {
       sex === 'male'
         ? 0.407 * weight + 0.267 * height - 19.2
         : 0.252 * weight + 0.473 * height - 48.3;
-    if (lbm <= 0) {
+    if (lbm <= 0 || lbm >= weight) {
       return {
         ok: false,
         error: {

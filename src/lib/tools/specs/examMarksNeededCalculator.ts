@@ -82,7 +82,25 @@ export const examMarksNeededCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
+    if (obtained > total || remaining > total) {
+      return {
+        ok: false,
+        error: {
+          bn: 'পাওয়া নম্বর ও বাকি পরীক্ষার নম্বর মোট নম্বরের বেশি হতে পারে না।',
+          en: 'Marks obtained and marks remaining cannot be more than the total marks.',
+        },
+      };
+    }
     const targetMarks = (total * targetPct) / 100;
+    if (!Number.isFinite(targetMarks)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সংখ্যাগুলো এত বড় যে ঠিকভাবে হিসাব করা যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'These numbers are too large to calculate exactly — try smaller numbers.',
+        },
+      };
+    }
     const needed = targetMarks - obtained;
     if (needed <= 0) {
       return {

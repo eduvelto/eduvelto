@@ -76,7 +76,7 @@ export const examTimePerQuestionCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (total < 1 || total > 1440 || questions < 1 || questions > 1000 || reserve < 0 || reserve > 720) {
+    if (total < 1 || total > 1440 || questions < 1 || questions > 1000 || !Number.isInteger(questions) || reserve < 0 || reserve > 720) {
       return {
         ok: false,
         error: {

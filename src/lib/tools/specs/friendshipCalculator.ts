@@ -57,10 +57,9 @@ export const friendshipCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const name1 = String(inputs.name1 ?? '').trim();
     const name2 = String(inputs.name2 ?? '').trim();
-    const letters = (name1 + name2)
-      .toLowerCase()
-      .replace(/[^a-z\u0980-\u09ff]/g, '');
-    if (letters.length === 0) {
+    const lettersOf = (name: string) => name.toLowerCase().replace(/[^a-z\u0980-\u09ff]/g, '');
+    const letters = lettersOf(name1) + lettersOf(name2);
+    if (lettersOf(name1).length === 0 || lettersOf(name2).length === 0) {
       return {
         ok: false,
         error: {

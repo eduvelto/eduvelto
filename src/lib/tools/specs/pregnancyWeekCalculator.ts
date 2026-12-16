@@ -108,7 +108,7 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
         bn: 'এটি একটি আনুমানিক হিসাব — নেগেলে সূত্রে প্রসবের তারিখ = শেষ মাসিক + ২৮০ দিন। সঠিক তথ্যের জন্য চিকিৎসকের সঙ্গে কথা বলুন।',
         en: 'This is an estimate only — by Naegele’s rule the due date is the last period + 280 days. Confirm with a doctor for accurate information.',
       },
-      copyText: `Pregnancy week: LMP 2026-09-01, as of 2026-12-03 → ${weeks} weeks, ${extraDays} days (${trimesterEn}), due ${due}.`,
+      copyText: `Pregnancy week: LMP ${String(inputs.lmpDate)}, as of ${String(inputs.asOfDate)} → ${weeks} weeks, ${extraDays} days (${trimesterEn}), due ${due}.`,
     };
   },
 };

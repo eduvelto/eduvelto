@@ -84,7 +84,7 @@ export const loanEligibilityCalculatorSpec: GeneratedToolSpec = {
     if (
       !Number.isFinite(income) || !Number.isFinite(existing) || !Number.isFinite(share)
       || !Number.isFinite(rate) || !Number.isFinite(years)
-      || income < 0 || existing < 0 || share <= 0 || share > 100 || rate < 0 || years <= 0
+      || income < 0 || existing < 0 || share <= 0 || share > 100 || rate < 0 || rate > 40 || years <= 0 || years > 30
     ) {
       return {
         ok: false,

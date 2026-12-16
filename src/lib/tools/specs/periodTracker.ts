@@ -82,7 +82,7 @@ export const periodTrackerSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isFinite(cycle) || cycle < 21 || cycle > 45) {
+    if (!Number.isFinite(cycle) || cycle < 21 || cycle > 45 || !Number.isInteger(cycle)) {
       return {
         ok: false,
         error: {

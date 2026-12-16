@@ -82,12 +82,12 @@ export const loanAffordabilityCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (income <= 0) {
+    if (income <= 0 || income > 10000000) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক আয় শূন্যের বেশি হতে হবে।',
-          en: 'Monthly income must be more than zero.',
+          bn: 'মাসিক আয় শূন্যের বেশি ও সর্বোচ্চ ১ কোটি টাকা হতে হবে।',
+          en: 'Monthly income must be more than zero and at most ৳10,000,000.',
         },
       };
     }

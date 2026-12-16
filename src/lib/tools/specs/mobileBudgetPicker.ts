@@ -153,7 +153,7 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
         },
       };
     }
-    const tier = TIERS.find((t) => budget >= t.min && budget <= t.max) ?? TIERS[0];
+    const tier = [...TIERS].reverse().find((t) => budget >= t.min) ?? TIERS[0];
     return {
       ok: true,
       headline: tier.bn,
