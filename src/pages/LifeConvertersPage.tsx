@@ -387,8 +387,12 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
       {isTool ? (
         <>
           <p style={{ marginTop: 16 }}>
+            <Link to="/life/converters" style={{ fontWeight: 600 }}>
+              {t({ bn: 'আনুমানিক হারসহ মুদ্রা ও একক একসঙ্গে: Converters →', en: 'Currency with indicative rates, plus units: Converters →' })}
+            </Link>
+            {' · '}
             <Link to="/tools/currency-converter" style={{ fontWeight: 600 }}>
-              {t({ bn: 'মুদ্রা রূপান্তরের জন্য Currency Converter →', en: 'For money, use the Currency Converter →' })}
+              {t({ bn: 'নিজের হার বসিয়ে হিসাব: Currency Converter →', en: 'Your own rate: Currency Converter →' })}
             </Link>
           </p>
           <section aria-label={t({ bn: 'একক কনভার্টারের গাইড', en: 'Unit Converter guide' })} style={{ marginTop: 24, lineHeight: 1.8 }}>
@@ -408,7 +412,7 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
             <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Common questions' })}</h3>
             <p style={{ margin: '0 0 8px' }}>
               <strong>{t({ bn: 'মুদ্রাও কি এখানে রূপান্তর করা যায়?', en: 'Can I convert currency here too?' })}</strong>{' '}
-              {t({ bn: 'এই পাতাটি এককের জন্য। টাকা ও বিদেশি মুদ্রার জন্য আলাদা Currency Converter ব্যবহার করুন।', en: 'This page is for units. Use the separate Currency Converter for taka and foreign currencies.' })}
+              {t({ bn: 'এই পাতাটি এককের জন্য। আনুমানিক হারসহ মুদ্রা রূপান্তর Converters পাতায়, আর নিজের হার বসিয়ে হিসাব Currency Converter-এ করা যায়।', en: 'This page is for units. Indicative-rate currency conversion is on the Converters page; the Currency Converter uses a rate you enter.' })}
             </p>
             <p style={{ margin: 0 }}>
               <strong>{t({ bn: 'দেশি একক আছে কি?', en: 'Are local Bangladeshi units included?' })}</strong>{' '}

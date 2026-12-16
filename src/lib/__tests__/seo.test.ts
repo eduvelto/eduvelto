@@ -1944,6 +1944,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     // 16 Dec 2026 alias consolidation: /opportunities/cv-builder
     // 301s to the canonical CV tool, so it has no SEO entry.
     expect(resolveRouteSeo('/opportunities/cv-builder')).toBeNull();
+    expect(resolveRouteSeo('/jobs/grade-11-20/typing')).toBeNull();
     expect(breadcrumbNames(resolveRouteSeo('/opportunities/interview-prep')!)).toEqual([
       'হোম',
       'সুযোগ হাব',

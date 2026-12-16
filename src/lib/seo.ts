@@ -4834,6 +4834,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   if (stripped.lang) lang = stripped.lang;
   const path = stripped.path;
 
+  // Alias consolidation (16 Dec 2026): retired hub URLs 301 to their
+  // canonical tools — never present SEO for them if the Function
+  // redirect is bypassed (dev/preview).
+  if (path === '/jobs/grade-11-20/typing' || path === '/opportunities/cv-builder') return null;
+
   let entry: RouteSeoEntry | null = STATIC_ROUTES[path] ?? null;
   let crumbs: string[] = [];
   // Thin practice chapter (see the locale-completeness rule above):
