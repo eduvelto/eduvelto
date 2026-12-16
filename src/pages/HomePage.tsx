@@ -89,10 +89,18 @@ const AdSlot = lazy(() => import('../components/AdSlot'));
 // for the tools metadata.
 const AnnouncementTicker = lazy(() => import('../components/AnnouncementTicker'));
 import { useAuth } from '../lib/auth';
-import { JobsSection } from '../components/JobCards';
-import DailyQuizWidget from '../components/DailyQuizWidget';
+// PageSpeed phase 2 (17 Dec 2026): below-the-fold / inactive-tab
+// widgets are lazy chunks, not entry code. JobsSection and the
+// question-maker panel only mount when their tab is opened
+// (HomeTabs mounts panels on first activation in the browser);
+// DailyQuizWidget sits far below the fold. Prerender keeps the
+// full static HTML via ssrReady preloads in entry-server.tsx.
+const JobsSection = lazy(() =>
+  import('../components/JobCards').then((m) => ({ default: m.JobsSection })),
+);
+const DailyQuizWidget = lazy(() => import('../components/DailyQuizWidget'));
+const HomeQuestionMakerPanel = lazy(() => import('../components/HomeQuestionMakerPanel'));
 import HomeTabs, { HOME_TABS, type HomeTabId } from '../components/HomeTabs';
-import HomeQuestionMakerPanel from '../components/HomeQuestionMakerPanel';
 import { useLanguage } from '../i18n/LanguageContext';
 // Speed (15 Dec 2026): progress/content/opportunitiesData are only
 // used inside effects below, so they dynamic-import there — the
@@ -989,9 +997,17 @@ export default function HomePage() {
     // Question Maker tab (owner 25 Nov 2026 18:26) — entry point
     // only: intro + real key points + CTA into the full generator
     // at /question-maker. The builder itself is NOT embedded here.
-    'question-maker': <HomeQuestionMakerPanel />,
+    'question-maker': (
+      <Suspense fallback={null}>
+        <HomeQuestionMakerPanel />
+      </Suspense>
+    ),
     // Job Preparation section — preserved verbatim (Step 5 regrouping).
-    jobs: <JobsSection groups={HOME_JOB_GROUPS} />,
+    jobs: (
+      <Suspense fallback={null}>
+        <JobsSection groups={HOME_JOB_GROUPS} />
+      </Suspense>
+    ),
     admissions: (
       <>
         <section className="ev-rd-section" aria-label={t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}>
@@ -1146,7 +1162,7 @@ export default function HomePage() {
         <picture>
           <source
             type="image/webp"
-            srcSet="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
+            srcSet="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-960.webp 960w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
             sizes="100vw"
           />
           <img
@@ -1629,7 +1645,9 @@ export default function HomePage() {
         {/* Phase 4: Daily 5-Question Free Quiz — no login. Draws
             ONLY from the 35 verified public BCS English questions
             (see src/lib/dailyQuiz.ts); never a real exam or a mock. */}
-        <DailyQuizWidget />
+        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 320 }} />}>
+          <DailyQuizWidget />
+        </Suspense>
 
         {/* Library Highlights (verified per-page plan, Q8) — class
             selector. The featured-books grid was removed 12 Dec 2026:

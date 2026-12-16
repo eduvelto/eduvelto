@@ -78,6 +78,12 @@ export const ssrReady: Promise<unknown> = Promise.all([
   import('./pages/StorePage'),
   import('./pages/GuidesHubPage'),
   import('./pages/DictionaryHubPage'),
+  // PageSpeed phase 2 (17 Dec 2026): homepage below-fold/tab
+  // widgets went lazy on the client; preload them here so the
+  // prerendered homepage keeps their full static HTML.
+  import('./components/JobCards'),
+  import('./components/DailyQuizWidget'),
+  import('./components/HomeQuestionMakerPanel'),
 ]);
 
 export function render(

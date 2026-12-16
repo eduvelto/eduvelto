@@ -9,16 +9,20 @@
 // tabs; the Daily Quiz, stats, panels, founder message and footer
 // banner stay below them, always visible.
 //
-// All six panels render in the DOM (inactive ones hidden) so the
-// prerendered/SEO content is unchanged — tabs only change what is
-// VISIBLE. Labels are bilingual via useLanguage. The tab bar is a
+// All six panels render in the PRERENDERED DOM (inactive ones
+// hidden) so SEO content is unchanged. In the browser only the
+// active (and previously visited) panels mount — PageSpeed phase 2
+// (17 Dec 2026): mounting all six hidden panels up front parsed
+// the jobs/question-maker chunks and built hundreds of hidden DOM
+// nodes during first paint. Labels are bilingual via useLanguage.
+// The tab bar is a
 // grid of Premium Interactive Navigation Cards (1 Dec 2026, owner
 // brief): icon chip + title + short description per card, whole
 // card clickable, no arrows. Arrow keys / Home / End move between
 // tabs (WAI-ARIA tabs pattern). The description is aria-hidden so
 // the accessible tab name stays the title only.
 
-import { useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services';
@@ -63,6 +67,13 @@ export default function HomeTabs(props: {
   const { t } = useLanguage();
   const { tabs, activeId, onActiveChange, panels } = props;
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  // Panels mount on first activation and stay mounted (state kept);
+  // the server render mounts all six for prerendered SEO content.
+  const [visited, setVisited] = useState<ReadonlySet<HomeTabId>>(() => new Set([activeId]));
+  useEffect(() => {
+    setVisited((prev) => (prev.has(activeId) ? prev : new Set(prev).add(activeId)));
+  }, [activeId]);
+  const isServerRender = typeof window === 'undefined';
 
   function focusTab(id: HomeTabId) {
     const idx = tabs.findIndex((tab) => tab.id === id);
@@ -130,7 +141,7 @@ export default function HomeTabs(props: {
             hidden={!active}
             className="ev-home-tabpanel"
           >
-            {panels[tab.id]}
+            {isServerRender || active || visited.has(tab.id) ? panels[tab.id] : null}
           </div>
         );
       })}
