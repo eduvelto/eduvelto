@@ -103,7 +103,6 @@ export function ImageToPdfTool() {
       <div style={heroStyle}>
         <h2 id="image-to-pdf-title" style={heroTitleStyle}>{t({ bn: 'ছবি থেকে পিডিএফ', en: 'Image to PDF' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'এক বা একাধিক ছবি থেকে PDF ফাইল তৈরি করুন।', en: 'Turn one or more images into a PDF file.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'JPG / PNG / WebP', en: 'JPG / PNG / WebP' })}</span>
       </div>
       <div>

@@ -26,8 +26,8 @@ export function AdmitCardChecklistTool() {
 
   return (
     <ToolSection id="admit-checklist-title" titleBn="প্রবেশপত্র চেকলিস্ট" titleEn="Admit Card Checklist"
-      descBn="পরীক্ষার দিনের জন্য প্রয়োজনীয় জিনিসের চেকলিস্ট বানান। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Make a checklist of everything needed on exam day. Everything happens on your device.">
+      descBn="পরীক্ষার দিনের জন্য প্রয়োজনীয় জিনিসের চেকলিস্ট বানান।"
+      descEn="Make a checklist of everything needed on exam day.">
       <Tiles items={[
         { label: t({ bn: 'প্রস্তুত', en: 'Packed' }), value: `${progress.done} / ${progress.total}` },
         { label: t({ bn: 'অগ্রগতি', en: 'Progress' }), value: `${progress.percent}%` },

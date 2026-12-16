@@ -73,7 +73,7 @@ export function PercentageConverterTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="শতাংশ কনভার্টার" titleEn="Percentage Converter" descBn="শতাংশের হিসাব করুন এবং শতাংশ, দশমিক ও ভগ্নাংশের মধ্যে রূপান্তর করুন।" descEn="Do percentage math and convert between percentages, decimals and fractions." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="শতাংশ কনভার্টার" titleEn="Percentage Converter" descBn="শতাংশের হিসাব করুন এবং শতাংশ, দশমিক ও ভগ্নাংশের মধ্যে রূপান্তর করুন।" descEn="Do percentage math and convert between percentages, decimals and fractions." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="pc-mode">{t({ bn: 'হিসাবের ধরন', en: 'Calculation type' })}</label>

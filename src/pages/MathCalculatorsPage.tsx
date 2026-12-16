@@ -108,9 +108,9 @@ const FAQ = [
   },
   {
     qBn: 'এই ক্যালকুলেটরগুলো কি ফ্রি?',
-    aBn: 'হ্যাঁ, সবগুলোই ফ্রি এবং লগইন লাগে না। হিসাব আপনার ব্রাউজারেই হয় — কোনো সংখ্যা সার্ভারে পাঠানো হয় না।',
+    aBn: 'হ্যাঁ, সবগুলোই ফ্রি এবং লগইন লাগে না।',
     qEn: 'Are these calculators free?',
-    aEn: 'Yes, all of them are free and need no login. The calculation runs in your browser — no number is sent to a server.',
+    aEn: 'Yes, all of them are free and need no login. — no number is sent to a server.',
   },
 ];
 

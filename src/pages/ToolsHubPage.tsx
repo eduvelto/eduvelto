@@ -153,7 +153,7 @@ export default function ToolsHubPage() {
         }}
       >
         {/* 5 Dec 2026, owner order (screenshot of /bn/tools): the
-            "১০০% ফ্রি • ব্রাউজারেই চলে • কোনো আপলোড নয়" pill is
+            "" pill is
             removed — the hero starts cleanly at the heading. */}
         <h1
           id="tools-hub-title"
@@ -170,9 +170,9 @@ export default function ToolsHubPage() {
         </p>
         <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, opacity: 0.85, maxWidth: 640 }}>
           {tx(
-            'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়। হিসাব-নিকাশ আপনার ডিভাইসেই হয় — আপনার ফাইল বা তথ্য কোনো সার্ভারে পাঠানো হয় না।',
-            'All tools are completely free and need no login. Computation happens on your device — your files and data are never sent to any server.',
-            'Todas las herramientas son totalmente gratis y no necesitan inicio de sesión. Los cálculos se hacen en tu dispositivo: tus archivos y datos nunca se envían a ningún servidor.',
+            'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়।',
+            'All tools are completely free and need no login.',
+            'Todas las herramientas son totalmente gratis y no necesitan inicio de sesión.',
           )}
         </p>
       </section>

@@ -190,7 +190,7 @@ function VivaPrepTools() {
           </div>
           <p style={{ margin: '6px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
-              bn: 'নিচের তালিকাটি সাধারণ প্রস্তুতির জন্য — কোন কাগজপত্র লাগবে, সেটা প্রতিটি বিজ্ঞপ্তিতে লেখা থাকে; বিজ্ঞপ্তি দিয়েই মিলিয়ে নিন। টিক দেওয়া শুধু আপনার ডিভাইসে থাকে।',
+              bn: 'নিচের তালিকাটি সাধারণ প্রস্তুতির জন্য — কোন কাগজপত্র লাগবে, সেটা প্রতিটি বিজ্ঞপ্তিতে লেখা থাকে; বিজ্ঞপ্তি দিয়েই মিলিয়ে নিন।',
               en: 'This list is for general preparation — each circular states which documents it needs; check against the circular. Your ticks stay on this device only.',
             })}
           </p>
@@ -226,8 +226,8 @@ function VivaPrepTools() {
           </div>
           <p style={{ margin: '6px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
-              bn: 'নিজের পরিচয় কীভাবে দেবেন, সেটার খসড়া এখানে লিখে রাখুন — নাম, পড়াশোনা, কেন এই পদ। এই খসড়া শুধু আপনার ডিভাইসে থাকে — সার্ভারে পাঠানো হয় না।',
-              en: 'Draft your self-introduction here — name, education, why this post. This draft stays on your device only — it is never sent to the server.',
+              bn: 'নিজের পরিচয় কীভাবে দেবেন, সেটার খসড়া এখানে লিখে রাখুন — নাম, পড়াশোনা, কেন এই পদ।',
+              en: 'Draft your self-introduction here — name, education, why this post.',
             })}
           </p>
           <textarea

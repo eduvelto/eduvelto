@@ -110,7 +110,7 @@ export function HeicToPngTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="এইচইআইসি থেকে পিএনজি" titleEn="HEIC to PNG" descBn="আইফোনের HEIC ছবিকে PNG-তে রূপান্তর করুন — প্রতিটি পিক্সেল হুবহু থাকবে, স্বচ্ছতাও ধরে রাখা যাবে।" descEn="Turn HEIC or HEIF photos from an iPhone into PNG files in your browser. PNG keeps every pixel." />
+      <ToolHero titleBn="এইচইআইসি থেকে পিএনজি" titleEn="HEIC to PNG" descBn="আইফোনের HEIC ছবিকে PNG-তে রূপান্তর করুন — প্রতিটি পিক্সেল হুবহু থাকবে, স্বচ্ছতাও ধরে রাখা যাবে।" descEn="PNG keeps every pixel." />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={removeFiles}
@@ -128,8 +128,8 @@ export function HeicToPngTool() {
             inputId="heic-png-file"
             labelBn="HEIC ছবি এখানে ছাড়ুন"
             labelEn="Drop your HEIC photo here"
-            hintBn="একটি .heic বা .heif ফাইল, সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই ডিকোড হয় — কোথাও আপলোড হয় না।"
-            hintEn="One .heic or .heif file, at most 10 MB. The photo is decoded on your device — nothing is uploaded."
+            hintBn="একটি.heic বা.heif ফাইল, সর্বোচ্চ ১০ MB।"
+            hintEn="One.heic or.heif file, at most 10 MB."
             accept=".heic,.heif,image/heic,image/heif"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={

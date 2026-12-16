@@ -108,8 +108,8 @@ export function SalaryToHourlyTool() {
         titleEn="Salary to Hourly Converter"
         descBn="মাসিক বা বার্ষিক বেতন ও সপ্তাহে কত ঘণ্টা কাজ করেন তা দিন — ঘণ্টাপ্রতি, দৈনিক, সাপ্তাহিক ও বার্ষিক হার বের হয়ে যাবে। দৈনিক হারে ৫ দিনের কর্মসপ্তাহ ধরা হয়েছে।"
         descEn="Enter a monthly or yearly salary and your weekly working hours — see the hourly, daily, weekly and yearly rates. The daily rate assumes a 5-day working week."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

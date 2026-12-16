@@ -129,8 +129,8 @@ export function IncomeTaxTool() {
         titleEn="Income Tax Calculator"
         descBn="বার্ষিক আয় দিন — আনুমানিক আয়কর বের হয়ে যাবে। করের ধাপ (স্ল্যাব) ও হার নিচে নিজে বদলাতে পারবেন; এগুলো শুরুর মান মাত্র। এটি কর-পরামর্শ নয়।"
         descEn="Enter your yearly income — see the estimated income tax. You can change the tax slabs and rates below; they are starting values only. This is not tax advice."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

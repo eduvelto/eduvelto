@@ -40,7 +40,7 @@ export function DpiPpiCalculatorTool() {
   const loadExample = () => { setWidth('1920'); setHeight('1080'); setDiagonal('24'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="DPI / PPI ক্যালকুলেটর" titleEn="DPI / PPI Calculator" descBn="স্ক্রিনের রেজোলিউশন ও ডায়াগোনাল সাইজ থেকে PPI (পিক্সেল প্রতি ইঞ্চি) বের করুন।" descEn="Work out PPI (pixels per inch) from a screen's resolution and diagonal size." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="DPI / PPI ক্যালকুলেটর" titleEn="DPI / PPI Calculator" descBn="স্ক্রিনের রেজোলিউশন ও ডায়াগোনাল সাইজ থেকে PPI (পিক্সেল প্রতি ইঞ্চি) বের করুন।" descEn="Work out PPI (pixels per inch) from a screen's resolution and diagonal size." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ppi-width">{t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}</label>

@@ -270,8 +270,8 @@ export default function PerfectCircleGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'স্কোর গণনা করা হয় আপনার দাগের ব্যাসার্ধ গড় থেকে কতটা ওঠানামা করেছে, তা দিয়ে — সঙ্গে বৃত্ত বন্ধ না হলে জরিমানা। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Your score comes from how much your stroke’s radius varies around its own average — minus a penalty if the loop is not closed. Nothing is sent anywhere.'}
+          ? 'স্কোর গণনা করা হয় আপনার দাগের ব্যাসার্ধ গড় থেকে কতটা ওঠানামা করেছে, তা দিয়ে — সঙ্গে বৃত্ত বন্ধ না হলে জরিমানা।'
+          : 'Your score comes from how much your stroke’s radius varies around its own average — minus a penalty if the loop is not closed.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

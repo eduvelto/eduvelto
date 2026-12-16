@@ -60,10 +60,8 @@ export function NotesTodoTool() {
         titleId="notes-title"
         titleBn="নোট ও করণীয় তালিকা"
         titleEn="Notes & To-Do List"
-        descBn="দৈনিক কাজের তালিকা ও নোট লিখে রাখুন — সবকিছু আপনার ব্রাউজারেই থাকে।"
-        descEn="Keep daily tasks and notes in one list — everything stays in your browser."
-        chipBn="শুধু আপনার ডিভাইসে সংরক্ষিত • সার্ভারে কিছু যায় না"
-        chipEn="Stored only on your device • nothing goes to a server"
+        descBn="দৈনিক কাজের তালিকা ও নোট লিখে রাখুন"
+        descEn="Keep daily tasks and notes in one list"
       />
       <div style={tileGridStyle}>
         <Tile label={t({ bn: 'মোট কাজ', en: 'Total tasks' })} value={String(counts.total)} />

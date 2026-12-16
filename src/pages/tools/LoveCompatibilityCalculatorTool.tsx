@@ -39,7 +39,7 @@ export function LoveCompatibilityCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ভালোবাসার মিল ক্যালকুলেটর" titleEn="Love Compatibility Calculator" descBn="দুটি নাম থেকে মজার মিলের শতাংশ দেখুন — শুধু বিনোদনের জন্য।" descEn="See a fun compatibility percentage from two names — for entertainment only." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ভালোবাসার মিল ক্যালকুলেটর" titleEn="Love Compatibility Calculator" descBn="দুটি নাম থেকে মজার মিলের শতাংশ দেখুন — শুধু বিনোদনের জন্য।" descEn="See a fun compatibility percentage from two names — for entertainment only." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="love-name1">{t({ bn: 'প্রথম নাম', en: 'First name' })}</label>

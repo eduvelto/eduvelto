@@ -64,7 +64,7 @@ describe('PhotosToVideoTool rendered HTML', () => {
     expect(html).toContain('1080p (1920×1080)');
     expect(html).toContain('ভিডিও বানান');
     expect(html).toContain('আসল সময় লাগে');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no download link or result', async () => {

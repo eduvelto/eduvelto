@@ -53,7 +53,6 @@ export function JpgToPngTool() {
       <div style={heroStyle}>
         <h2 id="jpg-to-png-title" style={heroTitleStyle}>{t({ bn: 'জেপিজি থেকে পিএনজি', en: 'JPG to PNG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'JPG ছবিকে PNG ফরম্যাটে রূপান্তর করুন।', en: 'Convert a JPG image to PNG format.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div>

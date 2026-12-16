@@ -30,7 +30,7 @@ export function ProportionCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সমানুপাত ক্যালকুলেটর" titleEn="Proportion Calculator" descBn="a/b = c/x সমানুপাতটি সমাধান করে x-এর মান বের করুন।" descEn="Solve the proportion a/b = c/x to find x." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সমানুপাত ক্যালকুলেটর" titleEn="Proportion Calculator" descBn="a/b = c/x সমানুপাতটি সমাধান করে x-এর মান বের করুন।" descEn="Solve the proportion a/b = c/x to find x." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="prop-a">{t({ bn: 'a', en: 'a' })}</label>

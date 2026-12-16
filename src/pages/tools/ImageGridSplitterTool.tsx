@@ -117,12 +117,6 @@ export function ImageGridSplitterTool() {
     <ToolSection id="image-grid-splitter-title" titleBn="ছবি গ্রিড স্প্লিটার" titleEn="Image Grid Splitter"
       descBn="একটি ছবিকে সমান গ্রিডে ভাগ করে আলাদা আলাদা ছবি ডাউনলোড করুন — পোস্ট ও পাজলের জন্য।"
       descEn="Split one image into an equal grid and download each piece — for posts and puzzles.">
-      <p style={noteStyle}>
-        {t({
-          bn: 'ছবি আপনার ডিভাইসেই থাকে — কোথাও আপলোড হয় না। ভাগ করা হয় আপনার ব্রাউজারেই।',
-          en: 'Your image stays on your device — nothing is uploaded. The split happens in your browser.',
-        })}
-      </p>
 
       <div style={gridStyle}>
         <div>

@@ -231,8 +231,8 @@ export default function ColorBlindGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'প্রতিটি রাউন্ডে রঙের ছায়া বদলায়, তাই মুখস্থ করে পারা যাবে না — শুধু চোখের পরীক্ষা। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'The hue changes every round, so you cannot memorise it — it is purely a test of your eyes. Nothing is sent anywhere.'}
+          ? 'প্রতিটি রাউন্ডে রঙের ছায়া বদলায়, তাই মুখস্থ করে পারা যাবে না — শুধু চোখের পরীক্ষা।'
+          : 'The hue changes every round, so you cannot memorise it — it is purely a test of your eyes.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

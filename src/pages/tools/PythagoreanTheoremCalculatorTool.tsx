@@ -34,7 +34,7 @@ export function PythagoreanTheoremCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পিথাগোরাসের উপপাদ্য ক্যালকুলেটর" titleEn="Pythagorean Theorem Calculator" descBn="সমকোণী ত্রিভুজের অনুপস্থিত বাহুটি বের করুন — অতিভুজ বা যেকোনো একটি লম্ব বাহু।" descEn="Find the missing side of a right triangle — the hypotenuse or either leg." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পিথাগোরাসের উপপাদ্য ক্যালকুলেটর" titleEn="Pythagorean Theorem Calculator" descBn="সমকোণী ত্রিভুজের অনুপস্থিত বাহুটি বের করুন — অতিভুজ বা যেকোনো একটি লম্ব বাহু।" descEn="Find the missing side of a right triangle — the hypotenuse or either leg." />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="pyth-missing">{t({ bn: 'কোন বাহুটি বের করবেন?', en: 'Which side is missing?' })}</label>
         <select id="pyth-missing" style={shortInputStyle} value={missing} onChange={(e) => setMissing(e.target.value as Missing)}>

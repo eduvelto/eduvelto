@@ -213,8 +213,8 @@ export function VoiceRecorderTool() {
 
   return (
     <ToolSection id="voice-recorder-title" titleBn="ভয়েস রেকর্ডার" titleEn="Voice Recorder"
-      descBn="ব্রাউজারেই কণ্ঠ রেকর্ড করুন, শুনুন ও .webm ফাইল ডাউনলোড করুন। রেকর্ডিং কোথাও আপলোড হয় না।"
-      descEn="Record your voice right in the browser, listen back and download a .webm file. Nothing is uploaded anywhere.">
+      descBn="শুনুন ও.webm ফাইল ডাউনলোড করুন।"
+      descEn="Record your voice right in the browser, listen back and download a.webm file.">
       {supported && !supported.recorder ? (
         <p style={errorStyle}>{t({ bn: 'এই ব্রাউজারে MediaRecorder নেই, তাই রেকর্ডিং করা যাবে না।', en: 'This browser has no MediaRecorder, so recording is not possible here.' })}</p>
       ) : null}
@@ -281,7 +281,6 @@ export function VoiceRecorderTool() {
               {t({ bn: '⬇ .webm ডাউনলোড করুন', en: '⬇ Download .webm' })}
             </a>
           </div>
-          <p style={noteStyle}>{t({ bn: 'রেকর্ডিং শুধু আপনার ব্রাউজারেই আছে — এটি কোনো সার্ভারে পাঠানো হয়নি।', en: 'The recording exists only in your browser — it was never sent to any server.' })}</p>
         </div>
       ) : null}
       <p style={noteStyle}>{t({ bn: 'সীমা: ফাইল .webm আকারে নামে (ব্রাউজারের ফরম্যাট)। মাইক্রোফোনের অনুমতি না দিলে রেকর্ডিং শুরু হবে না।', en: 'Limits: the file downloads as .webm (the browser format). Recording cannot start until microphone permission is allowed.' })}</p>

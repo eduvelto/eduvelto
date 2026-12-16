@@ -26,8 +26,8 @@ export function SpellCheckerTool() {
 
   return (
     <ToolSection id="spell-checker-title" titleBn="বানান পরীক্ষক" titleEn="Spell Checker"
-      descBn="ইংরেজি লেখার সাধারণ বানান ভুল ধরুন ও ঠিক করুন — ব্রাউজারেই।"
-      descEn="Find and fix common English spelling mistakes in your text — in your browser.">
+      descBn="ইংরেজি লেখার সাধারণ বানান ভুল ধরুন ও ঠিক করুন"
+      descEn="Find and fix common English spelling mistakes in your text">
       <p style={noteStyle}>
         {t({
           bn: 'এটি সাধারণ ভুলের একটি তৈরি তালিকার সঙ্গে মিলিয়ে দেখে, পুরো অভিধান নয় — বিরল শব্দের ভুল ধরা পড়বে না।',

@@ -56,8 +56,8 @@ export function QiblaDirectionTool() {
         titleEn="Qibla Direction"
         descBn="আপনার অবস্থান থেকে কিবলার দিক নির্ণয় করুন।"
         descEn="Find the direction of the Qibla from your location."
-        chipBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        chipEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

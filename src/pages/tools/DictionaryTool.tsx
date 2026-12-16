@@ -159,8 +159,8 @@ export function DictionaryTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'ইংরেজি বা বাংলা শব্দ লিখুন — লেখার সাথে সাথে অর্থ দেখাবে। এটি একটি ছোট অন্তর্নির্মিত শব্দতালিকা, ইন্টারনেট ছাড়াই আপনার ডিভাইসেই চলে।',
-            en: 'Type an English or Bangla word — the meaning appears as you type. This is a small built-in word list that runs on your device, with no internet needed.',
+            bn: 'ইংরেজি বা বাংলা শব্দ লিখুন — লেখার সাথে সাথে অর্থ দেখাবে। এটি একটি ছোট অন্তর্নির্মিত শব্দতালিকা।',
+            en: 'Type an English or Bangla word — the meaning appears as you type. This is a small built-in word list.',
           })}
         </p>
         <span style={trustChipStyle}>

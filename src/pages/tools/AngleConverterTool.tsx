@@ -48,7 +48,7 @@ export function AngleConverterTool() {
   const loadExample = () => { setValue('180'); setFrom('degree'); setTo('radian'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কোণ কনভার্টার" titleEn="Angle Converter" descBn="ডিগ্রি, রেডিয়ান, গ্রেডিয়ান ও পূর্ণ ঘূর্ণনের মধ্যে কোণ বদলান।" descEn="Convert angles between degrees, radians, gradians and turns." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="কোণ কনভার্টার" titleEn="Angle Converter" descBn="ডিগ্রি, রেডিয়ান, গ্রেডিয়ান ও পূর্ণ ঘূর্ণনের মধ্যে কোণ বদলান।" descEn="Convert angles between degrees, radians, gradians and turns." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="angle-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

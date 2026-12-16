@@ -96,7 +96,6 @@ export function PdfWatermarkTool() {
       <div style={heroStyle}>
         <h2 id="pdf-watermark-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ ওয়াটারমার্ক', en: 'PDF Watermark' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতায় নিজের নাম বা লেখা ওয়াটারমার্ক হিসেবে বসান — সব পাতায় বা বাছা পাতায়।', en: 'Add your name or text as a watermark on PDF pages — every page or only the ones you choose.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div style={gridStyle}>

@@ -256,8 +256,8 @@ export function FinanceHero({
   titleEn: string;
   descBn: string;
   descEn: string;
-  trustBn: string;
-  trustEn: string;
+  trustBn?: string;
+  trustEn?: string;
 }): ReactNode {
   const { t } = useLanguage();
   return (
@@ -266,7 +266,9 @@ export function FinanceHero({
         {t({ bn: titleBn, en: titleEn })}
       </h2>
       <p style={heroDescStyle}>{t({ bn: descBn, en: descEn })}</p>
-      <span style={trustChipStyle}>{t({ bn: trustBn, en: trustEn })}</span>
+      {trustBn || trustEn ? (
+        <span style={trustChipStyle}>{t({ bn: trustBn ?? trustEn ?? '', en: trustEn ?? trustBn ?? '' })}</span>
+      ) : null}
     </div>
   );
 }

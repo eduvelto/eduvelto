@@ -137,8 +137,8 @@ export function WeightConverterTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: '১ মণ = ৪০ সের = ৩৭.৩২৪২ কেজি; ১ পাউন্ড = ০.৪৫৩৫৯২৩৭ কেজি; ১ আউন্স = পাউন্ডের ১/১৬ ভাগ। হিসাব আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।',
-          en: '1 maund = 40 seer = 37.3242 kg; 1 pound = 0.45359237 kg; 1 ounce = 1/16 of a pound. The maths happens in your browser — nothing is uploaded.',
+          bn: '১ মণ = ৪০ সের = ৩৭.৩২৪২ কেজি; ১ পাউন্ড = ০.৪৫৩৫৯২৩৭ কেজি; ১ আউন্স = পাউন্ডের ১/১৬ ভাগ।',
+          en: '1 maund = 40 seer = 37.3242 kg; 1 pound = 0.45359237 kg; 1 ounce = 1/16 of a pound.',
         })}
       </p>
     </ToolSection>

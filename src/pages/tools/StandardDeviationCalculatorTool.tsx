@@ -21,7 +21,7 @@ export function StandardDeviationCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পরিমিত ব্যবধান (স্ট্যান্ডার্ড ডেভিয়েশন) ক্যালকুলেটর" titleEn="Standard Deviation Calculator" descBn="একগুচ্ছ সংখ্যার পরিমিত ব্যবধান ও ভেদাঙ্ক বের করুন — সমগ্রক ও নমুনা দুইভাবেই।" descEn="Find the standard deviation and variance of a list of numbers — both population and sample versions." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পরিমিত ব্যবধান (স্ট্যান্ডার্ড ডেভিয়েশন) ক্যালকুলেটর" titleEn="Standard Deviation Calculator" descBn="একগুচ্ছ সংখ্যার পরিমিত ব্যবধান ও ভেদাঙ্ক বের করুন — সমগ্রক ও নমুনা দুইভাবেই।" descEn="Find the standard deviation and variance of a list of numbers — both population and sample versions." />
       <div>
         <label style={labelStyle} htmlFor="sd-list">{t({ bn: 'সংখ্যাগুলো', en: 'Numbers' })}</label>
         <textarea id="sd-list" style={inputStyle} value={list} onChange={(e) => setList(e.target.value)} placeholder="10, 12, 23, 23, 16, 23, 21, 16" />

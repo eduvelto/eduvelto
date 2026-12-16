@@ -260,12 +260,12 @@ export function PassportVisaPhotoTool() {
 
   return (
     <ToolSection id="passport-visa-photo-title" titleBn="পাসপোর্ট ও ভিসার ছবি বানান" titleEn="Passport & Visa Photo Maker"
-      descBn="আপনার ছবি থেকে পাসপোর্ট বা ভিসার নির্ধারিত মাপের ছবি বানান — ক্রপ করে, সঠিক পিক্সেলে, আপনার ডিভাইসেই।"
-      descEn="Turn your photo into a passport or visa photo at the exact required size — cropped, at the exact pixels, on your device.">
+      descBn="আপনার ছবি থেকে পাসপোর্ট বা ভিসার নির্ধারিত মাপের ছবি বানান — ক্রপ করে, সঠিক পিক্সেলে।"
+      descEn="Turn your photo into a passport or visa photo at the exact required size — cropped, at the exact pixels">
       <p style={noteStyle}>
         {t({
-          bn: 'আপনার ছবি কখনো আপলোড হয় না — সব কাজ আপনার ডিভাইসেই হয়। এই টুল শুধু ছবি ক্রপ ও রিসাইজ করে; ব্যাকগ্রাউন্ড বদলায় না — তাই সাদা পটভূমির সামনে তোলা ছবি দিয়ে শুরু করুন।',
-          en: 'Your photo is never uploaded — everything happens on your device. This tool only crops and resizes; it does not remove or change the background — so start from a photo taken against a plain white background.',
+          bn: 'এই টুল শুধু ছবি ক্রপ ও রিসাইজ করে; ব্যাকগ্রাউন্ড বদলায় না — তাই সাদা পটভূমির সামনে তোলা ছবি দিয়ে শুরু করুন।',
+          en: 'This tool only crops and resizes; it does not remove or change the background — so start from a photo taken against a plain white background.',
         })}
       </p>
       <p style={noteStyle}>

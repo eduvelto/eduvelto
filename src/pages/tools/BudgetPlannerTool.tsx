@@ -73,16 +73,6 @@ const heroDescStyle: CSSProperties = {
   margin: '0 0 12px',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  fontSize: 12,
-  fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
-  borderRadius: 999,
-  padding: '4px 10px',
-};
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -302,13 +292,10 @@ export function BudgetPlannerTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'মাসিক আয় ও খরচের খাতগুলো দিন — মোট খরচ, হাতে কত থাকবে আর সঞ্চয়ের হার বের হয়ে যাবে। সব হিসাব আপনার ডিভাইসেই হয়।',
-            en: 'Enter your monthly income and expenses by category — see total expenses, what remains, and your savings rate. Everything is computed on your device.',
+            bn: 'মাসিক আয় ও খরচের খাতগুলো দিন — মোট খরচ, হাতে কত থাকবে আর সঞ্চয়ের হার বের হয়ে যাবে।',
+            en: 'Enter your monthly income and expenses by category — see total expenses, what remains, and your savings rate.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div style={gridStyle}>
         <div>

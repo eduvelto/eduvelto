@@ -53,7 +53,7 @@ export function JsonToCsvTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="JSON থেকে CSV" titleEn="JSON to CSV" descBn="JSON অ্যারে থেকে CSV বানান — উল্টো দিকেও (CSV থেকে JSON) কাজ করে।" descEn="Make a CSV from a JSON array — it also works the other way (CSV to JSON)." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="JSON থেকে CSV" titleEn="JSON to CSV" descBn="JSON অ্যারে থেকে CSV বানান — উল্টো দিকেও (CSV থেকে JSON) কাজ করে।" descEn="Make a CSV from a JSON array — it also works the other way (CSV to JSON)." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'json-csv')} onClick={() => setMode('json-csv')}>{t({ bn: 'JSON → CSV', en: 'JSON → CSV' })}</button>
         <button type="button" style={tabStyle(mode === 'csv-json')} onClick={() => setMode('csv-json')}>{t({ bn: 'CSV → JSON', en: 'CSV → JSON' })}</button>

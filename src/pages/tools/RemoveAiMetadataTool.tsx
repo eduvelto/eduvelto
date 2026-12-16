@@ -183,8 +183,8 @@ export function RemoveAiMetadataTool() {
             inputId="ai-metadata-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your images here"
-            hintBn="PNG, JPG, WebP, GIF বা BMP — একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="PNG, JPG, WebP, GIF or BMP — several at once, each at most 10 MB. Photos stay on your device; nothing is uploaded."
+            hintBn="PNG, JPG, WebP, GIF বা BMP — একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
+            hintEn="PNG, JPG, WebP, GIF or BMP — several at once, each at most 10 MB."
             accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"
             onFiles={(list) => addFiles(list)}
             below={

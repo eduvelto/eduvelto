@@ -48,7 +48,7 @@ export function TimeConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('week'); setTo('day'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সময় কনভার্টার" titleEn="Time Converter" descBn="মিলিসেকেন্ড, সেকেন্ড, মিনিট, ঘণ্টা, দিন, সপ্তাহ, মাস ও বছরের মধ্যে বদলান।" descEn="Convert between milliseconds, seconds, minutes, hours, days, weeks, months and years." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সময় কনভার্টার" titleEn="Time Converter" descBn="মিলিসেকেন্ড, সেকেন্ড, মিনিট, ঘণ্টা, দিন, সপ্তাহ, মাস ও বছরের মধ্যে বদলান।" descEn="Convert between milliseconds, seconds, minutes, hours, days, weeks, months and years." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="time-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

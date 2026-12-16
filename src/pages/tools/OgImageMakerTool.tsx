@@ -159,8 +159,7 @@ export function OgImageMakerTool() {
         runLabelEn="Make the image"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Making…"
-        noteBn="ছবিটি আপনার ব্রাউজারেই আঁকা হয় — কোথাও আপলোড হয় না।"
-        noteEn="It is drawn in your browser — nothing is uploaded."
+        noteBn=""
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="og-image-maker-title">

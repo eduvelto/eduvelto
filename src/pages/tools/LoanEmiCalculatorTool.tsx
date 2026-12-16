@@ -42,7 +42,7 @@ export function LoanEmiCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লোন ইএমআই ক্যালকুলেটর" titleEn="Loan EMI Calculator" descBn="লোনের পরিমাণ, সুদের হার ও মেয়াদ দিয়ে মাসিক কিস্তি (EMI) হিসাব করুন।" descEn="Calculate the monthly instalment (EMI) from a loan amount, interest rate and term." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লোন ইএমআই ক্যালকুলেটর" titleEn="Loan EMI Calculator" descBn="লোনের পরিমাণ, সুদের হার ও মেয়াদ দিয়ে মাসিক কিস্তি (EMI) হিসাব করুন।" descEn="Calculate the monthly instalment (EMI) from a loan amount, interest rate and term." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="emi-principal">{t({ bn: 'ঋণের পরিমাণ (টাকা)', en: 'Loan amount (taka)' })}</label>

@@ -208,8 +208,8 @@ export default function ScanLibraryPanel(props: {
       </p>
       <p style={noteStyle}>
         {t({
-          bn: 'আপনার সংরক্ষিত স্ক্যান এই ব্রাউজারেই থাকে — কোথাও আপলোড হয় না। PDF খুললে সেটি আবার স্ক্যানারে পাতা হিসেবে আসে।',
-          en: 'Your saved scans stay in this browser — nothing is uploaded. Opening a PDF brings it back into the scanner as pages.',
+          bn: 'PDF খুললে সেটি আবার স্ক্যানারে পাতা হিসেবে আসে।',
+          en: 'Your saved scans stay in this browser — Opening a PDF brings it back into the scanner as pages.',
         })}
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }} role="tablist" aria-label={t({ bn: 'লাইব্রেরি ট্যাব', en: 'Library tabs' })}>

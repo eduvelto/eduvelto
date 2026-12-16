@@ -158,7 +158,7 @@ export default function MeritExplainer() {
           </div>
           <p style={{ color: 'var(--muted-ivory)', fontSize: 13, lineHeight: 1.7 }}>
             {t({
-              bn: 'GPA সনদে যেমন আছে (৪র্থ বিষয়সহ), তেমনই বসান — নিজে নতুন করে হিসাব করবেন না। এই তথ্য কোথাও সংরক্ষণ করা হয় না।',
+              bn: 'GPA সনদে যেমন আছে (৪র্থ বিষয়সহ), তেমনই বসান — নিজে নতুন করে হিসাব করবেন না।',
               en: 'Enter the GPA exactly as on the certificate (4th subject included) — do not recompute it. This information is not saved anywhere.',
             })}
           </p>

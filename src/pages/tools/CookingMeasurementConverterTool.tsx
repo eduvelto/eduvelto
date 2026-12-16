@@ -49,7 +49,7 @@ export function CookingMeasurementConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('cup'); setTo('gram'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="রান্নার মাপ কনভার্টার" titleEn="Cooking Measurement Converter" descBn="কাপ, চামচ, মিলিলিটার ও গ্রামের মধ্যে রান্নার উপকরণের মাপ বদলান।" descEn="Convert cooking measures between cups, spoons, millilitres and grams." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="রান্নার মাপ কনভার্টার" titleEn="Cooking Measurement Converter" descBn="কাপ, চামচ, মিলিলিটার ও গ্রামের মধ্যে রান্নার উপকরণের মাপ বদলান।" descEn="Convert cooking measures between cups, spoons, millilitres and grams." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="cooking-measurement-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

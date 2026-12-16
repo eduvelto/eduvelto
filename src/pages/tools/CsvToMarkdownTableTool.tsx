@@ -74,8 +74,8 @@ export function CsvToMarkdownTableTool() {
         runLabelEn="Build Markdown table"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Building…"
-        noteBn="CSV, সেমিকোলন বা ট্যাব দিয়ে আলাদা লেখা — সব চলে। কিছুই আপলোড হয় না।"
-        noteEn="CSV, semicolon or tab separated text all work. Nothing is uploaded."
+        noteBn="CSV, সেমিকোলন বা ট্যাব দিয়ে আলাদা লেখা — সব চলে।"
+        noteEn="CSV, semicolon or tab separated text all work."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="csv-input">

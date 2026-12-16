@@ -83,17 +83,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 const headlineStyle: CSSProperties = {
   fontFamily: 'var(--font-head)',
@@ -304,13 +293,10 @@ export function MusicPlayerTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'আপনার ডিভাইসের গান বাছুন — গান কোথাও আপলোড হয় না, শুধু এই ব্রাউজারেই বাজে।',
-            en: 'Pick songs from your device — nothing is uploaded, everything plays only in this browser.',
+            bn: 'আপনার ডিভাইসের গান বাছুন',
+            en: 'Pick songs from your device, everything plays only in this browser.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="music-player-files">

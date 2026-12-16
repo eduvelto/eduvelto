@@ -48,7 +48,7 @@ export function AspectRatioCalculatorTool() {
   const loadExample = () => { setWidth('1920'); setHeight('1080'); setKnown('1280'); setKnownIsWidth(true); setRatioW('16'); setRatioH('9'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অ্যাসপেক্ট রেশিও ক্যালকুলেটর" titleEn="Aspect Ratio Calculator" descBn="প্রস্থ-উচ্চতা থেকে রেশিও বের করুন, আর রেশিও জানা থাকলে হারানো মাপটি খুঁজুন।" descEn="Get the ratio from width and height, and find a missing dimension from a ratio." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অ্যাসপেক্ট রেশিও ক্যালকুলেটর" titleEn="Aspect Ratio Calculator" descBn="প্রস্থ-উচ্চতা থেকে রেশিও বের করুন, আর রেশিও জানা থাকলে হারানো মাপটি খুঁজুন।" descEn="Get the ratio from width and height, and find a missing dimension from a ratio." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ar-width">{t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}</label>

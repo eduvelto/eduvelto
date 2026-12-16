@@ -73,16 +73,6 @@ const heroDescStyle: CSSProperties = {
   margin: '0 0 12px',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  fontSize: 12,
-  fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
-  borderRadius: 999,
-  padding: '4px 10px',
-};
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -276,13 +266,10 @@ export function BkashNagadTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'টাকার পরিমাণ ও চার্জের হার বসান। হারটি শুরুর মান হিসেবে দেওয়া আছে — চার্জের হার সময়ের সাথে বদলায়, তাই টাকা পাঠানোর আগে বর্তমান হারটি যাচাই করে নিন। সব হিসাব আপনার ডিভাইসেই হয়।',
-            en: 'Enter the amount and the charge rate. The rate is only a starting value — charge rates change over time, so check the current rate before sending money. Everything is computed on your device.',
+            bn: 'টাকার পরিমাণ ও চার্জের হার বসান। হারটি শুরুর মান হিসেবে দেওয়া আছে — চার্জের হার সময়ের সাথে বদলায়, তাই টাকা পাঠানোর আগে বর্তমান হারটি যাচাই করে নিন।',
+            en: 'Enter the amount and the charge rate. The rate is only a starting value — charge rates change over time, so check the current rate before sending money.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div style={gridStyle}>
         <div>

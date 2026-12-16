@@ -199,8 +199,8 @@ export default function LifeBudgetPage() {
       </p>
       <p style={{ color: 'var(--muted)', fontSize: 14 }}>
         {t({
-          bn: 'এই হিসাব শুধু আপনার ডিভাইসে সংরক্ষিত হয় — কোনো সার্ভারে পাঠানো হয় না, লগইনের দরকার নেই।',
-          en: 'These records are stored only on your device — never sent to any server, no login needed.',
+          bn: 'লগইনের দরকার নেই।',
+          en: 'These records are stored only on your device, no login needed.',
         })}
       </p>
 

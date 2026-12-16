@@ -111,8 +111,8 @@ export function ResizeImageUnitsTool() {
       id="resize-units-title"
       titleBn="এককে ছবির আকার বদলান"
       titleEn="Resize Image by Units"
-      descBn="পিক্সেল, সেমি, মিমি বা ইঞ্চিতে মাপ দিন — DPI অনুযায়ী পিক্সেলে বদলে ছবি বানান। ছবি আপনার ডিভাইসেই থাকে।"
-      descEn="Give the size in pixels, cm, mm or inches — converted to pixels at your DPI. The image stays on your device."
+      descBn="পিক্সেল, সেমি, মিমি বা ইঞ্চিতে মাপ দিন — DPI অনুযায়ী পিক্সেলে বদলে ছবি বানান।"
+      descEn="Give the size in pixels, cm, mm or inches — converted to pixels at your DPI."
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {PRESETS.map((p) => (

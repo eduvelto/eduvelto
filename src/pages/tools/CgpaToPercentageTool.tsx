@@ -22,8 +22,8 @@ export function CgpaToPercentageTool() {
 
   return (
     <ToolSection id="cgpa-pct-title" titleBn="সিজিপিএ থেকে শতাংশ কনভার্টার" titleEn="CGPA to Percentage Converter"
-      descBn="সিজিপিএকে শতাংশে রূপান্তর করুন — সূত্রটি আপনিই বেছে নিন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Convert a CGPA value into a percentage — you choose the formula. Everything is computed on your device.">
+      descBn="সিজিপিএকে শতাংশে রূপান্তর করুন — সূত্রটি আপনিই বেছে নিন।"
+      descEn="Convert a CGPA value into a percentage — you choose the formula.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cgpa-pct-value">{t({ bn: 'সিজিপিএ', en: 'CGPA' })}</label>

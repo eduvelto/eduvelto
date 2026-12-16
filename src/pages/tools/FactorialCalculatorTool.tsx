@@ -26,7 +26,7 @@ export function FactorialCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ফ্যাক্টোরিয়াল ক্যালকুলেটর" titleEn="Factorial Calculator" descBn="n! বের করুন — ১ থেকে n পর্যন্ত সব সংখ্যার গুণফল।" descEn="Find n! — the product of all numbers from 1 to n." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ফ্যাক্টোরিয়াল ক্যালকুলেটর" titleEn="Factorial Calculator" descBn="n! বের করুন — ১ থেকে n পর্যন্ত সব সংখ্যার গুণফল।" descEn="Find n! — the product of all numbers from 1 to n." />
       <div>
         <label style={labelStyle} htmlFor="fact-n">{t({ bn: 'n', en: 'n' })}</label>
         <input id="fact-n" style={shortInputStyle} type="number" step="1" min="0" max={FACTORIAL_LIMIT} inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="5" />

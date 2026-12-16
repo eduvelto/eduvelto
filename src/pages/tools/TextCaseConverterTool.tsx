@@ -42,7 +42,7 @@ export function TextCaseConverterTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লেখার কেস কনভার্টার" titleEn="Text Case Converter" descBn="লেখাকে বড় হাতের, ছোট হাতের বা শিরোনামের আকারে বদলান।" descEn="Change text to upper case, lower case or title case." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লেখার কেস কনভার্টার" titleEn="Text Case Converter" descBn="লেখাকে বড় হাতের, ছোট হাতের বা শিরোনামের আকারে বদলান।" descEn="Change text to upper case, lower case or title case." />
       <div>
         <label style={labelStyle} htmlFor="tc-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="tc-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন…', en: 'Type here…' })} />

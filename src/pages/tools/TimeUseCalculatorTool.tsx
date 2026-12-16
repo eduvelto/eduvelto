@@ -186,10 +186,10 @@ export function TimeUseCalculatorTool() {
         id="time-use-title"
         titleBn="আপনার সময় কোথায় যাচ্ছে?"
         titleEn="Where Does Your Time Go?"
-        descBn="মাত্র ৩০ সেকেন্ডে দেখুন আপনার দিনের ২৪ ঘণ্টা কোথায় যায়, কতটুকু বাকি থাকে, আর ফোনে বছরে কত দিন চলে যায়। কোনো তথ্য সংরক্ষণ করা হয় না — সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="In 30 seconds, see where your 24 hours go, how much is left, and how many days a year your phone takes. Nothing is stored — everything is calculated on your device."
-        trustBn="৩০ সেকেন্ডের হিসাব • ১০০% ব্রাউজারে"
-        trustEn="30-second check • 100% in-browser"
+        descBn="মাত্র ৩০ সেকেন্ডে দেখুন আপনার দিনের ২৪ ঘণ্টা কোথায় যায়, কতটুকু বাকি থাকে, আর ফোনে বছরে কত দিন চলে যায়। কোনো তথ্য সংরক্ষণ করা হয় না"
+        descEn="In 30 seconds, see where your 24 hours go, how much is left, and how many days a year your phone takes."
+        trustBn="৩০ সেকেন্ডের হিসাব"
+
       />
       <div style={gridStyle}>
         {FIELDS.map((field) => {

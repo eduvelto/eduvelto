@@ -71,8 +71,8 @@ export function LatexToImageTool() {
       id="latex-image-title"
       titleBn="LaTeX থেকে ছবি"
       titleEn="LaTeX to Image"
-      descBn="গাণিতিক সূত্র LaTeX-এ লিখুন — সুন্দর ছবি (PNG) বানান। KaTeX দিয়ে রেন্ডার হয়, সবকিছু আপনার ডিভাইসেই।"
-      descEn="Write a maths formula in LaTeX and get a clean PNG image. Rendered with KaTeX, everything on your device."
+      descBn="গাণিতিক সূত্র LaTeX-এ লিখুন — সুন্দর ছবি (PNG) বানান। KaTeX দিয়ে রেন্ডার হয়।"
+      descEn="Write a maths formula in LaTeX and get a clean PNG image. Rendered with KaTeX."
     >
       <div>
         <label style={labelStyle} htmlFor="latex-input">{t({ bn: 'LaTeX সূত্র', en: 'LaTeX formula' })}</label>

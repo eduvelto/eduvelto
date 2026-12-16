@@ -307,8 +307,8 @@ export function PdfSignerTool() {
           inputId="pdf-sign-file"
           labelBn="PDF ফাইল এখানে ছাড়ুন"
           labelEn="Drop your PDF here"
-          hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-          hintEn="Or click to choose a file — at most 50 MB. The file stays on your device; nothing is uploaded."
+          hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
+          hintEn="Or click to choose a file — at most 50 MB."
           onFiles={(files) => void handleFiles(files)}
           below={
             <ButtonRow>
@@ -416,9 +416,6 @@ export function PdfSignerTool() {
                     {t({ bn: 'সব সংরক্ষিত স্বাক্ষর মুছুন', en: 'Clear all saved signatures' })}
                   </button>
                 ) : null}
-                <p style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.6, color: 'var(--muted)' }}>
-                  {t({ bn: 'সংরক্ষিত স্বাক্ষর শুধু এই ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।', en: 'Saved signatures stay only in this browser; nothing is uploaded.' })}
-                </p>
               </div>
             ) : null}
             {stamp ? (

@@ -48,7 +48,7 @@ export function FrequencyConverterTool() {
   const loadExample = () => { setValue('2.4'); setFrom('gigahertz'); setTo('megahertz'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কম্পাঙ্ক কনভার্টার" titleEn="Frequency Converter" descBn="Hz, kHz, MHz, GHz ও THz-এর মধ্যে কম্পাঙ্কের একক বদলান।" descEn="Convert frequency between Hz, kHz, MHz, GHz and THz." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="কম্পাঙ্ক কনভার্টার" titleEn="Frequency Converter" descBn="Hz, kHz, MHz, GHz ও THz-এর মধ্যে কম্পাঙ্কের একক বদলান।" descEn="Convert frequency between Hz, kHz, MHz, GHz and THz." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="frequency-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

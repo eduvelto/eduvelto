@@ -13,7 +13,7 @@ export function AsciiArtGeneratorTool() {
   const output = useMemo(() => asciiArt(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="আসকি আর্ট জেনারেটর" titleEn="ASCII Art Generator" descBn="লেখাকে বড় ব্লক অক্ষরের আসকি আর্টে বদলান।" descEn="Turn text into big block-letter ASCII art." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="আসকি আর্ট জেনারেটর" titleEn="ASCII Art Generator" descBn="লেখাকে বড় ব্লক অক্ষরের আসকি আর্টে বদলান।" descEn="Turn text into big block-letter ASCII art." />
       <div>
         <label style={labelStyle} htmlFor="ascii-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <input id="ascii-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="HI" />

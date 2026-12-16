@@ -13,7 +13,7 @@ export function SlugGeneratorTool() {
   const slug = useMemo(() => generateSlug(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="স্লাগ জেনারেটর" titleEn="Slug Generator" descBn="শিরোনাম থেকে URL-বান্ধব স্লাগ বানান — বাংলা শিরোনামও চলে।" descEn="Turn a title into a URL-friendly slug — Bangla titles work too." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="স্লাগ জেনারেটর" titleEn="Slug Generator" descBn="শিরোনাম থেকে URL-বান্ধব স্লাগ বানান — বাংলা শিরোনামও চলে।" descEn="Turn a title into a URL-friendly slug — Bangla titles work too." />
       <div>
         <label style={labelStyle} htmlFor="slug-input">{t({ bn: 'শিরোনাম', en: 'Title' })}</label>
         <input id="slug-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="আমার প্রথম ব্লগ পোস্ট ২০২৬" />

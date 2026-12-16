@@ -44,7 +44,7 @@ export function ColorConverterTool() {
   const color = useMemo(() => convertColor(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="রং কনভার্টার" titleEn="Color Converter" descBn="HEX, RGB, HSL ও CMYK রংয়ের মধ্যে রূপান্তর করুন।" descEn="Convert colours between HEX, RGB, HSL and CMYK." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="রং কনভার্টার" titleEn="Color Converter" descBn="HEX, RGB, HSL ও CMYK রংয়ের মধ্যে রূপান্তর করুন।" descEn="Convert colours between HEX, RGB, HSL and CMYK." />
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 220px' }}>
           <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl())', en: 'Enter a colour (HEX / rgb() / hsl())' })}</label>

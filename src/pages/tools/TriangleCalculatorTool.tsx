@@ -39,7 +39,7 @@ export function TriangleCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ত্রিভুজ ক্যালকুলেটর" titleEn="Triangle Calculator" descBn="জানা বাহু ও কোণ থেকে ত্রিভুজের বাকি বাহু ও কোণগুলো বের করুন।" descEn="Find the remaining sides and angles of a triangle from the ones you know." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ত্রিভুজ ক্যালকুলেটর" titleEn="Triangle Calculator" descBn="জানা বাহু ও কোণ থেকে ত্রিভুজের বাকি বাহু ও কোণগুলো বের করুন।" descEn="Find the remaining sides and angles of a triangle from the ones you know." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'sss')} onClick={() => setMode('sss')}>{t({ bn: 'তিন বাহু (SSS)', en: 'Three sides (SSS)' })}</button>
         <button type="button" style={tabStyle(mode === 'sas')} onClick={() => setMode('sas')}>{t({ bn: 'দুই বাহু ও অন্তর্ভুক্ত কোণ (SAS)', en: 'Two sides + included angle (SAS)' })}</button>

@@ -46,12 +46,12 @@ export function JwtTokenDecoderTool() {
   }, [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জেডব্লিউটি টোকেন ডিকোডার" titleEn="JWT Token Decoder" descBn="JWT টোকেনের ভেতরের তথ্য ডিকোড করে দেখুন — টোকেন কোথাও পাঠানো হয় না।" descEn="Decode a JWT token to see the information inside it — the token is never sent anywhere." chipBn="স্বাক্ষর যাচাই করা হয় না — ডিকোড মানেই বৈধ নয়" chipEn="Signature is NOT verified — decoding is not validation" />
+      <ToolHero titleBn="জেডব্লিউটি টোকেন ডিকোডার" titleEn="JWT Token Decoder" descBn="JWT টোকেনের ভেতরের তথ্য ডিকোড করে দেখুন" descEn="Decode a JWT token to see the information inside it" chipBn="স্বাক্ষর যাচাই করা হয় না — ডিকোড মানেই বৈধ নয়" chipEn="Signature is NOT verified — decoding is not validation" />
       <div>
         <label style={labelStyle} htmlFor="jwt-input">{t({ bn: 'JWT টোকেন পেস্ট করুন', en: 'Paste a JWT token' })}</label>
         <textarea id="jwt-input" style={{ ...inputStyle, fontFamily: 'monospace' }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature" />
       </div>
-      <p style={noteStyle}>{t({ bn: 'টোকেনটি আপনার ডিভাইসেই ডিকোড হয়, কোথাও পাঠানো হয় না। আসল টোকেন (বিশেষ করে অন্যের) এখানে পেস্ট করা নিরাপদ নয় — শুধু পরীক্ষার টোকেন ব্যবহার করুন।', en: 'The token is decoded on your device and never sent anywhere. Pasting a real token (especially someone else’s) is still not safe — use a test token only.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'টোকেনটি আপনার ডিভাইসেই ডিকোড হয়, আসল টোকেন (বিশেষ করে অন্যের) এখানে পেস্ট করা নিরাপদ নয় — শুধু পরীক্ষার টোকেন ব্যবহার করুন।', en: 'Pasting a real token (especially someone else’s) is still not safe — use a test token only.' })}</p>
       {decoded.error ? <div style={errorStyle} role="alert">{decoded.error}</div> : null}
       {decoded.data ? (
         <>

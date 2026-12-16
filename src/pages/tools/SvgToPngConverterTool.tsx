@@ -126,14 +126,8 @@ export function SvgToPngConverterTool() {
 
   return (
     <ToolSection id="svg-to-png-converter-title" titleBn="এসভিজি থেকে পিএনজি" titleEn="SVG to PNG Converter"
-      descBn="SVG ফাইল বা কোড থেকে PNG ছবি বানান — সাইজ বেছে নিন, ব্রাউজারেই।"
-      descEn="Turn an SVG file or code into a PNG image — pick the size, in your browser.">
-      <p style={noteStyle}>
-        {t({
-          bn: 'ফাইল বা কোড আপনার ডিভাইসেই থাকে — কোথাও আপলোড হয় না। PNG বানানো হয় আপনার ব্রাউজারেই।',
-          en: 'Your file or code stays on your device — nothing is uploaded. The PNG is made in your browser.',
-        })}
-      </p>
+      descBn="SVG ফাইল বা কোড থেকে PNG ছবি বানান — সাইজ বেছে নিন"
+      descEn="Turn an SVG file or code into a PNG image — pick the size">
 
       <div style={gridStyle}>
         <div>

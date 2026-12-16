@@ -65,7 +65,7 @@ describe('PdfMergerTool rendered HTML (PrintxPDF design)', () => {
     expect(html).toContain('দুই বা ততোধিক PDF');
     expect(html).toContain('সেটিংস ঠিক করুন');
     expect(html).toContain('Run Merge PDF');
-    expect(html).toContain('আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে');
+    expect(html).not.toContain('আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে');
   });
 
   it('Remove files is always visible next to the Run button, even with no files', async () => {
@@ -91,7 +91,7 @@ describe('PdfMergerTool rendered HTML (PrintxPDF design)', () => {
     expect(html).toContain('Set your options');
     expect(html).toContain('Remove files');
     expect(html).toContain('Run Merge PDF');
-    expect(html).toContain('Your files stay in this browser tab and are never uploaded');
+    expect(html).not.toContain('never uploaded');
     expect(html).not.toContain('ফাইল এখানে ছাড়ুন');
   });
 });

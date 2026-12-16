@@ -114,17 +114,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 const copyButtonStyle: CSSProperties = {
   minHeight: 36,
@@ -375,13 +364,10 @@ export function CertificateMakerTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'নাম ও কোর্সের নাম দিন — সার্টিফিকেট বানানো সম্পূর্ণ ফ্রি। ফরম্যাট বেছে ফ্রি ডাউনলোড চাপুন। সব কাজ আপনার ডিভাইসেই হয়। প্রদানকারী: Eduvelto।',
-            en: 'Enter the name and course — making the certificate is completely free. Choose a format and press Free Download. Everything happens on your device. Issued by: Eduvelto.',
+            bn: 'নাম ও কোর্সের নাম দিন — সার্টিফিকেট বানানো সম্পূর্ণ ফ্রি। ফরম্যাট বেছে ফ্রি ডাউনলোড চাপুন। প্রদানকারী: Eduvelto।',
+            en: 'Enter the name and course — making the certificate is completely free. Choose a format and press Free Download. Issued by: Eduvelto.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ফ্রি • কোনো আপলোড নয়', en: '100% free • nothing uploaded' })}
-        </span>
       </div>
       <div style={gridStyle}>
         <div>

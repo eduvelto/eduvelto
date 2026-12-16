@@ -26,7 +26,7 @@ export function FancyTextGeneratorTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="স্টাইলিশ লেখা জেনারেটর" titleEn="Fancy Text Generator" descBn="সাধারণ লেখাকে স্টাইলিশ অক্ষরে বদলে সোশ্যাল মিডিয়ায় ব্যবহার করুন।" descEn="Turn plain text into stylish lettering for social media." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="স্টাইলিশ লেখা জেনারেটর" titleEn="Fancy Text Generator" descBn="সাধারণ লেখাকে স্টাইলিশ অক্ষরে বদলে সোশ্যাল মিডিয়ায় ব্যবহার করুন।" descEn="Turn plain text into stylish lettering for social media." />
       <div>
         <label style={labelStyle} htmlFor="ft-input">{t({ bn: 'আপনার লেখা (ইংরেজি অক্ষর)', en: 'Your text (English letters)' })}</label>
         <input id="ft-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hello World" />

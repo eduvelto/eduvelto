@@ -13,7 +13,7 @@ export function SmallTextGeneratorTool() {
   const output = useMemo(() => smallText(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ছোট লেখা ও সুপারস্ক্রিপ্ট জেনারেটর" titleEn="Small Text & Superscript Generator" descBn="লেখাকে ছোট সুপারস্ক্রিপ্ট অক্ষরে বদলান — সোশ্যাল মিডিয়া বায়ো ও ক্যাপশনের জন্য।" descEn="Convert text to small superscript characters — for social media bios and captions." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ছোট লেখা ও সুপারস্ক্রিপ্ট জেনারেটর" titleEn="Small Text & Superscript Generator" descBn="লেখাকে ছোট সুপারস্ক্রিপ্ট অক্ষরে বদলান — সোশ্যাল মিডিয়া বায়ো ও ক্যাপশনের জন্য।" descEn="Convert text to small superscript characters — for social media bios and captions." />
       <div>
         <label style={labelStyle} htmlFor="small-input">{t({ bn: 'আপনার লেখা (ইংরেজি অক্ষর ও সংখ্যা)', en: 'Your text (English letters and numbers)' })}</label>
         <input id="small-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hello 123" />

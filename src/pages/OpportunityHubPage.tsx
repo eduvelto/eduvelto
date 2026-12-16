@@ -57,7 +57,7 @@ const GUIDE_LINKS: Array<{ to: string; bn: string; en: string; descBn: string; d
     bn: 'সিভি ও কভার লেটার তৈরি',
     en: 'CV & Cover Letter Builder',
     descBn: 'ফরম পূরণ করুন — প্রিন্ট করার মতো সিভি ও কভার লেটার তৈরি হবে। আপনার তথ্য ব্রাউজারের বাইরে যায় না।',
-    descEn: 'Fill in the form — get a printable CV and cover letter. Your information never leaves your browser.',
+    descEn: 'Fill in the form — get a printable CV and cover letter.',
   },
   {
     to: '/opportunities/interview-prep',

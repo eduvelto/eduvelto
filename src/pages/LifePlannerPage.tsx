@@ -99,8 +99,8 @@ export default function LifePlannerPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'জীবন সেবা' : 'Life Services', to: '/life' }, { label: lang === 'bn' ? 'দৈনিক প্ল্যানার' : 'Daily Planner' }]} />
       <p style={{ color: 'var(--muted)' }}>
         {t({
-          bn: 'আপনার দিনের কাজগুলো সাজান — পড়াশোনা, কাজ বা ব্যক্তিগত। কোনো লগইন লাগে না; সব তথ্য শুধু আপনার ডিভাইসেই থাকে, কোথাও পাঠানো হয় না।',
-          en: 'Plan your day — study, work or personal. No login needed; everything stays only on your device and is never sent anywhere.',
+          bn: 'আপনার দিনের কাজগুলো সাজান — পড়াশোনা, কাজ বা ব্যক্তিগত। কোনো লগইন লাগে না',
+          en: 'Plan your day — study, work or personal. No login needed',
         })}
       </p>
 

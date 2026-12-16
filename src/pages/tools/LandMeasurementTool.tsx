@@ -161,8 +161,8 @@ export function LandMeasurementTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'শতক, কাঠা, বিঘা, একর, হেক্টর, বর্গফুট ও বর্গমিটারের মধ্যে জমির মাপ রূপান্তর করুন। সব হিসাব আপনার ডিভাইসেই হয়।',
-          en: 'Convert land area between decimal, katha, bigha, acre, hectare, square feet and square metres. Everything is computed on your device.',
+          bn: 'শতক, কাঠা, বিঘা, একর, হেক্টর, বর্গফুট ও বর্গমিটারের মধ্যে জমির মাপ রূপান্তর করুন।',
+          en: 'Convert land area between decimal, katha, bigha, acre, hectare, square feet and square metres.',
         })}
       </p>
       <div style={gridStyle}>

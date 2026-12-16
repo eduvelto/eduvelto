@@ -326,8 +326,8 @@ export default function MapPinGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'দূরত্ব হিসাব করা হয় Haversine সূত্রে (পৃথিবীর গোলক ধরে)। পিন ঠিক জায়গায় পড়লে ৫,০০০ পয়েন্ট; দূরত্ব বাড়লে স্কোর কমে। মানচিত্রের টাইল OpenStreetMap থেকে লোড হয়। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Distance uses the Haversine formula (great-circle). A pin on the spot scores 5,000 points; the score falls as the distance grows. Map tiles load from OpenStreetMap. Nothing is sent anywhere.'}
+          ? 'দূরত্ব হিসাব করা হয় Haversine সূত্রে (পৃথিবীর গোলক ধরে)। পিন ঠিক জায়গায় পড়লে ৫,০০০ পয়েন্ট; দূরত্ব বাড়লে স্কোর কমে। মানচিত্রের টাইল OpenStreetMap থেকে লোড হয়।'
+          : 'Distance uses the Haversine formula (great-circle). A pin on the spot scores 5,000 points; the score falls as the distance grows. Map tiles load from OpenStreetMap.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

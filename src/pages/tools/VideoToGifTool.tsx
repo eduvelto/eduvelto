@@ -173,8 +173,8 @@ export function VideoToGifTool() {
         runLabelEn="Make the GIF and download it"
         busyLabelBn="GIF বানানো হচ্ছে…"
         busyLabelEn="Making the GIF…"
-        noteBn="ফ্রেম ধরা আর এনকোড করা এই ট্যাবেই হয়, ভিডিও কোথাও আপলোড হয় না। GIF-এ শব্দ থাকে না, আর প্রতি ফ্রেমে সর্বোচ্চ ২৫৬টি রং থাকে।"
-        noteEn="The frames are captured and encoded in this tab; the video is never uploaded. A GIF holds no sound and at most 256 colours per frame."
+        noteBn="GIF-এ শব্দ থাকে না, আর প্রতি ফ্রেমে সর্বোচ্চ ২৫৬টি রং থাকে।"
+        noteEn="A GIF holds no sound and at most 256 colours per frame."
         dropZone={
           <PdfBatchDropZone
             inputId="video-gif-file"

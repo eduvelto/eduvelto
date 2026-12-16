@@ -154,8 +154,8 @@ export function IncreaseImageSizeTool() {
       id="increase-size-title"
       titleBn="ছবির সাইজ (KB) বাড়ান"
       titleEn="Increase Image Size (KB)"
-      descBn="ছবি নির্দিষ্ট KB-তে পৌঁছাতে বড় করুন — আবেদনের ফাইলের ন্যূনতম সাইজ মেটাতে। ছবি আপনার ডিভাইসেই থাকে।"
-      descEn="Grow an image up to a target KB — for application forms with a minimum file size. The image stays on your device."
+      descBn="ছবি নির্দিষ্ট KB-তে পৌঁছাতে বড় করুন — আবেদনের ফাইলের ন্যূনতম সাইজ মেটাতে।"
+      descEn="Grow an image up to a target KB — for application forms with a minimum file size."
     >
       <div style={gridStyle}>
         <div>

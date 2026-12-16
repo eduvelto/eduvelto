@@ -53,7 +53,7 @@ export function TextSorterTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লেখা সাজানো (Text Sorter)" titleEn="Text Sorter" descBn="লাইনের তালিকা সাজান, ডুপ্লিকেট সরান ও বিশ্লেষণ দেখুন — বাংলা ক্রম ঠিকভাবে ধরা হয়।" descEn="Sort a list of lines, remove duplicates and see the analysis — Bangla ordering handled correctly." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লেখা সাজানো (Text Sorter)" titleEn="Text Sorter" descBn="লাইনের তালিকা সাজান, ডুপ্লিকেট সরান ও বিশ্লেষণ দেখুন — বাংলা ক্রম ঠিকভাবে ধরা হয়।" descEn="Sort a list of lines, remove duplicates and see the analysis — Bangla ordering handled correctly." />
       <div>
         <label style={labelStyle} htmlFor="ts-input">{t({ bn: 'লাইনগুলো (প্রতি লাইনে একটি)', en: 'Lines (one per line)' })}</label>
         <textarea id="ts-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'নাম, রোল বা যেকোনো তালিকা লিখুন…', en: 'Type a list of names, rolls or anything…' })} />

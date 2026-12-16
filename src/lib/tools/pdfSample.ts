@@ -70,7 +70,7 @@ export async function makeSamplePdf(count: number, options?: SamplePdfOptions): 
   for (let i = 1; i <= count; i += 1) {
     const page = doc.addPage([w, h]);
     page.drawText(`${prefix} ${i}`, { x: 50, y: h - 90, size: 24, font, color: rgb(0, 0, 0) });
-    page.drawText('Eduvelto sample PDF — made in your browser.', {
+    page.drawText('Eduvelto sample PDF', {
       x: 50,
       y: h - 130,
       size: 12,

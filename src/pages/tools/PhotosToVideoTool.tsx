@@ -132,8 +132,8 @@ export function PhotosToVideoTool() {
       id="photos-to-video-title"
       titleBn="ছবি থেকে ভিডিও"
       titleEn="Photos to Video"
-      descBn="২–১০টি ছবি দিয়ে ছোট ভিডিও বানান — প্রতিটি ছবি ১–৫ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন। ভিডিও আপনার ডিভাইসেই তৈরি হয়, কোথাও আপলোড হয় না।"
-      descEn="Make a short video from 2–10 photos — each photo shows for 1–5 seconds. Recording takes real time (photos × seconds), so please wait. The video is made on your device and never uploaded."
+      descBn="২–১০টি ছবি দিয়ে ছোট ভিডিও বানান — প্রতিটি ছবি ১–৫ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন। ভিডিও আপনার ডিভাইসেই তৈরি হয়"
+      descEn="Make a short video from 2–10 photos — each photo shows for 1–5 seconds. Recording takes real time (photos × seconds), so please wait."
     >
       <div style={gridStyle}>
         <div>

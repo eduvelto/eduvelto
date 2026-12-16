@@ -40,7 +40,7 @@ export function AdsenseRevenueCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অ্যাডসেন্স আয় ক্যালকুলেটর" titleEn="AdSense Revenue Calculator" descBn="পেজভিউ ও আরপিএম থেকে অ্যাডসেন্সের আনুমানিক আয় বের করুন।" descEn="Estimate your AdSense earnings from pageviews and RPM." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অ্যাডসেন্স আয় ক্যালকুলেটর" titleEn="AdSense Revenue Calculator" descBn="পেজভিউ ও আরপিএম থেকে অ্যাডসেন্সের আনুমানিক আয় বের করুন।" descEn="Estimate your AdSense earnings from pageviews and RPM." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ad-pageviews">{t({ bn: 'পেজভিউ সংখ্যা', en: 'Number of pageviews' })}</label>

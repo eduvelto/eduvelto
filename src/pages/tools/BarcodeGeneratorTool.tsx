@@ -104,7 +104,7 @@ export function BarcodeGeneratorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বারকোড জেনারেটর" titleEn="Barcode Generator" descBn="দোকানের লেবেল, লাইব্রেরির বই বা পরীক্ষার প্রবেশপত্রের জন্য বারকোড বানান।" descEn="Make barcodes for shop price labels, library books or exam admit cards." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বারকোড জেনারেটর" titleEn="Barcode Generator" descBn="দোকানের লেবেল, লাইব্রেরির বই বা পরীক্ষার প্রবেশপত্রের জন্য বারকোড বানান।" descEn="Make barcodes for shop price labels, library books or exam admit cards." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="bc-format">{t({ bn: 'বারকোডের ধরন', en: 'Barcode type' })}</label>

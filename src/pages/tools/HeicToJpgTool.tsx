@@ -101,7 +101,6 @@ export function HeicToJpgTool() {
       <div style={heroStyle}>
         <h2 id="heic-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'এইচইআইসি থেকে জেপিজি', en: 'HEIC to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'আইফোনের HEIC ছবিকে JPG-তে রূপান্তর করুন, যাতে সব জায়গায় খোলা যায়।', en: 'Convert an iPhone HEIC photo to JPG so it opens everywhere.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>heic2any (libheif) • 0.0.4</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>

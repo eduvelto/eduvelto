@@ -62,7 +62,7 @@ describe('VideoToJpgTool rendered HTML', () => {
     expect(html).toContain('id="vid-jpg-count"');
     expect(html).toContain('value="3"');
     expect(html).toContain('ফ্রেম বের করুন');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no video element, download link or result', async () => {

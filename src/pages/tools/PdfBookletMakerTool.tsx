@@ -142,7 +142,6 @@ export function PdfBookletMakerTool() {
           >
             <label style={labelStyle} htmlFor="pdf-booklet-file">{t({ bn: 'PDF ফাইল — পড়ার ক্রমে, প্রচ্ছদ প্রথমে (সর্বোচ্চ ৫০ MB)', en: 'PDF file — in reading order, cover first (at most 50 MB)' })}</label>
             <input key={fileKey} id="pdf-booklet-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-            <p style={noteStyle}>{t({ bn: 'ফাইলটি এখানে টেনে ছাড়ুন, অথবা উপরে বেছে নিন। ফাইল আপনার ব্রাউজারেই থাকে — কোথাও আপলোড হয় না।', en: 'Drag your file here, or choose it above. The file stays in your browser — nothing is uploaded.' })}</p>
             <ButtonRow>
               <button type="button" style={buttonStyle} onClick={() => void makeSample()}>
                 {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}

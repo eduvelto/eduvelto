@@ -233,7 +233,7 @@ export function FocusWorkspaceTool() {
 
   return (
     <ToolSection id="focus-workspace-title" titleBn="ফোকাস ওয়ার্কস্পেস" titleEn="Focus Workspace"
-      descBn="টাইমার + পরিবেশের শব্দের মিক্সার — বৃষ্টি, বাতাস, সাদা শব্দ। শব্দ ব্রাউজারেই তৈরি হয়, কোনো অডিও ফাইল লাগে না।"
+      descBn="টাইমার + পরিবেশের শব্দের মিক্সার — বৃষ্টি, বাতাস, সাদা শব্দ। কোনো অডিও ফাইল লাগে না।"
       descEn="Timer + ambient sound mixer — rain, wind, white noise. Sounds are synthesized in the browser; no audio files needed.">
       <div style={gridStyle}>
         <div>
@@ -289,7 +289,7 @@ export function FocusWorkspaceTool() {
           <span style={{ minWidth: 40 }}>{masterVol}%</span>
         </div>
         {audioNote ? <p style={noteStyle} role="alert">{audioNote}</p> : null}
-        <p style={noteStyle}>{t({ bn: 'শব্দগুলো Web Audio দিয়ে আপনার ডিভাইসেই তৈরি হয় — কোনো অডিও ফাইল ডাউনলোড হয় না, অফলাইনেও চলে।', en: 'The sounds are synthesized on your device with Web Audio — no audio file is downloaded, and they work offline.' })}</p>
+        <p style={noteStyle}>{t({ bn: 'শব্দগুলো Web Audio দিয়ে তৈরি হয় — কোনো অডিও ফাইল ডাউনলোড হয় না।', en: 'The sounds are synthesized with Web Audio — no audio file is downloaded.' })}</p>
       </div>
     </ToolSection>
   );

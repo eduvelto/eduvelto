@@ -15,7 +15,7 @@ export function CountryCallingCodesTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="দেশের কলিং কোড" titleEn="Country Calling Codes" descBn="যেকোনো দেশের আন্তর্জাতিক ডায়ালিং কোড খুঁজুন — বাংলাদেশ +880, ভারত +91, আমেরিকা +1…" descEn="Find any country's international dialing code — Bangladesh +880, India +91, USA +1…" chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="দেশের কলিং কোড" titleEn="Country Calling Codes" descBn="যেকোনো দেশের আন্তর্জাতিক ডায়ালিং কোড খুঁজুন — বাংলাদেশ +880, ভারত +91, আমেরিকা +1…" descEn="Find any country's international dialing code — Bangladesh +880, India +91, USA +1…" />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="ccc-search">{t({ bn: 'দেশ বা কোড খুঁজুন', en: 'Search a country or code' })}</label>
         <input id="ccc-search" style={shortInputStyle} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Bangladesh, 880, USA…" />

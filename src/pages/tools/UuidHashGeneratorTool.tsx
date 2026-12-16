@@ -58,7 +58,7 @@ export function UuidHashGeneratorTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ইউইউআইডি ও হ্যাশ জেনারেটর" titleEn="UUID & Hash Generator" descBn="UUID তৈরি করুন ও MD5 বা SHA-256 হ্যাশ হিসাব করুন।" descEn="Generate UUIDs and calculate MD5 or SHA-256 hashes." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ইউইউআইডি ও হ্যাশ জেনারেটর" titleEn="UUID & Hash Generator" descBn="UUID তৈরি করুন ও MD5 বা SHA-256 হ্যাশ হিসাব করুন।" descEn="Generate UUIDs and calculate MD5 or SHA-256 hashes." />
       <div style={{ marginBottom: 20 }}>
         <h3 style={{ fontSize: 17, margin: '0 0 10px' }}>{t({ bn: 'UUID তৈরি করুন', en: 'Generate UUIDs' })}</h3>
         <ButtonRow>

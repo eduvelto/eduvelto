@@ -173,8 +173,8 @@ export function PhotoToSketchTool() {
             inputId="sketch-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your photos here"
-            hintBn="পরিষ্কার, ভালো আলোর ছবি, যার কিনারা স্পষ্ট — সেগুলোই সবচেয়ে ভালো স্কেচ দেয়। একসাথে একাধিক চলবে, প্রতিটি সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Clear, well-lit photos with distinct edges give the best drawings. Several at once, each at most 10 MB. Photos stay on your device; nothing is uploaded."
+            hintBn="পরিষ্কার, ভালো আলোর ছবি, যার কিনারা স্পষ্ট — সেগুলোই সবচেয়ে ভালো স্কেচ দেয়। একসাথে একাধিক চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
+            hintEn="Clear, well-lit photos with distinct edges give the best drawings. Several at once, each at most 10 MB."
             accept="image/*"
             onFiles={(list) => addFiles(list)}
             below={

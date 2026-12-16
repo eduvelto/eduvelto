@@ -79,7 +79,7 @@ export function CsvToPdfTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="CSV থেকে PDF" titleEn="CSV to PDF" descBn="CSV টেবিল PDF-এ বদলান — পাঠানো, ছাপা বা সংরক্ষণের জন্য সহজ। ফাইল ব্রাউজারেই পড়া হয়, PDF-ও ব্রাউজারেই বানানো হয় — ডেটা কোথাও আপলোড হয় না।" descEn="Convert a CSV table into a PDF that is easier to send, print, or archive. The file is read in your browser and the PDF is built there too — nothing is uploaded." />
+      <ToolHero titleBn="CSV থেকে PDF" titleEn="CSV to PDF" descBn="CSV টেবিল PDF-এ বদলান — পাঠানো, ছাপা বা সংরক্ষণের জন্য সহজ।" descEn="Convert a CSV table into a PDF that is easier to send, print, or archive." />
       <PdfBatchLayout
         hasFile={input.trim().length > 0}
         onRemoveFiles={() => { setInput(''); setFileName(null); clearResults(); }}
@@ -164,10 +164,6 @@ export function CsvToPdfTool() {
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'PDF-এর লেখা কি সিলেক্ট বা সার্চ করা যায়?', en: 'Can I select or search text in the PDF?' })}</summary>
           <p style={faqAnswerStyle}>{t({ bn: 'হ্যাঁ। এই টুল লেখা আসল টেক্সট হিসেবে আঁকে, তাই সিলেক্ট করা যায় আর সার্চও করা যায়।', en: 'Yes. This tool draws the text as real text, so it can be selected and searched.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার স্প্রেডশিট কি আপলোড হয়?', en: 'Is my spreadsheet uploaded?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। ফাইলটি ব্রাউজারের ভেতরেই পড়া হয়, PDF-ও সেখানেই বানানো হয়। কিছুই আপনার কম্পিউটারের বাইরে যায় না, আর কোনো অ্যাকাউন্ট বা ফাইলের ইতিহাসও থাকে না।', en: 'No. The workbook is read inside your browser and the PDF is built there too. Nothing leaves your computer, and there is no account or file history to clear.' })}</p>
         </details>
       </div>
     </section>

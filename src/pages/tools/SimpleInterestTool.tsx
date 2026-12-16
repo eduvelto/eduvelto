@@ -54,7 +54,7 @@ export function SimpleInterestTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সরল সুদ ক্যালকুলেটর" titleEn="Simple Interest Calculator" descBn="সরল সুদে কত সুদ হবে ও মোট কত টাকা পাবেন তা হিসাব করুন।" descEn="Work out the interest and maturity amount on simple interest." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সরল সুদ ক্যালকুলেটর" titleEn="Simple Interest Calculator" descBn="সরল সুদে কত সুদ হবে ও মোট কত টাকা পাবেন তা হিসাব করুন।" descEn="Work out the interest and maturity amount on simple interest." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'forward')} onClick={() => setMode('forward')}>{t({ bn: 'সুদ হিসাব করুন', en: 'Calculate interest' })}</button>
         <button type="button" style={tabStyle(mode === 'reverse')} onClick={() => setMode('reverse')}>{t({ bn: 'কত হারে এই সুদ পাব?', en: 'What rate gives this interest?' })}</button>

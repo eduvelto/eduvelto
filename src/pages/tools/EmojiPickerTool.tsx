@@ -28,7 +28,7 @@ export function EmojiPickerTool() {
   const addPicked = (emoji: string) => setPicked((p) => [...p, emoji]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ইমোজি পিকার" titleEn="Emoji Picker" descBn="ক্যাটাগরি বা খোঁজ দিয়ে ইমোজি বেছে কপি করুন — আসল ইউনিকোড ইমোজি।" descEn="Browse emojis by category or search and copy them — real Unicode emoji." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ইমোজি পিকার" titleEn="Emoji Picker" descBn="ক্যাটাগরি বা খোঁজ দিয়ে ইমোজি বেছে কপি করুন — আসল ইউনিকোড ইমোজি।" descEn="Browse emojis by category or search and copy them — real Unicode emoji." />
       <div>
         <label style={labelStyle} htmlFor="emoji-search">{t({ bn: 'খুঁজুন (যেমন: love, cat, food)', en: 'Search (e.g. love, cat, food)' })}</label>
         <input id="emoji-search" style={shortInputStyle} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="love" />

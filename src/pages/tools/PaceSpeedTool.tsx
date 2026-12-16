@@ -107,10 +107,10 @@ export function PaceSpeedTool() {
         id="pace-title"
         titleBn="গতি ও পেস ক্যালকুলেটর"
         titleEn="Pace & Speed Calculator"
-        descBn="দৌড়ের দূরত্ব ও সময় দিয়ে গতি ও প্রতি কিলোমিটারের সময় হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Calculate running pace and speed from distance and time. Everything is computed on your device."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+        descBn="দৌড়ের দূরত্ব ও সময় দিয়ে গতি ও প্রতি কিলোমিটারের সময় হিসাব করুন।"
+        descEn="Calculate running pace and speed from distance and time."
+
+
       />
       <div style={gridStyle}>
         <div>

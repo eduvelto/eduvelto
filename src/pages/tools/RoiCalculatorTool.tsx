@@ -42,7 +42,7 @@ export function RoiCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="আরওআই (ROI) ক্যালকুলেটর" titleEn="ROI Calculator" descBn="বিনিয়োগে কত লাভ বা ক্ষতি হলো, শতকরা হিসাবে দেখুন — সঙ্গে বার্ষিক আরওআই।" descEn="See your profit or loss as a percentage of what you invested — plus the annualized ROI." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="আরওআই (ROI) ক্যালকুলেটর" titleEn="ROI Calculator" descBn="বিনিয়োগে কত লাভ বা ক্ষতি হলো, শতকরা হিসাবে দেখুন — সঙ্গে বার্ষিক আরওআই।" descEn="See your profit or loss as a percentage of what you invested — plus the annualized ROI." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="roi-cost">{t({ bn: 'বিনিয়োগের খরচ (টাকা)', en: 'Investment cost (taka)' })}</label>

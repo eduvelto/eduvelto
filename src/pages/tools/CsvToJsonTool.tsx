@@ -23,7 +23,7 @@ export function CsvToJsonTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="CSV থেকে JSON কনভার্টার" titleEn="CSV to JSON Converter" descBn="CSV তথ্যকে JSON-এ বদলান — উদ্ধৃতি-চিহ্নযুক্ত ক্ষেত্র ও হেডার সারি ঠিকভাবে ধরা হয়।" descEn="Convert CSV data to JSON — quoted fields and the header row are handled correctly." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="CSV থেকে JSON কনভার্টার" titleEn="CSV to JSON Converter" descBn="CSV তথ্যকে JSON-এ বদলান — উদ্ধৃতি-চিহ্নযুক্ত ক্ষেত্র ও হেডার সারি ঠিকভাবে ধরা হয়।" descEn="Convert CSV data to JSON — quoted fields and the header row are handled correctly." />
       <div>
         <label style={labelStyle} htmlFor="csv-input">{t({ bn: 'CSV লেখা দিন (প্রথম সারি হেডার)', en: 'Enter CSV text (first row is the header)' })}</label>
         <textarea id="csv-input" style={{ ...inputStyle, fontFamily: 'monospace' }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="name,age,city&#10;Mizan,24,Dhaka" />

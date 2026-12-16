@@ -28,7 +28,7 @@ export function LogarithmCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লগারিদম ক্যালকুলেটর" titleEn="Logarithm Calculator" descBn="যেকোনো ভিত্তিতে লগারিদম বের করুন — সাথে স্বাভাবিক লগ (ln) ও দশমিক লগও দেখাবে।" descEn="Find the logarithm to any base — with the natural log (ln) and base-10 log shown too." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লগারিদম ক্যালকুলেটর" titleEn="Logarithm Calculator" descBn="যেকোনো ভিত্তিতে লগারিদম বের করুন — সাথে স্বাভাবিক লগ (ln) ও দশমিক লগও দেখাবে।" descEn="Find the logarithm to any base — with the natural log (ln) and base-10 log shown too." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="log-value">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>

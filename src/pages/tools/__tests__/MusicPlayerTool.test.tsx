@@ -62,7 +62,7 @@ describe('MusicPlayerTool rendered HTML', () => {
     expect(html).toContain('id="music-player-volume"');
     expect(html).toContain('ভলিউম');
     expect(html).toContain('কোনো গান বাছা হয়নি');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no playlist', async () => {

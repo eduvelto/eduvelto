@@ -81,8 +81,8 @@ export function CsvRemoveDuplicatesTool() {
         runLabelEn="Remove duplicates"
         busyLabelBn="সরানো হচ্ছে…"
         busyLabelEn="Removing…"
-        noteBn="প্রথম কপিটিই থাকে, ফাইলের ক্রমে। যোগাযোগের তালিকা এই ট্যাবেই প্রসেস হয়, কোথাও আপলোড হয় না।"
-        noteEn="The first copy is kept, in the order of the file. Contact lists are processed in this tab and never uploaded."
+        noteBn="প্রথম কপিটিই থাকে, ফাইলের ক্রমে।"
+        noteEn="The first copy is kept, in the order of the file."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="csv-input">

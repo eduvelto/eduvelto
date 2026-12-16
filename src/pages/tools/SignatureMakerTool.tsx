@@ -161,8 +161,8 @@ export function SignatureMakerTool() {
 
   return (
     <ToolSection id="signature-maker-title" titleBn="স্বাক্ষর তৈরি ও পিডিএফ ই-সাইন" titleEn="Signature Maker & PDF E-Sign"
-      descBn="আঁকুন বা টাইপ করে স্বাক্ষর বানান, তারপর PDF-এ বসিয়ে ডাউনলোড করুন — সব আপনার ব্রাউজারেই।"
-      descEn="Draw or type a signature, place it on a PDF and download — all in your browser.">
+      descBn="আঁকুন বা টাইপ করে স্বাক্ষর বানান, তারপর PDF-এ বসিয়ে ডাউনলোড করুন"
+      descEn="Draw or type a signature, place it on a PDF and download">
       <p style={{ ...noteStyle, fontWeight: 700, color: 'var(--heading)' }}>
         {t({
           bn: 'সৎ সতর্কতা: এটি হাতে আঁকা ছবির স্বাক্ষর — সার্টিফায়েড বা আইনি ডিজিটাল স্বাক্ষর নয়। ব্যাংক, আদালত বা সরকারি কাজে গ্রহণযোগ্য কি না, আগে সংশ্লিষ্ট কর্তৃপক্ষকে জিজ্ঞেস করুন।',
@@ -251,7 +251,6 @@ export function SignatureMakerTool() {
           <a ref={downloadRef} href={signedUrl} download={`signed-${pdfName || 'document.pdf'}`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout: a signed PDF is a high-value take-away file (30s rewarded unlock; free download live, never a fake timer). */}
           <RewardedAdButton lang={lang} durationSeconds={30} onFreeDownload={() => downloadRef.current?.click()} />
-          <p style={noteStyle}>{t({ bn: 'আপনার PDF কোথাও আপলোড হয়নি — স্বাক্ষর আপনার ব্রাউজারেই বসানো হয়েছে।', en: 'Your PDF was never uploaded — the signature was placed in your browser.' })}</p>
         </div>
       ) : null}
     </ToolSection>

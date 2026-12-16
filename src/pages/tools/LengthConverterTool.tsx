@@ -136,8 +136,8 @@ export function LengthConverterTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: '১ মাইল = ১,৬০৯.৩৪৪ মিটার; ১ ইঞ্চি = ০.০২৫৪ মিটার; ১ ফুট = ০.৩০৪৮ মিটার। হিসাব আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।',
-          en: '1 mile = 1,609.344 metres; 1 inch = 0.0254 m; 1 foot = 0.3048 m. The maths happens in your browser — nothing is uploaded.',
+          bn: '১ মাইল = ১,৬০৯.৩৪৪ মিটার; ১ ইঞ্চি = ০.০২৫৪ মিটার; ১ ফুট = ০.৩০৪৮ মিটার।',
+          en: '1 mile = 1,609.344 metres; 1 inch = 0.0254 m; 1 foot = 0.3048 m.',
         })}
       </p>
     </ToolSection>

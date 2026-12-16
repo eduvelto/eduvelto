@@ -39,7 +39,7 @@ export function ProbabilityCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সম্ভাবনা ক্যালকুলেটর" titleEn="Probability Calculator" descBn="অনুকূল ফলাফল ÷ মোট ফলাফল থেকে সম্ভাবনা বের করুন, সাথে দুটি স্বাধীন ঘটনার AND/OR সম্ভাবনাও।" descEn="Find probability from favourable ÷ total outcomes, plus AND/OR probabilities for two independent events." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সম্ভাবনা ক্যালকুলেটর" titleEn="Probability Calculator" descBn="অনুকূল ফলাফল ÷ মোট ফলাফল থেকে সম্ভাবনা বের করুন, সাথে দুটি স্বাধীন ঘটনার AND/OR সম্ভাবনাও।" descEn="Find probability from favourable ÷ total outcomes, plus AND/OR probabilities for two independent events." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="prob-fav">{t({ bn: 'অনুকূল ফলাফলের সংখ্যা', en: 'Favourable outcomes' })}</label>

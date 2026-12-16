@@ -248,8 +248,8 @@ export function ImageCompressorTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'ছবি ছোট করে JPG/WebP-তে রূপান্তর করুন। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-          en: 'Shrink an image and convert it to JPG/WebP. The image stays on your device and is never uploaded.',
+          bn: 'ছবি ছোট করে JPG/WebP-তে রূপান্তর করুন।',
+          en: 'Shrink an image and convert it to JPG/WebP.',
         })}
       </p>
       {/* Target size (5 Dec 2026, pi7 model, owner order): always

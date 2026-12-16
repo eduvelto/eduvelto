@@ -28,7 +28,7 @@ export function PercentageChangeCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="শতকরা পরিবর্তন ক্যালকুলেটর" titleEn="Percentage Change Calculator" descBn="দুটি মানের মধ্যে শতকরা কত বৃদ্ধি বা হ্রাস হয়েছে তা বের করুন।" descEn="Find the percentage increase or decrease between two values." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="শতকরা পরিবর্তন ক্যালকুলেটর" titleEn="Percentage Change Calculator" descBn="দুটি মানের মধ্যে শতকরা কত বৃদ্ধি বা হ্রাস হয়েছে তা বের করুন।" descEn="Find the percentage increase or decrease between two values." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pc-old">{t({ bn: 'আগের মান', en: 'Old value' })}</label>

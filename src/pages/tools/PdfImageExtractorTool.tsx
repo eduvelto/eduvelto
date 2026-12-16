@@ -222,8 +222,8 @@ export function PdfImageExtractorTool() {
             inputId="pdf-img-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Or click to choose a file — at most 50 MB. The file stays on your device; nothing is uploaded."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
+            hintEn="Or click to choose a file — at most 50 MB."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

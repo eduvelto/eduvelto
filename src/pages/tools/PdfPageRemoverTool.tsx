@@ -68,7 +68,6 @@ export function PdfPageRemoverTool() {
       <div style={heroStyle}>
         <h2 id="pdf-page-remover-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা রিমুভার', en: 'PDF Page Remover' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF সংরক্ষণ করুন।', en: 'Remove unwanted pages from a PDF and save a new PDF.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div>

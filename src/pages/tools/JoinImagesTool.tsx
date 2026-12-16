@@ -101,8 +101,8 @@ export function JoinImagesTool() {
       id="join-images-title"
       titleBn="একাধিক ছবি জোড়া দিন"
       titleEn="Join multiple images"
-      descBn="২ থেকে ৬টি ছবি পাশাপাশি বা উপর-নিচে এক ফাইলে জোড়া দিন। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Join 2 to 6 images into one file, side by side or stacked. The images stay on your device and are never uploaded."
+      descBn="২ থেকে ৬টি ছবি পাশাপাশি বা উপর-নিচে এক ফাইলে জোড়া দিন।"
+      descEn="Join 2 to 6 images into one file, side by side or stacked."
     >
       <div style={gridStyle}>
         <div>

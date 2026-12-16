@@ -59,7 +59,7 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('id="img-compress-file"');
     expect(html).toContain('আউটপুট ধরন');
     expect(html).toContain('ছোট করুন');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
     // The quality slider and max-dimension input are gone (P2-1):
     // target mode starts at the best quality, no-target mode uses the
     // old defaults (0.8, 1920 px) — the lib defaults.

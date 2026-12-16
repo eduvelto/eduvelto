@@ -56,8 +56,6 @@ export function TasbihCounterTool() {
         titleEn="Tasbih Counter"
         descBn="তসবিহ ও জিকিরের সংখ্যা গুনুন — প্রতিবার ট্যাপে একটি করে বাড়ে।"
         descEn="Count tasbih and dhikr — each tap adds one to the count."
-        chipBn="শুধু আপনার ডিভাইসে সংরক্ষিত • সার্ভারে কিছু যায় না"
-        chipEn="Stored only on your device • nothing goes to a server"
       />
       <div>
         <label style={labelStyle} htmlFor="tasbih-dhikr">

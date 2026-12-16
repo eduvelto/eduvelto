@@ -87,7 +87,6 @@ export default function HealthReportPage() {
     <PageShell titleBn={h.reportTitle.bn} titleEn={h.reportTitle.en}>
       <HealthDisclaimer />
       <p>{t(h.reportIntro)}</p>
-      <p style={{ fontSize: 14, color: 'var(--ink-soft)' }}>{t(h.reportNoStorage)}</p>
       <AccuracyNote />
 
       <h2 style={{ marginTop: 24 }}>{t(h.reportPickTest)}</h2>

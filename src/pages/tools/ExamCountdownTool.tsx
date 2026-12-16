@@ -28,8 +28,8 @@ export function ExamCountdownTool() {
 
   return (
     <ToolSection id="exam-countdown-title" titleBn="পরীক্ষার কাউন্টডাউন টাইমার" titleEn="Exam Countdown Timer"
-      descBn="পরীক্ষার দিন পর্যন্ত কত দিন, ঘণ্টা ও মিনিট বাকি তা দেখুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="See how many days, hours and minutes remain until an exam. Everything is computed on your device.">
+      descBn="পরীক্ষার দিন পর্যন্ত কত দিন, ঘণ্টা ও মিনিট বাকি তা দেখুন।"
+      descEn="See how many days, hours and minutes remain until an exam.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cd-exam">{t({ bn: 'পরীক্ষার নাম', en: 'Exam name' })}</label>

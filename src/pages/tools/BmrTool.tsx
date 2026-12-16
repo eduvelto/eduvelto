@@ -79,10 +79,10 @@ export function BmrTool() {
         id="bmr-title"
         titleBn="বিএমআর ক্যালকুলেটর"
         titleEn="BMR Calculator"
-        descBn="বিশ্রাম অবস্থায় শরীর দৈনিক কত ক্যালোরি খরচ করে তা হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Calculate how many calories your body uses each day at rest. Everything is computed on your device."
-        trustBn="সূত্র: Mifflin-St Jeor, 1990 • ১০০% ব্রাউজারে"
-        trustEn="Source: Mifflin-St Jeor, 1990 • 100% in-browser"
+        descBn="বিশ্রাম অবস্থায় শরীর দৈনিক কত ক্যালোরি খরচ করে তা হিসাব করুন।"
+        descEn="Calculate how many calories your body uses each day at rest."
+        trustBn="সূত্র: Mifflin-St Jeor, 1990"
+
       />
       <div style={gridStyle}>
         <div>

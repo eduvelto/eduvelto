@@ -325,8 +325,8 @@ export default function MathDuelGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 8, color: 'var(--muted)' }}>
         {bn
-          ? 'সব অঙ্ক এখানেই তৈরি হয়। আপনার সেরা স্কোর ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।'
-          : 'Every sum is generated here. Your best score stays in your browser and is never sent anywhere.'}
+          ? 'সব অঙ্ক এখানেই তৈরি হয়।'
+          : 'Every sum is generated here.'}
       </p>
     </PageShell>
   );

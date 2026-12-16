@@ -59,7 +59,7 @@ describe('TextToPdfTool rendered HTML', () => {
     expect(html).toContain('লেখা');
     expect(html).toContain('id="text-pdf-text"');
     expect(html).toContain('পিডিএফ বানান');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('shows the font, page-size, margin, file-name and page-number controls (Alignment 1A)', async () => {

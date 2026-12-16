@@ -114,7 +114,7 @@ export function QrCodeReaderTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কিউআর কোড রিডার" titleEn="QR Code Reader" descBn="ছবি থেকে কিউআর কোড পড়ুন — ক্যামেরা চাইলে নিজে চালু করুন।" descEn="Read a QR code from a photo — turn the camera on yourself if you want it." chipBn="ক্যামেরার ছবি কোথাও আপলোড হয় না" chipEn="Camera frames are never uploaded" />
+      <ToolHero titleBn="কিউআর কোড রিডার" titleEn="QR Code Reader" descBn="ছবি থেকে কিউআর কোড পড়ুন — ক্যামেরা চাইলে নিজে চালু করুন।" descEn="Read a QR code from a photo — turn the camera on yourself if you want it." />
       <div>
         <label style={labelStyle} htmlFor="qr-file">{t({ bn: 'কিউআর কোডের ছবি', en: 'Image with a QR code' })}</label>
         <input id="qr-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />

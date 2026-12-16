@@ -144,8 +144,8 @@ export function ExpenseSplitterTool() {
         titleEn="Expense Splitter"
         descBn="মোট খরচ ও কতজন ভাগ করবেন তা দিন — জনপ্রতি কত পড়বে তা দেখুন। ভিন্ন ভাগেও ভাগ করা যায়, আর কে কত দিয়েছে লিখলে কে কাকে কত দেবে তাও বের হয়ে যাবে।"
         descEn="Enter the total expense and how many people share it — see each person's share. Split in different shares too, and enter who already paid what to see who owes whom."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

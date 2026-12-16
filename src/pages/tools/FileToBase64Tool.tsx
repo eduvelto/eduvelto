@@ -141,8 +141,8 @@ export function FileToBase64Tool() {
         runLabelEn="Encode to Base64"
         busyLabelBn="এনকোড করা হচ্ছে…"
         busyLabelEn="Encoding…"
-        noteBn="ফাইলটি আপনার কম্পিউটারেই এনকোড হয়, কোথাও আপলোড হয় না।"
-        noteEn="The file is encoded on your computer and never uploaded."
+        noteBn="ফাইলটি আপনার কম্পিউটারেই এনকোড হয়"
+        noteEn=""
         dropZone={
           <PdfBatchDropZone
             inputId="file-to-base64-file"

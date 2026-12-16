@@ -142,10 +142,9 @@ export function DeadlineTrackerTool() {
         id="deadline-tracker-title"
         titleBn="আবেদনের শেষ তারিখ ট্র্যাকার"
         titleEn="Application Deadline Tracker"
-        descBn="চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন — সবগুলোর শেষ তারিখ এক জায়গায় রাখুন। কোনটির কত দিন বাকি, কোনটি আজই শেষ, তা সাজানোভাবে দেখুন। তালিকাটি আপনার ব্রাউজারেই থাকে।"
+        descBn="চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন — সবগুলোর শেষ তারিখ এক জায়গায় রাখুন। কোনটির কত দিন বাকি, কোনটি আজই শেষ, তা সাজানোভাবে দেখুন।"
         descEn="Keep every closing date in one place — job circulars, admission forms and scholarship applications. See how many days each has left and which closes today. The list stays in your own browser."
         trustBn="চাকরি, ভর্তি ও বৃত্তির আবেদন • ব্রাউজারেই সংরক্ষিত"
-        trustEn="Jobs, admission & scholarships • Saved in your browser"
       />
       <div style={rowStyle}>
         <div>
@@ -205,8 +204,8 @@ export function DeadlineTrackerTool() {
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: 'নিয়ম: বাকি দিন = শেষ তারিখ − আজকের তারিখ। ৭ দিন বা তার কম বাকি থাকলে “শীঘ্রই শেষ” দেখায়। তালিকাটি শুধু এই ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।',
-              en: 'How it works: days left = last date − today. Seven days or fewer shows as closing soon. The list lives only in this browser and is never sent anywhere.',
+              bn: 'নিয়ম: বাকি দিন = শেষ তারিখ − আজকের তারিখ। ৭ দিন বা তার কম বাকি থাকলে “শীঘ্রই শেষ” দেখায়।',
+              en: 'How it works: days left = last date − today. Seven days or fewer shows as closing soon.',
             })}
           </p>
         </div>

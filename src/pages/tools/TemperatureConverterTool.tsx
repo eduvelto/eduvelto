@@ -141,8 +141,8 @@ export function TemperatureConverterTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: `০ °সে = ৩২ °ফা = ২৭৩.১৫ K; ১০০ °সে = ২১২ °ফা। পরম শূন্য ${ABSOLUTE_ZERO_CELSIUS} °সে — এর নিচে কোনো তাপমাত্রা হয় না। হিসাব আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।`,
-          en: `0 °C = 32 °F = 273.15 K; 100 °C = 212 °F. Absolute zero is ${ABSOLUTE_ZERO_CELSIUS} °C — nothing can be colder. The maths happens in your browser — nothing is uploaded.`,
+          bn: `০ °সে = ৩২ °ফা = ২৭৩.১৫ K; ১০০ °সে = ২১২ °ফা। পরম শূন্য ${ABSOLUTE_ZERO_CELSIUS} °সে — এর নিচে কোনো তাপমাত্রা হয় না।`,
+          en: `0 °C = 32 °F = 273.15 K; 100 °C = 212 °F. Absolute zero is ${ABSOLUTE_ZERO_CELSIUS} °C — nothing can be colder.`,
         })}
       </p>
     </ToolSection>

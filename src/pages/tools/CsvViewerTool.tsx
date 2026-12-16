@@ -82,8 +82,8 @@ export function CsvViewerTool() {
         runLabelEn="View as table"
         busyLabelBn="দেখানো হচ্ছে…"
         busyLabelEn="Viewing…"
-        noteBn="কমা, সেমিকোলন বা ট্যাব — ডিলিমিটার নিজে ধরা হয়। ডেটা এই ট্যাবেই পড়া হয়, কোথাও পাঠানো হয় না।"
-        noteEn="Comma, semicolon or tab — the delimiter is detected for you. The data is read in this tab and never uploaded."
+        noteBn="কমা, সেমিকোলন বা ট্যাব — ডিলিমিটার নিজে ধরা হয়।"
+        noteEn="Comma, semicolon or tab — the delimiter is detected for you."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="csv-input">

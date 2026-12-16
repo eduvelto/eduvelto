@@ -47,7 +47,7 @@ export function VolumeCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="আয়তন ক্যালকুলেটর" titleEn="Volume Calculator" descBn="ঘনক, আয়তঘন, সিলিন্ডার, গোলক, শঙ্কু ও পিরামিডের আয়তন বের করুন।" descEn="Find the volume of a cube, cuboid, cylinder, sphere, cone or pyramid." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="আয়তন ক্যালকুলেটর" titleEn="Volume Calculator" descBn="ঘনক, আয়তঘন, সিলিন্ডার, গোলক, শঙ্কু ও পিরামিডের আয়তন বের করুন।" descEn="Find the volume of a cube, cuboid, cylinder, sphere, cone or pyramid." />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="vol-shape">{t({ bn: 'ঘনবস্তু', en: 'Solid' })}</label>
         <select id="vol-shape" style={shortInputStyle} value={shape} onChange={(e) => setShape(e.target.value as VolumeShape)}>

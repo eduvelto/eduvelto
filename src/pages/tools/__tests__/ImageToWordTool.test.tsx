@@ -59,7 +59,7 @@ describe('ImageToWordTool rendered HTML', () => {
     expect(html).toContain('multiple');
     expect(html).toContain('Word ফাইল বানান');
     expect(html).toContain('আলাদা পাতায়');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no download link or result', async () => {

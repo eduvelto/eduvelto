@@ -210,7 +210,7 @@ export function BatchRenameTool() {
         busyLabelBn="সাজানো হচ্ছে…"
         busyLabelEn="Renaming…"
         noteBn="নতুন নামের কপিগুলো ব্রাউজারেই ZIP-এ ভরা হয় — আসল ফাইল ছোঁয়া হয় না, আপলোডও হয় না।"
-        noteEn="The renamed copies are packed in your browser. The originals are not touched or uploaded."
+        noteEn="The originals are not touched or uploaded."
         dropZone={
           <MultiFileDropZone
             inputId="batch-rename-files"

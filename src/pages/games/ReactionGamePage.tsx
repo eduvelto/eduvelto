@@ -291,8 +291,8 @@ export default function ReactionGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 8, color: 'var(--muted)' }}>
         {bn
-          ? 'মানুষের গড় রিঅ্যাকশন টাইম প্রায় ২৫০ মিলিসেকেন্ড। আপনার সেরা ফলাফল ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।'
-          : 'The average human reaction time is about 250 ms. Your best results stay in your browser and are never sent anywhere.'}
+          ? 'মানুষের গড় রিঅ্যাকশন টাইম প্রায় ২৫০ মিলিসেকেন্ড।'
+          : 'The average human reaction time is about 250 ms.'}
       </p>
     </PageShell>
   );

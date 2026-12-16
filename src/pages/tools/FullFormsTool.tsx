@@ -16,7 +16,7 @@ export function FullFormsTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পূর্ণরূপ / সংক্ষিপ্ত রূপ" titleEn="Full Forms / Abbreviations" descBn="CPU, BCS, SSC, NID-সহ ৮০টির বেশি সংক্ষিপ্ত রূপের সঠিক পূর্ণরূপ খুঁজুন।" descEn="Find the correct full form of 80+ abbreviations — CPU, BCS, SSC, NID and more." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পূর্ণরূপ / সংক্ষিপ্ত রূপ" titleEn="Full Forms / Abbreviations" descBn="CPU, BCS, SSC, NID-সহ ৮০টির বেশি সংক্ষিপ্ত রূপের সঠিক পূর্ণরূপ খুঁজুন।" descEn="Find the correct full form of 80+ abbreviations — CPU, BCS, SSC, NID and more." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ff-search">{t({ bn: 'খুঁজুন', en: 'Search' })}</label>

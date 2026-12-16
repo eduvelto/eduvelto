@@ -13,7 +13,7 @@ export function BinaryToTextConverterTool() {
   const output = useMemo(() => binaryToText(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বাইনারি থেকে টেক্সট কনভার্টার" titleEn="Binary to Text Converter" descBn="বাইনারি কোড (০ ও ১) আবার পড়ার মতো লেখায় ফেরান।" descEn="Turn binary code (0s and 1s) back into readable text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বাইনারি থেকে টেক্সট কনভার্টার" titleEn="Binary to Text Converter" descBn="বাইনারি কোড (০ ও ১) আবার পড়ার মতো লেখায় ফেরান।" descEn="Turn binary code (0s and 1s) back into readable text." />
       <div>
         <label style={labelStyle} htmlFor="btt-input">{t({ bn: 'বাইনারি কোড (৮-বিটের গ্রুপ, ফাঁকা দিয়ে আলাদা)', en: 'Binary code (8-bit groups, separated by spaces)' })}</label>
         <textarea id="btt-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="01001000 01101001" />

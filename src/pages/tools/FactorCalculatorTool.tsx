@@ -26,7 +26,7 @@ export function FactorCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="গুণনীয়ক ও মৌলিক উৎপাদক ক্যালকুলেটর" titleEn="Factor Calculator" descBn="কোনো সংখ্যার সব গুণনীয়ক ও মৌলিক উৎপাদকে বিশ্লেষণ বের করুন।" descEn="Find all factors of a number and its prime factorization." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="গুণনীয়ক ও মৌলিক উৎপাদক ক্যালকুলেটর" titleEn="Factor Calculator" descBn="কোনো সংখ্যার সব গুণনীয়ক ও মৌলিক উৎপাদকে বিশ্লেষণ বের করুন।" descEn="Find all factors of a number and its prime factorization." />
       <div>
         <label style={labelStyle} htmlFor="factor-n">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>
         <input id="factor-n" style={shortInputStyle} type="number" step="1" min="1" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="60" />

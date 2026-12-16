@@ -66,16 +66,6 @@ const heroDescStyle: CSSProperties = {
   margin: '0 0 12px',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  fontSize: 12,
-  fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
-  borderRadius: 999,
-  padding: '4px 10px',
-};
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -279,13 +269,10 @@ export function TipCalculatorTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'বিলের পরিমাণ ও টিপের হার দিন — কত টিপ দেবেন, মোট কত হবে, আর প্রত্যেকে কত দেবে বের হয়ে যাবে। সব হিসাব আপনার ডিভাইসেই হয়।',
-            en: 'Enter the bill and the tip percent — see the tip, the total, and what each person pays. Everything is computed on your device.',
+            bn: 'বিলের পরিমাণ ও টিপের হার দিন — কত টিপ দেবেন, মোট কত হবে, আর প্রত্যেকে কত দেবে বের হয়ে যাবে।',
+            en: 'Enter the bill and the tip percent — see the tip, the total, and what each person pays.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div style={gridStyle}>
         <div>

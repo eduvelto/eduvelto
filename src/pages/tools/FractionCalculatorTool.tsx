@@ -42,7 +42,7 @@ export function FractionCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ভগ্নাংশ ক্যালকুলেটর" titleEn="Fraction Calculator" descBn="দুটি ভগ্নাংশ যোগ, বিয়োগ, গুণ বা ভাগ করুন — ফলাফল সরলীকৃত আকারে ও মিশ্র ভগ্নাংশে দেখাবে।" descEn="Add, subtract, multiply or divide two fractions — the result is simplified and shown as a mixed number when needed." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ভগ্নাংশ ক্যালকুলেটর" titleEn="Fraction Calculator" descBn="দুটি ভগ্নাংশ যোগ, বিয়োগ, গুণ বা ভাগ করুন — ফলাফল সরলীকৃত আকারে ও মিশ্র ভগ্নাংশে দেখাবে।" descEn="Add, subtract, multiply or divide two fractions — the result is simplified and shown as a mixed number when needed." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         {(['add', 'sub', 'mul', 'div'] as Op[]).map((o) => (
           <button key={o} type="button" style={{ ...shortInputStyle, minHeight: 40, width: 'auto', padding: '0 16px', cursor: 'pointer', background: op === o ? 'var(--teal)' : 'var(--surface)', color: op === o ? '#fff' : 'var(--heading)', fontWeight: 600 }} onClick={() => setOp(o)}>{OP_SYMBOL[o]}</button>

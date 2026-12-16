@@ -141,8 +141,8 @@ export function RetirementSavingsTool() {
         titleEn="Retirement Savings Planner"
         descBn="বর্তমান বয়স, অবসরের বয়স, বর্তমান সঞ্চয়, মাসিক জমা ও হার দিন — অবসরে কত টাকা জমবে তা দেখুন। ভবিষ্যতের মুনাফার কোনো নিশ্চয়তা নেই; সব হিসাব আনুমানিক।"
         descEn="Enter your current age, retirement age, current savings, monthly deposit and rate — see how much you will have at retirement. No future return is guaranteed; all figures are estimates."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

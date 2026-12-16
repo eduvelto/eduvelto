@@ -46,7 +46,7 @@ export function ShoeSizeConverterTool() {
   const loadExample = () => { setGender('men'); setFrom('us'); setSize('9'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জুতার সাইজ কনভার্টার" titleEn="Shoe Size Converter" descBn="মার্কিন, ব্রিটিশ, ইউরোপীয় ও জাপানি জুতার সাইজের মধ্যে বদলান।" descEn="Convert shoe sizes between US, UK, EU and Japanese systems." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জুতার সাইজ কনভার্টার" titleEn="Shoe Size Converter" descBn="মার্কিন, ব্রিটিশ, ইউরোপীয় ও জাপানি জুতার সাইজের মধ্যে বদলান।" descEn="Convert shoe sizes between US, UK, EU and Japanese systems." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={gender === 'men' ? activeButtonStyle : buttonStyle} onClick={() => pickGender('men')}>{t({ bn: 'পুরুষ', en: "Men's" })}</button>
         <button type="button" style={gender === 'women' ? activeButtonStyle : buttonStyle} onClick={() => pickGender('women')}>{t({ bn: 'নারী', en: "Women's" })}</button>

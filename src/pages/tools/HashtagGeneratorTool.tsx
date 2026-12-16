@@ -15,7 +15,7 @@ export function HashtagGeneratorTool() {
   const allTags = tags.join(' ');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="হ্যাশট্যাগ জেনারেটর" titleEn="Hashtag Generator" descBn="কীওয়ার্ড থেকে হ্যাশট্যাগ বানান — কোনো সাইট থেকে নেওয়া হয় না।" descEn="Generate hashtags from keywords — nothing is taken from any site." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="হ্যাশট্যাগ জেনারেটর" titleEn="Hashtag Generator" descBn="কীওয়ার্ড থেকে হ্যাশট্যাগ বানান — কোনো সাইট থেকে নেওয়া হয় না।" descEn="Generate hashtags from keywords — nothing is taken from any site." />
       <div>
         <label style={labelStyle} htmlFor="tag-input">{t({ bn: 'কীওয়ার্ড (কমা বা নতুন লাইনে আলাদা)', en: 'Keywords (separated by commas or new lines)' })}</label>
         <textarea id="tag-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="bangladesh, cricket, world cup" />

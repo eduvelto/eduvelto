@@ -58,7 +58,7 @@ describe('PdfSplitterTool rendered HTML', () => {
     expect(html).toContain('id="pdf-split-file"');
     expect(html).toContain('id="pdf-split-selection"');
     expect(html).toContain('ভাগ করুন');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no download link and no result', async () => {

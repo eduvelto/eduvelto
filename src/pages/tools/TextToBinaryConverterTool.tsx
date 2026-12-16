@@ -13,7 +13,7 @@ export function TextToBinaryConverterTool() {
   const output = useMemo(() => textToBinary(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="টেক্সট থেকে বাইনারি কনভার্টার" titleEn="Text to Binary Converter" descBn="লেখাকে ০ ও ১-এর বাইনারি কোডে বদলান।" descEn="Convert text into binary code of 0s and 1s." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="টেক্সট থেকে বাইনারি কনভার্টার" titleEn="Text to Binary Converter" descBn="লেখাকে ০ ও ১-এর বাইনারি কোডে বদলান।" descEn="Convert text into binary code of 0s and 1s." />
       <div>
         <label style={labelStyle} htmlFor="ttb-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="ttb-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hi" />

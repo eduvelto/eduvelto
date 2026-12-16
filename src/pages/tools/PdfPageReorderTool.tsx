@@ -11,7 +11,7 @@ import { renderPdfThumbnails } from '../../lib/tools/pdfToJpg';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle,
 } from './toolShared';
 
 export function PdfPageReorderTool() {
@@ -88,8 +88,6 @@ export function PdfPageReorderTool() {
       <div style={heroStyle}>
         <h2 id="pdf-page-reorder-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা সাজানো', en: 'PDF Page Reorder' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতার ক্রম বদলে বা ঘুরিয়ে নতুনভাবে সাজান।', en: 'Rearrange or rotate the pages of a PDF into a new order.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="pdf-reorder-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>

@@ -130,8 +130,8 @@ export function PrayerTimesTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'তারিখ ও অবস্থান দিন — সময় আপনার ডিভাইসেই হিসাব হয়, কোনো তথ্য কোথাও পাঠানো হয় না।',
-          en: 'Enter a date and location — times are calculated on your device, no data is sent anywhere.',
+          bn: 'তারিখ ও অবস্থান দিন — নামাজের সময় দেখুন',
+          en: 'Enter a date and location to see the prayer times',
         })}
       </p>
       <div style={gridStyle}>

@@ -21,7 +21,7 @@ export function MedianModeCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="মধ্যমা ও প্রচুরক ক্যালকুলেটর" titleEn="Median & Mode Calculator" descBn="একগুচ্ছ সংখ্যার মধ্যমা (মাঝের মান) ও প্রচুরক (সবচেয়ে বেশি বার আসা মান) বের করুন।" descEn="Find the median (middle value) and mode (most frequent value) of a list of numbers." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="মধ্যমা ও প্রচুরক ক্যালকুলেটর" titleEn="Median & Mode Calculator" descBn="একগুচ্ছ সংখ্যার মধ্যমা (মাঝের মান) ও প্রচুরক (সবচেয়ে বেশি বার আসা মান) বের করুন।" descEn="Find the median (middle value) and mode (most frequent value) of a list of numbers." />
       <div>
         <label style={labelStyle} htmlFor="mm-list">{t({ bn: 'সংখ্যাগুলো', en: 'Numbers' })}</label>
         <textarea id="mm-list" style={inputStyle} value={list} onChange={(e) => setList(e.target.value)} placeholder="4, 8, 6, 5, 3, 6, 9" />

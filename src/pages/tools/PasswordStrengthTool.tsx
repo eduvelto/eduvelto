@@ -31,7 +31,7 @@ export function PasswordStrengthTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পাসওয়ার্ড শক্তি পরীক্ষক" titleEn="Password Strength Checker" descBn="পাসওয়ার্ড কতটা শক্তিশালী তা যাচাই করুন — কোথাও পাঠানো হয় না।" descEn="Check how strong a password is — it is never sent anywhere." chipBn="পাসওয়ার্ড সংরক্ষণ করা হয় না, লগ করা হয় না" chipEn="The password is never stored or logged" />
+      <ToolHero titleBn="পাসওয়ার্ড শক্তি পরীক্ষক" titleEn="Password Strength Checker" descBn="পাসওয়ার্ড কতটা শক্তিশালী তা যাচাই করুন" descEn="Check how strong a password is" chipBn="পাসওয়ার্ড সংরক্ষণ করা হয় না, লগ করা হয় না" chipEn="The password is never stored or logged" />
       <div>
         <label style={labelStyle} htmlFor="ps-input">{t({ bn: 'পাসওয়ার্ড', en: 'Password' })}</label>
         <div style={{ display: 'flex', gap: 8 }}>

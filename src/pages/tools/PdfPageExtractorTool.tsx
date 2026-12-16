@@ -61,7 +61,6 @@ export function PdfPageExtractorTool() {
       <div style={heroStyle}>
         <h2 id="pdf-page-extractor-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা এক্সট্রাক্টর', en: 'PDF Page Extractor' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF থেকে একটি বা একাধিক পাতা বেছে আলাদা PDF হিসেবে সংরক্ষণ করুন।', en: 'Pick one or more pages from a PDF and save them as a separate PDF.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <p style={sectionDescStyle}>{t({ bn: 'পাতা বাছাই করুন — যেমন "1,3-5" মানে ১, ৩, ৪ ও ৫ নম্বর পাতা।', en: 'Choose pages — e.g. "1,3-5" means pages 1, 3, 4 and 5.' })}</p>

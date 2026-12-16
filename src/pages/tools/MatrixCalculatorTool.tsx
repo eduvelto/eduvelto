@@ -53,7 +53,7 @@ export function MatrixCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ম্যাট্রিক্স ক্যালকুলেটর" titleEn="Matrix Calculator" descBn="২×২ ও ৩×৩ ম্যাট্রিক্স যোগ, বিয়োগ, গুণ করুন — নির্ণায়ক ও বিপরীত ম্যাট্রিক্সও বের করুন।" descEn="Add, subtract and multiply 2×2 and 3×3 matrices — with determinant and inverse too." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ম্যাট্রিক্স ক্যালকুলেটর" titleEn="Matrix Calculator" descBn="২×২ ও ৩×৩ ম্যাট্রিক্স যোগ, বিয়োগ, গুণ করুন — নির্ণায়ক ও বিপরীত ম্যাট্রিক্সও বের করুন।" descEn="Add, subtract and multiply 2×2 and 3×3 matrices — with determinant and inverse too." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(size === 2)} onClick={() => setSize(2)}>2×2</button>
         <button type="button" style={tabStyle(size === 3)} onClick={() => setSize(3)}>3×3</button>

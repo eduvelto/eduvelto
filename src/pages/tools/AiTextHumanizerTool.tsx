@@ -254,8 +254,8 @@ export function AiTextHumanizerTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: 'আপনার লেখা কোথাও পাঠানো হয় না — সব কাজ আপনার ডিভাইসেই হয়। গুরুত্বপূর্ণ লেখা জমা দেওয়ার আগে নিজে মিলিয়ে নিন।',
-          en: 'Your text is sent nowhere — everything happens on your device. Check the result yourself before submitting important writing.',
+          bn: 'গুরুত্বপূর্ণ লেখা জমা দেওয়ার আগে নিজে মিলিয়ে নিন।',
+          en: 'Check the result yourself before submitting important writing.',
         })}
       </p>
     </ToolSection>

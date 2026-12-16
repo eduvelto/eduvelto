@@ -264,8 +264,8 @@ export function NuCgpaTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'আগে নিজের বিশ্ববিদ্যালয় বাছুন — সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই হিসাব হবে। তারপর প্রতিটি কোর্সের গ্রেড ও ক্রেডিট দিন। সব হিসাব আপনার ডিভাইসেই হয়।',
-          en: 'First choose your university — the calculation uses that university\'s grading scale. Then enter each course grade and credit. Everything is computed on your device.',
+          bn: 'আগে নিজের বিশ্ববিদ্যালয় বাছুন — সেই বিশ্ববিদ্যালয়ের গ্রেডিং স্কেলেই হিসাব হবে। তারপর প্রতিটি কোর্সের গ্রেড ও ক্রেডিট দিন।',
+          en: 'First choose your university — the calculation uses that university\'s grading scale. Then enter each course grade and credit.',
         })}
       </p>
       <div style={{ marginBottom: 14 }}>

@@ -138,8 +138,8 @@ export function HeicToWebpTool() {
             inputId="heic-webp-file"
             labelBn="HEIC ছবি এখানে ছাড়ুন"
             labelEn="Drop your HEIC photo here"
-            hintBn="একটি .heic বা .heif ফাইল, সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই ডিকোড হয় — কোথাও আপলোড হয় না।"
-            hintEn="One .heic or .heif file, at most 10 MB. The photo is decoded on your device — nothing is uploaded."
+            hintBn="একটি.heic বা.heif ফাইল, সর্বোচ্চ ১০ MB।"
+            hintEn="One.heic or.heif file, at most 10 MB."
             accept=".heic,.heif,image/heic,image/heif"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={

@@ -49,7 +49,7 @@ export function Base64EncoderDecoderTool() {
   }, [input, mode, variant]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বেস৬৪ এনকোডার ও ডিকোডার" titleEn="Base64 Encoder & Decoder" descBn="লেখাকে Base64-এ এনকোড করুন বা Base64 থেকে ডিকোড করুন।" descEn="Encode text to Base64 or decode Base64 back to text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বেস৬৪ এনকোডার ও ডিকোডার" titleEn="Base64 Encoder & Decoder" descBn="লেখাকে Base64-এ এনকোড করুন বা Base64 থেকে ডিকোড করুন।" descEn="Encode text to Base64 or decode Base64 back to text." />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }} role="group" aria-label={t({ bn: 'ধরন', en: 'Mode' })}>
         <button type="button" style={mode === 'encode' ? activeButtonStyle : buttonStyle} aria-pressed={mode === 'encode'} onClick={() => setMode('encode')}>{t({ bn: 'এনকোড', en: 'Encode' })}</button>
         <button type="button" style={mode === 'decode' ? activeButtonStyle : buttonStyle} aria-pressed={mode === 'decode'} onClick={() => setMode('decode')}>{t({ bn: 'ডিকোড', en: 'Decode' })}</button>

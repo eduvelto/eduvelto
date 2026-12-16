@@ -121,8 +121,8 @@ export function CompoundInterestTool() {
         titleEn="Compound Interest Calculator"
         descBn="শুরুর টাকা, মাসিক জমা, হার ও মেয়াদ দিন — চক্রবৃদ্ধি সুদে বিনিয়োগ কত বাড়বে তা দেখুন। ভবিষ্যতের মুনাফার কোনো নিশ্চয়তা নেই; সব হিসাব আনুমানিক।"
         descEn="Enter the starting amount, monthly deposit, rate and term — see how an investment grows with compound interest. No future return is guaranteed; all figures are estimates."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

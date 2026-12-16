@@ -78,8 +78,8 @@ export function CsvColumnExtractorTool() {
         runLabelEn="Extract columns"
         busyLabelBn="নেওয়া হচ্ছে…"
         busyLabelEn="Extracting…"
-        noteBn="ডিলিমিটার নিজে ধরা হয়। কিছুই ব্রাউজারের বাইরে যায় না।"
-        noteEn="The delimiter is detected for you. Nothing leaves your browser."
+        noteBn="ডিলিমিটার নিজে ধরা হয়।"
+        noteEn="The delimiter is detected for you."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="csv-input">

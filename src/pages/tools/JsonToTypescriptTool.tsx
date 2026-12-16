@@ -73,8 +73,8 @@ export function JsonToTypescriptTool() {
         runLabelEn="Generate interfaces"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Generating…"
-        noteBn="আসল ডেটাসহ উত্তর ব্রাউজারেই থাকে — কোথাও আপলোড হয় না।"
-        noteEn="Responses with real data stay in your browser."
+        noteBn=""
+        noteEn=""
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="json-input">

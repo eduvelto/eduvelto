@@ -38,7 +38,7 @@ export function CtrCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সিটিআর (CTR) ক্যালকুলেটর" titleEn="CTR Calculator" descBn="বিজ্ঞাপন বা পোস্ট কতজন দেখে কতজন ক্লিক করল, শতকরা হারে দেখুন।" descEn="See what percentage of people who saw your ad or post clicked on it." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সিটিআর (CTR) ক্যালকুলেটর" titleEn="CTR Calculator" descBn="বিজ্ঞাপন বা পোস্ট কতজন দেখে কতজন ক্লিক করল, শতকরা হারে দেখুন।" descEn="See what percentage of people who saw your ad or post clicked on it." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ctr-clicks">{t({ bn: 'ক্লিকের সংখ্যা', en: 'Number of clicks' })}</label>

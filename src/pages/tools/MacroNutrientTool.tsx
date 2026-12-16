@@ -106,10 +106,10 @@ export function MacroNutrientTool() {
         id="macro-title"
         titleBn="ম্যাক্রো নিউট্রিয়েন্ট ক্যালকুলেটর"
         titleEn="Macro Nutrient Calculator"
-        descBn="প্রোটিন, কার্বোহাইড্রেট ও ফ্যাটের দৈনিক পরিমাণ হিসাব করুন। প্রথমে আপনার TDEE বের হয়, তারপর লক্ষ্য অনুযায়ী ভাগ হয়। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Calculate daily protein, carbohydrate and fat amounts. Your TDEE is worked out first, then split by your goal. Everything is computed on your device."
-        trustBn="প্রোটিন/কার্ব ৪ kcal/g, ফ্যাট ৯ kcal/g • ১০০% ব্রাউজারে"
-        trustEn="Protein/carbs 4 kcal/g, fat 9 kcal/g • 100% in-browser"
+        descBn="প্রোটিন, কার্বোহাইড্রেট ও ফ্যাটের দৈনিক পরিমাণ হিসাব করুন। প্রথমে আপনার TDEE বের হয়, তারপর লক্ষ্য অনুযায়ী ভাগ হয়।"
+        descEn="Calculate daily protein, carbohydrate and fat amounts. Your TDEE is worked out first, then split by your goal."
+        trustBn="প্রোটিন/কার্ব ৪ kcal/g, ফ্যাট ৯ kcal/g"
+
       />
       <div style={gridStyle}>
         <div>

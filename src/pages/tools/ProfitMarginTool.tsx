@@ -61,7 +61,7 @@ export function ProfitMarginTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লাভের মার্জিন ক্যালকুলেটর" titleEn="Profit Margin Calculator" descBn="ক্রয়মূল্য ও বিক্রয়মূল্য থেকে লাভ, মার্জিন ও মার্কআপ বের করুন — উল্টো হিসাবও আছে।" descEn="Find profit, margin and markup from cost and selling price — with reverse modes too." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লাভের মার্জিন ক্যালকুলেটর" titleEn="Profit Margin Calculator" descBn="ক্রয়মূল্য ও বিক্রয়মূল্য থেকে লাভ, মার্জিন ও মার্কআপ বের করুন — উল্টো হিসাবও আছে।" descEn="Find profit, margin and markup from cost and selling price — with reverse modes too." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'cost-selling')} onClick={() => setMode('cost-selling')}>{t({ bn: 'ক্রয় + বিক্রয়', en: 'Cost + selling' })}</button>
         <button type="button" style={tabStyle(mode === 'cost-margin')} onClick={() => setMode('cost-margin')}>{t({ bn: 'ক্রয় + মার্জিন%', en: 'Cost + margin%' })}</button>

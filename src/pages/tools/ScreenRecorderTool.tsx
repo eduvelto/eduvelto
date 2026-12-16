@@ -148,8 +148,8 @@ export function ScreenRecorderTool() {
 
   return (
     <ToolSection id="screen-recorder-title" titleBn="স্ক্রিন ও ভয়েস রেকর্ডার" titleEn="Screen & Voice Recorder"
-      descBn="ব্রাউজারেই স্ক্রিন বা কণ্ঠ রেকর্ড করুন, দেখে নিন, .webm ডাউনলোড করুন। কোথাও আপলোড হয় না।"
-      descEn="Record your screen or voice right in the browser, preview it, download .webm. Nothing is uploaded anywhere.">
+      descBn="দেখে নিন.webm ডাউনলোড করুন।"
+      descEn="Record your screen or voice right in the browser, preview it, download.webm.">
       {supported && !supported.screen ? (
         <p style={errorStyle}>{t({ bn: 'এই ব্রাউজারে স্ক্রিন রেকর্ডিং সমর্থিত নয় (getDisplayMedia নেই)। শুধু ভয়েস রেকর্ডিং ব্যবহার করতে পারবেন।', en: 'Screen recording is not supported in this browser (no getDisplayMedia). Voice-only recording is still available.' })}</p>
       ) : null}
@@ -198,7 +198,6 @@ export function ScreenRecorderTool() {
             {/* Ads rollout: a .webm take-away file is a high-value download (30s rewarded unlock; free download live, never a fake timer). */}
             <RewardedAdButton lang={lang} durationSeconds={30} onFreeDownload={() => downloadRef.current?.click()} />
           </div>
-          <p style={noteStyle}>{t({ bn: 'রেকর্ডিং শুধু আপনার ব্রাউজারেই আছে — এটি কোনো সার্ভারে পাঠানো হয়নি।', en: 'The recording exists only in your browser — it was never sent to any server.' })}</p>
         </div>
       ) : null}
       <p style={noteStyle}>{t({ bn: 'সীমা: ফাইল .webm আকারে নামে (ব্রাউজারের ফরম্যাট); সিস্টেম শব্দ পাওয়া ব্রাউজার ও অপারেটিং সিস্টেমের উপর নির্ভর করে।', en: 'Limits: the file downloads as .webm (the browser format); whether system sound is captured depends on the browser and operating system.' })}</p>

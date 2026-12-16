@@ -352,8 +352,8 @@ export default function Game2048Page() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 8, color: 'var(--muted)' }}>
         {bn
-          ? 'সেরা স্কোর আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।'
-          : 'Your best score stays in your browser and is never sent anywhere.'}
+          ? ''
+          : ''}
       </p>
     </PageShell>
   );

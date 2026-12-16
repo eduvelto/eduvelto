@@ -125,10 +125,10 @@ export function MortgageTool() {
         titleId="mortgage-title"
         titleBn="মর্টগেজ ও হোম লোন ক্যালকুলেটর"
         titleEn="Mortgage & Home Loan Calculator"
-        descBn="বাড়ির দাম, ডাউন পেমেন্ট, সুদের হার ও মেয়াদ দিন — মাসিক কিস্তি (EMI) ও মোট সুদ বের হয়ে যাবে। সব হিসাব আনুমানিক, আপনার ডিভাইসেই হয়।"
-        descEn="Enter the home price, down payment, interest rate and term — see the monthly instalment (EMI) and total interest. All figures are estimates, computed on your device."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+        descBn="বাড়ির দাম, ডাউন পেমেন্ট, সুদের হার ও মেয়াদ দিন — মাসিক কিস্তি (EMI) ও মোট সুদ বের হয়ে যাবে। সব হিসাব আনুমানিক"
+        descEn="Enter the home price, down payment, interest rate and term — see the monthly instalment (EMI) and total interest. All figures are estimates."
+
+
       />
       <div style={gridStyle}>
         <div>

@@ -48,7 +48,7 @@ export function EnergyConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('kilowatthour'); setTo('joule'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="শক্তি কনভার্টার" titleEn="Energy Converter" descBn="জুল, কিলোওয়াট-ঘণ্টা, ক্যালরি ও BTU-এর মধ্যে শক্তির একক বদলান।" descEn="Convert energy between joules, kilowatt-hours, calories and BTU." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="শক্তি কনভার্টার" titleEn="Energy Converter" descBn="জুল, কিলোওয়াট-ঘণ্টা, ক্যালরি ও BTU-এর মধ্যে শক্তির একক বদলান।" descEn="Convert energy between joules, kilowatt-hours, calories and BTU." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="energy-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

@@ -35,7 +35,7 @@ export function NumberToWordsConverterTool() {
   const bn = useMemo(() => (parsed === null ? '' : numberToBanglaWords(parsed)), [parsed]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সংখ্যা থেকে শব্দ কনভার্টার" titleEn="Number to Words Converter" descBn="সংখ্যাকে ইংরেজি ও বাংলা শব্দে লিখুন, যেমন টাকার অঙ্ক।" descEn="Write a number out in English and Bangla words, for example an amount in taka." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সংখ্যা থেকে শব্দ কনভার্টার" titleEn="Number to Words Converter" descBn="সংখ্যাকে ইংরেজি ও বাংলা শব্দে লিখুন, যেমন টাকার অঙ্ক।" descEn="Write a number out in English and Bangla words, for example an amount in taka." />
       <div>
         <label style={labelStyle} htmlFor="nw-input">{t({ bn: 'সংখ্যা লিখুন', en: 'Enter a number' })}</label>
         <input id="nw-input" style={shortInputStyle} inputMode="decimal" value={raw} onChange={(e) => setRaw(e.target.value)} placeholder="123456" />

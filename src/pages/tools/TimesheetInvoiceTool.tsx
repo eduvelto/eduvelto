@@ -120,7 +120,7 @@ export function TimesheetInvoiceTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="টাইমশিট ইনভয়েস" titleEn="Timesheet Invoice" descBn="সময়ের এন্ট্রির তালিকা থেকে PDF ইনভয়েস বানান — প্রতিটি এন্ট্রি তারিখ, ঘণ্টা আর বিবরণসহ, ঘণ্টাপ্রতি হার, কর আর মোট দিতে হবে এমন অঙ্কসহ। ব্রাউজারেই চলে।" descEn="Turn a list of time entries into a PDF invoice. Paste each entry as date, hours and description, set your hourly rate, and it adds up the hours, prices every line, applies tax and shows the total due. It runs in your browser." />
+      <ToolHero titleBn="টাইমশিট ইনভয়েস" titleEn="Timesheet Invoice" descBn="সময়ের এন্ট্রির তালিকা থেকে PDF ইনভয়েস বানান — প্রতিটি এন্ট্রি তারিখ, ঘণ্টা আর বিবরণসহ, ঘণ্টাপ্রতি হার, কর আর মোট দিতে হবে এমন অঙ্কসহ।" descEn="Turn a list of time entries into a PDF invoice. Paste each entry as date, hours and description, set your hourly rate, and it adds up the hours, prices every line, applies tax and shows the total due." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

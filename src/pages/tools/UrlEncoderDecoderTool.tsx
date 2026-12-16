@@ -70,7 +70,7 @@ export function UrlEncoderDecoderTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ইউআরএল এনকোডার ও ডিকোডার" titleEn="URL Encoder & Decoder" descBn="URL এনকোড করুন, ডিকোড করুন ও UTM প্যারামিটার যোগ করুন।" descEn="Encode or decode a URL and add UTM parameters." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ইউআরএল এনকোডার ও ডিকোডার" titleEn="URL Encoder & Decoder" descBn="URL এনকোড করুন, ডিকোড করুন ও UTM প্যারামিটার যোগ করুন।" descEn="Encode or decode a URL and add UTM parameters." />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }} role="group" aria-label={t({ bn: 'ধরন', en: 'Mode' })}>
         <button type="button" style={mode === 'encode' ? activeButtonStyle : buttonStyle} aria-pressed={mode === 'encode'} onClick={() => setMode('encode')}>{t({ bn: 'এনকোড', en: 'Encode' })}</button>
         <button type="button" style={mode === 'decode' ? activeButtonStyle : buttonStyle} aria-pressed={mode === 'decode'} onClick={() => setMode('decode')}>{t({ bn: 'ডিকোড', en: 'Decode' })}</button>

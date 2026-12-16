@@ -47,7 +47,7 @@ export function AutoLoanCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="গাড়ির ঋণ ক্যালকুলেটর" titleEn="Auto Loan Calculator" descBn="গাড়ির দাম, ডাউন পেমেন্ট, সুদ ও মেয়াদ থেকে মাসিক কিস্তি ও মোট সুদ দেখুন।" descEn="Work out the monthly payment and total interest for a car loan." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="গাড়ির ঋণ ক্যালকুলেটর" titleEn="Auto Loan Calculator" descBn="গাড়ির দাম, ডাউন পেমেন্ট, সুদ ও মেয়াদ থেকে মাসিক কিস্তি ও মোট সুদ দেখুন।" descEn="Work out the monthly payment and total interest for a car loan." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="al-price">{t({ bn: 'গাড়ির দাম (টাকা)', en: 'Car price (taka)' })}</label>

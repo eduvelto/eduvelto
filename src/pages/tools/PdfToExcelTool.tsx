@@ -90,7 +90,6 @@ export function PdfToExcelTool() {
       <div style={heroStyle}>
         <h2 id="pdf-to-excel-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে এক্সেল', en: 'PDF to Excel' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'পিডিএফের টেবিল ও লেখা Excel (.xlsx) ফাইলে রূপান্তর করুন — প্রতিটি পাতা আলাদা শিট, সংখ্যা সংখ্যাই থাকে।', en: 'Convert a PDF’s tables and text into an Excel (.xlsx) file — one sheet per page, and numbers stay numbers.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>PDF.js (Mozilla) • SheetJS</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
       </div>

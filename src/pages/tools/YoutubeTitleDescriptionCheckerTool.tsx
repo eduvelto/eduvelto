@@ -15,7 +15,7 @@ export function YoutubeTitleDescriptionCheckerTool() {
   const result = useMemo(() => checkYoutubeTitleDescription(title, description), [title, description]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ইউটিউব শিরোনাম ও বিবরণ অক্ষর পরীক্ষক" titleEn="YouTube Title & Description Checker" descBn="শিরোনাম ও বিবরণ ইউটিউবের অক্ষরসীমার মধ্যে আছে কি না দেখুন।" descEn="Check whether your title and description fit YouTube's character limits." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ইউটিউব শিরোনাম ও বিবরণ অক্ষর পরীক্ষক" titleEn="YouTube Title & Description Checker" descBn="শিরোনাম ও বিবরণ ইউটিউবের অক্ষরসীমার মধ্যে আছে কি না দেখুন।" descEn="Check whether your title and description fit YouTube's character limits." />
       <div>
         <label style={labelStyle} htmlFor="yt-title">{t({ bn: 'ভিডিওর শিরোনাম', en: 'Video title' })}</label>
         <input id="yt-title" style={shortInputStyle} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="My video title" />

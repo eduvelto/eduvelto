@@ -36,7 +36,7 @@ export function WeekNumberCalculatorTool() {
   const loadExample = () => setDate('2026-01-01');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সপ্তাহ নম্বর ক্যালকুলেটর" titleEn="Week Number Calculator" descBn="যেকোনো তারিখ বছরের কত নম্বর সপ্তাহে পড়ে (ISO সপ্তাহ) তা বের করুন।" descEn="Find which ISO week of the year any date falls in." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সপ্তাহ নম্বর ক্যালকুলেটর" titleEn="Week Number Calculator" descBn="যেকোনো তারিখ বছরের কত নম্বর সপ্তাহে পড়ে (ISO সপ্তাহ) তা বের করুন।" descEn="Find which ISO week of the year any date falls in." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="week-date">{t({ bn: 'তারিখ', en: 'Date' })}</label>

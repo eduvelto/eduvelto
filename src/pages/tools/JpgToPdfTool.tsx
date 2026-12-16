@@ -87,7 +87,6 @@ export function JpgToPdfTool() {
       <div style={heroStyle}>
         <h2 id="jpg-to-pdf-title" style={heroTitleStyle}>{t({ bn: 'জেপিজি থেকে পিডিএফ', en: 'JPG to PDF' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'JPG ছবি থেকে PDF ফাইল তৈরি করুন।', en: 'Create a PDF file from JPG images.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'প্রতিটি ছবি ১০ MB পর্যন্ত', en: 'Each image up to 10 MB' })}</span>
       </div>
       <div>

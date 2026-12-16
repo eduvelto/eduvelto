@@ -65,7 +65,7 @@ describe('ImageResizerTool rendered HTML', () => {
     expect(html).toContain('id="img-resize-height"');
     expect(html).toContain('value="300"');
     expect(html).toContain('আকার বদলান');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
   });
 
   it('empty state shows no download link, preview or result', async () => {

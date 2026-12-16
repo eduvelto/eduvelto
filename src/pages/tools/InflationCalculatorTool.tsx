@@ -51,7 +51,7 @@ export function InflationCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="মুদ্রাস্ফীতি ক্যালকুলেটর" titleEn="Inflation Calculator" descBn="মুদ্রাস্ফীতির পর টাকার মূল্য ভবিষ্যতে কত হবে বা অতীতে কত ছিল তা দেখুন।" descEn="See what money will be worth in the future — or was worth in the past — after inflation." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="মুদ্রাস্ফীতি ক্যালকুলেটর" titleEn="Inflation Calculator" descBn="মুদ্রাস্ফীতির পর টাকার মূল্য ভবিষ্যতে কত হবে বা অতীতে কত ছিল তা দেখুন।" descEn="See what money will be worth in the future — or was worth in the past — after inflation." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(direction === 'future')} onClick={() => setDirection('future')}>{t({ bn: 'ভবিষ্যতের মূল্য', en: 'Future value' })}</button>
         <button type="button" style={tabStyle(direction === 'past')} onClick={() => setDirection('past')}>{t({ bn: 'অতীতের মূল্য', en: 'Past value' })}</button>

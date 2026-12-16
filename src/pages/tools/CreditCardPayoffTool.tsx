@@ -116,8 +116,8 @@ export function CreditCardPayoffTool() {
         titleEn="Credit Card Payoff Calculator"
         descBn="বকেয়া, APR ও মাসিক পরিশোধ দিন — কত মাসে কার্ড শোধ হবে ও কত সুদ দিতে হবে তা দেখুন। শুধু ন্যূনতম পরিমাণ দিলে সুদ অনেক বেড়ে যায়। সব হিসাব আনুমানিক।"
         descEn="Enter the balance, APR and monthly payment — see how many months it takes to clear the card and how much interest it costs. Paying only the minimum makes the interest much bigger. All figures are estimates."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

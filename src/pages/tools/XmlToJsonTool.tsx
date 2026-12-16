@@ -72,8 +72,8 @@ export function XmlToJsonTool() {
         runLabelEn="Convert to JSON"
         busyLabelBn="বদলানো হচ্ছে…"
         busyLabelEn="Converting…"
-        noteBn="JSON লেখার সঙ্গে সঙ্গে আপডেট হয়। ভাঙা XML আন্দাজে নয়, পার্সারের বার্তাসহ বাতিল হয়। কিছুই আপলোড হয় না।"
-        noteEn="It updates as you type. Badly formed XML is rejected with the parser's message instead of being guessed at. Nothing is uploaded."
+        noteBn="JSON লেখার সঙ্গে সঙ্গে আপডেট হয়। ভাঙা XML আন্দাজে নয়, পার্সারের বার্তাসহ বাতিল হয়।"
+        noteEn="It updates as you type. Badly formed XML is rejected with the parser's message instead of being guessed at."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="xml-input">

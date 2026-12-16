@@ -105,8 +105,8 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'পুরনো বিজয় ফন্টের বাংলা লেখা ইউনিকোডে — বা ইউনিকোড বাংলা বিজয়ে — রূপান্তর করুন। সব কাজ আপনার ডিভাইসেই হয়।',
-          en: 'Convert old Bijoy-font Bangla text to Unicode — or Unicode Bangla to Bijoy. Everything happens on your device.',
+          bn: 'পুরনো বিজয় ফন্টের বাংলা লেখা ইউনিকোডে — বা ইউনিকোড বাংলা বিজয়ে — রূপান্তর করুন।',
+          en: 'Convert old Bijoy-font Bangla text to Unicode — or Unicode Bangla to Bijoy.',
         })}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }} role="group" aria-label={t({ bn: 'রূপান্তরের দিক', en: 'Conversion direction' })}>

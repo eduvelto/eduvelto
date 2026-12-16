@@ -64,8 +64,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `BMI কি চিকিৎসকের পরামর্শের বদলে ব্যবহার করা যায়?`, a: `না, BMI শুধু একটি সাধারণ নির্দেশিকা। স্বাস্থ্য নিয়ে কোনো সিদ্ধান্ত নেওয়ার আগে চিকিৎসকের সঙ্গে কথা বলুন।` },
         { q: `উচ্চতা কি সেন্টিমিটারেই দিতে হবে?`, a: `না — সেমি, ফুট বা মিটার বেছে নিন; ফুট বাছলে ফুট ও ইঞ্চি আলাদা ঘরে লিখুন।` },
         { q: `লক্ষ্য BMI-এর ঘরটি কী কাজে লাগে?`, a: `আপনি যে BMI-তে পৌঁছাতে চান সেটি লিখলে টুলটি বলে দেয় আপনার উচ্চতায় সেই BMI-র জন্য কত কেজি ওজন দরকার।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়। ওজন বা উচ্চতার কোনো তথ্য সার্ভারে পাঠানো হয় না।` },
-      ],
+        ],
     },
     en:     {
       title: `BMI Calculator`,
@@ -82,8 +81,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can BMI replace a doctor's advice?`, a: `No, BMI is only a general guide. Talk to a doctor before making any health decision based on it.` },
         { q: `Must height be entered in centimetres?`, a: `No — pick cm, feet or metres; with feet, enter feet and inches in the two boxes.` },
         { q: `What is the target BMI box for?`, a: `Enter the BMI you want to reach, and the tool shows the weight you would need at your height.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser, and your weight and height are never sent to a server.` },
-      ],
+        ],
     },
   },
   'bmr-calculator': {
@@ -165,7 +163,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'word-counter': {
     bn:     {
       title: `শব্দ গণনা`,
-      intro: `শব্দ গণনা টুলটি আপনার লেখার শব্দ, অক্ষর, বাক্য, অনুচ্ছেদ ও লাইনের সংখ্যা গুনে দেয়। একই সঙ্গে পড়তে কত সময় লাগবে তার একটি অনুমান দেয়। রচনা, অ্যাসাইনমেন্ট বা যেকোনো লেখার দৈর্ঘ্য মাপতে এটি কাজে লাগে। সব গণনা আপনার ব্রাউজারেই হয়।`,
+      intro: `শব্দ গণনা টুলটি আপনার লেখার শব্দ, অক্ষর, বাক্য, অনুচ্ছেদ ও লাইনের সংখ্যা গুনে দেয়। একই সঙ্গে পড়তে কত সময় লাগবে তার একটি অনুমান দেয়। রচনা, অ্যাসাইনমেন্ট বা যেকোনো লেখার দৈর্ঘ্য মাপতে এটি কাজে লাগে।`,
       howTo: [
         `লেখার ঘরে আপনার লেখা টাইপ করুন বা পেস্ট করুন।`,
         `গণনা নিজে থেকেই হালনাগাদ হয়, কোনো বোতাম চাপতে হবে না।`,
@@ -178,12 +176,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাংলা লেখা কি গোনা যায়?`, a: `হ্যাঁ, শব্দ গোনা হয় ফাঁকা জায়গা দিয়ে ভাগ করে, তাই বাংলা ও ইংরেজি একইভাবে গোনা হয়।` },
         { q: `সংখ্যাও কি শব্দ হিসেবে গোনা হয়?`, a: `হ্যাঁ, ফাঁকা জায়গা দিয়ে আলাদা করা যেকোনো টুকরো একটি শব্দ হিসেবে গোনা হয়, সংখ্যাসহ।` },
         { q: `পড়ার সময় কি একদম ঠিক?`, a: `না, এটি একটি অনুমান মাত্র। ধরা হয় একজন পাঠক মিনিটে প্রায় ২০০ শব্দ পড়েন।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব গণনা আপনার ব্রাউজারেই হয়। আপনার লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en:     {
       title: `Word Counter`,
-      intro: `The Word Counter counts the words, characters, sentences, paragraphs and lines in your text. It also estimates how long the text takes to read. It is useful for essays, assignments or any writing, and all counting happens in your browser.`,
+      intro: `The Word Counter counts the words, characters, sentences, paragraphs and lines in your text. It also estimates how long the text takes to read. It is useful for essays, assignments or any writing`,
       howTo: [
         `Type or paste your text in the text box.`,
         `The counts update on their own; no button to press.`,
@@ -196,8 +193,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can it count Bangla text?`, a: `Yes. Words are counted by splitting on whitespace, so Bangla and English count the same way.` },
         { q: `Do numbers count as words?`, a: `Yes, any piece separated by whitespace counts as one word, including numbers.` },
         { q: `Is the reading time exact?`, a: `No, it is only an estimate, assuming about 200 words per minute.` },
-        { q: `Is my text sent anywhere?`, a: `No, all counting happens in your browser. Your text is never uploaded or stored anywhere.` },
-      ],
+        ],
     },
   },
   'compound-interest-calculator': {
@@ -455,7 +451,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'prayer-times': {
     bn:     {
       title: `নামাজের সময়`,
-      intro: `এই টুল আপনার অবস্থান ও তারিখ থেকে পাঁচ ওয়াক্ত নামাজের সময় হিসাব করে—ফজর, যোহর, আসর, মাগরিব ও ইশা, সঙ্গে সূর্যোদয়। হিসাব আপনার ডিভাইসেই হয়; কোনো ইন্টারনেট বা তথ্য পাঠানোর দরকার নেই।`,
+      intro: `এই টুল আপনার অবস্থান ও তারিখ থেকে পাঁচ ওয়াক্ত নামাজের সময় হিসাব করে—ফজর, যোহর, আসর, মাগরিব ও ইশা, সঙ্গে সূর্যোদয়।; কোনো ইন্টারনেট বা তথ্য পাঠানোর দরকার নেই।`,
       howTo: [
         `তারিখ বসান; আজকের তারিখ আগে থেকেই দেওয়া থাকে।`,
         `অক্ষাংশ (latitude) লিখুন—ঢাকার জন্য ২৩.৮১০৩।`,
@@ -466,14 +462,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `ঢাকা, ২৬ নভেম্বর ২০২৬ (অক্ষাংশ ২৩.৮১, দ্রাঘিমাংশ ৯০.৪১, UTC+৬): ফজর প্রায় ০৫:০১, সূর্যোদয় ০৬:২০, যোহর ১১:৪৭, আসর ১৪:৫০, মাগরিব ১৭:১১, ইশা ১৮:২৬–১৮:৩০। প্রকাশিত সময়সূচির সঙ্গে কয়েক মিনিটের পার্থক্য হতে পারে।`,
       faq: [
         { q: `হিসাবের সময় কি মসজিদের সময়সূচির সঙ্গে পুরোপুরি মিলবে?`, a: `সাধারণত কয়েক মিনিটের মধ্যে মিলবে, তবে পদ্ধতিভেদে পার্থক্য হতে পারে। নামাজের জন্য স্থানীয় সময়সূচি মিলিয়ে নিন।` },
-        { q: `ইন্টারনেট ছাড়া কি কাজ করে?`, a: `হ্যাঁ। হিসাব আপনার ডিভাইসেই হয়, কোনো তথ্য কোথাও পাঠানো হয় না।` },
+        { q: `ইন্টারনেট ছাড়া কি কাজ করে?`, a: `হ্যাঁ।` },
         { q: `অন্য শহরের সময় কীভাবে পাব?`, a: `সেই শহরের অক্ষাংশ, দ্রাঘিমাংশ ও সময় অঞ্চল বসালেই হবে।` },
         { q: `আসরের হিসাব কোন মতে হয়?`, a: `ডিফল্ট ছায়া-গুণক ১, অর্থাৎ শাফেয়ী মত অনুযায়ী।` },
       ],
     },
     en:     {
       title: `Prayer Times`,
-      intro: `This tool calculates the five daily prayer times — Fajr, Dhuhr, Asr, Maghrib and Isha — plus sunrise, from your location and date. The calculation happens on your own device; no internet connection or data transfer is needed.`,
+      intro: `This tool calculates the five daily prayer times — Fajr, Dhuhr, Asr, Maghrib and Isha — plus sunrise, from your location and date.`,
       howTo: [
         `Enter the date; today's date is already filled in.`,
         `Enter the latitude — for Dhaka, 23.8103.`,
@@ -484,7 +480,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Dhaka, 26 November 2026 (latitude 23.81, longitude 90.41, UTC+6): Fajr about 05:01, Sunrise 06:20, Dhuhr 11:47, Asr 14:50, Maghrib 17:11, Isha 18:26–18:30. Published timetables may differ by a few minutes.`,
       faq: [
         { q: `Will the times match my mosque's timetable exactly?`, a: `Usually within a few minutes, but methods can differ slightly. Check the local timetable before prayer.` },
-        { q: `Does it work without the internet?`, a: `Yes. The calculation happens on your device, and no data is sent anywhere.` },
+        { q: `Does it work without the internet?`, a: `Yes` },
         { q: `How do I get times for another city?`, a: `Just enter that city's latitude, longitude and time zone.` },
         { q: `Which school of thought is used for Asr?`, a: `The default shadow factor is 1, which follows the Shafi'i view.` },
       ],
@@ -531,7 +527,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-splitter': {
     bn:     {
       title: `পিডিএফ স্প্লিটার`,
-      intro: `একটি পিডিএফ থেকে দরকারি পাতাগুলো আলাদা করে নতুন পিডিএফ বানান। বড় নথি থেকে শুধু যে পাতাগুলো লাগবে সেগুলো নিতে এটি কাজে আসে। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।`,
+      intro: `একটি পিডিএফ থেকে দরকারি পাতাগুলো আলাদা করে নতুন পিডিএফ বানান। বড় নথি থেকে শুধু যে পাতাগুলো লাগবে সেগুলো নিতে এটি কাজে আসে।`,
       howTo: [
         `আপনার পিডিএফ ফাইলটি বাছুন — টুলটি মোট কত পাতা আছে তা দেখাবে।`,
         `পাতা বাছাইয়ের ঘরে লিখুন, যেমন 1,3-5 — মানে ১, ৩, ৪ ও ৫ নম্বর পাতা।`,
@@ -542,14 +538,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `ধরুন একটি পিডিএফে ১০টি পাতা আছে আর আপনার দরকার পাতা ১, ৩, ৪ ও ৫। ঘরে লিখুন 1,3-5 — পাবেন মোট ৪ পাতার একটি নতুন পিডিএফ, যার পাতাগুলো হবে মূল ফাইলের ১, ৩, ৪ ও ৫ নম্বর পাতা।`,
       faq: [
         { q: `পাতা বাছাই কেমন করে লিখব?`, a: `একক পাতা কমা দিয়ে লিখুন, যেমন 1,7, আর পরপর পাতা ড্যাশ দিয়ে, যেমন 3-5। একসঙ্গে লিখতে পারেন: 1,3-5।` },
-        { q: `ফাইল কি সার্ভারে আপলোড হয়?`, a: `না। ফাইল আপনার ব্রাউজারেই ভাগ করা হয়, কোথাও আপলোড হয় না।` },
         { q: `ফাইলের সর্বোচ্চ আকার কত?`, a: `এই টুলের কোডে ফাইলের আকারের কোনো সীমা লেখা নেই — শুধু .pdf ফাইল চলবে। খুব বড় ফাইল ব্রাউজারে ধীরে চলতে পারে।` },
         { q: `নষ্ট বা পিডিএফ নয় এমন ফাইল দিলে কী হবে?`, a: `টুলটি ভুল দেখাবে — ফাইলটি পিডিএফ হিসেবে পড়া যায়নি। সঠিক .pdf ফাইল বেছে আবার চেষ্টা করুন।` },
       ],
     },
     en:     {
       title: `PDF Splitter`,
-      intro: `Extract the pages you need from a PDF into a new PDF — useful when only a few pages of a large document are needed. The file stays on your device and is never uploaded.`,
+      intro: `Extract the pages you need from a PDF into a new PDF — useful when only a few pages of a large document are needed.`,
       howTo: [
         `Choose your PDF file — the tool shows how many pages it has.`,
         `Type the page selection, e.g. 1,3-5, meaning pages 1, 3, 4 and 5.`,
@@ -560,7 +555,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Suppose a PDF has 10 pages and you need pages 1, 3, 4 and 5. Type 1,3-5 to get a new PDF of 4 pages, made from those pages of the original file.`,
       faq: [
         { q: `How do I write the page selection?`, a: `Write single pages with commas, e.g. 1,7, and consecutive pages with a dash, e.g. 3-5. You can mix them: 1,3-5.` },
-        { q: `Is the file uploaded to a server?`, a: `No. The file is split in your browser and is never uploaded.` },
         { q: `What is the maximum file size?`, a: `No size limit is stated in this tool's code — only .pdf files work. Very large files may run slowly.` },
         { q: `What if the file is corrupt or not a PDF?`, a: `The tool shows an error — the file could not be read as a PDF. Choose a .pdf file and try again.` },
       ],
@@ -569,7 +563,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'image-to-pdf': {
     bn:     {
       title: `ছবি থেকে পিডিএফ`,
-      intro: `এক বা একাধিক ছবি থেকে পিডিএফ ফাইল তৈরি করুন। ছবি তোলা নোট, সার্টিফিকেট বা ফরমের ছবি একসঙ্গে একটি পিডিএফে পাঠাতে এটি কাজে আসে। সবকিছু আপনার ডিভাইসেই প্রক্রিয়া হয়, কোথাও আপলোড হয় না।`,
+      intro: `এক বা একাধিক ছবি থেকে পিডিএফ ফাইল তৈরি করুন। ছবি তোলা নোট, সার্টিফিকেট বা ফরমের ছবি একসঙ্গে একটি পিডিএফে পাঠাতে এটি কাজে আসে। `,
       howTo: [
         `ছবিগুলো বাছুন — একসঙ্গে একাধিক ছবি বাছা যায়।`,
         `তীর চিহ্ন দিয়ে ছবির ক্রম সাজান; প্রতিটি ছবি পিডিএফের এক পাতা হবে।`,
@@ -581,13 +575,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `কোন ছবির ফরম্যাট চলে?`, a: `JPG, PNG ও WebP চলে। অন্য ফরম্যাটের ছবি JPEG-এ বদলে নেওয়া হয়, তাই বেশিরভাগ ছবিই কাজ করবে।` },
         { q: `এক ছবির সর্বোচ্চ আকার কত?`, a: `প্রতিটি ছবি ১০ MB-এর মধ্যে হতে হবে। এর বেশি হলে ছোট করে নিন, তারপর বাছুন।` },
-        { q: `ছবিগুলো কি সার্ভারে আপলোড হয়?`, a: `না। সবকিছু আপনার ডিভাইসেই প্রক্রিয়া হয়, ছবি কোথাও পাঠানো হয় না।` },
         { q: `৫টির বেশি ছবি হলে কী হয়?`, a: `৫টির বেশি ছবি হলে ডাউনলোড বিনামূল্যে পেতে একটি ছোট বিজ্ঞাপন দেখতে হয় — তারপর ডাউনলোড বোতামটি কাজ করে।` },
       ],
     },
     en:     {
       title: `Image to PDF`,
-      intro: `Turn one or more images into a PDF file. It is handy for sending photographed notes, certificates or forms together as a single PDF. Everything is processed on your device and nothing is uploaded.`,
+      intro: `Turn one or more images into a PDF file. It is handy for sending photographed notes, certificates or forms together as a single PDF.`,
       howTo: [
         `Choose your images — you can pick several at once.`,
         `Use the arrows to order the images; each image becomes one PDF page.`,
@@ -599,7 +592,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Which image formats work?`, a: `JPG, PNG and WebP work. Other formats are converted to JPEG first, so most images will work.` },
         { q: `What is the maximum size of one image?`, a: `Each image must be within 10 MB. If one is bigger, shrink it first, then choose it.` },
-        { q: `Are my images uploaded to a server?`, a: `No. Everything is processed on your device, and no image is sent anywhere.` },
         { q: `What if I add more than 5 images?`, a: `With more than 5 images, the free download asks you to watch a short ad first — then the download button works.` },
       ],
     },
@@ -683,7 +675,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-to-jpg': {
     bn:     {
       title: `পিডিএফ থেকে জেপিজি`,
-      intro: `এই টুলটি পিডিএফ ফাইলের প্রতিটি পাতাকে জেপিজি ছবিতে রূপান্তর করে দেয়। ফাইলটি আপনার ডিভাইসেই প্রক্রিয়া হয়, কোথাও আপলোড করা হয় না। ছবি শেয়ার করা, প্রিন্ট করা বা অন্য কাজে ব্যবহার করা সহজ হয়।`,
+      intro: `এই টুলটি পিডিএফ ফাইলের প্রতিটি পাতাকে জেপিজি ছবিতে রূপান্তর করে দেয়। ছবি শেয়ার করা, প্রিন্ট করা বা অন্য কাজে ব্যবহার করা সহজ হয়।`,
       howTo: [
         `পিডিএফ ফাইলের ঘরে আপনার .pdf ফাইলটি বেছে নিন।`,
         `ছবির মানের বোতাম থেকে ১×, ১.৫×, ২× বা ৩× বেছে নিন।`,
@@ -694,14 +686,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৩ পাতার একটি পিডিএফ ২× (১৪৪ DPI) ও ৯০% কোয়ালিটিতে রূপান্তর করলে ৩টি JPG ছবি তৈরি হয় — report-p1.jpg, report-p2.jpg ও report-p3.jpg। প্রতিটি ছবি আলাদাভাবে ডাউনলোড করা যায়।`,
       faq: [
         { q: `পাসওয়ার্ড দেওয়া পিডিএফ কি রূপান্তর করা যায়?`, a: `না, পাসওয়ার্ড দেওয়া পিডিএফ রূপান্তর করা যায় না। আগে পাসওয়ার্ড সরিয়ে নিন, তারপর ফাইলটি বাছুন।` },
-        { q: `ফাইলটি কি সার্ভারে আপলোড হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। পিডিএফ ফাইলটি আপনার ডিভাইস ছাড়ে না।` },
         { q: `৫০ পাতার বেশি পিডিএফ হলে কী করব?`, a: `একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করা যায়। বড় পিডিএফ ছোট ভাগে ভাগ করে নিন, তারপর আলাদাভাবে রূপান্তর করুন।` },
         { q: `কোন DPI বেছে নেব?`, a: `সাধারণ ব্যবহারের জন্য ১.৫× (১০৮ DPI) যথেষ্ট। প্রিন্ট বা বড় ছবির জন্য ২× বা ৩× বেছে নিন, তবে ফাইলের আকার বড় হবে।` },
       ],
     },
     en:     {
       title: `PDF to JPG`,
-      intro: `This tool turns every page of a PDF file into a JPG image. The file is processed on your device and is never uploaded anywhere. The images are easy to share, print or use elsewhere.`,
+      intro: `This tool turns every page of a PDF file into a JPG image. The images are easy to share, print or use elsewhere.`,
       howTo: [
         `Choose your .pdf file in the PDF file box.`,
         `Pick an image quality button: 1×, 1.5×, 2× or 3×.`,
@@ -712,7 +703,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: converting a 3-page PDF at 2× (144 DPI) and 90% quality makes 3 JPG images — report-p1.jpg, report-p2.jpg and report-p3.jpg. Each image can be downloaded separately.`,
       faq: [
         { q: `Can I convert a password-protected PDF?`, a: `No, password-protected PDFs cannot be converted. Remove the password first, then choose the file.` },
-        { q: `Is my file uploaded to a server?`, a: `No, everything happens in your browser. The PDF never leaves your device.` },
         { q: `What if my PDF has more than 50 pages?`, a: `At most 50 pages can be converted at once. Split a larger PDF into smaller parts first.` },
         { q: `Which DPI should I choose?`, a: `For everyday use, 1.5× (108 DPI) is enough. For printing or larger images choose 2× or 3×, but the files will be bigger.` },
       ],
@@ -721,7 +711,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-to-word': {
     bn:     {
       title: `পিডিএফ থেকে ওয়ার্ড`,
-      intro: `এই টুলটি পিডিএফ ফাইলের লেখা পড়ে একটি সম্পাদনাযোগ্য Word (.docx) ফাইল বানিয়ে দেয়। ফাইলটি আপনার ডিভাইসেই প্রক্রিয়া হয়, কোথাও আপলোড করা হয় না। সবচেয়ে বড় সুবিধা — বাংলা ও ইংরেজি ফন্ট আপনি নিজে বেছে নিতে পারেন, যাতে Word ফাইলটি আপনার পছন্দের ফন্টেই খোলে।`,
+      intro: `এই টুলটি পিডিএফ ফাইলের লেখা পড়ে একটি সম্পাদনাযোগ্য Word (.docx) ফাইল বানিয়ে দেয়। সবচেয়ে বড় সুবিধা — বাংলা ও ইংরেজি ফন্ট আপনি নিজে বেছে নিতে পারেন, যাতে Word ফাইলটি আপনার পছন্দের ফন্টেই খোলে।`,
       howTo: [
         `পিডিএফ ফাইলের ঘরে আপনার .pdf ফাইলটি বেছে নিন — পাতা ও অক্ষরের সংখ্যা দেখা যাবে।`,
         `বাংলা ফন্টের তালিকা থেকে একটি ফন্ট বেছে নিন (Noto Sans Bengali, SolaimanLipi, Siyam Rupali, SutonnyMJ, Nikosh বা Kalpurush)।`,
@@ -731,7 +721,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: শুধু .pdf ফাইল চলবে; ফাইল সর্বোচ্চ ১০ MB, একবারে সর্বোচ্চ ৫০ পাতা। বাংলা লেখা বাংলা ফন্টে আর ইংরেজি লেখা ইংরেজি ফন্টে বসে; মেশানো লাইনে প্রতিটি অংশ নিজের ফন্টেই থাকে। SutonnyMJ বাছলে বাংলা লেখা বিজয় কোডে রূপান্তর করে দেওয়া হয়, কারণ SutonnyMJ একটি বিজয় ফন্ট। জটিল লেআউট, টেবিল ও ছবি হুবহু রূপান্তর হয় না; লেখার বিষয়বস্তু ঠিক থাকে। SutonnyMJ-তে কোনো অক্ষরের বিজয় রূপ না থাকলে সেই অংশ SolaimanLipi ফন্টে ইউনিকোড হিসেবে রাখা হয়।`,
       example: `উদাহরণ: ২ পাতার একটি পিডিএফে বাংলা অনুচ্ছেদ ও ইংরেজি লাইন আছে। বাংলা ফন্ট SolaimanLipi ও ইংরেজি ফন্ট Times New Roman বেছে রূপান্তর করলে report.docx ফাইলে বাংলা অংশ SolaimanLipi-তে আর ইংরেজি অংশ Times New Roman-এ থাকে — Word-এ খুলে সরাসরি সম্পাদনা করা যায়।`,
       faq: [
-        { q: `ফাইলটি কি সার্ভারে আপলোড হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। পিডিএফ ফাইলটি আপনার ডিভাইস ছাড়ে না।` },
         { q: `আমার Word-এ বাছা ফন্ট না থাকলে কী হবে?`, a: `ফাইলে ফন্টের নাম লেখা থাকে; আপনার Word-এ সেই ফন্ট না থাকলে Word নিজে থেকে অন্য একটি ফন্টে দেখাবে। লেখা হারাবে না, শুধু চেহারা বদলাবে।` },
         { q: `স্ক্যান করা পিডিএফ কি রূপান্তর করা যায়?`, a: `না, স্ক্যান করা বা ছবির পিডিএফে পড়ার মতো লেখা থাকে না, তাই রূপান্তর করা যায় না। এমন ফাইল বাছলে পরিষ্কার সতর্কবার্তা দেখানো হয়, খালি ফাইল দেওয়া হয় না।` },
         { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `রূপান্তর সম্পূর্ণ বিনামূল্যে। ডাউনলোডের আগে ৩০ সেকেন্ডের একটি বিজ্ঞাপন দেখাতে হয়। তবে AdSense এখনো review-এ আছে বলে এখন বিজ্ঞাপন আসে না, তাই ডাউনলোড এখন বিনামূল্যে হচ্ছে। ডাউনলোডের আগের প্রিভিউতে “Eduvelto” ওয়াটারমার্ক থাকে, আর ডাউনলোড করা ফাইলে কোনো ওয়াটারমার্ক থাকে না।` },
@@ -739,7 +728,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en:     {
       title: `PDF to Word`,
-      intro: `This tool reads the text of a PDF file and makes an editable Word (.docx) file from it. The file is processed on your device and is never uploaded anywhere. The biggest benefit — you choose the Bangla and English fonts yourself, so the Word file opens in the fonts you prefer.`,
+      intro: `This tool reads the text of a PDF file and makes an editable Word (.docx) file from it. The biggest benefit — you choose the Bangla and English fonts yourself, so the Word file opens in the fonts you prefer.`,
       howTo: [
         `Choose your .pdf file in the PDF file box — the page and character counts will appear.`,
         `Pick a Bangla font from the list (Noto Sans Bengali, SolaimanLipi, Siyam Rupali, SutonnyMJ, Nikosh or Kalpurush).`,
@@ -749,7 +738,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rules: only .pdf files work; a file may be at most 10 MB, and at most 50 pages at a time. Bangla text is set in the Bangla font and English text in the English font; in a mixed line each part keeps its own font. If SutonnyMJ is picked, Bangla text is converted to Bijoy encoding, because SutonnyMJ is a Bijoy font. Complex layouts, tables and images do not convert exactly; the text content is preserved. If a character has no Bijoy form under SutonnyMJ, that part is kept in Unicode with the SolaimanLipi font.`,
       example: `Example: a 2-page PDF has a Bangla paragraph and English lines. Picking SolaimanLipi for Bangla and Times New Roman for English produces report.docx, where the Bangla parts are in SolaimanLipi and the English parts in Times New Roman — ready to edit in Word.`,
       faq: [
-        { q: `Is my file uploaded to a server?`, a: `No, everything happens in your browser. The PDF never leaves your device.` },
         { q: `What if my Word does not have the font I picked?`, a: `The font name is stored in the file; if your Word does not have that font, Word will show another font instead. No text is lost, only the look changes.` },
         { q: `Can I convert a scanned PDF?`, a: `No, a scanned or image PDF has no readable text, so it cannot be converted. Choosing such a file shows a clear warning instead of an empty file.` },
         { q: `Do I have to watch an ad to download?`, a: `Conversion is completely free. A 30-second ad plays before the download. But AdSense is still in review, so no ad can load yet and the download is free for now. The preview before download carries an “Eduvelto” watermark; the downloaded file has no watermark.` },
@@ -837,7 +825,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-compressor': {
     bn: {
       title: `পিডিএফ কম্প্রেসর`,
-      intro: `পিডিএফ কম্প্রেসর আপনার PDF ফাইলের আকার ছোট করে, যাতে সেটি ইমেইল, হোয়াটসঅ্যাপ বা অনলাইন ফরমে পাঠানো সহজ হয়। ফাইলের ভেতরের লেখা, ছবি ও পাতার ক্রম একই থাকে — শুধু অপ্রয়োজনীয় জায়গা কমানো হয়। সব কাজ আপনার ব্রাউজারেই হয়; ফাইল কোথাও আপলোড হয় না।`,
+      intro: `পিডিএফ কম্প্রেসর আপনার PDF ফাইলের আকার ছোট করে, যাতে সেটি ইমেইল, হোয়াটসঅ্যাপ বা অনলাইন ফরমে পাঠানো সহজ হয়। ফাইলের ভেতরের লেখা, ছবি ও পাতার ক্রম একই থাকে — শুধু অপ্রয়োজনীয় জায়গা কমানো হয়।`,
       howTo: [
         `PDF ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
         `টুলটি নিজে থেকেই ফাইলটি আবার সংরক্ষণ করে আকার কমায়।`,
@@ -850,13 +838,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ফাইলের লেখা বা ছবি কি নষ্ট হবে?`, a: `না, পাতা, লেখা ও ছবি একই থাকে। শুধু ফাইলের ভেতরের সংরক্ষণের গঠন বদলে আকার কমানো হয়।` },
         { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ১০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
-        { q: `আমার ফাইল কি সার্ভারে পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ফাইল কখনো আপলোড বা সংরক্ষণ করা হয় না।` },
         { q: `আকার না কমলে কী করব?`, a: `কিছু PDF আগেই ভালোভাবে সংকুচিত থাকে, তখন সাশ্রয় প্রায় শূন্য হয়। তেমন ফাইলে শক্তিশালী (Strong) লেভেল বা কম ছবির মান দিয়ে আবার চেষ্টা করুন, বা পাতা কমিয়ে নিন। "কাস্টম সাইজ"-এ লক্ষ্য আকার দিলে টুলটি মান ধাপে ধাপে কমিয়ে চেষ্টা করে — না পারলে জানিয়ে দেয়।` },
       ],
     },
     en: {
       title: `PDF Compressor`,
-      intro: `The PDF Compressor makes a PDF file smaller so it is easier to send by email, WhatsApp or an online form. The text, images and page order stay the same — only wasted space is removed. Everything happens in your browser; the file is never uploaded anywhere.`,
+      intro: `The PDF Compressor makes a PDF file smaller so it is easier to send by email, WhatsApp or an online form. The text, images and page order stay the same — only wasted space is removed.`,
       howTo: [
         `Choose a PDF file (at most 10 MB).`,
         `The tool re-saves the file itself to make it smaller.`,
@@ -869,7 +856,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Will the text or images be damaged?`, a: `No. Pages, text and images stay the same; only the file's internal storage is rewritten to save space.` },
         { q: `How large a file can I use?`, a: `At most 10 MB. A larger file shows an error.` },
-        { q: `Is my file sent to a server?`, a: `No. Everything happens in your browser, and the file is never uploaded or stored.` },
         { q: `What if the size does not fall?`, a: `Some PDFs are already well compressed, so the saving can be near zero. For those, lower the image quality first or remove pages you do not need.` },
       ],
     },
@@ -953,7 +939,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'text-to-pdf': {
     bn: {
       title: `লেখা থেকে পিডিএফ`,
-      intro: `এই টুল দিয়ে সাধারণ লেখা থেকে A4 আকারের PDF বানানো যায়। নোট, আবেদনপত্রের খসড়া বা ছোট নথি ছাপতে বা পাঠাতে এটি কাজে লাগে। লেখাটি আপনার ব্রাউজারেই PDF হয়; কিছু কোথাও পাঠানো হয় না।`,
+      intro: `এই টুল দিয়ে সাধারণ লেখা থেকে A4 আকারের PDF বানানো যায়। নোট, আবেদনপত্রের খসড়া বা ছোট নথি ছাপতে বা পাঠাতে এটি কাজে লাগে।`,
       howTo: [
         `লেখার ঘরে আপনার লেখা টাইপ করুন বা পেস্ট করুন।`,
         `চাইলে শিরোনাম ও অক্ষরের আকার বদলে নিন।`,
@@ -966,12 +952,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাংলা লেখা কি PDF হবে?`, a: `না — বাংলা অক্ষর "?" হয়ে যায়, কারণ এই টুলটি শুধু লাতিন অক্ষর সমর্থন করে। বাংলা নথির জন্য অন্য পদ্ধতি ব্যবহার করুন।` },
         { q: `পাতার আকার কি বদলানো যায়?`, a: `না, পাতা সবসময় A4 হয়। শুধু অক্ষরের আকার ও শিরোনাম বদলানো যায়।` },
         { q: `অনেক লম্বা লেখা কি দেওয়া যাবে?`, a: `হ্যাঁ, লম্বা লেখা নিজে থেকেই একাধিক পাতায় ভাগ হয়ে যায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কখনো আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Text to PDF`,
-      intro: `This tool turns plain text into an A4 PDF file. It is handy for printing or sending notes, a draft application or a short document. The text becomes a PDF in your browser; nothing is sent anywhere.`,
+      intro: `This tool turns plain text into an A4 PDF file. It is handy for printing or sending notes, a draft application or a short document.`,
       howTo: [
         `Type or paste your text in the text box.`,
         `Optionally, change the title and font size.`,
@@ -984,8 +969,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I make a PDF from Bangla text?`, a: `No — Bangla characters become "?", because this tool only supports Latin characters. Use another method for a Bangla document.` },
         { q: `Can I change the page size?`, a: `No, pages are always A4. Only the font size and title can be changed.` },
         { q: `Can I use a very long text?`, a: `Yes. A long text flows onto extra pages on its own.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'pdf-password-protector': {
@@ -1004,8 +988,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `পাসওয়ার্ড ভুলে গেলে কী হবে?`, a: `ফাইলটি আর খোলা যাবে না। এই টুল দিয়ে ভুলে যাওয়া পাসওয়ার্ড ফেরত পাওয়া যায় না, তাই পাসওয়ার্ড নিরাপদে লিখে রাখুন।` },
         { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ১০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
         { q: `পাসওয়ার্ড কতটা শক্তিশালী?`, a: `AES-256 এনক্রিপশন ব্যবহার করা হয়। তবু ছোট বা সহজ পাসওয়ার্ড (যেমন 1234) সহজে অনুমান করা যায় — লম্বা পাসওয়ার্ড ব্যবহার করুন।` },
-        { q: `আমার ফাইল বা পাসওয়ার্ড কি কোথাও পাঠানো হয়?`, a: `না, এনক্রিপশন আপনার ব্রাউজারেই হয়। ফাইল বা পাসওয়ার্ড কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PDF Password Protector`,
@@ -1022,8 +1005,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if I forget the password?`, a: `The file cannot be opened again. A forgotten password cannot be recovered with this tool, so store it safely.` },
         { q: `How large a file can I use?`, a: `At most 10 MB. A larger file shows an error.` },
         { q: `How strong is the password protection?`, a: `It uses AES-256 encryption. But a short or easy password (like 1234) is easy to guess — use a longer password.` },
-        { q: `Are my file or password sent anywhere?`, a: `No. The encryption happens in your browser, and neither the file nor the password is ever uploaded.` },
-      ],
+        ],
     },
   },
   'pdf-page-remover': {
@@ -1069,7 +1051,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'image-compressor': {
     bn: {
       title: `ছবি কম্প্রেসর`,
-      intro: `ছবি কম্প্রেসর আপনার ছবির ফাইলের আকার ছোট করে, যাতে সেটি অনলাইন ফরম, ইমেইল বা হোয়াটসঅ্যাপে পাঠানো সহজ হয়। ছবির প্রস্থ ও উচ্চতা একই থাকে — শুধু সংরক্ষণের মান কমিয়ে আকার কমানো হয়। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `ছবি কম্প্রেসর আপনার ছবির ফাইলের আকার ছোট করে, যাতে সেটি অনলাইন ফরম, ইমেইল বা হোয়াটসঅ্যাপে পাঠানো সহজ হয়। ছবির প্রস্থ ও উচ্চতা একই থাকে — শুধু সংরক্ষণের মান কমিয়ে আকার কমানো হয়।`,
       howTo: [
         `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `মানের স্লাইডার ঠিক করুন — কম মান মানে ছোট ফাইল।`,
@@ -1082,12 +1064,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ছবির আকার (প্রস্থ-উচ্চতা) কি বদলাবে?`, a: `না, প্রস্থ ও উচ্চতা একই থাকে। শুধু ফাইলের আকার কমে। আকার বদলাতে Image Resizer ব্যবহার করুন।` },
         { q: `PNG ছবি কি ছোট করা যাবে?`, a: `যাবে, তবে PNG-তে মানের স্লাইডার কাজ করে না। PNG ছোট করতে JPG বা WebP-তে বদলে নিন।` },
         { q: `কতটা মান রাখা ভালো?`, a: `সাধারণ ব্যবহারে ০.৮ ভালো। অনলাইন ফরমের জন্য ০.৬–০.৭ যথেষ্ট হতে পারে।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Compressor`,
-      intro: `The Image Compressor makes an image file smaller so it is easier to send through an online form, email or WhatsApp. The width and height stay the same — only the saved quality is lowered. Everything happens in your browser.`,
+      intro: `The Image Compressor makes an image file smaller so it is easier to send through an online form, email or WhatsApp. The width and height stay the same — only the saved quality is lowered.`,
       howTo: [
         `Choose an image (at most 10 MB).`,
         `Set the quality slider — lower quality means a smaller file.`,
@@ -1100,14 +1081,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the image dimensions change?`, a: `No, the width and height stay the same. Only the file size falls. Use the Image Resizer to change dimensions.` },
         { q: `Can PNG images be compressed?`, a: `Yes, but the quality slider does not apply to PNG. Convert to JPG or WebP to shrink a PNG further.` },
         { q: `What quality should I keep?`, a: `0.8 is good for general use. For online forms, 0.6–0.7 is often enough.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-resizer': {
     bn: {
       title: `ছবির আকার বদলানো`,
-      intro: `এই টুল দিয়ে ছবির প্রস্থ ও উচ্চতা পিক্সেলে বদলানো যায়। চাকরির আবেদনের ছবি ও স্বাক্ষরের নির্ধারিত আকার এখানে আগে থেকে দেওয়া আছে — বোতাম চাপলেই সেই আকার বসে যায়। ছবি আপনার ব্রাউজারেই প্রক্রিয়া হয়।`,
+      intro: `এই টুল দিয়ে ছবির প্রস্থ ও উচ্চতা পিক্সেলে বদলানো যায়। চাকরির আবেদনের ছবি ও স্বাক্ষরের নির্ধারিত আকার এখানে আগে থেকে দেওয়া আছে — বোতাম চাপলেই সেই আকার বসে যায়।`,
       howTo: [
         `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `চাইলে প্রিসেট বোতাম বেছে নিন, বা নিজে প্রস্থ ও উচ্চতা লিখুন।`,
@@ -1125,7 +1105,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Image Resizer`,
-      intro: `This tool changes an image's width and height in pixels. The fixed sizes for job-application photos and signatures are preset — one tap sets them. The image is processed in your browser.`,
+      intro: `This tool changes an image's width and height in pixels. The fixed sizes for job-application photos and signatures are preset — one tap sets them.`,
       howTo: [
         `Choose an image (at most 10 MB).`,
         `Pick a preset button, or type your own width and height.`,
@@ -1145,7 +1125,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'image-cropper': {
     bn: {
       title: `ছবি কাটা`,
-      intro: `এই টুল দিয়ে ছবির অপ্রয়োজনীয় অংশ কেটে শুধু দরকারি অংশ রাখা যায়। স্লাইডার দিয়ে কাটার জায়গা ঠিক করুন, প্রিভিউ দেখুন, তারপর নতুন ছবি ডাউনলোড করুন। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `এই টুল দিয়ে ছবির অপ্রয়োজনীয় অংশ কেটে শুধু দরকারি অংশ রাখা যায়। স্লাইডার দিয়ে কাটার জায়গা ঠিক করুন, প্রিভিউ দেখুন, তারপর নতুন ছবি ডাউনলোড করুন।`,
       howTo: [
         `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `স্লাইডার দিয়ে কাটতে চাওয়া অংশের অবস্থান ও আকার ঠিক করুন।`,
@@ -1158,12 +1138,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কাটার পর কি আগের ছবি ফিরে পাব?`, a: `না, ডাউনলোড করা ছবিতে শুধু কাটা অংশই থাকে। মূল ছবি আলাদাভাবে সংরক্ষণ করে রাখুন।` },
         { q: `কাটা অংশ কি বর্গাকার হতে হবে?`, a: `না, প্রস্থ ও উচ্চতা আলাদাভাবে ঠিক করা যায়। বর্গাকার চাইলে দুটি সমান রাখুন।` },
         { q: `ছবি ঘোরানো কি এখানে যাবে?`, a: `না, ঘোরাতে Image Rotate & Flip টুলটি ব্যবহার করুন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Cropper`,
-      intro: `This tool cuts away the unwanted parts of an image and keeps only the part you need. Set the crop area with sliders, check the preview, then download the cropped image. Everything happens in your browser.`,
+      intro: `This tool cuts away the unwanted parts of an image and keeps only the part you need. Set the crop area with sliders, check the preview, then download the cropped image.`,
       howTo: [
         `Choose an image (at most 10 MB).`,
         `Use the sliders to set the crop area's position and size.`,
@@ -1176,14 +1155,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I get the original image back after cropping?`, a: `No, the downloaded image has only the cropped part. Keep a copy of the original separately.` },
         { q: `Must the crop be square?`, a: `No, width and height are set separately. Set them equal for a square crop.` },
         { q: `Can I rotate the image here?`, a: `No. Use the Image Rotate & Flip tool to rotate.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'jpg-to-png': {
     bn: {
       title: `জেপিজি থেকে পিএনজি`,
-      intro: `এই টুল দিয়ে JPG ছবিকে PNG ছবিতে বদলানো যায়। PNG ফরম্যাট স্বচ্ছ পটভূমি সমর্থন করে এবং লেখা বা লোগোর ধারালো রেখা ভালো রাখে। বদলানো ছবি আপনার ব্রাউজারেই তৈরি হয়।`,
+      intro: `এই টুল দিয়ে JPG ছবিকে PNG ছবিতে বদলানো যায়। PNG ফরম্যাট স্বচ্ছ পটভূমি সমর্থন করে এবং লেখা বা লোগোর ধারালো রেখা ভালো রাখে।`,
       howTo: [
         `JPG ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `টুলটি নিজে থেকেই PNG-তে বদলে দেয়।`,
@@ -1196,12 +1174,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `PNG করলে ছবির মান কি বাড়বে?`, a: `না, JPG-তে যা হারিয়েছে তা ফিরে আসে না। PNG শুধু আর মান কমতে দেয় না।` },
         { q: `স্বচ্ছ পটভূমি কি পাব?`, a: `না, JPG-তে স্বচ্ছতা থাকে না, তাই বদলানো PNG-তেও সাদা পটভূমিই থাকে।` },
         { q: `ফাইল বড় হলে কী করব?`, a: `PNG দরকার না হলে JPG-তেই রাখুন। PNG ছোট করতে Image Compressor ব্যবহার করুন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `JPG to PNG`,
-      intro: `This tool converts a JPG image into a PNG image. PNG supports transparent backgrounds and keeps sharp lines in text and logos. The converted image is made in your browser.`,
+      intro: `This tool converts a JPG image into a PNG image. PNG supports transparent backgrounds and keeps sharp lines in text and logos.`,
       howTo: [
         `Choose a JPG image (at most 10 MB).`,
         `The tool converts it to PNG on its own.`,
@@ -1214,8 +1191,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the quality improve as PNG?`, a: `No. Detail already lost in the JPG does not come back. PNG only stops further quality loss.` },
         { q: `Will I get a transparent background?`, a: `No. JPG has no transparency, so the converted PNG keeps a solid background.` },
         { q: `What if the file gets too big?`, a: `Keep it as JPG if PNG is not needed. To shrink a PNG, use the Image Compressor.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'png-to-jpg': {
@@ -1234,8 +1210,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `স্বচ্ছ পটভূমি কি থাকবে?`, a: `না, JPG স্বচ্ছতা সমর্থন করে না। স্বচ্ছ অংশ সাদা হয়ে যাবে। স্বচ্ছতা দরকার হলে PNG-তেই রাখুন।` },
         { q: `কত মান রাখা ভালো?`, a: `সাধারণ ব্যবহারে ০.৮ ভালো। ফরমে পাঠাতে ০.৬–০.৭ যথেষ্ট হতে পারে।` },
         { q: `ছবির মান কি কমবে?`, a: `সামান্য কমতে পারে, কারণ JPG লসি ফরম্যাট। ০.৮ বা তার বেশি মানে চোখে পার্থক্য ধরা পড়ে না।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PNG to JPG`,
@@ -1252,8 +1227,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the transparent background stay?`, a: `No, JPG does not support transparency. Transparent parts become white. Keep the PNG if you need transparency.` },
         { q: `What quality should I keep?`, a: `0.8 is good for general use. For forms, 0.6–0.7 is often enough.` },
         { q: `Will the quality fall?`, a: `Slightly, because JPG is lossy. At 0.8 or above, the difference is hard to see.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'webp-converter': {
@@ -1272,8 +1246,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `WebP কি JPG-এর চেয়ে ভালো?`, a: `একই চেহারায় ফাইল ছোট হয়, তাই ওয়েবসাইটের জন্য ভালো। তবে সব জায়গায় WebP চলে না — ফরমে JPG চাইলে JPG-তেই দিন।` },
         { q: `WebP কি স্বচ্ছতা রাখে?`, a: `হ্যাঁ, WebP স্বচ্ছ পটভূমি সমর্থন করে, PNG-এর মতো।` },
         { q: `পুরোনো ফোনে কি WebP খুলবে?`, a: `নতুন ফোন ও ব্রাউজারে খুলবে। খুব পুরোনো সফটওয়্যারে না খুললে JPG-তে বদলে নিন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `WebP Converter`,
@@ -1290,14 +1263,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is WebP better than JPG?`, a: `The file is smaller at the same look, so it is better for websites. But WebP does not work everywhere — use JPG where a form asks for it.` },
         { q: `Does WebP keep transparency?`, a: `Yes, WebP supports a transparent background, like PNG.` },
         { q: `Will WebP open on an old phone?`, a: `It opens in new phones and browsers. If very old software cannot open it, convert back to JPG.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'heic-to-jpg': {
     bn: {
       title: `এইচইআইসি থেকে জেপিজি`,
-      intro: `আইফোনের ছবি অনেক সময় HEIC ফরম্যাটে থাকে, যা অনেক ওয়েবসাইট, ফরম ও পুরোনো সফটওয়্যার খুলতে পারে না। এই টুল HEIC ছবিকে সাধারণ JPG-তে বদলে দেয়, যাতে সব জায়গায় চলে। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `আইফোনের ছবি অনেক সময় HEIC ফরম্যাটে থাকে, যা অনেক ওয়েবসাইট, ফরম ও পুরোনো সফটওয়্যার খুলতে পারে না। এই টুল HEIC ছবিকে সাধারণ JPG-তে বদলে দেয়, যাতে সব জায়গায় চলে।`,
       howTo: [
         `HEIC ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `JPG মানের স্লাইডার ঠিক করুন (৫০% থেকে ১০০%)।`,
@@ -1310,12 +1282,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `HEIC কী?`, a: `অ্যাপলের ছবির ফরম্যাট। ফাইল ছোট রাখে, কিন্তু অনেক ওয়েবসাইট ও ফরম এটি চিনতে পারে না। তাই JPG-তে বদলে নিতে হয়।` },
         { q: `লাইভ ছবির ভিডিও অংশ কি থাকবে?`, a: `না, শুধু মূল স্থির ছবিটিই JPG হয়। লাইভ অংশ বদলানো হয় না।` },
         { q: `কত মান রাখা ভালো?`, a: `৯০% ভালো ভারসাম্য। ফরমে পাঠাতে ৮০% যথেষ্ট হতে পারে।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `HEIC to JPG`,
-      intro: `iPhone photos are often saved as HEIC, which many websites, forms and older programs cannot open. This tool converts a HEIC photo into an ordinary JPG that works everywhere. Everything happens in your browser.`,
+      intro: `iPhone photos are often saved as HEIC, which many websites, forms and older programs cannot open. This tool converts a HEIC photo into an ordinary JPG that works everywhere.`,
       howTo: [
         `Choose a HEIC photo (at most 10 MB).`,
         `Set the JPG quality slider (50% to 100%).`,
@@ -1328,8 +1299,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is HEIC?`, a: `It is Apple's photo format. It keeps files small, but many websites and forms do not recognise it, so it must be converted to JPG.` },
         { q: `Will the live-photo video part stay?`, a: `No, only the main still photo becomes a JPG. The live part is not converted.` },
         { q: `What quality should I keep?`, a: `90% is a good balance. For forms, 80% is often enough.` },
-        { q: `Is my photo sent anywhere?`, a: `No. Everything happens in your browser, and the photo is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-watermark-maker': {
@@ -1348,8 +1318,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ওয়াটারমার্ক কি ছবি ঢেকে ফেলবে?`, a: `না, অস্বচ্ছতা কম রাখলে ছাপ হালকা থাকে। ৩০–৫০% সাধারণত ভালো।` },
         { q: `লোগোর ছবি কি বসানো যাবে?`, a: `এই টুলটি শুধু লেখা বসায়। লোগোর ছবি বসাতে ছবি সম্পাদনার অ্যাপ ব্যবহার করুন।` },
         { q: `ওয়াটারমার্ক কি পরে তোলা যায়?`, a: `এই টুল দিয়ে তোলা যায় না। ওয়াটারমার্ক ছাড়া কপি রাখতে চাইলে মূল ছবি সংরক্ষণ করে রাখুন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Watermark Maker`,
@@ -1366,14 +1335,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the watermark cover the photo?`, a: `No. With a low opacity the mark stays light. 30–50% is usually good.` },
         { q: `Can I stamp a logo image?`, a: `This tool stamps text only. Use a photo editor to place a logo image.` },
         { q: `Can the watermark be removed later?`, a: `Not with this tool. Keep a copy of the original image if you want a version without the mark.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-color-picker': {
     bn: {
       title: `ছবির রং বাছাই`,
-      intro: `এই টুল দিয়ে ছবির যেকোনো জায়গায় চাপ দিলে সেই জায়গার রং জানা যায় — HEX, RGB ও HSL কোডসহ। ডিজাইন, লোগো বা ওয়েবসাইটের রং মেলাতে এটি কাজে লাগে। ছবি আপনার ব্রাউজারেই থাকে।`,
+      intro: `এই টুল দিয়ে ছবির যেকোনো জায়গায় চাপ দিলে সেই জায়গার রং জানা যায় — HEX, RGB ও HSL কোডসহ। ডিজাইন, লোগো বা ওয়েবসাইটের রং মেলাতে এটি কাজে লাগে।`,
       howTo: [
         `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `ছবির যে জায়গার রং জানতে চান সেখানে চাপ দিন।`,
@@ -1386,12 +1354,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `HEX আর RGB-এর পার্থক্য কী?`, a: `দুটি একই রঙের দুই লেখা। HEX সংক্ষিপ্ত (যেমন #3B82F6), RGB তিনটি সংখ্যায় লেখা (যেমন 59, 130, 246)।` },
         { q: `চাপ দেওয়া জায়গা ভুল হলে কী হবে?`, a: `পাশের পিক্সেলের রং দেখাবে। জুম করে ঠিক জায়গায় চাপ দিন।` },
         { q: `ছবির গড় রং কি জানা যাবে?`, a: `না, এই টুল একটি পিক্সেলের রং দেখায়। গড় রং জানতে ছবি সম্পাদনার অ্যাপ ব্যবহার করুন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Color Picker`,
-      intro: `This tool tells you the colour of any spot in an image — with its HEX, RGB and HSL codes. It is handy for matching colours in a design, a logo or a website. The image stays in your browser.`,
+      intro: `This tool tells you the colour of any spot in an image — with its HEX, RGB and HSL codes. It is handy for matching colours in a design, a logo or a website.`,
       howTo: [
         `Choose an image (at most 10 MB).`,
         `Tap the spot whose colour you want to know.`,
@@ -1404,8 +1371,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is the difference between HEX and RGB?`, a: `They are two writings of the same colour. HEX is short (like #3B82F6); RGB is three numbers (like 59, 130, 246).` },
         { q: `What if I tap the wrong spot?`, a: `It shows the colour of the neighbouring pixel. Zoom in and tap the exact spot.` },
         { q: `Can I get the image's average colour?`, a: `No, this tool shows one pixel's colour. Use a photo editor for an average colour.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'meme-generator': {
@@ -1424,8 +1390,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `লেখা কি বাংলা হবে?`, a: `হ্যাঁ, বাংলা লেখা বসানো যায়, যদি ছবিতে বাংলা অক্ষর ঠিকমতো দেখায়। না দেখালে ইংরেজি ব্যবহার করুন।` },
         { q: `লেখার রং কি বদলানো যায়?`, a: `না, লেখা সাদা মোটা অক্ষরে বসে, যাতে যেকোনো ছবির ওপর পড়া যায়।` },
         { q: `ছবি ছাড়া কি শুধু লেখায় মিম বানানো যাবে?`, a: `না, মিম বানাতে একটি ছবি লাগে। নিজের ছবি বা যেকোনো ছবি বেছে নিন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Meme Generator`,
@@ -1442,8 +1407,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can the text be in Bangla?`, a: `Yes, Bangla text can be used if it renders correctly on the image. If not, use English.` },
         { q: `Can I change the text colour?`, a: `No, the text is white and bold so it reads over any image.` },
         { q: `Can I make a meme with text only, no image?`, a: `No, a meme needs an image. Pick any image of your own.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'exif-viewer-remover': {
@@ -1462,8 +1426,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `EXIF মুছলে ছবির মান কি কমবে?`, a: `সামান্য কমতে পারে, কারণ ছবি আবার সংরক্ষণ করা হয়। চোখে পার্থক্য সাধারণত ধরা পড়ে না।` },
         { q: `সব ছবিতেই কি EXIF থাকে?`, a: `না, ক্যামেরার ছবিতে থাকে, কিন্তু স্ক্রিনশট বা সম্পাদিত ছবিতে অনেক সময় থাকে না।` },
         { q: `জিপিএস তথ্য কি সত্যিই থাকে?`, a: `ফোনের অবস্থান চালু থাকলে তোলা ছবিতে জিপিএস থাকতে পারে। অনলাইনে দেওয়ার আগে মুছে নেওয়া নিরাপদ।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `EXIF Viewer & Remover`,
@@ -1480,8 +1443,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will removing EXIF lower the quality?`, a: `Slightly, because the image is re-saved. The difference is usually invisible.` },
         { q: `Does every image have EXIF?`, a: `No. Camera photos usually do, but screenshots or edited images often do not.` },
         { q: `Is GPS data really in photos?`, a: `Yes, if location was on when the phone took the photo. Stripping it before posting is safer.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-rotate-flip': {
@@ -1500,8 +1462,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ছবির মান কি কমবে?`, a: `সামান্য কমতে পারে, কারণ ছবি আবার সংরক্ষণ করা হয়। চোখে পার্থক্য সাধারণত ধরা পড়ে না।` },
         { q: `৯০ ডিগ্রি ঘোরালে ছবির আকার কি বদলাবে?`, a: `হ্যাঁ, প্রস্থ ও উচ্চতা জায়গা বদল করে — লম্বা ছবি চওড়া হয়, চওড়া ছবি লম্বা হয়।` },
         { q: `বাম-ডান উল্টানো আর ঘোরানো কি এক?`, a: `না, ঘোরানো ছবিকে ঘোরায়, আর উল্টানো আয়নার মতো প্রতিবিম্ব বানায়।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Rotate & Flip`,
@@ -1518,8 +1479,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the quality fall?`, a: `Slightly, because the image is re-saved. The difference is usually invisible.` },
         { q: `Does rotating 90 degrees change the shape?`, a: `Yes, width and height swap — a tall image becomes wide, and a wide image becomes tall.` },
         { q: `Is flipping the same as rotating?`, a: `No. Rotating turns the image; flipping makes a mirror image of it.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-to-base64': {
@@ -1538,12 +1498,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Base64 কী?`, a: `ছবির বাইনারি তথ্যকে A–Z, a–z, 0–9, + ও / অক্ষরে লেখার পদ্ধতি। এতে ছবি লেখা হিসেবে পাঠানো বা কোডে বসানো যায়।` },
         { q: `বড় ছবি কি Base64 করা উচিত?`, a: `না, বড় ছবিতে লেখা অনেক বড় হয়। ছোট আইকন বা লোগোর জন্য ভালো।` },
         { q: `Base64 লেখা থেকে কি আবার ছবি পাওয়া যাবে?`, a: `হ্যাঁ, একই লেখা থেকে মূল ছবি হুবহু ফিরে পাওয়া যায় — কোনো তথ্য হারায় না।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image to Base64`,
-      intro: `This tool turns an image into Base64 text — the image's binary data written as characters. It is handy for putting an image directly into website code, or sending a small icon as data. The image is converted in your browser.`,
+      intro: `This tool turns an image into Base64 text — the image's binary data written as characters. It is handy for putting an image directly into website code, or sending a small icon as data.`,
       howTo: [
         `Choose an image (at most 10 MB).`,
         `The tool makes the Base64 text on its own.`,
@@ -1556,8 +1515,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is Base64?`, a: `A way of writing binary data with the characters A–Z, a–z, 0–9, + and /. It lets an image travel as text or sit inside code.` },
         { q: `Should I convert a large image?`, a: `No, the text becomes very large. It is best for small icons or logos.` },
         { q: `Can I get the image back from Base64 text?`, a: `Yes, the original image comes back exactly — nothing is lost.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'image-filter': {
@@ -1576,8 +1534,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফিল্টার বসালে কি মূল ছবি নষ্ট হবে?`, a: `না, ডাউনলোড করা ছবিতে ফিল্টার থাকে, মূল ফাইল অপরিবর্তিত থাকে।` },
         { q: `একসঙ্গে দুটি ফিল্টার কি বসানো যাবে?`, a: `না, একবারে একটি ফিল্টার বাছা যায়। দুটি চাইলে ফিল্টার দেওয়া ছবি ডাউনলোড করে আবার ফিল্টার বসান।` },
         { q: `ফিল্টারের মাত্রা কি বদলানো যায়?`, a: `না, প্রতিটি ফিল্টারের মাত্রা আগে থেকে ঠিক করা আছে।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Filter`,
@@ -1594,14 +1551,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the filter damage the original photo?`, a: `No. The downloaded image has the filter; the original file stays unchanged.` },
         { q: `Can I apply two filters at once?`, a: `No, one filter at a time. For two, download the filtered image and filter it again.` },
         { q: `Can I change a filter's strength?`, a: `No, each filter's strength is fixed in advance.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'background-remover': {
     bn: {
       title: `ছবির পটভূমি মোছা`,
-      intro: `স্মার্ট AI দিয়ে যেকোনো ছবির পটভূমি মুছে স্বচ্ছ PNG বানানো যায় — মানুষ, পণ্য বা পোষা প্রাণী, পেছনে যাই থাকুক। ছবি বাছলেই AI নিজে থেকে কাজ করে। সব কাজ আপনার ব্রাউজারেই হয়; ছবি কোথাও আপলোড হয় না।`,
+      intro: `স্মার্ট AI দিয়ে যেকোনো ছবির পটভূমি মুছে স্বচ্ছ PNG বানানো যায় — মানুষ, পণ্য বা পোষা প্রাণী, পেছনে যাই থাকুক। ছবি বাছলেই AI নিজে থেকে কাজ করে।`,
       howTo: [
         `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
         `AI নিজে থেকে পটভূমি মুছে দেবে; চুলের কিনারা নিখুঁত চাইলে পোর্ট্রেট মডেল চালান।`,
@@ -1609,18 +1565,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `PNG ছবি ডাউনলোড করুন।`,
         `নতুন রঙের পটভূমি চাইলে "নতুন ব্যাকগ্রাউন্ডের রং" বাছুন — সেই রংসহ ছবিটি PNG বা JPG হিসেবে ডাউনলোড করা যায়।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। স্মার্ট AI মডেল প্রথমবার ৪.৪ MB ডাউনলোড হয়, পোর্ট্রেট মডেল ২৫ MB; তারপর ব্রাউজারেই চলে। ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
+      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। স্মার্ট AI মডেল প্রথমবার ৪.৪ MB ডাউনলোড হয়, পোর্ট্রেট মডেল ২৫ MB; ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
       example: `উদাহরণ: সাদা দেয়ালের সামনে তোলা ছবির পটভূমি মুছলে শুধু মানুষটি থাকে, পেছন স্বচ্ছ হয়। সেই PNG যেকোনো রঙের পটভূমিতে বসানো যায়।`,
       faq: [
         { q: `সব ছবির পটভূমি কি ভালোভাবে মুছবে?`, a: `স্মার্ট AI বেশিরভাগ ছবিতেই ভালো করে — মানুষ, পণ্য, পোষা প্রাণী। খুব জটিল বা বিষয়ের সঙ্গে মিশে যাওয়া পটভূমিতে সামান্য ভুল থাকতে পারে; মানুষের ছবিতে পোর্ট্রেট মডেল আরও নিখুঁত।` },
         { q: `ফলাফল কি JPG হবে?`, a: `না, ফলাফল PNG হয়, কারণ স্বচ্ছতা শুধু PNG-তেই থাকে। তবে নতুন রঙের পটভূমি বাছলে সেই রংসহ ছবিটি JPG হিসেবেও ডাউনলোড করা যায়।` },
         { q: `মুছে যাওয়া অংশ কি ফেরত পাব?`, a: `না, ডাউনলোড করা ছবিতে পটভূমি থাকে না। মূল ছবি আলাদাভাবে সংরক্ষণ করে রাখুন।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Background Remover`,
-      intro: `Smart AI removes the background from any photo — people, products or pets, whatever is behind them — and makes a transparent PNG. Pick a photo and the AI works automatically. Everything happens in your browser; the photo is never uploaded.`,
+      intro: `Smart AI removes the background from any photo — people, products or pets, whatever is behind them — and makes a transparent PNG. Pick a photo and the AI works automatically.`,
       howTo: [
         `Choose, drag & drop or paste an image (at most 10 MB).`,
         `The AI removes the background automatically; run the Portrait model for finer hair edges.`,
@@ -1628,14 +1583,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Download the PNG image.`,
         `For a new coloured background, pick "New background colour" — the image with that colour can be downloaded as PNG or JPG.`,
       ],
-      formula: `Rule: the file may be at most 10 MB. The Smart AI model downloads once (4.4 MB), the Portrait model 25 MB; then both run in your browser. The result is a PNG, because JPG cannot hold transparency.`,
+      formula: `Rule: the file may be at most 10 MB. The Smart AI model downloads once (4.4 MB), the Portrait model 25 MB; The result is a PNG, because JPG cannot hold transparency.`,
       example: `Example: removing the background from a photo taken against a white wall leaves only the person, with a transparent back. That PNG can be placed on any coloured background.`,
       faq: [
         { q: `Will every background be removed well?`, a: `The Smart AI handles most photos well — people, products and pets. A very busy background that blends with the subject can leave small mistakes; for people, the Portrait model is finer.` },
         { q: `Is the result a JPG?`, a: `No, the result is a PNG, because only PNG keeps transparency. But if you pick a new background colour, the image with that colour can also be downloaded as a JPG.` },
         { q: `Can I get the removed part back?`, a: `No, the downloaded image has no background. Keep a copy of the original separately.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'youtube-thumbnail-downloader': {
@@ -1694,8 +1648,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `এই ফলাফল কি রোগ নির্ণয়?`, a: `না, এটি শুধু তথ্য। একটি মান দেখে রোগ নির্ণয় করা যায় না — চিকিৎসকের সঙ্গে কথা বলুন।` },
         { q: `আমার ল্যাবের সীমা আলাদা হলে কী করব?`, a: `আপনার রিপোর্টে লেখা সীমাই মানুন। এই টুলের সীমা সাধারণ নির্দেশিকা মাত্র।` },
         { q: `জরুরি দেখালে কী করব?`, a: `জরুরি মাত্রা দেখালে দেরি না করে চিকিৎসকের কাছে যান বা হাসপাতালে যোগাযোগ করুন।` },
-        { q: `আমার রিপোর্টের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়। আপনার মান কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Lab Test Result Checker`,
@@ -1712,8 +1665,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is this a diagnosis?`, a: `No, it is information only. One value cannot diagnose a disease — talk to a doctor.` },
         { q: `What if my lab's range is different?`, a: `Follow the range on your report. This tool's ranges are only a general guide.` },
         { q: `What should I do if it shows urgent?`, a: `See a doctor or contact a hospital without delay.` },
-        { q: `Is my report data sent anywhere?`, a: `No. Everything is computed in your browser, and your values are never stored.` },
-      ],
+        ],
     },
   },
   'nu-cgpa-calculator': {
@@ -1808,8 +1760,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `একসঙ্গে একাধিক পরীক্ষার কাউন্টডাউন কি দেখা যাবে?`, a: `না, একবারে একটি পরীক্ষার কাউন্টডাউন দেখানো হয়। অন্য পরীক্ষার জন্য তারিখ বদলে নিন।` },
         { q: `সময় কি নিজে থেকেই হালনাগাদ হয়?`, a: `হ্যাঁ, সেকেন্ডে সেকেন্ডে কাউন্টডাউন কমতে থাকে।` },
         { q: `তারিখ ভুল লিখলে কী হবে?`, a: `অতীতের তারিখ লিখলে বাকি সময় শূন্য দেখাবে। তারিখ আবার ঠিক করে নিন।` },
-        { q: `আমার পরীক্ষার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়। পরীক্ষার নাম বা তারিখ কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Exam Countdown Timer`,
@@ -1826,8 +1777,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I count down to several exams at once?`, a: `No, one exam at a time. Change the date for another exam.` },
         { q: `Does the time update on its own?`, a: `Yes, the countdown ticks down second by second.` },
         { q: `What if I enter the wrong date?`, a: `A past date shows zero time left. Enter the date again correctly.` },
-        { q: `Is my exam information sent anywhere?`, a: `No. Everything is computed on your device, and the exam name and date are never stored.` },
-      ],
+        ],
     },
   },
   'time-use-calculator': {
@@ -1846,8 +1796,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাকি সময়ে কী কী ধরা হয়?`, a: `খাওয়া, যাতায়াত, আড্ডা, গোসলসহ বাকি সব কাজ। তাই বাকি সময় মানেই ফাঁকা সময় নয়।` },
         { q: `ফোনের সময়ে পড়াশোনার ফোন ধরা হবে?`, a: `না, শুধু পড়াশোনা ও কাজের বাইরের ফোন আর সোশ্যাল মিডিয়ার সময় বসান।` },
         { q: `প্রতিদিন ফোন ১ ঘণ্টা কমালে কী হবে?`, a: `বছরে প্রায় ১৫.২ দিন সময় বাঁচবে, যা পড়াশোনা, পরিবার বা ঘুমে দেওয়া যায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়। কোনো তথ্য সংরক্ষণ বা পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Where Does Your Time Go?`,
@@ -1864,8 +1813,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What counts as remaining time?`, a: `Eating, travel, socialising, bathing and everything else — so remaining time is not all free time.` },
         { q: `Should study phone use count?`, a: `No. Enter only phone and social-media time outside study and work.` },
         { q: `What if I cut phone time by 1 hour a day?`, a: `You save about 15.2 days a year, which can go to study, family or sleep.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated on your device; nothing is stored or sent.` },
-      ],
+        ],
     },
   },
   'pomodoro-timer': {
@@ -1884,8 +1832,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `২৫ মিনিটের মাঝে বিরতি নিলে কী হবে?`, a: `পর্বটি থামিয়ে আবার শুরু করুন। পদ্ধতির নিয়ম হলো এক পর্বে একটানা মনোযোগ দেওয়া।` },
         { q: `সময় কি বদলানো যায়?`, a: `হ্যাঁ, মনোযোগ ও বিরতির সময় নিজের মতো বদলে নেওয়া যায়।` },
         { q: `পোমোডোরো কেন কাজ করে?`, a: `ছোট ছোট নির্দিষ্ট সময়ে মনোযোগ ধরে রাখা সহজ, আর নিয়মিত বিরতি মনকে সতেজ রাখে।` },
-        { q: `আমার পড়ার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, টাইমার আপনার ডিভাইসেই চলে। পড়ার তথ্য কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Pomodoro Study Timer`,
@@ -1902,8 +1849,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if I take a break in the middle of 25 minutes?`, a: `Pause the session and start it again. The method works on one unbroken stretch of focus per session.` },
         { q: `Can I change the times?`, a: `Yes, the focus and break times can be set to your own values.` },
         { q: `Why does Pomodoro work?`, a: `Short, fixed stretches of focus are easier to hold, and regular breaks keep the mind fresh.` },
-        { q: `Is my study information sent anywhere?`, a: `No. The timer runs on your device, and your study data is never stored.` },
-      ],
+        ],
     },
   },
   'study-routine-maker': {
@@ -1922,8 +1868,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `রুটিনে বিরতি কি রাখা যাবে?`, a: `হ্যাঁ, বিরতিকে আলাদা একটি পর্ব হিসেবে লিখুন — যেমন "বিরতি, ১০ মিনিট"।` },
         { q: `একই বিষয় একদিনে দুবার রাখা যাবে?`, a: `হ্যাঁ, প্রতিটি পর্ব আলাদাভাবে লেখা যায়।` },
         { q: `PDF-তে কি সব দিন থাকবে?`, a: `হ্যাঁ, সপ্তাহের সব পর্ব দিন, সময় ও মিনিটসহ PDF-এ ছাপা হয়।` },
-        { q: `আমার রুটিন কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। রুটিন কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Study Routine Maker`,
@@ -1940,8 +1885,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I put breaks in the routine?`, a: `Yes, write a break as its own slot — for example "Break, 10 minutes".` },
         { q: `Can the same subject appear twice in a day?`, a: `Yes, each slot is written separately.` },
         { q: `Will the PDF have every day?`, a: `Yes, every slot of the week is printed with its day, time and minutes.` },
-        { q: `Is my routine sent anywhere?`, a: `No. Everything happens in your browser, and the routine is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'attendance-calculator': {
@@ -1960,8 +1904,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `৭৫% লক্ষ্য কি সব প্রতিষ্ঠানে এক?`, a: `না, প্রতিষ্ঠানভেদে আলাদা হতে পারে। আপনার প্রতিষ্ঠানের নিয়ম অনুযায়ী লক্ষ্য বদলে নিন।` },
         { q: `একটিও ক্লাস বাদ দেওয়া যাবে না কেন?`, a: `হার লক্ষ্যের সমান হলে একটি ক্লাস বাদ দিলেই হার লক্ষ্যের নিচে চলে যায়। তাই বাদ দেওয়ার সংখ্যা ০ দেখায়।` },
         { q: `ভবিষ্যতের ক্লাস কি হিসাবে ধরা হয়?`, a: `দরকারি ক্লাস মানে সামনে একটানা কতটি ক্লাসে যেতে হবে। মাঝে ক্লাস বাদ দিলে হিসাব বদলে যায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Attendance Calculator`,
@@ -1978,8 +1921,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is the 75% target the same everywhere?`, a: `No, it differs by institution. Change the target to match your institution's rule.` },
         { q: `Why can I miss zero classes?`, a: `When the rate equals the target, missing one class drops it below the target. So the number you can miss is 0.` },
         { q: `Are future classes counted?`, a: `Classes needed means how many future classes in a row you must attend. Missing one in between changes the maths.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'scientific-calculator': {
@@ -1998,8 +1940,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোণ কি ডিগ্রিতে না রেডিয়ানে?`, a: `দুটোই চলবে — ডিগ্রি/রেডিয়ান বোতামে মোড বদলানো যায়। শুরুতে ডিগ্রি মোড থাকে (১৮০° = π রেডিয়ান)।` },
         { q: `শতাংশ (%) কীভাবে কাজ করে?`, a: `% চাপলে সংখ্যাটি ১০০ দিয়ে ভাগ হয়। যেমন ৫০% = ০.৫।` },
         { q: `ভুল লিখলে কী হবে?`, a: `অসম্পূর্ণ বা ভুল হিসাব লিখলে টুলটি ভুল বার্তা দেখায়। বন্ধনী ঠিক আছে কি না দেখে নিন।` },
-        { q: `আমার হিসাব কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Scientific Calculator`,
@@ -2016,8 +1957,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Are angles in degrees or radians?`, a: `Both — use the degrees/radians button to switch mode. It starts in degrees (180° = π radians).` },
         { q: `How does percent (%) work?`, a: `Tapping % divides the number by 100. For example, 50% = 0.5.` },
         { q: `What if I type something wrong?`, a: `An incomplete or wrong calculation shows an error. Check that the brackets match.` },
-        { q: `Is my calculation sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'bcs-marks-calculator': {
@@ -2036,8 +1976,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `প্রিলিমিনারিতে ভুল উত্তরে কত কাটা যায়?`, a: `প্রতিটি ভুল উত্তরে ০.৫ নম্বর কাটা যায়। এই নিয়ম BPSC-এর প্রকাশিত নিয়ম।` },
         { q: `মৌখিক কি ১০০ নাকি ২০০ নম্বর?`, a: `এই টুলে ১০০ ধরা হয়েছে, সঙ্গে সতর্কবার্তা আছে। সংখ্যাটি নিয়ে বিতর্ক আছে — সর্বশেষ BPSC সার্কুলার দেখে নিশ্চিত হোন।` },
         { q: `এই হিসাব কি চূড়ান্ত ফল?`, a: `না, এটি আপনার লেখা নম্বরের হিসাব। চূড়ান্ত ফল BPSC-ই প্রকাশ করে।` },
-        { q: `আমার নম্বর কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `BCS Marks Calculator`,
@@ -2054,8 +1993,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How much is cut for a wrong answer in the Preliminary?`, a: `0.5 marks per wrong answer, under the published BPSC rule.` },
         { q: `Is the Viva 100 or 200 marks?`, a: `This tool uses 100, with a warning shown. The figure is disputed — confirm it from the latest BPSC circular.` },
         { q: `Is this the final result?`, a: `No, it is a calculation from the marks you enter. Only BPSC publishes the final result.` },
-        { q: `Are my marks sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'gk-flashcard': {
@@ -2074,8 +2012,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কার্ড কয়টি আছে?`, a: `মোট ৩০টি কার্ড আছে। সংখ্যাটি টুলে সত্যি করে লেখা আছে।` },
         { q: `উত্তর কি সবসময় একই ক্রমে আসে?`, a: `না, এলোমেলো করলে কার্ডের ক্রম বদলে যায়।` },
         { q: `নতুন কার্ড কি যোগ হবে?`, a: `এই ডেকে ৩০টি কার্ড আছে। নতুন কার্ড যোগ হলে এখানে জানানো হবে।` },
-        { q: `আমার অগ্রগতি কি সংরক্ষণ হয়?`, a: `না, কার্ড পড়ার তথ্য কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `GK Flashcard`,
@@ -2112,8 +2049,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `শব্দ কয়টি আছে?`, a: `মোট ৩০টি শব্দ আছে। সংখ্যাটি টুলে সত্যি করে লেখা আছে।` },
         { q: `শুধু অর্থ নাকি উদাহরণও আছে?`, a: `প্রতিটি কার্ডে শব্দ ও বাংলা অর্থ আছে।` },
         { q: `কার্ড কি এলোমেলো করা যাবে?`, a: `হ্যাঁ, এলোমেলো করলে কার্ডের ক্রম বদলে যায়।` },
-        { q: `আমার অগ্রগতি কি সংরক্ষণ হয়?`, a: `না, কার্ড পড়ার তথ্য কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Vocabulary Trainer`,
@@ -2186,7 +2122,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: মোট ১০টি জিনিসের মধ্যে ৮টিতে টিক দিলে অগ্রগতি ৮০%। বাকি ২টি — অ্যাডমিট কার্ড ও কলম — না নিলে পরীক্ষায় ঢোকা যাবে না।`,
       faq: [
         { q: `তালিকায় কি সব পরীক্ষার জিনিস আছে?`, a: `সাধারণ জিনিস আছে। আপনার পরীক্ষার নিয়মে বিশেষ কিছু থাকলে (যেমন ক্যালকুলেটর) নিজে মনে রাখুন।` },
-        { q: `টিক কি সংরক্ষণ হয়?`, a: `না, টিক দেওয়ার তথ্য কোথাও সংরক্ষণ করা হয় না। পাতা বন্ধ করলে আবার শুরু থেকে টিক দিতে হবে।` },
         { q: `পরীক্ষার হলে মোবাইল নেওয়া যাবে?`, a: `বেশিরভাগ পরীক্ষায় মোবাইল নিষিদ্ধ। আপনার পরীক্ষার নির্দেশনা দেখে নিন।` },
         { q: `অ্যাডমিট কার্ড না থাকলে কী হবে?`, a: `অ্যাডমিট কার্ড ছাড়া পরীক্ষায় ঢোকা যায় না। আগের রাতেই প্রিন্ট করে রাখুন।` },
       ],
@@ -2228,8 +2163,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `নামের সংখ্যা আসনের চেয়ে বেশি হলে কী হবে?`, a: `টুলটি ভুল বার্তা দেখায়। সারি বা কলাম বাড়িয়ে নিন, বা দুটি হলে ভাগ করুন।` },
         { q: `নাম কি এলোমেলো করে বসানো যাবে?`, a: `না, নাম তালিকার ক্রমেই বসে। এলোমেলো চাইলে তালিকাটি আগেই এলোমেলো করে নিন।` },
         { q: `পরিকল্পনা কি ছাপা যাবে?`, a: `হ্যাঁ, PDF ডাউনলোড করে ছাপাতে পারেন।` },
-        { q: `ছাত্রদের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। নামের তালিকা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Exam Seat Plan Generator`,
@@ -2246,8 +2180,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if there are more names than seats?`, a: `The tool shows an error. Add rows or columns, or split the students across two halls.` },
         { q: `Can the names be seated randomly?`, a: `No, names are seated in list order. Shuffle the list first if you want a random order.` },
         { q: `Can I print the plan?`, a: `Yes, download the PDF and print it.` },
-        { q: `Is student information sent anywhere?`, a: `No. Everything happens in your browser, and the name list is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'merit-rank-result-sheet': {
@@ -2266,8 +2199,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সমান মোট নম্বর হলে ক্রম কী হবে?`, a: `সমান মোট নম্বর হলে দুজন একই অবস্থানে থাকতে পারে। টুলটি মোট নম্বরের ক্রমেই সাজায়।` },
         { q: `পাস নম্বর কি বদলানো যাবে?`, a: `হ্যাঁ, পাস নম্বর নিজের মতো বদলে নেওয়া যায়। ডিফল্ট ৩৩।` },
         { q: `এক বিষয়ে ফেল করলে কি মেধা তালিকায় থাকবে?`, a: `ফেল করা ছাত্র আলাদা তালিকায় দেখানো হয়। মেধা ক্রম শুধু পাস করা ছাত্রদের মধ্যে হয়।` },
-        { q: `ছাত্রদের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। নাম ও নম্বর কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Merit Rank & Result Sheet`,
@@ -2284,8 +2216,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if two students have the same total?`, a: `They can share a position. The tool orders by total marks.` },
         { q: `Can I change the pass mark?`, a: `Yes, the pass mark can be changed. The default is 33.` },
         { q: `Does a failed student appear in the merit list?`, a: `Failed students are shown in a separate list. The merit order covers only students who passed.` },
-        { q: `Is student information sent anywhere?`, a: `No. Everything happens in your browser, and names and marks are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'pass-fail-analyzer': {
@@ -2304,8 +2235,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `পাস নম্বর কি বদলানো যাবে?`, a: `হ্যাঁ, পাস নম্বর নিজের মতো বদলে নেওয়া যায়। ডিফল্ট ৩৩।` },
         { q: `এক বিষয়ে ফেল করলে কি পুরো ফল ফেল?`, a: `হ্যাঁ, কোনো একটি বিষয়ে F থাকলে পুরো ফল ফেল হয়।` },
         { q: `জিপিএ কীভাবে বের হয়?`, a: `প্রতিটি বিষয়ের গ্রেড পয়েন্টের গড়ই জিপিএ। SSC/HSC স্কেল ব্যবহার করা হয়।` },
-        { q: `ছাত্রদের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। নাম ও নম্বর কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Pass-Fail Analyzer`,
@@ -2322,8 +2252,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I change the pass mark?`, a: `Yes, the pass mark can be changed. The default is 33.` },
         { q: `Does failing one subject fail the whole result?`, a: `Yes. One F in any subject fails the whole result.` },
         { q: `How is the GPA worked out?`, a: `It is the average of the grade points, using the SSC/HSC scale.` },
-        { q: `Is student information sent anywhere?`, a: `No. Everything happens in your browser, and names and marks are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'printable-paper-generator': {
@@ -2367,7 +2296,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'academic-calendar-maker': {
     bn: {
       title: `শিক্ষাবর্ষের ক্যালেন্ডার`,
-      intro: `এই টুল দিয়ে শিক্ষাবর্ষের ক্যালেন্ডার বানানো যায় — পরীক্ষা, ছুটি ও অনুষ্ঠানের তারিখ এক জায়গায়। তারিখ অনুযায়ী সাজানো তালিকা দেখায়, আর প্রতিটি ধরনের ঘটনার সংখ্যা গোনে।`,
+      intro: `এই টুল দিয়ে শিক্ষাবর্ষের ক্যালেন্ডার বানানো যায় — পরীক্ষা, ছুটি ও অনুষ্ঠানের তারিখ এক জায়গায়। তারিখ অনুযায়ী সাজানো তালিকা দেখায়, আর প্রতিটি ধরনের ঘটনার সংখ্যা গোনে। শিক্ষক, শিক্ষার্থী ও অভিভাবক সবাই বছরের গুরুত্বপূর্ণ দিনগুলো আগে থেকে দেখে পড়াশোনা ও প্রস্তুতির পরিকল্পনা সাজাতে পারেন।`,
       howTo: [
         `ঘটনার নাম লিখুন।`,
         `তারিখ বেছে নিন।`,
@@ -2380,12 +2309,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `একই তারিখে দুটি ঘটনা রাখা যাবে?`, a: `হ্যাঁ, একই তারিখে একাধিক ঘটনা রাখা যায়।` },
         { q: `ক্যালেন্ডার কি ছাপা যাবে?`, a: `হ্যাঁ, তালিকাটি ডাউনলোড করে ছাপাতে পারেন।` },
         { q: `পুরোনো তারিখের ঘটনা কি দেখাবে?`, a: `হ্যাঁ, সব ঘটনাই তারিখের ক্রমে দেখানো হয়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ক্যালেন্ডারের তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `ঘটনা ভুল লিখলে কী করব?`, a: `ভুল ঘটনাটি মুছে সঠিক নাম, তারিখ ও ধরন দিয়ে আবার যোগ করুন। তালিকা সঙ্গে সঙ্গে নতুন ক্রমে সাজিয়ে দেখানো হবে, আর ধরন অনুযায়ী মোট সংখ্যাও বদলে যাবে।` },
+        ],
     },
     en: {
       title: `Academic Calendar Maker`,
-      intro: `This tool builds an academic-year calendar — exam, holiday and event dates in one place. It shows a date-ordered list and counts how many events of each type there are.`,
+      intro: `This tool builds an academic-year calendar — exam, holiday and event dates in one place. It shows a date-ordered list and counts how many events of each type there are. Teachers, students and parents can see the important days of the year ahead of time and plan study and preparation around them.`,
       howTo: [
         `Type the event name.`,
         `Pick the date.`,
@@ -2398,8 +2327,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can two events share a date?`, a: `Yes, several events can be on the same date.` },
         { q: `Can I print the calendar?`, a: `Yes, download the list and print it.` },
         { q: `Are past events shown?`, a: `Yes, all events are shown in date order.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the calendar data is never uploaded or stored.` },
-      ],
+        { q: `What if I enter an event wrongly?`, a: `Delete the wrong event and add it again with the correct name, date and type. The list re-sorts into date order at once, and the totals for each type update with it.` },
+        ],
     },
   },
   'quiz-stopwatch-timer': {
@@ -2436,8 +2365,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can a lap be deleted?`, a: `No, once recorded a lap stays in the list. Reset the timer to start over.` },
         { q: `Can I pause and resume?`, a: `Yes. Paused time is not counted.` },
         { q: `How many laps can I record?`, a: `There is no fixed limit on laps.` },
-        { q: `Is my timing data sent anywhere?`, a: `No. The timer runs on your device.` },
-      ],
+        ],
     },
   },
   'random-student-group-maker': {
@@ -2456,8 +2384,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `গ্রুপ কি সত্যিই এলোমেলো হয়?`, a: `হ্যাঁ, নাম এলোমেলো করে ভাগ করা হয়। একই বীজ দিলে একই ভাগ ফিরে পাওয়া যায়।` },
         { q: `শেষ গ্রুপে কম সদস্য হলে কী করব?`, a: `গ্রুপের আকার বদলে নিন, যাতে ভাগ সমান হয়। যেমন ৩০ জনে ৫ বা ৬ জনের গ্রুপ সমান হয়।` },
         { q: `একই ছাত্র কি দুটি গ্রুপে আসবে?`, a: `না, প্রতিটি নাম শুধু একটি গ্রুপেই থাকে।` },
-        { q: `ছাত্রদের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। নামের তালিকা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Random Student Group Maker`,
@@ -2474,8 +2401,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Are the groups really random?`, a: `Yes, the names are shuffled before splitting. The same seed gives the same split again.` },
         { q: `What if the last group is smaller?`, a: `Change the group size so it divides evenly — for 30 students, groups of 5 or 6 divide evenly.` },
         { q: `Can one student appear in two groups?`, a: `No, each name appears in exactly one group.` },
-        { q: `Is student information sent anywhere?`, a: `No. Everything happens in your browser, and the name list is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'certificate-maker': {
@@ -2494,8 +2420,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সার্টিফিকেট কি অফিসিয়াল?`, a: `না, এটি আপনার বানানো সার্টিফিকেট। অফিসিয়াল সার্টিফিকেট প্রতিষ্ঠানই দেয়।` },
         { q: `নিজের লোগো কি বসানো যাবে?`, a: `এই টুলে লোগো বসানো যায় না। লোগোসহ সার্টিফিকেটের জন্য ছবি সম্পাদনার অ্যাপ ব্যবহার করুন।` },
         { q: `একসঙ্গে অনেক সার্টিফিকেট কি বানানো যাবে?`, a: `না, একবারে একটি সার্টিফিকেট বানানো যায়। প্রতিটি নামের জন্য আলাদাভাবে বানান।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Certificate Maker`,
@@ -2512,8 +2437,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is the certificate official?`, a: `No, it is a certificate you make yourself. Official certificates come from the institution.` },
         { q: `Can I add my own logo?`, a: `No, this tool does not place a logo. Use a photo editor for a certificate with a logo.` },
         { q: `Can I make many certificates at once?`, a: `No, one certificate at a time. Make each name separately.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'assignment-cover-generator': {
@@ -2532,8 +2456,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কভারে কি ছবি বসানো যাবে?`, a: `না, এই টুল শুধু লেখার কভার বানায়। ছবিসহ কভারের জন্য অন্য অ্যাপ ব্যবহার করুন।` },
         { q: `একাধিক অ্যাসাইনমেন্টের কভার কি একসঙ্গে বানানো যাবে?`, a: `না, একবারে একটি কভার বানানো যায়।` },
         { q: `কভারের আকার কি A4?`, a: `হ্যাঁ, কভার A4 আকারে বানানো হয়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Assignment Cover Generator`,
@@ -2550,8 +2473,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I put a picture on the cover?`, a: `No, this tool makes a text-only cover. Use another app for a cover with a picture.` },
         { q: `Can I make covers for several assignments at once?`, a: `No, one cover at a time.` },
         { q: `Is the cover A4 size?`, a: `Yes, the cover is made in A4 size.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   // ---- Worker J batch-05-text.ts (merged 27 Nov 2026) ----
@@ -2559,7 +2481,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'bijoy-to-unicode-converter': {
     bn: {
       title: `বিজয় থেকে ইউনিকোড`,
-      intro: `বিজয় ফন্টে লেখা বাংলা (যেমন SutonnyMJ) অনেক ওয়েবসাইট ও ফোনে ঠিকমতো দেখায় না। এই টুল বিজয় লেখাকে ইউনিকোড বাংলায় বদলে দেয়, যাতে সব ডিভাইসে ঠিকমতো পড়া যায়। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `বিজয় ফন্টে লেখা বাংলা (যেমন SutonnyMJ) অনেক ওয়েবসাইট ও ফোনে ঠিকমতো দেখায় না। এই টুল বিজয় লেখাকে ইউনিকোড বাংলায় বদলে দেয়, যাতে সব ডিভাইসে ঠিকমতো পড়া যায়।`,
       howTo: [
         `বিজয় লেখাটি বসান।`,
         `টুলটি নিজে থেকেই ইউনিকোডে বদলে দেয়।`,
@@ -2572,13 +2494,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বিজয় আর ইউনিকোডের পার্থক্য কী?`, a: `বিজয় পুরোনো ফন্ট পদ্ধতি — ফন্ট না থাকলে লেখা ভেঙে যায়। ইউনিকোড সব ডিভাইসে ফন্ট ছাড়াই ঠিকমতো দেখায়।` },
         { q: `বদলানো লেখা কি সব জায়গায় চলবে?`, a: `হ্যাঁ, ইউনিকোড বাংলা ফেসবুক, ওয়েবসাইট, ফোন — সব জায়গায় চলে।` },
         { q: `ইংরেজি শব্দ কি বদলে যাবে?`, a: `না, ইংরেজি অক্ষর ও সংখ্যা একই থাকে। শুধু বাংলা অংশ বদলায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
         { q: `SutonnyMJ লেখা Nirmala UI-তে পড়া যাবে কি?`, a: `সরাসরি নয়। SutonnyMJ হলো বিজয় ফন্ট, আর Nirmala UI হলো উইন্ডোজের ইউনিকোড বাংলা ফন্ট — বিজয় লেখা Nirmala UI-তে ইংরেজি অক্ষরের মতো দেখায়। এই টুলে বিজয় লেখা ইউনিকোডে বদলে নিলে তা Nirmala UI-সহ সব ইউনিকোড ফন্টে ঠিকমতো পড়া যাবে।` },
       ],
     },
     en: {
       title: `Bijoy to Unicode Converter`,
-      intro: `Bangla written in the Bijoy font (such as SutonnyMJ) often breaks on websites and phones. This tool converts Bijoy text into Unicode Bangla, which reads correctly on every device. Everything happens in your browser.`,
+      intro: `Bangla written in the Bijoy font (such as SutonnyMJ) often breaks on websites and phones. This tool converts Bijoy text into Unicode Bangla, which reads correctly on every device.`,
       howTo: [
         `Paste the Bijoy text.`,
         `The tool converts it to Unicode on its own.`,
@@ -2591,7 +2512,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is the difference between Bijoy and Unicode?`, a: `Bijoy is an older font system — without the font, the text breaks. Unicode shows correctly on every device without a special font.` },
         { q: `Will the converted text work everywhere?`, a: `Yes. Unicode Bangla works on Facebook, websites, phones — everywhere.` },
         { q: `Will English words change?`, a: `No, English letters and numbers stay the same. Only the Bangla part changes.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
         { q: `Can SutonnyMJ text be read in Nirmala UI?`, a: `Not directly. SutonnyMJ is a Bijoy font, while Nirmala UI is the Unicode Bangla font built into Windows — Bijoy text shows as English-looking letters in Nirmala UI. Convert the Bijoy text to Unicode with this tool and it will read correctly in Nirmala UI and every other Unicode font.` },
       ],
     },
@@ -2599,7 +2519,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'unicode-to-bijoy-converter': {
     bn: {
       title: `ইউনিকোড থেকে বিজয়`,
-      intro: `ইউনিকোড বাংলা আধুনিক সব জায়গায় চলে, কিন্তু কিছু পুরোনো ছাপাখানা, অফিস ও সফটওয়্যার এখনো বিজয় ফন্ট চায়। এই টুল ইউনিকোড লেখাকে বিজয় (SutonnyMJ) লেখায় বদলে দেয়। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `ইউনিকোড বাংলা আধুনিক সব জায়গায় চলে, কিন্তু কিছু পুরোনো ছাপাখানা, অফিস ও সফটওয়্যার এখনো বিজয় ফন্ট চায়। এই টুল ইউনিকোড লেখাকে বিজয় (SutonnyMJ) লেখায় বদলে দেয়।`,
       howTo: [
         `ইউনিকোড বাংলা লেখাটি বসান।`,
         `টুলটি নিজে থেকেই বিজয়ে বদলে দেয়।`,
@@ -2612,13 +2532,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বদলানো লেখা ভেঙে দেখাচ্ছে কেন?`, a: `কম্পিউটারে বিজয় ফন্ট (SutonnyMJ) না থাকলে লেখা ভেঙে দেখায়। ফন্ট ইনস্টল করলে ঠিক দেখাবে।` },
         { q: `কখন বিজয় দরকার হয়?`, a: `পুরোনো ছাপাখানা, কিছু অফিসের নথি ও পুরোনো সফটওয়্যারে এখনো বিজয় চাওয়া হয়।` },
         { q: `ইংরেজি শব্দ কি বদলে যাবে?`, a: `না, ইংরেজি অক্ষর ও সংখ্যা একই থাকে। শুধু বাংলা অংশ বদলায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
         { q: `Nirmala UI-তে লেখা বাংলা কি বিজয়ে বদলানো যাবে?`, a: `হ্যাঁ। Nirmala UI উইন্ডোজের ইউনিকোড বাংলা ফন্ট, তাই Nirmala UI-তে দেখানো বাংলা আসলে ইউনিকোড লেখা। সেই লেখা এই টুলে বসালেই SutonnyMJ-সহ বিজয় ফন্টের লেখা পাওয়া যাবে — আলাদা Nirmala কনভার্টার লাগে না।` },
       ],
     },
     en: {
       title: `Unicode to Bijoy Converter`,
-      intro: `Unicode Bangla works everywhere modern, but some old print shops, offices and software still ask for the Bijoy font. This tool converts Unicode text into Bijoy (SutonnyMJ) text. Everything happens in your browser.`,
+      intro: `Unicode Bangla works everywhere modern, but some old print shops, offices and software still ask for the Bijoy font. This tool converts Unicode text into Bijoy (SutonnyMJ) text.`,
       howTo: [
         `Paste the Unicode Bangla text.`,
         `The tool converts it to Bijoy on its own.`,
@@ -2631,7 +2550,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why does the converted text look broken?`, a: `Without the Bijoy font (SutonnyMJ) on the computer, the text looks broken. Install the font and it will display correctly.` },
         { q: `When is Bijoy needed?`, a: `Old print shops, some office documents and older software still ask for Bijoy.` },
         { q: `Will English words change?`, a: `No, English letters and numbers stay the same. Only the Bangla part changes.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
         { q: `Can Bangla written in Nirmala UI be converted to Bijoy?`, a: `Yes. Nirmala UI is the Unicode Bangla font built into Windows, so Bangla shown in Nirmala UI is Unicode text. Paste that text into this tool and you get Bijoy-font text for SutonnyMJ and other Bijoy fonts — no separate Nirmala converter is needed.` },
       ],
     },
@@ -2652,8 +2570,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাংলা লেখায় কি কাজ করবে?`, a: `বাংলায় বড়-ছোট হাতের অক্ষর নেই, তাই UPPER/lower-এ বাংলা বদলায় না। snake_case-এ ফাঁকা জায়গা আন্ডারস্কোর হয়।` },
         { q: `camelCase কী?`, a: `প্রথম শব্দ ছোট, পরের শব্দগুলোর প্রথম অক্ষর বড় — যেমন helloWorld। প্রোগ্রামিংয়ে চলকের নামে ব্যবহৃত হয়।` },
         { q: `Title Case-এ সব শব্দের প্রথম অক্ষর কি বড় হবে?`, a: `হ্যাঁ, প্রতিটি শব্দের প্রথম অক্ষর বড় হয়, বাকিগুলো ছোট।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Text Case Converter`,
@@ -2670,8 +2587,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does it work on Bangla text?`, a: `Bangla has no capital or small letters, so UPPER/lower does not change Bangla. In snake_case, spaces become underscores.` },
         { q: `What is camelCase?`, a: `The first word is small and each later word starts with a capital — like helloWorld. It is used for variable names in programming.` },
         { q: `Does Title Case capitalise every word?`, a: `Yes, the first letter of every word becomes capital and the rest small.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'duplicate-line-remover': {
@@ -2690,8 +2606,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বড়-ছোট হাতের পার্থক্য কি ধরা হয়?`, a: `হ্যাঁ, "Rahim" ও "rahim" আলাদা লাইন হিসেবে ধরা হয়।` },
         { q: `লাইনের শুরুতে ফাঁকা জায়গা থাকলে কী হবে?`, a: `ফাঁকা জায়গাসহ লাইন আলাদা ধরা হতে পারে। আগে Remove Extra Spaces দিয়ে পরিষ্কার করে নিন।` },
         { q: `কত লাইন দেওয়া যাবে?`, a: `লাইনের কোনো নির্দিষ্ট সীমা নেই। বড় তালিকাও দেওয়া যায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Duplicate Line Remover`,
@@ -2708,8 +2623,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does capitalisation matter?`, a: `Yes, "Rahim" and "rahim" count as different lines.` },
         { q: `What if a line starts with a space?`, a: `A line with a leading space may count as different. Clean the text first with Remove Extra Spaces.` },
         { q: `How many lines can I paste?`, a: `There is no fixed limit. Large lists work too.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'text-diff-checker': {
@@ -2728,8 +2642,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `শুধু একটি শব্দ বদলালে কি পুরো লাইন বদলানো দেখাবে?`, a: `হ্যাঁ, মেলানো লাইন ধরে হয়। একটি শব্দ বদলালে সেই লাইনটি বদলানো হিসেবে দেখায়।` },
         { q: `ফাঁকা জায়গার পার্থক্য কি ধরা হয়?`, a: `হ্যাঁ, ফাঁকা জায়গার পার্থক্যও পার্থক্য হিসেবে ধরা হতে পারে।` },
         { q: `বড় লেখা কি মেলানো যাবে?`, a: `হ্যাঁ, বড় লেখাও মেলানো যায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Text Diff Checker`,
@@ -2746,8 +2659,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `If only one word changes, does the whole line show as changed?`, a: `Yes, the comparison is line by line. One changed word marks that line as changed.` },
         { q: `Are space differences counted?`, a: `Yes, a difference in spaces can count as a difference.` },
         { q: `Can I compare long texts?`, a: `Yes, long texts can be compared too.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'find-and-replace': {
@@ -2766,8 +2678,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সব জায়গায় কি একসঙ্গে বদলাবে?`, a: `হ্যাঁ, খুঁজে পাওয়া সব জায়গায় একসঙ্গে বদলে যায়।` },
         { q: `রেগেক্স কী?`, a: `শব্দের ধরন দিয়ে খোঁজার পদ্ধতি — যেমন সব সংখ্যা খুঁজতে \\d+ লেখা যায়। সাধারণ ব্যবহারে রেগেক্স বন্ধ রাখুন।` },
         { q: `বদলানো লেখা কি ফেরত পাব?`, a: `না, বদলানোর পর আগের লেখা ফিরে পাওয়া যায় না। বদলানোর আগে মূল লেখা কপি করে রাখুন।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Find and Replace`,
@@ -2784,8 +2695,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does it replace everywhere at once?`, a: `Yes, every match is replaced together.` },
         { q: `What is regex?`, a: `A way of searching by pattern — for example, \\d+ finds all numbers. Keep regex off for ordinary use.` },
         { q: `Can I undo the replacement?`, a: `No, the original text cannot be recovered after replacing. Copy the original first.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'number-to-words-converter': {
@@ -2804,8 +2714,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `দশমিক সংখ্যা কি লেখা যাবে?`, a: `হ্যাঁ। দশমিকের পরের অঙ্ক একে একে পড়া হয় — 12.50 হয় "বারো দশমিক পাঁচ শূন্য"।` },
         { q: `কত বড় সংখ্যা দেওয়া যাবে?`, a: `সাধারণ বড় সংখ্যা চলে, তবে খুব বড় সংখ্যায় লেখা অনেক লম্বা হয়।` },
         { q: `টাকার ক্ষেত্রে কীভাবে লিখব?`, a: `সংখ্যাটি লিখে কথায় পাওয়া লেখার শেষে নিজে "টাকা" যোগ করুন।` },
-        { q: `আমার সংখ্যা কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Number to Words Converter`,
@@ -2822,8 +2731,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I convert a decimal number?`, a: `Yes. The digits after the point are read one by one — 12.50 becomes "twelve point five zero".` },
         { q: `How large a number can I enter?`, a: `Ordinary large numbers work, but the words get very long for huge numbers.` },
         { q: `How do I write a money amount?`, a: `Convert the number, then add "taka" yourself at the end of the words.` },
-        { q: `Is my number sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'citation-generator': {
@@ -2842,8 +2750,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোন ধরন ব্যবহার করব?`, a: `শিক্ষক বা প্রতিষ্ঠান যে ধরন চেয়েছে সেটি ব্যবহার করুন। বাংলাদেশের অনেক প্রতিষ্ঠানে APA চলে।` },
         { q: `টুলটি কি উৎস যাচাই করে?`, a: `না, টুলটি শুধু আপনার লেখা তথ্য সাজায়। তথ্য ঠিক আছে কি না আপনাকেই মিলিয়ে নিতে হবে।` },
         { q: `ওয়েবসাইটের সাইটেশন কি বানানো যাবে?`, a: `হ্যাঁ, ওয়েবসাইটের লেখক, শিরোনাম, লিংক ও দেখার তারিখ লিখলে সাইটেশন বানানো যায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Citation Generator`,
@@ -2860,8 +2767,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which style should I use?`, a: `Use the style your teacher or institution asks for. APA is common at many institutions in Bangladesh.` },
         { q: `Does the tool verify the source?`, a: `No, it only formats the details you type. You must check the details yourself.` },
         { q: `Can I cite a website?`, a: `Yes, enter the website's author, title, link and the date you saw it.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'dictionary': {
@@ -2880,8 +2786,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সব শব্দ কি এখানে আছে?`, a: `এটি বাছাই করা প্রয়োজনীয় শব্দের তালিকা এবং নিয়মিত বাড়ছে। শব্দ না পেলে শব্দটি জমা দিতে পারেন।` },
         { q: `বাংলা থেকে ইংরেজি কি খোঁজা যাবে?`, a: `না, খোঁজা হয় ইংরেজি শব্দ দিয়ে। বাংলা অর্থ দেখানো হয়।` },
         { q: `উচ্চারণ কি শোনা যাবে?`, a: `না, উচ্চারণ লেখায় দেখানো হয়। শুনতে Text to Speech টুল ব্যবহার করুন।` },
-        { q: `আমার খোঁজা শব্দ কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Dictionary`,
@@ -2898,8 +2803,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Are new words added?`, a: `Yes — the wordlist grows regularly with meanings, pronunciation and examples.` },
         { q: `Can I search from Bangla to English?`, a: `No, search is by English word. The Bangla meaning is shown.` },
         { q: `Can I hear the pronunciation?`, a: `No, pronunciation is shown in writing. Use the Text to Speech tool to hear it.` },
-        { q: `Is my search sent anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        ],
     },
   },
   'text-to-speech': {
@@ -2918,8 +2822,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাংলা কণ্ঠ না থাকলে কী করব?`, a: `আপনার ডিভাইসে বাংলা কণ্ঠ ইনস্টল করা না থাকলে বাংলা পড়া যাবে না। ফোনের সেটিংসে বাংলা ভয়েস যোগ করুন।` },
         { q: `গতি কি বদলানো যাবে?`, a: `হ্যাঁ, গতির হার ০.৫ থেকে ২ পর্যন্ত বদলানো যায়।` },
         { q: `অডিও কি ডাউনলোড করা যাবে?`, a: `না, এই টুল শুধু পড়ে শোনায়। অডিও ফাইল সংরক্ষণ করা যায় না।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, পড়া আপনার ডিভাইসেই হয়। লেখা কোথাও আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Text to Speech`,
@@ -2936,8 +2839,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if there is no Bangla voice?`, a: `If no Bangla voice is installed on your device, Bangla cannot be read aloud. Add a Bangla voice in your phone's settings.` },
         { q: `Can I change the speed?`, a: `Yes, the speed can be set from 0.5 to 2.` },
         { q: `Can I download the audio?`, a: `No, this tool only reads aloud. The audio cannot be saved as a file.` },
-        { q: `Is my text sent anywhere?`, a: `No. The reading happens on your device, and your text is never uploaded.` },
-      ],
+        ],
     },
   },
   'remove-extra-spaces': {
@@ -2956,8 +2858,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `শব্দের মাঝের একটি ফাঁকা জায়গা কি থাকবে?`, a: `হ্যাঁ, শব্দের মাঝের একটি ফাঁকা জায়গা থাকে। শুধু বাড়তি ফাঁকা জায়গা মোছে।` },
         { q: `ফাঁকা লাইন কি মোছা যাবে?`, a: `হ্যাঁ, ফাঁকা লাইন মোছার অপশন চালু করলে ফাঁকা লাইনগুলোও চলে যায়।` },
         { q: `অনুচ্ছেদের ফাঁকা লাইন কি থাকবে?`, a: `ফাঁকা লাইন মোছা বন্ধ রাখলে অনুচ্ছেদের ফাঁকা লাইন থাকে।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Remove Extra Spaces`,
@@ -2974,8 +2875,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the single space between words stay?`, a: `Yes, one space between words stays. Only the extra spaces are removed.` },
         { q: `Can blank lines be removed?`, a: `Yes, turning on the blank-line option removes blank lines too.` },
         { q: `Will paragraph breaks stay?`, a: `Yes, if the blank-line option stays off, paragraph breaks remain.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'speech-to-text': {
@@ -3010,7 +2910,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: saying "I will go to Dhaka" clearly produces the text "I will go to Dhaka". Background noise causes more mistakes.`,
       faq: [
         { q: `Does Bangla work?`, a: `It depends on the browser and device. Bangla usually works in Chrome. If not, use English.` },
-        { q: `Is my voice sent anywhere?`, a: `Speech recognition may use the browser's service. Do not speak private things into this tool.` },
         { q: `What if a word is wrong?`, a: `Check the text and fix mistakes. Clear, slow speech makes fewer mistakes.` },
         { q: `Can it work without a microphone?`, a: `No, speaking needs a microphone.` },
       ],
@@ -3019,7 +2918,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'fancy-text-generator': {
     bn: {
       title: `স্টাইলিশ লেখা জেনারেটর`,
-      intro: `এই টুল দিয়ে সাধারণ লেখাকে স্টাইলিশ অক্ষরে বদলানো যায় — মোটা, বাঁকা, বৃত্তাকারসহ নানা ধরন। ফেসবুক পোস্ট, বায়ো বা শিরোনামে আলাদা চেহারা দিতে এটি কাজে লাগে।`,
+      intro: `এই টুল দিয়ে সাধারণ লেখাকে স্টাইলিশ অক্ষরে বদলানো যায় — মোটা, বাঁকা, বৃত্তাকারসহ নানা ধরন। ফেসবুক পোস্ট, বায়ো বা শিরোনামে আলাদা চেহারা দিতে এটি কাজে লাগে। একই লেখা অনেক স্টাইলে একসাথে দেখা যায়, তাই পছন্দের ধরনটি বেছে কপি করে যেখানে খুশি বসানো সহজ।`,
       howTo: [
         `লেখাটি বসান।`,
         `স্টাইলের তালিকা থেকে একটি বেছে নিন।`,
@@ -3032,12 +2931,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সব জায়গায় কি স্টাইলিশ লেখা দেখাবে?`, a: `বেশিরভাগ জায়গায় দেখাবে, তবে কিছু পুরোনো ডিভাইসে বাক্স দেখাতে পারে।` },
         { q: `বাংলা লেখা কি স্টাইলিশ হবে?`, a: `না, স্টাইল শুধু লাতিন অক্ষরে কাজ করে। বাংলা একই থাকে।` },
         { q: `সার্চে কি এই লেখা পাওয়া যাবে?`, a: `না, স্টাইলিশ অক্ষর আসল অক্ষর নয় বলে সার্চে মেলে না।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `সংখ্যা আর চিহ্ন কি বদলাবে?`, a: `কিছু স্টাইলে সংখ্যাও বিশেষ অক্ষরে বদলায়, আবার কিছু স্টাইলে সংখ্যা ও চিহ্ন আগের মতোই থাকে। কপি করার আগে তৈরি লেখাটি একবার দেখে নিন।` },
+        ],
     },
     en: {
       title: `Fancy Text Generator`,
-      intro: `This tool turns ordinary text into stylish letters — bold, italic, circled and more. It is handy for giving a Facebook post, bio or heading a different look.`,
+      intro: `This tool turns ordinary text into stylish letters — bold, italic, circled and more. It is handy for giving a Facebook post, bio or heading a different look. The same text appears in many styles at once, so picking a favourite and copying it wherever you like is easy.`,
       howTo: [
         `Paste the text.`,
         `Pick a style from the list.`,
@@ -3050,8 +2949,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will stylish text show everywhere?`, a: `In most places, yes — but some old devices may show boxes instead.` },
         { q: `Does Bangla text become stylish?`, a: `No, styles work only on Latin letters. Bangla stays the same.` },
         { q: `Can this text be found by search?`, a: `No, stylish letters are not the real letters, so search does not match them.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'reverse-text-generator': {
@@ -3070,8 +2968,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `উল্টানো লেখা কি আবার সোজা করা যাবে?`, a: `হ্যাঁ, একই ধরনে আবার উল্টালে মূল লেখা ফিরে আসে।` },
         { q: `শব্দ ধরনে শব্দের ভেতর কি উল্টায়?`, a: `না, শব্দ ধরনে শুধু শব্দের ক্রম উল্টায়; প্রতিটি শব্দের অক্ষর ঠিক থাকে।` },
         { q: `বাংলা লেখা কি উল্টানো যাবে?`, a: `হ্যাঁ, বাংলা ও ইংরেজি দুটোই উল্টানো যায়। তবে যুক্তাক্ষর ভেঙে যেতে পারে।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `লাইন ধরন কখন কাজে লাগে?`, a: `কবিতা, তালিকা বা ধাপে ধাপে লেখা উল্টো ক্রমে সাজাতে লাইন ধরন কাজে লাগে। প্রতিটি লাইনের ভেতরের লেখা ঠিক থাকে, শুধু লাইনগুলোর ক্রম বদলে যায়।` },
+        ],
     },
     en: {
       title: `Reverse Text Generator`,
@@ -3088,8 +2986,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can reversed text be put back?`, a: `Yes, reversing again with the same mode restores the original text.` },
         { q: `Does word mode reverse the letters inside words?`, a: `No, word mode reverses only the order of words; each word stays intact.` },
         { q: `Can Bangla text be reversed?`, a: `Yes, Bangla and English can both be reversed. But joined letters may break apart.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        { q: `When is line mode useful?`, a: `Line mode is useful for putting a poem, a list or step-by-step text into reverse order. The text inside each line stays intact; only the order of the lines changes.` },
+        ],
     },
   },
   // ---- Worker J batch-06-dev.ts (merged 27 Nov 2026) ----
@@ -3110,8 +3008,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `JSON-এ ভুল থাকলে কী হবে?`, a: `টুলটি ভুলের বার্তা দেখায় — যেমন কোন লাইনে কমা বা বন্ধনী ভুল আছে। ভুল ঠিক করে আবার চেষ্টা করুন।` },
         { q: `ইনডেন্ট কি বদলানো যাবে?`, a: `হ্যাঁ, ইনডেন্টের স্পেসের সংখ্যা বদলানো যায়। ডিফল্ট ২।` },
         { q: `চাবি সাজানো মানে কী?`, a: `অবজেক্টের চাবিগুলো বর্ণের ক্রমে সাজানো হয়, যাতে দুটি ফাইল মেলানো সহজ হয়।` },
-        { q: `আমার JSON কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। JSON কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `JSON Formatter`,
@@ -3128,8 +3025,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if my JSON has an error?`, a: `The tool shows an error message — for example, where a comma or bracket is wrong. Fix it and try again.` },
         { q: `Can I change the indent?`, a: `Yes, the number of indent spaces can be changed. The default is 2.` },
         { q: `What does sorting keys mean?`, a: `The object's keys are ordered alphabetically, so two files are easier to compare.` },
-        { q: `Is my JSON sent anywhere?`, a: `No. Everything happens in your browser, and your JSON is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'code-minifier-beautifier': {
@@ -3148,8 +3044,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ছোট করা কোড কি একই কাজ করবে?`, a: `হ্যাঁ, শুধু ফাঁকা জায়গা ও মন্তব্য কমে — কোডের কাজ একই থাকে।` },
         { q: `কোন ভাষা সমর্থিত?`, a: `HTML, CSS ও JavaScript। অন্য ভাষার কোড ঠিকমতো নাও সাজতে পারে।` },
         { q: `সাজানো কোড কি বড় হয়?`, a: `হ্যাঁ, সাজানো কোডে লাইন ও ফাঁকা জায়গা বেশি থাকে। ওয়েবসাইটে ছোট কোড ব্যবহার করুন।` },
-        { q: `আমার কোড কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। কোড কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Code Minifier & Beautifier`,
@@ -3166,8 +3061,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will minified code still work the same?`, a: `Yes, only spaces and comments shrink — the code does the same thing.` },
         { q: `Which languages are supported?`, a: `HTML, CSS and JavaScript. Other languages may not format correctly.` },
         { q: `Is beautified code bigger?`, a: `Yes, it has more lines and spaces. Use minified code on a website.` },
-        { q: `Is my code sent anywhere?`, a: `No. Everything happens in your browser, and your code is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'base64-encoder-decoder': {
@@ -3186,8 +3080,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Base64 কি এনক্রিপশন?`, a: `না, Base64 এনকোডিং — যে কেউ ডিকোড করতে পারে। গোপন তথ্য লুকাতে এটি ব্যবহার করবেন না।` },
         { q: `URL-নিরাপদ Base64 কী?`, a: `লিংকে + ও / ব্যবহার করা যায় না বলে সেগুলো − ও _ দিয়ে বদলানো হয়।` },
         { q: `বাংলা লেখা কি এনকোড করা যাবে?`, a: `হ্যাঁ, বাংলা লেখাও Base64 করা যায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `Base64 লেখা কেন লম্বা হয়?`, a: `প্রতি ৩ বাইট তথ্য Base64-এ ৪টি অক্ষরে লেখা হয়, তাই তৈরি লেখা আসল তথ্যের চেয়ে প্রায় এক-তৃতীয়াংশ লম্বা হয়। শেষে সমান চিহ্ন থাকলে তা পূরণের জন্য দেওয়া হয়।` },
+        ],
     },
     en: {
       title: `Base64 Encoder & Decoder`,
@@ -3204,8 +3098,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is Base64 encryption?`, a: `No, Base64 is encoding — anyone can decode it. Do not use it to hide secrets.` },
         { q: `What is URL-safe Base64?`, a: `Links cannot carry + and /, so they are replaced with − and _.` },
         { q: `Can Bangla text be encoded?`, a: `Yes, Bangla text can be encoded too.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        { q: `Why is Base64 text longer?`, a: `Every 3 bytes of data become 4 Base64 characters, so the result is about one third longer than the original data. Equals signs at the end are padding.` },
+        ],
     },
   },
   'url-encoder-decoder': {
@@ -3224,8 +3118,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কখন URL এনকোড দরকার হয়?`, a: `লিংকে ফাঁকা জায়গা, বাংলা বা বিশেষ অক্ষর থাকলে এনকোড করতে হয়, নইলে লিংক ভেঙে যায়।` },
         { q: `UTM কী?`, a: `লিংকের শেষে যোগ করা তথ্য, যা দিয়ে জানা যায় কেউ লিংকটি কোথা থেকে ক্লিক করেছে — যেমন ফেসবুক না গুগল।` },
         { q: `ডিকোডে ভুল লিংক দিলে কী হবে?`, a: `ভুল % কোড থাকলে ভুল বার্তা আসতে পারে। লিংকটি ঠিক আছে কি না দেখে নিন।` },
-        { q: `আমার লিংক কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লিংক কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `URL Encoder & Decoder`,
@@ -3242,8 +3135,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `When is URL encoding needed?`, a: `When a link has spaces, Bangla or special characters — without encoding, the link breaks.` },
         { q: `What is UTM?`, a: `Information added to the end of a link, showing where a click came from — Facebook or Google, for example.` },
         { q: `What if I decode a wrong link?`, a: `A bad % code may show an error. Check that the link is correct.` },
-        { q: `Is my link sent anywhere?`, a: `No. Everything happens in your browser, and your link is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'regex-tester': {
@@ -3262,8 +3154,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `রেগেক্স কী?`, a: `লেখার ধরন দিয়ে খোঁজার ভাষা — যেমন সব সংখ্যা, সব ইমেইল বা নির্দিষ্ট ধরনের শব্দ খোঁজা যায়।` },
         { q: `ভুল রেগেক্স লিখলে কী হবে?`, a: `টুলটি ভুলের বার্তা দেখায়। বন্ধনী বা চিহ্ন ঠিক আছে কি না দেখে নিন।` },
         { q: `বাংলা লেখায় কি রেগেক্স চলবে?`, a: `হ্যাঁ, বাংলা অক্ষরের ধরন দিয়েও খোঁজা যায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Regex Tester`,
@@ -3280,8 +3171,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is regex?`, a: `A language for searching by pattern — finding all numbers, all emails, or words of a particular shape.` },
         { q: `What if I write a wrong regex?`, a: `The tool shows an error. Check that brackets and symbols are correct.` },
         { q: `Does regex work on Bangla text?`, a: `Yes, Bangla letter patterns can be searched too.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'uuid-hash-generator': {
@@ -3300,8 +3190,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `UUID কী?`, a: `একটি এলোমেলো অনন্য পরিচয় নম্বর (যেমন 550e8400-e29b-41d4-a716-446655440000)। ডাটাবেসে প্রতিটি জিনিসের আলাদা আইডি হিসেবে ব্যবহৃত হয়।` },
         { q: `হ্যাশ থেকে কি আসল লেখা ফেরত পাওয়া যায়?`, a: `না, হ্যাশ একমুখী — আসল লেখা ফেরত পাওয়া যায় না। তাই পাসওয়ার্ড হ্যাশ করে রাখা হয়।` },
         { q: `MD5 কি নিরাপদ?`, a: `না, MD5 এখন দুর্বল ধরা হয়। নিরাপত্তার জন্য SHA-256 বা তার বেশি ব্যবহার করুন।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। লেখা কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `UUID & Hash Generator`,
@@ -3318,8 +3207,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is a UUID?`, a: `A random unique identity number (like 550e8400-e29b-41d4-a716-446655440000). It is used as a separate ID for each thing in a database.` },
         { q: `Can the original text be recovered from a hash?`, a: `No, a hash is one-way — the original text cannot be recovered. That is why passwords are stored as hashes.` },
         { q: `Is MD5 safe?`, a: `No, MD5 is now considered weak. For security, use SHA-256 or stronger.` },
-        { q: `Is my text sent anywhere?`, a: `No. Everything happens in your browser, and your text is never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'css-gradient-generator': {
@@ -3338,8 +3226,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `গ্রেডিয়েন্ট কোথায় ব্যবহার করব?`, a: `ওয়েবসাইটের CSS-এ background হিসেবে বসান। বোতাম, শিরোনাম বা পটভূমিতে চলে।` },
         { q: `তিনটি রং কি ব্যবহার করা যাবে?`, a: `হ্যাঁ, দুটির বেশি রং যোগ করা যায়। প্রতিটি রং একটি অবস্থানে বসে।` },
         { q: `সরলরেখা আর বৃত্তাকার গ্রেডিয়েন্টের পার্থক্য কী?`, a: `সরলরেখা এক দিকে মেশে; বৃত্তাকার মাঝখান থেকে চারদিকে মেশে।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `CSS Gradient Generator`,
@@ -3356,8 +3243,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Where do I use the gradient?`, a: `Put it in a website's CSS as a background. It works on buttons, headings or backgrounds.` },
         { q: `Can I use three colours?`, a: `Yes, more than two colours can be added. Each colour sits at a position.` },
         { q: `What is the difference between linear and radial?`, a: `Linear blends in one direction; radial blends outwards from the centre.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        ],
     },
   },
   'meta-tag-generator': {
@@ -3376,8 +3262,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `মেটা ট্যাগ কী?`, a: `ওয়েবসাইটের HTML-এর লুকানো তথ্য — সার্চ ইঞ্জিন ও সোশ্যাল মিডিয়াকে শিরোনাম, বিবরণ ও ছবি জানায়।` },
         { q: `বিবরণ কত লম্বা হবে?`, a: `১৫০–১৬০ অক্ষর ভালো। এর বেশি হলে সার্চ ফলাফলে কেটে যায়।` },
         { q: `ট্যাগগুলো কোথায় বসাব?`, a: `ওয়েবসাইটের HTML ফাইলের <head> অংশে বসান।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Meta Tag Generator`,
@@ -3394,8 +3279,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is a meta tag?`, a: `Hidden information in a website's HTML — it tells search engines and social media the title, description and image.` },
         { q: `How long should the description be?`, a: `150–160 characters is good. Longer text is cut off in search results.` },
         { q: `Where do I put the tags?`, a: `In the <head> part of the website's HTML file.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'robots-sitemap-generator': {
@@ -3414,8 +3298,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `robots.txt কোথায় রাখব?`, a: `ওয়েবসাইটের মূল ফোল্ডারে — যেমন example.com/robots.txt।` },
         { q: `sitemap.xml কি জরুরি?`, a: `হ্যাঁ, এটি সার্চ ইঞ্জিনকে সব পাতা খুঁজে পেতে সাহায্য করে।` },
         { q: `কোন পাতা বন্ধ রাখব?`, a: `অ্যাডমিন, লগইন বা ব্যক্তিগত পাতা বন্ধ রাখুন। সাধারণ পাতা খোলা রাখুন।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `sitemap-এ কতগুলো পাতা দেওয়া যাবে?`, a: `একটি sitemap.xml ফাইলে সাধারণত সর্বোচ্চ ৫০,০০০টি ঠিকানা রাখা যায়। পাতা তার বেশি হলে একাধিক sitemap বানিয়ে সেগুলোর তালিকা আলাদা ফাইলে দিতে হয়।` },
+        ],
     },
     en: {
       title: `Robots & Sitemap Generator`,
@@ -3432,8 +3316,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Where do I put robots.txt?`, a: `In the website's main folder — for example, example.com/robots.txt.` },
         { q: `Is a sitemap.xml needed?`, a: `Yes, it helps search engines find every page.` },
         { q: `Which pages should I block?`, a: `Block admin, login or private pages. Keep ordinary pages open.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        { q: `How many pages can a sitemap hold?`, a: `One sitemap.xml file can usually hold up to 50,000 addresses. With more pages than that, make several sitemaps and list them in a separate index file.` },
+        ],
     },
   },
   'credit-card-validator': {
@@ -3450,7 +3334,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৪৫৩২ ০১৫১ ১২৮৩ ০৩৬৬ — Luhn যাচাইয়ে সঠিক, ধরন Visa। এটি শুধু গঠন যাচাই; কার্ডটি আসল কি না তা জানা যায় না।`,
       faq: [
         { q: `সঠিক দেখালে কি কার্ডটি আসল?`, a: `না, Luhn শুধু নম্বরের গঠন যাচাই করে। কার্ড আসল, সক্রিয় বা টাকা আছে কি না — তা জানা যায় না।` },
-        { q: `আমার কার্ডের নম্বর কি নিরাপদ?`, a: `নম্বরটি আপনার ব্রাউজারেই যাচাই হয়, কোথাও পাঠানো হয় না। তবু আসল কার্ডের নম্বর এখানে লিখবেন না — শুধু পরীক্ষার নম্বর ব্যবহার করুন।` },
         { q: `কার্ডের ধরন কীভাবে বোঝা যায়?`, a: `প্রথম সংখ্যাগুলো দিয়ে — Visa ৪ দিয়ে, Mastercard ৫ দিয়ে, American Express ৩ দিয়ে শুরু হয়।` },
         { q: `CVV কি যাচাই করা যায়?`, a: `না, এই টুল শুধু কার্ডের নম্বর যাচাই করে। CVV কখনো কোথাও লিখবেন না।` },
       ],
@@ -3468,7 +3351,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: 4532 0151 1283 0366 — passes the Luhn check, brand Visa. That only checks the structure; it does not prove the card is real.`,
       faq: [
         { q: `If it says valid, is the card real?`, a: `No. Luhn only checks the number's structure. It cannot tell whether the card is real, active, or has money on it.` },
-        { q: `Is my card number safe here?`, a: `The number is checked in your browser and never sent anywhere. Even so, do not type a real card number here — use a test number only.` },
         { q: `How is the card brand known?`, a: `From the first digits — Visa starts with 4, Mastercard with 5, American Express with 3.` },
         { q: `Can the CVV be checked?`, a: `No, this tool checks only the card number. Never type a CVV anywhere.` },
       ],
@@ -3490,8 +3372,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কত বড় সংখ্যা বদলানো যাবে?`, a: `সাধারণত ১ থেকে ৩৯৯৯ পর্যন্ত। এর বেশি রোমান সংখ্যায় লেখা হয় না।` },
         { q: `শূন্য কি রোমান সংখ্যায় আছে?`, a: `না, রোমান সংখ্যায় শূন্য নেই।` },
         { q: `IIII কি সঠিক?`, a: `না, ৪ লেখা হয় IV। একই অক্ষর তিনবারের বেশি পরপর লেখা যায় না।` },
-        { q: `আমার সংখ্যা কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        { q: `রোমান সংখ্যায় ছোট-বড় হাতের অক্ষর কি দুটোই চলে?`, a: `হ্যাঁ, IV আর iv দুটোই একই সংখ্যা বোঝায়। বইয়ের পৃষ্ঠা নম্বরে সাধারণত ছোট হাতের, আর অধ্যায় বা বছরে বড় হাতের অক্ষর ব্যবহার হয়।` },
+        ],
     },
     en: {
       title: `Roman Numeral Converter`,
@@ -3508,14 +3390,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How large a number can I convert?`, a: `Usually 1 to 3999. Larger numbers are not written in Roman numerals.` },
         { q: `Is there a zero in Roman numerals?`, a: `No, Roman numerals have no zero.` },
         { q: `Is IIII correct?`, a: `No, 4 is written IV. The same letter may not appear more than three times in a row.` },
-        { q: `Is my number sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        { q: `Do upper and lower case both work in Roman numerals?`, a: `Yes, IV and iv mean the same number. Book page numbers usually use lower case, while chapters and years use upper case.` },
+        ],
     },
   },
   'jwt-token-decoder': {
     bn: {
       title: `জেডব্লিউটি টোকেন ডিকোডার`,
-      intro: `এই টুল দিয়ে JWT (JSON Web Token) টোকেনের ভেতরের তথ্য দেখা যায় — কে দিয়েছে, কার জন্য, কখন মেয়াদ শেষ হবে। টোকেনটি আপনার ব্রাউজারেই খোলা হয়; কোথাও পাঠানো হয় না।`,
+      intro: `এই টুল দিয়ে JWT (JSON Web Token) টোকেনের ভেতরের তথ্য দেখা যায় — কে দিয়েছে, কার জন্য, কখন মেয়াদ শেষ হবে।`,
       howTo: [
         `JWT টোকেনটি বসান।`,
         `টুলটি হেডার ও পেলোড দেখায়।`,
@@ -3526,14 +3408,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: পেলোডে {"sub":"123","name":"Rahim","exp":1790000000} থাকলে দেখায় ব্যবহারকারী ১২৩, নাম রহিম, মেয়াদ শেষ ২০২৬ সালের একটি তারিখে। মেয়াদ পেরিয়ে গেলে "মেয়াদ শেষ" দেখায়।`,
       faq: [
         { q: `ডিকোড করলেই কি টোকেন সঠিক?`, a: `না, ডিকোড করা মানে যাচাই করা নয়। স্বাক্ষর যাচাই না করলে টোকেনটি ভুয়া হতে পারে।` },
-        { q: `আমার টোকেন কি কোথাও পাঠানো হয়?`, a: `না, টোকেন আপনার ব্রাউজারেই খোলা হয়। টোকেন কখনো আপলোড করা হয় না।` },
         { q: `মেয়াদ শেষ টোকেন কি ব্যবহার করা যাবে?`, a: `না, মেয়াদ শেষ হলে সার্ভার টোকেনটি নেবে না। নতুন টোকেন নিতে হবে।` },
         { q: `টোকেনে কী থাকে?`, a: `সাধারণত ব্যবহারকারীর আইডি, নাম, ভূমিকা ও মেয়াদের তারিখ থাকে। পাসওয়ার্ড কখনো থাকে না।` },
       ],
     },
     en: {
       title: `JWT Token Decoder`,
-      intro: `This tool opens a JWT (JSON Web Token) and shows what is inside — who issued it, who it is for, and when it expires. The token is opened in your browser; it is never sent anywhere.`,
+      intro: `This tool opens a JWT (JSON Web Token) and shows what is inside — who issued it, who it is for, and when it expires.`,
       howTo: [
         `Paste the JWT token.`,
         `The tool shows the header and payload.`,
@@ -3544,7 +3425,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: a payload of {"sub":"123","name":"Rahim","exp":1790000000} shows user 123, name Rahim, expiring on a date in 2026. A past expiry shows as "expired".`,
       faq: [
         { q: `If it decodes, is the token valid?`, a: `No, decoding is not verification. Without checking the signature, a token can be fake.` },
-        { q: `Is my token sent anywhere?`, a: `No, the token is opened in your browser. It is never uploaded.` },
         { q: `Can an expired token be used?`, a: `No, a server will reject an expired token. A new token is needed.` },
         { q: `What is inside a token?`, a: `Usually the user ID, name, role and expiry date. Never a password.` },
       ],
@@ -3566,8 +3446,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `টেবিলে কি ছবি বসানো যাবে?`, a: `না, এই টুল শুধু লেখার টেবিল বানায়। ছবি বসাতে HTML কোডে নিজে <img> যোগ করুন।` },
         { q: `শিরোনাম সারি কী?`, a: `প্রথম সারি মোটা অক্ষরে দেখায় — যেমন "নাম" ও "নম্বর"।` },
         { q: `কোড কোথায় বসাব?`, a: `ওয়েবসাইটের HTML ফাইলে যেখানে টেবিল দেখাতে চান সেখানে বসান।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        { q: `টেবিলের ঘরে লম্বা লেখা লিখলে কী হবে?`, a: `লম্বা লেখা ঘরের ভেতরেই ভেঙে পরের লাইনে যাবে, টেবিলের গঠন ভাঙবে না। তবে কলাম খুব সরু হলে লেখা অনেক লাইনে ছড়িয়ে পড়তে পারে, তাই আগে দেখে নিন।` },
+        ],
     },
     en: {
       title: `HTML Table Generator`,
@@ -3584,8 +3464,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I put a picture in the table?`, a: `No, this tool makes text-only tables. Add an <img> tag to the code yourself for a picture.` },
         { q: `What is a header row?`, a: `The first row shown in bold — like "Name" and "Marks".` },
         { q: `Where do I put the code?`, a: `In the website's HTML file, where you want the table to appear.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the data is never uploaded or stored.` },
-      ],
+        { q: `What happens with long text in a table cell?`, a: `Long text wraps onto the next line inside its cell without breaking the table structure. A very narrow column can spread the text over many lines, so check it first.` },
+        ],
     },
   },
   // ---- Worker J batch-07-utility-video.ts (merged 27 Nov 2026) ----
@@ -3606,8 +3486,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `হিজরি তারিখ কি একদম ঠিক?`, a: `না, হিজরি মাস চাঁদ দেখার ওপর নির্ভর করে। হিসাব আনুমানিক হতে পারে — স্থানীয় চাঁদ দেখার ঘোষণা মিলিয়ে নিন।` },
         { q: `রমজানের তারিখ কি এখানে পাব?`, a: `হ্যাঁ, ইংরেজি তারিখ দিলে হিজরি তারিখ দেখায়। রমজানের শুরু চাঁদ দেখে ঘোষণা করা হয়।` },
         { q: `হিজরি মাস কয়টি?`, a: `১২টি — মুহাররম থেকে জিলহজ পর্যন্ত।` },
-        { q: `আমার তারিখ কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Hijri Date Converter`,
@@ -3624,8 +3503,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is the Hijri date exact?`, a: `No, Hijri months depend on moon sighting. The result is approximate — check the local moon-sighting announcement.` },
         { q: `Can I find Ramadan's date here?`, a: `Yes, enter an English date to see the Hijri date. The start of Ramadan is announced after the moon is sighted.` },
         { q: `How many Hijri months are there?`, a: `12 — from Muharram to Dhul-Hijjah.` },
-        { q: `Is my date sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'daily-quran-verse': {
@@ -3720,8 +3598,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কিবলার দিক কি সব জায়গায় এক?`, a: `না, অবস্থানভেদে দিক বদলায়। ঢাকা থেকে পশ্চিম দিকে, আর লন্ডন থেকে দক্ষিণ-পূর্ব দিকে।` },
         { q: `কম্পাসের দিক কি একদম ঠিক?`, a: `ফোনের কম্পাসে ভুল থাকতে পারে। মসজিদের চিহ্ন বা পরিচিত দিকের সঙ্গে মিলিয়ে নিন।` },
         { q: `অক্ষাংশ-দ্রাঘিমাংশ কীভাবে জানব?`, a: `ফোনের মানচিত্র অ্যাপে আপনার অবস্থান দেখলে অক্ষাংশ ও দ্রাঘিমাংশ পাওয়া যায়।` },
-        { q: `আমার অবস্থান কি কোথাও পাঠানো হয়?`, a: `না, হিসাব আপনার ব্রাউজারেই হয়। অবস্থান কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Qibla Direction`,
@@ -3738,8 +3615,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is the Qibla direction the same everywhere?`, a: `No, it changes with location. From Dhaka it is westward, from London it is south-eastward.` },
         { q: `Is the compass direction exact?`, a: `A phone compass can be off. Check it against a mosque marker or a known direction.` },
         { q: `How do I find my latitude and longitude?`, a: `Your phone's map app shows them at your location.` },
-        { q: `Is my location sent anywhere?`, a: `No. The calculation happens in your browser, and your location is never stored.` },
-      ],
+        ],
     },
   },
   'sehri-iftar-time': {
@@ -3758,8 +3634,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সময় কি একদম ঠিক?`, a: `সময় হিসাবের ওপর নির্ভর করে; স্থানীয় মসজিদের সময়সূচির সঙ্গে সামান্য পার্থক্য থাকতে পারে। মসজিদের সময় মিলিয়ে নিন।` },
         { q: `সেহরির শেষ সময় কী?`, a: `ফজরের আজানের সময় — এরপর খাওয়া বন্ধ করতে হয়।` },
         { q: `অন্য শহরের সময় কি পাব?`, a: `হ্যাঁ, শহর বা অবস্থান বদলে নিলে সেই জায়গার সময় দেখায়।` },
-        { q: `আমার অবস্থান কি কোথাও পাঠানো হয়?`, a: `না, হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Sehri & Iftar Time`,
@@ -3776,8 +3651,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Are the times exact?`, a: `Times come from calculation and can differ slightly from the local mosque timetable. Check the mosque's times.` },
         { q: `What is the end of Sehri?`, a: `The Fajr time — eating must stop then.` },
         { q: `Can I get another city's times?`, a: `Yes, changing the city or location shows that place's times.` },
-        { q: `Is my location sent anywhere?`, a: `No. The calculation happens in your browser.` },
-      ],
+        ],
     },
   },
   'land-measurement': {
@@ -3796,8 +3670,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বিঘা কি সব জায়গায় এক?`, a: `না, এলাকাভেদে বিঘার মাপ সামান্য আলাদা হতে পারে। এই টুলে ৩৩ শতাংশের বিঘা ধরা হয়েছে। স্থানীয় মাপ মিলিয়ে নিন।` },
         { q: `জমির দৈর্ঘ্য-প্রস্থ থেকে আকার কি বের করা যাবে?`, a: `হ্যাঁ, দৈর্ঘ্য ও প্রস্থ (ফুটে) লিখলে আকার বর্গফুটে বের হয়, তারপর যেকোনো এককে বদলানো যায়।` },
         { q: `শতাংশ আর ডেসিমেল কি এক?`, a: `হ্যাঁ, শতাংশ মানেই ডেসিমেল — ১ শতাংশ = ৪৩৫.৬ বর্গফুট।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Land Measurement`,
@@ -3814,14 +3687,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is a bigha the same everywhere?`, a: `No, the bigha varies slightly by area. This tool uses the 33-decimal bigha. Check the local measure.` },
         { q: `Can I work out the area from length and width?`, a: `Yes, enter the length and width in feet to get the area in square feet, then convert it to any unit.` },
         { q: `Are decimal and shotangsho the same?`, a: `Yes, shotangsho means decimal — 1 decimal = 435.6 sq ft.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'video-compressor': {
     bn: {
       title: `ভিডিও কম্প্রেসর`,
-      intro: `এই টুল দিয়ে ভিডিও ফাইলের আকার ছোট করা যায় — রেজোলিউশন ও বিটরেট কমিয়ে। হোয়াটসঅ্যাপ, ফেসবুক বা অনলাইন ফরমে বড় ভিডিও পাঠাতে এটি কাজে লাগে। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `এই টুল দিয়ে ভিডিও ফাইলের আকার ছোট করা যায় — রেজোলিউশন ও বিটরেট কমিয়ে। হোয়াটসঅ্যাপ, ফেসবুক বা অনলাইন ফরমে বড় ভিডিও পাঠাতে এটি কাজে লাগে।`,
       howTo: [
         `ভিডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
         `মান বেছে নিন — SD (৪৮০p) বা HD (৭২০p)।`,
@@ -3834,12 +3706,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফলাফল কি MP4 হবে?`, a: `না, ফলাফল সবসময় WebM ফাইল হয়। WebM বেশিরভাগ ব্রাউজার ও ফোনে চলে।` },
         { q: `ভিডিওর মান কি কমবে?`, a: `হ্যাঁ, রেজোলিউশন ও বিটরেট কমে। SD-তে মান বেশি কমে, HD-তে কম কমে।` },
         { q: `কত বড় ভিডিও দেওয়া যাবে?`, a: `সর্বোচ্চ ২০০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
-        { q: `আমার ভিডিও কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ভিডিও কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Video Compressor`,
-      intro: `This tool makes a video file smaller by lowering its resolution and bitrate. It is handy for sending a large video through WhatsApp, Facebook or an online form. Everything happens in your browser.`,
+      intro: `This tool makes a video file smaller by lowering its resolution and bitrate. It is handy for sending a large video through WhatsApp, Facebook or an online form.`,
       howTo: [
         `Choose a video file (at most 200 MB).`,
         `Pick a quality — SD (480p) or HD (720p).`,
@@ -3852,8 +3723,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the result be an MP4?`, a: `No, the result is always a WebM file. WebM plays in most browsers and phones.` },
         { q: `Will the video quality fall?`, a: `Yes, the resolution and bitrate fall. SD loses more quality than HD.` },
         { q: `How large a video can I use?`, a: `At most 200 MB. A larger file shows an error.` },
-        { q: `Is my video sent anywhere?`, a: `No. Everything happens in your browser, and the video is never uploaded.` },
-      ],
+        ],
     },
   },
   'video-trimmer': {
@@ -3872,8 +3742,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ভিডিওর মাঝের অংশ কি কাটা যাবে?`, a: `না, এই টুল শুধু শুরু ও শেষ কেটে মাঝের অংশ রাখে। মাঝের অংশ কাটতে দুবার ট্রিম করুন।` },
         { q: `ফলাফল কি MP4 হবে?`, a: `না, ফলাফল WebM ফাইল হয়।` },
         { q: `ভিডিওর মান কি কমবে?`, a: `ভিডিও আবার রেকর্ড করা হয়, তাই মান সামান্য কমতে পারে।` },
-        { q: `আমার ভিডিও কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ভিডিও কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Video Trimmer`,
@@ -3890,8 +3759,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I cut out the middle part?`, a: `No, this tool keeps the middle and cuts the ends. To cut the middle, trim twice.` },
         { q: `Will the result be an MP4?`, a: `No, the result is a WebM file.` },
         { q: `Will the video quality fall?`, a: `The video is re-recorded, so the quality may fall slightly.` },
-        { q: `Is my video sent anywhere?`, a: `No. Everything happens in your browser, and the video is never uploaded.` },
-      ],
+        ],
     },
   },
   'video-format-converter': {
@@ -3910,8 +3778,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সব ফরম্যাট কি সব ব্রাউজারে চলবে?`, a: `না, কোন ফরম্যাট চলে তা ব্রাউজারের ওপর নির্ভর করে। টুলটি আপনার ব্রাউজারে কোনটি চলে তা দেখায়।` },
         { q: `ভিডিওর মান কি কমবে?`, a: `ভিডিও আবার রেকর্ড করা হয়, তাই মান সামান্য কমতে পারে।` },
         { q: `অডিও কি থাকবে?`, a: `হ্যাঁ, ভিডিওর অডিও একই থাকে।` },
-        { q: `আমার ভিডিও কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ভিডিও কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Video Format Converter`,
@@ -3928,8 +3795,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Do all formats work in every browser?`, a: `No, it depends on the browser. The tool shows which formats your browser supports.` },
         { q: `Will the video quality fall?`, a: `The video is re-recorded, so the quality may fall slightly.` },
         { q: `Will the audio stay?`, a: `Yes, the video's audio stays the same.` },
-        { q: `Is my video sent anywhere?`, a: `No. Everything happens in your browser, and the video is never uploaded.` },
-      ],
+        ],
     },
   },
   'video-to-audio-converter': {
@@ -3948,8 +3814,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফলাফল কি MP3 হবে?`, a: `না, ফলাফল WAV ফাইল হয়। MP3-তে বদলাতে অন্য টুল ব্যবহার করুন।` },
         { q: `WAV ফাইল বড় হয় কেন?`, a: `WAV অসংকুচিত অডিও — মান ভালো, তবে ফাইল বড় হয়।` },
         { q: `ভিডিওতে অডিও না থাকলে কী হবে?`, a: `টুলটি ভুল বার্তা দেখাবে। অডিও আছে এমন ভিডিও বাছুন।` },
-        { q: `আমার ভিডিও কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ভিডিও কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Video to Audio Converter`,
@@ -3966,45 +3831,44 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the result be an MP3?`, a: `No, the result is a WAV file. Use another tool to convert it to MP3.` },
         { q: `Why is the WAV file large?`, a: `WAV is uncompressed audio — good quality, but a large file.` },
         { q: `What if the video has no audio?`, a: `The tool shows an error. Choose a video that has audio.` },
-        { q: `Is my video sent anywhere?`, a: `No. Everything happens in your browser, and the video is never uploaded.` },
-      ],
+        ],
     },
   },
   'music-player': {
     bn: {
       title: `মিউজিক প্লেয়ার`,
-      intro: `এই টুল দিয়ে আপনার ডিভাইসের অডিও ফাইল চালানো যায় — গান, বক্তৃতা বা রেকর্ডিং। ফাইল আপনার ব্রাউজারেই থাকে; কোথাও আপলোড হয় না। চালানো, থামানো ও সময় বদলানো যায়।`,
+      intro: `এই টুল দিয়ে আপনার ডিভাইসের অডিও ফাইল চালানো যায় — গান, বক্তৃতা বা রেকর্ডিং; চালানো, থামানো ও সময় বদলানো যায়।`,
       howTo: [
         `অডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
         `চালান বোতামে চাপ দিন।`,
         `সময় বদলাতে স্লাইডার টানুন।`,
         `থামাতে থামান বোতাম চাপুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। অডিও চালানো আপনার ব্রাউজারের ওপর নির্ভর করে — MP3, WAV ও OGG সাধারণত চলে। ফাইলটি কোথাও আপলোড বা সংরক্ষণ করা হয় না।`,
+      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। অডিও চালানো আপনার ব্রাউজারের ওপর নির্ভর করে — MP3, WAV ও OGG সাধারণত চলে।`,
       example: `উদাহরণ: ৫ MB-এর MP3 গান বেছে চালান চাপলে গানটি বাজতে থাকে। স্লাইডার টেনে গানের মাঝখান থেকে শোনা যায়।`,
       faq: [
         { q: `কোন ফরম্যাট চলবে?`, a: `MP3, WAV ও OGG সাধারণত চলে। ব্রাউজারভেদে আলাদা হতে পারে।` },
-        { q: `ফাইল কি আপলোড হয়?`, a: `না, ফাইল আপনার ব্রাউজারেই থাকে। কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
         { q: `একসঙ্গে অনেক গান কি চালানো যাবে?`, a: `না, একবারে একটি ফাইল চালানো যায়।` },
         { q: `গানের তালিকা কি সংরক্ষণ হয়?`, a: `না, পাতা বন্ধ করলে ফাইলটি আর থাকে না।` },
+        { q: `চালানোর সময় অন্য কাজ করা যাবে?`, a: `হ্যাঁ, গান চলতে থাকা অবস্থায় পাতার অন্য অংশে কাজ করা যায়। তবে পাতাটি বন্ধ করলে বা নতুন করে লোড করলে চালানো থেমে যাবে।` },
       ],
     },
     en: {
       title: `Music Player`,
-      intro: `This tool plays an audio file from your device — a song, a speech or a recording. The file stays in your browser; it is never uploaded. You can play, pause and seek through it.`,
+      intro: `This tool plays an audio file from your device — a song, a speech or a recording; you can play, pause and seek through it.`,
       howTo: [
         `Choose an audio file (at most 200 MB).`,
         `Tap play.`,
         `Drag the slider to seek through the audio.`,
         `Tap pause to stop.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. Playback depends on your browser — MP3, WAV and OGG usually play. The file is never uploaded or stored.`,
+      formula: `Rule: the file may be at most 200 MB. Playback depends on your browser — MP3, WAV and OGG usually play.`,
       example: `Example: choosing a 5 MB MP3 song and tapping play starts the song. Dragging the slider plays it from the middle.`,
       faq: [
         { q: `Which formats play?`, a: `MP3, WAV and OGG usually play. It can differ by browser.` },
-        { q: `Is the file uploaded?`, a: `No, the file stays in your browser. It is never uploaded or stored.` },
         { q: `Can I play many songs at once?`, a: `No, one file at a time.` },
         { q: `Is the playlist saved?`, a: `No, closing the page clears the file.` },
+        { q: `Can I do other things while it plays?`, a: `Yes, you can use other parts of the page while the audio keeps playing. Closing or reloading the page stops the playback.` },
       ],
     },
   },
@@ -4026,8 +3890,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কর কি সবসময় দিতে হবে?`, a: `না, করের হার ০ রাখলে কর ধরা হয় না। আপনার পণ্যে ভ্যাট প্রযোজ্য হলে সেই হার লিখুন।` },
         { q: `ইনভয়েসে কি আমার নাম থাকবে?`, a: `হ্যাঁ, বিক্রেতা ও ক্রেতার নাম লিখলে ইনভয়েসে দেখায়।` },
         { q: `ইনভয়েস কি অফিসিয়াল?`, a: `এটি আপনার বানানো ইনভয়েস। করের কাগজপত্রের জন্য নিবন্ধিত হিসাব ব্যবহার করুন।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তথ্য কোথাও আপলোড বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Invoice Generator`,
@@ -4044,8 +3907,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Must I always add tax?`, a: `No, a tax rate of 0 adds no tax. Enter the rate only when VAT applies to your goods.` },
         { q: `Will my name appear on the invoice?`, a: `Yes, the seller and buyer names you type appear on the invoice.` },
         { q: `Is the invoice official?`, a: `It is an invoice you make yourself. Use registered accounts for tax paperwork.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser, and the details are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   'budget-planner': {
@@ -4064,8 +3926,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সঞ্চয়ের হার কত ভালো?`, a: `২০% ভালো ধরা হয়, তবে আয় ও খরচের ওপর নির্ভর করে। বাকি টাকা ঋণাত্মক হলে খরচ আয়ের চেয়ে বেশি — খরচ কমাতে হবে।` },
         { q: `খরচের খাত কি বদলানো যাবে?`, a: `খাতগুলো আগে থেকে ঠিক করা আছে — বাড়ি ভাড়া, খাবার, যাতায়াত, বিদ্যুৎ-পানি ও অন্যান্য। বাড়তি খরচ "অন্যান্য"-তে লিখুন।` },
         { q: `আয় ০ হলে কী হবে?`, a: `সঞ্চয়ের হার ০ দেখায়। বাকি টাকা হবে খরচের ঋণাত্মক মান।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Budget Planner`,
@@ -4082,8 +3943,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What savings rate is good?`, a: `20% is often called good, but it depends on income and spending. A negative remainder means spending is above income — spending must fall.` },
         { q: `Can I change the spending categories?`, a: `The categories are fixed — housing, food, transport, utilities and other. Put extra spending under "other".` },
         { q: `What if income is 0?`, a: `The savings rate shows 0. The remainder is the negative of the spending.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'expense-splitter': {
@@ -4102,8 +3962,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ভাগে পয়সার ভুল হলে কী হবে?`, a: `ভগ্নাংশের ভুল শেষ অংশে যোগ করা হয়, যাতে সব ভাগ মিলিয়ে মোট ঠিক থাকে।` },
         { q: `অংশ অনুযায়ী ভাগ মানে কী?`, a: `যে বেশি খেয়েছে বা বেশি ব্যবহার করেছে তার অংশ বেশি — যেমন অংশ [২,১,১] মানে প্রথমজন দ্বিগুণ দেবে।` },
         { q: `হিসাব মেলানো কীভাবে কাজ করে?`, a: `মোট খরচকে সমান ভাগে ভাগ করে প্রতিজনের দেওয়া টাকার সঙ্গে মেলানো হয় — যে কম দিয়েছে সে বেশি দেওয়া জনকে দেয়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Expense Splitter`,
@@ -4120,8 +3979,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What about rounding errors in the split?`, a: `Rounding drift is folded into the last share, so all shares add up to the total exactly.` },
         { q: `What does splitting by shares mean?`, a: `Whoever ate or used more pays a bigger share — shares [2,1,1] mean the first person pays double.` },
         { q: `How does settle-up work?`, a: `The total is split equally and compared with what each person paid — whoever paid less pays whoever paid more.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'break-even-calculator': {
@@ -4178,8 +4036,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সময় অঞ্চল কী?`, a: `পৃথিবীর প্রতিটি অঞ্চলের নিজস্ব সময় — ঢাকা UTC+৬, লন্ডন UTC+০ (শীতকালে), নিউইয়র্ক UTC−৫।` },
         { q: `গ্রীষ্মে সময় কি বদলায়?`, a: `হ্যাঁ, অনেক দেশে দিবালোক সংরক্ষণ (DST) চালু হয় — ঘড়ি এক ঘণ্টা এগিয়ে যায়। মিটিংয়ের আগে মিলিয়ে নিন।` },
         { q: `কাজের সময় কি দেখায়?`, a: `হ্যাঁ, প্রতিটি অঞ্চলে সেই সময় কাজের সময়ের মধ্যে পড়ে কি না তা দেখায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Meeting Time Planner`,
@@ -4196,8 +4053,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is a time zone?`, a: `Each region's own time — Dhaka is UTC+6, London UTC+0 (in winter), New York UTC−5.` },
         { q: `Do times change in summer?`, a: `Yes, many countries use daylight saving (DST) — clocks move one hour forward. Check before a meeting.` },
         { q: `Does it show working hours?`, a: `Yes, it shows whether each time falls inside working hours in that place.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'world-date-converter': {
@@ -4216,8 +4072,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `তারিখ কি বদলে যেতে পারে?`, a: `হ্যাঁ, সময় অঞ্চলের পার্থক্য বেশি হলে তারিখ একদিন এদিক-ওদিক হতে পারে।` },
         { q: `DST কী?`, a: `দিবালোক সংরক্ষণ — গ্রীষ্মে অনেক দেশে ঘড়ি এক ঘণ্টা এগিয়ে দেওয়া হয়।` },
         { q: `ঢাকার সময় অঞ্চল কী?`, a: `ঢাকা UTC+৬ — গ্রিনিচ সময়ের চেয়ে ৬ ঘণ্টা এগিয়ে।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        { q: `একই মুহূর্তে দুই দেশে তারিখ আলাদা হয় কেন?`, a: `পৃথিবীর এক পাশে যখন সকাল, অন্য পাশে তখন রাত বা আগের দিনের সন্ধ্যা। তাই একই মুহূর্ত ঢাকায় ১৬ ডিসেম্বর হলেও আমেরিকায় ১৫ ডিসেম্বর হতে পারে।` },
+        ],
     },
     en: {
       title: `World Date Converter`,
@@ -4234,8 +4090,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can the date change?`, a: `Yes, a large time-zone difference can move the date a day either way.` },
         { q: `What is DST?`, a: `Daylight saving — in summer many countries move clocks one hour forward.` },
         { q: `What is Dhaka's time zone?`, a: `Dhaka is UTC+6 — 6 hours ahead of Greenwich time.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        { q: `Why can the date differ between two countries at the same moment?`, a: `While one side of the world has morning, the other side has night or the previous evening. So the same moment can be 16 December in Dhaka and 15 December in America.` },
+        ],
     },
   },
   'govt-service-links': {
@@ -4330,12 +4186,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `নোট কি অন্য ডিভাইসে দেখা যাবে?`, a: `না, নোট শুধু এই ব্রাউজারেই সংরক্ষণ হয়। অন্য ফোন বা কম্পিউটারে দেখা যাবে না।` },
         { q: `ব্রাউজার বন্ধ করলে কি নোট মুছে যাবে?`, a: `না, ব্রাউজার বন্ধ করলেও নোট থাকে। তবে ব্রাউজারের তথ্য মুছলে নোটও মুছে যাবে।` },
         { q: `নোট কি কপি করা যাবে?`, a: `হ্যাঁ, নোটের লেখা কপি করে অন্য জায়গায় নেওয়া যায়।` },
-        { q: `আমার নোট কি কোথাও পাঠানো হয়?`, a: `না, নোট আপনার ব্রাউজারেই থাকে। কোথাও আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Notes & To-Do List`,
-      intro: `This tool makes short notes and to-do lists. Tick a task when it is done; the notes are saved in your browser. It is handy for study tasks, shopping or daily chores.`,
+      intro: `This tool makes short notes and to-do lists. Tick a task when it is done; It is handy for study tasks, shopping or daily chores.`,
       howTo: [
         `Type a new note or task.`,
         `Add it to the list.`,
@@ -4348,8 +4203,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will my notes appear on another device?`, a: `No, notes are saved only in this browser. They do not appear on another phone or computer.` },
         { q: `Will closing the browser delete my notes?`, a: `No, notes stay after the browser closes. But clearing the browser's data deletes them.` },
         { q: `Can I copy a note?`, a: `Yes, a note's text can be copied elsewhere.` },
-        { q: `Are my notes sent anywhere?`, a: `No, notes stay in your browser. They are never uploaded.` },
-      ],
+        ],
     },
   },
   'tasbih-counter': {
@@ -4368,8 +4222,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `গোনা সংখ্যা কি সংরক্ষণ হয়?`, a: `হ্যাঁ, গোনা সংখ্যা আপনার ব্রাউজারেই সংরক্ষণ হয়। পাতা বন্ধ করলেও থাকে।` },
         { q: `লক্ষ্য কি বদলানো যাবে?`, a: `হ্যাঁ, ৩৩, ৯৯, ১০০ বা ৫০০-এর মধ্যে বেছে নেওয়া যায়।` },
         { q: `ভুলে বেশি চাপ দিলে কী করব?`, a: `গোনা সংখ্যা কমানোর বোতাম থাকলে তা ব্যবহার করুন, বা রিসেট করে আবার শুরু করুন।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        { q: `একবারে কয়টি জিকির গোনা যায়?`, a: `একবারে একটি জিকিরই গোনা হয়। লক্ষ্য পূর্ণ হলে পরের জিকির বেছে নতুন করে গোনা শুরু করা যায়, যেমন ৩৩ বার সুবহানাল্লাহর পর ৩৩ বার আলহামদুলিল্লাহ।` },
+        ],
     },
     en: {
       title: `Tasbih Counter`,
@@ -4380,14 +4234,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Tap the button each time.`,
         `The tool tells you when the target is reached.`,
       ],
-      formula: `Rule: targets are 33, 99, 100 or 500. Progress = count ÷ target × 100. The count is saved in your browser.`,
+      formula: `Rule: targets are 33, 99, 100 or 500. Progress = count ÷ target × 100.`,
       example: `Example: counting 20 times towards a target of 33 gives 60.6% progress. At 33, one round is complete.`,
       faq: [
-        { q: `Is the count saved?`, a: `Yes, the count is saved in your browser. It stays even after the page closes.` },
+        { q: `Is the count saved?`, a: `Yes, It stays even after the page closes.` },
         { q: `Can I change the target?`, a: `Yes, 33, 99, 100 or 500 can be chosen.` },
         { q: `What if I tap too many times by mistake?`, a: `Use the decrease button if there is one, or reset and start again.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        { q: `How many dhikr can I count at once?`, a: `One dhikr is counted at a time. When the target is complete, choose the next dhikr and start counting again, such as 33 Alhamdulillah after 33 SubhanAllah.` },
+        ],
     },
   },
   'whatsapp-link-generator': {
@@ -4406,8 +4260,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `নম্বর না সংরক্ষণ করেই কি চ্যাট করা যাবে?`, a: `হ্যাঁ, লিংকে চাপ দিলেই হোয়াটসঅ্যাপে চ্যাট খুলে যায় — নম্বর সংরক্ষণ করতে হয় না।` },
         { q: `বাংলাদেশ ছাড়া অন্য দেশের নম্বর কি চলবে?`, a: `হ্যাঁ, দেশের কোডসহ নম্বর লিখলে যেকোনো দেশের নম্বরে লিংক বানানো যায়।` },
         { q: `বার্তা না লিখলে কী হবে?`, a: `বার্তা ছাড়া শুধু চ্যাট খুলবে। বার্তা লিখলে চ্যাটে সেটি আগে থেকে লেখা থাকবে।` },
-        { q: `আমার নম্বর কি কোথাও পাঠানো হয়?`, a: `না, লিংক আপনার ব্রাউজারেই বানানো হয়। নম্বর কোথাও সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `WhatsApp Link Generator`,
@@ -4424,8 +4277,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I chat without saving the number?`, a: `Yes, tapping the link opens the WhatsApp chat — the number does not need to be saved.` },
         { q: `Do numbers from other countries work?`, a: `Yes, a number with its country code makes a link for any country.` },
         { q: `What if I leave the message out?`, a: `The chat simply opens empty. A message written in advance appears already typed in the chat.` },
-        { q: `Is my number sent anywhere?`, a: `No, the link is made in your browser. The number is never stored.` },
-      ],
+        ],
     },
   },
   'screen-resolution-checker': {
@@ -4443,8 +4295,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `রেজোলিউশন মানে কী?`, a: `স্ক্রিনে কতগুলো পিক্সেল আছে — যেমন ১৯২০×১০৮০ মানে প্রস্থে ১৯২০ ও উচ্চতায় ১০৮০ পিক্সেল।` },
         { q: `জানালা ছোট করলে কি মান বদলাবে?`, a: `হ্যাঁ, ব্রাউজারের জানালার আকার বদলালে দেখানো মান বদলে যায়।` },
-        { q: `আমার স্ক্রিনের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, তথ্য আপনার ব্রাউজারেই পড়া হয়। কোথাও আপলোড করা হয় না।` },
         { q: `ডিভাইসের নাম কি দেখাবে?`, a: `না, শুধু স্ক্রিনের আকার ও ধরন দেখায় — ডিভাইসের নাম দেখায় না।` },
+        { q: `রেজোলিউশন বেশি হলে কি ছবি পরিষ্কার হয়?`, a: `সাধারণত হ্যাঁ — একই আকারের স্ক্রিনে পিক্সেল বেশি হলে লেখা ও ছবি আরও মসৃণ ও পরিষ্কার দেখায়। তবে স্ক্রিনের মান ও উজ্জ্বলতাও ছবির মানে ভূমিকা রাখে।` },
       ],
     },
     en: {
@@ -4461,8 +4313,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `What is resolution?`, a: `How many pixels a screen has — 1920×1080 means 1920 pixels wide and 1080 pixels tall.` },
         { q: `Does shrinking the window change the values?`, a: `Yes, changing the browser window size changes the values shown.` },
-        { q: `Is my screen information sent anywhere?`, a: `No, the details are read in your browser. Nothing is uploaded.` },
         { q: `Will it show my device name?`, a: `No, it shows only the screen size and type — not the device name.` },
+        { q: `Does a higher resolution make the picture clearer?`, a: `Usually yes — more pixels on the same size screen make text and images look smoother and clearer. Screen quality and brightness also affect how good it looks.` },
       ],
     },
   },
@@ -4484,8 +4336,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফ্যাভিকন কোথায় ব্যবহার করব?`, a: `ওয়েবসাইটের মূল ফোল্ডারে favicon.ico নামে রাখুন। ব্রাউজার নিজে থেকেই সেটি দেখায়।` },
         { q: `ছবি বর্গাকার না হলে কী হবে?`, a: `ছবির মাঝখান থেকে বর্গাকার অংশ কেটে নেওয়া হয়। তাই লোগো মাঝখানে রাখা ভালো।` },
         { q: `.ico ছাড়া PNG কি ব্যবহার করা যায়?`, a: `যায়, তবে .ico সব ব্রাউজারে চলে এবং এক ফাইলে অনেক আকার থাকে।` },
-        { q: `আমার ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ছবি কখনো আপলোড করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Favicon Generator`,
@@ -4502,8 +4353,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Where do I use the favicon?`, a: `Put it in the website's main folder as favicon.ico. Browsers show it on their own.` },
         { q: `What if the image is not square?`, a: `The middle square part is cropped out. So keep the logo in the centre.` },
         { q: `Can I use a PNG instead of .ico?`, a: `Yes, but .ico works in every browser and holds many sizes in one file.` },
-        { q: `Is my image sent anywhere?`, a: `No. Everything happens in your browser, and the image is never uploaded.` },
-      ],
+        ],
     },
   },
   'negative-marking-calculator': {
@@ -4522,8 +4372,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `না দেওয়া প্রশ্নে কি নম্বর কাটা যায়?`, a: `না, শুধু ভুল উত্তরে নম্বর কাটা যায়। না দেওয়া প্রশ্নে ০ নম্বর মেলে।` },
         { q: `আন্দাজে উত্তর দেওয়া কি লাভজনক?`, a: `ভুলে কাটা নম্বর বেশি হলে আন্দাজে উত্তর দিলে লোকসান হয়। ০.৫ কাটা হলে আন্দাজে উত্তর তখনই লাভজনক, যখন সঠিক হওয়ার সম্ভাবনা ৩৩%-এর বেশি।` },
         { q: `অন্য পরীক্ষার নিয়ম কি বদলানো যাবে?`, a: `হ্যাঁ, প্রতি প্রশ্নের নম্বর ও ভুলে কাটা নম্বর নিজের মতো বদলে নেওয়া যায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Negative Marking Calculator`,
@@ -4540,8 +4389,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Do unattempted questions lose marks?`, a: `No, only wrong answers lose marks. An unattempted question scores 0.` },
         { q: `Is guessing worth it?`, a: `With a heavy negative mark, guessing loses marks. At −0.5, guessing pays only when the chance of being right is above 33%.` },
         { q: `Can I change the rules for another exam?`, a: `Yes, the marks per question and the negative mark per wrong answer can both be changed.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'lorem-ipsum-generator': {
@@ -4560,8 +4408,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Lorem Ipsum-এর অর্থ কী?`, a: `এর কোনো অর্থ নেই। এটি শুধু নমুনা লেখা, যাতে পাঠক অর্থের দিকে না তাকিয়ে ডিজাইন দেখতে পারে।` },
         { q: `বাংলা নমুনা লেখা কি পাওয়া যাবে?`, a: `না, এই টুল শুধু লাতিন Lorem Ipsum বানায়।` },
         { q: `বাক্যের সংখ্যা কি বদলানো যাবে?`, a: `হ্যাঁ, অনুচ্ছেদ ও প্রতি অনুচ্ছেদের বাক্যের সংখ্যা দুটোই বদলানো যায়।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Lorem Ipsum Generator`,
@@ -4578,8 +4425,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What does Lorem Ipsum mean?`, a: `Nothing. It is only filler text, so readers look at the design instead of the meaning.` },
         { q: `Can I get Bangla sample text?`, a: `No, this tool makes only Latin Lorem Ipsum.` },
         { q: `Can I change the sentence count?`, a: `Yes, both the paragraph count and the sentences per paragraph can be changed.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        ],
     },
   },
   'color-converter': {
@@ -4598,8 +4444,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `HEX আর RGB-এর পার্থক্য কী?`, a: `দুটি একই রঙের দুই লেখা। HEX সংক্ষিপ্ত (#3B82F6), RGB তিনটি সংখ্যায় (59, 130, 246)।` },
         { q: `CMYK কখন ব্যবহার করব?`, a: `ছাপার কাজে CMYK ব্যবহার করা হয়। ওয়েবসাইটে HEX বা RGB ব্যবহার করুন।` },
         { q: `ভুল কোড লিখলে কী হবে?`, a: `টুলটি ভুল বার্তা দেখায়। HEX-এ # দিয়ে শুরু করে ৬টি অক্ষর লিখুন।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Color Converter`,
@@ -4616,8 +4461,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is the difference between HEX and RGB?`, a: `They are two writings of the same colour. HEX is short (#3B82F6); RGB is three numbers (59, 130, 246).` },
         { q: `When should I use CMYK?`, a: `CMYK is for printing. Use HEX or RGB for websites.` },
         { q: `What if I type a wrong code?`, a: `The tool shows an error. For HEX, start with # and type 6 characters.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        ],
     },
   },
   'emergency-numbers': {
@@ -4662,7 +4506,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'character-counter': {
     bn: {
       title: `ক্যারেক্টার কাউন্টার`,
-      intro: `ক্যারেক্টার কাউন্টার আপনার লেখার অক্ষর, শব্দ, বাক্য ও অনুচ্ছেদ গুনে দেয়। SMS, X (টুইটার), ফেসবুক পোস্ট বা SEO টাইটেল লেখার সময় সীমা মেনে চলতে এটি কাজে আসে। অক্ষর গণনা করা হয় ইউনিকোড কোড পয়েন্ট হিসেবে — বাংলা যুক্তাক্ষর যেমন “আমি” গণনায় ৩টি কোড পয়েন্ট হয়। সব কাজ আপনার ব্রাউজারেই হয়; লেখা কোথাও পাঠানো হয় না।`,
+      intro: `ক্যারেক্টার কাউন্টার আপনার লেখার অক্ষর, শব্দ, বাক্য ও অনুচ্ছেদ গুনে দেয়। SMS, X (টুইটার), ফেসবুক পোস্ট বা SEO টাইটেল লেখার সময় সীমা মেনে চলতে এটি কাজে আসে। অক্ষর গণনা করা হয় ইউনিকোড কোড পয়েন্ট হিসেবে — বাংলা যুক্তাক্ষর যেমন “আমি” গণনায় ৩টি কোড পয়েন্ট হয়।`,
       howTo: [
         `লেখার ঘরে আপনার লেখা লিখুন বা পেস্ট করুন।`,
         `সঙ্গে সঙ্গে অক্ষর, শব্দ, বাক্য ও অনুচ্ছেদের সংখ্যা দেখুন।`,
@@ -4675,13 +4519,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `বাংলা যুক্তাক্ষর কি এক অক্ষর ধরা হয়?`, a: `না, গণনা হয় ইউনিকোড কোড পয়েন্ট হিসেবে। “আমি” ৩টি কোড পয়েন্ট। SMS বা X-এর সীমা আসলে এইভাবেই গোনে, তাই ফলাফল সীমার সঙ্গে মিলে যায়।` },
         { q: `স্পেস ছাড়া অক্ষর কেন আলাদা দেখানো হয়?`, a: `অনেক জায়গায় (যেমন SEO টাইটেল) স্পেসসহ গণনা হয়, আবার কিছু ফরমে স্পেস ছাড়া গণনা চাওয়া হয়। দুটোই দেখানো হয় যাতে সীমা মেলাতে সুবিধা হয়।` },
-        { q: `আমার লেখা কি সার্ভারে যায়?`, a: `না, সব গণনা আপনার ব্রাউজারেই হয়। লেখা কখনো আপলোড বা সংরক্ষণ করা হয় না।` },
+        { q: `আমার লেখা কি সার্ভারে যায়?`, a: `না` },
         { q: `শব্দ গণনা কি সব ভাষায় ঠিক হয়?`, a: `শব্দ গণনা স্পেসের ওপর ভিত্তি করে হয়, তাই বাংলা ও ইংরেজি — দুটোতেই কাজ করে। তবে চীনা বা জাপানি লেখায় স্পেস না থাকায় শব্দ গণনা সঠিক হয় না।` },
       ],
     },
     en: {
       title: `Character Counter`,
-      intro: `The character counter counts the characters, words, sentences and paragraphs in your text. It helps you stay inside limits when writing an SMS, an X (Twitter) post, a Facebook post or an SEO title. Characters are counted as Unicode code points — a Bangla conjunct such as “আমি” counts as 3 code points. Everything runs in your browser; your text is never sent anywhere.`,
+      intro: `The character counter counts the characters, words, sentences and paragraphs in your text. It helps you stay inside limits when writing an SMS, an X (Twitter) post, a Facebook post or an SEO title. Characters are counted as Unicode code points — a Bangla conjunct such as “আমি” counts as 3 code points.`,
       howTo: [
         `Type or paste your text into the box.`,
         `See the character, word, sentence and paragraph counts instantly.`,
@@ -4694,7 +4538,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Do Bangla conjuncts count as one character?`, a: `No — counting is by Unicode code points. “আমি” is 3 code points. SMS and X count the same way, so the result matches their limits.` },
         { q: `Why show characters without spaces separately?`, a: `Some places (such as SEO titles) count spaces, while some forms ask for a count without spaces. Both are shown so you can match either limit.` },
-        { q: `Is my text sent to a server?`, a: `No, all counting happens in your browser. Text is never uploaded or stored.` },
         { q: `Does word counting work in every language?`, a: `Word counting is based on spaces, so it works for Bangla and English. For Chinese or Japanese, where words have no spaces, the word count is not accurate.` },
       ],
     },
@@ -4715,8 +4558,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বাংলা গতি কেন কম ধরা হয়েছে?`, a: `বাংলা শব্দ গড়ে ইংরেজির চেয়ে লম্বা হয়, তাই একই সংখ্যক শব্দ পড়তে বেশি সময় লাগে। ~১৬৫ একটি আনুমানিক গড় — আপনার গতি আলাদা হতে পারে।` },
         { q: `বক্তৃতার গতি আলাদা কেন?`, a: `জোরে পড়া বা বক্তৃতায় গতি কম হয়, কারণ উচ্চারণ ও বিরতির জন্য সময় লাগে। তাই বক্তৃতার প্রস্তুত গতি ~১৪০।` },
         { q: `A4 পাতার হিসাব কি ঠিক?`, a: `না, এটি আনুমানিক — প্রতি পাতায় ~৫০০ শব্দ ধরা হয়েছে। ফন্টের আকার বা মার্জিন বদলালে পাতার সংখ্যা বদলে যাবে।` },
-        { q: `আমার লেখা কি সংরক্ষণ হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়। লেখা কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Reading Time Calculator`,
@@ -4733,8 +4575,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why is the Bangla speed lower?`, a: `Bangla words are longer on average than English words, so the same number of words takes longer to read. ~165 is an approximate average — your own speed may differ.` },
         { q: `Why is speaking speed different?`, a: `Reading aloud or speaking is slower because pronunciation and pauses take time. That is why the speaking preset is ~140.` },
         { q: `Is the A4 page count exact?`, a: `No, it is an estimate — about 500 words per page. Font size or margins change the real page count.` },
-        { q: `Is my text stored?`, a: `No, all calculation happens in your browser. Text is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'text-sorter': {
@@ -4754,8 +4595,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ডুপ্লিকেট সরালে কোনটি থাকে?`, a: `আপনি বাছতে পারেন — প্রথমটি নাকি শেষটি। ডিফল্টে প্রথমটি থাকে, বাকি একই লাইনগুলো বাদ যায়।` },
         { q: `বাংলা লাইন কি ঠিকভাবে সাজে?`, a: `হ্যাঁ, সাজানো হয় locale অনুযায়ী, তাই বাংলা বর্ণানুক্রম মেনে চলে। তবে মিশ্র বাংলা-ইংরেজি তালিকায় ক্রম ভাষা অনুযায়ী ভাগ হয়ে যেতে পারে।` },
         { q: `ফাঁকা লাইনের তিনটি অপশন কী?`, a: `“রাখুন” সব ফাঁকা লাইন রাখে, “সরান” সব বাদ দেয়, “একটি করুন” পরপর ফাঁকা লাইনগুলোকে একটিতে নামায়।` },
-        { q: `আমার তালিকা কি সংরক্ষণ হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। তালিকা কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Text Sorter`,
@@ -4773,8 +4613,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `When duplicates are removed, which copy stays?`, a: `You choose — the first or the last. By default the first stays and the other identical lines are dropped.` },
         { q: `Do Bangla lines sort correctly?`, a: `Yes, sorting follows locale order, so Bangla sorts in Bangla alphabetical order. Mixed Bangla–English lists may group by language.` },
         { q: `What do the three blank-line options do?`, a: `“Keep” leaves all blank lines, “Remove” drops them all, and “Collapse to one” turns consecutive blank lines into a single blank line.` },
-        { q: `Is my list stored?`, a: `No, all work happens in your browser. The list is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'stopwatch': {
@@ -5056,7 +4895,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'flashcard-maker': {
     bn: {
       title: `ফ্ল্যাশকার্ড মেকার`,
-      intro: `ফ্ল্যাশকার্ড মেকার দিয়ে নিজের ফ্ল্যাশকার্ড ডেক বানিয়ে পড়া যায় — কোনো অ্যাকাউন্ট লাগে না। BCS, ব্যাংক, প্রাইমারি বা ভর্তি পরীক্ষার জন্য আলাদা ডেক বানান। কার্ডে প্রশ্ন ও উত্তর লিখুন, কার্ড উল্টে উত্তর দেখুন, আর “জানি” বা “জানি না” চাপুন। ভুল কার্ড সেশনের শেষে আবার আসে, আর ঠিক কার্ড ৩ দিন পর আসে। ডেক আপনার ডিভাইসের ব্রাউজারেই থাকে।`,
+      intro: `ফ্ল্যাশকার্ড মেকার দিয়ে নিজের ফ্ল্যাশকার্ড ডেক বানিয়ে পড়া যায় — কোনো অ্যাকাউন্ট লাগে না। BCS, ব্যাংক, প্রাইমারি বা ভর্তি পরীক্ষার জন্য আলাদা ডেক বানান। কার্ডে প্রশ্ন ও উত্তর লিখুন, কার্ড উল্টে উত্তর দেখুন, আর “জানি” বা “জানি না” চাপুন। ভুল কার্ড সেশনের শেষে আবার আসে, আর ঠিক কার্ড ৩ দিন পর আসে।`,
       howTo: [
         `ডেকের নাম, বিষয় ও পরীক্ষা দিয়ে ডেক তৈরি করুন।`,
         `প্রশ্ন ও উত্তর লিখে কার্ড যোগ করুন।`,
@@ -5294,7 +5133,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-merger': {
     bn: {
       title: `পিডিএফ মার্জার`,
-      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই মোট পাতা ও আনুমানিক আকার দেখা যায়। সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB। সব কাজ আপনার ব্রাউজারেই হয় — ফাইল কোথাও আপলোড হয় না।`,
+      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই মোট পাতা ও আনুমানিক আকার দেখা যায়। সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।`,
       howTo: [
         `PDF ফাইলগুলো বাছুন (সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB)।`,
         `প্রতিটি ফাইলের পাতার সংখ্যা ও আকার দেখুন।`,
@@ -5308,12 +5147,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কতগুলো ফাইল মার্জ করা যায়?`, a: `একসঙ্গে সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।` },
         { q: `পাসওয়ার্ড দেওয়া PDF কি মার্জ হয়?`, a: `না, পাসওয়ার্ড দেওয়া PDF মার্জ করা যায় না। পাসওয়ার্ড সরিয়ে তারপর চেষ্টা করুন।` },
         { q: `পাতার পরিসর কীভাবে লিখব?`, a: `“1,3-5” ধরনে — কমা দিয়ে আলাদা পাতা, হাইফেন দিয়ে পরিসর। পাতার নম্বর ১ থেকে শুরু হয়।` },
-        { q: `আমার ফাইল কি সার্ভারে যায়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ফাইল কখনো আপলোড বা সংরক্ষণ করা হয় না।` },
+        { q: `আমার ফাইল কি সার্ভারে যায়?`, a: `না` },
       ],
     },
     en: {
       title: `PDF Merger`,
-      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. Total pages and estimated size are shown before merging. At most 25 files, each at most 50 MB. Everything runs in your browser — files are never uploaded.`,
+      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. Total pages and estimated size are shown before merging. At most 25 files, each at most 50 MB.`,
       howTo: [
         `Choose the PDF files (at most 25, each at most 50 MB).`,
         `See each file page count and size.`,
@@ -5327,8 +5166,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How many files can be merged?`, a: `At most 25 files at once, each at most 50 MB.` },
         { q: `Can password-protected PDFs be merged?`, a: `No, password-protected PDFs cannot be merged. Remove the password first and try again.` },
         { q: `How do I write a page range?`, a: `As “1,3-5” — commas separate pages, a hyphen gives a range. Page numbers start at 1.` },
-        { q: `Are my files sent to a server?`, a: `No, all work happens in your browser. Files are never uploaded or stored.` },
-      ],
+        ],
     },
   },
   // ---- A-tools batch guides, part B (landed 27 Nov 2026) ----
@@ -5413,7 +5251,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'csv-to-excel': {
     bn: {
       title: `CSV থেকে Excel`,
-      intro: `CSV থেকে Excel টুল দিয়ে CSV ডেটা থেকে Excel (.xlsx) ফাইল বানানো যায় — লেখা পেস্ট করে বা .csv ফাইল আপলোড করে। বিভাজক (কমা, সেমিকোলন, ট্যাব) নিজে থেকেই ধরা হয়, তবে নিজে বাছাও যায়। প্রথম সারি শিরোনাম হিসেবে নেওয়া যায়, শিটের নাম দেওয়া যায়, আর প্রথম ১১ সারির প্রিভিউ দেখে নেওয়া যায়। তারিখ লেখা হিসেবেই থাকে — Excel-এর তারিখে বদলানো হয় না। সব কাজ ব্রাউজারেই হয়; .xls (পুরনো Excel) সমর্থিত নয়।`,
+      intro: `CSV থেকে Excel টুল দিয়ে CSV ডেটা থেকে Excel (.xlsx) ফাইল বানানো যায় — লেখা পেস্ট করে বা.csv ফাইল আপলোড করে। বিভাজক (কমা, সেমিকোলন, ট্যাব) নিজে থেকেই ধরা হয়, তবে নিজে বাছাও যায়। প্রথম সারি শিরোনাম হিসেবে নেওয়া যায়, শিটের নাম দেওয়া যায়, আর প্রথম ১১ সারির প্রিভিউ দেখে নেওয়া যায়। তারিখ লেখা হিসেবেই থাকে — Excel-এর তারিখে বদলানো হয় না।.xls (পুরনো Excel) সমর্থিত নয়।`,
       howTo: [
         `CSV লেখা পেস্ট করুন, বা .csv ফাইল আপলোড করুন (সর্বোচ্চ ১০ MB)।`,
         `বিভাজক বাছুন — নিজে থেকে ধরা না গেলে কমা/সেমিকোলন/ট্যাব বাছুন।`,
@@ -5453,7 +5291,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'excel-to-csv': {
     bn: {
       title: `Excel থেকে CSV`,
-      intro: `Excel থেকে CSV টুল দিয়ে Excel (.xlsx) ফাইল থেকে CSV ডেটা বের করা যায় — স্প্রেডশিট ছাড়াই, ব্রাউজারেই। ফাইলে একাধিক শিট থাকলে কোন শিট নিতে চান তা বাছা যায়। বিভাজক বাছা যায় (কমা, সেমিকোলন, ট্যাব)। ফলাফল কপি করা যায় বা .csv ফাইল হিসেবে ডাউনলোড করা যায়। পুরনো .xls ফাইল সমর্থিত নয়।`,
+      intro: `Excel থেকে CSV টুল দিয়ে Excel (.xlsx) ফাইল থেকে CSV ডেটা বের করা যায় — স্প্রেডশিট ছাড়াই, ফাইলে একাধিক শিট থাকলে কোন শিট নিতে চান তা বাছা যায়। বিভাজক বাছা যায় (কমা, সেমিকোলন, ট্যাব)। ফলাফল কপি করা যায় বা.csv ফাইল হিসেবে ডাউনলোড করা যায়। পুরনো.xls ফাইল সমর্থিত নয়।`,
       howTo: [
         `.xlsx ফাইল আপলোড করুন (সর্বোচ্চ ৫ MB)।`,
         `একাধিক শিট থাকলে শিট বাছুন।`,
@@ -5467,7 +5305,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `.xls ফাইল কি চলবে?`, a: `না, শুধু .xlsx (নতুন Excel) সমর্থিত। পুরনো .xls ফাইল দিলে ভুল বার্তা দেখাবে — Excel-এ খুলে .xlsx হিসেবে সংরক্ষণ করুন।` },
         { q: `একাধিক শিট থাকলে কী হয়?`, a: `সব শিটের তালিকা দেখানো হয় — যে শিটটি চান সেটি বাছুন। একবারে একটি শিটই CSV হয়।` },
         { q: `কমা আছে এমন ঘর কীভাবে লেখা হয়?`, a: `সেই ঘরটি কোটেশন চিহ্নের ভেতরে লেখা হয় — যেমন “ঢাকা, বাংলাদেশ”। এতে CSV ঠিকভাবে পড়া যায়।` },
-        { q: `ফাইল কি সার্ভারে যায়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ফাইল কখনো আপলোড করা হয় না।` },
+        { q: `ফাইল কি সার্ভারে যায়?`, a: `না` },
       ],
     },
     en: {
@@ -5486,8 +5324,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Do .xls files work?`, a: `No, only .xlsx (modern Excel) is supported. An old .xls file shows an error — open it in Excel and save it as .xlsx first.` },
         { q: `What if the file has several sheets?`, a: `All sheets are listed — pick the one you want. Only one sheet is converted at a time.` },
         { q: `How are cells with commas written?`, a: `They are written inside quotes — for example “Dhaka, Bangladesh”. This keeps the CSV readable.` },
-        { q: `Is the file sent to a server?`, a: `No, all work happens in your browser. The file is never uploaded.` },
-      ],
+        ],
     },
   },
   'json-to-csv': {
@@ -5533,7 +5370,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'xml-formatter': {
     bn: {
       title: `XML ফরম্যাটার`,
-      intro: `XML ফরম্যাটার XML লেখা সাজিয়ে লেখে (pretty-print) বা এক লাইনে সংক্ষিপ্ত করে (minify)। ইন্ডেন্ট ২ বা ৪ স্পেস বাছা যায়। XML-এ ভুল থাকলে কোন লাইনে ভুল আছে তা জানানো হয়। কনফিগ ফাইল, API রেসপন্স বা ডেটা ফাইল পড়তে এটি কাজে আসে। সব কাজ ব্রাউজারেই হয়।`,
+      intro: `XML ফরম্যাটার XML লেখা সাজিয়ে লেখে (pretty-print) বা এক লাইনে সংক্ষিপ্ত করে (minify)। ইন্ডেন্ট ২ বা ৪ স্পেস বাছা যায়। XML-এ ভুল থাকলে কোন লাইনে ভুল আছে তা জানানো হয়। কনফিগ ফাইল, API রেসপন্স বা ডেটা ফাইল পড়তে এটি কাজে আসে।`,
       howTo: [
         `XML লেখা পেস্ট করুন।`,
         `“সাজান” বা “সংক্ষিপ্ত করুন” বাছুন।`,
@@ -5683,7 +5520,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'qr-code-reader': {
     bn: {
       title: `কিউআর কোড রিডার`,
-      intro: `কিউআর কোড রিডার দিয়ে ছবি থেকে কিউআর কোড পড়া যায়। ছবির ফাইল আপলোড করাই মূল উপায় (সর্বোচ্চ ১০ MB) — ক্যামেরা শুধু ঐচ্ছিক, আপনার অনুমতি ছাড়া চালু হয় না। পড়া তথ্য অনুযায়ী কাজের বোতাম দেখানো হয় — লিংক খোলা, কল করা, ইমেইল করা। ওয়াইফাই কিউআর কোড পড়লেও ফোন নিজে থেকে যুক্ত হয় না। সব কাজ ব্রাউজারেই হয়।`,
+      intro: `কিউআর কোড রিডার দিয়ে ছবি থেকে কিউআর কোড পড়া যায়। ছবির ফাইল আপলোড করাই মূল উপায় (সর্বোচ্চ ১০ MB) — ক্যামেরা শুধু ঐচ্ছিক, আপনার অনুমতি ছাড়া চালু হয় না। পড়া তথ্য অনুযায়ী কাজের বোতাম দেখানো হয় — লিংক খোলা, কল করা, ইমেইল করা। ওয়াইফাই কিউআর কোড পড়লেও ফোন নিজে থেকে যুক্ত হয় না।`,
       howTo: [
         `কিউআর কোড আছে এমন ছবির ফাইল আপলোড করুন (সর্বোচ্চ ১০ MB)।`,
         `পড়া তথ্য দেখুন — লিংক, টেক্সট বা যোগাযোগের তথ্য।`,
@@ -5778,7 +5615,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Password Generator`,
-      intro: `The password generator makes strong passwords — length from 8 to 64 characters, with a choice of upper-case letters, lower-case letters, digits and symbols. Look-alike characters (such as O and 0) can be excluded, and 1 to 10 passwords can be made at once. The strength of the first password is shown. Passwords are never stored or sent anywhere.`,
+      intro: `The password generator makes strong passwords — length from 8 to 64 characters, with a choice of upper-case letters, lower-case letters, digits and symbols. Look-alike characters (such as O and 0) can be excluded, and 1 to 10 passwords can be made at once. The strength of the first password is shown.`,
       howTo: [
         `Choose a length — 8 to 64 on the slider.`,
         `Choose which character sets to include — upper-case, lower-case, digits, symbols.`,
@@ -5790,7 +5627,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: a 16-character password with all four character types — such as “K7#mQ2!xP9@wL4&” — is practically impossible to guess.`,
       faq: [
         { q: `How long should a password be?`, a: `At least 12 characters, with all four character types. Use 16 or more for important accounts.` },
-        { q: `Are passwords stored?`, a: `No, passwords are never stored or sent anywhere. Copy them into your own password manager.` },
         { q: `What are look-alike characters?`, a: `O (letter) and 0 (digit), l (lower-case L) and 1, I and | — they look alike. Excluding them makes typing easier.` },
         { q: `Should I reuse one password everywhere?`, a: `No, use a different password for each account. You can make 10 at once for different accounts.` },
       ],
@@ -5799,7 +5635,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'password-strength-checker': {
     bn: {
       title: `পাসওয়ার্ড শক্তি যাচাই`,
-      intro: `পাসওয়ার্ড শক্তি যাচাই টুল দিয়ে আপনার পাসওয়ার্ড কতটা শক্তিশালী তা জানা যায় — ০ থেকে ৪ স্কোর, রঙিন বার, আনুমানিক ভাঙার সময়, আর কী ঠিক করতে হবে তার পরামর্শসহ। ভাঙার সময় হিসাব করা হয় প্রতি সেকেন্ডে ১০ বিলিয়ন অনুমান ধরে (অফলাইন আক্রমণ)। পাসওয়ার্ড কখনো সংরক্ষণ বা কোথাও পাঠানো হয় না — সব যাচাই ব্রাউজারেই হয়।`,
+      intro: `পাসওয়ার্ড শক্তি যাচাই টুল দিয়ে আপনার পাসওয়ার্ড কতটা শক্তিশালী তা জানা যায় — ০ থেকে ৪ স্কোর, রঙিন বার, আনুমানিক ভাঙার সময়, আর কী ঠিক করতে হবে তার পরামর্শসহ। ভাঙার সময় হিসাব করা হয় প্রতি সেকেন্ডে ১০ বিলিয়ন অনুমান ধরে (অফলাইন আক্রমণ)।`,
       howTo: [
         `পাসওয়ার্ডের ঘরে পাসওয়ার্ড লিখুন।`,
         `স্কোর (০–৪) ও রঙিন বার দেখুন।`,
@@ -5809,7 +5645,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: স্কোর বাড়ে দৈর্ঘ্য, অক্ষরের ধরন (বড় হাতের, ছোট হাতের, সংখ্যা, চিহ্ন) ও বৈচিত্র্য বাড়লে। সাধারণ শব্দ, জন্মতারিখ বা একই অক্ষরের পুনরাবৃত্তি স্কোর কমায়।`,
       example: `উদাহরণ: “rahim123” স্কোর পায় ১ (দুর্বল) — ভাঙতে কয়েক সেকেন্ড লাগে। “K7#mQ2!xP9@wL4&” স্কোর পায় ৪ (খুব শক্তিশালী) — ভাঙতে কোটি কোটি বছর লাগবে বলে অনুমান।`,
       faq: [
-        { q: `আমার পাসওয়ার্ড কি কোথাও পাঠানো হয়?`, a: `না, পাসওয়ার্ড কখনো সংরক্ষণ বা পাঠানো হয় না। সব যাচাই আপনার ব্রাউজারেই হয়।` },
         { q: `ভাঙার সময় কীভাবে হিসাব হয়?`, a: `প্রতি সেকেন্ডে ১০ বিলিয়ন অনুমান ধরে (অফলাইন আক্রমণ)। এটি আনুমানিক — আসল সময় আক্রমণের ধরন অনুযায়ী আলাদা হতে পারে।` },
         { q: `স্কোর ৪ পেলেই কি নিরাপদ?`, a: `প্রায় — তবে একই পাসওয়ার্ড দুই জায়গায় ব্যবহার করলে এক জায়গা ফাঁস হলে দুই জায়গাই ঝুঁকিতে পড়ে। প্রতিটি অ্যাকাউন্টে আলাদা পাসওয়ার্ড ব্যবহার করুন।` },
         { q: `পাসওয়ার্ড কি লুকিয়ে লেখা যায়?`, a: `হ্যাঁ, চোখের আইকনে চাপ দিলে পাসওয়ার্ড দেখানো বা লুকানো যায়।` },
@@ -5817,7 +5652,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Password Strength Checker`,
-      intro: `The password strength checker shows how strong your password is — a score from 0 to 4, a coloured bar, an estimated cracking time, and suggestions for what to fix. Cracking time is estimated at 10 billion guesses per second (an offline attack). The password is never stored or sent anywhere — all checking happens in your browser.`,
+      intro: `The password strength checker shows how strong your password is — a score from 0 to 4, a coloured bar, an estimated cracking time, and suggestions for what to fix. Cracking time is estimated at 10 billion guesses per second (an offline attack).`,
       howTo: [
         `Type your password in the box.`,
         `See the score (0–4) and the coloured bar.`,
@@ -5827,7 +5662,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: the score rises with length, character variety (upper-case, lower-case, digits, symbols) and unpredictability. Common words, birth dates and repeated characters lower the score.`,
       example: `Example: “rahim123” scores 1 (weak) — it takes seconds to crack. “K7#mQ2!xP9@wL4&” scores 4 (very strong) — cracking is estimated to take billions of years.`,
       faq: [
-        { q: `Is my password sent anywhere?`, a: `No, the password is never stored or sent anywhere. All checking happens in your browser.` },
         { q: `How is cracking time estimated?`, a: `At 10 billion guesses per second (an offline attack). It is an estimate — real time varies with the attack method.` },
         { q: `Is a score of 4 enough to be safe?`, a: `Almost — but reusing the same password in two places puts both at risk if one leaks. Use a different password for each account.` },
         { q: `Can the password be hidden while typing?`, a: `Yes, the eye icon shows or hides the password.` },
@@ -6201,7 +6035,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `দশমিক মান কি চলবে?`, a: `হ্যাঁ, সমানুপাতে দশমিক সংখ্যাও চলবে, শুধু a শূন্য হতে পারবে না।` },
         { q: `ফলাফল কত দশমিক পর্যন্ত দেখানো হয়?`, a: `ছয় দশমিক পর্যন্ত। যেমন 10 ÷ 3 = 3.333333।` },
         { q: `বজ্রগুণন (cross-multiplication) কী?`, a: `a/b = c/x হলে দুই পাশে তির্যকভাবে গুণ করে a × x = b × c পাওয়া যায়; সেখান থেকে x = (b × c) ÷ a।` },
-        { q: `এই ক্যালকুলেটর কি ফ্রি?`, a: `হ্যাঁ, সম্পূর্ণ ফ্রি — হিসাব আপনার ব্রাউজারেই হয়, কিছু আপলোড হয় না।` },
+        { q: `এই ক্যালকুলেটর কি ফ্রি?`, a: `হ্যাঁ, সম্পূর্ণ ফ্রি` },
       ],
     },
     en: {
@@ -6221,7 +6055,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I use decimal values?`, a: `Yes, decimals work in a proportion; only a cannot be zero.` },
         { q: `How many decimal places are shown?`, a: `Six decimal places. For example, 10 ÷ 3 = 3.333333.` },
         { q: `What is cross-multiplication?`, a: `For a/b = c/x, multiplying diagonally gives a × x = b × c, so x = (b × c) ÷ a.` },
-        { q: `Is this proportion calculator free?`, a: `Yes, completely free — the calculation runs in your browser and nothing is uploaded.` },
+        { q: `Is this proportion calculator free?`, a: `Yes, completely free` },
       ],
     },
   },
@@ -6661,7 +6495,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সংখ্যা কত বড় হতে পারে?`, a: `1,000,000,000,000 (এক লক্ষ কোটি) পর্যন্ত। এর বেশি নেওয়া হয় না।` },
         { q: `দশমিক সংখ্যা কি যাচাই করা যায়?`, a: `না, শুধু পূর্ণ সংখ্যাই যাচাই করা যায়।` },
         { q: `97 কি মৌলিক সংখ্যা?`, a: `হ্যাঁ, 97 মৌলিক — এটি 1 ও 97 ছাড়া আর কোনো সংখ্যা দিয়ে ভাগ যায় না।` },
-        { q: `এই পরীক্ষক কি ফ্রি?`, a: `হ্যাঁ, সম্পূর্ণ ফ্রি — যাচাই আপনার ব্রাউজারেই হয়, কিছু আপলোড হয় না।` },
+        { q: `এই পরীক্ষক কি ফ্রি?`, a: `হ্যাঁ, সম্পূর্ণ ফ্রি` },
       ],
     },
     en: {
@@ -6681,7 +6515,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How large can the number be?`, a: `Up to 1,000,000,000,000 (one trillion). Larger numbers are not accepted.` },
         { q: `Can decimal numbers be checked?`, a: `No, only whole numbers can be checked.` },
         { q: `Is 97 a prime number?`, a: `Yes, 97 is prime — it cannot be divided by any number except 1 and 97.` },
-        { q: `Is this prime checker free?`, a: `Yes, completely free — the check runs in your browser and nothing is uploaded.` },
+        { q: `Is this prime checker free?`, a: `Yes, completely free` },
       ],
     },
   },
@@ -7423,8 +7257,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `একবারে কতগুলো শব্দ পাওয়া যায়?`, a: `১ থেকে ২০টি পর্যন্ত। সংখ্যা বাছলেই সেই কয়টি আলাদা শব্দ দেখাবে।` },
         { q: `একই শব্দ কি দুবার আসতে পারে?`, a: `না, একবারের বাছাইয়ে প্রতিটি শব্দ একবারই আসে।` },
         { q: `শব্দের অর্থ কি দেখা যায়?`, a: `হ্যাঁ, প্রতিটি শব্দের সঙ্গে তার বাংলা অর্থ দেখানো হয়।` },
-        { q: `এই শব্দগুলো কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়; কিছুই সার্ভারে যায় না।` },
-      ],
+        ],
     },
     en: {
       title: `Random Word Generator`,
@@ -7441,8 +7274,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How many words can I get at once?`, a: `From 1 to 20. Pick a number and that many different words appear.` },
         { q: `Can the same word appear twice?`, a: `No, each word appears only once in a single draw.` },
         { q: `Can I see the meaning of a word?`, a: `Yes, every word is shown with its Bangla meaning.` },
-        { q: `Is anything sent anywhere?`, a: `No, everything runs in your browser and nothing is sent to a server.` },
-      ],
+        ],
     },
   },
 'zalgo-text-generator': {
@@ -7537,8 +7369,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `খালি লাইনে কি প্রিফিক্স বসে?`, a: `হ্যাঁ, প্রতিটি লাইনে বসে; খালি লাইন না চাইলে আগে তা মুছে নিন।` },
         { q: `শুধু প্রিফিক্স দেওয়া যায় কি?`, a: `হ্যাঁ, সাফিক্সের ঘর খালি রাখলেই শুধু প্রিফিক্স যোগ হবে।` },
         { q: `এক লাইনে লেখা কি ভাগ হয়ে যায়?`, a: `না, লাইন ভাঙে শুধু নতুন লাইনে; এক লাইন একটাই থাকে।` },
-        { q: `লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Prefix-Suffix Adder`,
@@ -7555,8 +7386,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does an empty line get a prefix?`, a: `Yes, every line gets one, so delete empty lines first if you do not want them.` },
         { q: `Can I add only a prefix?`, a: `Yes, leave the suffix box blank and only the prefix is added.` },
         { q: `Does one line ever split into two?`, a: `No, lines only break at new lines, so one line stays one line.` },
-        { q: `Is my text sent anywhere?`, a: `No, everything runs in your browser.` },
-      ],
+        ],
     },
   },
 'list-to-csv-converter': {
@@ -8183,8 +8013,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `শুরুর নম্বর কি ১ হতেই হবে?`, a: `না, যেকোনো সংখ্যা থেকে শুরু করা যায়; তারপর এক করে বাড়তে থাকে।` },
         { q: `খালি লাইনেও কি নম্বর বসে?`, a: `হ্যাঁ, খালি লাইনেও নম্বর বসে; না চাইলে আগে খালি লাইন মুছে নিন।` },
         { q: `সারিবদ্ধ সাজ কী কাজে লাগে?`, a: `১০ লাইনের বেশি হলে নম্বরগুলো একই চওড়ায় সাজে, তাই দেখতে গোছানো লাগে।` },
-        { q: `লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Line Number Adder`,
@@ -8201,8 +8030,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Must the first number be 1?`, a: `No, you can start from any number; the numbers then rise by one.` },
         { q: `Do empty lines get numbers too?`, a: `Yes, empty lines get numbers as well; delete them first if you do not want that.` },
         { q: `What is the padded style for?`, a: `With more than 9 lines it lines the numbers up in one width, so it looks tidy.` },
-        { q: `Is my text sent anywhere?`, a: `No, everything runs in your browser.` },
-      ],
+        ],
     },
   },
 'wheel-spinner': {
@@ -9884,7 +9712,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
 'html-entity-encoder-decoder': {
     bn: {
       title: `এইচটিএমএল এনটিটি এনকোডার ও ডিকোডার`,
-      intro: `এইচটিএমএল এনটিটি এনকোডার ও ডিকোডার অক্ষরকে HTML এনটিটিতে বদলায়, আবার এনটিটি থেকে আসল অক্ষরে ফিরিয়ে আনে। তিনটি ধাপ আছে — নামসহ এনকোড, সংখ্যাসহ এনকোড ও ডিকোড। ওয়েব পাতায় কোড দেখাতে বা HTML-এ বিশেষ অক্ষর লিখতে এটি কাজে লাগে। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `এইচটিএমএল এনটিটি এনকোডার ও ডিকোডার অক্ষরকে HTML এনটিটিতে বদলায়, আবার এনটিটি থেকে আসল অক্ষরে ফিরিয়ে আনে। তিনটি ধাপ আছে — নামসহ এনকোড, সংখ্যাসহ এনকোড ও ডিকোড। ওয়েব পাতায় কোড দেখাতে বা HTML-এ বিশেষ অক্ষর লিখতে এটি কাজে লাগে।`,
       howTo: [
         `ধাপ বাছুন — নামসহ এনকোড, সংখ্যাসহ এনকোড বা ডিকোড।`,
         `লেখার ঘরে লেখাটি লিখুন।`,
@@ -9897,12 +9725,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `নামসহ ও সংখ্যাসহ এনকোডের পার্থক্য কী?`, a: `নামসহ এনকোডে শুধু ৫টি চিহ্ন বদলায়; সংখ্যাসহ এনকোডে বাংলা-সহ সব অ-ইংরেজি অক্ষরও সংখ্যায় বদলায়।` },
         { q: `ডিকোডে অচেনা এনটিটি কী হয়?`, a: `অচেনা এনটিটি ডিকোডে যেমন আছে তেমনই থাকে, বদলায় না।` },
         { q: `এনকোড কেন দরকার?`, a: `HTML-এ < বা & সরাসরি লিখলে ব্রাউজার সেটিকে কোড ভাবে; এনটিটি লিখলে সেটি অক্ষর হিসেবে দেখায়।` },
-        { q: `আমার লেখা কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়, লেখা কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `HTML Entity Encoder & Decoder`,
-      intro: `The HTML Entity Encoder & Decoder turns characters into HTML entities, and turns entities back into the original characters. It has three modes — named encoding, numeric encoding and decoding. It is useful for showing code on a web page or writing special characters in HTML. Everything runs in your browser.`,
+      intro: `The HTML Entity Encoder & Decoder turns characters into HTML entities, and turns entities back into the original characters. It has three modes — named encoding, numeric encoding and decoding. It is useful for showing code on a web page or writing special characters in HTML.`,
       howTo: [
         `Pick a mode — named encoding, numeric encoding or decoding.`,
         `Type your text in the input box.`,
@@ -9915,14 +9742,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is the difference between named and numeric encoding?`, a: `Named encoding changes only 5 characters; numeric encoding also turns every non-English character, including Bangla, into numbers.` },
         { q: `What happens to an unknown entity when decoding?`, a: `An unknown entity is left exactly as it is when decoding.` },
         { q: `Why is encoding needed?`, a: `Writing < or & directly in HTML makes the browser treat it as code; an entity shows it as a character.` },
-        { q: `Is my text sent anywhere?`, a: `No, everything runs in your browser and your text is never sent anywhere.` },
-      ],
+        ],
     },
   },
 'csv-to-json-converter': {
     bn: {
       title: `সিএসভি থেকে জেসন কনভার্টার`,
-      intro: `সিএসভি থেকে জেসন কনভার্টার CSV লেখাকে JSON-এ বদলে দেয়। প্রথম সারিটি কলামের নাম ধরা হয়, বাকি সারিগুলো একেকটি অবজেক্ট হয়। উদ্ধৃতি চিহ্নের ভেতরের কমা ঠিকভাবে ধরা হয়। সাজানো (প্রিটি প্রিন্ট) চালু বা বন্ধ করা যায়। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও পাঠানো হয় না।`,
+      intro: `সিএসভি থেকে জেসন কনভার্টার CSV লেখাকে JSON-এ বদলে দেয়। প্রথম সারিটি কলামের নাম ধরা হয়, বাকি সারিগুলো একেকটি অবজেক্ট হয়। উদ্ধৃতি চিহ্নের ভেতরের কমা ঠিকভাবে ধরা হয়। সাজানো (প্রিটি প্রিন্ট) চালু বা বন্ধ করা যায়।`,
       howTo: [
         `CSV লেখাটি ঘরে বসান — প্রথম সারিতে কলামের নাম থাকতে হবে।`,
         `চাইলে সাজানো দেখা চালু বা বন্ধ করুন।`,
@@ -9940,7 +9766,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `CSV to JSON Converter`,
-      intro: `The CSV to JSON Converter turns CSV text into JSON. The first row is taken as the column names, and each following row becomes one object. Commas inside double quotes are handled correctly. Pretty print can be turned on or off. Everything runs in your browser.`,
+      intro: `The CSV to JSON Converter turns CSV text into JSON. The first row is taken as the column names, and each following row becomes one object. Commas inside double quotes are handled correctly. Pretty print can be turned on or off.`,
       howTo: [
         `Paste your CSV text, with column names in the first row.`,
         `Turn pretty print on or off.`,
@@ -9960,7 +9786,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
 'sql-formatter': {
     bn: {
       title: `এসকিউএল ফরম্যাটার`,
-      intro: `এসকিউএল ফরম্যাটার এলোমেলো SQL লেখাকে সাজিয়ে পড়ার মতো করে দেয়। কীওয়ার্ডগুলো বড় হাতের অক্ষরে হয়, প্রতিটি ধারা (SELECT, FROM, WHERE) আলাদা লাইনে আসে ও বন্ধনীর ভেতর ইনডেন্ট হয়। উদ্ধৃতি চিহ্নের ভেতরের লেখা ও মন্তব্য যেমন আছে তেমনই থাকে। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `এসকিউএল ফরম্যাটার এলোমেলো SQL লেখাকে সাজিয়ে পড়ার মতো করে দেয়। কীওয়ার্ডগুলো বড় হাতের অক্ষরে হয়, প্রতিটি ধারা (SELECT, FROM, WHERE) আলাদা লাইনে আসে ও বন্ধনীর ভেতর ইনডেন্ট হয়। উদ্ধৃতি চিহ্নের ভেতরের লেখা ও মন্তব্য যেমন আছে তেমনই থাকে।`,
       howTo: [
         `SQL লেখাটি ঘরে বসান।`,
         `ফরম্যাট করা ফলাফলটি পড়ুন।`,
@@ -9978,7 +9804,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `SQL Formatter`,
-      intro: `The SQL Formatter tidies messy SQL into a readable form. Keywords become uppercase, each clause (SELECT, FROM, WHERE) goes on its own line, and brackets are indented. Text inside quotes and comments is left exactly as it is. Everything runs in your browser.`,
+      intro: `The SQL Formatter tidies messy SQL into a readable form. Keywords become uppercase, each clause (SELECT, FROM, WHERE) goes on its own line, and brackets are indented. Text inside quotes and comments is left exactly as it is.`,
       howTo: [
         `Paste your SQL in the box.`,
         `Read the formatted result.`,
@@ -10011,8 +9837,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `পশ্চিমবঙ্গের পঞ্জিকার তারিখের সঙ্গে কি মিলবে?`, a: `এক দিন আলাদা হতে পারে। পশ্চিমবঙ্গের প্রচলিত পঞ্জিকায় মাসের শুরু সূর্যের অবস্থানের ওপর নির্ভর করে, আর এই টুল বাংলাদেশের সরকারি সংশোধিত ক্যালেন্ডার ব্যবহার করে।` },
         { q: `বাংলা সাল কীভাবে বের হয়?`, a: `১৪ এপ্রিলের (নববর্ষ) পর থেকে ইংরেজি সাল থেকে ৫৯৩ বাদ দিলে বাংলা সাল পাওয়া যায় — যেমন ২০২৬ সালের ১৪ এপ্রিল থেকে বাংলা ১৪৩৩ সাল। নববর্ষের আগে ৫৯৪ বাদ যায়।` },
         { q: `উল্টো রূপান্তর কি করা যায়?`, a: `হ্যাঁ, বাংলা তারিখ লিখে ইংরেজি তারিখও বের করা যায় — একই ক্যালেন্ডার নিয়মে।` },
-        { q: `আমার তারিখ কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Bangla Date Converter`,
@@ -10029,14 +9854,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will it match the West Bengal panjika date?`, a: `It can differ by a day. West Bengal's traditional panjika ties month starts to the sun's position, while this tool uses Bangladesh's official revised calendar.` },
         { q: `How is the Bangla year worked out?`, a: `From the new year (14 April) onwards, subtract 593 from the Gregorian year — so 14 April 2026 starts Bangla year 1433. Before the new year, subtract 594.` },
         { q: `Can I convert back from a Bangla date?`, a: `Yes, enter a Bangla date and get the Gregorian date — by the same calendar rule.` },
-        { q: `Is my date sent anywhere?`, a: `No. Everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'resize-signature': {
     bn: {
       title: `স্বাক্ষর রিসাইজ`,
-      intro: `এই টুল দিয়ে স্বাক্ষরের ছবিকে আবেদনের নির্ধারিত মাপে আনা যায় — টেলিটক স্বাক্ষর ৩০০×৮০ পিক্সেল, ৬ সেমি × ২ সেমি, ৫০ মিমি × ২০ মিমি, অথবা নিজের মাপ। সরকারি চাকরি ও ভর্তির অনলাইন আবেদনে স্বাক্ষরের নির্দিষ্ট আকার চাওয়া হয়; এই টুল সেই আকারেই ছবি বানিয়ে দেয়। ছবি আপনার ব্রাউজারেই প্রক্রিয়া হয়, কোথাও পাঠানো হয় না।`,
+      intro: `এই টুল দিয়ে স্বাক্ষরের ছবিকে আবেদনের নির্ধারিত মাপে আনা যায় — টেলিটক স্বাক্ষর ৩০০×৮০ পিক্সেল, ৬ সেমি × ২ সেমি, ৫০ মিমি × ২০ মিমি, অথবা নিজের মাপ। সরকারি চাকরি ও ভর্তির অনলাইন আবেদনে স্বাক্ষরের নির্দিষ্ট আকার চাওয়া হয়; এই টুল সেই আকারেই ছবি বানিয়ে দেয়।`,
       howTo: [
         `সাদা কাগজে স্বাক্ষর করে ছবি তুলুন বা স্ক্যান করুন, তারপর ছবিটি বাছুন।`,
         `প্রিসেট বেছে নিন — টেলিটক (৩০০×৮০), ৬ সেমি × ২ সেমি, বা ৫০ মিমি × ২০ মিমি।`,
@@ -10050,12 +9874,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `টেলিটক আবেদনে স্বাক্ষরের মাপ কত?`, a: `৩০০×৮০ পিক্সেল। এই টুলের টেলিটক প্রিসেট ঠিক সেই আকারেই বানায়।` },
         { q: `স্বাক্ষর কি টানা বা চাপা হবে?`, a: `অনুপাত ধরে রাখার অপশন চালু থাকলে স্বাক্ষরের আকৃতি বদলায় না; বন্ধ থাকলে নির্দিষ্ট মাপে টানা বা চাপা হতে পারে।` },
         { q: `স্বচ্ছ (transparent) PNG দিলে কী হবে?`, a: `স্বচ্ছ পটভূমি স্বচ্ছই থাকে — PNG আকারে ডাউনলোড হয়।` },
-        { q: `আমার স্বাক্ষরের ছবি কি কোথাও পাঠানো হয়?`, a: `না, সব প্রক্রিয়া আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Resize Signature`,
-      intro: `This tool resizes a signature image to the exact size an application asks for — Teletalk signature 300×80 pixels, 6cm × 2cm, 50mm × 20mm, or your own size. Government job and admission applications require a fixed signature size; this tool produces exactly that. The image is processed in your browser and never uploaded.`,
+      intro: `This tool resizes a signature image to the exact size an application asks for — Teletalk signature 300×80 pixels, 6cm × 2cm, 50mm × 20mm, or your own size. Government job and admission applications require a fixed signature size; this tool produces exactly that.`,
       howTo: [
         `Sign on white paper, photograph or scan it, then choose the image.`,
         `Pick a preset — Teletalk (300×80), 6cm × 2cm, or 50mm × 20mm.`,
@@ -10069,8 +9892,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What signature size does Teletalk ask for?`, a: `300×80 pixels. The Teletalk preset here makes exactly that size.` },
         { q: `Will my signature be stretched?`, a: `With aspect ratio kept, the shape does not change; turning it off can stretch or squeeze it to the exact box.` },
         { q: `What if I give a transparent PNG?`, a: `Transparency is preserved and the download stays PNG.` },
-        { q: `Is my signature uploaded anywhere?`, a: `No. Everything happens in your browser.` },
-      ],
+        ],
     },
   },
   'cgpa-calculator': {
@@ -10089,8 +9911,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `সিজিপিএ আর জিপিএর পার্থক্য কী?`, a: `জিপিএ সাধারণত এক সেমিস্টার বা এক পরীক্ষার, আর সিজিপিএ সব সেমিস্টার মিলিয়ে ক্রেডিট-ওজনসহ গড়।` },
         { q: `গ্রেড পয়েন্ট কোথায় পাবো?`, a: `আপনার বিশ্ববিদ্যালয়ের গ্রেডিং টেবিলে — যেমন A+ = ৪.০০, A = ৩.৭৫, A− = ৩.৫০ (প্রতিষ্ঠানভেদে বদলাতে পারে)।` },
         { q: `তিনটির বেশি কোর্স থাকলে কী করবো?`, a: `কোর্সগুলোকে দলে ভাগ করে প্রতিটি দলের ক্রেডিট-ওজনসহ যোগফল বের করুন, তারপর মোট দিয়ে ভাগ করুন — অথবা NU CGPA ক্যালকুলেটর ব্যবহার করুন।` },
-        { q: `আমার নম্বর কি কোথাও পাঠানো হয়?`, a: `না, হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `CGPA Calculator`,
@@ -10107,8 +9928,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What is the difference between GPA and CGPA?`, a: `GPA usually covers one semester or exam; CGPA is the credit-weighted average across all semesters.` },
         { q: `Where do I find grade points?`, a: `In your university's grading table — for example A+ = 4.00, A = 3.75, A− = 3.50 (it varies by institution).` },
         { q: `What if I have more than three courses?`, a: `Group the courses, work out each group's credit-weighted sum, then divide by total credits — or use the NU CGPA calculator.` },
-        { q: `Are my marks sent anywhere?`, a: `No. The calculation happens in your browser.` },
-      ],
+        ],
     },
   },
   'land-tax-calculator': {
@@ -10237,8 +10057,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `টুলটি কি আজকের রেট দেখায়?`, a: `না। কোনো রেট ইন্টারনেট থেকে আনা হয় না। আজকের রেট ব্যাংক বা মানি এক্সচেঞ্জ থেকে জেনে নিজে বসাতে হবে।` },
         { q: `রেট উল্টো করে বসালে কী হবে?`, a: `ফলাফল ভুল হবে। মনে রাখুন, রেটের ঘরে বসবে ১ একক প্রথম মুদ্রা সমান কত দ্বিতীয় মুদ্রা।` },
         { q: `ফি বা চার্জ কি হিসাব করা হয়?`, a: `না। ফলাফল শুধু পরিমাণ ও আপনার রেটের গুণফল। ব্যাংক বা সেবাদাতার ফি আলাদা করে বাদ দিতে হবে।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Currency Converter`,
@@ -10255,8 +10074,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does the tool show today's rate?`, a: `No. No rate is fetched from the internet. Check today's rate with your bank or money changer and enter it yourself.` },
         { q: `What if I enter the rate the wrong way round?`, a: `The result will be wrong. Remember the rate box takes the value of one unit of the first currency in the second currency.` },
         { q: `Are fees or charges included?`, a: `No. The result is only amount times your rate. Bank or provider fees must be taken off separately.` },
-        { q: `Is my information sent anywhere?`, a: `No, everything is calculated in your browser.` },
-      ],
+        ],
     },
   },
   'ielts-band-calculator': {
@@ -10423,7 +10241,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: একটি ছাপা নোটিশের পরিষ্কার ছবি আপলোড করে ভাষা বাংলা বেছে নিলে নোটিশের লেখা টেক্সট হিসেবে আসবে, সঙ্গে অক্ষর ও শব্দের সংখ্যাও দেখাবে। নাম, তারিখ ও সংখ্যা মূল ছবির সঙ্গে মিলিয়ে নিন।`,
       faq: [
         { q: `হাতের লেখা কি পড়া যায়?`, a: `সাধারণত ভালোভাবে যায় না। এই টুল ছাপা লেখার জন্য; হাতের লেখায় ভুল বেশি হতে পারে।` },
-        { q: `ছবি কি সার্ভারে আপলোড হয়?`, a: `না, ছবি আপনার ব্রাউজারেই পড়া হয়। শুধু প্রথমবার ভাষার ডেটা নামাতে ইন্টারনেট লাগে।` },
         { q: `ফলাফলে ভুল থাকলে কী করব?`, a: `আরও পরিষ্কার ও সোজা ছবি দিন, সঠিক ভাষা বেছে নিন, এবং পাওয়া লেখা মূল ছবির সঙ্গে মিলিয়ে ঠিক করুন।` },
         { q: `কোন ধরনের ছবি চলবে?`, a: `JPG, PNG-সহ সাধারণ ছবির ফাইল চলবে। শুধু ছবির ফাইলই দেওয়া যায়, PDF নয়।` },
       ],
@@ -10441,7 +10258,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: upload a clear photo of a printed notice, choose Bangla, and the notice text comes back as editable text with character and word counts. Check names, dates and numbers against the original image.`,
       faq: [
         { q: `Can it read handwriting?`, a: `Usually not well. This tool is made for printed text, and handwriting can produce many errors.` },
-        { q: `Is my image uploaded to a server?`, a: `No, the image is read in your browser. Only the language data download needs the internet the first time.` },
         { q: `What if the result has errors?`, a: `Use a clearer, straighter image, choose the right language, and correct the text against the original.` },
         { q: `Which image files work?`, a: `Common image files such as JPG and PNG work. Only image files are accepted, not PDFs.` },
       ],
@@ -10463,8 +10279,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফুট-ইঞ্চি একসঙ্গে কীভাবে বসাব?`, a: `আগে পুরো মাপ ইঞ্চিতে বদলে নিন। যেমন ৫ ফুট ৬ ইঞ্চি = ৬৬ ইঞ্চি; তারপর ইঞ্চি থেকে মিটার বা সেন্টিমিটারে বদলান।` },
         { q: `মাইল আর নটিক্যাল মাইল কি এক?`, a: `না। সাধারণ মাইল ১,৬০৯.৩৪৪ মিটার, আর নটিক্যাল মাইল ১,৮৫২ মিটার। নটিক্যাল মাইল মূলত সমুদ্র ও আকাশপথে ব্যবহৃত হয়।` },
         { q: `ফলাফল কি গোল করে দেখানো হয়?`, a: `খুব বড় বা খুব ছোট ফল বৈজ্ঞানিক আকারে দেখাতে পারে। সাধারণ ফলে সর্বোচ্চ ছয় দশমিক ঘর পর্যন্ত দেখানো হয়।` },
-        { q: `আমার মাপ কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ব্রাউজারেই হয়। কোনো মাপ সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Length Converter`,
@@ -10481,8 +10296,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How do I enter feet and inches together?`, a: `Convert the whole measurement to inches first. For example, 5 feet 6 inches = 66 inches; then convert inches to metres or centimetres.` },
         { q: `Are a mile and a nautical mile the same?`, a: `No. A statute mile is 1,609.344 metres, while a nautical mile is 1,852 metres and is mainly used at sea and in aviation.` },
         { q: `Are results rounded?`, a: `Very large or very small results may use scientific notation. Ordinary results show up to six decimal places.` },
-        { q: `Is my measurement sent anywhere?`, a: `No. All calculations happen in your browser, and nothing is sent to or stored on a server.` },
-      ],
+        ],
     },
   },
   'weight-converter': {
@@ -10501,8 +10315,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `মণ ও সেরের হিসাব কোন মান অনুযায়ী?`, a: `এই টুলে বাংলাদেশে প্রচলিত মান ধরা হয়েছে: ১ সের = ০.৯৩৩১০৫ কেজি এবং ১ মণ = ৪০ সের।` },
         { q: `টন আর কিলোগ্রামের সম্পর্ক কী?`, a: `১ টন = ১,০০০ কিলোগ্রাম। তাই ২.৫ টন মানে ২,৫০০ কিলোগ্রাম।` },
         { q: `আউন্স থেকে পাউন্ড কীভাবে হয়?`, a: `১৬ আউন্সে ১ পাউন্ড। তাই আউন্সের সংখ্যাকে ১৬ দিয়ে ভাগ করলেই পাউন্ড পাওয়া যায়।` },
-        { q: `ওজনের তথ্য কি আপলোড হয়?`, a: `না, হিসাবটি আপনার ব্রাউজারেই হয় এবং কোনো তথ্য কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Weight Converter`,
@@ -10519,8 +10332,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which maund and seer values are used?`, a: `The tool uses the Bangladesh standard values: 1 seer = 0.933105 kg and 1 maund = 40 seer.` },
         { q: `How are tonnes and kilograms related?`, a: `1 tonne = 1,000 kilograms, so 2.5 tonnes is 2,500 kilograms.` },
         { q: `How do ounces become pounds?`, a: `There are 16 ounces in 1 pound, so divide the number of ounces by 16.` },
-        { q: `Is my weight uploaded anywhere?`, a: `No. The calculation happens in your browser and no information is sent anywhere.` },
-      ],
+        ],
     },
   },
   'temperature-converter': {
@@ -12439,8 +12251,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `অর্ধেক মিল ধরা যাবে কি?`, a: `হ্যাঁ, মিলের ঘরে ৪২.৫-এর মতো ভগ্নাংশ বসানো যায়।` },
         { q: `যৌথ খরচ কেন সমান ভাগ হয়?`, a: `বুয়া, গ্যাস বা পানির সুবিধা সবাই সমান পায়, তাই মেসে সাধারণত এই খরচ মাথাপিছু সমান ভাগ হয়।` },
         { q: `কেউ মাঝমাসে মেস ছাড়লে কী হবে?`, a: `তার প্রকৃত মিল আর জমা বসান; হিসাব একই নিয়মে বের হবে। যৌথ খরচের ভাগ নিয়ে মেসের নিজস্ব সিদ্ধান্ত থাকলে সেটি আলাদা করে মিলিয়ে নিন।` },
-        { q: `আমার হিসাব কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Mess Meal Rate Calculator`,
@@ -12457,8 +12268,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I enter half meals?`, a: `Yes, fractions such as 42.5 are accepted in the meals field.` },
         { q: `Why is the shared cost split equally?`, a: `Everyone benefits equally from the cook, gas and water, so messes usually split these costs per head.` },
         { q: `What if someone leaves mid-month?`, a: `Enter their actual meals and deposit; the same rule applies. If your mess has its own decision on the shared share, settle that part separately.` },
-        { q: `Is my account sent anywhere?`, a: `No. Everything is calculated on your device.` },
-      ],
+        ],
     },
   },
   'freelance-platform-fee-calculator': {
@@ -12477,8 +12287,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Upwork-এর ফি কত বসাব?`, a: `আপনার কন্ট্রাক্টের অফারে যে হার দেখায়, সেটাই বসান। নতুন কন্ট্রাক্টে হার ০–১৫ শতাংশের মধ্যে থাকে এবং কন্ট্রাক্ট শুরুর সময় ঠিক হয়ে যায়।` },
         { q: `টিপস বা গিগ এক্সট্রার ওপরও কি ফি কাটে?`, a: `Fiverr-এ হ্যাঁ — অর্ডার, এক্সট্রা ও টিপস সবকিছুর ওপর ২০ শতাংশ কাটে। মোট পরিমাণ একসঙ্গে বসান।` },
         { q: `ডলারের রেট কোথায় পাব?`, a: `যে মাধ্যমে টাকা তুলবেন, তাদের আজকের রেট বসান। রেট বদলালে টাকার অঙ্কও বদলাবে, ডলারের হিসাব একই থাকবে।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `Freelance Platform Fee Calculator`,
@@ -12495,8 +12304,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What fee should I enter for Upwork?`, a: `The rate shown on your own contract offer. For new contracts it falls between 0 and 15 percent and is fixed when the contract starts.` },
         { q: `Is the fee charged on tips and extras too?`, a: `On Fiverr, yes — 20 percent comes off the order, extras and tips alike. Enter the combined amount.` },
         { q: `Where do I get the dollar rate?`, a: `Use today's rate from the service you withdraw through. The taka figure moves with the rate; the dollar figure stays the same.` },
-        { q: `Is my information sent anywhere?`, a: `No. Everything is calculated on your device.` },
-      ],
+        ],
     },
   },
   'ielts-pte-toefl-score-converter': {
@@ -12515,8 +12323,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `এই রূপান্তর কি অফিসিয়াল?`, a: `না। পরীক্ষাগুলোর মধ্যে অফিসিয়াল রূপান্তর নেই; তালিকাগুলো গবেষণাভিত্তিক আনুমানিক তুলনা।` },
         { q: `TOEFL-এর দুটি স্কেল কেন?`, a: `২০২৬ সালের ২১ জানুয়ারি থেকে TOEFL iBT-এর ফল ১–৬ ব্যান্ড স্কেলে দেওয়া হয়; আগের পরীক্ষার ফল ছিল ০–১২০ স্কেলে। আপনার রিপোর্টে যে স্কেল আছে, সেটি বাছুন।` },
         { q: `ভিসার জন্য এই হিসাব চলবে কি?`, a: `ভিসা কর্তৃপক্ষ নিজস্ব তালিকা অনুসরণ করে। আবেদনের আগে তাদের প্রকাশিত শর্ত দেখে নিন।` },
-        { q: `আমার স্কোর কি কোথাও পাঠানো হয়?`, a: `না, সব হিসাব আপনার ডিভাইসেই হয়।` },
-      ],
+        ],
     },
     en: {
       title: `IELTS, PTE, TOEFL & Duolingo Score Converter`,
@@ -12533,14 +12340,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is this conversion official?`, a: `No. There is no official conversion between these tests; the tables are research-based approximate comparisons.` },
         { q: `Why two TOEFL scales?`, a: `From 21 January 2026, TOEFL iBT reports use a 1–6 band scale; earlier tests were reported on the 0–120 scale. Choose the scale on your own report.` },
         { q: `Can I use this for a visa application?`, a: `Visa authorities follow their own lists. Check their published requirement before applying.` },
-        { q: `Is my score sent anywhere?`, a: `No. Everything is calculated on your device.` },
-      ],
+        ],
     },
   },
   'application-deadline-tracker': {
     bn: {
       title: `আবেদনের শেষ তারিখ ট্র্যাকার`,
-      intro: `একই সময়ে কয়েকটি চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন চললে কোনটির শেষ তারিখ কবে, তা মনে রাখা কঠিন। এক দিন দেরি মানেই সুযোগ শেষ। এই টুলে সব আবেদনের নাম আর শেষ তারিখ বসিয়ে রাখলে যেটি আগে শেষ হবে সেটি আগে দেখায়, আর প্রতিটির কত দিন বাকি তাও পরিষ্কার জানা যায়। তালিকাটি আপনার নিজের ব্রাউজারেই থাকে।`,
+      intro: `একই সময়ে কয়েকটি চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন চললে কোনটির শেষ তারিখ কবে, তা মনে রাখা কঠিন। এক দিন দেরি মানেই সুযোগ শেষ। এই টুলে সব আবেদনের নাম আর শেষ তারিখ বসিয়ে রাখলে যেটি আগে শেষ হবে সেটি আগে দেখায়, আর প্রতিটির কত দিন বাকি তাও পরিষ্কার জানা যায়।`,
       howTo: [
         `আবেদনের নাম লিখুন, যেমন কোন পদের বা কোন বিশ্ববিদ্যালয়ের আবেদন।`,
         `সার্কুলার বা বিজ্ঞপ্তিতে দেওয়া শেষ তারিখটি বসান।`,
@@ -12551,7 +12357,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: আজ ১৬ ডিসেম্বর হলে ২০ ডিসেম্বর শেষ হওয়া আবেদনের বাকি ৪ দিন — এটি “শীঘ্রই শেষ” দেখাবে। ৩১ ডিসেম্বরের আবেদনের বাকি ১৫ দিন, তাই সেটি পরে আসবে। ১০ ডিসেম্বরে শেষ হয়ে যাওয়া আবেদনটি “সময় শেষ” লিখে সবার শেষে থাকবে।`,
       faq: [
         { q: `তালিকাটি কি পরের বারও থাকবে?`, a: `হ্যাঁ, একই ব্রাউজারে আবার এলে তালিকাটি পাবেন। ব্রাউজারের তথ্য মুছে ফেললে তালিকাটিও মুছে যাবে।` },
-        { q: `আমার তথ্য কি কোথাও পাঠানো হয়?`, a: `না, তালিকাটি শুধু আপনার ডিভাইসের ব্রাউজারেই থাকে।` },
         { q: `শেষ তারিখ কোথায় পাব?`, a: `সার্কুলার, ভর্তি বিজ্ঞপ্তি বা বৃত্তির ঘোষণায় দেওয়া আবেদনের শেষ দিনটি বসান। সময়সীমা ঘণ্টা ধরে দেওয়া থাকলে সেদিনই আবেদন শেষ করার লক্ষ্য রাখুন।` },
         { q: `একই নামে দুটি আবেদন রাখা যাবে কি?`, a: `যাবে, তারিখ আলাদা হলে দুটোই থাকবে। একই নাম ও একই তারিখের দুটি থাকলে বাদ দেওয়ার সময় দুটোই বাদ যাবে।` },
       ],
@@ -12569,7 +12374,6 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: if today is 16 December, an application closing on 20 December has 4 days left and shows as closing soon. One closing on 31 December has 15 days left, so it comes later. An application that closed on 10 December is marked closed and sits at the end.`,
       faq: [
         { q: `Will my list still be here next time?`, a: `Yes, in the same browser. Clearing the browser's site data removes the list too.` },
-        { q: `Is my information sent anywhere?`, a: `No. The list lives only in your device's browser.` },
         { q: `Where do I find the last date?`, a: `Use the closing date in the circular, admission notice or scholarship announcement. If a closing time of day is given, aim to finish that day.` },
         { q: `Can I track two applications with the same name?`, a: `Yes, as long as the dates differ. Two entries with the same name and date are removed together.` },
       ],
@@ -12580,7 +12384,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-to-excel': {
     bn: {
       title: `পিডিএফ থেকে এক্সেল`,
-      intro: `পিডিএফ থেকে এক্সেল টুলটি PDF-এর লেখা পড়ে Excel (.xlsx) ফাইল বানায়। প্রতিটি পাতা আলাদা শিট হয়, আর টেবিলের সারি ও কলাম যতটা সম্ভব ঠিক রেখে সাজানো হয়। শুধু সংখ্যা থাকা ঘর আসল সংখ্যা হিসেবেই লেখা হয়, তাই যোগ বা সাজানোর কাজ সরাসরি করা যায়। কাজটি আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।`,
+      intro: `পিডিএফ থেকে এক্সেল টুলটি PDF-এর লেখা পড়ে Excel (.xlsx) ফাইল বানায়। প্রতিটি পাতা আলাদা শিট হয়, আর টেবিলের সারি ও কলাম যতটা সম্ভব ঠিক রেখে সাজানো হয়। শুধু সংখ্যা থাকা ঘর আসল সংখ্যা হিসেবেই লেখা হয়, তাই যোগ বা সাজানোর কাজ সরাসরি করা যায়।`,
       howTo: [
         `PDF ফাইলটি বাছুন — সর্বোচ্চ ১০ MB ও ৫০ পাতা পর্যন্ত। ফাইলটি আপনার ডিভাইসেই পড়া হয়।`,
         `প্রিভিউতে সারি ও কলাম ঠিক আছে কি না দেখে নিন — প্রিভিউতে যা দেখবেন, Excel ফাইলেও ঠিক তাই যাবে।`,
@@ -12593,14 +12397,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `টেবিলের কলাম ঠিকমতো আলাদা হলো না কেন?`, a: `PDF-এ টেবিলের ঘর আলাদাভাবে চিহ্নিত থাকে না, তাই কলাম ফাঁকের মাপ দেখে আন্দাজ করা হয়। কলাম খুব কাছাকাছি থাকলে দুটি কলাম এক ঘরে মিশে যেতে পারে। প্রিভিউ দেখে নিন, আর ডাউনলোডের পর Excel-এ ঘর আলাদা করে নিন।` },
         { q: `স্ক্যান করা PDF কেন রূপান্তর হয় না?`, a: `স্ক্যান করা পাতায় শুধু ছবি থাকে, পড়ার মতো লেখা থাকে না। এমন ফাইলে টুলটি ফাঁকা ফাইল না দিয়ে কারণ জানিয়ে দেয়। আগে OCR PDF দিয়ে লেখা বের করুন, তারপর সেই কপি রূপান্তর করুন।` },
         { q: `ছবি, রং বা সূত্র কি Excel ফাইলে আসবে?`, a: `না, শুধু লেখা আসে। ছবি, রং, মেশানো ঘর (merged cell) ও সূত্র আনা হয় না।` },
-        { q: `আমার PDF কি আপলোড হয়?`, a: `না, লেখা পড়া ও .xlsx বানানো আপনার ব্রাউজারেই হয়। ফাইলটি কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PDF to Excel`,
-      intro: `PDF to Excel reads the text in a PDF and builds an Excel (.xlsx) file. Each page becomes its own sheet, and table rows and columns are kept as far as the file allows. A cell holding only a number is written as a real number, so sums and sorting work straight away. Everything happens in your browser; nothing is uploaded.`,
+      intro: `PDF to Excel reads the text in a PDF and builds an Excel (.xlsx) file. Each page becomes its own sheet, and table rows and columns are kept as far as the file allows. A cell holding only a number is written as a real number, so sums and sorting work straight away.`,
       howTo: [
-        `Choose the PDF file — at most 10 MB and up to 50 pages. The file is read on your own device.`,
+        `Choose the PDF file — at most 10 MB and up to 50 pages.`,
         `Check the rows and columns in the preview — what you see there is exactly what goes into the Excel file.`,
         `Press “Convert to Excel”, then download the .xlsx file. Each page is its own sheet (Page 1, Page 2, …).`,
         `Open it in Excel or Google Sheets and adjust column widths or add formulas as needed. For a scanned PDF, run OCR PDF first.`,
@@ -12611,14 +12414,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why did the table columns not split correctly?`, a: `A PDF does not mark table cells as cells, so columns are judged from the gaps between pieces of text. Columns sitting very close together can merge into one cell. Check the preview, then split any merged cells in Excel after downloading.` },
         { q: `Why does a scanned PDF not convert?`, a: `A scanned page holds only a picture, with no text to read. The tool says so plainly instead of giving an empty file. Run OCR PDF first, then convert the searchable copy.` },
         { q: `Do images, colours or formulas come across?`, a: `No, only the text comes across. Images, colours, merged cells and formulas are not carried over.` },
-        { q: `Is my PDF uploaded?`, a: `No. The text is read and the .xlsx file is built in your browser; the file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-to-ppt': {
     bn: {
       title: `পিডিএফ থেকে পাওয়ারপয়েন্ট`,
-      intro: `পিডিএফ থেকে পাওয়ারপয়েন্ট টুলটি PDF-এর প্রতিটি পাতা থেকে একটি করে সম্পাদনাযোগ্য PowerPoint (.pptx) স্লাইড বানায়। পাতার প্রথম লাইন স্লাইডের শিরোনাম হয়, বাকি লাইনগুলো বুলেট হয়। প্রতিটি লেখা আসল লেখার বাক্স, তাই শব্দ বদলানো বা নিজের নকশা বসানো সহজ। কাজটি ব্রাউজারেই হয়, ফাইল আপলোড হয় না।`,
+      intro: `পিডিএফ থেকে পাওয়ারপয়েন্ট টুলটি PDF-এর প্রতিটি পাতা থেকে একটি করে সম্পাদনাযোগ্য PowerPoint (.pptx) স্লাইড বানায়। পাতার প্রথম লাইন স্লাইডের শিরোনাম হয়, বাকি লাইনগুলো বুলেট হয়। প্রতিটি লেখা আসল লেখার বাক্স, তাই শব্দ বদলানো বা নিজের নকশা বসানো সহজ।`,
       howTo: [
         `PDF ফাইলটি বাছুন — সর্বোচ্চ ১০ MB ও ৫০ পাতা পর্যন্ত। ফাইলটি আপনার ডিভাইসেই পড়া হয়।`,
         `প্রিভিউতে প্রতিটি স্লাইডের শিরোনাম ও বুলেটের সংখ্যা দেখে নিন।`,
@@ -12631,14 +12433,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ছবি ও চার্ট স্লাইডে এলো না কেন?`, a: `এই টুল শুধু লেখা পড়ে। ছবি, চার্ট, রং ও আসল সাজানো স্লাইডে আনা হয় না — সেগুলো PowerPoint-এ নিজে বসিয়ে নিন।` },
         { q: `লেখায় ভরা পাতা দিলে কী হয়?`, a: `এক পাতা থেকে একটিই স্লাইড হয়, তাই ঘন পাতা ঘন স্লাইড হয়। বুলেট বাড়লে লেখার আকার ছোট হতে থাকে, যাতে সব লাইন স্লাইডে ধরে। দরকার হলে স্লাইড ভাগ করে নিন।` },
         { q: `স্ক্যান করা PDF কেন রূপান্তর হয় না?`, a: `স্ক্যান করা পাতায় শুধু ছবি থাকে, লেখা থাকে না। টুলটি ফাঁকা স্লাইড না দিয়ে কারণ জানিয়ে দেয়। আগে OCR PDF দিয়ে লেখা বের করুন, তারপর রূপান্তর করুন।` },
-        { q: `আমার PDF কি আপলোড হয়?`, a: `না, লেখা পড়া ও .pptx বানানো আপনার ব্রাউজারেই হয়। ফাইলটি কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PDF to PPT`,
-      intro: `PDF to PPT turns each page of a PDF into one editable PowerPoint (.pptx) slide. The page's first line becomes the slide title and the remaining lines become bullets. Every word sits in a real text box, so changing words or applying your own design is easy. It all happens in your browser; nothing is uploaded.`,
+      intro: `PDF to PPT turns each page of a PDF into one editable PowerPoint (.pptx) slide. The page's first line becomes the slide title and the remaining lines become bullets. Every word sits in a real text box, so changing words or applying your own design is easy.`,
       howTo: [
-        `Choose the PDF file — at most 10 MB and up to 50 pages. The file is read on your own device.`,
+        `Choose the PDF file — at most 10 MB and up to 50 pages.`,
         `Check each slide's title and bullet count in the preview.`,
         `Press “Convert to PowerPoint”, then download the .pptx file.`,
         `Open it in PowerPoint or Google Slides and add your own design, pictures and colours. For a scanned PDF, run OCR PDF first.`,
@@ -12649,16 +12450,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why did images and charts not come onto the slides?`, a: `This tool reads only the text. Images, charts, colours and the original layout are not carried over — add them yourself in PowerPoint.` },
         { q: `What happens with a page full of text?`, a: `One page makes one slide, so a dense page becomes a dense slide. As bullets increase, the text size shrinks so every line fits. Split the slide yourself if it feels crowded.` },
         { q: `Why does a scanned PDF not convert?`, a: `A scanned page holds only a picture, with no text to read. The tool says so plainly instead of giving empty slides. Run OCR PDF first, then convert the searchable copy.` },
-        { q: `Is my PDF uploaded?`, a: `No. The text is read and the .pptx file is built in your browser; the file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-reverser': {
     bn: {
       title: `পিডিএফ উল্টান`,
-      intro: `পিডিএফ উল্টান টুলটি PDF-এর পাতার ক্রম পুরোপুরি উল্টে দেয় — শেষ পাতা প্রথমে আসে, প্রথম পাতা শেষে যায়। উল্টো দিক থেকে স্ক্যান করা কাগজের স্তূপ ঠিক করতে এটি সবচেয়ে সহজ উপায়। পাতাগুলো হুবহু কপি হয়, তাই মানের কোনো বদল হয় না। কাজটি ব্রাউজারেই হয়, ফাইল আপলোড হয় না।`,
+      intro: `পিডিএফ উল্টান টুলটি PDF-এর পাতার ক্রম পুরোপুরি উল্টে দেয় — শেষ পাতা প্রথমে আসে, প্রথম পাতা শেষে যায়। উল্টো দিক থেকে স্ক্যান করা কাগজের স্তূপ ঠিক করতে এটি সবচেয়ে সহজ উপায়। পাতাগুলো হুবহু কপি হয়, তাই মানের কোনো বদল হয় না।`,
       howTo: [
-        `PDF ফাইলটি বাছুন — ফাইলটি ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।`,
+        `PDF ফাইলটি বাছুন`,
         `“পাতাগুলো উল্টান” চাপুন — কোনো সেটিং নেই, সব পাতা শেষ থেকে প্রথমে সাজানো হয়।`,
         `উল্টানো PDF-টি ডাউনলোড করুন; ফাইলের নামের শেষে -reversed যোগ হয়।`,
         `খুলে দেখুন প্রথম পাতাটি আগের শেষ পাতা কি না। অন্য কোনো ক্রম চাইলে PDF Page Reorder ব্যবহার করুন।`,
@@ -12674,9 +12474,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Reverse PDF`,
-      intro: `Reverse PDF flips the page order of a PDF completely — the last page comes first and the first page goes last. It is the quick fix for a stack of paper scanned back to front. Pages are copied whole, so nothing changes in quality. It works in your browser; nothing is uploaded.`,
+      intro: `Reverse PDF flips the page order of a PDF completely — the last page comes first and the first page goes last. It is the quick fix for a stack of paper scanned back to front. Pages are copied whole, so nothing changes in quality.`,
       howTo: [
-        `Choose the PDF file — it stays in your browser and is never uploaded.`,
+        `Choose the PDF file`,
         `Press “Reverse the pages” — there are no settings; every page is moved, last to first.`,
         `Download the reversed PDF; its name ends in -reversed.`,
         `Open it and check that the first page is the old last page. For any other order, use PDF Page Reorder.`,
@@ -12694,9 +12494,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-odd-even-splitter': {
     bn: {
       title: `বিজোড় ও জোড় পাতা`,
-      intro: `বিজোড় ও জোড় পাতা টুলটি PDF থেকে বিজোড় পাতা (1, 3, 5…), জোড় পাতা (2, 4, 6…) — অথবা দুটোই আলাদা দুটি ফাইল হিসেবে — বের করে দেয়। এক পাশে ছাপে এমন প্রিন্টারে হাতে দুই পাশে ছাপার কাজে এটি খুব কাজে লাগে। পাতাগুলো হুবহু কপি হয়, মান বদলায় না। কাজটি ব্রাউজারেই হয়।`,
+      intro: `বিজোড় ও জোড় পাতা টুলটি PDF থেকে বিজোড় পাতা (1, 3, 5…), জোড় পাতা (2, 4, 6…) — অথবা দুটোই আলাদা দুটি ফাইল হিসেবে — বের করে দেয়। এক পাশে ছাপে এমন প্রিন্টারে হাতে দুই পাশে ছাপার কাজে এটি খুব কাজে লাগে। পাতাগুলো হুবহু কপি হয়, মান বদলায় না।`,
       howTo: [
-        `PDF ফাইলটি বাছুন — ফাইলটি ব্রাউজারেই প্রসেস হয়, আপলোড হয় না।`,
+        `PDF ফাইলটি বাছুন`,
         `কী রাখবেন বাছুন — বিজোড় পাতা, জোড় পাতা, অথবা দুটোই আলাদা ফাইলে।`,
         `“পাতা আলাদা করুন” চাপুন, তারপর নতুন PDF (বা দুটি PDF) ডাউনলোড করুন — ফাইলের নামে odd বা even লেখা থাকে।`,
         `পরে সামনের ও পেছনের দিক আবার মেলাতে হলে Interleave PDF ব্যবহার করুন।`,
@@ -12712,9 +12512,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Odd & Even Pages`,
-      intro: `Odd & Even Pages pulls the odd pages (1, 3, 5…) or the even pages (2, 4, 6…) out of a PDF, or both as two separate files. It makes manual double-sided printing easy on a printer that only prints one side at a time. Pages are copied whole, with no loss in quality, and everything happens in your browser.`,
+      intro: `Odd & Even Pages pulls the odd pages (1, 3, 5…) or the even pages (2, 4, 6…) out of a PDF, or both as two separate files. It makes manual double-sided printing easy on a printer that only prints one side at a time. Pages are copied whole, with no loss in quality`,
       howTo: [
-        `Choose the PDF file — it is processed in your browser and never uploaded.`,
+        `Choose the PDF file`,
         `Pick what to keep — Odd pages, Even pages, or Both, as two files.`,
         `Press “Split the pages”, then download the new PDF (or two PDFs) — the file names say odd or even.`,
         `To combine fronts and backs again later, use Interleave PDF.`,
@@ -12732,7 +12532,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-interleaver': {
     bn: {
       title: `পিডিএফ মেলান`,
-      intro: `পিডিএফ মেলান (Interleave PDF) টুলটি সামনের দিকের PDF ও পেছনের দিকের PDF পাতায় পাতায় মিলিয়ে ঠিক ক্রমে একটি ফাইল বানায়। এক পাশ স্ক্যান করে এমন স্ক্যানারে দুই পাশের কাগজ স্ক্যান করলে এই টুল দিয়েই পুরো নথি আবার সাজানো যায়। পাতাগুলো হুবহু কপি হয়। কাজটি ব্রাউজারেই হয়, ফাইল আপলোড হয় না।`,
+      intro: `পিডিএফ মেলান (Interleave PDF) টুলটি সামনের দিকের PDF ও পেছনের দিকের PDF পাতায় পাতায় মিলিয়ে ঠিক ক্রমে একটি ফাইল বানায়। এক পাশ স্ক্যান করে এমন স্ক্যানারে দুই পাশের কাগজ স্ক্যান করলে এই টুল দিয়েই পুরো নথি আবার সাজানো যায়। পাতাগুলো হুবহু কপি হয়।`,
       howTo: [
         `ঠিক দুটি PDF বাছুন — প্রথমে সামনের দিকের ফাইল, তারপর পেছনের দিকের ফাইল। দুটিই ব্রাউজারে পড়া হয়।`,
         `“দ্বিতীয় ফাইলটি উল্টো ক্রমে আছে” অপশনটি দেখুন — পুরো স্তূপ উল্টে পেছনের দিক স্ক্যান করে থাকলে টিক রাখুন; পেছনের ফাইল ১ নম্বর পাতার পেছন দিয়েই শুরু হলে টিক তুলে দিন।`,
@@ -12750,9 +12550,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Interleave PDF`,
-      intro: `Interleave PDF merges a PDF of front sides with a PDF of back sides, page by page, into one document in the right order. It is how you rebuild a double-sided document from a scanner that only scans one side. Pages are copied whole, and everything happens in your browser; nothing is uploaded.`,
+      intro: `Interleave PDF merges a PDF of front sides with a PDF of back sides, page by page, into one document in the right order. It is how you rebuild a double-sided document from a scanner that only scans one side. Pages are copied whole`,
       howTo: [
-        `Choose exactly two PDFs — the fronts PDF first, then the backs PDF. Both are read in your browser.`,
+        `Choose exactly two PDFs — the fronts PDF first, then the backs PDF.`,
         `Check “The second file is in reverse order” — leave it ticked if you scanned the backs by flipping the whole stack; untick it if the backs file already starts with the back of page 1.`,
         `Press “Interleave the pages”, then download; the name ends in -interleaved.`,
         `Open the result and check the first few pages — if the order is off, run it again with the tick box changed.`,
@@ -12770,9 +12570,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-blank-page-inserter': {
     bn: {
       title: `ফাঁকা পাতা যোগ করুন`,
-      intro: `ফাঁকা পাতা যোগ করুন টুলটি PDF-এ ফাঁকা পাতা বসায় — প্রতি পাতার পর, বাছাই করা পাতার পর, শুরুতে বা শেষে। দুই পাশে ছাপার সময় অধ্যায় নতুন কাগজে শুরু করতে, কিংবা মোট পাতা জোড় সংখ্যায় আনতে এটি কাজে লাগে। প্রতিটি ফাঁকা পাতা পাশের পাতার আকারেরই হয়। কাজটি ব্রাউজারেই হয়।`,
+      intro: `ফাঁকা পাতা যোগ করুন টুলটি PDF-এ ফাঁকা পাতা বসায় — প্রতি পাতার পর, বাছাই করা পাতার পর, শুরুতে বা শেষে। দুই পাশে ছাপার সময় অধ্যায় নতুন কাগজে শুরু করতে, কিংবা মোট পাতা জোড় সংখ্যায় আনতে এটি কাজে লাগে। প্রতিটি ফাঁকা পাতা পাশের পাতার আকারেরই হয়।`,
       howTo: [
-        `PDF ফাইলটি বাছুন — ফাইলটি ব্রাউজারে পড়া হয়, আপলোড হয় না।`,
+        `PDF ফাইলটি বাছুন — ফাইলটি ব্রাউজারে পড়া হয়`,
         `কোথায় যোগ হবে বাছুন: প্রতি পাতার পর, আমার দেওয়া পাতার পর, শুরুতে, শেষে, অথবা শেষে (পাতা বিজোড় হলে)। দেওয়া পাতার অপশনে 1, 4-এর মতো পাতা নম্বর লিখুন।`,
         `প্রতিবার কয়টি ফাঁকা পাতা যোগ হবে ঠিক করুন, ১ থেকে ১০ পর্যন্ত। বিজোড় হলে শেষে অপশনে এটি লাগে না — সেখানে সর্বোচ্চ একটি পাতা যোগ হয়।`,
         `“ফাঁকা পাতা যোগ করুন” চাপুন, তারপর ডাউনলোড করুন। কয়টি পাতা যোগ হলো ও নতুন মোট কত, তা জানিয়ে দেওয়া হয়।`,
@@ -12788,9 +12588,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Insert Blank Pages`,
-      intro: `Insert Blank Pages adds empty pages to a PDF — after every page, after the pages you list, or at the start or end. It helps a chapter start on a fresh sheet when printing double-sided, or pads a document to an even page count. Each blank matches the size of the page next to it, and everything happens in your browser.`,
+      intro: `Insert Blank Pages adds empty pages to a PDF — after every page, after the pages you list, or at the start or end. It helps a chapter start on a fresh sheet when printing double-sided, or pads a document to an even page count. Each blank matches the size of the page next to it`,
       howTo: [
-        `Choose the PDF file — it is read in your browser and never uploaded.`,
+        `Choose the PDF file`,
         `Pick Where: After every page, After the pages I list, At the start, At the end, or At the end if the count is odd. For the listed option, type page numbers such as 1, 4.`,
         `Set Blank pages each time, from 1 to 10. It does not apply to the odd-count option, which adds one page at most.`,
         `Press “Insert blank pages”, then download. The note tells you how many pages were added and the new total.`,
@@ -12808,7 +12608,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-metadata-editor': {
     bn: {
       title: `পিডিএফ তথ্য বদলান`,
-      intro: `পিডিএফ তথ্য বদলান টুলটি PDF-এর ভেতরে লুকানো তথ্য — শিরোনাম, লেখক, বিষয় ও মূল শব্দ — বদলে দেয়। এই তথ্য পাতায় দেখা যায় না, কিন্তু PDF অ্যাপ, ফাইল ম্যানেজার ও সার্চ ইঞ্জিন ফাইল চিনতে এগুলোই পড়ে। ঠিকঠাক শিরোনাম থাকলে ফাইলটি সব জায়গায় ভালোভাবে দেখায়। ফাইলটি ব্রাউজারেই থাকে, আপলোড হয় না।`,
+      intro: `পিডিএফ তথ্য বদলান টুলটি PDF-এর ভেতরে লুকানো তথ্য — শিরোনাম, লেখক, বিষয় ও মূল শব্দ — বদলে দেয়। এই তথ্য পাতায় দেখা যায় না, কিন্তু PDF অ্যাপ, ফাইল ম্যানেজার ও সার্চ ইঞ্জিন ফাইল চিনতে এগুলোই পড়ে। ঠিকঠাক শিরোনাম থাকলে ফাইলটি সব জায়গায় ভালোভাবে দেখায়।`,
       howTo: [
         `PDF ফাইলটি বাছুন — টুলটি ফাইল পড়ে শিরোনাম, লেখক, বিষয় ও মূল শব্দের ঘরে আগের তথ্য বসিয়ে দেয়।`,
         `চারটি ঘরের যেকোনোটি বদলান; মূল শব্দ কমা দিয়ে আলাদা করুন। ঘর ফাঁকা রাখলে সেই তথ্য মুছে যায়।`,
@@ -12826,7 +12626,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Edit PDF Metadata`,
-      intro: `Edit PDF Metadata changes the hidden details stored inside a PDF — its title, author, subject and keywords. These details do not show on the page, but PDF apps, file managers and search engines read them to name, sort and find the file. A file with a proper title behaves better everywhere it goes. The file stays in your browser; nothing is uploaded.`,
+      intro: `Edit PDF Metadata changes the hidden details stored inside a PDF — its title, author, subject and keywords. These details do not show on the page, but PDF apps, file managers and search engines read them to name, sort and find the file. A file with a proper title behaves better everywhere it goes.`,
       howTo: [
         `Choose the PDF file — the tool reads it and fills Title, Author, Subject and Keywords with whatever is already saved.`,
         `Change any of the four fields; separate keywords with commas. Leave a field empty to clear it.`,
@@ -12846,7 +12646,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-metadata-remover': {
     bn: {
       title: `পিডিএফ তথ্য মুছুন`,
-      intro: `পিডিএফ তথ্য মুছুন টুলটি PDF-এর লুকানো তথ্য — শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও তারিখ — মুছে ফেলে। এই তথ্য পাতায় দেখা যায় না, কিন্তু ফাইলের প্রপার্টিজ খুললেই যে কেউ পড়তে পারে; নামহীন মনে হওয়া ফাইল এভাবেই লেখকের নাম জানিয়ে দেয়। পাঠানোর আগে পরিষ্কার কপি বানাতে এটি ব্যবহার করুন। কাজটি ব্রাউজারেই হয়।`,
+      intro: `পিডিএফ তথ্য মুছুন টুলটি PDF-এর লুকানো তথ্য — শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও তারিখ — মুছে ফেলে। এই তথ্য পাতায় দেখা যায় না, কিন্তু ফাইলের প্রপার্টিজ খুললেই যে কেউ পড়তে পারে; নামহীন মনে হওয়া ফাইল এভাবেই লেখকের নাম জানিয়ে দেয়। পাঠানোর আগে পরিষ্কার কপি বানাতে এটি ব্যবহার করুন।`,
       howTo: [
         `PDF ফাইলটি বাছুন — কোনো অপশন নেই, সব তথ্যই মোছা হয়।`,
         `“তথ্য মুছুন” চাপুন — শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও প্রোগ্রামের নাম মুছে যায়, দুটি তারিখই নতুন করে বসে, আর নথির XMP তথ্যের ব্লক সরিয়ে দেওয়া হয়।`,
@@ -12859,12 +12659,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ঠিক কী কী মোছা হয়?`, a: `শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও প্রোগ্রামের নাম মোছা হয়, দুটি তারিখ ১ জানুয়ারি ১৯৭০ হয়ে যায়, আর নথির স্তরের XMP তথ্যের ব্লক সরিয়ে দেওয়া হয়।` },
         { q: `মন্তব্য, লুকানো লেখা বা সংযুক্ত ফাইল কি মোছা হয়?`, a: `না। ছবির ভেতরের EXIF/XMP তথ্য, মন্তব্য, সংযুক্ত ফাইল ও পাতার লেখা এই টুল ছোঁয় না। সেগুলো আলাদাভাবে দেখে নিতে হবে।` },
         { q: `তারিখ ফাঁকা না থেকে ১৯৭০ দেখাচ্ছে কেন?`, a: `PDF অ্যাপ তারিখের ঘরে একটি তারিখের মান আশা করে; ফাঁকা রাখলে ফাইলটি ভাঙা মনে হতে পারে। তাই সবচেয়ে পুরোনো তারিখ, ১ জানুয়ারি ১৯৭০, লেখা হয় — এটি আসল তৈরির তারিখ নয়।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, তথ্য মোছা আপনার ব্রাউজারেই হয়। ফাইলটি কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Remove PDF Metadata`,
-      intro: `Remove PDF Metadata clears the hidden details stored inside a PDF — title, author, subject, keywords, the app that made it and the dates. None of it shows on the page, but anyone can read it from the file properties; that is how an anonymous-looking PDF ends up naming its author. Use it to make a clean copy before sending a file. It works in your browser.`,
+      intro: `Remove PDF Metadata clears the hidden details stored inside a PDF — title, author, subject, keywords, the app that made it and the dates. None of it shows on the page, but anyone can read it from the file properties; that is how an anonymous-looking PDF ends up naming its author. Use it to make a clean copy before sending a file.`,
       howTo: [
         `Choose the PDF file — there are no options; every field is cleared.`,
         `Press “Remove the details” — title, author, subject, keywords, creator and producer are cleared, both document dates are reset, and the document-level XMP stream is removed.`,
@@ -12877,8 +12676,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What exactly does Remove Metadata delete?`, a: `It clears the title, author, subject, keywords, creator and producer, resets both dates to 1 January 1970, and removes the document-level XMP details block.` },
         { q: `Does it remove comments, hidden text or attachments?`, a: `No. EXIF/XMP data inside photographs, comments, attachments and page content are not touched. Check those separately if they matter.` },
         { q: `Why do the dates show 1970 instead of being blank?`, a: `PDF apps expect a date value in those fields; leaving them blank can make the file look broken. So the earliest date, 1 January 1970, is written instead — it is not the real creation date.` },
-        { q: `Is my file uploaded?`, a: `No. The details are removed in your browser; the file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'income-tax-rebate-calculator': {
@@ -13074,9 +12872,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'round-corners': {
     bn: {
       title: `ছবির কোণা গোল করুন`,
-      intro: `ছবির কোণা গোল করুন টুলটি ছবির চার কোণা মসৃণভাবে গোল করে স্বচ্ছ PNG বা WebP ফাইল বানায়। কোণার বাইরের অংশ সাদা হয় না, সত্যিই স্বচ্ছ থাকে — তাই কার্ড, স্লাইড বা ওয়েব পাতার যেকোনো পটভূমিতে বসালে মানিয়ে যায়। ব্যাসার্ধ শতাংশে বা পিক্সেলে ঠিক করা যায়, আর একসঙ্গে একাধিক ছবিও করা যায়। কাজটি ব্রাউজারেই হয়, ছবি আপলোড হয় না।`,
+      intro: `ছবির কোণা গোল করুন টুলটি ছবির চার কোণা মসৃণভাবে গোল করে স্বচ্ছ PNG বা WebP ফাইল বানায়। কোণার বাইরের অংশ সাদা হয় না, সত্যিই স্বচ্ছ থাকে — তাই কার্ড, স্লাইড বা ওয়েব পাতার যেকোনো পটভূমিতে বসালে মানিয়ে যায়। ব্যাসার্ধ শতাংশে বা পিক্সেলে ঠিক করা যায়, আর একসঙ্গে একাধিক ছবিও করা যায়।`,
       howTo: [
-        `ছবিগুলো বাছুন বা টেনে ছাড়ুন — প্রতিটি ফাইল সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই থাকে।`,
+        `ছবিগুলো বাছুন বা টেনে ছাড়ুন — প্রতিটি ফাইল সর্বোচ্চ ১০ MB।`,
         `কোণার ব্যাসার্ধ ঠিক করুন এবং মাপের একক বাছুন — শতাংশ (ছোট বাহুর শতাংশ) অথবা পিক্সেল।`,
         `আউটপুট ফরম্যাট বাছুন — PNG (স্বচ্ছ কোণা) অথবা WebP (ছোট ফাইল, স্বচ্ছ কোণা)।`,
         `“কোণা গোল করুন” চাপুন, তারপর ফাইলগুলো ডাউনলোড করুন — নামের শেষে -rounded যোগ হয়।`,
@@ -13087,14 +12885,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোণা সাদা হয়ে গেল কেন?`, a: `এই টুলের আউটপুট PNG বা WebP, যেখানে কোণা সত্যিই স্বচ্ছ থাকে। সাদা দেখালে সম্ভবত ছবিটি পরে JPG-তে বদলানো হয়েছে বা সাদা পটভূমির ওপর বসানো হয়েছে — JPG স্বচ্ছতা রাখতে পারে না।` },
         { q: `শতাংশ আর পিক্সেলের মধ্যে কোনটি বাছব?`, a: `একসঙ্গে অনেক আকারের ছবি করলে শতাংশ বাছুন — সবগুলোতে একই রকম দেখাবে। নির্দিষ্ট মাপের ব্যাসার্ধ চাইলে পিক্সেল বাছুন।` },
         { q: `ব্যাসার্ধ আর বাড়ানো যাচ্ছে না কেন?`, a: `ব্যাসার্ধ ছোট বাহুর অর্ধেকের বেশি হতে পারে না — শতাংশে সর্বোচ্চ ৫০%। এর বেশি দিলে তা ওই সীমাতেই আটকে যায়।` },
-        { q: `আমার ছবি কি আপলোড হয়?`, a: `না, ছবি ডিকোড, সম্পাদনা ও সংরক্ষণ — সবই আপনার ব্রাউজারেই হয়। ফাইল কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Round Corners`,
-      intro: `Round Corners gives an image smooth rounded corners and saves it as a transparent PNG or WebP. The area outside the curve is truly transparent, not white, so the picture sits cleanly on any card, slide or web page background. Set the radius in percent or pixels, and process several images at once. It all happens in your browser; nothing is uploaded.`,
+      intro: `Round Corners gives an image smooth rounded corners and saves it as a transparent PNG or WebP. The area outside the curve is truly transparent, not white, so the picture sits cleanly on any card, slide or web page background. Set the radius in percent or pixels, and process several images at once.`,
       howTo: [
-        `Choose or drop your images — each file at most 10 MB. The images stay on your device.`,
+        `Choose or drop your images — each file at most 10 MB.`,
         `Set the corner radius and pick the unit — Percent (of the shorter side) or Pixels.`,
         `Pick the output format — PNG (transparent corners) or WebP (smaller file, transparent corners).`,
         `Press “Round the corners”, then download the files — their names end in -rounded.`,
@@ -13105,16 +12902,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why did the corners turn white?`, a: `This tool outputs PNG or WebP, where the corners are truly transparent. White corners usually mean the image was later converted to JPG, or placed on a white background — JPG cannot store transparency.` },
         { q: `Percent or pixels — which should I choose?`, a: `Choose percent for a batch of different sizes, so they all get the same look. Choose pixels when you need one exact radius.` },
         { q: `Why will the radius not go any higher?`, a: `A radius can never exceed half the shorter side — 50% in percent terms. Anything larger is capped at that limit.` },
-        { q: `Are my images uploaded?`, a: `No. Decoding, editing and saving all happen in your browser; the files are never sent anywhere.` },
-      ],
+        ],
     },
   },
   'base64-to-image': {
     bn: {
       title: `বেস৬৪ থেকে ছবি`,
-      intro: `বেস৬৪ থেকে ছবি টুলটি Base64 লেখা বা data URL ডিকোড করে আসল ছবির ফাইল ফিরিয়ে দেয়। শুধু Base64, পূর্ণ data URL, URL-safe Base64 — এমনকি <img> ট্যাগ বা CSS নিয়মের ভেতরে থাকা data URL-ও চলবে, আর লাইনের ফাঁকা জায়গা উপেক্ষা করা হয়। ফরম্যাট লেবেল দেখে নয়, ফাইলের বাইট দেখে চেনা হয়, তাই ভুল লেবেল থাকলেও সঠিক এক্সটেনশন মেলে। কাজটি ব্রাউজারেই হয়।`,
+      intro: `বেস৬৪ থেকে ছবি টুলটি Base64 লেখা বা data URL ডিকোড করে আসল ছবির ফাইল ফিরিয়ে দেয়। শুধু Base64, পূর্ণ data URL, URL-safe Base64 — এমনকি <img> ট্যাগ বা CSS নিয়মের ভেতরে থাকা data URL-ও চলবে, আর লাইনের ফাঁকা জায়গা উপেক্ষা করা হয়। ফরম্যাট লেবেল দেখে নয়, ফাইলের বাইট দেখে চেনা হয়, তাই ভুল লেবেল থাকলেও সঠিক এক্সটেনশন মেলে।`,
       howTo: [
-        `Base64 লেখা বা data URL-টি বসান — সর্বোচ্চ ৫০ লাখ অক্ষর পর্যন্ত। লেখাটি কোথাও পাঠানো হয় না।`,
+        `Base64 লেখা বা data URL-টি বসান — সর্বোচ্চ ৫০ লাখ অক্ষর পর্যন্ত।`,
         `ইচ্ছে হলে ফাইলের নাম লিখুন — এক্সটেনশন লেখার দরকার নেই, সঠিকটি যোগ করে দেওয়া হয়।`,
         `“ছবি ডিকোড করুন” চাপুন — কোন ফরম্যাট চেনা গেল তা জানিয়ে প্রিভিউ দেখানো হয় (SVG ছাড়া)।`,
         `ছবিটি ডাউনলোড করুন। লেবেলে অন্য ফরম্যাট লেখা থাকলেও বাইট অনুযায়ী সঠিক এক্সটেনশনেই সংরক্ষণ হয়।`,
@@ -13125,14 +12921,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `লেবেলে jpeg লেখা, কিন্তু ফাইল png হলো কেন?`, a: `কারণ ফরম্যাট বাইট দেখে চেনা হয়, লেবেল দেখে নয়। ভেতরে PNG থাকলে লেবেল যাই হোক, ফাইলটি .png হিসেবেই সংরক্ষণ হয় — এটাই সঠিক।` },
         { q: `“চেনা ছবির ফরম্যাট নয়” বলছে কেন?`, a: `লেখাটি ডিকোড হয়েছে, কিন্তু ফলাফলটি ছবি নয় — এটি PDF, ফন্ট বা সাধারণ লেখা হতে পারে যা Base64 করা হয়েছিল। ছবির Base64 কি না যাচাই করুন।` },
         { q: `SVG-এর প্রিভিউ দেখা যাচ্ছে না কেন?`, a: `SVG ফাইলের প্রিভিউ দেখানো হয় না — সরাসরি ডাউনলোড করে নিন। ফাইলটি ঠিকই তৈরি হয়।` },
-        { q: `লেখাটি কি কোথাও আপলোড হয়?`, a: `না, ডিকোড আপনার ব্রাউজারেই হয়। বসানো লেখা কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Base64 to Image`,
-      intro: `Base64 to Image decodes Base64 text or a data URL back into a real image file. Bare Base64, a full data URL, URL-safe Base64, or even a data URL still inside an <img> tag or CSS rule all work, and line breaks are ignored. The format is read from the file bytes, not the label, so a mislabelled string still saves with the right extension. It all happens in your browser.`,
+      intro: `Base64 to Image decodes Base64 text or a data URL back into a real image file. Bare Base64, a full data URL, URL-safe Base64, or even a data URL still inside an <img> tag or CSS rule all work, and line breaks are ignored. The format is read from the file bytes, not the label, so a mislabelled string still saves with the right extension.`,
       howTo: [
-        `Paste the Base64 text or data URL — up to 5,000,000 characters. The text is never sent anywhere.`,
+        `Paste the Base64 text or data URL — up to 5,000,000 characters.`,
         `Optionally type a file name — no extension needed; the correct one is added for you.`,
         `Press “Decode image” — the tool reports the format it recognised and shows a preview (except for SVG).`,
         `Download the image. Even if the label named another format, it saves with the extension the bytes say is right.`,
@@ -13143,14 +12938,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `The label said jpeg but the file saved as png. Why?`, a: `Because the format is read from the bytes, not the label. If the content is really a PNG, it saves as .png whatever the label claimed — that is the correct behaviour.` },
         { q: `Why does it say the result is not a recognised image format?`, a: `The text decoded correctly, but the result is not an image — it may be a PDF, a font or plain text that was Base64 encoded. Check that the string really holds an image.` },
         { q: `Why is there no preview for SVG?`, a: `SVG files are not previewed — download the file directly. The file itself is still created correctly.` },
-        { q: `Is the pasted text uploaded?`, a: `No. Decoding happens in your browser; the pasted text is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'svg-to-png-converter': {
     bn: {
       title: `এসভিজি থেকে পিএনজি`,
-      intro: `এসভিজি থেকে পিএনজি টুলটি SVG ফাইল বা SVG কোড থেকে আপনার বেছে নেওয়া আকারের PNG ছবি বানায়। যেখানে SVG চলে না — নথি, স্লাইড বা কিছু অ্যাপে — সেখানে বসানোর জন্য এটি কাজে লাগে। প্রস্থ ঠিক করলেই অনুপাত ঠিক রেখে উচ্চতা নিজে থেকে হিসাব হয়। ফাইল বা কোড আপনার ডিভাইসেই থাকে, আপলোড হয় না।`,
+      intro: `এসভিজি থেকে পিএনজি টুলটি SVG ফাইল বা SVG কোড থেকে আপনার বেছে নেওয়া আকারের PNG ছবি বানায়। যেখানে SVG চলে না — নথি, স্লাইড বা কিছু অ্যাপে — সেখানে বসানোর জন্য এটি কাজে লাগে। প্রস্থ ঠিক করলেই অনুপাত ঠিক রেখে উচ্চতা নিজে থেকে হিসাব হয়।`,
       howTo: [
         `.svg ফাইলটি বাছুন (সর্বোচ্চ ১০ MB), অথবা SVG কোডটি সরাসরি বসান।`,
         `প্রস্থ পিক্সেলে লিখুন, অথবা 512, 1024, 2048 — এই তৈরি মাপগুলোর একটি চাপুন।`,
@@ -13163,12 +12957,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `PNG ঝাপসা হলো কেন?`, a: `PNG পিক্সেলের ছবি, তাই ছোট আকারে বানিয়ে বড় করে দেখালে ঝাপসা হবে। যেখানে ব্যবহার করবেন তার চেয়ে বড় প্রস্থে বানান — যেমন 1024 বা 2048 পিক্সেল।` },
         { q: `উচ্চতার ঘরটি বদলানো যাচ্ছে না কেন?`, a: `“অনুপাত ঠিক রাখুন” টিক থাকলে এবং SVG-এর আকার পড়া গেলে উচ্চতা নিজে থেকে হিসাব হয়, তাই ঘরটি বন্ধ থাকে। নিজে উচ্চতা দিতে টিকটি তুলে দিন — তবে ছবি টানা বা চাপা দেখাতে পারে।` },
         { q: `“এটি সঠিক SVG নয়” বলছে কেন?`, a: `কোডে <svg>…</svg> আছে কি না এবং ট্যাগগুলো ঠিকমতো বন্ধ হয়েছে কি না দেখুন। ফাইল দিলে সেটি .svg ফাইল হতে হবে।` },
-        { q: `আমার ফাইল বা কোড কি আপলোড হয়?`, a: `না, PNG আপনার ব্রাউজারেই বানানো হয়। ফাইল বা কোড কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `SVG to PNG Converter`,
-      intro: `SVG to PNG Converter turns an SVG file or SVG code into a PNG image at the size you choose. It is for places that do not accept SVG — documents, slides and some apps. Set the width and the height is worked out for you, keeping the shape. Your file or code stays on your device; nothing is uploaded.`,
+      intro: `SVG to PNG Converter turns an SVG file or SVG code into a PNG image at the size you choose. It is for places that do not accept SVG — documents, slides and some apps. Set the width and the height is worked out for you, keeping the shape.`,
       howTo: [
         `Choose the .svg file (at most 10 MB), or paste the SVG code directly.`,
         `Type the width in pixels, or press a ready size — 512, 1024 or 2048 px.`,
@@ -13181,14 +12974,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why does the PNG look blurry?`, a: `A PNG is made of pixels, so one made small and shown large will blur. Make it wider than where you will use it — 1024 or 2048 px, for example.` },
         { q: `Why can I not change the height box?`, a: `With “Keep aspect ratio” ticked and the SVG size readable, the height is worked out for you, so the box is disabled. Untick it to set the height yourself — but the picture may look stretched or squashed.` },
         { q: `Why does it say this is not valid SVG?`, a: `Check that the code contains <svg>…</svg> and that its tags are closed properly. An uploaded file must be a .svg file.` },
-        { q: `Is my file or code uploaded?`, a: `No. The PNG is made in your browser; the file or code is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'image-grid-splitter': {
     bn: {
       title: `ছবি গ্রিড স্প্লিটার`,
-      intro: `ছবি গ্রিড স্প্লিটার একটি ছবিকে সমান সারি ও কলামের গ্রিডে ভাগ করে প্রতিটি টুকরো আলাদা PNG হিসেবে ডাউনলোড করতে দেয়। সোশ্যাল পোস্টে টুকরোগুলো পরপর বসালে পুরো ছবিটি আবার জোড়া লাগে, আর পাজল বানাতেও এটি কাজে লাগে। সারি ও কলাম ২ থেকে ৫ পর্যন্ত বাছা যায়। ছবি আপনার ডিভাইসেই থাকে, আপলোড হয় না।`,
+      intro: `ছবি গ্রিড স্প্লিটার একটি ছবিকে সমান সারি ও কলামের গ্রিডে ভাগ করে প্রতিটি টুকরো আলাদা PNG হিসেবে ডাউনলোড করতে দেয়। সোশ্যাল পোস্টে টুকরোগুলো পরপর বসালে পুরো ছবিটি আবার জোড়া লাগে, আর পাজল বানাতেও এটি কাজে লাগে। সারি ও কলাম ২ থেকে ৫ পর্যন্ত বাছা যায়।`,
       howTo: [
         `ছবির ফাইলটি বাছুন — সর্বোচ্চ ১০ MB। ফাইলের নামের পাশে ছবির আকার দেখা যায়।`,
         `সারি ও কলামের সংখ্যা বাছুন — দুটোই ২ থেকে ৫-এর মধ্যে।`,
@@ -13201,12 +12993,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `টুকরোগুলো একসঙ্গে এক ফাইলে পাওয়া যাবে?`, a: `না, প্রতিটি টুকরো আলাদাভাবে ডাউনলোড করতে হয়। ফাইলের নামে সারি ও কলাম লেখা থাকে, তাই ক্রম গুলিয়ে যায় না।` },
         { q: `আসল ছবি JPG হলেও টুকরো PNG কেন?`, a: `প্রতিটি টুকরো PNG হিসেবে সংরক্ষণ হয়, যাতে আবার জোড়া লাগানোর সময় মান না কমে। ফাইলের আকার JPG-এর চেয়ে বড় হতে পারে।` },
         { q: `কিছু টুকরো এক পিক্সেল বড় কেন?`, a: `ছবির মাপ সারি বা কলাম দিয়ে সমান ভাগ না হলে অবশিষ্ট পিক্সেল প্রথম দিকের টুকরোগুলোতে এক করে যোগ হয়। এতে টুকরোগুলো মিলে পুরো ছবি ঢাকে, কোনো অংশ বাদ পড়ে না।` },
-        { q: `আমার ছবি কি আপলোড হয়?`, a: `না, ভাগ করা আপনার ব্রাউজারেই হয়। ছবি কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Image Grid Splitter`,
-      intro: `Image Grid Splitter cuts one image into an equal grid of rows and columns and lets you download each piece as its own PNG. Posted in order, the pieces join back into the whole picture, and the tool is handy for puzzles too. Rows and columns can each be 2 to 5. The image stays on your device; nothing is uploaded.`,
+      intro: `Image Grid Splitter cuts one image into an equal grid of rows and columns and lets you download each piece as its own PNG. Posted in order, the pieces join back into the whole picture, and the tool is handy for puzzles too. Rows and columns can each be 2 to 5.`,
       howTo: [
         `Choose the image file — at most 10 MB. The image size is shown next to the file name.`,
         `Pick the number of rows and columns — each between 2 and 5.`,
@@ -13219,14 +13010,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I get all the pieces in one file?`, a: `No, each piece is downloaded separately. The file names carry the row and column, so the order stays clear.` },
         { q: `Why are the pieces PNG when my image is a JPG?`, a: `Each piece is saved as PNG so no quality is lost when they are joined back together. The files may be larger than JPGs would be.` },
         { q: `Why are some pieces one pixel larger?`, a: `When the image size does not divide evenly by the rows or columns, the leftover pixels go one each to the leading pieces. That way the pieces together cover the whole image, with no strip missing.` },
-        { q: `Is my image uploaded?`, a: `No. The split happens in your browser; the image is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'reverse-text': {
     bn: {
       title: `লেখা উল্টান`,
-      intro: `লেখা উল্টান টুলটি লেখা চারভাবে উল্টে দেয় — পুরো লেখা অক্ষর ধরে আয়নার মতো, শব্দের ক্রম উল্টে প্রতিটি শব্দ আস্ত রেখে, প্রতিটি শব্দের ভেতরের অক্ষর উল্টে, অথবা লাইনের ক্রম উল্টে শেষ লাইন আগে এনে। ইমোজি ও পতাকার মতো একাধিক অংশের অক্ষর ভেঙে যায় না, আস্ত থাকে। সবকিছু ব্রাউজারেই হয়, লেখা কোথাও পাঠানো হয় না।`,
+      intro: `লেখা উল্টান টুলটি লেখা চারভাবে উল্টে দেয় — পুরো লেখা অক্ষর ধরে আয়নার মতো, শব্দের ক্রম উল্টে প্রতিটি শব্দ আস্ত রেখে, প্রতিটি শব্দের ভেতরের অক্ষর উল্টে, অথবা লাইনের ক্রম উল্টে শেষ লাইন আগে এনে। ইমোজি ও পতাকার মতো একাধিক অংশের অক্ষর ভেঙে যায় না, আস্ত থাকে।`,
       howTo: [
         `লেখাটি বসান — যেকোনো দৈর্ঘ্য, যেকোনো ভাষা চলবে।`,
         `“কী উল্টাবেন” থেকে বাছুন — অক্ষর, শব্দের ক্রম, প্রতিটি শব্দের অক্ষর, অথবা লাইনের ক্রম।`,
@@ -13244,7 +13034,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Reverse Text`,
-      intro: `Reverse Text flips text four ways — mirroring the whole text character by character, reversing the word order while keeping each word whole, reversing the letters inside every word, or reversing the line order so the last line comes first. Emoji and flags, which are made of several parts, stay whole instead of breaking apart. Everything runs in your browser; nothing is sent anywhere.`,
+      intro: `Reverse Text flips text four ways — mirroring the whole text character by character, reversing the word order while keeping each word whole, reversing the letters inside every word, or reversing the line order so the last line comes first. Emoji and flags, which are made of several parts, stay whole instead of breaking apart.`,
       howTo: [
         `Paste your text — any length, any language.`,
         `Under “What to reverse”, choose characters, word order, the letters in each word, or line order.`,
@@ -13264,7 +13054,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'extract-emails': {
     bn: {
       title: `ইমেইল ঠিকানা বের করুন`,
-      intro: `ইমেইল ঠিকানা বের করুন টুলটি যেকোনো লেখার ভেতর থেকে সব ইমেইল ঠিকানা খুঁজে এক লাইনে একটি করে পরিষ্কার তালিকায় সাজিয়ে দেয়। ইমেইল থ্রেড, ওয়েব পাতা বা ডকুমেন্ট থেকে ঠিকানা একে একে কপি করার বদলে পুরো লেখাটি বসালেই চলে। ডুপ্লিকেট সরানো ও সাজানোও যায়। খোঁজা ব্রাউজারেই হয়, লেখা কোথাও পাঠানো হয় না।`,
+      intro: `ইমেইল ঠিকানা বের করুন টুলটি যেকোনো লেখার ভেতর থেকে সব ইমেইল ঠিকানা খুঁজে এক লাইনে একটি করে পরিষ্কার তালিকায় সাজিয়ে দেয়। ইমেইল থ্রেড, ওয়েব পাতা বা ডকুমেন্ট থেকে ঠিকানা একে একে কপি করার বদলে পুরো লেখাটি বসালেই চলে। ডুপ্লিকেট সরানো ও সাজানোও যায়।`,
       howTo: [
         `লেখাটি বসান — অগোছালো লেখা চলবে, ঠিকানাগুলো তার ভেতর থেকে বেছে নেওয়া হয়।`,
         `“ডুপ্লিকেট সরান” টিকটি দেখুন — এটি বড়-ছোট হাতের অক্ষর উপেক্ষা করে একই ঠিকানার পুনরাবৃত্তি সরিয়ে দেয়।`,
@@ -13282,7 +13072,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Extract Emails`,
-      intro: `Extract Emails finds every email address inside any text and lists them one per line in a clean list. Instead of copying addresses one by one from an email thread, a web page or a document, paste the whole text and let the tool pick them out. Duplicates can be removed and the list sorted. The search runs in your browser; nothing is sent anywhere.`,
+      intro: `Extract Emails finds every email address inside any text and lists them one per line in a clean list. Instead of copying addresses one by one from an email thread, a web page or a document, paste the whole text and let the tool pick them out. Duplicates can be removed and the list sorted.`,
       howTo: [
         `Paste your text — messy text is fine; the addresses are picked out of everything else.`,
         `Check “Remove duplicates” — it drops repeats of the same address, ignoring case.`,
@@ -13302,7 +13092,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'extract-urls': {
     bn: {
       title: `লিংক বের করুন`,
-      intro: `লিংক বের করুন টুলটি লেখার ভেতরের সব ওয়েব লিংক খুঁজে এক লাইনে একটি করে তালিকায় সাজিয়ে দেয় — ইমেইল, নোট বা HTML সোর্স, সবই চলবে। লিংকগুলো শুধু পড়া হয়, কোনোটিই খোলা হয় না, তাই অচেনা লিংক থাকলেও নিরাপদ। ডুপ্লিকেট সরানো ও সাজানোও যায়। কাজটি ব্রাউজারেই হয়, লেখা কোথাও পাঠানো হয় না।`,
+      intro: `লিংক বের করুন টুলটি লেখার ভেতরের সব ওয়েব লিংক খুঁজে এক লাইনে একটি করে তালিকায় সাজিয়ে দেয় — ইমেইল, নোট বা HTML সোর্স, সবই চলবে। লিংকগুলো শুধু পড়া হয়, কোনোটিই খোলা হয় না, তাই অচেনা লিংক থাকলেও নিরাপদ। ডুপ্লিকেট সরানো ও সাজানোও যায়।`,
       howTo: [
         `লেখাটি বসান — সাধারণ লেখা বা HTML সোর্স, দুটোই চলবে; href-এর ভেতরের লিংকও পাওয়া যায়।`,
         `“ডুপ্লিকেট সরান” টিকটি দেখুন — এটি ডিফল্টে চালু থাকে।`,
@@ -13320,7 +13110,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Extract URLs`,
-      intro: `Extract URLs finds every web link inside a text and lists them one per line — an email, a set of notes or HTML source all work. The links are only read, never opened, so even unfamiliar links are safe. Duplicates can be removed and the list sorted. It runs in your browser; nothing is sent anywhere.`,
+      intro: `Extract URLs finds every web link inside a text and lists them one per line — an email, a set of notes or HTML source all work. The links are only read, never opened, so even unfamiliar links are safe. Duplicates can be removed and the list sorted.`,
       howTo: [
         `Paste your text — plain text or HTML source both work; links inside href attributes are found too.`,
         `Check “Remove duplicates” — it is on by default.`,
@@ -13340,7 +13130,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'text-repeater': {
     bn: {
       title: `লেখা বারবার লিখুন`,
-      intro: `লেখা বারবার লিখুন টুলটি একটি শব্দ, লাইন বা পুরো অনুচ্ছেদ যতবার চান ততবার কপি করে, কপিগুলোর মাঝে আপনার বেছে নেওয়া বিভাজক বসিয়ে দেয়। ফর্ম ও লেআউট পরীক্ষায় লম্বা লেখা ভরতে, বা স্প্রেডশিটে বসানোর মতো একই মানের কলাম বানাতে এটি কাজে লাগে। ফলাফল কপি করা বা .txt ফাইল হিসেবে ডাউনলোড করা যায়। সবকিছু ব্রাউজারেই হয়।`,
+      intro: `লেখা বারবার লিখুন টুলটি একটি শব্দ, লাইন বা পুরো অনুচ্ছেদ যতবার চান ততবার কপি করে, কপিগুলোর মাঝে আপনার বেছে নেওয়া বিভাজক বসিয়ে দেয়। ফর্ম ও লেআউট পরীক্ষায় লম্বা লেখা ভরতে, বা স্প্রেডশিটে বসানোর মতো একই মানের কলাম বানাতে এটি কাজে লাগে। ফলাফল কপি করা বা.txt ফাইল হিসেবে ডাউনলোড করা যায়।`,
       howTo: [
         `লেখাটি লিখুন — এক অক্ষর থেকে কয়েক অনুচ্ছেদ, যেকোনো কিছু চলবে।`,
         `কপির সংখ্যা লিখুন — ১ থেকে ১,০০,০০০ পর্যন্ত।`,
@@ -13358,7 +13148,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Text Repeater`,
-      intro: `Text Repeater copies a word, a line or a whole paragraph as many times as you need, joined by the separator you choose. It is handy for filling forms and layouts with test text, or for making a column of the same value to paste into a spreadsheet. The result can be copied or downloaded as a .txt file. Everything runs in your browser.`,
+      intro: `Text Repeater copies a word, a line or a whole paragraph as many times as you need, joined by the separator you choose. It is handy for filling forms and layouts with test text, or for making a column of the same value to paste into a spreadsheet. The result can be copied or downloaded as a.txt file.`,
       howTo: [
         `Type your text — anything from one character to several paragraphs.`,
         `Enter the number of copies — from 1 to 100,000.`,
@@ -13569,7 +13359,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-flattener': {
     bn: {
       title: `পিডিএফ ফ্ল্যাট করুন`,
-      intro: `এই টুলটি পূরণ করা PDF ফর্মের উত্তরগুলো পাতার স্থায়ী অংশ বানিয়ে দেয়। ফ্ল্যাট করার পর ঘরগুলো আর সম্পাদনা করা যায় না, আর সব রিডারে উত্তর একই রকম দেখায়। ফর্ম পাঠানোর আগের শেষ ধাপ হিসেবে এটি কাজে লাগে। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল আপলোড হয় না।`,
+      intro: `এই টুলটি পূরণ করা PDF ফর্মের উত্তরগুলো পাতার স্থায়ী অংশ বানিয়ে দেয়। ফ্ল্যাট করার পর ঘরগুলো আর সম্পাদনা করা যায় না, আর সব রিডারে উত্তর একই রকম দেখায়। ফর্ম পাঠানোর আগের শেষ ধাপ হিসেবে এটি কাজে লাগে।`,
       howTo: [
         `পূরণ করা PDF ফর্মটি বাছুন, সর্বোচ্চ ৫০ MB।`,
         `পাতার সংখ্যা ও পূরণ করার ঘরের সংখ্যা দেখে নিন।`,
@@ -13582,12 +13372,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফ্ল্যাট করা কি ফেরানো যায়?`, a: `না, এটি একমুখী। তাই পূরণ করার মতো আসল ফাইলটি আলাদা করে রেখে দিন।` },
         { q: `ডিজিটাল স্বাক্ষর থাকলে কী হয়?`, a: `ফাইল বদলে যাওয়ায় সেই স্বাক্ষর আর বৈধ থাকে না। টুলটি চালানোর আগেই এ কথা জানিয়ে দেয়।` },
         { q: `পাসওয়ার্ড দেওয়া ফাইল চলবে?`, a: `না, আগে পাসওয়ার্ড খুলে নিতে হবে। নইলে ফাইলটি পড়া যায় না বলে বার্তা আসে।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ফাইল কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Flatten PDF`,
-      intro: `This tool bakes the answers in a filled PDF form into the pages themselves. After flattening, the boxes can no longer be edited, and every reader shows the answers the same way. It is a good last step before you send a form. Everything happens in your browser; nothing is uploaded.`,
+      intro: `This tool bakes the answers in a filled PDF form into the pages themselves. After flattening, the boxes can no longer be edited, and every reader shows the answers the same way. It is a good last step before you send a form.`,
       howTo: [
         `Choose the filled PDF form, at most 50 MB.`,
         `Check the page count and the number of fillable fields shown.`,
@@ -13600,14 +13389,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can flattening be undone?`, a: `No, it is one-way. Keep the fillable original file separately.` },
         { q: `What happens to a digital signature?`, a: `It stops being valid because the file changes. The tool warns you before you run it.` },
         { q: `Does a password-protected file work?`, a: `No, unlock it first. Otherwise the tool says the file could not be read.` },
-        { q: `Is my file uploaded?`, a: `No. Everything is done in your browser, and the file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-word-counter': {
     bn: {
       title: `পিডিএফ শব্দ গণনা`,
-      intro: `এই টুলটি PDF-এর লেখার স্তর পড়ে শব্দ, অক্ষর ও বাক্য গুনে দেয়, সঙ্গে পড়তে কত সময় লাগবে তার হিসাব দেয়। অ্যাসাইনমেন্ট বা প্রতিবেদনের দৈর্ঘ্য মাপতে এটি কাজে লাগে। ফাইলটি আপনার ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।`,
+      intro: `এই টুলটি PDF-এর লেখার স্তর পড়ে শব্দ, অক্ষর ও বাক্য গুনে দেয়, সঙ্গে পড়তে কত সময় লাগবে তার হিসাব দেয়। অ্যাসাইনমেন্ট বা প্রতিবেদনের দৈর্ঘ্য মাপতে এটি কাজে লাগে।`,
       howTo: [
         `PDF ফাইলটি বাছুন, সর্বোচ্চ ২০ MB ও ৫০ পাতা।`,
         `গণনা নিজে থেকেই শুরু হয়, অপেক্ষা করুন।`,
@@ -13620,12 +13408,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `স্ক্যান করা PDF-এ শব্দ গোনা যায়?`, a: `না, স্ক্যানে লেখার স্তর থাকে না। টুলটি শূন্য না দেখিয়ে সে কথা জানিয়ে দেয়; আগে OCR লাগবে।` },
         { q: `সংখ্যা কি শব্দ হিসেবে গোনা হয়?`, a: `হ্যাঁ, ফাঁকা দিয়ে আলাদা প্রতিটি টুকরোই একটি শব্দ, সংখ্যাসহ।` },
         { q: `মোট সংখ্যা মূল লেখার চেয়ে বেশি কেন?`, a: `প্রতিটি পাতার শিরোনাম, ফুটার ও পাতার নম্বরও গোনায় ধরা হয় বলে মোট কিছুটা বাড়তে পারে।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, গণনা আপনার ব্রাউজারেই হয়। ফাইল কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PDF Word Counter`,
-      intro: `This tool reads the text layer of a PDF and counts its words, characters and sentences, with an estimate of the reading time. It is handy for checking the length of an assignment or report. The file stays in your browser and is never uploaded.`,
+      intro: `This tool reads the text layer of a PDF and counts its words, characters and sentences, with an estimate of the reading time. It is handy for checking the length of an assignment or report.`,
       howTo: [
         `Choose the PDF file, at most 20 MB and 50 pages.`,
         `Counting starts on its own; wait a moment.`,
@@ -13638,8 +13425,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can it count a scanned PDF?`, a: `No, a scan has no text layer. The tool says so instead of showing zero; OCR is needed first.` },
         { q: `Do numbers count as words?`, a: `Yes, every whitespace-separated piece counts as one word, numbers included.` },
         { q: `Why is the total higher than the source?`, a: `Headers, footers and page numbers on every page are counted, so the total can run a little higher.` },
-        { q: `Is my file uploaded?`, a: `No, the counting happens in your browser. The file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-page-counter': {
@@ -13658,8 +13444,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `পাসওয়ার্ড দেওয়া ফাইলের পাতা গোনা যায়?`, a: `সাধারণত হ্যাঁ, পাসওয়ার্ড ছাড়াই পাতার সংখ্যা পড়া যায়।` },
         { q: `একটি ফাইল নষ্ট হলে কী হয়?`, a: `সেটির পাশে পড়া যায়নি লেখা থাকে, বাকিগুলো তবু গোনা হয়।` },
         { q: `একবারে কয়টি ফাইল দেওয়া যায়?`, a: `সর্বোচ্চ ১০০টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, গণনা আপনার ব্রাউজারেই হয়। ফাইল কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `PDF Page Counter`,
@@ -13676,14 +13461,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can it count a password-protected file?`, a: `Usually yes; the page count can normally be read without the password.` },
         { q: `What if one file is damaged?`, a: `It is listed as could not read, while the other files are still counted.` },
         { q: `How many files can I give at once?`, a: `Up to 100 files, each at most 50 MB.` },
-        { q: `Are my files uploaded?`, a: `No, the counting happens in your browser. The files are never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-inspector': {
     bn: {
       title: `পিডিএফ পরিদর্শক`,
-      intro: `এই টুলটি দেখায় একটি PDF-এর ভেতরে কী আছে: সংস্করণ, পাতার আকার, ফন্ট, ছবির সংখ্যা, ফর্মের ঘর, সুরক্ষা, আর শিরোনাম-লেখকের মতো লুকানো তথ্য। ফাইলটি না বদলেই এসব জানা যায়। সব কাজ আপনার ব্রাউজারেই হয়।`,
+      intro: `এই টুলটি দেখায় একটি PDF-এর ভেতরে কী আছে: সংস্করণ, পাতার আকার, ফন্ট, ছবির সংখ্যা, ফর্মের ঘর, সুরক্ষা, আর শিরোনাম-লেখকের মতো লুকানো তথ্য। ফাইলটি না বদলেই এসব জানা যায়।`,
       howTo: [
         `PDF ফাইলটি বাছুন, সর্বোচ্চ ২০ MB।`,
         `পরিদর্শন নিজে থেকেই হয়, অপেক্ষা করুন।`,
@@ -13701,7 +13485,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `PDF Inspector`,
-      intro: `This tool shows what is inside a PDF: its version, page sizes, fonts, image count, form fields, encryption, and hidden details such as title and author. You can learn all this without changing the file. Everything happens in your browser.`,
+      intro: `This tool shows what is inside a PDF: its version, page sizes, fonts, image count, form fields, encryption, and hidden details such as title and author. You can learn all this without changing the file.`,
       howTo: [
         `Choose the PDF file, at most 20 MB.`,
         `Inspection happens on its own; wait a moment.`,
@@ -13734,8 +13518,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কয় পাতা পর্যন্ত পড়া যায়?`, a: `স্লাইডের জন্য শিটপ্রতি ৪ পাতা আরামদায়ক, ৬ পাতা রিভিশনের জন্য চলে। ৯ বা ১৬ পাতা শুধু সার্বিক দেখার জন্য।` },
         { q: `লেখা কি বাছাই করা যায়?`, a: `হ্যাঁ, পাতা ভেক্টর হিসেবে বসে, লেখা বাছাই ও খোঁজা যায়। তবে লিংক, বুকমার্ক ও ফর্মের ঘর আসে না।` },
         { q: `ছাপার সময় কী খেয়াল রাখব?`, a: `আসল আকারে ছাপুন, পাতায় মানানসই বিকল্পটি বাছবেন না। নইলে মাপ বদলে যাবে।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, শিট আপনার ব্রাউজারেই বানানো হয়। ফাইল কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Pages per Sheet (N-Up)`,
@@ -13752,8 +13535,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How many pages per sheet stay readable?`, a: `For slides, 4 per sheet stays comfortable and 6 is fine for revision. At 9 or 16 it suits only an overview.` },
         { q: `Can the text still be selected?`, a: `Yes, pages are placed as vector content, so text stays selectable and searchable. Links, bookmarks and form fields do not carry over.` },
         { q: `What should I watch when printing?`, a: `Print at actual size, not fit to page, or the sizes will change.` },
-        { q: `Is my file uploaded?`, a: `No, the sheets are made in your browser. The file is never sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-booklet-maker': {
@@ -14025,7 +13807,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-unlocker': {
     bn: {
       title: `পিডিএফ আনলক করুন`,
-      intro: `এই টুলটি লক করা PDF-এর পাসওয়ার্ড খুলে দেয়, যাতে প্রতিবার খুলতে পাসওয়ার্ড না চায়। ছাপা বা কপির বাধাও তুলে দেওয়া যায়। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল বা পাসওয়ার্ড কোথাও পাঠানো হয় না।`,
+      intro: `এই টুলটি লক করা PDF-এর পাসওয়ার্ড খুলে দেয়, যাতে প্রতিবার খুলতে পাসওয়ার্ড না চায়। ছাপা বা কপির বাধাও তুলে দেওয়া যায়।`,
       howTo: [
         `লক করা PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
         `ফাইল খুলতে যে পাসওয়ার্ড লাগে তা লিখুন।`,
@@ -14038,12 +13820,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `পাসওয়ার্ড না জানলে খোলা যায়?`, a: `না, খোলার পাসওয়ার্ড জানা থাকতেই হবে। এই টুল পাসওয়ার্ড অনুমান করে না।` },
         { q: `শুধু ছাপা আটকানো ফাইল হলে?`, a: `পাসওয়ার্ডের ঘর খালি রাখুন। খুলতে পাসওয়ার্ড না লাগলে ছাপা ও কপির বাধা এমনিতেই উঠে যায়।` },
         { q: `আসল ফাইলটি বদলে যায়?`, a: `না, নতুন ফাইল বানানো হয়। আসল লক করা ফাইলটি যেমন ছিল তেমনই থাকে।` },
-        { q: `পাসওয়ার্ড কি কোথাও পাঠানো হয়?`, a: `না, সব কাজ আপনার ব্রাউজারেই হয়। ফাইল বা পাসওয়ার্ড কোথাও পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `Unlock PDF`,
-      intro: `This tool takes the password off a locked PDF, so it stops asking every time you open it. Printing and copying limits can be lifted too. Everything happens in your browser; nothing is sent anywhere.`,
+      intro: `This tool takes the password off a locked PDF, so it stops asking every time you open it. Printing and copying limits can be lifted too.`,
       howTo: [
         `Choose the locked PDF file, at most 50 MB.`,
         `Type the password needed to open the file.`,
@@ -14056,8 +13837,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can it open a file if I do not know the password?`, a: `No, you must know the password that opens it. This tool does not guess passwords.` },
         { q: `What if only printing is blocked?`, a: `Leave the password box empty. If the file opens without a password, the printing and copying limits are lifted anyway.` },
         { q: `Does my original file change?`, a: `No, a new file is built. The original locked file stays as it was.` },
-        { q: `Is the password sent anywhere?`, a: `No, everything is done in your browser. Neither the file nor the password is sent anywhere.` },
-      ],
+        ],
     },
   },
   'pdf-repairer': {
@@ -14139,7 +13919,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'ocr-pdf': {
     bn: {
       title: `ওসিআর পিডিএফ`,
-      intro: `এই টুলটি স্ক্যান করা PDF-এর লেখা চিনে বের করে দেয়। যে পাতায় লেখার স্তর আছে, সেখানকার লেখা হুবহু নেওয়া হয়; যে পাতায় নেই, সেটি ছবি থেকে পড়া হয়। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল আপলোড হয় না।`,
+      intro: `এই টুলটি স্ক্যান করা PDF-এর লেখা চিনে বের করে দেয়। যে পাতায় লেখার স্তর আছে, সেখানকার লেখা হুবহু নেওয়া হয়; যে পাতায় নেই, সেটি ছবি থেকে পড়া হয়।`,
       howTo: [
         `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
         `লেখার ভাষা বাছুন — বাংলা, ইংরেজি বা দুটিই।`,
@@ -14152,12 +13932,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ভুল ভাষা বাছলে কী হয়?`, a: `ভুল বেশি হয়। ফাইলটি যে ভাষায় লেখা সেই ভাষাই বাছুন; বাংলা ও ইংরেজি মেশানো হলে দুটি একসঙ্গে বাছুন।` },
         { q: `হাতের লেখা পড়া যায়?`, a: `হাতের লেখা, ঝাপসা ছবি বা বাঁকা লেখায় ভুল হতে পারে। ফলাফল মিলিয়ে দেখে নিন।` },
         { q: `লেখার স্তর থাকা পাতা বদলে যায়?`, a: `না, সেই পাতার লেখা হুবহু নেওয়া হয়, ছবি থেকে পড়া হয় না।` },
-        { q: `আমার ফাইল কি আপলোড হয়?`, a: `না, অক্ষর চেনা আপনার ব্রাউজারেই হয়। প্রথমবার ভাষার তথ্য নামতে পারে, ফাইল পাঠানো হয় না।` },
-      ],
+        ],
     },
     en: {
       title: `OCR PDF`,
-      intro: `This tool recognizes the text in a scanned PDF and gives it back as plain text. Pages with a text layer keep it exactly; pages without one are read from the picture, in your browser.`,
+      intro: `This tool recognizes the text in a scanned PDF and gives it back as plain text. Pages with a text layer keep it exactly; pages without one are read from the picture`,
       howTo: [
         `Choose the PDF file, at most 50 MB.`,
         `Pick the language of the text — Bangla, English, or both.`,
@@ -14170,8 +13949,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if I pick the wrong language?`, a: `You get more errors. Choose the language the file is actually written in; for mixed Bangla and English, choose both together.` },
         { q: `Can it read handwriting?`, a: `Handwriting, blurry photos or skewed text can give errors, so check the result before using it.` },
         { q: `Do pages with a text layer change?`, a: `No, their text is taken exactly as stored, not read from a picture.` },
-        { q: `Is my file uploaded?`, a: `No, recognition happens in your browser. Language data may download the first time, but the file is never sent.` },
-      ],
+        ],
     },
   },
 

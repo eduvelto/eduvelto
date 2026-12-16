@@ -38,7 +38,7 @@ export function RatioCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অনুপাত ক্যালকুলেটর" titleEn="Ratio Calculator" descBn="অনুপাত সরল করুন, অথবা অনুপাতের অনুপস্থিত পদটি বের করুন।" descEn="Simplify a ratio, or solve for a missing term in a ratio." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অনুপাত ক্যালকুলেটর" titleEn="Ratio Calculator" descBn="অনুপাত সরল করুন, অথবা অনুপাতের অনুপস্থিত পদটি বের করুন।" descEn="Simplify a ratio, or solve for a missing term in a ratio." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'simplify')} onClick={() => setMode('simplify')}>{t({ bn: 'অনুপাত সরল করুন', en: 'Simplify ratio' })}</button>
         <button type="button" style={tabStyle(mode === 'solve')} onClick={() => setMode('solve')}>{t({ bn: 'অনুপস্থিত পদ বের করুন', en: 'Find missing term' })}</button>

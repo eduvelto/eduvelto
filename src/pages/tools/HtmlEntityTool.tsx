@@ -23,7 +23,7 @@ export function HtmlEntityTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="HTML এনটিটি এনকোডার ও ডিকোডার" titleEn="HTML Entity Encoder & Decoder" descBn="অক্ষরকে HTML এনটিটিতে বদলান, আবার এনটিটি থেকে আসল অক্ষরে ফিরিয়ে আনুন।" descEn="Convert characters to HTML entities and back again." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="HTML এনটিটি এনকোডার ও ডিকোডার" titleEn="HTML Entity Encoder & Decoder" descBn="অক্ষরকে HTML এনটিটিতে বদলান, আবার এনটিটি থেকে আসল অক্ষরে ফিরিয়ে আনুন।" descEn="Convert characters to HTML entities and back again." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'encode' ? primaryButtonStyle : buttonStyle} onClick={() => setMode('encode')}>{t({ bn: 'এনকোড (নামসহ)', en: 'Encode (named)' })}</button>
         <button type="button" style={mode === 'encode-numeric' ? primaryButtonStyle : buttonStyle} onClick={() => setMode('encode-numeric')}>{t({ bn: 'এনকোড (সংখ্যাসহ)', en: 'Encode (numeric)' })}</button>

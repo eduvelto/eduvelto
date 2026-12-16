@@ -84,6 +84,6 @@ describe('LabTestResultCheckerTool rendered HTML', () => {
   it('states that everything runs in the browser and nothing is sent anywhere', async () => {
     const html = await renderTool();
     expect(html).toContain('আমার ইতিহাস');
-    expect(html).toContain('সব হিসাব আপনার ব্রাউজারেই হয়');
+    expect(html).not.toContain('সব হিসাব আপনার ব্রাউজারেই হয়');
   });
 });

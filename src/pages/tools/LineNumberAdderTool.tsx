@@ -23,7 +23,7 @@ export function LineNumberAdderTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লাইন নম্বর যোগকারী" titleEn="Line Number Adder" descBn="লেখা বা কোডের প্রতিটি লাইনের পাশে নম্বর যোগ করুন।" descEn="Add line numbers to pasted text or code." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লাইন নম্বর যোগকারী" titleEn="Line Number Adder" descBn="লেখা বা কোডের প্রতিটি লাইনের পাশে নম্বর যোগ করুন।" descEn="Add line numbers to pasted text or code." />
       <div>
         <label style={labelStyle} htmlFor="ln-input">{t({ bn: 'আপনার লেখা বা কোড', en: 'Your text or code' })}</label>
         <textarea id="ln-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={EXAMPLE} />

@@ -86,8 +86,8 @@ export function PrintablePaperTool() {
 
   return (
     <ToolSection id="paper-title" titleBn="ছাপার কাগজ জেনারেটর" titleEn="Printable Paper Generator"
-      descBn="গ্রাফ, লাইন বা ডট গ্রিড কাগজ বানিয়ে PDF হিসেবে ছাপান। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Make graph, lined or dot-grid paper and print it as a PDF. Everything happens on your device.">
+      descBn="গ্রাফ, লাইন বা ডট গ্রিড কাগজ বানিয়ে PDF হিসেবে ছাপান।"
+      descEn="Make graph, lined or dot-grid paper and print it as a PDF.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="paper-type">{t({ bn: 'কাগজের ধরন', en: 'Paper type' })}</label>

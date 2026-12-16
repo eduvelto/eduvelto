@@ -60,8 +60,8 @@ export function ExamSeatPlanTool() {
 
   return (
     <ToolSection id="seat-plan-title" titleBn="পরীক্ষার আসন পরিকল্পনা" titleEn="Exam Seat Plan Generator"
-      descBn="পরীক্ষার হলের আসন পরিকল্পনা বানিয়ে PDF হিসেবে সংরক্ষণ করুন। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Generate an exam hall seating plan and save it as a PDF. Everything happens on your device.">
+      descBn="পরীক্ষার হলের আসন পরিকল্পনা বানিয়ে PDF হিসেবে সংরক্ষণ করুন।"
+      descEn="Generate an exam hall seating plan and save it as a PDF.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="seat-names">{t({ bn: 'শিক্ষার্থীর নাম (প্রতি লাইনে একজন)', en: 'Student names (one per line)' })}</label>

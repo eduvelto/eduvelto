@@ -130,7 +130,7 @@ export function SscHscGpaTool() {
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
           bn: `${bnCount(mainCount)}টি মূল বিষয়ের গ্রেড দিন — চতুর্থ বিষয়ের গ্রেড থাকলে সেটিও দিন। সব হিসাব আপনার ডিভাইসেই হয়।`,
-          en: `Enter the grades of the ${mainCount} main subjects — and the 4th subject grade if there is one. Everything is computed on your device.`,
+          en: `Enter the grades of the ${mainCount} main subjects — and the 4th subject grade if there is one.`,
         })}
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>

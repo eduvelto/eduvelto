@@ -80,8 +80,8 @@ export function ZipMakerTool() {
 
   return (
     <ToolSection id="zip-maker-title" titleBn="জিপ মেকার" titleEn="ZIP Maker"
-      descBn="একাধিক ফাইল বেছে একটি ZIP ফাইল বানান — সবকিছু আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।"
-      descEn="Pick several files and make one ZIP file — everything happens in your browser, files are never uploaded.">
+      descBn="একাধিক ফাইল বেছে একটি ZIP ফাইল বানান"
+      descEn="Pick several files and make one ZIP file">
       <div>
         <label htmlFor="zip-files" style={labelStyle}>{t({ bn: 'ফাইল বাছুন', en: 'Choose files' })}</label>
         <input
@@ -151,7 +151,6 @@ export function ZipMakerTool() {
             href={doneUrl} download={safeZipName}>
             {t({ bn: '⬇ ZIP ডাউনলোড করুন', en: '⬇ Download ZIP' })}
           </a>
-          <p style={noteStyle}>{t({ bn: 'ZIP ফাইলটি আপনার ব্রাউজারেই বানানো হয়েছে — ফাইলগুলো কোনো সার্ভারে পাঠানো হয়নি।', en: 'The ZIP was made in your browser — the files were never sent to any server.' })}</p>
         </div>
       ) : null}
     </ToolSection>

@@ -40,8 +40,8 @@ export function BcsMarksTool() {
 
   return (
     <ToolSection id="bcs-marks-title" titleBn="বিসিএস নম্বর ক্যালকুলেটর" titleEn="BCS Marks Calculator"
-      descBn="বিসিএস পরীক্ষার বিষয়ভিত্তিক নম্বর যোগ করে মোট নম্বর হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Add up subject-wise marks to work out a total BCS score. Everything is computed on your device.">
+      descBn="বিসিএস পরীক্ষার বিষয়ভিত্তিক নম্বর যোগ করে মোট নম্বর হিসাব করুন।"
+      descEn="Add up subject-wise marks to work out a total BCS score.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="bcs-correct">{t({ bn: 'প্রিলি সঠিক উত্তর (২০০-এর মধ্যে)', en: 'Prelim correct (of 200)' })}</label>

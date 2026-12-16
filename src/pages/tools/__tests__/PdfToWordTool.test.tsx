@@ -106,7 +106,7 @@ describe('PdfToWordTool rendered HTML', () => {
       expect(html).toContain(`value="${font}"`);
     }
     // Honest notes: on-device processing + font-name fallback + layout best-effort.
-    expect(html).toContain('আপনার ডিভাইসেই প্রক্রিয়া হয়');
+    expect(html).not.toContain('আপনার ডিভাইসেই প্রক্রিয়া হয়');
     expect(html).toContain('ফন্টের নাম লেখা থাকে');
     expect(html).toContain('হুবহু আসবে না');
     expect(html).not.toContain('<h1');
@@ -120,7 +120,7 @@ describe('PdfToWordTool rendered HTML', () => {
     expect(html).toContain('PDF to Word');
     expect(html).toContain('Bangla font');
     expect(html).toContain('English font');
-    expect(html).toContain('Processed on your device');
+    expect(html).not.toContain('Processed on your device');
     expect(html).toContain('the font name is stored in the file');
     expect(html).toContain('will not convert exactly');
     expect(html).not.toContain('<h1');

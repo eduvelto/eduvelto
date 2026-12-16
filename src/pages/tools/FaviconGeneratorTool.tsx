@@ -85,7 +85,6 @@ export function FaviconGeneratorTool() {
       <div style={heroStyle}>
         <h2 id="favicon-generator-title" style={heroTitleStyle}>{t({ bn: 'ফ্যাভিকন জেনারেটর', en: 'Favicon Generator' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ওয়েবসাইটের ব্রাউজার ট্যাবের ছোট আইকন (ফ্যাভিকন) তৈরি করুন।', en: 'Create the small icon (favicon) shown in a website’s browser tab.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'PNG + আসল .ico', en: 'PNG + real .ico' })}</span>
       </div>
       <div>

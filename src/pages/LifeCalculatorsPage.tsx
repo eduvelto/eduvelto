@@ -597,8 +597,8 @@ export default function LifeCalculatorsPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'জীবন সেবা' : 'Life Services', to: '/life' }, { label: lang === 'bn' ? 'ক্যালকুলেটর' : 'Calculators' }]} />
       <p style={{ color: 'var(--muted)', margin: '0 0 8px' }}>
         {t({
-          bn: 'দৈনন্দিন হিসাব-নিকাশ — সব হিসাব আপনার ডিভাইসেই হয়, কোনো তথ্য কোথাও পাঠানো হয় না।',
-          en: 'Everyday calculations — everything is computed on your device, no data is sent anywhere.',
+          bn: 'দৈনন্দিন হিসাব-নিকাশ',
+          en: 'Everyday calculations',
         })}
       </p>
       <EmiSection />

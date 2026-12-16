@@ -47,7 +47,7 @@ export function DownPaymentCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ডাউন পেমেন্ট ক্যালকুলেটর" titleEn="Down Payment Calculator" descBn="দাম ও শতাংশ থেকে অগ্রিম কত দিতে হবে, কত ঋণ থাকবে ও মাসিক কিস্তি কত হতে পারে তা দেখুন।" descEn="Work out the down payment, the remaining loan and a monthly EMI preview from price and percentage." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ডাউন পেমেন্ট ক্যালকুলেটর" titleEn="Down Payment Calculator" descBn="দাম ও শতাংশ থেকে অগ্রিম কত দিতে হবে, কত ঋণ থাকবে ও মাসিক কিস্তি কত হতে পারে তা দেখুন।" descEn="Work out the down payment, the remaining loan and a monthly EMI preview from price and percentage." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="dp-price">{t({ bn: 'মোট দাম (টাকা)', en: 'Total price (taka)' })}</label>

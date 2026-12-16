@@ -728,7 +728,7 @@ export function ReceiptCard({
       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
           bn: 'রিসিপ্ট পাঠানো ঐচ্ছিক — না পাঠালেও ডাউনলোড সম্পূর্ণ। রিসিপ্টটি আপনার ব্রাউজারে সংরক্ষিত আছে।',
-          en: 'Sending the receipt is optional — the download is complete either way. The receipt is saved in your browser.',
+          en: 'Sending the receipt is optional — the download is complete either way.',
         })}
       </p>
     </div>

@@ -23,7 +23,7 @@ export function ListToCsvConverterTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="তালিকা থেকে CSV কনভার্টার" titleEn="List to CSV Converter" descBn="লাইনের তালিকাকে কমা দিয়ে আলাদা করা তালিকায় বদলান — আবার উল্টোটাও করুন।" descEn="Turn a line list into comma-separated values — and back again." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="তালিকা থেকে CSV কনভার্টার" titleEn="List to CSV Converter" descBn="লাইনের তালিকাকে কমা দিয়ে আলাদা করা তালিকায় বদলান — আবার উল্টোটাও করুন।" descEn="Turn a line list into comma-separated values — and back again." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'listToCsv' ? activeButtonStyle : buttonStyle} onClick={() => setMode('listToCsv')}>{t({ bn: 'তালিকা → CSV', en: 'List → CSV' })}</button>
         <button type="button" style={mode === 'csvToList' ? activeButtonStyle : buttonStyle} onClick={() => setMode('csvToList')}>{t({ bn: 'CSV → তালিকা', en: 'CSV → List' })}</button>

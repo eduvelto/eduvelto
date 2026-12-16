@@ -82,17 +82,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 /** Sticky 999 banner: call 999 first in immediate danger. */
 const bannerStyle: CSSProperties = {
@@ -174,9 +163,6 @@ export function EmergencyNumbersTool() {
             en: 'In an emergency, call 999 first. Tap a number to call it directly. Everything here is stored on your device — no internet needed.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% অফলাইন • কোনো আপলোড নয়', en: '100% offline • nothing uploaded' })}
-        </span>
       </div>
       <p style={bannerStyle} role="status">
         <strong>

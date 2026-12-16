@@ -38,7 +38,7 @@ export function QuadraticEquationSolverTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="দ্বিঘাত সমীকরণ সমাধানকারী" titleEn="Quadratic Equation Solver" descBn="ax² + bx + c = 0 সমাধান করুন — ধাপসহ, বাস্তব ও জটিল দুই ধরনের মূলই দেখাবে।" descEn="Solve ax² + bx + c = 0 — with steps, showing real and complex roots honestly." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="দ্বিঘাত সমীকরণ সমাধানকারী" titleEn="Quadratic Equation Solver" descBn="ax² + bx + c = 0 সমাধান করুন — ধাপসহ, বাস্তব ও জটিল দুই ধরনের মূলই দেখাবে।" descEn="Solve ax² + bx + c = 0 — with steps, showing real and complex roots honestly." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="quad-a">{t({ bn: 'a (x²-এর সহগ)', en: 'a (coefficient of x²)' })}</label>

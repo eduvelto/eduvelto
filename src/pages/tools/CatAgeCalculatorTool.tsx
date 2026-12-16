@@ -36,7 +36,7 @@ export function CatAgeCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বিড়ালের বয়স ক্যালকুলেটর" titleEn="Cat Age Calculator" descBn="বিড়ালের বয়স মানুষের বয়সের হিসাবে কত হবে তা দেখুন।" descEn="See how old your cat is in human-equivalent years." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বিড়ালের বয়স ক্যালকুলেটর" titleEn="Cat Age Calculator" descBn="বিড়ালের বয়স মানুষের বয়সের হিসাবে কত হবে তা দেখুন।" descEn="See how old your cat is in human-equivalent years." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="cat-age">{t({ bn: 'বিড়ালের বয়স (বছর)', en: "Cat's age (years)" })}</label>

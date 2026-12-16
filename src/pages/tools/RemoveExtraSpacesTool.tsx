@@ -34,7 +34,7 @@ export function RemoveExtraSpacesTool() {
   const after = useMemo(() => countText(output), [output]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অতিরিক্ত ফাঁকা জায়গা সরান" titleEn="Remove Extra Spaces" descBn="লেখার অতিরিক্ত ফাঁকা জায়গা ও খালি লাইন সরিয়ে লেখা পরিষ্কার করুন।" descEn="Clean up text by removing extra spaces and blank lines." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অতিরিক্ত ফাঁকা জায়গা সরান" titleEn="Remove Extra Spaces" descBn="লেখার অতিরিক্ত ফাঁকা জায়গা ও খালি লাইন সরিয়ে লেখা পরিষ্কার করুন।" descEn="Clean up text by removing extra spaces and blank lines." />
       <div>
         <label style={labelStyle} htmlFor="rs-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="rs-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন…', en: 'Type here…' })} />

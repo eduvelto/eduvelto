@@ -128,8 +128,8 @@ export function AudioConverterTool() {
 
   return (
     <ToolSection id="audio-converter-title" titleBn="অডিও কনভার্টার" titleEn="Audio Converter"
-      descBn="অডিও ফাইল WAV বা MP3-এ রূপান্তর করুন — সবকিছু আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।"
-      descEn="Convert an audio file to WAV or MP3 — everything happens in your browser, the file is never uploaded.">
+      descBn="অডিও ফাইল WAV বা MP3-এ রূপান্তর করুন"
+      descEn="Convert an audio file to WAV or MP3">
       <div>
         <label htmlFor="audio-file" style={labelStyle}>{t({ bn: 'অডিও ফাইল বাছুন', en: 'Choose an audio file' })}</label>
         <input
@@ -187,7 +187,6 @@ export function AudioConverterTool() {
             href={outUrl} download={outName}>
             {t({ bn: '⬇ ডাউনলোড করুন', en: '⬇ Download' })}
           </a>
-          <p style={noteStyle}>{t({ bn: 'ফাইলটি আপনার ব্রাউজারেই রূপান্তরিত হয়েছে — এটি কোনো সার্ভারে পাঠানো হয়নি।', en: 'The file was converted in your browser — it was never sent to any server.' })}</p>
         </div>
       ) : null}
       <p style={noteStyle}>{t({ bn: 'MP3 ছোট ফাইল দেয় (128 kbps), WAV আসল মান ধরে রাখে কিন্তু ফাইল বড় হয়।', en: 'MP3 gives a small file (128 kbps); WAV keeps the original quality but the file is larger.' })}</p>

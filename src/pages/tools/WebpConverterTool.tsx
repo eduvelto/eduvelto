@@ -63,7 +63,6 @@ export function WebpConverterTool() {
       <div style={heroStyle}>
         <h2 id="webp-converter-title" style={heroTitleStyle}>{t({ bn: 'ওয়েবপি কনভার্টার', en: 'WebP Converter' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবিকে আধুনিক WebP ফরম্যাটে বা WebP থেকে অন্য ফরম্যাটে বদলান।', en: 'Convert images to the modern WebP format, or from WebP to another format.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div style={gridStyle}>

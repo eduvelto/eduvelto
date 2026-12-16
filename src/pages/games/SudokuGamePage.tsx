@@ -401,8 +401,8 @@ export default function SudokuGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 8, color: 'var(--muted)' }}>
         {bn
-          ? 'প্রতিটি ধাঁধা এখানেই তৈরি হয়, একটাই সমাধান থাকে। আপনার সেরা সময় ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।'
-          : 'Every puzzle is generated here, with exactly one solution. Your best time stays in your browser and is never sent anywhere.'}
+          ? 'প্রতিটি ধাঁধা এখানেই তৈরি হয়, একটাই সমাধান থাকে।'
+          : 'Every puzzle is generated here, with exactly one solution.'}
       </p>
     </PageShell>
   );

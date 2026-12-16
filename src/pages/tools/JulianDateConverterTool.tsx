@@ -48,7 +48,7 @@ export function JulianDateConverterTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জুলিয়ান তারিখ কনভার্টার" titleEn="Julian Date Converter" descBn="ইংরেজি তারিখ ↔ জুলিয়ান দিন সংখ্যা — দুই দিকেই বদলান।" descEn="Convert between calendar dates and Julian day numbers, both ways." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জুলিয়ান তারিখ কনভার্টার" titleEn="Julian Date Converter" descBn="ইংরেজি তারিখ ↔ জুলিয়ান দিন সংখ্যা — দুই দিকেই বদলান।" descEn="Convert between calendar dates and Julian day numbers, both ways." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'to-jd' ? activeButtonStyle : buttonStyle} onClick={() => setMode('to-jd')}>{t({ bn: 'তারিখ → জুলিয়ান দিন', en: 'Date → Julian day' })}</button>
         <button type="button" style={mode === 'to-date' ? activeButtonStyle : buttonStyle} onClick={() => setMode('to-date')}>{t({ bn: 'জুলিয়ান দিন → তারিখ', en: 'Julian day → Date' })}</button>

@@ -48,7 +48,7 @@ export function VolumeConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('litre'); setTo('cup'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="আয়তন কনভার্টার" titleEn="Volume Converter" descBn="লিটার, মিলিলিটার, গ্যালন, কাপ, চামচসহ সব আয়তনের একক বদলান।" descEn="Convert between litres, millilitres, gallons, cups, spoons and more." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="আয়তন কনভার্টার" titleEn="Volume Converter" descBn="লিটার, মিলিলিটার, গ্যালন, কাপ, চামচসহ সব আয়তনের একক বদলান।" descEn="Convert between litres, millilitres, gallons, cups, spoons and more." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="volume-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

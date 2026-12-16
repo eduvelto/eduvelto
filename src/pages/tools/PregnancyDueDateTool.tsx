@@ -70,8 +70,8 @@ export function PregnancyDueDateTool() {
         id="preg-title"
         titleBn="গর্ভাবস্থার সম্ভাব্য তারিখ ক্যালকুলেটর"
         titleEn="Pregnancy Due Date Calculator"
-        descBn="শেষ মাসিকের তারিখ দিয়ে সন্তান জন্মের সম্ভাব্য তারিখ হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়, কোনো তথ্য কোথাও পাঠানো হয় না।"
-        descEn="Estimate a due date from the first day of the last menstrual period. Everything is computed on your device and nothing is sent anywhere."
+        descBn="শেষ মাসিকের তারিখ দিয়ে সন্তান জন্মের সম্ভাব্য তারিখ হিসাব করুন।"
+        descEn="Estimate a due date from the first day of the last menstrual period."
         trustBn="সূত্র: Naegele's rule, +২৮০ দিন • অনুমান মাত্র, চিকিৎসা পরামর্শ নয়"
         trustEn="Source: Naegele's rule, +280 days • Estimate only, not medical advice"
       />

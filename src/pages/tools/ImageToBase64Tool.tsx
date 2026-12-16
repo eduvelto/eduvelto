@@ -67,7 +67,6 @@ export function ImageToBase64Tool() {
       <div style={heroStyle}>
         <h2 id="image-to-base64-title" style={heroTitleStyle}>{t({ bn: 'ছবি থেকে বেস৬৪', en: 'Image to Base64' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবিকে Base64 লেখায় রূপান্তর করুন বা Base64 থেকে ছবি ফিরিয়ে আনুন।', en: 'Convert an image to Base64 text, or turn Base64 back into an image.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'দুই দিকেই চলে', en: 'Works both ways' })}</span>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>

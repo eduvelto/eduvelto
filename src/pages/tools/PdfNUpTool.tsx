@@ -143,7 +143,6 @@ export function PdfNUpTool() {
           >
             <label style={labelStyle} htmlFor="pdf-nup-file">{t({ bn: 'PDF ফাইল (সর্বোচ্চ ৫০ MB)', en: 'PDF file (at most 50 MB)' })}</label>
             <input key={fileKey} id="pdf-nup-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-            <p style={noteStyle}>{t({ bn: 'ফাইলটি এখানে টেনে ছাড়ুন, অথবা উপরে বেছে নিন। ফাইল আপনার ব্রাউজারেই থাকে — কোথাও আপলোড হয় না।', en: 'Drag your file here, or choose it above. The file stays in your browser — nothing is uploaded.' })}</p>
             <ButtonRow>
               <button type="button" style={buttonStyle} onClick={() => void makeSample()}>
                 {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}

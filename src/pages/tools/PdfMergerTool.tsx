@@ -16,7 +16,7 @@
 import {useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, inputStyle, cardStyle, noteStyle } from './toolUi';
-import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
+import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -149,7 +149,7 @@ export function PdfMergerTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পিডিএফ মার্জার" titleEn="PDF Merger" descBn="একাধিক PDF একত্র করে একটি PDF বানান — ক্রম বদলে, পাতা বেছে ও ঘুরিয়ে।" descEn="Combine several PDFs into one — reorder, pick pages and rotate." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পিডিএফ মার্জার" titleEn="PDF Merger" descBn="একাধিক PDF একত্র করে একটি PDF বানান — ক্রম বদলে, পাতা বেছে ও ঘুরিয়ে।" descEn="Combine several PDFs into one — reorder, pick pages and rotate." />
       {/* Two step cards side by side (stacked ≤860px via the shared
           .ev-pdf2b-cols CSS): (1) START WITH A FILE drop zone,
           (2) Set your options. */}
@@ -232,7 +232,6 @@ export function PdfMergerTool() {
             </button>
           </div>
           <p style={{ ...noteStyle, margin: '10px 0 0' }}>{t({ bn: 'মার্জ করতে অন্তত ২টি PDF ফাইল লাগবে। পাসওয়ার্ড দেওয়া PDF মার্জ হয় না।', en: 'Merging needs at least 2 PDF files. Password-protected PDFs cannot be merged.' })}</p>
-          <p style={privacyNoteStyle}>{t({ bn: 'আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে — কোথাও আপলোড হয় না।', en: 'Your files stay in this browser tab and are never uploaded.' })}</p>
         </div>
       </div>
       {done ? <p style={noteStyle} role="status">{done}</p> : null}

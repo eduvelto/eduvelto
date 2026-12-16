@@ -243,10 +243,10 @@ export function AiPdfSummarizerTool() {
       <ToolHero
         titleBn="এআই পিডিএফ সারাংশ ও প্রশ্নোত্তর"
         titleEn="AI PDF Summarizer & Q&A"
-        descBn="পিডিএফ আপলোড করে AI দিয়ে সারাংশ নিন আর নথি নিয়ে প্রশ্ন করুন — লেখা আপনার ব্রাউজারেই পড়া হয়।"
-        descEn="Upload a PDF, get an AI summary with key points, and ask questions about the document — text is read in your browser."
-        chipBn="AI দিয়ে সারাংশ • ফাইল আপলোড হয় না"
-        chipEn="AI summary • File is never uploaded"
+        descBn="পিডিএফ আপলোড করে AI দিয়ে সারাংশ নিন আর নথি নিয়ে প্রশ্ন করুন"
+        descEn="Upload a PDF, get an AI summary with key points, and ask questions about the document"
+
+
       />
       <AiLimitLine remaining={remaining} />
       {quotaHit || remaining === 0 ? <AiQuotaNotice /> : null}

@@ -139,8 +139,8 @@ export function AreaUnitConverterTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: 'বাংলাদেশের মান অনুযায়ী: ১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা, ১ শতাংশ = ৪৩৫.৬ বর্গফুট, ১ একর = ১০০ শতাংশ। কাঠা/বিঘা/ছটাকের মান অঞ্চলভেদে ভিন্ন হতে পারে — আইনি কাজে দলিল বা ভূমি অফিসের হিসাবই চূড়ান্ত। হিসাব আপনার ব্রাউজারেই হয় — কিছু আপলোড হয় না।',
-          en: 'Bangladesh standard: 1 katha = 720 sq ft, 1 bigha = 20 katha, 1 decimal = 435.6 sq ft, 1 acre = 100 decimal. Katha/bigha/chatak values vary by region — check the deed or land office for legal use. The maths happens in your browser — nothing is uploaded.',
+          bn: 'বাংলাদেশের মান অনুযায়ী: ১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা, ১ শতাংশ = ৪৩৫.৬ বর্গফুট, ১ একর = ১০০ শতাংশ। কাঠা/বিঘা/ছটাকের মান অঞ্চলভেদে ভিন্ন হতে পারে — আইনি কাজে দলিল বা ভূমি অফিসের হিসাবই চূড়ান্ত।',
+          en: 'Bangladesh standard: 1 katha = 720 sq ft, 1 bigha = 20 katha, 1 decimal = 435.6 sq ft, 1 acre = 100 decimal. Katha/bigha/chatak values vary by region — check the deed or land office for legal use.',
         })}
       </p>
     </ToolSection>

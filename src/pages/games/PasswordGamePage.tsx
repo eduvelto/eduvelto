@@ -180,8 +180,8 @@ export default function PasswordGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'ইঙ্গিত: সংখ্যাগুলোর যোগফল ২৫ হতে হবে — ২, ৬, ৮ আর ৯ মিলে ঠিক ২৫ হয়, আর একসাথে ২৬৮৯ একটি মৌলিক সংখ্যা। মাসের নাম ইংরেজিতে লিখুন। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Hint: the digits must add to 25 — 2, 6, 8 and 9 add to exactly 25, and together 2689 is a prime number. Write the month name in English. Nothing is sent anywhere.'}
+          ? 'ইঙ্গিত: সংখ্যাগুলোর যোগফল ২৫ হতে হবে — ২, ৬, ৮ আর ৯ মিলে ঠিক ২৫ হয়, আর একসাথে ২৬৮৯ একটি মৌলিক সংখ্যা। মাসের নাম ইংরেজিতে লিখুন।'
+          : 'Hint: the digits must add to 25 — 2, 6, 8 and 9 add to exactly 25, and together 2689 is a prime number. Write the month name in English.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

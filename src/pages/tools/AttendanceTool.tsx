@@ -21,8 +21,8 @@ export function AttendanceTool() {
 
   return (
     <ToolSection id="attendance-title" titleBn="উপস্থিতি ক্যালকুলেটর" titleEn="Attendance Calculator"
-      descBn="৭৫% উপস্থিতি পূরণ করতে আর কত ক্লাস করতে হবে তা হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Work out how many more classes to attend to reach 75% attendance. Everything is computed on your device.">
+      descBn="৭৫% উপস্থিতি পূরণ করতে আর কত ক্লাস করতে হবে তা হিসাব করুন।"
+      descEn="Work out how many more classes to attend to reach 75% attendance.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="att-attended">{t({ bn: 'উপস্থিত ক্লাস', en: 'Classes attended' })}</label>

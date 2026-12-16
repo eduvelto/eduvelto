@@ -217,8 +217,8 @@ export function GraphingCalculatorTool() {
 
   return (
     <ToolSection id="graphing-calculator-title" titleBn="গ্রাফিং ক্যালকুলেটর" titleEn="Graphing Calculator"
-      descBn="f(x) লিখে গ্রাফ আঁকুন — অক্ষ, গ্রিড, জুম ও প্যানসহ। তিনটি ফাংশন একসাথে, মানের তালিকাসহ। সব হিসাব আপনার ব্রাউজারেই হয়।"
-      descEn="Type f(x) and plot its graph — with axes, grid, zoom and pan. Up to three functions at once, plus a table of values. Everything is calculated in your browser.">
+      descBn="f(x) লিখে গ্রাফ আঁকুন — অক্ষ, গ্রিড, জুম ও প্যানসহ। তিনটি ফাংশন একসাথে, মানের তালিকাসহ।"
+      descEn="Type f(x) and plot its graph — with axes, grid, zoom and pan. Up to three functions at once, plus a table of values.">
       <div style={gridStyle}>
         {exprs.map((expr, i) => (
           <div key={i}>

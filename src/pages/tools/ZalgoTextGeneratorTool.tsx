@@ -21,7 +21,7 @@ export function ZalgoTextGeneratorTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জালগো / গ্লিচ টেক্সট জেনারেটর" titleEn="Zalgo / Glitch Text Generator" descBn="সাধারণ লেখাকে জালগো স্টাইলে সাজিয়ে মজার গ্লিচ লেখা বানান।" descEn="Turn plain text into Zalgo-style glitchy decorated text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জালগো / গ্লিচ টেক্সট জেনারেটর" titleEn="Zalgo / Glitch Text Generator" descBn="সাধারণ লেখাকে জালগো স্টাইলে সাজিয়ে মজার গ্লিচ লেখা বানান।" descEn="Turn plain text into Zalgo-style glitchy decorated text." />
       <div>
         <label style={labelStyle} htmlFor="zalgo-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <input id="zalgo-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hello World" />

@@ -26,7 +26,7 @@ export function DailyQuotesTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="আজকের উক্তি ও শুভেচ্ছা" titleEn="Daily Quotes & Wishes" descBn="প্রতিদিন একটি নতুন উক্তি — বাংলা ও ইংরেজি, সঠিক লেখকের নামসহ।" descEn="A new quote every day — Bangla and English, with correct attribution." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="আজকের উক্তি ও শুভেচ্ছা" titleEn="Daily Quotes & Wishes" descBn="প্রতিদিন একটি নতুন উক্তি — বাংলা ও ইংরেজি, সঠিক লেখকের নামসহ।" descEn="A new quote every day — Bangla and English, with correct attribution." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
         <button type="button" style={buttonStyle} onClick={() => { setCurrent(today); setCurrentIndex(QUOTES.indexOf(today)); }}>{t({ bn: 'আজকের উক্তি', en: "Today's quote" })}</button>
         <button type="button" style={buttonStyle} onClick={shuffle}>{t({ bn: 'আরেকটি দেখুন', en: 'Another one' })}</button>

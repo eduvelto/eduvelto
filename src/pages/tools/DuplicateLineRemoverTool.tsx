@@ -32,7 +32,7 @@ export function DuplicateLineRemoverTool() {
   const result = useMemo(() => removeDuplicateLines(input, { ignoreCase, sort }), [input, ignoreCase, sort]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ডুপ্লিকেট লাইন রিমুভার" titleEn="Duplicate Line Remover" descBn="লেখা থেকে একই লাইন বারবার থাকলে তা সরিয়ে লাইন সাজান।" descEn="Remove repeated lines from a text and sort the remaining lines." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ডুপ্লিকেট লাইন রিমুভার" titleEn="Duplicate Line Remover" descBn="লেখা থেকে একই লাইন বারবার থাকলে তা সরিয়ে লাইন সাজান।" descEn="Remove repeated lines from a text and sort the remaining lines." />
       <div>
         <label style={labelStyle} htmlFor="dl-input">{t({ bn: 'আপনার লেখা (প্রতি লাইনে একটি)', en: 'Your text (one item per line)' })}</label>
         <textarea id="dl-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="প্রতি লাইনে একটি করে লিখুন — যেমন apple, banana, apple" />

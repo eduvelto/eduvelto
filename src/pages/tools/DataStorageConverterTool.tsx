@@ -48,7 +48,7 @@ export function DataStorageConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('gigabyte'); setTo('megabyte'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ডেটা স্টোরেজ কনভার্টার" titleEn="Data Storage Converter" descBn="বিট, বাইট, KB, MB, GB, TB, PB ও KiB/MiB/GiB-এর মধ্যে বদলান।" descEn="Convert between bits, bytes, KB, MB, GB, TB, PB and KiB/MiB/GiB." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ডেটা স্টোরেজ কনভার্টার" titleEn="Data Storage Converter" descBn="বিট, বাইট, KB, MB, GB, TB, PB ও KiB/MiB/GiB-এর মধ্যে বদলান।" descEn="Convert between bits, bytes, KB, MB, GB, TB, PB and KiB/MiB/GiB." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="data-storage-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

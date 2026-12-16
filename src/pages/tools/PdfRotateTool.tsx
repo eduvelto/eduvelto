@@ -155,7 +155,7 @@ export function PdfRotateTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পিডিএফ ঘোরান" titleEn="PDF Rotate" descBn="PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°/১৮০°/২৭০° ঘোরান।" descEn="Rotate all pages of a PDF, or selected pages, by 90°/180°/270°." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পিডিএফ ঘোরান" titleEn="PDF Rotate" descBn="PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°/১৮০°/২৭০° ঘোরান।" descEn="Rotate all pages of a PDF, or selected pages, by 90°/180°/270°." />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={removeFiles}
@@ -166,16 +166,16 @@ export function PdfRotateTool() {
         runLabelEn="Rotate"
         busyLabelBn="ঘোরানো হচ্ছে…"
         busyLabelEn="Rotating…"
-        noteBn="আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে — কোথাও আপলোড হয় না।"
-        noteEn="Your files stay in this browser tab and are never uploaded."
+        noteBn=""
+        noteEn=""
         dropZone={
           <PdfBatchDropZone
             inputId="pr-file"
             typeChip="PDF"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Or click to choose a file — at most 50 MB. The file stays on your device; nothing is uploaded."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
+            hintEn="Or click to choose a file — at most 50 MB."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

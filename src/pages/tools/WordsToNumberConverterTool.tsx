@@ -22,7 +22,7 @@ export function WordsToNumberConverterTool() {
   const loadExample = () => setInput(lang === 'en' ? 'one hundred twenty three' : 'একশত তেইশ');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="শব্দ থেকে সংখ্যা কনভার্টার" titleEn="Words to Number Converter" descBn="সংখ্যার শব্দ লিখলে সংখ্যাটি পান — ইংরেজি ও বাংলা দুটোতেই।" descEn="Type a number in words to get the number — in English and Bangla." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="শব্দ থেকে সংখ্যা কনভার্টার" titleEn="Words to Number Converter" descBn="সংখ্যার শব্দ লিখলে সংখ্যাটি পান — ইংরেজি ও বাংলা দুটোতেই।" descEn="Type a number in words to get the number — in English and Bangla." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={lang === 'en' ? activeButtonStyle : buttonStyle} onClick={() => setLang('en')}>English</button>
         <button type="button" style={lang === 'bn' ? activeButtonStyle : buttonStyle} onClick={() => setLang('bn')}>বাংলা</button>

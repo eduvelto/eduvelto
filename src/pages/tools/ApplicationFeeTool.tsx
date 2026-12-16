@@ -30,8 +30,8 @@ export function ApplicationFeeTool() {
 
   return (
     <ToolSection id="app-fee-title" titleBn="আবেদন ফি ক্যালকুলেটর" titleEn="Application Fee Calculator"
-      descBn="চাকরির আবেদনের ফি ও ভ্যাটসহ মোট খরচ হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Work out the total cost of a job application fee including VAT. Everything is computed on your device.">
+      descBn="চাকরির আবেদনের ফি ও ভ্যাটসহ মোট খরচ হিসাব করুন।"
+      descEn="Work out the total cost of a job application fee including VAT.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="fee-amount">{t({ bn: 'আবেদন ফি (৳)', en: 'Application fee (৳)' })}</label>

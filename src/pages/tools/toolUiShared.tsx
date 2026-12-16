@@ -203,8 +203,8 @@ export function ToolHero({
   titleEn: string;
   descBn: string;
   descEn: string;
-  chipBn: string;
-  chipEn: string;
+  chipBn?: string;
+  chipEn?: string;
   titleId: string;
 }) {
   const { t } = useLanguage();

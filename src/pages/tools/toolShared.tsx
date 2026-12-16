@@ -199,8 +199,8 @@ export function PrivacyNote({ limitMb = 10 }: { limitMb?: number }) {
   return (
     <p style={noteStyle}>
       {t({
-        bn: `${limitMb} MB পর্যন্ত ফাইল চলে — ফাইল আপনার ডিভাইসেই থাকে, সার্ভারে যায় না।`,
-        en: `Files up to ${limitMb} MB — the file stays on your device and is never sent to a server.`,
+        bn: `${limitMb} MB পর্যন্ত ফাইল চলে।`,
+        en: `Files up to ${limitMb} MB.`,
       })}
     </p>
   );

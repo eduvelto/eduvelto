@@ -96,8 +96,8 @@ describe('ToolPageHeader', () => {
     expect(html).toContain('<h1');
     expect(html).toContain('Merge PDF');
     expect(html).not.toContain('পিডিএফ মার্জার');
-    expect(html).toContain('ব্রাউজারেই চলে');
-    expect(html).toContain('কিছুই আপলোড হয় না');
+    expect(html).not.toContain('ব্রাউজারেই চলে');
+    expect(html).not.toContain('কিছুই আপলোড হয় না');
     expect(html).toContain('ফাইল বাছুন');
     expect(html).toContain('সেটিংস ঠিক করুন');
     expect(html).toContain('ফলাফল ডাউনলোড করুন');
@@ -115,8 +115,8 @@ describe('ToolPageHeader', () => {
     );
     expect(html).toContain('<h1');
     expect(html).toContain('BMI Calculator');
-    expect(html).toContain('Runs in your browser');
-    expect(html).toContain('Nothing is uploaded');
+    expect(html).not.toContain('Runs in your browser');
+    expect(html).not.toContain('Nothing is uploaded');
     expect(html).toContain('Enter the values');
     expect(html).toContain('Choose the options');
     expect(html).toContain('See the result');

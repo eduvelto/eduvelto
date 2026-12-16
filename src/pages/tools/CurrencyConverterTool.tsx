@@ -41,8 +41,8 @@ export function CurrencyConverterTool() {
 
   return (
     <ToolSection id="currency-converter-title" titleBn="কারেন্সি কনভার্টার" titleEn="Currency Converter"
-      descBn="আপনি রেট বসান, টুল হিসাব করে দেবে। ১৫৪টি মুদ্রা। কোনো রেট ইন্টারনেট থেকে আনা হয় না — সব হিসাব আপনার ব্রাউজারেই হয়।"
-      descEn="You enter the rate, the tool converts. 154 currencies. No rate is fetched from the internet — everything is calculated in your browser.">
+      descBn="আপনি রেট বসান, টুল হিসাব করে দেবে। ১৫৪টি মুদ্রা। কোনো রেট ইন্টারনেট থেকে আনা হয় না"
+      descEn="You enter the rate, the tool converts. 154 currencies. No rate is fetched from the internet">
       <p style={noteStyle}>
         {t({
           bn: 'গুরুত্বপূর্ণ: এই টুল রেট ইন্টারনেট থেকে আনে না। আপনি নিজে রেট বসাবেন (যেমন ব্যাংক বা মানি এক্সচেঞ্জ থেকে জেনে) — টুল শুধু গুণ করে দেবে।',

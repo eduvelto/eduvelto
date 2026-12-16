@@ -178,8 +178,8 @@ export function RoundCornersTool() {
             inputId="round-corners-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your images here"
-            hintBn="একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Several at once, each at most 10 MB. Photos stay on your device; nothing is uploaded."
+            hintBn="একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
+            hintEn="Several at once, each at most 10 MB."
             accept="image/*"
             onFiles={(list) => addFiles(list)}
             below={

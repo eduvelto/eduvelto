@@ -109,9 +109,7 @@ export function PdfPasswordProtectorTool() {
       <div style={heroStyle}>
         <h2 id="pdf-password-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাসওয়ার্ড প্রোটেক্টর', en: 'PDF Password Protector' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF ফাইলে পাসওয়ার্ড বসিয়ে তা পাসওয়ার্ড ছাড়া যাতে না খোলা যায় সেই ব্যবস্থা করুন।', en: 'Add a password to a PDF file so it cannot be opened without it.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>QPDF • AES-256</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="pdf-protect-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
@@ -159,8 +157,8 @@ export function PdfPasswordProtectorTool() {
       <PrivacyNote limitMb={PDF_PROTECT_MAX_MB} />
       <p style={noteStyle}>
         {t({
-          bn: 'পাসওয়ার্ড কোথাও পাঠানো হয় না — ফাইল ও পাসওয়ার্ড আপনার ডিভাইসেই থাকে। পাসওয়ার্ড ভুলে গেলে ফাইলটি আর খোলা যাবে না, তাই কোথাও লিখে রাখুন।',
-          en: 'The password is never sent anywhere — the file and the password stay on your device. If you forget the password, the file cannot be opened again, so write it down somewhere.',
+          bn: 'পাসওয়ার্ড ভুলে গেলে ফাইলটি আর খোলা যাবে না, তাই কোথাও লিখে রাখুন।',
+          en: 'If you forget the password, the file cannot be opened again, so write it down somewhere.',
         })}
       </p>
       {error ? (

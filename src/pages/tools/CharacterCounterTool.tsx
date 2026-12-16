@@ -49,7 +49,7 @@ export function CharacterCounterTool() {
   const summary = `${counts.characters} characters (${counts.charactersNoSpaces} without spaces), ${counts.words} words, ${counts.lines} lines`;
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অক্ষর গণনা" titleEn="Character Counter" descBn="লেখার অক্ষর, শব্দ ও লাইন গুনুন — সীমা বেছে দেখুন কত অক্ষর বাকি আছে।" descEn="Count the characters, words and lines of a text — pick a limit to see how many characters are left." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অক্ষর গণনা" titleEn="Character Counter" descBn="লেখার অক্ষর, শব্দ ও লাইন গুনুন — সীমা বেছে দেখুন কত অক্ষর বাকি আছে।" descEn="Count the characters, words and lines of a text — pick a limit to see how many characters are left." />
       <div>
         <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="cc-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />

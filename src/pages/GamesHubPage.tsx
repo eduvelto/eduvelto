@@ -398,8 +398,8 @@ export default function GamesHubPage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'সব গেম লগইন ছাড়াই খেলা যায় — স্কোর আর ধারাবাহিকতা আপনার ব্রাউজারেই থাকে।'
-          : 'All games play without login — scores and streaks stay in your browser.'}
+          ? 'সব গেম লগইন ছাড়াই খেলা যায়'
+          : 'All games play without login'}
       </p>
     </PageShell>
   );

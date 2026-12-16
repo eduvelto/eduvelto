@@ -135,8 +135,8 @@ export function ZakatTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'নগদ টাকা, সোনা-রুপা ও ব্যবসার পণ্যের মূল্য দিন। সোনা-রুপার বর্তমান দাম আপনিই বসাবেন — এখানে কোনো দাম আগে থেকে দেওয়া নেই। সব হিসাব আপনার ডিভাইসেই হয়।',
-          en: 'Enter cash, gold, silver and business goods. You enter the current gold and silver prices yourself — no price is preset here. Everything is computed on your device.',
+          bn: 'নগদ টাকা, সোনা-রুপা ও ব্যবসার পণ্যের মূল্য দিন। সোনা-রুপার বর্তমান দাম আপনিই বসাবেন — এখানে কোনো দাম আগে থেকে দেওয়া নেই।',
+          en: 'Enter cash, gold, silver and business goods. You enter the current gold and silver prices yourself — no price is preset here.',
         })}
       </p>
       <div style={gridStyle}>

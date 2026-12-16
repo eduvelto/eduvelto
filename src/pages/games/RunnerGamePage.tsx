@@ -294,8 +294,8 @@ export default function RunnerGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'বাধার ফাঁক দিয়ে উড়ে যান — বাধা বা মাটিতে লাগলেই খেলা শেষ। গতি স্কোর বাড়ার সঙ্গে বাড়ে। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Fly through the gaps — touch a pipe or the ground and it is over. The speed grows with your score. Nothing is sent anywhere.'}
+          ? 'বাধার ফাঁক দিয়ে উড়ে যান — বাধা বা মাটিতে লাগলেই খেলা শেষ। গতি স্কোর বাড়ার সঙ্গে বাড়ে।'
+          : 'Fly through the gaps — touch a pipe or the ground and it is over. The speed grows with your score.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

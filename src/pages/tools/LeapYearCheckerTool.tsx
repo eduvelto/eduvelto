@@ -36,7 +36,7 @@ export function LeapYearCheckerTool() {
   const loadExample = () => setYear('2028');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অধিবর্ষ (লিপ ইয়ার) যাচাই" titleEn="Leap Year Checker" descBn="যেকোনো সাল অধিবর্ষ (লিপ ইয়ার) কি না যাচাই করুন ও নিয়মটি দেখুন।" descEn="Check whether any year is a leap year, with the rule explained." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অধিবর্ষ (লিপ ইয়ার) যাচাই" titleEn="Leap Year Checker" descBn="যেকোনো সাল অধিবর্ষ (লিপ ইয়ার) কি না যাচাই করুন ও নিয়মটি দেখুন।" descEn="Check whether any year is a leap year, with the rule explained." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="leap-year">{t({ bn: 'সাল', en: 'Year' })}</label>

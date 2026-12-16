@@ -103,7 +103,7 @@ export function QrCodeGeneratorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কিউআর কোড জেনারেটর" titleEn="QR Code Generator" descBn="লিংক, ওয়াই-ফাই, ফোন বা লেখা থেকে কিউআর কোড বানান — PNG ও SVG ডাউনলোডসহ।" descEn="Make a QR code from a link, Wi-Fi, phone number or text — with PNG and SVG download." chipBn="কিউআর আপনার ব্রাউজারেই আঁকা হয় — লেখা কোথাও যায় না" chipEn="The QR is drawn in your browser — your text never leaves the device" />
+      <ToolHero titleBn="কিউআর কোড জেনারেটর" titleEn="QR Code Generator" descBn="লিংক, ওয়াই-ফাই, ফোন বা লেখা থেকে কিউআর কোড বানান — PNG ও SVG ডাউনলোডসহ।" descEn="Make a QR code from a link, Wi-Fi, phone number or text — with PNG and SVG download." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         {KINDS.map((k) => (
           <button key={k.id} type="button" style={tabStyle(kind === k.id)} onClick={() => setKind(k.id)}>{t({ bn: k.bn, en: k.en })}</button>

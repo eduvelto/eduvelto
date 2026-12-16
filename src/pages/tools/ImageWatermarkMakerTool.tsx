@@ -163,7 +163,6 @@ export function ImageWatermarkMakerTool() {
       <div style={heroStyle}>
         <h2 id="image-watermark-title" style={heroTitleStyle}>{t({ bn: 'ছবিতে ওয়াটারমার্ক', en: 'Image Watermark Maker' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবিতে নিজের নাম বা লোগো ওয়াটারমার্ক হিসেবে বসান।', en: 'Add your name or logo as a watermark on an image.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'লাইভ প্রিভিউ', en: 'Live preview' })}</span>
       </div>
       <div style={gridStyle}>

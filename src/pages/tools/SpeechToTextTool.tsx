@@ -117,7 +117,7 @@ export function SpeechToTextTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কণ্ঠ থেকে লেখা" titleEn="Speech to Text" descBn="মাইকে কথা বলুন, ব্রাউজার তা লেখায় রূপান্তর করবে — কোনো ফাইল আপলোড হয় না।" descEn="Speak into the microphone and the browser turns your speech into text — nothing is uploaded." chipBn="Chrome / Edge-এ কাজ করে — সব ব্রাউজারে নয়" chipEn="Works in Chrome / Edge — not in every browser" />
+      <ToolHero titleBn="কণ্ঠ থেকে লেখা" titleEn="Speech to Text" descBn="মাইকে কথা বলুন, ব্রাউজার তা লেখায় রূপান্তর করবে" descEn="Speak into the microphone and the browser turns your speech into text" chipBn="Chrome / Edge-এ কাজ করে — সব ব্রাউজারে নয়" chipEn="Works in Chrome / Edge — not in every browser" />
       {!supported ? (
         <div style={errorStyle} role="alert">
           {t({ bn: 'এই ব্রাউজারে কণ্ঠ থেকে লেখা সমর্থিত নয়। এটি Chrome ও Edge-এ কাজ করে; Firefox ও Safari-তে সাধারণত কাজ করে না।', en: 'Speech recognition is not supported in this browser. It works in Chrome and Edge; it usually does not work in Firefox or Safari.' })}
@@ -150,7 +150,7 @@ export function SpeechToTextTool() {
         <CopyButton text={transcript} />
         <ClearButton onClear={() => { setTranscript(''); setInterim(''); }} disabled={transcript === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'কণ্ঠ শোনা ও লেখায় রূপান্তর ব্রাউজারেই হয় — কোনো অডিও ফাইল আপলোড হয় না। তবে Chrome-এ রূপান্তরের জন্য ব্রাউজার নিজে অনলাইন সেবা ব্যবহার করতে পারে।', en: 'Listening and converting to text happen in the browser — no audio file is uploaded. In Chrome, though, the browser itself may use an online service for the conversion.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'তবে Chrome-এ রূপান্তরের জন্য ব্রাউজার নিজে অনলাইন সেবা ব্যবহার করতে পারে।', en: 'Listening and converting to text happen in the browser — no audio file is uploaded. In Chrome, though, the browser itself may use an online service for the conversion.' })}</p>
     </section>
   );
 }

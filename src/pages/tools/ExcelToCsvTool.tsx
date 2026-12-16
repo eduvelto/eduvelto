@@ -74,7 +74,7 @@ export function ExcelToCsvTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="Excel থেকে CSV" titleEn="Excel to CSV" descBn=".xlsx ফাইল থেকে CSV বানান — একাধিক শিট থাকলে শিট বেছে নিন।" descEn="Make a CSV from a .xlsx file — pick a sheet when there are several." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="Excel থেকে CSV" titleEn="Excel to CSV" descBn=".xlsx ফাইল থেকে CSV বানান — একাধিক শিট থাকলে শিট বেছে নিন।" descEn="Make a CSV from a .xlsx file — pick a sheet when there are several." />
       <div>
         <label style={labelStyle} htmlFor="e2c-file">{t({ bn: 'Excel ফাইল (.xlsx)', en: 'Excel file (.xlsx)' })}</label>
         <input id="e2c-file" style={inputStyle} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />

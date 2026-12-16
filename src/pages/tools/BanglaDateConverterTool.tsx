@@ -54,7 +54,7 @@ export function BanglaDateConverterTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বাংলা তারিখ কনভার্টার" titleEn="Bangla Date Converter" descBn="ইংরেজি তারিখ ↔ বাংলা তারিখ (বঙ্গাব্দ) — দুই দিকেই বদলান।" descEn="Convert between Gregorian dates and Bangla (Bengali calendar) dates, both ways." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বাংলা তারিখ কনভার্টার" titleEn="Bangla Date Converter" descBn="ইংরেজি তারিখ ↔ বাংলা তারিখ (বঙ্গাব্দ) — দুই দিকেই বদলান।" descEn="Convert between Gregorian dates and Bangla (Bengali calendar) dates, both ways." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'to-bangla' ? activeButtonStyle : buttonStyle} onClick={() => setMode('to-bangla')}>{t({ bn: 'ইংরেজি → বাংলা', en: 'Gregorian → Bangla' })}</button>
         <button type="button" style={mode === 'to-gregorian' ? activeButtonStyle : buttonStyle} onClick={() => setMode('to-gregorian')}>{t({ bn: 'বাংলা → ইংরেজি', en: 'Bangla → Gregorian' })}</button>

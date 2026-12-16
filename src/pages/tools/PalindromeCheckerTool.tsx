@@ -18,7 +18,7 @@ export function PalindromeCheckerTool() {
   const info = useMemo(() => palindromeInfo(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="প্যালিনড্রোম পরীক্ষক" titleEn="Palindrome Checker" descBn="শব্দ বা বাক্য উল্টো দিক থেকে একইভাবে পড়া যায় কি না দেখুন।" descEn="Check whether a word or phrase reads the same backwards." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="প্যালিনড্রোম পরীক্ষক" titleEn="Palindrome Checker" descBn="শব্দ বা বাক্য উল্টো দিক থেকে একইভাবে পড়া যায় কি না দেখুন।" descEn="Check whether a word or phrase reads the same backwards." />
       <div>
         <label style={labelStyle} htmlFor="pal-input">{t({ bn: 'শব্দ বা বাক্য', en: 'Word or phrase' })}</label>
         <input id="pal-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Madam" />

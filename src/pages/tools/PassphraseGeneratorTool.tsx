@@ -59,8 +59,8 @@ export function PassphraseGeneratorTool() {
         runLabelEn="Generate passphrases"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Generating…"
-        noteBn="শব্দগুলো ক্রিপ্টোগ্রাফিক এলোমেলোতায় বাছা হয় — কেউ হাতে বাছে না। কিছুই আপলোড হয় না, পাসফ্রেজ কোথাও সংরক্ষণ করা হয় না।"
-        noteEn="Words are picked with cryptographic randomness, never chosen by hand. Nothing is uploaded and no passphrase is stored."
+        noteBn="শব্দগুলো ক্রিপ্টোগ্রাফিক এলোমেলোতায় বাছা হয় — কেউ হাতে বাছে না।"
+        noteEn="Words are picked with cryptographic randomness, never chosen by hand."
         dropZone={
           <div>
             {generated.length === 0 ? (

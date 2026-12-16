@@ -16,7 +16,7 @@ export function RandomWordGeneratorTool() {
   const copyText = words.map((w) => (showMeaning ? `${w.word} — ${w.meaningBn}` : w.word)).join('\n');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="র‍্যান্ডম শব্দ জেনারেটর" titleEn="Random Word Generator" descBn="ইংরেজি শব্দ শিখুন বা লেখার অনুপ্রেরণা নিন — প্রতিটি শব্দের বাংলা অর্থসহ।" descEn="Learn English words or get writing inspiration — each word with its Bangla meaning." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="র‍্যান্ডম শব্দ জেনারেটর" titleEn="Random Word Generator" descBn="ইংরেজি শব্দ শিখুন বা লেখার অনুপ্রেরণা নিন — প্রতিটি শব্দের বাংলা অর্থসহ।" descEn="Learn English words or get writing inspiration — each word with its Bangla meaning." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <label style={{ fontSize: 14, fontWeight: 600 }}>{t({ bn: 'কয়টি শব্দ', en: 'How many words' })}</label>
         <select value={count} onChange={(e) => setCount(e.target.value)} style={{ ...buttonStyle, minHeight: 40 }}>

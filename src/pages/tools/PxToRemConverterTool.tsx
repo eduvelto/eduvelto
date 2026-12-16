@@ -41,7 +41,7 @@ export function PxToRemConverterTool() {
   const loadExample = () => { setMode('px-to-rem'); setValue('32'); setBase('16'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="PX থেকে REM কনভার্টার" titleEn="PX to REM Converter" descBn="বেস ফন্ট সাইজ ধরে px ↔ rem/em-এর মধ্যে বদলান।" descEn="Convert px ↔ rem/em using your base font size." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="PX থেকে REM কনভার্টার" titleEn="PX to REM Converter" descBn="বেস ফন্ট সাইজ ধরে px ↔ rem/em-এর মধ্যে বদলান।" descEn="Convert px ↔ rem/em using your base font size." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'px-to-rem' ? activeButtonStyle : buttonStyle} onClick={() => setMode('px-to-rem')}>{t({ bn: 'px → rem', en: 'px → rem' })}</button>
         <button type="button" style={mode === 'rem-to-px' ? activeButtonStyle : buttonStyle} onClick={() => setMode('rem-to-px')}>{t({ bn: 'rem → px', en: 'rem → px' })}</button>

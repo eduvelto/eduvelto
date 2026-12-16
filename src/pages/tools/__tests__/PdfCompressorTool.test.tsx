@@ -68,7 +68,7 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('পিডিএফ ফাইল');
     expect(html).toContain('id="pdf-compress-file"');
     expect(html).toContain('ছোট করুন');
-    expect(html).toContain('আপলোড হয় না');
+    expect(html).not.toContain('আপলোড হয় না');
     // Option cut (P2-1, 7 Dec 2026): the everyday view is 3 levels +
     // target size. Defaults are Light / Print (quality 85, DPI 300 —
     // owner order 7 Dec 2026; the old Balanced/Web 70/150 is stale).

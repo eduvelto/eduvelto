@@ -91,8 +91,8 @@ export function MergePhotoSignatureTool() {
       id="merge-photo-signature-title"
       titleBn="ছবি ও স্বাক্ষর এক করুন"
       titleEn="Merge photo and signature"
-      descBn="ছবি ও স্বাক্ষর এক ফাইলে জোড়া দিন — স্বাক্ষর ছবির নিচে বা নিচে-ডানে বসবে। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Combine a photo and a signature into one file — the signature goes below the photo or at the bottom-right. The images stay on your device and are never uploaded."
+      descBn="ছবি ও স্বাক্ষর এক ফাইলে জোড়া দিন — স্বাক্ষর ছবির নিচে বা নিচে-ডানে বসবে।"
+      descEn="Combine a photo and a signature into one file — the signature goes below the photo or at the bottom-right."
     >
       <div style={gridStyle}>
         <div>

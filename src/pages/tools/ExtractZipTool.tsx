@@ -177,7 +177,7 @@ export function ExtractZipTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="ZIP ফাইল খুলুন" titleEn="Extract ZIP" descBn="ZIP ফাইলের ভেতরে কী আছে দেখুন — একটি ফাইল বা সবগুলো একসাথে ডাউনলোড করুন, ব্রাউজারেই।" descEn="See what is inside a ZIP file and download one file or all of them together, right in your browser." />
+      <ToolHero titleBn="ZIP ফাইল খুলুন" titleEn="Extract ZIP" descBn="ZIP ফাইলের ভেতরে কী আছে দেখুন — একটি ফাইল বা সবগুলো একসাথে ডাউনলোড করুন" descEn="See what is inside a ZIP file and download one file or all of them together" />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={() => { setFile(null); clearResults(); }}
@@ -188,8 +188,6 @@ export function ExtractZipTool() {
         runLabelEn="List contents"
         busyLabelBn="পড়া হচ্ছে…"
         busyLabelEn="Reading…"
-        noteBn="আর্কাইভ আপলোড হয় না — পড়া, খোলা আর যাচাই সব আপনার ডিভাইসেই হয়।"
-        noteEn="The archive is never uploaded — reading, unpacking and checking all happen on your device."
         dropZone={
           <PdfBatchDropZone
             inputId="extract-zip-file"
@@ -285,15 +283,11 @@ export function ExtractZipTool() {
           <li>{t({ bn: 'যেকোনো ফাইলের পাশে ডাউনলোড চাপুন, অথবা সবগুলো একসাথে নিতে নিচের ডাউনলোড চাপুন।', en: 'Press Download next to any file, or use the download below to take everything at once.' })}</li>
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'ZIP হলো অনেকগুলো ফাইল একসাথে গুঁজে রাখা একটি ফাইল — সাধারণত চেপে ছোট করা হয়। ডাউনলোড আর ইমেইলের সংযুক্তি এতদিন ধরে .zip হয়ে আসে বলেই প্রায় সব কম্পিউটার আর ফোনে এটি খোলা যায়। প্রতিটি ভেতরের ফাইলের নাম, তারিখ আর একটি ছোট যাচাই নম্বর আর্কাইভে থাকে, তাই খোলার সময় বোঝা যায় ফাইলটি ঠিকঠাক বেরিয়েছে কি না। এই টুল ব্রাউজারেই কাজ করে — কোনো সফটওয়্যার লাগে না, আর্কাইভ কোথাও আপলোড হয় না।', en: 'A ZIP is a single file that holds other files and folders, usually squeezed to take up less space. Downloads and email attachments so often arrive as .zip that every computer and phone has been able to open one for decades. Each file inside keeps its name, its date and a small check number, so the unpacker can tell whether the file came out exactly as it went in. This tool works in the browser — no software to install, and the archive is never uploaded.' })}</p>
+        <p style={infoTextStyle}>{t({ bn: 'ZIP হলো অনেকগুলো ফাইল একসাথে গুঁজে রাখা একটি ফাইল — সাধারণত চেপে ছোট করা হয়। ডাউনলোড আর ইমেইলের সংযুক্তি এতদিন ধরে.zip হয়ে আসে বলেই প্রায় সব কম্পিউটার আর ফোনে এটি খোলা যায়। প্রতিটি ভেতরের ফাইলের নাম, তারিখ আর একটি ছোট যাচাই নম্বর আর্কাইভে থাকে, তাই খোলার সময় বোঝা যায় ফাইলটি ঠিকঠাক বেরিয়েছে কি না। — কোনো সফটওয়্যার লাগে না', en: 'A ZIP is a single file that holds other files and folders, usually squeezed to take up less space. Downloads and email attachments so often arrive as.zip that every computer and phone has been able to open one for decades. Each file inside keeps its name, its date and a small check number, so the unpacker can tell whether the file came out exactly as it went in. This tool works in the browser — no software to install' })}</p>
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'পাসওয়ার্ড দেওয়া ZIP খোলা যায়?', en: 'Can I open a password-protected ZIP?' })}</summary>
           <p style={faqAnswerStyle}>{t({ bn: 'না। তালাবদ্ধ ফাইলগুলো নামে দেখা যায়, কিন্তু খোলা যায় না — ব্রাউজারের পাসওয়ার্ড দেওয়া ডেটা খোলার কোনো উপায় নেই। পাসওয়ার্ড দিয়ে Windows বা macOS-এর নিজের আনজিপ টুলে খুলুন।', en: 'No. Locked files are listed by name but cannot be unpacked, because the browser has no way to unscramble password-protected data. Open the archive with the password in the unzip tool built into Windows or macOS instead.' })}</p>
-        </details>
-        <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'ZIP কি সার্ভারে আপলোড হয়?', en: 'Is the ZIP uploaded to a server?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না। আর্কাইভ আপনার ডিস্ক থেকে ব্রাউজারের ট্যাবে পড়া হয়, ফাইলগুলো ব্রাউজারের ভেতরেই খোলা হয়, আর ডাউনলোড আপনার কম্পিউটারেই তৈরি হয়। কিছুই কোথাও পাঠানো হয় না।', en: 'No. The archive is read from your disk into the browser tab, the files are unpacked using a feature built into the browser itself, and the downloads are made on your computer. Nothing is sent anywhere.' })}</p>
         </details>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'কত বড় আর্কাইভ চলবে?', en: 'What size of archive can it handle?' })}</summary>

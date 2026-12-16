@@ -18,7 +18,7 @@ export function KeywordDensityCheckerTool() {
   const top = useMemo(() => wordFrequencies(text, 8), [text]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কীওয়ার্ড ঘনত্ব পরীক্ষক" titleEn="Keyword Density Checker" descBn="লেখায় একটি কীওয়ার্ড কতবার ও কত শতাংশ আছে তা দেখুন — এসইও লেখার জন্য।" descEn="See how often a keyword appears in your text and its percentage — for SEO writing." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="কীওয়ার্ড ঘনত্ব পরীক্ষক" titleEn="Keyword Density Checker" descBn="লেখায় একটি কীওয়ার্ড কতবার ও কত শতাংশ আছে তা দেখুন — এসইও লেখার জন্য।" descEn="See how often a keyword appears in your text and its percentage — for SEO writing." />
       <div>
         <label style={labelStyle} htmlFor="kd-text">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="kd-text" style={inputStyle} value={text} onChange={(e) => setText(e.target.value)} placeholder={EXAMPLE} />

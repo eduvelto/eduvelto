@@ -41,8 +41,8 @@ export default function LifeHubPage() {
       </p>
       <p style={{ color: 'var(--muted)', fontSize: 14 }}>
         {t({
-          bn: 'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়। আপনার ব্যক্তিগত হিসাব-নিকাশ শুধু আপনার ডিভাইসেই থাকে — Eduvelto-র সার্ভারে পাঠানো হয় না।',
-          en: 'All tools are completely free and need no login. Your personal entries stay only on your device — they are never sent to Eduvelto servers.',
+          bn: 'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়।',
+          en: 'All tools are completely free and need no login. Your personal entries stay only on your device',
         })}
       </p>
       <div

@@ -150,7 +150,7 @@ export function FlashcardMakerTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ফ্ল্যাশকার্ড মেকার" titleEn="Flashcard Maker" descBn="নিজের ফ্ল্যাশকার্ড ডেক বানান, পড়ুন ও সংরক্ষণ করুন — কোনো অ্যাকাউন্ট লাগে না।" descEn="Make your own flashcard decks, study them and keep them — no account needed." chipBn="ডেক আপনার ডিভাইসেই থাকে" chipEn="Your decks stay on your device" />
+      <ToolHero titleBn="ফ্ল্যাশকার্ড মেকার" titleEn="Flashcard Maker" descBn="নিজের ফ্ল্যাশকার্ড ডেক বানান, পড়ুন ও সংরক্ষণ করুন — কোনো অ্যাকাউন্ট লাগে না।" descEn="Make your own flashcard decks, study them and keep them — no account needed." />
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {notice ? <p style={noteStyle} role="status">{notice}</p> : null}
 

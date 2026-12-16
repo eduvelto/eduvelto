@@ -1015,8 +1015,8 @@ export default function SyllabusMockPage() {
             </h2>
             <p style={{ margin: '0 0 6px', lineHeight: 1.8 }}>
               {t({
-                bn: 'এই মকে ভুল করা প্রশ্নগুলো আপনার ভুল ব্যাংকে জমা হয়েছে — শুধু আপনার ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।',
-                en: 'The questions you got wrong in this mock are saved in your mistake bank — stored only in your browser, never sent anywhere.',
+                bn: 'এই মকে ভুল করা প্রশ্নগুলো আপনার ভুল ব্যাংকে জমা হয়েছে',
+                en: 'The questions you got wrong in this mock are saved in your mistake bank — stored only',
               })}
             </p>
             <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>

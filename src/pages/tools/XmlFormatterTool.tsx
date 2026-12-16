@@ -45,7 +45,7 @@ export function XmlFormatterTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="XML ফরম্যাটার" titleEn="XML Formatter" descBn="XML সুন্দরভাবে সাজান বা ছোট করুন — ভুল থাকলে লাইন নম্বরসহ জানায়।" descEn="Pretty-print or minify XML — errors are reported with a line number." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="XML ফরম্যাটার" titleEn="XML Formatter" descBn="XML সুন্দরভাবে সাজান বা ছোট করুন — ভুল থাকলে লাইন নম্বরসহ জানায়।" descEn="Pretty-print or minify XML — errors are reported with a line number." />
       <div>
         <label style={labelStyle} htmlFor="xf-input">{t({ bn: 'XML লেখা', en: 'XML text' })}</label>
         <textarea id="xf-input" style={{ ...inputStyle, minHeight: 160 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="<note><to>Rahim</to></note>" />

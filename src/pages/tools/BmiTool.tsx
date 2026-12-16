@@ -179,10 +179,10 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
         id="bmi-title"
         titleBn="বিএমআই ক্যালকুলেটর"
         titleEn="BMI Calculator"
-        descBn="উচ্চতা ও ওজন দিয়ে শরীরের ভর সূচক (BMI) হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Calculate body mass index (BMI) from height and weight. Everything is computed on your device."
-        trustBn="সূত্র: WHO BMI শ্রেণিবিভাগ • ১০০% ব্রাউজারে"
-        trustEn="Source: WHO BMI classification • 100% in-browser"
+        descBn="উচ্চতা ও ওজন দিয়ে শরীরের ভর সূচক (BMI) হিসাব করুন।"
+        descEn="Calculate body mass index (BMI) from height and weight."
+        trustBn="সূত্র: WHO BMI শ্রেণিবিভাগ"
+
       />
       <div style={gridStyle}>
         <div>

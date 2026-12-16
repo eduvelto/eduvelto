@@ -67,7 +67,7 @@ export function JsonFormatterTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জেসন ফরম্যাটার" titleEn="JSON Formatter" descBn="JSON ডেটা সাজিয়ে দেখুন ও যাচাই করুন।" descEn="Format and validate JSON data." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জেসন ফরম্যাটার" titleEn="JSON Formatter" descBn="JSON ডেটা সাজিয়ে দেখুন ও যাচাই করুন।" descEn="Format and validate JSON data." />
       <div>
         <label style={labelStyle} htmlFor="jf-input">{t({ bn: 'JSON লিখুন বা পেস্ট করুন', en: 'Paste or type JSON' })}</label>
         <textarea id="jf-input" style={inputStyle} value={input} onChange={(e) => { setInput(e.target.value); setError(''); }} placeholder='{"name": "Mizan", "age": 22}' />

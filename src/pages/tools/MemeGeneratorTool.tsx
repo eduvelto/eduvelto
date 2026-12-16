@@ -98,7 +98,6 @@ export function MemeGeneratorTool() {
       <div style={heroStyle}>
         <h2 id="meme-generator-title" style={heroTitleStyle}>{t({ bn: 'মিম জেনারেটর', en: 'Meme Generator' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবিতে ওপরে ও নিচে লেখা বসিয়ে নিজের মিম বানিয়ে ডাউনলোড করুন।', en: 'Add top and bottom text to an image to make your own meme and download it.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'লাইভ প্রিভিউ', en: 'Live preview' })}</span>
       </div>
       <div>

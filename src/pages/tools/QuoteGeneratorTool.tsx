@@ -124,7 +124,7 @@ export function QuoteGeneratorTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="কোটেশন জেনারেটর" titleEn="Quote Generator" descBn="আইটেম আর দামের তালিকা থেকে PDF কোটেশন বা এস্টিমেট বানান — কোটেশন নম্বর, বৈধতার শেষ তারিখ, ছাড়, কর, পরিষ্কার মোট আর আপনার শর্তসহ। ব্রাউজারেই চলে, দরদামের তথ্য কোথাও আপলোড হয় না।" descEn="Turn a list of items and prices into a PDF quote or estimate with a quote number, a valid-until date, discount, tax, a clear total and your terms. It runs in your browser, so prices you are still negotiating are never uploaded." />
+      <ToolHero titleBn="কোটেশন জেনারেটর" titleEn="Quote Generator" descBn="আইটেম আর দামের তালিকা থেকে PDF কোটেশন বা এস্টিমেট বানান — কোটেশন নম্বর, বৈধতার শেষ তারিখ, ছাড়, কর, পরিষ্কার মোট আর আপনার শর্তসহ।" descEn="Turn a list of items and prices into a PDF quote or estimate with a quote number, a valid-until date, discount, tax, a clear total and your terms." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

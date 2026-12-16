@@ -134,8 +134,8 @@ export function CurlToFetchTool() {
         runLabelEn="Convert to fetch"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Converting…"
-        noteBn="কোনো অনুরোধ পাঠানো হয় না — শুধু কোড বানানো হয়, আপনার ব্রাউজারেই।"
-        noteEn="No request is made — only code is built, in your browser."
+        noteBn="কোনো অনুরোধ পাঠানো হয় না — শুধু কোড বানানো হয়"
+        noteEn="No request is made — only code is built"
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="curl-input">
@@ -227,8 +227,7 @@ export function CurlToFetchTool() {
           <p style={faqAnswerStyle}>{t({ bn: 'কোডটি ঠিক, তবে ব্রাউজার CORS নিয়ম প্রয়োগ করে, আর Cookie ও User-Agent-এর মতো কিছু হেডার ওয়েব পাতা থেকে দেওয়া যায় না। Node.js 18 ও পরের সংস্করণে এভাবেই চলে।', en: 'The code is correct, but the browser applies CORS rules, and some headers, such as Cookie and User-Agent, cannot be set from a web page. It works as is in Node.js 18 and later.' })}</p>
         </details>
         <details>
-          <summary style={faqSummaryStyle}>{t({ bn: 'আমার API কি কোথাও পাঠানো হয়?', en: 'Is my API key sent anywhere?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'না — রূপান্তর আপনার ব্রাউজারেই হয়, কোনো অনুরোধ পাঠানো হয় না।', en: 'No. The conversion happens in your browser and no request is made.' })}</p>
+          <summary style={faqSummaryStyle}>{t({ bn: 'আমার API কি কোথাও পাঠানো হয়?', en: '' })}</summary>
         </details>
       </div>
     </section>

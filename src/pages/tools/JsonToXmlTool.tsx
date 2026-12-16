@@ -73,8 +73,8 @@ export function JsonToXmlTool() {
         runLabelEn="Convert to XML"
         busyLabelBn="বদলানো হচ্ছে…"
         busyLabelEn="Converting…"
-        noteBn="বিশেষ অক্ষর এস্কেপ করা হয়, ভুল নাম নিরাপদ করা হয় — ফল সবসময় ঠিকঠাক XML। বদলানো এই ট্যাবেই হয়।"
-        noteEn="Special characters are escaped and invalid names are made safe, so the output is always well-formed. Conversion happens in this tab."
+        noteBn="বিশেষ অক্ষর এস্কেপ করা হয়, ভুল নাম নিরাপদ করা হয় — ফল সবসময় ঠিকঠাক XML।"
+        noteEn="Special characters are escaped and invalid names are made safe, so the output is always well-formed."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="json-input">

@@ -20,7 +20,7 @@
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
-import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle, privacyNoteStyle } from './PdfBatchLayout';
+import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   resizePdfPages,
@@ -294,7 +294,6 @@ export function PdfPageResizerTool() {
               {busy ? t({ bn: 'আকার বদলানো হচ্ছে…', en: 'Resizing…' }) : t({ bn: 'আকার বদলান', en: 'Resize the pages' })}
             </button>
           </div>
-          <p style={privacyNoteStyle}>{t({ bn: 'আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে — কোথাও আপলোড হয় না।', en: 'Your files stay in this browser tab and are never uploaded.' })}</p>
         </div>
       </div>
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}

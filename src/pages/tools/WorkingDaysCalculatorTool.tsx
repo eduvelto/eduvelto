@@ -33,7 +33,7 @@ export function WorkingDaysCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কর্মদিবস ক্যালকুলেটর" titleEn="Working Days Calculator" descBn="দুটি তারিখের মধ্যে ছুটির দিন বাদ দিয়ে কত কর্মদিবস আছে তা গুনুন।" descEn="Count the working days between two dates, excluding weekends and holidays." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="কর্মদিবস ক্যালকুলেটর" titleEn="Working Days Calculator" descBn="দুটি তারিখের মধ্যে ছুটির দিন বাদ দিয়ে কত কর্মদিবস আছে তা গুনুন।" descEn="Count the working days between two dates, excluding weekends and holidays." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="wd-start">{t({ bn: 'শুরুর তারিখ', en: 'Start date' })}</label>

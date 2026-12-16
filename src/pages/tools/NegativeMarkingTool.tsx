@@ -32,8 +32,8 @@ export function NegativeMarkingTool() {
 
   return (
     <ToolSection id="neg-marking-title" titleBn="নেগেটিভ মার্কিং ক্যালকুলেটর" titleEn="Negative Marking Calculator"
-      descBn="ভুল উত্তরের জন্য কাটা নম্বরসহ চূড়ান্ত নম্বর হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Calculate a final score after deducting marks for wrong answers. Everything is computed on your device.">
+      descBn="ভুল উত্তরের জন্য কাটা নম্বরসহ চূড়ান্ত নম্বর হিসাব করুন।"
+      descEn="Calculate a final score after deducting marks for wrong answers.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="neg-total">{t({ bn: 'মোট প্রশ্ন', en: 'Total questions' })}</label>

@@ -73,8 +73,8 @@ export function StudyRoutineTool() {
 
   return (
     <ToolSection id="routine-title" titleBn="পড়ার রুটিন মেকার" titleEn="Study Routine Maker"
-      descBn="নিজের পড়ার রুটিন বানিয়ে PDF হিসেবে সংরক্ষণ করুন। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Build a study routine and save it as a PDF. Everything happens on your device.">
+      descBn="নিজের পড়ার রুটিন বানিয়ে PDF হিসেবে সংরক্ষণ করুন।"
+      descEn="Build a study routine and save it as a PDF.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="routine-subjects">{t({ bn: 'বিষয় ও সাপ্তাহিক ঘণ্টা (প্রতি লাইনে: বিষয়, ঘণ্টা)', en: 'Subjects & weekly hours (one per line: subject, hours)' })}</label>

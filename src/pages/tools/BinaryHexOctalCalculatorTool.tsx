@@ -32,7 +32,7 @@ export function BinaryHexOctalCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বাইনারি / হেক্স / অক্টাল ক্যালকুলেটর" titleEn="Binary / Hex / Octal Calculator" descBn="বাইনারি, অক্টাল, দশমিক ও হেক্সের মধ্যে রূপান্তর করুন, আর একই ভিত্তিতে যোগ-বিয়োগ করুন।" descEn="Convert between binary, octal, decimal and hex, and add or subtract in the same base." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বাইনারি / হেক্স / অক্টাল ক্যালকুলেটর" titleEn="Binary / Hex / Octal Calculator" descBn="বাইনারি, অক্টাল, দশমিক ও হেক্সের মধ্যে রূপান্তর করুন, আর একই ভিত্তিতে যোগ-বিয়োগ করুন।" descEn="Convert between binary, octal, decimal and hex, and add or subtract in the same base." />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="base-from">{t({ bn: 'ভিত্তি', en: 'Base' })}</label>
         <select id="base-from" style={shortInputStyle} value={base} onChange={(e) => { const nb = Number(e.target.value) as Base; setBase(nb); }}>

@@ -50,7 +50,7 @@ async function makeMixedSample(): Promise<File> {
     const page = doc.addPage([595, 842]);
     if (i === 2 || i === 5) continue;
     page.drawText(`Page ${i}`, { x: 50, y: 752, size: 24, font, color: rgb(0, 0, 0) });
-    page.drawText('Eduvelto sample PDF — made in your browser.', {
+    page.drawText('Eduvelto sample PDF', {
       x: 50,
       y: 712,
       size: 12,
@@ -187,8 +187,8 @@ export function PdfBlankPageRemoverTool() {
             inputId="pdf-blank-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Or click to choose a file — at most 50 MB. The file stays on your device; nothing is uploaded."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
+            hintEn="Or click to choose a file — at most 50 MB."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

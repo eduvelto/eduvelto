@@ -61,8 +61,8 @@ export function DecryptTextTool() {
         runLabelEn="Decrypt"
         busyLabelBn="ডিক্রিপ্ট হচ্ছে…"
         busyLabelEn="Decrypting…"
-        noteBn="ডিক্রিপশন আপনার ব্রাউজারেই হয় — ব্লক বা পাসওয়ার্ড কোথাও পাঠানো হয় না।"
-        noteEn="Decryption happens in your browser; neither the text nor the password is sent."
+        noteBn=""
+        noteEn="neither the text nor the password is sent."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="decrypt-block">

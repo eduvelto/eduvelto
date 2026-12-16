@@ -15,10 +15,10 @@ import { buildTextPdf, hasNonLatin1, TEXT_PDF_PAGE_SIZES, type TextPdfFont, type
 import {
   cardStyle, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
-  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle,
 } from './toolShared';
 
-const EXAMPLE_EN = 'Eduvelto — Free Education for Bangladesh\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean A4 PDF, right in your browser.\n\nTip: Bangla lines come out as pictures in the PDF — they look right, but you cannot select that text. English lines stay real text.';
+const EXAMPLE_EN = 'Eduvelto — Free Education for Bangladesh\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean A4 PDF, — they look right, but you cannot select that text. English lines stay real text.';
 
 export function TextToPdfTool() {
   const { t, lang } = useLanguage();
@@ -72,8 +72,6 @@ export function TextToPdfTool() {
       <div style={heroStyle}>
         <h2 id="text-to-pdf-title" style={heroTitleStyle}>{t({ bn: 'লেখা থেকে পিডিএফ', en: 'Text to PDF' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'লেখা বা মার্কডাউন থেকে PDF ফাইল তৈরি করুন।', en: 'Create a PDF file from plain text or Markdown.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ কোনো ফাইল আপলোড হয় না', en: '✓ Nothing is uploaded' })}</span>
-        <span style={trustChipStyle}>{t({ bn: 'A4 / Letter সহ নানা পাতা', en: 'A4 / Letter and more' })}</span>
       </div>
       <div style={gridStyle}>
         <div>

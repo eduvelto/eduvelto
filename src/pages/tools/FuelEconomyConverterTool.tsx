@@ -48,7 +48,7 @@ export function FuelEconomyConverterTool() {
   const loadExample = () => { setValue('15'); setFrom('km-per-litre'); setTo('mpg-us'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জ্বালানি সাশ্রয় কনভার্টার" titleEn="Fuel Economy Converter" descBn="কিমি/লিটার, লিটার/১০০ কিমি ও মাইল/গ্যালনের মধ্যে জ্বালানি সাশ্রয় বদলান।" descEn="Convert fuel economy between km/L, L/100km and miles per gallon." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জ্বালানি সাশ্রয় কনভার্টার" titleEn="Fuel Economy Converter" descBn="কিমি/লিটার, লিটার/১০০ কিমি ও মাইল/গ্যালনের মধ্যে জ্বালানি সাশ্রয় বদলান।" descEn="Convert fuel economy between km/L, L/100km and miles per gallon." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="fuel-economy-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

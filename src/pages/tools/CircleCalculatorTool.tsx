@@ -36,7 +36,7 @@ export function CircleCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বৃত্ত ক্যালকুলেটর" titleEn="Circle Calculator" descBn="ব্যাসার্ধ, ব্যাস বা পরিধি থেকে বৃত্তের সব মাপ বের করুন।" descEn="Find every measurement of a circle from its radius, diameter or circumference." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বৃত্ত ক্যালকুলেটর" titleEn="Circle Calculator" descBn="ব্যাসার্ধ, ব্যাস বা পরিধি থেকে বৃত্তের সব মাপ বের করুন।" descEn="Find every measurement of a circle from its radius, diameter or circumference." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'radius')} onClick={() => setMode('radius')}>{t({ bn: 'ব্যাসার্ধ থেকে', en: 'From radius' })}</button>
         <button type="button" style={tabStyle(mode === 'diameter')} onClick={() => setMode('diameter')}>{t({ bn: 'ব্যাস থেকে', en: 'From diameter' })}</button>

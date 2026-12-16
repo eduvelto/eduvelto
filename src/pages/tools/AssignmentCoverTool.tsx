@@ -81,8 +81,8 @@ export function AssignmentCoverTool() {
 
   return (
     <ToolSection id="assign-cover-title" titleBn="অ্যাসাইনমেন্ট কভার জেনারেটর" titleEn="Assignment Cover Generator"
-      descBn="অ্যাসাইনমেন্টের কভার পাতা বানিয়ে PDF হিসেবে ডাউনলোড করুন। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Create an assignment cover page and download it as a PDF. Everything happens on your device.">
+      descBn="অ্যাসাইনমেন্টের কভার পাতা বানিয়ে PDF হিসেবে ডাউনলোড করুন।"
+      descEn="Create an assignment cover page and download it as a PDF.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cover-student">{t({ bn: 'শিক্ষার্থীর নাম', en: 'Student name' })}</label>

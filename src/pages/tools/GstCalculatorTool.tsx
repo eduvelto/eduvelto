@@ -46,7 +46,7 @@ export function GstCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="জিএসটি / ভ্যাট ক্যালকুলেটর" titleEn="GST / VAT Calculator" descBn="দামের সঙ্গে কর যোগ করুন বা করসহ দাম থেকে করের অংশ আলাদা করুন।" descEn="Add tax to a price, or split the tax out of a tax-inclusive price." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="জিএসটি / ভ্যাট ক্যালকুলেটর" titleEn="GST / VAT Calculator" descBn="দামের সঙ্গে কর যোগ করুন বা করসহ দাম থেকে করের অংশ আলাদা করুন।" descEn="Add tax to a price, or split the tax out of a tax-inclusive price." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={tabStyle(mode === 'add')} onClick={() => setMode('add')}>{t({ bn: 'কর যোগ করুন', en: 'Add tax' })}</button>
         <button type="button" style={tabStyle(mode === 'remove')} onClick={() => setMode('remove')}>{t({ bn: 'কর বাদ দিন', en: 'Remove tax' })}</button>

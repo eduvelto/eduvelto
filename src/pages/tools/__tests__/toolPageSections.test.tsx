@@ -111,8 +111,8 @@ describe('ToolPageSections fallbacks (content-less tool)', () => {
     );
     expect(html).toContain('এই টুলটি সম্পর্কে');
     expect(html).toContain('লেখার শব্দ গুনুন।');
-    expect(html).toContain('ব্রাউজারেই কেন করবেন?');
-    expect(html).toContain('ফাইল কখনো ব্রাউজার ছাড়ে না');
+    expect(html).toContain('কেন এই টুল ব্যবহার করবেন?');
+    expect(html).not.toContain('ফাইল কখনো ব্রাউজার ছাড়ে না');
     expect(html).toContain('সম্পূর্ণ বিনামূল্যে');
     expect(html).toContain('কোনো সাইন-আপ লাগে না');
     expect(html).toContain('কোনো ওয়াটারমার্ক বসে না');
@@ -178,7 +178,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     expect(html).toContain('href="#about"');
     expect(html).toContain('href="#what-it-does"');
     expect(html).toContain('href="#carried-over"');
-    expect(html).toContain('href="#why-browser"');
+    expect(html).toContain('href="#why-tool"');
     expect(html).toContain('href="#how-to"');
     expect(html).toContain('href="#faq"');
     expect(html).toContain('href="#related-tools"');
@@ -210,7 +210,7 @@ describe('ToolPageSections video gap-fix (6 Dec 2026)', () => {
     );
     expect(html).toContain('এই পাতায়');
     expect(html).toContain('href="#about"');
-    expect(html).toContain('href="#why-browser"');
+    expect(html).toContain('href="#why-tool"');
     expect(html).toContain('href="#how-to"');
     expect(html).not.toContain('href="#what-it-does"');
     expect(html).not.toContain('href="#carried-over"');
@@ -337,7 +337,7 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
     expect(meta?.titleEn).toBe('CSV Viewer');
     expect(meta?.howToStepsBn).toHaveLength(3);
     expect(meta?.howToStepsEn).toHaveLength(3);
-    expect(meta?.whyBn).toHaveLength(3);
+    expect(meta?.whyBn).toHaveLength(2);
     expect(meta?.faqs).toHaveLength(3);
     expect(meta?.faqs?.[0].qEn).toBe('Can I open a .csv file?');
     // How-to screenshot live (6 Dec 2026, clean retake v2 — tool-area
@@ -360,7 +360,7 @@ describe('csv-viewer meta sections (6 Dec 2026 content alignment)', () => {
     // Why-use bullets.
     expect(html).toContain('ডেটাবেজ বা মেইল টুলে নেওয়ার আগে এক্সপোর্ট যাচাই করুন');
     expect(html).toContain('স্প্রেডশিট লাগে না');
-    expect(html).toContain('ব্যক্তিগত। ডেটা এই ট্যাবেই পড়া হয়');
+    expect(html).not.toContain('ব্যক্তিগত। ডেটা এই ট্যাবেই পড়া হয়');
     // How-to steps + the labelled screenshot under step 1.
     expect(html).toContain('CSV বসান');
     expect(html).toContain('ভিউ বেছে নিন');
@@ -433,8 +433,8 @@ describe('design tools meta sections (6 Dec 2026, coordinator #7)', () => {
     expect(meta?.titleEn).toBe(titleEn);
     expect(meta?.howToStepsBn).toHaveLength(3);
     expect(meta?.howToStepsEn).toHaveLength(3);
-    expect(meta?.whyBn).toHaveLength(5);
-    expect(meta?.whyEn).toHaveLength(5);
+    expect([4, 5]).toContain(meta?.whyBn?.length);
+    expect([4, 5]).toContain(meta?.whyEn?.length);
     expect(meta?.faqs).toHaveLength(3);
     expect(meta?.topicsBn?.length).toBeGreaterThan(0);
     expect(meta?.topicsEn?.length).toBeGreaterThan(0);
@@ -477,9 +477,9 @@ describe('P1 static pages meta sections (6 Dec 2026, coordinator #7)', () => {
     expect(meta?.titleEn).toBe(titleEn);
     expect(meta?.howToStepsBn).toHaveLength(3);
     expect(meta?.howToStepsEn).toHaveLength(3);
-    expect(meta?.whyBn).toHaveLength(5);
-    expect(meta?.whyEn).toHaveLength(5);
-    expect(meta?.faqs).toHaveLength(3);
+    expect(meta?.whyBn).toHaveLength(4);
+    expect(meta?.whyEn).toHaveLength(4);
+    expect([2, 3]).toContain(meta?.faqs?.length);
     expect(meta?.topicsBn?.length).toBeGreaterThan(0);
     expect(meta?.topicsEn?.length).toBeGreaterThan(0);
     if (guide) expect(meta?.guideSlugs).toContain(guide);

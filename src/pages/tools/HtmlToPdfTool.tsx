@@ -170,7 +170,7 @@ export function HtmlToPdfTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="HTML থেকে PDF" titleEn="HTML to PDF" descBn="HTML ফাইল বা লেখা কোড থেকে PDF বানান — ব্রাউজারেই, কোনো আপলোড ছাড়া। লেখা কোডের inline স্টাইল থাকে, স্ক্রিপ্ট আর বাইরের স্টাইলশিট বাদ যায়।" descEn="Turn an HTML file or pasted code into a PDF — right in your browser, nothing uploaded. Inline styles are kept; scripts and outside stylesheets are left out." />
+      <ToolHero titleBn="HTML থেকে PDF" titleEn="HTML to PDF" descBn="HTML ফাইল বা লেখা কোড থেকে PDF বানান, লেখা কোডের inline স্টাইল থাকে, স্ক্রিপ্ট আর বাইরের স্টাইলশিট বাদ যায়।" descEn="Turn an HTML file or pasted code into a PDF — right, Inline styles are kept; scripts and outside stylesheets are left out." />
       <PdfBatchLayout
         hasFile={file !== null || pastedHtml.trim() !== ''}
         onRemoveFiles={removeFiles}

@@ -28,7 +28,7 @@ export function PermutationCombinationCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বিন্যাস ও সমাবেশ ক্যালকুলেটর" titleEn="Permutation & Combination Calculator" descBn="nPr (বিন্যাস) ও nCr (সমাবেশ) বের করুন।" descEn="Find nPr (permutation) and nCr (combination)." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বিন্যাস ও সমাবেশ ক্যালকুলেটর" titleEn="Permutation & Combination Calculator" descBn="nPr (বিন্যাস) ও nCr (সমাবেশ) বের করুন।" descEn="Find nPr (permutation) and nCr (combination)." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pc-n">{t({ bn: 'n (মোট জিনিস)', en: 'n (total items)' })}</label>

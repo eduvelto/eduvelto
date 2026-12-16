@@ -48,7 +48,7 @@ export function DataTransferSpeedConverterTool() {
   const loadExample = () => { setValue('100'); setFrom('mbps'); setTo('megabyte-per-second'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ডেটা ট্রান্সফার স্পিড কনভার্টার" titleEn="Data Transfer Speed Converter" descBn="Mbps, Gbps, KB/s ও MB/s-এর মধ্যে ইন্টারনেট গতির একক বদলান।" descEn="Convert internet speeds between Mbps, Gbps, KB/s and MB/s." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ডেটা ট্রান্সফার স্পিড কনভার্টার" titleEn="Data Transfer Speed Converter" descBn="Mbps, Gbps, KB/s ও MB/s-এর মধ্যে ইন্টারনেট গতির একক বদলান।" descEn="Convert internet speeds between Mbps, Gbps, KB/s and MB/s." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="data-transfer-speed-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

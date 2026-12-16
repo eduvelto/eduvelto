@@ -82,7 +82,6 @@ export function ImageRotateFlipTool() {
       <div style={heroStyle}>
         <h2 id="image-rotate-flip-title" style={heroTitleStyle}>{t({ bn: 'ছবি ঘোরানো ও উল্টানো', en: 'Image Rotate & Flip' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবি ঘোরান বা আয়নার মতো উল্টে সোজা করুন।', en: 'Rotate an image or flip it like a mirror to fix its orientation.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'লাইভ প্রিভিউ', en: 'Live preview' })}</span>
       </div>
       <div>

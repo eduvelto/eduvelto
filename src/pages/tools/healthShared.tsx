@@ -176,8 +176,8 @@ export function HealthHero(props: {
   titleEn: string;
   descBn: string;
   descEn: string;
-  trustBn: string;
-  trustEn: string;
+  trustBn?: string;
+  trustEn?: string;
   id: string;
 }): ReactNode {
   const { t } = useLanguage();
@@ -189,9 +189,11 @@ export function HealthHero(props: {
       <p style={heroDescStyle}>
         {t({ bn: props.descBn, en: props.descEn })}
       </p>
-      <span style={trustChipStyle}>
-        {t({ bn: props.trustBn, en: props.trustEn })}
-      </span>
+      {props.trustBn || props.trustEn ? (
+        <span style={trustChipStyle}>
+          {t({ bn: props.trustBn ?? props.trustEn ?? '', en: props.trustEn ?? props.trustBn ?? '' })}
+        </span>
+      ) : null}
     </div>
   );
 }

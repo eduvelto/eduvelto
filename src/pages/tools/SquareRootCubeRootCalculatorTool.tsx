@@ -25,7 +25,7 @@ export function SquareRootCubeRootCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বর্গমূল ও ঘনমূল ক্যালকুলেটর" titleEn="Square Root & Cube Root Calculator" descBn="যেকোনো সংখ্যার বর্গমূল ও ঘনমূল বের করুন।" descEn="Find the square root and cube root of any number." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বর্গমূল ও ঘনমূল ক্যালকুলেটর" titleEn="Square Root & Cube Root Calculator" descBn="যেকোনো সংখ্যার বর্গমূল ও ঘনমূল বের করুন।" descEn="Find the square root and cube root of any number." />
       <div>
         <label style={labelStyle} htmlFor="root-x">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>
         <input id="root-x" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={x} onChange={(e) => setX(e.target.value)} placeholder="64" />

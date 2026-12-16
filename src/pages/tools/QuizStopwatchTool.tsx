@@ -46,8 +46,8 @@ export function QuizStopwatchTool() {
 
   return (
     <ToolSection id="quiz-stopwatch-title" titleBn="কুইজ স্টপওয়াচ টাইমার" titleEn="Quiz Stopwatch Timer"
-      descBn="কুইজ ও পরীক্ষার জন্য একাধিক টাইমার একসাথে চালান। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Run several timers at once for quizzes and exams. Everything happens on your device.">
+      descBn="কুইজ ও পরীক্ষার জন্য একাধিক টাইমার একসাথে চালান।"
+      descEn="Run several timers at once for quizzes and exams.">
       <Tiles items={[
         { label: t({ bn: 'টাইমার', en: 'Timers' }), value: String(timers.length) },
         { label: t({ bn: 'চলছে', en: 'Running' }), value: String(runningCount) },

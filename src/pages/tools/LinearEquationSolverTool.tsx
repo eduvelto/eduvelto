@@ -32,7 +32,7 @@ export function LinearEquationSolverTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="একঘাত সমীকরণ সমাধানকারী" titleEn="Linear Equation Solver" descBn="ax + b = cx + d সমীকরণটি ধাপসহ সমাধান করে x-এর মান বের করুন।" descEn="Solve ax + b = cx + d step by step to find x." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="একঘাত সমীকরণ সমাধানকারী" titleEn="Linear Equation Solver" descBn="ax + b = cx + d সমীকরণটি ধাপসহ সমাধান করে x-এর মান বের করুন।" descEn="Solve ax + b = cx + d step by step to find x." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="lin-a">{t({ bn: 'a (বাম পাশে x-এর সহগ)', en: 'a (x coefficient, left side)' })}</label>

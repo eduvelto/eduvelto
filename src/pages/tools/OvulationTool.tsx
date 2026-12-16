@@ -65,8 +65,8 @@ export function OvulationTool() {
         id="ovul-title"
         titleBn="ডিম্বস্ফোটন ক্যালকুলেটর"
         titleEn="Ovulation Calculator"
-        descBn="মাসিক চক্রের তারিখ দিয়ে ডিম্বস্ফোটনের সম্ভাব্য সময়ের অনুমান করুন। সব হিসাব আপনার ডিভাইসেই হয়, কোনো তথ্য কোথাও পাঠানো হয় না।"
-        descEn="Estimate the likely ovulation window from menstrual cycle dates. Everything is computed on your device and nothing is sent anywhere."
+        descBn="মাসিক চক্রের তারিখ দিয়ে ডিম্বস্ফোটনের সম্ভাব্য সময়ের অনুমান করুন।"
+        descEn="Estimate the likely ovulation window from menstrual cycle dates."
         trustBn="চক্রের হিসাব • অনুমান মাত্র, চিকিৎসা পরামর্শ নয়"
         trustEn="Cycle math • Estimate only, not medical advice"
       />

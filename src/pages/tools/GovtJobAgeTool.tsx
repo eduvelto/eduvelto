@@ -22,8 +22,8 @@ export function GovtJobAgeTool() {
 
   return (
     <ToolSection id="govt-age-title" titleBn="সরকারি চাকরির বয়স ক্যালকুলেটর" titleEn="Govt Job Age Calculator"
-      descBn="জন্মতারিখ দিয়ে সরকারি চাকরির আবেদনের বয়স হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Calculate your age for government job applications from your date of birth. Everything is computed on your device.">
+      descBn="জন্মতারিখ দিয়ে সরকারি চাকরির আবেদনের বয়স হিসাব করুন।"
+      descEn="Calculate your age for government job applications from your date of birth.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="govt-dob">{t({ bn: 'জন্মতারিখ', en: 'Date of birth' })}</label>

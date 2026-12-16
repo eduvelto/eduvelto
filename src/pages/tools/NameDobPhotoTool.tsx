@@ -114,8 +114,8 @@ export function NameDobPhotoTool() {
       id="name-dob-photo-title"
       titleBn="ছবিতে নাম ও জন্মতারিখ বসান"
       titleEn="Add name & date of birth on photo"
-      descBn="আবেদনের ছবিতে নাম ও জন্মতারিখ লিখুন — জন্মতারিখ dd-mm-yyyy আকারে দেখাবে। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Write a name and date of birth on a photo — the date shows as dd-mm-yyyy. The photo stays on your device and is never uploaded."
+      descBn="আবেদনের ছবিতে নাম ও জন্মতারিখ লিখুন — জন্মতারিখ dd-mm-yyyy আকারে দেখাবে।"
+      descEn="Write a name and date of birth on a photo — the date shows as dd-mm-yyyy."
     >
       <div style={gridStyle}>
         <div>

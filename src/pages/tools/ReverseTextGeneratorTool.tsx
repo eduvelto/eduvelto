@@ -37,7 +37,7 @@ export function ReverseTextGeneratorTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="উল্টো লেখা জেনারেটর" titleEn="Reverse Text Generator" descBn="লেখাকে উল্টো করে সাজান — অক্ষর, শব্দ বা লাইনের ক্রম বদলে দিন।" descEn="Reverse text — flip the order of letters, words or lines." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="উল্টো লেখা জেনারেটর" titleEn="Reverse Text Generator" descBn="লেখাকে উল্টো করে সাজান — অক্ষর, শব্দ বা লাইনের ক্রম বদলে দিন।" descEn="Reverse text — flip the order of letters, words or lines." />
       <div>
         <label style={labelStyle} htmlFor="rt-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="rt-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="hello world" />

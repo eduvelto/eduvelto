@@ -148,7 +148,7 @@ export function InternetSpeedTestTool() {
       descEn="Measure download, upload and fetch latency against Eduvelto’s own file — the median of several samples.">
       <p style={noteStyle}>
         {t({
-          bn: 'সৎ ব্যাখ্যা: “পিং” এখানে ব্রাউজারের ফেচ লেটেন্সি — eduvelto.com-এ ছোট একটি অনুরোধ পাঠিয়ে উত্তর আসতে কত মিলিসেকেন্ড লাগল। ব্রাউজার দিয়ে আসল ICMP পিং করা যায় না, তাই এটিকে ICMP পিং বলা হয়নি। ডাউনলোড মাপা হয় আমাদের নিজের ৪ MB ফাইল দিয়ে। আপলোড মাপতে ব্রাউজার নিজে তৈরি করা ডেটা পাঠায় — আপনার কোনো ফাইল আপলোড হয় না, সার্ভার ডেটা পড়ে ফেলে দেয়, কিছু সংরক্ষণ করে না।',
+          bn: 'সৎ ব্যাখ্যা: “পিং” এখানে ব্রাউজারের ফেচ লেটেন্সি — eduvelto.com-এ ছোট একটি অনুরোধ পাঠিয়ে উত্তর আসতে কত মিলিসেকেন্ড লাগল। ব্রাউজার দিয়ে আসল ICMP পিং করা যায় না, তাই এটিকে ICMP পিং বলা হয়নি। ডাউনলোড মাপা হয় আমাদের নিজের ৪ MB ফাইল দিয়ে। আপলোড মাপতে ব্রাউজার নিজে তৈরি করা ডেটা পাঠায়, সার্ভার ডেটা পড়ে ফেলে দেয়, কিছু সংরক্ষণ করে না।',
           en: 'Honest explanation: “ping” here is browser fetch latency — how many milliseconds a small request to eduvelto.com took to answer. A browser cannot do a real ICMP ping, so this is not called ICMP ping. Download is measured with our own 4 MB file. For upload, the browser sends data it generates itself — none of your files is uploaded, the server discards the data, and nothing is stored.',
         })}
       </p>

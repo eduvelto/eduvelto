@@ -363,8 +363,8 @@ export default function LifeConvertersPage() {
       </div>
       <p style={{ color: 'var(--muted)', margin: '0 0 8px' }}>
         {t({
-          bn: 'মুদ্রা ও একক রূপান্তর — সব হিসাব আপনার ডিভাইসেই হয়, কোনো তথ্য কোথাও পাঠানো হয় না।',
-          en: 'Currency and unit conversion — everything is computed on your device, no data is sent anywhere.',
+          bn: 'মুদ্রা ও একক রূপান্তর',
+          en: 'Currency and unit conversion',
         })}
       </p>
       <CurrencySection />

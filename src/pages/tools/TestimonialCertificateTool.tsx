@@ -363,8 +363,8 @@ export function TestimonialCertificateTool() {
           </div>
           <p style={privacyNoteStyle}>
             {t({
-              bn: 'প্রিন্ট ডায়ালগে “Save as PDF” বাছলে PDF হিসেবে নামবে। তথ্য আপনার ব্রাউজারেই থাকে — কোথাও আপলোড হয় না।',
-              en: 'Choose “Save as PDF” in the print dialog to download a PDF. Your details stay in your browser — nothing is uploaded.',
+              bn: 'প্রিন্ট ডায়ালগে “Save as PDF” বাছলে PDF হিসেবে নামবে।',
+              en: 'Choose “Save as PDF” in the print dialog to download a PDF.',
             })}
           </p>
         </div>

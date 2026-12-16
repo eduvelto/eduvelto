@@ -4,7 +4,7 @@
 const table: Record<string, string> = {
     // CGPA calculator — all universities (15 Dec 2026)
     "CGPA Calculator — All Universities": "CGPA कैलकुलेटर — सभी विश्वविद्यालय",
-    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit. Everything is computed on your device.": "पहले अपना विश्वविद्यालय चुनें — गणना उसी विश्वविद्यालय के ग्रेडिंग स्केल से होगी। फिर प्रत्येक कोर्स का ग्रेड और क्रेडिट डालें। सब कुछ आपके डिवाइस पर ही गणना होता है।",
+    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit.": "पहले अपना विश्वविद्यालय चुनें — गणना उसी विश्वविद्यालय के ग्रेडिंग स्केल से होगी। फिर प्रत्येक कोर्स का ग्रेड और क्रेडिट डालें। सब कुछ आपके डिवाइस पर ही गणना होता है।",
     "Choose university": "विश्वविद्यालय चुनें",
     "Grading scale: ": "ग्रेडिंग स्केल: ",
     " — check it against the scale on your transcript.": " — अपनी ट्रांसक्रिप्ट के स्केल से मिलाकर देखें।",
@@ -267,8 +267,6 @@ const table: Record<string, string> = {
     "Only PDF files work — choose a .pdf file.": "केवल PDF फ़ाइलें काम करती हैं — .pdf फ़ाइल चुनें।",
     "Only PDF files were added; other files were skipped.": "केवल PDF फ़ाइलें जोड़ी गईं; अन्य फ़ाइलें छोड़ दी गईं।",
     "Up to 10 MB": "अधिकतम १० MB",
-    "✓ Nothing is uploaded": "✓ कुछ भी अपलोड नहीं होता",
-    "✓ Processed on your device": "✓ आपके डिवाइस पर ही होता है",
 };
 
 export default table;

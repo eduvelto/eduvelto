@@ -123,8 +123,8 @@ export default function AiAssistantPage() {
       {!connected ? (
         <AlertBox tone="info">
           {t({
-            bn: 'লাইভ AI এই পাতায় সংযুক্ত নেই — নিচের টুলগুলো ব্যবহার করুন — এগুলো এখনই কাজ করে, লগইন লাগে না, আপনার লেখা কোথাও পাঠানো হয় না।',
-            en: 'Live AI is not connected on this page — use the tools below — they work right now, need no login, and nothing you type is sent anywhere.',
+            bn: 'লাইভ AI এই পাতায় সংযুক্ত নেই — নিচের টুলগুলো ব্যবহার করুন — এগুলো এখনই কাজ করে, লগইন লাগে না',
+            en: 'Live AI is not connected on this page — use the tools below — they work right now, need no login',
           })}
         </AlertBox>
       ) : (
@@ -211,8 +211,8 @@ export default function AiAssistantPage() {
       <h2 style={{ marginTop: 28 }}>{t({ bn: 'এখনই ব্যবহারের টুল', en: 'Tools you can use right now' })}</h2>
       <p style={{ color: 'var(--muted, #5b6472)' }}>
         {t({
-          bn: 'এগুলো AI নয় — আপনার ডিভাইসেই হিসাব ও ছক সাজায়। কোনো তথ্য কোথাও পাঠানো হয় না, লগইন লাগে না।',
-          en: 'These are not AI — they calculate and arrange everything on your device. Nothing is sent anywhere, no login needed.',
+          bn: 'এগুলো AI নয় — আপনার ডিভাইসেই হিসাব ও ছক সাজায়। লগইন লাগে না।',
+          en: 'These are not AI — they calculate and arrange things for you. No login needed.',
         })}
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>

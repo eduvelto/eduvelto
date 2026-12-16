@@ -161,8 +161,8 @@ export function TotpGeneratorTool() {
         runLabelEn="Show code"
         busyLabelBn="কোড বানানো হচ্ছে…"
         busyLabelEn="Making code…"
-        noteBn="সিক্রেট শুধু এই ট্যাবেই ব্যবহার হয় — কোথাও পাঠানো হয় না, সংরক্ষণ করা হয় না। আসল অ্যাকাউন্টের জন্য ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।"
-        noteEn="The secret is used in this tab only and never sent or stored. For real accounts, prefer a proper authenticator app."
+        noteBn="আসল অ্যাকাউন্টের জন্য ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।"
+        noteEn="For real accounts, prefer a proper authenticator app."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="totp-secret">
@@ -307,7 +307,7 @@ export function TotpGeneratorTool() {
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'আসল 2FA সিক্রেট বসানো কি নিরাপদ?', en: 'Is it safe to paste a real 2FA secret?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কোথাও পাঠানো হয় না, কিন্তু 2FA সিক্রেট পাসওয়ার্ডের মতোই সংবেদনশীল। যে এটি দেখে, সে আপনার কোড বানাতে পারবে। আসল অ্যাকাউন্টে ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।', en: 'It is not sent anywhere, but a 2FA secret is as sensitive as a password. Anyone who sees it can make your codes. Prefer a proper authenticator app for real accounts.' })}</p>
+          <p style={faqAnswerStyle}>{t({ bn: 'কিন্তু 2FA সিক্রেট পাসওয়ার্ডের মতোই সংবেদনশীল। যে এটি দেখে, সে আপনার কোড বানাতে পারবে। আসল অ্যাকাউন্টে ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।', en: 'but a 2FA secret is as sensitive as a password. Anyone who sees it can make your codes. Prefer a proper authenticator app for real accounts.' })}</p>
         </details>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'আমার কোড মিলছে না কেন?', en: 'Why does my code not match?' })}</summary>

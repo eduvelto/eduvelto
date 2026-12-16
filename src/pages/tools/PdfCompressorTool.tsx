@@ -223,8 +223,8 @@ export function PdfCompressorTool({
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'পিডিএফটি আবার সংরক্ষণ করে অপ্রয়োজনীয় অংশ ফেলে দেওয়া হয়। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-          en: 'The PDF is re-saved, dropping unused parts. The file stays on your device and is never uploaded.',
+          bn: 'পিডিএফটি আবার সংরক্ষণ করে অপ্রয়োজনীয় অংশ ফেলে দেওয়া হয়।',
+          en: 'The PDF is re-saved, dropping unused parts.',
         })}
       </p>
       <div>

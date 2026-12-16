@@ -73,7 +73,6 @@ export function ExifViewerRemoverTool() {
       <div style={heroStyle}>
         <h2 id="exif-viewer-title" style={heroTitleStyle}>{t({ bn: 'এক্সিফ ভিউয়ার ও রিমুভার', en: 'EXIF Viewer & Remover' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবির লুকানো তথ্য যেমন তোলার তারিখ ও অবস্থান দেখুন এবং প্রয়োজনে মুছে ফেলুন।', en: 'View hidden photo details such as the date and location, and remove them when needed.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'JPEG-এর EXIF পড়া হয়', en: 'Reads JPEG EXIF' })}</span>
       </div>
       <div>

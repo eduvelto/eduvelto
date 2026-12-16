@@ -86,7 +86,7 @@ export function CsvToExcelTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="CSV থেকে Excel" titleEn="CSV to Excel" descBn="CSV লেখা বা ফাইল থেকে .xlsx ফাইল বানান — সংখ্যা সংখ্যাই থাকে, তারিখ লেখা হিসেবে থাকে।" descEn="Make a .xlsx file from CSV text or a file — numbers stay numbers, dates stay text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="CSV থেকে Excel" titleEn="CSV to Excel" descBn="CSV লেখা বা ফাইল থেকে .xlsx ফাইল বানান — সংখ্যা সংখ্যাই থাকে, তারিখ লেখা হিসেবে থাকে।" descEn="Make a .xlsx file from CSV text or a file — numbers stay numbers, dates stay text." />
       <div>
         <label style={labelStyle} htmlFor="c2e-file">{t({ bn: 'CSV ফাইল (ঐচ্ছিক)', en: 'CSV file (optional)' })}</label>
         <input id="c2e-file" style={inputStyle} type="file" accept=".csv,text/csv" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />

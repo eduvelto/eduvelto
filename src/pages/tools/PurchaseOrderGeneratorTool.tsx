@@ -123,7 +123,7 @@ export function PurchaseOrderGeneratorTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="পারচেজ অর্ডার জেনারেটর" titleEn="Purchase Order Generator" descBn="PDF পারচেজ অর্ডার বানান — PO নম্বর, অর্ডার আর ডেলিভারির তারিখ, ভেন্ডর আর পাঠানোর ঠিকানা, অর্ডারের আইটেম, কর, ডেলিভারি খরচ আর অর্ডারের মোটসহ। ব্রাউজারেই বানানো হয়, কিছুই আপলোড হয় না।" descEn="Make a PDF purchase order with a PO number, order and delivery dates, vendor and ship-to addresses, the items you are ordering, tax, shipping and an order total. It is built in your browser and nothing is uploaded." />
+      <ToolHero titleBn="পারচেজ অর্ডার জেনারেটর" titleEn="Purchase Order Generator" descBn="PDF পারচেজ অর্ডার বানান — PO নম্বর, অর্ডার আর ডেলিভারির তারিখ, ভেন্ডর আর পাঠানোর ঠিকানা, অর্ডারের আইটেম, কর, ডেলিভারি খরচ আর অর্ডারের মোটসহ।" descEn="Make a PDF purchase order with a PO number, order and delivery dates, vendor and ship-to addresses, the items you are ordering, tax, shipping and an order total." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

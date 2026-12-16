@@ -77,7 +77,7 @@ export function MathPhysicsFormulasTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="গণিত ও পদার্থবিজ্ঞানের সূত্র" titleEn="Math & Physics Formulas" descBn="বীজগণিত, জ্যামিতি, ত্রিকোণমিতি, গতি ও বলের সূত্র এক জায়গায় — প্রতিটির সঙ্গে কাজ-করা উদাহরণ ক্যালকুলেটর।" descEn="Algebra, geometry, trigonometry, motion and force formulas in one place — each with a worked-example calculator." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="গণিত ও পদার্থবিজ্ঞানের সূত্র" titleEn="Math & Physics Formulas" descBn="বীজগণিত, জ্যামিতি, ত্রিকোণমিতি, গতি ও বলের সূত্র এক জায়গায় — প্রতিটির সঙ্গে কাজ-করা উদাহরণ ক্যালকুলেটর।" descEn="Algebra, geometry, trigonometry, motion and force formulas in one place — each with a worked-example calculator." />
       <div>
         <label style={labelStyle} htmlFor="mf-search">{t({ bn: 'সূত্র খুঁজুন', en: 'Search formulas' })}</label>
         <input id="mf-search" style={shortInputStyle} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t({ bn: 'যেমন: পিথাগোরাস, বল, বৃত্ত…', en: 'e.g. Pythagoras, force, circle…' })} />

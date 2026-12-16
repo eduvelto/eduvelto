@@ -25,7 +25,7 @@ export function PrimeNumberCheckerTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="মৌলিক সংখ্যা পরীক্ষক" titleEn="Prime Number Checker" descBn="কোনো সংখ্যা মৌলিক কি না যাচাই করুন, আর আগের ও পরের মৌলিক সংখ্যাটিও দেখুন।" descEn="Check whether a number is prime, and see the previous and next primes too." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="মৌলিক সংখ্যা পরীক্ষক" titleEn="Prime Number Checker" descBn="কোনো সংখ্যা মৌলিক কি না যাচাই করুন, আর আগের ও পরের মৌলিক সংখ্যাটিও দেখুন।" descEn="Check whether a number is prime, and see the previous and next primes too." />
       <div>
         <label style={labelStyle} htmlFor="prime-n">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>
         <input id="prime-n" style={shortInputStyle} type="number" step="1" min="0" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="97" />

@@ -202,7 +202,7 @@ export function ImageToTextOcrTool() {
             {/* Ads rollout: a .txt export is a light output (15s rewarded unlock; free download live, never a fake timer). */}
             <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
           </div>
-          <p style={noteStyle}>{t({ bn: 'সীমা: হাতের লেখা, ঝাপসা ছবি বা বাঁকা লেখায় ভুল হতে পারে — ফলাফল মিলিয়ে নিন। ছবি কোথাও আপলোড হয়নি।', en: 'Limits: handwriting, blurry photos or skewed text can give errors — check the result. The image was never uploaded.' })}</p>
+          <p style={noteStyle}>{t({ bn: 'সীমা: হাতের লেখা, ঝাপসা ছবি বা বাঁকা লেখায় ভুল হতে পারে — ফলাফল মিলিয়ে নিন।', en: 'Limits: handwriting, blurry photos or skewed text can give errors — check the result.' })}</p>
         </div>
       ) : null}
     </ToolSection>

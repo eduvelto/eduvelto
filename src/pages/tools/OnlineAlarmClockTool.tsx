@@ -103,7 +103,7 @@ export function OnlineAlarmClockTool() {
   const pad = (n: number): string => String(n).padStart(2, '0');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অনলাইন অ্যালার্ম ঘড়ি" titleEn="Online Alarm Clock" descBn="ব্রাউজারে অ্যালার্ম সেট করুন — সময় হলে বিপ শব্দে জানাবে।" descEn="Set an alarm in your browser — it will beep when the time comes." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অনলাইন অ্যালার্ম ঘড়ি" titleEn="Online Alarm Clock" descBn="ব্রাউজারে অ্যালার্ম সেট করুন — সময় হলে বিপ শব্দে জানাবে।" descEn="Set an alarm in your browser — it will beep when the time comes." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="alarm-hour">{t({ bn: 'ঘণ্টা (০–২৩)', en: 'Hour (0–23)' })}</label>

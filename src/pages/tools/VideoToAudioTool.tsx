@@ -86,17 +86,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 const headlineStyle: CSSProperties = {
   fontFamily: 'var(--font-head)',
@@ -227,13 +216,10 @@ export function VideoToAudioTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'ভিডিওর সাউন্ড আলাদা করে WAV অডিও ফাইল হিসেবে নামান। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না। আউটপুট WAV ফাইল হবে।',
-            en: 'Take the sound out of a video and download it as a WAV audio file. The video stays on your device and is never uploaded. The output is a WAV file.',
+            bn: 'ভিডিওর সাউন্ড আলাদা করে WAV অডিও ফাইল হিসেবে নামান। আউটপুট WAV ফাইল হবে।',
+            en: 'Take the sound out of a video and download it as a WAV audio file. The output is a WAV file.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <p style={noteStyle}>
         {t({

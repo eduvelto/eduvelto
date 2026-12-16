@@ -100,10 +100,10 @@ export function BodyFatTool() {
         id="body-fat-title"
         titleBn="শরীরের চর্বির হার ক্যালকুলেটর"
         titleEn="Body Fat Calculator"
-        descBn="শরীরের মাপ দিয়ে চর্বির আনুমানিক শতাংশ হিসাব করুন। ফিতা দিয়ে গলা, কোমর (নারীদের ক্ষেত্রে নিতম্বও) ও উচ্চতা মাপুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Estimate body fat percentage from body measurements. Measure neck, waist (and hips for women) and height with a tape. Everything is computed on your device."
-        trustBn="সূত্র: U.S. Navy method, Hodgdon & Beckett 1984 • ১০০% ব্রাউজারে"
-        trustEn="Source: U.S. Navy method, Hodgdon & Beckett 1984 • 100% in-browser"
+        descBn="শরীরের মাপ দিয়ে চর্বির আনুমানিক শতাংশ হিসাব করুন। ফিতা দিয়ে গলা, কোমর (নারীদের ক্ষেত্রে নিতম্বও) ও উচ্চতা মাপুন।"
+        descEn="Estimate body fat percentage from body measurements. Measure neck, waist (and hips for women) and height with a tape."
+        trustBn="সূত্র: U.S. Navy method, Hodgdon & Beckett 1984"
+
       />
       <div style={gridStyle}>
         <div>

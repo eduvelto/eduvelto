@@ -203,10 +203,6 @@ export const strings = {
     reportPickTest: { bn: 'পরীক্ষা বেছে নিন', en: 'Choose a test' },
     reportEnterValue: { bn: 'আপনার মানটি লিখুন', en: 'Enter your value' },
     reportExplain: { bn: 'বুঝিয়ে দিন', en: 'Explain it' },
-    reportNoStorage: {
-      bn: 'আপনার লেখা মান কোথাও সংরক্ষণ করা হয় না — এটি শুধু আপনার ডিভাইসেই দেখা যায়।',
-      en: 'The value you enter is not stored anywhere — it is only shown on your device.',
-    },
     reportAskDoctor: {
       bn: 'ফলাফল নিয়ে প্রশ্ন থাকলে আপনার ডাক্তারকে জিজ্ঞাসা করুন — তিনিই আপনার পুরো ইতিহাস জানেন।',
       en: 'If you have questions about a result, ask your doctor — they know your full history.',

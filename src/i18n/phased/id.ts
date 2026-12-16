@@ -4,7 +4,7 @@
 const table: Record<string, string> = {
     // CGPA calculator — all universities (15 Dec 2026)
     "CGPA Calculator — All Universities": "Kalkulator CGPA — Semua Universitas",
-    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit. Everything is computed on your device.": "Pilih universitas Anda terlebih dahulu — perhitungan menggunakan skala penilaian universitas tersebut. Lalu masukkan nilai dan kredit setiap mata kuliah. Semuanya dihitung di perangkat Anda.",
+    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit.": "Pilih universitas Anda terlebih dahulu — perhitungan menggunakan skala penilaian universitas tersebut. Lalu masukkan nilai dan kredit setiap mata kuliah.",
     "Choose university": "Pilih universitas",
     "Grading scale: ": "Skala penilaian: ",
     " — check it against the scale on your transcript.": " — periksa dengan skala pada transkrip Anda.",
@@ -267,8 +267,6 @@ const table: Record<string, string> = {
     "Only PDF files work — choose a .pdf file.": "Hanya file PDF yang bisa — pilih file .pdf.",
     "Only PDF files were added; other files were skipped.": "Hanya file PDF yang ditambahkan; file lain dilewati.",
     "Up to 10 MB": "Hingga 10 MB",
-    "✓ Nothing is uploaded": "✓ Tidak ada yang diunggah",
-    "✓ Processed on your device": "✓ Diproses di perangkat Anda",
 };
 
 export default table;

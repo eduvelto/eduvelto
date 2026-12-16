@@ -90,17 +90,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 /** Device preset chips: inactive = white bg + teal border + teal text; active = teal bg + white text. */
 const presetChipStyle: CSSProperties = {
@@ -260,13 +249,10 @@ export function VideoFormatConverterTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'ভিডিও আবার এনকোড করে WebM বা MP4 করুন। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-            en: 'Re-encode a video to WebM or MP4. The video stays on your device and is never uploaded.',
+            bn: 'ভিডিও আবার এনকোড করে WebM বা MP4 করুন।',
+            en: 'Re-encode a video to WebM or MP4.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div style={resultStyle} role="status">
         <p style={{ margin: '0 0 6px', fontSize: 15 }}>

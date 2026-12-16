@@ -150,8 +150,8 @@ export function ColorBlindnessTool() {
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Simulating…"
         busy={busy}
-        noteBn="ছবি কখনো আপলোড হয় না — চারটি PNG এই ট্যাবেই বানানো হয়।"
-        noteEn="The image is never uploaded — the four PNGs are made in this tab."
+        noteBn=""
+        noteEn=""
         dropZone={
           <PdfBatchDropZone
             inputId="colorblind-input"

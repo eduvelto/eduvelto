@@ -72,12 +72,12 @@ export function PdfToTextConverterTool() {
 
   return (
     <ToolSection id="pdf-to-text-converter-title" titleBn="পিডিএফ থেকে টেক্সট" titleEn="PDF to Text Converter"
-      descBn="পিডিএফ ফাইলের সব লেখা বের করে টেক্সট হিসেবে কপি করুন — ব্রাউজারেই, ফাইল আপলোড হয় না।"
-      descEn="Extract all text from a PDF and copy it — in your browser, the file never uploads.">
+      descBn="পিডিএফ ফাইলের সব লেখা বের করে টেক্সট হিসেবে কপি করুন"
+      descEn="Extract all text from a PDF and copy it, the file never uploads.">
       <p style={noteStyle}>
         {t({
-          bn: `ফাইলটি আপনার ডিভাইস ছাড়িয়ে যায় না — লেখা বের করার কাজ পুরোটাই আপনার ব্রাউজারে হয়, কিছু আপলোড হয় না। সর্বোচ্চ ফাইল সাইজ ${PDF_TO_TEXT_MAX_MB} MB।`,
-          en: `The file never leaves your device — the text is extracted entirely in your browser, nothing is uploaded. Maximum file size ${PDF_TO_TEXT_MAX_MB} MB.`,
+          bn: `সর্বোচ্চ ফাইল সাইজ ${PDF_TO_TEXT_MAX_MB} MB।`,
+          en: `Maximum file size ${PDF_TO_TEXT_MAX_MB} MB.`,
         })}
       </p>
 

@@ -5,7 +5,7 @@
 // magic-bytes detector in fileTypeDetector.ts). Paste Base64 or a
 // data URL and get the original file back, with its real type
 // detected so it gets the right extension. Images are previewed.
-// 100% in-browser; decoding happens in this tab.
+//
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
@@ -142,8 +142,8 @@ export function Base64ToFileTool() {
         runLabelEn="Make the file"
         busyLabelBn="ডিকোড করা হচ্ছে…"
         busyLabelEn="Decoding…"
-        noteBn="ডিকোড এই ট্যাবেই হয় — বসানো লেখা কোথাও পাঠানো হয় না।"
-        noteEn="Decoding happens in this tab — the text you paste is never sent anywhere."
+        noteBn=""
+        noteEn=""
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="base64-to-file-input">

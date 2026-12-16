@@ -37,8 +37,8 @@ export default function DictionaryHistoryPage() {
       <section style={dictCardStyle}>
         <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
           {t({
-            bn: 'এই তালিকা শুধু এই ডিভাইসে থাকে — কোনো সার্ভারে পাঠানো হয় না। হাব ও ট্যাব থেকে খোঁজা শব্দ এখানে আসে।',
-            en: 'This list stays on this device only — it is never sent to a server. Words searched from the hub and tabs appear here.',
+            bn: 'এই তালিকা শুধু এই ডিভাইসে থাকে — হাব ও ট্যাব থেকে খোঁজা শব্দ এখানে আসে।',
+            en: 'This list stays on this device only — Words searched from the hub and tabs appear here.',
           })}
         </p>
         {history.length === 0 ? (

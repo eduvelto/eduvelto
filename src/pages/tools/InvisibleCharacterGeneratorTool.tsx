@@ -16,7 +16,7 @@ export function InvisibleCharacterGeneratorTool() {
   const generated = invisibleString(selected, n) ?? '';
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অদৃশ্য অক্ষর জেনারেটর" titleEn="Invisible Character Generator" descBn="দেখা যায় না এমন ফাঁকা ইউনিকোড অক্ষর কপি করুন — ফাঁকা নাম বা ফাঁকা মেসেজের জন্য।" descEn="Copy invisible blank Unicode characters — for blank names or empty messages." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অদৃশ্য অক্ষর জেনারেটর" titleEn="Invisible Character Generator" descBn="দেখা যায় না এমন ফাঁকা ইউনিকোড অক্ষর কপি করুন — ফাঁকা নাম বা ফাঁকা মেসেজের জন্য।" descEn="Copy invisible blank Unicode characters — for blank names or empty messages." />
       <div>
         <label style={labelStyle} htmlFor="inv-select">{t({ bn: 'অক্ষর বাছুন', en: 'Choose a character' })}</label>
         <select id="inv-select" value={selected} onChange={(e) => setSelected(e.target.value)} style={{ ...shortInputStyle, minHeight: 44 }}>

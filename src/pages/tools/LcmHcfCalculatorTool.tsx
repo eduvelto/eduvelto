@@ -21,7 +21,7 @@ export function LcmHcfCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লসাগু ও গসাগু ক্যালকুলেটর" titleEn="LCM & HCF Calculator" descBn="দুই বা ততোধিক সংখ্যার লসাগু (LCM) ও গসাগু (HCF/GCD) বের করুন।" descEn="Find the LCM and HCF (GCD) of two or more numbers." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লসাগু ও গসাগু ক্যালকুলেটর" titleEn="LCM & HCF Calculator" descBn="দুই বা ততোধিক সংখ্যার লসাগু (LCM) ও গসাগু (HCF/GCD) বের করুন।" descEn="Find the LCM and HCF (GCD) of two or more numbers." />
       <div>
         <label style={labelStyle} htmlFor="lcm-list">{t({ bn: 'সংখ্যাগুলো (কমা দিয়ে আলাদা করুন)', en: 'Numbers (separate with commas)' })}</label>
         <textarea id="lcm-list" style={inputStyle} value={list} onChange={(e) => setList(e.target.value)} placeholder="12, 18, 24" />

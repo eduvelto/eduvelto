@@ -223,8 +223,8 @@ export default function InfiniteAlchemyGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'আপনার আবিষ্কারগুলো আপনার ব্রাউজারেই সংরক্ষিত থাকে। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Your discoveries are saved in your browser. Nothing is sent anywhere.'}
+          ? ''
+          : ''}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

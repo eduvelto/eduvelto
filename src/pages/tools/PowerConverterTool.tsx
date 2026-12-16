@@ -48,7 +48,7 @@ export function PowerConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('horsepower'); setTo('watt'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ক্ষমতা কনভার্টার" titleEn="Power Converter" descBn="ওয়াট, কিলোওয়াট, মেগাওয়াট ও অশ্বশক্তির মধ্যে ক্ষমতার একক বদলান।" descEn="Convert power between watts, kilowatts, megawatts and horsepower." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ক্ষমতা কনভার্টার" titleEn="Power Converter" descBn="ওয়াট, কিলোওয়াট, মেগাওয়াট ও অশ্বশক্তির মধ্যে ক্ষমতার একক বদলান।" descEn="Convert power between watts, kilowatts, megawatts and horsepower." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="power-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

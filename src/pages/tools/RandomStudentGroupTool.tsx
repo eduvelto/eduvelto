@@ -27,8 +27,8 @@ export function RandomStudentGroupTool() {
 
   return (
     <ToolSection id="random-groups-title" titleBn="এলোমেলো ছাত্র দল মেকার" titleEn="Random Student Group Maker"
-      descBn="শিক্ষার্থীদের এলোমেলোভাবে দলে ভাগ করুন। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Split students into random groups. Everything happens on your device.">
+      descBn="শিক্ষার্থীদের এলোমেলোভাবে দলে ভাগ করুন।"
+      descEn="Split students into random groups.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="groups-names">{t({ bn: 'শিক্ষার্থীর নাম (প্রতি লাইনে একজন)', en: 'Student names (one per line)' })}</label>

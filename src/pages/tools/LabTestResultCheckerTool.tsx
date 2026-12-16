@@ -295,8 +295,8 @@ export function LabTestResultCheckerTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
         {t({
-          bn: 'রিপোর্টের মান বসিয়ে দেখুন সেটি স্বাভাবিক সীমায় আছে কি না — ৩৭টি সাধারণ পরীক্ষা। সব হিসাব আপনার ব্রাউজারেই হয়, কিছুই কোথাও পাঠানো হয় না।',
-          en: 'Enter a value from your report to see whether it is in the normal range — 37 common tests. Everything is computed in your browser; nothing is sent anywhere.',
+          bn: 'রিপোর্টের মান বসিয়ে দেখুন সেটি স্বাভাবিক সীমায় আছে কি না — ৩৭টি সাধারণ পরীক্ষা।',
+          en: 'Enter a value from your report to see whether it is in the normal range — 37 common tests.',
         })}
       </p>
       <div
@@ -642,8 +642,8 @@ export function LabTestResultCheckerTool() {
         <div style={{ marginTop: 16 }}>
           <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
             {t({
-              bn: 'আপনার সংরক্ষিত ফলাফল শুধু এই ব্রাউজারেই থাকে — কোথাও পাঠানো হয় না, কোনো অ্যাকাউন্ট লাগে না।',
-              en: 'Your saved results stay only in this browser — they are never sent anywhere, and no account is needed.',
+              bn: 'কোনো অ্যাকাউন্ট লাগে না।',
+              en: 'Your saved results stay only in this browser, and no account is needed.',
             })}
           </p>
           {history.length === 0 ? (

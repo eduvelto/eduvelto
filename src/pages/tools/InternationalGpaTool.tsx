@@ -42,8 +42,8 @@ export function InternationalGpaTool() {
 
   return (
     <ToolSection id="intl-gpa-title" titleBn="আন্তর্জাতিক জিপিএ ক্যালকুলেটর" titleEn="International GPA Calculator"
-      descBn="৪.০ ও ৫.০ স্কেলে আন্তর্জাতিক জিপিএ হিসাব করুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-      descEn="Calculate GPA on the international 4.0 and 5.0 scales. Everything is computed on your device.">
+      descBn="৪.০ ও ৫.০ স্কেলে আন্তর্জাতিক জিপিএ হিসাব করুন।"
+      descEn="Calculate GPA on the international 4.0 and 5.0 scales.">
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="intl-scale">{t({ bn: 'স্কেল', en: 'Scale' })}</label>

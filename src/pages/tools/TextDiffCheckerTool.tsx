@@ -31,7 +31,7 @@ export function TextDiffCheckerTool() {
   const diff = useMemo(() => lineDiff(a, b), [a, b]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লেখার পার্থক্য পরীক্ষক" titleEn="Text Diff Checker" descBn="দুটি লেখার মধ্যে কী কী পার্থক্য আছে তা দেখুন।" descEn="See the differences between two pieces of text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লেখার পার্থক্য পরীক্ষক" titleEn="Text Diff Checker" descBn="দুটি লেখার মধ্যে কী কী পার্থক্য আছে তা দেখুন।" descEn="See the differences between two pieces of text." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="td-a">{t({ bn: 'প্রথম লেখা', en: 'First text' })}</label>

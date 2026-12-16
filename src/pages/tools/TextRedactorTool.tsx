@@ -85,8 +85,8 @@ export function TextRedactorTool() {
         runLabelEn="Redact"
         busyLabelBn="লুকানো হচ্ছে…"
         busyLabelEn="Redacting…"
-        noteBn="লেখাটি আপনার ব্রাউজার ছাড়ে না — ব্যক্তিগত তথ্যসহ লেখা কখনো আপলোড হয় না।"
-        noteEn="The text never leaves your browser — nothing with personal data in it is uploaded."
+        noteBn="লেখাটি আপনার ব্রাউজার ছাড়ে না"
+        noteEn="nothing with personal data in it is uploaded."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="redactor-input">

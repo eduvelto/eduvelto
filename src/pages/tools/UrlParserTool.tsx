@@ -178,7 +178,7 @@ export function UrlParserTool() {
             <p style={noteStyle}>
               {t({
                 bn: 'পার্সেন্ট-এনকোড করা লেখা — যেমন %20 আর %C3%A9 — পড়ার মতো অক্ষরে দেখানো হয়। ফ্র্যাগমেন্ট সার্ভারে কখনো পাঠানো হয় না।',
-                en: 'Percent-encoded text such as %20 and %C3%A9 is shown as readable characters. The fragment is never sent to the server.',
+                en: 'Percent-encoded text such as %20 and %C3%A9 is shown as readable characters.',
               })}
             </p>
           </fieldset>

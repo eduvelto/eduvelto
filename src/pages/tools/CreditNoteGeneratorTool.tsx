@@ -120,7 +120,7 @@ export function CreditNoteGeneratorTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="ক্রেডিট নোট জেনারেটর" titleEn="Credit Note Generator" descBn="PDF ক্রেডিট নোট বানান — মূল ইনভয়েসের নম্বর, ক্রেডিট হওয়া আইটেম, আর প্রতিটি অঙ্ক নেতিবাচক মান হিসেবে মোট ক্রেডিটসহ। রিফান্ড, ফেরত আর বিলের ভুলের জন্য ব্যবহার করুন। ব্রাউজারেই চলে।" descEn="Make a PDF credit note that names the original invoice, lists the credited items, and shows every amount as a negative value with a total credit. Use it for refunds, returns and billing mistakes. It runs in your browser." />
+      <ToolHero titleBn="ক্রেডিট নোট জেনারেটর" titleEn="Credit Note Generator" descBn="PDF ক্রেডিট নোট বানান — মূল ইনভয়েসের নম্বর, ক্রেডিট হওয়া আইটেম, আর প্রতিটি অঙ্ক নেতিবাচক মান হিসেবে মোট ক্রেডিটসহ। রিফান্ড, ফেরত আর বিলের ভুলের জন্য ব্যবহার করুন।" descEn="Make a PDF credit note that names the original invoice, lists the credited items, and shows every amount as a negative value with a total credit. Use it for refunds, returns and billing mistakes." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

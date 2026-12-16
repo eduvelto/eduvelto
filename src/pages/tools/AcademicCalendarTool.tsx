@@ -72,8 +72,8 @@ export function AcademicCalendarTool() {
 
   return (
     <ToolSection id="acad-cal-title" titleBn="শিক্ষাবর্ষ ক্যালেন্ডার মেকার" titleEn="Academic Calendar Maker"
-      descBn="শিক্ষাপ্রতিষ্ঠানের জন্য শিক্ষাবর্ষের ক্যালেন্ডার বানান। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Make an academic year calendar for a school or college. Everything happens on your device.">
+      descBn="শিক্ষাপ্রতিষ্ঠানের জন্য শিক্ষাবর্ষের ক্যালেন্ডার বানান।"
+      descEn="Make an academic year calendar for a school or college.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cal-year">{t({ bn: 'শিক্ষাবর্ষ', en: 'Academic year' })}</label>

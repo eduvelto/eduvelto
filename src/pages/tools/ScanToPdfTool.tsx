@@ -884,7 +884,6 @@ function ScanPageEditor(props: {
                   ))}
                 </div>
               ) : null}
-              <p style={noteStyle}>{t({ bn: 'নিচে স্বাক্ষর আঁকুন, সংরক্ষণ করুন, তারপর পাতায় চাপ দিয়ে বসান। স্বাক্ষর এই ডিভাইসেই থাকে।', en: 'Draw your signature below, save it, then tap the page to place it. The signature stays on this device.' })}</p>
               <canvas
                 ref={sigCanvasRef}
                 width={320}

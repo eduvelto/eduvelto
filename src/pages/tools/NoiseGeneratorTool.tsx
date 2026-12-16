@@ -127,8 +127,8 @@ export function NoiseGeneratorTool() {
         runLabelEn="Make the noise and download the WAV"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Generating…"
-        noteBn="নয়েজ এই ট্যাবেই বানানো হয়, কোথাও পাঠানো হয় না। ফাইলটি আসল WAV — যেকোনো ডিভাইসে অফলাইনে লুপ করে চালানো যায়, কোনো অ্যাপ বা অ্যাকাউন্ট লাগে না।"
-        noteEn="The noise is generated in this tab and never uploaded. The file is a real WAV you can loop on any device, offline, with no app or account."
+        noteBn=""
+        noteEn="The file is a real WAV you can loop on any device, offline, with no app or account."
         dropZone={
           <div>
             <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>

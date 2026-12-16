@@ -131,7 +131,7 @@ export function IpCheckerTool() {
       ) : null}
       <p style={noteStyle}>
         {t({
-          bn: 'আইপি ঠিকানা আপনার ইন্টারনেট সংযোগদাতা দেয়; ভিপিএন বা প্রক্সি ব্যবহার করলে সেই সেবার আইপি দেখাবে। এই পাতায় আপনার আইপি কোথাও সংরক্ষণ করা হয় না।',
+          bn: 'আইপি ঠিকানা আপনার ইন্টারনেট সংযোগদাতা দেয়; ভিপিএন বা প্রক্সি ব্যবহার করলে সেই সেবার আইপি দেখাবে।',
           en: 'Your IP address comes from your internet provider; if you use a VPN or proxy, that service’s IP will show. Your IP is not stored anywhere on this page.',
         })}
       </p>

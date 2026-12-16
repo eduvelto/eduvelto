@@ -142,8 +142,8 @@ export function DiscountVatProfitTool() {
         titleEn="Discount, VAT & Profit Calculator"
         descBn="পণ্যের ছাড়, ভ্যাট ও লাভ — তিনটি হিসাব এক জায়গায়। ভ্যাটের হার নিজে বসান (১৫% শুধু উদাহরণ মান — পণ্যভেদে হার আলাদা)। সব হিসাব আনুমানিক।"
         descEn="Product discounts, VAT and profit — three calculations in one place. Enter the VAT rate yourself (15% is only an example — rates differ by item). All figures are estimates."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={presetRowStyle} role="group" aria-label={t({ bn: 'হিসাবের ধরন', en: 'Calculation type' })}>
         {(['discount', 'vat', 'profit'] as DvpMode[]).map((m) => (

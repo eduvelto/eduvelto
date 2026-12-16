@@ -27,7 +27,7 @@ export function WheelSpinnerTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="চাকা ঘোরানো — যেকোনো সিদ্ধান্ত নিন" titleEn="Wheel Spinner — Random Decision Maker" descBn="অপশনের তালিকা দিন, চাকা ঘুরিয়ে একটি বেছে নিন।" descEn="Give a list of options and spin the wheel to pick one." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="চাকা ঘোরানো — যেকোনো সিদ্ধান্ত নিন" titleEn="Wheel Spinner — Random Decision Maker" descBn="অপশনের তালিকা দিন, চাকা ঘুরিয়ে একটি বেছে নিন।" descEn="Give a list of options and spin the wheel to pick one." />
       <div>
         <label style={labelStyle} htmlFor="wheel-input">{t({ bn: `অপশন (প্রতি লাইনে একটি — ${options.length}টি)`, en: `Options (one per line — ${options.length})` })}</label>
         <textarea id="wheel-input" style={inputStyle} value={input} onChange={(e) => { setInput(e.target.value); setPicked(null); }} placeholder={'Pizza\nBurger\nBiriyani'} />

@@ -67,8 +67,8 @@ export function HijriDateConverterTool() {
         titleEn="Hijri Date Converter"
         descBn="ইংরেজি তারিখকে হিজরি তারিখে রূপান্তর করুন।"
         descEn="Convert an English calendar date to a Hijri date."
-        chipBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        chipEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={tileGridStyle}>
         <Tile

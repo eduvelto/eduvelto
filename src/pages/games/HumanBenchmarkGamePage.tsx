@@ -578,8 +578,8 @@ export default function HumanBenchmarkGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'আপনার সেরা ফলাফলগুলো আপনার ব্রাউজারেই সংরক্ষিত থাকে। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Your best results are saved in your browser. Nothing is sent anywhere.'}
+          ? ''
+          : ''}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

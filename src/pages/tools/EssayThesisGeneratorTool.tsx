@@ -31,7 +31,7 @@ export function EssayThesisGeneratorTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="রচনা / থিসিস বিবৃতি জেনারেটর" titleEn="Essay / Thesis Statement Generator" descBn="বিষয়, মত ও কারণ দিলে রচনার থিসিস বিবৃতি বানিয়ে দেয় — টেমপ্লেটভিত্তিক।" descEn="Give a topic, position and reasons to build an essay thesis statement — template-based." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="রচনা / থিসিস বিবৃতি জেনারেটর" titleEn="Essay / Thesis Statement Generator" descBn="বিষয়, মত ও কারণ দিলে রচনার থিসিস বিবৃতি বানিয়ে দেয় — টেমপ্লেটভিত্তিক।" descEn="Give a topic, position and reasons to build an essay thesis statement — template-based." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={lang === 'en' ? activeButtonStyle : buttonStyle} onClick={() => setLang('en')}>English</button>
         <button type="button" style={lang === 'bn' ? activeButtonStyle : buttonStyle} onClick={() => setLang('bn')}>বাংলা</button>

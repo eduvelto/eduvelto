@@ -48,7 +48,7 @@ export function PressureConverterTool() {
   const loadExample = () => { setValue('1'); setFrom('atmosphere'); setTo('psi'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="চাপ কনভার্টার" titleEn="Pressure Converter" descBn="প্যাসকেল, বার, psi, atm ও mmHg-এর মধ্যে চাপের একক বদলান।" descEn="Convert pressure between pascals, bar, psi, atm and mmHg." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="চাপ কনভার্টার" titleEn="Pressure Converter" descBn="প্যাসকেল, বার, psi, atm ও mmHg-এর মধ্যে চাপের একক বদলান।" descEn="Convert pressure between pascals, bar, psi, atm and mmHg." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="pressure-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>

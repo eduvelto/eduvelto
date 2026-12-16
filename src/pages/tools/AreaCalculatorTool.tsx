@@ -67,7 +67,7 @@ export function AreaCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ক্ষেত্রফল ক্যালকুলেটর" titleEn="Area Calculator" descBn="আয়তক্ষেত্র, বৃত্ত, ত্রিভুজ, বর্গক্ষেত্র, সামান্তরিক, ট্রাপিজিয়াম ও উপবৃত্তের ক্ষেত্রফল বের করুন।" descEn="Find the area of a rectangle, circle, triangle, square, parallelogram, trapezium or ellipse." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ক্ষেত্রফল ক্যালকুলেটর" titleEn="Area Calculator" descBn="আয়তক্ষেত্র, বৃত্ত, ত্রিভুজ, বর্গক্ষেত্র, সামান্তরিক, ট্রাপিজিয়াম ও উপবৃত্তের ক্ষেত্রফল বের করুন।" descEn="Find the area of a rectangle, circle, triangle, square, parallelogram, trapezium or ellipse." />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="area-shape">{t({ bn: 'আকৃতি', en: 'Shape' })}</label>
         <select id="area-shape" style={shortInputStyle} value={shape} onChange={(e) => setShape(e.target.value as AreaShape)}>

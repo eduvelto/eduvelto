@@ -27,7 +27,7 @@ export function WordCounterTool() {
     : `${counts.readingSeconds} ${t({ bn: 'সেকেন্ড', en: 'sec' })}`;
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="শব্দ গণনা" titleEn="Word Counter" descBn="লেখার শব্দ, অক্ষর ও পড়ার সময় গুনুন।" descEn="Count the words, characters and reading time of a text." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="শব্দ গণনা" titleEn="Word Counter" descBn="লেখার শব্দ, অক্ষর ও পড়ার সময় গুনুন।" descEn="Count the words, characters and reading time of a text." />
       <div>
         <label style={labelStyle} htmlFor="wc-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="wc-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />

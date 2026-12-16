@@ -253,8 +253,8 @@ export default function LifePdfToolsPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'জীবন সেবা' : 'Life Services', to: '/life' }, { label: lang === 'bn' ? 'PDF টুলস' : 'PDF Tools' }]} />
       <p style={{ color: 'var(--muted)' }}>
         {t({
-          bn: 'দুটো ছোট PDF টুল — সব কাজ আপনার ব্রাউজারেই হয়। আপনার ফাইল বা লেখা কোথাও আপলোড হয় না, কোনো সার্ভারে যায় না।',
-          en: 'Two small PDF tools — everything runs in your browser. Your files and text are never uploaded or sent to any server.',
+          bn: 'দুটো ছোট PDF টুল',
+          en: 'Two small PDF tools',
         })}
       </p>
 
@@ -396,13 +396,6 @@ export default function LifePdfToolsPage() {
       </section>
 
       <AdSlot placement="in-content-2" />
-
-      <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 20 }}>
-        {t({
-          bn: 'গোপনীয়তা: এই টুলগুলো সম্পূর্ণ আপনার ডিভাইসে চলে — কোনো ফাইল বা লেখা ইন্টারনেটে পাঠানো হয় না।',
-          en: 'Privacy: these tools run entirely on your device — no file or text is sent over the internet.',
-        })}
-      </p>
     </PageShell>
   );
 }

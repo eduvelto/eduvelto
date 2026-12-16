@@ -121,8 +121,8 @@ export function BreakEvenTool() {
         titleEn="Break-Even Calculator"
         descBn="স্থায়ী খরচ, প্রতি ইউনিটের খরচ ও বিক্রির দাম দিন — কত ইউনিট বিক্রি করলে লাভ শুরু হবে তা দেখুন। বিক্রির দাম খরচের চেয়ে কম হলে লাভ কখনো হবে না — সেটাও জানিয়ে দেওয়া হয়।"
         descEn="Enter fixed costs, cost per unit and selling price — see how many units you must sell before profit starts. If the selling price does not cover the cost per unit, profit is never possible — the tool says so."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={gridStyle}>
         <div>

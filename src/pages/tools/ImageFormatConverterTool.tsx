@@ -86,8 +86,8 @@ export function ImageFormatConverterTool() {
       id="image-format-converter-title"
       titleBn="ছবির ধরন বদলান"
       titleEn="Convert image format"
-      descBn="যেকোনো ছবি JPG, PNG, WebP বা ICO-তে রূপান্তর করুন — ব্রাউজার যে ছবি খুলতে পারে, সেটাই চলবে। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Convert any image to JPG, PNG, WebP or ICO — anything the browser can open works. The image stays on your device and is never uploaded."
+      descBn="যেকোনো ছবি JPG, PNG, WebP বা ICO-তে রূপান্তর করুন — ব্রাউজার যে ছবি খুলতে পারে, সেটাই চলবে।"
+      descEn="Convert any image to JPG, PNG, WebP or ICO — anything the browser can open works."
     >
       <div style={gridStyle}>
         <div>

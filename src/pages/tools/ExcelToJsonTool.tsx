@@ -93,8 +93,8 @@ export function ExcelToJsonTool() {
         runLabelEn="Convert to JSON"
         busyLabelBn="বদলানো হচ্ছে…"
         busyLabelEn="Converting…"
-        noteBn="ফাইলটি এই ট্যাবেই পড়া হয় — কোথাও আপলোড হয় না।"
-        noteEn="The file is read in this tab — nothing is uploaded."
+        noteBn=""
+        noteEn=""
         dropZone={
           <PdfBatchDropZone
             inputId="excel-file"
@@ -153,7 +153,7 @@ export function ExcelToJsonTool() {
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
         <p style={infoTextStyle}>{t({ bn: 'প্রথম সারি থেকে কি (key) নেওয়া হয় — পরের প্রতিটি সারি {"name": "Ana", "age": 31}-এর মতো একটি অবজেক্ট হয়, সংখ্যা সংখ্যাই থাকে, তারিখ ISO লেখায় আসে। হেডার না থাকলে সারিগুলো অ্যারে-অফ-অ্যারে হয়।', en: 'The first row gives the keys. Each following row becomes an object such as {"name": "Ana", "age": 31}, with numbers kept as numbers and dates written as ISO text. Without a header you get an array of arrays, one per row.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'সহকর্মীর রাখা শিট কোডে খাওয়ান, সব শিট একসাথে শিটের নাম দিয়ে এক JSON অবজেক্টে নিন। ফাইলটি এই ট্যাবেই পড়া হয়, কোথাও আপলোড হয় না।', en: 'Feed spreadsheets to code. Turn a sheet kept by a colleague into data a web app, script or test can use. Convert all sheets at once into one JSON object keyed by sheet name. Nothing is uploaded.' })}</p>
+        <p style={infoTextStyle}>{t({ bn: 'সহকর্মীর রাখা শিট কোডে খাওয়ান, সব শিট একসাথে শিটের নাম দিয়ে এক JSON অবজেক্টে নিন।', en: 'Feed spreadsheets to code. Turn a sheet kept by a colleague into data a web app, script or test can use. Convert all sheets at once into one JSON object keyed by sheet name.' })}</p>
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'ফর্মুলা কী হয়?', en: 'What happens to formulas?' })}</summary>

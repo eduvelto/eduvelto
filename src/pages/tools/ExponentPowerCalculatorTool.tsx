@@ -28,7 +28,7 @@ export function ExponentPowerCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ঘাত (পাওয়ার) ক্যালকুলেটর" titleEn="Exponent / Power Calculator" descBn="xⁿ হিসাব করুন — ধাপে ধাপে গুণন দেখানো হয়।" descEn="Calculate xⁿ — the step-by-step multiplication is shown." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ঘাত (পাওয়ার) ক্যালকুলেটর" titleEn="Exponent / Power Calculator" descBn="xⁿ হিসাব করুন — ধাপে ধাপে গুণন দেখানো হয়।" descEn="Calculate xⁿ — the step-by-step multiplication is shown." />
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pow-base">{t({ bn: 'ভিত্তি (x)', en: 'Base (x)' })}</label>

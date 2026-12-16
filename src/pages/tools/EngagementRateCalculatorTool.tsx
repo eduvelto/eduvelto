@@ -39,7 +39,7 @@ export function EngagementRateCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="এনগেজমেন্ট রেট ক্যালকুলেটর" titleEn="Engagement Rate Calculator" descBn="পোস্টে লাইক, কমেন্ট ও শেয়ার মিলিয়ে এনগেজমেন্টের হার বের করুন।" descEn="Work out your post's engagement rate from likes, comments and shares." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="এনগেজমেন্ট রেট ক্যালকুলেটর" titleEn="Engagement Rate Calculator" descBn="পোস্টে লাইক, কমেন্ট ও শেয়ার মিলিয়ে এনগেজমেন্টের হার বের করুন।" descEn="Work out your post's engagement rate from likes, comments and shares." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="er-interactions">{t({ bn: 'মোট ইন্টারঅ্যাকশন (লাইক + কমেন্ট + শেয়ার)', en: 'Total interactions (likes + comments + shares)' })}</label>

@@ -18,7 +18,7 @@ export function SqlFormatterTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="SQL ফরম্যাটার" titleEn="SQL Formatter" descBn="SQL কোয়েরি সুন্দর করে সাজান — কীওয়ার্ড বড় হাতের, প্রতিটি ক্লজ আলাদা লাইনে।" descEn="Format and beautify SQL queries — uppercase keywords, one clause per line." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="SQL ফরম্যাটার" titleEn="SQL Formatter" descBn="SQL কোয়েরি সুন্দর করে সাজান — কীওয়ার্ড বড় হাতের, প্রতিটি ক্লজ আলাদা লাইনে।" descEn="Format and beautify SQL queries — uppercase keywords, one clause per line." />
       <div>
         <label style={labelStyle} htmlFor="sql-input">{t({ bn: 'SQL কোয়েরি দিন', en: 'Enter a SQL query' })}</label>
         <textarea id="sql-input" style={{ ...inputStyle, fontFamily: 'monospace' }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="select * from students where age > 18;" />
@@ -34,7 +34,7 @@ export function SqlFormatterTool() {
           <ButtonRow><CopyButton text={output} labelBn="SQL কপি করুন" labelEn="Copy SQL" /></ButtonRow>
         </div>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'এটি একটি ছোট টোকেন-ভিত্তিক ফরম্যাটার, পূর্ণ SQL পার্সার নয় — উদ্ধৃত লেখা ও মন্তব্য অপরিবর্তিত রাখা হয়, কিন্তু জটিল নেস্টেড কোয়েরির সাজানো সবসময় নিখুঁত নাও হতে পারে। আপনার তথ্য ব্রাউজার ছাড়ে না।', en: 'This is a small tokenizer-based formatter, not a full SQL parser — quoted strings and comments are kept intact, but deeply nested queries may not format perfectly. Your data never leaves the browser.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'এটি একটি ছোট টোকেন-ভিত্তিক ফরম্যাটার, পূর্ণ SQL পার্সার নয় — উদ্ধৃত লেখা ও মন্তব্য অপরিবর্তিত রাখা হয়, কিন্তু জটিল নেস্টেড কোয়েরির সাজানো সবসময় নিখুঁত নাও হতে পারে। আপনার তথ্য ব্রাউজার ছাড়ে না।', en: 'This is a small tokenizer-based formatter, not a full SQL parser — quoted strings and comments are kept intact, but deeply nested queries may not format perfectly.' })}</p>
     </section>
   );
 }

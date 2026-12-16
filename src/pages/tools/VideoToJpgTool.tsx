@@ -148,8 +148,8 @@ export function VideoToJpgTool() {
       id="video-to-jpg-title"
       titleBn="ভিডিও থেকে JPG"
       titleEn="Video to JPG"
-      descBn="ভিডিও থেকে ছবি (ফ্রেম) বের করুন — সমান বিরতিতে কয়েকটি ফ্রেম, অথবা নিজের দেওয়া সময়ের ফ্রেম। ভিডিও আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Extract still frames (JPG) from a video — evenly spaced frames, or frames at times you choose. The video stays on your device and is never uploaded."
+      descBn="ভিডিও থেকে ছবি (ফ্রেম) বের করুন — সমান বিরতিতে কয়েকটি ফ্রেম, অথবা নিজের দেওয়া সময়ের ফ্রেম।"
+      descEn="Extract still frames (JPG) from a video — evenly spaced frames, or frames at times you choose."
     >
       <div style={gridStyle}>
         <div>

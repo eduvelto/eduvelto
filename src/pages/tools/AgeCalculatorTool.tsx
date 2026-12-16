@@ -43,7 +43,7 @@ export function AgeCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বয়স ক্যালকুলেটর" titleEn="Age Calculator" descBn="জন্মতারিখ দিয়ে বয়স বছর, মাস ও দিনে হিসাব করুন।" descEn="Calculate age in years, months and days from a date of birth." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বয়স ক্যালকুলেটর" titleEn="Age Calculator" descBn="জন্মতারিখ দিয়ে বয়স বছর, মাস ও দিনে হিসাব করুন।" descEn="Calculate age in years, months and days from a date of birth." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="age-dob">{t({ bn: 'জন্মতারিখ', en: 'Date of birth' })}</label>

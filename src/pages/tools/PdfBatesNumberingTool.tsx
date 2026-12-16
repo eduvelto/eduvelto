@@ -241,7 +241,7 @@ export function PdfBatesNumberingTool() {
                 {t({ bn: 'PDF ফাইলগুলো এখানে ছাড়ুন', en: 'Drop your PDFs here' })}
               </span>
               <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
-                {t({ bn: 'অথবা ক্লিক করে একাধিক ফাইল বাছুন — প্রতিটি সর্বোচ্চ ৫০ MB। নম্বর তালিকার ক্রমেই বসবে। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।', en: 'Or click to choose several files — each at most 50 MB. Numbering follows the list order. Files stay on your device; nothing is uploaded.' })}
+                {t({ bn: 'অথবা ক্লিক করে একাধিক ফাইল বাছুন — প্রতিটি সর্বোচ্চ ৫০ MB। নম্বর তালিকার ক্রমেই বসবে।', en: 'Or click to choose several files — each at most 50 MB. Numbering follows the list order.' })}
               </span>
               <input
                 id="pdf-bates-files"

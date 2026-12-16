@@ -62,8 +62,8 @@ export function EncryptTextTool() {
         runLabelEn="Encrypt"
         busyLabelBn="এনক্রিপ্ট হচ্ছে…"
         busyLabelEn="Encrypting…"
-        noteBn="বার্তা আর পাসওয়ার্ড এই ট্যাবেই থাকে — কোথাও পাঠানো হয় না, সংরক্ষণ করা হয় না।"
-        noteEn="The message and password stay in this tab — never sent, never stored."
+        noteBn="সংরক্ষণ করা হয় না।"
+        noteEn=""
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="encrypt-text">
@@ -127,7 +127,7 @@ export function EncryptTextTool() {
           <li>{t({ bn: '“এনক্রিপ্ট করুন” চাপুন আর ব্লকটি কপি করুন। প্রাপক Decrypt Text দিয়ে খুলবেন।', en: 'Press Encrypt and copy the block. Send it to the recipient, who opens it with Decrypt Text.' })}</li>
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'এনক্রিপশন হয় আপনার ব্রাউজারের Web Crypto ইঞ্জিন দিয়ে, নিজের লেখা কোড দিয়ে নয় — এটাই মানসম্মত, যাচাই করা পদ্ধতি। সংস্করণ, সল্ট, IV আর সাইফারটেক্সট একটিমাত্র Base64 ব্লকে প্যাক করা হয়, যা ইমেইল বা চ্যাটে বসানো যায়। বার্তা আর পাসওয়ার্ড এই ডিভাইস ছাড়ে না।', en: 'Encryption is done by your browser’s Web Crypto engine, not by custom code — the standard, audited way. Version, salt, IV and ciphertext are packed into a single Base64 string you can paste into an email or chat. The text and password stay in this tab.' })}</p>
+        <p style={infoTextStyle}>{t({ bn: 'এনক্রিপশন হয় আপনার ব্রাউজারের Web Crypto ইঞ্জিন দিয়ে, নিজের লেখা কোড দিয়ে নয় — এটাই মানসম্মত, যাচাই করা পদ্ধতি। সংস্করণ, সল্ট, IV আর সাইফারটেক্সট একটিমাত্র Base64 ব্লকে প্যাক করা হয়, যা ইমেইল বা চ্যাটে বসানো যায়।', en: 'Encryption is done by your browser’s Web Crypto engine, not by custom code — the standard, audited way. Version, salt, IV and ciphertext are packed into a single Base64 string you can paste into an email or chat.' })}</p>
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'পাসওয়ার্ড ভুলে গেলে কী হবে?', en: 'What if I forget the password?' })}</summary>

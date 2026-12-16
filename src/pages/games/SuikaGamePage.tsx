@@ -362,8 +362,8 @@ export default function SuikaGamePage() {
 
       <p style={{ fontSize: 13, lineHeight: 1.7, marginTop: 20, color: 'var(--muted)' }}>
         {bn
-          ? 'একই ফল মিললে পরের ধাপের ফল হয় আর স্কোর বাড়ে — ত্রিভুজ সংখ্যায় (১, ৩, ৬, ১০…)। বড় ফল বানাতে বড় ফলগুলোকে পাশাপাশি রাখুন। কোনো তথ্য কোথাও পাঠানো হয় না।'
-          : 'Identical fruits merge into the next stage and score triangular points (1, 3, 6, 10…). Keep big fruits side by side to grow them. Nothing is sent anywhere.'}
+          ? 'একই ফল মিললে পরের ধাপের ফল হয় আর স্কোর বাড়ে — ত্রিভুজ সংখ্যায় (১, ৩, ৬, ১০…)। বড় ফল বানাতে বড় ফলগুলোকে পাশাপাশি রাখুন।'
+          : 'Identical fruits merge into the next stage and score triangular points (1, 3, 6, 10…). Keep big fruits side by side to grow them.'}
       </p>
       <p style={{ marginTop: 12 }}>
         <Link to="/games" style={{ color: 'var(--heading)', fontWeight: 700 }}>

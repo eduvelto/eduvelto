@@ -106,8 +106,8 @@ export function PhotoCollageTool() {
       id="photo-collage-title"
       titleBn="ছবির কোলাজ বানান"
       titleEn="Photo Collage Maker"
-      descBn="২–৬টি ছবি বেছে লেআউট দিন — একটাই কোলাজ ছবি বানান। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Pick 2–6 photos and a layout to make one collage image. Photos stay on your device and are never uploaded."
+      descBn="২–৬টি ছবি বেছে লেআউট দিন — একটাই কোলাজ ছবি বানান।"
+      descEn="Pick 2–6 photos and a layout to make one collage image."
     >
       <div style={gridStyle}>
         <div>

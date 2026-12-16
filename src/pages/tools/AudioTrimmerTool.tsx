@@ -136,8 +136,8 @@ export function AudioTrimmerTool() {
         runLabelEn="Trim the audio and download the WAV"
         busyLabelBn="কাটা হচ্ছে…"
         busyLabelEn="Trimming…"
-        noteBn="ফাইলটি এই ট্যাবেই ডিকোড ও প্রসেস করা হয়, কোথাও আপলোড হয় না। WAV ফলাফল আনকমপ্রেসড — ৪৪,১০০ Hz স্টেরিওতে প্রতি মিনিটে প্রায় ১০ MB।"
-        noteEn="The file is decoded and processed in this tab and never uploaded. The WAV result is uncompressed — about 10 MB per minute of stereo at 44,100 Hz."
+        noteBn=""
+        noteEn="The WAV result is uncompressed — about 10 MB per minute of stereo at 44,100 Hz."
         dropZone={
           <PdfBatchDropZone
             inputId="audio-trim-file"

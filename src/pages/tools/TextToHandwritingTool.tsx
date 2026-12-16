@@ -101,8 +101,8 @@ export function TextToHandwritingTool() {
       id="text-handwriting-title"
       titleBn="লেখাকে হাতের লেখায় বদলান"
       titleEn="Text to Handwriting"
-      descBn="লেখা টাইপ করুন — হাতের লেখার মতো ছবি বানান। ইংরেজি হাতের লেখার স্টাইলে, বাংলা পরিষ্কার ছাপার অক্ষরে দেখাবে। সবকিছু আপনার ডিভাইসেই হয়।"
-      descEn="Type text and turn it into a handwriting-style image. English renders in a handwriting font; Bangla renders in neat print. Everything happens on your device."
+      descBn="লেখা টাইপ করুন — হাতের লেখার মতো ছবি বানান। ইংরেজি হাতের লেখার স্টাইলে, বাংলা পরিষ্কার ছাপার অক্ষরে দেখাবে।"
+      descEn="Type text and turn it into a handwriting-style image. English renders in a handwriting font; Bangla renders in neat print."
     >
       <div>
         <label style={labelStyle} htmlFor="hw-text">{t({ bn: 'লেখা', en: 'Text' })}</label>

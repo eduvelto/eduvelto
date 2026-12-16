@@ -16,7 +16,7 @@ export function ReadabilityScoreCheckerTool() {
   const result = useMemo(() => readabilityScore(text), [text]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পঠনযোগ্যতা স্কোর পরীক্ষক" titleEn="Readability Score Checker" descBn="লেখা পড়তে কতটা সহজ তা Flesch স্কোর দিয়ে মাপুন।" descEn="Measure how easy your text is to read with a Flesch score." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পঠনযোগ্যতা স্কোর পরীক্ষক" titleEn="Readability Score Checker" descBn="লেখা পড়তে কতটা সহজ তা Flesch স্কোর দিয়ে মাপুন।" descEn="Measure how easy your text is to read with a Flesch score." />
       <div>
         <label style={labelStyle} htmlFor="read-text">{t({ bn: 'আপনার লেখা (ইংরেজি)', en: 'Your text (English)' })}</label>
         <textarea id="read-text" style={inputStyle} value={text} onChange={(e) => setText(e.target.value)} placeholder={EXAMPLE} />

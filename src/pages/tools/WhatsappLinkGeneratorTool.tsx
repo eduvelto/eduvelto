@@ -41,7 +41,7 @@ export function WhatsappLinkGeneratorTool() {
   }, [phone, message]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="হোয়াটসঅ্যাপ লিংক জেনারেটর" titleEn="WhatsApp Link Generator" descBn="ফোন নম্বর ও বার্তা দিয়ে হোয়াটসঅ্যাপে সরাসরি চ্যাটের লিংক বানান।" descEn="Create a direct WhatsApp chat link from a phone number and a message." chipBn="১০০% ব্রাউজারেই — কিছু পাঠানো হয় না" chipEn="100% in-browser — nothing is sent" />
+      <ToolHero titleBn="হোয়াটসঅ্যাপ লিংক জেনারেটর" titleEn="WhatsApp Link Generator" descBn="ফোন নম্বর ও বার্তা দিয়ে হোয়াটসঅ্যাপে সরাসরি চ্যাটের লিংক বানান।" descEn="Create a direct WhatsApp chat link from a phone number and a message." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="wa-phone">{t({ bn: 'ফোন নম্বর (দেশের কোডসহ বা 0 দিয়ে)', en: 'Phone number (with country code, or starting with 0)' })}</label>

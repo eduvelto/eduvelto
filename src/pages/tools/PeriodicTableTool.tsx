@@ -64,7 +64,7 @@ export function PeriodicTableTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পর্যায় সারণি" titleEn="Periodic Table" descBn="সব ১১৮টি মৌল — নাম, প্রতীক, পারমাণবিক সংখ্যা ও ভর। যেকোনো মৌলে ক্লিক করলে বিস্তারিত দেখা যাবে।" descEn="All 118 elements — name, symbol, atomic number and mass. Click any element for details." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পর্যায় সারণি" titleEn="Periodic Table" descBn="সব ১১৮টি মৌল — নাম, প্রতীক, পারমাণবিক সংখ্যা ও ভর। যেকোনো মৌলে ক্লিক করলে বিস্তারিত দেখা যাবে।" descEn="All 118 elements — name, symbol, atomic number and mass. Click any element for details." />
       <div style={{ marginBottom: 12 }}>
         <label style={labelStyle} htmlFor="pt-search">{t({ bn: 'মৌল খুঁজুন (নাম, প্রতীক বা সংখ্যা)', en: 'Find an element (name, symbol or number)' })}</label>
         <input id="pt-search" style={shortInputStyle} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Fe, Iron, 26…" />

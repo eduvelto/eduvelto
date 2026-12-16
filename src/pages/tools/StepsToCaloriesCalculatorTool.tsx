@@ -40,7 +40,7 @@ export function StepsToCaloriesCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="হাঁটা থেকে ক্যালরি ক্যালকুলেটর" titleEn="Steps to Calories Calculator" descBn="দৈনিক হাঁটার ধাপ থেকে আনুমানিক কত ক্যালরি খরচ হলো তা দেখুন।" descEn="See roughly how many calories your daily steps burned." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="হাঁটা থেকে ক্যালরি ক্যালকুলেটর" titleEn="Steps to Calories Calculator" descBn="দৈনিক হাঁটার ধাপ থেকে আনুমানিক কত ক্যালরি খরচ হলো তা দেখুন।" descEn="See roughly how many calories your daily steps burned." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="steps-count">{t({ bn: 'ধাপের সংখ্যা', en: 'Number of steps' })}</label>

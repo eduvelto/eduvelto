@@ -38,7 +38,7 @@ export function CpmCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="সিপিএম (CPM) ক্যালকুলেটর" titleEn="CPM Calculator" descBn="বিজ্ঞাপনে ১,০০০ বার দেখানোর খরচ কত পড়ল তা হিসাব করুন।" descEn="Work out the cost of 1,000 ad impressions from your spend." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="সিপিএম (CPM) ক্যালকুলেটর" titleEn="CPM Calculator" descBn="বিজ্ঞাপনে ১,০০০ বার দেখানোর খরচ কত পড়ল তা হিসাব করুন।" descEn="Work out the cost of 1,000 ad impressions from your spend." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="cpm-spend">{t({ bn: 'মোট খরচ (টাকা)', en: 'Total spend (taka)' })}</label>

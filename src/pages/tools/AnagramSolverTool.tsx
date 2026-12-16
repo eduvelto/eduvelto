@@ -21,7 +21,7 @@ export function AnagramSolverTool() {
   const solved = useMemo(() => findAnagrams(word), [word]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="অ্যানাগ্রাম সলভার ও পরীক্ষক" titleEn="Anagram Solver & Checker" descBn="দুটি শব্দ অ্যানাগ্রাম কি না যাচাই করুন, বা একটি শব্দের সব অ্যানাগ্রাম খুঁজুন।" descEn="Check whether two words are anagrams, or find all anagrams of a word." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="অ্যানাগ্রাম সলভার ও পরীক্ষক" titleEn="Anagram Solver & Checker" descBn="দুটি শব্দ অ্যানাগ্রাম কি না যাচাই করুন, বা একটি শব্দের সব অ্যানাগ্রাম খুঁজুন।" descEn="Check whether two words are anagrams, or find all anagrams of a word." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'solve' ? activeButtonStyle : buttonStyle} onClick={() => setMode('solve')}>{t({ bn: 'অ্যানাগ্রাম খুঁজুন', en: 'Find anagrams' })}</button>
         <button type="button" style={mode === 'check' ? activeButtonStyle : buttonStyle} onClick={() => setMode('check')}>{t({ bn: 'যাচাই করুন', en: 'Check two words' })}</button>

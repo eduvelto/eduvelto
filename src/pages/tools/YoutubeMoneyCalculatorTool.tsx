@@ -40,7 +40,7 @@ export function YoutubeMoneyCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="ইউটিউব আয় ক্যালকুলেটর" titleEn="YouTube Money Calculator" descBn="ভিউ ও আরপিএম থেকে ইউটিউবের আনুমানিক আয় বের করুন।" descEn="Estimate your YouTube earnings from views and RPM." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="ইউটিউব আয় ক্যালকুলেটর" titleEn="YouTube Money Calculator" descBn="ভিউ ও আরপিএম থেকে ইউটিউবের আনুমানিক আয় বের করুন।" descEn="Estimate your YouTube earnings from views and RPM." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="yt-views">{t({ bn: 'ভিউ সংখ্যা', en: 'Number of views' })}</label>

@@ -38,7 +38,7 @@ export function ReadingTimeTool() {
   const pages = counts.words === 0 ? 0 : counts.words / 500;
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পড়ার সময় ক্যালকুলেটর" titleEn="Reading Time Calculator" descBn="লেখা পড়তে বা বলতে কত সময় লাগবে তা হিসাব করুন।" descEn="Work out how long a text takes to read or to speak aloud." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পড়ার সময় ক্যালকুলেটর" titleEn="Reading Time Calculator" descBn="লেখা পড়তে বা বলতে কত সময় লাগবে তা হিসাব করুন।" descEn="Work out how long a text takes to read or to speak aloud." />
       <div>
         <label style={labelStyle} htmlFor="rt-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="rt-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />

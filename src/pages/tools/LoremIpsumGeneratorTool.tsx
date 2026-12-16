@@ -33,7 +33,7 @@ export function LoremIpsumGeneratorTool() {
   const words = useMemo(() => countText(output).words, [output]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="লোরেম ইপসাম জেনারেটর" titleEn="Lorem Ipsum Generator" descBn="নকশা বা লেখার খসড়ার জন্য নমুনা লেখা তৈরি করুন।" descEn="Generate sample text for a design or writing draft." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="লোরেম ইপসাম জেনারেটর" titleEn="Lorem Ipsum Generator" descBn="নকশা বা লেখার খসড়ার জন্য নমুনা লেখা তৈরি করুন।" descEn="Generate sample text for a design or writing draft." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="li-para">{t({ bn: 'অনুচ্ছেদের সংখ্যা', en: 'Paragraphs' })}</label>

@@ -117,7 +117,7 @@ export function PlaceholderImageTool() {
         runLabelEn="Make the image"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Making…"
-        noteBn="ফাইলটি এই ট্যাবেই বানানো হয়, তাই মকআপ বাইরের কোনো প্লেসহোল্ডার ওয়েবসাইটের উপর নির্ভর করে না।"
+        noteBn=""
         noteEn="The file is made in your tab, so your mockups do not depend on a placeholder website staying online."
         dropZone={
           <div>
@@ -160,7 +160,7 @@ export function PlaceholderImageTool() {
               <option value="jpg">JPG</option>
               <option value="svg">SVG</option>
             </select>
-            <p style={noteStyle}>{t({ bn: 'PNG আর JPG পিক্সেলের ছবি, ব্রাউজারেই আঁকা হয়। SVG ছোট একটি টেক্সট ফাইল, যেকোনো সাইজে তীক্ষ্ণ থাকে; এটি দেখার প্রোগ্রামের সিস্টেম ফন্ট ব্যবহার করে, তাই অক্ষরগুলো কম্পিউটার ভেদে একটু আলাদা দেখাতে পারে।', en: 'PNG and JPG are pixel images drawn in your browser. SVG is a tiny text file that stays sharp at any size; it uses the viewer\'s system font, so the lettering can look slightly different between computers.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'PNG আর JPG পিক্সেলের ছবি, ব্রাউজারেই আঁকা হয়। SVG ছোট একটি টেক্সট ফাইল, যেকোনো সাইজে তীক্ষ্ণ থাকে; এটি দেখার প্রোগ্রামের সিস্টেম ফন্ট ব্যবহার করে, তাই অক্ষরগুলো কম্পিউটার ভেদে একটু আলাদা দেখাতে পারে।', en: 'SVG is a tiny text file that stays sharp at any size; it uses the viewer\'s system font, so the lettering can look slightly different between computers.' })}</p>
           </fieldset>
         }
       >

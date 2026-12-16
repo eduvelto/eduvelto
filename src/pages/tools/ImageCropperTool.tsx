@@ -95,7 +95,6 @@ export function ImageCropperTool() {
       <div style={heroStyle}>
         <h2 id="image-cropper-title" style={heroTitleStyle}>{t({ bn: 'ছবি ক্রপার', en: 'Image Cropper' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবির অপ্রয়োজনীয় অংশ কেটে নির্দিষ্ট অংশটুকু রাখুন।', en: 'Cut away unwanted parts of an image and keep only the part you need.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'লাইভ প্রিভিউ', en: 'Live preview' })}</span>
       </div>
       <div>

@@ -50,7 +50,7 @@ export function FindAndReplaceTool() {
   }, [input, find, replace, caseSensitive, wholeWord, useRegex]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="খুঁজুন ও বদলান" titleEn="Find and Replace" descBn="লেখার মধ্যে নির্দিষ্ট শব্দ খুঁজে অন্য শব্দ দিয়ে বদলে দিন।" descEn="Find a word in a text and replace it with another word." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="খুঁজুন ও বদলান" titleEn="Find and Replace" descBn="লেখার মধ্যে নির্দিষ্ট শব্দ খুঁজে অন্য শব্দ দিয়ে বদলে দিন।" descEn="Find a word in a text and replace it with another word." />
       <div>
         <label style={labelStyle} htmlFor="fr-input">{t({ bn: 'আপনার লেখা', en: 'Your text' })}</label>
         <textarea id="fr-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন…', en: 'Type here…' })} />

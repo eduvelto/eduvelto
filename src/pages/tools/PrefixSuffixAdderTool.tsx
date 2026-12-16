@@ -16,7 +16,7 @@ export function PrefixSuffixAdderTool() {
   const clearAll = () => { setInput(''); setPrefix(''); setSuffix(''); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="প্রিফিক্স ও সাফিক্স যোগকারী" titleEn="Prefix & Suffix Adder" descBn="তালিকার প্রতিটি লাইনের শুরুতে ও শেষে শব্দ বা চিহ্ন যোগ করুন।" descEn="Add a word or symbol to the start and end of every line in a list." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="প্রিফিক্স ও সাফিক্স যোগকারী" titleEn="Prefix & Suffix Adder" descBn="তালিকার প্রতিটি লাইনের শুরুতে ও শেষে শব্দ বা চিহ্ন যোগ করুন।" descEn="Add a word or symbol to the start and end of every line in a list." />
       <div>
         <label style={labelStyle} htmlFor="ps-input">{t({ bn: 'তালিকা (প্রতি লাইনে একটি)', en: 'List (one item per line)' })}</label>
         <textarea id="ps-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={'apple\nbanana\nmango'} />

@@ -110,7 +110,6 @@ export function ImageFilterTool() {
       <div style={heroStyle}>
         <h2 id="image-filter-title" style={heroTitleStyle}>{t({ bn: 'ছবির ফিল্টার', en: 'Image Filter' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবিতে সাদা-কালো, ঝাপসা ও অন্যান্য ফিল্টার বসিয়ে নতুন রূপ দিন।', en: 'Apply black-and-white, blur and other filters to give an image a new look.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'লাইভ প্রিভিউ', en: 'Live preview' })}</span>
       </div>
       <div>

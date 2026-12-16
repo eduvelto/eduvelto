@@ -4,7 +4,7 @@
 const table: Record<string, string> = {
     // CGPA calculator — all universities (15 Dec 2026)
     "CGPA Calculator — All Universities": "حاسبة CGPA — جميع الجامعات",
-    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit. Everything is computed on your device.": "اختر جامعتك أولاً — سيستخدم الحساب مقياس الدرجات الخاص بتلك الجامعة. ثم أدخل درجة كل مقرر وعدد ساعاته المعتمدة. يتم كل الحساب على جهازك.",
+    "First choose your university — the calculation uses that university's grading scale. Then enter each course grade and credit.": "اختر جامعتك أولاً — سيستخدم الحساب مقياس الدرجات الخاص بتلك الجامعة. ثم أدخل درجة كل مقرر وعدد ساعاته المعتمدة.",
     "Choose university": "اختر الجامعة",
     "Grading scale: ": "مقياس الدرجات: ",
     " — check it against the scale on your transcript.": " — قارنه بالمقياس الموجود في كشف درجاتك.",
@@ -267,8 +267,6 @@ const table: Record<string, string> = {
     "Only PDF files work — choose a .pdf file.": "ملفات PDF فقط تعمل — اختر ملف ‎.pdf.",
     "Only PDF files were added; other files were skipped.": "أُضيفت ملفات PDF فقط؛ وتم تخطي الملفات الأخرى.",
     "Up to 10 MB": "حتى ١٠ MB",
-    "✓ Nothing is uploaded": "✓ لا يُرفع أي شيء",
-    "✓ Processed on your device": "✓ تتم المعالجة على جهازك",
 };
 
 export default table;

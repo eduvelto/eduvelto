@@ -752,7 +752,7 @@ export function CalendarMakerTool() {
         <div style={{ ...sectionGridStyle, marginTop: 12 }}>
           <div>
             <label htmlFor="cm-logo" style={labelStyle}>
-              {t({ bn: 'লোগো (শুধু আপনার ব্রাউজারে থাকবে)', en: 'Logo (stays only in your browser)' })}
+              {t({ bn: 'লোগো', en: 'Logo' })}
             </label>
             <input id="cm-logo" type="file" accept="image/*" onChange={onLogoFile} style={inputStyle} />
             {logo ? (

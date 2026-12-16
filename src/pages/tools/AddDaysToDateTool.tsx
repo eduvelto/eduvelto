@@ -63,7 +63,7 @@ export function AddDaysToDateTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="তারিখে দিন যোগ করুন" titleEn="Add Days to a Date" descBn="কোনো তারিখের আগে বা পরে দিন, কর্মদিবস, সপ্তাহ, মাস বা বছর যোগ বা বিয়োগ করুন — সপ্তাহের দিনসহ ফল পান। ব্রাউজারেই চলে, কিছুই আপলোড হয় না।" descEn="Add or subtract days, business days, weeks, months or years from a date and get the weekday. It runs in your browser and nothing is uploaded." />
+      <ToolHero titleBn="তারিখে দিন যোগ করুন" titleEn="Add Days to a Date" descBn="কোনো তারিখের আগে বা পরে দিন, কর্মদিবস, সপ্তাহ, মাস বা বছর যোগ বা বিয়োগ করুন — সপ্তাহের দিনসহ ফল পান।" descEn="Add or subtract days, business days, weeks, months or years from a date and get the weekday." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

@@ -134,8 +134,8 @@ export function Calendar3In1Tool() {
       id="calendar-3in1-title"
       titleBn="ক্যালেন্ডার ৩-ইন-১ — ইংরেজি + বাংলা + হিজরি"
       titleEn="Calendar 3-in-1 — English + Bangla + Hijri"
-      descBn="একই মাসের ক্যালেন্ডারে ইংরেজি, বাংলা ও হিজরি তারিখ একসাথে দেখুন। সব হিসাব আপনার ব্রাউজারেই হয়, ইন্টারনেট লাগে না।"
-      descEn="See the English, Bangla and Hijri dates together in one monthly calendar. Everything is calculated in your browser — no internet needed."
+      descBn="একই মাসের ক্যালেন্ডারে ইংরেজি, বাংলা ও হিজরি তারিখ একসাথে দেখুন। ইন্টারনেট লাগে না।"
+      descEn="See the English, Bangla and Hijri dates together in one monthly calendar. — no internet needed."
     >
       <div style={navRowStyle}>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} onClick={goPrev}

@@ -21,7 +21,7 @@ export function CoinFlipDiceRollerTool() {
   };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="কয়েন ফ্লিপ ও ডাইস রোলার" titleEn="Coin Flip & Dice Roller" descBn="কয়েন ছুঁড়ুন বা ডাইস চালান — খেলার সিদ্ধান্তের জন্য।" descEn="Flip a coin or roll dice — for game decisions." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="কয়েন ফ্লিপ ও ডাইস রোলার" titleEn="Coin Flip & Dice Roller" descBn="কয়েন ছুঁড়ুন বা ডাইস চালান — খেলার সিদ্ধান্তের জন্য।" descEn="Flip a coin or roll dice — for game decisions." />
       <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 600 }}>{t({ bn: 'কয়েন ফ্লিপ', en: 'Coin flip' })}</p>
       <ButtonRow>
         <button type="button" style={primaryButtonStyle} onClick={flip}>{t({ bn: 'কয়েন ছুঁড়ুন', en: 'Flip the coin' })}</button>

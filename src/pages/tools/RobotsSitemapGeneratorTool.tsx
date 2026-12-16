@@ -53,7 +53,7 @@ export function RobotsSitemapGeneratorTool() {
   }, [parsed]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="রোবটস ও সাইটম্যাপ জেনারেটর" titleEn="Robots & Sitemap Generator" descBn="ওয়েবসাইটের robots.txt ও sitemap.xml ফাইল বানান।" descEn="Generate a robots.txt and sitemap.xml file for a website." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="রোবটস ও সাইটম্যাপ জেনারেটর" titleEn="Robots & Sitemap Generator" descBn="ওয়েবসাইটের robots.txt ও sitemap.xml ফাইল বানান।" descEn="Generate a robots.txt and sitemap.xml file for a website." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="rs-disallow">{t({ bn: 'Disallow (প্রতি লাইনে একটি পথ)', en: 'Disallow (one path per line)' })}</label>

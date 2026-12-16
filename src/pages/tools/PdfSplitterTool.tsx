@@ -220,8 +220,8 @@ export function PdfSplitterTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'পিডিএফ থেকে দরকারি পাতাগুলো আলাদা করে নতুন পিডিএফ বানান। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-          en: 'Extract the pages you need from a PDF into a new PDF. The file stays on your device and is never uploaded.',
+          bn: 'পিডিএফ থেকে দরকারি পাতাগুলো আলাদা করে নতুন পিডিএফ বানান।',
+          en: 'Extract the pages you need from a PDF into a new PDF.',
         })}
       </p>
       <div style={gridStyle}>

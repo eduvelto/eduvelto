@@ -67,10 +67,10 @@ export function HeartRateZoneTool() {
         id="hr-title"
         titleBn="হার্ট রেট জোন ক্যালকুলেটর"
         titleEn="Heart Rate Zone Calculator"
-        descBn="বয়স ও হৃদস্পন্দন দিয়ে ব্যায়ামের হার্ট রেট জোন হিসাব করুন। বিশ্রামের হৃদস্পন্দন সকালে ঘুম থেকে উঠে মাপুন। সব হিসাব আপনার ডিভাইসেই হয়।"
-        descEn="Calculate exercise heart rate zones from age and heart rate. Measure resting heart rate in the morning right after waking. Everything is computed on your device."
-        trustBn="সূত্র: Karvonen, 1957; HRmax = ২২০ − বয়স • ১০০% ব্রাউজারে"
-        trustEn="Source: Karvonen, 1957; HRmax = 220 − age • 100% in-browser"
+        descBn="বয়স ও হৃদস্পন্দন দিয়ে ব্যায়ামের হার্ট রেট জোন হিসাব করুন। বিশ্রামের হৃদস্পন্দন সকালে ঘুম থেকে উঠে মাপুন।"
+        descEn="Calculate exercise heart rate zones from age and heart rate. Measure resting heart rate in the morning right after waking."
+        trustBn="সূত্র: Karvonen, 1957; HRmax = ২২০ − বয়স"
+
       />
       <div style={gridStyle}>
         <div>

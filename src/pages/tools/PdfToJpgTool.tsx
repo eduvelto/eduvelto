@@ -174,7 +174,6 @@ export function PdfToJpgTool() {
       <div style={heroStyle}>
         <h2 id="pdf-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতাগুলোকে JPG ছবিতে রূপান্তর করুন।', en: 'Convert PDF pages into JPG images.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>PDF.js (Mozilla) • 5.4.624</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
       </div>

@@ -64,8 +64,8 @@ export function PomodoroTool() {
 
   return (
     <ToolSection id="pomodoro-title" titleBn="পোমোডোরো স্টাডি টাইমার" titleEn="Pomodoro Study Timer"
-      descBn="পড়ার সময়কে ছোট ছোট বিরতিসহ ভাগ করে মনোযোগ ধরে রাখুন। সব কাজ আপনার ডিভাইসেই হয়।"
-      descEn="Split study time into focused sessions with short breaks. Everything happens on your device.">
+      descBn="পড়ার সময়কে ছোট ছোট বিরতিসহ ভাগ করে মনোযোগ ধরে রাখুন।"
+      descEn="Split study time into focused sessions with short breaks.">
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pom-focus">{t({ bn: 'মনোযোগ (মিনিট)', en: 'Focus (minutes)' })}</label>

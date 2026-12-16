@@ -45,7 +45,7 @@ export function CreditCardValidatorTool() {
         <label style={labelStyle} htmlFor="ccv-input">{t({ bn: 'কার্ড নম্বর (শুধু পরীক্ষার নম্বর ব্যবহার করুন)', en: 'Card number (use a test number only)' })}</label>
         <input id="ccv-input" style={shortInputStyle} inputMode="numeric" value={input} onChange={(e) => setInput(e.target.value)} placeholder="4242 4242 4242 4242" autoComplete="off" />
       </div>
-      <p style={noteStyle}>{t({ bn: 'সতর্কতা: আসল কার্ড নম্বর কখনো এখানে লিখবেন না। নম্বরটি আপনার ডিভাইস ছাড়া কোথাও পাঠানো হয় না, তবুও শুধু পরীক্ষার নম্বর ব্যবহার করুন — যেমন 4242 4242 4242 4242।', en: 'Warning: never enter a real card number here. The number never leaves your device, but use a test number only — for example 4242 4242 4242 4242.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'সতর্কতা: আসল কার্ড নম্বর কখনো এখানে লিখবেন না। তবুও শুধু পরীক্ষার নম্বর ব্যবহার করুন — যেমন 4242 4242 4242 4242।', en: 'Warning: never enter a real card number here. but use a test number only — for example 4242 4242 4242 4242.' })}</p>
       {result.error ? <div style={errorStyle} role="alert">{result.error}</div> : null}
       {result.data ? (
         <>

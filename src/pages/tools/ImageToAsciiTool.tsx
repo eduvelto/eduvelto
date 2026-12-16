@@ -174,8 +174,8 @@ export function ImageToAsciiTool() {
             inputId="ascii-image-file"
             labelBn="ছবিটি এখানে ছাড়ুন"
             labelEn="Drop your image here"
-            hintBn="যেকোনো ছবি চলবে, সর্বোচ্চ ১০ MB। বেশি কনট্রাস্টের ছবি ও সাধারণ আকার সবচেয়ে পরিষ্কার ফল দেয়। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-            hintEn="Any image up to 10 MB. High-contrast pictures and simple shapes give the clearest results. Photos stay on your device; nothing is uploaded."
+            hintBn="যেকোনো ছবি চলবে, সর্বোচ্চ ১০ MB। বেশি কনট্রাস্টের ছবি ও সাধারণ আকার সবচেয়ে পরিষ্কার ফল দেয়।"
+            hintEn="Any image up to 10 MB. High-contrast pictures and simple shapes give the clearest results."
             accept="image/*"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={

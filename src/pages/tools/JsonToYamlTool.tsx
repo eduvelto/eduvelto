@@ -71,8 +71,8 @@ export function JsonToYamlTool() {
         runLabelEn="Convert to YAML"
         busyLabelBn="বদলানো হচ্ছে…"
         busyLabelEn="Converting…"
-        noteBn="YAML লেখার সঙ্গে সঙ্গে আপডেট হয়; JSON-এ ভুল থাকলে বার্তা দেখানো হয়। কনফিগের গোপন তথ্য ব্রাউজারেই থাকে।"
-        noteEn="The YAML updates as you type; errors in the JSON are shown. Secrets in config files stay in your browser."
+        noteBn="YAML লেখার সঙ্গে সঙ্গে আপডেট হয়; JSON-এ ভুল থাকলে বার্তা দেখানো হয়।"
+        noteEn="The YAML updates as you type; errors in the JSON are shown."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="json-input">

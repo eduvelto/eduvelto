@@ -105,8 +105,8 @@ export function ApplicationLetterWriterTool() {
 
   return (
     <ToolSection id="application-letter-writer-title" titleBn="আবেদনপত্র লেখক" titleEn="Application Letter Writer"
-      descBn="ফরমটি পূরণ করুন — টুলটি আপনার জন্য একটি আনুষ্ঠানিক আবেদনপত্র সাজিয়ে দেবে। সবকিছু আপনার ব্রাউজারেই হয়, কিছুই আপলোড হয় না।"
-      descEn="Fill in the form — the tool assembles a formal application letter for you. Everything happens in your browser; nothing is uploaded.">
+      descBn="ফরমটি পূরণ করুন — টুলটি আপনার জন্য একটি আনুষ্ঠানিক আবেদনপত্র সাজিয়ে দেবে।"
+      descEn="Fill in the form — the tool assembles a formal application letter for you.">
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 4 }}>
         <span style={labelStyle}>{t({ bn: 'চিঠির ভাষা', en: 'Letter language' })}</span>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 40 }}

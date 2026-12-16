@@ -16,7 +16,7 @@ export function MorseCodeConverterTool() {
   const loadExample = () => setInput(mode === 'encode' ? 'SOS' : '... --- ...');
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="মোর্স কোড কনভার্টার" titleEn="Morse Code Converter" descBn="লেখা থেকে মোর্স কোডে, আবার মোর্স কোড থেকে লেখায় — দুই দিকেই বদলান।" descEn="Convert text to Morse code and Morse code back to text — both directions." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="মোর্স কোড কনভার্টার" titleEn="Morse Code Converter" descBn="লেখা থেকে মোর্স কোডে, আবার মোর্স কোড থেকে লেখায় — দুই দিকেই বদলান।" descEn="Convert text to Morse code and Morse code back to text — both directions." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={mode === 'encode' ? activeButtonStyle : buttonStyle} onClick={() => setMode('encode')}>{t({ bn: 'লেখা → মোর্স', en: 'Text → Morse' })}</button>
         <button type="button" style={mode === 'decode' ? activeButtonStyle : buttonStyle} onClick={() => setMode('decode')}>{t({ bn: 'মোর্স → লেখা', en: 'Morse → Text' })}</button>

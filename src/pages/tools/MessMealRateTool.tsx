@@ -112,8 +112,7 @@ export function MessMealRateTool() {
         titleEn="Mess Meal Rate Calculator"
         descBn="মাসের মোট বাজার খরচ, বুয়া-গ্যাসের মতো যৌথ খরচ আর প্রত্যেক সদস্যের মিল ও জমা বসালেই মিল রেট বের হবে — কে ফেরত পাবেন, কাকে আরও দিতে হবে, সব একসঙ্গে।"
         descEn="Enter the month's bazar cost, shared costs like the cook and gas, and each member's meals and deposit — get the meal rate and who gets money back or still owes."
-        trustBn="মেস ও হোস্টেলের মাসিক হিসাব • ব্রাউজারেই হিসাব"
-        trustEn="Monthly mess & hostel account • Calculated in your browser"
+
       />
       <div style={gridStyle}>
         <div>

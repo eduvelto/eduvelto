@@ -109,8 +109,8 @@ export function ImageDpiTool() {
       id="image-dpi-title"
       titleBn="ছবির DPI দেখুন ও বদলান"
       titleEn="Check & change image DPI"
-      descBn="JPG বা PNG ছবির DPI দেখুন এবং নতুন DPI বসান — শুধু ফাইলের হেডার বদলায়, ছবির পিক্সেল একটুও বদলায় না। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="See a JPG or PNG image's DPI and set a new one — only the file header changes, the pixels stay exactly the same. The file stays on your device and is never uploaded."
+      descBn="JPG বা PNG ছবির DPI দেখুন এবং নতুন DPI বসান — শুধু ফাইলের হেডার বদলায়, ছবির পিক্সেল একটুও বদলায় না।"
+      descEn="See a JPG or PNG image's DPI and set a new one — only the file header changes, the pixels stay exactly the same."
     >
       <div style={gridStyle}>
         <div>

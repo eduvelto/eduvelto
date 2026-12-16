@@ -177,8 +177,8 @@ export function FileTypeDetectorTool() {
         runLabelEn="Identify the files"
         busyLabelBn="চেনা হচ্ছে…"
         busyLabelEn="Identifying…"
-        noteBn="শুধু প্রতিটি ফাইলের শুরুটুকু পড়া হয়, ব্রাউজারেই। কিছুই কোথাও পাঠানো হয় না।"
-        noteEn="Only the start of each file is read, in your browser. Nothing is sent anywhere."
+        noteBn="শুধু প্রতিটি ফাইলের শুরুটুকু পড়া হয়"
+        noteEn="Only the start of each file is read"
         dropZone={
           <MultiFileDropZone
             inputId="file-type-files"

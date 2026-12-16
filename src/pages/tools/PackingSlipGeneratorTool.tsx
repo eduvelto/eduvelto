@@ -112,7 +112,7 @@ export function PackingSlipGeneratorTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="প্যাকিং স্লিপ জেনারেটর" titleEn="Packing Slip Generator" descBn="পার্সেলের জন্য প্যাকিং স্লিপ ছাপান — পাঠানোর ঠিকানা, অর্ডার নম্বর, পরিমাণসহ আইটেম আর প্রতিটির পাশে টিক দেওয়ার ঘর, কোনো দাম ছাড়া। ব্রাউজারেই চলে, কিছুই আপলোড হয় না।" descEn="Print a packing slip for a parcel: ship-to address, order number, items with quantities and a tick box for each, no prices. It runs entirely in your browser." />
+      <ToolHero titleBn="প্যাকিং স্লিপ জেনারেটর" titleEn="Packing Slip Generator" descBn="পার্সেলের জন্য প্যাকিং স্লিপ ছাপান — পাঠানোর ঠিকানা, অর্ডার নম্বর, পরিমাণসহ আইটেম আর প্রতিটির পাশে টিক দেওয়ার ঘর, কোনো দাম ছাড়া।" descEn="Print a packing slip for a parcel: ship-to address, order number, items with quantities and a tick box for each, no prices." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}

@@ -97,17 +97,6 @@ const heroStyle: CSSProperties = {
   color: '#fff',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  marginTop: 10,
-  padding: '5px 12px',
-  borderRadius: 999,
-  border: '1px solid rgba(255, 255, 255, 0.5)',
-  background: 'rgba(255, 255, 255, 0.14)',
-  color: '#fff',
-  fontSize: 13,
-  fontWeight: 600,
-};
 
 /** Preset chips: inactive = white bg + teal border + teal text; active = teal bg + white text. */
 const presetChipStyle: CSSProperties = {
@@ -465,13 +454,10 @@ export function BackgroundRemoverTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'স্মার্ট AI দিয়ে যেকোনো ছবির ব্যাকগ্রাউন্ড সরান — মানুষ, পণ্য বা পোষা প্রাণী। সম্পূর্ণ ফ্রি, ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-            en: 'Smart AI removes the background from any photo — people, products or pets. Completely free, the image stays on your device and is never uploaded.',
+            bn: 'স্মার্ট AI দিয়ে যেকোনো ছবির ব্যাকগ্রাউন্ড সরান — মানুষ, পণ্য বা পোষা প্রাণী। সম্পূর্ণ ফ্রি',
+            en: 'Smart AI removes the background from any photo — people, products or pets. Completely free',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }} role="tablist" aria-label={t({ bn: 'ব্যাকগ্রাউন্ড সরানোর ধরন', en: 'Removal mode' })}>
         <button
@@ -798,8 +784,8 @@ export function BackgroundRemoverTool() {
         <div style={{ marginTop: 14 }}>
           <p style={noteStyle}>
             {t({
-              bn: 'ছবি বাছলেই AI নিজে থেকে ব্যাকগ্রাউন্ড সরিয়ে দেবে। স্মার্ট মডেল (৪.৪ MB) মানুষ, পণ্য, পোষা প্রাণী — সবকিছুর জন্য; পোর্ট্রেট মডেল (২৫ MB) মানুষের চুলের কিনারা আরও নিখুঁত করে। মডেল একবারই ডাউনলোড হয়, ছবি কখনো আপলোড হয় না।',
-              en: 'Pick a photo and the AI removes its background automatically. The Smart model (4.4 MB) handles people, products and pets; the Portrait model (25 MB) cuts hair edges more finely. Models download once; your photo is never uploaded.',
+              bn: 'ছবি বাছলেই AI নিজে থেকে ব্যাকগ্রাউন্ড সরিয়ে দেবে। স্মার্ট মডেল (৪.৪ MB) মানুষ, পণ্য, পোষা প্রাণী — সবকিছুর জন্য; পোর্ট্রেট মডেল (২৫ MB) মানুষের চুলের কিনারা আরও নিখুঁত করে। মডেল একবারই ডাউনলোড হয়',
+              en: 'Pick a photo and the AI removes its background automatically. The Smart model (4.4 MB) handles people, products and pets; the Portrait model (25 MB) cuts hair edges more finely. Models download once',
             })}
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }} role="group" aria-label={t({ bn: 'AI মডেল বাছুন', en: 'Choose AI model' })}>

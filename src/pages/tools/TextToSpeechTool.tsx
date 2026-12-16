@@ -75,16 +75,6 @@ const heroDescStyle: CSSProperties = {
   margin: '0 0 12px',
 };
 
-const trustChipStyle: CSSProperties = {
-  display: 'inline-block',
-  fontSize: 12,
-  fontWeight: 600,
-  color: '#ffffff',
-  background: 'rgba(255, 255, 255, 0.14)',
-  border: '1px solid rgba(255, 255, 255, 0.45)',
-  borderRadius: 999,
-  padding: '4px 10px',
-};
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -253,13 +243,10 @@ export function TextToSpeechTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'লেখা টাইপ করুন, ভয়েস বেছে নিন, শুনুন। শব্দ আপনার ব্রাউজারেই তৈরি হয় — কিছুই ইন্টারনেটে পাঠানো হয় না।',
-            en: 'Type text, pick a voice, and listen. Speech is made in your browser — nothing is sent to the internet.',
+            bn: 'লেখা টাইপ করুন, ভয়েস বেছে নিন, শুনুন। — কিছুই ইন্টারনেটে পাঠানো হয় না।',
+            en: 'Type text, pick a voice, and listen. — nothing is sent to the internet.',
           })}
         </p>
-        <span style={trustChipStyle}>
-          {t({ bn: '১০০% ব্রাউজারে • কোনো আপলোড নয়', en: '100% in-browser • nothing uploaded' })}
-        </span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="tts-text">

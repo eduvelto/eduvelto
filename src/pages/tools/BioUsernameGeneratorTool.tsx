@@ -14,7 +14,7 @@ export function BioUsernameGeneratorTool() {
   const bios = useMemo(() => generateBioIdeas(keyword), [keyword]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="বায়ো ও ইউজারনেম জেনারেটর" titleEn="Bio & Username Generator" descBn="কীওয়ার্ড দিলে সোশ্যাল মিডিয়ার বায়ো ও ইউজারনেমের আইডিয়া বানিয়ে দেয়।" descEn="Give a keyword to get social-media bio and username ideas." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="বায়ো ও ইউজারনেম জেনারেটর" titleEn="Bio & Username Generator" descBn="কীওয়ার্ড দিলে সোশ্যাল মিডিয়ার বায়ো ও ইউজারনেমের আইডিয়া বানিয়ে দেয়।" descEn="Give a keyword to get social-media bio and username ideas." />
       <div>
         <label style={labelStyle} htmlFor="bio-keyword">{t({ bn: 'কীওয়ার্ড (ইংরেজি)', en: 'Keyword (English)' })}</label>
         <input id="bio-keyword" style={shortInputStyle} value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="photography" />

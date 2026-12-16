@@ -162,8 +162,8 @@ export function BankEmiDpsFdrTool() {
         titleEn="Bank EMI, DPS & FDR Calculator"
         descBn="ব্যাংকের EMI, DPS ও FDR — তিনটি হিসাব এক জায়গায়। হারগুলো উদাহরণ মান মাত্র; নিজের ব্যাংকের বর্তমান হার বসিয়ে নিন। সব হিসাব আনুমানিক।"
         descEn="Bank EMI, DPS and FDR — three calculations in one place. The rates are example values only; enter your bank's current rate. All figures are estimates."
-        trustBn="১০০% ব্রাউজারে • কোনো আপলোড নয়"
-        trustEn="100% in-browser • nothing uploaded"
+
+
       />
       <div style={presetRowStyle} role="group" aria-label={t({ bn: 'হিসাবের ধরন', en: 'Calculation type' })}>
         {(['emi', 'dps', 'fdr'] as BankMode[]).map((m) => (

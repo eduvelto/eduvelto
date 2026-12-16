@@ -247,8 +247,8 @@ export function ImageResizerTool() {
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({
-          bn: 'ছবির প্রস্থ ও উচ্চতা বদলান — চাকরির আবেদনের ছবি ও স্বাক্ষরের মাপ আগে থেকে দেওয়া আছে। ছবি আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।',
-          en: 'Change an image’s width and height — job-application photo and signature sizes are preset. The image stays on your device and is never uploaded.',
+          bn: 'ছবির প্রস্থ ও উচ্চতা বদলান — চাকরির আবেদনের ছবি ও স্বাক্ষরের মাপ আগে থেকে দেওয়া আছে।',
+          en: 'Change an image’s width and height — job-application photo and signature sizes are preset.',
         })}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>

@@ -106,7 +106,6 @@ export function ImageColorPickerTool() {
       <div style={heroStyle}>
         <h2 id="image-color-picker-title" style={heroTitleStyle}>{t({ bn: 'ছবির রং বাছাই', en: 'Image Color Picker' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'ছবির যেকোনো জায়গার রং বেছে তার HEX ও RGB মান দেখুন।', en: 'Pick any colour from an image and see its HEX and RGB values.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '✓ আপনার ডিভাইসেই প্রক্রিয়া হয়', en: '✓ Processed on your device' })}</span>
         <span style={trustChipStyle}>{t({ bn: 'ছবিতে ক্লিক করে বাছুন', en: 'Click the image to pick' })}</span>
       </div>
       <div>

@@ -197,8 +197,8 @@ export function AiPromptBuilderTool() {
       descEn="A structured way to write a good prompt — fill in the role, task, context and format, and the tool assembles a clean prompt.">
       <p style={noteStyle}>
         {t({
-          bn: 'এই টুল কোনো এআই ব্যবহার করে না — এটি আপনার দেওয়া তথ্য দিয়ে প্রম্পটের ছক সাজায় মাত্র। কোনো এআই এপিআই নয়, কোনো খরচ নয়, সব কাজ আপনার ব্রাউজারেই হয়।',
-          en: 'This tool uses no AI — it only assembles a prompt from the details you provide. No AI API, no cost, everything happens in your browser.',
+          bn: 'এই টুল কোনো এআই ব্যবহার করে না — এটি আপনার দেওয়া তথ্য দিয়ে প্রম্পটের ছক সাজায় মাত্র। কোনো এআই এপিআই নয়, কোনো খরচ নয়',
+          en: 'This tool uses no AI — it only assembles a prompt from the details you provide. No AI API, no cost',
         })}
       </p>
 

@@ -438,7 +438,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'সিভি তৈরি',
     titleEn: 'Build a CV & Cover Letter — Free Tool | Eduvelto',
     descriptionEn:
-      'Fill in a form and create a printable CV and cover letter — completely free; your information never leaves your browser and is not stored anywhere. Eduvelto.',
+      'Fill in a form and create a printable CV and cover letter — completely free; Eduvelto.',
     crumbEn: 'Build a CV',
   },
   '/opportunities/interview-prep': {
@@ -520,7 +520,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'সিভি লেখা',
     titleEn: 'Writing a CV — Job CV Guide | Eduvelto',
     descriptionEn:
-      'Guide to writing a job CV — what to write, what not to write, and a sample structure. General guidance; your information never leaves your browser. Eduvelto.',
+      'Guide to writing a job CV — what to write, what not to write, and a sample structure. General guidance; Eduvelto.',
     crumbEn: 'Writing a CV',
   },
   // Phase 3 (29 Nov 2026): Job mock + bundle pages — real pages with
@@ -1424,11 +1424,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/tools': {
     title: 'ফ্রি টুলস — PDF, ছবি, হিসাব ও পড়াশোনা | Eduvelto',
     description:
-      `ফ্রি টুল — PDF, ছবি, হিসাব, স্বাস্থ্য, পড়াশোনা ও চাকরির প্রস্তুতি। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না। Eduvelto।`,
+      `ফ্রি টুল — PDF, ছবি, হিসাব, স্বাস্থ্য, পড়াশোনা ও চাকরির প্রস্তুতি। Eduvelto।`,
     crumb: 'টুলস',
     titleEn: 'Free Tools — PDF, Images, Calculators & Study | Eduvelto',
     descriptionEn:
-      `Free tools — PDF, images, calculators, health, study and job preparation. Everything runs in your browser; files are never uploaded. Eduvelto.`,
+      `Free tools — PDF, images, calculators, health, study and job preparation.; Eduvelto.`,
     crumbEn: 'Tools',
   },
   '/tools/math-calculators': {
@@ -1454,7 +1454,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/life/budget': {
     title: 'বাজেট প্ল্যানার — আয়-ব্যয়ের হিসাব | Eduvelto',
     description:
-      'মাসিক আয়-ব্যয়ের হিসাব রাখুন — বাসা ভাড়া, খাবার, যাতায়াত, পড়াশোনা ও স্বাস্থ্য খরচের হিসাব, সঞ্চয়ের লক্ষ্য। আপনার তথ্য শুধু আপনার ডিভাইসেই থাকে। Eduvelto।',
+      'মাসিক আয়-ব্যয়ের হিসাব রাখুন — বাসা ভাড়া, খাবার, যাতায়াত, পড়াশোনা ও স্বাস্থ্য খরচের হিসাব, সঞ্চয়ের লক্ষ্য। Eduvelto।',
     crumb: 'বাজেট প্ল্যানার',
     titleEn: 'Budget Planner — Income & Expense Tracking | Eduvelto',
     descriptionEn:
@@ -1484,7 +1484,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/life/planner': {
     title: 'দৈনিক প্ল্যানার — পড়াশোনা ও কাজের পরিকল্পনা | Eduvelto',
     description:
-      'দিনের কাজ সাজান — পড়াশোনা, কাজ ও ব্যক্তিগত কাজের তালিকা, আজকের কাজ ও আগামী কাজ। আপনার তালিকা শুধু আপনার ডিভাইসেই থাকে। Eduvelto।',
+      'দিনের কাজ সাজান — পড়াশোনা, কাজ ও ব্যক্তিগত কাজের তালিকা, আজকের কাজ ও আগামী কাজ। Eduvelto।',
     crumb: 'দৈনিক প্ল্যানার',
     titleEn: 'Daily Planner — Study & Work Planning | Eduvelto',
     descriptionEn:
@@ -1494,11 +1494,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/life/pdf-tools': {
     title: 'PDF টুলস — টেক্সট থেকে PDF ও PDF মার্জ | Eduvelto',
     description:
-      'ব্রাউজারেই PDF তৈরি করুন — লেখা থেকে PDF, একাধিক PDF একসাথে মার্জ করুন। আপনার ফাইল ডিভাইস ছাড়ে না। Eduvelto।',
+      'লেখা থেকে PDF, একাধিক PDF একসাথে মার্জ করুন। Eduvelto।',
     crumb: 'PDF টুলস',
     titleEn: 'PDF Tools — Text to PDF & PDF Merge | Eduvelto',
     descriptionEn:
-      'Create PDFs in your browser — from text to PDF, and merge several PDFs into one. Your files never leave your device. Eduvelto.',
+      'Create PDFs — from text to PDF, and merge several PDFs into one. Eduvelto.',
     crumbEn: 'PDF Tools',
   },
   '/life/health': {

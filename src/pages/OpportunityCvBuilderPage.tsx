@@ -461,7 +461,7 @@ export default function OpportunityCvBuilderPage() {
         </p>
         <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
           <strong>{t({ bn: 'আমার তথ্য কি সংরক্ষণ হয়?', en: 'Is my information saved?' })}</strong>{' '}
-          {t({ bn: 'না, কিছুই সংরক্ষণ হয় না — সবকিছু আপনার ব্রাউজারেই থাকে।', en: 'No, nothing is saved — everything stays in your browser.' })}
+          {t({ bn: 'না, কিছুই সংরক্ষণ হয় না', en: 'No, nothing is saved' })}
         </p>
       </section>
       <p style={{ marginTop: 16 }}>

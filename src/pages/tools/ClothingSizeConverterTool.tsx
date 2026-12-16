@@ -39,7 +39,7 @@ export function ClothingSizeConverterTool() {
   const loadExample = () => { setGender('men'); setFrom('label'); setSize('M'); };
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পোশাকের সাইজ কনভার্টার" titleEn="Clothing Size Converter" descBn="XS–XXL লেটার সাইজ ও US/UK/EU নম্বর সাইজের মধ্যে বদলান।" descEn="Convert between XS–XXL letter sizes and US/UK/EU number sizes." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="পোশাকের সাইজ কনভার্টার" titleEn="Clothing Size Converter" descBn="XS–XXL লেটার সাইজ ও US/UK/EU নম্বর সাইজের মধ্যে বদলান।" descEn="Convert between XS–XXL letter sizes and US/UK/EU number sizes." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={gender === 'men' ? activeButtonStyle : buttonStyle} onClick={() => pickGender('men')}>{t({ bn: 'পুরুষ', en: "Men's" })}</button>
         <button type="button" style={gender === 'women' ? activeButtonStyle : buttonStyle} onClick={() => pickGender('women')}>{t({ bn: 'নারী', en: "Women's" })}</button>

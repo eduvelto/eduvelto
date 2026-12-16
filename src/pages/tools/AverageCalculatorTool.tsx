@@ -21,7 +21,7 @@ export function AverageCalculatorTool() {
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="গড় (গাণিতিক গড়) ক্যালকুলেটর" titleEn="Average (Mean) Calculator" descBn="কয়েকটি সংখ্যার গড় বের করুন — কমা, স্পেস বা নতুন লাইনে সংখ্যাগুলো লিখুন।" descEn="Find the mean of a list of numbers — separate them with commas, spaces or new lines." chipBn="১০০% ব্রাউজারেই — কিছু আপলোড হয় না" chipEn="100% in-browser — nothing is uploaded" />
+      <ToolHero titleBn="গড় (গাণিতিক গড়) ক্যালকুলেটর" titleEn="Average (Mean) Calculator" descBn="কয়েকটি সংখ্যার গড় বের করুন — কমা, স্পেস বা নতুন লাইনে সংখ্যাগুলো লিখুন।" descEn="Find the mean of a list of numbers — separate them with commas, spaces or new lines." />
       <div>
         <label style={labelStyle} htmlFor="avg-list">{t({ bn: 'সংখ্যাগুলো', en: 'Numbers' })}</label>
         <textarea id="avg-list" style={inputStyle} value={list} onChange={(e) => setList(e.target.value)} placeholder="10, 20, 30, 40, 50" />

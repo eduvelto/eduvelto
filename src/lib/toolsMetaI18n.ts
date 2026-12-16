@@ -53,7 +53,7 @@ export const TOOL_META_I18N: Record<string, Partial<Record<PhasedLang, Localised
     ar: { title: 'دمج PDF', description: 'ادمج عدة ملفات PDF في ملف PDF واحد. تتم معالجة الملفات في متصفحك ولا تُرفع أبداً.', crumb: 'دمج PDF' },
     es: { title: 'Unir PDF', description: 'Combina varios archivos PDF en un solo PDF. Los archivos se procesan en tu navegador y nunca se suben.', crumb: 'Unir PDF' },
     pt: { title: 'Unir PDF', description: 'Combine vários arquivos PDF em um só PDF. Os arquivos são processados no seu navegador e nunca são enviados.', crumb: 'Unir PDF' },
-    fr: { title: 'Fusionner des PDF', description: 'Combinez plusieurs fichiers PDF en un seul PDF. Les fichiers sont traités dans votre navigateur et ne sont jamais envoyés.', crumb: 'Fusionner des PDF' },
+    fr: { title: 'Fusionner des PDF', description: 'Combinez plusieurs fichiers PDF en un seul PDF.', crumb: 'Fusionner des PDF' },
     id: { title: 'Gabung PDF', description: 'Gabungkan beberapa file PDF menjadi satu PDF. File diproses di browser Anda dan tidak pernah diunggah.', crumb: 'Gabung PDF' },
   },
   'pdf-splitter': {
@@ -281,7 +281,7 @@ export const ROUTE_SEO_I18N: Record<string, Partial<Record<PhasedLang, Localised
     ar: { title: 'أدوات مجانية — PDF والصور والآلات الحاسبة والدراسة | Eduvelto', description: '141 أداة مجانية — PDF والصور والآلات الحاسبة والصحة والدراسة والتحضير للوظائف. كل شيء يعمل في متصفحك؛ ولا تُرفع الملفات أبداً. Eduvelto.', crumb: 'الأدوات' },
     es: { title: 'Herramientas gratis — PDF, imágenes, calculadoras y estudio | Eduvelto', description: 'Herramientas gratis — PDF, imágenes, calculadoras, salud, estudio y preparación para el empleo. Todo funciona en tu navegador; los archivos nunca se suben. Eduvelto.', crumb: 'Herramientas' },
     pt: { title: 'Ferramentas grátis — PDF, imagens, calculadoras e estudo | Eduvelto', description: '141 ferramentas grátis — PDF, imagens, calculadoras, saúde, estudo e preparação para emprego. Tudo funciona no seu navegador; os arquivos nunca são enviados. Eduvelto.', crumb: 'Ferramentas' },
-    fr: { title: 'Outils gratuits — PDF, images, calculatrices et études | Eduvelto', description: '141 outils gratuits — PDF, images, calculatrices, santé, études et préparation à l’emploi. Tout fonctionne dans votre navigateur ; les fichiers ne sont jamais envoyés. Eduvelto.', crumb: 'Outils' },
+    fr: { title: 'Outils gratuits — PDF, images, calculatrices et études | Eduvelto', description: '141 outils gratuits — PDF, images, calculatrices, santé, études et préparation à l’emploi. Tout fonctionne dans votre navigateur; Eduvelto.', crumb: 'Outils' },
     id: { title: 'Alat Gratis — PDF, Gambar, Kalkulator & Belajar | Eduvelto', description: '141 alat gratis — PDF, gambar, kalkulator, kesehatan, belajar, dan persiapan kerja. Semuanya berjalan di browser Anda; file tidak pernah diunggah. Eduvelto.', crumb: 'Alat' },
   },
   '/free-quiz': {

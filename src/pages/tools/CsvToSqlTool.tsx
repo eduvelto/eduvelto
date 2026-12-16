@@ -76,8 +76,8 @@ export function CsvToSqlTool() {
         runLabelEn="Generate SQL"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Generating…"
-        noteBn="প্রথম সারিতেই কলামের নাম থাকতে হবে। ডেটা এই ট্যাবেই SQL-এ বদলানো হয়।"
-        noteEn="The first row must be the column names. Your data is turned into SQL in this tab."
+        noteBn="প্রথম সারিতেই কলামের নাম থাকতে হবে।"
+        noteEn="The first row must be the column names."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="csv-input">

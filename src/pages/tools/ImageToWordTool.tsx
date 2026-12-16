@@ -90,8 +90,8 @@ export function ImageToWordTool() {
       id="image-to-word-title"
       titleBn="ছবি থেকে Word"
       titleEn="Image to Word"
-      descBn="এক বা একাধিক ছবি দিয়ে Word (.docx) ফাইল বানান — প্রতিটি ছবি আলাদা পাতায় থাকবে। ফাইল আপনার ডিভাইসেই থাকে, কোথাও আপলোড হয় না।"
-      descEn="Make a Word (.docx) file from one or more images — each image on its own page. Files stay on your device and are never uploaded."
+      descBn="এক বা একাধিক ছবি দিয়ে Word (.docx) ফাইল বানান — প্রতিটি ছবি আলাদা পাতায় থাকবে।"
+      descEn="Make a Word (.docx) file from one or more images — each image on its own page."
     >
       <div style={gridStyle}>
         <div>
