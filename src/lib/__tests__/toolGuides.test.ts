@@ -56,7 +56,7 @@ function guideWords(content: {
 }
 
 describe('TOOL_GUIDE_SECTIONS (top 20)', () => {
-  it('still covers the 20 chosen slugs — and 304 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259; 1 Dec 2026: bangla-date-converter gained its structured guide, 259 -> 260; 12 Dec 2026: resize-signature + cgpa-calculator + land-tax-calculator priority guides, 260 -> 263)', () => {
+  it('still covers the 20 chosen slugs — and 312 structured guides in total (27 Nov 2026: J guides + A-tools + PDF to Word + 25 Math + 12 prose conversions + 23 Text + 20 Converters + 15 Finance/Health + 10 Main tables; 28 Nov 2026: the 2 owner-approved duplicate tools, pdf-page-extractor and jpg-to-pdf, were removed with their guides, 261 -> 259; 1 Dec 2026: bangla-date-converter gained its structured guide, 259 -> 260; 12 Dec 2026: resize-signature + cgpa-calculator + land-tax-calculator priority guides, 260 -> 263)', () => {
     for (const slug of EXPECTED_GUIDE_SLUGS) {
       expect(TOOL_GUIDE_SECTIONS, slug).toHaveProperty(slug);
     }
@@ -72,7 +72,7 @@ describe('TOOL_GUIDE_SECTIONS (top 20)', () => {
     // The 12 prose entries remain as a fallback; their structured versions
     // now take precedence. (All held guides are now merged — the Main
     // tables 10 landed with this batch.)
-    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(304); // 15 Dec 2026: +8 deepen batch (percentage, VAT, currency, IELTS, marks %, electricity unit, festival bonus, OCR), then +8 more (length, weight, temperature, speed, land area, words-to-number, final grade, exam marks needed); 16 Dec 2026: +8 deepen batch 3 (salary net pay, overtime pay, hourly to salary, work hours, future value, present value, CAGR, rule of 72); 16 Dec 2026: +8 deepen batch 4 (gratuity, provident fund, loan eligibility, salary increment, emergency fund, savings rate, net worth, debt-to-income); 16 Dec 2026: +8 deepen batch 5 (fixed deposit, recurring deposit, sanchayapatra, home loan EMI, SIP, loan prepayment, pension, salary breakdown)
+    expect(Object.keys(TOOL_GUIDE_SECTIONS)).toHaveLength(312); // 15 Dec 2026: +8 deepen batch (percentage, VAT, currency, IELTS, marks %, electricity unit, festival bonus, OCR), then +8 more (length, weight, temperature, speed, land area, words-to-number, final grade, exam marks needed); 16 Dec 2026: +8 deepen batch 3 (salary net pay, overtime pay, hourly to salary, work hours, future value, present value, CAGR, rule of 72); 16 Dec 2026: +8 deepen batch 4 (gratuity, provident fund, loan eligibility, salary increment, emergency fund, savings rate, net worth, debt-to-income); 16 Dec 2026: +8 deepen batch 5 (fixed deposit, recurring deposit, sanchayapatra, home loan EMI, SIP, loan prepayment, pension, salary breakdown); 16 Dec 2026: +8 deepen batch 6 (admission score, currency remittance, freelancer hourly rate, loan EMI comparison, gas bill, e-passport fee, gold value, CGPA target)
   });
 
   it.each([...EXPECTED_GUIDE_SLUGS])('has a complete structured guide for %s', (slug) => {
