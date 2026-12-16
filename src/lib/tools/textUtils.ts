@@ -5,7 +5,10 @@
  */
 
 export interface TextCounts {
+  /** Unicode code points (disclosed in the counter UIs). */
   characters: number;
+  /** Visible letters (grapheme clusters) — আমি = 2, ক্ষ = 1. */
+  graphemes: number;
   charactersNoSpaces: number;
   words: number;
   sentences: number;
@@ -17,17 +20,44 @@ export interface TextCounts {
   readingSeconds: number;
 }
 
+function countGraphemes(text: string): number {
+  const Segmenter = (Intl as unknown as {
+    Segmenter?: new (locale: string, opts: { granularity: string }) => {
+      segment: (t: string) => Iterable<unknown>;
+    };
+  }).Segmenter;
+  if (Segmenter) {
+    let n = 0;
+    for (const _seg of new Segmenter('bn', { granularity: 'grapheme' }).segment(text)) n += 1;
+    return n;
+  }
+  return [...text].length;
+}
+
 export function countText(text: string): TextCounts {
   const characters = [...text].length;
+  const graphemes = countGraphemes(text);
   const charactersNoSpaces = [...text.replace(/\s/g, '')].length;
   const trimmed = text.trim();
-  const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
-  const sentences = trimmed === '' ? 0 : trimmed.split(/[.!?।]+/).filter((s) => s.trim() !== '').length;
+  // A word must contain a letter or digit — "— — —" is not 3 words.
+  const words =
+    trimmed === ''
+      ? 0
+      : trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  // Protect decimal points (3.14) so they do not split sentences.
+  const protectedText = trimmed.replace(/(\d)\.(\d)/g, '$1\u0000$2');
+  const sentences =
+    trimmed === ''
+      ? 0
+      : protectedText
+          .split(/[.!?।]+/)
+          .filter((s) => /[\p{L}\p{N}]/u.test(s)).length;
   const paragraphs = trimmed === '' ? 0 : trimmed.split(/\n\s*\n/).filter((p) => p.trim() !== '').length;
   const lines = text === '' ? 0 : text.split('\n').length;
   const readingMinutes = words / 200;
   return {
     characters,
+    graphemes,
     charactersNoSpaces,
     words,
     sentences,
@@ -35,6 +65,55 @@ export function countText(text: string): TextCounts {
     lines,
     readingMinutes,
     readingSeconds: Math.round(readingMinutes * 60),
+  };
+}
+
+
+/* ------------------------------------------------------------ SMS segments */
+
+// GSM 03.38 basic character set (1 septet each) + extension set
+// (2 septets each: escape + char). Any character outside these forces
+// the whole message to UCS-2: 70 chars in one segment, 67 per
+// concatenated segment (vs GSM-7 160 / 153). Bangla always = UCS-2.
+const GSM7_BASIC = new Set(
+  '@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà',
+);
+const GSM7_EXT = new Set('^{}\\\[~]|€\f');
+
+export interface SmsInfo {
+  encoding: 'GSM-7' | 'UCS-2';
+  /** Septets (GSM-7) or UTF-16 code units (UCS-2). */
+  units: number;
+  segments: number;
+  /** Capacity of one segment at the current segment count. */
+  perSegment: number;
+  /** Units still free before another segment is needed. */
+  remaining: number;
+}
+
+export function smsInfo(text: string): SmsInfo {
+  let units = 0;
+  let gsm = true;
+  for (const ch of text) {
+    if (GSM7_BASIC.has(ch)) units += 1;
+    else if (GSM7_EXT.has(ch)) units += 2;
+    else {
+      gsm = false;
+      break;
+    }
+  }
+  if (!gsm) units = text.length; // UTF-16 code units
+  const single = gsm ? 160 : 70;
+  const multi = gsm ? 153 : 67;
+  const segments = units === 0 ? 0 : units <= single ? 1 : Math.ceil(units / multi);
+  const perSegment = segments <= 1 ? single : multi;
+  const capacity = segments === 0 ? single : segments * perSegment;
+  return {
+    encoding: gsm ? 'GSM-7' : 'UCS-2',
+    units,
+    segments,
+    perSegment,
+    remaining: capacity - units,
   };
 }
 
@@ -56,13 +135,17 @@ export function convertCase(text: string, mode: CaseMode): string {
     case 'lower':
       return text.toLowerCase();
     case 'title':
-      return text.toLowerCase().replace(/\b[\p{L}\p{N}]/gu, (c) => c.toUpperCase());
+      // Unicode-aware word start; never capitalise after an apostrophe
+      // (don't -> Don't, not Don'T) and handle accented letters (élan).
+      return text
+        .toLowerCase()
+        .replace(/(?<![\p{L}\p{N}'’])[\p{L}]/gu, (c) => c.toUpperCase());
     case 'sentence': {
       const lower = text.toLowerCase();
       return lower.replace(/(^\s*[\p{L}])|([.!?।]\s+[\p{L}])/gu, (c) => c.toUpperCase());
     }
     case 'capitalized':
-      return text.replace(/\b[\p{L}]/gu, (c) => c.toUpperCase());
+      return text.replace(/(?<![\p{L}\p{N}'’])[\p{L}]/gu, (c) => c.toUpperCase());
     case 'toggle':
       return [...text].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join('');
     case 'camel':
@@ -70,11 +153,23 @@ export function convertCase(text: string, mode: CaseMode): string {
     case 'kebab': {
       const words = text
         .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-        .split(/[^A-Za-z0-9]+/)
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .split(/[^\p{L}\p{M}\p{N}]+/u)
         .filter(Boolean)
         .map((word) => word.toLowerCase());
       if (mode === 'camel') {
-        return words.map((word, i) => (i === 0 ? word : word[0].toUpperCase() + word.slice(1))).join('');
+        // Scripts without letter case (e.g. Bangla) cannot mark word
+        // boundaries by capitalising — return the words space-joined
+        // instead of silently gluing or emptying them.
+        const canCapitalise = words.slice(1).some((w) => /\p{Ll}/u.test([...w][0] ?? ''));
+        if (words.length > 1 && !canCapitalise) return words.join(' ');
+        return words
+          .map((word, i) => {
+            if (i === 0) return word;
+            const first = [...word][0] ?? '';
+            return first.toUpperCase() + word.slice(first.length);
+          })
+          .join('');
       }
       if (mode === 'snake') return words.join('_');
       return words.join('-');

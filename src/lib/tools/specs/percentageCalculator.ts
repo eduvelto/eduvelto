@@ -6,8 +6,18 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny results must not display as 0: switch to significant digits.
+  if (Math.abs(n) < 0.01) {
+    return String(Number(n.toPrecision(4)));
+  }
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
+
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
 
 export const percentageCalculatorSpec: GeneratedToolSpec = {
   slug: 'percentage-calculator',
@@ -72,6 +82,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
     }
     if (mode === 'of') {
       const result = (x / 100) * y;
+      if (!Number.isFinite(result)) return { ok: false, error: TOO_LARGE };
       return {
         ok: true,
         headline: fmt(result),
@@ -95,6 +106,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
         };
       }
       const result = (x / y) * 100;
+      if (!Number.isFinite(result)) return { ok: false, error: TOO_LARGE };
       return {
         ok: true,
         headline: `${fmt(result)}%`,
@@ -118,9 +130,13 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const result = ((y - x) / Math.abs(x)) * 100;
-    const direction = result >= 0
-      ? { bn: 'বেড়েছে', en: 'increase' }
-      : { bn: 'কমেছে', en: 'decrease' };
+    if (!Number.isFinite(result)) return { ok: false, error: TOO_LARGE };
+    const direction =
+      result === 0
+        ? { bn: 'পরিবর্তন হয়নি', en: 'no change' }
+        : result > 0
+          ? { bn: 'বেড়েছে', en: 'increase' }
+          : { bn: 'কমেছে', en: 'decrease' };
     return {
       ok: true,
       headline: `${fmt(Math.abs(result))}%`,
@@ -131,8 +147,14 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'পার্থক্য', en: 'Difference' }, value: fmt(y - x) },
       ],
       note: {
-        bn: `পরিবর্তন ${result >= 0 ? 'বৃদ্ধি' : 'হ্রাস'}: ${fmt(Math.abs(result))}%। সূত্র: ((নতুন − আগের) ÷ আগের) × 100।`,
-        en: `Change is an ${direction.en} of ${fmt(Math.abs(result))}%. Formula: ((new − old) ÷ old) × 100.`,
+        bn:
+          result === 0
+            ? 'কোনো পরিবর্তন হয়নি — দুটি মান সমান। সূত্র: ((নতুন − আগের) ÷ আগের) × 100।'
+            : `পরিবর্তন ${result > 0 ? 'বৃদ্ধি' : 'হ্রাস'}: ${fmt(Math.abs(result))}%। সূত্র: ((নতুন − আগের) ÷ আগের) × 100।`,
+        en:
+          result === 0
+            ? 'No change — both values are equal. Formula: ((new − old) ÷ old) × 100.'
+            : `Change is ${result > 0 ? 'an increase' : 'a decrease'} of ${fmt(Math.abs(result))}%. Formula: ((new − old) ÷ old) × 100.`,
       },
       copyText: `Percentage change from ${x} to ${y} = ${fmt(result)}%`,
     };

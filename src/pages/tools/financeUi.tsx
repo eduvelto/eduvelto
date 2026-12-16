@@ -10,6 +10,7 @@
 // RewardedAdButton: the Free Download path is live and the Unlock
 // path stays disabled until AdSense approval — never a fake timer.
 
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useCallback, useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -194,7 +195,7 @@ export function presetChipStyle(active: boolean): CSSProperties {
 /** Empty means "not entered yet"; a non-empty value must parse to a number. */
 export function parseAmount(raw: string): number | null {
   if (raw.trim() === '') return null;
-  const n = Number(raw);
+  const n = Number(normalizeBanglaDigits(raw));
   return Number.isFinite(n) ? n : null;
 }
 

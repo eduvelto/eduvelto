@@ -17,6 +17,8 @@
 //   - Empty means "not entered yet" (heightCm null, invalid false);
 //     non-numeric, zero, or negative input is invalid (invalid true),
 //     matching the error path the page already showed for bad cm input.
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export {
   calculateBmi,
   bmiCategory,
@@ -108,8 +110,8 @@ export function parseHeightInput(
     const feetEmpty = feet.trim() === '';
     const inchesEmpty = inches.trim() === '';
     if (feetEmpty && inchesEmpty) return { heightCm: null, invalid: false };
-    const ft = feetEmpty ? 0 : Number(feet);
-    const inch = inchesEmpty ? 0 : Number(inches);
+    const ft = feetEmpty ? 0 : Number(normalizeBanglaDigits(feet));
+    const inch = inchesEmpty ? 0 : Number(normalizeBanglaDigits(inches));
     if (!Number.isFinite(ft) || !Number.isFinite(inch)) {
       return { heightCm: null, invalid: true };
     }
@@ -119,7 +121,7 @@ export function parseHeightInput(
     return { heightCm: totalInches * CM_PER_INCH, invalid: false };
   }
   if (height.trim() === '') return { heightCm: null, invalid: false };
-  const raw = Number(height);
+  const raw = Number(normalizeBanglaDigits(height));
   if (!Number.isFinite(raw) || raw <= 0) return { heightCm: null, invalid: true };
   return { heightCm: unit === 'meter' ? raw * CM_PER_METER : raw, invalid: false };
 }

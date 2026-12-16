@@ -64,11 +64,13 @@ function validateCompoundArgs(
   if (!Number.isFinite(principal) || principal < 0) {
     throw new Error(`principal must be a finite number >= 0, got ${principal}`);
   }
-  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0) {
-    throw new Error(`annualRatePercent must be a finite number >= 0, got ${annualRatePercent}`);
+  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${annualRatePercent}`);
   }
-  if (!Number.isFinite(years) || years <= 0) {
-    throw new Error(`years must be a finite number > 0, got ${years}`);
+  // At least one monthly deposit, at most 120 years (the compound tool UI caps at 100) — beyond that the
+  // yearly table is unbounded and results overflow to Infinity.
+  if (!Number.isFinite(years) || years < 1 / 12 || years > 120) {
+    throw new Error(`years must be between 1/12 and 120, got ${years}`);
   }
   if (extra !== undefined && (!Number.isFinite(extra) || extra < 0)) {
     throw new Error(`${extraLabel ?? 'value'} must be a finite number >= 0, got ${extra}`);
@@ -103,6 +105,9 @@ export function futureValueWithContributions(input: CompoundInput): CompoundResu
     futureValue = input.principal * factor + input.monthlyContribution * ((factor - 1) / r);
   }
   const totalContributed = input.principal + input.monthlyContribution * months;
+  if (!Number.isFinite(futureValue) || !Number.isFinite(totalContributed)) {
+    throw new Error('result is too large to show exactly');
+  }
   const yearlyBalances: { year: number; balance: number }[] = [];
   const wholeYears = Math.floor(input.years);
   for (let y = 1; y <= wholeYears; y += 1) {
@@ -113,6 +118,9 @@ export function futureValueWithContributions(input: CompoundInput): CompoundResu
     } else {
       const factor = Math.pow(1 + r, n);
       balance = input.principal * factor + input.monthlyContribution * ((factor - 1) / r);
+    }
+    if (!Number.isFinite(balance)) {
+      throw new Error('result is too large to show exactly');
     }
     yearlyBalances.push({ year: y, balance: roundMoney(balance) });
   }
@@ -139,10 +147,18 @@ export function requiredMonthlyContribution(input: RequiredMonthlyInput): number
   validateCompoundArgs(input.principal, input.annualRatePercent, input.years, input.target, 'target');
   const months = Math.round(input.years * 12);
   const r = input.annualRatePercent / 100 / 12;
+  if (months < 1) {
+    throw new Error(`years must be at least 1/12, got ${input.years}`);
+  }
   if (r === 0) {
-    return roundMoney(Math.max(0, (input.target - input.principal) / months));
+    const needed0 = Math.max(0, (input.target - input.principal) / months);
+    if (!Number.isFinite(needed0)) throw new Error('result is too large to show exactly');
+    return roundMoney(needed0);
   }
   const factor = Math.pow(1 + r, months);
   const needed = ((input.target - input.principal * factor) * r) / (factor - 1);
+  if (!Number.isFinite(needed)) {
+    throw new Error('result is too large to show exactly');
+  }
   return roundMoney(Math.max(0, needed));
 }

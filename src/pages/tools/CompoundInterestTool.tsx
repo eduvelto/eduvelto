@@ -65,7 +65,8 @@ export function CompoundInterestTool() {
       (raw, i) =>
         raw.trim() !== '' && [principalV, monthlyV, rateV, yearsV, targetV][i] === null,
     ) ||
-    (yearsV !== null && yearsV <= 0);
+    (yearsV !== null && (yearsV < 1 / 12 || yearsV > 100)) ||
+    (rateV !== null && rateV > 100);
   const ready = !invalid && principalV !== null && rateV !== null && yearsV !== null && yearsV > 0;
 
   const result = useMemo(() => {
@@ -319,9 +320,9 @@ export function CompoundInterestTool() {
           </p>
           <SummaryDownload filename="compound-interest-summary.txt" text={summary} durationSeconds={15} />
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && !result) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, মেয়াদ শূন্যের বেশি হতে হবে।', en: 'Enter valid values — no value can be negative, and the term must be above zero.' })}
+          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, বার্ষিক হার সর্বোচ্চ ১০০%, মেয়াদ কমপক্ষে ১ মাস ও সর্বোচ্চ ১০০ বছর হতে হবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।', en: 'Enter valid values — no value can be negative, the annual rate can be at most 100%, and the term must be at least 1 month and at most 100 years. This message also appears when the result is too large to show exactly.' })}
         </p>
       ) : null}
     </section>
