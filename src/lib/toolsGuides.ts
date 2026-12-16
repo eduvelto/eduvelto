@@ -16838,6 +16838,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Do colours and charts survive?`, a: `No — plain values only. For styling, use your spreadsheet app's PDF export.` },
         { q: `Will Bangla text come out right?`, a: `No — this font has no Bangla letters. It suits English tables.` },
         { q: `Must the first row be a header?`, a: `Yes — without one, your first data row becomes the header.` },
+      ],
+    },
+  },
   'extract-numbers': {
     bn: {
       title: `লেখা থেকে সংখ্যা বের করুন`,
@@ -16854,7 +16857,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফোন নম্বর কি একসঙ্গে পাওয়া যায়?`, a: `না — ফাঁকা জায়গায় ভাগ করা প্রতিটি অঙ্কের দল আলাদা সংখ্যা হিসেবে আসে।` },
         { q: `সংখ্যাগুলো যোগ করে দেয় কি?`, a: `না, যোগফল দেয় না। তালিকাটি স্প্রেডশিটে বসিয়ে সেখানে যোগ করুন।` },
         { q: `ডুপ্লিকেট সরালে কোনটি থাকে?`, a: `প্রথমবার পাওয়া সংখ্যাটি থাকে, পরের একই সংখ্যাগুলো বাদ যায়।` },
-        { q: `মান অনুযায়ী সাজালে কমাওয়ালা সংখ্যার কী হয়?`, a: `হাজার বিভাজক ফেলার অপশনটিও চালু রাখুন, নইলে 1,250-এর মতো সংখ্যার ক্রম ঠিক নাও হতে পারে।` },
+        { q: `মান অনুযায়ী সাজালে কমাওয়ালা সংখ্যার কী হয়?`, a: `কমা উপেক্ষা করে মান ধরা হয়, তাই 1,250 ঠিক জায়গাতেই বসে — হাজার বিভাজক ফেলার অপশন ছাড়াই।` },
       ],
     },
     en: {
@@ -16872,7 +16875,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Are phone numbers found whole?`, a: `No — each group of digits separated by spaces comes out as its own number.` },
         { q: `Does it add the numbers up?`, a: `No, there is no total. Paste the list into a spreadsheet and add them there.` },
         { q: `When duplicates are removed, which copy stays?`, a: `The first one found stays; later copies of the same number are dropped.` },
-        { q: `What about comma numbers when sorting by value?`, a: `Also turn on drop thousands separators, or numbers like 1,250 may end up in the wrong order.` },
+        { q: `What about comma numbers when sorting by value?`, a: `Commas are ignored for the value, so 1,250 sorts into its correct place even without dropping separators.` },
       ],
     },
   },

@@ -65,7 +65,7 @@ export function extractNumbers(text: string, options?: ExtractNumbersOptions): E
   }
   if (sortByValue) {
     items = [...items].sort((a, b) => {
-      const diff = Number(a) - Number(b);
+      const diff = Number(a.replace(/,/g, '')) - Number(b.replace(/,/g, ''));
       if (diff !== 0) return diff;
       return a.localeCompare(b);
     });

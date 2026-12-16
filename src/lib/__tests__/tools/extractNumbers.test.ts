@@ -38,6 +38,7 @@ describe('extractNumbers', () => {
   it('sorts by value, not alphabetically', () => {
     expect(extractNumbers('10 and 2 and 100', { sortByValue: true }).items).toEqual(['2', '10', '100']);
     expect(extractNumbers('-5 and 3 and -10', { sortByValue: true }).items).toEqual(['-10', '-5', '3']);
+    expect(extractNumbers('1,250 and 300 and 2,000', { sortByValue: true }).items).toEqual(['300', '1,250', '2,000']);
   });
 
   it('removes duplicates when asked', () => {
