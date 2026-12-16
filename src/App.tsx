@@ -1509,6 +1509,15 @@ export default function App() {
         <Route path="news/bitac-recruitment-69-posts-2026" element={<NewsArticlePage slug="bitac-recruitment-69-posts-2026" />} />
         <Route path="news/dc-office-shariatpur-recruitment-26-posts-2026" element={<NewsArticlePage slug="dc-office-shariatpur-recruitment-26-posts-2026" />} />
         <Route path="news/bangladesh-admission-deadlines-15-december-2026" element={<NewsArticlePage slug="bangladesh-admission-deadlines-15-december-2026" />} />
+        <Route path="news/queens-university-belfast-qs-ranking-174-2026" element={<NewsArticlePage slug="queens-university-belfast-qs-ranking-174-2026" />} />
+        <Route path="news/macquarie-medibank-scholarship-deadline-18-december-2026" element={<NewsArticlePage slug="macquarie-medibank-scholarship-deadline-18-december-2026" />} />
+        <Route path="news/astar-graduate-scholarship-singapore-2027" element={<NewsArticlePage slug="astar-graduate-scholarship-singapore-2027" />} />
+        <Route path="news/chinese-government-scholarship-2027-bangladesh" element={<NewsArticlePage slug="chinese-government-scholarship-2027-bangladesh" />} />
+        <Route path="news/global-ugrad-exchange-2027-bangladesh" element={<NewsArticlePage slug="global-ugrad-exchange-2027-bangladesh" />} />
+        <Route path="news/biwta-recruitment-138-posts-2026" element={<NewsArticlePage slug="biwta-recruitment-138-posts-2026" />} />
+        <Route path="news/sadharan-bima-recruitment-199-posts-2026" element={<NewsArticlePage slug="sadharan-bima-recruitment-199-posts-2026" />} />
+        <Route path="news/50th-bcs-final-result-2026" element={<NewsArticlePage slug="50th-bcs-final-result-2026" />} />
+        <Route path="news/medical-du-admission-tests-17-19-december-2026" element={<NewsArticlePage slug="medical-du-admission-tests-17-19-december-2026" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
         <Route path="services" element={<ServicesHubPage />} />

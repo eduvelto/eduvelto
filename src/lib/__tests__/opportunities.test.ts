@@ -307,18 +307,21 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(24);
+    expect(OPPORTUNITY_SEED).toHaveLength(28);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(24);
+    expect(rendered).toHaveLength(28);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
+      'cern-openlab-summer-2027',
+      'chinese-government-scholarship-2027',
       'commonwealth-shared-2027',
       'eiffel-excellence-scholarship-2027',
       'ens-paris-international-selection-2027',
       'epfl-excellence-fellowship-2027',
       'erasmus-mundus-joint-masters-2027',
       'gates-cambridge-2027',
+      'global-ugrad-2027',
       'google-skillshop',
       'kaggle-learn',
       'kaist-fall-2027',
@@ -326,6 +329,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'ku-leuven-inspiring-outstanding-2027',
       'mopga-fellowship-2027',
       'ntu-taiwan-admissions-september-2027',
+      'oxford-clarendon-2027',
       'queen-elizabeth-commonwealth-2027',
       'si-global-professionals-2027',
       'si-pioneering-women-stem-2027',
