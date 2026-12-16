@@ -23567,6 +23567,158 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'cash-note-counter': {
+    bn: {
+      title: `টাকার নোট গণনা ক্যালকুলেটর`,
+      intro: `দোকানের ক্যাশ, মেসের জমা বা বেতনের টাকা গুনতে গেলে নোট আলাদা আলাদা মূল্যমানে সাজিয়ে গোনাই সবচেয়ে নির্ভরযোগ্য উপায়। এই টুলে ১০০০ টাকা থেকে ১ টাকা পর্যন্ত প্রতিটি নোট ও কয়েনের সংখ্যা বসালেই মোট টাকা, মোট নোট-কয়েনের সংখ্যা আর মূল্যমান অনুযায়ী আলাদা হিসাব একসঙ্গে পাওয়া যায়। হিসাবটি কপি করে খাতা বা মেসেজে রাখা যায়।`,
+      howTo: [
+        `টাকাগুলো মূল্যমান অনুযায়ী আলাদা করে প্রতিটি ভাগ গুনুন।`,
+        `১০০০, ৫০০, ২০০, ১০০, ৫০, ২০ ও ১০ টাকার নোটের সংখ্যা নিজ নিজ ঘরে বসান।`,
+        `৫, ২ ও ১ টাকার নোট বা কয়েনের সংখ্যা বসান; না থাকলে শূন্য রাখুন।`,
+        `মোট টাকা ও মোট নোট-কয়েনের সংখ্যা দেখুন, চাইলে হিসাবটি কপি করুন।`,
+      ],
+      formula: `নিয়ম: প্রতিটি মূল্যমানের টাকা = মূল্যমান × সংখ্যা। মোট টাকা হলো সব মূল্যমানের টাকার যোগফল, আর মোট নোট-কয়েন হলো সব সংখ্যার যোগফল। বাংলা অঙ্কেও সংখ্যা বসানো যায়।`,
+      example: `উদাহরণ: ১০০০ টাকার ২টি, ৫০০ টাকার ৩টি, ২০০ টাকার ১টি, ১০০ টাকার ৪টি, ৫০ টাকার ২টি, ২০ টাকার ৩টি, ১০ টাকার ৫টি, ৫ টাকার ৪টি, ২ টাকার ৩টি ও ১ টাকার ৬টি থাকলে মোট হয় ৪,৩৪২ টাকা, আর নোট-কয়েন মিলিয়ে মোট ৩৩টি।`,
+      faq: [
+        { q: `কোনো মূল্যমান না থাকলে কী বসাব?`, a: `সেই ঘরে শূন্য রাখুন। শূন্য থাকা মূল্যমান মোট হিসাবে কোনো প্রভাব ফেলে না।` },
+        { q: `বাংলা অঙ্কে সংখ্যা লেখা যাবে কি?`, a: `হ্যাঁ, ০ থেকে ৯ পর্যন্ত বাংলা অঙ্কে লিখলেও একই হিসাব হবে।` },
+        { q: `ভগ্নাংশ সংখ্যা বসানো যাবে কি?`, a: `না, নোট ও কয়েনের সংখ্যা সবসময় পূর্ণ সংখ্যা হতে হবে।` },
+        { q: `হিসাবটি অন্য কোথাও রাখব কীভাবে?`, a: `কপি বোতামে চাপ দিলে মূল্যমান অনুযায়ী পুরো হিসাব কপি হবে, যা খাতা বা মেসেজে বসানো যায়।` },
+      ],
+    },
+    en: {
+      title: `Cash Note Counter`,
+      intro: `Counting shop cash, mess deposits or salary money is most reliable when the notes are sorted by denomination first. Enter how many notes and coins you have of each value, from 1000 taka down to 1 taka, and this tool gives the total amount, the total number of pieces, and a breakdown by denomination. You can copy the breakdown into a notebook or a message.`,
+      howTo: [
+        `Sort the money by denomination and count each pile.`,
+        `Enter the counts of 1000, 500, 200, 100, 50, 20 and 10 taka notes in their fields.`,
+        `Enter the counts of 5, 2 and 1 taka notes or coins; leave zero where you have none.`,
+        `Read the total amount and total pieces, and copy the breakdown if you need it.`,
+      ],
+      formula: `Rule: each denomination contributes denomination × count. The total amount is the sum over all denominations, and the total pieces is the sum of all counts. Bangla digits are accepted.`,
+      example: `Example: 2 notes of 1000, 3 of 500, 1 of 200, 4 of 100, 2 of 50, 3 of 20, 5 of 10, 4 of 5, 3 of 2 and 6 of 1 taka add up to 4,342 taka, in 33 notes and coins altogether.`,
+      faq: [
+        { q: `What if I have none of a denomination?`, a: `Leave zero in that field. A zero count does not affect the total.` },
+        { q: `Can I type Bangla digits?`, a: `Yes, numbers typed with Bangla digits ০ to ৯ give the same result.` },
+        { q: `Can a count be a fraction?`, a: `No, counts of notes and coins must always be whole numbers.` },
+        { q: `How do I keep the breakdown elsewhere?`, a: `Use the copy button to copy the full denomination breakdown into a notebook or message.` },
+      ],
+    },
+  },
+  'shared-electricity-bill-splitter': {
+    bn: {
+      title: `যৌথ বিদ্যুৎ বিল ভাগ ক্যালকুলেটর`,
+      intro: `একটি মিটারের বিল কয়েকজন মিলে দিলে কার কত টাকা পড়বে, তা নিয়ে প্রায়ই মতভেদ হয়। সাব-মিটার থাকলে প্রত্যেকের ইউনিট অনুযায়ী অনুপাতে ভাগ করাই ন্যায্য, আর সাব-মিটার না থাকলে সমান ভাগ করা যায়। এই টুলে মোট বিল আর প্রত্যেকের ইউনিট বসালেই কার কত দিতে হবে বের হয়, আর সব ভাগ যোগ করলে ঠিক মোট বিলই মেলে।`,
+      howTo: [
+        `বিলের কাগজ থেকে মোট বিলের অঙ্ক টাকায় বসান।`,
+        `সাব-মিটার থাকলে ইউনিট অনুযায়ী, না থাকলে সমান ভাগের নিয়ম বেছে নিন।`,
+        `ইউনিট অনুযায়ী ভাগে প্রত্যেকের ইউনিট কমা দিয়ে আলাদা করে লিখুন; সমান ভাগে লোকসংখ্যা বসান।`,
+        `প্রত্যেকের ভাগ দেখুন এবং চাইলে হিসাবটি কপি করে সবাইকে পাঠান।`,
+      ],
+      formula: `নিয়ম: ইউনিট অনুযায়ী ভাগে প্রত্যেকের টাকা = মোট বিল × নিজের ইউনিট ÷ মোট ইউনিট। সমান ভাগে প্রত্যেকের টাকা = মোট বিল ÷ লোকসংখ্যা। পয়সা পর্যন্ত মেলাতে বড় ভগ্নাংশের ভাগে এক পয়সা করে যোগ হয়, যাতে যোগফল ঠিক মোট বিল হয়।`,
+      example: `উদাহরণ: মোট বিল ৩,০০০ টাকা এবং তিনজনের ইউনিট যথাক্রমে ১২০, ৮০ ও ১০০ হলে মোট ইউনিট ৩০০, অর্থাৎ প্রতি ইউনিটে ১০ টাকা। তাই তাদের ভাগ হবে যথাক্রমে ১,২০০, ৮০০ ও ১,০০০ টাকা।`,
+      faq: [
+        { q: `কারও ইউনিট শূন্য হলে কী হবে?`, a: `ইউনিট অনুযায়ী ভাগে তার ভাগ শূন্য হবে। মিটার ভাড়ার মতো নির্দিষ্ট খরচ সবার ভাগে দিতে চাইলে সমান ভাগের নিয়ম ব্যবহার করুন।` },
+        { q: `সাব-মিটার না থাকলে কী করব?`, a: `সমান ভাগের নিয়ম বেছে লোকসংখ্যা বসান; বিল সবার মধ্যে সমান ভাগ হবে।` },
+        { q: `ভাগগুলো যোগ করলে মোট বিল মিলবে কি?`, a: `হ্যাঁ, পয়সা পর্যন্ত হিসাব মেলানো হয় বলে সব ভাগের যোগফল ঠিক মোট বিলের সমান হয়।` },
+        { q: `বাংলা অঙ্কে ইউনিট লেখা যাবে কি?`, a: `হ্যাঁ, ইউনিটের তালিকা বাংলা অঙ্কেও লেখা যায়, কমা দিয়ে আলাদা করে।` },
+      ],
+    },
+    en: {
+      title: `Shared Electricity Bill Splitter`,
+      intro: `When several people share one meter, deciding who pays what often causes arguments. With sub-meters, splitting in proportion to each person’s units is the fair way; without them, equal shares are the fallback. Enter the total bill and each person’s units, and this tool shows what each person pays, with the parts adding up exactly to the total bill.`,
+      howTo: [
+        `Enter the total amount from the bill, in taka.`,
+        `Choose the by-units split if you have sub-meters, or equal shares if you do not.`,
+        `For the by-units split, write each person’s units separated by commas; for equal shares, enter the number of people.`,
+        `Read each person’s share and copy the breakdown to send to everyone.`,
+      ],
+      formula: `Rule: by units, each person pays total bill × their units ÷ total units. In equal shares, each pays total bill ÷ number of people. Shares are rounded to the paisa by largest remainder so the sum is exactly the total bill.`,
+      example: `Example: a total bill of 3,000 taka with three people using 120, 80 and 100 units gives 300 units in total, so each unit carries 10 taka. Their shares are 1,200, 800 and 1,000 taka respectively.`,
+      faq: [
+        { q: `What if someone used zero units?`, a: `In the by-units split their share is zero. Use equal shares if fixed charges such as meter rent should be shared by everyone.` },
+        { q: `What if there are no sub-meters?`, a: `Choose equal shares and enter the number of people; the bill is split evenly.` },
+        { q: `Will the shares add up to the bill?`, a: `Yes, rounding is done to the paisa by largest remainder, so the shares sum exactly to the total.` },
+        { q: `Can I write the units in Bangla digits?`, a: `Yes, the units list accepts Bangla digits, separated by commas.` },
+      ],
+    },
+  },
+  'irregular-plot-area': {
+    bn: {
+      title: `অনিয়মিত জমির ক্ষেত্রফল ক্যালকুলেটর`,
+      intro: `সব জমি আয়তাকার হয় না — চার বাহু অসমান হলে দৈর্ঘ্য গুণ প্রস্থের সহজ হিসাব চলে না। এমন জমির ক্ষেত্রফল বের করার উপায় হলো একটি কর্ণ মেপে জমিকে দুটি ত্রিভুজে ভাগ করা। এই টুলে চার বাহু ও কর্ণের মাপ বসালেই ক্ষেত্রফল বর্গফুট, শতক, কাঠা, বিঘা ও একরে একসঙ্গে পাওয়া যায়।`,
+      howTo: [
+        `কর্ণের এক প্রান্তের কোণ থেকে শুরু করে জমির চার বাহু পরপর মেপে ফুটে লিখে রাখুন।`,
+        `এক কোণ থেকে বিপরীত কোণ পর্যন্ত কর্ণের মাপ ফুটে মাপুন।`,
+        `চার বাহু ক্রম অনুযায়ী ও কর্ণের মাপ নিজ নিজ ঘরে বসান।`,
+        `বর্গফুট, শতক, কাঠা, বিঘা ও একরে ক্ষেত্রফল দেখুন।`,
+      ],
+      formula: `নিয়ম: কর্ণ জমিকে দুটি ত্রিভুজে ভাগ করে। প্রতিটি ত্রিভুজের ক্ষেত্রফল হেরনের সূত্রে বের হয় — অর্ধপরিসীমা স হলে ক্ষেত্রফল = √(স(স−ক)(স−খ)(স−গ))। দুই ত্রিভুজ যোগ করলেই জমির ক্ষেত্রফল। ১ শতক = ৪৩৫.৬ বর্গফুট, ১ কাঠা = ৭১৮.৭৪ বর্গফুট, ১ বিঘা = ১৪,৩৭৪.৮ বর্গফুট, ১ একর = ৪৩,৫৬০ বর্গফুট।`,
+      example: `উদাহরণ: বাহু ৩০, ৪০, ৩০ ও ৪০ ফুট এবং কর্ণ ৫০ ফুট হলে দুটি ত্রিভুজের প্রতিটির ক্ষেত্রফল ৬০০ বর্গফুট, মোট ১,২০০ বর্গফুট। অর্থাৎ প্রায় ২.৭৫৪৮ শতক, ১.৬৬৯৬ কাঠা, ০.০৮৩৫ বিঘা বা ০.০২৭৫ একর।`,
+      faq: [
+        { q: `কর্ণ কোনটি মাপব?`, a: `যেকোনো এক কোণ থেকে তার বিপরীত কোণ পর্যন্ত সরলরেখার মাপ নিন, তারপর কর্ণের এক প্রান্ত থেকে শুরু করে বাহুগুলো পরপর ক্রমে বসান।` },
+        { q: `মাপে ত্রিভুজ না হলে কী হবে?`, a: `কর্ণ তার দুই পাশের বাহুজোড়ার যোগফলের চেয়ে বড় হলে ত্রিভুজ হয় না; তখন মাপ আবার যাচাই করতে বলা হবে।` },
+        { q: `বাহু ফুট ছাড়া অন্য এককে মাপলে?`, a: `আগে সব মাপ ফুটে রূপান্তর করে বসান, কারণ হিসাবটি ফুট ধরে করা হয়।` },
+        { q: `এই ফল কি দলিলের মাপের বিকল্প?`, a: `না, ফল আপনার মাপের নির্ভুলতার ওপর নির্ভর করে। কেনাবেচার আগে সরকারি বা পেশাদার মাপ নিন।` },
+      ],
+    },
+    en: {
+      title: `Irregular Plot Area Calculator`,
+      intro: `Not every plot is a rectangle — when the four sides are unequal, the simple length-times-width rule does not work. The way to measure such a plot is to measure one diagonal and split the plot into two triangles. Enter the four sides and the diagonal, and this tool gives the area in square feet, decimal, katha, bigha and acre together.`,
+      howTo: [
+        `Starting at one end of the diagonal, measure the four sides in order around the plot, in feet.`,
+        `Measure the diagonal from one corner to the opposite corner, in feet.`,
+        `Enter the four sides in order and the diagonal in their fields.`,
+        `Read the area in square feet, decimal, katha, bigha and acre.`,
+      ],
+      formula: `Rule: the diagonal splits the plot into two triangles. Each triangle’s area comes from Heron’s formula — with semi-perimeter s, area = √(s(s−a)(s−b)(s−c)). Adding both triangles gives the plot area. 1 decimal = 435.6 sq ft, 1 katha = 718.74 sq ft, 1 bigha = 14,374.8 sq ft, 1 acre = 43,560 sq ft.`,
+      example: `Example: sides of 30, 40, 30 and 40 feet with a 50-foot diagonal give two triangles of 600 square feet each, 1,200 square feet in total. That is about 2.7548 decimal, 1.6696 katha, 0.0835 bigha or 0.0275 acre.`,
+      faq: [
+        { q: `Which diagonal should I measure?`, a: `Measure the straight line from any corner to the opposite corner, then enter the sides in order starting at one end of that diagonal.` },
+        { q: `What if the lengths form no triangle?`, a: `If the diagonal is longer than the sum of a pair of sides beside it, no triangle exists; you will be asked to re-check the measurements.` },
+        { q: `What if I measured in another unit?`, a: `Convert every measurement to feet first, because the calculation is done in feet.` },
+        { q: `Does this replace a deed measurement?`, a: `No, the result depends on how accurately you measured. Get an official or professional survey before buying or selling.` },
+      ],
+    },
+  },
+  'corrugated-tin-sheet-calculator': {
+    bn: {
+      title: `ঢেউটিনের শিট হিসাব ক্যালকুলেটর`,
+      intro: `টিনের ছাদে কতটি শিট লাগবে তা শুধু ছাদের ক্ষেত্রফল দিয়ে বের হয় না, কারণ পাশাপাশি ও লম্বা দিকে শিটের ওপর শিট উঠে ওভারল্যাপ হয়। এই টুলে ছাদের মাপ, যে শিট কিনবেন তার মাপ আর ওভারল্যাপ বসালেই দুই দিকে কয়টি করে ও মোট কতটি শিট লাগবে তা বের হয়। প্রতি শিটের দাম বসালে মোট খরচও দেখা যায়।`,
+      howTo: [
+        `ছাদের দৈর্ঘ্য ও প্রস্থ ফুটে মাপুন — দৈর্ঘ্য হলো শিটের লম্বা দিক যেদিকে যাবে সেই দিক।`,
+        `যে শিট কিনবেন তার দৈর্ঘ্য ও প্রস্থ ফুটে বসান; আগে থেকে বসানো মাপ শুধু উদাহরণ।`,
+        `লম্বা দিকে ও পাশাপাশি কত ইঞ্চি ওভারল্যাপ রাখবেন তা বসান।`,
+        `মোট শিটের সংখ্যা দেখুন; দাম বসালে মোট খরচও দেখুন।`,
+      ],
+      formula: `নিয়ম: শিটের কার্যকর মাপ = শিটের মাপ − ওভারল্যাপ। লম্বা দিকে শিট = ছাদের দৈর্ঘ্য ÷ কার্যকর দৈর্ঘ্য, উপরের পূর্ণ সংখ্যায়; প্রস্থের দিকেও একইভাবে। মোট শিট = দুই দিকের সংখ্যার গুণফল, আর খরচ = মোট শিট × প্রতি শিটের দাম।`,
+      example: `উদাহরণ: ছাদ ৩০ × ২০ ফুট, শিট ১০ × ৩ ফুট, লম্বা দিকে ওভারল্যাপ ৬ ইঞ্চি ও পাশাপাশি ৩ ইঞ্চি হলে কার্যকর মাপ ৯.৫ × ২.৭৫ ফুট। লম্বা দিকে ৪টি ও প্রস্থে ৮টি, মোট ৩২টি শিট লাগবে। শিটপ্রতি উদাহরণ দাম ১,৫০০ টাকা ধরলে খরচ ৪৮,০০০ টাকা।`,
+      faq: [
+        { q: `শিটের মাপ আগে থেকে বসানো কেন?`, a: `ওটি শুধু একটি উদাহরণ মাপ। যে শিট কিনবেন, দোকান থেকে তার আসল মাপ জেনে বসান।` },
+        { q: `ওভারল্যাপ কত রাখব?`, a: `আপনি যেভাবে শিট বসাবেন সেই অনুযায়ী বসান। ওভারল্যাপ বেশি হলে কার্যকর মাপ কমে, শিট বেশি লাগে।` },
+        { q: `কাটাছাঁট বা ভাঙা শিটের হিসাব আছে কি?`, a: `না, এতে শুধু ছাদ ঢাকার শিট ধরা হয়েছে। দরকার মনে হলে নিজে কয়েকটি বাড়তি শিট ধরুন।` },
+        { q: `শিট উল্টো দিকে বসালে কী হবে?`, a: `ছাদের দৈর্ঘ্য ও প্রস্থ অদলবদল করে আবার হিসাব করুন এবং দুই ফল তুলনা করুন।` },
+      ],
+    },
+    en: {
+      title: `Corrugated Tin Sheet Calculator`,
+      intro: `How many sheets a tin roof needs cannot be worked out from the roof area alone, because sheets overlap each other along the length and at the sides. Enter the roof size, the size of the sheet you will buy, and your overlaps, and this tool gives the count in each direction and the total. Add a price per sheet to see the total cost as well.`,
+      howTo: [
+        `Measure the roof length and width in feet — the length is the way the sheet length will run.`,
+        `Enter the length and width of the sheet you will buy, in feet; the pre-filled size is only an example.`,
+        `Enter the overlap along the length and the side overlap, in inches.`,
+        `Read the total sheets, and the total cost if you entered a price.`,
+      ],
+      formula: `Rule: effective sheet size = sheet size − overlap. Sheets along the length = roof length ÷ effective length, rounded up; the same across the width. Total sheets = the two counts multiplied, and cost = total sheets × price per sheet.`,
+      example: `Example: a 30 × 20 foot roof, 10 × 3 foot sheets, 6 inches of end overlap and 3 inches of side overlap give an effective size of 9.5 × 2.75 feet. That is 4 sheets along the length and 8 across, 32 sheets in total. At an example price of 1,500 taka per sheet, the cost is 48,000 taka.`,
+      faq: [
+        { q: `Why is a sheet size pre-filled?`, a: `It is only an example size. Ask the shop for the actual size of the sheet you will buy and enter that.` },
+        { q: `How much overlap should I allow?`, a: `Enter the overlap you actually plan to lay. More overlap means a smaller effective size and more sheets.` },
+        { q: `Are cutting waste and damaged sheets included?`, a: `No, only the sheets needed to cover the roof are counted. Add a few spares yourself if you want them.` },
+        { q: `What if the sheets run the other way?`, a: `Swap the roof length and width, calculate again, and compare the two results.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {
