@@ -429,6 +429,11 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(robots).toContain('Disallow: /exam');
     expect(robots).toContain('Disallow: /progress');
     expect(robots).toContain('Disallow: /routine');
+    // 16 Dec 2026: lang-prefixed twins too (robots is prefix-from-root).
+    expect(robots).toContain('Disallow: /bn/exam');
+    expect(robots).toContain('Disallow: /en/progress');
+    expect(robots).not.toContain('Disallow: /bn/tools');
+    expect(robots).not.toContain('Disallow: /bn/dictionary');
   });
 });
 
@@ -461,6 +466,11 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     // 5 Dec 2026 (locale-noindex build): /privacy-policy renders in
     // Spanish too — it has a real Spanish translation.
     expect(langsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
+    // 16 Dec 2026: Bijoy converters prerender ar/pt/es (real overlay
+    // head, still noindex) so crawlers never get the homepage shell.
+    expect(langsForPath('/tools/unicode-to-bijoy-converter')).toEqual(['bn', 'en', 'ar', 'pt', 'es']);
+    expect(langsForPath('/tools/bijoy-to-unicode-converter')).toEqual(['bn', 'en', 'ar', 'pt', 'es']);
+    expect(indexableLangsForPath('/tools/unicode-to-bijoy-converter')).toEqual(['bn', 'en']);
   });
 
   it('indexableLangsForPath matches the seo.ts locale rule (5 Dec 2026, locale-noindex build)', () => {

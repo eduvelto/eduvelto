@@ -38,7 +38,6 @@ import type { ToolGuideSections } from '../lib/toolsGuides';
 import { faqPageJsonLd, relatedToolsFor } from '../lib/toolSeo';
 import { langUrl, SITE_URL } from '../lib/langRouting';
 import { ToolIcon } from '../components/ToolIcon';
-import EditorialBadge from '../components/EditorialBadge';
 import AdSlot from '../components/AdSlot';
 import ShareButton from '../components/ShareButton';
 import { EmbedWidget, isEmbeddableTool } from '../components/EmbedWidget';
@@ -384,7 +383,6 @@ export default function ToolsDetailPage() {
           daily-horoscope NEVER shows it — the horoscope is
           entertainment only and must never carry the word
           "Verified"/"যাচাইকৃত" (owner order 3 Dec 2026). */}
-      {slug !== 'daily-horoscope' ? <EditorialBadge /> : null}
     </PageShell>
   );
 }

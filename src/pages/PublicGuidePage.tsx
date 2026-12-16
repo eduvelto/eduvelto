@@ -22,7 +22,7 @@
 import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
-import EditorialBadge, { EditorialReviewBadge } from '../components/EditorialBadge';
+import { EditorialReviewBadge } from '../components/EditorialBadge';
 import { AlertBox, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { publicGuideBySlug, type PublicGuide } from '../lib/publicGuides';
@@ -136,7 +136,7 @@ export default function PublicGuidePage({ guide }: { guide: string }) {
           passages (needsReview — GST + DU admission, 29 Nov 2026
           fix) carry the honest under-review badge instead: the
           page must not claim verification its meta does not. */}
-      {(data.needsReview?.length ?? 0) > 0 ? <EditorialReviewBadge /> : <EditorialBadge />}
+      {(data.needsReview?.length ?? 0) > 0 ? <EditorialReviewBadge /> : null}
     </PageShell>
   );
 }

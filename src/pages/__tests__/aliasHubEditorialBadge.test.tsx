@@ -20,7 +20,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { EDITORIAL_BADGE_BN, EDITORIAL_BADGE_EN } from '../../components/EditorialBadge';
 
 vi.mock('../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
@@ -76,23 +75,23 @@ async function renderPage(page: HubPage, lang: 'bn' | 'en'): Promise<string> {
   );
 }
 
-describe('alias tool hubs carry the EditorialBadge (28 Nov 2026)', () => {
+describe('alias tool hubs carry no verified badge (removed 16 Dec 2026)', () => {
   const hubs: Array<{ page: HubPage; slug: string }> = [
     { page: 'typing', slug: 'typing-speed-test' },
     { page: 'cv', slug: 'cv-builder + cover-letter-builder' },
     { page: 'converters', slug: 'unit-converter' },
   ];
   for (const { page, slug } of hubs) {
-    it(`${slug} renders the badge in Bangla`, async () => {
+    it(`${slug} renders no verified badge in Bangla`, async () => {
       const html = await renderPage(page, 'bn');
-      expect(html).toContain(EDITORIAL_BADGE_BN);
+      expect(html).not.toContain('যাচাইকৃত: Eduvelto');
       expect(html).not.toContain('Verified: Eduvelto Education');
     });
 
-    it(`${slug} renders the badge in English`, async () => {
+    it(`${slug} renders no verified badge in English`, async () => {
       const html = await renderPage(page, 'en');
       // renderToString escapes & as &amp;.
-      expect(html).toContain(EDITORIAL_BADGE_EN.replace('&', '&amp;'));
+      expect(html).not.toContain('Verified: Eduvelto Education');
       expect(html).not.toContain('যাচাইকৃত');
     });
   }

@@ -1026,6 +1026,13 @@ export function isPhasedPath(barePath) {
  *  its body is genuinely written in it. */
 export const EXTRA_LANGS_FOR_PATH = {
   '/privacy-policy': ['es'],
+  // 16 Dec 2026: the two Bijoy converters have real ar/pt/es title+
+  // description overlays (toolsMetaI18n). Prerendering them stops
+  // crawlers receiving the homepage shell (homepage canonical/body)
+  // for those URLs; they stay noindex per isIndexableLocale — clean
+  // consolidation to /bn instead of duplicate-homepage signals.
+  '/tools/unicode-to-bijoy-converter': ['ar', 'pt', 'es'],
+  '/tools/bijoy-to-unicode-converter': ['ar', 'pt', 'es'],
 };
 
 /** Languages a bare path renders in: all 8 when phased, else bn/en,
@@ -2294,6 +2301,19 @@ export function buildRobotsTxt() {
     `Disallow: /lessons/\nDisallow: /subjects/\nDisallow: /search\nDisallow: /bn/search\nDisallow: /en/search\n` +
     `Disallow: /ai-teacher\nDisallow: /bn/ai-teacher\nDisallow: /en/ai-teacher\n` +
     `Disallow: /offline\nDisallow: /my-orders\nDisallow: /bn/my-orders\nDisallow: /en/my-orders\n` +
+    // 16 Dec 2026: bare disallows do not match /{bn,en}/... (robots
+    // is prefix-from-root), so the lang-prefixed login-gated routes
+    // relied on client noindex only. None is in the sitemap.
+    `Disallow: /bn/exam\nDisallow: /en/exam\nDisallow: /bn/progress\nDisallow: /en/progress\n` +
+    `Disallow: /bn/quiz/\nDisallow: /en/quiz/\nDisallow: /bn/lessons/\nDisallow: /en/lessons/\n` +
+    `Disallow: /bn/subjects/\nDisallow: /en/subjects/\nDisallow: /bn/profile\nDisallow: /en/profile\n` +
+    `Disallow: /bn/dashboard\nDisallow: /en/dashboard\nDisallow: /bn/student\nDisallow: /en/student\n` +
+    `Disallow: /bn/teacher\nDisallow: /en/teacher\nDisallow: /bn/guardian\nDisallow: /en/guardian\n` +
+    `Disallow: /bn/social\nDisallow: /en/social\nDisallow: /bn/skills\nDisallow: /en/skills\n` +
+    `Disallow: /bn/routine\nDisallow: /en/routine\nDisallow: /bn/directory\nDisallow: /en/directory\n` +
+    `Disallow: /bn/login\nDisallow: /en/login\nDisallow: /bn/register\nDisallow: /en/register\n` +
+    `Disallow: /bn/offline\nDisallow: /en/offline\nDisallow: /bn/jobs/dashboard\nDisallow: /en/jobs/dashboard\n` +
+    `Disallow: /bn/admissions/dashboard\nDisallow: /en/admissions/dashboard\n` +
     `\nSitemap: https://eduvelto.com/sitemap.xml\n`
   );
 }
@@ -2653,7 +2673,10 @@ async function main() {
   if (slice) console.log(`Prerender slice ${slice.at}/${slice.of} (memory workaround — sitemap still written in full)`);
 
   // --- SSR renderer ---
-  const { render } = await import(pathToFileURL(ssrEntryPath).href);
+  const { render, ssrReady } = await import(pathToFileURL(ssrEntryPath).href);
+  // Phase 2 (16 Dec 2026): resolve preloaded content templates so
+  // tool/guide/news/store pages prerender real body, not shell.
+  if (ssrReady) await ssrReady;
   const template = readFileSync(templatePath, 'utf8');
   const rootMarker = '<div id="root">';
   const rootStart = template.indexOf(rootMarker);
@@ -2686,11 +2709,22 @@ async function main() {
     sitemapUrls.push(entry);
   };
 
-  function buildPage({ url, lang, headOverride, prependHtml, initialData }) {
+  async function buildPage({ url, lang, headOverride, prependHtml, initialData }) {
     let appHtml = '';
     let helmetHtml = '';
     try {
-      const { html, helmet } = render(url, initialData);
+      let { html, helmet } = render(url, initialData);
+      // Phase 2: React.lazy factories run on first render and
+      // suspend; after a tick the payload is fulfilled and a second
+      // render emits the real H1/body. Only for preloaded content
+      // templates (entry-server ssrReady) and only when the first
+      // render is shell-only (no H1) — resolved templates render
+      // fully first time, so this rarely fires after page one.
+      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary)(\/|$)/.test(url)) {
+        await new Promise((r) => setTimeout(r, 10));
+        const retry = render(url, initialData);
+        if (retry.html.length > html.length) ({ html, helmet } = retry);
+      }
       appHtml = html;
       if (helmet) {
         helmetHtml = [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()].join('\n    ');
@@ -2783,7 +2817,7 @@ async function main() {
         if (barePath === '/books' || barePath === '/library') initialData = buildLibraryPayload(url, books);
         else if (barePath === '/class') initialData = buildClassIndexPayload(url, books);
         else if (barePath === '/') initialData = buildHomePayload(url, books);
-        const page = buildPage({ url, lang, initialData, prependHtml: buildHubLinksHtml(barePath, lang) });
+        const page = await buildPage({ url, lang, initialData, prependHtml: buildHubLinksHtml(barePath, lang) });
         writeFile(distDir, outPath(lang, barePath), page);
         rendered += 1;
       }
@@ -2824,7 +2858,7 @@ async function main() {
     if (inSlice(bi)) {
       for (const lang of LANGS) {
         const url = withLangPrefix(`/books/${book.id}`, lang);
-        const page = buildPage({
+        const page = await buildPage({
           url,
           lang,
           headOverride: buildBookHead(book, lang),

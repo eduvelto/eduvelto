@@ -14,7 +14,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
-import EditorialBadge from '../components/EditorialBadge';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ShareButton from '../components/ShareButton';
 import { AlertBox, Button, Card } from '../components/ui';
@@ -472,7 +471,6 @@ export default function OpportunityCvBuilderPage() {
           this page is also the /tools/cv-builder and
           /tools/cover-letter-builder hub — it carries the badge
           like every other tool page. */}
-      <EditorialBadge />
     </PageShell>
   );
 }

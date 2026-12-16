@@ -12,7 +12,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import CookieConsentBanner, { COOKIE_CONSENT_KEY } from '../CookieConsentBanner';
-import EditorialBadge, { EDITORIAL_BADGE_BN, EDITORIAL_BADGE_EN } from '../EditorialBadge';
+import { EditorialReviewBadge, EDITORIAL_REVIEW_BADGE_BN, EDITORIAL_REVIEW_BADGE_EN } from '../EditorialBadge';
 
 const mockLangState = vi.hoisted(() => ({ lang: 'bn' as 'bn' | 'en' }));
 
@@ -37,27 +37,23 @@ describe('CookieConsentBanner', () => {
   });
 });
 
-describe('EditorialBadge', () => {
-  it('carries the exact owner-ordered wording in both languages', () => {
-    expect(EDITORIAL_BADGE_BN).toBe(
-      'যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম — হালনাগাদ: নভেম্বর ২০২৬',
-    );
-    expect(EDITORIAL_BADGE_EN).toBe(
-      'Verified: Eduvelto Education & Research Team — Updated: November 2026',
-    );
+describe('EditorialReviewBadge (verified badge removed 16 Dec 2026)', () => {
+  it('carries only the honest draft wording, no verification label or byline', () => {
+    expect(EDITORIAL_REVIEW_BADGE_BN).toBe('খসড়া পাঠ — শিক্ষক যাচাইয়ের অপেক্ষায়');
+    expect(EDITORIAL_REVIEW_BADGE_EN).toBe('Draft lesson — awaiting teacher review');
   });
 
   it('renders the Bangla text when lang is bn', () => {
     mockLangState.lang = 'bn';
-    const html = renderToString(<EditorialBadge />);
-    expect(html).toContain('যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম — হালনাগাদ: নভেম্বর ২০২৬');
-    expect(html).not.toContain('Verified: Eduvelto Education');
+    const html = renderToString(<EditorialReviewBadge />);
+    expect(html).toContain('খসড়া পাঠ — শিক্ষক যাচাইয়ের অপেক্ষায়');
+    expect(html).not.toContain('যাচাইকৃত');
   });
 
   it('renders the English text when lang is en', () => {
     mockLangState.lang = 'en';
-    const html = renderToString(<EditorialBadge />);
-    expect(html).toContain('Verified: Eduvelto Education &amp; Research Team — Updated: November 2026');
-    expect(html).not.toContain('যাচাইকৃত');
+    const html = renderToString(<EditorialReviewBadge />);
+    expect(html).toContain('Draft lesson — awaiting teacher review');
+    expect(html).not.toContain('Verified');
   });
 });

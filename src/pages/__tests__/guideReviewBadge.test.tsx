@@ -20,8 +20,6 @@ vi.mock('../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
 }));
 import {
-  EDITORIAL_BADGE_BN,
-  EDITORIAL_BADGE_EN,
   EDITORIAL_REVIEW_BADGE_BN,
   EDITORIAL_REVIEW_BADGE_EN,
 } from '../../components/EditorialBadge';
@@ -70,7 +68,7 @@ describe('guides with needsReview carry the under-review badge, not the verified
       expect(html).toContain(EDITORIAL_REVIEW_BADGE_BN);
       expect(html).toContain('খসড়া পাঠ');
       expect(html).toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
-      expect(html).not.toContain(EDITORIAL_BADGE_BN);
+      expect(html).not.toContain('যাচাইকৃত: Eduvelto');
       expect(html).not.toContain('যাচাইকৃত');
     });
 
@@ -78,25 +76,24 @@ describe('guides with needsReview carry the under-review badge, not the verified
       const html = await renderGuide(guide, 'en');
       expect(html).toContain(EDITORIAL_REVIEW_BADGE_EN.replace('&', '&amp;'));
       expect(html).toContain('awaiting teacher review');
-      expect(html).not.toContain(EDITORIAL_BADGE_EN.replace('&', '&amp;'));
       expect(html).not.toContain('Verified: Eduvelto Education');
     });
   }
 });
 
-describe('verified guides keep the verified badge (29 Nov 2026)', () => {
+describe('non-review guides carry no badge (verified badge removed 16 Dec 2026)', () => {
   const verifiedGuides = ['nctb-books-study-method', 'pdf-compress-guide'];
   for (const guide of verifiedGuides) {
-    it(`${guide} shows the verified badge in Bangla`, async () => {
+    it(`${guide} shows no badge in Bangla`, async () => {
       const html = await renderGuide(guide, 'bn');
-      expect(html).toContain(EDITORIAL_BADGE_BN);
+      expect(html).not.toContain('যাচাইকৃত');
       expect(html).not.toContain(EDITORIAL_REVIEW_BADGE_BN);
       expect(html).not.toContain('খসড়া পাঠ');
     });
 
-    it(`${guide} shows the verified badge in English`, async () => {
+    it(`${guide} shows no badge in English`, async () => {
       const html = await renderGuide(guide, 'en');
-      expect(html).toContain(EDITORIAL_BADGE_EN.replace('&', '&amp;'));
+      expect(html).not.toContain('Verified: Eduvelto Education');
       expect(html).not.toContain(EDITORIAL_REVIEW_BADGE_EN.replace('&', '&amp;'));
       expect(html).not.toContain('awaiting teacher review');
     });

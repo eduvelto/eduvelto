@@ -3402,101 +3402,101 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn/bcs-preparation-guide': {
     title: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড | Eduvelto',
     description:
-      'বিসিএস প্রিলিমিনারি প্রস্তুতি কীভাবে শুরু করবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও সাধারণ ভুল। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বিসিএস প্রিলিমিনারি প্রস্তুতি কীভাবে শুরু করবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও সাধারণ ভুল। Eduvelto-র ফ্রি গাইড।',
     crumb: 'বিসিএস প্রস্তুতি',
     titleEn: 'BCS Examination Preparation Guide (Bangladesh) | Eduvelto',
     descriptionEn:
-      'Prepare for the Bangladesh Civil Service (BCS) examination — Preliminary pattern and study plan. Verified: Eduvelto Education & Research Team.',
+      'Prepare for the Bangladesh Civil Service (BCS) examination — Preliminary pattern and study plan.',
     crumbEn: 'BCS Preparation',
   },
   '/learn/bank-job-preparation': {
     title: 'ব্যাংক চাকরির প্রস্তুতি গাইড | Eduvelto',
     description:
-      'ব্যাংকে চাকরির পরীক্ষার প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও সাধারণ ভুল নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ব্যাংকে চাকরির পরীক্ষার প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও সাধারণ ভুল নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'ব্যাংক চাকরি',
     titleEn: 'Bank Job Preparation Guide | Eduvelto',
     descriptionEn:
-      'How to prepare for bank job exams — the exam pattern, a study plan and common mistakes, in Eduvelto’s free guide. Verified: Eduvelto Education & Research Team.',
+      'How to prepare for bank job exams — the exam pattern, a study plan and common mistakes, in Eduvelto’s free guide.',
     crumbEn: 'Bank Jobs',
   },
   '/learn/primary-teacher-preparation': {
     title: 'প্রাথমিক সহকারী শিক্ষক নিয়োগ প্রস্তুতি গাইড | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগ প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও ভুল। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগ প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও ভুল। Eduvelto-র ফ্রি গাইড।',
     crumb: 'প্রাথমিক শিক্ষক',
     titleEn: 'Primary Teacher Preparation Guide | Eduvelto',
     descriptionEn:
-      'How to prepare for the primary assistant teacher exam — exam pattern and study plan, in Eduvelto’s free guide. Verified: Eduvelto Education & Research Team.',
+      'How to prepare for the primary assistant teacher exam — exam pattern and study plan, in Eduvelto’s free guide.',
     crumbEn: 'Primary Teacher',
   },
   '/learn/ntrca-preparation': {
     title: 'NTRCA শিক্ষক নিবন্ধন পরীক্ষার প্রস্তুতি গাইড | Eduvelto',
     description:
-      'NTRCA শিক্ষক নিবন্ধন পরীক্ষার প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও ভুল। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'NTRCA শিক্ষক নিবন্ধন পরীক্ষার প্রস্তুতি কীভাবে নেবেন — পরীক্ষার ধরণ, পড়ার পরিকল্পনা ও ভুল। Eduvelto-র ফ্রি গাইড।',
     crumb: 'NTRCA প্রস্তুতি',
     titleEn: 'NTRCA Teacher Registration Exam Preparation Guide | Eduvelto',
     descriptionEn:
-      'How to prepare for the NTRCA teacher registration exam — exam pattern and study plan, in Eduvelto’s free guide. Verified: Eduvelto Education & Research Team.',
+      'How to prepare for the NTRCA teacher registration exam — exam pattern and study plan, in Eduvelto’s free guide.',
     crumbEn: 'NTRCA Preparation',
   },
   '/learn/nu-admission-guide': {
     title: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি গাইড | Eduvelto',
     description:
-      'জাতীয় বিশ্ববিদ্যালয় ভর্তি — ধরণ, মেধাতালিকা ও প্রস্তুতি। ২০২৬–২৭ শিক্ষাবর্ষের বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি; যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'জাতীয় বিশ্ববিদ্যালয় ভর্তি — ধরণ, মেধাতালিকা ও প্রস্তুতি। ২০২৬–২৭ শিক্ষাবর্ষের বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি।',
     crumb: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি',
     titleEn: 'National University Admission Guide | Eduvelto',
     descriptionEn:
-      'National University admission — pattern, merit list and preparation. The 2026–27 circular is not published yet. Verified: Eduvelto Education & Research Team.',
+      'National University admission — pattern, merit list and preparation. The 2026–27 circular is not published yet.',
     crumbEn: 'National University Admission',
   },
   '/learn/english-grammar-basics': {
     title: 'ইংরেজি ব্যাকরণ — Parts of Speech ও Tense | Eduvelto',
     description:
-      'ইংরেজি ব্যাকরণের মৌলিক বিষয় সহজ বাংলায় — Parts of Speech, Tense ও বাক্য গঠন। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ইংরেজি ব্যাকরণের মৌলিক বিষয় সহজ বাংলায় — Parts of Speech, Tense ও বাক্য গঠন। Eduvelto-র ফ্রি গাইড।',
     crumb: 'ইংরেজি ব্যাকরণ',
     titleEn: 'English Grammar Basics — Parts of Speech & Tense | Eduvelto',
     descriptionEn:
-      'English grammar basics in simple Bangla — Parts of Speech, Tense and sentence structure. Verified: Eduvelto Education & Research Team.',
+      'English grammar basics in simple Bangla — Parts of Speech, Tense and sentence structure.',
     crumbEn: 'English Grammar',
   },
   '/learn/scholarship-guide': {
     title: 'বৃত্তি গাইড — আবেদন, কাগজপত্র ও সময়সীমা | Eduvelto',
     description:
-      'স্কলারশিপ কীভাবে কাজ করে, আবেদন ও কাগজপত্র — Commonwealth Shared Scholarships-এর উদাহরণসহ Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'স্কলারশিপ কীভাবে কাজ করে, আবেদন ও কাগজপত্র — Commonwealth Shared Scholarships-এর উদাহরণসহ Eduvelto-র ফ্রি গাইড।',
     crumb: 'বৃত্তি গাইড',
     titleEn: 'Scholarship Guide — Applications & Documents | Eduvelto',
     descriptionEn:
-      'How scholarships work — applications and documents, with the Commonwealth Shared Scholarships as an example. Verified: Eduvelto Education & Research Team.',
+      'How scholarships work — applications and documents, with the Commonwealth Shared Scholarships as an example.',
     crumbEn: 'Scholarship Guide',
   },
   '/learn/what-is-ai': {
     title: 'AI কী? শিক্ষার্থীদের জন্য সহজ ব্যাখ্যা | Eduvelto',
     description:
-      'AI বা কৃত্রিম বুদ্ধিমত্তা কী, পড়াশোনায় AI কীভাবে ব্যবহার করবেন, আর এর সীমা ও সততার নিয়ম — Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'AI বা কৃত্রিম বুদ্ধিমত্তা কী, পড়াশোনায় AI কীভাবে ব্যবহার করবেন, আর এর সীমা ও সততার নিয়ম — Eduvelto-র ফ্রি গাইড।',
     crumb: 'AI কী?',
     titleEn: 'What Is AI? A Simple Explanation for Students | Eduvelto',
     descriptionEn:
-      'What AI is, how to use it in your studies, and its limits and honesty rules. Verified: Eduvelto Education & Research Team.',
+      'What AI is, how to use it in your studies, and its limits and honesty rules.',
     crumbEn: 'What Is AI?',
   },
   '/learn/cv-writing-guide': {
     title: 'CV লেখার গাইড — বাংলাদেশি চাকরির জন্য | Eduvelto',
     description:
-      'বাংলাদেশে চাকরির জন্য ভালো CV কীভাবে লিখবেন — গঠন, প্রয়োজনীয় তথ্য ও সাধারণ ভুল নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বাংলাদেশে চাকরির জন্য ভালো CV কীভাবে লিখবেন — গঠন, প্রয়োজনীয় তথ্য ও সাধারণ ভুল নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'CV লেখা',
     titleEn: 'CV Writing Guide — For Jobs in Bangladesh | Eduvelto',
     descriptionEn:
-      'How to write a good CV for jobs in Bangladesh — structure and essential information. Verified: Eduvelto Education & Research Team.',
+      'How to write a good CV for jobs in Bangladesh — structure and essential information.',
     crumbEn: 'CV Writing',
   },
   '/learn/budget-planner-guide': {
     title: 'শিক্ষার্থীর মাসিক বাজেট পরিকল্পনা গাইড | Eduvelto',
     description:
-      'শিক্ষার্থী হিসেবে মাসের খরচ কীভাবে পরিকল্পনা করবেন — আয়, জরুরি খরচ ও সঞ্চয়ের সহজ নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'শিক্ষার্থী হিসেবে মাসের খরচ কীভাবে পরিকল্পনা করবেন — আয়, জরুরি খরচ ও সঞ্চয়ের সহজ নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'মাসিক বাজেট',
     titleEn: 'Student Monthly Budget Planning Guide | Eduvelto',
     descriptionEn:
-      'How to plan a month’s expenses as a student — income, essential spending and saving. Verified: Eduvelto Education & Research Team.',
+      'How to plan a month’s expenses as a student — income, essential spending and saving.',
     crumbEn: 'Monthly Budget',
   },
   // Public guides, wave 2 (24 Nov 2026, brand-SEO wave 2): 7 more
@@ -3506,71 +3506,71 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn/revision-strategy': {
     title: 'পরীক্ষার আগে পুনরালোচনার কৌশল | Eduvelto',
     description:
-      'পরীক্ষার আগে পুনরালোচনা কীভাবে করবেন — পরিকল্পনা, নিজের নোট ও নিজেকে যাচাই নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পরীক্ষার আগে পুনরালোচনা কীভাবে করবেন — পরিকল্পনা, নিজের নোট ও নিজেকে যাচাই নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'পুনরালোচনার কৌশল',
     titleEn: 'Revision Strategy Before Exams | Eduvelto',
     descriptionEn:
-      'How to revise before an exam — planning, your own notes and self-testing. Verified: Eduvelto Education & Research Team.',
+      'How to revise before an exam — planning, your own notes and self-testing.',
     crumbEn: 'Revision Strategy',
   },
   '/learn/note-taking-guide': {
     title: 'কার্যকর নোট নেওয়ার কৌশল | Eduvelto',
     description:
-      'কার্যকর নোট কীভাবে নেবেন — নিজের ভাষায় লেখা, মূল ধারণা, চিহ্ন ও নিয়মিত ঝালিয়ে নেওয়া নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'কার্যকর নোট কীভাবে নেবেন — নিজের ভাষায় লেখা, মূল ধারণা, চিহ্ন ও নিয়মিত ঝালিয়ে নেওয়া নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'নোট নেওয়ার কৌশল',
     titleEn: 'Effective Note-Taking Techniques | Eduvelto',
     descriptionEn:
-      'How to take notes — writing in your own words, main ideas, marks and regular review, in Eduvelto’s free guide. Verified: Eduvelto Education & Research Team.',
+      'How to take notes — writing in your own words, main ideas, marks and regular review, in Eduvelto’s free guide.',
     crumbEn: 'Note-Taking Techniques',
   },
   '/learn/time-management-students': {
     title: 'শিক্ষার্থীদের সময় ব্যবস্থাপনা | Eduvelto',
     description:
-      'শিক্ষার্থী হিসেবে সময় কীভাবে ব্যবস্থাপনা করবেন — রুটিন, ছোট ভাগে পড়া ও বিশ্রাম নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'শিক্ষার্থী হিসেবে সময় কীভাবে ব্যবস্থাপনা করবেন — রুটিন, ছোট ভাগে পড়া ও বিশ্রাম নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'সময় ব্যবস্থাপনা',
     titleEn: 'Time Management for Students | Eduvelto',
     descriptionEn:
-      'How to manage time as a student — a routine, short study blocks and rest. Verified: Eduvelto Education & Research Team.',
+      'How to manage time as a student — a routine, short study blocks and rest.',
     crumbEn: 'Time Management',
   },
   '/learn/english-writing-basics': {
     title: 'ইংরেজি লেখার মৌলিক নিয়ম | Eduvelto',
     description:
-      'ইংরেজি লেখার মৌলিক নিয়ম — ছোট বাক্য, Subject-Verb মিল ও যতিচিহ্ন, নিজের লেখা উদাহরণসহ। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ইংরেজি লেখার মৌলিক নিয়ম — ছোট বাক্য, Subject-Verb মিল ও যতিচিহ্ন, নিজের লেখা উদাহরণসহ। Eduvelto-র ফ্রি গাইড।',
     crumb: 'ইংরেজি লেখা',
     titleEn: 'English Writing Basics | Eduvelto',
     descriptionEn:
-      'English writing basics in simple Bangla — short sentences, subject-verb agreement and punctuation. Verified: Eduvelto Education & Research Team.',
+      'English writing basics in simple Bangla — short sentences, subject-verb agreement and punctuation.',
     crumbEn: 'English Writing',
   },
   '/learn/online-safety-guide': {
     title: 'অনলাইনে নিরাপদ থাকার নিয়ম | Eduvelto',
     description:
-      'অনলাইনে নিরাপদ থাকার নিয়ম — শক্তিশালী পাসওয়ার্ড, OTP না দেওয়া ও অচেনা লিংক নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'অনলাইনে নিরাপদ থাকার নিয়ম — শক্তিশালী পাসওয়ার্ড, OTP না দেওয়া ও অচেনা লিংক নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'অনলাইন নিরাপত্তা',
     titleEn: 'Online Safety Guide for Students | Eduvelto',
     descriptionEn:
-      'How to stay safe online — strong passwords, never sharing OTP codes and unknown links. Verified: Eduvelto Education & Research Team.',
+      'How to stay safe online — strong passwords, never sharing OTP codes and unknown links.',
     crumbEn: 'Online Safety',
   },
   '/learn/bangla-spelling-common-mistakes': {
     title: 'বাংলা বানানের সাধারণ ভুল | Eduvelto',
     description:
-      'বাংলা বানানের সাধারণ ভুল — কি-কী, ণ-ন, ষ-স ও আধুনিক বানানের নিয়ম, নিজের লেখা উদাহরণসহ। Eduvelto-র ফ্রি গাইড — যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বাংলা বানানের সাধারণ ভুল — কি-কী, ণ-ন, ষ-স ও আধুনিক বানানের নিয়ম, নিজের লেখা উদাহরণসহ। Eduvelto-র ফ্রি গাইড।',
     crumb: 'বাংলা বানান',
     titleEn: 'Common Bangla Spelling Mistakes | Eduvelto',
     descriptionEn:
-      'Common Bangla spelling mistakes and the simple rules that prevent them. Verified: Eduvelto Education & Research Team.',
+      'Common Bangla spelling mistakes and the simple rules that prevent them.',
     crumbEn: 'Bangla Spelling',
   },
   '/learn/computer-basics-students': {
     title: 'কম্পিউটার ও ইন্টারনেটের মৌলিক ধারণা | Eduvelto',
     description:
-      'কম্পিউটার ও ইন্টারনেটের মৌলিক ধারণা — ফাইল ও ফোল্ডার, লেখালেখি, ব্রাউজার ও ইমেইল নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'কম্পিউটার ও ইন্টারনেটের মৌলিক ধারণা — ফাইল ও ফোল্ডার, লেখালেখি, ব্রাউজার ও ইমেইল নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'কম্পিউটারের মৌলিক ধারণা',
     titleEn: 'Computer and Internet Basics for Students | Eduvelto',
     descriptionEn:
-      'Computer and internet basics for students — files and folders, word processing and browsers. Verified: Eduvelto Education & Research Team.',
+      'Computer and internet basics for students — files and folders, word processing and browsers.',
     crumbEn: 'Computer Basics',
   },
   // Public guides, wave 3 (24 Nov 2026, brand-SEO wave 3): 6 more
@@ -3582,241 +3582,241 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn/exam-day-strategy': {
     title: 'পরীক্ষার দিনের কৌশল | Eduvelto',
     description:
-      'পরীক্ষার দিন কী করবেন — আগের রাতের প্রস্তুতি, সকালের পরিকল্পনা ও উত্তর দেওয়ার নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পরীক্ষার দিন কী করবেন — আগের রাতের প্রস্তুতি, সকালের পরিকল্পনা ও উত্তর দেওয়ার নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'পরীক্ষার দিনের কৌশল',
     titleEn: 'Exam Day Strategy | Eduvelto',
     descriptionEn:
-      'What to do on exam day — the night-before preparation, the morning plan and answering rules. Verified: Eduvelto Education & Research Team.',
+      'What to do on exam day — the night-before preparation, the morning plan and answering rules.',
     crumbEn: 'Exam Day Strategy',
   },
   '/learn/mcq-answering-techniques': {
     title: 'MCQ উত্তর দেওয়ার কৌশল | Eduvelto',
     description:
-      'MCQ প্রশ্নের উত্তর দেওয়ার কৌশল — পুরো প্রশ্ন পড়া, ভুল অপশন বাদ দেওয়া ও সময়ের হিসাব নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'MCQ প্রশ্নের উত্তর দেওয়ার কৌশল — পুরো প্রশ্ন পড়া, ভুল অপশন বাদ দেওয়া ও সময়ের হিসাব নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'MCQ উত্তর দেওয়ার কৌশল',
     titleEn: 'MCQ Answering Techniques | Eduvelto',
     descriptionEn:
-      'Techniques for answering MCQ questions — reading the full question, eliminating wrong options and managing time. Verified: Eduvelto Education & Research Team.',
+      'Techniques for answering MCQ questions — reading the full question, eliminating wrong options and managing time.',
     crumbEn: 'MCQ Answering Techniques',
   },
   '/learn/memory-techniques-students': {
     title: 'মনে রাখার কৌশল | Eduvelto',
     description:
-      'পড়া মনে রাখার কৌশল — বুঝে পড়া, সংযোগ তৈরি করা ও নিজেকে যাচাই করা নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পড়া মনে রাখার কৌশল — বুঝে পড়া, সংযোগ তৈরি করা ও নিজেকে যাচাই করা নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'মনে রাখার কৌশল',
     titleEn: 'Memory Techniques for Students | Eduvelto',
     descriptionEn:
-      'Techniques for remembering what you study — understanding first, making connections and self-testing. Verified: Eduvelto Education & Research Team.',
+      'Techniques for remembering what you study — understanding first, making connections and self-testing.',
     crumbEn: 'Memory Techniques',
   },
   '/learn/study-routine-job-seekers': {
     title: 'চাকরিপ্রার্থীদের পড়ার রুটিন | Eduvelto',
     description:
-      'চাকরিপ্রার্থীদের পড়ার রুটিন — কাজের পাশে পড়ার সময় বের করা ও সপ্তাহের পরিকল্পনা নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'চাকরিপ্রার্থীদের পড়ার রুটিন — কাজের পাশে পড়ার সময় বের করা ও সপ্তাহের পরিকল্পনা নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'চাকরিপ্রার্থীদের রুটিন',
     titleEn: 'Study Routine for Job Seekers | Eduvelto',
     descriptionEn:
-      'A study routine for job seekers — finding study time beside work and a weekly plan. Verified: Eduvelto Education & Research Team.',
+      'A study routine for job seekers — finding study time beside work and a weekly plan.',
     crumbEn: 'Job Seeker Routine',
   },
   '/learn/healthy-habits-students': {
     title: 'শিক্ষার্থীদের সুস্থ অভ্যাস | Eduvelto',
     description:
-      'শিক্ষার্থীদের সুস্থ অভ্যাস — নিয়মিত ঘুম, খাওয়া, নড়াচড়া ও মনের চাপ সামলানো নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'শিক্ষার্থীদের সুস্থ অভ্যাস — নিয়মিত ঘুম, খাওয়া, নড়াচড়া ও মনের চাপ সামলানো নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'সুস্থ অভ্যাস',
     titleEn: 'Healthy Habits for Students | Eduvelto',
     descriptionEn:
-      'Healthy habits for students — regular sleep, meals, movement and handling stress. Verified: Eduvelto Education & Research Team.',
+      'Healthy habits for students — regular sleep, meals, movement and handling stress.',
     crumbEn: 'Healthy Habits',
   },
   '/learn/digital-skills-basics': {
     title: 'ডিজিটাল দক্ষতার মৌলিক ধারণা | Eduvelto',
     description:
-      'ডিজিটাল দক্ষতার মৌলিক ধারণা — টাইপ করা, লেখালেখি, স্প্রেডশিটে হিসাব ও তথ্য খোঁজা নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ডিজিটাল দক্ষতার মৌলিক ধারণা — টাইপ করা, লেখালেখি, স্প্রেডশিটে হিসাব ও তথ্য খোঁজা নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'ডিজিটাল দক্ষতা',
     titleEn: 'Digital Skills Basics for Students | Eduvelto',
     descriptionEn:
-      'Digital skills basics for students — typing, word processing, spreadsheets and searching for information. Verified: Eduvelto Education & Research Team.',
+      'Digital skills basics for students — typing, word processing, spreadsheets and searching for information.',
     crumbEn: 'Digital Skills',
   },
   '/learn/exam-anxiety-management': {
     title: 'পরীক্ষার উদ্বেগ সামলানো | Eduvelto',
     description:
-      'পরীক্ষার উদ্বেগ সামলানো — কারণ চেনা, প্রস্তুতি শক্ত করা ও হলে শান্ত থাকার নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পরীক্ষার উদ্বেগ সামলানো — কারণ চেনা, প্রস্তুতি শক্ত করা ও হলে শান্ত থাকার নিয়ম নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'পরীক্ষার উদ্বেগ',
     titleEn: 'Exam Anxiety Management | Eduvelto',
     descriptionEn:
-      'Exam anxiety management — causes of worry, stronger preparation, breathing and staying calm in the exam hall. Verified: Eduvelto Education & Research Team.',
+      'Exam anxiety management — causes of worry, stronger preparation, breathing and staying calm in the exam hall.',
     crumbEn: 'Exam Anxiety',
   },
   '/learn/presentation-skills': {
     title: 'উপস্থাপনা দক্ষতা | Eduvelto',
     description:
-      'উপস্থাপনা দক্ষতা — বিষয় জানা, গঠন সাজানো, অনুশীলন, শরীরের ভাষা ও প্রশ্নের উত্তর নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'উপস্থাপনা দক্ষতা — বিষয় জানা, গঠন সাজানো, অনুশীলন, শরীরের ভাষা ও প্রশ্নের উত্তর নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'উপস্থাপনা দক্ষতা',
     titleEn: 'Presentation Skills for Students | Eduvelto',
     descriptionEn:
-      'Presentation skills for students — topic, structure, practice, body language and answering questions. Verified: Eduvelto Education & Research Team.',
+      'Presentation skills for students — topic, structure, practice, body language and answering questions.',
     crumbEn: 'Presentation Skills',
   },
   '/learn/group-study-guide': {
     title: 'দলগত পড়াশোনা | Eduvelto',
     description:
-      'দলগত পড়াশোনা — দল গঠন, নিয়ম, একে অন্যকে শেখানো, প্রশ্নোত্তর ও মনোযোগ নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'দলগত পড়াশোনা — দল গঠন, নিয়ম, একে অন্যকে শেখানো, প্রশ্নোত্তর ও মনোযোগ নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'দলগত পড়াশোনা',
     titleEn: 'Group Study Guide | Eduvelto',
     descriptionEn:
-      'Group study guide — forming a group, setting rules, teaching each other and staying focused. Verified: Eduvelto Education & Research Team.',
+      'Group study guide — forming a group, setting rules, teaching each other and staying focused.',
     crumbEn: 'Group Study',
   },
   '/learn/english-vocabulary-building': {
     title: 'ইংরেজি শব্দভান্ডার গড়া | Eduvelto',
     description:
-      'ইংরেজি শব্দভান্ডার গড়া — প্রতিদিন নতুন শব্দ, বাক্যে ব্যবহার, শব্দের খাতা ও ঝালিয়ে নেওয়া নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ইংরেজি শব্দভান্ডার গড়া — প্রতিদিন নতুন শব্দ, বাক্যে ব্যবহার, শব্দের খাতা ও ঝালিয়ে নেওয়া নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'ইংরেজি শব্দভান্ডার',
     titleEn: 'English Vocabulary Building | Eduvelto',
     descriptionEn:
-      'English vocabulary building — a few new words daily, using them in sentences, a word notebook and revision. Verified: Eduvelto Education & Research Team.',
+      'English vocabulary building — a few new words daily, using them in sentences, a word notebook and revision.',
     crumbEn: 'English Vocabulary',
   },
   '/learn/effective-reading-habits': {
     title: 'কার্যকর পড়ার অভ্যাস | Eduvelto',
     description:
-      'কার্যকর পড়ার অভ্যাস — উদ্দেশ্য, শান্ত পরিবেশ, নোট নেওয়া, প্রশ্ন করা ও ভাগে ভাগে পড়া নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'কার্যকর পড়ার অভ্যাস — উদ্দেশ্য, শান্ত পরিবেশ, নোট নেওয়া, প্রশ্ন করা ও ভাগে ভাগে পড়া নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'পড়ার অভ্যাস',
     titleEn: 'Effective Reading Habits | Eduvelto',
     descriptionEn:
-      'Effective reading habits — purpose, quiet place, notes, quizzing yourself and reading in parts. Verified: Eduvelto Education & Research Team.',
+      'Effective reading habits — purpose, quiet place, notes, quizzing yourself and reading in parts.',
     crumbEn: 'Reading Habits',
   },
   '/learn/self-motivation-students': {
     title: 'নিজেকে অনুপ্রাণিত রাখা | Eduvelto',
     description:
-      'নিজেকে অনুপ্রাণিত রাখা — লক্ষ্য মনে রাখা, ছোট ধাপে ভাগ করা, রুটিন ও অগ্রগতি নিয়ে Eduvelto-র ফ্রি গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'নিজেকে অনুপ্রাণিত রাখা — লক্ষ্য মনে রাখা, ছোট ধাপে ভাগ করা, রুটিন ও অগ্রগতি নিয়ে Eduvelto-র ফ্রি গাইড।',
     crumb: 'নিজেকে অনুপ্রাণিত রাখা',
     titleEn: 'Self-Motivation for Students | Eduvelto',
     descriptionEn:
-      'Self-motivation for students — your goal, small steps, a routine and tracking progress. Verified: Eduvelto Education & Research Team.',
+      'Self-motivation for students — your goal, small steps, a routine and tracking progress.',
     crumbEn: 'Self-Motivation',
   },
   '/learn/how-to-use-free-library': {
     title: 'ফ্রি লাইব্রেরি ব্যবহার করা | Eduvelto',
     description:
-      'Eduvelto-র ফ্রি লাইব্রেরি কীভাবে ব্যবহার করবেন — বই খোঁজা, অধ্যায় পড়া, বুকমার্ক ও অগ্রগতি। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'Eduvelto-র ফ্রি লাইব্রেরি কীভাবে ব্যবহার করবেন — বই খোঁজা, অধ্যায় পড়া, বুকমার্ক ও অগ্রগতি।',
     crumb: 'ফ্রি লাইব্রেরি',
     titleEn: 'How to Use the Free Library | Eduvelto',
     descriptionEn:
-      'How to use Eduvelto’s free library — finding books, reading chapters, bookmarks and progress. Verified: Eduvelto Education & Research Team.',
+      'How to use Eduvelto’s free library — finding books, reading chapters, bookmarks and progress.',
     crumbEn: 'Free Library',
   },
   '/learn/how-to-use-job-practice': {
     title: 'চাকরির অনুশীলন ব্যবহার করা | Eduvelto',
     description:
-      'Eduvelto-তে চাকরির অনুশীলন কীভাবে করবেন — বিষয়ভিত্তিক অনুশীলন, ভুল উত্তর দেখা ও পরিকল্পনা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'Eduvelto-তে চাকরির অনুশীলন কীভাবে করবেন — বিষয়ভিত্তিক অনুশীলন, ভুল উত্তর দেখা ও পরিকল্পনা।',
     crumb: 'চাকরির অনুশীলন',
     titleEn: 'How to Use Job Practice | Eduvelto',
     descriptionEn:
-      'How to practise for job exams on Eduvelto — subject-wise practice, reviewing wrong answers and planning. Verified: Eduvelto Education & Research Team.',
+      'How to practise for job exams on Eduvelto — subject-wise practice, reviewing wrong answers and planning.',
     crumbEn: 'Job Practice',
   },
   '/learn/how-to-use-ai-assistant': {
     title: 'AI লাইফ অ্যাসিস্ট্যান্ট ব্যবহার করা | Eduvelto',
     description:
-      'Eduvelto-র AI লাইফ অ্যাসিস্ট্যান্ট কীভাবে ব্যবহার করবেন — হিসাব, রূপান্তর, পরিকল্পনা ও চিঠি লেখার সরঞ্জাম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'Eduvelto-র AI লাইফ অ্যাসিস্ট্যান্ট কীভাবে ব্যবহার করবেন — হিসাব, রূপান্তর, পরিকল্পনা ও চিঠি লেখার সরঞ্জাম।',
     crumb: 'AI অ্যাসিস্ট্যান্ট',
     titleEn: 'How to Use the AI Life Assistant | Eduvelto',
     descriptionEn:
-      'How to use Eduvelto’s AI Life Assistant — calculators, converters, planners and letter-writing tools. Verified: Eduvelto Education & Research Team.',
+      'How to use Eduvelto’s AI Life Assistant — calculators, converters, planners and letter-writing tools.',
     crumbEn: 'AI Assistant',
   },
   '/learn/how-to-use-opportunity-hub': {
     title: 'অপরচুনিটি হাব ব্যবহার করা | Eduvelto',
     description:
-      'Eduvelto-র অপরচুনিটি হাব কীভাবে ব্যবহার করবেন — সুযোগ খোঁজা, CV তৈরি ও সাক্ষাৎকারের প্রস্তুতি। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'Eduvelto-র অপরচুনিটি হাব কীভাবে ব্যবহার করবেন — সুযোগ খোঁজা, CV তৈরি ও সাক্ষাৎকারের প্রস্তুতি।',
     crumb: 'অপরচুনিটি হাব',
     titleEn: 'How to Use the Opportunity Hub | Eduvelto',
     descriptionEn:
-      'How to use Eduvelto’s Opportunity Hub — finding opportunities, building a CV and preparing for interviews. Verified: Eduvelto Education & Research Team.',
+      'How to use Eduvelto’s Opportunity Hub — finding opportunities, building a CV and preparing for interviews.',
     crumbEn: 'Opportunity Hub',
   },
   '/learn/how-to-use-life-services': {
     title: 'লাইফ সার্ভিস ব্যবহার করা | Eduvelto',
     description:
-      'Eduvelto-র লাইফ সার্ভিস কীভাবে ব্যবহার করবেন — বাজেট, হিসাব, রূপান্তর, পরিকল্পনা ও দরকারি তথ্য। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'Eduvelto-র লাইফ সার্ভিস কীভাবে ব্যবহার করবেন — বাজেট, হিসাব, রূপান্তর, পরিকল্পনা ও দরকারি তথ্য।',
     crumb: 'লাইফ সার্ভিস',
     titleEn: 'How to Use Everyday Life Services | Eduvelto',
     descriptionEn:
-      'How to use Eduvelto’s Everyday Life Services — budget, calculators, converters, planning and useful information. Verified: Eduvelto Education & Research Team.',
+      'How to use Eduvelto’s Everyday Life Services — budget, calculators, converters, planning and useful information.',
     crumbEn: 'Life Services',
   },
   '/learn/spoken-english-practice': {
     title: 'ইংরেজিতে কথা বলার অনুশীলন | Eduvelto',
     description:
-      'ইংরেজিতে কথা বলার অনুশীলন কীভাবে করবেন — প্রতিদিন বলা, আয়নার সামনে অনুশীলন ও ভুলকে ভয় না পাওয়া। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ইংরেজিতে কথা বলার অনুশীলন কীভাবে করবেন — প্রতিদিন বলা, আয়নার সামনে অনুশীলন ও ভুলকে ভয় না পাওয়া।',
     crumb: 'ইংরেজিতে কথা বলা',
     titleEn: 'Spoken English Practice | Eduvelto',
     descriptionEn:
-      'How to practise speaking English — speaking every day, mirror practice and not fearing mistakes. Verified: Eduvelto Education & Research Team.',
+      'How to practise speaking English — speaking every day, mirror practice and not fearing mistakes.',
     crumbEn: 'Spoken English',
   },
   '/learn/goal-setting-students': {
     title: 'শিক্ষার্থীদের লক্ষ্য নির্ধারণ | Eduvelto',
     description:
-      'শিক্ষার্থীদের লক্ষ্য নির্ধারণ কীভাবে করবেন — ছোট লক্ষ্য, পরিকল্পনা ও অগ্রগতি দেখা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'শিক্ষার্থীদের লক্ষ্য নির্ধারণ কীভাবে করবেন — ছোট লক্ষ্য, পরিকল্পনা ও অগ্রগতি দেখা।',
     crumb: 'লক্ষ্য নির্ধারণ',
     titleEn: 'Goal Setting for Students | Eduvelto',
     descriptionEn:
-      'How students can set goals — small goals, planning and tracking progress. Verified: Eduvelto Education & Research Team.',
+      'How students can set goals — small goals, planning and tracking progress.',
     crumbEn: 'Goal Setting',
   },
   '/learn/staying-focused-studying': {
     title: 'পড়ায় মনোযোগ ধরে রাখা | Eduvelto',
     description:
-      'পড়ায় মনোযোগ ধরে রাখার উপায় — মনোযোগ নষ্ট হয় যেসব কারণে, সেগুলো সামলানো ও বিরতি নেওয়া। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পড়ায় মনোযোগ ধরে রাখার উপায় — মনোযোগ নষ্ট হয় যেসব কারণে, সেগুলো সামলানো ও বিরতি নেওয়া।',
     crumb: 'মনোযোগ ধরে রাখা',
     titleEn: 'Staying Focused While Studying | Eduvelto',
     descriptionEn:
-      'How to stay focused while studying — handling distractions and taking breaks. Verified: Eduvelto Education & Research Team.',
+      'How to stay focused while studying — handling distractions and taking breaks.',
     crumbEn: 'Staying Focused',
   },
   '/learn/sleep-and-study': {
     title: 'ঘুম ও পড়াশোনা | Eduvelto',
     description:
-      'ঘুম ও পড়াশোনার সম্পর্ক — নিয়মিত ঘুমের অভ্যাস, পরীক্ষার আগের রাত ও বিশ্রাম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ঘুম ও পড়াশোনার সম্পর্ক — নিয়মিত ঘুমের অভ্যাস, পরীক্ষার আগের রাত ও বিশ্রাম।',
     crumb: 'ঘুম ও পড়াশোনা',
     titleEn: 'Sleep and Study | Eduvelto',
     descriptionEn:
-      'Sleep and study — regular sleep habits, the night before an exam and rest. Verified: Eduvelto Education & Research Team.',
+      'Sleep and study — regular sleep habits, the night before an exam and rest.',
     crumbEn: 'Sleep and Study',
   },
   '/learn/reading-comprehension-strategies': {
     title: 'পড়া বুঝে পড়ার কৌশল | Eduvelto',
     description:
-      'পড়া বুঝে পড়ার কৌশল — প্রশ্ন করা, সারাংশ লেখা ও নিজের ভাষায় বোঝানো। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পড়া বুঝে পড়ার কৌশল — প্রশ্ন করা, সারাংশ লেখা ও নিজের ভাষায় বোঝানো।',
     crumb: 'পড়া বুঝে পড়া',
     titleEn: 'Reading Comprehension Strategies | Eduvelto',
     descriptionEn:
-      'Reading comprehension strategies — asking questions, summarising and explaining in your own words. Verified: Eduvelto Education & Research Team.',
+      'Reading comprehension strategies — asking questions, summarising and explaining in your own words.',
     crumbEn: 'Reading Comprehension',
   },
   '/learn/learning-with-phone': {
     title: 'ফোন দিয়ে পড়াশোনা | Eduvelto',
     description:
-      'ফোন দিয়ে পড়াশোনা — নোট, সময় ধরে পড়া, ভিডিও দেখা ও মনোযোগ নষ্ট না করা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ফোন দিয়ে পড়াশোনা — নোট, সময় ধরে পড়া, ভিডিও দেখা ও মনোযোগ নষ্ট না করা।',
     crumb: 'ফোন দিয়ে পড়া',
     titleEn: 'Learning with Your Phone | Eduvelto',
     descriptionEn:
-      'Learning with your phone — notes, timed study, watching lessons and avoiding distractions. Verified: Eduvelto Education & Research Team.',
+      'Learning with your phone — notes, timed study, watching lessons and avoiding distractions.',
     crumbEn: 'Learning with Phone',
   },
   '/learn/asking-questions-class': {
     title: 'ক্লাসে প্রশ্ন করা | Eduvelto',
     description:
-      'ক্লাসে প্রশ্ন করার উপায় — কখন প্রশ্ন করবেন, কীভাবে গুছিয়ে বলবেন ও ভয় কাটাবেন। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ক্লাসে প্রশ্ন করার উপায় — কখন প্রশ্ন করবেন, কীভাবে গুছিয়ে বলবেন ও ভয় কাটাবেন।',
     crumb: 'ক্লাসে প্রশ্ন করা',
     titleEn: 'Asking Questions in Class | Eduvelto',
     descriptionEn:
-      'How to ask questions in class — when to ask, how to phrase it and how to lose the fear. Verified: Eduvelto Education & Research Team.',
+      'How to ask questions in class — when to ask, how to phrase it and how to lose the fear.',
     crumbEn: 'Asking Questions',
   },  // Study Guides blog (Phase 2, 25 Nov 2026): the 15 long-form
   // bilingual guides in src/lib/publicGuides.ts (path /guides/<slug>).
@@ -3839,111 +3839,111 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/bcs-bangla-preparation': {
     title: 'বিসিএস বাংলা প্রস্তুতি — সাহিত্য ও ব্যাকরণ | Eduvelto',
     description:
-      'বিসিএস প্রিলিমিনারিতে বাংলা ৩০ নম্বর — সাহিত্য ও ব্যাকরণের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বিসিএস প্রিলিমিনারিতে বাংলা ৩০ নম্বর — সাহিত্য ও ব্যাকরণের প্রস্তুতির গাইড।',
     crumb: 'বিসিএস বাংলা',
     titleEn: 'BCS Bangla Preparation — Literature & Grammar | Eduvelto',
     descriptionEn:
-      'Bangla carries 30 marks in the BCS Preliminary — a guide to preparing literature and grammar. Verified: Eduvelto Education & Research Team.',
+      'Bangla carries 30 marks in the BCS Preliminary — a guide to preparing literature and grammar.',
     crumbEn: 'BCS Bangla',
   },
   '/guides/bcs-english-preparation': {
     title: 'বিসিএস ইংরেজি প্রস্তুতি — ব্যাকরণ ও শব্দভান্ডার | Eduvelto',
     description:
-      'বিসিএস প্রিলিমিনারিতে ইংরেজি ৩০ নম্বর — ব্যাকরণ, শব্দভান্ডার ও পড়ে বোঝার প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বিসিএস প্রিলিমিনারিতে ইংরেজি ৩০ নম্বর — ব্যাকরণ, শব্দভান্ডার ও পড়ে বোঝার প্রস্তুতির গাইড।',
     crumb: 'বিসিএস ইংরেজি',
     titleEn: 'BCS English Preparation — Grammar & Vocabulary | Eduvelto',
     descriptionEn:
-      'English carries 30 marks in the BCS Preliminary — a guide to grammar, vocabulary and reading. Verified: Eduvelto Education & Research Team.',
+      'English carries 30 marks in the BCS Preliminary — a guide to grammar, vocabulary and reading.',
     crumbEn: 'BCS English',
   },
   '/guides/bcs-math-mental-ability': {
     title: 'বিসিএস গণিত ও মানসিক দক্ষতা প্রস্তুতি | Eduvelto',
     description:
-      'বিসিএস প্রিলিমিনারিতে গাণিতিক যুক্তি ২০ ও মানসিক দক্ষতা ১৫ নম্বর — দুই অংশের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বিসিএস প্রিলিমিনারিতে গাণিতিক যুক্তি ২০ ও মানসিক দক্ষতা ১৫ নম্বর — দুই অংশের প্রস্তুতির গাইড।',
     crumb: 'বিসিএস গণিত',
     titleEn: 'BCS Maths & Mental Ability Preparation | Eduvelto',
     descriptionEn:
-      'Mathematical Reasoning 20 and Mental Ability 15 in the BCS Preliminary — a guide to both. Verified: Eduvelto Education & Research Team.',
+      'Mathematical Reasoning 20 and Mental Ability 15 in the BCS Preliminary — a guide to both.',
     crumbEn: 'BCS Math & Mental Ability',
   },
   '/guides/bcs-science-ict-preparation': {
     title: 'বিসিএস বিজ্ঞান ও আইসিটি প্রস্তুতি | Eduvelto',
     description:
-      'বিসিএস প্রিলিমিনারিতে সাধারণ বিজ্ঞান ১৫ ও কম্পিউটার ও আইসিটি ১৫ নম্বর — দুই অংশের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বিসিএস প্রিলিমিনারিতে সাধারণ বিজ্ঞান ১৫ ও কম্পিউটার ও আইসিটি ১৫ নম্বর — দুই অংশের প্রস্তুতির গাইড।',
     crumb: 'বিসিএস বিজ্ঞান',
     titleEn: 'BCS Science & ICT Preparation | Eduvelto',
     descriptionEn:
-      'General Science 15 and Computer & ICT 15 in the BCS Preliminary — a guide to both. Verified: Eduvelto Education & Research Team.',
+      'General Science 15 and Computer & ICT 15 in the BCS Preliminary — a guide to both.',
     crumbEn: 'BCS Science & ICT',
   },
   '/guides/primary-bangla-english-preparation': {
     title: 'প্রাথমিক শিক্ষক বাংলা ও ইংরেজি প্রস্তুতি | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগে বাংলা ২৫ ও ইংরেজি ২৫ নম্বর — দুই অংশের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগে বাংলা ২৫ ও ইংরেজি ২৫ নম্বর — দুই অংশের প্রস্তুতির গাইড।',
     crumb: 'প্রাথমিক বাংলা-ইংরেজি',
     titleEn: 'Primary Teacher Bangla & English Preparation | Eduvelto',
     descriptionEn:
-      'Bangla 25 and English 25 in the Primary Assistant Teacher exam — a guide to both. Verified: Eduvelto Education & Research Team.',
+      'Bangla 25 and English 25 in the Primary Assistant Teacher exam — a guide to both.',
     crumbEn: 'Primary Bangla & English',
   },
   '/guides/primary-math-gk-preparation': {
     title: 'প্রাথমিক শিক্ষক গণিত ও সাধারণ জ্ঞান প্রস্তুতি | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগে গণিত ২০ ও সাধারণ জ্ঞান ২০ নম্বর — দুই অংশের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগে গণিত ২০ ও সাধারণ জ্ঞান ২০ নম্বর — দুই অংশের প্রস্তুতির গাইড।',
     crumb: 'প্রাথমিক গণিত-জিকে',
     titleEn: 'Primary Teacher Maths & GK Preparation | Eduvelto',
     descriptionEn:
-      'Mathematics 20 and General Knowledge 20 in the Primary Assistant Teacher exam — a guide to both. Verified: Eduvelto Education & Research Team.',
+      'Mathematics 20 and General Knowledge 20 in the Primary Assistant Teacher exam — a guide to both.',
     crumbEn: 'Primary Math & GK',
   },
   '/guides/primary-viva-preparation': {
     title: 'প্রাথমিক শিক্ষক ভাইভা প্রস্তুতি | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগের মৌখিক পরীক্ষা ১০ নম্বরের — ভাইভার প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগের মৌখিক পরীক্ষা ১০ নম্বরের — ভাইভার প্রস্তুতির গাইড।',
     crumb: 'প্রাথমিক ভাইভা',
     titleEn: 'Primary Teacher Viva Preparation | Eduvelto',
     descriptionEn:
-      'The Primary Assistant Teacher viva is 10 marks — a guide to preparing for it. Verified: Eduvelto Education & Research Team.',
+      'The Primary Assistant Teacher viva is 10 marks — a guide to preparing for it.',
     crumbEn: 'Primary Viva',
   },
   '/guides/bank-math-preparation': {
     title: 'ব্যাংক চাকরির গণিত প্রস্তুতি | Eduvelto',
     description:
-      'ব্যাংক নিয়োগ পরীক্ষায় গণিত ২০ নম্বর — ৬০ মিনিটের পরীক্ষায় গণিতে ভালো করার গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ব্যাংক নিয়োগ পরীক্ষায় গণিত ২০ নম্বর — ৬০ মিনিটের পরীক্ষায় গণিতে ভালো করার গাইড।',
     crumb: 'ব্যাংক গণিত',
     titleEn: 'Bank Job Maths Preparation | Eduvelto',
     descriptionEn:
-      'Mathematics carries 20 marks in bank recruitment exams — a guide to doing well in 60 minutes. Verified: Eduvelto Education & Research Team.',
+      'Mathematics carries 20 marks in bank recruitment exams — a guide to doing well in 60 minutes.',
     crumbEn: 'Bank Math',
   },
   '/guides/bank-english-gk-preparation': {
     title: 'ব্যাংক ইংরেজি ও সাধারণ জ্ঞান প্রস্তুতি | Eduvelto',
     description:
-      'ব্যাংক নিয়োগ পরীক্ষায় ইংরেজি ২৫, সাধারণ জ্ঞান ২০ ও কম্পিউটার ১০ নম্বর — তিন অংশের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ব্যাংক নিয়োগ পরীক্ষায় ইংরেজি ২৫, সাধারণ জ্ঞান ২০ ও কম্পিউটার ১০ নম্বর — তিন অংশের প্রস্তুতির গাইড।',
     crumb: 'ব্যাংক ইংরেজি-জিকে',
     titleEn: 'Bank English & GK Preparation | Eduvelto',
     descriptionEn:
-      'English 25, General Knowledge 20 and Computer 10 in bank recruitment exams — a guide to all three. Verified: Eduvelto Education & Research Team.',
+      'English 25, General Knowledge 20 and Computer 10 in bank recruitment exams — a guide to all three.',
     crumbEn: 'Bank English & GK',
   },
   '/guides/ntrca-written-exam-preparation': {
     title: 'NTRCA লিখিত পরীক্ষার প্রস্তুতি | Eduvelto',
     description:
-      'NTRCA শিক্ষক নিবন্ধনের লিখিত পরীক্ষা ১০০ নম্বর, ৩ ঘণ্টা — নিজের বিষয়ে লিখিত প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'NTRCA শিক্ষক নিবন্ধনের লিখিত পরীক্ষা ১০০ নম্বর, ৩ ঘণ্টা — নিজের বিষয়ে লিখিত প্রস্তুতির গাইড।',
     crumb: 'NTRCA লিখিত',
     titleEn: 'NTRCA Written Exam Preparation | Eduvelto',
     descriptionEn:
-      'The NTRCA written exam is 100 marks in 3 hours — a guide to preparing it in your own subject. Verified: Eduvelto Education & Research Team.',
+      'The NTRCA written exam is 100 marks in 3 hours — a guide to preparing it in your own subject.',
     crumbEn: 'NTRCA Written',
   },
   '/guides/ntrca-viva-subject-preparation': {
     title: 'NTRCA ভাইভা ও বিষয়ভিত্তিক প্রস্তুতি | Eduvelto',
     description:
-      'NTRCA-র মৌখিক পরীক্ষা ২০ নম্বরের — ভাইভা ও নিজের বিষয়ের প্রস্তুতির গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'NTRCA-র মৌখিক পরীক্ষা ২০ নম্বরের — ভাইভা ও নিজের বিষয়ের প্রস্তুতির গাইড।',
     crumb: 'NTRCA ভাইভা',
     titleEn: 'NTRCA Viva & Subject Preparation | Eduvelto',
     descriptionEn:
-      'The NTRCA viva is 20 marks — a guide to the viva and your own subject. Verified: Eduvelto Education & Research Team.',
+      'The NTRCA viva is 20 marks — a guide to the viva and your own subject.',
     crumbEn: 'NTRCA Viva',
   },
   '/guides/gst-admission-preparation': {
@@ -3969,21 +3969,21 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/nctb-books-study-method': {
     title: 'NCTB বই দিয়ে পড়ার পদ্ধতি | Eduvelto',
     description:
-      'NCTB-র পাঠ্যবই দিয়ে কীভাবে পড়বেন — অধ্যায় পড়া, নোট বানানো ও পুনরালোচনার গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'NCTB-র পাঠ্যবই দিয়ে কীভাবে পড়বেন — অধ্যায় পড়া, নোট বানানো ও পুনরালোচনার গাইড।',
     crumb: 'NCTB বই',
     titleEn: 'How to Study with NCTB Books | Eduvelto',
     descriptionEn:
-      'How to study with NCTB textbooks — a guide to reading chapters, making notes and revising. Verified: Eduvelto Education & Research Team.',
+      'How to study with NCTB textbooks — a guide to reading chapters, making notes and revising.',
     crumbEn: 'NCTB Study Method',
   },
   '/guides/nctb-revision-before-exams': {
     title: 'NCTB বই দিয়ে পরীক্ষার আগে পুনরালোচনা | Eduvelto',
     description:
-      'পরীক্ষার আগে NCTB-র বই দিয়ে পুনরালোচনা — নোট, প্রশ্ন সমাধান ও সময়-পরিকল্পনার গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'পরীক্ষার আগে NCTB-র বই দিয়ে পুনরালোচনা — নোট, প্রশ্ন সমাধান ও সময়-পরিকল্পনার গাইড।',
     crumb: 'NCTB পুনরালোচনা',
     titleEn: 'NCTB Revision Before Exams | Eduvelto',
     descriptionEn:
-      'Revising with NCTB books before an exam — a guide to notes, question practice and time planning. Verified: Eduvelto Education & Research Team.',
+      'Revising with NCTB books before an exam — a guide to notes, question practice and time planning.',
     crumbEn: 'NCTB Revision',
   },
   // Trust/content batch (owner order 28 Nov 2026): 10 new tool-tied
@@ -3993,101 +3993,101 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/ssc-hsc-gpa-calculation-guide': {
     title: 'SSC/HSC GPA হিসাবের নিয়ম — গ্রেড পয়েন্ট ও চতুর্থ বিষয় | Eduvelto',
     description:
-      'SSC ও HSC-তে GPA কীভাবে হিসাব হয় — গ্রেড পয়েন্ট তালিকা, ৬টি মূল বিষয় ও চতুর্থ বিষয়ের অতিরিক্ত নম্বরের নিয়ম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'SSC ও HSC-তে GPA কীভাবে হিসাব হয় — গ্রেড পয়েন্ট তালিকা, ৬টি মূল বিষয় ও চতুর্থ বিষয়ের অতিরিক্ত নম্বরের নিয়ম।',
     crumb: 'GPA হিসাব',
     titleEn: 'SSC/HSC GPA Calculation Rules — Grade Points & the 4th Subject | Eduvelto',
     descriptionEn:
-      'How GPA is calculated in SSC and HSC — the grade-point table, 6 main subjects and 4th-subject extra points. Verified: Eduvelto Education & Research Team.',
+      'How GPA is calculated in SSC and HSC — the grade-point table, 6 main subjects and 4th-subject extra points.',
     crumbEn: 'GPA Calculation',
   },
   '/guides/nu-cgpa-calculation-guide': {
     title: 'জাতীয় বিশ্ববিদ্যালয় CGPA হিসাবের গাইড — ক্রেডিট ও গ্রেড | Eduvelto',
     description:
-      'জাতীয় বিশ্ববিদ্যালয়ে CGPA কীভাবে হিসাব হয় — ৪.০০ স্কেল, ক্রেডিট-ওজনযুক্ত গড় ও গ্রেড পয়েন্ট তালিকা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'জাতীয় বিশ্ববিদ্যালয়ে CGPA কীভাবে হিসাব হয় — ৪.০০ স্কেল, ক্রেডিট-ওজনযুক্ত গড় ও গ্রেড পয়েন্ট তালিকা।',
     crumb: 'NU CGPA',
     titleEn: 'National University CGPA Guide — Credits & Grades | Eduvelto',
     descriptionEn:
-      'How CGPA is calculated at National University — the 4.00 scale, credit-weighted average and grade-point table. Verified: Eduvelto Education & Research Team.',
+      'How CGPA is calculated at National University — the 4.00 scale, credit-weighted average and grade-point table.',
     crumbEn: 'NU CGPA',
   },
   '/guides/land-measurement-bangladesh-guide': {
     title: 'জমি মাপার হিসাব — শতক, কাঠা, বিঘা, একর | Eduvelto',
     description:
-      'বাংলাদেশের জমির একক — শতক, কাঠা, বিঘা, একর, হেক্টর ও বর্গফুটের মধ্যে রূপান্তরের নিয়ম ও হিসাব। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'বাংলাদেশের জমির একক — শতক, কাঠা, বিঘা, একর, হেক্টর ও বর্গফুটের মধ্যে রূপান্তরের নিয়ম ও হিসাব।',
     crumb: 'জমি মাপা',
     titleEn: 'Land Measurement in Bangladesh — Decimal, Katha, Bigha, Acre | Eduvelto',
     descriptionEn:
-      'Bangladesh land units — how to convert between decimal, katha, bigha, acre, hectare and square feet. Verified: Eduvelto Education & Research Team.',
+      'Bangladesh land units — how to convert between decimal, katha, bigha, acre, hectare and square feet.',
     crumbEn: 'Land Measurement',
   },
   '/guides/govt-job-age-calculation-guide': {
     title: 'সরকারি চাকরিতে বয়স হিসাব — বয়সসীমা ও যোগ্যতা | Eduvelto',
     description:
-      'সরকারি চাকরির আবেদনে বয়স কীভাবে হিসাব হয় — সাধারণ সীমা ৩০ বছর, মুক্তিযোদ্ধা কোটা ৩২ বছর ও আবেদনের নিয়ম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'সরকারি চাকরির আবেদনে বয়স কীভাবে হিসাব হয় — সাধারণ সীমা ৩০ বছর, মুক্তিযোদ্ধা কোটা ৩২ বছর ও আবেদনের নিয়ম।',
     crumb: 'চাকরির বয়স',
     titleEn: 'Government Job Age Calculation — Age Limits & Eligibility | Eduvelto',
     descriptionEn:
-      'How age is counted for government job applications — 30-year limit, 32-year freedom-fighter quota and rules. Verified: Eduvelto Education & Research Team.',
+      'How age is counted for government job applications — 30-year limit, 32-year freedom-fighter quota and rules.',
     crumbEn: 'Job Age',
   },
   '/guides/bcs-exam-pattern-strategy-guide': {
     title: 'বিসিএস পরীক্ষার ধরন ও প্রস্তুতির কৌশল — ৫০তম সিলেবাস | Eduvelto',
     description:
-      '৫০তম BCS সিলেবাসের পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      '৫০তম BCS সিলেবাসের পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল।',
     crumb: 'BCS ধরন',
     titleEn: 'BCS Examination Pattern & Strategy (Bangladesh) — 50th Syllabus | Eduvelto',
     descriptionEn:
-      'Bangladesh Civil Service (BCS) examination pattern — 50th syllabus: Preliminary 200, Written 900/1,100 marks. Verified: Eduvelto Education & Research Team.',
+      'Bangladesh Civil Service (BCS) examination pattern — 50th syllabus: Preliminary 200, Written 900/1,100 marks.',
     crumbEn: 'BCS Pattern',
   },
   '/guides/safe-pdf-usage-guide': {
     title: 'নিরাপদে PDF ব্যবহারের নিয়ম — পাসওয়ার্ড, ভাগ করা ও চাপা | Eduvelto',
     description:
-      'PDF ফাইল নিরাপদে ব্যবহারের নিয়ম — AES-২৫৬ পাসওয়ার্ড সুরক্ষা, ফাইল ভাগ করা, একত্র করা ও আকার কমানো। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF ফাইল নিরাপদে ব্যবহারের নিয়ম — AES-২৫৬ পাসওয়ার্ড সুরক্ষা, ফাইল ভাগ করা, একত্র করা ও আকার কমানো।',
     crumb: 'নিরাপদ PDF',
     titleEn: 'Safe PDF Usage Rules — Passwords, Splitting & Compressing | Eduvelto',
     descriptionEn:
-      'Rules for using PDF files safely — AES-256 password protection, splitting, merging and compressing. Verified: Eduvelto Education & Research Team.',
+      'Rules for using PDF files safely — AES-256 password protection, splitting, merging and compressing.',
     crumbEn: 'Safe PDF Use',
   },
   '/guides/loan-emi-calculation-guide': {
     title: 'লোন EMI হিসাবের গাইড — কিস্তি, সুদ ও মোট খরচ | Eduvelto',
     description:
-      'লোনের মাসিক কিস্তি (EMI) কীভাবে হিসাব হয় — সূত্র, সুদের হার, মেয়াদ ও মোট পরিশোধের হিসাব। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'লোনের মাসিক কিস্তি (EMI) কীভাবে হিসাব হয় — সূত্র, সুদের হার, মেয়াদ ও মোট পরিশোধের হিসাব।',
     crumb: 'EMI হিসাব',
     titleEn: 'Loan EMI Calculation Guide — Instalment, Interest & Total Cost | Eduvelto',
     descriptionEn:
-      'How a loan EMI is calculated — the formula, the interest rate, the term and the total amount paid. Verified: Eduvelto Education & Research Team.',
+      'How a loan EMI is calculated — the formula, the interest rate, the term and the total amount paid.',
     crumbEn: 'EMI Calculation',
   },
   '/guides/bmi-healthy-weight-guide': {
     title: 'BMI ও সুস্থ ওজন — হিসাব, সীমা ও স্বাস্থ্যকর ওজন | Eduvelto',
     description:
-      'BMI কীভাবে হিসাব হয় — WHO-র সীমা (১৮.৫–২৪.৯), সুস্থ ওজনের পরিসর ও ওজন নিয়ে সঠিক ধারণা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'BMI কীভাবে হিসাব হয় — WHO-র সীমা (১৮.৫–২৪.৯), সুস্থ ওজনের পরিসর ও ওজন নিয়ে সঠিক ধারণা।',
     crumb: 'BMI ও ওজন',
     titleEn: 'BMI & Healthy Weight — Calculation, Ranges & Healthy Weight | Eduvelto',
     descriptionEn:
-      'How BMI is calculated — the WHO ranges (18.5–24.9), the healthy range and the right way to think about weight. Verified: Eduvelto Education & Research Team.',
+      'How BMI is calculated — the WHO ranges (18.5–24.9), the healthy range and the right way to think about weight.',
     crumbEn: 'BMI & Weight',
   },
   '/guides/age-calculation-guide': {
     title: 'বয়স হিসাবের নিয়ম — বছর, মাস, দিন ও মোট দিন | Eduvelto',
     description:
-      'জন্মতারিখ থেকে বয়স কীভাবে হিসাব হয় — বছর-মাস-দিনের নিয়ম, অধিবর্ষ ও বয়সসীমার হিসাব। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'জন্মতারিখ থেকে বয়স কীভাবে হিসাব হয় — বছর-মাস-দিনের নিয়ম, অধিবর্ষ ও বয়সসীমার হিসাব।',
     crumb: 'বয়স হিসাব',
     titleEn: 'Age Calculation Rules — Years, Months, Days & Total Days | Eduvelto',
     descriptionEn:
-      'How age is calculated from a date of birth — the years-months-days rule, leap years and age-limit checks. Verified: Eduvelto Education & Research Team.',
+      'How age is calculated from a date of birth — the years-months-days rule, leap years and age-limit checks.',
     crumbEn: 'Age Calculation',
   },
   '/guides/qr-code-image-tools-guide': {
     title: 'QR কোড ও ছবির টুল ব্যবহারের গাইড — তৈরি, পড়া ও কম্প্রেস | Eduvelto',
     description:
-      'QR কোড তৈরি ও পড়া এবং ছবি কম্প্রেস করার নিয়ম — লিংক, Wi-Fi, যোগাযোগের তথ্য ও নিরাপদ ব্যবহার। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'QR কোড তৈরি ও পড়া এবং ছবি কম্প্রেস করার নিয়ম — লিংক, Wi-Fi, যোগাযোগের তথ্য ও নিরাপদ ব্যবহার।',
     crumb: 'QR ও ছবি',
     titleEn: 'QR Code & Image Tools Guide — Create, Scan & Compress | Eduvelto',
     descriptionEn:
-      'How to create and scan QR codes and compress images — links, Wi-Fi, contact details and safe use. Verified: Eduvelto Education & Research Team.',
+      'How to create and scan QR codes and compress images — links, Wi-Fi, contact details and safe use.',
     crumbEn: 'QR & Images',
   },
   // Eleventh guide (owner order 28 Nov 2026, 11:44): Negative
@@ -4095,11 +4095,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/negative-sentences-class-3': {
     title: 'না-বোধক বাক্য — Negative Sentences (Class 3) | Eduvelto',
     description:
-      'না-বোধক বাক্য কী, do not / does not / did not কখন বসে — তৃতীয় শ্রেণির সহজ গাইড, উদাহরণ ও অনুশীলনসহ। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'না-বোধক বাক্য কী, do not / does not / did not কখন বসে — তৃতীয় শ্রেণির সহজ গাইড, উদাহরণ ও অনুশীলনসহ।',
     crumb: 'না-বোধক বাক্য',
     titleEn: 'Negative Sentences — না-বোধক বাক্য (Class 3) | Eduvelto',
     descriptionEn:
-      'Negative sentences: when to use do not / does not / did not — a simple Class 3 guide with examples. Verified: Eduvelto Education & Research Team.',
+      'Negative sentences: when to use do not / does not / did not — a simple Class 3 guide with examples.',
     crumbEn: 'Negative Sentences',
   },
   // FINISH BATCH 28 NOV — GUIDES A (1–5): 5 new tool-tied Study
@@ -4108,186 +4108,186 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/pdf-compress-guide': {
     title: 'PDF ফাইল ছোট করার নিয়ম | Eduvelto',
     description:
-      'PDF ফাইলের আকার ছোট করার নিয়ম — কম্প্রেসের মাত্রা, ছবি চাপা, লক্ষ্য আকার ও মান ধরে রাখার উপায়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF ফাইলের আকার ছোট করার নিয়ম — কম্প্রেসের মাত্রা, ছবি চাপা, লক্ষ্য আকার ও মান ধরে রাখার উপায়।',
     crumb: 'PDF ছোট করা',
     titleEn: 'How to Compress a PDF File | Eduvelto',
     descriptionEn:
-      'How to make a PDF file smaller — compression levels, image downsampling, target size and keeping quality. Verified: Eduvelto Education & Research Team.',
+      'How to make a PDF file smaller — compression levels, image downsampling, target size and keeping quality.',
     crumbEn: 'Compress a PDF',
   },
   // PDF guides (owner order 6 Dec 2026): PDF merge guide.
   '/guides/pdf-merge-guide': {
     title: 'PDF ফাইল একত্র করার নিয়ম | Eduvelto',
     description:
-      'কয়েকটি PDF ফাইল একত্র করে একটি PDF বানানোর নিয়ম — ফাইলের ক্রম, পাতা বাছাই, ঘোরানো আর মান ধরে রাখার উপায়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'কয়েকটি PDF ফাইল একত্র করে একটি PDF বানানোর নিয়ম — ফাইলের ক্রম, পাতা বাছাই, ঘোরানো আর মান ধরে রাখার উপায়।',
     crumb: 'PDF একত্র করা',
     titleEn: 'How to Merge PDF Files | Eduvelto',
     descriptionEn:
-      'How to combine several PDF files into one — file order, page ranges, rotation and keeping quality. Verified: Eduvelto Education & Research Team.',
+      'How to combine several PDF files into one — file order, page ranges, rotation and keeping quality.',
     crumbEn: 'Merge PDFs',
   },
   // PDF guides (owner order 6 Dec 2026): PDF split guide.
   '/guides/pdf-split-guide': {
     title: 'PDF ভাগ করার নিয়ম | Eduvelto',
     description:
-      'একটি PDF থেকে দরকারি পাতা আলাদা করে PDF বানানোর নিয়ম — পাতার পরিসর, প্রতি N পাতা, প্রতি পাতা আলাদা আর ZIP ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'একটি PDF থেকে দরকারি পাতা আলাদা করে PDF বানানোর নিয়ম — পাতার পরিসর, প্রতি N পাতা, প্রতি পাতা আলাদা আর ZIP ডাউনলোড।',
     crumb: 'PDF ভাগ করা',
     titleEn: 'How to Split a PDF File | Eduvelto',
     descriptionEn:
-      'How to split a PDF into smaller files — page ranges, every N pages, one file per page, and ZIP download. Verified: Eduvelto Education & Research Team.',
+      'How to split a PDF into smaller files — page ranges, every N pages, one file per page, and ZIP download.',
     crumbEn: 'Split a PDF',
   },
   // PDF guides (owner order 6 Dec 2026): PDF to Word guide.
   '/guides/pdf-to-word-guide': {
     title: 'PDF থেকে Word করার নিয়ম | Eduvelto',
     description:
-      'PDF-এর লেখা Word (.docx) ফাইলে রূপান্তরের নিয়ম — বাংলা ও ইংরেজি ফন্ট বাছাই, অনুচ্ছেদ ও পাতার বিরতি আর সীমা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF-এর লেখা Word (.docx) ফাইলে রূপান্তরের নিয়ম — বাংলা ও ইংরেজি ফন্ট বাছাই, অনুচ্ছেদ ও পাতার বিরতি আর সীমা।',
     crumb: 'PDF থেকে Word',
     titleEn: 'How to Convert PDF to Word | Eduvelto',
     descriptionEn:
-      'How to convert a PDF into a Word (.docx) file — Bangla and English fonts, page breaks and limits. Verified: Eduvelto Education & Research Team.',
+      'How to convert a PDF into a Word (.docx) file — Bangla and English fonts, page breaks and limits.',
     crumbEn: 'Convert PDF to Word',
   },
   // PDF guides (owner order 6 Dec 2026): Image to PDF guide.
   '/guides/image-to-pdf-guide': {
     title: 'ছবি থেকে PDF বানানোর নিয়ম | Eduvelto',
     description:
-      'ছবি থেকে PDF বানানোর নিয়ম — পাতার আকার, ছবি বসানো, মার্জিন আর images.pdf ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ছবি থেকে PDF বানানোর নিয়ম — পাতার আকার, ছবি বসানো, মার্জিন আর images.pdf ডাউনলোড।',
     crumb: 'ছবি থেকে PDF',
     titleEn: 'How to Turn Images into a PDF | Eduvelto',
     descriptionEn:
-      'How to turn images into a PDF — page size, fit, margin and the images.pdf download. Verified: Eduvelto Education & Research Team.',
+      'How to turn images into a PDF — page size, fit, margin and the images.pdf download.',
     crumbEn: 'Images to PDF',
   },
   // PDF guides (owner order 6 Dec 2026): PDF to JPG guide.
   '/guides/pdf-to-jpg-guide': {
     title: 'PDF-এর পাতা JPG করার নিয়ম | Eduvelto',
     description:
-      'PDF-এর পাতা JPG বা PNG ছবি করার নিয়ম — DPI, কোয়ালিটি, পাতা বাছাই আর ZIP ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF-এর পাতা JPG বা PNG ছবি করার নিয়ম — DPI, কোয়ালিটি, পাতা বাছাই আর ZIP ডাউনলোড।',
     crumb: 'PDF থেকে JPG',
     titleEn: 'How to Convert PDF Pages to JPG | Eduvelto',
     descriptionEn:
-      'How to turn PDF pages into JPG or PNG pictures — DPI, quality, page ranges and ZIP download. Verified: Eduvelto Education & Research Team.',
+      'How to turn PDF pages into JPG or PNG pictures — DPI, quality, page ranges and ZIP download.',
     crumbEn: 'PDF to JPG',
   },
   '/guides/pdf-rotate-guide': {
     title: 'PDF-এর পাতা ঘোরানোর নিয়ম | Eduvelto',
     description:
-      'PDF-এর পাতা ৯০°/১৮০°/২৭০° ঘোরানোর নিয়ম — সব পাতা একসাথে, বাছা পাতা আলাদা করে, আর আসল ফাইল অপরিবর্তিত রাখা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF-এর পাতা ৯০°/১৮০°/২৭০° ঘোরানোর নিয়ম — সব পাতা একসাথে, বাছা পাতা আলাদা করে, আর আসল ফাইল অপরিবর্তিত রাখা।',
     crumb: 'PDF ঘোরানো',
     titleEn: 'How to Rotate PDF Pages | Eduvelto',
     descriptionEn:
-      'How to rotate PDF pages by 90°/180°/270° — all pages at once, selected pages on their own, and keep the original file unchanged. Verified: Eduvelto Education & Research Team.',
+      'How to rotate PDF pages by 90°/180°/270° — all pages at once, selected pages on their own, and keep the original file unchanged.',
     crumbEn: 'PDF Rotate',
   },
   '/guides/pdf-remove-pages-guide': {
     title: 'PDF থেকে পাতা সরানোর নিয়ম | Eduvelto',
     description:
-      'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF বানানোর নিয়ম — টিক দিয়ে পাতা বাছা, কমপক্ষে একটি পাতা রাখা, আর আসল ফাইল অপরিবর্তিত রাখা। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF বানানোর নিয়ম — টিক দিয়ে পাতা বাছা, কমপক্ষে একটি পাতা রাখা, আর আসল ফাইল অপরিবর্তিত রাখা।',
     crumb: 'পাতা সরানো',
     titleEn: 'How to Remove Pages from a PDF | Eduvelto',
     descriptionEn:
-      'How to remove unwanted pages from a PDF and save a new file — tick the pages to drop, keep at least one page, and leave the original unchanged. Verified: Eduvelto Education & Research Team.',
+      'How to remove unwanted pages from a PDF and save a new file — tick the pages to drop, keep at least one page, and leave the original unchanged.',
     crumbEn: 'Remove Pages',
   },
   '/guides/pdf-watermark-guide': {
     title: 'PDF-এ ওয়াটারমার্ক বসানোর নিয়ম | Eduvelto',
     description:
-      'PDF-এর পাতায় নাম বা লেখা ওয়াটারমার্ক বসানোর নিয়ম — অবস্থান, রং, অস্বচ্ছতা আর বাছা পাতা। বাংলা লেখার সীমাটিও জানুন। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF-এর পাতায় নাম বা লেখা ওয়াটারমার্ক বসানোর নিয়ম — অবস্থান, রং, অস্বচ্ছতা আর বাছা পাতা। বাংলা লেখার সীমাটিও জানুন।',
     crumb: 'ওয়াটারমার্ক',
     titleEn: 'How to Add a Watermark to a PDF | Eduvelto',
     descriptionEn:
-      'How to put a name or text watermark on PDF pages — position, colour, opacity and chosen pages. Includes the Bangla-text limit. Verified: Eduvelto Education & Research Team.',
+      'How to put a name or text watermark on PDF pages — position, colour, opacity and chosen pages. Includes the Bangla-text limit.',
     crumbEn: 'Watermark',
   },
   '/guides/pdf-protect-guide': {
     title: 'PDF-এ পাসওয়ার্ড দেওয়ার নিয়ম | Eduvelto',
     description:
-      'PDF ফাইলে পাসওয়ার্ড বসানোর নিয়ম — AES-256 সুরক্ষা, খোলার ও মালিকের পাসওয়ার্ড, আর সুরক্ষা যাচাই। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF ফাইলে পাসওয়ার্ড বসানোর নিয়ম — AES-256 সুরক্ষা, খোলার ও মালিকের পাসওয়ার্ড, আর সুরক্ষা যাচাই।',
     crumb: 'পাসওয়ার্ড',
     titleEn: 'How to Password-Protect a PDF | Eduvelto',
     descriptionEn:
-      'How to password-protect a PDF — AES-256 encryption, open and owner passwords, and verifying the protection. Verified: Eduvelto Education & Research Team.',
+      'How to password-protect a PDF — AES-256 encryption, open and owner passwords, and verifying the protection.',
     crumbEn: 'Password',
   },
   '/guides/scan-to-pdf-guide': {
     title: 'স্ক্যান করে PDF বানানোর নিয়ম | Eduvelto',
     description:
-      'ফোনের ক্যামেরা বা ছবি দিয়ে স্ক্যান করে PDF বানানোর নিয়ম — পাতা সাজানো, সাদা-কালো ও অটো-কনট্রাস্ট, আর পাতার আকার। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ফোনের ক্যামেরা বা ছবি দিয়ে স্ক্যান করে PDF বানানোর নিয়ম — পাতা সাজানো, সাদা-কালো ও অটো-কনট্রাস্ট, আর পাতার আকার।',
     crumb: 'ডক স্ক্যানার',
     titleEn: 'How to Scan to PDF | Eduvelto',
     descriptionEn:
-      'How to scan pages with a phone camera or photos into a PDF — arranging pages, greyscale and auto-contrast, and page size. Verified: Eduvelto Education & Research Team.',
+      'How to scan pages with a phone camera or photos into a PDF — arranging pages, greyscale and auto-contrast, and page size.',
     crumbEn: 'Doc Scanner',
   },
   '/guides/pdf-sign-guide': {
     title: 'PDF-এ স্বাক্ষর করার নিয়ম | Eduvelto',
     description:
-      'PDF-এ স্বাক্ষর করার নিয়ম — আঁকা, টাইপ করা বা আপলোড করা স্বাক্ষর, পাতায় বসানো, তারিখ যোগ করা। এটি ডিজিটাল স্বাক্ষর নয়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'PDF-এ স্বাক্ষর করার নিয়ম — আঁকা, টাইপ করা বা আপলোড করা স্বাক্ষর, পাতায় বসানো, তারিখ যোগ করা। এটি ডিজিটাল স্বাক্ষর নয়।',
     crumb: 'PDF স্বাক্ষর',
     titleEn: 'How to Sign a PDF | Eduvelto',
     descriptionEn:
-      'How to sign a PDF — drawn, typed or uploaded signatures, placing them on a page, adding a date. It is not a digital signature. Verified: Eduvelto Education & Research Team.',
+      'How to sign a PDF — drawn, typed or uploaded signatures, placing them on a page, adding a date. It is not a digital signature.',
     crumbEn: 'Sign PDF',
   },
   '/guides/pdf-ocr-guide': {
     title: 'PDF থেকে লেখা বের করার নিয়ম (OCR) | Eduvelto',
     description:
-      'স্ক্যান করা PDF থেকে লেখা বের করার নিয়ম — লেখার স্তর, OCR, ভাষা বাছাই, আর .txt ডাউনলোড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'স্ক্যান করা PDF থেকে লেখা বের করার নিয়ম — লেখার স্তর, OCR, ভাষা বাছাই, আর .txt ডাউনলোড।',
     crumb: 'OCR PDF',
     titleEn: 'How to Extract Text from a PDF (OCR) | Eduvelto',
     descriptionEn:
-      'How to extract text from a scanned PDF — text layers, OCR, choosing the language, and .txt download. Verified: Eduvelto Education & Research Team.',
+      'How to extract text from a scanned PDF — text layers, OCR, choosing the language, and .txt download.',
     crumbEn: 'OCR PDF',
   },
   '/guides/vwb-application-guide': {
     title: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম | Eduvelto',
     description:
-      'ভিডব্লিউবি আবেদন চলছে, শেষ ৩১ ডিসেম্বর ২০২৬ — মাসে ৩০ কেজি চাল, বয়স ২০–৫০, এনআইডি আবশ্যক; dwavwb.gov.bd। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ভিডব্লিউবি আবেদন চলছে, শেষ ৩১ ডিসেম্বর ২০২৬ — মাসে ৩০ কেজি চাল, বয়স ২০–৫০, এনআইডি আবশ্যক; dwavwb.gov.bd।',
     crumb: 'ভিডব্লিউবি আবেদন',
     titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month | Eduvelto',
     descriptionEn:
-      'VWB applications open until 31 December 2026 — 30 kg rice a month, age 20–50, NID required; dwavwb.gov.bd. Verified: Eduvelto Education & Research Team.',
+      'VWB applications open until 31 December 2026 — 30 kg rice a month, age 20–50, NID required; dwavwb.gov.bd.',
     crumbEn: 'VWB Application',
   },
   '/guides/cv-writing-freshers-guide': {
     title: 'CV লেখার নিয়ম — ফ্রেশারদের জন্য | Eduvelto',
     description:
-      'অভিজ্ঞতা ছাড়া CV লেখার নিয়ম — গঠন, শিক্ষা, দক্ষতা, প্রকল্প ও এক পাতার বিন্যাসের সহজ গাইড। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'অভিজ্ঞতা ছাড়া CV লেখার নিয়ম — গঠন, শিক্ষা, দক্ষতা, প্রকল্প ও এক পাতার বিন্যাসের সহজ গাইড।',
     crumb: 'ফ্রেশারদের CV',
     titleEn: 'How to Write a CV — For Freshers | Eduvelto',
     descriptionEn:
-      'How to write a CV with no work experience — structure, education, skills, projects and a one-page layout. Verified: Eduvelto Education & Research Team.',
+      'How to write a CV with no work experience — structure, education, skills, projects and a one-page layout.',
     crumbEn: 'CV for Freshers',
   },
   '/guides/cover-letter-writing-guide': {
     title: 'Cover Letter লেখার নিয়ম | Eduvelto',
     description:
-      'চাকরির আবেদনের Cover Letter লেখার নিয়ম — গঠন, ভূমিকা, মূল অংশ, সমাপনী ও সাধারণ ভুল এড়ানোর উপায়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'চাকরির আবেদনের Cover Letter লেখার নিয়ম — গঠন, ভূমিকা, মূল অংশ, সমাপনী ও সাধারণ ভুল এড়ানোর উপায়।',
     crumb: 'Cover Letter লেখা',
     titleEn: 'How to Write a Cover Letter | Eduvelto',
     descriptionEn:
-      'How to write a job-application cover letter — structure, opening, main part, closing and avoiding common mistakes. Verified: Eduvelto Education & Research Team.',
+      'How to write a job-application cover letter — structure, opening, main part, closing and avoiding common mistakes.',
     crumbEn: 'Writing a Cover Letter',
   },
   '/guides/typing-speed-improve-guide': {
     title: 'টাইপিং স্পিড বাড়ানোর উপায় | Eduvelto',
     description:
-      'টাইপিং স্পিড বাড়ানোর উপায় — WPM হিসাব, হোম রো পদ্ধতি, বাংলা ও ইংরেজি অনুশীলন এবং নিয়মিত মাপার নিয়ম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'টাইপিং স্পিড বাড়ানোর উপায় — WPM হিসাব, হোম রো পদ্ধতি, বাংলা ও ইংরেজি অনুশীলন এবং নিয়মিত মাপার নিয়ম।',
     crumb: 'টাইপিং স্পিড',
     titleEn: 'How to Increase Your Typing Speed | Eduvelto',
     descriptionEn:
-      'How to increase your typing speed — WPM, the home-row method, Bangla and English practice, and regular testing. Verified: Eduvelto Education & Research Team.',
+      'How to increase your typing speed — WPM, the home-row method, Bangla and English practice, and regular testing.',
     crumbEn: 'Typing Speed',
   },
   '/guides/compound-interest-calculation-guide': {
     title: 'চক্রবৃদ্ধি সুদ হিসাবের নিয়ম | Eduvelto',
     description:
-      'চক্রবৃদ্ধি সুদ হিসাবের নিয়ম — সূত্র, মাসিক চক্রবৃদ্ধি, মাসিক কিস্তি ও উদাহরণসহ পুরো হিসাব। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'চক্রবৃদ্ধি সুদ হিসাবের নিয়ম — সূত্র, মাসিক চক্রবৃদ্ধি, মাসিক কিস্তি ও উদাহরণসহ পুরো হিসাব।',
     crumb: 'চক্রবৃদ্ধি সুদ',
     titleEn: 'How to Calculate Compound Interest | Eduvelto',
     descriptionEn:
-      'How to calculate compound interest — the formula, monthly compounding, monthly contributions and worked examples. Verified: Eduvelto Education & Research Team.',
+      'How to calculate compound interest — the formula, monthly compounding, monthly contributions and worked examples.',
     crumbEn: 'Compound Interest',
   },
   // Finish batch, 28 Nov 2026 (guides 1–10): static entries follow the
@@ -4297,51 +4297,51 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/discount-vat-profit-calculation-guide': {
     title: 'ছাড় ও ভ্যাট হিসাবের নিয়ম — দাম, লাভ ও মার্জিন | Eduvelto',
     description:
-      'ছাড়, ভ্যাট ও লাভের হিসাব কীভাবে হয় — ২,০০০ টাকায় ২৫% ছাড়, ভ্যাটসহ ও ভ্যাটছাড়া দাম, আর মার্জিন ও মার্কআপের পার্থক্য। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ছাড়, ভ্যাট ও লাভের হিসাব কীভাবে হয় — ২,০০০ টাকায় ২৫% ছাড়, ভ্যাটসহ ও ভ্যাটছাড়া দাম, আর মার্জিন ও মার্কআপের পার্থক্য।',
     crumb: 'ছাড় ও ভ্যাট',
     titleEn: 'Discount & VAT Calculation Rules — Price, Profit & Margin | Eduvelto',
     descriptionEn:
-      'Discount, VAT and profit calculation — 25% off 2,000 taka, prices with and without VAT, and margin vs markup. Verified: Eduvelto Education & Research Team.',
+      'Discount, VAT and profit calculation — 25% off 2,000 taka, prices with and without VAT, and margin vs markup.',
     crumbEn: 'Discount & VAT',
   },
   '/guides/image-compress-resize-guide': {
     title: 'ছবি ছোট ও resize করার নিয়ম — কম্প্রেস ও আকার বদলানো | Eduvelto',
     description:
-      'ছবির ফাইল ছোট করা ও আকার বদলানোর নিয়ম — মানের সেটিং, টেলিটক ও পাসপোর্ট ছবির প্রিসেট। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'ছবির ফাইল ছোট করা ও আকার বদলানোর নিয়ম — মানের সেটিং, টেলিটক ও পাসপোর্ট ছবির প্রিসেট।',
     crumb: 'ছবি ছোট করা',
     titleEn: 'How to Compress & Resize Images — Smaller Files, Right Size | Eduvelto',
     descriptionEn:
-      'How to shrink an image file and resize it — quality settings, Teletalk and passport photo presets. Verified: Eduvelto Education & Research Team.',
+      'How to shrink an image file and resize it — quality settings, Teletalk and passport photo presets.',
     crumbEn: 'Image Compression',
   },
   '/guides/percentage-calculation-guide': {
     title: 'শতকরা হিসাবের নিয়ম — শতাংশ, দশমিক ও ভগ্নাংশ | Eduvelto',
     description:
-      'শতকরা হিসাবের নিয়ম — X-এর Y% কত, X, Y-এর কত %, বাড়ানো-কমানো, আর শতাংশ, দশমিক ও ভগ্নাংশের মধ্যে রূপান্তর। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'শতকরা হিসাবের নিয়ম — X-এর Y% কত, X, Y-এর কত %, বাড়ানো-কমানো, আর শতাংশ, দশমিক ও ভগ্নাংশের মধ্যে রূপান্তর।',
     crumb: 'শতকরা হিসাব',
     titleEn: 'Percentage Calculation Rules — Percent, Decimal & Fraction | Eduvelto',
     descriptionEn:
-      'Percentage rules — Y% of X, X as a percent of Y, increases and decreases, and percent–decimal–fraction conversion. Verified: Eduvelto Education & Research Team.',
+      'Percentage rules — Y% of X, X as a percent of Y, increases and decreases, and percent–decimal–fraction conversion.',
     crumbEn: 'Percentage',
   },
   '/guides/bmr-tdee-calorie-guide': {
     title: 'BMR/TDEE — দিনে কত ক্যালরি দরকার | Eduvelto',
     description:
-      'BMR ও TDEE কীভাবে হিসাব হয় — Mifflin-St Jeor সূত্র, কাজের ধরন অনুযায়ী গুণক, আর দৈনিক ক্যালোরির চাহিদা বের করার নিয়ম। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'BMR ও TDEE কীভাবে হিসাব হয় — Mifflin-St Jeor সূত্র, কাজের ধরন অনুযায়ী গুণক, আর দৈনিক ক্যালোরির চাহিদা বের করার নিয়ম।',
     crumb: 'BMR ও ক্যালোরি',
     titleEn: 'BMR/TDEE — How Many Calories You Need in a Day | Eduvelto',
     descriptionEn:
-      'How BMR and TDEE are calculated — the Mifflin-St Jeor equation, activity multipliers, and your daily calorie need. Verified: Eduvelto Education & Research Team.',
+      'How BMR and TDEE are calculated — the Mifflin-St Jeor equation, activity multipliers, and your daily calorie need.',
     crumbEn: 'BMR & Calories',
   },
   '/guides/digital-signature-maker-guide': {
     title: 'ডিজিটাল স্বাক্ষর বানানো ও ব্যবহারের নিয়ম | Eduvelto',
     description:
-      'আঁকা বা টাইপ করা স্বাক্ষর বানিয়ে PDF-এ বসানোর নিয়ম — কোথায় ব্যবহার করা যায়, আর কেন এটি প্রত্যয়িত স্বাক্ষর নয়। যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম।',
+      'আঁকা বা টাইপ করা স্বাক্ষর বানিয়ে PDF-এ বসানোর নিয়ম — কোথায় ব্যবহার করা যায়, আর কেন এটি প্রত্যয়িত স্বাক্ষর নয়।',
     crumb: 'ডিজিটাল স্বাক্ষর',
     titleEn: 'How to Make & Use a Digital Signature | Eduvelto',
     descriptionEn:
-      'Making a drawn or typed signature for a PDF — where to use it, and why it is not a certified digital signature. Verified: Eduvelto Education & Research Team.',
+      'Making a drawn or typed signature for a PDF — where to use it, and why it is not a certified digital signature.',
     crumbEn: 'Digital Signature',
   },
 };
@@ -4824,6 +4824,9 @@ const OPPORTUNITY_SEO_TITLES: Record<string, { bn: string; en: string }> = {
   'ens-paris-international-selection-2027': { bn: 'ENS Paris International Selection ২০২৭', en: 'ENS Paris International Selection 2027' },
   'ntu-taiwan-admissions-september-2027': { bn: 'NTU Taiwan ভর্তি সেপ্টেম্বর ২০২৭', en: 'NTU Taiwan Admissions September 2027' },
   'erasmus-mundus-joint-masters-2027': { bn: 'Erasmus Mundus Joint Masters ২০২৭', en: 'Erasmus Mundus Joint Masters 2027' },
+  'global-ugrad-2027': { bn: 'Global UGRAD এক্সচেঞ্জ প্রোগ্রাম ২০২৭-২৮', en: 'Global UGRAD Exchange Program 2027–2028' },
+  'cern-openlab-summer-2027': { bn: 'CERN openlab গ্রীষ্মকালীন প্রোগ্রাম ২০২৭', en: 'CERN openlab Summer Student Programme 2027' },
+  'oxford-clarendon-2027': { bn: 'অক্সফোর্ড ক্ল্যারেনডন ফান্ড বৃত্তি ২০২৭', en: 'Oxford Clarendon Fund Scholarships 2027' },
 };
 
 /**
@@ -5547,7 +5550,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             '@type': 'PostalAddress',
             streetAddress: job.street,
             addressLocality: lang === 'bn' ? job.localityBn : job.localityEn,
-            addressRegion: 'Dhaka',
+            addressRegion: job.localityEn,
             postalCode: job.postalCode,
             addressCountry: 'BD',
           },

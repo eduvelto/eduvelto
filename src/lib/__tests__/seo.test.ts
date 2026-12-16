@@ -1157,7 +1157,7 @@ describe('resolveRouteSeo — public routes', () => {
       const addr = job.jobLocation.address;
       expect(addr.streetAddress, slug).toBeTruthy();
       expect(addr.addressLocality, slug).toBeTruthy();
-      expect(addr.addressRegion, slug).toBe('Dhaka');
+      expect(addr.addressRegion, slug).toBe(slug.startsWith('brri-') ? 'Gazipur' : 'Dhaka');
       expect(addr.postalCode, slug).toMatch(/^\d{4}$/);
       expect(addr.addressCountry, slug).toBe('BD');
       expect(job.baseSalary.currency, slug).toBe('BDT');
@@ -1926,7 +1926,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(24);
+    expect(published.length).toBe(28);
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -2050,10 +2050,10 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
         expect(en.description, guide.path).toContain('awaiting teacher review');
         expect(en.description, guide.path).not.toContain('Verified:');
       } else {
-        expect(seo!.description, guide.path).toContain('যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম');
+        expect(seo!.description, guide.path).not.toContain('যাচাইকৃত');
         expect(seo!.description, guide.path).not.toContain('খসড়া পাঠ');
         expect(seo!.description, guide.path).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
-        expect(en.description, guide.path).toContain('Verified: Eduvelto Education & Research Team');
+        expect(en.description, guide.path).not.toContain('Verified:');
         expect(en.description, guide.path).not.toContain('awaiting teacher review');
       }
       expect(seo!.robots, guide.path).toBeUndefined();
@@ -2464,7 +2464,7 @@ describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
     for (const { path, crumbBn, crumbEn } of wave2) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
-      expect(seo!.description, path).toContain('যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম');
+      expect(seo!.description, path).not.toContain('যাচাইকৃত');
       expect(seo!.description, path).not.toContain('খসড়া পাঠ');
       expect(seo!.description, path).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
       expect(seo!.robots, path).toBeUndefined();
@@ -2478,7 +2478,7 @@ describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
       expect(breadcrumbNames(seo!)).toEqual(['হোম', 'পাঠ', crumbBn]);
       const en = resolveRouteSeo(path, 'en')!;
       expect(en.title, path).not.toMatch(/best/i);
-      expect(en.description, path).toContain('Verified: Eduvelto Education & Research Team');
+      expect(en.description, path).not.toContain('Verified:');
       expect(en.description, path).not.toContain('awaiting teacher review');
       expect(breadcrumbNames(en)).toEqual(['Home', 'Lessons', crumbEn]);
     }
@@ -2511,7 +2511,7 @@ describe('resolveRouteSeo — brand-SEO wave 3 (24 Nov 2026)', () => {
     for (const { path, crumbBn, crumbEn } of wave3) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
-      expect(seo!.description, path).toContain('যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম');
+      expect(seo!.description, path).not.toContain('যাচাইকৃত');
       expect(seo!.description, path).not.toContain('খসড়া পাঠ');
       expect(seo!.description, path).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
       expect(seo!.robots, path).toBeUndefined();
@@ -2525,7 +2525,7 @@ describe('resolveRouteSeo — brand-SEO wave 3 (24 Nov 2026)', () => {
       expect(breadcrumbNames(seo!)).toEqual(['হোম', 'পাঠ', crumbBn]);
       const en = resolveRouteSeo(path, 'en')!;
       expect(en.title, path).not.toMatch(/best/i);
-      expect(en.description, path).toContain('Verified: Eduvelto Education & Research Team');
+      expect(en.description, path).not.toContain('Verified:');
       expect(en.description, path).not.toContain('awaiting teacher review');
       expect(breadcrumbNames(en)).toEqual(['Home', 'Lessons', crumbEn]);
     }
@@ -2558,7 +2558,7 @@ describe('resolveRouteSeo — brand-SEO wave 4 (24 Nov 2026)', () => {
     for (const { path, crumbBn, crumbEn } of wave4) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
-      expect(seo!.description, path).toContain('যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম');
+      expect(seo!.description, path).not.toContain('যাচাইকৃত');
       expect(seo!.description, path).not.toContain('খসড়া পাঠ');
       expect(seo!.description, path).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
       expect(seo!.robots, path).toBeUndefined();
@@ -2572,7 +2572,7 @@ describe('resolveRouteSeo — brand-SEO wave 4 (24 Nov 2026)', () => {
       expect(breadcrumbNames(seo!)).toEqual(['হোম', 'পাঠ', crumbBn]);
       const en = resolveRouteSeo(path, 'en')!;
       expect(en.title, path).not.toMatch(/best/i);
-      expect(en.description, path).toContain('Verified: Eduvelto Education & Research Team');
+      expect(en.description, path).not.toContain('Verified:');
       expect(en.description, path).not.toContain('awaiting teacher review');
       expect(breadcrumbNames(en)).toEqual(['Home', 'Lessons', crumbEn]);
     }

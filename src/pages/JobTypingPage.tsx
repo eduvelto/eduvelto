@@ -5,7 +5,6 @@
 
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
-import EditorialBadge from '../components/EditorialBadge';
 import ShareButton from '../components/ShareButton';
 import JobTypingSimulator from '../components/JobTypingSimulator';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -26,7 +25,6 @@ export default function JobTypingPage() {
       {/* Editorial verification badge (owner order 28 Nov 2026):
           this page is also the /tools/typing-speed-test hub — it
           carries the badge like every other tool page. */}
-      <EditorialBadge />
     </PageShell>
   );
 }

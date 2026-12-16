@@ -56,6 +56,30 @@ registerDictionaryBnLookupForSeo();
 // pages keep translated chrome in static HTML.
 registerPhasedStrings(PHASED_STRINGS);
 
+// Phase 2 (16 Dec 2026, owner "SEO/index sob koro"): preload the
+// public content templates so their React.lazy chunks are resolved
+// before renderToString — otherwise tool/guide/news/store pages
+// prerender shell-only (header/footer, no H1/body) and Google's
+// first pass sees head/JSON-LD but not the page text. SSR bundle
+// only; the client bundle keeps lazy loading unchanged.
+// The prerender script awaits this before calling render() so the
+// React.lazy payloads for these templates are fulfilled and
+// renderToString emits real page body instead of the Suspense
+// shell. (Top-level await is unavailable in the build target, and
+// static imports alone do not fulfil the lazy payloads.)
+export const ssrReady: Promise<unknown> = Promise.all([
+  import('./pages/ToolsDetailPage'),
+  import('./pages/PublicGuidePage'),
+  import('./pages/NewsArticlePage'),
+  import('./pages/NewsHubPage'),
+  import('./pages/OpportunityDetailPage'),
+  import('./pages/OpportunityHubPage'),
+  import('./pages/StoreProductPage'),
+  import('./pages/StorePage'),
+  import('./pages/GuidesHubPage'),
+  import('./pages/DictionaryHubPage'),
+]);
+
 export function render(
   url: string,
   initialData?: unknown,
