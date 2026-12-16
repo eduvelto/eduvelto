@@ -1,11 +1,12 @@
 // Eduvelto — CV & Cover Letter Builder (directive §3B, 23 Nov 2026).
 //
-// /opportunities/cv-builder — public page (works signed-out).
-// A client-side tool: the user fills a form, sees a live preview,
-// and prints (Save as PDF) or copies the text. NOTHING is saved
-// to the server and nothing leaves the browser — there is no
-// account, no upload and no tracking here. The CV is generated
-// in English (the norm for job applications in Bangladesh); the
+// Canonical tool URLs: /tools/cv-builder and
+// /tools/cover-letter-builder (same builder, different opening
+// tab and intent). The older /opportunities/cv-builder URL
+// 301-redirects to the CV tool (16 Dec 2026 alias consolidation).
+// The user fills a form, sees a live preview, and prints
+// (Save as PDF) or copies the text. The CV is generated in
+// English (the norm for job applications in Bangladesh); the
 // form itself is Bangla-first.
 //
 // This ADDS to the existing /jobs/cv reading guide (linked below)
@@ -203,9 +204,9 @@ function buildCvText(props: {
   return lines.join('\n');
 }
 
-export default function OpportunityCvBuilderPage() {
+export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initialTab?: 'cv' | 'letter' }) {
   const { t, lang } = useLanguage();
-  const [tab, setTab] = useState<'cv' | 'letter'>('cv');
+  const [tab, setTab] = useState<'cv' | 'letter'>(initialTab);
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
   const [phone, setPhone] = useState('');
@@ -262,22 +263,37 @@ export default function OpportunityCvBuilderPage() {
   }
 
   return (
-    <PageShell titleBn="সিভি ও কভার লেটার তৈরি" titleEn="CV & Cover Letter Builder" wide>
-      {/* Visible breadcrumb (24 Nov 2026 SEO pass) — labels match the BreadcrumbList JSON-LD in lib/seo.ts. */}
-      <Breadcrumb items={[{ label: lang === 'bn' ? 'সুযোগ হাব' : 'Opportunity Hub', to: '/opportunities' }, { label: lang === 'bn' ? 'সিভি তৈরি' : 'Build a CV' }]} />
+    <PageShell
+      titleBn={initialTab === 'letter' ? 'কভার লেটার বিল্ডার' : 'সিভি বিল্ডার'}
+      titleEn={initialTab === 'letter' ? 'Cover Letter Builder' : 'CV Builder'}
+      wide
+    >
+      <Breadcrumb
+        items={[
+          { label: lang === 'bn' ? 'টুলস' : 'Tools', to: '/tools' },
+          { label: initialTab === 'letter' ? (lang === 'bn' ? 'কভার লেটার বিল্ডার' : 'Cover Letter Builder') : (lang === 'bn' ? 'সিভি বিল্ডার' : 'CV Builder') },
+        ]}
+      />
       <div style={{ margin: '4px 0 16px' }}>
         <ShareButton />
       </div>
       <style>{`@media print { body *:not(:has(.ev-cv-print)):not(.ev-cv-print):not(.ev-cv-print *) { display: none !important; } .ev-cv-print { position: static !important; width: 100%; box-shadow: none !important; } .ev-cv-print { border: none !important; } }`}</style>
       <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-        {t({
-          bn: 'ফরমটি পূরণ করুন — নিচে সরাসরি প্রিভিউ দেখাবে। প্রিন্ট করলে (Save as PDF) শুধু সিভি/চিঠিটাই ছাপা হবে। আপনার তথ্য কোথাও সংরক্ষণ হয় না, ব্রাউজারের বাইরে যায় না। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।',
-          en: 'Fill in the form — a live preview appears below. Printing (Save as PDF) prints only the CV or letter. Nothing is saved anywhere and nothing leaves your browser. The CV is generated in English, the norm for job applications.',
-        })}
+        {initialTab === 'letter'
+          ? t({
+              bn: 'প্রতিষ্ঠান, পদ, এই পদটি কেন চান এবং আপনি কী দিতে পারবেন — এই তথ্যগুলো লিখুন। নিচে সরাসরি কভার লেটারের প্রিভিউ দেখাবে; প্রিন্ট করলে (Save as PDF) শুধু চিঠিটাই ছাপা হবে, টেক্সট কপিও করা যায়।',
+              en: 'Enter the organisation, post, why you want the role and what you bring. A live cover-letter preview appears below; printing (Save as PDF) prints only the letter, and you can copy the text.',
+            })
+          : t({
+              bn: 'নাম, লক্ষ্য পদ, শিক্ষা, অভিজ্ঞতা ও দক্ষতা লিখুন — নিচে সরাসরি সিভির প্রিভিউ দেখাবে। প্রিন্ট করলে (Save as PDF) শুধু সিভিটাই ছাপা হবে, টেক্সট কপিও করা যায়। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।',
+              en: 'Enter your name, target role, education, experience and skills — a live CV preview appears below. Printing (Save as PDF) prints only the CV, and you can copy the text. The CV is generated in English, the norm for job applications.',
+            })}
       </p>
       <p style={{ margin: '0 0 16px', fontSize: 14 }}>
-        <Link to="/jobs/cv">
-          {t({ bn: 'সিভি লেখার গাইড পড়ুন →', en: 'Read the CV writing guide →' })}
+        <Link to={initialTab === 'letter' ? '/guides/cover-letter-writing-guide' : '/guides/cv-writing-freshers-guide'}>
+          {initialTab === 'letter'
+            ? t({ bn: 'কভার লেটার লেখার গাইড পড়ুন →', en: 'Read the cover letter writing guide →' })
+            : t({ bn: 'সিভি লেখার গাইড পড়ুন →', en: 'Read the CV writing guide →' })}
         </Link>
       </p>
 
@@ -410,13 +426,18 @@ export default function OpportunityCvBuilderPage() {
           tool page itself — same substance as the structured guides
           (how-to, structure, example, FAQs), facts from this page's
           own form and preview code. */}
-      <section aria-label={t({ bn: 'সিভি ও কভার লেটার গাইড', en: 'CV and cover letter guide' })} style={{ marginTop: 24 }}>
-        <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>{t({ bn: 'সিভি ও কভার লেটার গাইড', en: 'CV and Cover Letter Guide' })}</h2>
+      <section aria-label={initialTab === 'letter' ? t({ bn: 'কভার লেটার গাইড', en: 'Cover Letter guide' }) : t({ bn: 'সিভি গাইড', en: 'CV guide' })} style={{ marginTop: 24 }}>
+        <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>{initialTab === 'letter' ? t({ bn: 'কভার লেটার গাইড', en: 'Cover Letter Guide' }) : t({ bn: 'সিভি গাইড', en: 'CV Guide' })}</h2>
         <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
-          {t({
-            bn: 'এই পাতায় চাকরির আবেদনের সিভি ও কভার লেটার — দুটোই বানানো যায়। ওপরে দুটি ট্যাব আছে: সিভি ও কভার লেটার। ফরম পূরণ করলেই নিচে সরাসরি প্রিভিউ দেখা যায়; প্রিন্ট করলে (Save as PDF) শুধু সিভি বা চিঠিটাই ছাপা হয়, আর টেক্সট কপি করে অন্য কোথাও ব্যবহার করা যায়। আপনার তথ্য কোথাও সংরক্ষণ হয় না, ব্রাউজারের বাইরে যায় না। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ।',
-            en: 'On this page you can build both a CV and a cover letter for a job application. There are two tabs above: CV and Cover Letter. Fill in the form and a live preview appears below; printing (Save as PDF) prints only the CV or the letter, and you can copy the text to use elsewhere. Nothing you enter is saved anywhere or leaves your browser. The CV is generated in English — the norm for job applications.',
-          })}
+          {initialTab === 'letter'
+            ? t({
+                bn: 'এই পাতাটি কভার লেটারের জন্য — ফরমটি কভার লেটার ট্যাবে খোলে। প্রতিষ্ঠান ও পদের নাম, এই পদটি কেন চান এবং আপনার একটি বাস্তব উদাহরণ লিখলেই নিচে সরাসরি প্রিভিউ দেখা যায়। প্রিন্ট করলে (Save as PDF) শুধু চিঠিটাই ছাপা হয়, আর টেক্সট কপি করে অন্য কোথাও ব্যবহার করা যায়। সিভি লাগলে ওপরের সিভি ট্যাব বা নিচের CV Builder লিংক ব্যবহার করুন।',
+                en: 'This page is for the cover letter — the form opens on the Cover Letter tab. Enter the organisation and post, why you want the role, and one concrete example; a live preview appears below. Printing (Save as PDF) prints only the letter, and you can copy the text to use elsewhere. For a CV, use the CV tab above or the CV Builder link below.',
+              })
+            : t({
+                bn: 'এই পাতাটি সিভির জন্য — ফরমটি সিভি ট্যাবে খোলে। নাম, লক্ষ্য পদ, শিক্ষা, অভিজ্ঞতা ও দক্ষতা লিখলেই নিচে সরাসরি প্রিভিউ দেখা যায়। প্রিন্ট করলে (Save as PDF) শুধু সিভিটাই ছাপা হয়, আর টেক্সট কপি করে অন্য কোথাও ব্যবহার করা যায়। সিভিটি ইংরেজিতে তৈরি হয় — চাকরির আবেদনে এটাই সাধারণ। কভার লেটার লাগলে ওপরের কভার লেটার ট্যাব বা নিচের Cover Letter Builder লিংক ব্যবহার করুন।',
+                en: 'This page is for the CV — the form opens on the CV tab. Enter your name, target role, education, experience and skills; a live preview appears below. Printing (Save as PDF) prints only the CV, and you can copy the text to use elsewhere. The CV is generated in English — the norm for job applications. For a cover letter, use the Cover Letter tab above or the Cover Letter Builder link below.',
+              })}
         </p>
         <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সিভি কীভাবে বানাবেন', en: 'How to build your CV' })}</h3>
         <ol style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px', paddingLeft: 20 }}>
@@ -460,17 +481,17 @@ export default function OpportunityCvBuilderPage() {
           {t({ bn: 'এক পাতার বেশি নয়। সিভির কথা হুবহু পুনরাবৃত্তি করবেন না; প্রতিটি আবেদনের জন্য প্রতিষ্ঠান ও পদের নাম বদলে নিন।', en: 'No longer than one page. Do not repeat the CV word for word; change the organisation and post name for every application.' })}
         </p>
         <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 8px' }}>
-          <strong>{t({ bn: 'আমার তথ্য কি সংরক্ষণ হয়?', en: 'Is my information saved?' })}</strong>{' '}
-          {t({ bn: 'না, কিছুই সংরক্ষণ হয় না', en: 'No, nothing is saved' })}
+          <strong>{t({ bn: 'PDF কীভাবে পাব?', en: 'How do I get a PDF?' })}</strong>{' '}
+          {t({ bn: 'প্রিভিউ ঠিক থাকলে “প্রিন্ট / PDF হিসেবে সংরক্ষণ করুন” বোতামে চাপ দিন এবং প্রিন্ট জানালায় Save as PDF বেছে নিন।', en: 'When the preview looks right, press “Print / Save as PDF” and choose Save as PDF in the print dialog.' })}
         </p>
       </section>
       <p style={{ marginTop: 16 }}>
-        <Link to="/opportunities">{lang === 'bn' ? '← সব সুযোগ দেখুন' : '← See all opportunities'}</Link>
+        <Link to={initialTab === 'letter' ? '/tools/cv-builder' : '/tools/cover-letter-builder'}>
+          {initialTab === 'letter'
+            ? lang === 'bn' ? 'সিভিও বানান →' : 'Build a CV too →'
+            : lang === 'bn' ? 'কভার লেটারও বানান →' : 'Build a cover letter too →'}
+        </Link>
       </p>
-      {/* Editorial verification badge (owner order 28 Nov 2026):
-          this page is also the /tools/cv-builder and
-          /tools/cover-letter-builder hub — it carries the badge
-          like every other tool page. */}
     </PageShell>
   );
 }

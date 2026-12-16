@@ -145,6 +145,13 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/copyright-policy', '/bn/copyright-policy'],
     ['/store/medical-last-minute-note', '/bn/store/medical-last-minute-note'],
     ['/store/bcs-preliminary-question-bank', '/bn/store/bcs-preliminary-question-bank'],
+    // Alias consolidation (16 Dec 2026): legacy hub URLs 301 to canonical tools.
+    ['/jobs/grade-11-20/typing', '/bn/tools/typing-speed-test'],
+    ['/bn/jobs/grade-11-20/typing', '/bn/tools/typing-speed-test'],
+    ['/en/jobs/grade-11-20/typing', '/en/tools/typing-speed-test'],
+    ['/opportunities/cv-builder', '/bn/tools/cv-builder'],
+    ['/bn/opportunities/cv-builder', '/bn/tools/cv-builder'],
+    ['/en/opportunities/cv-builder', '/en/tools/cv-builder'],
   ])('%s 301s to %s', async (bare, target) => {
     const res = await onRequest(mockContext(`https://eduvelto.com${bare}`));
     expect(res.status).toBe(301);
@@ -199,6 +206,14 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     expect(isKnownRoute('/pricing')).toBe(false);
     expect(isKnownRoute('/dictionary')).toBe(false);
     expect(isKnownRoute('/bn/pricing')).toBe(true);
+    expect(isKnownRoute('/bn/opportunities/cv-builder')).toBe(false);
+    expect(isKnownRoute('/en/opportunities/cv-builder')).toBe(false);
+    expect(isKnownRoute('/bn/jobs/grade-11-20/typing')).toBe(false);
+    expect(isKnownRoute('/bn/tools/typing-speed-test')).toBe(true);
+    expect(isKnownRoute('/bn/tools/cv-builder')).toBe(true);
+    expect(isKnownRoute('/bn/tools/cover-letter-builder')).toBe(true);
+    expect(isKnownRoute('/bn/tools/unit-converter')).toBe(true);
+    expect(isKnownRoute('/bn/life/converters')).toBe(true);
   });
 
   it('isKnownRoute covers the policy pages (12 Dec 2026 SEO audit: prerendered + sitemapped, were 404ing)', () => {

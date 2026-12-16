@@ -285,7 +285,7 @@ export default function JobGrade1120Hub() {
                 en: 'Bangla + English typing — speed, accuracy, error count. Not an exact replica of the authority’s practical test.',
               })}
             </p>
-            <LinkButton to="/jobs/grade-11-20/typing" variant="accent">
+            <LinkButton to="/tools/typing-speed-test" variant="accent">
               {t({ bn: 'টাইপিং অনুশীলন করুন', en: 'Practise typing' })}
             </LinkButton>
           </Card>

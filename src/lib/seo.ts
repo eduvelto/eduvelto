@@ -431,16 +431,6 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Verified opportunities — jobs, remote work, freelancing, internships, scholarships, all verified from official sources; unknown deadlines are never guessed.',
     crumbEn: 'Opportunity Hub',
   },
-  '/opportunities/cv-builder': {
-    title: 'সিভি ও কভার লেটার তৈরি — ফ্রি টুল | Eduvelto',
-    description:
-      'ফরম পূরণ করে প্রিন্ট করার মতো সিভি ও কভার লেটার তৈরি করুন — সম্পূর্ণ ফ্রি, আপনার তথ্য ব্রাউজারের বাইরে যায় না, কোথাও সংরক্ষণ হয় না। Eduvelto।',
-    crumb: 'সিভি তৈরি',
-    titleEn: 'Build a CV & Cover Letter — Free Tool | Eduvelto',
-    descriptionEn:
-      'Fill in a form and create a printable CV and cover letter — completely free; Eduvelto.',
-    crumbEn: 'Build a CV',
-  },
   '/opportunities/interview-prep': {
     title: 'ইন্টারভিউ প্রস্তুতি — সাধারণ প্রশ্ন ও STAR পদ্ধতি | Eduvelto',
     description:
@@ -516,7 +506,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/jobs/cv': {
     title: 'সিভি লেখা — চাকরির সিভির নির্দেশিকা | Eduvelto',
     description:
-      'চাকরির সিভি লেখার নির্দেশিকা — কী লিখবেন, কী লিখবেন না, নমুনা কাঠামো। সাধারণ নির্দেশনা; আপনার তথ্য ব্রাউজারের বাইরে যায় না। Eduvelto।',
+      'চাকরির সিভি লেখার নির্দেশিকা — কী লিখবেন, কী লিখবেন না, নমুনা কাঠামো। সাধারণ নির্দেশনা। Eduvelto।',
     crumb: 'সিভি লেখা',
     titleEn: 'Writing a CV — Job CV Guide | Eduvelto',
     descriptionEn:

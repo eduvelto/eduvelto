@@ -265,7 +265,7 @@ export default function JobPostFamilyPage() {
               })}
             </p>
             <p style={{ margin: '12px 0 0' }}>
-              <LinkButton to="/jobs/grade-11-20/typing" variant="accent">
+              <LinkButton to="/tools/typing-speed-test" variant="accent">
                 {t({ bn: 'টাইপিং অনুশীলন করুন →', en: 'Practise typing →' })}
               </LinkButton>
             </p>

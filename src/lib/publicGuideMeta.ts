@@ -562,7 +562,6 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     crumbBn: 'অপরচুনিটি হাব',
     links: [
       { to: '/opportunities', bn: 'সুযোগের তালিকা', en: 'Opportunity list' },
-      { to: '/opportunities/cv-builder', bn: 'CV তৈরি', en: 'CV builder' },
       { to: '/opportunities/interview-prep', bn: 'সাক্ষাৎকারের প্রস্তুতি', en: 'Interview preparation' },
       { to: '/opportunities/career-guidance', bn: 'পেশা নির্দেশনা', en: 'Career guidance' },
       { to: '/learn/cv-writing-guide', bn: 'CV লেখার গাইড', en: 'CV writing guide' },
@@ -1713,7 +1712,6 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     links: [
       { to: '/tools/cv-builder', bn: 'সিভি বিল্ডার', en: 'CV Builder' },
       { to: '/tools/cover-letter-builder', bn: 'কভার লেটার বিল্ডার', en: 'Cover Letter Builder' },
-      { to: '/opportunities/cv-builder', bn: 'CV তৈরি', en: 'CV builder' },
       { to: '/opportunities/interview-prep', bn: 'সাক্ষাৎকারের প্রস্তুতি', en: 'Interview preparation' },
       { to: '/guides/cover-letter-writing-guide', bn: 'Cover Letter লেখার নিয়ম', en: 'How to Write a Cover Letter' },
       { to: '/learn/cv-writing-guide', bn: 'CV লেখার গাইড', en: 'CV writing guide' },

@@ -82,7 +82,6 @@ const JobLiveExamPage = lazy(() => import('./pages/JobLiveExamPage'));
 const LiveExamPage = lazy(() => import('./pages/LiveExamPage'));
 const JobGuidePage = lazy(() => import('./pages/JobGuidePage'));
 const JobPostFamilyPage = lazy(() => import('./pages/JobPostFamilyPage'));
-const JobTypingPage = lazy(() => import('./pages/JobTypingPage'));
 const JobWrittenIndexPage = lazy(() => import('./pages/JobWrittenIndexPage'));
 const JobWrittenQuestionPage = lazy(() => import('./pages/JobWrittenQuestionPage'));
 const JobModelTestPage = lazy(() => import('./pages/JobModelTestPage'));
@@ -226,7 +225,6 @@ const FaqPage = lazy(() => import('./pages/FaqPage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 const OpportunityHubPage = lazy(() => import('./pages/OpportunityHubPage'));
 const OpportunityDetailPage = lazy(() => import('./pages/OpportunityDetailPage'));
-const OpportunityCvBuilderPage = lazy(() => import('./pages/OpportunityCvBuilderPage'));
 const OpportunityGuidePage = lazy(() => import('./pages/OpportunityGuidePage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
@@ -857,7 +855,7 @@ export default function App() {
             — otherwise '/jobs/grade-11-20/posts/:postSlug' matches
             :exam='grade-11-20', :tab='posts'. */}
         <Route path="jobs/grade-11-20/posts/:postSlug" element={<JobPostFamilyPage />} />
-        <Route path="jobs/grade-11-20/typing" element={<JobTypingPage />} />
+        <Route path="jobs/grade-11-20/typing" element={<Navigate to="../tools/typing-speed-test" replace />} />
         <Route path="jobs/:exam/written" element={<JobWrittenIndexPage />} />
         <Route path="jobs/:exam/written/:questionId" element={<JobWrittenQuestionPage />} />
         <Route path="jobs/model-test" element={<JobModelTestPage />} />
@@ -1632,10 +1630,10 @@ export default function App() {
         <Route path="guides/digital-signature-maker-guide" element={<PublicGuidePage guide="digital-signature-maker-guide" />} />
         {/* Global Opportunity Hub (directive §3B): static guide
             routes MUST come before /opportunities/:oppId —
-            otherwise '/opportunities/cv-builder' matches
+            otherwise the legacy '/opportunities/cv-builder' redirect matches
             :oppId='cv-builder'. */}
         <Route path="opportunities" element={<OpportunityHubPage />} />
-        <Route path="opportunities/cv-builder" element={<OpportunityCvBuilderPage />} />
+        <Route path="opportunities/cv-builder" element={<Navigate to="../tools/cv-builder" replace />} />
         <Route path="opportunities/interview-prep" element={<OpportunityGuidePage kind="interview-prep" />} />
         <Route path="opportunities/career-guidance" element={<OpportunityGuidePage kind="career-guidance" />} />
         <Route path="opportunities/entrepreneurship" element={<OpportunityGuidePage kind="entrepreneurship" />} />

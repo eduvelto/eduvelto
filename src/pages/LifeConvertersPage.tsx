@@ -9,6 +9,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ShareButton from '../components/ShareButton';
+import { Link } from '../components/LangLink';
 import {
   CURRENCY_NAMES,
   CURRENCY_RATES_AS_OF,
@@ -352,26 +353,70 @@ function UnitSection() {
   );
 }
 
-export default function LifeConvertersPage() {
+export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'life' | 'tool' }) {
   const { t, lang } = useLanguage();
+  const isTool = variant === 'tool';
   return (
-    <PageShell titleBn="রূপান্তরকারী" titleEn="Converters">
-      {/* Visible breadcrumb (24 Nov 2026 SEO pass) — labels match the BreadcrumbList JSON-LD in lib/seo.ts. */}
-      <Breadcrumb items={[{ label: lang === 'bn' ? 'জীবন সেবা' : 'Life Services', to: '/life' }, { label: lang === 'bn' ? 'কনভার্টার' : 'Converters' }]} />
+    <PageShell titleBn={isTool ? 'একক কনভার্টার' : 'রূপান্তরকারী'} titleEn={isTool ? 'Unit Converter' : 'Converters'}>
+      <Breadcrumb
+        items={
+          isTool
+            ? [
+                { label: lang === 'bn' ? 'টুলস' : 'Tools', to: '/tools' },
+                { label: lang === 'bn' ? 'একক কনভার্টার' : 'Unit Converter' },
+              ]
+            : [
+                { label: lang === 'bn' ? 'জীবন সেবা' : 'Life Services', to: '/life' },
+                { label: lang === 'bn' ? 'কনভার্টার' : 'Converters' },
+              ]
+        }
+      />
       <div style={{ margin: '4px 0 16px' }}>
         <ShareButton />
       </div>
-      <p style={{ color: 'var(--muted)', margin: '0 0 8px' }}>
-        {t({
-          bn: 'মুদ্রা ও একক রূপান্তর',
-          en: 'Currency and unit conversion',
-        })}
+      <p style={{ color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
+        {isTool
+          ? t({
+              bn: 'দৈর্ঘ্য, ওজন, তাপমাত্রা, আয়তন, ক্ষেত্রফল ও গতির একক রূপান্তর করুন — মণ, সের, তোলা, কাঠা, বিঘা ও শতাংশসহ।',
+              en: 'Convert length, weight, temperature, volume, area and speed units — including mon, ser, tola, katha, bigha and decimal.',
+            })
+          : t({ bn: 'মুদ্রা ও একক রূপান্তর', en: 'Currency and unit conversion' })}
       </p>
-      <CurrencySection />
+      {isTool ? null : <CurrencySection />}
       <UnitSection />
-      {/* Editorial verification badge (owner order 28 Nov 2026):
-          this page is also the /tools/unit-converter hub — it
-          carries the badge like every other tool page. */}
+      {isTool ? (
+        <>
+          <p style={{ marginTop: 16 }}>
+            <Link to="/tools/currency-converter" style={{ fontWeight: 600 }}>
+              {t({ bn: 'মুদ্রা রূপান্তরের জন্য Currency Converter →', en: 'For money, use the Currency Converter →' })}
+            </Link>
+          </p>
+          <section aria-label={t({ bn: 'একক কনভার্টারের গাইড', en: 'Unit Converter guide' })} style={{ marginTop: 24, lineHeight: 1.8 }}>
+            <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>{t({ bn: 'কীভাবে একক রূপান্তর করবেন', en: 'How to convert units' })}</h2>
+            <ol style={{ paddingLeft: 20, margin: '0 0 12px' }}>
+              <li>{t({ bn: 'এককের ধরন বেছে নিন — দৈর্ঘ্য, ওজন, তাপমাত্রা, আয়তন, ক্ষেত্রফল বা গতি।', en: 'Choose a unit type — length, weight, temperature, volume, area or speed.' })}</li>
+              <li>{t({ bn: 'মান লিখুন।', en: 'Enter the value.' })}</li>
+              <li>{t({ bn: 'কোন একক থেকে কোন এককে বদলাতে চান তা বেছে নিন।', en: 'Choose the from-unit and to-unit.' })}</li>
+              <li>{t({ bn: 'ফলাফল সঙ্গে সঙ্গে দেখা যাবে; একক উল্টে দিলে বিপরীত রূপান্তরও যাচাই করা যায়।', en: 'Read the result immediately; swapping the units checks the reverse conversion.' })}</li>
+            </ol>
+            <p style={{ margin: '0 0 12px' }}>
+              {t({
+                bn: 'উদাহরণ: ১ কিলোমিটার = ১,০০০ মিটার। তাপমাত্রায় ০°C = ৩২°F। জমির ক্ষেত্রে ১ বিঘা = ২০ কাঠা (এই টুলের দেশি এককের হিসাব অনুযায়ী)।',
+                en: 'Examples: 1 kilometre = 1,000 metres. For temperature, 0°C = 32°F. For land, 1 bigha = 20 katha in this tool’s local-unit table.',
+              })}
+            </p>
+            <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Common questions' })}</h3>
+            <p style={{ margin: '0 0 8px' }}>
+              <strong>{t({ bn: 'মুদ্রাও কি এখানে রূপান্তর করা যায়?', en: 'Can I convert currency here too?' })}</strong>{' '}
+              {t({ bn: 'এই পাতাটি এককের জন্য। টাকা ও বিদেশি মুদ্রার জন্য আলাদা Currency Converter ব্যবহার করুন।', en: 'This page is for units. Use the separate Currency Converter for taka and foreign currencies.' })}
+            </p>
+            <p style={{ margin: 0 }}>
+              <strong>{t({ bn: 'দেশি একক আছে কি?', en: 'Are local Bangladeshi units included?' })}</strong>{' '}
+              {t({ bn: 'হ্যাঁ, ওজনে মণ, সের ও তোলা এবং ক্ষেত্রফলে কাঠা, বিঘা ও শতাংশ আছে।', en: 'Yes — mon, ser and tola for weight, and katha, bigha and decimal for area.' })}
+            </p>
+          </section>
+        </>
+      ) : null}
     </PageShell>
   );
 }

@@ -128,7 +128,7 @@ const EXPECTED_WORD_COUNTS: Record<string, number> = {
   // Brand-SEO wave 5 (24 Nov 2026): 6 new guides.
   'how-to-use-free-library': 418,
   'how-to-use-job-practice': 401,
-  'how-to-use-ai-assistant': 406,
+  'how-to-use-ai-assistant': 403, // privacy-claim removal shortened the guide (16 Dec 2026)
   'how-to-use-opportunity-hub': 402,
   'how-to-use-life-services': 409,
   'spoken-english-practice': 404,
@@ -207,7 +207,6 @@ const REAL_ROUTES = new Set([
   '/learn/budget-planner-guide',
   '/ai-assistant',
   '/library',
-  '/opportunities/cv-builder',
   '/opportunities/interview-prep',
   '/opportunities/career-guidance',
   '/life/calculators',

@@ -53,10 +53,10 @@ const STATUS_FILTERS: Array<{ key: OpportunityStatus | null; bn: string; en: str
 
 const GUIDE_LINKS: Array<{ to: string; bn: string; en: string; descBn: string; descEn: string }> = [
   {
-    to: '/opportunities/cv-builder',
+    to: '/tools/cv-builder',
     bn: 'সিভি ও কভার লেটার তৈরি',
     en: 'CV & Cover Letter Builder',
-    descBn: 'ফরম পূরণ করুন — প্রিন্ট করার মতো সিভি ও কভার লেটার তৈরি হবে। আপনার তথ্য ব্রাউজারের বাইরে যায় না।',
+    descBn: 'ফরম পূরণ করুন — প্রিন্ট করার মতো সিভি ও কভার লেটার তৈরি হবে।',
     descEn: 'Fill in the form — get a printable CV and cover letter.',
   },
   {

@@ -193,19 +193,19 @@ export default function ToolsDetailPage() {
     case 'life-converters':
       return (
         <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
-          <LifeConvertersPage />
+          <LifeConvertersPage variant="tool" />
         </Suspense>
       );
     case 'job-typing':
       return (
         <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
-          <JobTypingPage />
+          <JobTypingPage variant="tool" />
         </Suspense>
       );
     case 'opportunity-cv-builder':
       return (
         <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
-          <OpportunityCvBuilderPage />
+          <OpportunityCvBuilderPage initialTab={meta.slug === 'cover-letter-builder' ? 'letter' : 'cv'} />
         </Suspense>
       );
     default:

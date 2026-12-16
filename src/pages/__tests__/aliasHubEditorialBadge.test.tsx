@@ -57,11 +57,11 @@ function setupWindow(lang: 'bn' | 'en') {
 
 type HubPage = 'typing' | 'cv' | 'converters' | 'library';
 
-async function renderPage(page: HubPage, lang: 'bn' | 'en'): Promise<string> {
+async function renderPage(page: HubPage, lang: 'bn' | 'en', props: Record<string, unknown> = {}): Promise<string> {
   setupWindow(lang);
   vi.resetModules();
   const { LanguageProvider } = await import('../../i18n/LanguageContext');
-  let Page: React.ComponentType;
+  let Page: React.ComponentType<Record<string, unknown>>;
   if (page === 'typing') ({ default: Page } = await import('../JobTypingPage'));
   else if (page === 'cv') ({ default: Page } = await import('../OpportunityCvBuilderPage'));
   else if (page === 'converters') ({ default: Page } = await import('../LifeConvertersPage'));
@@ -70,7 +70,7 @@ async function renderPage(page: HubPage, lang: 'bn' | 'en'): Promise<string> {
     React.createElement(
       LanguageProvider,
       null,
-      React.createElement(MemoryRouter, null, React.createElement(Page)),
+      React.createElement(MemoryRouter, null, React.createElement(Page, props)),
     ),
   );
 }
@@ -106,5 +106,43 @@ describe('LibraryPage no longer states Class 6–8 books have not arrived (5 Dec
   it('does not show the old sentence in English', async () => {
     const html = await renderPage('library', 'en');
     expect(html).not.toContain('Class 6–8 books have not arrived in the library yet.');
+  });
+});
+
+
+describe('alias consolidation variants (16 Dec 2026)', () => {
+  it('typing tool variant uses the speed-test title and guide', async () => {
+    const html = await renderPage('typing', 'en', { variant: 'tool' });
+    expect(html).toContain('Typing Speed Test');
+    expect(html).toContain('How to take the test');
+    expect(html).toContain('250 correct characters');
+  });
+
+  it('unit-converter tool variant omits the currency section', async () => {
+    const html = await renderPage('converters', 'en', { variant: 'tool' });
+    expect(html).toContain('Unit Converter');
+    expect(html).toContain('How to convert units');
+    expect(html).not.toContain('Indicative rates');
+  });
+
+  it('life converters variant keeps currency and units together', async () => {
+    const html = await renderPage('converters', 'en', { variant: 'life' });
+    expect(html).toContain('Currency Converter');
+    expect(html).toContain('Unit Converter');
+  });
+
+  it('cover-letter builder opens on the letter tab', async () => {
+    const html = await renderPage('cv', 'en', { initialTab: 'letter' });
+    expect(html).toContain('Cover Letter Builder');
+    expect(html).toContain('Organisation name');
+    expect(html).not.toContain('Target role');
+    expect(html).not.toContain('leaves your browser');
+  });
+
+  it('cv builder opens on the CV tab', async () => {
+    const html = await renderPage('cv', 'en', { initialTab: 'cv' });
+    expect(html).toContain('CV Builder');
+    expect(html).toContain('Target role');
+    expect(html).not.toContain('Organisation name');
   });
 });

@@ -390,7 +390,6 @@ export const PRERENDER_STATIC_PATHS = [
   '/life/travel',
   '/life/services',
   '/opportunities',
-  '/opportunities/cv-builder',
   '/opportunities/interview-prep',
   '/ai-assistant',
   '/opportunities/career-guidance',

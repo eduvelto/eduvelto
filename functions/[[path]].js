@@ -108,7 +108,7 @@ const LANG_EXACT = new Set([
   'custom-paper', 'sheet-builder', 'smartboard', 'contribute', 'my-orders', 'whatsapp',
   'learn', 'learn/practice', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
   'guides',
-  'opportunities', 'opportunities/cv-builder', 'opportunities/interview-prep',
+  'opportunities', 'opportunities/interview-prep',
   'opportunities/career-guidance', 'opportunities/entrepreneurship', 'opportunities/income',
   'library', 'books', 'install', 'ai-teacher', 'ai-assistant',
   'health', 'health/medicines', 'health/diseases', 'health/doctors',
@@ -508,6 +508,7 @@ function isKnownLangPrefixed(rest) {
       // MUST come before the generic rest.length === 3 fall-through
       // (jobs/:exam/:tab) below, which would match any slug.
       if (b === 'practice-drafts') return rest.length === 3 && JOB_PRACTICE_GROUP_SLUGS.has(c);
+      if (b === 'grade-11-20' && c === 'typing') return false; // 301s to /tools/typing-speed-test
       if (rest.length === 2) return true; // jobs/:exam
       if (rest.length === 3) return true; // jobs/:exam/:tab
       if (rest.length === 4) {
@@ -600,6 +601,9 @@ function isKnownLangPrefixed(rest) {
       // coordinator #8: the duplicate old circle game was removed.)
       return rest.length === 1 || (rest.length === 2 && (b === 'wordle' || b === 'amar-jibon' || b === 'amar-jibon-3d' || b === '2048' || b === 'sudoku' || b === 'reaction' || b === 'math-duel' || b === 'perfect-circle' || b === 'infinite-alchemy' || b === 'human-benchmark' || b === 'spend-billionaire-money' || b === 'suika' || b === 'password-game' || b === 'higher-or-lower' || b === 'map-pin' || b === 'runner' || b === 'color-blind' || b === 'drive-3d'));
     case 'opportunities':
+      // cv-builder retired 16 Dec 2026 — 301s to /tools/cv-builder,
+      // must not serve the shell as a known route.
+      return rest.length === 2 && b !== 'cv-builder';
     case 'library':
     case 'lessons':
     case 'tools':
@@ -829,6 +833,14 @@ export async function onRequest(context) {
     '/tools/reverse-text-generator': '/bn/tools/reverse-text',
     '/bn/tools/reverse-text-generator': '/bn/tools/reverse-text',
     '/en/tools/reverse-text-generator': '/en/tools/reverse-text',
+    // 16 Dec 2026 alias consolidation: legacy hub URLs for the
+    // typing and CV tools 301 to their canonical tool URLs.
+    '/jobs/grade-11-20/typing': '/bn/tools/typing-speed-test',
+    '/bn/jobs/grade-11-20/typing': '/bn/tools/typing-speed-test',
+    '/en/jobs/grade-11-20/typing': '/en/tools/typing-speed-test',
+    '/opportunities/cv-builder': '/bn/tools/cv-builder',
+    '/bn/opportunities/cv-builder': '/bn/tools/cv-builder',
+    '/en/opportunities/cv-builder': '/en/tools/cv-builder',
     '/tools/readability-score-calculator': '/bn/tools/readability-score-checker',
     '/bn/tools/readability-score-calculator': '/bn/tools/readability-score-checker',
     '/en/tools/readability-score-calculator': '/en/tools/readability-score-checker',

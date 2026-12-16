@@ -502,7 +502,6 @@ const SITEMAP_URLS = [
   '/life/travel',
   '/life/services',
   '/opportunities',
-  '/opportunities/cv-builder',
   '/opportunities/interview-prep',
   '/opportunities/career-guidance',
   '/opportunities/entrepreneurship',
@@ -1935,18 +1934,16 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     expect(items.map((i) => i['name'])).toEqual(published.map((o) => o.titleBn));
   });
 
-  it('all 11 opportunity detail pages + 5 guide pages resolve with real Bangla breadcrumbs', () => {
+  it('all 11 opportunity detail pages + 4 guide pages resolve with real Bangla breadcrumbs', () => {
     for (const o of OPPORTUNITY_SEED.filter((x) => isPublished(x))) {
       const seo = resolveRouteSeo(`/opportunities/${o.docId}`);
       expect(seo, o.docId).not.toBeNull();
       expect(seo!.robots, o.docId).toBeUndefined();
       expect(breadcrumbNames(seo!)).toEqual(['হোম', 'সুযোগ হাব', o.titleBn]);
     }
-    expect(breadcrumbNames(resolveRouteSeo('/opportunities/cv-builder')!)).toEqual([
-      'হোম',
-      'সুযোগ হাব',
-      'সিভি তৈরি',
-    ]);
+    // 16 Dec 2026 alias consolidation: /opportunities/cv-builder
+    // 301s to the canonical CV tool, so it has no SEO entry.
+    expect(resolveRouteSeo('/opportunities/cv-builder')).toBeNull();
     expect(breadcrumbNames(resolveRouteSeo('/opportunities/interview-prep')!)).toEqual([
       'হোম',
       'সুযোগ হাব',
@@ -1985,8 +1982,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
       '/life/travel',
       '/life/services',
       '/opportunities',
-      '/opportunities/cv-builder',
-      '/opportunities/interview-prep',
+          '/opportunities/interview-prep',
       '/opportunities/career-guidance',
       '/opportunities/entrepreneurship',
       '/opportunities/income',
@@ -2395,8 +2391,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 471 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
-    expect(SITEMAP_URLS.length).toBe(471);
+  it('sitemap has 470 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
+    expect(SITEMAP_URLS.length).toBe(470); // 16 Dec 2026 alias consolidation: /opportunities/cv-builder retired (301 to CV tool)
   });
 
   it('English home title drops "Best"; Bangla title is unchanged', () => {

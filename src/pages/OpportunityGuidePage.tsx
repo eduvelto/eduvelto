@@ -89,7 +89,7 @@ export default function OpportunityGuidePage({ kind }: { kind: OpportunityGuideK
         ))}
         <Card>
           <div style={{ fontWeight: 700, fontSize: 16 }}>
-            <Link to="/opportunities/cv-builder">
+            <Link to="/tools/cv-builder">
               {t({ bn: 'সিভি ও কভার লেটার তৈরি', en: 'CV & Cover Letter Builder' })}
             </Link>
           </div>
