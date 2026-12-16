@@ -185,6 +185,11 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'print-cost-calculator': () => import('./printCostCalculator').then((m) => m.printCostCalculatorSpec),
   'unit-price-comparison-calculator': () => import('./unitPriceComparisonCalculator').then((m) => m.unitPriceComparisonCalculatorSpec),
   'exam-time-per-question-calculator': () => import('./examTimePerQuestionCalculator').then((m) => m.examTimePerQuestionCalculatorSpec),
+  // New verified tools slice C (17 Dec 2026).
+  'nd-filter-exposure-calculator': () => import('./ndFilterExposureCalculator').then((m) => m.ndFilterExposureCalculatorSpec),
+  'resistor-color-code-calculator': () => import('./resistorColorCodeCalculator').then((m) => m.resistorColorCodeCalculatorSpec),
+  'leave-accrual-calculator': () => import('./leaveAccrualCalculator').then((m) => m.leaveAccrualCalculatorSpec),
+  'child-height-predictor': () => import('./childHeightPredictor').then((m) => m.childHeightPredictorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {

@@ -1442,11 +1442,18 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'print-cost-calculator': 'doc',
   'unit-price-comparison-calculator': 'scale',
   'exam-time-per-question-calculator': 'stopwatch',
+  'nd-filter-exposure-calculator': 'filter',
+  'resistor-color-code-calculator': 'bolt',
+  'leave-accrual-calculator': 'calendarCheck',
+  'child-height-predictor': 'growth',
+  // GENERATED TOOLS — END
+  // Handwritten tools — MUST stay outside the GENERATED TOOLS block
+  // above: the generator rewrites that block from specs only and
+  // deletes anything else inside it (17 Dec 2026).
   'mess-meal-rate-calculator': 'users',
   'freelance-platform-fee-calculator': 'growth',
   'ielts-pte-toefl-score-converter': 'globe',
   'application-deadline-tracker': 'calendarCheck',
-  // GENERATED TOOLS — END
 };
 
 // Category fallback — used only for a slug with no explicit entry
