@@ -3,12 +3,9 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { PageShell } from './PageShell';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
-import {
-  getEnrolledFactors,
-  hasTotpFactor,
-  isSessionMfaVerified,
-  wasMfaEnrolledThisSession,
-} from '../lib/ownerMfa';
+// ownerMfa is imported dynamically in the effect below — it pulls in
+// firebase/auth+firestore, and AdminGuard sits in the entry bundle
+// (speed phase 2: public pages must not preload vendor-firebase).
 
 // Route guard for /admin/* and /ceo/* — OWNER + ADMIN (review 20 Nov 2026,
 // security B2 + child safety F21 + UX B2 + a11y B1; admin admitted 4 Dec 2026,
@@ -52,6 +49,12 @@ export function AdminGuard(props: { children: ReactNode }) {
     let cancelled = false;
     if (!user || profile?.role !== 'owner') return;
     void (async () => {
+      const {
+        getEnrolledFactors,
+        hasTotpFactor,
+        isSessionMfaVerified,
+        wasMfaEnrolledThisSession,
+      } = await import('../lib/ownerMfa');
       const factors = getEnrolledFactors(user);
       if (!hasTotpFactor(factors)) {
         if (!cancelled) setMfaGate('not-enrolled');

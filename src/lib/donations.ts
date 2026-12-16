@@ -21,8 +21,10 @@
 // fields. The rules are the enforcement; this only fails fast in
 // the UI with a readable message.
 
-import { addDoc, collection, getDocs, limit, orderBy, query, serverTimestamp } from 'firebase/firestore';
-import { db } from '../firebase';
+// NOTE: Firestore is imported dynamically inside submitDonation /
+// listSupporters — DONATION_METHODS is rendered by the footer support
+// modal on every page, so a static import here dragged the ~505KB
+// vendor-firebase chunk into every public page (speed phase 2).
 
 export const DONATIONS_COLLECTION = 'donations';
 
@@ -112,8 +114,12 @@ export interface Supporter {
 export async function submitDonation(input: DonationInput): Promise<{ ok: boolean; reason?: string }> {
   const check = validateDonationInput(input);
   if (!check.ok) return { ok: false, reason: check.errors[0] };
-  if (!db) return { ok: false, reason: 'unavailable' };
   try {
+    const [{ db }, { addDoc, collection, serverTimestamp }] = await Promise.all([
+      import('../firebase'),
+      import('firebase/firestore'),
+    ]);
+    if (!db) return { ok: false, reason: 'unavailable' };
     await addDoc(collection(db, DONATIONS_COLLECTION), {
       name: input.name.trim(),
       amount: input.amount,
@@ -130,8 +136,12 @@ export async function submitDonation(input: DonationInput): Promise<{ ok: boolea
  *  name + amount + date only; the TrxID is never included in the
  *  returned objects, so the wall cannot leak it. */
 export async function listSupporters(limitCount = 50): Promise<Supporter[]> {
-  if (!db) return [];
   try {
+    const [{ db }, { collection, getDocs, limit, orderBy, query }] = await Promise.all([
+      import('../firebase'),
+      import('firebase/firestore'),
+    ]);
+    if (!db) return [];
     const snap = await getDocs(
       query(collection(db, DONATIONS_COLLECTION), orderBy('createdAt', 'desc'), limit(limitCount)),
     );
