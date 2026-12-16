@@ -669,7 +669,7 @@ const SITEMAP_URLS = [
   '/tools/remove-extra-spaces',
   '/tools/speech-to-text',
   '/tools/fancy-text-generator',
-  '/tools/reverse-text-generator',
+  '/tools/reverse-text',
   '/tools/ovulation-calculator',
   '/tools/credit-card-validator',
   '/tools/roman-numeral-converter',

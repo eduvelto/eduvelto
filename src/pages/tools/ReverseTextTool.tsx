@@ -3,12 +3,11 @@
 // Engine: reverseTextFull() in src/lib/tools/textReverse.ts (pure —
 // four modes: characters, words, each-word, lines; emoji stay whole
 // via grapheme clusters). Paste text, choose what to reverse, copy
-// the result. 100% in-browser; the pasted text is never sent
-// anywhere. The older Reverse Text Generator tool covers three of
-// these modes live as you type; this page mirrors the PrintxPDF
-// Reverse Text page, including the fourth mode (letters inside each
-// word) and the download.
-import { useState, type CSSProperties } from 'react';
+// the result. The result updates live as you type (merged from the
+// former Reverse Text Generator, 16 Dec 2026 duplicate fix; its URL
+// 301s here). Four modes including letters inside each word, plus
+// copy and download.
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
@@ -56,8 +55,7 @@ export function ReverseTextTool() {
   const [input, setInput] = useState('');
   const [mode, setMode] = useState<TextReverseMode>('characters');
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
-  const [result, setResult] = useState<string | null>(null);
+  const result = useMemo(() => (input.length > 0 ? reverseTextFull(input, mode) : null), [input, mode]);
 
   const modeLabel: Record<TextReverseMode, { bn: string; en: string }> = {
     characters: { bn: 'অক্ষর উল্টো — পুরো লেখা আয়নার মতো', en: 'Characters — mirror the whole text' },
@@ -68,8 +66,6 @@ export function ReverseTextTool() {
 
   function clearResults(): void {
     setError(null);
-    setDone(null);
-    setResult(null);
   }
 
   function loadExample(): void {
@@ -84,8 +80,7 @@ export function ReverseTextTool() {
       setError(t({ bn: 'আগে লেখা বসান।', en: 'Paste some text first.' }));
       return;
     }
-    setResult(reverseTextFull(input, mode));
-    setDone(t({ bn: 'লেখা উল্টে গেছে — নিচে দেখে কপি বা ডাউনলোড করুন।', en: 'Text reversed — copy or download it below.' }));
+    // Result is already live below; Run just confirms it.
   }
 
   return (
@@ -112,7 +107,7 @@ export function ReverseTextTool() {
               style={{ ...inputStyle, minHeight: 160, resize: 'vertical' }}
               value={input}
               placeholder="লেখা বসান…"
-              onChange={(e) => { setInput(e.target.value); clearResults(); }}
+              onChange={(e) => { setInput(e.target.value); setError(null); }}
             />
             <p style={noteStyle}>
               {t({
@@ -137,7 +132,7 @@ export function ReverseTextTool() {
                   name="reverse-mode"
                   value={m}
                   checked={mode === m}
-                  onChange={() => { setMode(m); clearResults(); }}
+                  onChange={() => setMode(m)}
                   style={{ marginTop: 4 }}
                 />
                 <span>{t(modeLabel[m])}</span>
@@ -153,9 +148,9 @@ export function ReverseTextTool() {
         }
       >
         {error ? <p style={errorStyle} role="alert">{error}</p> : null}
-        {done && result !== null ? (
+        {result !== null ? (
           <div style={resultStyle} role="status">
-            <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>{done}</p>
+            <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>{t({ bn: 'উল্টানো লেখা — লিখলেই সঙ্গে সঙ্গে বদলায়। কপি বা ডাউনলোড করুন।', en: 'Reversed text — updates as you type. Copy or download it.' })}</p>
             <textarea
               aria-label={t({ bn: 'উল্টানো লেখা', en: 'Reversed text' })}
               readOnly

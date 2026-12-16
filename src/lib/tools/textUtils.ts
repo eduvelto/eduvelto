@@ -1,7 +1,7 @@
 /**
  * Shared text helpers for the text tools — pure functions, no DOM.
  * Used by word-counter, text-case-converter, duplicate-line-remover,
- * remove-extra-spaces, find-and-replace and reverse-text-generator.
+ * remove-extra-spaces, find-and-replace and reverse-text.
  */
 
 export interface TextCounts {

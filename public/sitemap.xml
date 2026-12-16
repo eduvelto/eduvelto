@@ -8002,12 +8002,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/fancy-text-generator" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/tools/reverse-text-generator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/reverse-text-generator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/reverse-text-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/reverse-text-generator" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/tools/ovulation-calculator</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/ovulation-calculator" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/ovulation-calculator" />
@@ -10028,12 +10022,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/reading-speed-calculator" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/reading-speed-calculator" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/reading-speed-calculator" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/tools/readability-score-calculator</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/readability-score-calculator" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/readability-score-calculator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/readability-score-calculator" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/tools/syllable-counter</loc>

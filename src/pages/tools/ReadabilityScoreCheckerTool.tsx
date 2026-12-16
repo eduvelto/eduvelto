@@ -1,11 +1,11 @@
 // Eduvelto — Readability Score Checker tool UI (Text batch, 27 Nov 2026).
 // Flesch Reading Ease + Flesch-Kincaid grade. Renders inside
 // ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
+// Pure logic lives in src/lib/tools/textTools.ts. Canonical
+// readability tool (former calculator slug 301s here, 16 Dec 2026).
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, Tiles, ButtonRow, ClearButton, ExampleButton, CopyButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { readabilityScore } from '../../lib/tools/textTools';
 
 const EXAMPLE = 'The cat sat on the mat. The dog ran to the park. The sun was warm and bright. The children played all day long.';
@@ -26,6 +26,7 @@ export function ReadabilityScoreCheckerTool() {
         <ClearButton onClear={() => setText('')} disabled={text === ''} />
       </ButtonRow>
       {result ? (
+        <>
         <Tiles items={[
           { labelBn: 'Flesch Reading Ease', labelEn: 'Flesch Reading Ease', value: String(result.fleschReadingEase) },
           { labelBn: 'স্তর', labelEn: 'Level', value: result.level },
@@ -34,6 +35,10 @@ export function ReadabilityScoreCheckerTool() {
           { labelBn: 'বাক্য', labelEn: 'Sentences', value: String(result.sentences) },
           { labelBn: 'সিলেবল', labelEn: 'Syllables', value: String(result.syllables) },
         ]} />
+        <ButtonRow>
+          <CopyButton text={`Readability: Flesch Reading Ease ${result.fleschReadingEase} (${result.level}), Flesch-Kincaid grade ${result.fleschKincaidGrade} — ${result.words} words, ${result.sentences} sentences, ${result.syllables} syllables.`} />
+        </ButtonRow>
+        </>
       ) : (
         <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>{t({ bn: 'স্কোর পেতে অন্তত ১০টি শব্দের ইংরেজি লেখা দিন — Flesch সূত্র বাংলা লেখায় কাজ করে না।', en: 'Enter at least 10 words of English text to get a score — the Flesch formulas do not work on Bangla.' })}</p>
       )}

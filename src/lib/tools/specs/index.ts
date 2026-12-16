@@ -131,7 +131,6 @@ import { babyAgeCalculatorSpec } from './babyAgeCalculator';
 import { babyNameGeneratorSpec } from './babyNameGenerator';
 import { finalGradeCalculatorSpec } from './finalGradeCalculator';
 import { readingSpeedCalculatorSpec } from './readingSpeedCalculator';
-import { readabilityScoreCalculatorSpec } from './readabilityScoreCalculator';
 import { syllableCounterSpec } from './syllableCounter';
 import { sentenceCounterSpec } from './sentenceCounter';
 import { screenSizeCalculatorSpec } from './screenSizeCalculator';
@@ -313,7 +312,6 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   babyNameGeneratorSpec,
   finalGradeCalculatorSpec,
   readingSpeedCalculatorSpec,
-  readabilityScoreCalculatorSpec,
   syllableCounterSpec,
   sentenceCounterSpec,
   screenSizeCalculatorSpec,

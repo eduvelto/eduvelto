@@ -824,6 +824,14 @@ export async function onRequest(context) {
   // every request before _redirects rules are evaluated (verified live
   // 28 Nov 2026: _redirects rules for these URLs returned 200, not 301).
   const TOOL_REDIRECTS = {
+    // 16 Dec 2026 duplicate fix: generator/calculator duplicates merged
+    // into the canonical tools (live reverse + Bangla-guarded Flesch).
+    '/tools/reverse-text-generator': '/bn/tools/reverse-text',
+    '/bn/tools/reverse-text-generator': '/bn/tools/reverse-text',
+    '/en/tools/reverse-text-generator': '/en/tools/reverse-text',
+    '/tools/readability-score-calculator': '/bn/tools/readability-score-checker',
+    '/bn/tools/readability-score-calculator': '/bn/tools/readability-score-checker',
+    '/en/tools/readability-score-calculator': '/en/tools/readability-score-checker',
     '/bn/tools/pdf-page-extractor': '/bn/tools/pdf-splitter',
     '/en/tools/pdf-page-extractor': '/en/tools/pdf-splitter',
     '/bn/tools/jpg-to-pdf': '/bn/tools/image-to-pdf',

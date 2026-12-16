@@ -125,7 +125,6 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'baby-name-generator': () => import('./babyNameGenerator').then((m) => m.babyNameGeneratorSpec),
   'final-grade-calculator': () => import('./finalGradeCalculator').then((m) => m.finalGradeCalculatorSpec),
   'reading-speed-calculator': () => import('./readingSpeedCalculator').then((m) => m.readingSpeedCalculatorSpec),
-  'readability-score-calculator': () => import('./readabilityScoreCalculator').then((m) => m.readabilityScoreCalculatorSpec),
   'syllable-counter': () => import('./syllableCounter').then((m) => m.syllableCounterSpec),
   'sentence-counter': () => import('./sentenceCounter').then((m) => m.sentenceCounterSpec),
   'screen-size-calculator': () => import('./screenSizeCalculator').then((m) => m.screenSizeCalculatorSpec),

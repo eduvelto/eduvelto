@@ -185,7 +185,6 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'robots-sitemap-generator': lazy(() => import('./RobotsSitemapGeneratorTool').then((m) => ({ default: m.RobotsSitemapGeneratorTool }))),
   'remove-extra-spaces': lazy(() => import('./RemoveExtraSpacesTool').then((m) => ({ default: m.RemoveExtraSpacesTool }))),
   'fancy-text-generator': lazy(() => import('./FancyTextGeneratorTool').then((m) => ({ default: m.FancyTextGeneratorTool }))),
-  'reverse-text-generator': lazy(() => import('./ReverseTextGeneratorTool').then((m) => ({ default: m.ReverseTextGeneratorTool }))),
   'credit-card-validator': lazy(() => import('./CreditCardValidatorTool').then((m) => ({ default: m.CreditCardValidatorTool }))),
   'roman-numeral-converter': lazy(() => import('./RomanNumeralConverterTool').then((m) => ({ default: m.RomanNumeralConverterTool }))),
   'jwt-token-decoder': lazy(() => import('./JwtTokenDecoderTool').then((m) => ({ default: m.JwtTokenDecoderTool }))),

@@ -59,7 +59,10 @@ describe('TOOLS_META', () => {
     // 15 Dec 2026: +1 time-use-calculator (owner order, time test).
     // 16 Dec 2026: +4 new tools batch (mess meal rate, freelance
     // platform fee, IELTS/PTE/TOEFL converter, deadline tracker).
-    expect(TOOLS_META.length).toBe(455 + GENERATED_TOOL_SPECS.length);
+    // 16 Dec 2026 duplicate fix: reverse-text-generator merged into
+    // reverse-text (handwritten 455 -> 454); readability calculator
+    // spec merged into checker (generated count drops by one too).
+    expect(TOOLS_META.length).toBe(454 + GENERATED_TOOL_SPECS.length);
   });
 
   it('has no duplicate slugs', () => {
@@ -181,7 +184,7 @@ describe('TOOLS_META', () => {
       'remove-extra-spaces',
       'speech-to-text',
       'fancy-text-generator',
-      'reverse-text-generator',
+      'reverse-text',
       'ovulation-calculator',
       'credit-card-validator',
       'roman-numeral-converter',

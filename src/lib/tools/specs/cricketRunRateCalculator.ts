@@ -1,7 +1,9 @@
 // Eduvelto — Cricket Run Rate Calculator (generated tool, tools-generator batch 06, 3 Dec 2026).
 //
-// Required run rate = runs needed ÷ overs remaining; overs = balls ÷ 6.
-// Balls are the input — no ambiguous decimal overs.
+// Current run rate = runs scored ÷ overs bowled; overs = balls ÷ 6.
+// Balls are the input — no ambiguous decimal overs. (Repurposed
+// 16 Dec 2026: it duplicated the required-run-rate tool; the
+// current-rate intent was served by neither.)
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
@@ -13,50 +15,50 @@ export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
   category: 'utility',
   titleBn: 'ক্রিকেট রান রেট ক্যালকুলেটর',
   titleEn: 'Cricket Run Rate Calculator',
-  descriptionBn: 'দরকারি রান ও বাকি বল বসিয়ে জিততে প্রতি ওভারে কত রান দরকার তা বের করুন।',
-  descriptionEn: 'Enter the runs needed and balls remaining to find the required run rate per over.',
+  descriptionBn: 'করা রান ও হয়ে যাওয়া বল বসিয়ে এখন পর্যন্ত প্রতি ওভারে গড় রান রেট বের করুন।',
+  descriptionEn: 'Enter the runs scored and balls bowled to find the current run rate per over so far.',
   crumbBn: 'ক্রিকেট রান রেট',
   crumbEn: 'Cricket Run Rate',
-  relatedSlugs: ['average-calculator', 'ratio-calculator', 'percentage-calculator'],
+  relatedSlugs: ['cricket-required-run-rate-calculator', 'cricket-strike-rate-calculator', 'cricket-economy-rate-calculator'],
   icon: 'trophy',
   keywords: [
-    'cricket run rate calculator', 'required run rate calculator', 'runs per over needed',
-    'ক্রিকেট রান রেট ক্যালকুলেটর', 'জিততে কত রান রেট দরকার',
+    'cricket run rate calculator', 'current run rate calculator', 'runs per over scored',
+    'ক্রিকেট রান রেট ক্যালকুলেটর', 'বর্তমান রান রেট',
   ],
   sourceNote: {
-    bn: 'সূত্র: দরকারি রান রেট = দরকারি রান ÷ বাকি ওভার; ওভার = বল ÷ ৬ — আপনার দেওয়া সংখ্যা দিয়ে হিসাব (ডিসেম্বর ২০২৬)।',
-    en: 'Formula: required run rate = runs needed ÷ overs remaining; overs = balls ÷ 6, calculated from your figures (December 2026).',
+    bn: 'সূত্র: বর্তমান রান রেট = করা রান ÷ হয়ে যাওয়া ওভার; ওভার = বল ÷ ৬ — আপনার দেওয়া সংখ্যা দিয়ে হিসাব (ডিসেম্বর ২০২৬)।',
+    en: 'Formula: current run rate = runs scored ÷ overs bowled; overs = balls ÷ 6, calculated from your figures (December 2026).',
   },
   fields: [
     {
-      key: 'runsNeeded',
+      key: 'runsScored',
       kind: 'number',
-      label: { bn: 'দরকারি রান', en: 'Runs needed' },
+      label: { bn: 'করা রান', en: 'Runs scored' },
       min: 0,
       max: 500,
       step: 1,
-      defaultValue: 120,
+      defaultValue: 150,
     },
     {
-      key: 'ballsRemaining',
+      key: 'ballsBowled',
       kind: 'number',
-      label: { bn: 'বাকি বল', en: 'Balls remaining' },
+      label: { bn: 'হয়ে যাওয়া বল', en: 'Balls bowled' },
       min: 1,
       max: 600,
       step: 1,
-      defaultValue: 90,
+      defaultValue: 120,
     },
   ],
-  example: { inputs: { runsNeeded: 120, ballsRemaining: 90 }, headline: '8.00' },
+  example: { inputs: { runsScored: 150, ballsBowled: 120 }, headline: '7.50' },
   compute: (inputs) => {
-    const runs = Number(inputs.runsNeeded);
-    const balls = Number(inputs.ballsRemaining);
+    const runs = Number(inputs.runsScored);
+    const balls = Number(inputs.ballsBowled);
     if (!Number.isFinite(runs) || !Number.isFinite(balls)) {
       return {
         ok: false,
         error: {
-          bn: 'দরকারি রান ও বাকি বল ঠিকভাবে বসান।',
-          en: 'Enter the runs needed and balls remaining correctly.',
+          bn: 'করা রান ও হয়ে যাওয়া বল ঠিকভাবে বসান।',
+          en: 'Enter the runs scored and balls bowled correctly.',
         },
       };
     }
@@ -64,8 +66,8 @@ export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'রান ০ থেকে ৫০০-এর মধ্যে এবং বাকি বল ১ থেকে ৬০০-এর মধ্যে পূর্ণ সংখ্যা হতে হবে।',
-          en: 'Runs must be between 0 and 500, and balls remaining a whole number between 1 and 600.',
+          bn: 'রান ০ থেকে ৫০০-এর মধ্যে এবং হয়ে যাওয়া বল ১ থেকে ৬০০-এর মধ্যে পূর্ণ সংখ্যা হতে হবে।',
+          en: 'Runs must be between 0 and 500, and balls bowled a whole number between 1 and 600.',
         },
       };
     }
@@ -74,18 +76,18 @@ export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
     return {
       ok: true,
       headline: rate.toFixed(2),
-      headlineLabel: { bn: 'দরকারি রান রেট (প্রতি ওভার)', en: 'Required run rate (per over)' },
+      headlineLabel: { bn: 'বর্তমান রান রেট (প্রতি ওভার)', en: 'Current run rate (per over)' },
       tiles: [
-        { label: { bn: 'দরকারি রান রেট', en: 'Required run rate' }, value: `${rate.toFixed(2)} runs per over` },
-        { label: { bn: 'দরকারি রান', en: 'Runs needed' }, value: fmt(runs) },
-        { label: { bn: 'বাকি বল', en: 'Balls remaining' }, value: fmt(balls) },
-        { label: { bn: 'বাকি ওভার', en: 'Overs remaining' }, value: fmt(overs) },
+        { label: { bn: 'বর্তমান রান রেট', en: 'Current run rate' }, value: `${rate.toFixed(2)} runs per over` },
+        { label: { bn: 'করা রান', en: 'Runs scored' }, value: fmt(runs) },
+        { label: { bn: 'হয়ে যাওয়া বল', en: 'Balls bowled' }, value: fmt(balls) },
+        { label: { bn: 'হয়ে যাওয়া ওভার', en: 'Overs bowled' }, value: fmt(overs) },
       ],
       note: {
-        bn: 'প্রতি ওভারে এই হারে রান করলে বাকি বলেই লক্ষ্যে পৌঁছানো যাবে। উইকেট হাতে থাকার বিষয়টি এই হিসাবে ধরা হয় না।',
-        en: 'Scoring at this rate per over reaches the target in the balls left. Wickets in hand are not part of this calculation.',
+        bn: 'এটি এখন পর্যন্ত গড় রান রেট। জিততে প্রতি ওভারে কত দরকার তা জানতে প্রয়োজনীয় রান রেট ক্যালকুলেটর ব্যবহার করুন।',
+        en: 'This is the average scoring rate so far. For the rate needed to win, use the Required Run Rate Calculator.',
       },
-      copyText: `Required run rate: ${fmt(runs)} runs needed off ${fmt(balls)} balls (${fmt(overs)} overs) → ${rate.toFixed(2)} runs per over.`,
+      copyText: `Current run rate: ${fmt(runs)} runs scored off ${fmt(balls)} balls (${fmt(overs)} overs) → ${rate.toFixed(2)} runs per over.`,
     };
   },
 };
