@@ -89,17 +89,16 @@ const AdSlot = lazy(() => import('../components/AdSlot'));
 // for the tools metadata.
 const AnnouncementTicker = lazy(() => import('../components/AnnouncementTicker'));
 import { useAuth } from '../lib/auth';
-// PageSpeed phase 2 (17 Dec 2026): below-the-fold / inactive-tab
-// widgets are lazy chunks, not entry code. JobsSection and the
-// question-maker panel only mount when their tab is opened
-// (HomeTabs mounts panels on first activation in the browser);
-// DailyQuizWidget sits far below the fold. Prerender keeps the
-// full static HTML via ssrReady preloads in entry-server.tsx.
-const JobsSection = lazy(() =>
-  import('../components/JobCards').then((m) => ({ default: m.JobsSection })),
-);
-const DailyQuizWidget = lazy(() => import('../components/DailyQuizWidget'));
-const HomeQuestionMakerPanel = lazy(() => import('../components/HomeQuestionMakerPanel'));
+// NOTE (speed phase 2, 17 Dec 2026): these three widgets were briefly
+// React.lazy, but lazy components render their Suspense fallback in
+// renderToString even when ssrReady preloads the module — the
+// prerendered homepage lost the quiz/jobs/question-maker HTML
+// (কুইজ ×5 → 0). The chunks are tiny (3–9 KB), so static imports win:
+// full static HTML, negligible entry cost. HomeTabs still mounts
+// inactive panels only on first activation in the browser.
+import { JobsSection } from '../components/JobCards';
+import DailyQuizWidget from '../components/DailyQuizWidget';
+import HomeQuestionMakerPanel from '../components/HomeQuestionMakerPanel';
 import HomeTabs, { HOME_TABS, type HomeTabId } from '../components/HomeTabs';
 import { useLanguage } from '../i18n/LanguageContext';
 // Speed (15 Dec 2026): progress/content/opportunitiesData are only
