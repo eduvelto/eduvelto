@@ -211,6 +211,9 @@ import { ndFilterExposureCalculatorSpec } from './ndFilterExposureCalculator';
 import { resistorColorCodeCalculatorSpec } from './resistorColorCodeCalculator';
 import { leaveAccrualCalculatorSpec } from './leaveAccrualCalculator';
 import { childHeightPredictorSpec } from './childHeightPredictor';
+// New tools slice D (17 Dec 2026): chemistry / qurbani share specs.
+import { phCalculatorSpec } from './phCalculator';
+import { qurbaniShareMeatCalculatorSpec } from './qurbaniShareMeatCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -405,6 +408,9 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   resistorColorCodeCalculatorSpec,
   leaveAccrualCalculatorSpec,
   childHeightPredictorSpec,
+  // New tools slice D (17 Dec 2026).
+  phCalculatorSpec,
+  qurbaniShareMeatCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

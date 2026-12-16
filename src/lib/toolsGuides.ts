@@ -24023,6 +24023,82 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'ph-calculator': {
+    bn: {
+      title: `pH ক্যালকুলেটর`,
+      intro: `pH ক্যালকুলেটর হাইড্রোজেন আয়নের ঘনমাত্রা [H+] থেকে কোনো দ্রবণের pH ও pOH বের করে, আবার উল্টোভাবে pH থেকে ঘনমাত্রাও হিসাব করে। স্কুল-কলেজের রসায়ন অঙ্ক, ল্যাবের কাজ কিংবা পানির অম্লত্ব বোঝার ক্ষেত্রে এই হিসাব বারবার লাগে। ফলাফলের সঙ্গে দ্রবণটি অম্লীয়, নিরপেক্ষ নাকি ক্ষারীয় তাও দেখানো হয়।`,
+      howTo: [
+        `হিসাবের ধরন বেছে নিন — ঘনমাত্রা থেকে pH, অথবা pH থেকে ঘনমাত্রা।`,
+        `ঘনমাত্রা জানা থাকলে mol/L এককে লিখুন; 1e-3-এর মতো বৈজ্ঞানিক রূপেও লেখা যায়।`,
+        `pH জানা থাকলে pH-এর মান লিখুন; −১ থেকে ১৫-এর মধ্যে মান নেওয়া হয়।`,
+        `pH, pOH, [H+] ও [OH−] ঘনমাত্রা এবং দ্রবণের ধরন দেখুন।`,
+      ],
+      formula: `নিয়ম: pH = −log₁₀[H+], যেখানে [H+] mol/L এককে। উল্টোভাবে [H+] = 10^−pH। ২৫°C তাপমাত্রায় pH + pOH = ১৪, তাই pOH = ১৪ − pH এবং [OH−] = 10^−pOH। pH ৭-এর কম হলে দ্রবণ অম্লীয়, ঠিক ৭ হলে নিরপেক্ষ, ৭-এর বেশি হলে ক্ষারীয়।`,
+      example: `উদাহরণ: [H+] = ০.০০১ mol/L হলে pH = −log₁₀(০.০০১) = ৩, আর pOH = ১৪ − ৩ = ১১। দ্রবণটি অম্লীয়। উল্টোভাবে pH ৩ বসালে [H+] = 10^−৩ = ০.০০১ mol/L ফিরে পাওয়া যায়।`,
+      faq: [
+        { q: `pH এক ধাপ বদলালে ঘনমাত্রা কতটা বদলায়?`, a: `দশ গুণ। pH ৩ থেকে ২ হলে [H+] ০.০০১ থেকে বেড়ে ০.০১ mol/L হয়, কারণ স্কেলটি লগারিদমিক।` },
+        { q: `pOH কেন ১৪ থেকে বাদ দিয়ে বের করা হয়?`, a: `২৫°C তাপমাত্রায় পানির আয়ন গুণফল থেকে pH + pOH = ১৪ পাওয়া যায়। অন্য তাপমাত্রায় এই যোগফল সামান্য বদলায়, তাই টুলে ২৫°C লিখে দেওয়া আছে।` },
+        { q: `pH কি শূন্যের নিচে বা ১৪-এর ওপরে যেতে পারে?`, a: `খুব ঘন অম্ল বা ক্ষারে পারে। যেমন [H+] = ১০ mol/L হলে pH = −১। এই টুলে pH ইনপুট −১ থেকে ১৫ পর্যন্ত নেওয়া হয়।` },
+        { q: `ঘনমাত্রা বৈজ্ঞানিক রূপে লিখব কীভাবে?`, a: `1e-3 লিখলেই হবে, মানে ০.০০১। বাংলা অঙ্কেও লিখতে পারেন, যেমন ০.০০১।` },
+      ],
+    },
+    en: {
+      title: `pH Calculator`,
+      intro: `The pH Calculator works out a solution's pH and pOH from its hydrogen-ion concentration [H+], and in reverse finds the concentration from a pH value. This calculation comes up again and again in school and college chemistry problems, lab work and judging how acidic water is. The result also states whether the solution is acidic, neutral or alkaline.`,
+      howTo: [
+        `Choose the direction — pH from concentration, or concentration from pH.`,
+        `If you know the concentration, enter it in mol/L; scientific notation such as 1e-3 works.`,
+        `If you know the pH, enter the pH value; values from −1 to 15 are accepted.`,
+        `Read the pH, pOH, [H+] and [OH−] concentrations and the type of solution.`,
+      ],
+      formula: `Rule: pH = −log₁₀[H+], with [H+] in mol/L. In reverse, [H+] = 10^−pH. At 25 °C, pH + pOH = 14, so pOH = 14 − pH and [OH−] = 10^−pOH. Below pH 7 a solution is acidic, at exactly 7 neutral, and above 7 alkaline.`,
+      example: `Example: with [H+] = 0.001 mol/L, pH = −log₁₀(0.001) = 3 and pOH = 14 − 3 = 11. The solution is acidic. In reverse, entering pH 3 gives [H+] = 10^−3 = 0.001 mol/L back.`,
+      faq: [
+        { q: `How much does the concentration change per pH step?`, a: `Tenfold. Going from pH 3 to pH 2 raises [H+] from 0.001 to 0.01 mol/L, because the scale is logarithmic.` },
+        { q: `Why is pOH found by subtracting from 14?`, a: `At 25 °C the ion product of water gives pH + pOH = 14. At other temperatures the sum shifts slightly, which is why the tool labels 25 °C.` },
+        { q: `Can pH go below 0 or above 14?`, a: `With very concentrated acids or alkalis, yes. For example [H+] = 10 mol/L gives pH = −1. This tool accepts pH input from −1 to 15.` },
+        { q: `How do I type a concentration in scientific notation?`, a: `Type 1e-3, meaning 0.001. Bangla digits such as ০.০০১ also work.` },
+      ],
+    },
+  },
+  'qurbani-share-meat-calculator': {
+    bn: {
+      title: `কোরবানির ভাগের মাংস ক্যালকুলেটর`,
+      intro: `কোরবানির ভাগের মাংস ক্যালকুলেটর মোট মাংসকে ভাগের সংখ্যা দিয়ে ভাগ করে প্রতি ভাগে কত কেজি পড়বে তা হিসাব করে। গরুতে সাধারণত ৭ ভাগ ধরা হয়, ছাগল বা ভেড়ায় ১ ভাগ বসানো যায়। চাইলে হাড় ও ভুঁড়ির শতকরা হার বাদ দিয়ে নিট মাংস এবং মোট দাম থেকে প্রতি ভাগের দামও দেখা যায়। এটি শুধু সমান ভাগের হিসাবের সহায়ক টুল।`,
+      howTo: [
+        `ওজন করা মোট মাংস কেজিতে লিখুন।`,
+        `ভাগের সংখ্যা লিখুন — গরুতে সাধারণত ৭, ছাগল বা ভেড়ায় ১।`,
+        `চাইলে হাড় ও ভুঁড়ি বাদের শতকরা হার লিখুন, নইলে ০ রাখুন।`,
+        `চাইলে মোট দাম লিখে প্রতি ভাগে মাংস ও দাম দেখুন।`,
+      ],
+      formula: `নিয়ম: প্রতি ভাগের মাংস = মোট মাংস ÷ ভাগের সংখ্যা। হাড় ও ভুঁড়ির হার বসালে নিট মাংস = মোট মাংস × (১ − মোট বাদের হার ÷ ১০০), তারপর সেটিকেও ভাগের সংখ্যা দিয়ে ভাগ করা হয়। প্রতি ভাগের দাম = মোট দাম ÷ ভাগের সংখ্যা।`,
+      example: `উদাহরণ: মোট মাংস ১৪০ কেজি আর ভাগ ৭টি হলে প্রতি ভাগে পড়ে ১৪০ ÷ ৭ = ২০ কেজি, অর্থাৎ ২০,০০০ গ্রাম। মোট দাম ১,৪০,০০০ টাকা হলে প্রতি ভাগের দাম ২০,০০০ টাকা।`,
+      faq: [
+        { q: `ছাগল বা ভেড়ার ক্ষেত্রে ভাগ কত বসাব?`, a: `১ বসান। তখন প্রতি ভাগের মাংসই হবে মোট মাংসের পুরোটা, আর হাড়-ভুঁড়ি বাদ দিলে নিট পরিমাণ আলাদা দেখা যাবে।` },
+        { q: `হাড় ও ভুঁড়ির হার কত বসাব?`, a: `এটি আপনার নিজের ওজন বা অনুমান অনুযায়ী বসাতে হবে; টুল নিজে থেকে কোনো হার ধরে নেয় না। না বসালে ০ রেখে দিন।` },
+        { q: `ভাগ সমান না হলে কী হবে?`, a: `এই টুল শুধু সমান ভাগের হিসাব করে। ভাগ কীভাবে সাজাবেন বা বণ্টন করবেন, সে সিদ্ধান্ত আপনার নিজের।` },
+        { q: `প্রতি ভাগের দাম কীভাবে আসে?`, a: `মোট দাম লিখলে সেটিকে ভাগের সংখ্যা দিয়ে ভাগ করে প্রতি ভাগের দাম দেখানো হয়। দাম না লিখলে এই ঘরটি দেখানো হয় না।` },
+      ],
+    },
+    en: {
+      title: `Qurbani Share Meat Calculator`,
+      intro: `The Qurbani Share Meat Calculator divides the total meat by the number of shares to show how many kilograms each share receives. A cow is commonly split into 7 shares; for a goat or sheep, use 1 share. You can also deduct bone and offal percentages to see the net meat, and split a total price per share. This is only an equal-division aid.`,
+      howTo: [
+        `Enter the total weighed meat in kilograms.`,
+        `Enter the number of shares — commonly 7 for a cow, 1 for a goat or sheep.`,
+        `Optionally enter bone and offal deduction percentages, or leave them at 0.`,
+        `Optionally enter the total price, then read the meat and price per share.`,
+      ],
+      formula: `Rule: meat per share = total meat ÷ number of shares. With bone and offal percentages entered, net meat = total meat × (1 − total deduction percent ÷ 100), then divided by the shares the same way. Price per share = total price ÷ number of shares.`,
+      example: `Example: with 140 kg of meat and 7 shares, each share gets 140 ÷ 7 = 20 kg, that is 20,000 grams. If the total price is 140,000 taka, the price per share is 20,000 taka.`,
+      faq: [
+        { q: `What share count should I use for a goat or sheep?`, a: `Use 1. The meat per share is then the whole total, and any bone or offal deduction still shows the net amount separately.` },
+        { q: `What bone and offal percentages should I enter?`, a: `Use your own weighing or estimate; the tool does not assume any percentage for you. Leave them at 0 if you do not want a deduction.` },
+        { q: `What if the shares are not equal?`, a: `This tool only calculates equal shares. How you arrange or distribute the shares is your own decision.` },
+        { q: `How is the price per share worked out?`, a: `If you enter a total price, it is divided by the number of shares. Leave the price at 0 and that tile is not shown.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {

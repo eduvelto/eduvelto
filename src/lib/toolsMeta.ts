@@ -7568,6 +7568,28 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Child Height',
     relatedSlugs: ['bmi-calculator', 'baby-age-calculator', 'pregnancy-weight-gain-calculator'],
   },
+  {
+    slug: 'ph-calculator',
+    category: 'education',
+    titleBn: 'pH ক্যালকুলেটর',
+    titleEn: 'pH Calculator',
+    descriptionBn: '[H+] ঘনমাত্রা থেকে pH ও pOH বের করুন, অথবা pH থেকে [H+] ঘনমাত্রা হিসাব করুন।',
+    descriptionEn: 'Calculate pH and pOH from the [H+] concentration, or work back from pH to [H+] in mol/L.',
+    crumbBn: 'pH ক্যালকুলেটর',
+    crumbEn: 'pH Calculator',
+    relatedSlugs: ['unit-converter', 'logarithm-calculator', 'scientific-calculator'],
+  },
+  {
+    slug: 'qurbani-share-meat-calculator',
+    category: 'calc',
+    titleBn: 'কোরবানির ভাগের মাংস ক্যালকুলেটর',
+    titleEn: 'Qurbani Share Meat Calculator',
+    descriptionBn: 'মোট মাংস ও ভাগের সংখ্যা বসিয়ে প্রতি ভাগে কত কেজি মাংস পড়বে তা হিসাব করুন।',
+    descriptionEn: 'Enter the total meat and number of shares to calculate how many kilograms each share receives.',
+    crumbBn: 'কোরবানির ভাগের মাংস',
+    crumbEn: 'Qurbani Share Meat',
+    relatedSlugs: ['zakat-calculator', 'fitra-calculator', 'bazar-budget-calculator'],
+  },
   // GENERATED TOOLS — END
 ];
 

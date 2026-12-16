@@ -200,6 +200,9 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   'resistor-color-code-calculator': () => import('./resistorColorCodeCalculator').then((m) => m.resistorColorCodeCalculatorSpec),
   'leave-accrual-calculator': () => import('./leaveAccrualCalculator').then((m) => m.leaveAccrualCalculatorSpec),
   'child-height-predictor': () => import('./childHeightPredictor').then((m) => m.childHeightPredictorSpec),
+  // New tools slice D (17 Dec 2026).
+  'ph-calculator': () => import('./phCalculator').then((m) => m.phCalculatorSpec),
+  'qurbani-share-meat-calculator': () => import('./qurbaniShareMeatCalculator').then((m) => m.qurbaniShareMeatCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {
