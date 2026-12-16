@@ -146,8 +146,7 @@ export function PdfPageReorderTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="pdf-page-reorder-title">
       <div style={heroStyle}>
         <h2 id="pdf-page-reorder-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা সাজানো', en: 'PDF Page Reorder' })}</h2>
-        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতা টেনে সাজান, ঘোরান, মুছুন বা কপি করুন — তারপর নতুন PDF বানান।', en: 'Drag PDF pages into a new order, rotate, delete or duplicate them — then build the new PDF.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
+        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতা টেনে সাজান, ঘোরান, মুছুন বা কপি করুন — তারপর নতুন PDF বানান। সর্বোচ্চ ১০ MB।', en: 'Drag PDF pages into a new order, rotate, delete or duplicate them — then build the new PDF. Up to 10 MB.' })}</p>
       </div>
       <div
         onDragOver={(e) => { e.preventDefault(); setFileDragOver(true); }}
