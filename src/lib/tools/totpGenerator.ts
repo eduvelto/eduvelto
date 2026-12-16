@@ -60,8 +60,17 @@ export function encodeBase32(bytes: Uint8Array): string {
  * character outside the Base32 alphabet.
  */
 export function decodeBase32(input: string): Uint8Array {
-  const clean = input.replace(/[\s=]/g, '').toUpperCase();
+  const trimmed = input.replace(/\s/g, '').toUpperCase();
+  // Padding is only legal at the end, and the unpadded length can
+  // never be 1, 3 or 6 mod 8 — those cannot encode whole bytes.
+  if (trimmed.includes('=') && !/^[A-Z2-7]+={1,6}$/.test(trimmed)) {
+    throw new Error('The secret key is not valid Base32 — check for a stray "=" sign.');
+  }
+  const clean = trimmed.replace(/=+$/, '');
   if (clean.length === 0) throw new Error('Type the secret key first.');
+  if ([1, 3, 6].includes(clean.length % 8)) {
+    throw new Error('The secret key has an impossible Base32 length — check for a missing or extra character.');
+  }
   const values: number[] = [];
   for (const ch of clean) {
     const idx = BASE32_ALPHABET.indexOf(ch);
@@ -113,6 +122,10 @@ export async function hotp(
 ): Promise<string> {
   if (!Number.isInteger(digits) || (digits !== 6 && digits !== 8)) {
     throw new Error('Digits must be 6 or 8.');
+  }
+  if ((typeof counter === 'number' && (!Number.isInteger(counter) || counter < 0)) ||
+      (typeof counter === 'bigint' && counter < 0n)) {
+    throw new Error('Counter must be a whole number of 0 or more.');
   }
   const subtle = subtleCrypto();
   const key = await subtle.importKey('raw', secret as BufferSource, { name: 'HMAC', hash: algorithm }, false, ['sign']);
@@ -207,7 +220,12 @@ export function parseOtpauthUri(uri: string): ParsedOtpauth {
   if (url.hostname.toLowerCase() !== 'totp') {
     throw new Error('Only otpauth://totp/ links are supported — counter-based (hotp) links are not.');
   }
-  const rawLabel = decodeURIComponent(url.pathname.replace(/^\//, ''));
+  let rawLabel: string;
+  try {
+    rawLabel = decodeURIComponent(url.pathname.replace(/^\//, ''));
+  } catch {
+    throw new Error('The otpauth:// link label has a broken % escape.');
+  }
   const params = url.searchParams;
   const secret = (params.get('secret') ?? '').trim();
   if (secret === '') throw new Error('The otpauth:// link has no secret.');
@@ -239,6 +257,12 @@ export interface OtpauthParams {
  * shown as text and as a QR code; the secret itself is never stored.
  */
 export function buildOtpauthUri(params: OtpauthParams): string {
+  const digits = params.digits ?? 6;
+  const period = params.period ?? 30;
+  if (digits !== 6 && digits !== 8) throw new Error('Digits must be 6 or 8.');
+  if (!Number.isInteger(period) || period < 1 || period > 300) {
+    throw new Error('Period must be 1-300 seconds.');
+  }
   const secret = params.secret.replace(/[\s=]/g, '').toUpperCase();
   if (secret === '') throw new Error('A secret is needed to build the provisioning link.');
   decodeBase32(secret);
@@ -248,7 +272,7 @@ export function buildOtpauthUri(params: OtpauthParams): string {
   const query = new URLSearchParams({ secret });
   if (issuer) query.set('issuer', issuer);
   query.set('algorithm', (params.algorithm ?? 'SHA-1').replace('-', ''));
-  query.set('digits', String(params.digits ?? 6));
-  query.set('period', String(params.period ?? 30));
+  query.set('digits', String(digits));
+  query.set('period', String(period));
   return `otpauth://totp/${encodeURIComponent(account)}?${query.toString()}`;
 }

@@ -115,9 +115,16 @@ export interface MockDataResult {
 }
 
 export function generateMockData(opts: MockDataOptions = {}): MockDataResult {
-  const rowCount = Math.max(1, Math.min(opts.rows ?? 10, MOCK_DATA_MAX_ROWS));
-  const columns: MockDataColumn[] =
-    opts.columns && opts.columns.length > 0 ? opts.columns : ['name', 'email', 'phone', 'city', 'country', 'company', 'date', 'price'];
+  const rowCount = Number.isFinite(opts.rows)
+    ? Math.max(1, Math.min(Math.floor(opts.rows as number), MOCK_DATA_MAX_ROWS))
+    : 10;
+  const columns: MockDataColumn[] = [
+    ...new Set(
+      opts.columns && opts.columns.length > 0
+        ? opts.columns.filter((c) => (MOCK_DATA_COLUMNS as readonly string[]).includes(c))
+        : ['name', 'email', 'phone', 'city', 'country', 'company', 'date', 'price'],
+    ),
+  ] as MockDataColumn[];
   const seed = opts.repeatable ? (opts.seed ?? 42) : Math.floor(Math.random() * 2147483647);
   const rand = seededRandom(seed);
   const rows: Array<Record<string, string | number | boolean>> = [];

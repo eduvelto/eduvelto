@@ -51,8 +51,12 @@ function diffValues(oldValue: unknown, newValue: unknown, path: string, out: Jso
       const keys = new Set([...Object.keys(oldObj), ...Object.keys(newObj)]);
       for (const key of keys) {
         const childPath = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? `${path}.${key}` : `${path}[${JSON.stringify(key)}]`;
-        if (!(key in oldObj)) out.push({ path: childPath, kind: 'added', newValue: newObj[key] });
-        else if (!(key in newObj)) out.push({ path: childPath, kind: 'removed', oldValue: oldObj[key] });
+        // Own-property checks: `key in obj` is true for inherited names
+        // like "__proto__" / "constructor", which mislabels additions.
+        const inOld = Object.prototype.hasOwnProperty.call(oldObj, key);
+        const inNew = Object.prototype.hasOwnProperty.call(newObj, key);
+        if (!inOld) out.push({ path: childPath, kind: 'added', newValue: newObj[key] });
+        else if (!inNew) out.push({ path: childPath, kind: 'removed', oldValue: oldObj[key] });
         else diffValues(oldObj[key], newObj[key], childPath, out);
       }
       return;
@@ -67,12 +71,12 @@ export function diffJsonDocuments(oldText: string, newText: string): DiffJsonRes
   let oldParsed: unknown;
   let newParsed: unknown;
   try {
-    oldParsed = JSON.parse(oldText);
+    oldParsed = JSON.parse(oldText.replace(/^\uFEFF/, ''));
   } catch (err) {
     throw new Error(`Original JSON: ${err instanceof Error ? err.message : 'Invalid JSON.'}`);
   }
   try {
-    newParsed = JSON.parse(newText);
+    newParsed = JSON.parse(newText.replace(/^\uFEFF/, ''));
   } catch (err) {
     throw new Error(`Changed JSON: ${err instanceof Error ? err.message : 'Invalid JSON.'}`);
   }

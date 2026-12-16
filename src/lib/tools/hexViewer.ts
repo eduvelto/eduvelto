@@ -56,8 +56,8 @@ export function hexDump(
   start = 0,
   length = HEX_VIEW_BYTES,
 ): HexDumpResult {
-  const safeStart = Math.max(0, Math.floor(start));
-  const safeLength = Math.max(0, Math.floor(length));
+  const safeStart = Number.isFinite(start) ? Math.max(0, Math.floor(start)) : 0;
+  const safeLength = Number.isFinite(length) ? Math.max(0, Math.floor(length)) : HEX_VIEW_BYTES;
   const end = Math.min(bytes.length, safeStart + safeLength);
   const lines: string[] = [];
   for (let line = safeStart; line < end; line += HEX_VIEW_LINE_BYTES) {

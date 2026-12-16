@@ -59,6 +59,7 @@ export function splitFileName(name: string): { stem: string; ext: string } {
 /** File date as YYYY-MM-DD in the browser's local time. */
 export function fileDateString(lastModified: number): string {
   const d = new Date(lastModified);
+  if (Number.isNaN(d.getTime())) return '';
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
@@ -95,10 +96,19 @@ function applyFindReplace(stem: string, options: RenameOptions): string {
 }
 
 /** Characters Windows and macOS do not allow in file names. */
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
+
 export function sanitizeFileName(name: string): string {
   const cleaned = name.replace(/[\\/:*?"<>|]/g, '_').replace(/[\x00-\x1f\x7f]/g, '');
-  const trimmed = cleaned.replace(/^\s+|\s+$/g, '');
-  return trimmed || 'file';
+  // Windows also strips trailing dots/spaces and reserves device
+  // names (CON, NUL, COM1…) even with an extension.
+  const trimmed = cleaned.replace(/^\s+|[\s.]+$/g, '');
+  if (!trimmed) return 'file';
+  if (WINDOWS_RESERVED.test(trimmed)) {
+    const dot = trimmed.indexOf('.');
+    return dot > 0 ? `${trimmed.slice(0, dot)}_${trimmed.slice(dot)}` : `${trimmed}_`;
+  }
+  return trimmed;
 }
 
 export function applyPattern(
@@ -108,13 +118,19 @@ export function applyPattern(
   counter: number,
   date: string,
 ): string {
-  const withTokens = pattern
-    .replace(/\{n(?::(\d+))?\}/g, (_m, width: string | undefined) =>
-      width ? String(counter).padStart(Number(width), '0') : String(counter),
-    )
-    .replace(/\{name\}/g, stem)
-    .replace(/\{date\}/g, date)
-    .replace(/\{ext\}/g, ext);
+  // Single pass with function replacers: a stem containing "$&" or
+  // a literal "{date}" must survive untouched, and a huge {n:99999}
+  // width must not allocate a giant name.
+  const withTokens = pattern.replace(
+    /\{n(?::(\d+))?\}|\{name\}|\{date\}|\{ext\}/g,
+    (token, width: string | undefined) => {
+      if (token === '{name}') return stem;
+      if (token === '{date}') return date;
+      if (token === '{ext}') return ext;
+      const w = width ? Math.min(Number(width), 12) : 0;
+      return w > 0 ? String(counter).padStart(w, '0') : String(counter);
+    },
+  );
   const usesExt = /\{ext\}/.test(pattern);
   const base = withTokens.trim();
   if (usesExt) return base;
@@ -142,7 +158,7 @@ export function renameFiles(
   } else if (options.order === 'date') {
     ordered.sort((a, b) => a.file.lastModified - b.file.lastModified);
   }
-  const seen = new Map<string, number>();
+  const usedNames = new Set<string>();
   const renamed: (RenamedFile & { addedIndex: number })[] = [];
   for (let i = 0; i < ordered.length; i += 1) {
     const { file, addedIndex } = ordered[i];
@@ -153,12 +169,19 @@ export function renameFiles(
     const counter = options.startNumber + i;
     const raw = applyPattern(pattern, cased, ext, counter, fileDateString(file.lastModified));
     let candidate = sanitizeFileName(raw);
-    const count = seen.get(candidate.toLowerCase()) ?? 0;
-    seen.set(candidate.toLowerCase(), count + 1);
-    if (count > 0) {
+    // Track FINAL names: "a.txt", "a.txt", "a (2).txt" must not end
+    // with two files both called "a (2).txt".
+    if (usedNames.has(candidate.toLowerCase())) {
       const { stem: cStem, ext: cExt } = splitFileName(candidate);
-      candidate = cExt ? `${cStem} (${count + 1}).${cExt}` : `${cStem} (${count + 1})`;
+      let n = 2;
+      let next = cExt ? `${cStem} (${n}).${cExt}` : `${cStem} (${n})`;
+      while (usedNames.has(next.toLowerCase())) {
+        n += 1;
+        next = cExt ? `${cStem} (${n}).${cExt}` : `${cStem} (${n})`;
+      }
+      candidate = next;
     }
+    usedNames.add(candidate.toLowerCase());
     renamed.push({ oldName: file.name, newName: candidate, addedIndex });
   }
   // Return in the order the files were added, not the counter order.

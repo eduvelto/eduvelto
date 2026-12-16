@@ -32,7 +32,7 @@ export function bytesToBase64(bytes: Uint8Array): string {
 
 /** Wrap Base64 at `width` characters per line (76, as email expects). */
 export function wrapBase64(base64: string, width = 76): string {
-  if (width <= 0) return base64;
+  if (!Number.isInteger(width) || width <= 0) return base64;
   const lines: string[] = [];
   for (let i = 0; i < base64.length; i += width) {
     lines.push(base64.slice(i, i + width));
@@ -41,7 +41,9 @@ export function wrapBase64(base64: string, width = 76): string {
 }
 
 export function buildDataUrl(mime: string, base64: string): string {
-  return `data:${mime};base64,${base64}`;
+  // Only a plain type/subtype may be interpolated into the snippet.
+  const safeMime = /^[\w.+-]+\/[\w.+-]+$/.test(mime.trim()) ? mime.trim() : 'application/octet-stream';
+  return `data:${safeMime};base64,${base64}`;
 }
 
 export function buildCssUrl(mime: string, base64: string): string {
@@ -50,7 +52,12 @@ export function buildCssUrl(mime: string, base64: string): string {
 
 export function buildImgTag(mime: string, base64: string, fileName: string): string {
   const alt = fileName.split(/[\\/]/).pop() ?? 'image';
-  return `<img src="${buildDataUrl(mime, base64)}" alt="${alt.replace(/"/g, '&quot;')}">`;
+  const safeAlt = alt
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  return `<img src="${buildDataUrl(mime, base64)}" alt="${safeAlt}">`;
 }
 
 /** Build the chosen output from raw Base64 and a MIME type. */

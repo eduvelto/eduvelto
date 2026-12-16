@@ -38,6 +38,13 @@ function sqlType(kind: string, values: string[], dialect: SqlDialect): string {
     return big ? 'BIGINT' : 'INTEGER';
   }
   if (kind === 'number') {
+    // Exponent values (1e5) do not fit a DECIMAL sized from the text.
+    if (filled.some((v) => /[eE]/.test(v))) {
+      if (dialect === 'postgres') return 'DOUBLE PRECISION';
+      if (dialect === 'mysql') return 'DOUBLE';
+      if (dialect === 'sqlserver') return 'FLOAT';
+      return 'REAL';
+    }
     let precision = 0;
     let scale = 0;
     for (const v of filled) {
@@ -45,9 +52,12 @@ function sqlType(kind: string, values: string[], dialect: SqlDialect): string {
       precision = Math.max(precision, intPart.length + fracPart.length);
       scale = Math.max(scale, fracPart.length);
     }
+    // DECIMAL precision ceilings: SQL Server 38, MySQL 65, Postgres 1000.
+    const cap = dialect === 'sqlserver' ? 38 : dialect === 'mysql' ? 65 : 1000;
+    if (precision > cap) return 'TEXT';
     return `DECIMAL(${Math.max(precision, 1)},${scale})`;
   }
-  if (kind === 'boolean') return 'BOOLEAN';
+  if (kind === 'boolean') return dialect === 'sqlserver' ? 'BIT' : 'BOOLEAN';
   if (kind === 'date') return 'DATE';
   const maxLen = Math.max(...filled.map((v) => v.length), 0);
   if (dialect === 'postgres' || dialect === 'sqlite') return 'TEXT';
@@ -77,6 +87,15 @@ export function csvToSql(text: string, opts: CsvToSqlOptions = {}): CsvToSqlResu
   if (text.trim() === '') throw new Error('Empty input — paste some CSV first.');
   const table: CsvTable = parseCsv(text, { hasHeader: true });
   if (table.headers.length === 0) throw new Error('The first row must be the column names.');
+  // Duplicate or empty headers would make invalid SQL — make each
+  // column name unique and non-empty, keeping the data.
+  const seenNames = new Map<string, number>();
+  table.headers = table.headers.map((name, i) => {
+    const base = name.trim() === '' ? `column_${i + 1}` : name;
+    const count = seenNames.get(base) ?? 0;
+    seenNames.set(base, count + 1);
+    return count === 0 ? base : `${base}_${count + 1}`;
+  });
   const tableName = (opts.tableName ?? 'table_name').trim() === '' ? 'table_name' : (opts.tableName ?? 'table_name').trim();
   const dialect = opts.dialect ?? 'postgres';
   const rowsPerInsert = Math.max(1, Math.min(opts.rowsPerInsert ?? 100, dialect === 'sqlserver' ? 1000 : 10000));

@@ -195,7 +195,7 @@ export interface DedupeResult {
 export function dedupeLines(text: string, options?: DedupeOptions): DedupeResult {
   const ignoreCase = options?.ignoreCase ?? false;
   const trimLines = options?.trimLines ?? true;
-  const lines = text.split('\n').map((line) => (trimLines ? line.trim() : line));
+  const lines = text === '' ? [] : text.split('\n').map((line) => (trimLines ? line.trim() : line));
   const seen = new Set<string>();
   const unique: string[] = [];
   for (const line of lines) {
@@ -250,11 +250,20 @@ export function findAndReplace(
     }
   } else {
     const escaped = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const body = options?.wholeWord ? `\\b${escaped}\\b` : escaped;
-    pattern = new RegExp(body, options?.caseSensitive ? 'g' : 'gi');
+    // Unicode word boundaries: JS \b is ASCII-only, so a Bangla
+    // whole-word search would never match.
+    const body = options?.wholeWord
+      ? `(?<![\\p{L}\\p{M}\\p{N}_])${escaped}(?![\\p{L}\\p{M}\\p{N}_])`
+      : escaped;
+    pattern = new RegExp(body, options?.caseSensitive ? 'gu' : 'giu');
   }
   const matches = text.match(pattern);
-  return { result: text.replace(pattern, replace), count: matches ? matches.length : 0 };
+  // Plain mode: the replacement is literal text — "$&" / "$`" in it
+  // must not be read as replacement patterns. Regex mode keeps $1.
+  const result = options?.useRegex
+    ? text.replace(pattern, replace)
+    : text.replace(pattern, () => replace);
+  return { result, count: matches ? matches.length : 0 };
 }
 
 export type ReverseMode = 'characters' | 'words' | 'lines';

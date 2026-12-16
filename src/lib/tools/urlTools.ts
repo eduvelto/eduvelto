@@ -29,6 +29,9 @@ export function buildUtmUrl(baseUrl: string, utm: UtmParams): string {
   } catch {
     throw new Error('Enter a full URL starting with http:// or https:// first.');
   }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    throw new Error('Enter a full URL starting with http:// or https:// first.');
+  }
   if (utm.source) url.searchParams.set('utm_source', utm.source);
   if (utm.medium) url.searchParams.set('utm_medium', utm.medium);
   if (utm.campaign) url.searchParams.set('utm_campaign', utm.campaign);

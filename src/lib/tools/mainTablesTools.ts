@@ -113,13 +113,14 @@ export function encodeHtmlEntitiesNumeric(text: string): string {
 
 export function decodeHtmlEntities(text: string): string {
   return text.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]+);/g, (match, body: string) => {
-    if (body.startsWith('#x') || body.startsWith('#X')) {
-      const code = Number.parseInt(body.slice(2), 16);
-      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
-    }
     if (body.startsWith('#')) {
-      const code = Number.parseInt(body.slice(1), 10);
-      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+      const hex = body[1] === 'x' || body[1] === 'X';
+      const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      // NUL and lone surrogates are not valid characters — HTML uses
+      // the replacement character for them.
+      const valid =
+        Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
+      return valid ? String.fromCodePoint(code) : '\uFFFD';
     }
     return NAMED_DECODE[body] ?? match;
   });
@@ -165,7 +166,7 @@ export interface CsvToJsonResult {
 }
 
 export function csvToJson(csv: string, pretty = true): CsvToJsonResult {
-  const lines = csv.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '');
+  const lines = csv.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '');
   if (lines.length === 0) return { json: null, rows: 0, error: 'Empty input — paste CSV text first.' };
   if (lines.length === 1) return { json: null, rows: 0, error: 'Only a header row was found — add at least one data row.' };
   const headers = parseCsvLine(lines[0]).map((h) => h.trim());
@@ -187,7 +188,7 @@ export function csvToJson(csv: string, pretty = true): CsvToJsonResult {
         error: `Row ${i + 1} has ${fields.length} fields but the header has ${headers.length}. Check commas and quotes.`,
       };
     }
-    const obj: Record<string, string> = {};
+    const obj: Record<string, string> = Object.create(null);
     headers.forEach((h, j) => {
       obj[h] = fields[j];
     });
@@ -257,7 +258,9 @@ export function tokenizeSql(sql: string): string[] {
       continue;
     }
     let j = i;
-    while (j < sql.length && /[A-Za-z0-9_.$#@]/.test(sql[j])) j++;
+    // Unicode letters/marks stay inside one identifier token, so a
+    // Bangla column name is not split into spaced-out characters.
+    while (j < sql.length && /[\p{L}\p{M}\p{N}_.$#@]/u.test(sql[j])) j++;
     if (j === i) {
       tokens.push(ch);
       i++;

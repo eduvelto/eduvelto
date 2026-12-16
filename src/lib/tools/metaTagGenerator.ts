@@ -22,6 +22,19 @@ export function buildMetaTags(input: MetaTagInput): string {
   const title = input.title.trim();
   const description = input.description.trim();
   if (!title || !description) throw new Error('Title and description are both needed.');
+  for (const [label, value] of [['Page URL', input.url], ['Image URL', input.image]] as const) {
+    if (value?.trim()) {
+      let parsed: URL;
+      try {
+        parsed = new URL(value.trim());
+      } catch {
+        throw new Error(`${label} must be a full URL starting with https://`);
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        throw new Error(`${label} must be a full URL starting with https://`);
+      }
+    }
+  }
   const lines: string[] = [];
   lines.push(`<title>${escapeHtml(title)}</title>`);
   lines.push(`<meta name="description" content="${escapeHtml(description)}">`);

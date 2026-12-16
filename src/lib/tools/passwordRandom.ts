@@ -9,17 +9,29 @@ const AMBIGUOUS = new Set(['0', 'O', '1', 'l', 'I', '|']);
 
 function cryptoInt(bound: number): number {
   // Unbiased rejection sampling on crypto randomness.
-  if (!Number.isInteger(bound) || bound <= 0) throw new Error('Bound must be a positive integer');
+  if (!Number.isSafeInteger(bound) || bound <= 0) throw new Error('Bound must be a positive integer');
   const cryptoObj = globalThis.crypto;
   if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
     throw new Error('This browser does not provide secure random numbers — password generation is unavailable here');
   }
-  const range = 0xffffffff;
-  const limit = range - (range % bound);
-  const buf = new Uint32Array(1);
+  if (bound <= 0x100000000) {
+    const range = 0x100000000;
+    const limit = range - (range % bound);
+    const buf = new Uint32Array(1);
+    for (;;) {
+      cryptoObj.getRandomValues(buf);
+      if (buf[0] < limit) return buf[0] % bound;
+    }
+  }
+  // Wider bounds need 64-bit draws — with a 32-bit draw the rejection
+  // limit collapses to 0 and the loop would never return.
+  const boundBig = BigInt(bound);
+  const rangeBig = 1n << 64n;
+  const limitBig = rangeBig - (rangeBig % boundBig);
+  const bufBig = new BigUint64Array(1);
   for (;;) {
-    cryptoObj.getRandomValues(buf);
-    if (buf[0] < limit) return buf[0] % bound;
+    cryptoObj.getRandomValues(bufBig);
+    if (bufBig[0] < limitBig) return Number(bufBig[0] % boundBig);
   }
 }
 

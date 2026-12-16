@@ -134,8 +134,10 @@ export function generateShades(baseHex: string, baseStep = 500): ShadeStep[] {
   if (!base) throw new Error('সঠিক হেক্স রং দিন, যেমন #2563eb।');
   const baseIndex = SHADE_STEPS.indexOf(baseStep as (typeof SHADE_STEPS)[number]);
   if (baseIndex === -1) throw new Error('বেজ ধাপ 50 থেকে 950-এর মধ্যে হতে হবে।');
-  const lightEnd = 0.97;
-  const darkEnd = 0.2;
+  // Ends never cross the base lightness, so the scale stays monotonic
+  // even for a white or black base colour placed mid-scale.
+  const lightEnd = Math.max(0.97, base.l);
+  const darkEnd = Math.min(0.2, base.l);
   return SHADE_STEPS.map((step, i) => {
     if (i === baseIndex) {
       const parsed = parseHexColor(baseHex)!;

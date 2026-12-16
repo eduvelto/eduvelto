@@ -79,9 +79,11 @@ export function detectDelimiter(text: string): string {
 }
 
 export function parseCsv(
-  text: string,
+  rawText: string,
   opts: { delimiter?: string; hasHeader?: boolean } = {},
 ): CsvTable {
+  // Excel writes a UTF-8 BOM — it must not pollute the first header.
+  const text = rawText.replace(/^\uFEFF/, '');
   const delimiter = opts.delimiter ?? detectDelimiter(text);
   const hasHeader = opts.hasHeader ?? true;
   const rows: string[][] = [];
@@ -139,7 +141,10 @@ export function parseCsv(
     field += ch;
     fieldStarted = true;
   }
-  if (inQuotes || field !== '' || fieldStarted || row.length > 0) pushRow();
+  if (inQuotes) {
+    throw new Error('A quoted field is never closed — check for a missing closing quote (").');
+  }
+  if (field !== '' || fieldStarted || row.length > 0) pushRow();
   // Drop a single trailing empty row produced by a final newline.
   while (rows.length > 0 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
     rows.pop();
@@ -157,10 +162,16 @@ export function parseCsv(
 }
 
 function escapeCsvField(value: string, delimiter: string): string {
-  if (value.includes('"') || value.includes(delimiter) || value.includes('\n') || value.includes('\r')) {
-    return `"${value.replace(/"/g, '""')}"`;
+  // Spreadsheet formula injection: a cell starting = + - @ can run as
+  // a formula when the download is opened in Excel/Sheets. Prefix an
+  // apostrophe (the spreadsheet "treat as text" marker), except for
+  // plain negative numbers, which are data.
+  const guarded =
+    /^[=+\-@]/.test(value) && !/^-\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+  if (guarded.includes('"') || guarded.includes(delimiter) || guarded.includes('\n') || guarded.includes('\r')) {
+    return `"${guarded.replace(/"/g, '""')}"`;
   }
-  return value;
+  return guarded;
 }
 
 export function serializeCsv(headers: string[], rows: string[][], delimiter = ','): string {
@@ -181,8 +192,10 @@ function isValidDate(value: string): boolean {
 export function inferColumnType(values: string[]): ColumnKind {
   const filled = values.map((v) => v.trim()).filter((v) => v !== '');
   if (filled.length === 0) return 'text';
-  if (filled.every((v) => /^-?\d+$/.test(v))) return 'integer';
-  if (filled.every((v) => /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(v))) return 'number';
+  // Leading-zero values (01712345678, 007) are codes/phone numbers,
+  // not integers — typing them as numbers would drop the zero.
+  if (filled.every((v) => /^-?(0|[1-9]\d*)$/.test(v))) return 'integer';
+  if (filled.every((v) => /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(v))) return 'number';
   if (filled.every((v) => /^(true|false)$/i.test(v))) return 'boolean';
   if (filled.every((v) => isValidDate(v))) return 'date';
   return 'text';

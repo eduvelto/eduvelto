@@ -21,6 +21,9 @@ export function decodeJwt(token: string): JwtDecoded {
   if (parts.length !== 3 || parts.some((p) => p === '')) {
     throw new Error('A JWT has three parts separated by dots: header.payload.signature');
   }
+  if (!/^[A-Za-z0-9_-]+$/.test(parts[2])) {
+    throw new Error('The JWT signature is not valid Base64URL — check the token.');
+  }
   let header: unknown;
   let payload: unknown;
   try {
@@ -41,10 +44,12 @@ export function decodeJwt(token: string): JwtDecoded {
     signature: parts[2],
   };
   const exp = (payload as Record<string, unknown>).exp;
-  if (typeof exp === 'number') {
+  if (typeof exp === 'number' && Number.isFinite(exp)) {
     const date = new Date(exp * 1000);
-    decoded.expiresAt = date.toISOString();
-    decoded.expired = date.getTime() < Date.now();
+    if (!Number.isNaN(date.getTime())) {
+      decoded.expiresAt = date.toISOString();
+      decoded.expired = date.getTime() < Date.now();
+    }
   }
   return decoded;
 }

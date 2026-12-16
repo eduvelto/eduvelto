@@ -43,10 +43,12 @@ export function findInvalidBase64Char(text: string): number {
 export function extractBase64Payload(text: string): { mimeHint: string | null; base64: string; isText: boolean } | null {
   // Base64 data URL — capture only the Base64 alphabet, so a data
   // URL still inside an <img> tag or CSS rule stops at the quote.
-  const b64Url = text.match(/data:([^;,]*);base64,([A-Za-z0-9+/=_-]+)/i);
+  // Parameters such as ;charset=utf-8 may sit before ;base64 / the comma.
+  const b64Url = text.match(/data:([^;,]*)(?:;[^,]*?)?;base64,([A-Za-z0-9+/=_-]+)/i);
   if (b64Url) return { mimeHint: b64Url[1] || null, base64: b64Url[2], isText: false };
-  // Non-base64 data URL: percent-encoded text up to a quote or space.
-  const textUrl = text.match(/data:([^;,]*),([^"'\s]*)/i);
+  // Non-base64 data URL: percent-encoded text up to a quote. Spaces
+  // are part of the text when the URL stands on its own.
+  const textUrl = text.match(/data:([^;,]*)(?:;[^,]*?)?,([^"']*)/i);
   if (textUrl) return { mimeHint: textUrl[1] || null, base64: '', isText: true };
   const cleaned = text.replace(/\s+/g, '');
   if (cleaned.length === 0) return null;
@@ -78,8 +80,13 @@ export function decodeBase64ToFile(text: string, fileStem = ''): DecodedFile {
   let bytes: Uint8Array;
   if (extracted.isText) {
     // Non-base64 data URL: the payload is percent-encoded text.
-    const dataUrl = trimmed.match(/data:([^;,]*),([^"'\s]*)/i);
-    const decoded = decodeURIComponent(dataUrl?.[2]?.trim() ?? '');
+    const dataUrl = trimmed.match(/data:([^;,]*)(?:;[^,]*?)?,([^"']*)/i);
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(dataUrl?.[2]?.trim() ?? '');
+    } catch {
+      throw new Error('The data URL has a broken % escape — check the pasted text');
+    }
     bytes = new TextEncoder().encode(decoded);
   } else {
     const badAt = findInvalidBase64Char(extracted.base64);

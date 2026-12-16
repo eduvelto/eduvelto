@@ -81,10 +81,13 @@ export function detectDelimiter(text: string): ',' | ';' | '\t' {
 }
 
 function csvEscape(field: string, delimiter: string): string {
-  if (field.includes('"') || field.includes(delimiter) || field.includes('\n') || field.includes('\r')) {
-    return `"${field.split('"').join('""')}"`;
+  // Same spreadsheet formula-injection guard as csvData.serializeCsv.
+  const guarded =
+    /^[=+\-@]/.test(field) && !/^-\d+(\.\d+)?$/.test(field) ? `'${field}` : field;
+  if (guarded.includes('"') || guarded.includes(delimiter) || guarded.includes('\n') || guarded.includes('\r')) {
+    return `"${guarded.split('"').join('""')}"`;
   }
-  return field;
+  return guarded;
 }
 
 export function toCsv(rows: readonly (readonly string[])[], delimiter = ','): string {
@@ -96,7 +99,7 @@ export function toCsv(rows: readonly (readonly string[])[], delimiter = ','): st
 export function jsonToCsv(jsonText: string): { csv: string; columns: string[]; rowCount: number } {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(jsonText);
+    parsed = JSON.parse(jsonText.replace(/^\uFEFF/, ''));
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'invalid JSON';
     throw new Error(`Could not parse the JSON: ${msg}`);
@@ -122,7 +125,9 @@ export function jsonToCsv(jsonText: string): { csv: string; columns: string[]; r
     const obj = item as Record<string, unknown>;
     rows.push(
       columns.map((col) => {
-        const v = obj[col];
+        // Own-property only: a "__proto__" column must not read the
+        // prototype of rows that do not have the key.
+        const v = Object.prototype.hasOwnProperty.call(obj, col) ? obj[col] : undefined;
         if (v === undefined || v === null) return '';
         if (typeof v === 'object') return JSON.stringify(v);
         return String(v);
@@ -139,8 +144,16 @@ export function csvToJson(csvText: string, delimiter = ','): { json: string; row
   if (header.some((h) => h.trim() === '')) {
     throw new Error('The first row must be a header row with a name in every column');
   }
-  const out = rows.slice(1).map((row) => {
-    const obj: Record<string, string> = {};
+  if (new Set(header).size !== header.length) {
+    throw new Error('The header row has a repeated column name — rename one so no data is lost');
+  }
+  const out = rows.slice(1).map((row, rowIndex) => {
+    if (row.length > header.length) {
+      throw new Error(
+        `Row ${rowIndex + 2} has ${row.length} fields but the header has ${header.length} — check for an unquoted comma`,
+      );
+    }
+    const obj: Record<string, string> = Object.create(null);
     header.forEach((h, i) => {
       obj[h] = row[i] ?? '';
     });
@@ -157,7 +170,10 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
   if (!src.startsWith('<')) throw new Error('This does not look like XML — it should start with "<"');
   const indent = ' '.repeat(indentSpaces);
   // Tokenize: comments, CDATA, processing instructions, doctype, tags, text.
-  const tokens = src.match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>|<\/?[A-Za-z_][\w.:-]*(?:\s+[^<>]*?)?\/?>|[^<>]+/g) ?? [];
+  const tokens = src.match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>|<\/?[^\s\/>]+(?:\s+(?:[^<>"']|"[^"]*"|'[^']*')*?)?\/?>|[^<>]+/g) ?? [];
+  if (tokens.join('') !== src) {
+    throw new Error('This XML has a stray "<" or ">" that is not part of a tag — check the markup');
+  }
   let depth = 0;
   const lines: string[] = [];
   let openStack: string[] = [];
@@ -166,7 +182,7 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
   // following close tag then appends to the same line.
   let inlineOpen = false;
   const tagName = (tok: string): string | null => {
-    const m = tok.match(/^<\/?([A-Za-z_][\w.:-]*)/);
+    const m = tok.match(/^<\/?([^\s\/>]+)/);
     return m ? m[1] : null;
   };
   const isOpenTagLine = (line: string): boolean =>
@@ -217,7 +233,13 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
 
 export function minifyXml(xmlText: string): { minified: string } {
   const { formatted } = formatXml(xmlText, 0);
-  return { minified: formatted.replace(/\n/g, '') };
+  // Remove the formatter's line breaks, but never inside CDATA —
+  // those newlines are the data itself.
+  const minified = formatted
+    .split(/(<!\[CDATA\[[\s\S]*?\]\]>)/g)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/\n/g, '')))
+    .join('');
+  return { minified };
 }
 
 /* ------------------------------------------------------- Markdown <-> HTML */
@@ -237,7 +259,8 @@ function inlineMarkdown(s: string): string {
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  out = out.replace(/_([^_]+)_/g, '<em>$1</em>');
+  // Underscore emphasis does not apply inside a word (snake_case_name).
+  out = out.replace(/(?<![\p{L}\p{N}_])_([^_]+)_(?![\p{L}\p{N}_])/gu, '<em>$1</em>');
   out = out.replace(/~~([^~]+)~~/g, '<del>$1</del>');
   out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener" target="_blank">$1</a>');
   out = out.replace(/\u0000(\d+)\u0000/g, (_, i: string) => codeSpans[Number(i)]);

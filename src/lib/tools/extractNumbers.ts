@@ -37,7 +37,9 @@ export interface ExtractNumbersResult {
  * "1,25" is found as "1" and "25", while "1,250.50" stays whole.
  */
 const NUMBER_RE =
-  /(?<![\p{L}\p{N}])[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/gu;
+  // Western grouping (1,250,000) and lakh grouping (12,50,000) both
+  // stay whole — Bangladesh writes large amounts the second way.
+  /(?<![\p{L}\p{N}])[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/gu;
 
 export function extractNumbers(text: string, options?: ExtractNumbersOptions): ExtractNumbersResult {
   const dedupe = options?.dedupe ?? false;

@@ -12,8 +12,12 @@ export function generateUuid(): string {
   const c = globalThis.crypto;
   if (c && typeof c.randomUUID === 'function') return c.randomUUID();
   const bytes = new Uint8Array(16);
-  if (c && typeof c.getRandomValues === 'function') c.getRandomValues(bytes);
-  else for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  // Never fall back to Math.random for an identifier that may be
+  // used as a secret — fail clearly instead.
+  if (!c || typeof c.getRandomValues !== 'function') {
+    throw new Error('This browser does not provide secure random numbers — UUID generation is unavailable here.');
+  }
+  c.getRandomValues(bytes);
   bytes[6] = (bytes[6] & 0x0f) | 0x40;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
   const hex = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -21,7 +25,10 @@ export function generateUuid(): string {
 }
 
 export function isValidUuid(value: string): boolean {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.trim());
+  const v = value.trim();
+  if (/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(v)) return true; // nil UUID
+  // Versions 1-8 (v6/v7/v8 are in current use), RFC variant bits.
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 }
 
 export async function shaHex(text: string, algorithm: ShaAlgorithm): Promise<string> {

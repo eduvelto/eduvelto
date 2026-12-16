@@ -17,8 +17,8 @@ function escapeHtml(value: string): string {
 }
 
 export function buildHtmlTable(options: HtmlTableOptions): string {
-  const rows = Math.min(50, Math.max(1, Math.floor(options.rows)));
-  const cols = Math.min(20, Math.max(1, Math.floor(options.cols)));
+  const rows = Number.isFinite(options.rows) ? Math.min(50, Math.max(1, Math.floor(options.rows))) : 1;
+  const cols = Number.isFinite(options.cols) ? Math.min(20, Math.max(1, Math.floor(options.cols))) : 1;
   const headers = options.headers ?? [];
   const lines: string[] = [];
   const style = options.bordered

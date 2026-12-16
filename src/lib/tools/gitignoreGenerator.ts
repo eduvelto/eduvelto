@@ -383,7 +383,16 @@ export function buildGitignore(selectedIds: string[], customPatterns: string[] =
     }
     blocks.push(lines.join('\n'));
   }
-  const custom = customPatterns.map((p) => p.trim()).filter((p) => p.length > 0 && !seen.has(p));
+  const custom: string[] = [];
+  for (const raw of customPatterns) {
+    for (const line of raw.split(/\r?\n/)) {
+      const pattern = line.trim();
+      if (pattern.length > 0 && !seen.has(pattern)) {
+        seen.add(pattern);
+        custom.push(pattern);
+      }
+    }
+  }
   if (custom.length > 0) {
     blocks.push(['# Custom', ...custom].join('\n'));
   }

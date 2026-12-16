@@ -35,6 +35,7 @@ export interface GlassStyle {
 }
 
 function formatNum(n: number): string {
+  if (!Number.isFinite(n)) throw new Error('মান সঠিক সংখ্যা হতে হবে।');
   return Number(n.toFixed(2)).toString();
 }
 

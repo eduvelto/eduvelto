@@ -19,16 +19,44 @@ export const GRADIENT_PRESETS: GradientPreset[] = [
   { nameBn: 'মেঘ', nameEn: 'Cloud', angle: 180, stops: [{ color: '#f8fafc', position: 0 }, { color: '#cbd5e1', position: 100 }] },
 ];
 
+/** Only plain CSS colours may be interpolated into generated CSS. */
+function safeColor(color: string): string {
+  const c = color.trim();
+  if (
+    /^#[0-9a-fA-F]{3,8}$/.test(c) ||
+    /^[a-zA-Z]+$/.test(c) ||
+    /^(rgb|rgba|hsl|hsla)\([0-9.,%\s/]+\)$/.test(c) ||
+    /^var\(--[a-zA-Z0-9-]+(,\s*#[0-9a-fA-F]{3,8})?\)$/.test(c)
+  ) {
+    return c;
+  }
+  throw new Error('সঠিক রং দিন, যেমন #14532d।');
+}
+
+function finite(n: number, label: string): number {
+  if (!Number.isFinite(n)) throw new Error(`${label} সঠিক সংখ্যা হতে হবে।`);
+  return n;
+}
+
 export function buildGradientCss(options: GradientOptions): string {
-  const stops = options.stops
-    .map((s) => `${s.color} ${Math.max(0, Math.min(100, s.position))}%`)
+  if (!options.stops || options.stops.length === 0) {
+    throw new Error('গ্রেডিয়েন্টের জন্য অন্তত একটি রং লাগবে।');
+  }
+  // A CSS gradient needs two colour stops; a single stop is repeated.
+  const effectiveStops =
+    options.stops.length === 1
+      ? [options.stops[0], { color: options.stops[0].color, position: 100 }]
+      : options.stops;
+  const stops = effectiveStops
+    .map((s) => `${safeColor(s.color)} ${Math.max(0, Math.min(100, finite(s.position, 'অবস্থান')))}%`)
     .join(', ');
   if (options.type === 'radial') return `background: radial-gradient(circle, ${stops});`;
-  return `background: linear-gradient(${options.angle ?? 135}deg, ${stops});`;
+  return `background: linear-gradient(${finite(options.angle ?? 135, 'কোণ')}deg, ${stops});`;
 }
 
 export interface BoxShadowOptions { x: number; y: number; blur: number; spread: number; color: string; }
 
 export function buildBoxShadowCss(o: BoxShadowOptions): string {
-  return `box-shadow: ${o.x}px ${o.y}px ${o.blur}px ${o.spread}px ${o.color};`;
+  const blur = Math.max(0, finite(o.blur, 'ব্লার'));
+  return `box-shadow: ${finite(o.x, 'অফসেট')}px ${finite(o.y, 'অফসেট')}px ${blur}px ${finite(o.spread, 'স্প্রেড')}px ${safeColor(o.color)};`;
 }

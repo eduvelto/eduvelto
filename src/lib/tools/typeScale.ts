@@ -49,7 +49,9 @@ export function buildTypeScale(basePx: number, ratio: number, rootPx = 16): Type
   if (!(rootPx > 0)) throw new Error('রুট ফন্ট সাইজ ০-এর বেশি হতে হবে।');
   const steps: TypeScaleStep[] = [];
   for (let step = -2; step <= 6; step++) {
-    const px = Number((basePx * Math.pow(ratio, step)).toFixed(2));
+    const rawPx = basePx * Math.pow(ratio, step);
+    if (!Number.isFinite(rawPx)) throw new Error('রেশিও অনেক বড় — ছোট রেশিও দিন।');
+    const px = Number(rawPx.toFixed(2));
     const rem = Number((px / rootPx).toFixed(4));
     steps.push({ step, name: stepName(step), px, rem });
   }

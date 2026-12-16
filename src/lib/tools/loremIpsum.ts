@@ -22,10 +22,14 @@ export interface LoremOptions {
 }
 
 export function generateLorem(options?: LoremOptions): string {
-  const paragraphs = Math.min(20, Math.max(1, options?.paragraphs ?? 3));
-  const perPara = Math.min(10, Math.max(1, options?.sentencesPerParagraph ?? 4));
+  const clampCount = (v: number | undefined, fallback: number, max: number): number =>
+    Number.isFinite(v) ? Math.min(max, Math.max(1, Math.floor(v as number))) : fallback;
+  const paragraphs = clampCount(options?.paragraphs, 3, 20);
+  const perPara = clampCount(options?.sentencesPerParagraph, 4, 10);
   const out: string[] = [];
-  let idx = 0;
+  // A non-standard start skips the opening sentence entirely, so a
+  // one-sentence paragraph is the second sentence, not empty.
+  let idx = options?.startWithLorem === false ? 1 : 0;
   for (let p = 0; p < paragraphs; p++) {
     const sentences: string[] = [];
     for (let s = 0; s < perPara; s++) {
@@ -33,10 +37,6 @@ export function generateLorem(options?: LoremOptions): string {
       idx += 1;
     }
     out.push(sentences.join(' '));
-  }
-  if (options?.startWithLorem === false && out.length > 0) {
-    // Drop the opening "Lorem ipsum..." sentence for a non-standard start.
-    out[0] = out[0].replace(/^Lorem ipsum dolor sit amet, consectetur adipiscing elit\. /, '');
   }
   return out.join('\n\n');
 }

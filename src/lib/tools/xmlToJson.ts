@@ -22,27 +22,41 @@ interface XmlNode {
 }
 
 function decodeEntities(text: string, line: number): string {
-  return text.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (match, body: string) => {
+  // A bare & (or an unknown entity) is not well-formed XML — check the
+  // raw text first, since a decoded &amp; legitimately becomes &.
+  const withoutValid = text.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, '');
+  const bare = /&[a-zA-Z][a-zA-Z0-9]*;|&/.exec(withoutValid);
+  if (bare) {
+    throw new XmlParseError(
+      bare[0].length > 1
+        ? `Unknown entity ${bare[0]} (line ${line}).`
+        : `Bare & must be written as &amp; (line ${line}).`,
+    );
+  }
+  return text.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (_match, body: string) => {
     if (body === 'amp') return '&';
     if (body === 'lt') return '<';
     if (body === 'gt') return '>';
     if (body === 'quot') return '"';
     if (body === 'apos') return "'";
-    if (body.startsWith('#x')) {
-      const code = Number.parseInt(body.slice(2), 16);
-      return Number.isNaN(code) ? match : String.fromCodePoint(code);
-    }
-    if (body.startsWith('#')) {
-      const code = Number.parseInt(body.slice(1), 10);
-      return Number.isNaN(code) ? match : String.fromCodePoint(code);
-    }
-    return match;
-  }).replace(/&[a-zA-Z]+;/g, (match) => {
-    throw new XmlParseError(`Unknown entity ${match} (line ${line}).`);
+    const code = body.startsWith('#x')
+      ? Number.parseInt(body.slice(2), 16)
+      : Number.parseInt(body.slice(1), 10);
+    // XML 1.0 character range: no NUL/controls (tab, LF, CR aside),
+    // no lone surrogates, nothing past U+10FFFF.
+    const valid =
+      Number.isInteger(code) &&
+      (code === 0x9 || code === 0xa || code === 0xd ||
+        (code >= 0x20 && code <= 0xd7ff) ||
+        (code >= 0xe000 && code <= 0xfffd) ||
+        (code >= 0x10000 && code <= 0x10ffff));
+    if (!valid) throw new XmlParseError(`Invalid character reference &${body}; (line ${line}).`);
+    return String.fromCodePoint(code);
   });
 }
 
-const NAME_RE = /^[A-Za-z_][A-Za-z0-9_.:-]*$/;
+// XML names may use most Unicode letters (e.g. Bangla element names).
+const NAME_RE = /^[\p{L}_][\p{L}\p{M}\p{N}_.:-]*$/u;
 
 function parseXmlDocument(text: string): XmlNode {
   const trimmed = text.trim();
@@ -109,7 +123,14 @@ function parseXmlDocument(text: string): XmlNode {
       const valueStart = pos;
       const valueEnd = text.indexOf(quote, pos);
       if (valueEnd < 0) throw new XmlParseError(`Unclosed attribute "${attrName}" (line ${lineOf(attrStart)}).`);
-      attrs[attrName] = decodeEntities(text.slice(valueStart, valueEnd), lineOf(valueStart));
+      const rawValue = text.slice(valueStart, valueEnd);
+      if (rawValue.includes('<')) {
+        throw new XmlParseError(`Attribute "${attrName}" cannot contain < (line ${lineOf(attrStart)}).`);
+      }
+      if (Object.prototype.hasOwnProperty.call(attrs, attrName)) {
+        throw new XmlParseError(`Duplicate attribute "${attrName}" (line ${lineOf(attrStart)}).`);
+      }
+      attrs[attrName] = decodeEntities(rawValue, lineOf(valueStart));
       pos = valueEnd + 1;
     }
     const children: XmlNode[] = [];
@@ -171,7 +192,7 @@ function nodeToJson(node: XmlNode, collapseWhitespace: boolean): unknown {
   const hasAttrs = Object.keys(node.attrs).length > 0;
   const hasChildren = node.children.length > 0;
   if (!hasAttrs && !hasChildren) return text;
-  const out: Record<string, unknown> = {};
+  const out: Record<string, unknown> = Object.create(null);
   if (hasAttrs) out['@attr'] = { ...node.attrs };
   const grouped = new Map<string, unknown[]>();
   for (const child of node.children) {

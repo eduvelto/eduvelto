@@ -39,7 +39,7 @@ export function trimUrlTail(url: string): string {
   for (;;) {
     const last = out[out.length - 1];
     if (last === undefined) return out;
-    if ('.,;:!?'.includes(last)) {
+    if ('.,;:!?*'.includes(last)) {
       out = out.slice(0, -1);
       continue;
     }
@@ -59,6 +59,14 @@ export function trimUrlTail(url: string): string {
         continue;
       }
     }
+    if (last === '}') {
+      const opens = (out.match(/\{/g) ?? []).length;
+      const closes = (out.match(/\}/g) ?? []).length;
+      if (closes > opens) {
+        out = out.slice(0, -1);
+        continue;
+      }
+    }
     return out;
   }
 }
@@ -67,7 +75,10 @@ export function extractUrls(text: string, options?: ExtractUrlsOptions): Extract
   const dedupe = options?.dedupe ?? true;
   const sort = options?.sort ?? 'none';
   const raw = text.match(URL_RE) ?? [];
-  const found = raw.map(trimUrlTail).filter((u) => u.length > 0);
+  const found = raw
+    .map(trimUrlTail)
+    // Drop scheme-only scraps like "https://" with no host after them.
+    .filter((u) => /^(?:(?:https?|ftp):\/\/|www\.)[\p{L}\p{N}]/iu.test(u));
   let items = [...found];
   let duplicatesRemoved = 0;
   if (dedupe) {

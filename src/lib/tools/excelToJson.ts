@@ -21,7 +21,7 @@ export interface ExcelToJsonOptions {
 }
 
 function cellValue(value: unknown): unknown {
-  if (value instanceof Date) return value.toISOString();
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString();
   return value;
 }
 
@@ -36,13 +36,21 @@ function sheetToJson(sheet: ExcelSheetInput, opts: { hasHeader: boolean; emptyAs
       }),
     );
   }
-  const headers = rows[0].map((cell, i) => {
+  // Duplicate headers get a suffix so no column silently overwrites
+  // another; rows wider than the header extend it with Column N.
+  const width = rows.reduce((max, row) => Math.max(max, row.length), 0);
+  const seenHeaders = new Map<string, number>();
+  const headers = Array.from({ length: width }, (_, i) => {
+    const cell = rows[0][i];
     const text = cell === undefined || cell === null ? '' : String(cell);
-    return text === '' ? `Column ${i + 1}` : text;
+    const base = text === '' ? `Column ${i + 1}` : text;
+    const count = seenHeaders.get(base) ?? 0;
+    seenHeaders.set(base, count + 1);
+    return count === 0 ? base : `${base} (${count + 1})`;
   });
   const out: Array<Record<string, unknown>> = [];
   for (const row of rows.slice(1)) {
-    const obj: Record<string, unknown> = {};
+    const obj: Record<string, unknown> = Object.create(null);
     for (let i = 0; i < headers.length; i += 1) {
       const cell = row[i];
       if (cell === undefined || cell === '') {
@@ -62,7 +70,7 @@ export function excelSheetsToJson(sheets: ExcelSheetInput[], opts: ExcelToJsonOp
   const hasHeader = opts.hasHeader ?? true;
   const emptyAsNull = opts.emptyAsNull ?? true;
   if (opts.sheet === 'all') {
-    const out: Record<string, unknown> = {};
+    const out: Record<string, unknown> = Object.create(null);
     for (const sheet of sheets) out[sheet.name] = sheetToJson(sheet, { hasHeader, emptyAsNull });
     return out;
   }

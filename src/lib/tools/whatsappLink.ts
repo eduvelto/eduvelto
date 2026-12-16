@@ -5,7 +5,9 @@
  * spaces, dashes and a leading +. Nothing is sent.
  */
 export function normalizePhone(raw: string): string {
-  let digits = raw.replace(/[^\d]/g, '');
+  // Bangla digits (০১৭…) are common when copying a local number.
+  const ascii = raw.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  let digits = ascii.replace(/[^\d]/g, '');
   if (digits.startsWith('0')) digits = `880${digits.slice(1)}`;
   return digits;
 }

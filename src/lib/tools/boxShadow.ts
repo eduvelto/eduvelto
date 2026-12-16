@@ -26,6 +26,7 @@ export function parseHexColor(hex: string): { r: number; g: number; b: number } 
 export function hexToRgba(hex: string, opacity: number): string {
   const rgb = parseHexColor(hex);
   if (!rgb) throw new Error('সঠিক হেক্স রং দিন, যেমন #000000।');
+  if (!Number.isFinite(opacity)) throw new Error('অস্বচ্ছতা সঠিক সংখ্যা হতে হবে।');
   const a = Math.max(0, Math.min(1, opacity));
   const alpha = Number(a.toFixed(3));
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
@@ -50,6 +51,7 @@ export interface BoxShadowOptions {
 
 /** Format a px number without trailing zeros (e.g. 2.5, not 2.50). */
 export function formatPx(n: number): string {
+  if (!Number.isFinite(n)) throw new Error('মান সঠিক সংখ্যা হতে হবে।');
   return Number(n.toFixed(2)).toString();
 }
 

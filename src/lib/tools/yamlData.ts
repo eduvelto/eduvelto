@@ -32,16 +32,41 @@ function needsQuotes(value: string): boolean {
   if (/^-?(0|[1-9][0-9]*)$/.test(value)) return true;
   if (/^0[0-9]+$/.test(value)) return true; // e.g. "012" must stay a string
   if (/^-?\d+\.\d+$/.test(value)) return true; // e.g. "1.0" / "1.10" stay strings
+  // Anything else the parser resolves as a number must stay a string:
+  // exponents, hex/octal, leading +, .5, 5., digit groups, .inf/.nan.
+  if (/^[-+]?(\.[0-9]+|[0-9]+(\.[0-9]*)?)([eE][-+]?[0-9]+)?$/.test(value) && /[.eE]/.test(value)) return true;
+  if (/^[-+]?[0-9][0-9_]*$/.test(value)) return true;
+  if (/^0x[0-9a-fA-F_]+$/.test(value) || /^0o[0-7_]+$/.test(value)) return true;
+  if (/^[-+]?\.(inf|Inf|INF)$/.test(value) || /^\.(nan|NaN|NAN)$/.test(value)) return true;
+  if (value === '---' || value === '...') return true; // document markers
   if (/^[-?:,[\]{}#&*!|>'"%@`]/.test(value)) return true;
   if (/[:#]/.test(value) && /[:#]\s/.test(value)) return true;
   if (value.includes(': ') || value.endsWith(':')) return true;
-  if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)) return true;
+  if (/\s#/.test(value)) return true; // "a #b" would read back as "a" + comment
+  if (/[\x00-\x08\x0b\x0c\x0d\x0e-\x1f\x7f\t]/.test(value)) return true;
   return false;
 }
 
 function yamlScalar(value: string): string {
-  if (value.includes('\n')) return value; // handled by the block path
+  // Multiline values normally take the block path in emitYaml; a key
+  // (or an unsafe block, below) reaches here and must be quoted, or
+  // the raw newline would break the document structure.
+  if (value.includes('\n')) return JSON.stringify(value);
   return needsQuotes(value) ? JSON.stringify(value) : value;
+}
+
+/**
+ * A literal block (|) only round-trips when no line is blank, has
+ * trailing spaces, or looks like a comment, and the first line is not
+ * indented — the parser drops blank/comment lines before block
+ * scalars are read. Anything else is written double-quoted instead.
+ */
+function blockSafe(value: string): boolean {
+  const lines = value.replace(/\n$/, '').split('\n');
+  if (lines[0].startsWith(' ')) return false;
+  return lines.every(
+    (line) => line !== '' && line === line.trimEnd() && !/^\s*#/.test(line) && !/\s#/.test(line),
+  );
 }
 
 function emitYaml(value: unknown, indent: number, out: string[]): void {
@@ -55,6 +80,10 @@ function emitYaml(value: unknown, indent: number, out: string[]): void {
     return;
   }
   if (typeof value === 'string') {
+    if (value.includes('\n') && !blockSafe(value)) {
+      out.push(`${pad}${JSON.stringify(value)}`);
+      return;
+    }
     if (value.includes('\n')) {
       const chomp = value.endsWith('\n') ? '' : '-';
       out.push(`${pad}|${chomp}`);
@@ -79,7 +108,7 @@ function emitYaml(value: unknown, indent: number, out: string[]): void {
         } else {
           out.push(`${pad}-`);
         }
-      } else if (typeof item === 'string' && item.includes('\n')) {
+      } else if (typeof item === 'string' && item.includes('\n') && blockSafe(item)) {
         const chomp = item.endsWith('\n') ? '' : '-';
         out.push(`${pad}- |${chomp}`);
         for (const line of item.replace(/\n$/, '').split('\n')) out.push(`${pad}  ${line}`);
@@ -105,7 +134,7 @@ function emitYaml(value: unknown, indent: number, out: string[]): void {
         out.push(`${pad}${keyText}:`);
         emitYaml(val, indent + 2, out);
       }
-    } else if (typeof val === 'string' && val.includes('\n')) {
+    } else if (typeof val === 'string' && val.includes('\n') && blockSafe(val)) {
       const chomp = val.endsWith('\n') ? '' : '-';
       out.push(`${pad}${keyText}: |${chomp}`);
       for (const line of val.replace(/\n$/, '').split('\n')) out.push(`${pad}  ${line}`);
@@ -197,13 +226,19 @@ function resolveScalar(text: string, lineNo: number): unknown {
   if (t === 'true' || t === 'True' || t === 'TRUE') return true;
   if (t === 'false' || t === 'False' || t === 'FALSE') return false;
   // yes/no/on/off stay strings under YAML 1.2 core rules (source rule).
-  if (/^[-+]?[0-9][0-9_]*$/.test(t)) {
+  if (/^[-+]?(0|[1-9][0-9_]*)$/.test(t)) {
     const n = Number(t.replace(/_/g, ''));
     if (Number.isSafeInteger(n)) return n;
     return t;
   }
-  if (/^0x[0-9a-fA-F_]+$/.test(t)) return Number.parseInt(t.replace(/_/g, ''), 16);
-  if (/^0o[0-7_]+$/.test(t)) return Number.parseInt(t.replace(/_/g, '').slice(2), 8);
+  if (/^0x[0-9a-fA-F_]+$/.test(t)) {
+    const n = Number.parseInt(t.replace(/_/g, ''), 16);
+    return Number.isSafeInteger(n) ? n : t;
+  }
+  if (/^0o[0-7_]+$/.test(t)) {
+    const n = Number.parseInt(t.replace(/_/g, '').slice(2), 8);
+    return Number.isSafeInteger(n) ? n : t;
+  }
   if (/^[-+]?(\.[0-9]+|[0-9]+(\.[0-9]*)?)([eE][-+]?[0-9]+)?$/.test(t) && /[.eE]/.test(t)) {
     const n = Number(t);
     if (!Number.isNaN(n)) return n;
@@ -249,7 +284,7 @@ function splitFlow(text: string): string[] {
     }
     cur += ch;
   }
-  if (cur.trim() !== '') parts.push(cur.trim());
+  parts.push(cur.trim());
   return parts;
 }
 
@@ -258,16 +293,26 @@ function parseFlow(text: string, lineNo: number): unknown {
   if (t.startsWith('[') && t.endsWith(']')) {
     const inner = t.slice(1, -1).trim();
     if (inner === '') return [];
-    return splitFlow(inner).map((p) => parseFlow(p, lineNo));
+    const parts = splitFlow(inner);
+    if (parts[parts.length - 1] === '') parts.pop(); // one trailing comma is fine
+    if (parts.some((p) => p === '')) {
+      throw new YamlParseError('Empty item inside [ ] — check for a double comma.', lineNo);
+    }
+    return parts.map((p) => parseFlow(p, lineNo));
   }
   if (t.startsWith('{') && t.endsWith('}')) {
     const inner = t.slice(1, -1).trim();
     if (inner === '') return {};
-    const obj: Record<string, unknown> = {};
-    for (const part of splitFlow(inner)) {
+    const obj: Record<string, unknown> = Object.create(null);
+    const flowParts = splitFlow(inner);
+    if (flowParts[flowParts.length - 1] === '') flowParts.pop();
+    for (const part of flowParts) {
       const colon = findKeyColon(part);
       if (colon < 0) throw new YamlParseError(`Expected "key: value" inside { }.`, lineNo);
       const key = String(resolveScalar(part.slice(0, colon).trim(), lineNo));
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        throw new YamlParseError(`Duplicate key "${key}".`, lineNo);
+      }
       obj[key] = parseFlow(part.slice(colon + 1).trim(), lineNo);
     }
     return obj;
@@ -337,7 +382,7 @@ function parseBlock(lines: YamlLine[], start: number, indent: number): { value: 
     return { value: arr, next: i };
   }
   if (findKeyColon(first.content) >= 0) {
-    const obj: Record<string, unknown> = {};
+    const obj: Record<string, unknown> = Object.create(null);
     let i = start;
     while (i < lines.length && lines[i].indent === indent) {
       const line = lines[i];
@@ -351,7 +396,17 @@ function parseBlock(lines: YamlLine[], start: number, indent: number): { value: 
       const rest = line.content.slice(colon + 1).trim();
       if (rest === '') {
         const nextLine = lines[i + 1];
-        if (nextLine && nextLine.indent > indent) {
+        if (
+          nextLine &&
+          nextLine.indent === indent &&
+          (nextLine.content === '-' || nextLine.content.startsWith('- '))
+        ) {
+          // Indentless sequence: "key:" then "- item" at the same indent
+          // is valid, common YAML.
+          const parsed = parseBlock(lines, i + 1, indent);
+          obj[key] = parsed.value;
+          i = parsed.next;
+        } else if (nextLine && nextLine.indent > indent) {
           const parsed = parseBlock(lines, i + 1, nextLine.indent);
           obj[key] = parsed.value;
           i = parsed.next;
