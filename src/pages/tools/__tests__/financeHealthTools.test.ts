@@ -49,7 +49,7 @@ describe('calculateRoi', () => {
     expect(calculateRoi(0, 12000)).toBeNull();
     expect(calculateRoi(10000, -5)).toBeNull();
     expect(calculateRoi(10000, 12000, 0)).toBeNull();
-    expect(calculateRoi(10000, 0, 2)).toBeNull();
+    expect(calculateRoi(10000, 0, 2)).toEqual({ profit: -10000, roiPercent: -100, annualizedRoiPercent: -100 });
     expect(calculateRoi(NaN, 12000)).toBeNull();
   });
 });

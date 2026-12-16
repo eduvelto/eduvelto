@@ -71,6 +71,6 @@ describe('savingsGoalMonthly', () => {
   });
   it('rejects bad inputs', () => {
     expect(() => savingsGoalMonthly({ target: 0, months: 12 })).toThrow(/more than 0/);
-    expect(() => savingsGoalMonthly({ target: 10000, months: 0 })).toThrow(/1 or more/);
+    expect(() => savingsGoalMonthly({ target: 10000, months: 0 })).toThrow(/from 1 to 1200/);
   });
 });

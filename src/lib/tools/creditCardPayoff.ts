@@ -128,11 +128,13 @@ export function requiredMonthlyPayment(input: RequiredPaymentInput): number {
   if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0) {
     throw new Error(`annualRatePercent must be a finite number >= 0, got ${input.annualRatePercent}`);
   }
-  if (!Number.isFinite(input.months) || input.months <= 0 || !Number.isInteger(input.months)) {
-    throw new Error(`months must be a positive integer, got ${input.months}`);
+  if (!Number.isFinite(input.months) || input.months <= 0 || !Number.isInteger(input.months) || input.months > MAX_MONTHS) {
+    throw new Error(`months must be a positive integer up to ${MAX_MONTHS}, got ${input.months}`);
   }
   const r = input.annualRatePercent / 100 / 12;
   if (r === 0) return roundMoney(input.balance / input.months);
   const factor = Math.pow(1 + r, input.months);
+  // Overflow limit: factor/(factor-1) tends to 1 (interest-only payment).
+  if (!Number.isFinite(factor)) return roundMoney(input.balance * r);
   return roundMoney((input.balance * r * factor) / (factor - 1));
 }

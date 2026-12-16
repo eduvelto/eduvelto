@@ -133,11 +133,18 @@ export function calculateBmr(input: BmrInput): number {
   requirePositive(input.weightKg, 'weightKg');
   requirePositive(input.heightCm, 'heightCm');
   requirePositive(input.ageYears, 'ageYears');
+  if (input.ageYears > 120) {
+    throw new Error(`ageYears must be at most 120, got ${input.ageYears}`);
+  }
   if (input.sex !== 'male' && input.sex !== 'female') {
     throw new Error(`sex must be 'male' or 'female', got ${input.sex}`);
   }
   const base = 10 * input.weightKg + 6.25 * input.heightCm - 5 * input.ageYears;
-  return Math.round(base + (input.sex === 'male' ? 5 : -161));
+  const bmr = Math.round(base + (input.sex === 'male' ? 5 : -161));
+  // Extreme combinations (e.g. age 120 at 30 kg / 100 cm) drive the
+  // formula negative — a negative calorie need is never a real result.
+  if (bmr <= 0) throw new Error('weight, height and age combination is outside the formula range');
+  return bmr;
 }
 
 // ---------------------------------------------------------------------------
@@ -305,6 +312,12 @@ export function calculateBodyFat(input: BodyFatInput): BodyFatResult {
       1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.221 * Math.log10(height);
   }
   const percent = round1(495 / denominator - 450);
+  // The Navy formula extrapolates wildly outside realistic measurements
+  // (waist barely above neck gave -90.6%, a 500 cm waist gave 120.7%,
+  // with negative fat/lean mass). Refuse instead of showing nonsense.
+  if (!Number.isFinite(percent) || percent <= 0 || percent >= 100) {
+    throw new Error('measurements are outside the range this formula can estimate — check height, neck, waist (and hip) in cm');
+  }
   return { bodyFatPercent: percent, category: bodyFatCategory(input.sex, percent), fatMassKg: null, leanMassKg: null };
 }
 

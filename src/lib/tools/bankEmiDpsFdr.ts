@@ -124,16 +124,17 @@ export function calculateFdr(input: FdrInput): FdrResult {
   if (!Number.isFinite(input.principal) || input.principal < 0) {
     throw new Error(`principal must be a finite number >= 0, got ${input.principal}`);
   }
-  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0) {
-    throw new Error(`annualRatePercent must be a finite number >= 0, got ${input.annualRatePercent}`);
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${input.annualRatePercent}`);
   }
-  if (!Number.isFinite(input.years) || input.years <= 0) {
-    throw new Error(`years must be a finite number > 0, got ${input.years}`);
+  if (!Number.isFinite(input.years) || input.years <= 0 || input.years > 120) {
+    throw new Error(`years must be more than 0 and at most 120, got ${input.years}`);
   }
   const n = input.compoundingPerYear ?? 4;
   if (!Number.isFinite(n) || n <= 0 || !Number.isInteger(n)) {
     throw new Error(`compoundingPerYear must be a positive integer, got ${n}`);
   }
   const maturity = input.principal * Math.pow(1 + input.annualRatePercent / 100 / n, n * input.years);
+  if (!Number.isFinite(maturity)) throw new Error('result is too large to show exactly');
   return { maturityValue: roundMoney(maturity), interestEarned: roundMoney(maturity - input.principal) };
 }

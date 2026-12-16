@@ -17,6 +17,8 @@
 // limit the counterpart pages state. Pure functions apart from the
 // dynamic jsPDF import in buildBusinessDocPdfBytes().
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export interface BusinessItem {
   description: string;
   quantity: number;
@@ -66,6 +68,11 @@ export function calculateDocTotals(
   if (!Number.isFinite(shipping) || shipping < 0) {
     throw new Error(`shipping must be a finite number >= 0, got ${shipping}`);
   }
+  for (const item of items) {
+    if (!Number.isFinite(item.quantity) || item.quantity < 0 || !Number.isFinite(item.unitPrice) || item.unitPrice < 0) {
+      throw new Error('item quantity and unit price must be numbers of 0 or more');
+    }
+  }
   const subtotal = roundMoney(items.reduce((sum, item) => sum + lineTotal(item), 0));
   const discount = roundMoney((subtotal * discountPercent) / 100);
   const afterDiscount = roundMoney(subtotal - discount);
@@ -88,8 +95,8 @@ export function parseItemLines(text: string): BusinessItem[] {
     if (parts.length !== 3 || parts[0] === '') {
       throw new Error(`Line ${i + 1}: write "Description | quantity | unit price".`);
     }
-    const quantity = Number(parts[1]);
-    const unitPrice = Number(parts[2]);
+    const quantity = Number(normalizeBanglaDigits(parts[1]));
+    const unitPrice = Number(normalizeBanglaDigits(parts[2]));
     if (!Number.isFinite(quantity) || quantity < 0) {
       throw new Error(`Line ${i + 1}: quantity must be a number >= 0, got "${parts[1]}".`);
     }

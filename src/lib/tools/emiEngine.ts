@@ -75,9 +75,17 @@ export function calculateEmi(input: EmiInput): EmiResult {
     emi = input.principal / input.months;
   } else {
     const factor = Math.pow(1 + monthlyRate, input.months);
-    emi = (input.principal * monthlyRate * factor) / (factor - 1);
+    // Very long terms / high rates overflow factor to Infinity; the
+    // limit of factor/(factor-1) is 1, so EMI tends to P x r (interest
+    // only) instead of NaN.
+    emi = Number.isFinite(factor)
+      ? (input.principal * monthlyRate * factor) / (factor - 1)
+      : input.principal * monthlyRate;
   }
   const totalPayment = emi * input.months;
+  if (!Number.isFinite(emi) || !Number.isFinite(totalPayment)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     emi: roundMoney(emi),
     totalPayment: roundMoney(totalPayment),
@@ -99,5 +107,7 @@ export function affordablePrincipal(input: AffordablePrincipalInput): number {
   const monthlyRate = input.annualRatePercent / 100 / 12;
   if (monthlyRate === 0) return roundMoney(input.monthlyPayment * input.months);
   const factor = Math.pow(1 + monthlyRate, input.months);
+  // Overflow limit: (factor-1)/factor tends to 1.
+  if (!Number.isFinite(factor)) return roundMoney(input.monthlyPayment / monthlyRate);
   return roundMoney((input.monthlyPayment * (factor - 1)) / (monthlyRate * factor));
 }

@@ -132,6 +132,14 @@ export function settleUp(payments: PersonPayment[]): SettleUpResult {
       throw new Error(`payments[${i}].name must be a non-empty string`);
     }
   });
+  const seenNames = new Set<string>();
+  for (const p of payments) {
+    const key = p.name.trim().toLowerCase();
+    if (seenNames.has(key)) {
+      throw new Error(`duplicate name "${p.name.trim()}" — give each person a different name so transfers are clear`);
+    }
+    seenNames.add(key);
+  }
   const total = roundMoney(payments.reduce((a, p) => a + p.paid, 0));
   const sharePerPerson = roundMoney(total / payments.length);
   const balances: PersonBalance[] = payments.map((p) => ({

@@ -189,7 +189,9 @@ export function estimateStudyAbroadCost(input: StudyAbroadInput): StudyAbroadRes
     monthlyLivingBdt: roundMoney(input.livingPerMonth * input.exchangeRateBdt),
     oneOffTotalBdt: roundMoney(oneOffTotalBdt),
     fourYearTotalBdt: roundMoney(oneOffTotalBdt + STUDY_YEARS * yearlyTotalBdt),
-    fourYearTotalForeign: roundMoney(yearlyTotalForeign * STUDY_YEARS),
+    // One-off costs are entered in BDT; convert them so the foreign
+    // 4-year total matches the BDT one (it used to omit them).
+    fourYearTotalForeign: roundMoney(oneOffTotalBdt / input.exchangeRateBdt + yearlyTotalForeign * STUDY_YEARS),
     exchangeRateBdt: input.exchangeRateBdt,
   };
 }

@@ -104,7 +104,7 @@ export interface OvulationResult {
  */
 export function calculateOvulation(lmpIso: string, cycleLengthDays = 28): OvulationResult {
   parseIsoDate(lmpIso);
-  if (!Number.isFinite(cycleLengthDays) || cycleLengthDays < 21 || cycleLengthDays > 35) {
+  if (!Number.isInteger(cycleLengthDays) || cycleLengthDays < 21 || cycleLengthDays > 35) {
     throw new Error(`cycleLengthDays must be between 21 and 35, got ${cycleLengthDays}`);
   }
   const ovulationDay = cycleLengthDays - 14;
