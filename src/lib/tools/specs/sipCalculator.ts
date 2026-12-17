@@ -5,9 +5,23 @@
 // FV = P × ((1+i)^n − 1) ÷ i × (1+i), i = annual return ÷ 12 ÷ 100,
 // n = years × 12. An estimate, not a forecast: real returns vary.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const sipCalculatorSpec: GeneratedToolSpec = {
@@ -34,7 +48,8 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
       key: 'monthly',
       kind: 'number',
       label: { bn: 'মাসিক কিস্তি (৳)', en: 'Monthly instalment (৳)' },
-      min: 0,
+      min: 1,
+      max: 1000000000,
       step: 1,
       defaultValue: 5000,
     },
@@ -59,9 +74,9 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthly: 5000, rate: 12, years: 10 }, headline: '৳1,161,695.38' },
   compute: (inputs) => {
-    const monthly = Number(inputs.monthly);
-    const rate = Number(inputs.rate);
-    const years = Number(inputs.years);
+    const monthly = num(inputs.monthly);
+    const rate = num(inputs.rate);
+    const years = num(inputs.years);
     if (!Number.isFinite(monthly) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -71,12 +86,14 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (monthly <= 0) {
+    // Whole taka and whole years: a fractional year would mean a
+    // fractional number of monthly instalments (depth22C).
+    if (!Number.isInteger(monthly) || monthly <= 0 || monthly > 1000000000) {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক কিস্তি ০-এর বেশি হতে হবে।',
-          en: 'The monthly instalment must be greater than 0.',
+          bn: 'মাসিক কিস্তি পুরো টাকায় ১ থেকে ১,০০,০০,০০,০০০-এর মধ্যে বসান।',
+          en: 'Enter the monthly instalment in whole taka, from 1 to 1,000,000,000.',
         },
       };
     }
@@ -89,21 +106,24 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years <= 0 || years > 50) {
+    if (!Number.isInteger(years) || years <= 0 || years > 50) {
       return {
         ok: false,
         error: {
-          bn: 'মেয়াদ ০ বছরের বেশি ও ৫০ বছরের মধ্যে হতে হবে।',
-          en: 'The duration must be more than 0 and up to 50 years.',
+          bn: 'মেয়াদ পুরো বছরে ১ থেকে ৫০ বছরের মধ্যে বসান।',
+          en: 'Enter the duration in whole years, from 1 to 50.',
         },
       };
     }
     const i = rate / 12 / 100;
     const n = years * 12;
     const invested = monthly * n;
-    const fv = i === 0 ? invested : monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    // expm1/log1p form: (1+i)^n - 1 catastrophically cancels at a
+    // tiny rate — at 0.000000000001% it invented ~৳39,488 of fake
+    // returns on ৳5,000/month over 10 years (depth22C).
+    const fv = i === 0 ? invested : monthly * (Math.expm1(n * Math.log1p(i)) / i) * (1 + i);
     const returns = fv - invested;
-    if (!Number.isFinite(fv) || !Number.isFinite(invested)) {
+    if (!Number.isFinite(fv) || !Number.isFinite(invested) || !Number.isFinite(returns)) {
       return {
         ok: false,
         error: {
@@ -122,8 +142,8 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বৃদ্ধির গুণক', en: 'Growth multiple' }, value: `${fmt(fv / invested)}×` },
       ],
       note: {
-        bn: 'এটি একটি আনুমানিক হিসাব — আসল রিটার্ন বাজারের ওঠানামায় কমবেশি হতে পারে; এটি ভবিষ্যতের পূর্বাভাস নয়।',
-        en: 'This is an estimate — real returns rise and fall with the market; it is not a forecast of the future.',
+        bn: 'এটি একটি আনুমানিক হিসাব — আসল রিটার্ন বাজারের ওঠানামায় কমবেশি হতে পারে; এটি ভবিষ্যতের পূর্বাভাস নয়। কর ও ফি এই হিসাবে ধরা হয়নি।',
+        en: 'This is an estimate — real returns rise and fall with the market; it is not a forecast of the future. Tax and fees are not included.',
       },
       copyText: `SIP of ৳${fmt(monthly)}/month at ${fmt(rate)}% for ${fmt(years)} years = maturity value ৳${fmt(fv)} (invested ৳${fmt(invested)}, returns ৳${fmt(returns)})`,
     };
