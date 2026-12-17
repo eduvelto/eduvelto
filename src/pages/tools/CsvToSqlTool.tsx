@@ -3,7 +3,7 @@
 // h1 / Breadcrumb). Engine: csvToSql() in src/lib/tools/csvToSql.ts.
 // Turn CSV into SQL: a CREATE TABLE with column types worked out
 // from the data, and INSERT statements with quotes escaped safely.
-// PostgreSQL, SQLite, MySQL or SQL Server style. 100% in-browser.
+// PostgreSQL, SQLite, MySQL or SQL Server style.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -11,6 +11,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { csvToSql, type CsvToSqlResult, type SqlDialect } from '../../lib/tools/csvToSql';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -51,7 +52,7 @@ export function CsvToSqlTool() {
       setResult(out);
       setDone(t({ bn: 'SQL স্ক্রিপ্ট তৈরি হয়েছে — নিচে দেখুন।', en: 'The SQL script is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'CSV পড়া যায়নি।', en: 'The CSV could not be read.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'CSV পড়া যায়নি।', en: 'The CSV could not be read.' }));
     }
   }
 
@@ -94,6 +95,7 @@ export function CsvToSqlTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="csv-sql-file" accept=".csv,.tsv,.txt,text/csv" onText={(text) => { setInput(text); clearResults(); }} onError={setError} />
             </div>
           </div>
         }
@@ -101,16 +103,16 @@ export function CsvToSqlTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'SQL-এর নিয়ম', en: 'SQL options' })}</legend>
             <label style={optionLabelStyle} htmlFor="sql-table">{t({ bn: 'টেবিলের নাম', en: 'Table name' })}</label>
-            <input id="sql-table" style={inputStyle} value={tableName} placeholder="customers" onChange={(e) => setTableName(e.target.value)} />
+            <input id="sql-table" style={inputStyle} value={tableName} placeholder="customers" onChange={(e) => { setTableName(e.target.value); clearResults(); }} />
             <label style={optionLabelStyle} htmlFor="sql-dialect">{t({ bn: 'ডেটাবেজ', en: 'Database' })}</label>
-            <select id="sql-dialect" value={dialect} onChange={(e) => setDialect(e.target.value as SqlDialect)} style={selectStyle}>
+            <select id="sql-dialect" value={dialect} onChange={(e) => { setDialect(e.target.value as SqlDialect); clearResults(); }} style={selectStyle}>
               <option value="postgres">PostgreSQL</option>
               <option value="sqlite">SQLite</option>
               <option value="mysql">MySQL</option>
               <option value="sqlserver">SQL Server</option>
             </select>
             <label style={optionLabelStyle} htmlFor="sql-rows">{t({ bn: 'এক INSERT-এ কত সারি', en: 'Rows per INSERT' })}</label>
-            <select id="sql-rows" value={rowsPerInsert} onChange={(e) => setRowsPerInsert(e.target.value)} style={selectStyle}>
+            <select id="sql-rows" value={rowsPerInsert} onChange={(e) => { setRowsPerInsert(e.target.value); clearResults(); }} style={selectStyle}>
               <option value="1">1</option>
               <option value="10">10</option>
               <option value="100">100</option>
@@ -118,7 +120,7 @@ export function CsvToSqlTool() {
               <option value="1000">1000</option>
             </select>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={includeCreateTable} onChange={() => setIncludeCreateTable(!includeCreateTable)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={includeCreateTable} onChange={() => { setIncludeCreateTable(!includeCreateTable); clearResults(); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'CREATE TABLE যোগ করুন', en: 'Include CREATE TABLE' })}</span>
             </label>
             <p style={noteStyle}>{t({ bn: 'কলামের টাইপ ডেটা দেখে ঠিক হয়: পূর্ণ সংখ্যা হলে INTEGER (বা BIGINT), দশমিক হলে DECIMAL, সত্য-মিথ্যা হলে BOOLEAN, YYYY-MM-DD হলে DATE, বাকি সব VARCHAR বা TEXT।', en: 'A column becomes INTEGER (or BIGINT) if every filled cell is a whole number, DECIMAL with the right precision if they are decimals, BOOLEAN for true and false, DATE for YYYY-MM-DD, and VARCHAR or TEXT otherwise.' })}</p>

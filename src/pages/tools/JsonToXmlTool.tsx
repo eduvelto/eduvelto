@@ -4,7 +4,7 @@
 // src/lib/tools/jsonToXml.ts. JSON becomes indented, well-formed
 // XML: object keys become elements, arrays become repeated elements,
 // keys under "@attr" become attributes and "#text" becomes the
-// element text. 100% in-browser.
+// element text.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -12,6 +12,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertJsonToXml } from '../../lib/tools/jsonToXml';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -48,7 +49,7 @@ export function JsonToXmlTool() {
       setResult(xml);
       setDone(t({ bn: 'XML তৈরি হয়েছে — নিচে দেখুন।', en: 'The XML is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
     }
   }
 
@@ -91,6 +92,7 @@ export function JsonToXmlTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="json-xml-file" accept=".json,.txt,application/json" onText={(text) => { setInput(text); clearResults(); }} onError={setError} />
             </div>
           </div>
         }
@@ -98,7 +100,7 @@ export function JsonToXmlTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'বদলানোর নিয়ম', en: 'Conversion options' })}</legend>
             <label style={optionLabelStyle} htmlFor="xml-root">{t({ bn: 'রুট এলিমেন্টের নাম', en: 'Root element name' })}</label>
-            <input id="xml-root" style={inputStyle} value={rootName} placeholder="root" onChange={(e) => setRootName(e.target.value)} />
+            <input id="xml-root" style={inputStyle} value={rootName} placeholder="root" onChange={(e) => { setRootName(e.target.value); clearResults(); }} />
             <p style={noteStyle}>{t({ bn: 'XML-এ একটি রুট এলিমেন্ট লাগে। একটি কি-ওয়ালা JSON অবজেক্ট সেই কিটাই রুট হিসেবে ব্যবহার করে; তা না হলে এখানে দেওয়া নাম সবকিছুকে মুড়ে দেয়।', en: 'XML needs one root element. A JSON object with a single key uses that key; otherwise the root name you set wraps everything.' })}</p>
             <p style={noteStyle}>{t({ bn: '{"@attr": {"id": "7"}} লিখলে id="7" অ্যাট্রিবিউট হয়; "#text" লিখলে তা অ্যাট্রিবিউট বা চাইল্ডসহ এলিমেন্টের ভেতরের লেখা হয়।', en: 'An "@attr" object, such as {"@attr": {"id": "7"}}, becomes id="7" on the element. A "#text" value becomes the text inside an element that also has attributes or children.' })}</p>
           </fieldset>

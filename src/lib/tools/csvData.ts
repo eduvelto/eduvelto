@@ -91,6 +91,8 @@ export function parseCsv(
   let field = '';
   let inQuotes = false;
   let fieldStarted = false;
+  let quoteStartLine = 1;
+  let lineNo = 1;
   const pushField = (): void => {
     row.push(field);
     field = '';
@@ -112,6 +114,7 @@ export function parseCsv(
           inQuotes = false;
         }
       } else {
+        if (ch === '\n') lineNo += 1;
         field += ch;
       }
       continue;
@@ -119,6 +122,7 @@ export function parseCsv(
     if (ch === '"') {
       if (field === '' && !fieldStarted) {
         inQuotes = true;
+        quoteStartLine = lineNo;
         fieldStarted = true;
       } else {
         field += ch;
@@ -131,10 +135,12 @@ export function parseCsv(
     }
     if (ch === '\r') {
       if (text[i + 1] === '\n') i += 1;
+      lineNo += 1;
       pushRow();
       continue;
     }
     if (ch === '\n') {
+      lineNo += 1;
       pushRow();
       continue;
     }
@@ -142,7 +148,7 @@ export function parseCsv(
     fieldStarted = true;
   }
   if (inQuotes) {
-    throw new Error('A quoted field is never closed — check for a missing closing quote (").');
+    throw new Error(`A quoted field starting on line ${quoteStartLine} is never closed — check for a missing closing quote (").`);
   }
   if (field !== '' || fieldStarted || row.length > 0) pushRow();
   // Drop a single trailing empty row produced by a final newline.
@@ -167,7 +173,7 @@ function escapeCsvField(value: string, delimiter: string): string {
   // apostrophe (the spreadsheet "treat as text" marker), except for
   // plain negative numbers, which are data.
   const guarded =
-    /^[=+\-@]/.test(value) && !/^-\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+    /^[\s]*[=+\-@|%]/.test(value) && !/^-\d+(\.\d+)?$/.test(value.trim()) ? `'${value}` : value;
   if (guarded.includes('"') || guarded.includes(delimiter) || guarded.includes('\n') || guarded.includes('\r')) {
     return `"${guarded.replace(/"/g, '""')}"`;
   }

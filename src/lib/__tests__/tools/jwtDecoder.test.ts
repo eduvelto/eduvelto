@@ -22,6 +22,6 @@ describe('decodeJwt', () => {
   });
   it('rejects malformed tokens', () => {
     expect(() => decodeJwt('only-one-part')).toThrow('three parts');
-    expect(() => decodeJwt('a.b.c')).toThrow('not valid Base64URL JSON');
+    expect(() => decodeJwt('a.b.c')).toThrow('header is not valid Base64URL');
   });
 });

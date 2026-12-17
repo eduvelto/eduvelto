@@ -6,6 +6,8 @@
 // item, by position. 1 and 1.0 parse to the same number, so no change
 // is reported.
 
+import { parseJsonStrict } from './jsonStrict';
+
 export type DiffKind = 'added' | 'removed' | 'changed';
 
 export interface JsonDiffEntry {
@@ -71,12 +73,12 @@ export function diffJsonDocuments(oldText: string, newText: string): DiffJsonRes
   let oldParsed: unknown;
   let newParsed: unknown;
   try {
-    oldParsed = JSON.parse(oldText.replace(/^\uFEFF/, ''));
+    oldParsed = parseJsonStrict(oldText);
   } catch (err) {
     throw new Error(`Original JSON: ${err instanceof Error ? err.message : 'Invalid JSON.'}`);
   }
   try {
-    newParsed = JSON.parse(newText.replace(/^\uFEFF/, ''));
+    newParsed = parseJsonStrict(newText);
   } catch (err) {
     throw new Error(`Changed JSON: ${err instanceof Error ? err.message : 'Invalid JSON.'}`);
   }
@@ -92,8 +94,12 @@ export function diffJsonDocuments(oldText: string, newText: string): DiffJsonRes
 
 /** The change list as CSV (path, change, old value, new value). */
 export function jsonDiffToCsv(result: DiffJsonResult): string {
-  const esc = (v: string): string =>
-    /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const esc = (v: string): string => {
+    // Spreadsheet formula injection: a cell starting = + - @ (after any
+    // leading spaces/tabs) can run as a formula in Excel/Sheets.
+    const guarded = /^[\s]*[=+\-@|%]/.test(v) && !/^-\d+(\.\d+)?$/.test(v.trim()) ? `'${v}` : v;
+    return /[",\n\r]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
+  };
   const lines = ['path,change,old value,new value'];
   for (const e of result.entries) {
     lines.push(

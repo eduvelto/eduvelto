@@ -4,7 +4,6 @@
 // src/lib/tools/excelToJson.ts; the workbook is read with the
 // already-installed xlsx package (dynamic import). Rows become JSON
 // objects keyed by the header — one sheet or all of them. The file
-// is read in the browser; nothing is uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -12,6 +11,7 @@ import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, inf
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { excelSheetsToJson, type ExcelSheetChoice, type ExcelSheetInput } from '../../lib/tools/excelToJson';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -44,7 +44,7 @@ export function ExcelToJsonTool() {
       setResult(text);
       setDone(t({ bn: 'JSON-এ বদলানো হয়েছে — নিচে দেখুন।', en: 'Converted to JSON — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'বদলানো যায়নি।', en: 'Conversion failed.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'বদলানো যায়নি।', en: 'Conversion failed.' }));
     }
   }
 
@@ -52,6 +52,14 @@ export function ExcelToJsonTool() {
     const file = files[0];
     if (!file) return;
     clearResults();
+    if (!/\.(xlsx|xls|xlsb|ods)$/i.test(file.name)) {
+      setError(t({ bn: 'শুধু .xlsx, .xls, .xlsb বা .ods ফাইল দিন।', en: 'Give an .xlsx, .xls, .xlsb or .ods file.' }));
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      setError(t({ bn: 'ফাইলটি খুব বড় — সর্বোচ্চ ২০ MB।', en: 'The file is too large — 20 MB maximum.' }));
+      return;
+    }
     setBusy(true);
     try {
       const buffer = await file.arrayBuffer();
@@ -59,7 +67,7 @@ export function ExcelToJsonTool() {
       const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
       const loaded: ExcelSheetInput[] = workbook.SheetNames.map((name) => ({
         name,
-        rows: XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[name], { header: 1, raw: true, defval: '' }) as unknown[][],
+        rows: XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[name], { header: 1, raw: true, defval: '', blankrows: false }) as unknown[][],
       }));
       setFileName(file.name);
       setSheets(loaded);
@@ -111,20 +119,20 @@ export function ExcelToJsonTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'বদলানোর নিয়ম', en: 'Conversion options' })}</legend>
             <label style={optionLabelStyle} htmlFor="excel-sheet">{t({ bn: 'শিট', en: 'Sheets' })}</label>
-            <select id="excel-sheet" value={sheetChoice} onChange={(e) => setSheetChoice(e.target.value as ExcelSheetChoice)} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
+            <select id="excel-sheet" value={sheetChoice} onChange={(e) => { setSheetChoice(e.target.value as ExcelSheetChoice); clearResults(); }} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
               <option value="first">{t({ bn: 'প্রথম শিট', en: 'First sheet' })}</option>
               <option value="all">{t({ bn: 'সব শিট (শিটের নাম দিয়ে)', en: 'All sheets (keyed by sheet name)' })}</option>
             </select>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={hasHeader} onChange={() => setHasHeader(!hasHeader)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={hasHeader} onChange={() => { setHasHeader(!hasHeader); clearResults(); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'প্রথম সারি হেডার (কলামের নাম)', en: 'First row is the header (column names)' })}</span>
             </label>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={emptyAsNull} onChange={() => setEmptyAsNull(!emptyAsNull)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={emptyAsNull} onChange={() => { setEmptyAsNull(!emptyAsNull); clearResults(); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'খালি ঘর null হবে', en: 'Empty cells become null' })}</span>
             </label>
             <label style={optionLabelStyle} htmlFor="excel-indent">{t({ bn: 'JSON সাজানো', en: 'JSON indent' })}</label>
-            <select id="excel-indent" value={indent} onChange={(e) => setIndent(e.target.value as '2' | '4' | '0')} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
+            <select id="excel-indent" value={indent} onChange={(e) => { setIndent(e.target.value as '2' | '4' | '0'); clearResults(); }} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
               <option value="2">{t({ bn: '২ স্পেস', en: '2 spaces' })}</option>
               <option value="4">{t({ bn: '৪ স্পেস', en: '4 spaces' })}</option>
               <option value="0">{t({ bn: 'এক লাইনে (মিনিফাই)', en: 'One line (minified)' })}</option>

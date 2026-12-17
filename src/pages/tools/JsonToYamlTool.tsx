@@ -4,7 +4,7 @@
 // src/lib/tools/jsonToYaml.ts. JSON becomes clean, readable YAML
 // for config files — strings quoted only where YAML needs it, and
 // multi-line text as a readable block. The YAML updates as you type;
-// errors in the JSON are shown with their message. 100% in-browser.
+// errors in the JSON are shown with their message.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -12,6 +12,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertJsonToYaml } from '../../lib/tools/jsonToYaml';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -46,7 +47,7 @@ export function JsonToYamlTool() {
       setResult(yaml);
       setDone(t({ bn: 'YAML তৈরি হয়েছে — নিচে দেখুন।', en: 'The YAML is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
     }
   }
 
@@ -89,6 +90,7 @@ export function JsonToYamlTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="json-yaml-file" accept=".json,.txt,application/json" onText={(text) => { setInput(text); convert(text); }} onError={setError} />
             </div>
           </div>
         }

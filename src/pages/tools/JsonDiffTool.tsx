@@ -3,7 +3,7 @@
 // h1 / Breadcrumb). Engine: diffJsonDocuments() in
 // src/lib/tools/jsonDiff.ts. Compare two JSON documents by structure
 // and list every added, removed and changed value with its path.
-// 100% in-browser.
+//
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero } from './toolUi';
@@ -11,6 +11,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { diffJsonDocuments, jsonDiffToCsv, type DiffJsonResult } from '../../lib/tools/jsonDiff';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -62,7 +63,7 @@ export function JsonDiffTool() {
           : t({ bn: `${out.entries.length}টি পরিবর্তন পাওয়া গেছে — নিচে দেখুন।`, en: `${out.entries.length} changes found — see below.` }),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
     }
   }
 
@@ -118,6 +119,10 @@ export function JsonDiffTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <span style={{ alignSelf: 'center', fontSize: 14 }}>{t({ bn: 'মূল ফাইল:', en: 'Original file:' })}</span>
+              <TextFileButton id="json-diff-old-file" accept=".json,.txt,application/json" onText={(text) => { setOldInput(text); clearResults(); }} onError={setError} />
+              <span style={{ alignSelf: 'center', fontSize: 14 }}>{t({ bn: 'বদলানো ফাইল:', en: 'Changed file:' })}</span>
+              <TextFileButton id="json-diff-new-file" accept=".json,.txt,application/json" onText={(text) => { setNewInput(text); clearResults(); }} onError={setError} />
             </div>
           </div>
         }

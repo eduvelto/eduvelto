@@ -89,12 +89,18 @@ export function csvToSql(text: string, opts: CsvToSqlOptions = {}): CsvToSqlResu
   if (table.headers.length === 0) throw new Error('The first row must be the column names.');
   // Duplicate or empty headers would make invalid SQL — make each
   // column name unique and non-empty, keeping the data.
-  const seenNames = new Map<string, number>();
+  const usedNames = new Set<string>();
   table.headers = table.headers.map((name, i) => {
     const base = name.trim() === '' ? `column_${i + 1}` : name;
-    const count = seenNames.get(base) ?? 0;
-    seenNames.set(base, count + 1);
-    return count === 0 ? base : `${base}_${count + 1}`;
+    // Suffix until unused: "a", "a", "a_2" must not emit a duplicate column.
+    let unique = base;
+    let n = 2;
+    while (usedNames.has(unique)) {
+      unique = `${base}_${n}`;
+      n += 1;
+    }
+    usedNames.add(unique);
+    return unique;
   });
   const tableName = (opts.tableName ?? 'table_name').trim() === '' ? 'table_name' : (opts.tableName ?? 'table_name').trim();
   const dialect = opts.dialect ?? 'postgres';
