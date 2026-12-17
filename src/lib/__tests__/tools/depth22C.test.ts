@@ -50,7 +50,7 @@ describe('depth22C blank/boolean/non-finite are not numbers', () => {
     expect(sipCalculatorSpec.compute({ monthly: true, rate: true, years: true }).ok).toBe(false);
   });
   it('NaN, Infinity, arrays, objects and prototype strings are rejected', () => {
-    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, 'constructor', '__proto__', [25], { valueOf: () => 25 }]) {
+    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, 'constructor', '__proto__', [25], { valueOf: () => 25 }] as unknown as (string | number | boolean)[]) {
       expect(vo2MaxEstimatorSpec.compute({ age: bad, restingHr: 60 }).ok).toBe(false);
       expect(vocabularyGoalCalculatorSpec.compute({ words: bad, days: 30 }).ok).toBe(false);
       expect(waistToHeightRatioCalculatorSpec.compute({ waistCm: bad, heightCm: 170 }).ok).toBe(false);
