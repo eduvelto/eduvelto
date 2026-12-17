@@ -24,6 +24,17 @@ const errorStyle: CSSProperties = {
 
 
 
+/** Parse YYYY-MM-DD strictly: Date rolls 2026-02-31 over to 3 Mar, so
+ *  verify the components round-trip before trusting the date. */
+function parseIsoDate(iso: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3])
+    ? d
+    : null;
+}
+
 function todayIso(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -34,18 +45,18 @@ export function AgeCalculatorTool() {
   const [dob, setDob] = useState('2000-01-01');
   const [asOf, setAsOf] = useState(todayIso);
   const result = useMemo(() => {
-    if (!dob) return null;
-    const parsed = new Date(`${dob}T00:00:00`);
-    const ref = new Date(`${asOf}T00:00:00`);
-    if (Number.isNaN(parsed.getTime()) || Number.isNaN(ref.getTime())) return null;
+    if (!dob || !asOf) return null;
+    const parsed = parseIsoDate(dob);
+    const ref = parseIsoDate(asOf);
+    if (!parsed || !ref) return null;
     return calculateAge(parsed, ref);
   }, [dob, asOf]);
 
   const nextBirthday = useMemo(() => {
     if (!result || !dob || !asOf) return null;
-    const birth = new Date(`${dob}T00:00:00`);
-    const ref = new Date(`${asOf}T00:00:00`);
-    if (Number.isNaN(birth.getTime()) || Number.isNaN(ref.getTime())) return null;
+    const birth = parseIsoDate(dob);
+    const ref = parseIsoDate(asOf);
+    if (!birth || !ref) return null;
     // Feb 29 birthdays fall on Mar 1 in non-leap years (Date rollover).
     let next = new Date(ref.getFullYear(), birth.getMonth(), birth.getDate());
     if (next.getTime() <= ref.getTime()) {
@@ -79,7 +90,7 @@ export function AgeCalculatorTool() {
           </div>
           <Tiles items={[
             { labelBn: 'মোট দিন', labelEn: 'Total days', value: String(result.totalDays) },
-            { labelBn: 'মোট মাস (আনুমানিক)', labelEn: 'Total months (approx.)', value: String(Math.floor(result.totalDays / 30.44)) },
+            { labelBn: 'মোট পূর্ণ মাস', labelEn: 'Total full months', value: String(result.years * 12 + result.months) },
             { labelBn: 'মোট সপ্তাহ', labelEn: 'Total weeks', value: String(Math.floor(result.totalDays / 7)) },
           ]} />
           <WorkedSteps
@@ -103,7 +114,7 @@ export function AgeCalculatorTool() {
           <ButtonRow><CopyButton text={`Age: ${result.years} years ${result.months} months ${result.days} days (${result.totalDays} days in total) as of ${asOf}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ShareButton text={`Age: ${result.years} years ${result.months} months ${result.days} days (${result.totalDays} days in total) as of ${asOf}`} /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক জন্মতারিখ দিন — জন্মতারিখ ভবিষ্যতের হতে পারবে না।', en: 'Enter a valid date of birth — it cannot be in the future.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক তারিখ দিন — জন্মতারিখ “কোন তারিখ পর্যন্ত” তারিখের পরে হতে পারবে না।', en: 'Enter valid dates — the date of birth cannot be after the “age as of” date.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'সরকারি চাকরির বয়সসীমার হিসাবের জন্য সরকারি চাকরির বয়স ক্যালকুলেটর টুলটি দেখুন।', en: 'For government-job age limits, see the government job age calculator tool.' })}</p>
     </section>

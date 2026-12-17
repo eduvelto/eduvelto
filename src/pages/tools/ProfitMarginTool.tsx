@@ -95,10 +95,10 @@ export function ProfitMarginTool() {
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: লাভ = বিক্রয় − ক্রয় = ${sellingV} − ${costV}`, en: `Formula: profit = selling − cost = ${sellingV} − ${costV}` })}</p>
           </div>
           <Tiles items={[
-            { labelBn: 'মার্জিন (বিক্রয়ের %)', labelEn: 'Margin (% of selling)', value: `${forward.profitMarginPercent}%` },
+            { labelBn: 'মার্জিন (বিক্রয়ের %)', labelEn: 'Margin (% of selling)', value: forward.profitMarginPercent === null ? '—' : `${forward.profitMarginPercent}%` },
             { labelBn: 'মার্কআপ (ক্রয়ের %)', labelEn: 'Markup (% of cost)', value: forward.markupPercent === null ? '—' : `${forward.markupPercent}%` },
           ]} />
-          <ButtonRow><CopyButton text={`Profit ${fmtMoney(forward.profit)}, margin ${forward.profitMarginPercent}%, markup ${forward.markupPercent ?? '—'}%`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
+          <ButtonRow><CopyButton text={`Profit ${fmtMoney(forward.profit)}, margin ${forward.profitMarginPercent ?? '—'}%, markup ${forward.markupPercent ?? '—'}%`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
         </>
       ) : null}
       {mode === 'cost-margin' && sellingFromMargin !== null ? (

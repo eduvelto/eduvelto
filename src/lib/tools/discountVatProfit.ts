@@ -61,8 +61,8 @@ export interface ProfitInput {
 export interface ProfitResult {
   /** Selling price minus cost price (negative = a loss). */
   profit: number;
-  /** Profit as a share of the selling price, in percent. */
-  profitMarginPercent: number;
+  /** Profit as a share of the selling price, in percent (null when selling price is 0 — margin is undefined, not 0%). */
+  profitMarginPercent: number | null;
   /** Profit as a share of the cost price, in percent (null when cost is 0). */
   markupPercent: number | null;
 }
@@ -73,6 +73,12 @@ function roundMoney(value: number): number {
 
 function roundPct(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+function requireFiniteResult(...values: number[]): void {
+  if (values.some((v) => !Number.isFinite(v))) {
+    throw new Error('result is too large to show exactly');
+  }
 }
 
 /**
@@ -88,7 +94,9 @@ export function calculateDiscount(input: DiscountInput): DiscountResult {
     throw new Error(`discountPercent must be between 0 and 100, got ${input.discountPercent}`);
   }
   const discountAmount = roundMoney((input.originalPrice * input.discountPercent) / 100);
-  return { discountAmount, finalPrice: roundMoney(input.originalPrice - discountAmount) };
+  const finalPrice = roundMoney(input.originalPrice - discountAmount);
+  requireFiniteResult(discountAmount, finalPrice);
+  return { discountAmount, finalPrice };
 }
 
 /**
@@ -106,10 +114,16 @@ export function calculateVat(input: VatInput): VatResult {
   }
   if (input.vatIncluded) {
     const vatAmount = roundMoney((input.price * input.vatPercent) / (100 + input.vatPercent));
-    return { vatAmount, priceExVat: roundMoney(input.price - vatAmount), priceIncVat: roundMoney(input.price) };
+    const priceExVat = roundMoney(input.price - vatAmount);
+    const priceIncVat = roundMoney(input.price);
+    requireFiniteResult(vatAmount, priceExVat, priceIncVat);
+    return { vatAmount, priceExVat, priceIncVat };
   }
   const vatAmount = roundMoney((input.price * input.vatPercent) / 100);
-  return { vatAmount, priceExVat: roundMoney(input.price), priceIncVat: roundMoney(input.price + vatAmount) };
+  const priceExVat = roundMoney(input.price);
+  const priceIncVat = roundMoney(input.price + vatAmount);
+  requireFiniteResult(vatAmount, priceExVat, priceIncVat);
+  return { vatAmount, priceExVat, priceIncVat };
 }
 
 /**
@@ -127,12 +141,11 @@ export function calculateProfit(input: ProfitInput): ProfitResult {
     throw new Error(`sellingPrice must be a finite number >= 0, got ${input.sellingPrice}`);
   }
   const profit = roundMoney(input.sellingPrice - input.costPrice);
-  return {
-    profit,
-    profitMarginPercent:
-      input.sellingPrice === 0 ? 0 : roundPct((profit / input.sellingPrice) * 100),
-    markupPercent: input.costPrice === 0 ? null : roundPct((profit / input.costPrice) * 100),
-  };
+  const profitMarginPercent =
+    input.sellingPrice === 0 ? null : roundPct((profit / input.sellingPrice) * 100);
+  const markupPercent = input.costPrice === 0 ? null : roundPct((profit / input.costPrice) * 100);
+  requireFiniteResult(profit, profitMarginPercent ?? 0, markupPercent ?? 0);
+  return { profit, profitMarginPercent, markupPercent };
 }
 
 /**
@@ -147,7 +160,9 @@ export function sellingPriceForMargin(costPrice: number, marginPercent: number):
   if (!Number.isFinite(marginPercent) || marginPercent < 0 || marginPercent >= 100) {
     throw new Error(`marginPercent must be between 0 and 100 (exclusive), got ${marginPercent}`);
   }
-  return roundMoney(costPrice / (1 - marginPercent / 100));
+  const selling = roundMoney(costPrice / (1 - marginPercent / 100));
+  requireFiniteResult(selling);
+  return selling;
 }
 
 export function costForMargin(sellingPrice: number, marginPercent: number): number {
@@ -157,5 +172,7 @@ export function costForMargin(sellingPrice: number, marginPercent: number): numb
   if (!Number.isFinite(marginPercent) || marginPercent < 0 || marginPercent >= 100) {
     throw new Error(`marginPercent must be between 0 and 100 (exclusive), got ${marginPercent}`);
   }
-  return roundMoney(sellingPrice * (1 - marginPercent / 100));
+  const cost = roundMoney(sellingPrice * (1 - marginPercent / 100));
+  requireFiniteResult(cost);
+  return cost;
 }

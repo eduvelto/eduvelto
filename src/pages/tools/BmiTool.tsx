@@ -17,6 +17,7 @@ import {
   type HeightUnit,
 } from '../../lib/tools/bmi';
 import { idealWeight } from '../../lib/tools/idealWeight';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   inputStyle,
   labelStyle,
@@ -32,7 +33,6 @@ import {
   formulaStyle,
   errorStyle,
   buttonRowStyle,
-  parseAmount,
   fmtNum,
   useCopy,
   HealthHero,
@@ -70,13 +70,14 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
   const [sex, setSex] = useState<'male' | 'female'>('male');
   const { copied, copyText } = useCopy();
 
-  const weightV = parseAmount(weight);
+  const weightV = parseLocalizedNumber(weight);
   // Height in cm, whatever unit was entered — the engine still takes cm.
   const parsedHeight = parseHeightInput(heightUnit, height, heightFeet, heightInches);
   const heightV = parsedHeight.heightCm;
-  const targetV = parseAmount(targetBmi);
+  const targetV = parseLocalizedNumber(targetBmi);
   const invalid =
-    (weightV !== null && weightV <= 0) ||
+    (weightV !== null && (weightV <= 0 || weightV > 500)) ||
+    (heightV !== null && heightV > 250) ||
     parsedHeight.invalid ||
     (targetV !== null && targetV <= 0) ||
     (weight.trim() !== '' && weightV === null) ||
@@ -108,10 +109,14 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, weightV, heightV]);
 
-  const reverseWeight =
-    targetV !== null && targetV > 0 && heightV !== null && heightV > 0
-      ? weightForBmi(targetV, heightV)
-      : null;
+  const reverseWeight = (() => {
+    if (targetV === null || targetV <= 0 || heightV === null || heightV <= 0 || heightV > 250) return null;
+    try {
+      return weightForBmi(targetV, heightV);
+    } catch {
+      return null;
+    }
+  })();
 
   // Ideal-weight section (A-tools, landed 27 Nov 2026): reuses the
   // idealWeight() engine — four formulas + healthy range + lose/gain
@@ -320,9 +325,17 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
           <div style={buttonRowStyle}>
             <CopyButton
               copied={copied === 'bmi'}
-              onCopy={() => void copyText(`BMI ${fmtNum(result.bmi)}`, 'bmi')}
-              labelBn="BMI কপি করুন"
-              labelEn="Copy BMI"
+              onCopy={() =>
+                void copyText(
+                  t({
+                    bn: `BMI ${fmtNum(result.bmi)} — শ্রেণি (WHO): ${BMI_CATEGORY_LABELS[result.category].bn}; স্বাস্থ্যকর ওজন ${fmtNum(result.healthyWeightMinKg, 1)}–${fmtNum(result.healthyWeightMaxKg, 1)} কেজি। এটি সাধারণ নির্দেশিকা, চিকিৎসা পরামর্শ নয়।`,
+                    en: `BMI ${fmtNum(result.bmi)} — category (WHO): ${BMI_CATEGORY_LABELS[result.category].en}; healthy weight ${fmtNum(result.healthyWeightMinKg, 1)}–${fmtNum(result.healthyWeightMaxKg, 1)} kg. General guide only, not medical advice.`,
+                  }),
+                  'bmi',
+                )
+              }
+              labelBn="সারাংশ কপি করুন"
+              labelEn="Copy summary"
             />
           </div>
           <div style={tileGridStyle}>
@@ -351,7 +364,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — ওজন ও উচ্চতা শূন্যের বেশি হতে হবে।', en: 'Enter valid values — weight and height must be greater than zero.' })}
+          {t({ bn: 'সঠিক মান দিন — ওজন শূন্যের বেশি ও সর্বোচ্চ ৫০০ কেজি, উচ্চতা শূন্যের বেশি ও সর্বোচ্চ ২৫০ সেমি হতে হবে। বাংলা সংখ্যা (০-৯) লেখা যাবে।', en: 'Enter valid values — weight above zero and at most 500 kg, height above zero and at most 250 cm. Bangla digits (০-৯) are accepted.' })}
         </p>
       ) : null}
       {ideal ? (

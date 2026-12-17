@@ -50,6 +50,12 @@ export interface ZakatResult {
   zakat: number;
   /** True when net wealth reaches the nisab. */
   due: boolean;
+  /** Value of the gold owned (goldGrams x price; 0 when no gold). */
+  goldValue: number;
+  /** Value of the silver owned (silverGrams x price; 0 when no silver). */
+  silverValue: number;
+  /** How far net wealth is below the nisab (0 when due). */
+  shortfall: number;
 }
 
 function validateNonNegative(value: number, label: string): void {
@@ -78,16 +84,30 @@ export function calculateZakat(input: ZakatInput): ZakatResult {
   validateNonNegative(input.silverGrams, 'silverGrams');
   validateNonNegative(input.businessGoodsValue, 'businessGoodsValue');
   validateNonNegative(input.debts, 'debts');
-  if (!Number.isFinite(input.goldPricePerGram) || input.goldPricePerGram <= 0) {
+  if (input.nisabBasis !== 'gold' && input.nisabBasis !== 'silver') {
+    throw new Error(`nisabBasis must be 'gold' or 'silver', got ${input.nisabBasis}`);
+  }
+  // A metal's price is required only when it is actually used: to value
+  // metal owned, or to measure the nisab. Cash-only wealth on the gold
+  // basis must not be blocked for a missing silver price (pass 0 for an
+  // unused price). A negative or non-finite price is always invalid.
+  const goldPriceNeeded = input.goldGrams > 0 || input.nisabBasis === 'gold';
+  const silverPriceNeeded = input.silverGrams > 0 || input.nisabBasis === 'silver';
+  if (
+    !Number.isFinite(input.goldPricePerGram) ||
+    input.goldPricePerGram < 0 ||
+    (goldPriceNeeded && input.goldPricePerGram <= 0)
+  ) {
     throw new Error(`goldPricePerGram must be a positive number, got ${input.goldPricePerGram}`);
   }
-  if (!Number.isFinite(input.silverPricePerGram) || input.silverPricePerGram <= 0) {
+  if (
+    !Number.isFinite(input.silverPricePerGram) ||
+    input.silverPricePerGram < 0 ||
+    (silverPriceNeeded && input.silverPricePerGram <= 0)
+  ) {
     throw new Error(
       `silverPricePerGram must be a positive number, got ${input.silverPricePerGram}`,
     );
-  }
-  if (input.nisabBasis !== 'gold' && input.nisabBasis !== 'silver') {
-    throw new Error(`nisabBasis must be 'gold' or 'silver', got ${input.nisabBasis}`);
   }
 
   const nisab =
@@ -95,18 +115,24 @@ export function calculateZakat(input: ZakatInput): ZakatResult {
       ? ZAKAT_NISAB_GOLD_GRAMS * input.goldPricePerGram
       : ZAKAT_NISAB_SILVER_GRAMS * input.silverPricePerGram;
 
+  const goldValue = input.goldGrams * input.goldPricePerGram;
+  const silverValue = input.silverGrams * input.silverPricePerGram;
   const netWealth =
-    input.cash +
-    input.goldGrams * input.goldPricePerGram +
-    input.silverGrams * input.silverPricePerGram +
-    input.businessGoodsValue -
-    input.debts;
+    input.cash + goldValue + silverValue + input.businessGoodsValue - input.debts;
 
+  if (![nisab, goldValue, silverValue, netWealth].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   const due = netWealth >= nisab;
+  const zakat = due ? roundMoney(netWealth * ZAKAT_RATE) : 0;
+  if (!Number.isFinite(zakat)) throw new Error('result is too large to show exactly');
   return {
     netWealth: roundMoney(netWealth),
     nisab: roundMoney(nisab),
-    zakat: due ? roundMoney(netWealth * ZAKAT_RATE) : 0,
+    zakat,
     due,
+    goldValue: roundMoney(goldValue),
+    silverValue: roundMoney(silverValue),
+    shortfall: due ? 0 : roundMoney(nisab - netWealth),
   };
 }

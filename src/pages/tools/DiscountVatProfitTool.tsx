@@ -129,8 +129,8 @@ export function DiscountVatProfitTool() {
         })
       : profitResult
         ? t({
-            bn: `লাভ (আনুমানিক): কেনা ৳${fmtMoney(costV as number)}, বিক্রি ৳${fmtMoney(sellingV as number)} — লাভ ৳${fmtMoney(profitResult.profit)}, মার্জিন ${profitResult.profitMarginPercent}%, মার্কআপ ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}।`,
-            en: `Profit (estimate): cost ৳${fmtMoney(costV as number)}, selling ৳${fmtMoney(sellingV as number)} — profit ৳${fmtMoney(profitResult.profit)}, margin ${profitResult.profitMarginPercent}%, markup ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}.`,
+            bn: `লাভ (আনুমানিক): কেনা ৳${fmtMoney(costV as number)}, বিক্রি ৳${fmtMoney(sellingV as number)} — লাভ ৳${fmtMoney(profitResult.profit)}, মার্জিন ${profitResult.profitMarginPercent === null ? '— (বিক্রির দাম ০ হলে মার্জিন হয় না)' : `${profitResult.profitMarginPercent}%`}, মার্কআপ ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}।`,
+            en: `Profit (estimate): cost ৳${fmtMoney(costV as number)}, selling ৳${fmtMoney(sellingV as number)} — profit ৳${fmtMoney(profitResult.profit)}, margin ${profitResult.profitMarginPercent === null ? '— (undefined when the selling price is 0)' : `${profitResult.profitMarginPercent}%`}, markup ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}.`,
           })
         : null;
 
@@ -170,7 +170,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-price"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.01"
               inputMode="decimal"
@@ -186,7 +186,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-discount"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               max="100"
               step="0.01"
@@ -206,7 +206,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-vat-price"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.01"
               inputMode="decimal"
@@ -222,7 +222,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-vat-pct"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.01"
               inputMode="decimal"
@@ -254,7 +254,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-cost"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.01"
               inputMode="decimal"
@@ -270,7 +270,7 @@ export function DiscountVatProfitTool() {
             <input
               id="dvp-selling"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.01"
               inputMode="decimal"
@@ -400,7 +400,7 @@ export function DiscountVatProfitTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মার্জিন (বিক্রির উপর)', en: 'Margin (on selling price)' })}</p>
-              <p style={tileValueStyle}>{profitResult.profitMarginPercent}%</p>
+              <p style={tileValueStyle}>{profitResult.profitMarginPercent === null ? '—' : `${profitResult.profitMarginPercent}%`}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মার্কআপ (কেনার উপর)', en: 'Markup (on cost price)' })}</p>
@@ -410,16 +410,24 @@ export function DiscountVatProfitTool() {
             </div>
           </div>
           <p style={formulaStyle}>
-            {t({
-              bn: `সূত্র: লাভ = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; মার্জিন = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × ১০০ = ${profitResult.profitMarginPercent}%।`,
-              en: `Formula: profit = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; margin = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × 100 = ${profitResult.profitMarginPercent}%.`,
-            })}
+            {profitResult.profitMarginPercent === null
+              ? t({
+                  bn: `সূত্র: লাভ = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}। বিক্রির দাম ০ হলে মার্জিন বের করা যায় না (০ দিয়ে ভাগ হয় না), তাই মার্জিন দেখানো হচ্ছে না।`,
+                  en: `Formula: profit = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}. Margin cannot be worked out when the selling price is 0 (division by zero), so no margin is shown.`,
+                })
+              : t({
+                  bn: `সূত্র: লাভ = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; মার্জিন = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × ১০০ = ${profitResult.profitMarginPercent}%।`,
+                  en: `Formula: profit = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; margin = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × 100 = ${profitResult.profitMarginPercent}%.`,
+                })}
           </p>
           <SummaryDownload filename="profit-summary.txt" text={summary} durationSeconds={15} />
         </div>
-      ) : invalid ? (
+      ) : invalid ||
+        (mode === 'discount' && priceV !== null && discountV !== null && !discountResult) ||
+        (mode === 'vat' && vatPriceV !== null && vatPctV !== null && !vatResult) ||
+        (mode === 'profit' && costV !== null && sellingV !== null && !profitResult) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, ছাড় ১০০%-এর বেশি হতে পারবে না।', en: 'Enter valid values — no value can be negative, and the discount cannot exceed 100%.' })}
+          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, ছাড় ১০০%-এর বেশি হতে পারবে না। বাংলা সংখ্যা (০-৯) লেখা যাবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।', en: 'Enter valid values — no value can be negative, and the discount cannot exceed 100%. Bangla digits (০-৯) are accepted. This message also appears when the result is too large to show exactly.' })}
         </p>
       ) : null}
     </section>

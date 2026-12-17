@@ -22,6 +22,13 @@ export function calculateAge(dobIso: string, asOf: Date = new Date()): AgeResult
   }
   const dob = new Date(dobIso + 'T00:00:00');
   if (Number.isNaN(dob.getTime())) throw new Error(`Invalid date of birth: ${dobIso}`);
+  // Date rolls non-existent dates over (2026-02-31 -> 3 Mar, 2023-02-29
+  // -> 1 Mar) instead of failing — verify the components round-trip so
+  // an impossible birth date is rejected, not silently shifted.
+  const [yy, mm, dd] = dobIso.split('-').map(Number);
+  if (dob.getFullYear() !== yy || dob.getMonth() + 1 !== mm || dob.getDate() !== dd) {
+    throw new Error(`Invalid date of birth: ${dobIso}`);
+  }
   const ref = new Date(asOf.getFullYear(), asOf.getMonth(), asOf.getDate());
   const birth = new Date(dob.getFullYear(), dob.getMonth(), dob.getDate());
   if (birth.getTime() > ref.getTime()) throw new Error('Date of birth is in the future');

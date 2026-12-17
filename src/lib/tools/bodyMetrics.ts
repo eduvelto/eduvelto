@@ -97,8 +97,14 @@ export interface BmiResult {
 export function calculateBmi(input: BmiInput): BmiResult {
   requirePositive(input.weightKg, 'weightKg');
   requirePositive(input.heightCm, 'heightCm');
+  // Same plausibility caps as the life-calculators BMI: without them a
+  // mm-for-cm typo (1750 cm) or 10,000 kg produced a confident-looking
+  // category instead of an error.
+  if (input.weightKg > 500) throw new Error(`weightKg must be at most 500, got ${input.weightKg}`);
+  if (input.heightCm > 250) throw new Error(`heightCm must be at most 250, got ${input.heightCm}`);
   const heightM = input.heightCm / 100;
   const bmi = round2(input.weightKg / (heightM * heightM));
+  if (!Number.isFinite(bmi)) throw new Error('result is too large to show exactly');
   return {
     bmi,
     category: bmiCategory(bmi),
@@ -111,8 +117,11 @@ export function calculateBmi(input: BmiInput): BmiResult {
 export function weightForBmi(targetBmi: number, heightCm: number): number {
   requirePositive(targetBmi, 'targetBmi');
   requirePositive(heightCm, 'heightCm');
+  if (heightCm > 250) throw new Error(`heightCm must be at most 250, got ${heightCm}`);
   const heightM = heightCm / 100;
-  return round1(targetBmi * heightM * heightM);
+  const weight = round1(targetBmi * heightM * heightM);
+  if (!Number.isFinite(weight)) throw new Error('result is too large to show exactly');
+  return weight;
 }
 
 // ---------------------------------------------------------------------------
