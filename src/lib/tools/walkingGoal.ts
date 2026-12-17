@@ -12,7 +12,7 @@
 //   - Time = distance / walking speed.
 //   - Calories ≈ distance (km) × weight (kg) × 0.53 (kcal).
 
-import { normalizeBanglaDigits } from './banglaDigits';
+import { parseLocalizedNumber } from './banglaDigits';
 
 export const STRIDE_FROM_HEIGHT_FACTOR = 0.414;
 export const CALORIES_PER_KM_PER_KG = 0.53;
@@ -58,7 +58,11 @@ export interface GoalRow {
 }
 
 function round2(value: number): number {
-  return Math.round(value * 100) / 100;
+  const rounded = Math.round(value * 100) / 100;
+  if (!Number.isFinite(rounded)) {
+    throw new Error('value too large to calculate');
+  }
+  return rounded;
 }
 
 function splitMinutes(totalMinutes: number): { hours: number; minutes: number } {
@@ -87,8 +91,8 @@ export function estimateStrideCm(heightCm: number): number {
  */
 export function calculateWalking(input: WalkingInput): WalkingResult {
   const { steps, strideCm, weightKg, speedKmh } = input;
-  if (!Number.isFinite(steps) || steps < 0) {
-    throw new Error(`steps must be a finite number >= 0, got ${steps}`);
+  if (!Number.isFinite(steps) || steps < 0 || !Number.isInteger(steps)) {
+    throw new Error(`steps must be a whole number >= 0, got ${steps}`);
   }
   if (!Number.isFinite(strideCm) || strideCm <= 0) {
     throw new Error(`strideCm must be a finite number > 0, got ${strideCm}`);
@@ -104,7 +108,10 @@ export function calculateWalking(input: WalkingInput): WalkingResult {
   // Calories/time from the unrounded distance: rounding first made
   // 10 steps show 0.01 km and overstated calories by ~30%.
   const caloriesKcal = round2(rawDistanceKm * weightKg * CALORIES_PER_KM_PER_KG);
-  const timeMinutes = speedKmh > 0 ? (rawDistanceKm / speedKmh) * 60 : 0;
+  const timeMinutes = (rawDistanceKm / speedKmh) * 60;
+  if (!Number.isFinite(rawDistanceKm) || !Number.isFinite(timeMinutes)) {
+    throw new Error('value too large to calculate');
+  }
   const { hours, minutes } = splitMinutes(timeMinutes);
   return {
     steps,
@@ -140,9 +147,8 @@ export function goalTable(input: Omit<WalkingInput, 'steps'>): GoalRow[] {
  * The UI uses null to show its inline error.
  */
 export function parseWalkingField(raw: string, allowZero: boolean): number | null {
-  if (raw.trim() === '') return null;
-  const value = Number(normalizeBanglaDigits(raw.trim()));
-  if (!Number.isFinite(value)) return null;
+  const value = parseLocalizedNumber(raw);
+  if (value === null) return null;
   if (allowZero ? value < 0 : value <= 0) return null;
   return value;
 }

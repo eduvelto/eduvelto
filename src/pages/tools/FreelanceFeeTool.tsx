@@ -53,7 +53,8 @@ export function FreelanceFeeTool() {
     const feePercent = parseAmount(fee);
     const withdrawalFeeUsd = parseAmount(withdrawal);
     const usdToBdt = parseAmount(rate);
-    if (grossUsd === null || feePercent === null || withdrawalFeeUsd === null || usdToBdt === null) {
+    const targetNetUsd = target.trim() === '' ? 0 : parseAmount(target);
+    if (grossUsd === null || feePercent === null || withdrawalFeeUsd === null || usdToBdt === null || targetNetUsd === null) {
       return null;
     }
     try {
@@ -62,7 +63,7 @@ export function FreelanceFeeTool() {
         feePercent,
         withdrawalFeeUsd,
         usdToBdt,
-        targetNetUsd: parseAmount(target) ?? 0,
+        targetNetUsd,
       });
     } catch {
       return null;
@@ -125,8 +126,8 @@ export function FreelanceFeeTool() {
             <label style={labelStyle} htmlFor={`freelance-${field.id}`}>
               {t({ bn: field.labelBn, en: field.labelEn })}
             </label>
-            <input id={`freelance-${field.id}`} style={inputStyle} type="number" min={0}
-              step={field.step ?? '1'} value={field.value}
+            <input id={`freelance-${field.id}`} style={inputStyle} type="text" inputMode="decimal"
+              value={field.value}
               onChange={(e) => field.set(e.target.value)} />
           </div>
         ))}
@@ -171,16 +172,16 @@ export function FreelanceFeeTool() {
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: 'হিসাব: হাতে থাকে = অর্ডার − প্ল্যাটফর্ম ফি − উইথড্র ফি। টাকার হিসাব আপনার বসানো রেটে; রেট বদলালে টাকার অঙ্কও বদলাবে।',
-              en: 'How it works: you keep = order − platform fee − withdrawal fee. The taka figure uses the rate you entered, so it changes with the rate.',
+              bn: `হিসাব: $${num(parseAmount(gross) ?? 0)} − ফি $${num(result.platformFeeUsd)} − উইথড্র $${num(parseAmount(withdrawal) ?? 0)} = $${num(result.netUsd)}; টাকায় $${num(result.netUsd)} × ${num(parseAmount(rate) ?? 0)} = প্রায় ৳${num(Math.round(result.netBdt), 0)}। রেট বদলালে টাকার অঙ্কও বদলাবে।`,
+              en: `How it works: $${num(parseAmount(gross) ?? 0)} − fee $${num(result.platformFeeUsd)} − withdrawal $${num(parseAmount(withdrawal) ?? 0)} = $${num(result.netUsd)}; in taka $${num(result.netUsd)} × ${num(parseAmount(rate) ?? 0)} = about ৳${num(Math.round(result.netBdt), 0)}. The taka figure changes with the rate you entered.`,
             })}
           </p>
         </div>
       ) : (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'অর্ডারের পরিমাণ, ফি আর ডলারের রেট ঠিকমতো বসান।',
-            en: 'Enter the order amount, fee and exchange rate correctly.',
+            bn: 'অর্ডারের পরিমাণ, ফি আর ডলারের রেট ঠিকমতো বসান। উইথড্র ফি ফি-কাটার পরের টাকার চেয়ে বেশি হলে হাতে কিছুই থাকবে না — তখন হিসাব দেখানো হয় না। বাংলা সংখ্যাও চলবে।',
+            en: 'Enter the order amount, fee and exchange rate correctly. If the withdrawal fee is more than what is left after the platform fee, nothing would remain, so no result is shown. Bangla digits work too.',
           })}
         </p>
       )}

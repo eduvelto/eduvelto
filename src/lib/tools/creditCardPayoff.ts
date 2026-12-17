@@ -36,6 +36,8 @@ export interface CreditCardPayoffResult {
   totalInterest: number;
   /** Interest charged in the first month (the hurdle the payment must clear). */
   firstMonthInterest: number;
+  /** Why payoff is impossible, or null when it is possible. */
+  impossibleReason: 'payment-too-low' | 'over-1200-months' | null;
 }
 
 export interface RequiredPaymentInput {
@@ -50,7 +52,11 @@ export interface RequiredPaymentInput {
 const MAX_MONTHS = 1200;
 
 function roundMoney(value: number): number {
-  return Math.round(value * 100) / 100;
+  const rounded = Math.round(value * 100) / 100;
+  if (!Number.isFinite(rounded)) {
+    throw new Error('amount too large to calculate');
+  }
+  return rounded;
 }
 
 /**
@@ -76,9 +82,12 @@ export function calculateCreditCardPayoff(input: CreditCardPayoffInput): CreditC
     throw new Error(`monthlyPayment must be a finite number >= 0, got ${input.monthlyPayment}`);
   }
   const monthlyRate = input.annualRatePercent / 100 / 12;
+  if (!Number.isFinite(monthlyRate)) {
+    throw new Error('amount too large to calculate');
+  }
   const firstMonthInterest = roundMoney(input.balance * monthlyRate);
   if (input.balance === 0) {
-    return { payoffPossible: true, months: 0, totalPaid: 0, totalInterest: 0, firstMonthInterest: 0 };
+    return { payoffPossible: true, months: 0, totalPaid: 0, totalInterest: 0, firstMonthInterest: 0, impossibleReason: null };
   }
   if (input.monthlyPayment <= 0 || input.monthlyPayment <= input.balance * monthlyRate) {
     return {
@@ -87,6 +96,7 @@ export function calculateCreditCardPayoff(input: CreditCardPayoffInput): CreditC
       totalPaid: 0,
       totalInterest: 0,
       firstMonthInterest,
+      impossibleReason: 'payment-too-low',
     };
   }
   let balance = input.balance;
@@ -99,9 +109,19 @@ export function calculateCreditCardPayoff(input: CreditCardPayoffInput): CreditC
     balance -= payment;
     totalPaid += payment;
     months += 1;
+    if (!Number.isFinite(balance) || !Number.isFinite(totalPaid)) {
+      throw new Error('amount too large to calculate');
+    }
   }
   if (balance > 0.005) {
-    return { payoffPossible: false, months: null, totalPaid: 0, totalInterest: 0, firstMonthInterest };
+    return {
+      payoffPossible: false,
+      months: null,
+      totalPaid: 0,
+      totalInterest: 0,
+      firstMonthInterest,
+      impossibleReason: 'over-1200-months',
+    };
   }
   return {
     payoffPossible: true,
@@ -109,6 +129,7 @@ export function calculateCreditCardPayoff(input: CreditCardPayoffInput): CreditC
     totalPaid: roundMoney(totalPaid),
     totalInterest: roundMoney(totalPaid - input.balance),
     firstMonthInterest,
+    impossibleReason: null,
   };
 }
 
@@ -132,6 +153,7 @@ export function requiredMonthlyPayment(input: RequiredPaymentInput): number {
     throw new Error(`months must be a positive integer up to ${MAX_MONTHS}, got ${input.months}`);
   }
   const r = input.annualRatePercent / 100 / 12;
+  if (!Number.isFinite(r)) throw new Error('amount too large to calculate');
   if (r === 0) return roundMoney(input.balance / input.months);
   const factor = Math.pow(1 + r, input.months);
   // Overflow limit: factor/(factor-1) tends to 1 (interest-only payment).
