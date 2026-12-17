@@ -6,7 +6,7 @@
 // share this one component; the two zero-prop wrappers below are what
 // the registry takes (one per slug).
 
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { bijoyToUnicode, unicodeToBijoy } from '../../lib/tools/bijoy';
 
@@ -62,20 +62,58 @@ const noteStyle: CSSProperties = {
 
 export type BijoyDirection = 'toUnicode' | 'toBijoy';
 
+function toUnicodeSwap(d: BijoyDirection): BijoyDirection {
+  return d === 'toUnicode' ? 'toBijoy' : 'toUnicode';
+}
+
 export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirection }) {
   const { t } = useLanguage();
   const [direction, setDirection] = useState<BijoyDirection>(initialDirection);
   const [input, setInput] = useState('');
   const [copied, setCopied] = useState(false);
+  const [convertDigits, setConvertDigits] = useState(true);
+  const [fileError, setFileError] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const output = useMemo(() => {
     if (input === '') return '';
     try {
-      return direction === 'toUnicode' ? bijoyToUnicode(input) : unicodeToBijoy(input);
+      return direction === 'toUnicode'
+        ? bijoyToUnicode(input, { convertDigits })
+        : unicodeToBijoy(input, { convertDigits });
     } catch {
       return '';
     }
-  }, [input, direction]);
+  }, [input, direction, convertDigits]);
+
+  const countWords = (text: string) =>
+    text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+  const swap = () => {
+    setDirection(toUnicodeSwap(direction));
+    setInput(output);
+    setCopied(false);
+  };
+
+  const loadFile = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      setInput(await file.text());
+      setFileError(false);
+    } catch {
+      setFileError(true);
+    }
+  };
+
+  const downloadOutput = () => {
+    if (output === '') return;
+    const url = URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = toUnicode ? 'unicode.txt' : 'bijoy.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const copyOutput = async () => {
     if (output === '') return;
@@ -149,7 +187,41 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
         </label>
         <textarea id="bijoy-output" style={inputStyle} value={output} readOnly aria-readonly="true" />
       </div>
+      <p style={noteStyle} role="status">
+        {t({
+          bn: `ইনপুট: ${[...input].length} অক্ষর, ${countWords(input)} শব্দ · ফল: ${[...output].length} অক্ষর, ${countWords(output)} শব্দ`,
+          en: `Input: ${[...input].length} characters, ${countWords(input)} words · Result: ${[...output].length} characters, ${countWords(output)} words`,
+        })}
+      </p>
+      <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 12, fontSize: 14, color: 'var(--heading)', minHeight: 44 }}>
+        <input
+          type="checkbox"
+          checked={convertDigits}
+          onChange={(e) => setConvertDigits(e.target.checked)}
+          style={{ width: 20, height: 20 }}
+        />
+        {toUnicode
+          ? t({ bn: 'সংখ্যাও বাংলা সংখ্যায় বদলান (2026 → ২০২৬)', en: 'Also convert digits to Bangla digits (2026 → ২০২৬)' })
+          : t({ bn: 'বাংলা সংখ্যাও ইংরেজি সংখ্যায় বদলান (২০২৬ → 2026)', en: 'Also convert Bangla digits to English digits (২০২৬ → 2026)' })}
+      </label>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+        <button type="button" style={buttonStyle} onClick={swap} disabled={output === ''}>
+          {t({ bn: 'দিক বদলে ফল ইনপুটে নিন', en: 'Swap direction, use result as input' })}
+        </button>
+        <button type="button" style={buttonStyle} onClick={() => fileRef.current?.click()}>
+          {t({ bn: '.txt ফাইল থেকে লেখা নিন', en: 'Load text from a .txt file' })}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".txt,text/plain"
+          aria-label={t({ bn: '.txt ফাইল বাছুন', en: 'Choose a .txt file' })}
+          style={{ display: 'none' }}
+          onChange={(e) => void loadFile(e.target.files?.[0])}
+        />
+        <button type="button" style={buttonStyle} onClick={downloadOutput} disabled={output === ''}>
+          {t({ bn: 'ফল .txt ডাউনলোড করুন', en: 'Download result as .txt' })}
+        </button>
         <button type="button" style={buttonStyle} onClick={copyOutput} disabled={output === ''}>
           {copied
             ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -178,6 +250,22 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
               en: 'Example: typing আমি gives Avwg.',
             })}
       </p>
+      <p style={noteStyle}>
+        {toUnicode
+          ? t({
+              bn: 'খেয়াল করুন: বিজয় লেখায় ইংরেজি অক্ষরই বাংলা অক্ষরের কোড, তাই মিশ্র লেখার ইংরেজি শব্দও বদলে যাবে (যেমন Hello)। যেসব চিহ্নের বিজয় মিল নেই, সেগুলো যেমন আছে তেমনই থাকবে।',
+              en: 'Note: in Bijoy text the Latin letters are the Bangla glyph codes, so English words in mixed text will convert too (for example Hello). Symbols with no Bijoy match stay unchanged.',
+            })
+          : t({
+              bn: 'খেয়াল করুন: ইংরেজি শব্দ ও যেসব চিহ্নের বিজয় মিল নেই, সেগুলো যেমন আছে তেমনই থাকবে। বদলানো লেখা দেখতে SutonnyMJ-এর মতো বিজয় ফন্ট লাগবে।',
+              en: 'Note: English words and symbols with no Bijoy match stay unchanged. The converted text needs a Bijoy font such as SutonnyMJ to display.',
+            })}
+      </p>
+      {fileError ? (
+        <p style={{ ...noteStyle, color: '#b3261e' }} role="alert">
+          {t({ bn: 'ফাইলটি পড়া যায়নি — .txt ফাইল বেছে আবার চেষ্টা করুন।', en: 'That file could not be read — choose a .txt file and try again.' })}
+        </p>
+      ) : null}
     </section>
   );
 }

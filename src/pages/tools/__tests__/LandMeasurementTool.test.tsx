@@ -88,3 +88,12 @@ describe('LandMeasurementTool rendered HTML', () => {
     expect(html).not.toContain('<table');
   });
 });
+
+describe('depth3 Land depth controls', () => {
+  it('renders unit swap and text inputs accepting Bangla digits', async () => {
+    const html = await renderTool();
+    expect(html).toContain('একক দুটি অদলবদল করুন');
+    expect(html).toContain('id="land-value"');
+    expect(html).not.toContain('type="number"');
+  });
+});

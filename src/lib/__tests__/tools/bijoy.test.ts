@@ -150,3 +150,32 @@ describe('round-trips (Bijoy -> Unicode -> Bijoy)', () => {
     expect(unicodeToBijoy('কৃষক')).toBe('K…lK');
   });
 });
+
+describe('depth3: nukta words + mixed text round-trips', () => {
+  it.each([
+    'ব' + '\u09DC', // বড়
+    'প' + '\u09DC' + 'া', // পড়া
+    'যা' + '\u09DF', // যায়
+    'হ' + '\u09DF', // হয়
+    'আষা' + '\u09DD', // আষাঢ়
+    'গা' + '\u09DC' + 'ি', // গাড়ি
+  ])('unicode -> bijoy -> unicode preserves %s', (word) => {
+    expect(bijoyToUnicode(unicodeToBijoy(word))).toBe(word);
+  });
+
+  it('mixed Unicode Bangla + English + ASCII digits: English/digits pass, Bangla converts', () => {
+    const bijoy = unicodeToBijoy('আমি 2026 সালে Hello');
+    expect(bijoy).toContain('Hello');
+    expect(bijoy).toContain('2026');
+    // Honest limit: in Bijoy text, Latin letters ARE the Bangla glyphs,
+    // so an English word cannot be told apart and converts too
+    // (Hello -> ঐবষষড়). The UI/guide must warn about this, not promise
+    // English stays unchanged.
+    expect(bijoyToUnicode(bijoy)).toBe('আমি ২০২৬ সালে ঐবষষ' + '\u09DC');
+  });
+
+  it('digit toggle off keeps ASCII digits in Bijoy -> Unicode', () => {
+    expect(bijoyToUnicode('Avwg 2026', { convertDigits: false })).toBe('আমি 2026');
+    expect(bijoyToUnicode('Avwg 2026')).toBe('আমি ২০২৬');
+  });
+});

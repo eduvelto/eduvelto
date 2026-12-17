@@ -15,6 +15,7 @@ import {
   plotAreaFromDimensions,
   type LandUnit,
 } from '../../lib/tools/landMeasurement';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -96,9 +97,8 @@ function fmt(n: number): string {
 }
 
 function parseNum(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits (০-৯) and commas accepted, e.g. "১০" or "১,০০০".
+  return parseLocalizedNumber(raw);
 }
 
 export function LandMeasurementTool() {
@@ -154,6 +154,21 @@ export function LandMeasurementTool() {
   const unitLabel = (unit: LandUnit) =>
     lang === 'bn' ? LAND_UNIT_BENGALI[unit] : LAND_UNIT_ENGLISH[unit];
 
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(fmt(n)) : fmt(n));
+  const [copied, setCopied] = useState(false);
+  const copyResult = async () => {
+    if (converted === null || parsedValue === null || !allUnits) return;
+    const lines = allUnits.map(({ unit, value: v }) => `${unitLabel(unit)}: ${num(v)}`);
+    const text = `${num(parsedValue)} ${unitLabel(fromUnit)} = ${num(converted)} ${unitLabel(toUnit)}\n${lines.join('\n')}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="land-title">
       <h2 id="land-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 4px' }}>
@@ -173,9 +188,7 @@ export function LandMeasurementTool() {
           <input
             id="land-value"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -216,11 +229,20 @@ export function LandMeasurementTool() {
           </select>
         </div>
       </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+        <button
+          type="button"
+          onClick={() => { setFromUnit(toUnit); setToUnit(fromUnit); }}
+          style={{ minHeight: 44, padding: '10px 16px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 15, background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer' }}
+        >
+          {t({ bn: 'একক দুটি অদলবদল করুন', en: 'Swap the two units' })}
+        </button>
+      </div>
       {converted !== null && allUnits !== null ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
-              {fmt(parsedValue as number)} {unitLabel(fromUnit)} = {fmt(converted)}{' '}
+              {num(parsedValue as number)} {unitLabel(fromUnit)} = {num(converted)}{' '}
               {unitLabel(toUnit)}
             </strong>
           </p>
@@ -232,7 +254,7 @@ export function LandMeasurementTool() {
               {allUnits.map(({ unit, value: v }) => (
                 <tr key={unit}>
                   <td style={cellStyle}>{unitLabel(unit)}</td>
-                  <td style={cellStyle}>{fmt(v)}</td>
+                  <td style={cellStyle}>{num(v)}</td>
                 </tr>
               ))}
             </tbody>
@@ -243,6 +265,19 @@ export function LandMeasurementTool() {
               en: 'Basis: 1 decimal = 435.6 sq ft; 1 katha = 1.65 decimal; 1 bigha = 33 decimal; 1 acre = 100 decimal.',
             })}
           </p>
+          <p style={formulaStyle}>
+            {t({
+              bn: `ধাপে ধাপে: ${num(parsedValue as number)} ${unitLabel(fromUnit)} = ${num((parsedValue as number) * LAND_SQFT_PER_UNIT[fromUnit])} বর্গফুট; ${num((parsedValue as number) * LAND_SQFT_PER_UNIT[fromUnit])} ÷ ${num(LAND_SQFT_PER_UNIT[toUnit])} = ${num(converted)} ${unitLabel(toUnit)}।`,
+              en: `Step by step: ${num(parsedValue as number)} ${unitLabel(fromUnit)} = ${num((parsedValue as number) * LAND_SQFT_PER_UNIT[fromUnit])} sq ft; ${num((parsedValue as number) * LAND_SQFT_PER_UNIT[fromUnit])} ÷ ${num(LAND_SQFT_PER_UNIT[toUnit])} = ${num(converted)} ${unitLabel(toUnit)}.`,
+            })}
+          </p>
+          <button
+            type="button"
+            onClick={() => void copyResult()}
+            style={{ minHeight: 44, marginTop: 12, padding: '10px 16px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 15, background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer' }}
+          >
+            {copied ? t({ bn: 'কপি হয়েছে', en: 'Copied' }) : t({ bn: 'সব এককের ফল কপি করুন', en: 'Copy result in all units' })}
+          </button>
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
@@ -270,9 +305,7 @@ export function LandMeasurementTool() {
           <input
             id="land-length"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={lengthFt}
             onChange={(e) => setLengthFt(e.target.value)}
@@ -285,9 +318,7 @@ export function LandMeasurementTool() {
           <input
             id="land-width"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={widthFt}
             onChange={(e) => setWidthFt(e.target.value)}
@@ -299,30 +330,30 @@ export function LandMeasurementTool() {
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
               {t({ bn: 'ক্ষেত্রফল: ', en: 'Area: ' })}
-              {fmt(plot.sqft)} {t({ bn: 'বর্গফুট', en: 'sq ft' })}
+              {num(plot.sqft)} {t({ bn: 'বর্গফুট', en: 'sq ft' })}
             </strong>
           </p>
           <table style={tableStyle}>
             <tbody>
               <tr>
                 <td style={cellStyle}>{unitLabel('sqm')}</td>
-                <td style={cellStyle}>{fmt(plot.sqm)}</td>
+                <td style={cellStyle}>{num(plot.sqm)}</td>
               </tr>
               <tr>
                 <td style={cellStyle}>{unitLabel('decimal')}</td>
-                <td style={cellStyle}>{fmt(plot.decimal)}</td>
+                <td style={cellStyle}>{num(plot.decimal)}</td>
               </tr>
               <tr>
                 <td style={cellStyle}>{unitLabel('katha')}</td>
-                <td style={cellStyle}>{fmt(plot.katha)}</td>
+                <td style={cellStyle}>{num(plot.katha)}</td>
               </tr>
               <tr>
                 <td style={cellStyle}>{unitLabel('bigha')}</td>
-                <td style={cellStyle}>{fmt(plot.bigha)}</td>
+                <td style={cellStyle}>{num(plot.bigha)}</td>
               </tr>
               <tr>
                 <td style={cellStyle}>{unitLabel('acre')}</td>
-                <td style={cellStyle}>{fmt(plot.acre)}</td>
+                <td style={cellStyle}>{num(plot.acre)}</td>
               </tr>
             </tbody>
           </table>

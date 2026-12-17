@@ -8,22 +8,27 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { planCgpaTarget } from '../../lib/tools/cgpaTarget';
+import { planCgpaTarget, planPerSemester } from '../../lib/tools/cgpaTarget';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 export function CgpaTargetPlannerTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [currentCgpa, setCurrentCgpa] = useState('3.20');
   const [completedCredits, setCompletedCredits] = useState('60');
   const [targetCgpa, setTargetCgpa] = useState('3.50');
   const [totalCredits, setTotalCredits] = useState('120');
+  const [semesters, setSemesters] = useState('');
+  const num = (v: number | string) => (lang === 'bn' ? toBanglaDigits(v) : String(v));
 
   const outcome = useMemo(() => {
     try {
+      const parsed = [currentCgpa, completedCredits, targetCgpa, totalCredits].map(parseLocalizedNumber);
+      if (parsed.some((v) => v === null)) throw new Error('blank or invalid number');
       const result = planCgpaTarget({
-        currentCgpa: Number(currentCgpa),
-        completedCredits: Number(completedCredits),
-        targetCgpa: Number(targetCgpa),
-        totalCredits: Number(totalCredits),
+        currentCgpa: parsed[0] as number,
+        completedCredits: parsed[1] as number,
+        targetCgpa: parsed[2] as number,
+        totalCredits: parsed[3] as number,
       });
       return { kind: 'ok' as const, result };
     } catch (err) {
@@ -54,29 +59,36 @@ export function CgpaTargetPlannerTool() {
           <label style={labelStyle} htmlFor="cg-current">
             {t({ bn: 'বর্তমান সিজিপিএ (০–৪.০০)', en: 'Current CGPA (0–4.00)' })}
           </label>
-          <input id="cg-current" style={inputStyle} type="number" min="0" max="4" step="any" value={currentCgpa}
+          <input id="cg-current" style={inputStyle} type="text" inputMode="decimal" value={currentCgpa}
             onChange={(e) => setCurrentCgpa(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cg-completed">
             {t({ bn: 'সম্পন্ন ক্রেডিট', en: 'Completed credits' })}
           </label>
-          <input id="cg-completed" style={inputStyle} type="number" min="0" step="any" value={completedCredits}
+          <input id="cg-completed" style={inputStyle} type="text" inputMode="decimal" value={completedCredits}
             onChange={(e) => setCompletedCredits(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cg-target">
             {t({ bn: 'লক্ষ্য সিজিপিএ (০–৪.০০)', en: 'Target CGPA (0–4.00)' })}
           </label>
-          <input id="cg-target" style={inputStyle} type="number" min="0" max="4" step="any" value={targetCgpa}
+          <input id="cg-target" style={inputStyle} type="text" inputMode="decimal" value={targetCgpa}
             onChange={(e) => setTargetCgpa(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cg-total">
             {t({ bn: 'মোট ক্রেডিট (পুরো ডিগ্রি)', en: 'Total credits (whole degree)' })}
           </label>
-          <input id="cg-total" style={inputStyle} type="number" min="0" step="any" value={totalCredits}
+          <input id="cg-total" style={inputStyle} type="text" inputMode="decimal" value={totalCredits}
             onChange={(e) => setTotalCredits(e.target.value)} />
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="cg-semesters">
+            {t({ bn: 'বাকি সেমিস্টার (ঐচ্ছিক, সেমিস্টারভিত্তিক পরিকল্পনার জন্য)', en: 'Remaining semesters (optional, for a per-semester plan)' })}
+          </label>
+          <input id="cg-semesters" style={inputStyle} type="text" inputMode="numeric" value={semesters}
+            onChange={(e) => setSemesters(e.target.value)} />
         </div>
       </div>
 
@@ -98,7 +110,7 @@ export function CgpaTargetPlannerTool() {
               {t({ bn: 'বাকি ক্রেডিটে দরকারি জিপিএ', en: 'GPA you need in your remaining credits' })}
             </p>
             <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
-              {outcome.result.neededGpa.toFixed(2)}
+              {num(outcome.result.neededGpa.toFixed(2))}
             </p>
             {outcome.result.status === 'impossible' ? (
               <p style={{ ...errorStyle, margin: '0 0 8px' }}>
@@ -123,9 +135,9 @@ export function CgpaTargetPlannerTool() {
               </p>
             )}
             <Tiles items={[
-              { label: t({ bn: 'বাকি ক্রেডিট', en: 'Remaining credits' }), value: String(outcome.result.remainingCredits) },
-              { label: t({ bn: 'সর্বোচ্চ পৌঁছানো যায় এমন সিজিপিএ', en: 'Maximum reachable CGPA' }), value: outcome.result.maxReachableCgpa.toFixed(2) },
-              { label: t({ bn: 'লক্ষ্যের জন্য মোট পয়েন্ট দরকার', en: 'Total points the target needs' }), value: outcome.result.targetPoints.toFixed(2) },
+              { label: t({ bn: 'বাকি ক্রেডিট', en: 'Remaining credits' }), value: num(outcome.result.remainingCredits) },
+              { label: t({ bn: 'সর্বোচ্চ পৌঁছানো যায় এমন সিজিপিএ', en: 'Maximum reachable CGPA' }), value: num(outcome.result.maxReachableCgpa.toFixed(2)) },
+              { label: t({ bn: 'লক্ষ্যের জন্য মোট পয়েন্ট দরকার', en: 'Total points the target needs' }), value: num(outcome.result.targetPoints.toFixed(2)) },
             ]} />
             <p style={noteStyle}>
               {t({
@@ -133,9 +145,42 @@ export function CgpaTargetPlannerTool() {
                 en: `Maths: (${targetCgpa} × ${totalCredits} − ${currentCgpa} × ${completedCredits}) ÷ ${outcome.result.remainingCredits}.`,
               })}
             </p>
+            {outcome.result.status === 'possible' && outcome.result.neededGpa === 4 ? (
+              <p style={{ ...errorStyle, margin: '0 0 8px' }}>
+                {t({
+                  bn: 'ঠিক ৪.০০ দরকার — বাকি প্রতিটি ক্রেডিটে সর্বোচ্চ জিপিএ পেলেই কেবল লক্ষ্য পূরণ হবে।',
+                  en: 'Exactly 4.00 is needed — the target is reached only with the maximum GPA in every remaining credit.',
+                })}
+              </p>
+            ) : null}
+            {(() => {
+              const semCount = parseLocalizedNumber(semesters);
+              if (semCount === null || outcome.result.status !== 'possible') return null;
+              let rows;
+              try { rows = planPerSemester(outcome.result, semCount); } catch { return (
+                <p style={noteStyle} role="alert">{t({ bn: 'বাকি সেমিস্টার ১–২০-এর মধ্যে পূর্ণ সংখ্যা হতে হবে।', en: 'Remaining semesters must be a whole number from 1 to 20.' })}</p>
+              ); }
+              return (
+                <div>
+                  <p style={{ margin: '8px 0 6px', fontWeight: 600 }}>
+                    {t({ bn: 'সেমিস্টারভিত্তিক পরিকল্পনা (ক্রেডিট সমান ভাগে ধরা)', en: 'Per-semester plan (credits split evenly)' })}
+                  </p>
+                  <ul style={{ margin: 0, paddingLeft: 20 }}>
+                    {rows.map((row) => (
+                      <li key={row.semester}>
+                        {t({
+                          bn: `সেমিস্টার ${num(row.semester)}: ${num(row.credits)} ক্রেডিটে জিপিএ ${num(row.gpa.toFixed(2))} (${num(row.points.toFixed(2))} পয়েন্ট)`,
+                          en: `Semester ${row.semester}: GPA ${row.gpa.toFixed(2)} over ${row.credits} credits (${row.points.toFixed(2)} points)`,
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })()}
             <div style={{ marginTop: 12 }}>
               <CopyBtn
-                text={`To reach CGPA ${targetCgpa}, you need GPA ${outcome.result.neededGpa.toFixed(2)} across your remaining ${outcome.result.remainingCredits} credits (current CGPA ${currentCgpa} over ${completedCredits} credits). Maximum reachable CGPA: ${outcome.result.maxReachableCgpa.toFixed(2)}.`}
+                text={`To reach CGPA ${targetCgpa}, you need GPA ${num(outcome.result.neededGpa.toFixed(2))} across your remaining ${outcome.result.remainingCredits} credits (current CGPA ${currentCgpa} over ${completedCredits} credits). Maximum reachable CGPA: ${outcome.result.maxReachableCgpa.toFixed(2)}.`}
                 labelBn="ফল কপি করুন" labelEn="Copy result" />
             </div>
           </>
