@@ -8,14 +8,14 @@
 // titles wrap and shrink to fit, ending with an ellipsis only if very
 // long. The image uses the device's standard system font, so it looks
 // slightly different on a Mac, Windows or Android. No logo or photo —
-// text cards only. Download is a PNG for the og:image tag. 100%
-// in-browser; nothing is uploaded.
+// text cards only. Download is a PNG for the og:image tag.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { drawOgImage, OG_HEIGHT, OG_WIDTH, type OgLayout } from '../../lib/tools/ogImageMaker';
+import { drawOgImage, ogContrastRatio, OG_HEIGHT, OG_WIDTH, type OgLayout } from '../../lib/tools/ogImageMaker';
+import { localNum } from './imageToolShared';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = {
@@ -90,7 +90,7 @@ export function OgImageMakerTool() {
   const [background, setBackground] = useState('#0a3d2c');
   const [textColor, setTextColor] = useState('#ffffff');
   const [accentColor, setAccentColor] = useState('#d9a441');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<'no-title' | null>(null);
   const [made, setMade] = useState(false);
 
   const layoutLabel: Record<OgLayout, { bn: string; en: string }> = {
@@ -125,13 +125,13 @@ export function OgImageMakerTool() {
     setLayout('left');
     setBackground('#0a3d2c');
     setTextColor('#ffffff');
-    setAccentColor('var(--tool-accent, #d9a441)');
+    setAccentColor('#d9a441');
   }
 
   function handleRun(): void {
     setError(null);
     if (title.trim().length === 0) {
-      setError(t({ bn: 'আগে শিরোনাম লিখুন।', en: 'Enter a title first.' }));
+      setError('no-title');
       setMade(false);
       return;
     }
@@ -169,7 +169,7 @@ export function OgImageMakerTool() {
               id="og-image-maker-title"
               style={{ ...inputStyle, minHeight: 90, resize: 'vertical' }}
               value={title}
-              placeholder="শিরোনাম লিখুন…"
+              placeholder={t({ bn: 'শিরোনাম লিখুন…', en: 'Type your title…' })}
               onChange={(e) => { setTitle(e.target.value); clearResults(); }}
             />
             <label style={optionLabelStyle} htmlFor="og-image-maker-subtitle">
@@ -180,7 +180,7 @@ export function OgImageMakerTool() {
               style={inputStyle}
               type="text"
               value={subtitle}
-              placeholder="এক লাইনে ছোট বিবরণ…"
+              placeholder={t({ bn: 'এক লাইনে ছোট বিবরণ…', en: 'A short one-line description…' })}
               onChange={(e) => { setSubtitle(e.target.value); clearResults(); }}
             />
             <label style={optionLabelStyle} htmlFor="og-image-maker-site">
@@ -240,10 +240,25 @@ export function OgImageMakerTool() {
           </>
         }
       >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {error ? (
+          <p style={errorStyle} role="alert">
+            {t({ bn: 'আগে শিরোনাম লিখুন।', en: 'Enter a title first.' })}
+          </p>
+        ) : null}
+        {(() => {
+          const ratio = ogContrastRatio(textColor, background);
+          return ratio !== null && ratio < 3 ? (
+            <p style={errorStyle} role="alert">
+              {t({
+                bn: 'সতর্কতা: লেখার রং আর পেছনের রং খুব কাছাকাছি — শিরোনাম পড়া কঠিন হবে। একটি রং বদলে দিন।',
+                en: 'Warning: the text and background colours are very close — the title will be hard to read. Change one of them.',
+              })}
+            </p>
+          ) : null;
+        })()}
         <div style={resultStyle}>
           <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7 }}>
-            {t({ bn: `প্রিভিউ — ${OG_WIDTH} × ${OG_HEIGHT} পিক্সেল`, en: `Preview — ${OG_WIDTH} × ${OG_HEIGHT} pixels` })}
+            {t({ bn: `প্রিভিউ — ${localNum(lang, OG_WIDTH)} × ${localNum(lang, OG_HEIGHT)} পিক্সেল`, en: `Preview — ${OG_WIDTH} × ${OG_HEIGHT} pixels` })}
           </p>
           <canvas
             ref={canvasRef}

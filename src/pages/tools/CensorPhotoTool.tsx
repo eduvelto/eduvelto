@@ -2,8 +2,7 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pixelate or blur a hand-chosen region of a photo (sliders). HONEST
 // COPY: the region is chosen by hand — this is NOT face detection and
-// does not find faces automatically. Live preview canvas. File never
-// leaves the device.
+// does not find faces automatically. Live preview canvas.
 
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -14,9 +13,13 @@ import { computeCropRect } from '../../lib/tools/imageConvert';
 import { pixelateImageData } from '../../lib/tools/imageCanvas';
 import { ToolSection } from './eduToolUi';
 import {
-  errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle,
+  gridStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, previewStyle, PrivacyNote, resultStyle,
 } from './toolShared';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 interface Region { x: number; y: number; w: number; h: number; }
 
@@ -30,16 +33,22 @@ export function CensorPhotoTool() {
   const [blurPx, setBlurPx] = useState('12');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
-  const [result, setResult] = useState<{ width: number; height: number; bytes: number } | null>(null);
+  const [result, setResult] = useState<{ width: number; height: number; bytes: number; format: 'image/jpeg' | 'image/png' } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  function invalidate(): void {
+    setResultUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
+    setResult(null);
+  }
+
   function handleFile(next: File | null): void {
-    setResultUrl(null); setResult(null); setError(null); setImgEl(null);
+    invalidate(); setError(null); setImgEl(null);
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
+    if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
@@ -48,6 +57,8 @@ export function CensorPhotoTool() {
     img.onerror = () => { URL.revokeObjectURL(url); setFile(null); setError('unreadable'); };
     img.src = url;
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   // Live preview: draw the photo with the region censored.
   useEffect(() => {
@@ -71,8 +82,11 @@ export function CensorPhotoTool() {
         ctx.putImageData(data, px, py);
       } else {
         ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, pw, ph);
+        ctx.clip();
         ctx.filter = `blur(${Math.max(1, Math.round(Number(blurPx) * scale))}px)`;
-        ctx.drawImage(canvas, px, py, pw, ph, px, py, pw, ph);
+        for (let i = 0; i < 3; i += 1) ctx.drawImage(canvas, px, py, pw, ph, px, py, pw, ph);
         ctx.restore();
         ctx.filter = 'none';
       }
@@ -96,10 +110,10 @@ export function CensorPhotoTool() {
         blurPx: Number(blurPx),
         format,
       });
-      setResult({ width: out.width, height: out.height, bytes: out.blob.size });
+      setResult({ width: out.width, height: out.height, bytes: out.blob.size, format });
       setResultUrl(URL.createObjectURL(out.blob));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+    } catch {
+      setError('failed');
     } finally {
       setBusy(false);
     }
@@ -108,8 +122,8 @@ export function CensorPhotoTool() {
   function slider(id: string, labelBn: string, labelEn: string, value: number, onChange: (v: number) => void): ReactElement {
     return (
       <div>
-        <label style={labelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}: {Math.round(value * 100)}%</label>
-        <input id={id} style={inputStyle} type="range" min="0" max="1" step="0.01" value={value} onChange={(e) => onChange(Number(e.target.value))} />
+        <label style={labelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}: {localNum(lang, Math.round(value * 100))}%</label>
+        <input id={id} style={inputStyle} type="range" min="0" max="1" step="0.01" value={value} onChange={(e) => { invalidate(); onChange(Number(e.target.value)); }} />
       </div>
     );
   }
@@ -125,11 +139,14 @@ export function CensorPhotoTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="censor-file">{t({ bn: 'ছবির ফাইল', en: 'Image file' })}</label>
-          <input id="censor-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
+            <input id="censor-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+          </DropArea>
+          {file ? <ClearButton onClear={() => handleFile(null)} /> : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="censor-mode">{t({ bn: 'ঢাকার ধরন', en: 'Censor method' })}</label>
-          <select id="censor-mode" style={inputStyle} value={mode} onChange={(e) => setMode(e.target.value as CensorMode)}>
+          <select id="censor-mode" style={inputStyle} value={mode} onChange={(e) => { invalidate(); setMode(e.target.value as CensorMode); }}>
             <option value="pixelate">{t({ bn: 'পিক্সেলেট (ব্লক)', en: 'Pixelate (blocks)' })}</option>
             <option value="blur">{t({ bn: 'ঝাপসা (ব্লার)', en: 'Blur' })}</option>
           </select>
@@ -137,17 +154,17 @@ export function CensorPhotoTool() {
         {mode === 'pixelate' ? (
           <div>
             <label style={labelStyle} htmlFor="censor-block">{t({ bn: 'ব্লকের আকার (পিক্সেল)', en: 'Block size (pixels)' })}: {blockPx}</label>
-            <input id="censor-block" style={inputStyle} type="range" min="8" max="40" step="1" value={blockPx} onChange={(e) => setBlockPx(e.target.value)} />
+            <input id="censor-block" style={inputStyle} type="range" min="8" max="40" step="1" value={blockPx} onChange={(e) => { invalidate(); setBlockPx(e.target.value); }} />
           </div>
         ) : (
           <div>
             <label style={labelStyle} htmlFor="censor-blur">{t({ bn: 'ঝাপসার মাত্রা (পিক্সেল)', en: 'Blur strength (pixels)' })}: {blurPx}</label>
-            <input id="censor-blur" style={inputStyle} type="range" min="5" max="25" step="1" value={blurPx} onChange={(e) => setBlurPx(e.target.value)} />
+            <input id="censor-blur" style={inputStyle} type="range" min="5" max="25" step="1" value={blurPx} onChange={(e) => { invalidate(); setBlurPx(e.target.value); }} />
           </div>
         )}
         <div>
           <label style={labelStyle} htmlFor="censor-format">{t({ bn: 'আউটপুট ফরম্যাট', en: 'Output format' })}</label>
-          <select id="censor-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+          <select id="censor-format" style={inputStyle} value={format} onChange={(e) => { invalidate(); setFormat(e.target.value as 'image/jpeg' | 'image/png'); }}>
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
           </select>
@@ -176,14 +193,7 @@ export function CensorPhotoTool() {
         </Button>
       </div>
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'unreadable' ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
-            : t({ bn: 'ঢাকা যায়নি — আবার চেষ্টা করুন।', en: 'Could not censor — please try again.' })}
-        </p>
-      ) : null}
+      <ImageErrorText error={error} failedBn="ঢাকা যায়নি — আবার চেষ্টা করুন।" failedEn="Could not censor — please try again." />
       {resultUrl && result ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
@@ -193,7 +203,7 @@ export function CensorPhotoTool() {
               {t({ bn: ' পিক্সেল', en: ' px' })} · {(result.bytes / 1024).toFixed(1)} KB
             </strong>
           </p>
-          <a ref={downloadRef} href={resultUrl} download={format === 'image/png' ? 'censored.png' : 'censored.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={result.format === 'image/png' ? 'censored.png' : 'censored.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

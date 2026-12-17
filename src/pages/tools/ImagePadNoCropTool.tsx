@@ -4,7 +4,6 @@
 // 9:16, 3:2) by adding padding — nothing is cropped. Padding style:
 // white, black, blurred photo background, or a custom colour. Extra
 // padding ("zoom out") grows the canvas 0–50%. Live preview canvas.
-// File never leaves the device.
 
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -13,9 +12,13 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { computePadLayout, padImage, PAD_ASPECTS, type PadAspectName, type PadStyle } from '../../lib/tools/imagePadNoCrop';
 import { ToolSection } from './eduToolUi';
 import {
-  errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle,
+  gridStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, previewStyle, PrivacyNote, resultStyle,
 } from './toolShared';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 const ASPECTS: { id: PadAspectName; bn: string; en: string }[] = [
   { id: '1:1', bn: 'বর্গ ১:১ (ইনস্টাগ্রাম)', en: 'Square 1:1 (Instagram)' },
@@ -35,16 +38,22 @@ export function ImagePadNoCropTool() {
   const [extraPadding, setExtraPadding] = useState('0');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
-  const [result, setResult] = useState<{ width: number; height: number; bytes: number } | null>(null);
+  const [result, setResult] = useState<{ width: number; height: number; bytes: number; format: 'image/jpeg' | 'image/png' } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  function invalidate(): void {
+    setResultUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
+    setResult(null);
+  }
+
   function handleFile(next: File | null): void {
-    setResultUrl(null); setResult(null); setError(null); setImgEl(null);
+    invalidate(); setError(null); setImgEl(null);
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
+    if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
@@ -53,6 +62,8 @@ export function ImagePadNoCropTool() {
     img.onerror = () => { URL.revokeObjectURL(url); setFile(null); setError('unreadable'); };
     img.src = url;
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   // Live preview: draw the padded photo on the canvas.
   useEffect(() => {
@@ -71,7 +82,7 @@ export function ImagePadNoCropTool() {
         const bh = imgEl.naturalHeight * coverScale;
         ctx.save();
         ctx.filter = 'blur(24px)';
-        ctx.drawImage(imgEl, (canvas.width - bw) / 2, (canvas.height - bh) / 2, bw, bh);
+        ctx.drawImage(imgEl, (canvas.width - bw) / 2 - 24, (canvas.height - bh) / 2 - 24, bw + 48, bh + 48);
         ctx.restore();
         ctx.filter = 'none';
       } else {
@@ -101,10 +112,10 @@ export function ImagePadNoCropTool() {
         customColor,
         format,
       });
-      setResult({ width: out.width, height: out.height, bytes: out.blob.size });
+      setResult({ width: out.width, height: out.height, bytes: out.blob.size, format });
       setResultUrl(URL.createObjectURL(out.blob));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+    } catch {
+      setError('failed');
     } finally {
       setBusy(false);
     }
@@ -130,11 +141,14 @@ export function ImagePadNoCropTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pad-file">{t({ bn: 'ছবির ফাইল', en: 'Image file' })}</label>
-          <input id="pad-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
+            <input id="pad-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+          </DropArea>
+          {file ? <ClearButton onClear={() => handleFile(null)} /> : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="pad-aspect">{t({ bn: 'লক্ষ্য অনুপাত', en: 'Target aspect' })}</label>
-          <select id="pad-aspect" style={inputStyle} value={aspect} onChange={(e) => setAspect(e.target.value as PadAspectName)}>
+          <select id="pad-aspect" style={inputStyle} value={aspect} onChange={(e) => { invalidate(); setAspect(e.target.value as PadAspectName); }}>
             {ASPECTS.map((a) => (
               <option key={a.id} value={a.id}>{t({ bn: a.bn, en: a.en })}</option>
             ))}
@@ -142,7 +156,7 @@ export function ImagePadNoCropTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="pad-style">{t({ bn: 'প্যাডিংয়ের ধরন', en: 'Padding style' })}</label>
-          <select id="pad-style" style={inputStyle} value={style} onChange={(e) => setStyle(e.target.value as PadStyle)}>
+          <select id="pad-style" style={inputStyle} value={style} onChange={(e) => { invalidate(); setStyle(e.target.value as PadStyle); }}>
             <option value="white">{t({ bn: 'সাদা', en: 'White' })}</option>
             <option value="black">{t({ bn: 'কালো', en: 'Black' })}</option>
             <option value="blur">{t({ bn: 'ঝাপসা ছবি (ব্যাকগ্রাউন্ড)', en: 'Blurred photo background' })}</option>
@@ -152,16 +166,16 @@ export function ImagePadNoCropTool() {
         {style === 'custom' ? (
           <div>
             <label style={labelStyle} htmlFor="pad-color">{t({ bn: 'প্যাডিংয়ের রং', en: 'Padding colour' })}</label>
-            <input id="pad-color" style={{ ...inputStyle, padding: 4, height: 44 }} type="color" value={customColor} onChange={(e) => setCustomColor(e.target.value)} />
+            <input id="pad-color" style={{ ...inputStyle, padding: 4, height: 44 }} type="color" value={customColor} onChange={(e) => { invalidate(); setCustomColor(e.target.value); }} />
           </div>
         ) : null}
         <div>
           <label style={labelStyle} htmlFor="pad-extra">{t({ bn: 'অতিরিক্ত প্যাডিং (জুম আউট)', en: 'Extra padding (zoom out)' })}: {extraPadding}%</label>
-          <input id="pad-extra" style={inputStyle} type="range" min="0" max="50" step="1" value={extraPadding} onChange={(e) => setExtraPadding(e.target.value)} />
+          <input id="pad-extra" style={inputStyle} type="range" min="0" max="50" step="1" value={extraPadding} onChange={(e) => { invalidate(); setExtraPadding(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pad-format">{t({ bn: 'আউটপুট ফরম্যাট', en: 'Output format' })}</label>
-          <select id="pad-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+          <select id="pad-format" style={inputStyle} value={format} onChange={(e) => { invalidate(); setFormat(e.target.value as 'image/jpeg' | 'image/png'); }}>
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
           </select>
@@ -187,14 +201,7 @@ export function ImagePadNoCropTool() {
         </Button>
       </div>
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'unreadable' ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
-            : t({ bn: 'প্যাডিং দেওয়া যায়নি — আবার চেষ্টা করুন।', en: 'Could not add padding — please try again.' })}
-        </p>
-      ) : null}
+      <ImageErrorText error={error} failedBn="প্যাডিং দেওয়া যায়নি — আবার চেষ্টা করুন।" failedEn="Could not add padding — please try again." />
       {resultUrl && result ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
@@ -207,7 +214,7 @@ export function ImagePadNoCropTool() {
           <p style={{ margin: '0 0 6px', fontSize: 14, color: 'var(--muted)' }}>
             {t({ bn: 'ছবির কোনো অংশ কাটা হয়নি — পুরো ছবিটাই প্যাডিংয়ের ভেতরে আছে।', en: 'Nothing was cropped — the whole photo is inside the padding.' })}
           </p>
-          <a ref={downloadRef} href={resultUrl} download={format === 'image/png' ? 'padded.png' : 'padded.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={result.format === 'image/png' ? 'padded.png' : 'padded.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

@@ -4,10 +4,9 @@
 // sliders. This is NOT AI: there is no automatic subject detection —
 // the user marks the subject area themselves and everything outside it
 // is blurred. The AI segmentation model file is not shipped on this
-// site, so no AI option exists. All processing is 100% in the browser
-// via canvas; the photo never leaves the device.
+// site, so no AI option exists.
 
-import { realImageDeps } from './imageConvert';
+import { assertImageFile, realImageDeps } from './imageConvert';
 import type { ImageDomDeps } from './imageCompressor';
 
 export interface FractionRect {
@@ -75,11 +74,14 @@ export function computeSubjectRect(imageWidth: number, imageHeight: number, subj
   if (subject.x + subject.w > 1 || subject.y + subject.h > 1) {
     throw new Error('Subject area must stay inside the image');
   }
+  const x = Math.min(imageWidth - 1, Math.round(subject.x * imageWidth));
+  const y = Math.min(imageHeight - 1, Math.round(subject.y * imageHeight));
   return {
-    x: Math.round(subject.x * imageWidth),
-    y: Math.round(subject.y * imageHeight),
-    w: Math.max(1, Math.round(subject.w * imageWidth)),
-    h: Math.max(1, Math.round(subject.h * imageHeight)),
+    x,
+    y,
+    // Clamp after rounding so the rect never spills past the edge.
+    w: Math.max(1, Math.min(imageWidth - x, Math.round(subject.w * imageWidth))),
+    h: Math.max(1, Math.min(imageHeight - y, Math.round(subject.h * imageHeight))),
   };
 }
 
@@ -117,6 +119,7 @@ export async function renderBlurredBackground(
   options: BlurBackgroundOptions,
   deps: BlurBackgroundDeps = {},
 ): Promise<BlurBackgroundResult> {
+  assertImageFile(file);
   const blurPx = clampBlurStrength(options.blurPx ?? 15);
   const outputType = options.outputType ?? 'image/jpeg';
   const quality = options.quality ?? 0.92;
@@ -138,7 +141,9 @@ export async function renderBlurredBackground(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
   ctx.filter = `blur(${blurPx}px)`;
-  ctx.drawImage(img, 0, 0, width, height);
+  // Draw expanded past every edge: a blur drawn exactly to the canvas
+  // edge fades to transparent there (black fringe in JPEG).
+  ctx.drawImage(img, -blurPx, -blurPx, width + blurPx * 2, height + blurPx * 2);
   ctx.filter = 'none';
   ctx.drawImage(img, subject.x, subject.y, subject.w, subject.h, subject.x, subject.y, subject.w, subject.h);
   const blob = await new Promise<Blob>((resolve, reject) => {

@@ -95,5 +95,34 @@ export function computeCollageLayout(
     default:
       throw new Error(`Unknown collage layout: ${String(layout)}`);
   }
+  if (rects.some((r) => r.width <= 0 || r.height <= 0)) {
+    throw new Error('Gap is too large for this canvas — the photo cells would have no room');
+  }
   return { canvas: { width: w, height: h }, rects };
+}
+
+/**
+ * Source rectangle for cover-fitting an image into a cell: the largest
+ * centred part of the image with the cell's aspect ratio. Drawing this
+ * source rect into the cell fills it with no stretch and — unlike
+ * drawing the whole image scaled up — nothing spills over the gap into
+ * neighbouring cells. Pure. Hand-check: 1000x500 into 485x485 ->
+ * { x: 250, y: 0, w: 500, h: 500 }.
+ */
+export function coverCropRect(
+  imgWidth: number,
+  imgHeight: number,
+  cellWidth: number,
+  cellHeight: number,
+): { x: number; y: number; w: number; h: number } {
+  if (![imgWidth, imgHeight, cellWidth, cellHeight].every((v) => Number.isFinite(v) && v > 0)) {
+    throw new Error('Image and cell sizes must be positive numbers');
+  }
+  const cellRatio = cellWidth / cellHeight;
+  if (imgWidth / imgHeight > cellRatio) {
+    const w = imgHeight * cellRatio;
+    return { x: (imgWidth - w) / 2, y: 0, w, h: imgHeight };
+  }
+  const h = imgWidth / cellRatio;
+  return { x: 0, y: (imgHeight - h) / 2, w: imgWidth, h };
 }

@@ -51,7 +51,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('CensorPhotoTool rendered HTML', () => {
   it('renders the form in Bangla with the honest no-face-detection copy', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Censor Photo');
@@ -69,7 +69,7 @@ describe('CensorPhotoTool rendered HTML', () => {
   });
 
   it('empty state shows no sliders, preview canvas, download link or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('id="censor-x"');
     expect(html).not.toContain('<canvas');
     expect(html).not.toContain('censored.jpg');

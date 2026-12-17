@@ -3,7 +3,7 @@
 // Crop a region with sliders, then output it as a circle, with rounded
 // corners, or as a plain square. Circle / rounded outputs are
 // transparent PNGs (corners cut away, not painted over). Live preview
-// canvas redraws as the sliders move. File never leaves the device.
+// canvas redraws as the sliders move.
 
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -13,9 +13,13 @@ import { circleCropImage, computeCircleCropOutputSize, type CircleCropMode } fro
 import { computeCropRect } from '../../lib/tools/imageConvert';
 import { ToolSection } from './eduToolUi';
 import {
-  errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle,
+  gridStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, previewStyle, PrivacyNote, resultStyle,
 } from './toolShared';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 interface Crop { x: number; y: number; w: number; h: number; }
 
@@ -28,16 +32,22 @@ export function ImageCircleCropTool() {
   const [radius, setRadius] = useState('25');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/png');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
-  const [result, setResult] = useState<{ width: number; height: number; bytes: number } | null>(null);
+  const [result, setResult] = useState<{ width: number; height: number; bytes: number; name: string } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  function invalidate(): void {
+    setResultUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
+    setResult(null);
+  }
+
   function handleFile(next: File | null): void {
-    setResultUrl(null); setResult(null); setError(null); setImgEl(null);
+    invalidate(); setError(null); setImgEl(null);
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
+    if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
@@ -46,6 +56,8 @@ export function ImageCircleCropTool() {
     img.onerror = () => { URL.revokeObjectURL(url); setFile(null); setError('unreadable'); };
     img.src = url;
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   // Live preview: draw the shaped crop on the canvas.
   useEffect(() => {
@@ -100,10 +112,10 @@ export function ImageCircleCropTool() {
         radiusPercent: Number(radius),
         format: mode === 'square' ? format : 'image/png',
       });
-      setResult({ width: out.width, height: out.height, bytes: out.blob.size });
+      setResult({ width: out.width, height: out.height, bytes: out.blob.size, name: mode === 'square' && format === 'image/jpeg' ? 'circle-crop.jpg' : 'circle-crop.png' });
       setResultUrl(URL.createObjectURL(out.blob));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+    } catch {
+      setError('failed');
     } finally {
       setBusy(false);
     }
@@ -112,13 +124,12 @@ export function ImageCircleCropTool() {
   function slider(id: string, labelBn: string, labelEn: string, value: number, onChange: (v: number) => void): ReactElement {
     return (
       <div>
-        <label style={labelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}: {Math.round(value * 100)}%</label>
-        <input id={id} style={inputStyle} type="range" min="0" max="1" step="0.01" value={value} onChange={(e) => onChange(Number(e.target.value))} />
+        <label style={labelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}: {localNum(lang, Math.round(value * 100))}%</label>
+        <input id={id} style={inputStyle} type="range" min="0" max="1" step="0.01" value={value} onChange={(e) => { invalidate(); onChange(Number(e.target.value)); }} />
       </div>
     );
   }
 
-  const downloadName = mode === 'square' && format === 'image/jpeg' ? 'circle-crop.jpg' : 'circle-crop.png';
 
   return (
     <ToolSection
@@ -131,26 +142,29 @@ export function ImageCircleCropTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="circle-crop-file">{t({ bn: 'ছবির ফাইল', en: 'Image file' })}</label>
-          <input id="circle-crop-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
+            <input id="circle-crop-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+          </DropArea>
+          {file ? <ClearButton onClear={() => handleFile(null)} /> : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="circle-crop-mode">{t({ bn: 'আকৃতি', en: 'Shape' })}</label>
-          <select id="circle-crop-mode" style={inputStyle} value={mode} onChange={(e) => setMode(e.target.value as CircleCropMode)}>
+          <select id="circle-crop-mode" style={inputStyle} value={mode} onChange={(e) => { invalidate(); setMode(e.target.value as CircleCropMode); }}>
             <option value="circle">{t({ bn: 'গোল (বৃত্ত)', en: 'Circle' })}</option>
             <option value="rounded">{t({ bn: 'গোল কোণা', en: 'Rounded corners' })}</option>
-            <option value="square">{t({ bn: 'বর্গ (সাধারণ ক্রপ)', en: 'Square (plain crop)' })}</option>
+            <option value="square">{t({ bn: 'চারকোনা (সাধারণ ক্রপ)', en: 'Rectangle (plain crop)' })}</option>
           </select>
         </div>
         {mode === 'rounded' ? (
           <div>
             <label style={labelStyle} htmlFor="circle-crop-radius">{t({ bn: 'কোণার গোলভাব', en: 'Corner roundness' })}: {radius}%</label>
-            <input id="circle-crop-radius" style={inputStyle} type="range" min="0" max="50" step="1" value={radius} onChange={(e) => setRadius(e.target.value)} />
+            <input id="circle-crop-radius" style={inputStyle} type="range" min="0" max="50" step="1" value={radius} onChange={(e) => { invalidate(); setRadius(e.target.value); }} />
           </div>
         ) : null}
         {mode === 'square' ? (
           <div>
             <label style={labelStyle} htmlFor="circle-crop-format">{t({ bn: 'আউটপুট ফরম্যাট', en: 'Output format' })}</label>
-            <select id="circle-crop-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+            <select id="circle-crop-format" style={inputStyle} value={format} onChange={(e) => { invalidate(); setFormat(e.target.value as 'image/jpeg' | 'image/png'); }}>
               <option value="image/jpeg">JPG</option>
               <option value="image/png">PNG</option>
             </select>
@@ -181,14 +195,7 @@ export function ImageCircleCropTool() {
         </Button>
       </div>
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'unreadable' ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
-            : t({ bn: 'কাটা যায়নি — আবার চেষ্টা করুন।', en: 'Could not crop — please try again.' })}
-        </p>
-      ) : null}
+      <ImageErrorText error={error} failedBn="কাটা যায়নি — আবার চেষ্টা করুন।" failedEn="Could not crop — please try again." />
       {resultUrl && result ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
@@ -198,7 +205,7 @@ export function ImageCircleCropTool() {
               {t({ bn: ' পিক্সেল', en: ' px' })} · {(result.bytes / 1024).toFixed(1)} KB
             </strong>
           </p>
-          <a ref={downloadRef} href={resultUrl} download={downloadName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={result.name} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

@@ -51,7 +51,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('OgImageMakerTool rendered HTML', () => {
   it('renders the title box, options panel and preview canvas in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('OG Image Maker');
     expect(html).toContain('১২০০ × ৬৩০ পিক্সেলের লিংক প্রিভিউ ছবি বানান');
     expect(html).toContain('id="og-image-maker-title"');
@@ -74,7 +74,7 @@ describe('OgImageMakerTool rendered HTML', () => {
   });
 
   it('empty state shows no download and no error', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('ফাইল সরান');
     expect(html).not.toContain('Free Download');

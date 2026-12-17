@@ -3,7 +3,14 @@ import { describe, it, expect } from 'vitest';
 import { buildIco, FAVICON_SIZES, memeFontSize, memeMaxChars, wrapMemeText } from '../../tools/faviconMeme';
 
 function fakePng(size: number): ArrayBuffer {
-  const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, size]);
+  // Real PNG signature + IHDR declaring size x size (33-byte header).
+  const bytes = new Uint8Array(33);
+  bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(8, 13);
+  bytes.set([0x49, 0x48, 0x44, 0x52], 12); // IHDR
+  view.setUint32(16, size);
+  view.setUint32(20, size);
   return bytes.buffer;
 }
 
@@ -21,7 +28,7 @@ describe('buildIco', () => {
       expect(view.getUint16(4, true)).toBe(2); // count
       expect(view.getUint8(6)).toBe(16); // first entry width
       expect(view.getUint8(22)).toBe(32); // second entry width
-      expect(view.getUint32(14, true)).toBe(5); // first PNG byte count
+      expect(view.getUint32(14, true)).toBe(33); // first PNG byte count
       // PNG payloads follow the 6 + 2*16 = 38-byte directory.
       expect(view.getUint8(38)).toBe(0x89);
     });
@@ -65,7 +72,7 @@ describe('wrapMemeText', () => {
 describe('memeFontSize / memeMaxChars', () => {
   it('scales with image width, with a floor', () => {
     expect(memeFontSize(1000)).toBe(100);
-    expect(memeFontSize(100)).toBe(20); // floor
+    expect(memeFontSize(100)).toBe(10); // shrinks on small images so text fits
     expect(memeMaxChars(1000)).toBeGreaterThan(10);
   });
 

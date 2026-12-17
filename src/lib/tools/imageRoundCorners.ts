@@ -48,8 +48,12 @@ export function applyRoundedCorners(
   height: number,
   radiusPx: number,
 ): void {
+  if (!Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1) {
+    throw new Error('Image size must be whole pixels above 0');
+  }
+  if (!Number.isFinite(radiusPx) || radiusPx < 0) throw new Error('Radius must be 0 or more');
   if (data.length !== width * height * 4) throw new Error('Pixel data does not match the image size');
-  const r = Math.max(0, Math.min(radiusPx, Math.floor(Math.min(width, height) / 2)));
+  const r = Math.max(0, Math.min(Math.round(radiusPx), Math.floor(Math.min(width, height) / 2)));
   if (r === 0) return;
   // Corner circle centres, in continuous coordinates where pixel
   // (x, y) has its centre at (x + 0.5, y + 0.5).
@@ -89,7 +93,7 @@ export function validateRoundedFormat(format: string): asserts format is Rounded
 export function roundedOutputName(fileName: string, format: RoundedFormat): string {
   validateRoundedFormat(format);
   const base = fileName.split(/[\\/]/).pop() ?? fileName;
-  const stem = base.replace(/\.[^.]+$/, '') || 'image';
+  const stem = base.replace(/\.[^.]*$/, '').replace(/^\.+$/, '') || 'image';
   return `${stem.replace(/[\\/:*?"<>|]/g, '_')}-rounded.${format}`;
 }
 

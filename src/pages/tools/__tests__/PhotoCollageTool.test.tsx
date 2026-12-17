@@ -29,7 +29,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('PhotoCollageTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Photo Collage Maker');
@@ -42,7 +42,7 @@ describe('PhotoCollageTool rendered HTML', () => {
     expect(html).toContain('গ্রিড ২×২');
   });
   it('empty state shows no download link, preview or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('collage.jpg');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');

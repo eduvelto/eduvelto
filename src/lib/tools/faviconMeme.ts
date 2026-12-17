@@ -39,6 +39,21 @@ export function buildIco(entries: IcoEntry[]): Blob {
     if (!(entry.png instanceof ArrayBuffer) || entry.png.byteLength === 0) {
       throw new Error(`ICO entry ${entry.size} needs non-empty PNG bytes`);
     }
+    // The payload must really be a PNG of the declared size — an ICO
+    // whose directory says 32 but embeds a 16px (or non-PNG) image is
+    // rejected or shown wrong by browsers.
+    const head = new Uint8Array(entry.png);
+    const isPng =
+      head.length >= 24 &&
+      head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47 &&
+      head[12] === 0x49 && head[13] === 0x48 && head[14] === 0x44 && head[15] === 0x52;
+    if (!isPng) throw new Error(`ICO entry ${entry.size} is not PNG data`);
+    const ihdr = new DataView(entry.png);
+    if (ihdr.getUint32(16) !== entry.size || ihdr.getUint32(20) !== entry.size) {
+      throw new Error(
+        `ICO entry ${entry.size} embeds a ${ihdr.getUint32(16)}x${ihdr.getUint32(20)} PNG, not ${entry.size}x${entry.size}`,
+      );
+    }
   }
   const headerSize = 6 + entries.length * 16;
   let total = headerSize;
@@ -75,13 +90,16 @@ export function wrapMemeText(text: string, maxChars: number): string[] {
     if (paragraph.trim() === '') continue;
     let current = '';
     for (const word of paragraph.split(/\s+/).filter(Boolean)) {
-      if (word.length > maxChars) {
+      if (graphemes(word).length > maxChars) {
         if (current) { lines.push(current); current = ''; }
-        for (let i = 0; i < word.length; i += maxChars) lines.push(word.slice(i, i + maxChars));
+        const clusters = graphemes(word);
+        for (let i = 0; i < clusters.length; i += maxChars) {
+          lines.push(clusters.slice(i, i + maxChars).join(''));
+        }
         continue;
       }
       const next = current ? `${current} ${word}` : word;
-      if (next.length > maxChars) {
+      if (graphemes(next).length > maxChars) {
         lines.push(current);
         current = word;
       } else {
@@ -98,10 +116,41 @@ export function memeFontSize(width: number): number {
   if (!Number.isFinite(width) || width <= 0) {
     throw new Error(`Image width must be positive, got ${width}`);
   }
-  return Math.max(20, Math.round(width / 10));
+  // Floor of 20 only once the image is wide enough for it; on a tiny
+  // image a 20px font would run off both sides.
+  return Math.max(8, Math.min(Math.round(width / 10), Math.floor(width / 5)));
 }
 
 /** Max characters per meme line for an image of `width` px at the meme font size. Pure. */
 export function memeMaxChars(width: number): number {
-  return Math.max(8, Math.floor(width / (memeFontSize(width) * 0.55)));
+  return Math.max(4, Math.floor(width / (memeFontSize(width) * 0.55)));
+}
+
+/** Grapheme clusters (Bangla conjuncts stay whole when splitting). */
+function graphemes(text: string): string[] {
+  const Segmenter = (Intl as unknown as {
+    Segmenter?: new (locale: string, opts: { granularity: string }) => {
+      segment: (t: string) => Iterable<{ segment: string }>;
+    };
+  }).Segmenter;
+  if (Segmenter) {
+    return Array.from(new Segmenter('bn', { granularity: 'grapheme' }).segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
+/**
+ * Largest centred square of an image — the favicon source crop, so a
+ * wide logo is cropped, never stretched into a square. Pure.
+ * Hand-check: 800x400 -> { x: 200, y: 0, w: 400, h: 400 }.
+ */
+export function faviconCropRect(
+  width: number,
+  height: number,
+): { x: number; y: number; w: number; h: number } {
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error(`Image dimensions must be positive numbers, got ${width}x${height}`);
+  }
+  const side = Math.min(width, height);
+  return { x: Math.round((width - side) / 2), y: Math.round((height - side) / 2), w: side, h: side };
 }

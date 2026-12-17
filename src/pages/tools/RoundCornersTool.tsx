@@ -5,7 +5,6 @@
 // draws each image to a canvas, rounds the corners, and saves a
 // transparent PNG or WebP. JPG is not offered — it cannot store
 // transparency, so the rounded corners would be filled with a colour.
-// 100% in-browser; nothing is uploaded.
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, ButtonRow } from './toolUi';
@@ -18,6 +17,7 @@ import {
   type RadiusUnit, type RoundedFormat,
 } from '../../lib/tools/imageRoundCorners';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { isAcceptedImage, isHeicLike, localNum, usePasteFiles } from './imageToolShared';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -69,8 +69,15 @@ export function RoundCornersTool() {
   const [format, setFormat] = useState<RoundedFormat>('png');
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [error, setError] = useState<
+    | { kind: 'not-image'; name: string }
+    | { kind: 'heic'; name: string }
+    | { kind: 'too-big' }
+    | { kind: 'sample' }
+    | { kind: 'failed'; names: string[] }
+    | null
+  >(null);
+  const [done, setDone] = useState<{ count: number; radius: number } | { kind: 'sample' } | null>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
   const urlsRef = useRef<string[]>([]);
 
@@ -83,22 +90,20 @@ export function RoundCornersTool() {
     setResults([]);
   }
 
-  function addFiles(list: FileList | null): void {
+  function addFiles(list: FileList | File[] | null): void {
     const picked = list ? Array.from(list) : [];
     if (picked.length === 0) return;
     clearResults();
-    const bad = picked.find((f) => !f.type.startsWith('image/'));
-    if (bad) {
-      setError(t({ bn: `“${bad.name}” ছবি নয় — একটি ছবির ফাইল বাছুন।`, en: `“${bad.name}” is not an image — choose an image file.` }));
-      return;
-    }
+    const heic = picked.find((f) => isHeicLike(f));
+    if (heic) { setError({ kind: 'heic', name: heic.name }); return; }
+    const bad = picked.find((f) => !isAcceptedImage(f));
+    if (bad) { setError({ kind: 'not-image', name: bad.name }); return; }
     const big = picked.find((f) => f.size > MAX_IMAGE_FILE_BYTES);
-    if (big) {
-      setError(t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One file is over 10 MB — choose a smaller photo.' }));
-      return;
-    }
+    if (big) { setError({ kind: 'too-big' }); return; }
     setFiles((prev) => [...prev, ...picked]);
   }
+
+  usePasteFiles((files) => addFiles(files));
 
   function removeFiles(): void {
     setFiles([]);
@@ -110,9 +115,9 @@ export function RoundCornersTool() {
     try {
       const sample = await makeSampleImageFile();
       setFiles([sample]);
-      setDone(t({ bn: 'নমুনা ছবি তৈরি হয়েছে — চালিয়ে দেখুন।', en: 'Sample photo created — run it to see the result.' }));
+      setDone({ kind: 'sample' });
     } catch {
-      setError(t({ bn: 'নমুনা ছবি বানানো যায়নি।', en: 'Could not create the sample photo.' }));
+      setError({ kind: 'sample' });
     }
   }
 
@@ -120,9 +125,12 @@ export function RoundCornersTool() {
     if (files.length === 0) return;
     clearResults();
     setBusy(true);
+    const out: RoundResult[] = [];
+    const failed: string[] = [];
+    const usedNames = new Set<string>();
     try {
-      const out: RoundResult[] = [];
       for (const file of files) {
+       try {
         setProgress(t({ bn: `গোল করা হচ্ছে: ${file.name}…`, en: `Rounding: ${file.name}…` }));
         const img = await loadImageFromFile(file);
         const w = img.naturalWidth;
@@ -140,19 +148,25 @@ export function RoundCornersTool() {
         const blob = await canvasToBlob(canvas, roundedMime(format));
         const url = URL.createObjectURL(blob);
         urlsRef.current.push(url);
-        out.push({ name: roundedOutputName(file.name, format), blob, url, bytes: blob.size, width: w, height: h });
+        // Two inputs with the same name must not produce two downloads
+        // with one name (or one React key).
+        let name = roundedOutputName(file.name, format);
+        if (usedNames.has(name)) {
+          const dot = name.lastIndexOf('.');
+          let n = 2;
+          while (usedNames.has(`${name.slice(0, dot)}-${n}${name.slice(dot)}`)) n += 1;
+          name = `${name.slice(0, dot)}-${n}${name.slice(dot)}`;
+        }
+        usedNames.add(name);
+        out.push({ name, blob, url, bytes: blob.size, width: w, height: h });
+       } catch {
+        failed.push(file.name);
+       }
       }
       setProgress('');
       setResults(out);
-      setDone(
-        t({
-          bn: `${out.length}টি ছবির কোণা গোল করা হয়েছে — কোণাগুলো এখন সত্যিই স্বচ্ছ, সাদা নয়।`,
-          en: `${out.length} image${out.length === 1 ? '' : 's'} rounded — the corners are truly transparent, not white.`,
-        }),
-      );
-    } catch {
-      setProgress('');
-      setError(t({ bn: 'গোল করা যায়নি — ছবিটি সঠিক কি না দেখুন।', en: 'Could not round the corners — check the file is a valid image.' }));
+      if (out.length > 0) setDone({ count: out.length, radius });
+      if (failed.length > 0) setError({ kind: 'failed', names: failed });
     } finally {
       setBusy(false);
     }
@@ -212,7 +226,7 @@ export function RoundCornersTool() {
               min={0}
               max={unit === 'percent' ? 50 : 200}
               value={radius}
-              onChange={(e) => setRadius(Number(e.target.value))}
+              onChange={(e) => { clearResults(); setRadius(Number(e.target.value)); }}
             />
             <label style={optionLabelStyle} htmlFor="round-unit">
               {t({ bn: 'মাপের একক', en: 'Radius unit' })}
@@ -222,6 +236,7 @@ export function RoundCornersTool() {
               style={inputStyle}
               value={unit}
               onChange={(e) => {
+                clearResults();
                 const next = e.target.value as RadiusUnit;
                 setUnit(next);
                 setRadius(next === 'percent' ? 20 : 40);
@@ -237,10 +252,10 @@ export function RoundCornersTool() {
               id="round-format"
               style={inputStyle}
               value={format}
-              onChange={(e) => setFormat(e.target.value as RoundedFormat)}
+              onChange={(e) => { clearResults(); setFormat(e.target.value as RoundedFormat); }}
             >
               <option value="png">{t({ bn: 'PNG — স্বচ্ছ কোণা', en: 'PNG — transparent corners' })}</option>
-              <option value="webp">{t({ bn: 'WebP — ছোট ফাইল, স্বচ্ছ কোণা', en: 'WebP — smaller file, transparent corners' })}</option>
+              <option value="webp">{t({ bn: 'WebP — স্বচ্ছ কোণা', en: 'WebP — transparent corners' })}</option>
             </select>
             <p style={noteStyle}>
               {t({
@@ -251,11 +266,38 @@ export function RoundCornersTool() {
           </>
         }
       >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {error ? (
+          <p style={errorStyle} role="alert">
+            {error.kind === 'not-image'
+              ? t({ bn: `“${error.name}” ছবি নয় — একটি ছবির ফাইল বাছুন।`, en: `“${error.name}” is not an image — choose an image file.` })
+              : error.kind === 'heic'
+                ? t({ bn: `“${error.name}” HEIC ছবি — আগে HEIC to JPG টুল দিয়ে JPG করে নিন।`, en: `“${error.name}” is a HEIC photo — convert it to JPG first with the HEIC to JPG tool.` })
+                : error.kind === 'too-big'
+                  ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One file is over 10 MB — choose a smaller photo.' })
+                  : error.kind === 'sample'
+                    ? t({ bn: 'নমুনা ছবি বানানো যায়নি।', en: 'Could not create the sample photo.' })
+                    : t({
+                        bn: `এই ছবিগুলো গোল করা যায়নি: ${error.names.join(', ')} — ফাইল নষ্ট বা অসমর্থিত হতে পারে। বাকিগুলো তৈরি হয়েছে।`,
+                        en: `These images could not be rounded: ${error.names.join(', ')} — the files may be corrupt or unsupported. The rest are ready.`,
+                      })}
+          </p>
+        ) : null}
         {progress ? <p style={noteStyle} role="status">{progress}</p> : null}
         {done ? (
           <div style={resultStyle} role="status">
-            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>{done}</p>
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>
+              {'kind' in done
+                ? t({ bn: 'নমুনা ছবি তৈরি হয়েছে — চালিয়ে দেখুন।', en: 'Sample photo created — run it to see the result.' })
+                : done.radius === 0
+                  ? t({
+                      bn: `${localNum(lang, done.count)}টি ছবি তৈরি — ব্যাসার্ধ ০, তাই কোণা আগের মতোই চারকোনা।`,
+                      en: `${done.count} image${done.count === 1 ? '' : 's'} ready — radius 0, so the corners stay square.`,
+                    })
+                  : t({
+                      bn: `${localNum(lang, done.count)}টি ছবির কোণা গোল করা হয়েছে — কোণাগুলো এখন সত্যিই স্বচ্ছ, সাদা নয়।`,
+                      en: `${done.count} image${done.count === 1 ? '' : 's'} rounded — the corners are truly transparent, not white.`,
+                    })}
+            </p>
             {results.length > 0 ? (
               <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {results.map((r) => (
