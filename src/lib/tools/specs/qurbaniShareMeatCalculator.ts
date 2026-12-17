@@ -6,8 +6,24 @@
 // religious ruling — how shares are arranged is the user's own matter.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number, digits = 2): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const d =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.max(digits, Math.ceil(-Math.log10(a)) + 2))
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: d });
 }
 
 export const qurbaniShareMeatCalculatorSpec: GeneratedToolSpec = {
@@ -101,11 +117,11 @@ export const qurbaniShareMeatCalculatorSpec: GeneratedToolSpec = {
     headline: '20 kg',
   },
   compute: (inputs) => {
-    const totalMeatKg = Number(inputs.totalMeatKg);
-    const shares = Number(inputs.shares);
-    const bonePercent = Number(inputs.bonePercent);
-    const offalPercent = Number(inputs.offalPercent);
-    const totalPrice = Number(inputs.totalPrice);
+    const totalMeatKg = num(inputs.totalMeatKg);
+    const shares = num(inputs.shares);
+    const bonePercent = num(inputs.bonePercent);
+    const offalPercent = num(inputs.offalPercent);
+    const totalPrice = num(inputs.totalPrice);
     if (!Number.isFinite(totalMeatKg) || totalMeatKg <= 0 || totalMeatKg > 100000) {
       return {
         ok: false,
@@ -137,12 +153,12 @@ export const qurbaniShareMeatCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isFinite(totalPrice) || totalPrice < 0) {
+    if (!Number.isFinite(totalPrice) || totalPrice < 0 || totalPrice > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'মোট দাম ০ বা তার বেশি লিখুন, অথবা ০ রেখে দিন।',
-          en: 'Enter a total price of 0 or more, or leave it at 0.',
+          bn: 'মোট দাম ০ থেকে ১০,০০,০০,০০০ টাকার মধ্যে লিখুন, অথবা ০ রেখে দিন।',
+          en: 'Enter a total price between 0 and 100,000,000 taka, or leave it at 0.',
         },
       };
     }

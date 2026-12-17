@@ -7,8 +7,24 @@
 // buffer. No price is stated or estimated anywhere.
 import type { GeneratedToolSpec } from './types';
 
-function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
+function fmt(n: number, digits = 2): string {
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const d =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.max(digits, Math.ceil(-Math.log10(a)) + 2))
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: d });
 }
 
 export const weddingGuestFoodCalculatorSpec: GeneratedToolSpec = {
@@ -115,20 +131,20 @@ export const weddingGuestFoodCalculatorSpec: GeneratedToolSpec = {
     headline: '26.4 kg',
   },
   compute: (inputs) => {
-    const guests = Number(inputs.guests);
-    const rice = Number(inputs.riceGrams);
-    const meat = Number(inputs.meatGrams);
-    const potato = Number(inputs.potatoGrams);
-    const onion = Number(inputs.onionGrams);
-    const oil = Number(inputs.oilMl);
-    const wastage = Number(inputs.wastagePercent);
+    const guests = num(inputs.guests);
+    const rice = num(inputs.riceGrams);
+    const meat = num(inputs.meatGrams);
+    const potato = num(inputs.potatoGrams);
+    const onion = num(inputs.onionGrams);
+    const oil = num(inputs.oilMl);
+    const wastage = num(inputs.wastagePercent);
     const amounts = [rice, meat, potato, onion, oil];
     if (!Number.isFinite(guests) || !Number.isInteger(guests) || guests < 1 || guests > 100000) {
       return {
         ok: false,
         error: {
-          bn: 'অতিথির সংখ্যা ১ বা তার বেশি পূর্ণসংখ্যায় বসান।',
-          en: 'Number of guests must be a whole number of 1 or more.',
+          bn: 'অতিথির সংখ্যা ১ থেকে ১,০০,০০০-এর মধ্যে পূর্ণসংখ্যায় বসান।',
+          en: 'Number of guests must be a whole number from 1 to 100,000.',
         },
       };
     }
@@ -157,10 +173,20 @@ export const weddingGuestFoodCalculatorSpec: GeneratedToolSpec = {
     const potatoKg = potato * factor;
     const onionKg = onion * factor;
     const oilLitres = oil * factor;
+    // Headline is the first item actually included: with rice set to
+    // 0 (left out) it used to headline a misleading "0 kg" (depth23B).
+    const headlineItems = [
+      { value: riceKg, unit: 'kg', label: { bn: 'মোট কাঁচা চাল (বাফারসহ)', en: 'Total raw rice (with buffer)' } },
+      { value: meatKg, unit: 'kg', label: { bn: 'মোট মাংস (বাফারসহ)', en: 'Total meat (with buffer)' } },
+      { value: potatoKg, unit: 'kg', label: { bn: 'মোট আলু (বাফারসহ)', en: 'Total potato (with buffer)' } },
+      { value: onionKg, unit: 'kg', label: { bn: 'মোট পেঁয়াজ (বাফারসহ)', en: 'Total onion (with buffer)' } },
+      { value: oilLitres, unit: 'litre', label: { bn: 'মোট তেল (বাফারসহ)', en: 'Total cooking oil (with buffer)' } },
+    ];
+    const head = headlineItems.find((item) => item.value > 0) ?? headlineItems[0];
     return {
       ok: true,
-      headline: `${fmt(riceKg)} kg`,
-      headlineLabel: { bn: 'মোট কাঁচা চাল (বাফারসহ)', en: 'Total raw rice (with buffer)' },
+      headline: `${fmt(head.value)} ${head.unit}`,
+      headlineLabel: head.label,
       tiles: [
         { label: { bn: 'মোট মাংস', en: 'Total meat' }, value: `${fmt(meatKg)} kg` },
         { label: { bn: 'মোট আলু', en: 'Total potato' }, value: `${fmt(potatoKg)} kg` },

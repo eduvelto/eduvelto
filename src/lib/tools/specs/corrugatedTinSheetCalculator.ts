@@ -7,8 +7,29 @@
 // overlap; counts round up in each direction.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero areas/costs keep enough decimals so they never
+  // display as a fake 0 (depth23A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+/** Ceil with a float guard: exact 5.7 ÷ 1.9 must be 3, not 4 (depth23A). */
+function ceilExact(x: number): number {
+  return Math.ceil(x - Math.max(1e-9, x * 1e-12));
 }
 
 export const corrugatedTinSheetCalculatorSpec: GeneratedToolSpec = {
@@ -93,13 +114,13 @@ export const corrugatedTinSheetCalculatorSpec: GeneratedToolSpec = {
     headline: '32',
   },
   compute: (inputs) => {
-    const roofLength = Number(inputs.roofLengthFt);
-    const roofWidth = Number(inputs.roofWidthFt);
-    const sheetLength = Number(inputs.sheetLengthFt);
-    const sheetWidth = Number(inputs.sheetWidthFt);
-    const endOverlapIn = Number(inputs.endOverlapIn);
-    const sideOverlapIn = Number(inputs.sideOverlapIn);
-    const price = Number(inputs.pricePerSheet);
+    const roofLength = num(inputs.roofLengthFt);
+    const roofWidth = num(inputs.roofWidthFt);
+    const sheetLength = num(inputs.sheetLengthFt);
+    const sheetWidth = num(inputs.sheetWidthFt);
+    const endOverlapIn = num(inputs.endOverlapIn);
+    const sideOverlapIn = num(inputs.sideOverlapIn);
+    const price = num(inputs.pricePerSheet);
     if (
       ![roofLength, roofWidth].every((v) => Number.isFinite(v) && v > 0 && v <= 1000)
       || ![sheetLength, sheetWidth].every((v) => Number.isFinite(v) && v > 0 && v <= 100)
@@ -125,12 +146,21 @@ export const corrugatedTinSheetCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const alongLength = Math.ceil(roofLength / effectiveLength);
-    const acrossWidth = Math.ceil(roofWidth / effectiveWidth);
+    const alongLength = ceilExact(roofLength / effectiveLength);
+    const acrossWidth = ceilExact(roofWidth / effectiveWidth);
     const sheets = alongLength * acrossWidth;
     const roofArea = roofLength * roofWidth;
     const sheetAreaTotal = sheets * sheetLength * sheetWidth;
     const cost = sheets * price;
+    if (![sheets, roofArea, sheetAreaTotal, cost].every(Number.isFinite)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মাপগুলো থেকে হিসাব অস্বাভাবিক বড় হচ্ছে — ছাদ, শিট ও ওভারল্যাপের মাপ যাচাই করুন।',
+          en: 'Those sizes give an unrealistically large result — check the roof, sheet and overlap sizes.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: fmt(sheets),

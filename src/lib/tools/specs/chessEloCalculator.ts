@@ -7,13 +7,34 @@
 // faster; each federation or platform sets its own K rules.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 or -0 (depth23A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function fmtSigned(n: number): string {
-  const rounded = Math.round(n * 100) / 100;
-  return `${rounded > 0 ? '+' : ''}${fmt(rounded)}`;
+  return `${n > 0 ? '+' : ''}${fmt(n)}`;
+}
+
+/** Expected score near 0 or 1 keeps extra decimals (depth23A). */
+function fmtExpected(e: number): string {
+  const digits = e < 0.01 || e > 0.99 ? 12 : 2;
+  return e.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const chessEloCalculatorSpec: GeneratedToolSpec = {
@@ -84,10 +105,10 @@ export const chessEloCalculatorSpec: GeneratedToolSpec = {
     headline: '1,610',
   },
   compute: (inputs) => {
-    const player = Number(inputs.playerRating);
-    const opponent = Number(inputs.opponentRating);
-    const score = Number(inputs.score);
-    const k = Number(inputs.kFactor);
+    const player = num(inputs.playerRating);
+    const opponent = num(inputs.opponentRating);
+    const score = num(inputs.score);
+    const k = num(inputs.kFactor);
     if (![player, opponent].every(Number.isFinite)) {
       return {
         ok: false,
@@ -97,12 +118,13 @@ export const chessEloCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (player < 1 || player > 4000 || opponent < 1 || opponent > 4000) {
+    if (player < 1 || player > 4000 || opponent < 1 || opponent > 4000
+      || !Number.isInteger(player) || !Number.isInteger(opponent)) {
       return {
         ok: false,
         error: {
-          bn: 'দুটি রেটিংই ১ থেকে ৪,০০০-এর মধ্যে হতে হবে।',
-          en: 'Both ratings must be between 1 and 4,000.',
+          bn: 'দুটি রেটিংই ১ থেকে ৪,০০০-এর মধ্যে পূর্ণ সংখ্যায় হতে হবে।',
+          en: 'Both ratings must be whole numbers between 1 and 4,000.',
         },
       };
     }
@@ -132,7 +154,7 @@ export const chessEloCalculatorSpec: GeneratedToolSpec = {
       headline: fmt(newRating),
       headlineLabel: { bn: 'আপনার নতুন রেটিং', en: 'Your new rating' },
       tiles: [
-        { label: { bn: 'প্রত্যাশিত স্কোর', en: 'Expected score' }, value: fmt(expected) },
+        { label: { bn: 'প্রত্যাশিত স্কোর', en: 'Expected score' }, value: fmtExpected(expected) },
         { label: { bn: 'রেটিং পরিবর্তন', en: 'Rating change' }, value: fmtSigned(change) },
         { label: { bn: 'আগের রেটিং', en: 'Previous rating' }, value: fmt(player) },
         { label: { bn: 'প্রতিপক্ষের রেটিং', en: 'Opponent rating' }, value: fmt(opponent) },
@@ -141,7 +163,7 @@ export const chessEloCalculatorSpec: GeneratedToolSpec = {
         bn: 'শক্তিশালী প্রতিপক্ষকে হারালে রেটিং বেশি বাড়ে, কারণ প্রত্যাশিত স্কোর কম থাকে; দুর্বল প্রতিপক্ষের কাছে হারলে বেশি কমে। K বড় হলে এক খেলার প্রভাবও বড় হয় — নতুন খেলোয়াড়দের রেটিং যাতে দ্রুত ঠিক জায়গায় পৌঁছায় সেজন্য অনেক জায়গায় বড় K ব্যবহার হয়, তবে নিয়ম ফেডারেশন ও প্ল্যাটফর্ম অনুযায়ী আলাদা।',
         en: 'Beating a stronger opponent gains more rating because the expected score is low; losing to a weaker opponent costs more. A larger K makes each game count more — many systems use a larger K so a new player rating settles quickly, but the rules differ by federation and platform.',
       },
-      copyText: `Chess Elo: ${fmt(player)} vs ${fmt(opponent)}, score ${fmt(score)}, K=${fmt(k)} → expected ${fmt(expected)}, change ${fmtSigned(change)}, new rating ${fmt(newRating)}.`,
+      copyText: `Chess Elo: ${fmt(player)} vs ${fmt(opponent)}, score ${fmt(score)}, K=${fmt(k)} → expected ${fmtExpected(expected)}, change ${fmtSigned(change)}, new rating ${fmt(newRating)}.`,
     };
   },
 };

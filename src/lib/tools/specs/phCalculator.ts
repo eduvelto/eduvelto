@@ -7,8 +7,24 @@
 // pH below 0 or above 14, so the pH input accepts -1 to 15.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number, digits = 2): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const d =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.max(digits, Math.ceil(-Math.log10(a)) + 2))
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: d });
 }
 
 /** Concentration in mol/L: plain decimal in the common range, else scientific. */
@@ -93,7 +109,7 @@ export const phCalculatorSpec: GeneratedToolSpec = {
     const mode = String(inputs.mode ?? '');
     let ph: number;
     if (mode === 'fromConcentration') {
-      const concentration = Number(inputs.concentration);
+      const concentration = num(inputs.concentration);
       if (!Number.isFinite(concentration) || concentration <= 0 || concentration > 100) {
         return {
           ok: false,
@@ -105,7 +121,7 @@ export const phCalculatorSpec: GeneratedToolSpec = {
       }
       ph = -Math.log10(concentration);
     } else if (mode === 'fromPh') {
-      const phValue = Number(inputs.phValue);
+      const phValue = num(inputs.phValue);
       if (!Number.isFinite(phValue) || phValue < -1 || phValue > 15) {
         return {
           ok: false,

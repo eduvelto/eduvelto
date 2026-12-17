@@ -7,8 +7,24 @@
 // default is labelled as such, never presented as a fixed standard.
 import type { GeneratedToolSpec } from './types';
 
-function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
+function fmt(n: number, digits = 2): string {
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const d =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.max(digits, Math.ceil(-Math.log10(a)) + 2))
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: d });
 }
 
 const SQFT_TO_SQM = 0.09290304;
@@ -101,12 +117,12 @@ export const rainwaterHarvestingCalculatorSpec: GeneratedToolSpec = {
     headline: '4,000 লিটার',
   },
   compute: (inputs) => {
-    const roofArea = Number(inputs.roofArea);
+    const roofArea = num(inputs.roofArea);
     const areaUnit = String(inputs.areaUnit);
-    const rainfallMm = Number(inputs.rainfallMm);
-    const coefficient = Number(inputs.runoffCoefficient);
-    const tankSize = Number(inputs.tankSizeLitres);
-    const dailyUse = Number(inputs.dailyUseLitres);
+    const rainfallMm = num(inputs.rainfallMm);
+    const coefficient = num(inputs.runoffCoefficient);
+    const tankSize = num(inputs.tankSizeLitres);
+    const dailyUse = num(inputs.dailyUseLitres);
     if (areaUnit !== 'sqm' && areaUnit !== 'sqft') {
       return {
         ok: false,

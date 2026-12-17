@@ -7,14 +7,29 @@
 // guarantee and not medical advice.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number, digits = 1): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function cmToFeetInches(cm: number): string {
   const totalInches = cm / 2.54;
-  const feet = Math.floor(totalInches / 12);
-  const inches = totalInches - feet * 12;
+  let feet = Math.floor(totalInches / 12);
+  // Round inches first: 11.96 in displays as 12 in, which must carry
+  // into the feet instead of showing "5 ft 12 in" (depth23A).
+  let inches = Math.round((totalInches - feet * 12) * 10) / 10;
+  if (inches >= 12) {
+    feet += 1;
+    inches = 0;
+  }
   return `${feet} ft ${fmt(inches)} in`;
 }
 
@@ -125,27 +140,28 @@ export const childHeightPredictorSpec: GeneratedToolSpec = {
     let fatherCm: number;
     let motherCm: number;
     if (unit === 'ftin') {
-      const fatherFeet = Number(inputs.fatherFeet);
-      const fatherInches = Number(inputs.fatherInches);
-      const motherFeet = Number(inputs.motherFeet);
-      const motherInches = Number(inputs.motherInches);
+      const fatherFeet = num(inputs.fatherFeet);
+      const fatherInches = num(inputs.fatherInches);
+      const motherFeet = num(inputs.motherFeet);
+      const motherInches = num(inputs.motherInches);
       const validPart = (feet: number, inches: number) =>
         Number.isFinite(feet) && Number.isFinite(inches)
+        && Number.isInteger(feet)
         && feet >= 2 && feet <= 8 && inches >= 0 && inches < 12;
       if (!validPart(fatherFeet, fatherInches) || !validPart(motherFeet, motherInches)) {
         return {
           ok: false,
           error: {
-            bn: 'ফুট ২–৮ ও ইঞ্চি ০ থেকে ১২-এর কম বসান।',
-            en: 'Enter feet between 2 and 8 and inches from 0 to under 12.',
+            bn: 'ফুট পূর্ণ সংখ্যায় ২–৮ ও ইঞ্চি ০ থেকে ১২-এর কম বসান।',
+            en: 'Enter whole feet between 2 and 8 and inches from 0 to under 12.',
           },
         };
       }
       fatherCm = (fatherFeet * 12 + fatherInches) * 2.54;
       motherCm = (motherFeet * 12 + motherInches) * 2.54;
     } else if (unit === 'cm') {
-      fatherCm = Number(inputs.fatherCm);
-      motherCm = Number(inputs.motherCm);
+      fatherCm = num(inputs.fatherCm);
+      motherCm = num(inputs.motherCm);
       const validCm = (cm: number) => Number.isFinite(cm) && cm >= 80 && cm <= 250;
       if (!validCm(fatherCm) || !validCm(motherCm)) {
         return {

@@ -10,8 +10,24 @@
 import type { GeneratedToolSpec } from './types';
 import { LAND_SQFT_PER_UNIT, type LandUnit } from '../landMeasurement';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number, digits = 2): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+  // Tiny non-zero amounts keep enough decimals so they never display
+  // as a fake 0 kg / 0.0000 hectare (depth23A).
+  const a = Math.abs(n);
+  const needed =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.ceil(-Math.log10(a)) + 2)
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: needed });
 }
 
 const DOSE_UNITS: ReadonlySet<string> = new Set(['decimal', 'hectare']);
@@ -97,11 +113,11 @@ export const fertilizerDoseCalculatorSpec: GeneratedToolSpec = {
     headline: '39.6 kg',
   },
   compute: (inputs) => {
-    const dose = Number(inputs.doseKg);
+    const dose = num(inputs.doseKg);
     const doseUnit = String(inputs.doseUnit ?? '');
-    const area = Number(inputs.areaValue);
+    const area = num(inputs.areaValue);
     const areaUnit = String(inputs.areaUnit ?? '');
-    const splits = Number(inputs.splits);
+    const splits = num(inputs.splits);
     if (!DOSE_UNITS.has(doseUnit) || !AREA_UNITS.has(areaUnit)) {
       return {
         ok: false,
@@ -134,10 +150,13 @@ export const fertilizerDoseCalculatorSpec: GeneratedToolSpec = {
     const areaInDoseUnit = areaSqft / LAND_SQFT_PER_UNIT[doseUnit as LandUnit];
     const totalKg = dose * areaInDoseUnit;
     const perSplitKg = totalKg / splits;
-    const bags50 = Math.ceil(totalKg / 50);
+    // Epsilon guard: an exact 50 kg can compute as 50.000000000000014
+    // through the unit conversion and must still be 1 bag (depth23A).
+    const bagRatio = totalKg / 50;
+    const bags50 = Math.ceil(bagRatio - Math.max(1e-9, bagRatio * 1e-12));
     const areaDecimal = areaSqft / LAND_SQFT_PER_UNIT.decimal;
     const areaHectare = areaSqft / LAND_SQFT_PER_UNIT.hectare;
-    if (!Number.isFinite(totalKg) || !Number.isFinite(perSplitKg)) {
+    if (!Number.isFinite(totalKg) || !Number.isFinite(perSplitKg) || !Number.isFinite(bags50)) {
       return {
         ok: false,
         error: {
