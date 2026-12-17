@@ -21620,7 +21620,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `আজকের বার্ষিক শিক্ষা খরচ, ভর্তি পর্যন্ত কত বছর বাকি, খরচ বাড়ার হার ও সঞ্চয়ের প্রত্যাশিত রিটার্ন দিলে ভবিষ্যতের বার্ষিক খরচ এবং তা জোগাতে মাসে কত সঞ্চয় লাগবে বের করে এই টুল। মূল্যবৃদ্ধি ও রিটার্ন দুটোই ধরে নেওয়া মান — আসল খরচ ও রিটার্ন আলাদা হতে পারে, এটি ভবিষ্যতের পূর্বাভাস নয়।`,
       howTo: [
         `বর্তমান বার্ষিক শিক্ষা খরচ টাকায় লিখুন; শুরুতে ১,০০,০০০ থাকে।`,
-        `ভর্তি পর্যন্ত বছর লিখুন; শূন্যের বেশি ও সর্বোচ্চ ২৫, শুরুতে ১০ থাকে।`,
+        `ভর্তি পর্যন্ত পূর্ণ বছর লিখুন; শূন্যের বেশি ও সর্বোচ্চ ২৫, শুরুতে ১০ থাকে।`,
         `শিক্ষা খরচের মূল্যবৃদ্ধির হার বসান; শুরুতে ৮% থাকে।`,
         `প্রত্যাশিত বার্ষিক রিটার্ন বসান, শুরুতে ১০%; তারপর ভবিষ্যৎ খরচ ও মাসিক সঞ্চয় পড়ুন।`,
       ],
@@ -21638,7 +21638,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Give today's yearly education cost, the years until admission, an education inflation rate and an expected return, and this tool projects the future yearly cost and the monthly saving needed to fund it. Inflation and return are both assumptions — the real cost and return may differ, and this is not a forecast.`,
       howTo: [
         `Enter the current yearly education cost in taka; it starts at 100,000.`,
-        `Enter the years until admission, more than 0 and up to 25; it starts at 10.`,
+        `Enter the years until admission as a whole number, more than 0 and up to 25; it starts at 10.`,
         `Set the education inflation rate; it starts at 8%.`,
         `Set the expected annual return, starting at 10%, then read the future cost and monthly saving.`,
       ],

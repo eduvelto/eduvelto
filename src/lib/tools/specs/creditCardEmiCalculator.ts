@@ -4,8 +4,26 @@
 // with r = annual rate / 12 / 100 and n = months.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
@@ -58,9 +76,9 @@ export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { amount: 50000, annualRate: 24, months: 12 }, headline: '৳4,727.98' },
   compute: (inputs) => {
-    const principal = Number(inputs.amount);
-    const rate = Number(inputs.annualRate);
-    const months = Number(inputs.months);
+    const principal = num(inputs.amount);
+    const rate = num(inputs.annualRate);
+    const months = num(inputs.months);
     if (!Number.isFinite(principal) || !Number.isFinite(rate) || !Number.isFinite(months)) {
       return {
         ok: false,

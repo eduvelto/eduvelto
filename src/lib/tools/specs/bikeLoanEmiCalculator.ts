@@ -6,8 +6,26 @@
 // smaller principals than car loans).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
@@ -60,9 +78,9 @@ export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { loanAmount: 180000, annualRate: 13, tenureYears: 3 }, headline: '৳6,064.91' },
   compute: (inputs) => {
-    const loan = Number(inputs.loanAmount);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const loan = num(inputs.loanAmount);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -76,8 +94,8 @@ export const bikeLoanEmiCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The loan amount must be more than ৳0.',
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি ও ১০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The loan amount must be more than ৳0 and up to ৳1,000,000.',
         },
       };
     }

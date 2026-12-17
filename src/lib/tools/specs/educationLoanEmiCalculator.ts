@@ -16,8 +16,26 @@
 // gives P' = ৳550,000 and EMI ৳11,685.87.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
@@ -80,10 +98,10 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { loanAmount: 500000, annualRate: 10, moratoriumMonths: 12, tenureMonths: 60 }, headline: '৳11,685.87' },
   compute: (inputs) => {
-    const loan = Number(inputs.loanAmount);
-    const rate = Number(inputs.annualRate);
-    const moratorium = Number(inputs.moratoriumMonths);
-    const tenure = Number(inputs.tenureMonths);
+    const loan = num(inputs.loanAmount);
+    const rate = num(inputs.annualRate);
+    const moratorium = num(inputs.moratoriumMonths);
+    const tenure = num(inputs.tenureMonths);
     if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(moratorium) || !Number.isFinite(tenure)) {
       return {
         ok: false,
@@ -97,8 +115,8 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The loan amount must be more than ৳0.',
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি ও ৫,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The loan amount must be more than ৳0 and up to ৳50,000,000.',
         },
       };
     }
@@ -145,7 +163,7 @@ export const educationLoanEmiCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'পরিশোধ শুরুর মূলধন', en: 'Principal at repayment' }, value: `৳${fmt(principalAtRepayment)}` },
         { label: { bn: 'মোরাটোরিয়ামের সুদ', en: 'Moratorium interest' }, value: `৳${fmt(moratoriumInterest)}` },
         { label: { bn: 'মোট পরিশোধ', en: 'Total repayment' }, value: `৳${fmt(totalPaid)}` },
-        { label: { bn: 'মোট সুদ', en: 'Total interest' }, value: `৳${fmt(totalPaid - principalAtRepayment)}` },
+        { label: { bn: 'মোট সুদ', en: 'Total interest' }, value: `৳${fmt(totalPaid - loan)}` },
       ],
       note: {
         bn: 'মোরাটোরিয়ামে সুদ সরল হারে জমে ও একবারে মূলধনে যোগ হয়। মোরাটোরিয়াম চলাকালীন সুদ দিয়ে দিলে মূলধন বাড়ে না, ইএমআইও কম হয়।',

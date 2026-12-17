@@ -8,8 +8,26 @@
 // common lender benchmark.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
@@ -55,8 +73,8 @@ export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyDebt: 15000, grossIncome: 60000 }, headline: '25%' },
   compute: (inputs) => {
-    const debt = Number(inputs.monthlyDebt);
-    const income = Number(inputs.grossIncome);
+    const debt = num(inputs.monthlyDebt);
+    const income = num(inputs.grossIncome);
     if (!Number.isFinite(debt) || !Number.isFinite(income)) {
       return {
         ok: false,
@@ -70,8 +88,8 @@ export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক কিস্তি ০ টাকার কম হতে পারবে না।',
-          en: 'Monthly debt payments cannot be less than ৳0.',
+          bn: 'মাসিক কিস্তি ০ থেকে ১,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Monthly debt payments must be between ৳0 and ৳10,000,000.',
         },
       };
     }
@@ -79,8 +97,8 @@ export const debtToIncomeRatioCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক মোট আয় ০ টাকার বেশি হতে হবে।',
-          en: 'Gross monthly income must be more than ৳0.',
+          bn: 'মাসিক মোট আয় ০ টাকার বেশি ও ১০,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Gross monthly income must be more than ৳0 and up to ৳100,000,000.',
         },
       };
     }

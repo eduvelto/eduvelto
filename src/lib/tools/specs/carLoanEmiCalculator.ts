@@ -5,8 +5,26 @@
 // formula used by banks for car loans (tenure usually 1–7 years).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
@@ -59,9 +77,9 @@ export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { loanAmount: 1200000, annualRate: 11, tenureYears: 5 }, headline: '৳26,090.91' },
   compute: (inputs) => {
-    const loan = Number(inputs.loanAmount);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const loan = num(inputs.loanAmount);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -75,8 +93,8 @@ export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'ঋণের পরিমাণ ০ টাকার বেশি হতে হবে।',
-          en: 'The loan amount must be more than ৳0.',
+          bn: 'ঋণের পরিমাণ ০ টাকার বেশি ও ১,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The loan amount must be more than ৳0 and up to ৳10,000,000.',
         },
       };
     }
@@ -113,8 +131,8 @@ export const carLoanEmiCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'কিস্তির সংখ্যা', en: 'Instalments' }, value: `${fmt(months)}` },
       ],
       note: {
-        bn: 'ডাউন পেমেন্ট যত বেশি দেবেন, ঋণ ও ইএমআই তত কম হবে। গাড়ির ঋণে ব্যাংক সাধারণত গাড়ির দামের ৭০–৮০% পর্যন্ত ঋণ দেয়।',
-        en: 'A bigger down payment means a smaller loan and a smaller EMI. Banks usually lend up to 70–80% of a car’s price.',
+        bn: 'ডাউন পেমেন্ট যত বেশি দেবেন, ঋণ ও ইএমআই তত কম হবে। ব্যাংক সাধারণত গাড়ির দামের একটি অংশ পর্যন্ত ঋণ দেয় — নিজের ব্যাংকের প্রস্তাব মিলিয়ে নিন।',
+        en: 'A bigger down payment means a smaller loan and a smaller EMI. Banks usually lend up to a share of a car’s price — check your own bank’s offer.',
       },
       copyText: `Car loan EMI: ৳${fmt(emi)}/month — ৳${fmt(loan)} at ${fmt(rate)}% for ${fmt(years)} years (total interest ৳${fmt(totalInterest)}, total repayment ৳${fmt(totalPaid)}).`,
     };

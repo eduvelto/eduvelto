@@ -5,8 +5,26 @@
 // (end / start)^(1 / years) − 1. A smoothed average, not a forecast.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const cagrCalculatorSpec: GeneratedToolSpec = {
@@ -56,9 +74,9 @@ export const cagrCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { start: 10000, end: 18000, years: 6 }, headline: '10.29%' },
   compute: (inputs) => {
-    const start = Number(inputs.start);
-    const end = Number(inputs.end);
-    const years = Number(inputs.years);
+    const start = num(inputs.start);
+    const end = num(inputs.end);
+    const years = num(inputs.years);
     if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -87,7 +105,15 @@ export const cagrCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const cagr = (Math.pow(end / start, 1 / years) - 1) * 100;
-    if (!Number.isFinite(cagr) || start > 1e15 || end > 1e15 || years > 200) {
+    const totalGrowth = ((end - start) / start) * 100;
+    if (
+      !Number.isFinite(cagr) ||
+      !Number.isFinite(totalGrowth) ||
+      !Number.isFinite(end / start) ||
+      start > 1e15 ||
+      end > 1e15 ||
+      years > 200
+    ) {
       return {
         ok: false,
         error: {
@@ -96,7 +122,6 @@ export const cagrCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const totalGrowth = ((end - start) / start) * 100;
     return {
       ok: true,
       headline: `${fmt(cagr)}%`,

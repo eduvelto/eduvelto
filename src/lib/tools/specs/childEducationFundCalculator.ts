@@ -6,8 +6,26 @@
 // rate and the return are assumptions, not forecasts.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const childEducationFundCalculatorSpec: GeneratedToolSpec = {
@@ -68,10 +86,10 @@ export const childEducationFundCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { cost: 100000, years: 10, inflation: 8, ret: 10 }, headline: '৳215,892.5' },
   compute: (inputs) => {
-    const cost = Number(inputs.cost);
-    const years = Number(inputs.years);
-    const inflation = Number(inputs.inflation);
-    const ret = Number(inputs.ret);
+    const cost = num(inputs.cost);
+    const years = num(inputs.years);
+    const inflation = num(inputs.inflation);
+    const ret = num(inputs.ret);
     if (!Number.isFinite(cost) || !Number.isFinite(years) || !Number.isFinite(inflation) || !Number.isFinite(ret)) {
       return {
         ok: false,
@@ -85,17 +103,17 @@ export const childEducationFundCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'বর্তমান শিক্ষা খরচ ০-এর বেশি হতে হবে।',
-          en: 'The current education cost must be greater than 0.',
+          bn: 'বর্তমান শিক্ষা খরচ ০-এর বেশি হতে হবে এবং অস্বাভাবিক বড় অঙ্ক দেওয়া যাবে না।',
+          en: 'The current education cost must be greater than 0 and not implausibly large.',
         },
       };
     }
-    if (years <= 0 || years > 25) {
+    if (years <= 0 || years > 25 || !Number.isInteger(years)) {
       return {
         ok: false,
         error: {
-          bn: 'ভর্তি পর্যন্ত সময় ০ বছরের বেশি ও ২৫ বছরের মধ্যে হতে হবে।',
-          en: 'The years until admission must be more than 0 and up to 25.',
+          bn: 'ভর্তি পর্যন্ত সময় পূর্ণ বছরে ০-এর বেশি ও ২৫ বছরের মধ্যে হতে হবে।',
+          en: 'The years until admission must be a whole number of years, more than 0 and up to 25.',
         },
       };
     }

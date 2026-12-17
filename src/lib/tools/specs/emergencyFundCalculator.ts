@@ -5,8 +5,26 @@
 // so the cover choices are 3, 6 and 9 months (default 6).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as
+  // 0, and values just off 1 keep 6 so a 1.0001x factor is not "1x" (depth18A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n !== 1 && a > 0.99 && a < 1.01
+        ? 6
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
@@ -50,8 +68,8 @@ export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { expenses: 40000, months: '6' }, headline: '৳240,000' },
   compute: (inputs) => {
-    const expenses = Number(inputs.expenses);
-    const months = Number(inputs.months);
+    const expenses = num(inputs.expenses);
+    const months = num(inputs.months);
     if (!Number.isFinite(expenses) || !Number.isFinite(months)) {
       return {
         ok: false,
@@ -65,8 +83,8 @@ export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'মাসিক খরচ ০-এর বেশি হতে হবে।',
-          en: 'Monthly expenses must be greater than 0.',
+          bn: 'মাসিক খরচ ০-এর বেশি হতে হবে এবং অস্বাভাবিক বড় অঙ্ক দেওয়া যাবে না।',
+          en: 'Monthly expenses must be greater than 0 and not implausibly large.',
         },
       };
     }
@@ -86,7 +104,7 @@ export const emergencyFundCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'জরুরি তহবিলের লক্ষ্য', en: 'Emergency fund target' },
       tiles: [
         { label: { bn: 'মাসিক খরচ', en: 'Monthly expenses' }, value: `৳${fmt(expenses)}` },
-        { label: { bn: 'সুরক্ষার সময়', en: 'Months of cover' }, value: `${fmt(months)} মাস` },
+        { label: { bn: 'সুরক্ষার সময়', en: 'Months of cover' }, value: `${fmt(months)}` },
         { label: { bn: '১২ মাসে জমাতে মাসে', en: 'Monthly saving over 12 months' }, value: `৳${fmt(fund / 12)}` },
       ],
       note: {
