@@ -6,8 +6,21 @@
 // (Investopedia / standard financial mathematics).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const fixedDepositCalculatorSpec: GeneratedToolSpec = {
@@ -71,10 +84,10 @@ export const fixedDepositCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { principal: 100000, annualRate: 8, tenureYears: 3, compounding: '4' }, headline: '৳126,824.18' },
   compute: (inputs) => {
-    const principal = Number(inputs.principal);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
-    const n = Number(inputs.compounding);
+    const principal = num(inputs.principal);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
+    const n = num(inputs.compounding);
     if (!Number.isFinite(principal) || !Number.isFinite(rate) || !Number.isFinite(years) || !Number.isFinite(n)) {
       return {
         ok: false,
@@ -84,12 +97,12 @@ export const fixedDepositCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (principal <= 0 || principal > 100000000) {
+    if (principal < 1000 || principal > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'জমার পরিমাণ ০ টাকার বেশি ও সর্বোচ্চ ১০ কোটি টাকা হতে হবে।',
-          en: 'The deposit amount must be more than ৳0 and at most ৳100,000,000.',
+          bn: 'জমার পরিমাণ ১,০০০ টাকা থেকে সর্বোচ্চ ১০ কোটি টাকার মধ্যে হতে হবে।',
+          en: 'The deposit amount must be between ৳1,000 and ৳100,000,000.',
         },
       };
     }

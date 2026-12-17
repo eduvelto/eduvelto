@@ -8,8 +8,21 @@
 // grace period following expiry.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const LICENCE_FEES: Record<string, { fee: number; renewal: boolean; bn: string; en: string; validityBn: string; validityEn: string }> = {
@@ -67,8 +80,11 @@ export const drivingLicenceFeeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { licenceType: 'new-non-professional', lateYears: 0 }, headline: '৳4,557' },
   compute: (inputs) => {
-    const lic = LICENCE_FEES[String(inputs.licenceType ?? '')];
-    const lateYears = Number(inputs.lateYears);
+    const typeKey = String(inputs.licenceType ?? '');
+    // Own-property check rejects prototype-chain values like 'constructor'/'toString',
+    // which would otherwise headline a NaN fee as ok (depth19B).
+    const lic = Object.prototype.hasOwnProperty.call(LICENCE_FEES, typeKey) ? LICENCE_FEES[typeKey] : undefined;
+    const lateYears = num(inputs.lateYears);
     if (!lic || !Number.isFinite(lateYears)) {
       return {
         ok: false,

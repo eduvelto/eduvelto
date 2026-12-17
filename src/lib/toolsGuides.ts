@@ -10551,12 +10551,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `লক্ষ্য শতাংশ বসিয়ে দরকারি নম্বর ও শতাংশ দেখুন।`,
       ],
       formula: `সূত্র: লক্ষ্য নম্বর = মোট নম্বর × লক্ষ্য শতাংশ ÷ ১০০। দরকারি নম্বর = লক্ষ্য নম্বর − এখন পর্যন্ত পাওয়া নম্বর। বাকি পরীক্ষায় দরকারি শতাংশ = দরকারি নম্বর ÷ বাকি নম্বর × ১০০।`,
-      example: `উদাহরণ: মোট নম্বর ৬০০, পেয়েছেন ২৬০, বাকি আছে ৩০০ এবং লক্ষ্য ৮০%। লক্ষ্য নম্বর = ৪৮০, তাই দরকার আরও ২২০ নম্বর, অর্থাৎ বাকি পরীক্ষায় ৭৩.৩৩% পেতে হবে।`,
+      example: `উদাহরণ: মোট নম্বর ৬০০, পেয়েছেন ২৬০, বাকি আছে ৩০০ এবং লক্ষ্য ৮০%। লক্ষ্য নম্বর = ৪৮০, তাই দরকার আরও ২২০ নম্বর, অর্থাৎ বাকি পরীক্ষায় অন্তত ৭৩.৩৪% পেতে হবে।`,
       faq: [
         { q: `লক্ষ্য ইতিমধ্যে পূরণ হয়ে গেলে কী দেখাবে?`, a: `তখন দরকারি নম্বর ০ দেখাবে, কারণ লক্ষ্য নম্বর আগেই পেরিয়ে গেছেন।` },
         { q: `দরকারি নম্বর বাকি নম্বরের বেশি হলে কী হবে?`, a: `টুলটি জানাবে লক্ষ্য সম্ভব নয়। তখন লক্ষ্য কমান অথবা মোট ও বাকি নম্বর ঠিক আছে কিনা মিলিয়ে নিন।` },
         { q: `বাকি নম্বর কীভাবে হিসাব করব?`, a: `যে পরীক্ষাগুলো এখনো বাকি, সেগুলোর পূর্ণ নম্বর যোগ করুন। হয়ে যাওয়া পরীক্ষার নম্বর এখানে ধরবেন না।` },
         { q: `প্রতিটি বিষয়ে আলাদা হিসাব করা যাবে?`, a: `যাবে। প্রতিটি বিষয়ের মোট, পাওয়া ও বাকি নম্বর আলাদা করে বসালে বিষয়ভিত্তিক দরকারি নম্বর পাবেন।` },
+        { q: `পাওয়া ও বাকি নম্বর মিলিয়ে মোটের বেশি হলে?`, a: `তা হতে পারে না — পাওয়া নম্বর হয়ে যাওয়া পরীক্ষার, বাকি নম্বর সামনের পরীক্ষার, দুটো মিলিয়ে মোট নম্বরের বেশি হলে টুলটি সংখ্যা ঠিক করতে বলবে।` },
       ],
     },
     en: {
@@ -10569,12 +10570,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter your target percentage and read the marks and percentage needed.`,
       ],
       formula: `Formulas: target marks = total marks × target percentage ÷ 100. Marks needed = target marks − marks obtained so far. Percentage needed in remaining exams = marks needed ÷ remaining marks × 100.`,
-      example: `Example: total marks 600, obtained 260, remaining 300 and target 80%. Target marks = 480, so you need 220 more marks, which is 73.33% of the remaining exams.`,
+      example: `Example: total marks 600, obtained 260, remaining 300 and target 80%. Target marks = 480, so you need 220 more marks, which is at least 73.34% of the remaining exams.`,
       faq: [
         { q: `What if I have already reached the target?`, a: `The calculator shows 0 marks needed, because you have already passed the target marks.` },
         { q: `What if the marks needed are more than the marks remaining?`, a: `The tool says the target is not possible. Lower the target, or check that the total and remaining marks are correct.` },
         { q: `How do I work out the remaining marks?`, a: `Add the full marks of the exams still to come. Do not include exams that are already finished.` },
         { q: `Can I calculate subject by subject?`, a: `Yes. Enter each subject total, obtained marks and remaining marks separately to get the marks needed in that subject.` },
+        { q: `What if obtained plus remaining exceeds the total?`, a: `That cannot happen — obtained marks are from finished exams and remaining marks are still to come, so if together they exceed the total the tool asks you to check the numbers.` },
       ],
     },
   },
@@ -20982,7 +20984,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ১০০ লিটার/মিনিটকে ঘনমিটার/ঘণ্টায় বদলালে ১০০ × ৬০ ÷ ১,০০০ = ৬ ঘনমিটার/ঘণ্টা আসে।`,
       faq: [
         { q: `গ্যালন বলতে কোন গ্যালন?`, a: `মার্কিন গ্যালন; ব্রিটিশ (ইম্পেরিয়াল) গ্যালন বড়, তার মান এখানে ব্যবহার করা হয় না।` },
-        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল দুই দশমিক পর্যন্ত, রূপান্তর গুণক সর্বোচ্চ ছয় দশমিক পর্যন্ত।` },
+        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল সাধারণত দুই দশমিক পর্যন্ত; খুব ছোট ফল বা রূপান্তর গুণক শূন্য হয়ে যাওয়া এড়াতে প্রয়োজনে আরও দশমিক দেখায়।` },
         { q: `পাম্প আসলে কত পানি দেবে তা কি এটি বলে?`, a: `না, এটি শুধু একক বদলায়; পাম্পের আসল প্রবাহ উচ্চতা ও পাইপের বাধার ওপর নির্ভর করে।` },
         { q: `কেজি/ঘণ্টায় বদলানো যাবে?`, a: `না, ওজনের প্রবাহে তরলের ঘনত্ব লাগে, যা এই টুলে ধরা হয় না।` },
       ],
@@ -21000,7 +21002,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: 100 L/min in cubic metres per hour is 100 × 60 ÷ 1,000 = 6 m³/h.`,
       faq: [
         { q: `Which gallon is used?`, a: `The US gallon; the imperial gallon is larger and is not used here.` },
-        { q: `How many decimals are shown?`, a: `The main result shows up to two decimals, and the conversion factor up to six.` },
+        { q: `How many decimals are shown?`, a: `The main result usually shows up to two decimals; very small results and conversion factors show more decimals so they never round to zero.` },
         { q: `Does it say what a pump will really deliver?`, a: `No, it only changes units; real pump flow depends on lift height and pipe resistance.` },
         { q: `Can it convert to kg per hour?`, a: `No, mass flow needs the liquid's density, which this tool does not include.` },
       ],

@@ -4,8 +4,26 @@
 // final exam's weight as a fraction of the total grade.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+/** Needed score rounds UP to 2 decimals so the shown figure is enough (depth19B). */
+function fmtCeil(n: number): string {
+  return fmt(Math.max(0, Math.ceil(n * 100 - 1e-7)) / 100);
 }
 
 export const finalGradeCalculatorSpec: GeneratedToolSpec = {
@@ -58,9 +76,9 @@ export const finalGradeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { currentGrade: 80, desiredGrade: 85, finalWeight: 40 }, headline: '92.5%' },
   compute: (inputs) => {
-    const current = Number(inputs.currentGrade);
-    const desired = Number(inputs.desiredGrade);
-    const weightPct = Number(inputs.finalWeight);
+    const current = num(inputs.currentGrade);
+    const desired = num(inputs.desiredGrade);
+    const weightPct = num(inputs.finalWeight);
     if (!Number.isFinite(current) || !Number.isFinite(desired) || !Number.isFinite(weightPct)) {
       return {
         ok: false,
@@ -103,18 +121,24 @@ export const finalGradeCalculatorSpec: GeneratedToolSpec = {
     const currentWeighted = current * (1 - w);
     return {
       ok: true,
-      headline: `${fmt(needed)}%`,
+      headline: `${fmtCeil(needed)}%`,
       headlineLabel: { bn: 'ফাইনালে দরকার', en: 'Needed on the final' },
       tiles: [
         { label: { bn: 'বর্তমান নম্বরের অবদান', en: 'Current grade contributes' }, value: `${fmt(currentWeighted)} points` },
         { label: { bn: 'ফাইনালের ওজন', en: 'Final exam weight' }, value: `${fmt(weightPct)}%` },
         { label: { bn: 'লক্ষ্য গ্রেড', en: 'Target grade' }, value: `${fmt(desired)}%` },
       ],
-      note: {
-        bn: 'ফাইনালে এই নম্বর পেলে মোট গ্রেড লক্ষ্যে পৌঁছাবে। লক্ষ্য বর্তমান গ্রেডের চেয়ে বেশি হলে ফাইনালের ওজন বেশি হলে দরকারি নম্বর কমে।',
-        en: 'Scoring this on the final brings the total grade to your target. When the target is above your current grade, a heavier final lowers the score you need.',
-      },
-      copyText: `Final grade: current ${fmt(current)}%, target ${fmt(desired)}%, final weight ${fmt(weightPct)}% → need ${fmt(needed)}% on the final.`,
+      note:
+        required <= 0
+          ? {
+              bn: 'বর্তমান নম্বরেই লক্ষ্য পূরণ হয়ে গেছে — ফাইনালে নম্বর না পেলেও লক্ষ্য থাকবে। তবু পরীক্ষায় অংশ নেওয়ার নিয়ম জেনে নিন।',
+              en: 'Your current grade already meets the target even without marks on the final. Still check any rule about sitting the exam.',
+            }
+          : {
+              bn: 'ফাইনালে অন্তত এই নম্বর পেলে মোট গ্রেড লক্ষ্যে পৌঁছাবে। লক্ষ্য বর্তমান গ্রেডের চেয়ে বেশি হলে ফাইনালের ওজন বেশি হলে দরকারি নম্বর কমে।',
+              en: 'Scoring at least this on the final brings the total grade to your target. When the target is above your current grade, a heavier final lowers the score you need.',
+            },
+      copyText: `Final grade: current ${fmt(current)}%, target ${fmt(desired)}%, final weight ${fmt(weightPct)}% → need at least ${fmtCeil(needed)}% on the final.`,
     };
   },
 };
