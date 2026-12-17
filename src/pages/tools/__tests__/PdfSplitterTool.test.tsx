@@ -96,4 +96,11 @@ describe('PdfSplitterTool rendered HTML', () => {
     expect(html).toContain('Every page');
     expect(html).toContain('Several ranges');
   });
+
+  // Depth batch 3: no plan/remove/progress in the empty state.
+  it('empty state shows no plan preview or remove button', async () => {
+    const html = await renderTool();
+    expect(html).not.toContain('পরিকল্পনা');
+    expect(html).not.toContain('ফাইল সরান');
+  });
 });

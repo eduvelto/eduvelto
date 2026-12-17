@@ -1,8 +1,7 @@
 // Eduvelto — PDF Splitter tool UI (100-Tools Project, Phase 2, Wave 3).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// The PDF never leaves the device: it is read and split 100% in the
-// browser. pdf-lib is loaded with a dynamic import() only (never a
+// pdf-lib is loaded with a dynamic import() only (never a
 // static import), so it stays out of the main bundle. Page selection
 // syntax: "1,3-5" — 1-based, bounds-checked against the real page count.
 //
@@ -10,7 +9,12 @@
 // custom selection (the original behaviour), every N pages, every
 // page, and several custom ranges at once (separated by ";"). Every
 // mode that makes more than one file lists each file separately and
-// offers all of them together as one ZIP (jszip, in-browser).
+// offers all of them together as one ZIP (jszip).
+//
+// Depth batch 3 (17 Dec 2026): live plan preview (files, names and
+// pages before splitting), per-output name + size, split progress,
+// stale-result invalidation on any setting change, remove-file, and
+// Bangla digits in the every-N box (text input, not number).
 
 import { useRef, useState, type CSSProperties } from 'react';
 import JSZip from 'jszip';
@@ -19,7 +23,7 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   groupPagesEveryN, groupPagesEveryPage, parsePageSelection, parseSplitGroups,
-  normalizeBanglaDigits, splitPdf, splitPdfIntoFiles, uniqueSplitFileNames,
+  normalizeBanglaDigits, splitFileName, splitPdf, splitPdfIntoFiles, uniqueSplitFileNames,
 } from '../../lib/tools/pdfSplitter';
 
 const inputStyle: CSSProperties = {
@@ -88,6 +92,12 @@ function isPdfFile(file: File): boolean {
   return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
 }
 
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 function baseNameOf(fileName: string): string {
   const base = fileName.split(/[\\/]/).pop() ?? fileName;
   return base.replace(/\.pdf$/i, '') || 'split';
@@ -117,6 +127,10 @@ export function PdfSplitterTool() {
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultPages, setResultPages] = useState<number[]>([]);
   const [splitFiles, setSplitFiles] = useState<SplitFile[]>([]);
+  const [resultName, setResultName] = useState('');
+  const [resultSize, setResultSize] = useState<number | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const urlsRef = useRef<string[]>([]);
 
   function clearResults(): void {
@@ -125,6 +139,16 @@ export function PdfSplitterTool() {
     setResultUrl(null);
     setResultPages([]);
     setSplitFiles([]);
+    setResultName('');
+    setResultSize(null);
+    setProgress(null);
+  }
+
+  // Any setting change makes a previous result stale: drop it so the
+  // download on screen always matches the settings on screen.
+  function invalidate(): void {
+    clearResults();
+    setError(null);
   }
 
   async function handleFileChange(next: File | null): Promise<void> {
@@ -162,6 +186,8 @@ export function PdfSplitterTool() {
         const pages = parsePageSelection(selection, pageCount);
         const blob = await splitPdf(file, pages);
         setResultPages(pages);
+        setResultName(splitFileName(baseNameOf(file.name), pages));
+        setResultSize(blob.size);
         const url = URL.createObjectURL(blob);
         urlsRef.current.push(url);
         setResultUrl(url);
@@ -173,7 +199,10 @@ export function PdfSplitterTool() {
           : mode === 'every-page'
             ? groupPagesEveryPage(pageCount)
             : parseSplitGroups(multiRanges, pageCount);
-      const blobs = await splitPdfIntoFiles(file, groups);
+      setProgress({ done: 0, total: groups.length });
+      const blobs = await splitPdfIntoFiles(file, groups, (done, total) =>
+        setProgress({ done, total }),
+      );
       const base = baseNameOf(file.name);
       const names = uniqueSplitFileNames(base, groups);
       const made: SplitFile[] = blobs.map((blob, i) => {
@@ -207,6 +236,28 @@ export function PdfSplitterTool() {
     }
   }
 
+  // Live plan: what Split will make, from the current settings.
+  let planGroups: number[][] | null = null;
+  if (file && pageCount !== null) {
+    try {
+      planGroups =
+        mode === 'custom'
+          ? selection.trim() === ''
+            ? null
+            : [parsePageSelection(selection, pageCount)]
+          : mode === 'every-n'
+            ? groupPagesEveryN(pageCount, Number(normalizeBanglaDigits(everyN)))
+            : mode === 'every-page'
+              ? groupPagesEveryPage(pageCount)
+              : multiRanges.trim() === ''
+                ? null
+                : parseSplitGroups(multiRanges, pageCount);
+    } catch {
+      planGroups = null;
+    }
+  }
+  const planNames = planGroups && file ? uniqueSplitFileNames(baseNameOf(file.name), planGroups) : [];
+
   const runDisabled =
     !file ||
     pageCount === null ||
@@ -231,6 +282,7 @@ export function PdfSplitterTool() {
             {t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}
           </label>
           <input
+            ref={fileInputRef}
             id="pdf-split-file"
             style={inputStyle}
             type="file"
@@ -255,7 +307,7 @@ export function PdfSplitterTool() {
               type="button"
               style={chipStyle(mode === m.value)}
               aria-pressed={mode === m.value}
-              onClick={() => setMode(m.value)}
+              onClick={() => { setMode(m.value); invalidate(); }}
             >
               {t({ bn: m.bn, en: m.en })}
             </button>
@@ -273,7 +325,7 @@ export function PdfSplitterTool() {
             type="text"
             inputMode="numeric"
             value={selection}
-            onChange={(e) => setSelection(e.target.value)}
+            onChange={(e) => { setSelection(e.target.value); invalidate(); }}
             placeholder="1,3-5"
             disabled={pageCount === null}
           />
@@ -287,10 +339,10 @@ export function PdfSplitterTool() {
           <input
             id="pdf-split-every-n"
             style={inputStyle}
-            type="number"
-            min="1"
+            type="text"
+            inputMode="numeric"
             value={everyN}
-            onChange={(e) => setEveryN(e.target.value)}
+            onChange={(e) => { setEveryN(e.target.value); invalidate(); }}
             disabled={pageCount === null}
           />
           <p style={noteStyle}>
@@ -319,7 +371,7 @@ export function PdfSplitterTool() {
             style={inputStyle}
             type="text"
             value={multiRanges}
-            onChange={(e) => setMultiRanges(e.target.value)}
+            onChange={(e) => { setMultiRanges(e.target.value); invalidate(); }}
             placeholder="1-3; 4-6; 7-"
             disabled={pageCount === null}
           />
@@ -338,11 +390,56 @@ export function PdfSplitterTool() {
           {t({ bn: 'টি।', en: ' page(s).' })}
         </p>
       ) : null}
-      <div style={{ marginTop: 14 }}>
+      {planGroups && planGroups.length > 0 ? (
+        <div style={{ ...resultStyle, background: 'var(--surface)', border: '1px solid var(--line)' }} role="status">
+          <p style={{ margin: '0 0 6px', fontSize: 15 }}>
+            <strong>
+              {t({ bn: 'পরিকল্পনা: মোট ফাইল ', en: 'Plan: ' })}
+              {planGroups.length}
+              {t({ bn: 'টি', en: ' file(s) will be made' })}
+            </strong>
+          </p>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
+            {planGroups.slice(0, 10).map((pages, i) => (
+              <li key={planNames[i]}>
+                {planNames[i]}
+                {' · '}
+                {t({ bn: 'পাতা ', en: 'Pages ' })}
+                {pages.join(', ')}
+              </li>
+            ))}
+          </ul>
+          {planGroups.length > 10 ? (
+            <p style={noteStyle}>
+              {t({ bn: '…আরও ', en: '…and ' })}
+              {planGroups.length - 10}
+              {t({ bn: 'টি ফাইল', en: ' more file(s)' })}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleSplit()} loading={busy} disabled={runDisabled}>
           {t({ bn: 'ভাগ করুন', en: 'Split PDF' })}
         </Button>
+        {file ? (
+          <Button
+            variant="outline"
+            onClick={() => {
+              void handleFileChange(null);
+              if (fileInputRef.current) fileInputRef.current.value = '';
+            }}
+          >
+            {t({ bn: 'ফাইল সরান', en: 'Remove file' })}
+          </Button>
+        ) : null}
       </div>
+      {busy && progress ? (
+        <p style={noteStyle} role="status">
+          {t({ bn: 'ভাগ করা হচ্ছে… ফাইল ', en: 'Splitting… file ' })}
+          {progress.done}/{progress.total}
+        </p>
+      ) : null}
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf'
@@ -361,11 +458,15 @@ export function PdfSplitterTool() {
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
-              {t({ bn: 'তৈরি! পাতা: ', en: 'Done! Pages: ' })}
+              {t({ bn: 'তৈরি! ', en: 'Done! ' })}
+              {resultName}
+              {resultSize !== null ? ` · ${formatSize(resultSize)}` : ''}
+              {' · '}
+              {t({ bn: 'পাতা: ', en: 'Pages: ' })}
               {resultPages.join(', ')}
             </strong>
           </p>
-          <a ref={downloadRef} href={resultUrl} download="split-pages.pdf" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={resultName || 'split-pages.pdf'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
           <p style={noteStyle}>
@@ -389,6 +490,8 @@ export function PdfSplitterTool() {
               <li key={f.name} style={{ display: 'flex', alignItems: 'center', gap: 10, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', background: 'var(--surface)' }}>
                 <span style={{ fontSize: 14, flex: 1, wordBreak: 'break-word' }}>
                   {f.name}
+                  {' · '}
+                  {formatSize(f.blob.size)}
                   {' · '}
                   {t({ bn: 'পাতা ', en: 'Pages ' })}
                   {f.pages.join(', ')}

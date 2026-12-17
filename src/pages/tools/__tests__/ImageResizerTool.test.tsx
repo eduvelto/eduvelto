@@ -89,4 +89,25 @@ describe('ImageResizerTool rendered HTML', () => {
     expect(html).toContain('Passport photo (600×600)');
     expect(html).not.toContain('ছবির আকার বদলান');
   });
+
+  // Depth batch 3: percentage mode + output format/quality controls.
+  it('shows percentage mode and format/quality controls in Bangla', async () => {
+    const html = await renderTool();
+    expect(html).toContain('পিক্সেল দিয়ে');
+    expect(html).toContain('শতাংশ দিয়ে');
+    expect(html).toContain('আউটপুট ফরম্যাট');
+    expect(html).toContain('id="img-resize-format"');
+    expect(html).toContain('id="img-resize-quality"');
+    expect(html).toContain('WebP');
+    // Pixel inputs are text (Bangla digits), not number inputs.
+    expect(html).not.toContain('type="number"');
+  });
+
+  it('shows percentage mode and format controls in English', async () => {
+    const html = await renderTool('en');
+    expect(html).toContain('By pixels');
+    expect(html).toContain('By percentage');
+    expect(html).toContain('Output format');
+    expect(html).toContain('Quality');
+  });
 });
