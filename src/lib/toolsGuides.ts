@@ -23831,7 +23831,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ট্যাংকের গভীরতা ফুটে বসিয়ে প্রয়োজনীয় আয়তন ও সাজানো দৈর্ঘ্য-প্রস্থ-গভীরতা দেখুন।`,
       ],
       formula: `সূত্র: আয়তন (লিটার) = ব্যবহারকারী × মাথাপিছু বর্জ্য পানি × ধারণের দিন × (১ + বাড়তি শতাংশ ÷ ১০০)। ঘনফুট পেতে লিটারকে ২৮.৩১৬৮৪৬৫৯২ দিয়ে ভাগ করা হয়। সাজানো মাপে আপনার দেওয়া গভীরতায় দৈর্ঘ্য প্রস্থের দ্বিগুণ ধরা হয়, অর্থাৎ ২ × প্রস্থ² = আয়তন ÷ গভীরতা।`,
-      example: `উদাহরণ: ১০ জন ব্যবহারকারী, মাথাপিছু দিনে ১০০ লিটার, ধারণ ২ দিন ও কাদার বাড়তি ২৫% হলে আয়তন = ১০ × ১০০ × ২ × ১.২৫ = ২,৫০০ লিটার, অর্থাৎ প্রায় ৮৮.২৯ ঘনফুট। গভীরতা ৫ ফুট ধরলে সাজানো মাপ প্রায় ৫.৯৪ × ২.৯৭ × ৫ ফুট।`,
+      example: `উদাহরণ: ১০ জন ব্যবহারকারী, মাথাপিছু দিনে ১০০ লিটার, ধারণ ২ দিন ও কাদার বাড়তি ২৫% হলে আয়তন = ১০ × ১০০ × ২ × ১.২৫ = ২,৫০০ লিটার, অর্থাৎ প্রায় ৮৮.২৯ ঘনফুট। গভীরতা ৫ ফুট ধরলে সাজানো মাপ প্রায় ৫.৯৫ × ২.৯৮ × ৫ ফুট (দৈর্ঘ্য-প্রস্থ ওপরের দিকে পূর্ণ করা, যাতে আয়তন কম না হয়)।`,
       faq: [
         { q: `মাথাপিছু পানির মানটি কি সরকারি নিয়ম?`, a: `না, এটি শুধু শুরুর অনুমান। আপনার বাড়িতে পানি ব্যবহার বেশি বা কম হলে মান বদলে নিন, আর স্থানীয় নিয়মে কোনো মান থাকলে সেটিই অনুসরণ করুন।` },
         { q: `সাজানো মাপ দিয়েই কি ট্যাংক বানানো যাবে?`, a: `না, এটি শুধু আয়তনের ধারণা। মাটির ধরন, ভূগর্ভস্থ পানির স্তর ও কুয়া থেকে দূরত্ব অনুযায়ী আসল নকশা বদলায় — প্রকৌশলীর পরামর্শ নিন।` },
@@ -23849,7 +23849,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the tank depth in feet, then read the required volume and the suggested length, width and depth.`,
       ],
       formula: `Formula: volume (litres) = users × wastewater per person × retention days × (1 + extra percentage ÷ 100). Cubic feet come from dividing litres by 28.316846592. The suggested size assumes, at your depth, a length twice the width, so 2 × width² = volume ÷ depth.`,
-      example: `Example: 10 users, 100 litres per person per day, 2 retention days and a 25% sludge allowance gives 10 × 100 × 2 × 1.25 = 2,500 litres, about 88.29 cubic feet. At 5 feet deep, the suggested size is about 5.94 × 2.97 × 5 feet.`,
+      example: `Example: 10 users, 100 litres per person per day, 2 retention days and a 25% sludge allowance gives 10 × 100 × 2 × 1.25 = 2,500 litres, about 88.29 cubic feet. At 5 feet deep, the suggested size is about 5.95 × 2.98 × 5 feet (length and width rounded up so the volume is never short).`,
       faq: [
         { q: `Is the per-person figure an official rule?`, a: `No, it is only a starting assumption. Change it if your home uses more or less water, and follow any figure in your local rules where one exists.` },
         { q: `Can I build the tank to the suggested size?`, a: `No, it is a volume estimate only. Soil type, groundwater level and distance from wells change the real design — take an engineer's advice.` },

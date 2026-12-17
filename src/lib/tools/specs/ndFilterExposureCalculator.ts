@@ -8,6 +8,15 @@
 // the exact seconds are shown in a tile as well.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 // Nominal standard shutter scale, fastest to slowest. `seconds` is
 // the nominal value of the marking (1/60 = 1/60 s, 15 = 15 s).
 const STANDARD_SPEEDS: { key: string; label: string; seconds: number }[] = [
@@ -34,18 +43,31 @@ const STANDARD_SPEEDS: { key: string; label: string; seconds: number }[] = [
 ];
 
 function fmt(n: number, digits = 2): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const d =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.max(digits, Math.ceil(-Math.log10(a)) + 2))
+      : digits;
+  return n.toLocaleString('en-US', { maximumFractionDigits: d });
 }
 
 /** Human shutter label for an exact time in seconds. */
 export function formatShutterTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return '—';
-  if (seconds < 0.95) return `1/${Math.round(1 / seconds)}s`;
+  if (seconds <= 0.5) return `1/${Math.round(1 / seconds)}s`;
   if (seconds < 60) return `${fmt(seconds)}s`;
-  const minutes = Math.floor(seconds / 60);
-  const rest = seconds - minutes * 60;
+  // Round the leftover seconds first and carry 60s into the minutes,
+  // so 119.6s reads "2 min", never "1 min 60s" (depth23B).
+  let minutes = Math.floor(seconds / 60);
+  let rest = Math.round(seconds - minutes * 60);
+  if (rest === 60) {
+    minutes += 1;
+    rest = 0;
+  }
   if (minutes < 60) {
-    return rest < 0.5 ? `${minutes} min` : `${minutes} min ${fmt(rest, 0)}s`;
+    return rest === 0 ? `${minutes} min` : `${minutes} min ${rest}s`;
   }
   const hours = Math.floor(minutes / 60);
   const restMin = minutes - hours * 60;
@@ -127,8 +149,8 @@ export const ndFilterExposureCalculatorSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const baseSpeed = String(inputs.baseSpeed ?? '');
-    const customSeconds = Number(inputs.customSeconds);
-    const stops = Number(inputs.stops);
+    const customSeconds = num(inputs.customSeconds);
+    const stops = num(inputs.stops);
     if (!Number.isInteger(stops) || stops < 1 || stops > 16) {
       return {
         ok: false,
