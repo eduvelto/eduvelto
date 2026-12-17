@@ -53,8 +53,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `বিএমআই ক্যালকুলেটর`,
       intro: `বিএমআই ক্যালকুলেটর আপনার ওজন ও উচ্চতা দিয়ে শরীরের ভর সূচক (BMI) হিসাব করে। এটি দেখায় আপনার ওজন আপনার উচ্চতার তুলনায় কম, স্বাভাবিক, বেশি, নাকি স্থূলতার পর্যায়ে আছে। ফলাফল WHO শ্রেণিবিভাগ অনুযায়ী দেওয়া হয়। এই টুলটি ছাত্র, অভিভাবক ও স্বাস্থ্য সচেতন যে কারও জন্য সহজে ব্যবহারযোগ্য।`,
       howTo: [
-        `ওজনের ঘরে আপনার ওজন কেজিতে লিখুন।`,
-        `উচ্চতা লিখুন — সেমি, ফুট-ইঞ্চি বা মিটার।`,
+        `ওজনের ঘরে আপনার ওজন কেজিতে লিখুন (সর্বোচ্চ ৫০০ কেজি; বাংলা সংখ্যা ০-৯ লেখা যাবে)।`,
+        `উচ্চতা লিখুন — সেমি, ফুট-ইঞ্চি বা মিটার (সর্বোচ্চ ২৫০ সেমি)।`,
         `চাইলে লক্ষ্য BMI-এর ঘরে একটি সংখ্যা লিখুন, তাহলে ওই BMI-তে পৌঁছাতে কত ওজন দরকার তা দেখাবে।`,
         `ফলাফলে আপনার BMI, WHO শ্রেণি ও স্বাস্থ্যকর ওজনের সীমা দেখুন।`,
       ],
@@ -70,8 +70,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `BMI Calculator`,
       intro: `The BMI Calculator works out your body mass index (BMI) from your weight and height. It shows whether your weight is underweight, normal, overweight or obese for your height, following the WHO classification. Students, parents and anyone watching their health can use it easily.`,
       howTo: [
-        `Enter your weight in kilograms.`,
-        `Enter your height — in centimetres, feet and inches, or metres.`,
+        `Enter your weight in kilograms (at most 500 kg; Bangla digits ০-৯ are accepted).`,
+        `Enter your height — in centimetres, feet and inches, or metres (at most 250 cm).`,
         `Optionally, enter a target BMI to see the weight you would need for it.`,
         `Read your BMI, WHO category and healthy weight range.`,
       ],
@@ -201,12 +201,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `চক্রবৃদ্ধি সুদ ক্যালকুলেটর`,
       intro: `এই ক্যালকুলেটর দেখায় সঞ্চয় বা বিনিয়োগ চক্রবৃদ্ধি সুদে কীভাবে বাড়ে, যখন সুদের ওপরও সুদ পাওয়া যায়। দীর্ঘ সময়ে এই জমতে থাকা প্রভাব বড় পার্থক্য তৈরি করে।`,
       howTo: [
-        `শুরুর টাকা লিখুন।`,
+        `শুরুর টাকা লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে)। শুরুর টাকা বা মাসিক জমার অন্তত একটি ০-এর বেশি হতে হবে।`,
         `মাসিক জমা লিখুন (না থাকলে 0)।`,
         `বার্ষিক হার (%) ও মেয়াদ (বছর) লিখুন।`,
         `মেয়াদ শেষে মোট টাকা ও সুদ দেখুন।`,
       ],
-      formula: `FV = P × (1 + r)^n + C × ((1 + r)^n − 1) ÷ r, যেখানে P শুরুর টাকা, C মাসিক জমা, r মাসিক হার (বার্ষিক হার ÷ 12) ও n মাসের সংখ্যা।`,
+      formula: `FV = P × (1 + r)^n + C × ((1 + r)^n − 1) ÷ r, যেখানে P শুরুর টাকা, C মাসিক জমা, r মাসিক হার (বার্ষিক হার ÷ 12) ও n মাসের সংখ্যা। মাসিক জমা প্রতি মাসের শেষে দেওয়া ধরা হয়।`,
       example: `উদাহরণ: শুরুর টাকা 100,000, বার্ষিক হার 8%, মেয়াদ 10 বছর। বছরে একবার সুদ যোগ হলে মোট হয় প্রায় 215,892 টাকা; সরল সুদে হতো মাত্র 180,000 টাকা। মাসে মাসে সুদ যোগ হলে (টুলটি এভাবেই হিসাব করে) ফল প্রায় 221,964 টাকা।`,
       faq: [
         { q: `চক্রবৃদ্ধি সুদ আর সরল সুদের পার্থক্য কী?`, a: `সরল সুদে শুধু মূল টাকার ওপর সুদ পাওয়া যায়; চক্রবৃদ্ধিতে সুদের ওপরও সুদ ধরে, তাই টাকা দ্রুত বাড়ে।` },
@@ -218,12 +218,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Compound Interest Calculator`,
       intro: `This calculator shows how savings or an investment grows with compound interest, when the interest itself starts earning interest. Over long periods, this snowball effect makes a large difference.`,
       howTo: [
-        `Enter the starting amount.`,
+        `Enter the starting amount (Bangla digits ০-৯ are accepted). The starting amount or the monthly contribution must be above 0.`,
         `Enter the monthly contribution (0 if none).`,
         `Enter the annual rate (%) and the term in years.`,
         `Read the final amount and the interest earned.`,
       ],
-      formula: `FV = P × (1 + r)^n + C × ((1 + r)^n − 1) ÷ r, where P is the starting amount, C is the monthly contribution, r is the monthly rate (annual rate ÷ 12) and n is the number of months.`,
+      formula: `FV = P × (1 + r)^n + C × ((1 + r)^n − 1) ÷ r, where P is the starting amount, C is the monthly contribution, r is the monthly rate (annual rate ÷ 12) and n is the number of months. Monthly deposits are counted at the end of each month.`,
       example: `Example: a starting amount of 100,000 at 8% a year for 10 years. Added once a year, it grows to about 215,892; with simple interest it would reach only 180,000. Added monthly (as this tool calculates), the result is about 221,964.`,
       faq: [
         { q: `What is the difference from simple interest?`, a: `Simple interest pays only on the original amount; compound interest also earns interest on the interest, so money grows faster.` },
@@ -343,9 +343,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'electricity-bill-calculator': {
     bn:     {
       title: `বিদ্যুৎ বিল ক্যালকুলেটর`,
-      intro: `এই টুল দিয়ে মাসে ব্যবহৃত ইউনিট থেকে আনুমানিক বিল বের করতে পারবেন। আবাসিক গ্রাহকদের জন্য তৈরি; বাড়ির মালিক, ভাড়াটিয়া কিংবা বিদ্যুৎ খরচের হিসাব রাখতে চান—এমন যে কারও কাজে লাগবে। ফলাফল আনুমানিক, সরকারি বিলের বিকল্প নয়।`,
+      intro: `মাসে ব্যবহৃত ইউনিট থেকে আনুমানিক আবাসিক বিল বের করুন। ফলাফল আনুমানিক, সরকারি বিলের বিকল্প নয়।`,
       howTo: [
-        `"ব্যবহৃত ইউনিট (kWh)" ঘরে মাসের মোট ব্যবহার লিখুন।`,
+        `"ব্যবহৃত ইউনিট (kWh)" ঘরে মাসের মোট ব্যবহার লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে)।`,
         `"অনুমোদিত লোড (kW)" ঘরে মিটারের লোড লিখুন; সাধারণত এটি ১।`,
         `মিটার ভাড়া থাকলে তা লিখুন; না থাকলে ০ রাখুন।`,
         `প্রয়োজন হলে স্ল্যাবের হার, ডিমান্ড চার্জ ও ভ্যাট সর্বশেষ বিলের সঙ্গে মিলিয়ে বদলে নিন।`,
@@ -354,24 +354,24 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `২০০ ইউনিট, ১ kW লোড, মিটার ভাড়া ০: জ্বালানি চার্জ ৭৫ × ৫.২৬ + ১২৫ × ৮.৫০ = ৳১,৪৫৭। ডিমান্ড চার্জ ৳৪২। মোট ৳১,৪৯৯-এর ওপর ৫% ভ্যাট ৳৭৪.৯৫। মোট ৳১,৫৭৩.৯৫, প্রতি ইউনিটে গড়ে প্রায় ৳৭.৮৭।`,
       faq: [
         { q: `এই হিসাব কি আমার আসল বিলের সমান হবে?`, a: `না। এটি আনুমানিক হিসাব; হার বদলাতে পারে, আর মিটার ভাড়া বা ছাড় আপনার বিলে ভিন্ন হতে পারে। বিলের সঙ্গে মিলিয়ে নিন।` },
-        { q: `৫০ ইউনিটের কম ব্যবহার করলে কী হয়?`, a: `মোট ব্যবহার ৫০ ইউনিট বা তার কম হলে লাইফলাইন হার ৳৪.৬৩ প্রযোজ্য হয়।` },
+        { q: `৫০ ইউনিটের কম ব্যবহার করলে কী হয়?`, a: `৫০ ইউনিট বা কম হলে সব ইউনিটে লাইফলাইন হার ৳৪.৬৩। বেশি হলেই স্ল্যাব হার, তাই ৫১ ইউনিটে বিল এক লাফে বাড়ে।` },
         { q: `ডিমান্ড চার্জ কী?`, a: `অনুমোদিত লোডের জন্য প্রতি kW-তে মাসিক চার্জ; ডিফল্ট হার ৳৪২/kW।` },
       ],
     },
     en:     {
       title: `Electricity Bill Calculator`,
-      intro: `This tool estimates your monthly electricity bill from the units used. It is for residential customers — homeowners, tenants, or anyone tracking electricity spending. The result is an estimate, not your official bill.`,
+      intro: `Estimate your monthly residential electricity bill from the units used. The result is an estimate, not your official bill.`,
       howTo: [
-        `Enter your monthly usage in the "Units used (kWh)" field.`,
+        `Enter your monthly usage in the "Units used (kWh)" field (Bangla digits ০-৯ are accepted).`,
         `Enter your sanctioned load in the "Sanctioned load (kW)" field; usually 1.`,
         `Enter the meter rent, or leave it at 0.`,
         `Edit the slab rates, demand charge and VAT to match your latest bill.`,
       ],
-      formula: `Usage is split by slab: up to 50 units, the lifeline rate is ৳4.63; above that, 0–75 units cost ৳5.26, 76–200 units ৳8.50, 201–300 units ৳9.10, 301–400 units ৳9.62, 401–600 units ৳15.01, and above 600 units ৳17.35. A demand charge of ৳42/kW and any meter rent are added, then 5% VAT applies to the total. Rates are the default tariff as reported for June 2026.`,
+      formula: `Slabs: up to 50 units, lifeline ৳4.63; above that, 0–75 units ৳5.26, 76–200 ৳8.50, 201–300 ৳9.10, 301–400 ৳9.62, 401–600 ৳15.01, above 600 ৳17.35. Add demand charge ৳42/kW and meter rent, then 5% VAT. Default tariff as reported for June 2026.`,
       example: `200 units, 1 kW load, no meter rent: energy charge 75 × 5.26 + 125 × 8.50 = ৳1,457. Demand charge ৳42. VAT at 5% on ৳1,499 is ৳74.95. Total bill ৳1,573.95, about ৳7.87 per unit on average.`,
       faq: [
         { q: `Will this match my real bill exactly?`, a: `No. It is an estimate — rates change, and meter rent or rebates may differ. Check your latest bill.` },
-        { q: `What happens if I use 50 units or less?`, a: `At 50 units or less, the lifeline rate of ৳4.63 applies to all units.` },
+        { q: `What happens if I use 50 units or less?`, a: `At 50 units or less, the lifeline rate of ৳4.63 covers every unit. Above 50, slab rates apply, so the bill jumps at 51 units.` },
         { q: `What is the demand charge?`, a: `A monthly charge per kW of sanctioned load; the default is ৳42/kW.` },
       ],
     },
@@ -379,11 +379,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'zakat-calculator': {
     bn:     {
       title: `যাকাত ক্যালকুলেটর`,
-      intro: `যাকাত ইসলামের একটি ফরজ ইবাদত। এই টুল আপনার নগদ টাকা, সোনা, রুপা, ব্যবসার পণ্য ও ঋণের হিসাব থেকে মোট সম্পদ ও নিসাব বের করে যাকাতের পরিমাণ হিসাব করতে সাহায্য করে। এটি শুধু হিসাবের সহায়ক; ধর্মীয় সিদ্ধান্তের জন্য আলেমের পরামর্শ নিন।`,
+      intro: `নগদ টাকা, সোনা, রুপা, ব্যবসার পণ্য ও ঋণ থেকে মোট সম্পদ, নিসাব ও যাকাতের পরিমাণ হিসাব করুন। এটি হিসাবের সহায়ক মাত্র; ধর্মীয় সিদ্ধান্তে আলেমের পরামর্শ নিন।`,
       howTo: [
         `নগদ টাকা, সোনার পরিমাণ (গ্রাম) ও ব্যবসার পণ্যের মূল্য লিখুন।`,
         `রুপার পরিমাণ (গ্রাম) ও ঋণ বা দেনার পরিমাণ লিখুন।`,
-        `সোনা ও রুপার বর্তমান বাজারদর (প্রতি গ্রাম) নিজে বসান—এখানে কোনো দাম আগে থেকে দেওয়া নেই।`,
+        `দরকারি ধাতুর বর্তমান দাম (প্রতি গ্রাম) নিজে বসান; বাংলা সংখ্যা ০-৯ লেখা যাবে।`,
         `নিসাবের ভিত্তি বাছুন—সোনা (৮৫ গ্রাম) বা রুপা (৫৯৫ গ্রাম)—তারপর ফল দেখুন।`,
       ],
       formula: `মোট সম্পদ = নগদ টাকা + সোনার মূল্য + রুপার মূল্য + ব্যবসার পণ্য − ঋণ। নিসাব = ৮৫ গ্রাম সোনার দাম অথবা ৫৯৫ গ্রাম রুপার দাম। মোট সম্পদ নিসাবের সমান বা বেশি হলে যাকাত = মোট সম্পদের ২.৫%; নিসাবের নিচে হলে যাকাত দিতে হয় না।`,
@@ -396,11 +396,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en:     {
       title: `Zakat Calculator`,
-      intro: `Zakat is an obligatory act of worship in Islam. This tool works out the amount of zakat from your cash, gold, silver, business goods and debts. It is only a calculation aid; for religious decisions, consult a scholar.`,
+      intro: `Work out zakat from your cash, gold, silver, business goods and debts. A calculation aid only; for religious decisions, consult a scholar.`,
       howTo: [
         `Enter your cash, gold in grams, and business goods value.`,
         `Enter your silver in grams and any debts you owe.`,
-        `Enter the current gold and silver prices per gram yourself.`,
+        `Enter the current price per gram for the metal you need (Bangla digits ০-৯ accepted).`,
         `Choose the nisab basis — gold (85 g) or silver (595 g) — then view the result.`,
       ],
       formula: `Net wealth = cash + gold + silver + business goods − debts. Nisab = the price of 85 g of gold or 595 g of silver. At or above the nisab, zakat = 2.5% of net wealth; below it, no zakat is due.`,
@@ -4989,7 +4989,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `আসলের পরিমাণ (টাকা) লিখুন।`,
         `বার্ষিক সুদের হার (%) লিখুন।`,
-        `সময় লিখুন — বছর বা মাসে।`,
+        `সময় লিখুন — বছর এবং তার সঙ্গে ০–১১ মাস (বাংলা সংখ্যা ০-৯ লেখা যাবে)।`,
         `ফলাফলে সুদ, মোট পরিশোধ ও চক্রবৃদ্ধি সুদের সঙ্গে তুলনা দেখুন।`,
         `উল্টো হিসাবের জন্য লক্ষ্য সুদ লিখে হার বের করুন।`,
       ],
@@ -4997,7 +4997,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: আসল ১০,০০০ টাকা, হার ১০%, সময় ২ বছর হলে সরল সুদ = ১০,০০০ × ১০ × ২ ÷ ১০০ = ২,০০০ টাকা, মোট পরিশোধ ১২,০০০ টাকা। একই হিসাবে চক্রবৃদ্ধি সুদ হয় ২,১০০ টাকা।`,
       faq: [
         { q: `সরল ও চক্রবৃদ্ধি সুদের পার্থক্য কী?`, a: `সরল সুদে শুধু আসলের ওপর সুদ ধরা হয়। চক্রবৃদ্ধি সুদে সুদের ওপরও সুদ ধরা হয়, তাই মেয়াদ বাড়লে চক্রবৃদ্ধি সুদ বেশি হয়।` },
-        { q: `সময় কি মাসে লেখা যায়?`, a: `হ্যাঁ, সময় বছর বা মাসে লেখা যায়। মাস লিখলে তা বছরে বদলে হিসাব করা হয়।` },
+        { q: `সময় কি মাসে লেখা যায়?`, a: `হ্যাঁ — বছরের ঘরে পূর্ণ বছর আর মাসের ঘরে বাকি ০–১১ মাস লিখুন। যেমন ১ বছর ৬ মাস মানে ১.৫ বছর ধরে হিসাব হয়।` },
         { q: `ডিপিএস কি সরল সুদে হিসাব হয়?`, a: `না, ডিপিএস (মাসিক সঞ্চয়) আলাদা পদ্ধতিতে হিসাব হয়, কারণ প্রতি মাসে নতুন টাকা জমা হয়। ডিপিএসের জন্য ব্যাংকের হিসাব ব্যবহার করুন।` },
         { q: `হার কি বার্ষিক ধরা হয়?`, a: `হ্যাঁ, হার বার্ষিক শতাংশ হিসেবে ধরা হয়। মাসিক হার হলে তাকে ১২ দিয়ে গুণ করে বার্ষিক করুন।` },
       ],
@@ -5008,7 +5008,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the principal amount (taka).`,
         `Enter the annual interest rate (%).`,
-        `Enter the time — in years or months.`,
+        `Enter the time — years plus 0 to 11 months (Bangla digits ০-৯ are accepted).`,
         `See the interest, total payment and the compound-interest comparison.`,
         `For the reverse, enter a target interest to find the rate.`,
       ],
@@ -5016,7 +5016,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: principal ৳10,000, rate 10%, time 2 years gives simple interest = 10,000 × 10 × 2 ÷ 100 = ৳2,000, total payment ৳12,000. The same figures give compound interest of ৳2,100.`,
       faq: [
         { q: `What is the difference between simple and compound interest?`, a: `Simple interest is charged on the principal only. Compound interest charges interest on interest too, so it grows more over time.` },
-        { q: `Can time be entered in months?`, a: `Yes, time can be entered in years or months. Months are converted to years for the calculation.` },
+        { q: `Can time be entered in months?`, a: `Yes — put whole years in the years box and the remaining 0 to 11 months in the months box. For example, 1 year 6 months is calculated as 1.5 years.` },
         { q: `Is DPS calculated with simple interest?`, a: `No, DPS (monthly savings) uses a different method, because new money is added every month. Use the bank calculation for DPS.` },
         { q: `Is the rate annual?`, a: `Yes, the rate is an annual percentage. If you have a monthly rate, multiply it by 12 to get the annual rate.` },
       ],
@@ -5683,7 +5683,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'age-calculator': {
     bn: {
       title: `বয়স ক্যালকুলেটর`,
-      intro: `বয়স ক্যালকুলেটর জন্মতারিখ দিয়ে বয়স বের করে দেয় — বছর, মাস ও দিনে। চাইলে “কোন তারিখ পর্যন্ত” বদলে যেকোনো তারিখের বয়সও বের করা যায় (ডিফল্ট: আজ)। সঙ্গে মোট দিন, আনুমানিক মোট মাস ও মোট সপ্তাহও দেখানো হয়। জন্মতারিখ ভবিষ্যতের হতে পারবে না। সরকারি চাকরির বয়সসীমার হিসাবের জন্য সরকারি চাকরির বয়স ক্যালকুলেটর টুলটি দেখুন।`,
+      intro: `বয়স ক্যালকুলেটর জন্মতারিখ দিয়ে বয়স বের করে দেয় — বছর, মাস ও দিনে। চাইলে “কোন তারিখ পর্যন্ত” বদলে যেকোনো তারিখের বয়সও বের করা যায় (ডিফল্ট: আজ)। সঙ্গে মোট দিন, মোট পূর্ণ মাস ও মোট সপ্তাহও দেখানো হয়। জন্মতারিখ ভবিষ্যতের হতে পারবে না। সরকারি চাকরির বয়সসীমার হিসাবের জন্য সরকারি চাকরির বয়স ক্যালকুলেটর টুলটি দেখুন।`,
       howTo: [
         `জন্মতারিখ বাছুন।`,
         `চাইলে “কোন তারিখ পর্যন্ত” বদলান — না বদলালে আজকের তারিখ ধরা হয়।`,
@@ -5691,18 +5691,18 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মোট দিন, মোট মাস ও মোট সপ্তাহও দেখুন।`,
         `ফলাফল কপি করুন।`,
       ],
-      formula: `নিয়ম: বয়স = আজকের তারিখ − জন্মতারিখ — বছর, মাস ও দিন আলাদা করে হিসাব করা হয় (লিপ ইয়ারসহ)। মোট মাস আনুমানিক: মোট দিন ÷ ৩০.৪৪। মোট সপ্তাহ: মোট দিন ÷ ৭।`,
-      example: `উদাহরণ: জন্মতারিখ ২০০০-০১-০১ হলে ২০২৬-১১-২৭ তারিখে বয়স ২৬ বছর ১০ মাস ২৬ দিন — মোট ৯,৭৯১ দিন।`,
+      formula: `নিয়ম: বয়স = আজকের তারিখ − জন্মতারিখ — বছর, মাস ও দিন আলাদা করে হিসাব করা হয় (লিপ ইয়ারসহ)। মোট পূর্ণ মাস = বছর × ১২ + মাস। মোট সপ্তাহ: মোট দিন ÷ ৭।`,
+      example: `উদাহরণ: জন্মতারিখ ২০০০-০১-০১ হলে ২০২৬-১১-২৭ তারিখে বয়স ২৬ বছর ১০ মাস ২৬ দিন — মোট ৯,৮২৭ দিন, অর্থাৎ ৩২২ পূর্ণ মাস।`,
       faq: [
         { q: `লিপ ইয়ার কি ধরা হয়?`, a: `হ্যাঁ, হিসাব ক্যালেন্ডার অনুযায়ী করা হয় — লিপ ইয়ার (২৯ ফেব্রুয়ারি) ধরা হয়।` },
         { q: `ভবিষ্যতের জন্মতারিখ দিলে কী হয়?`, a: `ভুল বার্তা দেখানো হয় — জন্মতারিখ ভবিষ্যতের হতে পারবে না।` },
-        { q: `মোট মাস কেন আনুমানিক?`, a: `মাসের দৈর্ঘ্য ২৮–৩১ দিন হয়, তাই মোট দিনকে ৩০.৪৪ দিয়ে ভাগ করে আনুমানিক মোট মাস বের করা হয়।` },
+        { q: `মোট পূর্ণ মাস কীভাবে বের হয়?`, a: `পূর্ণ বছরকে ১২ দিয়ে গুণ করে তার সঙ্গে পূর্ণ মাস যোগ করা হয় — যেমন ২৬ বছর ১০ মাস = ৩২২ পূর্ণ মাস। বাকি দিনগুলো পূর্ণ মাস নয় বলে ধরা হয় না।` },
         { q: `সরকারি চাকরির বয়সসীমা কি এতে হিসাব হয়?`, a: `না, সরকারি চাকরির বয়সসীমার জন্য আলাদা টুল আছে — সরকারি চাকরির বয়স ক্যালকুলেটর দেখুন।` },
       ],
     },
     en: {
       title: `Age Calculator`,
-      intro: `The age calculator finds age from a date of birth — in years, months and days. The “age as of” date can be changed to find the age on any date (default: today). Total days, approximate total months and total weeks are also shown. The date of birth cannot be in the future. For government-job age limits, see the government job age calculator tool.`,
+      intro: `The age calculator finds age from a date of birth — in years, months and days. The “age as of” date can be changed to find the age on any date (default: today). Total days, total full months and total weeks are also shown. The date of birth cannot be in the future. For government-job age limits, see the government job age calculator tool.`,
       howTo: [
         `Pick the date of birth.`,
         `Optionally change the “age as of” date — today is used if left unchanged.`,
@@ -5710,12 +5710,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Also see total days, total months and total weeks.`,
         `Copy the result.`,
       ],
-      formula: `Rule: age = today − date of birth, worked out separately in years, months and days (including leap years). Approximate total months: total days ÷ 30.44. Total weeks: total days ÷ 7.`,
-      example: `Example: with a date of birth of 2000-01-01, the age on 2026-11-27 is 26 years 10 months 26 days — 9,791 days in total.`,
+      formula: `Rule: age = today − date of birth, worked out separately in years, months and days (including leap years). Total full months = years × 12 + months. Total weeks: total days ÷ 7.`,
+      example: `Example: with a date of birth of 2000-01-01, the age on 2026-11-27 is 26 years 10 months 26 days — 9,827 days in total, which is 322 full months.`,
       faq: [
         { q: `Are leap years counted?`, a: `Yes, the calculation follows the calendar — leap years (29 February) are counted.` },
         { q: `What if the date of birth is in the future?`, a: `An error message is shown — the date of birth cannot be in the future.` },
-        { q: `Why are total months approximate?`, a: `Months are 28–31 days long, so total months are estimated by dividing total days by 30.44.` },
+        { q: `How are total full months worked out?`, a: `Full years × 12 plus full months — for example 26 years 10 months = 322 full months. The remaining days do not make a full month, so they are not counted.` },
         { q: `Does this calculate government-job age limits?`, a: `No, there is a separate tool for that — see the government job age calculator.` },
       ],
     },
@@ -6879,11 +6879,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই ক্যালকুলেটর দোকানদার, বিক্রেতা ও ক্রেতাদের দাম দ্রুত যাচাই করতে সাহায্য করে। ছাড়, ভ্যাট ও লাভ তিনটি আলাদা প্রশ্নের উত্তর দেয়, আর এগুলো গুলিয়ে ফেললে টাকা নষ্ট হয়।`,
       howTo: [
         `ছাড়, ভ্যাট বা লাভ বেছে নিন।`,
-        `দাম লিখুন; লাভের জন্য খরচও লিখুন।`,
+        `দাম লিখুন; লাভের জন্য খরচও লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে)।`,
         `ছাড়ের শতাংশ, আপনার ভ্যাট হার বা বিক্রয়মূল্য লিখুন।`,
         `দিতে হবে কত, ভ্যাট কত, লাভ, মার্জিন ও মার্কআপ দেখুন।`,
       ],
-      formula: `দিতে হবে = নির্ধারিত দাম × (1 − ছাড়ের হার)। ভ্যাট ছাড়া দামে ভ্যাট = দাম × হার। ভ্যাটসহ দামে ভ্যাট = দাম × হার ÷ (100 + হার)। লাভ = বিক্রয়মূল্য − খরচ; মার্জিন = লাভ ÷ বিক্রয়মূল্য; মার্কআপ = লাভ ÷ খরচ।`,
+      formula: `দিতে হবে = নির্ধারিত দাম × (1 − ছাড়ের হার)। ভ্যাট ছাড়া দামে ভ্যাট = দাম × হার। ভ্যাটসহ দামে ভ্যাট = দাম × হার ÷ (100 + হার)। লাভ = বিক্রয়মূল্য − খরচ; মার্জিন = লাভ ÷ বিক্রয়মূল্য (বিক্রয়মূল্য ০ হলে মার্জিন হয় না); মার্কআপ = লাভ ÷ খরচ।`,
       example: `উদাহরণ: 2,000 টাকায় 25% ছাড় হলে দিতে হয় 1,500 টাকা, বাঁচে 500 টাকা। 800 টাকায় কিনে 1,000 টাকায় বিক্রি করলে লাভ 200 টাকা, মার্জিন 20% ও মার্কআপ 25%।`,
       faq: [
         { q: `দুটি ছাড় কি যোগ হয়?`, a: `না, 2,000 টাকায় 20% ছাড়ের পর 10% ছাড় দিলে হয় 1,440 টাকা, 1,400 টাকা নয়।` },
@@ -6897,11 +6897,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This calculator helps shopkeepers, sellers, and buyers check prices quickly. Discount, VAT, and profit answer different questions, and mixing them up loses money.`,
       howTo: [
         `Choose discount, VAT, or profit.`,
-        `Enter the price; for profit, enter the cost too.`,
+        `Enter the price; for profit, enter the cost too (Bangla digits ০-৯ are accepted).`,
         `Enter the discount percent, your VAT rate, or selling price.`,
         `Read the amount to pay, the VAT, or the profit, margin, and markup.`,
       ],
-      formula: `Price to pay = marked price × (1 − discount rate). VAT on a price excluding VAT = price × rate. VAT inside a price including VAT = price × rate ÷ (100 + rate). Profit = selling price − cost; margin = profit ÷ selling price; markup = profit ÷ cost.`,
+      formula: `Price to pay = marked price × (1 − discount rate). VAT on a price excluding VAT = price × rate. VAT inside a price including VAT = price × rate ÷ (100 + rate). Profit = selling price − cost; margin = profit ÷ selling price (undefined when the selling price is 0); markup = profit ÷ cost (undefined when the cost is 0).`,
       example: `Example: 25% off a price of 2,000 means you pay 1,500 and save 500. Buying at 800 and selling at 1,000 gives profit of 200, a margin of 20%, and a markup of 25%.`,
       faq: [
         { q: `Do two discounts simply add up?`, a: `No, 20% off then 10% off 2,000 gives 1,440, not 1,400.` },

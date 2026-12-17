@@ -10,15 +10,15 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculateElectricityBill, DEFAULT_TARIFF, type Tariff } from '../../lib/tools/electricityBill';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   inputStyle, labelStyle, gridStyle, cardStyle, resultStyle, headlineStyle,
   headlineLabelStyle, tileGridStyle, noteStyle, buttonRowStyle, ToolHero, CopyButton, Tile,
 } from './toolUiShared';
 
 function parseNum(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits (০-৯) and thousand separators are accepted.
+  return parseLocalizedNumber(raw);
 }
 
 function fmt(n: number): string {
@@ -30,9 +30,9 @@ export function ElectricityBillCalculatorTool() {
   const [units, setUnits] = useState('');
   const [loadKw, setLoadKw] = useState('1');
   // Editable rates, pre-filled with the June 2026 reported tariff.
-  const [rates, setRates] = useState<number[]>(() => [
-    DEFAULT_TARIFF.lifelineRate,
-    ...DEFAULT_TARIFF.slabs.map((s) => s.rate),
+  const [rates, setRates] = useState<string[]>(() => [
+    String(DEFAULT_TARIFF.lifelineRate),
+    ...DEFAULT_TARIFF.slabs.map((s) => String(s.rate)),
   ]);
   const [demandRate, setDemandRate] = useState(String(DEFAULT_TARIFF.demandChargePerKw));
   const [vatPct, setVatPct] = useState(String(DEFAULT_TARIFF.vatPercent));
@@ -44,18 +44,25 @@ export function ElectricityBillCalculatorTool() {
   const vatN = parseNum(vatPct);
   const rentN = parseNum(meterRent);
 
+  const rateValues = rates.map((r) => parseNum(r));
   const tariff: Tariff | null = useMemo(() => {
-    if (rates.some((r) => !Number.isFinite(r) || r < 0) || demandN === null || vatN === null || rentN === null) {
+    if (
+      rateValues.some((r) => r === null || r < 0) ||
+      demandN === null || demandN < 0 ||
+      vatN === null || vatN < 0 || vatN > 100 ||
+      rentN === null || rentN < 0
+    ) {
       return null;
     }
     return {
       ...DEFAULT_TARIFF,
-      lifelineRate: rates[0],
-      slabs: DEFAULT_TARIFF.slabs.map((s, i) => ({ ...s, rate: rates[i + 1] })),
+      lifelineRate: rateValues[0] as number,
+      slabs: DEFAULT_TARIFF.slabs.map((s, i) => ({ ...s, rate: rateValues[i + 1] as number })),
       demandChargePerKw: demandN,
       vatPercent: vatN,
       meterRent: rentN,
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rates, demandN, vatN, rentN]);
 
   const result = useMemo(() => {
@@ -73,7 +80,7 @@ export function ElectricityBillCalculatorTool() {
   }
 
   function resetRates(): void {
-    setRates([DEFAULT_TARIFF.lifelineRate, ...DEFAULT_TARIFF.slabs.map((s) => s.rate)]);
+    setRates([String(DEFAULT_TARIFF.lifelineRate), ...DEFAULT_TARIFF.slabs.map((s) => String(s.rate))]);
     setDemandRate(String(DEFAULT_TARIFF.demandChargePerKw));
     setVatPct(String(DEFAULT_TARIFF.vatPercent));
     setMeterRent('0');
@@ -86,7 +93,7 @@ export function ElectricityBillCalculatorTool() {
     { bn: '২০১–৩০০ ইউনিট', en: '201–300 units' },
     { bn: '৩০১–৪০০ ইউনিট', en: '301–400 units' },
     { bn: '৪০১–৬০০ ইউনিট', en: '401–600 units' },
-    { bn: '৬০০+ ইউনিট', en: '600+ units' },
+    { bn: '৬০১+ ইউনিট', en: '601+ units' },
   ];
 
   return (
@@ -105,19 +112,19 @@ export function ElectricityBillCalculatorTool() {
           <label style={labelStyle} htmlFor="bill-units">
             {t({ bn: 'ব্যবহৃত ইউনিট (kWh)', en: 'Units used (kWh)' })}
           </label>
-          <input id="bill-units" style={inputStyle} type="number" min="0" step="1" inputMode="decimal" value={units} onChange={(e) => setUnits(e.target.value)} placeholder="200" />
+          <input id="bill-units" style={inputStyle} type="text" min="0" step="1" inputMode="decimal" value={units} onChange={(e) => setUnits(e.target.value)} placeholder="200" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="bill-load">
             {t({ bn: 'অনুমোদিত লোড (kW)', en: 'Sanctioned load (kW)' })}
           </label>
-          <input id="bill-load" style={inputStyle} type="number" min="0" step="0.5" inputMode="decimal" value={loadKw} onChange={(e) => setLoadKw(e.target.value)} placeholder="1" />
+          <input id="bill-load" style={inputStyle} type="text" min="0" step="0.5" inputMode="decimal" value={loadKw} onChange={(e) => setLoadKw(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="bill-rent">
             {t({ bn: 'মিটার ভাড়া (৳/মাস)', en: 'Meter rent (৳/month)' })}
           </label>
-          <input id="bill-rent" style={inputStyle} type="number" min="0" step="1" inputMode="decimal" value={meterRent} onChange={(e) => setMeterRent(e.target.value)} placeholder="0" />
+          <input id="bill-rent" style={inputStyle} type="text" min="0" step="1" inputMode="decimal" value={meterRent} onChange={(e) => setMeterRent(e.target.value)} placeholder="0" />
         </div>
       </div>
       <div style={buttonRowStyle}>
@@ -138,14 +145,14 @@ export function ElectricityBillCalculatorTool() {
               <input
                 id={`bill-rate-${i}`}
                 style={inputStyle}
-                type="number"
+                type="text"
                 min="0"
                 step="0.01"
                 inputMode="decimal"
                 value={rates[i]}
                 onChange={(e) => {
-                  const v = Number(e.target.value);
-                  setRates((prev) => prev.map((r, j) => (j === i ? (Number.isFinite(v) ? v : 0) : r)));
+                  const v = e.target.value;
+                  setRates((prev) => prev.map((r, j) => (j === i ? v : r)));
                 }}
               />
             </div>
@@ -154,13 +161,13 @@ export function ElectricityBillCalculatorTool() {
             <label style={labelStyle} htmlFor="bill-demand">
               {t({ bn: 'ডিমান্ড চার্জ (৳/kW)', en: 'Demand charge (৳/kW)' })}
             </label>
-            <input id="bill-demand" style={inputStyle} type="number" min="0" step="1" value={demandRate} onChange={(e) => setDemandRate(e.target.value)} />
+            <input id="bill-demand" style={inputStyle} type="text" min="0" step="1" inputMode="decimal" value={demandRate} onChange={(e) => setDemandRate(e.target.value)} />
           </div>
           <div>
             <label style={labelStyle} htmlFor="bill-vat">
               {t({ bn: 'ভ্যাট (%)', en: 'VAT (%)' })}
             </label>
-            <input id="bill-vat" style={inputStyle} type="number" min="0" step="0.5" value={vatPct} onChange={(e) => setVatPct(e.target.value)} />
+            <input id="bill-vat" style={inputStyle} type="text" min="0" step="0.5" inputMode="decimal" value={vatPct} onChange={(e) => setVatPct(e.target.value)} />
           </div>
         </div>
         <div style={buttonRowStyle}>
@@ -176,8 +183,8 @@ export function ElectricityBillCalculatorTool() {
           <div style={buttonRowStyle}>
             <CopyButton
               text={t({
-                bn: `${result.units} ইউনিটের আনুমানিক বিদ্যুৎ বিল ৳${fmt(result.total)} (জ্বালানি চার্জ ৳${fmt(result.energyCharge)}, ডিমান্ড চার্জ ৳${fmt(result.demandCharge)}, ভ্যাট ৳${fmt(result.vat)})।`,
-                en: `Approximate electricity bill for ${result.units} units: ৳${fmt(result.total)} (energy ৳${fmt(result.energyCharge)}, demand ৳${fmt(result.demandCharge)}, VAT ৳${fmt(result.vat)}).`,
+                bn: `${result.units} ইউনিটের আনুমানিক বিদ্যুৎ বিল ৳${fmt(result.total)} (জ্বালানি চার্জ ৳${fmt(result.energyCharge)}${result.lifelineApplied ? ', লাইফলাইন হার' : ''}, ডিমান্ড চার্জ ৳${fmt(result.demandCharge)}, মিটার ভাড়া ৳${fmt(result.meterRent)}, ভ্যাট ৳${fmt(result.vat)})। এটি আনুমানিক হিসাব, সরকারি বিল নয়।`,
+                en: `Approximate electricity bill for ${result.units} units: ৳${fmt(result.total)} (energy ৳${fmt(result.energyCharge)}${result.lifelineApplied ? ', lifeline rate' : ''}, demand ৳${fmt(result.demandCharge)}, meter rent ৳${fmt(result.meterRent)}, VAT ৳${fmt(result.vat)}). Estimate only, not the official bill.`,
               })}
               labelBn="হিসাব কপি করুন"
               labelEn="Copy estimate"
@@ -189,6 +196,12 @@ export function ElectricityBillCalculatorTool() {
             <Tile label={t({ bn: 'ভ্যাট', en: 'VAT' })} value={`৳${fmt(result.vat)}`} />
             <Tile label={t({ bn: 'গড় খরচ / ইউনিট', en: 'Average per unit' })} value={`৳${fmt(result.averagePerUnit)}`} />
           </div>
+          <p style={{ margin: '12px 0 0', fontSize: 15 }}>
+            {t({
+              bn: `হিসাব: জ্বালানি ৳${fmt(result.energyCharge)} + ডিমান্ড ৳${fmt(result.demandCharge)} + মিটার ভাড়া ৳${fmt(result.meterRent)} = ৳${fmt(result.energyCharge + result.demandCharge + result.meterRent)}; এর ওপর ভ্যাট ৳${fmt(result.vat)} যোগ হয়ে মোট ৳${fmt(result.total)}।${result.lifelineApplied ? ' মোট ব্যবহার ৫০ ইউনিট বা কম বলে সব ইউনিটে লাইফলাইন হার ধরা হয়েছে; ৫০-এর বেশি হলেই স্ল্যাব হার প্রযোজ্য হয়।' : ''}`,
+              en: `Working: energy ৳${fmt(result.energyCharge)} + demand ৳${fmt(result.demandCharge)} + meter rent ৳${fmt(result.meterRent)} = ৳${fmt(result.energyCharge + result.demandCharge + result.meterRent)}; plus VAT ৳${fmt(result.vat)} gives ৳${fmt(result.total)}.${result.lifelineApplied ? ' Total use is 50 units or less, so the lifeline rate covers every unit; above 50 the slab rates apply instead.' : ''}`,
+            })}
+          </p>
           <ul style={{ margin: '12px 0 0', paddingLeft: 20, fontSize: 15, lineHeight: 1.7 }}>
             {result.breakdown.map((row) => (
               <li key={row.labelEn}>
@@ -203,9 +216,9 @@ export function ElectricityBillCalculatorTool() {
             })}
           </p>
         </div>
-      ) : unitsN === null && units !== '' ? (
+      ) : units.trim() !== '' ? (
         <p style={{ marginTop: 14, color: '#b3261e', fontSize: 14 }} role="alert">
-          {t({ bn: 'সঠিক সংখ্যা দিন।', en: 'Enter valid numbers.' })}
+          {t({ bn: 'সঠিক মান দিন — ইউনিট, লোড, হার, ডিমান্ড চার্জ ও মিটার ভাড়া ঋণাত্মক হতে পারবে না, ভ্যাট ০–১০০%-এর মধ্যে হতে হবে, আর কোনো ঘর খালি রাখা যাবে না। বাংলা সংখ্যা (০-৯) লেখা যাবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।', en: 'Enter valid values — units, load, rates, demand charge and meter rent cannot be negative, VAT must be between 0 and 100%, and no field can be left empty. Bangla digits (০-৯) are accepted. This message also appears when the result is too large to show exactly.' })}
         </p>
       ) : null}
     </section>

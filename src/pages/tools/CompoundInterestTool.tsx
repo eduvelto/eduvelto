@@ -67,7 +67,9 @@ export function CompoundInterestTool() {
     ) ||
     (yearsV !== null && (yearsV < 1 / 12 || yearsV > 100)) ||
     (rateV !== null && rateV > 100);
-  const ready = !invalid && principalV !== null && rateV !== null && yearsV !== null && yearsV > 0;
+  // Principal and monthly both 0 used to render a full table of zeros.
+  const nothingInvested = (principalV ?? 0) === 0 && (monthlyV ?? 0) === 0;
+  const ready = !invalid && !nothingInvested && principalV !== null && rateV !== null && yearsV !== null && yearsV > 0;
 
   const result = useMemo(() => {
     if (!ready) return null;
@@ -109,8 +111,8 @@ export function CompoundInterestTool() {
 
   const summary = result
     ? t({
-        bn: `চক্রবৃদ্ধি সুদ (আনুমানিক): শুরুর টাকা ৳${fmtMoney(principalV as number)}, মাসে ৳${fmtMoney(monthlyV ?? 0)} করে, হার ${rateV}%, ${yearsV} বছর পর মোট হবে ৳${fmtMoney(result.futureValue)}। মোট জমা ৳${fmtMoney(result.totalContributed)}, সুদ/মুনাফা ৳${fmtMoney(result.interestEarned)}।`,
-        en: `Compound interest (estimate): starting ৳${fmtMoney(principalV as number)}, ৳${fmtMoney(monthlyV ?? 0)}/month, rate ${rateV}%, after ${yearsV} years the total is ৳${fmtMoney(result.futureValue)}. Total paid in ৳${fmtMoney(result.totalContributed)}, interest earned ৳${fmtMoney(result.interestEarned)}.`,
+        bn: `চক্রবৃদ্ধি সুদ (আনুমানিক): শুরুর টাকা ৳${fmtMoney(principalV as number)}, মাসে ৳${fmtMoney(monthlyV ?? 0)} করে (প্রতি মাসের শেষে জমা ধরা হয়েছে), হার ${rateV}%, ${result.months} মাস পর মোট হবে ৳${fmtMoney(result.futureValue)}। মোট জমা ৳${fmtMoney(result.totalContributed)}, সুদ/মুনাফা ৳${fmtMoney(result.interestEarned)}।`,
+        en: `Compound interest (estimate): starting ৳${fmtMoney(principalV as number)}, ৳${fmtMoney(monthlyV ?? 0)}/month (deposits at the end of each month), rate ${rateV}%, after ${result.months} months the total is ৳${fmtMoney(result.futureValue)}. Total paid in ৳${fmtMoney(result.totalContributed)}, interest earned ৳${fmtMoney(result.interestEarned)}.`,
       })
     : null;
 
@@ -133,7 +135,7 @@ export function CompoundInterestTool() {
           <input
             id="compound-principal"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -149,7 +151,7 @@ export function CompoundInterestTool() {
           <input
             id="compound-monthly"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -165,7 +167,7 @@ export function CompoundInterestTool() {
           <input
             id="compound-rate"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -180,7 +182,7 @@ export function CompoundInterestTool() {
           <input
             id="compound-years"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.5"
             inputMode="decimal"
@@ -215,7 +217,7 @@ export function CompoundInterestTool() {
           <input
             id="compound-target"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -320,9 +322,9 @@ export function CompoundInterestTool() {
           </p>
           <SummaryDownload filename="compound-interest-summary.txt" text={summary} durationSeconds={15} />
         </div>
-      ) : invalid || (ready && !result) ? (
+      ) : invalid || (ready && !result) || (principalV !== null && nothingInvested) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, বার্ষিক হার সর্বোচ্চ ১০০%, মেয়াদ কমপক্ষে ১ মাস ও সর্বোচ্চ ১০০ বছর হতে হবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।', en: 'Enter valid values — no value can be negative, the annual rate can be at most 100%, and the term must be at least 1 month and at most 100 years. This message also appears when the result is too large to show exactly.' })}
+          {t({ bn: 'সঠিক মান দিন — শুরুর টাকা বা মাসিক জমার অন্তত একটি ০-এর বেশি হতে হবে, কোনো মান ঋণাত্মক হতে পারবে না, বার্ষিক হার সর্বোচ্চ ১০০%, মেয়াদ কমপক্ষে ১ মাস ও সর্বোচ্চ ১০০ বছর হতে হবে। বাংলা সংখ্যা (০-৯) লেখা যাবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।', en: 'Enter valid values — the starting amount or the monthly contribution must be above 0, no value can be negative, the annual rate can be at most 100%, and the term must be at least 1 month and at most 100 years. Bangla digits (০-৯) are accepted. This message also appears when the result is too large to show exactly.' })}
         </p>
       ) : null}
     </section>

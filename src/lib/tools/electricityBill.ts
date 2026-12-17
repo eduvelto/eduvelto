@@ -163,6 +163,9 @@ export function calculateElectricityBill(
   const subtotal = round2(energyCharge + demandCharge + meterRent);
   const vat = round2((subtotal * tariff.vatPercent) / 100);
   const total = round2(subtotal + vat);
+  if (![energyCharge, demandCharge, subtotal, vat, total].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     units,
     breakdown,

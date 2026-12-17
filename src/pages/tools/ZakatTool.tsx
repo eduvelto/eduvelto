@@ -14,6 +14,8 @@ import {
   ZAKAT_NISAB_SILVER_GRAMS,
   type NisabBasis,
 } from '../../lib/tools/zakat';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { CopyButton, ShareButton, WorkedSteps, ButtonRow } from './toolUi';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -65,11 +67,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-/** Empty means "not entered yet"; a non-empty value must parse to a number. */
+/** Empty means "not entered yet". Bangla digits (০-৯) and thousand
+ *  separators are accepted. */
 function parseAmount(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(raw);
 }
 
 function fmtMoney(n: number): string {
@@ -102,8 +103,15 @@ export function ZakatTool() {
         raw.trim() !== '' &&
         [cashV, goldGramsV, silverGramsV, businessV, debtsV][i] === null,
     );
+  // A price is needed only for metal owned or for the nisab basis:
+  // cash-only wealth on the gold basis needs no silver price.
+  const goldPriceNeeded = (goldGramsV ?? 0) > 0 || nisabBasis === 'gold';
+  const silverPriceNeeded = (silverGramsV ?? 0) > 0 || nisabBasis === 'silver';
   const pricesReady =
-    goldPriceV !== null && goldPriceV > 0 && silverPriceV !== null && silverPriceV > 0;
+    (!goldPriceNeeded || (goldPriceV !== null && goldPriceV > 0)) &&
+    (!silverPriceNeeded || (silverPriceV !== null && silverPriceV > 0)) &&
+    (goldPriceV === null || goldPriceV >= 0) &&
+    (silverPriceV === null || silverPriceV >= 0);
   const anyFilled =
     [cash, goldGrams, goldPrice, silverGrams, silverPrice, business, debts].some(
       (raw) => raw.trim() !== '',
@@ -118,8 +126,8 @@ export function ZakatTool() {
         silverGrams: silverGramsV ?? 0,
         businessGoodsValue: businessV ?? 0,
         debts: debtsV ?? 0,
-        goldPricePerGram: goldPriceV as number,
-        silverPricePerGram: silverPriceV as number,
+        goldPricePerGram: goldPriceV ?? 0,
+        silverPricePerGram: silverPriceV ?? 0,
         nisabBasis,
       });
     } catch {
@@ -147,7 +155,7 @@ export function ZakatTool() {
           <input
             id="zakat-cash"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             inputMode="decimal"
             value={cash}
@@ -161,7 +169,7 @@ export function ZakatTool() {
           <input
             id="zakat-gold-grams"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -176,7 +184,7 @@ export function ZakatTool() {
           <input
             id="zakat-gold-price"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -191,7 +199,7 @@ export function ZakatTool() {
           <input
             id="zakat-silver-grams"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -206,7 +214,7 @@ export function ZakatTool() {
           <input
             id="zakat-silver-price"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -221,7 +229,7 @@ export function ZakatTool() {
           <input
             id="zakat-business"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             inputMode="decimal"
             value={business}
@@ -235,7 +243,7 @@ export function ZakatTool() {
           <input
             id="zakat-debts"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             inputMode="decimal"
             value={debts}
@@ -260,6 +268,24 @@ export function ZakatTool() {
             </option>
           </select>
         </div>
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+        <button
+          type="button"
+          className="ev-btn-outline"
+          onClick={() => {
+            setCash('100000');
+            setGoldGrams('10');
+            setGoldPrice('8000');
+            setSilverGrams('100');
+            setSilverPrice('120');
+            setBusiness('50000');
+            setDebts('20000');
+            setNisabBasis('silver');
+          }}
+        >
+          {t({ bn: 'উদাহরণ বসান (দামগুলো উদাহরণ মান — বর্তমান দাম নিজে বসান)', en: 'Load example (prices are example values — enter current prices yourself)' })}
+        </button>
       </div>
       {result ? (
         <div style={resultStyle} role="status">
@@ -287,12 +313,62 @@ export function ZakatTool() {
               })}
             </p>
           ) : null}
+          {!result.due && result.shortfall > 0 ? (
+            <p style={{ margin: '0 0 6px', fontSize: 15 }}>
+              {t({
+                bn: `নিসাবে পৌঁছাতে আরও ${fmtMoney(result.shortfall)} সম্পদ লাগবে।`,
+                en: `Another ${fmtMoney(result.shortfall)} of wealth would reach the nisab.`,
+              })}
+            </p>
+          ) : null}
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: নিসাব = ${nisabBasis === 'gold' ? `${ZAKAT_NISAB_GOLD_GRAMS} গ্রাম সোনার দাম` : `${ZAKAT_NISAB_SILVER_GRAMS} গ্রাম রুপার দাম`}; মোট সম্পদ নিসাবের সমান বা বেশি হলে যাকাত = মোট সম্পদের ২.৫%।`,
-              en: `Formula: nisab = price of ${nisabBasis === 'gold' ? `${ZAKAT_NISAB_GOLD_GRAMS} g of gold` : `${ZAKAT_NISAB_SILVER_GRAMS} g of silver`}; when net wealth reaches the nisab, zakat = 2.5% of net wealth.`,
+              bn: `সূত্র: নিসাব = ${nisabBasis === 'gold' ? `${ZAKAT_NISAB_GOLD_GRAMS} গ্রাম সোনার দাম` : `${ZAKAT_NISAB_SILVER_GRAMS} গ্রাম রুপার দাম`}; মোট সম্পদ নিসাবের সমান বা বেশি হলে যাকাত = মোট সম্পদের ২.৫%। এটি শুধু হিসাবের সহায়ক — কোন সম্পদে যাকাত হবে সে সিদ্ধান্তের জন্য আলেমের পরামর্শ নিন।`,
+              en: `Formula: nisab = price of ${nisabBasis === 'gold' ? `${ZAKAT_NISAB_GOLD_GRAMS} g of gold` : `${ZAKAT_NISAB_SILVER_GRAMS} g of silver`}; when net wealth reaches the nisab, zakat = 2.5% of net wealth. This is a calculation aid only — consult a scholar on which assets are zakatable.`,
             })}
           </p>
+          <WorkedSteps
+            stepsBn={[
+              `সোনার মূল্য = ${fmtMoney(goldGramsV ?? 0)} গ্রাম × ${fmtMoney(goldPriceV ?? 0)} = ${fmtMoney(result.goldValue)}।`,
+              `রুপার মূল্য = ${fmtMoney(silverGramsV ?? 0)} গ্রাম × ${fmtMoney(silverPriceV ?? 0)} = ${fmtMoney(result.silverValue)}।`,
+              `মোট সম্পদ = নগদ ${fmtMoney(cashV ?? 0)} + সোনা ${fmtMoney(result.goldValue)} + রুপা ${fmtMoney(result.silverValue)} + ব্যবসার পণ্য ${fmtMoney(businessV ?? 0)} − ঋণ ${fmtMoney(debtsV ?? 0)} = ${fmtMoney(result.netWealth)}।`,
+              result.due
+                ? `মোট সম্পদ ${fmtMoney(result.netWealth)} ≥ নিসাব ${fmtMoney(result.nisab)}, তাই যাকাত = ${fmtMoney(result.netWealth)} × ২.৫% = ${fmtMoney(result.zakat)}।`
+                : `মোট সম্পদ ${fmtMoney(result.netWealth)} < নিসাব ${fmtMoney(result.nisab)}, তাই এই হিসাবে যাকাত দিতে হবে না।`,
+            ]}
+            stepsEn={[
+              `Gold value = ${fmtMoney(goldGramsV ?? 0)} g × ${fmtMoney(goldPriceV ?? 0)} = ${fmtMoney(result.goldValue)}.`,
+              `Silver value = ${fmtMoney(silverGramsV ?? 0)} g × ${fmtMoney(silverPriceV ?? 0)} = ${fmtMoney(result.silverValue)}.`,
+              `Net wealth = cash ${fmtMoney(cashV ?? 0)} + gold ${fmtMoney(result.goldValue)} + silver ${fmtMoney(result.silverValue)} + business goods ${fmtMoney(businessV ?? 0)} − debts ${fmtMoney(debtsV ?? 0)} = ${fmtMoney(result.netWealth)}.`,
+              result.due
+                ? `Net wealth ${fmtMoney(result.netWealth)} ≥ nisab ${fmtMoney(result.nisab)}, so zakat = ${fmtMoney(result.netWealth)} × 2.5% = ${fmtMoney(result.zakat)}.`
+                : `Net wealth ${fmtMoney(result.netWealth)} < nisab ${fmtMoney(result.nisab)}, so no zakat is due on these figures.`,
+            ]}
+          />
+          <ButtonRow>
+            <CopyButton
+              text={t({
+                bn: result.due
+                  ? `যাকাত: ${fmtMoney(result.zakat)} (মোট সম্পদ ${fmtMoney(result.netWealth)}, নিসাব ${fmtMoney(result.nisab)}, ভিত্তি: ${nisabBasis === 'gold' ? 'সোনা ৮৫ গ্রাম' : 'রুপা ৫৯৫ গ্রাম'})।`
+                  : `এই হিসাবে যাকাত দিতে হবে না (মোট সম্পদ ${fmtMoney(result.netWealth)}, নিসাব ${fmtMoney(result.nisab)})।`,
+                en: result.due
+                  ? `Zakat due: ${fmtMoney(result.zakat)} (net wealth ${fmtMoney(result.netWealth)}, nisab ${fmtMoney(result.nisab)}, basis: ${nisabBasis === 'gold' ? '85 g gold' : '595 g silver'}).`
+                  : `No zakat due on these figures (net wealth ${fmtMoney(result.netWealth)}, nisab ${fmtMoney(result.nisab)}).`,
+              })}
+              labelBn="ফলাফল কপি করুন"
+              labelEn="Copy result"
+            />
+            <ShareButton
+              text={t({
+                bn: result.due
+                  ? `যাকাত: ${fmtMoney(result.zakat)} (মোট সম্পদ ${fmtMoney(result.netWealth)}, নিসাব ${fmtMoney(result.nisab)})।`
+                  : `এই হিসাবে যাকাত দিতে হবে না (মোট সম্পদ ${fmtMoney(result.netWealth)}, নিসাব ${fmtMoney(result.nisab)})।`,
+                en: result.due
+                  ? `Zakat due: ${fmtMoney(result.zakat)} (net wealth ${fmtMoney(result.netWealth)}, nisab ${fmtMoney(result.nisab)}).`
+                  : `No zakat due on these figures (net wealth ${fmtMoney(result.netWealth)}, nisab ${fmtMoney(result.nisab)}).`,
+              })}
+            />
+          </ButtonRow>
         </div>
       ) : anyAmountInvalid ? (
         <p style={errorStyle} role="alert">
@@ -304,8 +380,8 @@ export function ZakatTool() {
       ) : anyFilled ? (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'যাকাত বের করতে সোনা ও রুপার বর্তমান দাম (প্রতি গ্রাম) দিন।',
-            en: 'Enter the current gold and silver prices (per gram) to calculate zakat.',
+            bn: 'যাকাত বের করতে দরকারি ধাতুর বর্তমান দাম (প্রতি গ্রাম, ০-এর বেশি) দিন — যে ধাতু আপনার কাছে আছে তার দাম, আর নিসাবের ভিত্তির ধাতুর দাম। বাংলা সংখ্যা (০-৯) লেখা যাবে। ফলাফল খুব বড় হলেও এই বার্তা দেখাবে।',
+            en: 'Enter the current price per gram (above 0) for the metal you own and for the nisab-basis metal. Bangla digits (০-৯) are accepted. This message also appears when the result is too large to show exactly.',
           })}
         </p>
       ) : null}

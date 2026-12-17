@@ -24,6 +24,9 @@ describe('calculateZakat', () => {
       nisab: 680000,
       zakat: 0,
       due: false,
+      goldValue: 80000,
+      silverValue: 12000,
+      shortfall: 458000,
     });
   });
 
@@ -35,6 +38,9 @@ describe('calculateZakat', () => {
       nisab: 680000,
       zakat: 28050,
       due: true,
+      goldValue: 80000,
+      silverValue: 12000,
+      shortfall: 0,
     });
   });
 
@@ -45,6 +51,9 @@ describe('calculateZakat', () => {
       nisab: 71400,
       zakat: 5550,
       due: true,
+      goldValue: 80000,
+      silverValue: 12000,
+      shortfall: 0,
     });
   });
 
@@ -61,7 +70,7 @@ describe('calculateZakat', () => {
         silverPricePerGram: 120,
         nisabBasis: 'gold',
       }),
-    ).toEqual({ netWealth: 680000, nisab: 680000, zakat: 17000, due: true });
+    ).toEqual({ netWealth: 680000, nisab: 680000, zakat: 17000, due: true, goldValue: 0, silverValue: 0, shortfall: 0 });
   });
 
   it('debts reduce net wealth below the nisab', () => {
@@ -71,6 +80,9 @@ describe('calculateZakat', () => {
       nisab: 71400,
       zakat: 0,
       due: false,
+      goldValue: 80000,
+      silverValue: 12000,
+      shortfall: 49400,
     });
   });
 
@@ -86,7 +98,7 @@ describe('calculateZakat', () => {
         silverPricePerGram: 120,
         nisabBasis: 'gold',
       }),
-    ).toEqual({ netWealth: 0, nisab: 680000, zakat: 0, due: false });
+    ).toEqual({ netWealth: 0, nisab: 680000, zakat: 0, due: false, goldValue: 0, silverValue: 0, shortfall: 680000 });
   });
 
   it('rejects negative amounts and non-positive prices', () => {
