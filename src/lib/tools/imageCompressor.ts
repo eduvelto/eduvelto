@@ -1,11 +1,11 @@
 import { effectiveTargetBytes } from './targetSize';
+import { parseLocalizedNumber } from './banglaDigits';
 
 /**
  * Image Compressor — pure logic (Tool #11), canvas-based.
  *
  * Draws the image onto a canvas at a chosen max dimension and exports it
  * as JPEG/WebP at a chosen quality. No new library: only the Canvas API.
- * All processing is 100% in the browser: the file never leaves the device.
  *
  * The DOM parts (Image loading, canvas) are injectable through `deps` so
  * the wiring stays testable in a Node test run without a DOM; in the app
@@ -55,6 +55,10 @@ export interface ImageCompressionResult {
    *  (quality does not apply) and when the original was delivered
    *  untouched. */
   qualityUsed: number | null;
+  /** Actual MIME type of the delivered blob (the original's type when
+   *  it is delivered untouched; a canvas fallback type when the
+   *  requested format could not be encoded). */
+  outputType: string;
 }
 
 /** One-tap exact-KB presets (16 Dec 2026 quality batch): the sizes
@@ -77,8 +81,8 @@ export function parseTargetBytes(
   value: string | number,
   unit: 'KB' | 'MB',
 ): number | null {
-  const num = typeof value === 'string' ? Number(value.trim()) : value;
-  if (!Number.isFinite(num) || num <= 0) return null;
+  const num = typeof value === 'string' ? parseLocalizedNumber(value) : value;
+  if (num === null || !Number.isFinite(num) || num <= 0) return null;
   const bytes = Math.floor(num * (unit === 'MB' ? 1024 * 1024 : 1024));
   return bytes >= 1 ? bytes : null;
 }
@@ -147,7 +151,11 @@ export interface MinimalCanvas {
   height: number;
   getContext: (
     kind: '2d',
-  ) => { drawImage: (img: unknown, x: number, y: number, w: number, h: number) => void } | null;
+  ) => {
+    drawImage: (img: unknown, x: number, y: number, w: number, h: number) => void;
+    fillStyle?: string;
+    fillRect?: (x: number, y: number, w: number, h: number) => void;
+  } | null;
   toBlob: (callback: (blob: Blob | null) => void, type?: string, quality?: number) => void;
 }
 
@@ -195,7 +203,9 @@ export function computeTargetDimensions(
     throw new Error(`maxDimension must be a positive number, got ${maxDimension}`);
   }
   const scale = Math.min(1, maxDimension / Math.max(width, height));
-  return { width: Math.round(width * scale), height: Math.round(height * scale) };
+  // max(1, …): an extreme aspect (10000x1 @1920) rounded the short
+  // side to 0, and a 0-height canvas cannot encode (depth13).
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 
 function defaultLoadImage(file: Blob): Promise<HTMLImageElement> {
@@ -258,11 +268,15 @@ export async function compressImage(
   if (!SUPPORTED_OUTPUT_TYPES.has(outputType)) {
     throw new Error(`outputType must be image/jpeg, image/webp or image/png, got ${outputType}`);
   }
-  const targetBytes =
+  if (
     options.targetBytes !== undefined &&
     options.targetBytes !== null &&
-    Number.isFinite(options.targetBytes) &&
-    options.targetBytes > 0
+    (!Number.isFinite(options.targetBytes) || options.targetBytes <= 0)
+  ) {
+    throw new Error(`targetBytes must be a positive number, got ${options.targetBytes}`);
+  }
+  const targetBytes =
+    options.targetBytes !== undefined && options.targetBytes !== null
       ? Math.floor(options.targetBytes)
       : null;
 
@@ -273,8 +287,17 @@ export async function compressImage(
   const naturalWidth = img.naturalWidth;
   const naturalHeight = img.naturalHeight;
 
-  // The original already fits the target — deliver it untouched.
-  if (targetBytes !== null && originalBytes <= targetBytes) {
+  // The original already fits the target — deliver it untouched, but
+  // ONLY when it already matches the requested format and dimension
+  // cap. Otherwise a PNG input with JPEG chosen was handed back as
+  // PNG bytes under a .jpg name, and an 8000px image ignored the cap
+  // (depth13).
+  if (
+    targetBytes !== null &&
+    originalBytes <= targetBytes &&
+    file.type === outputType &&
+    Math.max(naturalWidth, naturalHeight) <= maxDimension
+  ) {
     return {
       blob: file,
       originalBytes,
@@ -286,6 +309,7 @@ export async function compressImage(
       targetBytes,
       attempts: 0,
       qualityUsed: null,
+      outputType: file.type || outputType,
     };
   }
 
@@ -293,6 +317,12 @@ export async function compressImage(
     const canvas = createCanvas(width, height);
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
+    if (outputType === 'image/jpeg' && ctx.fillRect) {
+      // JPEG has no transparency: without a white backing, transparent
+      // PNG areas encode as black (depth13).
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+    }
     ctx.drawImage(img, 0, 0, width, height);
     return new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
@@ -324,6 +354,7 @@ export async function compressImage(
       targetBytes: null,
       attempts: 1,
       qualityUsed: outputType === 'image/png' ? null : quality,
+      outputType: blob.type || outputType,
     };
   }
 
@@ -443,6 +474,7 @@ export async function compressImage(
       targetBytes,
       attempts,
       qualityUsed: null,
+      outputType: file.type || outputType,
     };
   }
   return {
@@ -456,5 +488,6 @@ export async function compressImage(
     targetBytes,
     attempts,
     qualityUsed: winner.quality,
+    outputType: winner.blob.type || outputType,
   };
 }

@@ -1,8 +1,8 @@
 // Eduvelto — Video Compressor tool UI (100-Tools Project, second batch).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// The video never leaves the device: frames are drawn to a canvas and
-// re-recorded with MediaRecorder 100% in the browser. The output is
+// Frames are drawn to a canvas and re-recorded with MediaRecorder.
+// The output is
 // WebM by default, or MP4 where the browser supports MP4 recording
 // (Chromium; Firefox falls back to WebM) — always labelled honestly.
 // SD (480p) is free; HD (720p) goes through the existing
@@ -14,7 +14,7 @@
 // Real-browser encode check still owed before ship (Node has no
 // MediaRecorder).
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -25,6 +25,7 @@ import {
   type VideoOutputFormat,
   type VideoQuality,
 } from '../../lib/tools/videoCompressor';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   assertVideoFile,
   formatBytes,
@@ -196,6 +197,31 @@ export function VideoCompressorTool() {
   const [deliveredOriginal, setDeliveredOriginal] = useState(false);
   const [audioKept, setAudioKept] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [targetMet, setTargetMet] = useState<boolean | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  /** Any setting change invalidates the previous export (depth13). */
+  function clearResult(): void {
+    setResultUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setResultDims(null);
+    setTargetMet(null);
+  }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const pasted = e.clipboardData?.files?.[0];
+      if (!pasted) return;
+      e.preventDefault();
+      handleFileChange(pasted);
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function copySummary(): Promise<void> {
     if (!resultDims) return;
@@ -216,8 +242,7 @@ export function VideoCompressorTool() {
   const preset = selectPreset(quality);
 
   function handleFileChange(next: File | null): void {
-    setResultUrl(null);
-    setResultDims(null);
+    clearResult();
     setError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
@@ -238,16 +263,18 @@ export function VideoCompressorTool() {
 
   async function handleCompress(): Promise<void> {
     if (!file || busy) return;
+    // A typed-but-invalid target must fail honestly, never silently
+    // compress at the preset bitrate (depth13; Bangla digits work).
+    const targetMbNum = targetMb.trim() === '' ? null : parseLocalizedNumber(targetMb);
+    if (targetMb.trim() !== '' && (targetMbNum === null || targetMbNum <= 0)) {
+      setError('bad-target');
+      return;
+    }
     setBusy(true);
     setError(null);
-    setResultUrl(null);
-    setResultDims(null);
+    clearResult();
     try {
-      const targetMbNum = Number(targetMb);
-      const targetBytes =
-        targetMb.trim() !== '' && Number.isFinite(targetMbNum) && targetMbNum > 0
-          ? Math.round(targetMbNum * 1024 * 1024)
-          : null;
+      const targetBytes = targetMbNum === null ? null : Math.round(targetMbNum * 1024 * 1024);
       const result = await compressVideo(
         file,
         { quality, targetBytes, format },
@@ -259,6 +286,7 @@ export function VideoCompressorTool() {
       setResultDims({ width: result.width, height: result.height });
       setDeliveredOriginal(result.deliveredOriginal);
       setAudioKept(result.audioKept);
+      setTargetMet(result.targetMet);
       setResultFormat(
         result.deliveredOriginal
           ? (file.name.split('.').pop() ?? 'video').toUpperCase()
@@ -296,12 +324,18 @@ export function VideoCompressorTool() {
           })}
         </p>
       ) : null}
-      <div>
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFileChange(e.dataTransfer.files?.[0] ?? null); }}
+        style={dragOver ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 } : undefined}
+      >
         <label style={labelStyle} htmlFor="video-compress-file">
           {t({ bn: 'ভিডিও ফাইল', en: 'Video file' })}
         </label>
         <input
           id="video-compress-file"
+          ref={fileInputRef}
           style={inputStyle}
           type="file"
           accept="video/*"
@@ -310,6 +344,7 @@ export function VideoCompressorTool() {
         <p style={noteStyle}>
           {t({ bn: 'সর্বোচ্চ ফাইল সাইজ: ', en: 'Maximum file size: ' })}
           {formatBytes(MAX_VIDEO_FILE_BYTES)}
+          {t({ bn: '। ভিডিও টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।', en: '. You can also drag & drop a video here, or paste one (Ctrl+V).' })}
         </p>
       </div>
       {previewUrl ? (
@@ -325,7 +360,7 @@ export function VideoCompressorTool() {
             name="video-quality"
             value="sd"
             checked={quality === 'sd'}
-            onChange={() => setQuality('sd')}
+            onChange={() => { setQuality('sd'); clearResult(); }}
           />{' '}
           {t({ bn: 'SD — 480p, ফ্রি', en: 'SD — 480p, free' })}
         </label>
@@ -335,7 +370,7 @@ export function VideoCompressorTool() {
             name="video-quality"
             value="hd"
             checked={quality === 'hd'}
-            onChange={() => setQuality('hd')}
+            onChange={() => { setQuality('hd'); clearResult(); }}
           />{' '}
           {t({ bn: 'HD — 720p', en: 'HD — 720p' })}
         </label>
@@ -361,7 +396,7 @@ export function VideoCompressorTool() {
             name="video-format"
             value="webm"
             checked={format === 'webm'}
-            onChange={() => setFormat('webm')}
+            onChange={() => { setFormat('webm'); clearResult(); }}
           />{' '}
           WebM
         </label>
@@ -372,7 +407,7 @@ export function VideoCompressorTool() {
               name="video-format"
               value="mp4"
               checked={format === 'mp4'}
-              onChange={() => setFormat('mp4')}
+              onChange={() => { setFormat('mp4'); clearResult(); }}
             />{' '}
             MP4
           </label>
@@ -392,13 +427,11 @@ export function VideoCompressorTool() {
         <input
           id="video-compress-target"
           style={inputStyle}
-          type="number"
-          min="1"
-          step="1"
+          type="text"
           inputMode="decimal"
           placeholder={t({ bn: 'যেমন: 16 (WhatsApp-এর জন্য)', en: 'e.g. 16 (for WhatsApp)' })}
           value={targetMb}
-          onChange={(e) => setTargetMb(e.target.value)}
+          onChange={(e) => { setTargetMb(e.target.value); clearResult(); }}
         />
         <p style={noteStyle}>
           {t({
@@ -413,7 +446,7 @@ export function VideoCompressorTool() {
           en: 'Where will you send it? WhatsApp usually needs under 16 MB, Discord under 20 MB and email under 25 MB — check the size in the result below. If the picture looks soft, re-compress the original video instead of compressing the compressed file again.',
         })}
       </p>
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         {quality === 'hd' ? (
           <RewardedAdButton lang={lang} onFreeDownload={() => void handleCompress()} />
         ) : (
@@ -421,10 +454,21 @@ export function VideoCompressorTool() {
             {t({ bn: 'ছোট করুন', en: 'Compress video' })}
           </Button>
         )}
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          disabled={busy || (!file && !resultUrl && !error)}
+          onClick={() => {
+            handleFileChange(null);
+            setQuality('sd'); setFormat('webm'); setTargetMb('');
+            if (fileInputRef.current) fileInputRef.current.value = '';
+          }}>
+          {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
+        </button>
       </div>
       {error ? (
         <p style={errorStyle} role="alert">
-          {error === 'not-video'
+          {error === 'bad-target'
+            ? t({ bn: 'লক্ষ্য আকার ঠিকমতো লিখুন (MB) — যেমন ১৬, অথবা ঘরটি খালি রাখুন।', en: 'Enter a valid target size in MB — for example 16 — or leave the box empty.' })
+            : error === 'not-video'
             ? t({ bn: 'একটি ভিডিও ফাইল বাছুন (MP4, WebM বা এ জাতীয়)।', en: 'Choose a video file (MP4, WebM or similar).' })
             : error === 'too-large'
               ? t({
@@ -492,6 +536,14 @@ export function VideoCompressorTool() {
                   en: 'How much smaller it gets depends on the video — no fixed saving is promised.',
                 })}
           </p>
+          {targetMet === false ? (
+            <p style={noteStyle}>
+              {t({
+                bn: 'লক্ষ্য আকারে পৌঁছানো যায়নি — ওপরে আসল আকার দেখুন। আরও ছোট লক্ষ্য বা SD দিয়ে আবার চেষ্টা করুন।',
+                en: 'The target size could not be reached — see the actual size above. Try a smaller target or SD.',
+              })}
+            </p>
+          ) : null}
           {!audioKept && !deliveredOriginal ? (
             <p style={noteStyle}>
               {t({

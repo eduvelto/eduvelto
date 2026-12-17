@@ -1,9 +1,8 @@
 // Eduvelto — Image Compressor tool UI (100-Tools Project, Phase 2, Wave 3).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// The image never leaves the device: it is downscaled and re-encoded
-// 100% in the browser via canvas. The UI reports the real before/after
-// byte counts and never promises a ratio.
+// The image is downscaled and re-encoded via canvas. The UI reports
+// the real before/after byte counts and never promises a ratio.
 //
 // REAL-DOM DEPS (important): the logic module's default loadImage
 // resolves only { naturalWidth, naturalHeight } — a plain object a real
@@ -172,16 +171,19 @@ export function ImageCompressorTool() {
   const [targetUnit, setTargetUnit] = useState<'KB' | 'MB'>('KB');
   const [targetMet, setTargetMet] = useState<boolean | null>(null);
   const [targetBytes, setTargetBytes] = useState<number | null>(null);
+  const [resultName, setResultName] = useState('compressed.jpg');
 
   function applyTargetPreset(value: number, unit: 'KB' | 'MB'): void {
     setTargetValue(String(value));
     setTargetUnit(unit);
     setTargetEnabled(true);
+    clearResult();
   }
 
   function clearTarget(): void {
     setTargetEnabled(false);
     setTargetValue('');
+    clearResult();
   }
 
   function clearResult(): void {
@@ -212,6 +214,11 @@ export function ImageCompressorTool() {
     } catch {
       setFile(null);
       setError('not-image');
+      return;
+    }
+    if (next.size > 10 * 1024 * 1024) {
+      setFile(null);
+      setError('too-big');
       return;
     }
     setFile(next);
@@ -280,6 +287,12 @@ export function ImageCompressorTool() {
       setTargetMet(result.targetMet);
       setTargetBytes(result.targetBytes);
       setQualityUsed(result.qualityUsed);
+      // Name/extension from the ACTUAL delivered type: the original
+      // file is sometimes delivered untouched (e.g. PNG bytes), and
+      // naming it .jpg from the format selector was wrong (depth13).
+      const ext = result.outputType === 'image/png' ? 'png' : result.outputType === 'image/webp' ? 'webp' : result.outputType === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() ?? 'jpg').toLowerCase();
+      const stem = file.name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'image';
+      setResultName(`${stem}-compressed.${ext}`);
       setResultUrl(URL.createObjectURL(result.blob));
     } catch {
       setError('failed');
@@ -344,13 +357,13 @@ export function ImageCompressorTool() {
           <input
             id="img-compress-target"
             style={inputStyle}
-            type="number"
-            min="1"
+            type="text"
             inputMode="decimal"
             value={targetValue}
             onChange={(e) => {
               setTargetValue(e.target.value);
               if (e.target.value) setTargetEnabled(true);
+              clearResult();
             }}
             placeholder="200"
             aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
@@ -358,7 +371,7 @@ export function ImageCompressorTool() {
           <select
             style={{ ...inputStyle, maxWidth: 110 }}
             value={targetUnit}
-            onChange={(e) => setTargetUnit(e.target.value as 'KB' | 'MB')}
+            onChange={(e) => { setTargetUnit(e.target.value as 'KB' | 'MB'); clearResult(); }}
             aria-label={t({ bn: 'একক', en: 'Unit' })}
           >
             <option value="KB">KB</option>
@@ -421,7 +434,7 @@ export function ImageCompressorTool() {
             id="img-compress-format"
             style={inputStyle}
             value={outputType}
-            onChange={(e) => setOutputType(e.target.value as 'image/jpeg' | 'image/webp' | 'image/png')}
+            onChange={(e) => { setOutputType(e.target.value as 'image/jpeg' | 'image/webp' | 'image/png'); clearResult(); }}
           >
             <option value="image/jpeg">JPEG</option>
             <option value="image/webp">WebP</option>
@@ -449,7 +462,9 @@ export function ImageCompressorTool() {
                 bn: 'HEIC ছবি এখনো সমর্থিত নয় — JPG বা PNG ছবি বাছুন।',
                 en: 'HEIC images are not supported yet — choose a JPG or PNG image.',
               })
-            : error === 'not-image'
+            : error === 'too-big'
+              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The file is over 10 MB — choose a smaller image.' })
+              : error === 'not-image'
               ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
               : error === 'bad-target'
                 ? t({
@@ -507,7 +522,7 @@ export function ImageCompressorTool() {
             </p>
           ) : null}
           <img src={resultUrl} alt={t({ bn: 'ছোট করা ছবির প্রিভিউ', en: 'Preview of the compressed image' })} style={previewStyle} />
-          <a ref={downloadRef} href={resultUrl} download={outputType === 'image/png' ? 'compressed.png' : outputType === 'image/webp' ? 'compressed.webp' : 'compressed.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={resultName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B3 (27 Nov 2026): this image download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
           <p style={noteStyle}>

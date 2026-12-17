@@ -382,9 +382,19 @@ async function defaultRecordCanvasStream(
     }
   };
   video.addEventListener('ended', stopRecording, { once: true });
+  // Safety stop: a stalled/Infinity-duration file may never fire
+  // 'ended', which used to hang the tool on its spinner forever.
+  const durationMs = Number.isFinite(video.duration) && video.duration > 0
+    ? video.duration * 1000 + 15000
+    : 10 * 60 * 1000;
+  const safety = window.setTimeout(stopRecording, durationMs);
+  recorder.addEventListener('stop', () => window.clearTimeout(safety), { once: true });
+  // Draw the first frame before recording starts so the opening
+  // frames are the video, not a blank canvas.
+  video.currentTime = 0;
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
   recorder.start();
   try {
-    video.currentTime = 0;
     await video.play();
   } catch {
     stopRecording();
@@ -494,6 +504,9 @@ async function compressLoadedVideo(
     }
   }
   const { blob, audioKept } = attempt;
+  if (blob.size === 0) {
+    throw new Error('Recording produced no video data — try a different browser');
+  }
   // Never-bigger guard: deliver the original file, untouched.
   if (blob.size >= originalBytes) {
     return {
@@ -504,8 +517,13 @@ async function compressLoadedVideo(
       width: video.videoWidth,
       height: video.videoHeight,
       quality,
+      // The original keeps its own container: a .mov/.mkv input must
+      // not be labelled WebM just because it is not MP4 (depth13).
+      // `format` stays within the webm|mp4 union for the re-encode
+      // path; deliveredOriginal callers must use mimeType / the
+      // original file name, which the UI now does.
       format: file.type === 'video/mp4' ? 'mp4' : 'webm',
-      mimeType: file.type || WEBM_MIME_TYPE,
+      mimeType: file.type || 'application/octet-stream',
       audioKept: true,
       deliveredOriginal: true,
       targetBytes,

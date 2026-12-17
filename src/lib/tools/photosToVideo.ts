@@ -1,7 +1,7 @@
 /**
  * Photos to Video — pure logic (pi7 image-tools build, 5 Dec 2026).
  *
- * Turns 2–10 still images into a short video in the browser via
+ * Turns 2–10 still images into a short video via
  * canvas.captureStream(30) + MediaRecorder. The recording itself lives
  * in the UI (it takes real time: images x seconds per photo); this
  * module holds the validation, duration math and the honest MIME-type
@@ -50,13 +50,18 @@ export function photosVideoDimensions(resolution: string): { width: number; heig
  */
 export function pickVideoMimeType(
   isTypeSupported: (mime: string) => boolean,
-): PhotosVideoMime {
+): PhotosVideoMime | null {
   try {
     if (isTypeSupported('video/mp4')) return 'video/mp4';
   } catch {
-    // A throwing probe means "not supported" — fall through to WebM.
+    // A throwing probe means "not supported" — try WebM next.
   }
-  return 'video/webm';
+  try {
+    if (isTypeSupported('video/webm')) return 'video/webm';
+  } catch {
+    // Neither container is recordable.
+  }
+  return null;
 }
 
 /** File extension that matches the MIME type actually recorded. Pure. */

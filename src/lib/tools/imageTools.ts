@@ -122,7 +122,10 @@ export function parseSvgSize(svgText: string): { width: number; height: number }
   if (!svgTag) return null;
   const tag = svgTag[0];
   const px = (name: string): number | null => {
-    const m = tag.match(new RegExp(`${name}\\s*=\\s*["']([0-9.]+)(px)?["']`, 'i'));
+    // (?<![-\w]) so stroke-width / data-width are not read as width
+    // (depth13: <svg stroke-width="2" viewBox="0 0 400 300"> was
+    // sized 2x300-ish instead of from the viewBox).
+    const m = tag.match(new RegExp(`(?<![-\\w])${name}\\s*=\\s*["']([0-9]*\\.?[0-9]+)(px)?["']`, 'i'));
     if (!m) return null;
     const value = Number(m[1]);
     return Number.isFinite(value) && value > 0 ? value : null;
@@ -142,5 +145,5 @@ export function parseSvgSize(svgText: string): { width: number; height: number }
 
 /** True when the SVG text contains an <svg> element at all. */
 export function looksLikeSvg(svgText: string): boolean {
-  return /<svg\b/i.test(svgText);
+  return /<svg(?=[\s/>])/i.test(svgText);
 }

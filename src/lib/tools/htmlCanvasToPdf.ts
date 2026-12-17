@@ -7,8 +7,7 @@
 // scripts and emoji DO render, because the page is drawn as an image.
 //
 // html2canvas and jsPDF are loaded with dynamic `import()` INSIDE the
-// build function only, so they never enter the main bundle. 100%
-// in-browser; nothing is uploaded.
+// build function only, so they never enter the main bundle.
 
 export type HtmlPdfPageSize = 'a4' | 'letter';
 
@@ -33,20 +32,52 @@ export function htmlMmToPt(mm: number): number {
  */
 export function sanitizeHtml(html: string): string {
   let out = html;
-  out = out.replace(/<script[\s\S]*?<\/script\s*>/gi, '');
-  out = out.replace(/<script[^>]*\/?>/gi, '');
-  out = out.replace(/<iframe[\s\S]*?<\/iframe\s*>/gi, '');
-  out = out.replace(/<iframe[^>]*\/?>/gi, '');
-  out = out.replace(/<object[\s\S]*?<\/object\s*>/gi, '');
-  out = out.replace(/<object[^>]*\/?>/gi, '');
-  out = out.replace(/<embed[^>]*\/?>/gi, '');
-  out = out.replace(/<link[^>]*\/?>/gi, '');
-  out = out.replace(/<style[\s\S]*?<\/style\s*>/gi, '');
-  out = out.replace(/<meta[^>]*\/?>/gi, '');
-  // Inline event handlers: on<name>="…" / on<name>='…' / on<name>=bare
-  out = out.replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-  out = out.replace(/href\s*=\s*(?:"javascript:[^"]*"|'javascript:[^']*')/gi, 'href="#"');
-  out = out.replace(/src\s*=\s*(?:"javascript:[^"]*"|'javascript:[^']*')/gi, 'src=""');
+  // Whole dangerous elements, closed or unclosed (an unclosed
+  // <script> previously left its body behind as page text).
+  for (const tag of ['script', 'iframe', 'object', 'style', 'noscript', 'template', 'title']) {
+    out = out.replace(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}\\s*>`, 'gi'), '');
+    out = out.replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*$`, 'gi'), '');
+    out = out.replace(new RegExp(`</?${tag}\\b[^>]*/?>`, 'gi'), '');
+  }
+  out = out.replace(/<\/?(?:embed|link|meta|base|form|input|button|select|textarea|keygen|frame|frameset|applet|audio|video|source|track)\b[^>]*\/?>/gi, '');
+  // Inline event handlers. The separator before the attribute can be
+  // whitespace OR a slash (<img/onerror=…> is parsed as an attribute
+  // by browsers and slipped past the old \s-only rule, depth13).
+  out = out.replace(/[\s/]on\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, ' ');
+  // Dangerous URL schemes in any URL-bearing attribute, quoted or
+  // bare, with leading spaces/control characters or HTML entities
+  // (&#106;avascript: is decoded by the browser before use).
+  out = out.replace(
+    /\b(href|src|action|formaction|xlink:href|poster|background|cite|data|ping)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+    (whole, attr: string, dq?: string, sq?: string, bare?: string) => {
+      const raw = dq ?? sq ?? bare ?? '';
+      const decoded = raw
+        .replace(/&#x([0-9a-f]+);?/gi, (_m, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+        .replace(/&#(\d+);?/g, (_m, dec: string) => String.fromCodePoint(parseInt(dec, 10)))
+        .replace(/&Tab;|&NewLine;/gi, '')
+        // Browsers strip tabs/newlines inside URLs and trim leading
+        // C0 controls/spaces before scheme matching.
+        .replace(/[\t\n\r]/g, '')
+        .replace(/^[\x00-\x20]+/, '');
+      if (/^(?:javascript|vbscript|livescript)\s*:/i.test(decoded)) return `${attr}="#"`;
+      if (/^data\s*:\s*text\/html/i.test(decoded)) return `${attr}="#"`;
+      return whole;
+    },
+  );
+  // Inline styles: keep layout, drop legacy script-bearing values and
+  // external fetches (url(...) in a style would load a remote file
+  // while the page is merely being rendered to PDF).
+  out = out.replace(
+    /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi,
+    (_whole, dq?: string, sq?: string) => {
+      const value = (dq ?? sq ?? '')
+        .replace(/expression\s*\([^)]*\)/gi, '')
+        .replace(/url\s*\([^)]*\)/gi, '')
+        .replace(/-moz-binding\s*:[^;]*/gi, '')
+        .replace(/behavior\s*:[^;]*/gi, '');
+      return `style="${value.replace(/"/g, '&quot;')}"`;
+    },
+  );
   return out;
 }
 

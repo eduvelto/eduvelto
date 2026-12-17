@@ -5,8 +5,7 @@
 // selectable and links are NOT clickable — the same trade-off as
 // PrintxPDF). Pasted/uploaded HTML is sanitised before rendering:
 // scripts, iframes, linked/internal stylesheets and event handlers
-// are stripped; inline style attributes are kept. 100% in-browser;
-// nothing is uploaded.
+// are stripped; inline style attributes are kept.
 import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -108,12 +107,20 @@ export function HtmlToPdfTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
+    if (selected.size === 0 || !/\.(html?|xhtml)$/i.test(selected.name)) {
+      setError(t({ bn: 'একটি .html বা .htm ফাইল বাছুন।', en: 'Choose an .html or .htm file.' }));
+      return;
+    }
     if (selected.size > 10 * 1024 * 1024) {
       setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
       return;
     }
     try {
       const text = await selected.text();
+      if (text.trim() === '') {
+        setError(t({ bn: 'ফাইলটি খালি — HTML লেখা আছে এমন ফাইল বাছুন।', en: 'The file is empty — choose a file that contains HTML.' }));
+        return;
+      }
       setFile(selected);
       setFileHtml(text);
     } catch {
@@ -170,7 +177,7 @@ export function HtmlToPdfTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="HTML থেকে PDF" titleEn="HTML to PDF" descBn="HTML ফাইল বা লেখা কোড থেকে PDF বানান, লেখা কোডের inline স্টাইল থাকে, স্ক্রিপ্ট আর বাইরের স্টাইলশিট বাদ যায়।" descEn="Turn an HTML file or pasted code into a PDF — right, Inline styles are kept; scripts and outside stylesheets are left out." />
+      <ToolHero titleBn="HTML থেকে PDF" titleEn="HTML to PDF" descBn="HTML ফাইল বা লেখা কোড থেকে PDF বানান, লেখা কোডের inline স্টাইল থাকে, স্ক্রিপ্ট আর বাইরের স্টাইলশিট বাদ যায়।" descEn="Turn an HTML file or pasted code into a PDF. Inline styles are kept; scripts and outside stylesheets are left out." />
       <PdfBatchLayout
         hasFile={file !== null || pastedHtml.trim() !== ''}
         onRemoveFiles={removeFiles}
@@ -222,11 +229,11 @@ export function HtmlToPdfTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="html-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="html-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => { setPageSize('a4'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>A4</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="html-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="html-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => { setPageSize('letter'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>Letter</span>
               </label>
             </div>
@@ -252,7 +259,9 @@ export function HtmlToPdfTool() {
                     if (isNativeApp()) {
                       void downloadBlobInApp(resultBlob, resultName);
                     } else {
-                      window.open(URL.createObjectURL(resultBlob), '_blank');
+                      const url = URL.createObjectURL(resultBlob);
+                      window.open(url, '_blank');
+                      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
                     }
                   }}
                 >

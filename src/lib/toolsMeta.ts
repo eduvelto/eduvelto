@@ -653,11 +653,11 @@ export const TOOLS_META: ToolMeta[] = [
     titleBn: 'ছবি কম্প্রেসর',
     titleEn: 'Image Compressor',
     descriptionBn: 'ছবিকে নির্দিষ্ট আকারে ছোট করুন — যেমন আবেদন ফর্মের জন্য ২০০ KB — আকারের মধ্যে যতটা সম্ভব মান ধরে রেখে।',
-    descriptionEn: 'Compress an image to an exact target size, such as 200 KB for an application form, keeping as much quality as the size allows.',
+    descriptionEn: 'Compress an image toward a target size, such as 200 KB for an application form, keeping as much quality as the size allows.',
     crumbBn: 'ছবি কম্প্রেসর',
     crumbEn: 'Image Compressor',
     seoTitleBn: 'ছবি কম্প্রেসর অনলাইনে — নির্দিষ্ট KB সাইজ ফ্রি',
-    seoTitleEn: 'Image Compressor Online — Exact KB Size Free',
+    seoTitleEn: 'Image Compressor Online — Target KB Size Free',
     relatedSlugs: ['image-resizer', 'pdf-compressor', 'image-cropper'],
     
   },

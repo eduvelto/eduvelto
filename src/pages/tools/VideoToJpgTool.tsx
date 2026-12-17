@@ -2,14 +2,14 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Upload a video, pick N evenly spaced frames (1–10) or custom times in
 // seconds, then extract each frame via <video> seek -> canvas -> JPG.
-// The video never leaves the device; frames are extracted in the browser.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { computeEvenTimestamps, frameFilename, parseTimestamps } from '../../lib/tools/videoToJpg';
-import { formatSeconds } from '../../lib/tools/videoCommon';
+import { assertVideoFile, formatSeconds } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { ToolSection } from './eduToolUi';
 import {
   errorStyle, gridStyle, inputStyle, labelStyle, noteStyle,
@@ -67,6 +67,34 @@ export function VideoToJpgTool() {
   // <video> src mid-extraction and aborted the in-flight seek — the tool
   // then hung on its spinner forever (verified live 5 Dec 2026: currentTime
   // stuck at 0.00, seeking false, busy true for 60s+).
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const framesRef = useRef<FrameResult[]>([]);
+
+  /** Any setting change invalidates extracted frames (depth13), and
+   *  their object URLs are revoked instead of leaked. */
+  function clearFrames(): void {
+    for (const f of framesRef.current) URL.revokeObjectURL(f.url);
+    framesRef.current = [];
+    setFrames([]);
+  }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const pasted = e.clipboardData?.files?.[0];
+      if (!pasted) return;
+      e.preventDefault();
+      handleFile(pasted);
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => () => {
+    for (const f of framesRef.current) URL.revokeObjectURL(f.url);
+  }, []);
+
   const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(
     () => () => {
@@ -76,35 +104,41 @@ export function VideoToJpgTool() {
   );
 
   function handleFile(next: File | null): void {
-    setFrames([]);
+    clearFrames();
     setDuration(null);
     setError(null);
     if (!next) {
       setFile(null);
       return;
     }
-    if (!next.type.startsWith('video/')) {
+    // assertVideoFile also accepts an empty MIME type when the name
+    // ends in a known video extension (Android downloads).
+    try {
+      assertVideoFile(next);
+    } catch (e) {
       setFile(null);
-      setError('not-video');
-      return;
-    }
-    if (next.size > VIDEO_LIMIT_MB * 1024 * 1024) {
-      setFile(null);
-      setError('too-big');
+      setError(e instanceof Error && /too large/.test(e.message) ? 'too-big' : 'not-video');
       return;
     }
     setFile(next);
+  }
+
+  function handleClear(): void {
+    handleFile(null);
+    setMode('even'); setFrameCount('3'); setCustomTimes('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
   async function handleExtract(): Promise<void> {
     if (!file || duration === null || !videoRef.current) return;
     setBusy(true);
     setError(null);
-    setFrames([]);
+    clearFrames();
     try {
+      const count = parseLocalizedNumber(frameCount);
       const times =
         mode === 'even'
-          ? computeEvenTimestamps(duration, Number(frameCount))
+          ? computeEvenTimestamps(duration, count ?? Number.NaN)
           : parseTimestamps(customTimes, duration);
       const video = videoRef.current;
       const out: FrameResult[] = [];
@@ -125,9 +159,18 @@ export function VideoToJpgTool() {
         });
         out.push({ url: URL.createObjectURL(blob), filename: frameFilename(file.name, i, times[i]), time: times[i] });
       }
+      framesRef.current = out;
       setFrames(out);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+      // Specific, localised reasons instead of one generic failure:
+      // the engine messages are English, so map the known cases.
+      const msg = e instanceof Error ? e.message : '';
+      setError(
+        /past the end/.test(msg) ? 'past-end'
+        : /Frame count/.test(msg) ? 'bad-count'
+        : /at least one time|Empty time|not a number|before the start|At most/.test(msg) ? 'bad-times'
+        : 'failed',
+      );
     } finally {
       setBusy(false);
     }
@@ -152,17 +195,24 @@ export function VideoToJpgTool() {
       descEn="Extract still frames (JPG) from a video — evenly spaced frames, or frames at times you choose."
     >
       <div style={gridStyle}>
-        <div>
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files?.[0] ?? null); }}
+          style={dragOver ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 } : undefined}
+        >
           <label style={labelStyle} htmlFor="vid-jpg-file">
             {t({ bn: 'ভিডিও ফাইল (MP4, WebM)', en: 'Video file (MP4, WebM)' })}
           </label>
           <input
             id="vid-jpg-file"
+            ref={fileInputRef}
             style={inputStyle}
             type="file"
             accept="video/*"
             onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
           />
+          <p style={noteStyle}>{t({ bn: 'ভিডিও টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।', en: 'You can also drag & drop a video here, or paste one (Ctrl+V).' })}</p>
         </div>
         <div>
           <label style={labelStyle} htmlFor="vid-jpg-mode">
@@ -172,7 +222,7 @@ export function VideoToJpgTool() {
             id="vid-jpg-mode"
             style={inputStyle}
             value={mode}
-            onChange={(e) => setMode(e.target.value as 'even' | 'custom')}
+            onChange={(e) => { setMode(e.target.value as 'even' | 'custom'); clearFrames(); }}
           >
             <option value="even">{t({ bn: 'সমান বিরতিতে', en: 'Evenly spaced' })}</option>
             <option value="custom">{t({ bn: 'নিজের সময় (সেকেন্ড)', en: 'Custom times (seconds)' })}</option>
@@ -186,13 +236,10 @@ export function VideoToJpgTool() {
             <input
               id="vid-jpg-count"
               style={inputStyle}
-              type="number"
-              min="1"
-              max="10"
-              step="1"
+              type="text"
               inputMode="numeric"
               value={frameCount}
-              onChange={(e) => setFrameCount(e.target.value)}
+              onChange={(e) => { setFrameCount(e.target.value); clearFrames(); }}
             />
           </div>
         ) : (
@@ -206,7 +253,7 @@ export function VideoToJpgTool() {
               type="text"
               inputMode="decimal"
               value={customTimes}
-              onChange={(e) => setCustomTimes(e.target.value)}
+              onChange={(e) => { setCustomTimes(e.target.value); clearFrames(); }}
               placeholder="1, 2.5, 10"
             />
           </div>
@@ -220,7 +267,14 @@ export function VideoToJpgTool() {
           preload="metadata"
           muted
           playsInline
-          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+          onLoadedMetadata={(e) => {
+            const d = e.currentTarget.duration;
+            // Recorded WebM often reports Infinity duration; frames
+            // cannot be timed from it, so say so instead of showing
+            // "Infinity seconds" and failing generically.
+            if (!Number.isFinite(d) || d <= 0) { setDuration(null); setError('no-duration'); }
+            else setDuration(d);
+          }}
           onError={() => setError('unreadable')}
         />
       ) : null}
@@ -230,10 +284,13 @@ export function VideoToJpgTool() {
           {formatSeconds(duration)} ({duration.toFixed(1)} {t({ bn: 'সেকেন্ড', en: 'seconds' })})
         </p>
       ) : null}
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleExtract()} loading={busy} disabled={!file || duration === null}>
           {t({ bn: 'ফ্রেম বের করুন', en: 'Extract frames' })}
         </Button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} onClick={handleClear} disabled={busy || (!file && frames.length === 0 && !error)}>
+          {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
+        </button>
       </div>
       <PrivacyNote limitMb={VIDEO_LIMIT_MB} />
       {error ? (
@@ -244,7 +301,15 @@ export function VideoToJpgTool() {
               ? t({ bn: `ভিডিওটি ${VIDEO_LIMIT_MB} MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `The video is over ${VIDEO_LIMIT_MB} MB — choose a smaller file.` })
               : error === 'unreadable'
                 ? t({ bn: 'ভিডিওটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The video could not be read — it may be corrupt or unsupported.' })
-                : t({ bn: 'ফ্রেম বের করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not extract frames — please try again.' })}
+                : error === 'no-duration'
+                  ? t({ bn: 'এই ভিডিওর দৈর্ঘ্য পড়া যায়নি (কিছু রেকর্ড করা WebM ফাইলে এমন হয়) — অন্য ফাইল দিয়ে চেষ্টা করুন।', en: 'This video does not report its length (some recorded WebM files do this) — try another file.' })
+                  : error === 'past-end'
+                    ? t({ bn: 'একটি সময় ভিডিওর শেষের পরে — ভিডিওর দৈর্ঘ্যের চেয়ে ছোট সময় দিন।', en: 'One time is past the end of the video — use a smaller time.' })
+                    : error === 'bad-count'
+                      ? t({ bn: 'ফ্রেমের সংখ্যা ১ থেকে ১০-এর মধ্যে পূর্ণসংখ্যা দিন।', en: 'Enter a whole number of frames from 1 to 10.' })
+                      : error === 'bad-times'
+                        ? t({ bn: 'সময়গুলো সেকেন্ডে কমা দিয়ে লিখুন, যেমন 1, 2.5, 10 — সর্বোচ্চ ১০টি।', en: 'Write the times in seconds, comma-separated, like 1, 2.5, 10 — at most 10.' })
+                        : t({ bn: 'ফ্রেম বের করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not extract frames — please try again.' })}
         </p>
       ) : null}
       {frames.length > 0 ? (

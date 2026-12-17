@@ -7,7 +7,7 @@
 // browser actually records — MP4 only where MediaRecorder reports
 // 'video/mp4', otherwise WebM — and the label + extension match it.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -16,6 +16,7 @@ import {
   videoExtension, videoFormatLabel, type PhotosToVideoResolution, type PhotosVideoMime,
 } from '../../lib/tools/photosToVideo';
 import { loadImageFromFile } from '../../lib/tools/imageCanvas';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { isMediaRecorderSupported } from '../../lib/tools/videoCommon';
 import { ToolSection } from './eduToolUi';
 import {
@@ -38,10 +39,31 @@ export function PhotosToVideoTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [result, setResult] = useState<{ bytes: number; mime: PhotosVideoMime; duration: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  function clearResult(): void {
+    setResultUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setResult(null);
+  }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const pasted = e.clipboardData?.files;
+      if (!pasted || pasted.length === 0) return;
+      e.preventDefault();
+      handleFiles(pasted);
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handleFiles(next: FileList | null): void {
-    setResultUrl(null);
-    setResult(null);
+    clearResult();
     setError(null);
     setProgress(null);
     if (!next || next.length === 0) {
@@ -49,7 +71,7 @@ export function PhotosToVideoTool() {
       return;
     }
     const list = Array.from(next);
-    const bad = list.find((f) => !f.type.startsWith('image/'));
+    const bad = list.find((f) => f.size === 0 || !f.type.startsWith('image/'));
     if (bad) {
       setFiles([]);
       setError('not-image');
@@ -75,15 +97,22 @@ export function PhotosToVideoTool() {
       setError('no-recorder');
       return;
     }
+    const seconds = parseLocalizedNumber(secondsPerPhoto);
+    if (seconds === null || seconds < 1 || seconds > 5) {
+      setError('bad-seconds');
+      return;
+    }
     setBusy(true);
     setError(null);
-    setResultUrl(null);
-    setResult(null);
+    clearResult();
     try {
-      const seconds = Number(secondsPerPhoto);
       const total = computeTotalDuration(files.length, seconds);
       const dims = photosVideoDimensions(resolution);
       const mime = pickVideoMimeType((m) => MediaRecorder.isTypeSupported(m));
+      if (mime === null) {
+        setError('no-recorder');
+        return;
+      }
       const images = await Promise.all(files.map((f) => loadImageFromFile(f)));
 
       const canvas = document.createElement('canvas');
@@ -101,6 +130,12 @@ export function PhotosToVideoTool() {
         recorder.onstop = () => resolve();
         recorder.onerror = () => reject(new Error('Recording failed in this browser'));
       });
+      // Draw the first photo BEFORE recording starts, so the opening
+      // frames are the photo and not a blank canvas (depth13).
+      const first = coverFitRect(images[0].naturalWidth, images[0].naturalHeight, dims.width, dims.height);
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, dims.width, dims.height);
+      ctx.drawImage(images[0], first.x, first.y, first.w, first.h);
       recorder.start();
       for (let i = 0; i < images.length; i += 1) {
         const img = images[i];
@@ -111,7 +146,7 @@ export function PhotosToVideoTool() {
         setProgress(`${i + 1}/${images.length}`);
         await sleep(seconds * 1000);
       }
-      recorder.stop();
+      if (recorder.state !== 'inactive') recorder.stop();
       await stopped;
       const blob = new Blob(chunks, { type: mime });
       if (blob.size === 0) throw new Error('Recording produced no video data');
@@ -132,22 +167,29 @@ export function PhotosToVideoTool() {
       id="photos-to-video-title"
       titleBn="ছবি থেকে ভিডিও"
       titleEn="Photos to Video"
-      descBn="২–১০টি ছবি দিয়ে ছোট ভিডিও বানান — প্রতিটি ছবি ১–৫ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন। ভিডিও আপনার ডিভাইসেই তৈরি হয়"
+      descBn="২–১০টি ছবি দিয়ে ছোট ভিডিও বানান — প্রতিটি ছবি ১–৫ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন।"
       descEn="Make a short video from 2–10 photos — each photo shows for 1–5 seconds. Recording takes real time (photos × seconds), so please wait."
     >
       <div style={gridStyle}>
-        <div>
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFiles(e.dataTransfer.files); }}
+          style={dragOver ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 } : undefined}
+        >
           <label style={labelStyle} htmlFor="photos-video-files">
             {t({ bn: 'ছবির ফাইল (২–১০টি)', en: 'Photo files (2–10)' })}
           </label>
           <input
             id="photos-video-files"
+            ref={fileInputRef}
             style={inputStyle}
             type="file"
             accept="image/*"
             multiple
             onChange={(e) => handleFiles(e.target.files)}
           />
+          <p style={noteStyle}>{t({ bn: 'ছবি টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।', en: 'You can also drag & drop photos here, or paste them (Ctrl+V).' })}</p>
         </div>
         <div>
           <label style={labelStyle} htmlFor="photos-video-seconds">
@@ -156,13 +198,10 @@ export function PhotosToVideoTool() {
           <input
             id="photos-video-seconds"
             style={inputStyle}
-            type="number"
-            min="1"
-            max="5"
-            step="1"
-            inputMode="numeric"
+            type="text"
+            inputMode="decimal"
             value={secondsPerPhoto}
-            onChange={(e) => setSecondsPerPhoto(e.target.value)}
+            onChange={(e) => { setSecondsPerPhoto(e.target.value); clearResult(); }}
           />
         </div>
         <div>
@@ -173,7 +212,7 @@ export function PhotosToVideoTool() {
             id="photos-video-resolution"
             style={inputStyle}
             value={resolution}
-            onChange={(e) => setResolution(e.target.value as PhotosToVideoResolution)}
+            onChange={(e) => { setResolution(e.target.value as PhotosToVideoResolution); clearResult(); }}
           >
             <option value="720p">720p (1280×720)</option>
             <option value="1080p">1080p (1920×1080)</option>
@@ -186,17 +225,26 @@ export function PhotosToVideoTool() {
           {files.length} {t({ bn: 'টি ছবি — ভিডিওর দৈর্ঘ্য হবে ', en: 'photo(s) — video length will be ' })}
           {(() => {
             try {
-              return `${computeTotalDuration(files.length, Number(secondsPerPhoto))} ${t({ bn: 'সেকেন্ড', en: 'seconds' })}`;
+              return `${computeTotalDuration(files.length, parseLocalizedNumber(secondsPerPhoto) ?? Number.NaN)} ${t({ bn: 'সেকেন্ড', en: 'seconds' })}`;
             } catch {
               return '—';
             }
           })()}
         </p>
       ) : null}
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleRecord()} loading={busy} disabled={files.length === 0}>
           {t({ bn: 'ভিডিও বানান', en: 'Make video' })}
         </Button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          disabled={busy || (files.length === 0 && !resultUrl && !error)}
+          onClick={() => {
+            handleFiles(null);
+            setSecondsPerPhoto('2'); setResolution('720p');
+            if (fileInputRef.current) fileInputRef.current.value = '';
+          }}>
+          {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
+        </button>
       </div>
       {busy && progress ? (
         <p style={noteStyle} role="status">
@@ -213,7 +261,9 @@ export function PhotosToVideoTool() {
               ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'One file is over 10 MB — choose a smaller file.' })
               : error === 'count'
                 ? t({ bn: '২ থেকে ১০টি ছবি বাছুন।', en: 'Choose 2 to 10 photos.' })
-                : error === 'no-recorder'
+                : error === 'bad-seconds'
+                  ? t({ bn: 'প্রতি ছবিতে ১ থেকে ৫ সেকেন্ড দিন।', en: 'Enter 1 to 5 seconds per photo.' })
+                  : error === 'no-recorder'
                   ? t({ bn: 'এই ব্রাউজারে ভিডিও রেকর্ড করা যায় না — আধুনিক ব্রাউজার (Chrome/Firefox) ব্যবহার করুন।', en: 'This browser cannot record video — use a modern browser (Chrome/Firefox).' })
                   : t({ bn: 'ভিডিও বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the video — please try again.' })}
         </p>

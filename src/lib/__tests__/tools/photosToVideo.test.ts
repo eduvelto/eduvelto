@@ -43,16 +43,17 @@ describe('pickVideoMimeType', () => {
     expect(pickVideoMimeType((m) => m === 'video/mp4')).toBe('video/mp4');
   });
 
-  it('falls back to WebM when MP4 is not supported', () => {
-    expect(pickVideoMimeType(() => false)).toBe('video/webm');
+  it('falls back to WebM when MP4 is not supported but WebM is', () => {
+    expect(pickVideoMimeType((m) => m === 'video/webm')).toBe('video/webm');
   });
 
-  it('falls back to WebM when the probe itself throws', () => {
+  it('returns null when neither container is recordable (depth13)', () => {
+    expect(pickVideoMimeType(() => false)).toBeNull();
     expect(
       pickVideoMimeType(() => {
         throw new Error('no MediaRecorder');
       }),
-    ).toBe('video/webm');
+    ).toBeNull();
   });
 });
 

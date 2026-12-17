@@ -5,8 +5,7 @@
 // copy of itself. Flat areas turn white like paper, only edges stay
 // as pencil lines. A fixed filter, not AI: same photo + settings =
 // same sketch. Softness (blur) and darkness sliders; PNG output.
-// 100% in-browser; nothing is uploaded.
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, ButtonRow } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
@@ -75,7 +74,7 @@ export function PhotoToSketchTool() {
     const picked = list ? Array.from(list) : [];
     if (picked.length === 0) return;
     clearResults();
-    const bad = picked.find((f) => !f.type.startsWith('image/'));
+    const bad = picked.find((f) => f.size === 0 || !f.type.startsWith('image/'));
     if (bad) {
       setError(t({ bn: `“${bad.name}” ছবি নয় — একটি ছবির ফাইল বাছুন।`, en: `“${bad.name}” is not an image — choose an image file.` }));
       return;
@@ -87,6 +86,22 @@ export function PhotoToSketchTool() {
     }
     setFiles((prev) => [...prev, ...picked]);
   }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const pasted = e.clipboardData?.files;
+      if (!pasted || pasted.length === 0) return;
+      e.preventDefault();
+      addFiles(pasted);
+    }
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => () => {
+    for (const url of urlsRef.current) URL.revokeObjectURL(url);
+  }, []);
 
   function removeFiles(): void {
     setFiles([]);
@@ -108,13 +123,17 @@ export function PhotoToSketchTool() {
     if (files.length === 0) return;
     clearResults();
     setBusy(true);
+    const out: SketchResult[] = [];
+    const usedNames = new Set<string>();
     try {
-      const out: SketchResult[] = [];
       for (const file of files) {
         setProgress(t({ bn: `স্কেচ বানানো হচ্ছে: ${file.name}…`, en: `Sketching: ${file.name}…` }));
         const img = await loadImageFromFile(file);
         const w = img.naturalWidth;
         const h = img.naturalHeight;
+        // A 10 MB file can still decode to 100+ megapixels; the pixel
+        // loops would freeze/OOM the tab. Fail that file honestly.
+        if (w * h > 40_000_000) throw new Error('too-many-pixels');
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
@@ -128,8 +147,15 @@ export function PhotoToSketchTool() {
         const url = URL.createObjectURL(blob);
         urlsRef.current.push(url);
         const stem = file.name.replace(/\.[^.]+$/, '') || 'photo';
+        let name = `${stem.replace(/[\\/:*?"<>|]/g, '_')}-sketch.png`;
+        // Two inputs with the same name used to collide as React keys
+        // and overwrite each other on download.
+        for (let n = 2; usedNames.has(name); n += 1) {
+          name = `${stem.replace(/[\\/:*?"<>|]/g, '_')}-sketch-${n}.png`;
+        }
+        usedNames.add(name);
         out.push({
-          name: `${stem.replace(/[\\/:*?"<>|]/g, '_')}-sketch.png`,
+          name,
           blob,
           url,
           bytes: blob.size,
@@ -147,7 +173,17 @@ export function PhotoToSketchTool() {
       );
     } catch {
       setProgress('');
-      setError(t({ bn: 'স্কেচ বানানো যায়নি — ছবিটি সঠিক কি না দেখুন।', en: 'Could not make the sketch — check the file is a valid image.' }));
+      // Keep the sketches that DID finish instead of discarding the
+      // whole batch for one bad file (depth13).
+      if (out.length > 0) {
+        setResults(out);
+        setDone(t({
+          bn: `${out.length}টি ছবি স্কেচ হয়েছে, কিন্তু একটি ফাইল করা যায়নি — সেটি নষ্ট, অসমর্থিত বা অনেক বড় (৪ কোটি পিক্সেলের বেশি) হতে পারে।`,
+          en: `${out.length} photo${out.length === 1 ? '' : 's'} sketched, but one file could not be done — it may be corrupt, unsupported or very large (over 40 megapixels).`,
+        }));
+      } else {
+        setError(t({ bn: 'স্কেচ বানানো যায়নি — ছবিটি সঠিক কি না দেখুন। অনেক বড় ছবি (৪ কোটি পিক্সেলের বেশি) চলবে না।', en: 'Could not make the sketch — check the file is a valid image. Very large photos (over 40 megapixels) are not accepted.' }));
+      }
     } finally {
       setBusy(false);
     }
@@ -207,7 +243,7 @@ export function PhotoToSketchTool() {
               min={SKETCH_MIN_BLUR}
               max={SKETCH_MAX_BLUR}
               value={blur}
-              onChange={(e) => setBlur(Number(e.target.value))}
+              onChange={(e) => { setBlur(Number(e.target.value)); clearResults(); }}
             />
             <label style={optionLabelStyle} htmlFor="sketch-darkness">
               {t({ bn: 'লাইনের গাঢ়ত্ব', en: 'Line darkness' })} — {darkness.toFixed(1)}
@@ -220,7 +256,7 @@ export function PhotoToSketchTool() {
               max={SKETCH_MAX_DARKNESS}
               step={0.1}
               value={darkness}
-              onChange={(e) => setDarkness(Number(e.target.value))}
+              onChange={(e) => { setDarkness(Number(e.target.value)); clearResults(); }}
             />
             <p style={noteStyle}>
               {t({

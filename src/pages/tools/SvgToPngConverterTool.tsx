@@ -1,13 +1,13 @@
 // Eduvelto — SVG to PNG Converter tool UI (2 Dec 2026).
 //
-// Paste SVG code or upload an .svg file, pick an output size, and the
-// browser rasterizes it to PNG on a canvas. The file never leaves the
-// device. Invalid SVG gets a clear error. Size helpers live in
-// src/lib/tools/imageTools.ts.
-import { useMemo, useState } from 'react';
+// Paste SVG code or upload an .svg file, pick an output size, and it
+// is rasterized to PNG on a canvas. Invalid SVG gets a clear error.
+// Size helpers live in src/lib/tools/imageTools.ts.
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { MAX_IMAGE_FILE_BYTES, looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const EXAMPLE_SVG = `<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
   <rect width="400" height="300" rx="24" fill="#0b6e5d"/>
@@ -29,10 +29,26 @@ export function SvgToPngConverterTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultDims, setResultDims] = useState<{ width: number; height: number } | null>(null);
 
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const readSeq = useRef(0);
+
+  /** Any input change invalidates the previous PNG (depth13). */
+  function clearResult(): void {
+    setResultUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setResultDims(null);
+  }
+
+  useEffect(() => () => { if (resultUrl) URL.revokeObjectURL(resultUrl); }, [resultUrl]);
+
   const aspect = useMemo(() => parseSvgSize(svgText), [svgText]);
   const targetHeight = useMemo(() => {
     if (keepAspect && aspect) {
-      const sized = svgPngSize(aspect.width, aspect.height, Number(width));
+      const w = parseLocalizedNumber(width);
+      const sized = w === null ? null : svgPngSize(aspect.width, aspect.height, w);
       if (sized) return String(sized.height);
     }
     return height;
@@ -40,9 +56,10 @@ export function SvgToPngConverterTool() {
 
   function handleFile(next: File | null): void {
     setError(null);
-    setResultUrl(null);
-    setResultDims(null);
+    clearResult();
+    const seq = ++readSeq.current;
     if (!next) return;
+    if (next.size === 0) { setError('invalid-svg'); return; }
     if (next.size > MAX_IMAGE_FILE_BYTES) {
       setError('too-big');
       return;
@@ -54,8 +71,8 @@ export function SvgToPngConverterTool() {
     }
     setFileName(next.name);
     void next.text().then(
-      (text) => setSvgText(text),
-      () => setError('read-failed'),
+      (text) => { if (readSeq.current === seq) setSvgText(text); },
+      () => { if (readSeq.current === seq) setError('read-failed'); },
     );
   }
 
@@ -66,17 +83,28 @@ export function SvgToPngConverterTool() {
     setHeight('512');
     setKeepAspect(true);
     setError(null);
-    setResultUrl(null);
-    setResultDims(null);
+    clearResult();
+  }
+
+  function handleClear(): void {
+    setSvgText(''); setFileName(''); setWidth('512'); setHeight('512');
+    setKeepAspect(true); setError(null); clearResult();
+    if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
   async function handleConvert(): Promise<void> {
     setError(null);
-    setResultUrl(null);
-    setResultDims(null);
-    const targetWidth = Number(width);
-    const targetHeightNum = Number(targetHeight);
-    if (!Number.isFinite(targetWidth) || targetWidth < 1 || !Number.isFinite(targetHeightNum) || targetHeightNum < 1) {
+    clearResult();
+    const targetWidth = parseLocalizedNumber(width);
+    const targetHeightNum = parseLocalizedNumber(targetHeight);
+    // Whole pixels, 1–8192 each (the max attribute alone did not stop
+    // a typed 100000, and 512.5 was reported while the canvas
+    // silently truncated it — depth13).
+    if (
+      targetWidth === null || targetHeightNum === null ||
+      !Number.isInteger(targetWidth) || !Number.isInteger(targetHeightNum) ||
+      targetWidth < 1 || targetWidth > 8192 || targetHeightNum < 1 || targetHeightNum > 8192
+    ) {
       setError('bad-size');
       return;
     }
@@ -130,12 +158,18 @@ export function SvgToPngConverterTool() {
       descEn="Turn an SVG file or code into a PNG image — pick the size">
 
       <div style={gridStyle}>
-        <div>
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files?.[0] ?? null); }}
+          style={dragOver ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 } : undefined}
+        >
           <label style={labelStyle} htmlFor="svg-file">
             {t({ bn: 'SVG ফাইল (ঐচ্ছিক)', en: 'SVG file (optional)' })}
           </label>
-          <input id="svg-file" style={inputStyle} type="file" accept=".svg,image/svg+xml"
+          <input id="svg-file" ref={fileInputRef} style={inputStyle} type="file" accept=".svg,image/svg+xml"
             onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <p style={noteStyle}>{t({ bn: 'ফাইল টেনে এনে ছাড়তেও পারেন।', en: 'You can also drag & drop the file here.' })}</p>
           {fileName ? (
             <p style={noteStyle}>{t({ bn: 'ফাইল: ', en: 'File: ' })}{fileName}</p>
           ) : null}
@@ -144,16 +178,16 @@ export function SvgToPngConverterTool() {
           <label style={labelStyle} htmlFor="svg-width">
             {t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}
           </label>
-          <input id="svg-width" style={inputStyle} type="number" min="1" max="8192" step="1" value={width}
-            onChange={(e) => setWidth(e.target.value)} />
+          <input id="svg-width" style={inputStyle} type="text" inputMode="numeric" value={width}
+            onChange={(e) => { setWidth(e.target.value); clearResult(); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="svg-height">
             {t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}
           </label>
-          <input id="svg-height" style={inputStyle} type="number" min="1" max="8192" step="1" value={targetHeight}
+          <input id="svg-height" style={inputStyle} type="text" inputMode="numeric" value={targetHeight}
             disabled={keepAspect && aspect !== null}
-            onChange={(e) => setHeight(e.target.value)} />
+            onChange={(e) => { setHeight(e.target.value); clearResult(); }} />
         </div>
       </div>
 
@@ -161,12 +195,12 @@ export function SvgToPngConverterTool() {
         {WIDTH_PRESETS.map((preset) => (
           <button key={preset} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
             aria-pressed={width === String(preset)}
-            onClick={() => setWidth(String(preset))}>
+            onClick={() => { setWidth(String(preset)); clearResult(); }}>
             {preset} px
           </button>
         ))}
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
-          <input type="checkbox" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} />
+          <input type="checkbox" checked={keepAspect} onChange={(e) => { setKeepAspect(e.target.checked); clearResult(); }} />
           {t({ bn: 'অনুপাত ঠিক রাখুন', en: 'Keep aspect ratio' })}
         </label>
       </div>
@@ -177,7 +211,7 @@ export function SvgToPngConverterTool() {
         </label>
         <textarea id="svg-code" style={{ ...inputStyle, minHeight: 180, resize: 'vertical', fontFamily: 'monospace' }} value={svgText}
           placeholder="<svg …>…</svg>"
-          onChange={(e) => { setSvgText(e.target.value); setFileName(''); }} />
+          onChange={(e) => { setSvgText(e.target.value); setFileName(''); clearResult(); }} />
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
@@ -188,6 +222,11 @@ export function SvgToPngConverterTool() {
           {busy
             ? t({ bn: 'বানানো হচ্ছে…', en: 'Converting…' })
             : t({ bn: 'PNG বানান', en: 'Make PNG' })}
+        </button>
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          disabled={busy || (svgText === '' && !resultUrl && !error)}
+          onClick={handleClear}>
+          {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
         </button>
       </div>
 
@@ -200,7 +239,7 @@ export function SvgToPngConverterTool() {
               : error === 'read-failed'
                 ? t({ bn: 'ফাইলটি পড়া যায়নি — আবার চেষ্টা করুন।', en: 'Could not read the file — try again.' })
                 : error === 'bad-size'
-                  ? t({ bn: 'সঠিক প্রস্থ ও উচ্চতা দিন — দুটোই ০-এর বেশি হতে হবে।', en: 'Enter a valid width and height — both must be above 0.' })
+                  ? t({ bn: 'সঠিক প্রস্থ ও উচ্চতা দিন — দুটোই ১ থেকে ৮১৯২-এর মধ্যে পূর্ণসংখ্যা হতে হবে।', en: 'Enter a valid width and height — both must be whole numbers from 1 to 8192.' })
                   : error === 'invalid-svg'
                     ? t({ bn: 'এটি সঠিক SVG নয় — কোডে <svg>…</svg> আছে কি না দেখুন।', en: 'This is not valid SVG — check that the code has <svg>…</svg>.' })
                     : t({ bn: 'PNG বানানো যায়নি — SVG-টি ব্রাউজারে আঁকা যায় কি না দেখুন।', en: 'Could not make the PNG — check that the browser can draw this SVG.' })}
@@ -224,7 +263,7 @@ export function SvgToPngConverterTool() {
             style={{ display: 'block', maxWidth: '100%', maxHeight: 320, marginTop: 12, borderRadius: 8, border: '1px solid var(--line)' }} />
           <div style={{ marginTop: 12 }}>
             <a className="ev-btn ev-btn-outline" style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
-              href={resultUrl} download="image.png">
+              href={resultUrl} download={`${(fileName.replace(/\.svg$/i, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'image')}.png`}>
               {t({ bn: 'PNG ডাউনলোড করুন', en: 'Download PNG' })}
             </a>
           </div>

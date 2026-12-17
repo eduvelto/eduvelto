@@ -8,6 +8,8 @@
  * it is unit-testable in Node with no DOM.
  */
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export const MIN_FRAME_COUNT = 1;
 export const MAX_FRAME_COUNT = 10;
 
@@ -26,9 +28,13 @@ export function computeEvenTimestamps(durationSeconds: number, count: number): n
   if (!Number.isInteger(count) || count < MIN_FRAME_COUNT || count > MAX_FRAME_COUNT) {
     throw new Error(`Frame count must be a whole number from ${MIN_FRAME_COUNT} to ${MAX_FRAME_COUNT}, got ${count}`);
   }
-  return Array.from({ length: count }, (_, i) =>
-    Math.round(((durationSeconds * (i + 0.5)) / count) * 100) / 100,
-  );
+  return Array.from({ length: count }, (_, i) => {
+    const exact = (durationSeconds * (i + 0.5)) / count;
+    const t = Math.round(exact * 100) / 100;
+    // A sub-10ms video rounded its last frame to/past the end, where a
+    // seek can land on no frame; fall back to the exact midpoint then.
+    return t < durationSeconds ? t : exact;
+  });
 }
 
 /**
@@ -45,9 +51,14 @@ export function parseTimestamps(input: string, durationSeconds: number): number[
     throw new Error('Enter at least one time in seconds, e.g. "1, 2.5, 10"');
   }
   const times: number[] = [];
-  for (const part of input.split(',')) {
+  for (const part of normalizeBanglaDigits(input).split(',')) {
     const text = part.trim();
-    if (text === '') continue;
+    if (text === '') {
+      throw new Error('Empty time in the list — remove the extra comma');
+    }
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) {
+      throw new Error(`"${text}" is not a number of seconds — use digits like "2.5"`);
+    }
     const value = Number(text);
     if (!Number.isFinite(value)) {
       throw new Error(`"${text}" is not a number of seconds — use digits like "2.5"`);
@@ -65,15 +76,20 @@ export function parseTimestamps(input: string, durationSeconds: number): number[
   if (times.length === 0) {
     throw new Error('Enter at least one time in seconds, e.g. "1, 2.5, 10"');
   }
-  if (times.length > MAX_FRAME_COUNT) {
-    throw new Error(`At most ${MAX_FRAME_COUNT} frames at a time — you listed ${times.length}`);
+  const unique = [...new Set(times)].sort((a, b) => a - b);
+  if (unique.length > MAX_FRAME_COUNT) {
+    throw new Error(`At most ${MAX_FRAME_COUNT} frames at a time — you listed ${unique.length}`);
   }
-  return [...new Set(times)].sort((a, b) => a - b);
+  return unique;
 }
 
 /** "clip.mp4" + frame 1 at 2.5s -> "clip-frame-01-2.50s.jpg". Pure. */
 export function frameFilename(originalName: string, index: number, timeSeconds: number): string {
-  const base = originalName.replace(/\.[^.]*$/, '') || 'video';
+  if (!Number.isInteger(index) || index < 0 || !Number.isFinite(timeSeconds) || timeSeconds < 0) {
+    throw new Error('Frame index and time must be non-negative numbers');
+  }
+  const base =
+    originalName.replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'video';
   const n = String(index + 1).padStart(2, '0');
   return `${base}-frame-${n}-${timeSeconds.toFixed(2)}s.jpg`;
 }

@@ -27,11 +27,21 @@ export function validateSketchOptions(blurRadius: number, darkness: number): voi
 
 /** Rec. 601 greyscale, one float per pixel. */
 export function toGrayscale(data: Uint8ClampedArray, width: number, height: number): Float32Array {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+    throw new Error('Image size must be positive whole pixels');
+  }
   if (data.length !== width * height * 4) throw new Error('Pixel data does not match the image size');
   const gray = new Float32Array(width * height);
   for (let i = 0; i < width * height; i += 1) {
     const o = i * 4;
-    gray[i] = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
+    // Composite over white paper first: a transparent pixel stores
+    // RGB 0,0,0, which read as solid black and drew false lines
+    // around cut-out subjects (depth13).
+    const a = data[o + 3] / 255;
+    const r = data[o] * a + 255 * (1 - a);
+    const g = data[o + 1] * a + 255 * (1 - a);
+    const b = data[o + 2] * a + 255 * (1 - a);
+    gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
   }
   return gray;
 }
@@ -42,7 +52,11 @@ export function toGrayscale(data: Uint8ClampedArray, width: number, height: numb
  * radii. Pure.
  */
 export function boxBlurGray(src: Float32Array, width: number, height: number, radius: number): Float32Array {
-  const r = Math.max(0, Math.floor(radius));
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0 || src.length !== width * height) {
+    throw new Error('Pixel data does not match the image size');
+  }
+  if (!Number.isFinite(radius) || radius < 0) throw new Error('Blur radius must be a non-negative number');
+  const r = Math.floor(radius);
   if (r === 0) return Float32Array.from(src);
   const tmp = new Float32Array(width * height);
   const out = new Float32Array(width * height);
@@ -72,6 +86,7 @@ function clamp(v: number, min: number, max: number): number {
 
 /** Colour dodge: base brightened by blend; blend 255 (white) stays white. */
 export function colorDodge(base: number, blend: number): number {
+  if (!Number.isFinite(base) || !Number.isFinite(blend)) return 255;
   if (blend >= 255) return 255;
   return Math.min(255, (base * 255) / (255 - blend));
 }
