@@ -5,10 +5,19 @@
 // per roll = floor(roll length / adjusted length); rolls = ceil(strips
 // needed / strips per roll). No spare roll is added — the note advises
 // considering one extra roll for mistakes.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
@@ -79,11 +88,11 @@ export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { wallLength: 4, height: 2.5, rollWidth: 53, rollLength: 10, repeat: 53 }, headline: '3 রোল' },
   compute: (inputs) => {
-    const wallLength = Number(inputs.wallLength);
-    const height = Number(inputs.height);
-    const rollWidth = Number(inputs.rollWidth);
-    const rollLength = Number(inputs.rollLength);
-    const repeat = Number(inputs.repeat);
+    const wallLength = num(inputs.wallLength);
+    const height = num(inputs.height);
+    const rollWidth = num(inputs.rollWidth);
+    const rollLength = num(inputs.rollLength);
+    const repeat = num(inputs.repeat);
     if (
       !Number.isFinite(wallLength) || !Number.isFinite(height) || !Number.isFinite(rollWidth) ||
       !Number.isFinite(rollLength) || !Number.isFinite(repeat)
@@ -115,7 +124,9 @@ export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const adjustedLength = height + repeat / 100;
-    const stripsPerRoll = Math.floor(rollLength / adjustedLength);
+    // Epsilon: 3.3 m roll / 1.1 m strip is exactly 3, but float
+    // division gives 2.9999999999999996 and floor would lose a strip.
+    const stripsPerRoll = Math.floor(rollLength / adjustedLength + 1e-9);
     if (stripsPerRoll < 1) {
       return {
         ok: false,
@@ -125,7 +136,9 @@ export const wallpaperRollsCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const strips = Math.ceil(wallLength / (rollWidth / 100));
+    // Epsilon: 2.1 m / 70 cm is exactly 3 strips, but float division
+    // gives 3.0000000000000004 and ceil would overbuy a strip/roll.
+    const strips = Math.ceil(wallLength / (rollWidth / 100) - 1e-9);
     const rolls = Math.ceil(strips / stripsPerRoll);
     return {
       ok: true,
