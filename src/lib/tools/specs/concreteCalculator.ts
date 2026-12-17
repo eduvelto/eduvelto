@@ -8,7 +8,19 @@
 // approved mix design.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -75,10 +87,12 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 3, width: 2, thickness: 10, mix: '1:2:4' }, headline: '4 বস্তা' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const width = Number(inputs.width);
-    const thickness = Number(inputs.thickness);
-    const mix = MIXES[String(inputs.mix ?? '1:2:4')];
+    const length = num(inputs.length);
+    const width = num(inputs.width);
+    const thickness = num(inputs.thickness);
+    // Own keys only: 'toString' previously produced a NaN-bags headline (depth18C).
+    const mixKey = String(inputs.mix ?? '1:2:4');
+    const mix = Object.prototype.hasOwnProperty.call(MIXES, mixKey) ? MIXES[mixKey] : undefined;
     if (
       ![length, width, thickness].every((v) => Number.isFinite(v) && v > 0) || !mix
       || length > 1000 || width > 1000 || thickness > 1000
@@ -98,7 +112,8 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
     const sandVol = (dry * mix.s) / totalParts;
     const aggVol = (dry * mix.a) / totalParts;
     const cementKg = cementVol * 1440;
-    const bags = Math.ceil(cementKg / 50);
+    // Epsilon: an exact whole-bag amount must not ceil up on float dust (depth18C).
+    const bags = Math.ceil(cementKg / 50 - 1e-9);
     return {
       ok: true,
       headline: `${fmt(bags)} বস্তা`,

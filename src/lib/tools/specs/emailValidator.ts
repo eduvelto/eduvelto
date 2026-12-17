@@ -5,7 +5,8 @@
 // domain parts, a dot in the domain, a TLD of at least 2 letters, no
 // spaces, no consecutive dots, a local part of letters, digits and
 // . _ % + -, domain labels of letters, digits and hyphens, and a total
-// length of 254 characters or fewer.
+// length of 254 characters or fewer, a local part of at most 64
+// characters and domain labels of at most 63 characters each.
 import type { GeneratedToolSpec } from './types';
 
 export const emailValidatorSpec: GeneratedToolSpec = {
@@ -38,7 +39,8 @@ export const emailValidatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { email: 'test@example.com' }, headline: 'সঠিক আকারের ইমেইল ঠিকানা' },
   compute: (inputs) => {
-    const raw = String(inputs.email ?? '').trim();
+    // Text field: a non-string (e.g. boolean) is missing input, not "true" (depth18C).
+    const raw = typeof inputs.email === 'string' ? inputs.email.trim() : '';
     if (!raw) {
       return {
         ok: false,
@@ -69,6 +71,8 @@ export const emailValidatorSpec: GeneratedToolSpec = {
         reason = problem('@ চিহ্নের দুই পাশেই কিছু লেখা থাকতে হবে।', 'Something must be written on both sides of the @ sign.');
       } else if (!/^[A-Za-z0-9._%+-]+$/.test(local)) {
         reason = problem('স্থানীয় অংশে শুধু অক্ষর, সংখ্যা ও . _ % + - চলবে।', 'The local part may only use letters, digits and . _ % + -.');
+      } else if (local.length > 64) {
+        reason = problem('স্থানীয় অংশ ৬৪ অক্ষরের বেশি হতে পারবে না।', 'The local part must not be longer than 64 characters.');
       } else if (local.startsWith('.') || local.endsWith('.')) {
         reason = problem('স্থানীয় অংশ ডট দিয়ে শুরু বা শেষ হতে পারবে না।', 'The local part must not start or end with a dot.');
       } else if (!domain.includes('.')) {
@@ -76,7 +80,9 @@ export const emailValidatorSpec: GeneratedToolSpec = {
       } else {
         const labels = domain.split('.');
         tld = labels[labels.length - 1];
-        if (labels.some((l) => !/^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$/.test(l))) {
+        if (labels.some((l) => l.length > 63)) {
+          reason = problem('ডোমেইনের প্রতিটি অংশ ৬৩ অক্ষরের বেশি হতে পারবে না।', 'Each part of the domain must not be longer than 63 characters.');
+        } else if (labels.some((l) => !/^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$/.test(l))) {
           reason = problem('ডোমেইনে শুধু অক্ষর, সংখ্যা ও হাইফেন চলবে।', 'The domain may only use letters, digits and hyphens.');
         } else if (!/^[A-Za-z]{2,}$/.test(tld)) {
           reason = problem('ডোমেইনের শেষ অংশে (টিএলডি) কমপক্ষে ২টি অক্ষর থাকতে হবে।', 'The last part of the domain (TLD) needs at least 2 letters.');

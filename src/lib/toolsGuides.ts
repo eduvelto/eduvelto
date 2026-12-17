@@ -20565,7 +20565,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `গ্রাম/ঘনসেমি আর গ্রাম/মিলিলিটার কি একই?`, a: `সংখ্যার হিসাবে হ্যাঁ, দুটোই কেজি/ঘনমিটারের ১,০০০ গুণ, তাই মান একই আসে।` },
         { q: `গ্যালন বলতে কোন গ্যালন?`, a: `মার্কিন গ্যালন; ব্রিটিশ (ইম্পেরিয়াল) গ্যালনের মান এখানে ব্যবহার করা হয় না।` },
-        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল দুই দশমিক পর্যন্ত, আর রূপান্তর গুণক সর্বোচ্চ ছয় দশমিক পর্যন্ত দেখায়।` },
+        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল সাধারণত দুই দশমিক পর্যন্ত দেখায়; খুব ছোট ফল শূন্য না দেখাতে বেশি দশমিক দেখানো হয়। রূপান্তর গুণক সর্বোচ্চ ছয় দশমিক পর্যন্ত।` },
         { q: `তাপমাত্রা বদলালে ঘনত্বও বদলায় কি?`, a: `বাস্তবে বদলাতে পারে, কিন্তু এই টুল শুধু একক বদলায়; তাপমাত্রার প্রভাব এতে ধরা হয় না।` },
       ],
     },
@@ -20583,7 +20583,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Are g/cm³ and g/mL the same here?`, a: `Numerically yes; both are 1,000 times kg/m³, so the value comes out the same.` },
         { q: `Which gallon is used?`, a: `The US gallon; the imperial gallon is not used here.` },
-        { q: `How many decimals are shown?`, a: `The main result shows up to two decimals, and the conversion factor up to six.` },
+        { q: `How many decimals are shown?`, a: `The main result usually shows up to two decimals; very small results show more decimals so they do not read as zero. The conversion factor shows up to six.` },
         { q: `Does temperature change the density?`, a: `In reality it can, but this tool only changes units; temperature effects are not included.` },
       ],
     },
@@ -21326,7 +21326,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `আরপিএম থেকে রেডিয়ান/সেকেন্ডে যেতে কী করব?`, a: `আরপিএমকে ২π দিয়ে গুণ করে ৬০ দিয়ে ভাগ করুন, অথবা টুলে দুই একক বেছে নিন।` },
         { q: `ঘূর্ণন/সেকেন্ড আর আরপিএমের সম্পর্ক কী?`, a: `আরপিএমকে ৬০ দিয়ে ভাগ করলেই ঘূর্ণন/সেকেন্ড পাওয়া যায়।` },
         { q: `ঋণাত্মক মান দেওয়া যায় কি?`, a: `না, মান শূন্য বা তার বেশি হতে হবে; ঘূর্ণনের দিক এখানে ধরা হয় না।` },
-        { q: `ফল দুই দশমিক পর্যন্ত কেন?`, a: `দেখানোর সময় মান দুই দশমিক ঘরে গোল করা হয়; হিসাবটি তার চেয়ে সূক্ষ্ম।` },
+        { q: `ফল দুই দশমিক পর্যন্ত কেন?`, a: `দেখানোর সময় মান সাধারণত দুই দশমিক ঘরে গোল করা হয়; খুব ছোট ফল শূন্য না দেখাতে বেশি দশমিক দেখানো হয়।` },
       ],
     },
     en: {
@@ -21344,7 +21344,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How do I go from rpm to rad/s?`, a: `Multiply rpm by 2π and divide by 60, or pick the two units in the tool.` },
         { q: `How do rev/s and rpm relate?`, a: `Divide rpm by 60 to get revolutions per second.` },
         { q: `Can the value be negative?`, a: `No, it must be zero or more; rotation direction is not handled here.` },
-        { q: `Why two decimal places?`, a: `Values are rounded to two decimals for display; the calculation itself is finer.` },
+        { q: `Why two decimal places?`, a: `Values are usually rounded to two decimals for display; very small results show more decimals so they do not read as zero.` },
       ],
     },
   },
@@ -22878,7 +22878,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ভুল হলে সমস্যার কারণটি পড়ে ঠিক করুন।`,
         `ঠিক হলে স্থানীয় অংশ, ডোমেইন ও টিএলডি মিলিয়ে দেখুন।`,
       ],
-      formula: `নিয়ম: ঠিক একটি @ থাকতে হবে, দুই পাশেই লেখা থাকতে হবে, কোনো ফাঁকা জায়গা বা পরপর দুটি ডট চলবে না, মোট দৈর্ঘ্য সর্বোচ্চ ২৫৪ অক্ষর। স্থানীয় অংশে অক্ষর, সংখ্যা ও . _ % + - চলবে, ডট দিয়ে শুরু বা শেষ নয়। ডোমেইনে ডট থাকতে হবে এবং শেষ অংশে কমপক্ষে ২টি অক্ষর।`,
+      formula: `নিয়ম: ঠিক একটি @ থাকতে হবে, দুই পাশেই লেখা থাকতে হবে, কোনো ফাঁকা জায়গা বা পরপর দুটি ডট চলবে না, মোট দৈর্ঘ্য সর্বোচ্চ ২৫৪ অক্ষর। স্থানীয় অংশ সর্বোচ্চ ৬৪ অক্ষর, তাতে অক্ষর, সংখ্যা ও . _ % + - চলবে, ডট দিয়ে শুরু বা শেষ নয়। ডোমেইনে ডট থাকতে হবে, প্রতিটি অংশ সর্বোচ্চ ৬৩ অক্ষর এবং শেষ অংশে কমপক্ষে ২টি অক্ষর।`,
       example: `উদাহরণ: test@example.com বসালে ফল আসে সঠিক আকারের ঠিকানা — স্থানীয় অংশ test, ডোমেইন example.com আর টিএলডি com। কিন্তু test@example লিখলে ডোমেইনে ডট নেই বলে ভুল আকারের দেখাবে।`,
       faq: [
         { q: `সঠিক আকার মানেই কি মেইল পৌঁছাবে?`, a: `না, শুধু লেখার আকার ঠিক বোঝায়; ঠিকানাটি সত্যিই আছে কি না তা জানা যায় না।` },
@@ -22896,7 +22896,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `If it is incorrect, read the problem shown and fix it.`,
         `If it is correct, check the local part, domain and TLD.`,
       ],
-      formula: `Rules: exactly one @, writing on both sides of it, no spaces and no two dots in a row, at most 254 characters in total. The local part may use letters, digits and . _ % + -, and must not start or end with a dot. The domain needs a dot, and its last part needs at least 2 letters.`,
+      formula: `Rules: exactly one @, writing on both sides of it, no spaces and no two dots in a row, at most 254 characters in total. The local part is at most 64 characters and may use letters, digits and . _ % + -, and must not start or end with a dot. The domain needs a dot, each of its parts is at most 63 characters, and its last part needs at least 2 letters.`,
       example: `Example: test@example.com is accepted as correctly formatted — local part test, domain example.com, TLD com. But test@example is rejected because the domain has no dot.`,
       faq: [
         { q: `Does correct format mean mail will arrive?`, a: `No, only that the writing follows the rules; whether the address exists is not checked.` },

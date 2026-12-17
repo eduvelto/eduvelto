@@ -5,7 +5,19 @@
 // agree because power goes as amplitude squared.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -58,8 +70,8 @@ export const decibelCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { mode: 'power', value1: 100, value2: 1 }, headline: '20 dB' },
   compute: (inputs) => {
     const mode = String(inputs.mode ?? 'power');
-    const v1 = Number(inputs.value1);
-    const v2 = Number(inputs.value2);
+    const v1 = num(inputs.value1);
+    const v2 = num(inputs.value2);
     if (!Number.isFinite(v1) || !Number.isFinite(v2) || v1 <= 0 || v2 <= 0) {
       return {
         ok: false,
@@ -79,23 +91,20 @@ export const decibelCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const ratio = v1 / v2;
-    if (!Number.isFinite(ratio) || ratio <= 0) {
-      return {
-        ok: false,
-        error: {
-          bn: 'দুটি মানের অনুপাত অনেক বড় — কাছাকাছি মান বসান।',
-          en: 'The ratio of the two values is too large — enter closer values.',
-        },
-      };
-    }
-    const db = mode === 'power' ? 10 * Math.log10(ratio) : 20 * Math.log10(ratio);
+    // Log-difference form: v1/v2 itself overflows/underflows for extreme
+    // pairs (1e308 vs 1e-308) although the dB value is finite (depth18C).
+    const logRatio = Math.log10(v1) - Math.log10(v2);
+    const db = mode === 'power' ? 10 * logRatio : 20 * logRatio;
+    const ratioText = Number.isFinite(ratio) && ratio > 0
+      ? (ratio !== 1 && Math.abs(ratio - 1) < 0.01 ? String(Number(ratio.toPrecision(8))) : fmt(ratio))
+      : `10^${fmt(logRatio)}`;
     const formula = mode === 'power' ? `10·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})` : `20·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})`;
     return {
       ok: true,
       headline: `${fmt(db)} dB`,
       headlineLabel: { bn: mode === 'power' ? 'শক্তির অনুপাত (ডেসিবেল)' : 'প্রশস্ততার অনুপাত (ডেসিবেল)', en: mode === 'power' ? 'Power ratio (decibels)' : 'Amplitude ratio (decibels)' },
       tiles: [
-        { label: { bn: 'অনুপাত', en: 'Ratio' }, value: `${fmt(ratio)}×` },
+        { label: { bn: 'অনুপাত', en: 'Ratio' }, value: `${ratioText}×` },
         { label: { bn: 'প্রথম মান', en: 'First value' }, value: fmt(v1) },
         { label: { bn: 'সূত্র', en: 'Formula' }, value: formula },
       ],
@@ -103,7 +112,7 @@ export const decibelCalculatorSpec: GeneratedToolSpec = {
         bn: `শক্তি ১০ গুণ বাড়লে ১০ dB আর প্রশস্ততা ১০ গুণ বাড়লে ২০ dB বাড়ে — কারণ শক্তি প্রশস্ততার বর্গের সমানুপাতিক।`,
         en: `Ten times the power is +10 dB and ten times the amplitude is +20 dB — because power goes as the square of amplitude.`,
       },
-      copyText: `${fmt(v1)} / ${fmt(v2)} = ${fmt(ratio)}x = ${fmt(db)} dB (${mode})`,
+      copyText: `${fmt(v1)} / ${fmt(v2)} = ${ratioText}x = ${fmt(db)} dB (${mode})`,
     };
   },
 };

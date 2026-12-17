@@ -6,7 +6,19 @@
 // 1 ÷ 0.002 = 500. The 5% covers handling breakage and cut bricks.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -58,9 +70,9 @@ export const brickCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 5, height: 3, thickness: '0.25' }, headline: '1,969' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const height = Number(inputs.height);
-    const thickness = Number(inputs.thickness);
+    const length = num(inputs.length);
+    const height = num(inputs.height);
+    const thickness = num(inputs.thickness);
     if (
       ![length, height, thickness].every((v) => Number.isFinite(v) && v > 0)
       || length > 1000 || height > 1000 || (thickness !== 0.1 && thickness !== 0.25)
@@ -75,7 +87,8 @@ export const brickCalculatorSpec: GeneratedToolSpec = {
     }
     const volume = length * height * thickness;
     const base = volume * 500;
-    const total = Math.ceil(base * 1.05);
+    // Epsilon: an exact-integer total (e.g. 21) must not ceil up on float dust (depth18C).
+    const total = Math.ceil(base * 1.05 - 1e-9);
     return {
       ok: true,
       headline: fmt(total),
