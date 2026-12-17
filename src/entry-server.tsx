@@ -69,6 +69,8 @@ registerPhasedStrings(PHASED_STRINGS);
 // static imports alone do not fulfil the lazy payloads.)
 export const ssrReady: Promise<unknown> = Promise.all([
   import('./pages/ToolsDetailPage'),
+  import('./pages/ToolCategoryHubPage'),
+  import('./pages/ToolsHubPage'),
   import('./pages/PublicGuidePage'),
   import('./pages/NewsArticlePage'),
   import('./pages/NewsHubPage'),

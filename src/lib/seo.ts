@@ -54,6 +54,7 @@ import {
 } from './publicAcademicChaptersSlim';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
+import { toolCategoryHubBySlug, toolCategoryHubForCategory } from './toolCategoryHubs';
 import { CATEGORY_LABELS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
 import { COMPLETE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
@@ -4782,7 +4783,12 @@ function crumbsForStatic(path: string, lang: SupportedLang = 'bn'): string[] {
   return out;
 }
 
-function breadcrumbFor(path: string, crumbs: string[], lang: SupportedLang = 'bn'): unknown {
+function breadcrumbFor(
+  path: string,
+  crumbs: string[],
+  lang: SupportedLang = 'bn',
+  crumbPaths?: string[],
+): unknown {
   // Phased 8-language rollout (28 Nov 2026): the "Home" root crumb
   // uses the translated home crumb when one exists.
   const homeName = routeSeoForLang('/', lang)?.crumb ?? (lang === 'bn' ? 'হোম' : 'Home');
@@ -4793,7 +4799,12 @@ function breadcrumbFor(path: string, crumbs: string[], lang: SupportedLang = 'bn
   let acc = '';
   crumbs.forEach((name, i) => {
     acc += `/${parts[i] ?? ''}`;
-    items.push({ '@type': 'ListItem', position: i + 2, name, item: `${SITE_URL}/${lang}${acc}` });
+    items.push({
+      '@type': 'ListItem',
+      position: i + 2,
+      name,
+      item: `${SITE_URL}/${lang}${crumbPaths?.[i] ?? acc}`,
+    });
   });
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
@@ -4841,6 +4852,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
 
   let entry: RouteSeoEntry | null = STATIC_ROUTES[path] ?? null;
   let crumbs: string[] = [];
+  let crumbPaths: string[] | undefined;
   // Thin practice chapter (see the locale-completeness rule above):
   // set in the /learn/practice branch when the chapter holds fewer
   // than THIN_PRACTICE_MIN_QUESTIONS questions.
@@ -5283,6 +5295,24 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     }
   }
   if (!entry) {
+    // /tools/<category-hub> (17 Dec 2026): one landing page per
+    // tool category. Must resolve before the /tools/:slug branch,
+    // which would otherwise treat a hub slug as an unknown tool.
+    const hubMatch = path.match(/^\/tools\/([^/]+)$/);
+    const hub = hubMatch ? toolCategoryHubBySlug(hubMatch[1]) : undefined;
+    if (hub) {
+      entry = {
+        title: hub.seoTitleBn,
+        description: hub.descriptionBn,
+        crumb: hub.titleBn,
+        titleEn: hub.seoTitleEn,
+        descriptionEn: hub.descriptionEn,
+        crumbEn: hub.titleEn,
+      };
+      crumbs = lang === 'bn' ? ['টুলস', hub.titleBn] : ['Tools', hub.titleEn];
+    }
+  }
+  if (!entry) {
     // /tools/:slug — 100-tools project (26 Nov 2026). Dynamic SEO
     // from the toolsMeta source of truth: an unknown slug resolves
     // to null here and falls back to the noindex home SEO — an
@@ -5323,7 +5353,19 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           };
           crumbs = [TOOLS_CRUMB[lang], tm.crumb];
         } else {
-          crumbs = lang === 'bn' ? ['টুলস', tool.crumbBn] : ['Tools', tool.crumbEn];
+          // Category hub (17 Dec 2026): the breadcrumb trail goes
+          // Tools → category hub → tool, with explicit crumb paths
+          // because the hub segment is not part of the tool URL.
+          const hub = toolCategoryHubForCategory(tool.category);
+          if (hub) {
+            crumbs =
+              lang === 'bn'
+                ? ['টুলস', hub.titleBn, tool.crumbBn]
+                : ['Tools', hub.titleEn, tool.crumbEn];
+            crumbPaths = ['/tools', `/tools/${hub.slug}`, path];
+          } else {
+            crumbs = lang === 'bn' ? ['টুলস', tool.crumbBn] : ['Tools', tool.crumbEn];
+          }
         }
       } else {
         return null;
@@ -5423,11 +5465,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             inLanguage: [lang],
           },
           PERSON_JSON_LD,
-          breadcrumbFor(path, crumbs, lang),
+          breadcrumbFor(path, crumbs, lang, crumbPaths),
         ]
       : entry.bareCanonical
         ? [ORGANIZATION_JSON_LD, WEBSITE_JSON_LD, webPage]
-        : [ORGANIZATION_JSON_LD, WEBSITE_JSON_LD, webPage, breadcrumbFor(path, crumbs, lang)];
+        : [ORGANIZATION_JSON_LD, WEBSITE_JSON_LD, webPage, breadcrumbFor(path, crumbs, lang, crumbPaths)];
   if (path.startsWith('/tools/')) {
     // Tool-SEO program (27 Nov 2026): every tool page carries a
     // WebApplication object built from its toolsMeta entry — name,
@@ -5449,6 +5491,40 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         ),
       );
     }
+  }
+  const categoryHubMatch = path.match(/^\/tools\/([^/]+)$/);
+  const categoryHub = categoryHubMatch
+    ? toolCategoryHubBySlug(categoryHubMatch[1])
+    : undefined;
+  if (categoryHub) {
+    // CollectionPage + featured ItemList: only tools named in the
+    // visible "which tool for which job" section, so the schema
+    // describes content the visitor actually sees.
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#collection`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: [lang],
+      isPartOf: { '@id': 'https://eduvelto.com#website' },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: categoryHub.tasks
+          .map((task, i) => {
+            const taskTool = toolBySlug(task.slug);
+            if (!taskTool) return null;
+            return {
+              '@type': 'ListItem',
+              position: i + 1,
+              name: lang === 'bn' ? taskTool.titleBn : taskTool.titleEn,
+              url: `${SITE_URL}/${lang}/tools/${task.slug}`,
+            };
+          })
+          .filter(Boolean),
+      },
+    });
   }
   const dictSlugMatch = path.match(/^\/dictionary\/([^/]+)$/);
   if (dictSlugMatch && COMPLETE_DICTIONARY_WORDS.has(dictSlugMatch[1].toLowerCase())) {

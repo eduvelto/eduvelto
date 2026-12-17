@@ -32,6 +32,7 @@ import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolDisplayName } from './tools/toolPageShell';
 import { langUrl } from '../lib/langRouting';
 import { readRecentTools } from '../lib/recentTools';
+import { toolCategoryHubPath } from '../lib/toolCategoryHubSlugs';
 
 // Category order follows the order in toolsMeta.ts (10 categories
 // x 10 tools + 5 video/music tools).
@@ -273,6 +274,14 @@ export default function ToolsHubPage() {
                 >
                   {tx(category.titleBn, category.titleEn, CATEGORY_ES[category.key]?.title ?? category.titleEn)}
                 </h2>
+                {q === '' && (
+                  <Link
+                    to={toolCategoryHubPath(category.key)}
+                    style={{ color: 'var(--teal-text)', fontWeight: 700, fontSize: 14 }}
+                  >
+                    {tx('বিভাগের পাতা →', 'Category page →', 'Página de la categoría →')}
+                  </Link>
+                )}
               </div>
               <div aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 2, background: accent.bar, margin: '0 0 6px' }} />
               <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>

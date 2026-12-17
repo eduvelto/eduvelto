@@ -4275,6 +4275,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/math-calculators" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/tools/pdf-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/pdf-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/pdf-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/pdf-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/image-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/image-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/image-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/finance-calculators</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/finance-calculators" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/finance-calculators" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/finance-calculators" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/health-calculators</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/health-calculators" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/health-calculators" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/health-calculators" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/education-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/education-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/education-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/education-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/job-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/job-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/job-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/job-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/teacher-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/teacher-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/teacher-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/teacher-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/text-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/text-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/text-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/developer-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/developer-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/developer-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/developer-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/data-conversion-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/data-conversion-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/data-conversion-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/data-conversion-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/design-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/design-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/design-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/design-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/business-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/business-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/business-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/business-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/privacy-security-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/privacy-security-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/privacy-security-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/privacy-security-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/social-media-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/social-media-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/social-media-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/social-media-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/daily-life-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/daily-life-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/daily-life-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/daily-life-tools" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/video-audio-tools</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/video-audio-tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/video-audio-tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/tools/video-audio-tools" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/services/birth-registration</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/services/birth-registration" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/services/birth-registration" />

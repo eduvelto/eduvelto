@@ -32,6 +32,7 @@ import { NuQuestionWorkbenchGuard } from './components/NuQuestionWorkbenchGuard'
 import { T, getStoredLanguage, useLanguage } from './i18n/LanguageContext';
 import { isSupportedLang, legacyRedirectTarget, resolveRootLang } from './lib/langRouting';
 import { isNativeApp } from './lib/isNativeApp';
+import { TOOL_CATEGORY_HUB_SLUGS } from './lib/toolCategoryHubSlugs';
 import { setupNativeBackButton } from './lib/nativeBackButton';
 import { setupPushNotifications } from './lib/pushNotifications';
 // SCALE (10k users): route-level code splitting. Before this change the
@@ -324,6 +325,7 @@ const LifeServicesPage = lazy(() => import('./pages/LifeServicesPage'));
 // tools render their own page via the aliasPage dispatch).
 const ToolsHubPage = lazy(() => import('./pages/ToolsHubPage'));
 const MathCalculatorsPage = lazy(() => import('./pages/MathCalculatorsPage'));
+const ToolCategoryHubPage = lazy(() => import('./pages/ToolCategoryHubPage'));
 const ToolsDetailPage = lazy(() => import('./pages/ToolsDetailPage'));
 // Growth batch (28 Nov 2026, items 3+4): converter pair pages +
 // chrome-free embed pages.
@@ -1673,6 +1675,16 @@ export default function App() {
             + slug-driven detail page (one component, all 105 tools). */}
         <Route path="tools" element={<ToolsHubPage />} />
         <Route path="tools/math-calculators" element={<MathCalculatorsPage />} />
+        {/* Category hubs (17 Dec 2026): one landing page per tool
+            category, registered before tools/:slug so a hub slug
+            never resolves as a tool. */}
+        {TOOL_CATEGORY_HUB_SLUGS.map((hubSlug) => (
+          <Route
+            key={hubSlug}
+            path={`tools/${hubSlug}`}
+            element={<ToolCategoryHubPage hubSlug={hubSlug} />}
+          />
+        ))}
         <Route path="tools/:slug" element={<ToolsDetailPage />} />
         {/* Growth batch, item 3 (28 Nov 2026): one rankable page per
             ordered unit pair — /{lang}/convert/kg-to-lb etc. The pair

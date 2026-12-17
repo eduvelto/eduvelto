@@ -32,6 +32,7 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, LinkButton } from '../components/ui';
 import { resolveToolSlug, toolBySlug } from '../lib/toolsMeta';
+import { toolCategoryHubPath, toolCategoryHubTitle } from '../lib/toolCategoryHubSlugs';
 import type { FullToolMeta } from '../lib/toolsMetaDetails';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import type { ToolGuideSections } from '../lib/toolsGuides';
@@ -249,10 +250,21 @@ export default function ToolsDetailPage() {
     // is touched.
     <PageShell titleBn={displayName} titleEn={displayName} hideTitle wide maxWidth={1240}>
       <Breadcrumb
-        items={[
-          { label: t({ bn: 'টুলস', en: 'Tools' }), to: '/tools' },
-          { label: tm.crumb },
-        ]}
+        items={
+          lang === 'bn' || lang === 'en'
+            ? [
+                { label: t({ bn: 'টুলস', en: 'Tools' }), to: '/tools' },
+                {
+                  label: toolCategoryHubTitle(meta.category, lang),
+                  to: toolCategoryHubPath(meta.category),
+                },
+                { label: tm.crumb },
+              ]
+            : [
+                { label: t({ bn: 'টুলস', en: 'Tools' }), to: '/tools' },
+                { label: tm.crumb },
+              ]
+        }
       />
       <ToolPageHeader
         displayName={displayName}
