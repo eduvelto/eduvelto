@@ -79,8 +79,8 @@ if (!isNativeApp() && typeof window !== 'undefined') {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
       }
     ).requestIdleCallback;
-    if (idle) idle(registerServiceWorkerDeferred, { timeout: 8000 });
-    else setTimeout(registerServiceWorkerDeferred, 4000);
+    if (idle) idle(registerServiceWorkerDeferred, { timeout: 20000 });
+    else setTimeout(registerServiceWorkerDeferred, 12000);
   };
   if (document.readyState === 'complete') schedule();
   else window.addEventListener('load', schedule);
