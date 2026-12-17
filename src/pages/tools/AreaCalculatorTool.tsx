@@ -3,18 +3,17 @@
 // Engine: areaOf in src/lib/tools/mathTools.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { areaOf, type AreaShape } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+// Text inputs + parseLocalizedNumber so Bangla digits (০-৯) work —
+// <input type="text"> silently rejects them.
+const parseNum = parseLocalizedNumber;
 
 const SHAPES: Array<{ id: AreaShape; bn: string; en: string }> = [
   { id: 'rectangle', bn: 'আয়তক্ষেত্র', en: 'Rectangle' },
@@ -76,27 +75,27 @@ export function AreaCalculatorTool() {
       </div>
       <div style={gridStyle}>
         {shape === 'rectangle' ? (<>
-          <div><label style={labelStyle} htmlFor="area-length">{t({ bn: 'দৈর্ঘ্য', en: 'Length' })}</label><input id="area-length" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={length} onChange={(e) => setLength(e.target.value)} placeholder="10" /></div>
-          <div><label style={labelStyle} htmlFor="area-width">{t({ bn: 'প্রস্থ', en: 'Width' })}</label><input id="area-width" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="5" /></div>
+          <div><label style={labelStyle} htmlFor="area-length">{t({ bn: 'দৈর্ঘ্য', en: 'Length' })}</label><input id="area-length" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={length} onChange={(e) => setLength(e.target.value)} placeholder="10" /></div>
+          <div><label style={labelStyle} htmlFor="area-width">{t({ bn: 'প্রস্থ', en: 'Width' })}</label><input id="area-width" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="5" /></div>
         </>) : null}
         {shape === 'circle' ? (
-          <div><label style={labelStyle} htmlFor="area-radius">{t({ bn: 'ব্যাসার্ধ', en: 'Radius' })}</label><input id="area-radius" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={radius} onChange={(e) => setRadius(e.target.value)} placeholder="7" /></div>
+          <div><label style={labelStyle} htmlFor="area-radius">{t({ bn: 'ব্যাসার্ধ', en: 'Radius' })}</label><input id="area-radius" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={radius} onChange={(e) => setRadius(e.target.value)} placeholder="7" /></div>
         ) : null}
         {shape === 'triangle' || shape === 'parallelogram' ? (<>
-          <div><label style={labelStyle} htmlFor="area-base">{t({ bn: 'ভূমি', en: 'Base' })}</label><input id="area-base" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} placeholder="8" /></div>
-          <div><label style={labelStyle} htmlFor="area-height">{t({ bn: 'উচ্চতা', en: 'Height' })}</label><input id="area-height" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="5" /></div>
+          <div><label style={labelStyle} htmlFor="area-base">{t({ bn: 'ভূমি', en: 'Base' })}</label><input id="area-base" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} placeholder="8" /></div>
+          <div><label style={labelStyle} htmlFor="area-height">{t({ bn: 'উচ্চতা', en: 'Height' })}</label><input id="area-height" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="5" /></div>
         </>) : null}
         {shape === 'square' ? (
-          <div><label style={labelStyle} htmlFor="area-side">{t({ bn: 'বাহুর দৈর্ঘ্য', en: 'Side length' })}</label><input id="area-side" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={side} onChange={(e) => setSide(e.target.value)} placeholder="6" /></div>
+          <div><label style={labelStyle} htmlFor="area-side">{t({ bn: 'বাহুর দৈর্ঘ্য', en: 'Side length' })}</label><input id="area-side" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={side} onChange={(e) => setSide(e.target.value)} placeholder="6" /></div>
         ) : null}
         {shape === 'trapezium' ? (<>
-          <div><label style={labelStyle} htmlFor="area-a">{t({ bn: 'সমান্তরাল বাহু a', en: 'Parallel side a' })}</label><input id="area-a" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="6" /></div>
-          <div><label style={labelStyle} htmlFor="area-b">{t({ bn: 'সমান্তরাল বাহু b', en: 'Parallel side b' })}</label><input id="area-b" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="10" /></div>
-          <div><label style={labelStyle} htmlFor="area-height">{t({ bn: 'উচ্চতা', en: 'Height' })}</label><input id="area-height" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="5" /></div>
+          <div><label style={labelStyle} htmlFor="area-a">{t({ bn: 'সমান্তরাল বাহু a', en: 'Parallel side a' })}</label><input id="area-a" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="6" /></div>
+          <div><label style={labelStyle} htmlFor="area-b">{t({ bn: 'সমান্তরাল বাহু b', en: 'Parallel side b' })}</label><input id="area-b" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="10" /></div>
+          <div><label style={labelStyle} htmlFor="area-height">{t({ bn: 'উচ্চতা', en: 'Height' })}</label><input id="area-height" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="5" /></div>
         </>) : null}
         {shape === 'ellipse' ? (<>
-          <div><label style={labelStyle} htmlFor="area-a">{t({ bn: 'অর্ধ-প্রধান অক্ষ a', en: 'Semi-major axis a' })}</label><input id="area-a" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="5" /></div>
-          <div><label style={labelStyle} htmlFor="area-b">{t({ bn: 'অর্ধ-গৌণ অক্ষ b', en: 'Semi-minor axis b' })}</label><input id="area-b" style={shortInputStyle} type="number" min="0" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="3" /></div>
+          <div><label style={labelStyle} htmlFor="area-a">{t({ bn: 'অর্ধ-প্রধান অক্ষ a', en: 'Semi-major axis a' })}</label><input id="area-a" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="5" /></div>
+          <div><label style={labelStyle} htmlFor="area-b">{t({ bn: 'অর্ধ-গৌণ অক্ষ b', en: 'Semi-minor axis b' })}</label><input id="area-b" style={shortInputStyle} type="text" min="0" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="3" /></div>
         </>) : null}
       </div>
       {result ? (
@@ -106,10 +105,15 @@ export function AreaCalculatorTool() {
             <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.area}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{result.formula}</p>
           </div>
-          <ButtonRow><CopyButton text={`Area of ${shapeName?.en}: ${result.area}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
+          <Tiles items={[
+            { labelBn: 'ক্ষেত্রফল', labelEn: 'Area', value: `${result.area}` },
+            { labelBn: 'পরিসীমা', labelEn: 'Perimeter', value: result.perimeter === null ? t({ bn: 'এই মাপে জানা যায় না', en: 'Not determined by these measurements' }) : `${result.perimeter}` },
+          ]} />
+          <ButtonRow><CopyButton text={`Area of ${shapeName?.en}: ${result.area}${result.perimeter === null ? '' : `; perimeter ${result.perimeter}`}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সব মাপে ০-এর বেশি সঠিক সংখ্যা দিন।', en: 'Enter valid numbers above 0 for every measurement.' })}</p>
+        <><p style={errorStyle} role="alert">{t({ bn: 'সব মাপে ০-এর বেশি সঠিক সংখ্যা দিন — ফলাফল খুব বড় বা খুব ছোট হলে দেখানো যায় না।', en: 'Enter valid numbers above 0 for every measurement — a result that is too large or too small cannot be shown.' })}</p>
+        <ButtonRow><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow></>
       )}
       <p style={noteStyle}>{t({ bn: 'ক্ষেত্রফলের একক বর্গ একক — যেমন দৈর্ঘ্য সেন্টিমিটারে দিলে ক্ষেত্রফল বর্গ সেন্টিমিটারে পাবেন।', en: 'Area is in square units — if lengths are in centimetres, the area is in square centimetres.' })}</p>
     </section>

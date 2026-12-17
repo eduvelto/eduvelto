@@ -565,9 +565,28 @@ export function isoWeekNumber(year: number, month: number, day: number): { isoYe
 }
 
 // ------------------------------------------------------------------ leap year
+export const LEAP_YEAR_MIN = 1;
+export const LEAP_YEAR_MAX = 9999;
+
 export function isLeapYear(year: number): boolean | null {
-  if (!Number.isInteger(year)) return null;
+  // Civil years run 1–9999 here: there is no year 0, and negative or
+  // huge "years" (0, -4, 1e21) used to get a confident leap verdict.
+  if (!Number.isInteger(year) || year < LEAP_YEAR_MIN || year > LEAP_YEAR_MAX) return null;
   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+}
+
+/** Nearest leap years strictly before/after `year`; null past the 1–9999 range. */
+export function neighbouringLeapYears(year: number): { previous: number | null; next: number | null } | null {
+  if (isLeapYear(year) === null) return null;
+  let previous: number | null = null;
+  for (let y = year - 1; y >= LEAP_YEAR_MIN; y -= 1) {
+    if (isLeapYear(y)) { previous = y; break; }
+  }
+  let next: number | null = null;
+  for (let y = year + 1; y <= LEAP_YEAR_MAX; y += 1) {
+    if (isLeapYear(y)) { next = y; break; }
+  }
+  return { previous, next };
 }
 export function leapYearExplanation(year: number): 'leap' | 'not-leap-divisible-100' | 'not-leap' | null {
   const leap = isLeapYear(year);

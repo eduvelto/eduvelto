@@ -1,10 +1,11 @@
 // Eduvelto — Leap Year Checker (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Gregorian leap-year rule with the explanation. 100% in-browser.
+// Gregorian leap-year rule with the explanation.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { isLeapYear, leapYearExplanation } from '../../lib/tools/converterTools';
+import { isLeapYear, leapYearExplanation, neighbouringLeapYears } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,9 +22,8 @@ const errorStyle: CSSProperties = {
 };
 
 function parseYear(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isInteger(n) ? n : null;
+  const n = parseLocalizedNumber(s);
+  return n !== null && Number.isInteger(n) ? n : null;
 }
 
 export function LeapYearCheckerTool() {
@@ -32,6 +32,7 @@ export function LeapYearCheckerTool() {
   const y = parseYear(year);
   const leap = useMemo(() => (y === null ? null : isLeapYear(y)), [y]);
   const reason = useMemo(() => (y === null ? null : leapYearExplanation(y)), [y]);
+  const neighbours = useMemo(() => (y === null ? null : neighbouringLeapYears(y)), [y]);
   const yesNo = (cond: boolean): string => (cond ? '✓' : '✗');
   const loadExample = () => setYear('2028');
   return (
@@ -40,7 +41,7 @@ export function LeapYearCheckerTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="leap-year">{t({ bn: 'সাল', en: 'Year' })}</label>
-          <input id="leap-year" style={shortInputStyle} type="number" step="1" inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value)} placeholder="2028" />
+          <input id="leap-year" style={shortInputStyle} type="text" inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value)} placeholder="2028" />
         </div>
       </div>
       <ButtonRow>
@@ -67,11 +68,13 @@ export function LeapYearCheckerTool() {
             { labelBn: '১০০ দিয়ে ভাগ যায়', labelEn: 'Divisible by 100', value: yesNo(y % 100 === 0) },
             { labelBn: '৪০০ দিয়ে ভাগ যায়', labelEn: 'Divisible by 400', value: yesNo(y % 400 === 0) },
             { labelBn: 'ফেব্রুয়ারি', labelEn: 'February', value: leap ? t({ bn: '২৯ দিন', en: '29 days' }) : t({ bn: '২৮ দিন', en: '28 days' }) },
+            { labelBn: 'আগের অধিবর্ষ', labelEn: 'Previous leap year', value: neighbours?.previous ? String(neighbours.previous) : '—' },
+            { labelBn: 'পরের অধিবর্ষ', labelEn: 'Next leap year', value: neighbours?.next ? String(neighbours.next) : '—' },
           ]} />
           <ButtonRow><CopyButton text={`${y} is ${leap ? 'a leap year (366 days)' : 'not a leap year (365 days)'}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সাল দিন — পূর্ণসংখ্যা লিখুন।', en: 'Enter a valid year — a whole number.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সাল দিন — ১ থেকে ৯৯৯৯-এর মধ্যে পূর্ণসংখ্যা লিখুন (০ সাল নেই)।', en: 'Enter a valid year — a whole number from 1 to 9999 (there is no year 0).' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'গ্রেগরিয়ান নিয়ম: ৪ দিয়ে ভাগ গেলে অধিবর্ষ, তবে ১০০ দিয়ে ভাগ গেলে নয় — যদি না ৪০০ দিয়েও ভাগ যায়। তাই ২০০০ অধিবর্ষ ছিল, কিন্তু ১৯০০ ও ২১০০ নয়।', en: 'Gregorian rule: divisible by 4 is a leap year, unless divisible by 100 — except when also divisible by 400. So 2000 was a leap year, but 1900 and 2100 are not.' })}</p>
     </section>

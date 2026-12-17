@@ -1,10 +1,11 @@
 // Eduvelto — Time Duration Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: parseDuration() / formatDuration() / durationBetween() / addDurations() in src/lib/tools/dateTimeTools.ts. 100% in-browser; nothing is uploaded.
+// Engine: parseDuration() / formatDuration() / durationBetween() / addDurations() in src/lib/tools/dateTimeTools.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, Tiles, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { parseDuration, formatDuration, durationBetween, addDurations } from '../../lib/tools/dateTimeTools';
+import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { parseDuration, formatDuration, durationBetween, addDurations, DURATION_LIMIT_MS } from '../../lib/tools/dateTimeTools';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,11 +21,18 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+const parseNum = parseLocalizedNumber;
+
+function downloadText(filename: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }
+
+const trimNum = (v: number): string => String(Math.round(v * 10000) / 10000);
 
 
 
@@ -47,22 +55,33 @@ export function TimeDurationTool() {
     for (const line of lines) {
       try { values.push(parseDuration(line)); } catch (e) { error = e instanceof Error ? e.message : 'Invalid duration'; break; }
     }
-    return { values, error, total: values.length > 0 ? addDurations(values) : 0 };
+    if (!error && values.length === 0) error = 'Type at least one duration, one per line';
+    let total = 0;
+    if (!error) {
+      try { total = addDurations(values); } catch (e) { error = e instanceof Error ? e.message : 'Invalid duration'; }
+    }
+    return { values, error, total };
   }, [list]);
-  const between = useMemo(() => {
+  const between = useMemo((): { ms: number } | { error: string } => {
     try { return { ms: durationBetween(start, end, overnight) }; } catch (e) {
       return { error: e instanceof Error ? e.message : 'Invalid time' };
     }
   }, [start, end, overnight]);
-  const multiplied = useMemo(() => {
+  const multiplied = useMemo((): { ms: number } | { error: string } => {
     const n = parseNum(count);
     try {
-      if (n === null) return { error: 'Enter a count' };
-      return { ms: parseDuration(base) * n };
+      if (n === null || n < 0) return { error: 'Enter a multiplier of 0 or more' };
+      const ms = parseDuration(base) * n;
+      if (!Number.isFinite(ms) || Math.abs(ms) > DURATION_LIMIT_MS) return { error: 'The total is too large — durations are limited to 100 years' };
+      return { ms };
     } catch (e) {
       return { error: e instanceof Error ? e.message : 'Invalid duration' };
     }
   }, [base, count]);
+
+  const clear = () => { setList(''); setStart(''); setEnd(''); setOvernight(false); setBase(''); setCount(''); };
+  const loadExample = () => { setList('1:30:00\n0:45:30\n90m'); setStart('09:30'); setEnd('17:45'); setOvernight(false); setBase('45m'); setCount('5'); };
+  const errBn = 'সময়টি পড়া যায়নি — 1:30:00, 90m, 1h 30m বা 2d ধরনে লিখুন; মোট ১০০ বছরের বেশি হতে পারবে না।';
 
   const tabStyle = (active: boolean): CSSProperties => ({
     minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)',
@@ -84,7 +103,8 @@ export function TimeDurationTool() {
             <textarea id="td-list" style={{ ...inputStyle, minHeight: 110 }} value={list} onChange={(e) => setList(e.target.value)} placeholder={'1:30:00\n0:45:30\n90m'} />
           </div>
           {listParsed.error ? (
-            <p style={errorStyle} role="alert">{listParsed.error}</p>
+            <><p style={errorStyle} role="alert">{t({ bn: errBn, en: listParsed.error })}</p>
+            <ButtonRow><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow></>
           ) : (
             <>
               <div style={resultStyle} role="status">
@@ -92,10 +112,15 @@ export function TimeDurationTool() {
                 <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(listParsed.total)}</p>
               </div>
               <Tiles items={[
-                { labelBn: 'দশমিক ঘণ্টা', labelEn: 'Decimal hours', value: (listParsed.total / 3600000).toFixed(2) },
-                { labelBn: 'মোট মিনিট', labelEn: 'Total minutes', value: String(Math.round(listParsed.total / 60000)) },
-                { labelBn: 'দিন', labelEn: 'Days', value: (listParsed.total / 86400000).toFixed(2) },
+                { labelBn: 'দশমিক ঘণ্টা', labelEn: 'Decimal hours', value: trimNum(listParsed.total / 3600000) },
+                { labelBn: 'মোট মিনিট', labelEn: 'Total minutes', value: trimNum(listParsed.total / 60000) },
+                { labelBn: 'দিন', labelEn: 'Days', value: trimNum(listParsed.total / 86400000) },
               ]} />
+              <ButtonRow>
+                <CopyButton text={`Total time: ${formatDuration(listParsed.total)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" />
+                <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => downloadText('time-duration.txt', `${list}\nTotal: ${formatDuration(listParsed.total)}\n`)}>{t({ bn: 'ডাউনলোড (.txt)', en: 'Download (.txt)' })}</button>
+                <ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} />
+              </ButtonRow>
             </>
           )}
         </>
@@ -121,13 +146,17 @@ export function TimeDurationTool() {
             {t({ bn: 'রাত পেরিয়ে যায় (শেষের সময় শুরুর আগে হলে)', en: 'Overnight (end time is after midnight)' })}
           </label>
           {'error' in between ? (
-            <p style={errorStyle} role="alert">{between.error}</p>
+            <><p style={errorStyle} role="alert">{t({ bn: 'সঠিক সময় দিন — শেষের সময় শুরুর আগে হলে “রাত পেরিয়ে যায়” চালু করুন।', en: between.error })}</p>
+            <ButtonRow><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow></>
           ) : (
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ব্যবধান', en: 'Duration' })}</p>
               <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(between.ms)}</p>
-              <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `দশমিক ঘণ্টায়: ${(between.ms / 3600000).toFixed(2)} ঘণ্টা`, en: `In decimal hours: ${(between.ms / 3600000).toFixed(2)} hours` })}</p>
+              <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `দশমিক ঘণ্টায়: ${trimNum(between.ms / 3600000)} ঘণ্টা`, en: `In decimal hours: ${trimNum(between.ms / 3600000)} hours` })}</p>
             </div>
+          )}
+          {'error' in between ? null : (
+            <ButtonRow><CopyButton text={`Duration: ${formatDuration(between.ms)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
           )}
         </>
       ) : null}
@@ -140,16 +169,20 @@ export function TimeDurationTool() {
             </div>
             <div>
               <label style={labelStyle} htmlFor="td-count">{t({ bn: 'কতবার (যেমন ৫ দিন)', en: 'How many times (e.g. 5 days)' })}</label>
-              <input id="td-count" style={inputStyle} type="number" min="0" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} placeholder="5" />
+              <input id="td-count" style={inputStyle} type="text" inputMode="decimal" value={count} onChange={(e) => setCount(e.target.value)} placeholder="5" />
             </div>
           </div>
           {'error' in multiplied ? (
-            <p style={errorStyle} role="alert">{multiplied.error}</p>
+            <><p style={errorStyle} role="alert">{t({ bn: errBn, en: multiplied.error })}</p>
+            <ButtonRow><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow></>
           ) : (
             <div style={resultStyle} role="status">
               <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'মোট', en: 'Total' })}</p>
               <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatDuration(multiplied.ms)}</p>
             </div>
+          )}
+          {'error' in multiplied ? null : (
+            <ButtonRow><CopyButton text={`Total: ${formatDuration(multiplied.ms)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
           )}
         </>
       ) : null}

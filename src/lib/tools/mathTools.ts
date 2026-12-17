@@ -540,35 +540,75 @@ export type AreaShape = 'rectangle' | 'circle' | 'triangle' | 'square' | 'parall
 export interface AreaResult {
   area: number;
   formula: string;
+  /** Perimeter where the entered measurements determine it; null where they do not (e.g. triangle from base+height). */
+  perimeter: number | null;
 }
 
+const posNum = (v: number | undefined | null): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+/** A computed geometry value is only shown when finite and not underflowed to 0. */
+const geoValue = (v: number): number | null => (Number.isFinite(v) && v > 0 ? round6(v) : null);
+/** Multiply three factors pairing smallest with largest first, so a huge×huge×tiny product that truly fits does not overflow midway. */
+const prod3 = (x: number, y: number, z: number): number => {
+  const [lo, mid, hi] = [x, y, z].sort((m, n) => m - n);
+  return lo * hi * mid;
+};
+
 export function areaOf(shape: AreaShape, dims: { length?: number; width?: number; radius?: number; base?: number; height?: number; side?: number; a?: number; b?: number }): AreaResult | null {
-  const pos = (v: number | undefined): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+  let area: number | null;
+  let perimeter: number | null = null;
+  let formula: string;
   switch (shape) {
-    case 'rectangle':
-      if (!pos(dims.length) || !pos(dims.width)) return null;
-      return { area: round6(dims.length * dims.width), formula: `দৈর্ঘ্য × প্রস্থ = ${dims.length} × ${dims.width}` };
-    case 'circle':
-      if (!pos(dims.radius)) return null;
-      return { area: round6(Math.PI * dims.radius * dims.radius), formula: `π × r² = π × ${dims.radius}²` };
-    case 'triangle':
-      if (!pos(dims.base) || !pos(dims.height)) return null;
-      return { area: round6((dims.base * dims.height) / 2), formula: `½ × ভূমি × উচ্চতা = ½ × ${dims.base} × ${dims.height}` };
-    case 'square':
-      if (!pos(dims.side)) return null;
-      return { area: round6(dims.side * dims.side), formula: `বাহু² = ${dims.side}²` };
-    case 'parallelogram':
-      if (!pos(dims.base) || !pos(dims.height)) return null;
-      return { area: round6(dims.base * dims.height), formula: `ভূমি × উচ্চতা = ${dims.base} × ${dims.height}` };
-    case 'trapezium':
-      if (!pos(dims.a) || !pos(dims.b) || !pos(dims.height)) return null;
-      return { area: round6(((dims.a + dims.b) / 2) * dims.height), formula: `½ × (a + b) × উচ্চতা = ½ × (${dims.a} + ${dims.b}) × ${dims.height}` };
-    case 'ellipse':
-      if (!pos(dims.a) || !pos(dims.b)) return null;
-      return { area: round6(Math.PI * dims.a * dims.b), formula: `π × a × b = π × ${dims.a} × ${dims.b}` };
+    case 'rectangle': {
+      if (!posNum(dims.length) || !posNum(dims.width)) return null;
+      area = geoValue(dims.length * dims.width);
+      perimeter = geoValue((dims.length + dims.width) * 2);
+      formula = `দৈর্ঘ্য × প্রস্থ = ${dims.length} × ${dims.width}`;
+      break;
+    }
+    case 'circle': {
+      if (!posNum(dims.radius)) return null;
+      area = geoValue(dims.radius * dims.radius * Math.PI);
+      perimeter = geoValue(2 * Math.PI * dims.radius);
+      formula = `π × r² = π × ${dims.radius}²`;
+      break;
+    }
+    case 'triangle': {
+      if (!posNum(dims.base) || !posNum(dims.height)) return null;
+      area = geoValue((dims.base / 2) * dims.height);
+      formula = `½ × ভূমি × উচ্চতা = ½ × ${dims.base} × ${dims.height}`;
+      break;
+    }
+    case 'square': {
+      if (!posNum(dims.side)) return null;
+      area = geoValue(dims.side * dims.side);
+      perimeter = geoValue(4 * dims.side);
+      formula = `বাহু² = ${dims.side}²`;
+      break;
+    }
+    case 'parallelogram': {
+      if (!posNum(dims.base) || !posNum(dims.height)) return null;
+      area = geoValue(dims.base * dims.height);
+      formula = `ভূমি × উচ্চতা = ${dims.base} × ${dims.height}`;
+      break;
+    }
+    case 'trapezium': {
+      if (!posNum(dims.a) || !posNum(dims.b) || !posNum(dims.height)) return null;
+      // (a/2 + b/2), not (a+b)/2: a=b=1e308 must not overflow before halving.
+      area = geoValue((dims.a / 2 + dims.b / 2) * dims.height);
+      formula = `½ × (a + b) × উচ্চতা = ½ × (${dims.a} + ${dims.b}) × ${dims.height}`;
+      break;
+    }
+    case 'ellipse': {
+      if (!posNum(dims.a) || !posNum(dims.b)) return null;
+      area = geoValue(dims.a * dims.b * Math.PI);
+      formula = `π × a × b = π × ${dims.a} × ${dims.b}`;
+      break;
+    }
     default:
       return null;
   }
+  if (area === null) return null;
+  return { area, formula, perimeter };
 }
 
 export type VolumeShape = 'cube' | 'cuboid' | 'cylinder' | 'sphere' | 'cone' | 'pyramid';
@@ -576,55 +616,117 @@ export type VolumeShape = 'cube' | 'cuboid' | 'cylinder' | 'sphere' | 'cone' | '
 export interface VolumeResult {
   volume: number;
   formula: string;
+  /** Total surface area where determined; null for a rectangular pyramid (depends on apex position). */
+  surfaceArea: number | null;
 }
 
 export function volumeOf(shape: VolumeShape, dims: { side?: number; length?: number; width?: number; height?: number; radius?: number }): VolumeResult | null {
-  const pos = (v: number | undefined): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+  let volume: number | null;
+  let surfaceArea: number | null = null;
+  let formula: string;
   switch (shape) {
-    case 'cube':
-      if (!pos(dims.side)) return null;
-      return { volume: round6(dims.side ** 3), formula: `বাহু³ = ${dims.side}³` };
-    case 'cuboid':
-      if (!pos(dims.length) || !pos(dims.width) || !pos(dims.height)) return null;
-      return { volume: round6(dims.length * dims.width * dims.height), formula: `দৈর্ঘ্য × প্রস্থ × উচ্চতা = ${dims.length} × ${dims.width} × ${dims.height}` };
-    case 'cylinder':
-      if (!pos(dims.radius) || !pos(dims.height)) return null;
-      return { volume: round6(Math.PI * dims.radius * dims.radius * dims.height), formula: `π × r² × h = π × ${dims.radius}² × ${dims.height}` };
-    case 'sphere':
-      if (!pos(dims.radius)) return null;
-      return { volume: round6((4 / 3) * Math.PI * dims.radius ** 3), formula: `(4/3) × π × r³ = (4/3) × π × ${dims.radius}³` };
-    case 'cone':
-      if (!pos(dims.radius) || !pos(dims.height)) return null;
-      return { volume: round6((1 / 3) * Math.PI * dims.radius * dims.radius * dims.height), formula: `(1/3) × π × r² × h = (1/3) × π × ${dims.radius}² × ${dims.height}` };
-    case 'pyramid':
-      if (!pos(dims.length) || !pos(dims.width) || !pos(dims.height)) return null;
-      return { volume: round6((dims.length * dims.width * dims.height) / 3), formula: `(1/3) × ভূমির ক্ষেত্রফল × উচ্চতা = (1/3) × ${dims.length} × ${dims.width} × ${dims.height}` };
+    case 'cube': {
+      if (!posNum(dims.side)) return null;
+      volume = geoValue(dims.side ** 3);
+      surfaceArea = geoValue(6 * dims.side * dims.side);
+      formula = `বাহু³ = ${dims.side}³`;
+      break;
+    }
+    case 'cuboid': {
+      if (!posNum(dims.length) || !posNum(dims.width) || !posNum(dims.height)) return null;
+      volume = geoValue(prod3(dims.length, dims.width, dims.height));
+      surfaceArea = geoValue(2 * (dims.length * dims.width + dims.length * dims.height + dims.width * dims.height));
+      formula = `দৈর্ঘ্য × প্রস্থ × উচ্চতা = ${dims.length} × ${dims.width} × ${dims.height}`;
+      break;
+    }
+    case 'cylinder': {
+      if (!posNum(dims.radius) || !posNum(dims.height)) return null;
+      volume = geoValue(prod3(dims.radius, dims.radius, dims.height) * Math.PI);
+      surfaceArea = geoValue(2 * Math.PI * dims.radius * (dims.radius + dims.height));
+      formula = `π × r² × h = π × ${dims.radius}² × ${dims.height}`;
+      break;
+    }
+    case 'sphere': {
+      if (!posNum(dims.radius)) return null;
+      volume = geoValue((4 / 3) * Math.PI * dims.radius ** 3);
+      surfaceArea = geoValue(4 * Math.PI * dims.radius * dims.radius);
+      formula = `(4/3) × π × r³ = (4/3) × π × ${dims.radius}³`;
+      break;
+    }
+    case 'cone': {
+      if (!posNum(dims.radius) || !posNum(dims.height)) return null;
+      volume = geoValue((prod3(dims.radius, dims.radius, dims.height) * Math.PI) / 3);
+      surfaceArea = geoValue(Math.PI * dims.radius * (dims.radius + Math.hypot(dims.radius, dims.height)));
+      formula = `(1/3) × π × r² × h = (1/3) × π × ${dims.radius}² × ${dims.height}`;
+      break;
+    }
+    case 'pyramid': {
+      if (!posNum(dims.length) || !posNum(dims.width) || !posNum(dims.height)) return null;
+      volume = geoValue(prod3(dims.length / 3, dims.width, dims.height));
+      formula = `(1/3) × ভূমির ক্ষেত্রফল × উচ্চতা = (1/3) × ${dims.length} × ${dims.width} × ${dims.height}`;
+      break;
+    }
     default:
       return null;
   }
+  if (volume === null) return null;
+  return { volume, formula, surfaceArea };
 }
+
+const deg = (r: number): number => (r * 180) / Math.PI;
+const rad = (d: number): number => (d * Math.PI) / 180;
 
 export interface PythagorasResult {
   missing: 'a' | 'b' | 'c';
   value: number;
   formula: string;
+  area: number | null;
+  perimeter: number | null;
+  /** Acute angles in degrees: angleA opposite leg a, angleB opposite leg b. */
+  angleA: number;
+  angleB: number;
 }
 
 /** Exactly one of a, b, c must be null (the missing side). c is the hypotenuse. */
 export function pythagoras(a: number | null, b: number | null, c: number | null): PythagorasResult | null {
   const known = [a, b, c].filter((v) => v !== null).length;
   if (known !== 2) return null;
-  const pos = (v: number | null): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+  let missing: 'a' | 'b' | 'c';
+  let value: number | null;
+  let formula: string;
+  let legA: number;
+  let legB: number;
+  // Math.hypot / the factored leg form keep 1e308-scale sides finite
+  // where sqrt(a*a + b*b) overflowed to Infinity.
+  const leg = (hyp: number, other: number): number => {
+    const r = other / hyp;
+    return hyp * Math.sqrt((1 - r) * (1 + r));
+  };
   if (c === null) {
-    if (!pos(a) || !pos(b)) return null;
-    return { missing: 'c', value: round6(Math.sqrt(a * a + b * b)), formula: `c = √(a² + b²) = √(${a}² + ${b}²)` };
+    if (!posNum(a) || !posNum(b)) return null;
+    missing = 'c'; legA = a; legB = b;
+    value = geoValue(Math.hypot(a, b));
+    formula = `c = √(a² + b²) = √(${a}² + ${b}²)`;
+  } else if (a === null) {
+    if (!posNum(b) || !posNum(c) || c <= b) return null;
+    missing = 'a'; legB = b; legA = leg(c, b);
+    value = geoValue(legA);
+    formula = `a = √(c² − b²) = √(${c}² − ${b}²)`;
+  } else {
+    if (!posNum(a) || !posNum(c) || c <= a) return null;
+    missing = 'b'; legA = a; legB = leg(c, a);
+    value = geoValue(legB);
+    formula = `b = √(c² − a²) = √(${c}² − ${a}²)`;
   }
-  if (a === null) {
-    if (!pos(b) || !pos(c) || c <= b) return null;
-    return { missing: 'a', value: round6(Math.sqrt(c * c - b * b)), formula: `a = √(c² − b²) = √(${c}² − ${b}²)` };
-  }
-  if (!pos(a) || !pos(c) || c <= a) return null;
-  return { missing: 'b', value: round6(Math.sqrt(c * c - a * a)), formula: `b = √(c² − a²) = √(${c}² − ${a}²)` };
+  if (value === null) return null;
+  const hyp = missing === 'c' ? value : (c as number);
+  const angleA = round6(deg(Math.atan2(legA, legB)));
+  return {
+    missing, value, formula,
+    area: geoValue((legA / 2) * legB),
+    perimeter: geoValue(legA + legB + hyp),
+    angleA, angleB: round6(90 - angleA),
+  };
 }
 
 export interface TriangleSides {
@@ -643,53 +745,86 @@ export interface TriangleResult {
   A: number;
   B: number;
   C: number;
+  area: number | null;
+  perimeter: number | null;
+  kind: 'right' | 'acute' | 'obtuse';
+  sidesKind: 'equilateral' | 'isosceles' | 'scalene';
 }
 
-const deg = (r: number): number => (r * 180) / Math.PI;
-const rad = (d: number): number => (d * Math.PI) / 180;
+/** Angle opposite side x in a triangle with sides x,y,z — scaled so huge sides do not overflow. */
+function angleOpposite(x: number, y: number, z: number): number {
+  const m = Math.max(x, y, z);
+  const xs = x / m; const ys = y / m; const zs = z / m;
+  return deg(Math.acos(Math.min(1, Math.max(-1, (ys * ys + zs * zs - xs * xs) / (2 * ys * zs)))));
+}
 
 /** Solve a triangle from SSS, SAS (two sides + included angle) or ASA/AAS. Angles in degrees. */
 export function solveTriangle(input: TriangleSides): TriangleResult | null {
-  const num = (v: number | undefined): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
   const ang = (v: number | undefined): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 180;
-  const a = num(input.a) ? input.a : undefined;
-  const b = num(input.b) ? input.b : undefined;
-  const c = num(input.c) ? input.c : undefined;
+  const a = posNum(input.a) ? input.a : undefined;
+  const b = posNum(input.b) ? input.b : undefined;
+  const c = posNum(input.c) ? input.c : undefined;
   const A = ang(input.A) ? input.A : undefined;
   const B = ang(input.B) ? input.B : undefined;
   const C = ang(input.C) ? input.C : undefined;
+  // A supplied-but-invalid value (0, negative, NaN, angle ≥180) must not be
+  // silently dropped and the rest solved as if it was never entered.
+  const supplied = [input.a, input.b, input.c, input.A, input.B, input.C].filter((v) => v !== undefined).length;
+  const valid = [a, b, c, A, B, C].filter((v) => v !== undefined).length;
+  if (supplied !== valid) return null;
 
-  const finish = (r: TriangleResult): TriangleResult | null => {
+  const finish = (r: { a: number; b: number; c: number; A: number; B: number; C: number }): TriangleResult | null => {
     const sides = [r.a, r.b, r.c];
     const angles = [r.A, r.B, r.C];
     if (sides.some((v) => !Number.isFinite(v) || v <= 0)) return null;
     if (angles.some((v) => !Number.isFinite(v) || v <= 0 || v >= 180)) return null;
     if (Math.abs(angles[0] + angles[1] + angles[2] - 180) > 0.01) return null;
-    if (!(r.a + r.b > r.c && r.a + r.c > r.b && r.b + r.c > r.a)) return null;
-    return { a: round6(r.a), b: round6(r.b), c: round6(r.c), A: round6(r.A), B: round6(r.B), C: round6(r.C) };
+    const m = Math.max(r.a, r.b, r.c);
+    const [as, bs, cs] = [r.a / m, r.b / m, r.c / m];
+    if (!(as + bs > cs && as + cs > bs && bs + cs > as)) return null;
+    const maxAngle = Math.max(r.A, r.B, r.C);
+    const eq = (x: number, y: number): boolean => Math.abs(x - y) <= 1e-9 * Math.max(x, y);
+    return {
+      a: round6(r.a), b: round6(r.b), c: round6(r.c), A: round6(r.A), B: round6(r.B), C: round6(r.C),
+      area: geoValue(0.5 * prod3(r.a, r.b, Math.sin(rad(r.C)))),
+      perimeter: geoValue(r.a + r.b + r.c),
+      kind: Math.abs(maxAngle - 90) < 1e-6 ? 'right' : maxAngle > 90 ? 'obtuse' : 'acute',
+      sidesKind: eq(r.a, r.b) && eq(r.b, r.c) ? 'equilateral' : eq(r.a, r.b) || eq(r.b, r.c) || eq(r.a, r.c) ? 'isosceles' : 'scalene',
+    };
   };
 
   // SSS
   if (a !== undefined && b !== undefined && c !== undefined) {
-    if (!(a + b > c && a + c > b && b + c > a)) return null;
-    const A2 = deg(Math.acos(Math.min(1, Math.max(-1, (b * b + c * c - a * a) / (2 * b * c)))));
-    const B2 = deg(Math.acos(Math.min(1, Math.max(-1, (a * a + c * c - b * b) / (2 * a * c)))));
+    const m = Math.max(a, b, c);
+    if (!(a / m + b / m > c / m && a / m + c / m > b / m && b / m + c / m > a / m)) return null;
+    const A2 = angleOpposite(a, b, c);
+    const B2 = angleOpposite(b, a, c);
     return finish({ a, b, c, A: A2, B: B2, C: 180 - A2 - B2 });
   }
-  // SAS: two sides + included angle
+  // SAS: third side by the cosine rule (scaled), remaining angles by the
+  // cosine rule too — asin() returns the acute supplement when the true
+  // angle is obtuse (a=5, b=3, C=30° gave A=62° instead of 118°).
+  const sas = (x: number, y: number, included: number): number => {
+    const m = Math.max(x, y);
+    const xs = x / m; const ys = y / m;
+    return m * Math.sqrt(Math.max(0, xs * xs + ys * ys - 2 * xs * ys * Math.cos(rad(included))));
+  };
   if (a !== undefined && b !== undefined && C !== undefined) {
-    const c2 = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rad(C)));
-    const A2 = deg(Math.asin(Math.min(1, (a * Math.sin(rad(C))) / c2)));
+    const c2 = sas(a, b, C);
+    if (!(c2 > 0)) return null;
+    const A2 = angleOpposite(a, b, c2);
     return finish({ a, b, c: c2, A: A2, B: 180 - C - A2, C });
   }
   if (a !== undefined && c !== undefined && B !== undefined) {
-    const b2 = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(rad(B)));
-    const A2 = deg(Math.asin(Math.min(1, (a * Math.sin(rad(B))) / b2)));
+    const b2 = sas(a, c, B);
+    if (!(b2 > 0)) return null;
+    const A2 = angleOpposite(a, b2, c);
     return finish({ a, b: b2, c, A: A2, B, C: 180 - B - A2 });
   }
   if (b !== undefined && c !== undefined && A !== undefined) {
-    const a2 = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(rad(A)));
-    const B2 = deg(Math.asin(Math.min(1, (b * Math.sin(rad(A))) / a2)));
+    const a2 = sas(b, c, A);
+    if (!(a2 > 0)) return null;
+    const B2 = angleOpposite(b, a2, c);
     return finish({ a: a2, b, c, A, B: B2, C: 180 - A - B2 });
   }
   // ASA / AAS: two angles + one side (law of sines)
@@ -740,23 +875,29 @@ export interface CircleResult {
 }
 
 export function circleFromRadius(radius: number): CircleResult | null {
-  if (!Number.isFinite(radius) || radius <= 0) return null;
-  return {
-    radius: round6(radius),
-    diameter: round6(2 * radius),
-    circumference: round6(2 * Math.PI * radius),
-    area: round6(Math.PI * radius * radius),
-  };
+  if (!posNum(radius)) return null;
+  const diameter = geoValue(2 * radius);
+  const circumference = geoValue(2 * Math.PI * radius);
+  const area = geoValue(radius * radius * Math.PI);
+  const r = geoValue(radius);
+  // Never show Infinity (radius 1e308) or an area underflowed to 0.
+  if (r === null || diameter === null || circumference === null || area === null) return null;
+  return { radius: r, diameter, circumference, area };
 }
 
 export function circleFromDiameter(diameter: number): CircleResult | null {
-  if (!Number.isFinite(diameter) || diameter <= 0) return null;
+  if (!posNum(diameter)) return null;
   return circleFromRadius(diameter / 2);
 }
 
 export function circleFromCircumference(circumference: number): CircleResult | null {
-  if (!Number.isFinite(circumference) || circumference <= 0) return null;
+  if (!posNum(circumference)) return null;
   return circleFromRadius(circumference / (2 * Math.PI));
+}
+
+export function circleFromArea(area: number): CircleResult | null {
+  if (!posNum(area)) return null;
+  return circleFromRadius(Math.sqrt(area / Math.PI));
 }
 
 // ---------------------------------------------------------------- primes / factors
