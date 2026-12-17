@@ -22,6 +22,7 @@ import {
   type TextRepeatSeparator,
 } from '../../lib/tools/textRepeater';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -99,7 +100,7 @@ export function TextRepeaterTool() {
       setError(t({ bn: 'আগে লেখা লিখুন।', en: 'Type some text first.' }));
       return;
     }
-    const count = Number(countRaw);
+    const count = parseLocalizedNumber(countRaw) ?? NaN;
     if (!Number.isInteger(count) || count < 1 || count > TEXT_REPEAT_MAX_COPIES) {
       setError(
         t({
@@ -179,9 +180,8 @@ export function TextRepeaterTool() {
             <input
               id="text-repeater-count"
               style={inputStyle}
-              type="number"
-              min={1}
-              max={TEXT_REPEAT_MAX_COPIES}
+              type="text"
+              inputMode="numeric"
               value={countRaw}
               onChange={(e) => { setCountRaw(e.target.value); clearResults(); }}
             />

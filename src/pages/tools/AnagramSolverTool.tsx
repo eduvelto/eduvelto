@@ -1,7 +1,6 @@
 // Eduvelto — Anagram Solver / Checker tool UI (Text batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools/textTools.ts + textWordList.ts.
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, activeButtonStyle, buttonStyle } from './toolUi';
@@ -23,8 +22,8 @@ export function AnagramSolverTool() {
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="অ্যানাগ্রাম সলভার ও পরীক্ষক" titleEn="Anagram Solver & Checker" descBn="দুটি শব্দ অ্যানাগ্রাম কি না যাচাই করুন, বা একটি শব্দের সব অ্যানাগ্রাম খুঁজুন।" descEn="Check whether two words are anagrams, or find all anagrams of a word." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-        <button type="button" style={mode === 'solve' ? activeButtonStyle : buttonStyle} onClick={() => setMode('solve')}>{t({ bn: 'অ্যানাগ্রাম খুঁজুন', en: 'Find anagrams' })}</button>
-        <button type="button" style={mode === 'check' ? activeButtonStyle : buttonStyle} onClick={() => setMode('check')}>{t({ bn: 'যাচাই করুন', en: 'Check two words' })}</button>
+        <button type="button" aria-pressed={mode === 'solve'} style={mode === 'solve' ? activeButtonStyle : buttonStyle} onClick={() => setMode('solve')}>{t({ bn: 'অ্যানাগ্রাম খুঁজুন', en: 'Find anagrams' })}</button>
+        <button type="button" aria-pressed={mode === 'check'} style={mode === 'check' ? activeButtonStyle : buttonStyle} onClick={() => setMode('check')}>{t({ bn: 'যাচাই করুন', en: 'Check two words' })}</button>
       </div>
       <div>
         <label style={labelStyle} htmlFor="ana-word">{t({ bn: 'শব্দ (ইংরেজি)', en: 'Word (English)' })}</label>

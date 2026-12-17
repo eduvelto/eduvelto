@@ -18,6 +18,11 @@ export function validateSvgJpgSize(width: number, height: number): void {
   if (!Number.isInteger(height) || height < 1 || height > 8192) {
     throw new Error('JPG height must be 1–8192 pixels');
   }
+  // 8192x8192 is a 67-megapixel canvas (~256 MB) — cap the total so
+  // a phone tab does not freeze or run out of memory.
+  if (width * height > 40_000_000) {
+    throw new Error('JPG is too large in total pixels — keep width x height under 40 megapixels');
+  }
 }
 
 export function validateSvgJpgQuality(quality: number): void {

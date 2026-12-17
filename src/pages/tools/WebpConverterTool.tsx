@@ -3,7 +3,7 @@
 // Logic in src/lib/tools/imageConvert.ts (canvas). File stays on device.
 // Two directions: any image -> WebP, or WebP -> JPG/PNG.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -29,16 +29,21 @@ export function WebpConverterTool() {
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [result, setResult] = useState<{ width: number; height: number; bytes: number; format: ImageMime } | null>(null);
 
+  const urlsRef = useRef<string[]>([]);
+  useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); }, []);
+  function trackUrl(url: string): string { urlsRef.current.push(url); return url; }
+
   function handleFile(next: File | null): void {
     setResultUrl(null); setResult(null); setError(null); setPreview(null);
+    if (next && next.size === 0) { setFile(null); setError('empty'); return; }
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (!next.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(next.name)) { setFile(null); setError('not-image'); return; }
     if (direction === 'from-webp' && next.type !== 'image/webp' && !/\.webp$/i.test(next.name)) {
       setFile(null); setError('not-webp'); return;
     }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
-    setPreview(URL.createObjectURL(next));
+    setPreview(trackUrl(URL.createObjectURL(next)));
   }
 
   async function handleConvert(): Promise<void> {
@@ -48,7 +53,7 @@ export function WebpConverterTool() {
       const format: ImageMime = direction === 'to-webp' ? 'image/webp' : target;
       const out = await convertImage(file, { format, quality: Number(quality) }, realImageDeps());
       setResult({ width: out.width, height: out.height, bytes: out.blob.size, format: out.format });
-      setResultUrl(URL.createObjectURL(out.blob));
+      setResultUrl(trackUrl(URL.createObjectURL(out.blob)));
     } catch {
       setError('failed');
     } finally {
@@ -76,7 +81,7 @@ export function WebpConverterTool() {
         {direction === 'from-webp' ? (
           <div>
             <label style={labelStyle} htmlFor="webp-target">{t({ bn: 'লক্ষ্য ফরম্যাট', en: 'Target format' })}</label>
-            <select id="webp-target" style={inputStyle} value={target} onChange={(e) => setTarget(e.target.value as ImageMime)}>
+            <select id="webp-target" style={inputStyle} value={target} onChange={(e) => { setTarget(e.target.value as ImageMime); setResultUrl(null); setResult(null); }}>
               <option value="image/jpeg">JPG</option>
               <option value="image/png">PNG</option>
             </select>
@@ -84,7 +89,7 @@ export function WebpConverterTool() {
         ) : null}
         <div>
           <label style={labelStyle} htmlFor="webp-quality">{t({ bn: 'মান (quality): ', en: 'Quality: ' })}{Math.round(Number(quality) * 100)}%</label>
-          <input id="webp-quality" style={inputStyle} type="range" min="0.1" max="1" step="0.05" value={quality} onChange={(e) => setQuality(e.target.value)} />
+          <input id="webp-quality" style={inputStyle} type="range" min="0.1" max="1" step="0.05" value={quality} onChange={(e) => { setQuality(e.target.value); setResultUrl(null); setResult(null); }} />
         </div>
       </div>
       <div style={{ marginTop: 12 }}>
@@ -103,6 +108,7 @@ export function WebpConverterTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন।', en: 'Choose an image file.' })
             : error === 'not-webp' ? t({ bn: 'এই দিকে শুধু WebP ছবি চলবে — .webp ফাইল বাছুন।', en: 'This direction needs a WebP image — choose a .webp file.' })
+            : error === 'empty' ? t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })
             : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : t({ bn: 'রূপান্তর করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not convert — the file may be corrupt or unsupported.' })}
         </p>
@@ -117,7 +123,7 @@ export function WebpConverterTool() {
             <Tile label={t({ bn: 'মান', en: 'Quality' })} value={`${Math.round(Number(quality) * 100)}%`} />
           </div>
           <img src={resultUrl} alt={t({ bn: 'রূপান্তরিত ছবির প্রিভিউ', en: 'Preview of the converted image' })} style={previewStyle} />
-          <a ref={downloadRef} href={resultUrl} download={`converted.${ext}`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={`${file.name.replace(/\.[^.]+$/, '') || 'converted'}.${ext}`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           {/* Ads rollout B3 (27 Nov 2026): this image download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>

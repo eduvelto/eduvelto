@@ -4,10 +4,10 @@
 // File stays on device. Both directions: image -> Base64 text, and
 // Base64 text -> image download.
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
-import { dataUrlToBlob, fileToDataUrl, looksLikeBase64 } from '../../lib/tools/imageConvert';
+import { dataUrlToBlob, fileToDataUrl, looksLikeBase64, sniffImageMime } from '../../lib/tools/imageConvert';
 import {
   cardStyle, CopyButton, downloadStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -25,10 +25,14 @@ export function ImageToBase64Tool() {
   const [backUrl, setBackUrl] = useState<string | null>(null);
   const [backInfo, setBackInfo] = useState<{ type: string; bytes: number } | null>(null);
 
+  const urlsRef = useRef<string[]>([]);
+  useEffect(() => () => { urlsRef.current.forEach((u) => URL.revokeObjectURL(u)); }, []);
+
   async function handleFile(next: File | null): Promise<void> {
     setError(null); setBase64('');
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (next.size === 0) { setFile(null); setError('empty-file'); return; }
+    if (!next.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp|svg|avif)$/i.test(next.name)) { setFile(null); setError('not-image'); return; }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setBusy(true);
@@ -41,7 +45,7 @@ export function ImageToBase64Tool() {
     }
   }
 
-  function handleDecode(): void {
+  async function handleDecode(): Promise<void> {
     setError(null); setBackUrl(null); setBackInfo(null);
     const text = inputText.trim();
     if (!text) { setError('empty'); return; }
@@ -51,16 +55,25 @@ export function ImageToBase64Tool() {
         setError('bad-base64');
         return;
       }
-      const blob = dataUrlToBlob(dataUrl);
-      if (!blob.type.startsWith('image/')) { setError('not-image-out'); return; }
-      setBackInfo({ type: blob.type, bytes: blob.size });
-      setBackUrl(URL.createObjectURL(blob));
+      const rawBlob = dataUrlToBlob(dataUrl);
+      if (rawBlob.size === 0) { setError('bad-base64'); return; }
+      // Label by the real bytes: a bare JPEG Base64 string used to
+      // download as recovered.png with JPEG contents.
+      const head = new Uint8Array(await rawBlob.slice(0, 256).arrayBuffer());
+      const sniffed = sniffImageMime(head);
+      const type = sniffed ?? rawBlob.type;
+      if (!type.startsWith('image/')) { setError('not-image-out'); return; }
+      const blob = type === rawBlob.type ? rawBlob : new Blob([rawBlob], { type });
+      setBackInfo({ type, bytes: blob.size });
+      const url = URL.createObjectURL(blob);
+      urlsRef.current.push(url);
+      setBackUrl(url);
     } catch {
       setError('bad-base64');
     }
   }
 
-  const backExt = backInfo?.type === 'image/png' ? 'png' : backInfo?.type === 'image/webp' ? 'webp' : 'jpg';
+  const backExt = backInfo?.type === 'image/png' ? 'png' : backInfo?.type === 'image/webp' ? 'webp' : backInfo?.type === 'image/gif' ? 'gif' : backInfo?.type === 'image/bmp' ? 'bmp' : backInfo?.type === 'image/svg+xml' ? 'svg' : 'jpg';
 
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="image-to-base64-title">
@@ -100,11 +113,11 @@ export function ImageToBase64Tool() {
         <>
           <div>
             <label style={labelStyle} htmlFor="b64-input">{t({ bn: 'Base64 লেখা বা data URL', en: 'Base64 text or data URL' })}</label>
-            <textarea id="b64-input" style={{ ...inputStyle, minHeight: 140, fontFamily: 'monospace', fontSize: 12 }} value={inputText} onChange={(e) => setInputText(e.target.value)} placeholder="data:image/png;base64,iVBORw0KGgo…" />
+            <textarea id="b64-input" style={{ ...inputStyle, minHeight: 140, fontFamily: 'monospace', fontSize: 12 }} value={inputText} onChange={(e) => { setInputText(e.target.value); setBackUrl(null); setBackInfo(null); }} placeholder="data:image/png;base64,iVBORw0KGgo…" />
           </div>
-          <p style={noteStyle}>{t({ bn: '"data:image/png;base64,..." পুরো লেখা দিলে ভালো; শুধু Base64 অংশ দিলেও চলবে (PNG ধরে নেওয়া হবে)।', en: 'A full "data:image/png;base64,..." string is best; just the Base64 part also works (assumed PNG).' })}</p>
+          <p style={noteStyle}>{t({ bn: '"data:image/png;base64,..." পুরো লেখা দিলে ভালো; শুধু Base64 অংশ দিলেও চলবে (আসল ধরন নিজে থেকে চেনা হবে)।', en: 'A full "data:image/png;base64,..." string is best; just the Base64 part also works (the real type is detected).' })}</p>
           <div style={{ marginTop: 14 }}>
-            <Button onClick={handleDecode}>{t({ bn: 'ছবিতে ফেরান', en: 'Turn back into image' })}</Button>
+            <Button onClick={() => void handleDecode()}>{t({ bn: 'ছবিতে ফেরান', en: 'Turn back into image' })}</Button>
           </div>
           {backUrl && backInfo ? (
             <div style={resultStyle} role="status">
@@ -124,6 +137,7 @@ export function ImageToBase64Tool() {
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
+            : error === 'empty-file' ? t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })
             : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : error === 'empty' ? t({ bn: 'Base64 লেখা খালি — লেখা বসান।', en: 'The Base64 text is empty — paste some text.' })
             : error === 'bad-base64' ? t({ bn: 'এটি সঠিক Base64 লেখা মনে হচ্ছে না — লেখাটি ঠিক আছে কি না দেখুন।', en: 'This does not look like valid Base64 — please check the text.' })

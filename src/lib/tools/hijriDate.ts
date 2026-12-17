@@ -81,7 +81,7 @@ export function gregorianToHijri(year: number, month: number, day: number): Hijr
   if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
     throw new Error('year, month and day must be integers');
   }
-  if (month < 1 || month > 12 || day < 1 || day > 31) {
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
     throw new Error(`invalid Gregorian date ${year}-${month}-${day}`);
   }
   const jd = gregorianToJulianDay(year, month, day);
@@ -114,8 +114,15 @@ export function hijriToGregorian(h: HijriDate): { year: number; month: number; d
   if (!Number.isInteger(h.year) || !Number.isInteger(h.month) || !Number.isInteger(h.day)) {
     throw new Error('Hijri year, month and day must be integers');
   }
-  if (h.month < 1 || h.month > 12 || h.day < 1 || h.day > 30) {
+  if (h.year < 1 || h.month < 1 || h.month > 12 || h.day < 1 || h.day > 30) {
     throw new Error(`invalid Hijri date ${h.year}-${h.month}-${h.day}`);
+  }
+  // Tabular months alternate 30/29 (month 12 has 30 only in leap
+  // years) — a 30th day in a 29-day month does not exist; the scan
+  // below used to fail with a generic "could not convert".
+  const tabularMonthLength = h.month % 2 === 1 ? 30 : h.month === 12 && ((11 * h.year + 14) % 30) < 11 ? 30 : 29;
+  if (h.day > tabularMonthLength) {
+    throw new Error(`invalid Hijri date ${h.year}-${h.month}-${h.day}: that month has ${tabularMonthLength} days`);
   }
   // The tabular JD offset is not a constant, so invert by search:
   // start ~2 years before the rough Gregorian estimate and scan
@@ -145,6 +152,11 @@ export function hijriToGregorian(h: HijriDate): { year: number; month: number; d
 
 /** "12 Ramadan 1447" style formatting. */
 export function formatHijri(h: HijriDate, lang: Lang): string {
+  if (lang === 'bn') {
+    const bnDigits = '০১২৩৪৫৬৭৮৯';
+    const toBn = (n: number): string => String(n).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    return `${toBn(h.day)} ${hijriMonthName(h.month, lang)} ${toBn(h.year)}`;
+  }
   return `${h.day} ${hijriMonthName(h.month, lang)} ${h.year}`;
 }
 

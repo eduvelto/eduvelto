@@ -267,8 +267,9 @@ export async function convertImage(
   let { width, height } = computeRotatedDimensions(sw, sh, rotateDeg);
   if (options.maxDimension) {
     const scale = Math.min(1, options.maxDimension / Math.max(width, height));
-    width = Math.round(width * scale);
-    height = Math.round(height * scale);
+    // Extreme aspect (10000x1) must not round a side to 0.
+    width = Math.max(1, Math.round(width * scale));
+    height = Math.max(1, Math.round(height * scale));
   }
   const canvasW = width + 2 * borderW;
   const canvasH = height + 2 * borderW;
@@ -332,7 +333,13 @@ export async function convertImage(
       quality,
     );
   });
-  return { blob, width: canvasW, height: canvasH, format };
+  // Canvas silently falls back to PNG when the requested type is
+  // unsupported (e.g. WebP encode on older Safari) — report the
+  // blob's real type so downloads are never mislabelled.
+  const actualFormat = (['image/jpeg', 'image/png', 'image/webp'] as string[]).includes(blob.type)
+    ? (blob.type as ImageMime)
+    : format;
+  return { blob, width: canvasW, height: canvasH, format: actualFormat };
 }
 
 /** File -> data URL (data:image/...;base64,...). Works in browser and Node. */
@@ -361,6 +368,24 @@ export function dataUrlToBlob(dataUrl: string): Blob {
     return new Blob([bytes], { type: mime });
   }
   return new Blob([decodeURIComponent(data)], { type: mime });
+}
+
+/** Sniff an image MIME type from magic bytes (null if unknown). Pure.
+ *  Used so a bare Base64 string is labelled by its real contents,
+ *  not assumed PNG. */
+export function sniffImageMime(bytes: Uint8Array): string | null {
+  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes.length >= 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) return 'image/gif';
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) return 'image/webp';
+  if (bytes.length >= 2 && bytes[0] === 0x42 && bytes[1] === 0x4d) return 'image/bmp';
+  const head = new TextDecoder().decode(bytes.subarray(0, 256)).trimStart().toLowerCase();
+  if (head.startsWith('<svg') || (head.startsWith('<?xml') && head.includes('<svg'))) return 'image/svg+xml';
+  return null;
 }
 
 /** Is this string plausible Base64 (ignoring whitespace)? Pure. */

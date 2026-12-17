@@ -77,6 +77,8 @@ export function CharacterCounterTool() {
         { labelBn: 'দৃশ্যমান অক্ষর', labelEn: 'Visible letters', value: String(counts.graphemes) },
         { labelBn: 'শব্দ', labelEn: 'Words', value: String(counts.words) },
         { labelBn: 'লাইন', labelEn: 'Lines', value: String(counts.lines) },
+        { labelBn: 'বাক্য', labelEn: 'Sentences', value: String(counts.sentences) },
+        { labelBn: 'অনুচ্ছেদ', labelEn: 'Paragraphs', value: String(counts.paragraphs) },
       ]} />
       <div style={{ marginTop: 14 }}>
         <label style={labelStyle} htmlFor="cc-limit">{t({ bn: 'সীমা', en: 'Limit' })}</label>

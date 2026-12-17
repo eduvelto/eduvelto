@@ -10,7 +10,7 @@ import JSZip from 'jszip';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolSection, noteStyle, resultStyle, errorStyle, inputStyle, labelStyle } from './eduToolUi';
 import { formatBytes } from '../../lib/tools/videoCommon';
-import { dedupeEntryNames, defaultZipName } from '../../lib/tools/zipMaker';
+import { dedupeEntryNames, defaultZipName, safeZipFileName } from '../../lib/tools/zipMaker';
 
 interface PickedFile {
   file: File;
@@ -38,6 +38,11 @@ export function ZipMakerTool() {
     setError('');
     setDoneUrl('');
     const incoming = Array.from(list);
+    const newTotal = files.reduce((sum, f) => sum + f.file.size, 0) + incoming.reduce((sum, f) => sum + f.size, 0);
+    if (newTotal > 200 * 1024 * 1024) {
+      setError(t({ bn: 'সব ফাইল মিলে ২০০ MB-এর বেশি — কম ফাইল বাছুন, নইলে ট্যাব আটকে যেতে পারে।', en: 'The files together are over 200 MB — pick fewer files so the tab does not freeze.' }));
+      return;
+    }
     setFiles((prev) => {
       const all = [...prev.map((p) => p.file), ...incoming];
       const names = dedupeEntryNames(all.map((f) => f.name));
@@ -62,7 +67,7 @@ export function ZipMakerTool() {
       for (const { file, entryName } of files) {
         zip.file(entryName, file);
       }
-      const blob = await zip.generateAsync({ type: 'blob' });
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
       const url = URL.createObjectURL(blob);
       urlsRef.current.push(url);
       setDoneSize(blob.size);
@@ -74,9 +79,7 @@ export function ZipMakerTool() {
     }
   }
 
-  const safeZipName = zipName.trim().endsWith('.zip') && zipName.trim().length > 4
-    ? zipName.trim()
-    : `${zipName.trim() || 'files'}.zip`;
+  const safeZipName = safeZipFileName(zipName);
 
   return (
     <ToolSection id="zip-maker-title" titleBn="জিপ মেকার" titleEn="ZIP Maker"
@@ -94,7 +97,7 @@ export function ZipMakerTool() {
             e.target.value = '';
           }}
         />
-        <p style={noteStyle}>{t({ bn: 'একসাথে অনেক ফাইল বাছতে পারেন। ছবি, ডকুমেন্ট, যেকোনো ফাইলই চলবে।', en: 'You can pick many files at once. Images, documents, any file works.' })}</p>
+        <p style={noteStyle}>{t({ bn: 'একসাথে অনেক ফাইল বাছতে পারেন। ছবি, ডকুমেন্ট, যেকোনো ফাইলই চলবে। সব মিলে সর্বোচ্চ ২০০ MB।', en: 'You can pick many files at once. Images, documents, any file works. Up to 200 MB in total.' })}</p>
       </div>
 
       {files.length > 0 ? (

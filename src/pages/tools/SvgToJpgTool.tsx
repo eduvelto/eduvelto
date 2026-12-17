@@ -4,7 +4,7 @@
 // DOMParser + canvas, white background fill (JPG cannot store
 // transparency, so transparent areas become white), JPEG quality
 // 0.1–1. Paste SVG code or upload an .svg file, pick an output size.
-// The file never leaves the device. The PNG sibling is the SVG to
+// The PNG sibling is the SVG to
 // PNG Converter tool.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -17,6 +17,7 @@ import {
   rasterizeSvgToJpeg, svgJpgFileName, validateSvgJpgQuality, validateSvgJpgSize,
 } from '../../lib/tools/svgToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import type { CSSProperties } from 'react';
 
 const EXAMPLE_SVG = `<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
@@ -85,7 +86,7 @@ export function SvgToJpgTool() {
   const aspect = useMemo(() => parseSvgSize(svgText), [svgText]);
   const targetHeight = useMemo(() => {
     if (keepAspect && aspect) {
-      const sized = svgPngSize(aspect.width, aspect.height, Number(width));
+      const sized = svgPngSize(aspect.width, aspect.height, parseLocalizedNumber(width) ?? NaN);
       if (sized) return String(sized.height);
     }
     return height;
@@ -131,13 +132,13 @@ export function SvgToJpgTool() {
 
   async function handleConvert(): Promise<void> {
     clearResults();
-    const targetWidth = Number(width);
-    const targetHeightNum = Number(targetHeight);
+    const targetWidth = parseLocalizedNumber(width) ?? NaN;
+    const targetHeightNum = parseLocalizedNumber(targetHeight) ?? NaN;
     try {
       validateSvgJpgSize(targetWidth, targetHeightNum);
       validateSvgJpgQuality(quality);
     } catch {
-      setError(t({ bn: 'সঠিক প্রস্থ, উচ্চতা ও কোয়ালিটি দিন — প্রস্থ ও উচ্চতা ১–৮১৯২ পিক্সেলের মধ্যে হতে হবে।', en: 'Enter a valid width, height and quality — width and height must be 1–8192 pixels.' }));
+      setError(t({ bn: 'সঠিক প্রস্থ, উচ্চতা ও কোয়ালিটি দিন — প্রতিটি ১–৮১৯২ পিক্সেল এবং মোট ৪ কোটি পিক্সেলের মধ্যে হতে হবে। বাংলা সংখ্যাও চলবে।', en: 'Enter a valid width, height and quality — each 1–8192 pixels and under 40 megapixels in total. Bangla digits work too.' }));
       return;
     }
     if (!looksLikeSvg(svgText)) {
@@ -207,28 +208,28 @@ export function SvgToJpgTool() {
                 <label style={optionLabelStyle} htmlFor="svg-jpg-width">
                   {t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}
                 </label>
-                <input id="svg-jpg-width" style={inputStyle} type="number" min="1" max="8192" step="1" value={width}
-                  onChange={(e) => setWidth(e.target.value)} />
+                <input id="svg-jpg-width" style={inputStyle} type="text" inputMode="numeric" value={width}
+                  onChange={(e) => { setWidth(e.target.value); clearResults(); }} />
               </div>
               <div>
                 <label style={optionLabelStyle} htmlFor="svg-jpg-height">
                   {t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}
                 </label>
-                <input id="svg-jpg-height" style={inputStyle} type="number" min="1" max="8192" step="1" value={targetHeight}
+                <input id="svg-jpg-height" style={inputStyle} type="text" inputMode="numeric" value={targetHeight}
                   disabled={keepAspect && aspect !== null}
-                  onChange={(e) => setHeight(e.target.value)} />
+                  onChange={(e) => { setHeight(e.target.value); clearResults(); }} />
               </div>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               {WIDTH_PRESETS.map((preset) => (
                 <button key={preset} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
                   aria-pressed={width === String(preset)}
-                  onClick={() => setWidth(String(preset))}>
+                  onClick={() => { setWidth(String(preset)); clearResults(); }}>
                   {preset} px
                 </button>
               ))}
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
-                <input type="checkbox" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} />
+                <input type="checkbox" checked={keepAspect} onChange={(e) => { setKeepAspect(e.target.checked); clearResults(); }} />
                 {t({ bn: 'অনুপাত ঠিক রাখুন', en: 'Keep aspect ratio' })}
               </label>
             </div>
@@ -242,7 +243,7 @@ export function SvgToJpgTool() {
               min={10}
               max={100}
               value={Math.round(quality * 100)}
-              onChange={(e) => setQuality(Number(e.target.value) / 100)}
+              onChange={(e) => { setQuality(Number(e.target.value) / 100); clearResults(); }}
             />
             <p style={noteStyle}>
               {t({

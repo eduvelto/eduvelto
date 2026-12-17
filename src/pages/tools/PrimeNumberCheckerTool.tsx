@@ -5,14 +5,14 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { primeCheck, PRIME_LIMIT } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 
 function parseIntOrNull(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isInteger(n) ? n : null;
+  const n = parseLocalizedNumber(s);
+  return n !== null && Number.isInteger(n) ? n : null;
 }
 
 export function PrimeNumberCheckerTool() {
@@ -28,7 +28,7 @@ export function PrimeNumberCheckerTool() {
       <ToolHero titleBn="মৌলিক সংখ্যা পরীক্ষক" titleEn="Prime Number Checker" descBn="কোনো সংখ্যা মৌলিক কি না যাচাই করুন, আর আগের ও পরের মৌলিক সংখ্যাটিও দেখুন।" descEn="Check whether a number is prime, and see the previous and next primes too." />
       <div>
         <label style={labelStyle} htmlFor="prime-n">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>
-        <input id="prime-n" style={shortInputStyle} type="number" step="1" min="0" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="97" />
+        <input id="prime-n" style={shortInputStyle} type="text" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="97" />
       </div>
       {result ? (
         <>

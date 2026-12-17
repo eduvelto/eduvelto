@@ -408,7 +408,9 @@ function graphemes(text: string): string[] {
 }
 
 export function palindromeInfo(text: string): { cleaned: string; reversed: string; isPalindrome: boolean } {
-  const cleaned = graphemes(text.toLowerCase()).filter((ch) => /[\p{L}\p{N}]/u.test(ch)).join('');
+  // NFC first: the same letter typed precomposed (é) and decomposed
+  // (e + combining accent) must compare equal.
+  const cleaned = graphemes(text.normalize('NFC').toLowerCase()).filter((ch) => /[\p{L}\p{N}]/u.test(ch)).join('');
   const reversed = graphemes(cleaned).reverse().join('');
   return { cleaned, reversed, isPalindrome: cleaned.length > 0 && cleaned === reversed };
 }
@@ -433,7 +435,11 @@ function sortedLetters(word: string): string {
 export function isAnagram(a: string, b: string): boolean {
   const sa = sortedLetters(a);
   const sb = sortedLetters(b);
-  return sa.length > 0 && sa === sb && a.toLowerCase().trim() !== b.toLowerCase().trim();
+  // The same word again (any case/spacing/punctuation) is not an
+  // anagram of itself — compare the letter sequences in order too.
+  const lettersInOrder = (w: string): string =>
+    [...w.normalize('NFC').toLowerCase()].filter((ch) => /[\p{L}\p{M}]/u.test(ch)).join('');
+  return sa.length > 0 && sa === sb && lettersInOrder(a) !== lettersInOrder(b);
 }
 
 /** All words in the built-in list that are anagrams of the given word (excluding itself). */
@@ -478,18 +484,20 @@ export interface KeywordDensity {
 }
 
 export function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter((w) => w !== '').length;
+  // A word must contain a letter or digit — "— — —" is not 3 words
+  // (matches countText in textUtils).
+  return text.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
 export function keywordDensity(text: string, keyword: string): KeywordDensity | null {
-  const kw = keyword.trim().toLowerCase();
+  const kw = keyword.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
   if (kw === '' || text.trim() === '') return null;
   const total = countWords(text);
   if (total === 0) return null;
   const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Unicode-aware boundaries: ASCII \b never matches around Bangla
   // words, so a Bangla keyword always counted 0.
-  const matches = text.toLowerCase().match(
+  const matches = text.normalize('NFC').toLowerCase().match(
     new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, 'gu'),
   );
   const count = matches ? matches.length : 0;
@@ -600,8 +608,15 @@ export function countSyllables(word: string): number {
 }
 
 export function readabilityScore(text: string): ReadabilityResult | null {
-  const sentences = text.split(/[.!?।]+/).map((s) => s.trim()).filter((s) => s !== '');
-  const words = text.match(/[\p{L}\p{N}']+/gu) ?? [];
+  // Protect decimal points (3.14) and common abbreviations (Dr., e.g.)
+  // so they do not inflate the sentence count.
+  const protectedText = text
+    .replace(/(\d)\.(\d)/g, '$1\u0000$2')
+    .replace(/\b(Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, '$1\u0000');
+  const sentences = protectedText.split(/[.!?।]+/).map((s) => s.trim()).filter((s) => /[\p{L}]/u.test(s));
+  // Words are letter tokens; bare numbers have no syllables and used
+  // to drag the syllables-per-word average down.
+  const words = text.match(/[\p{L}][\p{L}']*/gu) ?? [];
   if (sentences.length === 0 || words.length < 10) return null;
   const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
   // Flesch is calibrated for English; Bangla (or other non-Latin) text
@@ -765,18 +780,24 @@ const EN_ONES: Record<string, number> = {
 const EN_TENS: Record<string, number> = {
   twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
-const EN_SCALES: Record<string, number> = { hundred: 100, thousand: 1000, million: 1000000, billion: 1000000000 };
 
 /** English words → number. Null on unknown words or broken order. */
 export function wordsToNumberEn(text: string): number | null {
-  const cleaned = text.trim().toLowerCase().replace(/-/g, ' ');
+  const cleaned = text.trim().toLowerCase().replace(/-/g, ' ').replace(/,/g, '');
   if (cleaned === '') return null;
   const tokens = cleaned.split(/\s+/).filter((t) => t !== '');
+  // lakh/crore included: they are the everyday scales in Bangladesh
+  // ("five lakh taka"). Scales must strictly descend.
+  const scales: Record<string, number> = {
+    thousand: 1000, lakh: 100000, million: 1000000, crore: 10000000, billion: 1000000000,
+  };
   let negative = false;
   let total = 0;
   let current = 0;
   let seenAny = false;
-  let seenScale = false;
+  let lastScale = Infinity;
+  let seenHundred = false;
+  let seenOnesOrTens = false;
   for (const token of tokens) {
     if (token === 'minus' || token === 'negative') {
       if (seenAny) return null;
@@ -784,22 +805,37 @@ export function wordsToNumberEn(text: string): number | null {
       continue;
     }
     if (token === 'and') continue;
-    if (token in EN_ONES) {
+    if (token === 'a' || token === 'an') {
+      if (seenOnesOrTens || current !== 0) return null;
+      current += 1;
+      seenAny = true;
+      seenOnesOrTens = true;
+    } else if (token in EN_ONES) {
+      // "one one" / "twenty five five" are broken, not sums.
+      if (seenOnesOrTens && current % 100 !== 0 && EN_ONES[token] >= 10) return null;
+      if (seenOnesOrTens && current % 10 !== 0) return null;
       current += EN_ONES[token];
       seenAny = true;
+      seenOnesOrTens = true;
     } else if (token in EN_TENS) {
+      if (current % 100 !== 0) return null;
       current += EN_TENS[token];
       seenAny = true;
+      seenOnesOrTens = true;
     } else if (token === 'hundred') {
-      if (current === 0 || seenScale) return null;
+      if (current === 0 || seenHundred || current >= 100) return null;
       current *= 100;
-      seenScale = true;
+      seenHundred = true;
       seenAny = true;
-    } else if (token in EN_SCALES) {
-      if (current === 0) return null;
-      total += current * EN_SCALES[token];
+      seenOnesOrTens = false;
+    } else if (token in scales) {
+      const scale = scales[token];
+      if (current === 0 || scale >= lastScale) return null;
+      total += current * scale;
       current = 0;
-      seenScale = false;
+      lastScale = scale;
+      seenHundred = false;
+      seenOnesOrTens = false;
       seenAny = true;
     } else {
       return null;
@@ -807,6 +843,7 @@ export function wordsToNumberEn(text: string): number | null {
   }
   if (!seenAny) return null;
   const value = total + current;
+  if (!Number.isSafeInteger(value)) return null;
   return negative ? -value : value;
 }
 
@@ -831,13 +868,16 @@ const BN_SCALES: Record<string, number> = { শত: 100, একশত: 100, হ�
 
 /** Bangla words → number. Null on unknown words or broken order. */
 export function wordsToNumberBn(text: string): number | null {
-  const cleaned = text.trim().replace(/\s+/g, ' ');
+  const cleaned = text.normalize('NFC').trim().replace(/\s+/g, ' ');
   if (cleaned === '') return null;
   const tokens = cleaned.split(' ').filter((t) => t !== '');
   let negative = false;
   let total = 0;
   let current = 0;
   let seenAny = false;
+  let lastScale = Infinity;
+  let seenHundred = false;
+  let seenOnes = false;
   for (const token of tokens) {
     if (token === 'মাইনাস' || token === 'ঋণাত্মক') {
       if (seenAny) return null;
@@ -845,24 +885,36 @@ export function wordsToNumberBn(text: string): number | null {
       continue;
     }
     if (token in BN_ONES) {
+      if (seenOnes) return null; // "এক এক" is broken, not 2
       current += BN_ONES[token];
       seenAny = true;
+      seenOnes = true;
     } else if (token in BN_SCALES) {
       const scale = BN_SCALES[token];
       if (scale === 100) {
+        if (seenHundred || current >= 100) return null;
         if (current === 0) current = 1;
         current *= 100;
+        seenHundred = true;
+        seenOnes = false;
       } else {
-        if (current === 0) return null;
+        // Scales must strictly descend: "এক হাজার এক লক্ষ" is broken.
+        if (current === 0 || scale >= lastScale) return null;
         total += current * scale;
         current = 0;
+        lastScale = scale;
+        seenHundred = false;
+        seenOnes = false;
       }
       seenAny = true;
     } else if (token.length > 2 && token.endsWith('শত')) {
       // Compound like পাঁচশত (= 500), দুইশত (= 200) — one token.
       const prefix = token.slice(0, -2);
       if (!(prefix in BN_ONES) || BN_ONES[prefix] < 1 || BN_ONES[prefix] > 9) return null;
+      if (seenHundred || current !== 0) return null;
       current += BN_ONES[prefix] * 100;
+      seenHundred = true;
+      seenOnes = false;
       seenAny = true;
     } else {
       return null;
@@ -870,6 +922,7 @@ export function wordsToNumberBn(text: string): number | null {
   }
   if (!seenAny) return null;
   const value = total + current;
+  if (!Number.isSafeInteger(value)) return null;
   return negative ? -value : value;
 }
 

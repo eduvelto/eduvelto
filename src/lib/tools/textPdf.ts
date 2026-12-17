@@ -49,7 +49,9 @@ export function splitTextToLines(text: string, maxChars: number): string[] {
     for (const word of paragraph.split(/\s+/).filter(Boolean)) {
       if (word.length > maxChars) {
         if (current) { lines.push(current); current = ''; }
-        for (let i = 0; i < word.length; i += maxChars) lines.push(word.slice(i, i + maxChars));
+        // Split by code point so surrogate pairs (emoji) never tear.
+        const chars = [...word];
+        for (let i = 0; i < chars.length; i += maxChars) lines.push(chars.slice(i, i + maxChars).join(''));
         continue;
       }
       const next = current ? `${current} ${word}` : word;
@@ -303,12 +305,23 @@ export async function buildTextPdf(text: string, options: TextPdfOptions = {}): 
         y += 27;
       }
     } else {
-      doc.text(title || 'Document', margin, y);
-      y += 30;
+      // Wrap long Latin titles too — a single doc.text() ran off
+      // the right edge of the page.
+      const titleChars = Math.max(10, Math.floor(availWidth / (18 * 0.55)));
+      for (const line of splitTextToLines(title, titleChars)) {
+        if (y + 27 > pageHeight - margin) {
+          doc.addPage();
+          y = margin;
+        }
+        if (line) doc.text(line, margin, y);
+        y += 27;
+      }
+      y += 3;
     }
   }
   doc.setFontSize(fontSize);
-  for (const raw of text.split('\n')) {
+  for (const rawLine of text.split('\n')) {
+    const raw = rawLine.replace(/\r$/, '').replace(/\t/g, '    ');
     const lines =
       raw.trim() === ''
         ? ['']

@@ -22,12 +22,19 @@ export const TEXT_REPEAT_SEPARATORS: TextRepeatSeparator[] = ['newline', 'space'
  * a backslash is kept literally.
  */
 export function decodeCustomSeparator(raw: string): string {
-  const placeholder = '\u0000';
-  return raw
-    .replace(/\\\\/g, placeholder)
-    .replace(/\\n/g, '\n')
-    .replace(/\\t/g, '\t')
-    .replace(new RegExp(placeholder, 'g'), '\\');
+  // Single left-to-right scan: the old placeholder swap turned a
+  // literal NUL character in the input into a backslash.
+  let out = '';
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] === '\\' && i + 1 < raw.length) {
+      const next = raw[i + 1];
+      if (next === 'n') { out += '\n'; i++; continue; }
+      if (next === 't') { out += '\t'; i++; continue; }
+      if (next === '\\') { out += '\\'; i++; continue; }
+    }
+    out += raw[i];
+  }
+  return out;
 }
 
 export function separatorFor(kind: TextRepeatSeparator, customRaw?: string): string {

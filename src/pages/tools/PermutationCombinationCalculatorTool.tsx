@@ -4,16 +4,16 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { permComb, FACTORIAL_LIMIT } from '../../lib/tools/mathTools';
+import { permCombExact, FACTORIAL_LIMIT } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 };
 
 function parseIntOrNull(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isInteger(n) ? n : null;
+  const n = parseLocalizedNumber(s);
+  return n !== null && Number.isInteger(n) ? n : null;
 }
 
 export function PermutationCombinationCalculatorTool() {
@@ -22,7 +22,7 @@ export function PermutationCombinationCalculatorTool() {
   const [r, setR] = useState('3');
   const nn = parseIntOrNull(n);
   const rr = parseIntOrNull(r);
-  const result = useMemo(() => (nn !== null && rr !== null ? permComb(nn, rr) : null), [nn, rr]);
+  const result = useMemo(() => (nn !== null && rr !== null ? permCombExact(nn, rr) : null), [nn, rr]);
   const clear = () => { setN(''); setR(''); };
   const loadExample = () => { setN('10'); setR('3'); };
 
@@ -32,18 +32,18 @@ export function PermutationCombinationCalculatorTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pc-n">{t({ bn: 'n (মোট জিনিস)', en: 'n (total items)' })}</label>
-          <input id="pc-n" style={shortInputStyle} type="number" step="1" min="0" max={FACTORIAL_LIMIT} inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="10" />
+          <input id="pc-n" style={shortInputStyle} type="text" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} placeholder="10" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pc-r">{t({ bn: 'r (বাছাই করা জিনিস)', en: 'r (items chosen)' })}</label>
-          <input id="pc-r" style={shortInputStyle} type="number" step="1" min="0" max={FACTORIAL_LIMIT} inputMode="numeric" value={r} onChange={(e) => setR(e.target.value)} placeholder="3" />
+          <input id="pc-r" style={shortInputStyle} type="text" inputMode="numeric" value={r} onChange={(e) => setR(e.target.value)} placeholder="3" />
         </div>
       </div>
       {result ? (
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `বিন্যাস ${n}P${r}`, en: `Permutation ${n}P${r}` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{result.nPr}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)', wordBreak: 'break-all' }}>{result.nPr}</p>
             <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সমাবেশ ${n}C${r} = ${result.nCr}`, en: `Combination ${n}C${r} = ${result.nCr}` })}</p>
           </div>
           <Tiles items={[

@@ -29,7 +29,7 @@ export function ReadabilityScoreCheckerTool() {
         <>
         <Tiles items={[
           { labelBn: 'Flesch Reading Ease', labelEn: 'Flesch Reading Ease', value: String(result.fleschReadingEase) },
-          { labelBn: 'স্তর', labelEn: 'Level', value: result.level },
+          { labelBn: 'স্তর', labelEn: 'Level', value: t({ bn: ({ 'Very easy': 'খুব সহজ', Easy: 'সহজ', 'Fairly easy': 'মোটামুটি সহজ', Standard: 'সাধারণ', 'Fairly difficult': 'মোটামুটি কঠিন', Difficult: 'কঠিন', 'Very difficult': 'খুব কঠিন' } as Record<string, string>)[result.level] ?? result.level, en: result.level }) },
           { labelBn: 'Flesch-Kincaid গ্রেড', labelEn: 'Flesch-Kincaid grade', value: String(result.fleschKincaidGrade) },
           { labelBn: 'শব্দ', labelEn: 'Words', value: String(result.words) },
           { labelBn: 'বাক্য', labelEn: 'Sentences', value: String(result.sentences) },

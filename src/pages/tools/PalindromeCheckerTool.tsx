@@ -1,7 +1,6 @@
 // Eduvelto — Palindrome Checker tool UI (Text batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
@@ -27,7 +26,10 @@ export function PalindromeCheckerTool() {
         <ExampleButton onLoad={() => setInput('A man, a plan, a canal: Panama')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
-      {input.trim() !== '' ? (
+      {input.trim() !== '' && info.cleaned === '' ? (
+        <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }} role="status">{t({ bn: 'অক্ষর বা সংখ্যা লিখুন — শুধু যতিচিহ্নে পরীক্ষা হয় না।', en: 'Type letters or numbers — punctuation alone cannot be checked.' })}</p>
+      ) : null}
+      {input.trim() !== '' && info.cleaned !== '' ? (
         <>
           <div style={resultStyle} role="status">
             <p style={headlineLabelStyle}>{t({ bn: 'ফলাফল', en: 'Result' })}</p>

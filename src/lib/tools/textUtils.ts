@@ -34,7 +34,10 @@ function countGraphemes(text: string): number {
   return [...text].length;
 }
 
-export function countText(text: string): TextCounts {
+export function countText(rawText: string): TextCounts {
+  // CRLF/CR line endings count as one line break, not an extra
+  // invisible character per line.
+  const text = rawText.replace(/\r\n?/g, '\n');
   const characters = [...text].length;
   const graphemes = countGraphemes(text);
   const charactersNoSpaces = [...text.replace(/\s/g, '')].length;
@@ -45,7 +48,7 @@ export function countText(text: string): TextCounts {
       ? 0
       : trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   // Protect decimal points (3.14) so they do not split sentences.
-  const protectedText = trimmed.replace(/(\d)\.(\d)/g, '$1\u0000$2');
+  const protectedText = trimmed.replace(/([\d০-৯])\.([\d০-৯])/g, '$1\u0000$2');
   const sentences =
     trimmed === ''
       ? 0

@@ -58,6 +58,14 @@ export function dedupeEntryNames(names: string[]): string[] {
   });
 }
 
+/** Safe download name for the archive: strips path separators and
+ *  illegal characters, keeps one .zip ending (any case). */
+export function safeZipFileName(raw: string): string {
+  const base = (raw.split(/[\\/]/).pop() ?? '').replace(/[\x00-\x1F\x7F\\/:*?"<>|]/g, '_').trim();
+  const stem = base.replace(/\.zip$/i, '').trim();
+  return `${stem || 'files'}.zip`;
+}
+
 /** Default archive name for today, e.g. "eduvelto-files-2026-12-03.zip". */
 export function defaultZipName(date: Date = new Date()): string {
   const y = date.getFullYear();

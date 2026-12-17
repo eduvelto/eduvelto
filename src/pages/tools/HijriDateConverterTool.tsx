@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { gregorianToHijri, hijriToGregorian, formatHijri, HIJRI_MONTHS } from '../../lib/tools/hijriDate';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   inputStyle, labelStyle, gridStyle, cardStyle, resultStyle, headlineStyle,
   headlineLabelStyle, tileGridStyle, noteStyle, buttonRowStyle, ToolHero, CopyButton, Tile,
@@ -38,10 +39,11 @@ export function HijriDateConverterTool() {
   }, [date]);
 
   const h2g = useMemo(() => {
-    const y = Number(hYear);
+    const y = parseLocalizedNumber(hYear);
     const mo = Number(hMonth);
-    const d = Number(hDay);
-    if (!Number.isInteger(y) || !Number.isInteger(mo) || !Number.isInteger(d)) return null;
+    const d = parseLocalizedNumber(hDay);
+    if (y === null || d === null || !Number.isInteger(y) || !Number.isInteger(mo) || !Number.isInteger(d)) return null;
+    if (y < 1 || y > 9999) return null;
     try {
       return hijriToGregorian({ year: y, month: mo, day: d });
     } catch {
@@ -94,6 +96,11 @@ export function HijriDateConverterTool() {
               <input id="hijri-date" style={inputStyle} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             </div>
           </div>
+          {!g2h ? (
+            <p style={{ ...noteStyle, color: '#b3261e' }} role="alert">
+              {t({ bn: 'সঠিক ইংরেজি তারিখ দিন।', en: 'Enter a valid Gregorian date.' })}
+            </p>
+          ) : null}
           {g2h ? (
             <div style={resultStyle} role="status">
               <p style={headlineLabelStyle}>{t({ bn: 'হিজরি তারিখ', en: 'Hijri date' })}</p>
@@ -116,7 +123,7 @@ export function HijriDateConverterTool() {
               <label style={labelStyle} htmlFor="hijri-day">
                 {t({ bn: 'দিন', en: 'Day' })}
               </label>
-              <input id="hijri-day" style={inputStyle} type="number" min="1" max="30" value={hDay} onChange={(e) => setHDay(e.target.value)} />
+              <input id="hijri-day" style={inputStyle} type="text" inputMode="numeric" value={hDay} onChange={(e) => setHDay(e.target.value)} />
             </div>
             <div>
               <label style={labelStyle} htmlFor="hijri-month">
@@ -134,9 +141,14 @@ export function HijriDateConverterTool() {
               <label style={labelStyle} htmlFor="hijri-year">
                 {t({ bn: 'বছর (হিজরি)', en: 'Year (Hijri)' })}
               </label>
-              <input id="hijri-year" style={inputStyle} type="number" min="1300" max="1600" value={hYear} onChange={(e) => setHYear(e.target.value)} />
+              <input id="hijri-year" style={inputStyle} type="text" inputMode="numeric" value={hYear} onChange={(e) => setHYear(e.target.value)} />
             </div>
           </div>
+          {!h2g ? (
+            <p style={{ ...noteStyle, color: '#b3261e' }} role="alert">
+              {t({ bn: 'সঠিক হিজরি তারিখ দিন — দিন ১–৩০ (কোনো কোনো মাসে ২৯ পর্যন্ত), বছর পূর্ণসংখ্যা। বাংলা সংখ্যাও চলবে।', en: 'Enter a valid Hijri date — day 1–30 (some months end at 29), whole-number year. Bangla digits work too.' })}
+            </p>
+          ) : null}
           {h2g ? (
             <div style={resultStyle} role="status">
               <p style={headlineLabelStyle}>{t({ bn: 'ইংরেজি তারিখ', en: 'Gregorian date' })}</p>

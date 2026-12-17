@@ -295,7 +295,9 @@ export function medianModeOf(values: number[]): MedianModeResult | null {
   if (values.length === 0 || values.some((v) => !Number.isFinite(v))) return null;
   const sorted = [...values].sort((a, b) => a - b);
   const n = sorted.length;
-  const median = n % 2 === 1 ? sorted[(n - 1) / 2] : round6((sorted[n / 2 - 1] + sorted[n / 2]) / 2);
+  // Halve before adding: (1e308 + 1e308) / 2 overflows to Infinity
+  // even though the median itself is representable.
+  const median = n % 2 === 1 ? sorted[(n - 1) / 2] : round6(sorted[n / 2 - 1] / 2 + sorted[n / 2] / 2);
   const freq = new Map<number, number>();
   for (const v of sorted) freq.set(v, (freq.get(v) ?? 0) + 1);
   const top = Math.max(...freq.values());
@@ -1008,15 +1010,17 @@ export interface LcmHcfResult {
 export function lcmHcfOf(values: number[]): LcmHcfResult | null {
   if (values.length < 2 || values.length > 10) return null;
   if (values.some((v) => !isInt(v) || v === 0 || Math.abs(v) > 1_000_000_000)) return null;
-  let h = Math.abs(values[0]);
-  let l = Math.abs(values[0]);
+  // Exact BigInt LCM: double arithmetic silently rounds past 2^53,
+  // and the old 1e15 cap rejected exact answers that fit safely.
+  let h = BigInt(Math.abs(values[0]));
+  let l = h;
   for (let i = 1; i < values.length; i++) {
-    const v = Math.abs(values[i]);
-    h = gcd(h, v);
-    l = lcmTwo(l, v);
-    if (!Number.isFinite(l) || l > 1e15) return null;
+    const v = BigInt(Math.abs(values[i]));
+    h = gcdBig(h, v);
+    l = (l / gcdBig(l, v)) * v;
+    if (l > BigInt(Number.MAX_SAFE_INTEGER)) return null;
   }
-  return { lcm: l, hcf: h, count: values.length };
+  return { lcm: Number(l), hcf: Number(h), count: values.length };
 }
 
 // ---------------------------------------------------------------- factorial / perm-comb
@@ -1035,11 +1039,35 @@ export interface PermCombResult {
 }
 
 export function permComb(n: number, r: number): PermCombResult | null {
-  if (!isInt(n) || !isInt(r) || n < 0 || r < 0 || r > n || n > FACTORIAL_LIMIT) return null;
-  const nPr = factorialOf(n)! / factorialOf(n - r)!;
-  const nCr = nPr / factorialOf(r)!;
+  const exact = permCombExact(n, r);
+  if (!exact) return null;
+  const nPr = Number(exact.nPr);
+  const nCr = Number(exact.nCr);
   if (!Number.isFinite(nPr) || !Number.isFinite(nCr)) return null;
-  return { nPr: round6(nPr), nCr: round6(nCr) };
+  return { nPr, nCr };
+}
+
+/** Exact n! as a decimal string (BigInt) — 21! and up are not exact
+ *  in a double, so the UI must never print the float's digits. */
+export function factorialExact(n: number): string | null {
+  if (!isInt(n) || n < 0 || n > FACTORIAL_LIMIT) return null;
+  let r = 1n;
+  for (let i = 2; i <= n; i++) r *= BigInt(i);
+  return r.toString();
+}
+
+/** Exact nPr / nCr as decimal strings (BigInt multiplicative form,
+ *  dividing at each step so intermediates stay small and exact). */
+export function permCombExact(n: number, r: number): { nPr: string; nCr: string } | null {
+  if (!isInt(n) || !isInt(r) || n < 0 || r < 0 || r > n || n > FACTORIAL_LIMIT) return null;
+  let nPr = 1n;
+  for (let i = 0; i < r; i++) nPr *= BigInt(n - i);
+  const k = Math.min(r, n - r);
+  let nCr = 1n;
+  for (let i = 1; i <= k; i++) {
+    nCr = (nCr * BigInt(n - k + i)) / BigInt(i);
+  }
+  return { nPr: nPr.toString(), nCr: nCr.toString() };
 }
 
 // ---------------------------------------------------------------- probability

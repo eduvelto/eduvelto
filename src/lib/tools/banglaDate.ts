@@ -15,7 +15,7 @@
  * - Bangla year = Gregorian year − 593 on/after 14 April, − 594 before.
  * - Falgun's leap-day year is the Gregorian year in which Falgun falls
  *   (Bangla year + 594): e.g. Falgun 1434 falls in Feb–Mar 2028, a leap
- *   year, so it has 31 days.
+ *   year, so it has 30 days (29 otherwise).
  *
  * This is the BANGLADESH calendar. West Bengal's traditional (unrevised)
  * Bengali calendar can differ by a day — the UI says so.
@@ -146,6 +146,7 @@ export function gregorianToBangla(year: number, month: number, day: number): Ban
 /** Bangla date -> Gregorian date (Bangladesh revised calendar). Null on bad input. */
 export function banglaToGregorian(b: BanglaDate): { year: number; month: number; day: number } | null {
   if (!b || !Number.isInteger(b.year) || !Number.isInteger(b.month) || !Number.isInteger(b.day)) return null;
+  if (b.year < 1 || b.year > 9999) return null;
   if (b.month < 1 || b.month > 12 || b.day < 1) return null;
   if (b.day > banglaMonthLength(b.year, b.month)) return null;
   let offset = b.day - 1;

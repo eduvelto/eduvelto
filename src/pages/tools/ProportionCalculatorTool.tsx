@@ -5,15 +5,14 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { solveProportion } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function ProportionCalculatorTool() {
@@ -34,15 +33,15 @@ export function ProportionCalculatorTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="prop-a">{t({ bn: 'a', en: 'a' })}</label>
-          <input id="prop-a" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="3" />
+          <input id="prop-a" style={shortInputStyle} type="text" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="3" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="prop-b">{t({ bn: 'b', en: 'b' })}</label>
-          <input id="prop-b" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="4" />
+          <input id="prop-b" style={shortInputStyle} type="text" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="4" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="prop-c">{t({ bn: 'c', en: 'c' })}</label>
-          <input id="prop-c" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="9" />
+          <input id="prop-c" style={shortInputStyle} type="text" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="9" />
         </div>
       </div>
       {x !== null ? (
@@ -59,7 +58,7 @@ export function ProportionCalculatorTool() {
           <ButtonRow><CopyButton text={`${a}/${b} = ${c}/x, so x = ${x}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সংখ্যা দিন — a ০ হতে পারবে না।', en: 'Enter valid numbers — a cannot be 0.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সংখ্যা দিন — a, b, c কোনোটিই ০ হতে পারবে না। বাংলা সংখ্যাও চলবে।', en: 'Enter valid numbers — a, b and c must all be non-zero. Bangla digits work too.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'সমানুপাতে দুটি ভগ্নাংশ সমান হয়। উদাহরণ: ৩টি কলমের দাম ১২ টাকা হলে ৯টি কলমের দাম কত — এ ধরনের ঐকিক নিয়মের অঙ্ক এখানে করা যায়।', en: 'In a proportion two fractions are equal. Example: if 3 pens cost 12 taka, how much do 9 pens cost — that kind of unitary-method problem can be solved here.' })}</p>
     </section>

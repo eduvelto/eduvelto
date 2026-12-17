@@ -1,11 +1,12 @@
 // Eduvelto — Bangla Date Converter (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Gregorian ↔ Bangla calendar (Bangladesh revised calendar, 2019 revision),
-// both directions. 100% in-browser; nothing is uploaded.
+// both directions.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, activeButtonStyle } from './toolUi';
 import { BANGLA_MONTHS, gregorianToBangla, banglaToGregorian, banglaMonthLength, formatBangla } from '../../lib/tools/banglaDate';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -22,9 +23,8 @@ const errorStyle: CSSProperties = {
 };
 
 function parseIntOrNull(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isInteger(n) ? n : null;
+  const n = parseLocalizedNumber(s);
+  return n !== null && Number.isInteger(n) ? n : null;
 }
 
 export function BanglaDateConverterTool() {
@@ -70,7 +70,7 @@ export function BanglaDateConverterTool() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
           <div>
             <label style={labelStyle} htmlFor="bangla-year">{t({ bn: 'বাংলা সাল', en: 'Bangla year' })}</label>
-            <input id="bangla-year" style={shortInputStyle} type="number" step="1" inputMode="numeric" value={byear} onChange={(e) => setByear(e.target.value)} placeholder="1433" />
+            <input id="bangla-year" style={shortInputStyle} type="text" inputMode="numeric" value={byear} onChange={(e) => setByear(e.target.value)} placeholder="1433" />
           </div>
           <div>
             <label style={labelStyle} htmlFor="bangla-month">{t({ bn: 'বাংলা মাস', en: 'Bangla month' })}</label>
@@ -80,7 +80,7 @@ export function BanglaDateConverterTool() {
           </div>
           <div>
             <label style={labelStyle} htmlFor="bangla-day">{t({ bn: `দিন (১–${maxDay})`, en: `Day (1–${maxDay})` })}</label>
-            <input id="bangla-day" style={shortInputStyle} type="number" min="1" max={maxDay} inputMode="numeric" value={bday} onChange={(e) => setBday(e.target.value)} placeholder="1" />
+            <input id="bangla-day" style={shortInputStyle} type="text" inputMode="numeric" value={bday} onChange={(e) => setBday(e.target.value)} placeholder="1" />
           </div>
         </div>
       )}

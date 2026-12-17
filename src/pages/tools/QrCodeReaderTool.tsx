@@ -1,7 +1,7 @@
 // Eduvelto — QR Code Reader tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: decodeQrFromImageData() + classifyQrText() in src/lib/tools/qrBarcode.ts; jsQR loads via dynamic import() only. Camera is opt-in. 100% in-browser; nothing is uploaded.
-import { useRef, useState, type CSSProperties } from 'react';
+// Engine: decodeQrFromImageData() + classifyQrText() in src/lib/tools/qrBarcode.ts; jsQR loads via dynamic import() only. Camera is opt-in.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { decodeQrFromImageData, classifyQrText } from '../../lib/tools/qrBarcode';
@@ -35,6 +35,15 @@ export function QrCodeReaderTool() {
   const streamRef = useRef<MediaStream | null>(null);
   const scanTimerRef = useRef<number | null>(null);
 
+  // Stop the camera when the tool unmounts (the note below promises
+  // this; without the cleanup the stream kept running).
+  useEffect(() => () => {
+    if (scanTimerRef.current !== null) window.clearInterval(scanTimerRef.current);
+    streamRef.current?.getTracks().forEach((tr) => tr.stop());
+  }, []);
+  const previewUrlsRef = useRef<string[]>([]);
+  useEffect(() => () => { previewUrlsRef.current.forEach((u) => URL.revokeObjectURL(u)); }, []);
+
   function stopCamera(): void {
     if (scanTimerRef.current !== null) { window.clearInterval(scanTimerRef.current); scanTimerRef.current = null; }
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
@@ -67,15 +76,48 @@ export function QrCodeReaderTool() {
 
   async function handleFile(file: File | null): Promise<void> {
     if (!file) return;
-    if (!file.type.startsWith('image/')) { setError(t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP)।', en: 'Choose an image file (JPG, PNG, WebP).' })); return; }
+    if (file.size === 0) { setError(t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })); return; }
+    if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name)) { setError(t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP)।', en: 'Choose an image file (JPG, PNG, WebP).' })); return; }
     if (file.size > 10 * 1024 * 1024) { setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })); return; }
     const url = URL.createObjectURL(file);
+    previewUrlsRef.current.push(url);
     setPreviewUrl(url);
     const img = new Image();
     img.onload = () => { void decodeImage(img); };
     img.onerror = () => setError(t({ bn: 'ছবিটি পড়া যায়নি।', en: 'Could not read the image.' }));
     img.src = url;
   }
+
+  // Attach the stream once the <video> element exists. The old code
+  // read videoRef right after setCameraOn(true), before React had
+  // rendered the element, so the camera showed a blank box and the
+  // scan interval never started.
+  useEffect(() => {
+    if (!cameraOn) return;
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    if (!video || !stream) return;
+    video.srcObject = stream;
+    void video.play().catch(() => { /* user can tap Stop */ });
+    scanTimerRef.current = window.setInterval(() => {
+      if (!video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 1200 / Math.max(video.videoWidth, video.videoHeight));
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      void decodeQrFromImageData(data).then((text) => {
+        if (text) { setDecoded(text); stopCamera(); }
+      }).catch(() => { /* keep scanning */ });
+    }, 500);
+    return () => {
+      if (scanTimerRef.current !== null) { window.clearInterval(scanTimerRef.current); scanTimerRef.current = null; }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraOn]);
 
   async function startCamera(): Promise<void> {
     setError(null);
@@ -86,31 +128,18 @@ export function QrCodeReaderTool() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
       streamRef.current = stream;
+      setDecoded(null);
       setCameraOn(true);
-      const video = videoRef.current;
-      if (video) {
-        video.srcObject = stream;
-        await video.play();
-        scanTimerRef.current = window.setInterval(() => {
-          if (!video.videoWidth) return;
-          const canvas = document.createElement('canvas');
-          canvas.width = video.videoWidth;
-          canvas.height = video.videoHeight;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-          ctx.drawImage(video, 0, 0);
-          const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          void decodeQrFromImageData(data).then((text) => {
-            if (text) { setDecoded(text); stopCamera(); }
-          }).catch(() => { /* keep scanning */ });
-        }, 500);
-      }
     } catch {
       setError(t({ bn: 'ক্যামেরা খোলা যায়নি — অনুমতি দিন, অথবা ছবি আপলোড করে পড়ুন।', en: 'Could not open the camera — allow permission, or upload an image instead.' }));
     }
   }
 
   const classified = decoded ? classifyQrText(decoded) : null;
+  const kindLabelBn: Record<string, string> = {
+    url: 'ওয়েব লিংক', wifi: 'ওয়াই-ফাই নেটওয়ার্ক', tel: 'ফোন নম্বর',
+    sms: 'এসএমএস', email: 'ইমেইল', vcard: 'যোগাযোগের কার্ড', text: 'সাধারণ লেখা',
+  };
 
   return (
     <section className="ev-card" style={cardStyle}>
@@ -140,7 +169,7 @@ export function QrCodeReaderTool() {
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {decoded && classified ? (
         <div style={resultStyle} role="status">
-          <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `পাওয়া গেছে: ${classified.label}`, en: `Found: ${classified.label}` })}</p>
+          <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `পাওয়া গেছে: ${kindLabelBn[classified.kind] ?? classified.label}`, en: `Found: ${classified.label}` })}</p>
           <p style={{ margin: 0, fontSize: 16, wordBreak: 'break-all' }}><strong>{decoded}</strong></p>
           <ButtonRow>
             <CopyButton text={decoded} labelBn="লেখাটি কপি করুন" labelEn="Copy the text" />

@@ -3,7 +3,7 @@
 // this tool takes words and gives the number, in English AND Bangla.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
+// All processing is
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, activeButtonStyle, buttonStyle } from './toolUi';
@@ -24,8 +24,8 @@ export function WordsToNumberConverterTool() {
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="শব্দ থেকে সংখ্যা কনভার্টার" titleEn="Words to Number Converter" descBn="সংখ্যার শব্দ লিখলে সংখ্যাটি পান — ইংরেজি ও বাংলা দুটোতেই।" descEn="Type a number in words to get the number — in English and Bangla." />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-        <button type="button" style={lang === 'en' ? activeButtonStyle : buttonStyle} onClick={() => setLang('en')}>English</button>
-        <button type="button" style={lang === 'bn' ? activeButtonStyle : buttonStyle} onClick={() => setLang('bn')}>বাংলা</button>
+        <button type="button" aria-pressed={lang === 'en'} style={lang === 'en' ? activeButtonStyle : buttonStyle} onClick={() => setLang('en')}>English</button>
+        <button type="button" aria-pressed={lang === 'bn'} style={lang === 'bn' ? activeButtonStyle : buttonStyle} onClick={() => setLang('bn')}>বাংলা</button>
       </div>
       <div>
         <label style={labelStyle} htmlFor="wtn-input">{t({ bn: 'সংখ্যার শব্দ', en: 'Number in words' })}</label>
@@ -44,7 +44,7 @@ export function WordsToNumberConverterTool() {
       {result === null && input.trim() !== '' ? (
         <p style={{ color: '#b3261e', fontSize: 14, marginTop: 12 }}>{t({ bn: 'বোঝা যায়নি — সংখ্যার শব্দ ঠিকভাবে লিখুন (যেমন: one hundred twenty three / একশত তেইশ)।', en: 'Could not understand — write the number words properly (e.g. one hundred twenty three / একশত তেইশ).' })}</p>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'ইংরেজিতে hundred, thousand, million, billion চলে; বাংলায় শত, হাজার, লক্ষ, কোটি চলে। উল্টো দিকের (সংখ্যা থেকে শব্দ) জন্য number-to-words টুলটি দেখুন।', en: 'English supports hundred, thousand, million, billion; Bangla supports শত, হাজার, লক্ষ, কোটি. For the reverse direction (number to words), see the number-to-words tool.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'ইংরেজিতে hundred, thousand, lakh, million, crore, billion চলে; বাংলায় শত, হাজার, লক্ষ, কোটি চলে। উল্টো দিকের (সংখ্যা থেকে শব্দ) জন্য number-to-words টুলটি দেখুন।', en: 'English supports hundred, thousand, lakh, million, crore, billion; Bangla supports শত, হাজার, লক্ষ, কোটি. For the reverse direction (number to words), see the number-to-words tool.' })}</p>
     </section>
   );
 }

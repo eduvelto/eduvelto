@@ -953,7 +953,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `লেখা কত পাতা হবে তা দেখে নিন।`,
         `PDF ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: পাতার আকার A4, ডিফল্ট অক্ষরের আকার ১২ পয়েন্ট, চারদিকে ৪৮ পয়েন্ট মার্জিন। লেখা শব্দ ভেঙে লাইনে সাজানো হয়। শুধু লাতিন অক্ষর (ইংরেজি, সংখ্যা, চিহ্ন) ঠিকমতো বসে।`,
+      formula: `নিয়ম: পাতার আকার A4, Letter, A3, A5, Legal বা Tabloid বাছা যায়; ডিফল্ট অক্ষর ১২ পয়েন্ট, মার্জিন ১৭ মিমি (৫–৬০ মিমি বদলানো যায়)। ইংরেজি লাইন আসল লেখা থাকে; বাংলা লাইন ছবি হিসেবে বসে — দেখতে ঠিক, তবে নির্বাচন করা যায় না।`,
       example: `উদাহরণ: ৫০০ শব্দের ইংরেজি নোট ১২ পয়েন্ট অক্ষরে প্রায় ২ পাতার A4 PDF হয়। অক্ষরের আকার ১৬ করলে একই লেখা ৩ পাতা হতে পারে।`,
       faq: [
         { q: `বাংলা লেখা কি PDF হবে?`, a: `না — বাংলা অক্ষর "?" হয়ে যায়, কারণ এই টুলটি শুধু লাতিন অক্ষর সমর্থন করে। বাংলা নথির জন্য অন্য পদ্ধতি ব্যবহার করুন।` },
@@ -970,7 +970,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check how many pages the text will fill.`,
         `Download the PDF.`,
       ],
-      formula: `Rule: the page size is A4, the default font size is 12 points, and the margin is 48 points on all sides. Text is wrapped word by word into lines. Only Latin characters (English, numbers, symbols) render correctly.`,
+      formula: `Rule: page sizes A4, Letter, A3, A5, Legal and Tabloid can be chosen; the default font size is 12 points and the margin 17 mm (adjustable 5–60 mm). English lines stay real text; Bangla lines are placed as pictures — they look right but cannot be selected.`,
       example: `Example: a 500-word English note at 12 points fills about 2 A4 pages. At 16 points the same text takes about 3 pages.`,
       faq: [
         { q: `Can I make a PDF from Bangla text?`, a: `No — Bangla characters become "?", because this tool only supports Latin characters. Use another method for a Bangla document.` },
@@ -1211,11 +1211,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `আগের ও নতুন ফাইলের আকার দেখুন।`,
         `JPG ছবি ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: JPG মান ০ থেকে ১-এর মধ্যে; ডিফল্ট ০.৮। স্বচ্ছ পটভূমি JPG-তে থাকে না — স্বচ্ছ অংশ সাদা হয়ে যায়। PNG লসলেস থেকে JPG লসি হওয়ায় ফাইল অনেক ছোট হয়।`,
-      example: `উদাহরণ: ২.৫ MB-এর PNG ছবি ০.৮ মানে JPG করলে প্রায় ৩০০ KB হতে পারে। ছবির চেহারা প্রায় একই থাকে, ফাইল প্রায় ৮ গুণ ছোট হয়।`,
+      formula: `নিয়ম: JPG মান স্লাইডারে ১০% থেকে ১০০%; ডিফল্ট ৯২%। স্বচ্ছ পটভূমি JPG-তে থাকে না — স্বচ্ছ অংশ সাদা হয়ে যায়। PNG লসলেস থেকে JPG লসি হওয়ায় ফাইল অনেক ছোট হয়।`,
+      example: `উদাহরণ: ২.৫ MB-এর PNG ছবি ৮০% মানে JPG করলে প্রায় ৩০০ KB হতে পারে। ছবির চেহারা প্রায় একই থাকে, ফাইল প্রায় ৮ গুণ ছোট হয়।`,
       faq: [
         { q: `স্বচ্ছ পটভূমি কি থাকবে?`, a: `না, JPG স্বচ্ছতা সমর্থন করে না। স্বচ্ছ অংশ সাদা হয়ে যাবে। স্বচ্ছতা দরকার হলে PNG-তেই রাখুন।` },
-        { q: `কত মান রাখা ভালো?`, a: `সাধারণ ব্যবহারে ০.৮ ভালো। ফরমে পাঠাতে ০.৬–০.৭ যথেষ্ট হতে পারে।` },
+        { q: `কত মান রাখা ভালো?`, a: `সাধারণ ব্যবহারে ৯২% ভালো। ফরমে পাঠাতে ৬০–৭০% যথেষ্ট হতে পারে।` },
         { q: `ছবির মান কি কমবে?`, a: `সামান্য কমতে পারে, কারণ JPG লসি ফরম্যাট। ০.৮ বা তার বেশি মানে চোখে পার্থক্য ধরা পড়ে না।` },
         ],
     },
@@ -1228,11 +1228,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Compare the old and new file sizes.`,
         `Download the JPG image.`,
       ],
-      formula: `Rule: JPG quality runs from 0 to 1; the default is 0.8. A transparent background does not survive in JPG — transparent parts become white. Going from lossless PNG to lossy JPG makes the file much smaller.`,
-      example: `Example: a 2.5 MB PNG at quality 0.8 may become about 300 KB as a JPG. The picture looks almost the same, while the file is about 8 times smaller.`,
+      formula: `Rule: the JPG quality slider runs from 10% to 100%; the default is 92%. A transparent background does not survive in JPG — transparent parts become white. Going from lossless PNG to lossy JPG makes the file much smaller.`,
+      example: `Example: a 2.5 MB PNG at 80% quality may become about 300 KB as a JPG. The picture looks almost the same, while the file is about 8 times smaller.`,
       faq: [
         { q: `Will the transparent background stay?`, a: `No, JPG does not support transparency. Transparent parts become white. Keep the PNG if you need transparency.` },
-        { q: `What quality should I keep?`, a: `0.8 is good for general use. For forms, 0.6–0.7 is often enough.` },
+        { q: `What quality should I keep?`, a: `92% is good for general use. For forms, 60–70% is often enough.` },
         { q: `Will the quality fall?`, a: `Slightly, because JPG is lossy. At 0.8 or above, the difference is hard to see.` },
         ],
     },
@@ -1247,8 +1247,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মানের স্লাইডার ঠিক করুন।`,
         `বদলানো ছবি ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: WebP ও JPG-তে মান ০ থেকে ১-এর মধ্যে; ডিফল্ট ০.৮। WebP স্বচ্ছতাও সমর্থন করে। সব ব্রাউজার ও পুরোনো সফটওয়্যার WebP নাও চিনতে পারে — তখন JPG-তে ফেরত নিন।`,
-      example: `উদাহরণ: ১.২ MB-এর JPG ছবি WebP-তে ০.৮ মানে প্রায় ৭০০ KB হতে পারে, চেহারা প্রায় একই রেখে।`,
+      formula: `নিয়ম: WebP ও JPG-তে মান স্লাইডারে ১০% থেকে ১০০%; ডিফল্ট ৯০%। PNG-তে মানের স্লাইডার লাগে না। WebP স্বচ্ছতাও সমর্থন করে। সব ব্রাউজার ও পুরোনো সফটওয়্যার WebP নাও চিনতে পারে — তখন JPG-তে ফেরত নিন।`,
+      example: `উদাহরণ: ১.২ MB-এর JPG ছবি WebP-তে ৮০% মানে প্রায় ৭০০ KB হতে পারে, চেহারা প্রায় একই রেখে।`,
       faq: [
         { q: `WebP কি JPG-এর চেয়ে ভালো?`, a: `একই চেহারায় ফাইল ছোট হয়, তাই ওয়েবসাইটের জন্য ভালো। তবে সব জায়গায় WebP চলে না — ফরমে JPG চাইলে JPG-তেই দিন।` },
         { q: `WebP কি স্বচ্ছতা রাখে?`, a: `হ্যাঁ, WebP স্বচ্ছ পটভূমি সমর্থন করে, PNG-এর মতো।` },
@@ -1264,8 +1264,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set the quality slider.`,
         `Download the converted image.`,
       ],
-      formula: `Rule: for WebP and JPG, quality runs from 0 to 1; the default is 0.8. WebP also supports transparency. Some older browsers and software may not recognise WebP — convert back to JPG then.`,
-      example: `Example: a 1.2 MB JPG at quality 0.8 may become about 700 KB as WebP, looking almost the same.`,
+      formula: `Rule: for WebP and JPG, the quality slider runs from 10% to 100%; the default is 90%. PNG needs no quality slider. WebP also supports transparency. Some older browsers and software may not recognise WebP — convert back to JPG then.`,
+      example: `Example: a 1.2 MB JPG at 80% quality may become about 700 KB as WebP, looking almost the same.`,
       faq: [
         { q: `Is WebP better than JPG?`, a: `The file is smaller at the same look, so it is better for websites. But WebP does not work everywhere — use JPG where a form asks for it.` },
         { q: `Does WebP keep transparency?`, a: `Yes, WebP supports a transparent background, like PNG.` },
@@ -1492,12 +1492,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'image-to-base64': {
     bn: {
       title: `ছবি থেকে বেস৬৪`,
-      intro: `এই টুল দিয়ে ছবিকে Base64 লেখায় বদলানো যায় — ছবির বাইনারি তথ্য অক্ষরে লেখা রূপ। ওয়েবসাইটের কোডে ছবি সরাসরি বসাতে বা ছোট আইকন ডেটা হিসেবে পাঠাতে এটি কাজে লাগে। ছবি আপনার ব্রাউজারেই বদলানো হয়।`,
+      intro: `এই টুল দিয়ে ছবিকে Base64 লেখায় বদলানো যায় — ছবির বাইনারি তথ্য অক্ষরে লেখা রূপ। ওয়েবসাইটের কোডে ছবি সরাসরি বসাতে বা ছোট আইকন ডেটা হিসেবে পাঠাতে এটি কাজে লাগে।`,
       howTo: [
         `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
         `টুলটি নিজে থেকেই Base64 লেখা বানায়।`,
         `লেখাটি কপি করুন।`,
-        `চাইলে উল্টোভাবে Base64 লেখা থেকে ছবিও বানাতে পারেন।`,
+        `চাইলে উল্টোভাবে Base64 লেখা থেকে ছবিও বানাতে পারেন; শুধু Base64 অংশ দিলে আসল ধরন (JPG/PNG/WebP) নিজে থেকে চেনা হয়।`,
       ],
       formula: `নিয়ম: Base64-এ প্রতি ৩ বাইট ছবির তথ্য ৪টি অক্ষর হয়, তাই লেখাটি মূল ফাইলের চেয়ে প্রায় ৩৩% বড় হয়। ছোট ছবিতেই এটি ব্যবহার করা ভালো।`,
       example: `উদাহরণ: ৩০ KB-এর ছোট আইকন Base64-এ প্রায় ৪০ KB লেখা হয়। ওয়েবসাইটের HTML-এ data:image/png;base64, দিয়ে শুরু করে এই লেখা বসালে ছবি আলাদা ফাইল ছাড়াই দেখায়।`,
@@ -1514,7 +1514,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose an image (at most 10 MB).`,
         `The tool makes the Base64 text on its own.`,
         `Copy the text.`,
-        `You can also turn Base64 text back into an image.`,
+        `You can also turn Base64 text back into an image; with just the Base64 part, the real type (JPG/PNG/WebP) is detected.`,
       ],
       formula: `Rule: in Base64, every 3 bytes of image data become 4 characters, so the text is about 33% larger than the original file. It is best used for small images.`,
       example: `Example: a 30 KB icon becomes about 40 KB of Base64 text. Putting it in HTML after "data:image/png;base64," shows the image without a separate file.`,
@@ -4500,16 +4500,16 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `লেখার ঘরে আপনার লেখা লিখুন বা পেস্ট করুন।`,
         `সঙ্গে সঙ্গে অক্ষর, শব্দ, বাক্য ও অনুচ্ছেদের সংখ্যা দেখুন।`,
-        `SMS ১৬০, X ২৮০, SEO টাইটেল ~৬০, মেটা বর্ণনা ~১৫৫ — পছন্দের সীমা বাছুন।`,
+        `SMS (বাংলায় প্রতি অংশে ৭০, ইংরেজিতে ১৬০), X ২৮০, SEO টাইটেল ~৬০, মেটা বর্ণনা ~১৫৫ — পছন্দের সীমা বাছুন।`,
         `লক্ষ্য সীমা বাছলে উপরে একটি বার দেখাবে কতটা পূর্ণ হয়েছে।`,
         `প্রয়োজনে লেখা কপি করুন বা মুছে আবার শুরু করুন।`,
       ],
-      formula: `নিয়ম: অক্ষর = কোড পয়েন্টের সংখ্যা (স্পেসসহ বা স্পেস ছাড়া আলাদা করে দেখানো হয়)। শব্দ = স্পেস দিয়ে আলাদা অংশ। বাক্য = দাঁড়ি, প্রশ্নবোধক বা বিস্ময় চিহ্নে শেষ হওয়া অংশ। পঠনযোগ্যতার হিসাব নয় — শুধু গণনা।`,
-      example: `উদাহরণ: “আমি ঢাকা যাব” লিখলে অক্ষর (স্পেসসহ) ১৩, শব্দ ৩, বাক্য ১। SMS সীমা ১৬০ বাছলে বার দেখাবে ১৩/১৬০ — অর্থাৎ আরও ১৪৭ অক্ষর লেখা যাবে।`,
+      formula: `নিয়ম: অক্ষর = কোড পয়েন্টের সংখ্যা (স্পেসসহ বা স্পেস ছাড়া আলাদা করে দেখানো হয়)। শব্দ = অক্ষর বা সংখ্যা আছে এমন স্পেস-আলাদা অংশ। বাক্য = দাঁড়ি, প্রশ্নবোধক বা বিস্ময় চিহ্নে শেষ হওয়া অংশ। পঠনযোগ্যতার হিসাব নয় — শুধু গণনা।`,
+      example: `উদাহরণ: “আমি ঢাকা যাব” লিখলে অক্ষর (স্পেসসহ) ১৩, শব্দ ৩, বাক্য ১। SMS বাছলে বাংলা লেখা UCS-2 হিসেবে এক অংশে ৭০ অক্ষর ধরে — বার দেখাবে ১৩/৭০, আরও ৫৭ অক্ষর লেখা যাবে।`,
       faq: [
         { q: `বাংলা যুক্তাক্ষর কি এক অক্ষর ধরা হয়?`, a: `না, গণনা হয় ইউনিকোড কোড পয়েন্ট হিসেবে। “আমি” ৩টি কোড পয়েন্ট। SMS বা X-এর সীমা আসলে এইভাবেই গোনে, তাই ফলাফল সীমার সঙ্গে মিলে যায়।` },
         { q: `স্পেস ছাড়া অক্ষর কেন আলাদা দেখানো হয়?`, a: `অনেক জায়গায় (যেমন SEO টাইটেল) স্পেসসহ গণনা হয়, আবার কিছু ফরমে স্পেস ছাড়া গণনা চাওয়া হয়। দুটোই দেখানো হয় যাতে সীমা মেলাতে সুবিধা হয়।` },
-        { q: `আমার লেখা কি সার্ভারে যায়?`, a: `না` },
+        { q: `লাইন কীভাবে গোনা হয়?`, a: `প্রতিটি নতুন লাইন একটি লাইন; ফাঁকা লাইন দিয়ে আলাদা অংশগুলো অনুচ্ছেদ।` },
         { q: `শব্দ গণনা কি সব ভাষায় ঠিক হয়?`, a: `শব্দ গণনা স্পেসের ওপর ভিত্তি করে হয়, তাই বাংলা ও ইংরেজি — দুটোতেই কাজ করে। তবে চীনা বা জাপানি লেখায় স্পেস না থাকায় শব্দ গণনা সঠিক হয় না।` },
       ],
     },
@@ -4519,12 +4519,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Type or paste your text into the box.`,
         `See the character, word, sentence and paragraph counts instantly.`,
-        `Pick a limit — SMS 160, X 280, SEO title ~60, meta description ~155.`,
+        `Pick a limit — SMS (70 per part in Bangla, 160 in English), X 280, SEO title ~60, meta description ~155.`,
         `When a target limit is chosen, a bar shows how full it is.`,
         `Copy the text or clear it and start again.`,
       ],
-      formula: `Rule: characters are counted as code points (shown with and without spaces). Words are parts separated by spaces. Sentences are parts ending in a full stop, question mark or exclamation mark. This is a count only — not a readability score.`,
-      example: `Example: “আমি ঢাকা যাব” has 13 characters including spaces, 3 words and 1 sentence. With the SMS limit of 160 chosen, the bar shows 13/160 — 147 more characters fit.`,
+      formula: `Rule: characters are counted as code points (shown with and without spaces). Words are space-separated parts that contain a letter or digit. Sentences are parts ending in a full stop, question mark or exclamation mark. This is a count only — not a readability score.`,
+      example: `Example: “আমি ঢাকা যাব” has 13 characters including spaces, 3 words and 1 sentence. With SMS chosen, Bangla text counts as UCS-2 at 70 characters per part — the bar shows 13/70, so 57 more characters fit.`,
       faq: [
         { q: `Do Bangla conjuncts count as one character?`, a: `No — counting is by Unicode code points. “আমি” is 3 code points. SMS and X count the same way, so the result matches their limits.` },
         { q: `Why show characters without spaces separately?`, a: `Some places (such as SEO titles) count spaces, while some forms ask for a count without spaces. Both are shown so you can match either limit.` },
@@ -5533,7 +5533,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `QR Code Reader`,
-      intro: `The QR code reader reads QR codes from images. Uploading an image file is the main way (at most 10 MB) — the camera is only optional and never starts without your permission. Action buttons are shown for what was read — open a link, make a call, send an email. Even a Wi-Fi QR code never connects the phone automatically. Everything runs in the browser.`,
+      intro: `The QR code reader reads QR codes from images. Uploading an image file is the main way (at most 10 MB) — the camera is only optional and never starts without your permission. Action buttons are shown for what was read — open a link, make a call, send an email. Even a Wi-Fi QR code never connects the phone automatically.`,
       howTo: [
         `Upload an image file containing a QR code (at most 10 MB).`,
         `See what was read — a link, text or contact details.`,
@@ -6024,7 +6024,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `দ্বিতীয় অনুপাতের জানা সংখ্যা (c) লিখুন।`,
         `অজানা মান x-এর ফলাফল দেখুন।`,
       ],
-      formula: `সূত্র: a/b = c/x হলে x = (b × c) ÷ a। এখানে a শূন্য হতে পারবে না। সব মান সসীম সংখ্যা হতে হবে।`,
+      formula: `সূত্র: a/b = c/x হলে x = (b × c) ÷ a। এখানে a, b, c কোনোটিই শূন্য হতে পারবে না। সব মান সসীম সংখ্যা হতে হবে।`,
       example: `উদাহরণ: 3/4 = 9/x হলে x = (4 × 9) ÷ 3 = 12। অর্থাৎ 3 : 4 অনুপাতের সঙ্গে 9 : 12 সমানুপাতিক। আরেকটি উদাহরণ: 2 কেজি চালের দাম 160 টাকা হলে 5 কেজির দাম x = (160 × 5) ÷ 2 = 400 টাকা।`,
       faq: [
         { q: `সমানুপাত আর অনুপাতের পার্থক্য কী?`, a: `অনুপাত দুটি সংখ্যার তুলনা; সমানুপাত বলে দুটি অনুপাত সমান।` },
@@ -6044,7 +6044,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the known number of the second ratio (c).`,
         `Read the unknown value x.`,
       ],
-      formula: `Formula: if a/b = c/x, then x = (b × c) ÷ a. Here a cannot be zero. All values must be finite numbers.`,
+      formula: `Formula: if a/b = c/x, then x = (b × c) ÷ a. Here a, b and c must all be non-zero. All values must be finite numbers.`,
       example: `Example: if 3/4 = 9/x, then x = (4 × 9) ÷ 3 = 12. So the ratio 9 : 12 is proportional to 3 : 4. Another example: if 2 kg of rice costs 160 taka, then 5 kg costs x = (160 × 5) ÷ 2 = 400 taka.`,
       faq: [
         { q: `What is the difference between a ratio and a proportion?`, a: `A ratio compares two numbers; a proportion states that two ratios are equal.` },
@@ -6564,7 +6564,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `হিসাবের বোতাম চাপুন বা ফলাফল নিজে থেকে আসতে দিন।`,
         `লসাগু ও গসাগু দেখুন।`,
       ],
-      formula: `নিয়ম: গসাগু বের হয় ইউক্লিডীয় পদ্ধতিতে। লসাগু বের হয় lcm(a, b) = |a × b| ÷ gcd(a, b) সূত্রে, একে একে সব সংখ্যায়। লসাগু 1,000,000,000,000,000 (10¹⁵)-এর বেশি হলে ফলাফল আসে না।`,
+      formula: `নিয়ম: গসাগু বের হয় ইউক্লিডীয় পদ্ধতিতে। লসাগু বের হয় lcm(a, b) = |a × b| ÷ gcd(a, b) সূত্রে, একে একে সব সংখ্যায়। লসাগু নির্ভুল পূর্ণসংখ্যার সীমা (9,007,199,254,740,991) পেরোলে ফলাফল আসে না — ভুল সংখ্যা দেখানো হয় না।`,
       example: `উদাহরণ: 12 ও 18-এর গসাগু 6, কারণ 6-ই সবচেয়ে বড় সংখ্যা যা দুটিকে ভাগ করে। লসাগু 36, কারণ 36-ই সবচেয়ে ছোট সংখ্যা যা দুটি দিয়ে ভাগ যায়।`,
       faq: [
         { q: `কয়টি সংখ্যা দেওয়া যাবে?`, a: `কমপক্ষে 2টি, সর্বোচ্চ 10টি। প্রতিটি সংখ্যা শূন্য নয় ও 1,000,000,000-এর মধ্যে হতে হবে।` },
@@ -6582,7 +6582,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press calculate, or let the result appear on its own.`,
         `Read the LCM and the HCF.`,
       ],
-      formula: `Rule: the HCF is found by the Euclidean method. The LCM uses lcm(a, b) = |a × b| ÷ gcd(a, b), applied to the numbers one by one. If the LCM is larger than 1,000,000,000,000,000 (10¹⁵), no result appears.`,
+      formula: `Rule: the HCF is found by the Euclidean method. The LCM uses lcm(a, b) = |a × b| ÷ gcd(a, b), applied to the numbers one by one. If the LCM passes the exact whole-number limit (9,007,199,254,740,991), no result appears — a wrong number is never shown.`,
       example: `Example: the HCF of 12 and 18 is 6, because 6 is the largest number that divides both. The LCM is 36, because 36 is the smallest number divisible by both.`,
       faq: [
         { q: `How many numbers can I enter?`, a: `At least 2 and at most 10. Each number must be non-zero and within 1,000,000,000.` },
@@ -6602,7 +6602,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `হিসাবের বোতাম চাপুন বা ফলাফল নিজে থেকে আসতে দিন।`,
         `ফ্যাক্টোরিয়াল ও গুণের ধাপগুলো দেখুন।`,
       ],
-      formula: `সূত্র: n! = 1 × 2 × 3 × … × n। 0! = 1। 170! হলো সবচেয়ে বড় ফ্যাক্টোরিয়াল যা একটি সাধারণ সংখ্যায় ধরে; 171! এর বেশি হয়ে যায়।`,
+      formula: `সূত্র: n! = 1 × 2 × 3 × … × n। 0! = 1। 170! পর্যন্ত হিসাব হয় এবং প্রতিটি অঙ্ক নির্ভুলভাবে দেখানো হয়; 171! এই টুলের সীমার বাইরে।`,
       example: `উদাহরণ: 5! = 1 × 2 × 3 × 4 × 5 = 120। আর 0! = 1। 10! = 3,628,800।`,
       faq: [
         { q: `0! কত?`, a: `1। গণিতে শূন্যের ফ্যাক্টোরিয়াল 1 ধরা হয়।` },
@@ -6620,7 +6620,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press calculate, or let the result appear on its own.`,
         `Read the factorial and the multiplication steps.`,
       ],
-      formula: `Formula: n! = 1 × 2 × 3 × … × n. And 0! = 1. The value 170! is the largest factorial an ordinary number can hold; 171! overflows it.`,
+      formula: `Formula: n! = 1 × 2 × 3 × … × n. And 0! = 1. Values up to 170! are calculated with every digit exact; 171! is beyond this tool's limit.`,
       example: `Example: 5! = 1 × 2 × 3 × 4 × 5 = 120. And 0! = 1. Also, 10! = 3,628,800.`,
       faq: [
         { q: `What is 0!?`, a: `It is 1. In mathematics, the factorial of zero is taken as 1.` },
@@ -7679,7 +7679,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Palindrome Checker`,
-      intro: `A palindrome is a word or sentence that reads the same backwards, such as madam. This tool checks your text after dropping upper case, spaces and punctuation. It shows the original text, the cleaned text and the reversed text.`,
+      intro: `A palindrome is a word or sentence that reads the same backwards, such as madam. This tool checks your text after dropping upper case, spaces and punctuation. It shows the cleaned text and the reversed text.`,
       howTo: [
         `Type a word or sentence in the top box.`,
         `The result appears at once.`,
@@ -7706,7 +7706,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মেলানোর ফলাফল দেখুন।`,
         `তালিকা থেকে খুঁজতে শব্দটি দিয়ে খোঁজার বোতাম চাপুন।`,
       ],
-      formula: `নিয়ম: দুটি শব্দের অক্ষর সাজিয়ে মেলানো হয়; অক্ষর একই হলে ও শব্দ দুটি আলাদা হলে সেটি অ্যানাগ্রাম। শুধু ইংরেজি a–z অক্ষর দেখা হয়। তালিকা থেকে খুঁজতে শব্দে কমপক্ষে ২টি অক্ষর লাগে।`,
+      formula: `নিয়ম: দুটি শব্দের অক্ষর সাজিয়ে মেলানো হয়; অক্ষর একই হলে ও শব্দ দুটি আলাদা হলে সেটি অ্যানাগ্রাম। যাচাইয়ে বাংলা অক্ষরও মেলানো হয়; তালিকা থেকে খোঁজা শুধু ইংরেজি শব্দের তালিকায় হয় এবং কমপক্ষে ২টি অক্ষর লাগে।`,
       example: `উদাহরণ: listen ও silent-এর অক্ষর একই, তাই তারা অ্যানাগ্রাম। listen লিখে খুঁজলে তালিকা থেকে silent, enlist ও tinsel পাওয়া যাবে।`,
       faq: [
         { q: `একই শব্দ দুবার লিখলে কি অ্যানাগ্রাম হয়?`, a: `না, শব্দ দুটি আলাদা হতে হয়; একই শব্দ মিলিয়ে লাভ নেই।` },
@@ -7724,7 +7724,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read whether they match.`,
         `To search the list, press the search button with your word.`,
       ],
-      formula: `Rule: the letters of the two words are sorted and compared; if the letters match and the words are different, they are anagrams. Only English a–z letters count. List search needs at least 2 letters.`,
+      formula: `Rule: the letters of the two words are sorted and compared; if the letters match and the words are different, they are anagrams. Checking also compares Bangla letters; list search uses the English word list and needs at least 2 letters.`,
       example: `Example: listen and silent share the same letters, so they are anagrams. Searching for listen also finds silent, enlist and tinsel in the list.`,
       faq: [
         { q: `Is the same word twice an anagram?`, a: `No, the two words must be different; the same word twice does not count.` },
@@ -7782,7 +7782,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `শব্দটি কতবার এসেছে ও শতাংশ কত, তা দেখুন।`,
         `নিচের তালিকায় সবচেয়ে বেশি আসা শব্দগুলো মিলিয়ে দেখুন।`,
       ],
-      formula: `নিয়ম: ঘনত্ব (%) = (কীওয়ার্ডের সংখ্যা ÷ মোট শব্দ) × ১০০; ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। শব্দের সীমানা মেনে গোনা হয়, তাই অন্য শব্দের ভেতরের অংশ গোনা হয় না। এই সীমানা ইংরেজি শব্দের ক্ষেত্রে ঠিকভাবে কাজ করে।`,
+      formula: `নিয়ম: ঘনত্ব (%) = (কীওয়ার্ডের সংখ্যা ÷ মোট শব্দ) × ১০০; ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। শব্দের সীমানা মেনে গোনা হয়, তাই অন্য শব্দের ভেতরের অংশ গোনা হয় না। এই সীমানা বাংলা ও ইংরেজি দুই শব্দের ক্ষেত্রেই কাজ করে।`,
       example: `উদাহরণ: ১০০ শব্দের ইংরেজি লেখায় "Dhaka" শব্দটি ৩ বার এলে ঘনত্ব হয় (৩ ÷ ১০০) × ১০০ = ৩%। আর "Dhakas" শব্দটি থাকলেও সেটি "Dhaka" হিসেবে গোনা হবে না।`,
       faq: [
         { q: `মোট শব্দ কীভাবে গোনা হয়?`, a: `ফাঁকা জায়গায় ভাগ করে শব্দ গোনা হয়; খালি অংশ বাদ যায়।` },
@@ -10474,7 +10474,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `নিচে সংখ্যার ফলাফল দেখুন।`,
         `বোঝা না গেলে বানান ও শব্দের ক্রম ঠিক করে আবার লিখুন।`,
       ],
-      formula: `নিয়ম: ইংরেজিতে hundred, thousand, million ও billion চলে; বাংলায় শত, হাজার, লক্ষ ও কোটি চলে। বড় এককের আগের সংখ্যা সেই একক দিয়ে গুণ হয়ে যোগ হয়। ঋণাত্মক সংখ্যার জন্য শুরুতে minus বা মাইনাস লেখা যায়।`,
+      formula: `নিয়ম: ইংরেজিতে hundred, thousand, lakh, million, crore ও billion চলে; বাংলায় শত, হাজার, লক্ষ ও কোটি চলে। বড় এককের আগের সংখ্যা সেই একক দিয়ে গুণ হয়ে যোগ হয়। ঋণাত্মক সংখ্যার জন্য শুরুতে minus বা মাইনাস লেখা যায়।`,
       example: `উদাহরণ: বাংলায় “দুই লক্ষ পঞ্চাশ হাজার” = ২ × ১,০০,০০০ + ৫০ × ১,০০০ = ২,৫০,০০০। ইংরেজিতে “two hundred fifty thousand” লিখলেও একই সংখ্যা আসবে।`,
       faq: [
         { q: `দশমিক সংখ্যা কথায় লিখলে চলবে?`, a: `না, এই টুল পূর্ণ সংখ্যার শব্দ পড়ে। দশমিক অংশ থাকলে তা আলাদাভাবে হিসাব করুন।` },
@@ -10492,7 +10492,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the number shown below.`,
         `If it is not understood, check the spelling and word order, then try again.`,
       ],
-      formula: `Rule: English supports hundred, thousand, million and billion; Bangla supports শত, হাজার, লক্ষ and কোটি. The number before a large unit is multiplied by that unit and added. Start with minus or মাইনাস for a negative number.`,
+      formula: `Rule: English supports hundred, thousand, lakh, million, crore and billion; Bangla supports শত, হাজার, লক্ষ and কোটি. The number before a large unit is multiplied by that unit and added. Start with minus or মাইনাস for a negative number.`,
       example: `Example: “two hundred fifty thousand” = 250 × 1,000 = 250,000. Writing দুই লক্ষ পঞ্চাশ হাজার in Bangla mode gives the same number.`,
       faq: [
         { q: `Can it read decimal numbers in words?`, a: `No, this tool reads whole-number words. Work out any decimal part separately.` },
@@ -17592,11 +17592,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `JPG কোয়ালিটি ঠিক করুন; বেশি কোয়ালিটিতে বিস্তারিত বেশি থাকে, ফাইলও বড় হয়।`,
         `রূপান্তর করে JPG ফাইলটি ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: SVG-র নির্দিষ্ট পিক্সেল মাপ নেই, তাই JPG বানানোর আগে প্রস্থ বেছে নিতে হয়। প্রস্থ ও উচ্চতা ১ থেকে ৮১৯২ পিক্সেলের মধ্যে হতে হবে। অনুপাত ধরে রাখলে উচ্চতা = আসল উচ্চতা ÷ আসল প্রস্থ × নতুন প্রস্থ।`,
+      formula: `নিয়ম: SVG-র নির্দিষ্ট পিক্সেল মাপ নেই, তাই JPG বানানোর আগে প্রস্থ বেছে নিতে হয়। প্রস্থ ও উচ্চতা প্রতিটি ১ থেকে ৮১৯২ পিক্সেল এবং মোট ৪ কোটি পিক্সেলের মধ্যে হতে হবে। অনুপাত ধরে রাখলে উচ্চতা = আসল উচ্চতা ÷ আসল প্রস্থ × নতুন প্রস্থ।`,
       example: `উদাহরণ: ৪০০×৩০০ মাপের logo.svg-এর প্রস্থ ৮০০ পিক্সেল দিলে অনুপাত ধরে উচ্চতা হয় ৬০০ পিক্সেল। কোয়ালিটি ৯০% রাখলে ফলাফল ৮০০×৬০০ পিক্সেলের logo.jpg, আর স্বচ্ছ পটভূমি থাকলে তা সাদা দেখাবে।`,
       faq: [
         { q: `স্বচ্ছ পটভূমি কেন সাদা হয়ে যায়?`, a: `JPG স্বচ্ছ পিক্সেল রাখতে পারে না, তাই আঁকার আগে পটভূমি সাদা দিয়ে ভরা হয়। স্বচ্ছতা দরকার হলে SVG থেকে PNG টুল ব্যবহার করুন।` },
-        { q: `কত বড় JPG বানানো যায়?`, a: `প্রস্থ ও উচ্চতা প্রতিটি সর্বোচ্চ ৮১৯২ পিক্সেল পর্যন্ত দেওয়া যায়।` },
+        { q: `কত বড় JPG বানানো যায়?`, a: `প্রস্থ ও উচ্চতা প্রতিটি সর্বোচ্চ ৮১৯২ পিক্সেল, তবে মোট ৪ কোটি পিক্সেলের বেশি নয়।` },
         { q: `ছবি টানা বা চ্যাপ্টা দেখালে কী করব?`, a: `অনুপাত ধরে রাখার অপশন চালু করুন, অথবা আসল SVG-র অনুপাত অনুযায়ী প্রস্থ ও উচ্চতা দিন।` },
         { q: `SVG কোড বসিয়েও করা যায়?`, a: `হ্যাঁ, ফাইলের বদলে সরাসরি SVG কোড বসানো যায়; কোডে svg ট্যাগ থাকতে হবে।` },
       ],
@@ -17610,7 +17610,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set the JPG quality; higher quality keeps more detail and makes a larger file.`,
         `Convert and download the JPG file.`,
       ],
-      formula: `Rule: an SVG has no fixed pixel size, so choose a width first. Width and height must each be 1–8192 pixels. With aspect kept, height = original height ÷ original width × new width.`,
+      formula: `Rule: an SVG has no fixed pixel size, so choose a width first. Width and height must each be 1–8192 pixels and under 40 megapixels in total. With aspect kept, height = original height ÷ original width × new width.`,
       example: `Example: for logo.svg sized 400×300, entering a width of 800 pixels gives a height of 600 pixels with the aspect kept. At 90% quality the result is logo.jpg at 800×600 pixels, and any transparent background shows as white.`,
       faq: [
         { q: `Why does a transparent background turn white?`, a: `JPG cannot store transparency, so the background is filled white. Use SVG to PNG if you need it.` },
@@ -19306,8 +19306,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ZIP ফাইলের নাম লিখুন; শুরুতে তারিখসহ eduvelto-files নাম থাকে।`,
         `ZIP বানান ও ডাউনলোড করুন বোতাম চাপুন, তারপর তৈরি ফাইলটি নামান।`,
       ],
-      formula: `নিয়ম: ফাইলগুলো ভেতরে সমতল তালিকা হিসেবে থাকে, ফোল্ডারের পথ থাকে না। ফাইলগুলো চেপে ছোট করা হয় না, তাই ZIP-এর আকার সাধারণত ফাইলগুলোর মোট আকারের কাছাকাছি বা শিরোনামের কারণে সামান্য বেশি হয়।`,
-      example: `উদাহরণ: দুটি report.pdf বাছলে ভেতরে নাম হয় report.pdf ও report (2).pdf। একটি ৩০০ KB ও অন্যটি ২০০ KB হলে তালিকায় মোট ৫০০ KB দেখাবে, আর ZIP-টি এর কাছাকাছি আকারের হবে।`,
+      formula: `নিয়ম: ফাইলগুলো ভেতরে সমতল তালিকা হিসেবে থাকে, ফোল্ডারের পথ থাকে না। ফাইলগুলো DEFLATE পদ্ধতিতে চেপে রাখা হয়, তাই লেখা বা ডকুমেন্টের ZIP মোট আকারের চেয়ে ছোট হতে পারে; ছবি বা ভিডিওতে তেমন কমে না। সব ফাইল মিলে সর্বোচ্চ ২০০ MB।`,
+      example: `উদাহরণ: দুটি report.pdf বাছলে ভেতরে নাম হয় report.pdf ও report (2).pdf। একটি ৩০০ KB ও অন্যটি ২০০ KB হলে তালিকায় মোট ৫০০ KB দেখাবে, ZIP-টি চেপে রাখায় এর চেয়ে ছোটও হতে পারে।`,
       faq: [
         { q: `ফোল্ডারসহ ফাইল কি রাখা যাবে?`, a: `না, শুধু ফাইলের নাম থাকে; ফোল্ডারের ভেতরের ফাইল আলাদা করে বাছতে হয়।` },
         { q: `ZIP-এ পাসওয়ার্ড দেওয়া যায়?`, a: `না, এই টুলে পাসওয়ার্ডের কোনো অপশন নেই।` },
@@ -19324,8 +19324,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Type the ZIP file name; it starts as eduvelto-files with today's date.`,
         `Press Make & download ZIP, then save the finished file.`,
       ],
-      formula: `Rule: files sit inside as a flat list, with no folder paths. They are stored without squeezing, so the ZIP is near the combined size, or slightly larger from its headers.`,
-      example: `Example: picking two files both named report.pdf puts report.pdf and report (2).pdf inside. At 300 KB and 200 KB the list shows 500 KB in total, and the ZIP comes out near that size.`,
+      formula: `Rule: files sit inside as a flat list, with no folder paths. Files are squeezed with DEFLATE, so text and documents can come out smaller than their combined size; photos and video barely shrink. Up to 200 MB in total.`,
+      example: `Example: picking two files both named report.pdf puts report.pdf and report (2).pdf inside. At 300 KB and 200 KB the list shows 500 KB in total, and the squeezed ZIP may come out smaller than that.`,
       faq: [
         { q: `Can I keep folders inside?`, a: `No, only file names are kept; pick the files inside a folder separately.` },
         { q: `Can I add a password?`, a: `No, this tool has no password option.` },
