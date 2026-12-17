@@ -5,7 +5,19 @@
 // formula used by banks for home loans.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth19C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -59,9 +71,9 @@ export const homeLoanEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { loanAmount: 3000000, annualRate: 9.5, tenureYears: 20 }, headline: '৳27,963.94' },
   compute: (inputs) => {
-    const loan = Number(inputs.loanAmount);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const loan = num(inputs.loanAmount);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -89,12 +101,12 @@ export const homeLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 25) {
+    if (years < 1 || years > 25 || !Number.isInteger(years)) {
       return {
         ok: false,
         error: {
-          bn: 'মেয়াদ ১ থেকে ২৫ বছরের মধ্যে হতে হবে।',
-          en: 'The tenure must be between 1 and 25 years.',
+          bn: 'মেয়াদ ১ থেকে ২৫ পূর্ণ বছরের মধ্যে হতে হবে।',
+          en: 'The tenure must be a whole number of years between 1 and 25.',
         },
       };
     }
@@ -103,6 +115,15 @@ export const homeLoanEmiCalculatorSpec: GeneratedToolSpec = {
     const emi = r === 0 ? loan / months : (loan * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
     const totalPaid = emi * months;
     const totalInterest = totalPaid - loan;
+    if (!Number.isFinite(emi) || !Number.isFinite(totalPaid) || !Number.isFinite(totalInterest)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(emi)}`,

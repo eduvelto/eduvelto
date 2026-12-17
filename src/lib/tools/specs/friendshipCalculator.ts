@@ -34,8 +34,8 @@ export const friendshipCalculatorSpec: GeneratedToolSpec = {
     'বন্ধুত্ব ক্যালকুলেটর', 'নাম দিয়ে বন্ধুত্বের স্কোর',
   ],
   sourceNote: {
-    bn: 'পদ্ধতি: দুটি নাম থেকে নির্ধারিত হ্যাশ স্কোর (০–১০০) — আপনার দেওয়া নাম দিয়ে হিসাব (ডিসেম্বর ২০২৬)।',
-    en: 'Method: a deterministic hash score (0–100) from the two names, calculated from your entries (December 2026).',
+    bn: 'পদ্ধতি: দুটি নাম থেকে নির্ধারিত হ্যাশ স্কোর (৫–১০০) — আপনার দেওয়া নাম দিয়ে হিসাব (ডিসেম্বর ২০২৬)।',
+    en: 'Method: a deterministic hash score (5–100) from the two names, calculated from your entries (December 2026).',
   },
   fields: [
     {
@@ -55,9 +55,12 @@ export const friendshipCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { name1: 'Ali', name2: 'Hasan' }, headline: '43%' },
   compute: (inputs) => {
-    const name1 = String(inputs.name1 ?? '').trim();
-    const name2 = String(inputs.name2 ?? '').trim();
-    const lettersOf = (name: string) => name.toLowerCase().replace(/[^a-z\u0980-\u09ff]/g, '');
+    // Names must be text: a boolean/object must not coerce into a name (depth19C).
+    const name1 = typeof inputs.name1 === 'string' ? inputs.name1.trim() : '';
+    const name2 = typeof inputs.name2 === 'string' ? inputs.name2.trim() : '';
+    // Bengali digits (০-৯) sit inside the Bengali block but are not letters.
+    const lettersOf = (name: string) =>
+      name.toLowerCase().replace(/[^a-z\u0980-\u09ff]/g, '').replace(/[\u09e6-\u09ef]/g, '');
     const letters = lettersOf(name1) + lettersOf(name2);
     if (lettersOf(name1).length === 0 || lettersOf(name2).length === 0) {
       return {

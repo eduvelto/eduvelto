@@ -9,7 +9,19 @@
 // refuses honestly instead of extrapolating.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth19C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -54,8 +66,8 @@ export const heatIndexCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { tempC: 32, humidity: 70 }, headline: '40.41°C' },
   compute: (inputs) => {
-    const tempC = Number(inputs.tempC);
-    const rh = Number(inputs.humidity);
+    const tempC = num(inputs.tempC);
+    const rh = num(inputs.humidity);
     if (!Number.isFinite(tempC) || !Number.isFinite(rh) || tempC > 50 || rh < 0 || rh > 100) {
       return {
         ok: false,
@@ -99,6 +111,18 @@ export const heatIndexCalculatorSpec: GeneratedToolSpec = {
       hi += ((rh - 85) / 10) * ((87 - t) / 5);
     }
     const hiC = ((hi - 32) * 5) / 9;
+    if (!Number.isFinite(hi) || !Number.isFinite(hiC)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তাপমাত্রা ও আর্দ্রতা ঠিকভাবে বসান।',
+          en: 'Enter the temperature and humidity correctly.',
+        },
+      };
+    }
+    // Near the rated edge the regression can sit a fraction below the air
+    // temperature; never phrase that as "hotter" (depth19C).
+    const feelsDiff = hiC - tempC;
     const category =
       hi < 90
         ? { bn: 'সতর্কতা', en: 'Caution' }
@@ -117,10 +141,16 @@ export const heatIndexCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'আপেক্ষিক আর্দ্রতা', en: 'Relative humidity' }, value: `${fmt(rh)}%` },
         { label: { bn: 'সতর্কতার মাত্রা', en: 'Danger level' }, value: `${category.bn} / ${category.en}` },
       ],
-      note: {
-        bn: `আর্দ্রতার কারণে ${fmt(hiC - tempC)}°সে বেশি গরম অনুভূত হচ্ছে — NWS মাত্রা: ${category.bn}। ছায়া ও হালকা বাতাসের হিসাব; রোদে আরও গরম লাগতে পারে।`,
-        en: `Humidity makes it feel ${fmt(hiC - tempC)} °C hotter than the air temperature — NWS level: ${category.en}. Calculated for shade and light wind; full sun feels hotter.`,
-      },
+      note:
+        feelsDiff >= 0.005
+          ? {
+              bn: `আর্দ্রতার কারণে ${fmt(feelsDiff)}°সে বেশি গরম অনুভূত হচ্ছে — NWS মাত্রা: ${category.bn}। ছায়া ও হালকা বাতাসের হিসাব; রোদে আরও গরম লাগতে পারে।`,
+              en: `Humidity makes it feel ${fmt(feelsDiff)} °C hotter than the air temperature — NWS level: ${category.en}. Calculated for shade and light wind; full sun feels hotter.`,
+            }
+          : {
+              bn: `অনুভূত তাপমাত্রা আসল তাপমাত্রার প্রায় সমান — NWS মাত্রা: ${category.bn}। ছায়া ও হালকা বাতাসের হিসাব; রোদে আরও গরম লাগতে পারে।`,
+              en: `It feels about the same as the air temperature — NWS level: ${category.en}. Calculated for shade and light wind; full sun feels hotter.`,
+            },
       copyText: `Heat index at ${fmt(tempC)}°C and ${fmt(rh)}% humidity = ${fmt(hiC)}°C (${fmt(hi)}°F), ${category.en}`,
     };
   },
