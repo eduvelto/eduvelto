@@ -44,9 +44,20 @@ export function getSehriIftar(input: PrayerTimesInput): SehriIftarResult {
  */
 export function fastingMinutes(result: SehriIftarResult): number | null {
   if (!result.sehri || !result.iftar) return null;
-  const toMin = (hhmm: string): number => {
-    const [h, m] = hhmm.split(':').map(Number);
+  const toMin = (hhmm: string): number | null => {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(hhmm.trim());
+    if (!match) return null;
+    const h = Number(match[1]);
+    const m = Number(match[2]);
+    if (h > 23 || m > 59) return null;
     return h * 60 + m;
   };
-  return toMin(result.iftar) - toMin(result.sehri);
+  const start = toMin(result.sehri);
+  const end = toMin(result.iftar);
+  if (start === null || end === null) return null;
+  // At high latitudes Maghrib can fall after midnight (e.g. Sehri
+  // 02:30, Iftar 00:10 next day): the fast crosses midnight, so
+  // wrap instead of reporting a negative duration.
+  if (end === start) return null;
+  return end > start ? end - start : end - start + 24 * 60;
 }

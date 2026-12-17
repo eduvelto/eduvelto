@@ -51,6 +51,9 @@ export const AI_GRAMMAR_LANGUAGES: ReadonlyArray<{
  * over-long sentence is hard-split so no chunk ever exceeds the cap.
  */
 export function chunkTextForAi(text: string, maxChars: number = AI_TEXT_MAX_CHARS): string[] {
+  // A non-positive/NaN cap used to loop forever in the hard-split.
+  const cap = Number.isFinite(maxChars) && maxChars >= 1 ? Math.floor(maxChars) : AI_TEXT_MAX_CHARS;
+  maxChars = cap;
   const normalized = text.replace(/\s+/g, ' ').trim();
   if (normalized === '') return [];
   if (normalized.length <= maxChars) return [normalized];
@@ -158,6 +161,11 @@ export function pdfQaPrompt(excerpt: string, question: string, lang: AiToolLang)
     ? `নিচের লেখার অংশের ভিত্তিতে প্রশ্নের উত্তর দাও। লেখায় উত্তর না থাকলে সোজা বলো যে লেখায় নেই — অনুমান কোরো না।\n\nলেখা:\n${excerpt}\n\nপ্রশ্ন: ${question}`
     : `Answer the question using only the text excerpt below. If the answer is not in the text, say so plainly — do not guess.\n\nText:\n${excerpt}\n\nQuestion: ${question}`;
 }
+
+/** Longest text the grammar checker accepts (prompt + text must stay
+ * inside askAssistant's 2000-char message cap, or the tail would be
+ * silently cut and only part of the writing checked). */
+export const AI_GRAMMAR_MAX_CHARS = 1500;
 
 export function grammarPrompt(
   text: string,

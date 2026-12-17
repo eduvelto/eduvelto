@@ -1607,13 +1607,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ইউটিউব ভিডিওর লিংক বা ভিডিও আইডি লিখুন।`,
         `থাম্বনেইলগুলো দেখুন।`,
         `যে আকার চান সেটি বেছে নিন।`,
-        `ছবি ডাউনলোড করুন।`,
+        `ছবি খুলে সেখান থেকে সংরক্ষণ করুন।`,
       ],
       formula: `নিয়ম: থাম্বনেইলের আকার — ছোট ১২০×৯০, মাঝারি ৩২০×১৮০, বড় ৪৮০×৩৬০, মানসম্মত ৬৪০×৪৮০, সর্বোচ্চ ১২৮০×৭২০ পিক্সেল। সব ভিডিওতে সর্বোচ্চ আকার নাও থাকতে পারে।`,
-      example: `উদাহরণ: ভিডিওর লিংক দিলে ১২৮০×৭২০ পিক্সেলের থাম্বনেইল পাওয়া যায় — যা প্রেজেন্টেশন বা রেফারেন্স হিসেবে ব্যবহার করা যায়।`,
+      example: `উদাহরণ: ভিডিওর লিংক দিলে থাম্বনেইলের আকারগুলো দেখায়; ভিডিওতে থাকলে ১২৮০×৭২০ পিক্সেলের সর্বোচ্চ আকারটিও পাওয়া যায় — যা প্রেজেন্টেশন বা রেফারেন্স হিসেবে ব্যবহার করা যায়।`,
       faq: [
         { q: `অন্যের ভিডিওর থাম্বনেইল কি ডাউনলোড করা যাবে?`, a: `হ্যাঁ, থাম্বনেইল দেখা ও ডাউনলোড করা যায়। তবে অন্যের থাম্বনেইল নিজের ভিডিওতে ব্যবহার করবেন না — এটি কপিরাইট লঙ্ঘন হতে পারে।` },
-        { q: `সর্বোচ্চ আকার না থাকলে কী করব?`, a: `ভিডিও আপলোডের সময় বড় থাম্বনেইল না দিলে সেটি থাকে না। তখন ৬৪০×৪৮০ বা ৪৮০×৩৬০ ব্যবহার করুন।` },
+        { q: `সর্বোচ্চ আকার না থাকলে কী করব?`, a: `ভিডিও আপলোডের সময় বড় থাম্বনেইল না দিলে সেটি থাকে না — তালিকায় সেই আকারটি নেই বলে জানিয়ে দেওয়া হয়। তখন ৬৪০×৪৮০ বা ৪৮০×৩৬০ ব্যবহার করুন।` },
         { q: `ভিডিও নিজে কি ডাউনলোড করা যাবে?`, a: `না, এই টুল শুধু থাম্বনেইল ছবি দেয়, ভিডিও ডাউনলোড করে না।` },
         { q: `লিংকের বদলে শুধু ভিডিও আইডি দিলে হবে?`, a: `হ্যাঁ, লিংক বা শুধু ভিডিও আইডি — দুটোই চলে।` },
       ],
@@ -1625,13 +1625,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Paste a YouTube video link or video ID.`,
         `View the thumbnails.`,
         `Pick the size you want.`,
-        `Download the image.`,
+        `Open the image and save it from there.`,
       ],
       formula: `Rule: thumbnail sizes are — default 120×90, medium 320×180, high 480×360, standard 640×480, maximum 1280×720 pixels. Not every video has the maximum size.`,
-      example: `Example: pasting a video link gives a 1280×720 pixel thumbnail, which can be used in a presentation or as a reference.`,
+      example: `Example: pasting a video link lists the thumbnail sizes; if the video has one, the maximum 1280×720 pixel size is there too, usable in a presentation or as a reference.`,
       faq: [
         { q: `Can I download another person's video thumbnail?`, a: `Yes, you can view and download it. But do not use someone else's thumbnail on your own video — that can breach copyright.` },
-        { q: `What if the maximum size is missing?`, a: `If no large thumbnail was set when the video was uploaded, it does not exist. Use 640×480 or 480×360 instead.` },
+        { q: `What if the maximum size is missing?`, a: `If no large thumbnail was set when the video was uploaded, it does not exist — the list marks that size as unavailable. Use 640×480 or 480×360 instead.` },
         { q: `Can I download the video itself?`, a: `No, this tool gives only the thumbnail image, not the video.` },
         { q: `Can I paste just the video ID instead of a link?`, a: `Yes, either a link or just the video ID works.` },
       ],
@@ -2012,11 +2012,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'gk-flashcard': {
     bn: {
       title: `সাধারণ জ্ঞান ফ্ল্যাশকার্ড`,
-      intro: `এই টুলে ৩০টি সাধারণ জ্ঞানের ফ্ল্যাশকার্ড আছে — কার্ডে প্রশ্ন, উল্টালে উত্তর। বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক নিয়োগসহ চাকরির পরীক্ষার সাধারণ জ্ঞান ঝালাই করতে এটি কাজে লাগে। কার্ড এলোমেলো করেও পড়া যায়।`,
+      intro: `এই টুলে ৩০টি সাধারণ জ্ঞানের ফ্ল্যাশকার্ড আছে — কার্ডে প্রশ্ন, উল্টালে উত্তর। এগুলো প্রতিষ্ঠিত সাধারণ তথ্য; কোনো পরীক্ষা বা বইয়ের প্রশ্ন বলে দাবি করা হয়নি। কার্ড এলোমেলো করেও পড়া যায়, আর জানা কার্ড আলাদা করে গোনা হয়।`,
       howTo: [
         `কার্ডের প্রশ্নটি পড়ুন।`,
         `উত্তর ভাবুন, তারপর কার্ডে চাপ দিয়ে উত্তর দেখুন।`,
         `পরের কার্ডে যেতে পরের বোতাম চাপুন।`,
+        `জানা কার্ডে 'জানি' চাপুন — একই কার্ড বারবার গোনা হয় না।`,
         `চাইলে কার্ডগুলো এলোমেলো করে নিন।`,
       ],
       formula: `নিয়ম: মোট ৩০টি কার্ড, প্রতিটিতে একটি প্রশ্ন ও একটি উত্তর। কার্ডের সংখ্যা টুলে সত্যি করে লেখা আছে। উত্তর দেখার আগে নিজে ভাবলে মনে রাখা সহজ হয়।`,
@@ -2029,11 +2030,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `GK Flashcard`,
-      intro: `This tool has 30 general-knowledge flashcards — a question on the front, the answer on the back. It helps you revise general knowledge for job exams such as BCS, bank and primary-teacher recruitment. The cards can be shuffled too.`,
+      intro: `This tool has 30 general-knowledge flashcards — a question on the front, the answer on the back. These are well-established general facts, not claimed to be from any exam or book. The cards can be shuffled, and cards you know are counted separately.`,
       howTo: [
         `Read the question on the card.`,
         `Think of the answer, then tap the card to see it.`,
         `Tap next to go to the next card.`,
+        `Tap 'I know it' on cards you know — the same card is never counted twice.`,
         `Shuffle the cards if you like.`,
       ],
       formula: `Rule: 30 cards in total, each with one question and one answer. The deck size is labelled honestly in the tool. Thinking of the answer before flipping helps you remember it.`,
@@ -2060,7 +2062,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: কার্ডে "Diligent" — অর্থ ভেবে কার্ড উল্টালে দেখায় "পরিশ্রমী"। এভাবে ৩০টি শব্দ শেষ করলে একবার পূর্ণ ঝালাই হয়।`,
       faq: [
         { q: `শব্দ কয়টি আছে?`, a: `মোট ৩০টি শব্দ আছে। সংখ্যাটি টুলে সত্যি করে লেখা আছে।` },
-        { q: `শুধু অর্থ নাকি উদাহরণও আছে?`, a: `প্রতিটি কার্ডে শব্দ ও বাংলা অর্থ আছে।` },
+        { q: `শুধু অর্থ নাকি উদাহরণও আছে?`, a: `কার্ড উল্টালে বাংলা অর্থ, ইংরেজি অর্থ ও একটি ইংরেজি উদাহরণ বাক্য দেখায়।` },
         { q: `কার্ড কি এলোমেলো করা যাবে?`, a: `হ্যাঁ, এলোমেলো করলে কার্ডের ক্রম বদলে যায়।` },
         ],
     },
@@ -2077,7 +2079,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: the card shows "Diligent" — think, then flip to see "পরিশ্রমী" (hardworking). Finishing all 30 words completes one full revision.`,
       faq: [
         { q: `How many words are there?`, a: `30 words in total. The number is labelled honestly in the tool.` },
-        { q: `Is there only the meaning, or examples too?`, a: `Each card has the word and its Bangla meaning.` },
+        { q: `Is there only the meaning, or examples too?`, a: `Flipping a card shows the Bangla meaning, the English meaning and an English example sentence.` },
         { q: `Can I shuffle the cards?`, a: `Yes, shuffling changes the order of the cards.` },
         { q: `Is my progress saved?`, a: `No, your card-reading progress is not stored anywhere.` },
       ],
@@ -3022,10 +3024,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ছোট করুন বা সাজান — যেটি চান সেটি বেছে নিন।`,
         `ফলাফল কপি করুন।`,
       ],
-      formula: `নিয়ম: ছোট করতে অপ্রয়োজনীয় ফাঁকা জায়গা ও লাইন ভাঙা তুলে দেওয়া হয় — কোডের কাজ একই থাকে। সাজাতে ইনডেন্ট ঠিক করে লাইন ভাগ করা হয়। ভুল কোডে ভুলের বার্তা আসতে পারে।`,
+      formula: `নিয়ম: ছোট করতে কমেন্ট ও অপ্রয়োজনীয় ফাঁকা জায়গা তুলে দেওয়া হয়; স্ট্রিংয়ের ভেতরের লেখা অপরিবর্তিত থাকে। সাজাতে ইনডেন্ট ঠিক করে লাইন ভাগ করা হয়। এটি সাধারণ ফরম্যাটার, পূর্ণ পার্সার নয় — ভুল কোডের ভুল বার্তা এটি দেয় না, তাই ফলাফল নিজে পরীক্ষা করে নিন।`,
       example: `উদাহরণ: "function add(a, b) { return a + b; }" ছোট করলে হয় "function add(a,b){return a+b;}"। সাজালে আবার আগের মতো পড়ার মতো হয়।`,
       faq: [
-        { q: `ছোট করা কোড কি একই কাজ করবে?`, a: `হ্যাঁ, শুধু ফাঁকা জায়গা ও মন্তব্য কমে — কোডের কাজ একই থাকে।` },
+        { q: `ছোট করা কোড কি একই কাজ করবে?`, a: `সাধারণত হ্যাঁ — শুধু ফাঁকা জায়গা ও কমেন্ট কমে, স্ট্রিং অপরিবর্তিত থাকে। তবে regex লিটারালে কমেন্টের মতো লেখা থাকলে ফলাফল মিলিয়ে পরীক্ষা করে নিন।` },
         { q: `কোন ভাষা সমর্থিত?`, a: `HTML, CSS ও JavaScript। অন্য ভাষার কোড ঠিকমতো নাও সাজতে পারে।` },
         { q: `সাজানো কোড কি বড় হয়?`, a: `হ্যাঁ, সাজানো কোডে লাইন ও ফাঁকা জায়গা বেশি থাকে। ওয়েবসাইটে ছোট কোড ব্যবহার করুন।` },
         ],
@@ -3039,10 +3041,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose minify or beautify.`,
         `Copy the result.`,
       ],
-      formula: `Rule: minifying removes unneeded spaces and line breaks — the code does the same thing. Beautifying fixes the indent and splits lines. Wrong code may show an error.`,
+      formula: `Rule: minifying removes comments and unneeded spaces; text inside strings is kept unchanged. Beautifying fixes the indent and splits lines. This is a basic formatter, not a full parser — it does not report errors in wrong code, so test the output yourself.`,
       example: `Example: "function add(a, b) { return a + b; }" minified becomes "function add(a,b){return a+b;}". Beautifying brings back the readable form.`,
       faq: [
-        { q: `Will minified code still work the same?`, a: `Yes, only spaces and comments shrink — the code does the same thing.` },
+        { q: `Will minified code still work the same?`, a: `Usually yes — only spaces and comments shrink, and strings are kept unchanged. If a regex literal contains comment-like text, check and test the result.` },
         { q: `Which languages are supported?`, a: `HTML, CSS and JavaScript. Other languages may not format correctly.` },
         { q: `Is beautified code bigger?`, a: `Yes, it has more lines and spaces. Use minified code on a website.` },
         ],
@@ -3531,10 +3533,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'daily-hadith': {
     bn: {
       title: `প্রতিদিনের হাদিস`,
-      intro: `এই টুলে প্রতিদিন একটি হাদিস দেখানো হয় — মূল লেখা, বাংলা অর্থ ও উৎসসহ। ৩০টি সুপরিচিত হাদিসের তালিকা থেকে বছরের দিন অনুযায়ী হাদিস বাছা হয়। কুরআনের আয়াতের তালিকা থেকে ৭ দিনের ব্যবধানে সাজানো, যাতে দুটি টুলে একই দিনে একই বিষয় না আসে।`,
+      intro: `এই টুলে প্রতিদিন একটি হাদিস দেখানো হয় — বাংলা ভাবার্থ (বা ইংরেজি পাঠ) ও উৎসসহ; আরবি মূল পাঠ এখানে দেওয়া হয় না। ৩০টি সুপরিচিত হাদিসের তালিকা থেকে বছরের দিন অনুযায়ী হাদিস বাছা হয়। কুরআনের আয়াতের তালিকা থেকে ৭ দিনের ব্যবধানে সাজানো, যাতে দুটি টুলে একই দিনে একই বিষয় না আসে।`,
       howTo: [
         `আজকের হাদিসটি দেখুন।`,
-        `মূল লেখা, বাংলা অর্থ ও উৎস পড়ুন।`,
+        `বাংলা ভাবার্থ ও উৎস পড়ুন।`,
         `চাইলে অন্য দিনের হাদিস দেখুন।`,
         `হাদিসটি কপি করে শেয়ার করুন।`,
       ],
@@ -3549,10 +3551,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Daily Hadith`,
-      intro: `This tool shows one hadith each day — with the original text, Bangla meaning and source. The hadith is picked by the day of the year from a list of 30 well-known hadiths, offset by 7 days from the Quran-verse list so the two tools do not repeat the same topic on the same day.`,
+      intro: `This tool shows one hadith each day — with its Bangla rendering of the meaning (or the English text) and its source; the Arabic original is not shown here. The hadith is picked by the day of the year from a list of 30 well-known hadiths, offset by 7 days from the Quran-verse list so the two tools do not repeat the same topic on the same day.`,
       howTo: [
         `Read today's hadith.`,
-        `Read the original text, Bangla meaning and source.`,
+        `Read the rendering of the meaning and the source.`,
         `Optionally, look at another day's hadith.`,
         `Copy the hadith to share it.`,
       ],
@@ -3617,7 +3619,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `সময় কি একদম ঠিক?`, a: `সময় হিসাবের ওপর নির্ভর করে; স্থানীয় মসজিদের সময়সূচির সঙ্গে সামান্য পার্থক্য থাকতে পারে। মসজিদের সময় মিলিয়ে নিন।` },
         { q: `সেহরির শেষ সময় কী?`, a: `ফজরের আজানের সময় — এরপর খাওয়া বন্ধ করতে হয়।` },
-        { q: `অন্য শহরের সময় কি পাব?`, a: `হ্যাঁ, শহর বা অবস্থান বদলে নিলে সেই জায়গার সময় দেখায়।` },
+        { q: `অন্য শহরের সময় কি পাব?`, a: `বাংলাদেশের শহরগুলো বেছে নেওয়া যায়, অথবা নিজের অক্ষাংশ-দ্রাঘিমাংশ দেওয়া যায়। সময় সবসময় বাংলাদেশের সময়ে (UTC+6) দেখানো হয় — অন্য দেশের অবস্থান দিলে তা সেই দেশের স্থানীয় সময় নয়।` },
         ],
     },
     en: {
@@ -3634,7 +3636,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Are the times exact?`, a: `Times come from calculation and can differ slightly from the local mosque timetable. Check the mosque's times.` },
         { q: `What is the end of Sehri?`, a: `The Fajr time — eating must stop then.` },
-        { q: `Can I get another city's times?`, a: `Yes, changing the city or location shows that place's times.` },
+        { q: `Can I get another city's times?`, a: `You can pick a Bangladeshi city or type your own latitude and longitude. Times are always shown in Bangladesh time (UTC+6) — coordinates in another country do not give that country's local time.` },
         ],
     },
   },
@@ -4271,37 +4273,37 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'screen-resolution-checker': {
     bn: {
       title: `স্ক্রিন রেজোলিউশন যাচাই`,
-      intro: `এই টুল দিয়ে আপনার ডিভাইসের স্ক্রিনের আকার জানা যায় — প্রস্থ ও উচ্চতা পিক্সেলে, আর ডিভাইসের ধরন। ওয়েব ডিজাইন পরীক্ষা করতে বা স্ক্রিনের তথ্য জানাতে এটি কাজে লাগে। ডিজাইন ঠিকমতো দেখাচ্ছে কি না, তাও এতে যাচাই করা যায়।`,
+      intro: `এই টুল দিয়ে আপনার ডিভাইসের স্ক্রিনের আকার জানা যায় — প্রস্থ ও উচ্চতা CSS পিক্সেলে, পিক্সেল অনুপাতসহ। ওয়েব ডিজাইন পরীক্ষা করতে বা স্ক্রিনের তথ্য জানাতে এটি কাজে লাগে।`,
       howTo: [
         `পাতাটি খুলুন।`,
         `স্ক্রিনের প্রস্থ ও উচ্চতা দেখুন।`,
-        `ডিভাইসের ধরন দেখুন।`,
+        `পিক্সেল অনুপাত ও আনুমানিক আসল পিক্সেল দেখুন।`,
         `তথ্যটি কপি করুন।`,
       ],
-      formula: `নিয়ম: স্ক্রিনের তথ্য আপনার ব্রাউজার থেকেই পড়া হয় — প্রস্থ, উচ্চতা ও পিক্সেল অনুপাত। জানালার আকার বদলালে মান বদলে যায়।`,
+      formula: `নিয়ম: প্রস্থ ও উচ্চতা CSS পিক্সেলে দেখানো হয়। আসল (physical) পিক্সেল আনুমানিকভাবে CSS পিক্সেল × পিক্সেল অনুপাত। ব্রাউজারের জানালা ছোট-বড় করলে স্ক্রিনের মান বদলায় না; ডিভাইস ঘোরালে বদলাতে পারে।`,
       example: `উদাহরণ: ফোনের স্ক্রিন ৩৯০×৮৪৪ পিক্সেল, কম্পিউটারের স্ক্রিন ১৯২০×১০৮০ পিক্সেল দেখাতে পারে।`,
       faq: [
         { q: `রেজোলিউশন মানে কী?`, a: `স্ক্রিনে কতগুলো পিক্সেল আছে — যেমন ১৯২০×১০৮০ মানে প্রস্থে ১৯২০ ও উচ্চতায় ১০৮০ পিক্সেল।` },
-        { q: `জানালা ছোট করলে কি মান বদলাবে?`, a: `হ্যাঁ, ব্রাউজারের জানালার আকার বদলালে দেখানো মান বদলে যায়।` },
-        { q: `ডিভাইসের নাম কি দেখাবে?`, a: `না, শুধু স্ক্রিনের আকার ও ধরন দেখায় — ডিভাইসের নাম দেখায় না।` },
+        { q: `জানালা ছোট করলে কি মান বদলাবে?`, a: `না, এটি পুরো স্ক্রিনের মাপ — জানালার আকারে বদলায় না। ডিভাইস আড়াআড়ি ঘোরালে প্রস্থ-উচ্চতা অদলবদল হতে পারে।` },
+        { q: `ডিভাইসের নাম কি দেখাবে?`, a: `না, শুধু স্ক্রিনের আকার, পিক্সেল অনুপাত ও দিক দেখায় — ডিভাইসের নাম দেখায় না।` },
         { q: `রেজোলিউশন বেশি হলে কি ছবি পরিষ্কার হয়?`, a: `সাধারণত হ্যাঁ — একই আকারের স্ক্রিনে পিক্সেল বেশি হলে লেখা ও ছবি আরও মসৃণ ও পরিষ্কার দেখায়। তবে স্ক্রিনের মান ও উজ্জ্বলতাও ছবির মানে ভূমিকা রাখে।` },
       ],
     },
     en: {
       title: `Screen Resolution Checker`,
-      intro: `This tool shows your device's screen size — width and height in pixels, and the device type. It helps test a web design or share screen details. It also helps check whether a design displays correctly.`,
+      intro: `This tool shows your device's screen size — width and height in CSS pixels, with the pixel ratio. It helps test a web design or share screen details.`,
       howTo: [
         `Open the page.`,
         `Read the screen width and height.`,
-        `Read the device type.`,
+        `Read the pixel ratio and approximate physical pixels.`,
         `Copy the details.`,
       ],
-      formula: `Rule: the screen details are read from your browser — width, height and pixel ratio. Resizing the window changes the values.`,
+      formula: `Rule: width and height are shown in CSS pixels. Physical pixels are approximately CSS pixels × pixel ratio. Resizing the browser window does not change the screen values; rotating the device can.`,
       example: `Example: a phone screen may show 390×844 pixels, and a computer screen 1920×1080 pixels.`,
       faq: [
         { q: `What is resolution?`, a: `How many pixels a screen has — 1920×1080 means 1920 pixels wide and 1080 pixels tall.` },
-        { q: `Does shrinking the window change the values?`, a: `Yes, changing the browser window size changes the values shown.` },
-        { q: `Will it show my device name?`, a: `No, it shows only the screen size and type — not the device name.` },
+        { q: `Does shrinking the window change the values?`, a: `No, this is the whole screen's size — the window size does not change it. Rotating the device can swap width and height.` },
+        { q: `Will it show my device name?`, a: `No, it shows only the screen size, pixel ratio and orientation — not the device name.` },
         { q: `Does a higher resolution make the picture clearer?`, a: `Usually yes — more pixels on the same size screen make text and images look smoother and clearer. Screen quality and brightness also affect how good it looks.` },
       ],
     },
@@ -18515,7 +18517,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `কোন কোন ভাষা চলে?`, a: `ইংরেজি, বাংলা, স্প্যানিশ, আরবি, হিন্দি, পর্তুগিজ, ফরাসি, জার্মান, ইন্দোনেশীয় ও জাপানি — মোট দশটি ভাষা বেছে নেওয়া যায়।` },
         { q: `ফলাফল কি সবসময় ঠিক হয়?`, a: `না, AI মাঝে মাঝে ভুল শুধরায় বা অর্থ বদলে ফেলে। গুরুত্বপূর্ণ লেখায় ফলাফল নিজে পড়ে যাচাই করুন।` },
-        { q: `ব্যবহারের সীমা আছে কি?`, a: `হ্যাঁ, প্রতিদিন নির্দিষ্ট সংখ্যক AI অনুরোধ বিনামূল্যে চলে, যা অন্য AI টুলগুলোর সঙ্গে ভাগ করা। সীমা শেষ হলে টুলটি তা জানিয়ে দেয়।` },
+        { q: `ব্যবহারের সীমা আছে কি?`, a: `হ্যাঁ, প্রতিদিন নির্দিষ্ট সংখ্যক AI অনুরোধ বিনামূল্যে চলে, যা অন্য AI টুলগুলোর সঙ্গে ভাগ করা। সীমা শেষ হলে টুলটি তা জানিয়ে দেয়। একবারে সর্বোচ্চ ১৫০০ অক্ষরের লেখা চলবে — এর বেশি হলে শেষের অংশ বাদ পড়ে যেত বলে টুলটি আগেই জানিয়ে দেয়।` },
         { q: `AI সংযুক্ত না থাকলে কী হয়?`, a: `লাইভ AI সংযুক্ত না থাকলে পরীক্ষা চলবে না বলে বার্তা দেখায়; তখন পরে আবার চেষ্টা করুন।` },
       ],
     },
@@ -18533,7 +18535,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Which languages are supported?`, a: `English, Bangla, Spanish, Arabic, Hindi, Portuguese, French, German, Indonesian and Japanese.` },
         { q: `Is the result always correct?`, a: `No; it sometimes corrects wrongly or changes meaning. Check important writing yourself.` },
-        { q: `Is there a usage limit?`, a: `Yes, a daily free AI limit is shared with other AI tools; the tool says when it is reached.` },
+        { q: `Is there a usage limit?`, a: `Yes, a daily free AI limit is shared with other AI tools; the tool says when it is reached. One run accepts at most 1500 characters — longer text would have its end cut off unchecked, so the tool warns you first.` },
         { q: `What if the AI is not connected?`, a: `A message says the live AI is not connected and the check will not run; try again later.` },
       ],
     },

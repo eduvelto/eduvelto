@@ -179,10 +179,14 @@ export const HADITHS: readonly Hadith[] = [
   },
 ];
 
+/** Deck index of the hadith for a given date (offset 7 from the Quran deck). */
+export function hadithIndexForDate(date: Date): number {
+  return (dayOfYear(date) - 1 + 7) % HADITHS.length;
+}
+
 /** The hadith for a given date — deterministic, cycles every 30 days. */
 export function hadithForDate(date: Date): Hadith {
-  const index = (dayOfYear(date) - 1 + 7) % HADITHS.length;
-  return HADITHS[index];
+  return HADITHS[hadithIndexForDate(date)];
 }
 
 /** Hadith by deck index (0-based), or undefined when out of range. */

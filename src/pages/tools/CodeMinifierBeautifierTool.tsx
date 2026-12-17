@@ -2,7 +2,6 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -66,9 +65,9 @@ export function CodeMinifierBeautifierTool() {
         <button type="button" style={mode === 'minify' ? activeButtonStyle : buttonStyle} aria-pressed={mode === 'minify'} onClick={() => setMode('minify')}>{t({ bn: 'ছোট করুন', en: 'Minify' })}</button>
       </div>
       <Tiles items={[
-        { labelBn: 'আগের আকার', labelEn: 'Before', value: `${input.length} ${t({ bn: 'অক্ষর', en: 'chars' })}` },
-        { labelBn: 'পরের আকার', labelEn: 'After', value: `${output.length} ${t({ bn: 'অক্ষর', en: 'chars' })}` },
-        { labelBn: 'পরিবর্তন', labelEn: 'Change', value: input.length === 0 ? '—' : `${Math.round((1 - output.length / input.length) * 100)}%` },
+        { labelBn: 'আগের আকার', labelEn: 'Before', value: `${[...input].length} ${t({ bn: 'অক্ষর', en: 'chars' })}` },
+        { labelBn: 'পরের আকার', labelEn: 'After', value: `${[...output].length} ${t({ bn: 'অক্ষর', en: 'chars' })}` },
+        { labelBn: 'আকারের পরিবর্তন', labelEn: 'Size change', value: input.length === 0 ? '—' : `${output.length <= input.length ? '−' : '+'}${Math.abs(Math.round((1 - output.length / input.length) * 100))}%` },
       ]} />
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="cm-output">{t({ bn: 'ফলাফল', en: 'Result' })}</label>
@@ -79,7 +78,7 @@ export function CodeMinifierBeautifierTool() {
         <ExampleButton onLoad={() => { setLang('css'); setMode('beautify'); setInput('.card { color: #14532d; padding: 16px; margin: 0; } .card h2 { font-size: 20px; }'); }} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'এটি একটি সাধারণ ফরম্যাটার — কমেন্ট সরানো ও ফাঁকা জায়গা গোছানো হয়, কোডের অর্থ বদলানো হয় না। স্ট্রিংয়ের ভেতরে কমেন্টের মতো লেখা থাকলে সতর্ক থাকুন।', en: 'This is a basic formatter — it removes comments and tidies whitespace without changing what the code means. Be careful if a string contains comment-like text.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'এটি একটি সাধারণ ফরম্যাটার, পূর্ণ পার্সার নয় — স্ট্রিংয়ের ভেতরের লেখা অপরিবর্তিত রাখা হয়, তবে regex লিটারালের ভেতরে কমেন্টের মতো লেখা থাকলে ফলাফল মিলিয়ে দেখুন। ব্যবহারের আগে ফলাফল পরীক্ষা করে নিন।', en: 'This is a basic formatter, not a full parser — text inside strings is kept unchanged, but check the result if a regex literal contains comment-like text. Test the output before using it.' })}</p>
     </section>
   );
 }

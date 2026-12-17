@@ -12,7 +12,7 @@ export function VocabularyTrainerTool() {
   const [deck, setDeck] = useState<readonly VocabCard[]>(() => shuffleDeck(VOCAB_DECK, 7));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [known, setKnown] = useState(0);
+  const [known, setKnown] = useState<ReadonlySet<string>>(new Set());
   const card = deck[index];
   const next = () => { setFlipped(false); setIndex((i) => (i + 1) % deck.length); };
   const prev = () => { setFlipped(false); setIndex((i) => (i - 1 + deck.length) % deck.length); };
@@ -23,7 +23,7 @@ export function VocabularyTrainerTool() {
       descEn="Learn and practise new English words. Tap a card to see the meaning and an example.">
       <Tiles items={[
         { label: t({ bn: 'কার্ড', en: 'Card' }), value: `${index + 1} / ${deck.length}` },
-        { label: t({ bn: 'জানা হয়েছে', en: 'Known' }), value: String(known) },
+        { label: t({ bn: 'জানা হয়েছে', en: 'Known' }), value: String(known.size) },
         { label: t({ bn: 'মোট শব্দ', en: 'Total words' }), value: String(deck.length) },
       ]} />
       <button type="button" onClick={() => setFlipped((f) => !f)}
@@ -54,7 +54,7 @@ export function VocabularyTrainerTool() {
           {t({ bn: 'পরেরটি →', en: 'Next →' })}
         </button>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
-          onClick={() => { setKnown((k) => k + 1); next(); }}>
+          onClick={() => { setKnown((k) => new Set(k).add(card.word)); next(); }}>
           {t({ bn: 'জানি ✓', en: 'I know it ✓' })}
         </button>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
@@ -62,6 +62,7 @@ export function VocabularyTrainerTool() {
           {t({ bn: 'এলোমেলো করুন', en: 'Shuffle' })}
         </button>
       </div>
+      {known.size === deck.length ? <p style={noteStyle}>{t({ bn: 'সব শব্দ জানা হয়েছে — এলোমেলো করে আবার অনুশীলন করুন।', en: 'You know every word — shuffle and practise again.' })}</p> : null}
       <p style={noteStyle}>{t({ bn: '৩০টি শব্দ — শুরুটা। এগুলো সাধারণ ইংরেজি শব্দের অর্থ; কোনো পরীক্ষা বা বইয়ের প্রশ্ন বলে দাবি করা হয়নি।', en: '30 words — a starter set. These are meanings of common English words; they are not claimed to be from any exam or book.' })}</p>
     </ToolSection>
   );

@@ -11,6 +11,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { getProviderStatus } from '../../lib/aiProviders';
 import {
   AI_GRAMMAR_LANGUAGES,
+  AI_GRAMMAR_MAX_CHARS,
   aiFailureText,
   grammarPrompt,
 } from '../../lib/tools/aiTools';
@@ -30,7 +31,7 @@ const EXAMPLES: Record<string, { correct: string; paraphrase: string }> = {
     paraphrase: 'Online learning gives students the freedom to study from anywhere.',
   },
   bn: {
-    correct: 'আমি গতকাল বাজারে গিয়ে অনেক কিছু কিনেছি।',
+    correct: 'আমি গতকাল বাজারে যাব এবং অনেক কিছু কিনেছি।',
     paraphrase: 'বই পড়া মানুষের জ্ঞান বাড়ায় এবং চিন্তা শক্তিশালী করে।',
   },
 };
@@ -56,9 +57,11 @@ export function AiGrammarCheckerTool() {
   const languageName =
     AI_GRAMMAR_LANGUAGES.find((l) => l.code === language)?.name ?? 'English';
 
+  const overLimit = text.trim().length > AI_GRAMMAR_MAX_CHARS;
+
   async function handleRun(): Promise<void> {
     const input = text.trim();
-    if (input === '' || busy) return;
+    if (input === '' || busy || overLimit) return;
     setBusy(true);
     setError(null);
     setQuotaHit(false);
@@ -73,6 +76,13 @@ export function AiGrammarCheckerTool() {
     if (result.kind !== 'ai') {
       if (result.kind === 'quota-exhausted') setQuotaHit(true);
       else setError(aiFailureText(result, aiLang));
+      return;
+    }
+    if (result.text.trim() === '') {
+      setError(t({
+        bn: 'AI খালি উত্তর দিয়েছে — আবার চেষ্টা করুন।',
+        en: 'The AI returned an empty reply — please try again.',
+      }));
       return;
     }
     setResult(result.text.trim());
@@ -147,14 +157,25 @@ export function AiGrammarCheckerTool() {
           id="ai-grammar-input"
           style={inputStyle}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => { setText(e.target.value); setResult(''); setError(null); setCachedResult(false); }}
           placeholder={mode === 'correct'
             ? t({ bn: 'যেমন: She go to school everyday…', en: 'E.g. She go to school everyday…' })
             : t({ bn: 'যে লেখাটি নতুন করে সাজাতে চান তা লিখুন।', en: 'Write the text you want rewritten.' })}
         />
       </div>
+      <p style={{ ...noteStyle, color: overLimit ? '#b3261e' : undefined }}>
+        {overLimit
+          ? t({
+              bn: `লেখা বেশি লম্বা — সর্বোচ্চ ${AI_GRAMMAR_MAX_CHARS} অক্ষর চলবে, নইলে শেষের অংশ বাদ পড়ে যেত। লেখা ছোট করে আবার চেষ্টা করুন।`,
+              en: `Text is too long — at most ${AI_GRAMMAR_MAX_CHARS} characters, otherwise the end would be cut off unchecked. Shorten it and try again.`,
+            })
+          : t({
+              bn: `${text.trim().length} / ${AI_GRAMMAR_MAX_CHARS} অক্ষর`,
+              en: `${text.trim().length} / ${AI_GRAMMAR_MAX_CHARS} characters`,
+            })}
+      </p>
       <ButtonRow>
-        <button type="button" style={primaryButtonStyle} onClick={() => void handleRun()} disabled={!connected || busy || text.trim() === '' || remaining === 0}>
+        <button type="button" style={primaryButtonStyle} onClick={() => void handleRun()} disabled={!connected || busy || text.trim() === '' || remaining === 0 || overLimit}>
           {busy
             ? t({ bn: 'AI কাজ করছে…', en: 'AI is working…' })
             : mode === 'correct'
@@ -162,7 +183,7 @@ export function AiGrammarCheckerTool() {
               : t({ bn: 'পুনর্লেখন করুন', en: 'Paraphrase' })}
         </button>
         <ExampleButton onLoad={loadExample} />
-        <ClearButton onClear={() => { setText(''); setResult(''); setError(null); }} disabled={text === '' && result === ''} />
+        <ClearButton onClear={() => { setText(''); setResult(''); setError(null); }} disabled={busy || (text === '' && result === '')} />
       </ButtonRow>
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {result ? (

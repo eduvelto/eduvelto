@@ -2,13 +2,12 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, Tiles, ButtonRow, cardStyle, buttonStyle, noteStyle } from './toolUi';
 import { useEffect } from 'react';
-import { readScreenInfo, screenSummary, isCommonResolution, type ScreenInfo } from '../../lib/tools/screenResolution';
+import { readScreenInfo, screenSummary, isCommonResolution, physicalSize, type ScreenInfo } from '../../lib/tools/screenResolution';
 
 
 const resultStyle: CSSProperties = {
@@ -22,7 +21,17 @@ const resultStyle: CSSProperties = {
 export function ScreenResolutionCheckerTool() {
   const { t } = useLanguage();
   const [info, setInfo] = useState<ScreenInfo | null>(null);
-  useEffect(() => { setInfo(readScreenInfo()); }, []);
+  useEffect(() => {
+    const update = () => setInfo(readScreenInfo());
+    update();
+    // Rotating the device changes the reported size/orientation.
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+    };
+  }, []);
   const refresh = () => setInfo(readScreenInfo());
   return (
     <section className="ev-card" style={cardStyle}>
@@ -32,7 +41,7 @@ export function ScreenResolutionCheckerTool() {
           <div style={resultStyle} role="status">
             <div style={{ fontSize: 13, color: 'var(--muted)' }}>{t({ bn: 'আপনার স্ক্রিন', en: 'Your screen' })}</div>
             <div style={{ fontSize: 28, fontWeight: 700 }}>{screenSummary(info)}</div>
-            <div style={{ marginTop: 4, fontSize: 14 }}>{t({ bn: 'এটি এই ডিভাইসের আসল রেজোলিউশন — অনুমান নয়।', en: 'This is this device’s real resolution — not an estimate.' })}</div>
+            <div style={{ marginTop: 4, fontSize: 14 }}>{t({ bn: 'এটি CSS পিক্সেলে মাপ — পর্দার আসল (physical) পিক্সেল পিক্সেল অনুপাত দিয়ে গুণ করলে পাওয়া যায়।', en: 'This is measured in CSS pixels — multiply by the pixel ratio for the panel’s physical pixels.' })}</div>
           </div>
           <Tiles items={[
             { labelBn: 'প্রস্থ', labelEn: 'Width', value: `${info.width}px` },
@@ -40,7 +49,8 @@ export function ScreenResolutionCheckerTool() {
             { labelBn: 'ব্যবহারযোগ্য', labelEn: 'Available', value: `${info.availWidth} × ${info.availHeight}` },
             { labelBn: 'রংয়ের গভীরতা', labelEn: 'Colour depth', value: `${info.colorDepth}-bit` },
             { labelBn: 'ডিভাইস পিক্সেল অনুপাত', labelEn: 'Pixel ratio', value: String(info.devicePixelRatio) },
-            { labelBn: 'দিক', labelEn: 'Orientation', value: info.orientation },
+            { labelBn: 'আনুমানিক আসল পিক্সেল', labelEn: 'Approx. physical pixels', value: `${physicalSize(info).width} × ${physicalSize(info).height}` },
+            { labelBn: 'দিক', labelEn: 'Orientation', value: info.orientation.startsWith('landscape') ? t({ bn: 'আড়াআড়ি (landscape)', en: 'Landscape' }) : info.orientation.startsWith('portrait') ? t({ bn: 'খাড়া (portrait)', en: 'Portrait' }) : t({ bn: 'জানা যায়নি', en: 'Unknown' }) },
           ]} />
           <p style={noteStyle}>{isCommonResolution(info)
             ? t({ bn: 'এটি একটি সাধারণ স্ক্রিন আকার।', en: 'This is a common screen size.' })

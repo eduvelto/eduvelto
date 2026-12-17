@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { getSehriIftar, fastingMinutes } from '../../lib/tools/sehriIftar';
 import { BANGLADESH_CITIES, cityByKey } from '../../lib/tools/bangladeshCities';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   inputStyle, labelStyle, gridStyle, cardStyle, resultStyle, headlineStyle,
   headlineLabelStyle, tileGridStyle, noteStyle, buttonRowStyle, ToolHero, CopyButton, Tile,
@@ -21,13 +22,12 @@ function todayLocal(): string {
 }
 
 function parseNum(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits accepted too (২৩.৮১); blank is null, never 0.
+  return parseLocalizedNumber(raw);
 }
 
 function fmtDuration(mins: number | null): string {
-  if (mins === null) return '—';
+  if (mins === null || !Number.isFinite(mins) || mins < 0) return '—';
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   return `${h}h ${String(m).padStart(2, '0')}m`;
@@ -43,8 +43,10 @@ export function SehriIftarTool() {
   const lat = parseNum(latitude);
   const lon = parseNum(longitude);
 
+  const coordsValid =
+    lat !== null && lon !== null && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
   const result = useMemo(() => {
-    if (!date || lat === null || lon === null) return null;
+    if (!date || lat === null || lon === null || !coordsValid) return null;
     const parsed = new Date(`${date}T00:00:00`);
     if (Number.isNaN(parsed.getTime())) return null;
     try {
@@ -52,7 +54,7 @@ export function SehriIftarTool() {
     } catch {
       return null;
     }
-  }, [date, lat, lon]);
+  }, [date, lat, lon, coordsValid]);
 
   function pickCity(key: string): void {
     setCityKey(key);
@@ -88,6 +90,9 @@ export function SehriIftarTool() {
             {t({ bn: 'শহর (বাংলাদেশ)', en: 'City (Bangladesh)' })}
           </label>
           <select id="sehri-city" style={inputStyle} value={cityKey} onChange={(e) => pickCity(e.target.value)}>
+            <option value="" disabled>
+              {t({ bn: 'নিজের অবস্থান', en: 'Custom location' })}
+            </option>
             {BANGLADESH_CITIES.map((c) => (
               <option key={c.key} value={c.key}>
                 {lang === 'bn' ? c.nameBn : c.nameEn}
@@ -99,13 +104,13 @@ export function SehriIftarTool() {
           <label style={labelStyle} htmlFor="sehri-lat">
             {t({ bn: 'অক্ষাংশ', en: 'Latitude' })}
           </label>
-          <input id="sehri-lat" style={inputStyle} type="number" min="-90" max="90" step="0.0001" value={latitude} onChange={(e) => { setLatitude(e.target.value); setCityKey(''); }} />
+          <input id="sehri-lat" style={inputStyle} type="text" inputMode="decimal" value={latitude} onChange={(e) => { setLatitude(e.target.value); setCityKey(''); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sehri-lon">
             {t({ bn: 'দ্রাঘিমাংশ', en: 'Longitude' })}
           </label>
-          <input id="sehri-lon" style={inputStyle} type="number" min="-180" max="180" step="0.0001" value={longitude} onChange={(e) => { setLongitude(e.target.value); setCityKey(''); }} />
+          <input id="sehri-lon" style={inputStyle} type="text" inputMode="decimal" value={longitude} onChange={(e) => { setLongitude(e.target.value); setCityKey(''); }} />
         </div>
       </div>
       {result ? (
@@ -130,14 +135,16 @@ export function SehriIftarTool() {
           </div>
           <p style={noteStyle}>
             {t({
-              bn: 'পদ্ধতি: মুসলিম ওয়ার্ল্ড লীগ (ফজর ১৮°, ইশা ১৭°) — সেহরি শেষ হয় ফজরের সময়, ইফতার মাগরিবের সময়। বিভিন্ন পদ্ধতি ও স্থানীয় মসজিদের সময় কয়েক মিনিট এদিক-ওদিক হতে পারে; অনেক সময়সূচিতে সেহরির জন্য ফজরের কয়েক মিনিট আগেই সতর্কতামূলক সময় ধরা হয়। স্থানীয় মসজিদের সময় মিলিয়ে নিন।',
-              en: 'Method: Muslim World League (Fajr 18°, Isha 17°) — Sehri ends at Fajr, Iftar is at Maghrib. Times may differ by a few minutes between methods and local mosques, and many timetables keep a small precautionary margin before Fajr for Sehri. Check your local mosque timetable.',
+              bn: 'পদ্ধতি: মুসলিম ওয়ার্ল্ড লীগ (ফজর ১৮°, ইশা ১৭°) — সেহরি শেষ হয় ফজরের সময়, ইফতার মাগরিবের সময়। বিভিন্ন পদ্ধতি ও স্থানীয় মসজিদের সময় কয়েক মিনিট এদিক-ওদিক হতে পারে; অনেক সময়সূচিতে সেহরির জন্য ফজরের কয়েক মিনিট আগেই সতর্কতামূলক সময় ধরা হয়। স্থানীয় মসজিদের সময় মিলিয়ে নিন। সময় বাংলাদেশের সময়ে (UTC+6) দেখানো হয় — অন্য দেশের অবস্থান দিলে সময় সেই দেশের স্থানীয় সময় নয়।',
+              en: 'Method: Muslim World League (Fajr 18°, Isha 17°) — Sehri ends at Fajr, Iftar is at Maghrib. Times may differ by a few minutes between methods and local mosques, and many timetables keep a small precautionary margin before Fajr for Sehri. Check your local mosque timetable. Times are shown in Bangladesh time (UTC+6) — coordinates outside Bangladesh do not give that place’s local time.',
             })}
           </p>
         </div>
       ) : (
         <p style={{ marginTop: 14, color: '#b3261e', fontSize: 14 }} role="alert">
-          {t({ bn: 'সঠিক তারিখ ও অবস্থান দিন।', en: 'Enter a valid date and location.' })}
+          {lat !== null && lon !== null && !coordsValid
+            ? t({ bn: 'অক্ষাংশ −৯০ থেকে ৯০ এবং দ্রাঘিমাংশ −১৮০ থেকে ১৮০-এর মধ্যে হতে হবে।', en: 'Latitude must be between −90 and 90 and longitude between −180 and 180.' })
+            : t({ bn: 'সঠিক তারিখ ও অবস্থান দিন।', en: 'Enter a valid date and location.' })}
         </p>
       )}
     </section>
