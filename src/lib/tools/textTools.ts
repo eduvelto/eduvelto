@@ -77,11 +77,19 @@ export function smallText(text: string): string {
 // Prefix & Suffix Adder
 // ---------------------------------------------------------------------------
 
-export function addPrefixSuffix(text: string, prefix: string, suffix: string): string {
+export function addPrefixSuffix(
+  text: string,
+  prefix: string,
+  suffix: string,
+  options?: { skipBlankLines?: boolean },
+): string {
   if (text === '') return '';
-  return text
-    .split('\n')
-    .map((line) => `${prefix}${line}${suffix}`)
+  // CRLF/CR break lines too, and a trailing terminator is not an extra
+  // blank line waiting for a prefix.
+  const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines
+    .map((line) => (options?.skipBlankLines && line.trim() === '' ? line : `${prefix}${line}${suffix}`))
     .join('\n');
 }
 

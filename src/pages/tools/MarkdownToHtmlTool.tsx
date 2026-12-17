@@ -1,6 +1,6 @@
 // Eduvelto — Markdown to HTML tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: markdownToHtml() in src/lib/tools/docConverters.ts (safe subset — raw HTML is escaped, never rendered). 100% in-browser; nothing is uploaded.
+// Engine: markdownToHtml() in src/lib/tools/docConverters.ts (safe subset — raw HTML is escaped, never rendered).
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -50,7 +50,7 @@ export function MarkdownToHtmlTool() {
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       {'error' in result ? (
-        <p style={errorStyle} role="alert">{result.error}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'আগে কিছু Markdown লিখুন বা পেস্ট করুন।', en: 'Type or paste some Markdown first.' })}</p>
       ) : (
         <>
           <div style={{ marginTop: 14 }}>
@@ -68,7 +68,7 @@ export function MarkdownToHtmlTool() {
           </ButtonRow>
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'শিরোনাম, মোটা/বাঁকা লেখা, লিংক, ছবি, তালিকা, কোড ব্লক, উদ্ধৃতি ও অনুভূমিক রেখা সমর্থিত। Markdown-এর ভেতরে লেখা HTML নিরাপত্তার জন্য লেখা হিসেবে দেখানো হয় — চালানো হয় না।', en: 'Headings, bold/italic, links, images, lists, code blocks, quotes and horizontal rules are supported. Raw HTML inside Markdown is shown as text for safety — never executed.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'শিরোনাম, মোটা/বাঁকা লেখা, লিংক (আপেক্ষিক ও mailto লিংকসহ), লাইনের ভেতরে ছবি, ভেতরে-তালিকাসহ তালিকা, কোড ব্লক, উদ্ধৃতি ও অনুভূমিক রেখা সমর্থিত। টেবিল সমর্থিত নয়। Markdown-এর ভেতরে লেখা HTML নিরাপত্তার জন্য লেখা হিসেবে দেখানো হয় — চালানো হয় না।', en: 'Headings, bold/italic, links (including relative and mailto links), inline images, lists with nested items, code blocks, quotes and horizontal rules are supported. Tables are not supported. Raw HTML inside Markdown is shown as text for safety — never executed.' })}</p>
     </section>
   );
 }

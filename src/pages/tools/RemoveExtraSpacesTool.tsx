@@ -2,11 +2,12 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle } from './toolUi';
+import { ToolHero, CopyButton, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, buttonStyle, noteStyle } from './toolUi';
+import { downloadBlob } from '../../lib/tools/pdfSample';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { cleanExtraSpaces } from '../../lib/tools/removeExtraSpaces';
 import { countText } from '../../lib/tools/textUtils';
 
@@ -25,8 +26,11 @@ const outputStyle: CSSProperties = {
   resize: 'vertical',
 };
 
+const download = (name: string, text: string) => downloadBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' }));
+
 export function RemoveExtraSpacesTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
   const [input, setInput] = useState('');
   const [removeBlank, setRemoveBlank] = useState(false);
   const output = useMemo(() => cleanExtraSpaces(input, removeBlank), [input, removeBlank]);
@@ -43,19 +47,21 @@ export function RemoveExtraSpacesTool() {
         <label style={{ fontSize: 15 }}><input type="checkbox" checked={removeBlank} onChange={(e) => setRemoveBlank(e.target.checked)} /> {t({ bn: 'খালি লাইনও সরান', en: 'Also remove blank lines' })}</label>
       </div>
       <Tiles items={[
-        { labelBn: 'আগে অক্ষর', labelEn: 'Chars before', value: String(before.characters) },
-        { labelBn: 'পরে অক্ষর', labelEn: 'Chars after', value: String(after.characters) },
-        { labelBn: 'সরানো হয়েছে', labelEn: 'Removed', value: String(Math.max(0, before.characters - after.characters)) },
+        { labelBn: 'আগে অক্ষর', labelEn: 'Chars before', value: num(before.characters) },
+        { labelBn: 'পরে অক্ষর', labelEn: 'Chars after', value: num(after.characters) },
+        { labelBn: 'সরানো হয়েছে', labelEn: 'Removed', value: num(Math.max(0, before.characters - after.characters)) },
       ]} />
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="rs-output">{t({ bn: 'পরিষ্কার লেখা', en: 'Cleaned text' })}</label>
         <textarea id="rs-output" style={outputStyle} value={output} readOnly aria-readonly="true" />
       </div>
       <ButtonRow>
-        <CopyButton text={output} />
+        <CopyButton text={output} disabled={output === ''} />
+        <button type="button" style={buttonStyle} disabled={output === ''} onClick={() => download('eduvelto-cleaned.txt', output)}>{t({ bn: 'ডাউনলোড (.txt)', en: 'Download (.txt)' })}</button>
         <ExampleButton onLoad={() => setInput('Hello    world!\n\n\nThis   is   a    test.\n\nGoodbye.')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
+      <p style={noteStyle}>{t({ bn: 'কপি করা লেখার নন-ব্রেকিং স্পেসসহ সব ধরনের বাড়তি ফাঁকা জায়গা একটি স্পেসে বদলে যায়; লাইনের শুরু-শেষের ফাঁকা জায়গা চলে যায়।', en: 'All kinds of extra space, including non-breaking spaces from copied text, become one space; spaces at line ends are removed.' })}</p>
     </section>
   );
 }
