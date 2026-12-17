@@ -147,6 +147,9 @@ export async function renderPdfPages(
     throw new Error('Render scale must be between 0.25 and 4');
   }
   const maxPages = options.maxPages ?? PDF_RENDER_MAX_PAGES;
+  if (!Number.isInteger(maxPages) || maxPages < 1) {
+    throw new Error(`maxPages must be a whole number of 1 or more, got ${options.maxPages}`);
+  }
   const deps = options.deps ?? defaultPdfDomDeps();
   const { doc } = await openPdfForRender(pdf);
   if (doc.numPages > maxPages) {
@@ -186,7 +189,13 @@ export function inkCoverage(imageData: ImageDataLike, darkBelow = 240): number {
   if (pixels === 0) return 0;
   let ink = 0;
   for (let i = 0; i < d.length; i += 4) {
-    if (d[i] < darkBelow || d[i + 1] < darkBelow || d[i + 2] < darkBelow) ink += 1;
+    // Composite over white first: a transparent pixel (0,0,0,0) is
+    // blank on the page, not black ink (depth9).
+    const a = d[i + 3] / 255;
+    const r = d[i] * a + 255 * (1 - a);
+    const g = d[i + 1] * a + 255 * (1 - a);
+    const b = d[i + 2] * a + 255 * (1 - a);
+    if (r < darkBelow || g < darkBelow || b < darkBelow) ink += 1;
   }
   return ink / pixels;
 }

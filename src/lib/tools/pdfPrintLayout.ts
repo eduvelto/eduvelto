@@ -22,7 +22,7 @@
 // displayedHeight * scale at (x, y).
 //
 // Same conventions as pdfPageOps.ts: pdf-lib via dynamic import
-// inside each function (never a static import), 100% in-browser.
+// inside each function (never a static import).
 
 export const PT_PER_MM = 72 / 25.4;
 
@@ -59,7 +59,13 @@ export const STANDARD_SIZE_LABELS: Record<StandardSizeKey, string> = {
 
 /** Portrait [w, h] for a size key, or landscape when asked. */
 export function sheetSize(key: StandardSizeKey, orientation: 'portrait' | 'landscape'): [number, number] {
-  const [w, h] = STANDARD_PAGE_SIZES[key];
+  const size = STANDARD_PAGE_SIZES[key];
+  if (!size) {
+    throw new Error(
+      `Sheet size must be one of ${Object.keys(STANDARD_PAGE_SIZES).join(', ')}, got "${key}"`,
+    );
+  }
+  const [w, h] = size;
   return orientation === 'portrait' ? [w, h] : [h, w];
 }
 
@@ -307,10 +313,25 @@ export async function nUpPdf(pdf: Blob, options: NUpOptions): Promise<NUpResult>
   checkMm(marginMm, 'Margin', 0, 50);
   checkMm(gapMm, 'Gap between pages', 0, 50);
   const direction = options.direction ?? 'best';
+  if (direction !== 'best' && direction !== 'portrait' && direction !== 'landscape') {
+    throw new Error(`Sheet direction must be best, portrait or landscape, got "${direction}"`);
+  }
   const orientation = direction === 'best' ? nUpBestDirection(per) : direction;
   const sheetKey = options.sheet ?? 'a4';
   const [sheetW, sheetH] = sheetSize(sheetKey, orientation);
   const { cols, rows } = nUpGrid(per, orientation);
+
+  const margin = mmToPt(marginMm);
+  const gap = mmToPt(gapMm);
+  const areaW = sheetW - margin * 2;
+  const areaH = sheetH - margin * 2;
+  const cellW = (areaW - gap * (cols - 1)) / cols;
+  const cellH = (areaH - gap * (rows - 1)) / rows;
+  if (cellW <= 0 || cellH <= 0) {
+    throw new Error(
+      'Margin and gap are too large for this sheet and grid — reduce the margin or the gap, or pick a bigger sheet',
+    );
+  }
 
   const source = await loadSource(pdf);
   const pageCount = source.getPageCount();
@@ -321,12 +342,6 @@ export async function nUpPdf(pdf: Blob, options: NUpOptions): Promise<NUpResult>
     placed.push(await embedPageAsDisplayed(output, srcPage));
   }
 
-  const margin = mmToPt(marginMm);
-  const gap = mmToPt(gapMm);
-  const areaW = sheetW - margin * 2;
-  const areaH = sheetH - margin * 2;
-  const cellW = (areaW - gap * (cols - 1)) / cols;
-  const cellH = (areaH - gap * (rows - 1)) / rows;
   const sheets = Math.ceil(pageCount / per);
   const emptySlots = sheets * per - pageCount;
 

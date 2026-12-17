@@ -396,7 +396,12 @@ export function PdfBatchDropZone(props: {
             accept={props.accept ?? 'application/pdf,.pdf'}
             multiple={props.multiple ?? false}
             onChange={(e) => {
-              if (e.target.files) props.onFiles(e.target.files);
+              // Snapshot first: resetting the input can empty the live
+              // FileList. Reset so picking the SAME file again (after
+              // a clear or an error) fires onChange again (depth9).
+              const picked = e.target.files ? Array.from(e.target.files) : [];
+              e.target.value = '';
+              if (picked.length > 0) props.onFiles(picked as unknown as FileList);
             }}
           />
         </label>

@@ -8,7 +8,6 @@
 //
 // Safety rule (spec §2.4): if EVERY page looks blank, nothing is
 // removed — a very pale document must never be wiped by mistake.
-// 100% in-browser; nothing is uploaded.
 
 import { inkCoverage, renderPdfPages, type PdfDomDeps } from './pdfRender';
 import { removePdfPages } from './pdfPageOps';
@@ -61,7 +60,13 @@ export async function findBlankPages(
   pdf: Blob,
   options: FindBlankPagesOptions = {},
 ): Promise<FindBlankPagesResult> {
-  const threshold = BLANK_PAGE_THRESHOLDS[options.sensitivity ?? 'default'];
+  const sensitivity = options.sensitivity ?? 'default';
+  if (!(sensitivity in BLANK_PAGE_THRESHOLDS)) {
+    throw new Error(
+      `Blank-page sensitivity must be strict, default or tolerant, got "${sensitivity}"`,
+    );
+  }
+  const threshold = BLANK_PAGE_THRESHOLDS[sensitivity];
   const blankPages: number[] = [];
   const { pageCount } = await renderPdfPages(
     pdf,

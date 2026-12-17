@@ -5,8 +5,7 @@
  * pdf-watermark, pdf-merger, pdf-rotate and pdf-page-number-adder
  * (page-count only) pdf-to-jpg. `pdf-lib` is loaded
  * with a dynamic `import()` INSIDE each function only (never a static
- * import), so the library stays out of the main bundle. All processing
- * is 100% in the browser: the file never leaves the device.
+ * import), so the library stays out of the main bundle.
  *
  * NOTE: pdf-lib cannot rasterize pages to images and cannot encrypt
  * PDFs — pdf-to-jpg and pdf-password-protector are therefore NOT built
@@ -478,7 +477,7 @@ export function sanitizePdfFileName(raw: string, fallback = 'eduvelto-merged.pdf
     .replace(/[\\/:*?"<>|]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\.pdf$/i, '')
+    .replace(/(\.pdf)+$/i, '')
     .replace(/^[\s.]+/, '')
     .trim();
   if (cleaned === '' || cleaned === '.' || cleaned === '..') return fallback;
@@ -768,6 +767,9 @@ export async function splitOddEvenPdf(
   pdf: Blob,
   keep: 'odd' | 'even' | 'both' = 'both',
 ): Promise<OddEvenSplitResult> {
+  if (keep !== 'odd' && keep !== 'even' && keep !== 'both') {
+    throw new Error(`Keep must be "odd", "even" or "both", got "${keep}"`);
+  }
   const source = await loadSource(pdf);
   const pageCount = source.getPageCount();
   const oddPages: number[] = [];
@@ -861,9 +863,23 @@ export async function insertBlankPages(
   pdf: Blob,
   options: InsertBlankPagesOptions,
 ): Promise<InsertBlankPagesResult> {
+  const whereList: BlankPageWhere[] = [
+    'after-every',
+    'after-listed',
+    'at-start',
+    'at-end',
+    'at-end-if-odd',
+  ];
+  if (!whereList.includes(options.where)) {
+    throw new Error(
+      `Where to add blank pages must be one of ${whereList.join(', ')}, got "${options.where}"`,
+    );
+  }
   const source = await loadSource(pdf);
   const pageCount = source.getPageCount();
-  const countEachTime = options.countEachTime ?? 1;
+  // countEachTime does not apply to at-end-if-odd (at most one blank),
+  // so a stale value from another mode must not block it.
+  const countEachTime = options.where === 'at-end-if-odd' ? 1 : (options.countEachTime ?? 1);
   if (!Number.isInteger(countEachTime) || countEachTime < 1 || countEachTime > 10) {
     throw new Error(`Blank pages each time must be between 1 and 10, got ${countEachTime}`);
   }
@@ -890,6 +906,14 @@ export async function insertBlankPages(
     atEnd = countEachTime;
   } else if (options.where === 'at-end-if-odd') {
     atEnd = pageCount % 2 === 1 ? 1 : 0;
+  }
+
+  const plannedAdded =
+    atStart + atEnd + afterIndices.length * countEachTime;
+  if (pageCount + plannedAdded > 20000) {
+    throw new Error(
+      `That would make a ${pageCount + plannedAdded}-page PDF — too many pages; add at most ${Math.max(0, 20000 - pageCount)} blank page(s) to this file`,
+    );
   }
 
   const blanksAfter = new Map<number, number>();

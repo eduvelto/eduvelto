@@ -44,6 +44,9 @@ export interface PdfFilePickerProps {
   maxMb: number;
   onFile: (file: File) => void;
   onClear: () => void;
+  /** Turn the paste listener off (second picker on a two-file tool,
+   *  so one paste does not fill both slots with the same file). */
+  disablePaste?: boolean;
 }
 
 export function PdfFilePicker(props: PdfFilePickerProps) {
@@ -55,7 +58,9 @@ export function PdfFilePicker(props: PdfFilePickerProps) {
   // Paste a copied PDF file anywhere on the tool page. Only hijacks
   // the paste when the clipboard actually carries a file, so pasting
   // text into the option fields keeps working.
+  const disablePaste = props.disablePaste ?? false;
   useEffect(() => {
+    if (disablePaste) return;
     function onPaste(e: ClipboardEvent): void {
       const files = e.clipboardData?.files;
       if (files && files.length > 0) {
@@ -65,7 +70,7 @@ export function PdfFilePicker(props: PdfFilePickerProps) {
     }
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
-  }, []);
+  }, [disablePaste]);
 
   return (
     <div>
@@ -102,8 +107,12 @@ export function PdfFilePicker(props: PdfFilePickerProps) {
         />
         <p id={`${props.id}-hint`} style={noteStyle}>
           {t({
-            bn: `ফাইলটি এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন — সর্বোচ্চ ${props.maxMb} MB।`,
-            en: `You can also drag the file here or paste it — at most ${props.maxMb} MB.`,
+            bn: disablePaste
+              ? `ফাইলটি এখানে টেনে ছাড়তেও পারেন — সর্বোচ্চ ${props.maxMb} MB।`
+              : `ফাইলটি এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন — সর্বোচ্চ ${props.maxMb} MB।`,
+            en: disablePaste
+              ? `You can also drag the file here — at most ${props.maxMb} MB.`
+              : `You can also drag the file here or paste it — at most ${props.maxMb} MB.`,
           })}
         </p>
         {props.file ? (

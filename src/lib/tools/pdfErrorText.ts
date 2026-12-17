@@ -240,6 +240,46 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'That did not work — the file may be corrupt. Check the file and password, then try again.',
     );
   }
+  // Depth9 PDF slice: reverser/odd-even/interleaver/inserter/remover/
+  // flattener/n-up engine messages, shown raw in English before.
+  if (/Blank pages each time must be/.test(message)) {
+    return pick(
+      lang,
+      'প্রতিবার ১ থেকে ১০টি ফাঁকা পাতা যোগ করা যায় (বাংলা সংখ্যাও চলবে)।',
+      'Blank pages each time must be between 1 and 10 (Bangla digits work too).',
+    );
+  }
+  if (/too many pages; add at most/.test(message)) {
+    return pick(
+      lang,
+      'এত ফাঁকা পাতা যোগ করলে ফাইলটি অনেক বড় হয়ে যাবে — প্রতিবারের সংখ্যা কমান।',
+      'That would make the file far too large — reduce the number of blank pages each time.',
+    );
+  }
+  if (/Margin and gap are too large/.test(message)) {
+    return pick(
+      lang,
+      'চারপাশের ফাঁকা জায়গা ও পাতার মাঝের ফাঁক এই শিটের জন্য বেশি বড় — ফাঁক কমান বা বড় শিট বাছুন (বাংলা সংখ্যাও চলবে)।',
+      'The margin and gap are too large for this sheet — reduce them or pick a bigger sheet (Bangla digits work too).',
+    );
+  }
+  if (/must be between \d+ and \d+ mm/.test(message)) {
+    return pick(
+      lang,
+      'ফাঁকের মাপ ০ থেকে ৫০ মিমি-এর মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।',
+      'Write the margin and gap between 0 and 50 mm (Bangla digits work too).',
+    );
+  }
+  if (/Could not flatten this form/.test(message)) {
+    return pick(
+      lang,
+      'ফর্মটি ফ্ল্যাট করা যায়নি — উত্তরগুলোতে এমন অক্ষর থাকতে পারে যা পাতায় বসানো যায় না। পূরণ করার মতো আসল ফাইলটি রেখে দিন।',
+      'This form could not be flattened — the answers may use characters that cannot be baked into the page. Keep the fillable original.',
+    );
+  }
+  if (/Pages per sheet must be/.test(message)) {
+    return pick(lang, 'প্রতি শিটে ২, ৪, ৬, ৮, ৯ বা ১৬ পাতা বাছুন।', 'Choose 2, 4, 6, 8, 9 or 16 pages per sheet.');
+  }
   return pick(
     lang,
     'কাজটি করা যায়নি — ফাইল ও সেটিংস দেখে আবার চেষ্টা করুন।',

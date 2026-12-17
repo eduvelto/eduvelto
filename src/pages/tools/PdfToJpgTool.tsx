@@ -2,8 +2,10 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/pdfToJpg.ts (pdf.js 5.4.624 legacy, lazy).
-// The PDF never leaves the device: it is rendered 100% in the
-// browser. Scale presets: 1x = 72 DPI, 2x = 144 DPI, 3x = 216 DPI.
+// Scale presets: 1x = 72 DPI, 2x = 144 DPI, 3x = 216 DPI, 300 DPI.
+// Depth9 (17 Dec 2026): shared drag/drop/paste/clear picker, editable
+// output base name, before/after sizes, stale-result clear when any
+// option changes (results used to stay downloadable after a change).
 
 import { useEffect, useRef, useState } from 'react';
 import JSZip from 'jszip';
@@ -15,6 +17,8 @@ import {
   PDF_TO_JPG_MAX_MB, PDF_TO_JPG_MAX_PAGES, type PdfInfo, type RenderedPage,
 } from '../../lib/tools/pdfToJpg';
 import { parsePageSelection } from '../../lib/tools/pdfSplitter';
+import { PdfFilePicker } from './pdfSingleFileShared';
+import { formatFileSize } from '../../lib/tools/pdfSample';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
@@ -43,6 +47,7 @@ export function PdfToJpgTool() {
   const [quality, setQuality] = useState(0.9);
   const [format, setFormat] = useState<'jpeg' | 'png'>('jpeg');
   const [pageRange, setPageRange] = useState('');
+  const [outputBase, setOutputBase] = useState('');
   const [busy, setBusy] = useState(false);
   const [zipping, setZipping] = useState(false);
   const [progress, setProgress] = useState('');
@@ -96,7 +101,7 @@ export function PdfToJpgTool() {
           onProgress: (done, total) => setProgress(`${done}/${total}`),
         },
       );
-      const base = baseNameOf(pdf.name);
+      const base = outputBase.trim() || baseNameOf(pdf.name);
       const made: RenderedJpg[] = rendered.map((p) => {
         const url = URL.createObjectURL(p.blob);
         urlsRef.current.push(url);
@@ -141,7 +146,7 @@ export function PdfToJpgTool() {
       urlsRef.current.push(url);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${baseNameOf(file.name)}-images.zip`;
+      a.download = `${outputBase.trim() || baseNameOf(file.name)}-images.zip`;
       a.click();
     } finally {
       setZipping(false);
@@ -156,6 +161,7 @@ export function PdfToJpgTool() {
     setProgress('');
     if (!next) {
       setFile(null);
+      setOutputBase('');
       return;
     }
     if (!isPdfFile(next, next.name)) {
@@ -169,6 +175,7 @@ export function PdfToJpgTool() {
       return;
     }
     setFile(next);
+    setOutputBase(baseNameOf(next.name));
     try {
       const pdfInfo = await getPdfInfo(next);
       setInfo(pdfInfo);
@@ -201,10 +208,16 @@ export function PdfToJpgTool() {
         <span style={trustChipStyle}>PDF.js (Mozilla) • 5.4.624</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, একবারে সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages at a time' })}</span>
       </div>
-      <div>
-        <label style={labelStyle} htmlFor="pdf-jpg-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-jpg-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-jpg-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={info?.pageCount ?? null}
+        maxMb={PDF_TO_JPG_MAX_MB}
+        onFile={(f) => void handleFile(f)}
+        onClear={() => void handleFile(null)}
+      />
       {info ? (
         <div style={{ marginTop: 14 }}>
           <p style={noteStyle} role="status">
@@ -224,7 +237,7 @@ export function PdfToJpgTool() {
                 <button
                   key={f.value}
                   type="button"
-                  onClick={() => setFormat(f.value)}
+                  onClick={() => { setFormat(f.value); clearResults(); }}
                   aria-pressed={format === f.value}
                   style={{
                     minHeight: 40, padding: '0 14px', borderRadius: 8, fontSize: 14, fontWeight: 600,
@@ -250,7 +263,7 @@ export function PdfToJpgTool() {
                 <button
                   key={s}
                   type="button"
-                  onClick={() => setScale(s)}
+                  onClick={() => { setScale(s); clearResults(); }}
                   aria-pressed={scale === s}
                   style={{
                     minHeight: 40, padding: '0 14px', borderRadius: 8, fontSize: 14, fontWeight: 600,
@@ -276,7 +289,7 @@ export function PdfToJpgTool() {
                 min={50}
                 max={100}
                 value={Math.round(quality * 100)}
-                onChange={(e) => setQuality(Number(e.target.value) / 100)}
+                onChange={(e) => { setQuality(Number(e.target.value) / 100); clearResults(); }}
               />
             </div>
           ) : null}
@@ -290,8 +303,22 @@ export function PdfToJpgTool() {
               type="text"
               inputMode="numeric"
               value={pageRange}
-              onChange={(e) => setPageRange(e.target.value)}
+              onChange={(e) => { setPageRange(e.target.value); clearResults(); }}
               placeholder="1-3, 5"
+            />
+          </div>
+          <div style={{ marginTop: 10 }}>
+            <label style={labelStyle} htmlFor="pdf-jpg-name">
+              {t({ bn: 'ছবির নামের শুরু (যেমন report — ফাইল হবে report-p1.jpg)', en: 'Image name start (e.g. report — files become report-p1.jpg)' })}
+            </label>
+            <input
+              id="pdf-jpg-name"
+              style={inputStyle}
+              type="text"
+              maxLength={110}
+              value={outputBase}
+              onChange={(e) => { setOutputBase(e.target.value); clearResults(); }}
+              placeholder="report"
             />
           </div>
           <div style={{ marginTop: 14 }}>
@@ -326,6 +353,7 @@ export function PdfToJpgTool() {
           <p style={headlineStyle}>{results.length}</p>
           <div style={tileGridStyle}>
             <Tile label={t({ bn: 'পাতা', en: 'Pages' })} value={results.length} />
+            {file ? <Tile label={t({ bn: 'আসল PDF-এর আকার', en: 'Original PDF size' })} value={formatFileSize(file.size)} /> : null}
             <Tile label={t({ bn: resultFormat === 'png' ? 'মোট PNG আকার' : 'মোট JPG আকার', en: resultFormat === 'png' ? 'Total PNG size' : 'Total JPG size' })} value={`${(totalJpgBytes / 1024).toFixed(1)} KB`} />
             <Tile label={t({ bn: 'ছবির মান', en: 'Quality' })} value={`${Math.round(resultScale * 72)} DPI`} />
           </div>

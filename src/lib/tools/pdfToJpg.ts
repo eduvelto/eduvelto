@@ -1,7 +1,7 @@
 /**
  * PDF to JPG — pure logic + pdf.js rendering.
  *
- * Renders each page of a PDF to a JPG image, 100% in the browser.
+ * Renders each page of a PDF to a JPG image.
  * Engine: pdf.js (Mozilla, `pdfjs-dist` 5.4.624, LEGACY build), loaded
  * with a dynamic `import()` INSIDE the functions only (never a static
  * import), so the library is lazy-loaded when the user picks a file.
@@ -87,7 +87,7 @@ export function isPdfFile(file: Blob, name?: string): boolean {
 /** Strip directories and the .pdf suffix: "a/b/c.PDF" -> "c". */
 export function baseNameOf(fileName: string): string {
   const base = fileName.split(/[\\/]/).pop() ?? fileName;
-  return base.replace(/\.pdf$/i, '') || 'pdf-page';
+  return base.replace(/\.pdf$/i, '').replace(/^[\s.]+|[\s.]+$/g, '') || 'pdf-page';
 }
 
 /** "report.pdf" page 2 of 3 -> "report-p2.jpg"; single page -> "report.jpg". */
@@ -102,7 +102,11 @@ export function imageFileName(
   totalPages: number,
   format: 'jpeg' | 'png' = 'jpeg',
 ): string {
-  const safe = baseName.replace(/[\\/:*?"<>|]/g, '_').trim() || 'pdf-page';
+  const cleaned = baseName
+    .replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_')
+    .trim()
+    .replace(/^[\s.]+|[\s.]+$/g, '');
+  const safe = (cleaned || 'pdf-page').slice(0, 100);
   const ext = format === 'png' ? 'png' : 'jpg';
   return totalPages <= 1 ? `${safe}.${ext}` : `${safe}-p${pageNumber}.${ext}`;
 }
@@ -226,6 +230,9 @@ export async function renderPdfToJpegs(
     throw new Error(`Image format must be "jpeg" or "png", got "${format}"`);
   }
   const maxPages = options.maxPages ?? PDF_TO_JPG_MAX_PAGES;
+  if (!Number.isInteger(maxPages) || maxPages < 1) {
+    throw new Error(`maxPages must be a whole number of 1 or more, got ${options.maxPages}`);
+  }
   const pdfjs = await loadPdfJs();
   let doc: PdfDocumentProxy;
   try {
@@ -236,7 +243,11 @@ export async function renderPdfToJpegs(
     }
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
-  const wanted = options.pages ?? Array.from({ length: doc.numPages }, (_, i) => i + 1);
+  // Duplicates render once (first occurrence wins): rendering page 2
+  // twice would also clash on the same output file name in a ZIP.
+  const wanted = [
+    ...new Set(options.pages ?? Array.from({ length: doc.numPages }, (_, i) => i + 1)),
+  ];
   if (wanted.length === 0) {
     throw new Error('Select at least one page to convert');
   }

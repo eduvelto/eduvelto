@@ -3,19 +3,24 @@
 // Engine: removeBlankPages() in src/lib/tools/pdfBlankPageRemover.ts
 // (pdf.js render + ink-coverage pixel check, pdf-lib rebuild of the
 // kept pages). Safety rule: if EVERY page looks blank, nothing is
-// removed. 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// removed.
+// Depth9 (17 Dec 2026): paste-to-load, editable output name,
+// before/after sizes, bn/en errors, stale-result clear on
+// sensitivity change, honest 50-page cap at pick time.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
 import {
   BLANK_PAGE_LABELS,
   removeBlankPages,
   type BlankPageSensitivity,
 } from '../../lib/tools/pdfBlankPageRemover';
-import { downloadBlob, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, pdfOutputName } from '../../lib/tools/pdfSample';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -73,6 +78,7 @@ export function PdfBlankPageRemoverTool() {
   const [done, setDone] = useState<string | null>(null);
   const [removedPages, setRemovedPages] = useState<number[]>([]);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   function clearResults(): void {
     setError(null);
@@ -82,11 +88,34 @@ export function PdfBlankPageRemoverTool() {
     setProgress('');
   }
 
+  const handleFilesRef = useRef<(files: FileList | null) => Promise<void>>(async () => {});
+  // Paste a copied PDF anywhere on the page (files only, so pasting
+  // text into fields keeps working).
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        void handleFilesRef.current(files);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
   async function handleFiles(files: FileList | null): Promise<void> {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
+    if (!looksLikePdf(selected) || selected.size === 0) {
+      setFile(null);
+      setPageCount(0);
+      setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
+      return;
+    }
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -94,10 +123,17 @@ export function PdfBlankPageRemoverTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
-    } catch {
-      setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
+      setOutputName(pdfOutputName(selected.name, 'no-blank-pages'));
+      if (pages > 50) {
+        setError(t({ bn: `এই PDF-এ ${pages}টি পাতা আছে — একবারে সর্বোচ্চ ৫০ পাতা যাচাই করা যায়। ফাইলটি ভাগ করে নিন।`, en: `This PDF has ${pages} pages — at most 50 pages can be checked at a time. Split the file first.` }));
+      }
+    } catch (e) {
+      setFile(null);
+      setPageCount(0);
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
+  handleFilesRef.current = handleFiles;
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -105,6 +141,7 @@ export function PdfBlankPageRemoverTool() {
       const sample = await makeMixedSample();
       setFile(sample);
       setPageCount(6);
+      setOutputName(pdfOutputName(sample.name, 'no-blank-pages'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — ২ ও ৫ নম্বর পাতা খালি। এবার খালি পাতা সরান।', en: 'Sample PDF created — pages 2 and 5 are blank. Now remove the blank pages.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
@@ -114,6 +151,7 @@ export function PdfBlankPageRemoverTool() {
   function removeFiles(): void {
     setFile(null);
     setPageCount(0);
+    setOutputName('');
     clearResults();
   }
 
@@ -155,13 +193,13 @@ export function PdfBlankPageRemoverTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.blankPages.join(', ')} নম্বর পাতা সরানো হয়েছে — ${result.pageCount} পাতা থেকে ${result.pageCount - result.blankPages.length} পাতা থাকল। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `Removed page(s) ${result.blankPages.join(', ')} — ${result.pageCount - result.blankPages.length} of ${result.pageCount} pages remain. Download it free below.`,
+          bn: `${result.blankPages.join(', ')} নম্বর পাতা সরানো হয়েছে — ${result.pageCount} পাতা থেকে ${result.pageCount - result.blankPages.length} পাতা থাকল। আকার: ${formatFileSize(file.size)} থেকে ${result.blob ? formatFileSize(result.blob.size) : '—'}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `Removed page(s) ${result.blankPages.join(', ')} — ${result.pageCount - result.blankPages.length} of ${result.pageCount} pages remain. Size: ${formatFileSize(file.size)} to ${result.blob ? formatFileSize(result.blob.size) : '—'}. Download it free below.`,
         }),
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'খালি পাতা সরানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not remove blank pages — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -187,8 +225,8 @@ export function PdfBlankPageRemoverTool() {
             inputId="pdf-blank-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন বা পেস্ট করুন — সর্বোচ্চ ৫০ MB, ৫০ পাতা।"
+            hintEn="Or click to choose a file, or paste it — at most 50 MB, 50 pages."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>
@@ -213,7 +251,7 @@ export function PdfBlankPageRemoverTool() {
                   name="blank-sensitivity"
                   value={key}
                   checked={sensitivity === key}
-                  onChange={() => setSensitivity(key)}
+                  onChange={() => { setSensitivity(key); clearResults(); }}
                   style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                 />
                 <span>{t(BLANK_PAGE_LABELS[key])}</span>
@@ -234,9 +272,12 @@ export function PdfBlankPageRemoverTool() {
             ) : null}
           </div>
         ) : null}
+        {file && pageCount > 0 ? (
+          <PdfOutputNameField id="pdf-blank-name" value={outputName} onChange={setOutputName} />
+        ) : null}
         {done && resultBlob && file ? (
           <div style={{ marginTop: 12 }}>
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'no-blank-pages'), resultBlob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'no-blank-pages')), resultBlob)} />
           </div>
         ) : null}
       </PdfBatchLayout>

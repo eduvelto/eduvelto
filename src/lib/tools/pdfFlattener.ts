@@ -7,7 +7,7 @@
 // then draws each widget appearance onto its page and removes the
 // field. Fields only — sticky notes / highlights are left as they
 // are. One-way: the caller must tell the user to keep the fillable
-// original. 100% in-browser; nothing is uploaded.
+// original.
 //
 // Known pdf-lib behaviour: a certificate-based digital signature
 // already on the file becomes INVALID after flattening (the file
@@ -78,10 +78,19 @@ export async function flattenPdfForm(pdf: Blob): Promise<FlattenPdfResult> {
   const fields = form.getFields();
   const hadSignatureField = fields.some((f) => f instanceof PDFSignature);
   const fieldCount = fields.length;
-  if (fieldCount > 0) {
-    form.flatten();
+  let bytes: Uint8Array;
+  try {
+    if (fieldCount > 0) {
+      form.flatten();
+    }
+    bytes = await doc.save();
+  } catch {
+    // e.g. answers in characters the form font cannot bake in. Never
+    // leak the raw pdf-lib message or claim a partial success.
+    throw new Error(
+      'Could not flatten this form — the answers may use characters that cannot be baked into the page; keep the fillable original',
+    );
   }
-  const bytes = await doc.save();
   return {
     blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
     fieldCount,

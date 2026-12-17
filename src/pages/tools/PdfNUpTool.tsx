@@ -5,8 +5,10 @@
 // and selectable. Layout: drop zone left, options panel right on
 // desktop, stacked on mobile (printToolLayout.tsx, Eduvelto brand
 // only — gold Run button, no orange).
-// 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// Depth9 (17 Dec 2026): paste-to-load, editable output name,
+// before/after sizes, bn/en errors, Bangla-digit margin/gap fields,
+// stale-result clear on any option change.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
 import {
@@ -33,8 +35,11 @@ import {
 } from './printToolLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { nUpPdf, STANDARD_SIZE_LABELS, type NUpCount, type NUpDirection, type StandardSizeKey } from '../../lib/tools/pdfPrintLayout';
-import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { getPdfPageCount, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -61,20 +66,46 @@ export function PdfNUpTool() {
   const [per, setPer] = useState<NUpCount>(4);
   const [sheet, setSheet] = useState<StandardSizeKey>('a4');
   const [direction, setDirection] = useState<NUpDirection>('best');
-  const [marginMm, setMarginMm] = useState(8);
-  const [gapMm, setGapMm] = useState(4);
+  const [marginText, setMarginText] = useState('8');
+  const [gapText, setGapText] = useState('4');
+  const [outputName, setOutputName] = useState('');
   const [border, setBorder] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
 
+  function clearResult(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
+
+  const handleFileRef = useRef<(selected: File | null) => Promise<void>>(async () => {});
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        void handleFileRef.current(files[0]);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
   async function handleFile(selected: File | null): Promise<void> {
     if (!selected) return;
     setError(null);
-    setDone(null);
-    setResultBlob(null);
+    clearResult();
+    if (!looksLikePdf(selected) || selected.size === 0) {
+      setFile(null);
+      setPageCount(0);
+      setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
+      return;
+    }
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -82,17 +113,23 @@ export function PdfNUpTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
-    } catch {
-      setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
+      setOutputName(pdfOutputName(selected.name, 'n-up'));
+    } catch (e) {
+      setFile(null);
+      setPageCount(0);
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
+  handleFileRef.current = handleFile;
 
   async function makeSample(): Promise<void> {
     setError(null);
+    clearResult();
     try {
       const sample = await makeSamplePdf(10);
       setFile(sample);
       setPageCount(10);
+      setOutputName(pdfOutputName(sample.name, 'n-up'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — এবার শিট বানান।', en: 'Sample PDF created — now make the sheets.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
@@ -102,8 +139,8 @@ export function PdfNUpTool() {
   function removeFile(): void {
     setFile(null);
     setPageCount(0);
-    setDone(null);
-    setResultBlob(null);
+    setOutputName('');
+    clearResult();
     setError(null);
     setFileKey((k) => k + 1);
   }
@@ -111,20 +148,25 @@ export function PdfNUpTool() {
   async function handleRun(): Promise<void> {
     if (!file) return;
     setError(null);
-    setDone(null);
-    setResultBlob(null);
+    clearResult();
+    const marginMm = parseLocalizedNumber(marginText);
+    const gapMm = parseLocalizedNumber(gapText);
+    if (marginMm === null || gapMm === null || marginMm < 0 || marginMm > 50 || gapMm < 0 || gapMm > 50) {
+      setError(t({ bn: 'ফাঁকের মাপ ০ থেকে ৫০ মিমি-এর মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write the margin and gap between 0 and 50 mm (Bangla digits work too).' }));
+      return;
+    }
     setBusy(true);
     try {
       const r = await nUpPdf(file, { per, sheet, direction, marginMm, gapMm, border });
       setResultBlob(r.blob);
       setDone(
         t({
-          bn: `${r.sheets}টি শিট তৈরি হয়েছে — ${r.sourcePages} পাতা থেকে।${r.emptySlots > 0 ? ` শেষ শিটে ${r.emptySlots}টি ঘর খালি রইল।` : ''} নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `${r.sheets} sheet(s) made from ${r.sourcePages} page(s).${r.emptySlots > 0 ? ` ${r.emptySlots} slot(s) left empty on the last sheet.` : ''} Download it free below.`,
+          bn: `${r.sheets}টি শিট তৈরি হয়েছে — ${r.sourcePages} পাতা থেকে।${r.emptySlots > 0 ? ` শেষ শিটে ${r.emptySlots}টি ঘর খালি রইল।` : ''} আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(r.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `${r.sheets} sheet(s) made from ${r.sourcePages} page(s).${r.emptySlots > 0 ? ` ${r.emptySlots} slot(s) left empty on the last sheet.` : ''} Size: ${formatFileSize(file.size)} to ${formatFileSize(r.blob.size)}. Download it free below.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'শিট বানানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not make the sheets — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -142,7 +184,7 @@ export function PdfNUpTool() {
             onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleFile(e.dataTransfer.files?.[0] ?? null); }}
           >
             <label style={labelStyle} htmlFor="pdf-nup-file">{t({ bn: 'PDF ফাইল (সর্বোচ্চ ৫০ MB)', en: 'PDF file (at most 50 MB)' })}</label>
-            <input key={fileKey} id="pdf-nup-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
+            <input key={fileKey} id="pdf-nup-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => { const picked = e.target.files?.[0] ?? null; e.target.value = ''; void handleFile(picked); }} />
             <ButtonRow>
               <button type="button" style={buttonStyle} onClick={() => void makeSample()}>
                 {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}
@@ -157,7 +199,7 @@ export function PdfNUpTool() {
           <h3 style={printOptionsTitleStyle}>{t({ bn: 'আপনার অপশন ঠিক করুন', en: 'Set your options' })}</h3>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-nup-per">{t({ bn: 'প্রতি শিটে পাতা', en: 'Pages per sheet' })}</label>
-            <select id="pdf-nup-per" style={shortInputStyle} value={per} onChange={(e) => setPer(Number(e.target.value) as NUpCount)}>
+            <select id="pdf-nup-per" style={shortInputStyle} value={per} onChange={(e) => { setPer(Number(e.target.value) as NUpCount); clearResult(); }}>
               {[2, 4, 6, 8, 9, 16].map((n) => (
                 <option key={n} value={n}>{t({ bn: `${n}টি পাতা`, en: `${n} pages` })}</option>
               ))}
@@ -165,7 +207,7 @@ export function PdfNUpTool() {
           </div>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-nup-sheet">{t({ bn: 'শিটের আকার', en: 'Sheet size' })}</label>
-            <select id="pdf-nup-sheet" style={shortInputStyle} value={sheet} onChange={(e) => setSheet(e.target.value as StandardSizeKey)}>
+            <select id="pdf-nup-sheet" style={shortInputStyle} value={sheet} onChange={(e) => { setSheet(e.target.value as StandardSizeKey); clearResult(); }}>
               {SHEET_KEYS.map((k) => (
                 <option key={k} value={k}>{STANDARD_SIZE_LABELS[k]}</option>
               ))}
@@ -173,7 +215,7 @@ export function PdfNUpTool() {
           </div>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-nup-direction">{t({ bn: 'শিটের দিক', en: 'Sheet direction' })}</label>
-            <select id="pdf-nup-direction" style={shortInputStyle} value={direction} onChange={(e) => setDirection(e.target.value as NUpDirection)}>
+            <select id="pdf-nup-direction" style={shortInputStyle} value={direction} onChange={(e) => { setDirection(e.target.value as NUpDirection); clearResult(); }}>
               <option value="best">{t({ bn: 'সেরা মাপ (নিজে থেকে)', en: 'Best fit (automatic)' })}</option>
               <option value="portrait">{t({ bn: 'লম্বা (Portrait)', en: 'Portrait' })}</option>
               <option value="landscape">{t({ bn: 'চওড়া (Landscape)', en: 'Landscape' })}</option>
@@ -181,14 +223,14 @@ export function PdfNUpTool() {
           </div>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-nup-margin">{t({ bn: 'চারপাশের ফাঁকা জায়গা (মিমি)', en: 'Margin around the sheet (mm)' })}</label>
-            <input id="pdf-nup-margin" style={shortInputStyle} type="number" min={0} max={50} step={1} value={marginMm} onChange={(e) => setMarginMm(Number(e.target.value))} />
+            <input id="pdf-nup-margin" style={shortInputStyle} type="text" inputMode="decimal" value={marginText} onChange={(e) => { setMarginText(e.target.value); clearResult(); }} />
           </div>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-nup-gap">{t({ bn: 'পাতার মাঝের ফাঁক (মিমি)', en: 'Gap between pages (mm)' })}</label>
-            <input id="pdf-nup-gap" style={shortInputStyle} type="number" min={0} max={50} step={1} value={gapMm} onChange={(e) => setGapMm(Number(e.target.value))} />
+            <input id="pdf-nup-gap" style={shortInputStyle} type="text" inputMode="decimal" value={gapText} onChange={(e) => { setGapText(e.target.value); clearResult(); }} />
           </div>
           <label style={printCheckRowStyle}>
-            <input type="checkbox" checked={border} onChange={(e) => setBorder(e.target.checked)} />
+            <input type="checkbox" checked={border} onChange={(e) => { setBorder(e.target.checked); clearResult(); }} />
             {t({ bn: 'প্রতিটি পাতার চারপাশে হালকা বর্ডার দিন (কাটার সময় সুবিধা হবে)', en: 'Draw a thin border around each page (helps when cutting apart)' })}
           </label>
           <div>
@@ -208,9 +250,10 @@ export function PdfNUpTool() {
           <p style={{ margin: 0, fontSize: 16 }}><strong>{done}</strong></p>
         </div>
       ) : null}
+      {file ? <PdfOutputNameField id="pdf-nup-name" value={outputName} onChange={setOutputName} /> : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'n-up'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'n-up')), resultBlob)} />
         </div>
       ) : null}
       <div style={printInfoSectionStyle}>
