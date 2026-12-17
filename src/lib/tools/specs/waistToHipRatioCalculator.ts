@@ -33,7 +33,7 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
       key: 'waistCm',
       kind: 'number',
       label: { bn: 'কোমরের মাপ (সেমি)', en: 'Waist circumference (cm)' },
-      min: 1,
+      min: 30,
       max: 300,
       step: 0.1,
       defaultValue: 85,
@@ -42,7 +42,7 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
       key: 'hipCm',
       kind: 'number',
       label: { bn: 'নিতম্বের মাপ (সেমি)', en: 'Hip circumference (cm)' },
-      min: 1,
+      min: 30,
       max: 300,
       step: 0.1,
       defaultValue: 100,
@@ -57,17 +57,23 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
       ],
     },
   ],
-  example: { inputs: { waistCm: 85, hipCm: 100, sex: 'male' }, headline: '0.85' },
+  example: { inputs: { waistCm: 85, hipCm: 100, sex: 'male' }, headline: '0.850' },
   compute: (inputs) => {
     const waist = Number(inputs.waistCm);
     const hip = Number(inputs.hipCm);
-    const sex = String(inputs.sex ?? 'male');
-    if (!Number.isFinite(waist) || !Number.isFinite(hip) || waist < 30 || waist > 300 || hip < 30 || hip > 300 || (sex !== 'male' && sex !== 'female')) {
+    const sex = String(inputs.sex ?? '');
+    if (sex !== 'male' && sex !== 'female') {
+      return {
+        ok: false,
+        error: { bn: 'লিঙ্গ বাছুন — পুরুষ বা নারী।', en: 'Choose a sex — male or female.' },
+      };
+    }
+    if (!Number.isFinite(waist) || !Number.isFinite(hip) || waist < 30 || waist > 300 || hip < 30 || hip > 300) {
       return {
         ok: false,
         error: {
-          bn: 'কোমর ও নিতম্বের মাপ ঠিকভাবে বসান।',
-          en: 'Enter your waist and hip measurements correctly.',
+          bn: 'কোমর ও নিতম্বের মাপ ৩০ থেকে ৩০০ সেমির মধ্যে বসান।',
+          en: 'Enter waist and hip measurements between 30 and 300 cm.',
         },
       };
     }
@@ -77,24 +83,29 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
     const category = increased
       ? { bn: 'ঝুঁকি উল্লেখযোগ্যভাবে বেশি', en: 'Substantially increased risk' }
       : { bn: 'ঝুঁকি বাড়েনি', en: 'Risk not increased' };
+    // 3 decimals: at 2, a ratio of 0.899 printed as "0.90" next to
+    // a "risk not increased" category — an apparent contradiction
+    // at the WHO cutoff. The cutoff itself stays at 2 decimals.
+    const ratioText = ratio.toFixed(3);
+    const cutoffText = cutoff.toFixed(2);
     return {
       ok: true,
-      headline: fmt(ratio),
+      headline: ratioText,
       headlineLabel: { bn: 'কোমর-নিতম্ব অনুপাত', en: 'Waist-to-hip ratio' },
       tiles: [
-        { label: { bn: 'অনুপাত', en: 'Ratio' }, value: fmt(ratio) },
-        { label: { bn: 'আপনার সীমা (WHO)', en: 'Your WHO cutoff' }, value: fmt(cutoff) },
-        { label: { bn: 'ঝুঁকির শ্রেণি', en: 'Risk category' }, value: category.bn },
+        { label: { bn: 'অনুপাত', en: 'Ratio' }, value: ratioText },
+        { label: { bn: 'আপনার সীমা (WHO)', en: 'Your WHO cutoff' }, value: cutoffText },
+        { label: { bn: 'ঝুঁকির শ্রেণি', en: 'Risk category' }, value: `${category.bn} / ${category.en}` },
       ],
       note: {
         bn: increased
-          ? `অনুপাত ${fmt(ratio)} আপনার সীমা ${fmt(cutoff)}-এর সমান বা বেশি — WHO অনুযায়ী বিপাকীয় ঝুঁকি উল্লেখযোগ্যভাবে বেশি। এটি স্ক্রিনিং সূচক, রোগ নির্ণয় নয়; চিকিৎসকের পরামর্শ নিন।`
-          : `অনুপাত ${fmt(ratio)} আপনার সীমা ${fmt(cutoff)}-এর নিচে — WHO অনুযায়ী ঝুঁকি বাড়েনি। এটি স্ক্রিনিং সূচক, রোগ নির্ণয় নয়।`,
+          ? `অনুপাত ${ratioText} আপনার সীমা ${cutoffText}-এর সমান বা বেশি — WHO অনুযায়ী বিপাকীয় ঝুঁকি উল্লেখযোগ্যভাবে বেশি। এটি স্ক্রিনিং সূচক, রোগ নির্ণয় নয়; চিকিৎসকের পরামর্শ নিন।`
+          : `অনুপাত ${ratioText} আপনার সীমা ${cutoffText}-এর নিচে — WHO অনুযায়ী ঝুঁকি বাড়েনি। এটি স্ক্রিনিং সূচক, রোগ নির্ণয় নয়।`,
         en: increased
-          ? `A ratio of ${fmt(ratio)} is at or above your cutoff of ${fmt(cutoff)} — substantially increased risk of metabolic complications by WHO. This is a screening index, not a diagnosis; talk to a doctor.`
-          : `A ratio of ${fmt(ratio)} is below your cutoff of ${fmt(cutoff)} — risk not increased by WHO. This is a screening index, not a diagnosis.`,
+          ? `A ratio of ${ratioText} is at or above your cutoff of ${cutoffText} — substantially increased risk of metabolic complications by WHO. This is a screening index, not a diagnosis; talk to a doctor.`
+          : `A ratio of ${ratioText} is below your cutoff of ${cutoffText} — risk not increased by WHO. This is a screening index, not a diagnosis.`,
       },
-      copyText: `Waist-to-hip ratio: ${fmt(waist)} / ${fmt(hip)} = ${fmt(ratio)} (WHO cutoff ${fmt(cutoff)} for ${sex})`,
+      copyText: `Waist-to-hip ratio: ${fmt(waist)} / ${fmt(hip)} = ${ratioText} (WHO cutoff ${cutoffText} for ${sex})`,
     };
   },
 };

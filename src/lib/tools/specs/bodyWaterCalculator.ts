@@ -132,6 +132,18 @@ export const bodyWaterCalculatorSpec: GeneratedToolSpec = {
         ? 2.447 - 0.09156 * age + 0.1074 * height + 0.3362 * weight
         : -2.097 + 0.1069 * height + 0.2466 * weight;
     const pct = (tbw / weight) * 100;
+    // In-range extremes (e.g. man, 17 y, 220 cm, 30 kg) make Watson
+    // return 115% of body weight — impossible. Reject instead of
+    // printing it as a result.
+    if (pct > 75) {
+      return {
+        ok: false,
+        error: {
+          bn: 'উচ্চতা ও ওজনের এই জুটির জন্য সূত্রটি অবাস্তব ফল দিচ্ছে — মাপ দুটি ঠিক আছে কি না দেখুন।',
+          en: 'For this height and weight pair the formula gives an impossible result — check both measurements.',
+        },
+      };
+    }
     const band = sex === 'male' ? '50–66%' : '42–54%';
     return {
       ok: true,

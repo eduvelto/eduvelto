@@ -42,6 +42,7 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'ওজন (কেজি)', en: 'Body weight (kg)' },
       min: 1,
+      max: 500,
       step: 0.1,
       defaultValue: 70,
     },
@@ -60,13 +61,22 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { weight: 70, activity: 'moderate' }, headline: '84-112 g' },
   compute: (inputs) => {
     const weight = Number(inputs.weight);
-    const level = LEVELS[String(inputs.activity ?? 'moderate')];
-    if (!Number.isFinite(weight) || weight < 1 || weight > 500 || !level) {
+    const level = LEVELS[String(inputs.activity ?? '')];
+    if (!Number.isFinite(weight) || weight < 1 || weight > 500) {
       return {
         ok: false,
         error: {
-          bn: 'ওজন ঠিকভাবে বসান।',
-          en: 'Enter your weight correctly.',
+          bn: 'ওজন ১ থেকে ৫০০ কেজির মধ্যে বসান।',
+          en: 'Enter a weight between 1 and 500 kg.',
+        },
+      };
+    }
+    if (!level) {
+      return {
+        ok: false,
+        error: {
+          bn: 'কাজের ধরন বাছুন।',
+          en: 'Choose an activity level.',
         },
       };
     }
@@ -84,8 +94,8 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'পরিসরের উপরে', en: 'Range high' }, value: `${fmt(high)} g` },
       ],
       note: {
-        bn: `০.৮ গ্রাম/কেজি হলো ন্যূনতম (আরডিএ), উপযুক্ত পরিমাণ নয়। আপনার স্তরে ${fmt(level.low)}–${fmt(level.high)} গ্রাম/কেজি ধরা হয়েছে। কিডনির সমস্যা থাকলে ডাক্তারের পরামর্শ নিন।`,
-        en: `0.8 g/kg is the minimum (RDA), not the ideal amount. Your level uses ${fmt(level.low)}–${fmt(level.high)} g/kg. If you have a kidney condition, ask a doctor first.`,
+        bn: `০.৮ গ্রাম/কেজি হলো ন্যূনতম (আরডিএ), উপযুক্ত পরিমাণ নয়। আপনার স্তরে ${fmt(level.low)}–${fmt(level.high)} গ্রাম/কেজি ধরা হয়েছে। এই হার প্রাপ্তবয়স্কদের জন্য — শিশু, গর্ভাবস্থা বা কিডনির সমস্যায় ডাক্তারের পরামর্শ নিন।`,
+        en: `0.8 g/kg is the minimum (RDA), not the ideal amount. Your level uses ${fmt(level.low)}–${fmt(level.high)} g/kg. These rates are for adults — for children, pregnancy or a kidney condition, ask a doctor first.`,
       },
       copyText: `Daily protein for ${fmt(weight)} kg: ${headline}`,
     };

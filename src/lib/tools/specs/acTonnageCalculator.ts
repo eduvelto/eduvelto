@@ -72,7 +72,9 @@ export const acTonnageCalculatorSpec: GeneratedToolSpec = {
     }
     const area = length * width;
     const raw = area / 120;
-    const tons = Math.ceil(raw * 2) / 2;
+    // Epsilon: 9.3 × 200 ft is exactly 15.5 tons, but float area
+    // 1860.0000000000002 pushed ceil up to 16.
+    const tons = Math.ceil(raw * 2 - 1e-9) / 2;
     const standard = [1, 1.5, 2, 2.5, 3];
     const suggested = standard.find((s) => s >= tons) ?? tons;
     return {

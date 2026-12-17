@@ -91,7 +91,9 @@ export const carpetCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const area = length * width;
-    const drops = Math.ceil(length / rollWidth);
+    // Epsilon: 8.4 ÷ 2.8 is exactly 3 drops, but float gives
+    // 3.0000000000000004 and ceil wrongly made it 4.
+    const drops = Math.ceil(length / rollWidth - 1e-9);
     const linear = drops * width;
     return {
       ok: true,
@@ -103,8 +105,8 @@ export const carpetCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'রোলের প্রস্থ', en: 'Roll width' }, value: `${fmt(rollWidth)} m` },
       ],
       note: {
-        bn: 'এই হিসাবে অপচয় ধরা হয়নি। প্যাটার্ন মেলানো বা কাটার ভুলের জন্য ৫–১০% বেশি কেনা ভালো।',
-        en: 'No waste allowance is included. Buy 5–10% extra for pattern matching and cutting.',
+        bn: 'ড্রপের হিসাবের বাইরে প্যাটার্ন মেলানো বা কাটার ভুলের বাড়তি ধরা হয়নি — সেজন্য ৫–১০% বেশি কেনা ভালো।',
+        en: 'Beyond the drop rounding, no extra is added for pattern matching or cutting mistakes — buy 5–10% extra for that.',
       },
       copyText: `Carpet: ${fmt(length)} × ${fmt(width)} m room, ${fmt(rollWidth)} m roll → ${fmt(area)} m², buy ${fmt(linear)} linear metres (${fmt(drops)} drops)`,
     };
