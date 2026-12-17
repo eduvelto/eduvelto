@@ -39,14 +39,23 @@ export function calculateNegativeMarking(input: NegativeMarkingInput): NegativeM
   if (!Number.isInteger(correct) || correct < 0 || correct > attempted) {
     throw new Error('Correct answers cannot exceed attempted');
   }
-  if (!Number.isFinite(marksPerQuestion) || marksPerQuestion <= 0) throw new Error('Marks per question must be positive');
-  if (!Number.isFinite(negativePerWrong) || negativePerWrong < 0) throw new Error('Negative marking cannot be negative');
+  if (totalQuestions > 100_000) throw new Error('Total questions is too large');
+  if (!Number.isFinite(marksPerQuestion) || marksPerQuestion <= 0 || marksPerQuestion > 10_000) {
+    throw new Error('Marks per question must be positive');
+  }
+  if (!Number.isFinite(negativePerWrong) || negativePerWrong < 0 || negativePerWrong > 10_000) {
+    throw new Error('Negative marking cannot be negative');
+  }
   const wrong = attempted - correct;
   const unattempted = totalQuestions - attempted;
-  const rawScore = correct * marksPerQuestion;
-  const deduction = Math.round(wrong * negativePerWrong * 100) / 100;
-  const finalScore = Math.round((rawScore - deduction) * 100) / 100;
-  const maxScore = totalQuestions * marksPerQuestion;
+  // Round every money-like figure to 2 decimals (depth-5): rawScore
+  // was unrounded, so 3 correct x 1.1 marks showed 3.3000000000000003
+  // in the worked formula while the final score showed 3.3.
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const rawScore = round2(correct * marksPerQuestion);
+  const deduction = round2(wrong * negativePerWrong);
+  const finalScore = round2(rawScore - deduction);
+  const maxScore = round2(totalQuestions * marksPerQuestion);
   const accuracy = attempted === 0 ? 0 : Math.round((correct / attempted) * 1000) / 10;
   return { wrong, unattempted, rawScore, deduction, finalScore, maxScore, accuracy };
 }

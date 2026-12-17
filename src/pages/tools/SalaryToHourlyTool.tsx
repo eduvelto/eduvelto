@@ -16,6 +16,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { convertSalary, hourlyToSalary, type SalaryPeriod } from '../../lib/tools/salaryToHourly';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   buttonRowStyle,
   cardStyle,
@@ -28,7 +29,6 @@ import {
   headlineStyle,
   inputStyle,
   labelStyle,
-  parseAmount,
   presetChipStyle,
   presetRowStyle,
   resultStyle,
@@ -50,15 +50,15 @@ export function SalaryToHourlyTool() {
   const [hourlyRate, setHourlyRate] = useState('');
   const { copied, copyText } = useCopyText();
 
-  const amountV = parseAmount(amount);
-  const hoursV = parseAmount(hoursPerWeek);
-  const hourlyV = parseAmount(hourlyRate);
+  const amountV = parseLocalizedNumber(amount);
+  const hoursV = parseLocalizedNumber(hoursPerWeek);
+  const hourlyV = parseLocalizedNumber(hourlyRate);
   const invalid =
     [amountV, hoursV, hourlyV].some((v) => v !== null && v < 0) ||
     [amount, hoursPerWeek, hourlyRate].some(
       (raw, i) => raw.trim() !== '' && [amountV, hoursV, hourlyV][i] === null,
     ) ||
-    (hoursV !== null && hoursV <= 0);
+    (hoursV !== null && (hoursV <= 0 || hoursV > 168));
   const ready = !invalid && amountV !== null && hoursV !== null && hoursV > 0;
 
   const result = useMemo(() => {
@@ -119,9 +119,7 @@ export function SalaryToHourlyTool() {
           <input
             id="salary-amount"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -151,9 +149,7 @@ export function SalaryToHourlyTool() {
           <input
             id="salary-hours"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.5"
+            type="text"
             inputMode="decimal"
             value={hoursPerWeek}
             onChange={(e) => setHoursPerWeek(e.target.value)}
@@ -166,9 +162,7 @@ export function SalaryToHourlyTool() {
           <input
             id="salary-hourly-reverse"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={hourlyRate}
             onChange={(e) => setHourlyRate(e.target.value)}
@@ -197,6 +191,10 @@ export function SalaryToHourlyTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (মাসিক ৳৫০,০০০, সপ্তাহে ৪০ ঘণ্টা)', en: 'Load example (৳50,000/month, 40 hours/week)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" disabled={amount === '' && hourlyRate === ''}
+          onClick={() => { setAmount(''); setHourlyRate(''); setHoursPerWeek('40'); setPeriod('monthly'); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {reverse && hourlyV !== null ? (
@@ -261,7 +259,7 @@ export function SalaryToHourlyTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — সপ্তাহের কাজের ঘণ্টা শূন্যের বেশি হতে হবে।', en: 'Enter valid values — weekly working hours must be above zero.' })}
+          {t({ bn: 'সঠিক মান দিন — সপ্তাহের কাজের ঘণ্টা ০-এর বেশি ও ১৬৮-এর বেশি নয় (সপ্তাহে মোট ১৬৮ ঘণ্টা)।', en: 'Enter valid values — weekly working hours must be above 0 and at most 168 (there are 168 hours in a week).' })}
         </p>
       ) : null}
     </section>

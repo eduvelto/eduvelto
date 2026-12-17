@@ -7,7 +7,7 @@
 // steps live in ToolsDetailPage's ToolPageHeader; ToolHero here is
 // only the per-tool description lead line.)
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { toolDisplayName, visuallyHiddenStyle } from './toolPageShell';
 
@@ -156,12 +156,16 @@ export function Tiles({ items }: { items: { label: string; value: string }[] }) 
 export function CopyBtn({ text, labelBn, labelEn }: { text: string; labelBn: string; labelEn: string }) {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
+  // A changed result must not keep the old "Copied" label (stale
+  // state, depth-5) — the clipboard still holds the previous text.
+  useEffect(() => { setCopied(false); }, [text]);
   return (
     <button
       type="button"
       className="ev-btn ev-btn-outline"
       style={{ minHeight: 36, padding: '6px 12px', fontSize: 14 }}
       onClick={() => {
+        if (!navigator.clipboard) { setCopied(false); return; }
         void navigator.clipboard.writeText(text).then(
           () => setCopied(true),
           () => setCopied(false),
@@ -169,6 +173,21 @@ export function CopyBtn({ text, labelBn, labelEn }: { text: string; labelBn: str
       }}
     >
       {copied ? t({ bn: 'কপি হয়েছে', en: 'Copied' }) : t({ bn: labelBn, en: labelEn })}
+    </button>
+  );
+}
+
+export function ClearBtn({ onClear, disabled }: { onClear: () => void; disabled?: boolean }) {
+  const { t } = useLanguage();
+  return (
+    <button
+      type="button"
+      className="ev-btn ev-btn-outline"
+      style={{ minHeight: 36, padding: '6px 12px', fontSize: 14 }}
+      disabled={disabled}
+      onClick={onClear}
+    >
+      {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
     </button>
   );
 }

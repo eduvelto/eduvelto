@@ -6,11 +6,12 @@ import {
   POMODORO_DEFAULTS,
   nextPomodoroPhase,
   pomodoroPhaseSeconds,
+  validPomodoroMinutes,
   type PomodoroPhase,
   type PomodoroSettings,
 } from './timerEngine';
 
-export { POMODORO_DEFAULTS, nextPomodoroPhase, pomodoroPhaseSeconds };
+export { POMODORO_DEFAULTS, nextPomodoroPhase, pomodoroPhaseSeconds, validPomodoroMinutes };
 export type { PomodoroPhase, PomodoroSettings };
 
 export function pomodoroPhaseLabel(phase: PomodoroPhase): { bn: string; en: string } {

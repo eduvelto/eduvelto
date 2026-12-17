@@ -1,11 +1,15 @@
 // Eduvelto — Application Letter Writer tool UI (28 Nov 2026).
 //
-// Browser-side form that generates a formal application letter from the
-// user's inputs — template-based only, no server, no AI. The letter is
-// shown on screen with a Copy button (no file download).
+// Form that generates a formal application letter from the user's
+// inputs — template-based only. The letter is shown on screen with
+// Copy and .txt download buttons.
+// Depth-5 (17 Dec 2026): any edit clears the generated letter
+// (it used to stay on screen, stale, after fields changed), clear-all,
+// .txt download, impossible-date / bad-email errors.
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { CopyBtn, LoadExampleBtn, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { ClearBtn, CopyBtn, LoadExampleBtn, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   buildApplicationLetter,
   todayIso,
@@ -32,6 +36,8 @@ const MISSING_LABELS: Record<MissingField, { bn: string; en: string }> = {
   name: { bn: 'আবেদনকারীর নাম', en: 'Applicant name' },
   organization: { bn: 'প্রতিষ্ঠানের নাম', en: 'Organization name' },
   post: { bn: 'পদের নাম', en: 'Post applied for' },
+  date: { bn: 'সঠিক তারিখ', en: 'A valid date' },
+  email: { bn: 'সঠিক ইমেইল', en: 'A valid email' },
 };
 
 export function ApplicationLetterWriterTool() {
@@ -52,8 +58,20 @@ export function ApplicationLetterWriterTool() {
   const [missing, setMissing] = useState<MissingField[]>([]);
   const [letter, setLetter] = useState('');
 
+  // Any edit invalidates the generated letter + old error list.
+  function edit<T>(set: (v: T) => void) {
+    return (v: T) => { set(v); setLetter(''); setMissing([]); };
+  }
   function setPoint(index: number, value: string) {
     setPoints((prev) => prev.map((p, i) => (i === index ? value : p)));
+    setLetter('');
+    setMissing([]);
+  }
+  function clearAll() {
+    setName(''); setAddress(''); setPhone(''); setEmail('');
+    setDate(todayIso()); setRecipientTitle(''); setRecipientName('');
+    setOrganization(''); setPost(''); setReference('');
+    setPoints(['', '', '']); setMissing([]); setLetter('');
   }
 
   function loadExample() {
@@ -128,59 +146,59 @@ export function ApplicationLetterWriterTool() {
           <label style={labelStyle} htmlFor="al-name">{t({ bn: 'আবেদনকারীর নাম *', en: 'Your name *' })}</label>
           <input id="al-name" style={inputStyle} type="text" value={name}
             placeholder={t({ bn: 'যেমন রহিম উদ্দিন', en: 'e.g. Rahim Uddin' })}
-            onChange={(e) => setName(e.target.value)} />
+            onChange={(e) => edit(setName)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-address">{t({ bn: 'ঠিকানা', en: 'Address' })}</label>
           <input id="al-address" style={inputStyle} type="text" value={address}
             placeholder={t({ bn: 'যেমন ১২ স্টেশন রোড, কক্সবাজার', en: 'e.g. 12 Station Road, Cox’s Bazar' })}
-            onChange={(e) => setAddress(e.target.value)} />
+            onChange={(e) => edit(setAddress)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-phone">{t({ bn: 'ফোন', en: 'Phone' })}</label>
           <input id="al-phone" style={inputStyle} type="tel" value={phone}
             placeholder={t({ bn: 'যেমন 01700000000', en: 'e.g. 01700000000' })}
-            onChange={(e) => setPhone(e.target.value)} />
+            onChange={(e) => edit(setPhone)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-email">{t({ bn: 'ইমেইল', en: 'Email' })}</label>
           <input id="al-email" style={inputStyle} type="email" value={email}
             placeholder={t({ bn: 'যেমন rahim@example.com', en: 'e.g. rahim@example.com' })}
-            onChange={(e) => setEmail(e.target.value)} />
+            onChange={(e) => edit(setEmail)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-date">{t({ bn: 'তারিখ', en: 'Date' })}</label>
-          <input id="al-date" style={inputStyle} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input id="al-date" style={inputStyle} type="date" value={date} onChange={(e) => edit(setDate)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-recipient-title">{t({ bn: 'প্রাপকের পদবি', en: 'Recipient title' })}</label>
           <input id="al-recipient-title" style={inputStyle} type="text" value={recipientTitle}
             placeholder={t({ bn: 'যেমন ব্যবস্থাপনা পরিচালক', en: 'e.g. Hiring Manager' })}
-            onChange={(e) => setRecipientTitle(e.target.value)} />
+            onChange={(e) => edit(setRecipientTitle)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-recipient-name">{t({ bn: 'প্রাপকের নাম', en: 'Recipient name' })}</label>
           <input id="al-recipient-name" style={inputStyle} type="text" value={recipientName}
             placeholder={t({ bn: 'যেমন করিম আহমেদ', en: 'e.g. Karim Ahmed' })}
-            onChange={(e) => setRecipientName(e.target.value)} />
+            onChange={(e) => edit(setRecipientName)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-organization">{t({ bn: 'প্রতিষ্ঠানের নাম *', en: 'Organization name *' })}</label>
           <input id="al-organization" style={inputStyle} type="text" value={organization}
             placeholder={t({ bn: 'যেমন এডুভেলটো', en: 'e.g. Eduvelto' })}
-            onChange={(e) => setOrganization(e.target.value)} />
+            onChange={(e) => edit(setOrganization)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-post">{t({ bn: 'যে পদের জন্য আবেদন *', en: 'Post applied for *' })}</label>
           <input id="al-post" style={inputStyle} type="text" value={post}
             placeholder={t({ bn: 'যেমন সহকারী শিক্ষক', en: 'e.g. Assistant Teacher' })}
-            onChange={(e) => setPost(e.target.value)} />
+            onChange={(e) => edit(setPost)(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="al-reference">{t({ bn: 'সূত্র (বিজ্ঞপ্তি/সার্কুলার)', en: 'Reference (circular / advertisement)' })}</label>
           <input id="al-reference" style={inputStyle} type="text" value={reference}
             placeholder={t({ bn: 'যেমন দৈনিক প্রথম আলো, ২০ নভেম্বর ২০২৬', en: 'e.g. Daily Star advertisement, 20 November 2026' })}
-            onChange={(e) => setReference(e.target.value)} />
+            onChange={(e) => edit(setReference)(e.target.value)} />
         </div>
       </div>
 
@@ -197,7 +215,7 @@ export function ApplicationLetterWriterTool() {
       <div style={{ marginTop: 4 }}>
         <label style={labelStyle} htmlFor="al-closing">{t({ bn: 'শেষের সম্ভাষণ', en: 'Closing line' })}</label>
         <select id="al-closing" style={{ ...inputStyle, maxWidth: 320 }} value={closing}
-          onChange={(e) => setClosing(e.target.value as ClosingChoice)}>
+          onChange={(e) => edit(setClosing)(e.target.value as ClosingChoice)}>
           <option value="binito">{t({ bn: 'বিনীত', en: 'বিনীত (Binito)' })}</option>
           <option value="sincerely">{t({ bn: 'Sincerely (ইংরেজি)', en: 'Sincerely' })}</option>
         </select>
@@ -207,6 +225,7 @@ export function ApplicationLetterWriterTool() {
         <button type="button" className="ev-btn ev-btn-primary" style={{ minHeight: 44 }} onClick={generate}>
           {t({ bn: 'চিঠি তৈরি করুন', en: 'Generate letter' })}
         </button>
+        <ClearBtn onClear={clearAll} disabled={!name && !organization && !post && !letter} />
       </div>
 
       {missing.length > 0 && (
@@ -220,8 +239,12 @@ export function ApplicationLetterWriterTool() {
 
       {letter && (
         <div style={resultStyle} role="status">
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
             <CopyBtn text={letter} labelBn="চিঠি কপি করুন" labelEn="Copy letter" />
+            <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 36, padding: '6px 12px', fontSize: 14 }}
+              onClick={() => downloadBlob('application-letter.txt', new Blob([letter], { type: 'text/plain;charset=utf-8' }))}>
+              {t({ bn: 'টেক্সট ফাইল ডাউনলোড', en: 'Download .txt' })}
+            </button>
           </div>
           <pre style={letterStyle}>{letter}</pre>
         </div>
