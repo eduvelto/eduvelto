@@ -20,6 +20,21 @@ export interface IpLocation {
   countryCode: string;
 }
 
+/** True only for a real IPv4 or IPv6 address (a malformed API reply
+ *  must fall back / show unavailable, never display as "your IP"). */
+export function isValidIp(value: string): boolean {
+  const ip = value.trim();
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) {
+    return ip.split('.').every((part) => Number(part) <= 255 && String(Number(part)) === part);
+  }
+  if (!ip.includes(':')) return false;
+  try {
+    return new URL(`http://[${ip}]/`).hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export const IPWHO_URL = 'https://ipwho.is/';
 export const IPIFY_URL = 'https://api.ipify.org?format=json';
 
@@ -31,7 +46,7 @@ export function parseIpWhoResponse(json: unknown): IpLocation | null {
   const obj = json as Record<string, unknown>;
   if (obj.success !== true) return null;
   const ip = obj.ip;
-  if (typeof ip !== 'string' || ip.trim() === '') return null;
+  if (typeof ip !== 'string' || !isValidIp(ip)) return null;
   const str = (v: unknown): string => (typeof v === 'string' ? v : '');
   return {
     ip: ip.trim(),
@@ -47,6 +62,6 @@ export function parseIpWhoResponse(json: unknown): IpLocation | null {
 export function parseIpifyResponse(json: unknown): string | null {
   if (typeof json !== 'object' || json === null || Array.isArray(json)) return null;
   const ip = (json as Record<string, unknown>).ip;
-  if (typeof ip !== 'string' || ip.trim() === '') return null;
+  if (typeof ip !== 'string' || !isValidIp(ip)) return null;
   return ip.trim();
 }

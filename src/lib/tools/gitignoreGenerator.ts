@@ -367,7 +367,17 @@ export function gitignoreSetById(id: string): GitignoreSet | undefined {
  * selected and no custom pattern is given.
  */
 export function buildGitignore(selectedIds: string[], customPatterns: string[] = []): string {
-  const seen = new Set<string>();
+  // Dedupe must respect negation order: "*.log", "!keep.log", "*.log"
+  // re-ignores keep.log, so a repeat after any negation line is kept.
+  const seenAt = new Map<string, number>();
+  let negationCount = 0;
+  const accept = (pattern: string): boolean => {
+    const seenNegations = seenAt.get(pattern);
+    if (seenNegations !== undefined && seenNegations === negationCount) return false;
+    if (pattern.startsWith('!')) negationCount += 1;
+    seenAt.set(pattern, negationCount);
+    return true;
+  };
   const blocks: string[] = [];
   for (const set of GITIGNORE_SETS) {
     if (!selectedIds.includes(set.id)) continue;
@@ -377,24 +387,23 @@ export function buildGitignore(selectedIds: string[], customPatterns: string[] =
         lines.push(pattern);
         continue;
       }
-      if (seen.has(pattern)) continue;
-      seen.add(pattern);
-      lines.push(pattern);
+      if (accept(pattern)) lines.push(pattern);
     }
     blocks.push(lines.join('\n'));
   }
   const custom: string[] = [];
   for (const raw of customPatterns) {
     for (const line of raw.split(/\r?\n/)) {
-      const pattern = line.trim();
-      if (pattern.length > 0 && !seen.has(pattern)) {
-        seen.add(pattern);
-        custom.push(pattern);
-      }
+      let pattern = line.trim();
+      if (pattern.length === 0) continue;
+      // "#notes.txt" is a literal filename, not a comment ("# note"
+      // with a space stays a comment); git needs the backslash escape.
+      if (/^#[^\s#]/.test(pattern)) pattern = `\\${pattern}`;
+      if (accept(pattern)) custom.push(pattern);
     }
   }
   if (custom.length > 0) {
     blocks.push(['# Custom', ...custom].join('\n'));
   }
-  return blocks.join('\n\n');
+  return blocks.length > 0 ? `${blocks.join('\n\n')}\n` : '';
 }

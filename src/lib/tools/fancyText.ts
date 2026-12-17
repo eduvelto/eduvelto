@@ -18,19 +18,32 @@ function mapRange(text: string, upperStart: number, lowerStart: number, digitSta
   }).join('');
 }
 
+// Reserved code points in the mathematical alphabets: these letters
+// live in Letterlike Symbols instead (italic h, double-struck CHNPQRZ).
+const ITALIC_EXCEPTIONS: Record<string, string> = { h: 'ℎ' };
+const DOUBLE_STRUCK_EXCEPTIONS: Record<string, string> = {
+  C: 'ℂ', H: 'ℍ', N: 'ℕ', P: 'ℙ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ',
+};
 const SCRIPT_EXCEPTIONS: Record<string, string> = { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ', e: 'ℯ', g: 'ℊ', o: 'ℴ' };
+
+/** Swap reserved-code-point letters for their real Letterlike forms.
+ *  Indexes by code point, so an astral character (emoji) before the
+ *  letter does not shift the lookup. */
+function applyExceptions(text: string, mapped: string, exceptions: Record<string, string>): string {
+  const source = [...text];
+  return [...mapped].map((ch, i) => exceptions[source[i]] ?? ch).join('');
+}
 
 export function fancyText(text: string, style: FancyStyle): string {
   switch (style) {
     case 'bold': return mapRange(text, 0x1d400, 0x1d41a, 0x1d7ce);
-    case 'italic': return mapRange(text, 0x1d434, 0x1d44e, null);
+    case 'italic': return applyExceptions(text, mapRange(text, 0x1d434, 0x1d44e, null), ITALIC_EXCEPTIONS);
     case 'boldItalic': return mapRange(text, 0x1d468, 0x1d482, null);
     case 'monospace': return mapRange(text, 0x1d670, 0x1d68a, 0x1d7f6);
-    case 'script': {
-      const mapped = mapRange(text, 0x1d49c, 0x1d4b6, null);
-      return [...mapped].map((ch, i) => SCRIPT_EXCEPTIONS[text[i]] ?? ch).join('');
-    }
-    case 'doubleStruck': return mapRange(text, 0x1d538, 0x1d552, 0x1d7d8);
+    case 'script':
+      return applyExceptions(text, mapRange(text, 0x1d49c, 0x1d4b6, null), SCRIPT_EXCEPTIONS);
+    case 'doubleStruck':
+      return applyExceptions(text, mapRange(text, 0x1d538, 0x1d552, 0x1d7d8), DOUBLE_STRUCK_EXCEPTIONS);
     case 'circled': {
       return [...text].map((ch) => {
         const code = ch.codePointAt(0) ?? 0;

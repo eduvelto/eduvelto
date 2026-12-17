@@ -2,7 +2,6 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -46,9 +45,17 @@ export function MetaTagGeneratorTool() {
     try {
       return { text: buildMetaTags({ title, description, url, image, siteName, author, keywords }), error: '' };
     } catch (err) {
-      return { text: '', error: err instanceof Error ? err.message : '' };
+      const msg = err instanceof Error ? err.message : '';
+      const error = msg.startsWith('Title and description')
+        ? t({ bn: 'শিরোনাম ও বিবরণ দুটোই লাগবে।', en: msg })
+        : msg.startsWith('Page URL')
+          ? t({ bn: 'পাতার URL পুরো লিংক হতে হবে, https:// দিয়ে শুরু।', en: msg })
+          : msg.startsWith('Image URL')
+            ? t({ bn: 'ছবির URL পুরো লিংক হতে হবে, https:// দিয়ে শুরু।', en: msg })
+            : msg;
+      return { text: '', error };
     }
-  }, [title, description, url, image, siteName, author, keywords]);
+  }, [title, description, url, image, siteName, author, keywords, t]);
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="মেটা ট্যাগ জেনারেটর" titleEn="Meta Tag Generator" descBn="ওয়েবসাইটের মেটা ট্যাগ ও Open Graph প্রিভিউ বানান।" descEn="Generate meta tags and an Open Graph preview for a website." chipBn="আপনার দেওয়া তথ্য সাজানো হয় — কিছু যাচাই করা হয় না" chipEn="Your input is arranged — nothing is verified" />

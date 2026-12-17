@@ -34,7 +34,6 @@ const KNOWN_BOTS: Array<[RegExp, string]> = [
   [/linkedinbot/i, 'LinkedInBot'],
   [/slackbot/i, 'Slackbot'],
   [/telegrambot/i, 'TelegramBot'],
-  [/whatsapp/i, 'WhatsApp'],
   [/applebot/i, 'Applebot'],
   [/ia_archiver|alexa/i, 'Alexa Crawler'],
   [/mj12bot/i, 'MJ12bot'],
@@ -50,10 +49,13 @@ function firstMatch(ua: string, pattern: RegExp): string | null {
 }
 
 function parseBot(ua: string): string | null {
+  // Bare "WhatsApp/2.x" is the link-preview fetcher; a Mozilla UA
+  // ending in WhatsApp/x is the in-app browser of a real person.
+  if (/whatsapp\//i.test(ua) && !/mozilla/i.test(ua)) return 'WhatsApp';
   for (const [pattern, name] of KNOWN_BOTS) {
     if (pattern.test(ua)) return name;
   }
-  if (/bot|crawler|spider|slurp/i.test(ua)) return 'Bot';
+  if (/\b(?:bot|crawler|spider|slurp)\b|(?:bot|crawler|spider)[\/ ]/i.test(ua)) return 'Bot';
   return null;
 }
 
@@ -85,8 +87,12 @@ function parseOs(ua: string): { os: string; osVersion: string } {
 }
 
 function parseBrowser(ua: string): { browser: string; browserVersion: string; engine: string } {
-  const edge = firstMatch(ua, /Edg(?:e|A|iOS)?\/([0-9.]+)/i);
+  const edgeIos = firstMatch(ua, /EdgiOS\/([0-9.]+)/i);
+  if (edgeIos) return { browser: 'Edge', browserVersion: edgeIos, engine: 'WebKit' };
+  const edge = firstMatch(ua, /Edg(?:e|A)?\/([0-9.]+)/i);
   if (edge) return { browser: 'Edge', browserVersion: edge, engine: 'Blink' };
+  const operaIos = firstMatch(ua, /OPiOS\/([0-9.]+)/i);
+  if (operaIos) return { browser: 'Opera', browserVersion: operaIos, engine: 'WebKit' };
   const opera = firstMatch(ua, /OPR\/([0-9.]+)/i) ?? firstMatch(ua, /Opera\/([0-9.]+)/i);
   if (opera) {
     return { browser: 'Opera', browserVersion: opera, engine: /OPR\//i.test(ua) ? 'Blink' : 'Presto' };

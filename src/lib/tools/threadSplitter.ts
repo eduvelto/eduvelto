@@ -62,11 +62,43 @@ export function xWeightedLength(text: string): number {
   return length;
 }
 
+interface SegmenterLike {
+  segment(text: string): Iterable<{ segment: string }>;
+}
+const SegmenterCtor = (
+  Intl as unknown as { Segmenter?: new (locale: undefined, opts: { granularity: string }) => SegmenterLike }
+).Segmenter;
+const graphemes = (text: string): string[] =>
+  SegmenterCtor
+    ? [...new SegmenterCtor(undefined, { granularity: 'grapheme' }).segment(text)].map((g) => g.segment)
+    : [...text];
+
+/** X weights CJK/fullwidth ranges as 2, most other code points as 1. */
+function xCodePointWeight(code: number): number {
+  return (code >= 0x1100 && code <= 0x11ff) ||
+    (code >= 0x2e80 && code <= 0xa4cf && code !== 0x303f) ||
+    (code >= 0xac00 && code <= 0xd7a3) ||
+    (code >= 0xf900 && code <= 0xfaff) ||
+    (code >= 0xfe10 && code <= 0xfe19) ||
+    (code >= 0xfe30 && code <= 0xfe6f) ||
+    (code >= 0xff00 && code <= 0xff60) ||
+    (code >= 0xffe0 && code <= 0xffe6) ||
+    (code >= 0x20000 && code <= 0x2fffd) ||
+    (code >= 0x30000 && code <= 0x3fffd)
+    ? 2
+    : 1;
+}
+
 function xLengthNoUrls(text: string): number {
   let length = 0;
-  for (const ch of text) {
-    length += EMOJI_RE.test(ch) ? 2 : 1;
-    EMOJI_RE.lastIndex = 0;
+  for (const cluster of graphemes(text)) {
+    // A whole emoji sequence (ZWJ family, flag, skin tone) counts 2.
+    if (EMOJI_RE.test(cluster)) {
+      length += 2;
+      EMOJI_RE.lastIndex = 0;
+      continue;
+    }
+    for (const ch of cluster) length += xCodePointWeight(ch.codePointAt(0) ?? 0);
   }
   return length;
 }
@@ -74,6 +106,9 @@ function xLengthNoUrls(text: string): number {
 /** Length of a post the way the chosen platform counts it. */
 export function platformLength(text: string, platform: ThreadPlatform): number {
   if (platform === 'x') return xWeightedLength(text);
+  // Bluesky's limit is in grapheme clusters: a Bangla conjunct or a
+  // ZWJ emoji family is one character there, not many code points.
+  if (platform === 'bluesky') return graphemes(text).length;
   return [...text].length;
 }
 
@@ -105,10 +140,13 @@ interface Chunk {
 
 /** Split one paragraph into sentence chunks, keeping trailing space. */
 function sentenceChunks(paragraph: string, paragraphStart: boolean): Chunk[] {
-  const matches = paragraph.match(/[^.!?।…]+[.!?।…]+["'”’)\]]*\s*|[^.!?।…]+/g);
+  // Protect decimal points (3.5 / ৩.৫) so a number is never split
+  // into two "sentences" that can land in different posts.
+  const guarded = paragraph.replace(/([0-9০-৯])\.(?=[0-9০-৯])/g, '$1\uE000');
+  const matches = guarded.match(/[^.!?।…]+[.!?।…]+["'”’)\]]*\s*|[^.!?।…]+/g);
   if (!matches) return [];
-  return matches.map((text, i) => ({
-    text,
+  return matches.map((raw, i) => ({
+    text: raw.replace(/\uE000/g, '.'),
     paragraphStart: paragraphStart && i === 0,
   }));
 }
@@ -117,7 +155,7 @@ function sentenceChunks(paragraph: string, paragraphStart: boolean): Chunk[] {
 function cutWord(word: string, limit: number, platform: ThreadPlatform): string[] {
   const pieces: string[] = [];
   let piece = '';
-  for (const ch of word) {
+  for (const ch of graphemes(word)) {
     const next = piece + ch;
     if (platformLength(next, platform) > limit && piece.length > 0) {
       pieces.push(piece);

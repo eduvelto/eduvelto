@@ -2945,7 +2945,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `স্টাইলিশ লেখা দেখুন।`,
         `কপি বোতামে চাপ দিয়ে নিন।`,
       ],
-      formula: `নিয়ম: স্টাইলিশ অক্ষর ইউনিকোডের বিশেষ অক্ষর — আসল অক্ষর নয়। কিছু ডিভাইস বা স্ক্রিন রিডারে সেগুলো ঠিকমতো দেখায় না। বাংলা লেখায় স্টাইল বদলায় না।`,
+      formula: `নিয়ম: স্টাইলিশ অক্ষর ইউনিকোডের বিশেষ অক্ষর — আসল অক্ষর নয়। কিছু ডিভাইস বা স্ক্রিন রিডারে সেগুলো ঠিকমতো দেখায় না। বাংলা লেখায় স্টাইল বদলায় না। italic h (ℎ) আর double-struck ℂ ℍ ℕ ℙ ℚ ℝ ℤ-এর আসল রূপ আসে, ইমোজির পরের অক্ষরেও script রূপ ঠিক থাকে।`,
       example: `উদাহরণ: "Hello" মোটা স্টাইলে হয় "𝐇𝐞𝐥𝐥𝐨"। এই লেখা কপি করে ফেসবুক পোস্টে বসানো যায়।`,
       faq: [
         { q: `সব জায়গায় কি স্টাইলিশ লেখা দেখাবে?`, a: `বেশিরভাগ জায়গায় দেখাবে, তবে কিছু পুরোনো ডিভাইসে বাক্স দেখাতে পারে।` },
@@ -2963,7 +2963,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the stylish text.`,
         `Tap the copy button to take it.`,
       ],
-      formula: `Rule: stylish letters are special Unicode characters — not the real letters. Some devices or screen readers may not show them correctly. Bangla text does not change style.`,
+      formula: `Rule: stylish letters are special Unicode characters — not the real letters. Some devices or screen readers may not show them correctly. Bangla text does not change style. Italic h (ℎ) and double-struck ℂ ℍ ℕ ℙ ℚ ℝ ℤ use their real Letterlike forms, and script letters stay correct after an emoji.`,
       example: `Example: "Hello" in bold style becomes "𝐇𝐞𝐥𝐥𝐨". That text can be copied into a Facebook post.`,
       faq: [
         { q: `Will stylish text show everywhere?`, a: `In most places, yes — but some old devices may show boxes instead.` },
@@ -3240,7 +3240,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ওয়েবসাইটের লিংক ও ছবির লিংক লিখুন।`,
         `মেটা ট্যাগগুলো কপি করে ওয়েবসাইটের HTML-এ বসান।`,
       ],
-      formula: `নিয়ম: শিরোনাম ৬০ অক্ষরের মধ্যে, বিবরণ ১৫০–১৬০ অক্ষরের মধ্যে রাখা ভালো। Open Graph ট্যাগ ফেসবুক ও হোয়াটসঅ্যাপে শেয়ার করার সময় শিরোনাম, বিবরণ ও ছবি দেখায়।`,
+      formula: `নিয়ম: শিরোনাম ৬০ অক্ষরের মধ্যে, বিবরণ ১৫০–১৬০ অক্ষরের মধ্যে রাখা ভালো। Open Graph ট্যাগ ফেসবুক ও হোয়াটসঅ্যাপে শেয়ার করার সময় শিরোনাম, বিবরণ ও ছবি দেখায়। URL-এ পাসওয়ার্ড থাকলে তা ট্যাগে যায় না, লিংক স্বাভাবিক রূপে সাজে, আর শিরোনাম-বিবরণের নতুন লাইন এক লাইনে মিলিয়ে যায়।`,
       example: `উদাহরণ: শিরোনাম "Eduvelto — Free Learning Platform", বিবরণ "বাংলাদেশের ছাত্রদের জন্য বিনামূল্যে শিক্ষা, টুল ও পরীক্ষা।" — এই ট্যাগগুলো HTML-এর <head>-এ বসে।`,
       faq: [
         { q: `মেটা ট্যাগ কী?`, a: `ওয়েবসাইটের HTML-এর লুকানো তথ্য — সার্চ ইঞ্জিন ও সোশ্যাল মিডিয়াকে শিরোনাম, বিবরণ ও ছবি জানায়।` },
@@ -3257,7 +3257,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Type the website link and image link.`,
         `Copy the meta tags into the website's HTML.`,
       ],
-      formula: `Rule: keep the title under 60 characters and the description at 150–160 characters. Open Graph tags show the title, description and image when the link is shared on Facebook or WhatsApp.`,
+      formula: `Rule: keep the title under 60 characters and the description at 150–160 characters. Open Graph tags show the title, description and image when the link is shared on Facebook or WhatsApp. Embedded URL credentials are stripped from the tags, links are normalised, and newlines in the title or description are collapsed to one line.`,
       example: `Example: title "Eduvelto — Free Learning Platform", description "Free education, tools and exams for students in Bangladesh." — these tags go in the HTML <head>.`,
       faq: [
         { q: `What is a meta tag?`, a: `Hidden information in a website's HTML — it tells search engines and social media the title, description and image.` },
@@ -16984,7 +16984,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফাইল বা ফোল্ডারের নাম লিখুন, যাতে কমান্ডটি তৈরি হয়।`,
         `তৈরি কমান্ডটি কপি করুন, যেমন chmod 755 filename।`,
       ],
-      formula: `নিয়ম: প্রতিটি শ্রেণির এক অঙ্ক — পড়া ৪, লেখা ২, চালানো ১, যোগ করে পাওয়া যায়। তাই ৭ মানে তিনটিই, ৬ মানে পড়া ও লেখা, ৫ মানে পড়া ও চালানো।`,
+      formula: `নিয়ম: প্রতিটি শ্রেণির এক অঙ্ক — পড়া ৪, লেখা ২, চালানো ১, যোগ করে পাওয়া যায়। তাই ৭ মানে তিনটিই, ৬ মানে পড়া ও লেখা, ৫ মানে পড়া ও চালানো। বাংলা অঙ্কে (৭৫৫) বা 0o755 আকারে লিখলেও চলবে, আর নাম ড্যাশ দিয়ে শুরু হলে কমান্ডে -- বসে যাতে নামটি অপশন না হয়।`,
       example: `উদাহরণ: 755 লিখলে rwx রূপ আসবে rwxr-xr-x — মালিক পড়তে, লিখতে ও চালাতে পারে (৪+২+১=৭), আর গ্রুপ ও অন্যরা শুধু পড়তে ও চালাতে পারে (৪+১=৫)। ফোল্ডার আর স্ক্রিপ্টের জন্য এটি সাধারণ সেটিং।`,
       faq: [
         { q: `644 মানে কী?`, a: `মালিক পড়তে ও লিখতে পারে, বাকিরা শুধু পড়তে পারে — ফাইলের সাধারণ সেটিং, শুরুতে এটিই থাকে।` },
@@ -17002,7 +17002,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Type the file or folder name so the command is ready.`,
         `Copy the finished command, such as chmod 755 filename.`,
       ],
-      formula: `Rule: each class gets one digit — read is 4, write is 2 and execute is 1, added together. So 7 is all three, 6 is read and write, and 5 is read and execute.`,
+      formula: `Rule: each class gets one digit — read is 4, write is 2 and execute is 1, added together. So 7 is all three, 6 is read and write, and 5 is read and execute. Bangla digits (৭৫৫) and the 0o755 form are accepted, and a name starting with a dash gets a -- separator so it cannot be read as an option.`,
       example: `Example: 755 gives rwxr-xr-x — the owner can read, write and execute (4+2+1=7); group and others can only read and execute (4+1=5), the usual folder and script setting.`,
       faq: [
         { q: `What does 644 mean?`, a: `The owner can read and write and everyone else only read — the usual file setting, shown at the start.` },
@@ -17022,7 +17022,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ব্রাউজার, সংস্করণ, ইঞ্জিন, অপারেটিং সিস্টেম ও ডিভাইসের ধরন দেখুন।`,
         `দরকার হলে ইঞ্জিন, সিস্টেমের সংস্করণ বা মূল লেখা লুকিয়ে রাখুন।`,
       ],
-      formula: `নিয়ম: লেখার ভেতরের পরিচিত চিহ্ন খোঁজা হয় — যেমন Chrome/120 থাকলে ব্রাউজার Chrome, Mobile থাকলে ডিভাইস মোবাইল। নিজের নাম বলা ক্রলারকে বট হিসেবে চিহ্নিত করা হয়।`,
+      formula: `নিয়ম: লেখার ভেতরের পরিচিত চিহ্ন খোঁজা হয় — যেমন Chrome/120 থাকলে ব্রাউজার Chrome, Mobile থাকলে ডিভাইস মোবাইল। নিজের নাম বলা ক্রলারকে বট হিসেবে চিহ্নিত করা হয়। WhatsApp-এর ভেতরের ব্রাউজারকে বট বলা হয় না, আর iOS-এর Edge ও Opera-র ইঞ্জিন WebKit হিসেবে দেখায়।`,
       example: `উদাহরণ: Windows-এর Chrome 120-এর লেখা দিলে ফলাফল হবে ব্রাউজার Chrome 120.0.0.0, ইঞ্জিন Blink, অপারেটিং সিস্টেম Windows 10 / 11, ডিভাইস ডেস্কটপ। লেখায় Safari-র নাম থাকলেও আসল ব্রাউজার Chrome-ই ধরা হয়।`,
       faq: [
         { q: `Windows 10 আর 11 আলাদা করা যায় কি?`, a: `না — দুটোতেই লেখায় Windows NT 10.0 থাকে, তাই ফলাফলে "10 / 11" দেখায়।` },
@@ -17040,7 +17040,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `See the browser, version, engine, operating system and device type.`,
         `Hide the engine, system version or raw string if you do not need them.`,
       ],
-      formula: `Rule: known markers inside the string are matched — Chrome/120 means the Chrome browser, and Mobile means a mobile device. Crawlers that name themselves are flagged as bots.`,
+      formula: `Rule: known markers inside the string are matched — Chrome/120 means the Chrome browser, and Mobile means a mobile device. Crawlers that name themselves are flagged as bots. The WhatsApp in-app browser is not flagged as a bot, and Edge and Opera on iOS report the WebKit engine.`,
       example: `Example: a Chrome 120 string from Windows gives browser Chrome 120.0.0.0, engine Blink, operating system Windows 10 / 11, and device type desktop. Even though the string also mentions Safari, the real browser is read as Chrome.`,
       faq: [
         { q: `Can Windows 10 and 11 be told apart?`, a: `No — both send Windows NT 10.0 in the string, so the result shows "10 / 11".` },
@@ -17136,7 +17136,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তৈরির বোতাম চাপুন।`,
         `ফাইলটি কপি করুন, বা .gitignore নামেই ডাউনলোড করে প্রজেক্টের মূলে রাখুন।`,
       ],
-      formula: `নিয়ম: সেটগুলো নির্দিষ্ট ক্রমে আসে, টিক দেওয়ার ক্রমে নয়। একই প্যাটার্ন দুটি সেটে থাকলে প্রথমবারই থাকে, দ্বিতীয়বার বাদ যায়।`,
+      formula: `নিয়ম: সেটগুলো নির্দিষ্ট ক্রমে আসে, টিক দেওয়ার ক্রমে নয়। একই প্যাটার্ন দুটি সেটে থাকলে প্রথমবারই থাকে, দ্বিতীয়বার বাদ যায়। নিজের নিয়মে #নাম.txt জাতীয় ফাইলের নাম লিখলে তা মন্তব্য না হয়ে \# দিয়ে সুরক্ষিত হয়, ! দিয়ে ফেরানোর পর আবার বাদ দেওয়ার নিয়ম হারায় না, আর ফাইলটি নতুন লাইনে শেষ হয়।`,
       example: `উদাহরণ: Node.js আর VS Code টিক দিলে ফাইলে "# Node.js" শিরোনামের নিচে /node_modules, /dist ও .env আসবে, তারপর "# VS Code" শিরোনামের নিচে এডিটরের সেটিংসের প্যাটার্ন আসবে। .env.example অবশ্য বাদ যাবে না, কারণ সেটি ব্যতিক্রম হিসেবে লেখা আছে।`,
       faq: [
         { q: `আগে থেকে commit করা ফাইল কি বাদ যাবে?`, a: `না — .gitignore শুধু নতুন ফাইল আটকায়। আগে commit করা ফাইল git rm --cached দিয়ে সরাতে হয়।` },
@@ -17154,7 +17154,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press the generate button.`,
         `Copy the file, or download it as .gitignore and put it in the project root.`,
       ],
-      formula: `Rule: sets appear in a fixed order, not tick order. When the same pattern is in two sets, only the first copy is kept and the repeat is dropped.`,
+      formula: `Rule: sets appear in a fixed order, not tick order. When the same pattern is in two sets, only the first copy is kept and the repeat is dropped. A custom literal filename like #notes.txt is escaped to \#notes.txt instead of becoming a comment, a re-ignore after a ! negation is kept, and the file ends with a newline.`,
       example: `Example: ticking Node.js and VS Code gives /node_modules, /dist and .env under a "# Node.js" heading, then editor settings patterns under "# VS Code". The .env.example file is not ignored, because it is written as an exception.`,
       faq: [
         { q: `Will already-committed files be ignored?`, a: `No — .gitignore only stops new files. Remove committed ones with git rm --cached.` },
@@ -17782,7 +17782,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `অ্যালাইনমেন্ট বাছুন — স্বয়ংক্রিয়, বামে, মাঝখানে বা ডানে; চাইলে প্যাডিং বন্ধ করুন।`,
         `মার্কডাউন তৈরি করে কপি করুন বা table.md ফাইলটি ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: স্বয়ংক্রিয় অ্যালাইনমেন্টে সংখ্যার কলাম ডানে ও লেখার কলাম বামে সাজানো হয়। ঘরের ভেতরের পাইপ চিহ্ন এস্কেপ করা হয় এবং লাইন ভাঙা br ট্যাগ হয়ে যায়। হেডার না থাকলে কলামের নাম হয় Column 1, Column 2 ইত্যাদি।`,
+      formula: `নিয়ম: স্বয়ংক্রিয় অ্যালাইনমেন্টে সংখ্যার কলাম ডানে ও লেখার কলাম বামে সাজানো হয়। ঘরের ভেতরের পাইপ চিহ্ন এস্কেপ করা হয় এবং লাইন ভাঙা br ট্যাগ হয়ে যায়। হেডার না থাকলে কলামের নাম হয় Column 1, Column 2 ইত্যাদি। হেডারের চেয়ে বেশি কলামের সারি থাকলেও টেবিল পূর্ণ হয়, সেলের HTML চিহ্ন নিরাপদভাবে এস্কেপ হয়, আর বাংলা অঙ্কের সংখ্যার কলাম ডানদিকে সাজে।`,
       example: `উদাহরণ: হেডার name,score এবং সারি Ana,85 ও Ben,100 থাকলে স্বয়ংক্রিয় মোডে name বামে ও score ডানে সাজানো হয়। বিভাজক সারিতে score-এর নিচে ড্যাশের শেষে কোলন থাকে, যা ডান অ্যালাইনমেন্ট বোঝায়।`,
       faq: [
         { q: `স্প্রেডশিট থেকে কপি করা ঘর চলবে?`, a: `হ্যাঁ, ট্যাব দিয়ে আলাদা করা ঘরও ধরা হয়, তাই Excel বা Sheets থেকে কপি করে বসানো যায়।` },
@@ -17800,7 +17800,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose alignment — automatic, left, centre or right — and turn padding off if you prefer.`,
         `Generate the Markdown, then copy it or download the table.md file.`,
       ],
-      formula: `Rule: with automatic alignment, number columns are right-aligned and text columns left-aligned. A pipe inside a cell is escaped, and line breaks become a br tag. Without a header, columns are titled Column 1, Column 2 and so on.`,
+      formula: `Rule: with automatic alignment, number columns are right-aligned and text columns left-aligned. A pipe inside a cell is escaped, and line breaks become a br tag. Without a header, columns are titled Column 1, Column 2 and so on. Rows wider than the header still produce a full table, HTML in a cell is escaped, and Bangla-digit number columns right-align.`,
       example: `Example: with headers name,score and rows Ana,85 and Ben,100, automatic mode left-aligns name and right-aligns score. In the separator row, the dashes under score end with a colon, which marks right alignment.`,
       faq: [
         { q: `Do cells copied from a spreadsheet work?`, a: `Yes, tab-separated cells are detected, so you can copy from Excel or Sheets and paste.` },
@@ -19230,7 +19230,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তথ্য কোন সেবা থেকে এলো তা নিচের লেখায় দেখুন।`,
         `ভিপিএন চালু থাকলে বন্ধ করে আবার খুললে আসল সংযোগের আইপি দেখাবে।`,
       ],
-      formula: `নিয়ম: আইপি ঠিকানা দেয় আপনার ইন্টারনেট সংযোগদাতা, আর শহর-দেশ অনুমান হয় সেই ঠিকানার নথি থেকে। ভিপিএন বা প্রক্সি ব্যবহার করলে সেই সেবার আইপি ও অবস্থানই দেখাবে, আপনার নিজের নয়।`,
+      formula: `নিয়ম: আইপি ঠিকানা দেয় আপনার ইন্টারনেট সংযোগদাতা, আর শহর-দেশ অনুমান হয় সেই ঠিকানার নথি থেকে। ভিপিএন বা প্রক্সি ব্যবহার করলে সেই সেবার আইপি ও অবস্থানই দেখাবে, আপনার নিজের নয়। উত্তরটি আসল IPv4 বা IPv6 ঠিকানা না হলে তা দেখানো হয় না — বরং বিকল্প উপায় চেষ্টা হয়।`,
       example: `উদাহরণ: বাড়ির সংযোগে পৃষ্ঠা খুললে আপনার সংযোগদাতার দেওয়া আইপি ও কাছাকাছি শহরের নাম আসতে পারে, কিন্তু পাশের বাসার ঠিকানা নয়। অবস্থান না পাওয়া গেলে শুধু আইপি দেখিয়ে তা জানিয়ে দেওয়া হয়।`,
       faq: [
         { q: `অবস্থান ভুল দেখায় কেন?`, a: `অবস্থান আইপির নথি থেকে অনুমান করা, যা সংযোগদাতার শহর হতে পারে।` },
@@ -19248,7 +19248,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the note below for which service supplied the details.`,
         `With a VPN on, turn it off and reopen to see your own connection.`,
       ],
-      formula: `Rule: your provider assigns the IP; city and country are estimated from its records. With a VPN or proxy, that service's IP and location show instead.`,
+      formula: `Rule: your provider assigns the IP; city and country are estimated from its records. With a VPN or proxy, that service's IP and location show instead. A reply that is not a real IPv4 or IPv6 address is never shown as your IP; the fallback is tried instead.`,
       example: `Example: a home connection may show your provider's IP and a nearby city, never your street address. If location cannot be fetched, only the IP shows, and the page says so.`,
       faq: [
         { q: `Why is the location wrong?`, a: `It is estimated from IP records, which may point to your provider's city.` },
@@ -20180,7 +20180,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `নম্বর দেওয়ার ধরন বাছুন — শুরুতে, শেষে, বন্ধনীসহ বা নম্বর ছাড়া।`,
         `থ্রেডে ভাগ করুন চাপুন; প্রতিটি পোস্ট আলাদা করে কপি করুন বা পুরোটা ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: সীমা X-এ ২৮০, Threads ও Mastodon-এ ৫০০, Bluesky-তে ৩০০ অক্ষর। নম্বরের লেবেলও গোনা হয়। X-এর হিসাবে প্রতিটি লিংক ২৩ অক্ষর ও প্রতিটি ইমোজি ২ অক্ষর ধরা হয়।`,
+      formula: `নিয়ম: সীমা X-এ ২৮০, Threads ও Mastodon-এ ৫০০, Bluesky-তে ৩০০ অক্ষর। নম্বরের লেবেলও গোনা হয়। X-এর হিসাবে প্রতিটি লিংক ২৩ অক্ষর ও প্রতিটি ইমোজি ২ অক্ষর ধরা হয়। Bluesky-তে যুক্তাক্ষর ও ইমোজি পরিবার এক অক্ষর ধরা হয়, X-এ চীনা/জাপানি অক্ষর ২ ধরা হয়, আর 3.5-এর মতো দশমিক সংখ্যা দুই পোস্টে ভাঙে না।`,
       example: `উদাহরণ: X-এর জন্য চারটি বাক্য, প্রতিটি ১৩৫ অক্ষরের, হলে দুটি করে বাক্য এক পোস্টে ধরে। লেবেলসহ প্রতিটি পোস্ট হয় ২৭৫ অক্ষরের, তাই মোট পোস্ট হয় ২টি, ১/২ ও ২/২ নম্বরসহ।`,
       faq: [
         { q: `একটি বাক্যই সীমার চেয়ে লম্বা হলে?`, a: `তখন বাক্যটি শব্দের মাঝে ভাগ হয়; শব্দই পোস্টের চেয়ে লম্বা হলে শব্দ কাটা হয়।` },
@@ -20198,7 +20198,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Pick the numbering style: at the start, at the end, in brackets, or none.`,
         `Press Split into a thread; copy each post, or download the whole thread.`,
       ],
-      formula: `Rule: the limit is 280 characters on X, 500 on Threads and Mastodon, and 300 on Bluesky. The number label is counted too. In X counting, every link counts as 23 characters and every emoji as 2.`,
+      formula: `Rule: the limit is 280 characters on X, 500 on Threads and Mastodon, and 300 on Bluesky. The number label is counted too. In X counting, every link counts as 23 characters and every emoji as 2. Bluesky counting treats a conjunct or emoji family as one character, X counting weights CJK characters as 2, and a decimal like 3.5 is never split across posts.`,
       example: `Example: for X, four sentences of 135 characters each fit two to a post. With the label, each post is 275 characters, so the thread has 2 posts, numbered 1/2 and 2/2.`,
       faq: [
         { q: `What if one sentence is longer than the limit?`, a: `It is split between words; only a word longer than a whole post is cut.` },
