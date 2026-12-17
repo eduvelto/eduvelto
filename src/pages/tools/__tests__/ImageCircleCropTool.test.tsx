@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('ImageCircleCropTool rendered HTML', () => {
   it('renders the form in Bangla with image input, shape select and crop button', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Circle Crop Image');
@@ -59,13 +59,13 @@ describe('ImageCircleCropTool rendered HTML', () => {
     expect(html).toContain('আকৃতি');
     expect(html).toContain('গোল (বৃত্ত)');
     expect(html).toContain('গোল কোণা');
-    expect(html).toContain('বর্গ (সাধারণ ক্রপ)');
+    expect(html).toContain('চারকোনা (সাধারণ ক্রপ)');
     expect(html).toContain('স্বচ্ছ PNG');
     expect(html).toContain('কেটে নিন');
   });
 
   it('empty state shows no sliders, preview canvas, download link or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('id="circle-crop-x"');
     expect(html).not.toContain('<canvas');
     expect(html).not.toContain('circle-crop.png');
@@ -81,7 +81,7 @@ describe('ImageCircleCropTool rendered HTML', () => {
     expect(html).toContain('Shape');
     expect(html).toContain('Circle');
     expect(html).toContain('Rounded corners');
-    expect(html).toContain('Square (plain crop)');
+    expect(html).toContain('Rectangle (plain crop)');
     expect(html).toContain('transparent PNG');
     expect(html).toContain('Crop it');
     expect(html).not.toContain('গোল করে ছবি কাটুন');

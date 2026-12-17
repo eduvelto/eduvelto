@@ -2,10 +2,10 @@
  * Image Circle Crop — pure logic + canvas engine (pi7 image-tools build, 5 Dec 2026).
  *
  * Crops a chosen region (fraction sliders, like ImageCropperTool) and
- * outputs it as a circle, with rounded corners, or as a plain square.
- * Circle / rounded outputs are transparent PNGs (the corners are cut
- * away, not painted over); square output can be JPG or PNG. All
- * processing is 100% in the browser; the file never leaves the device.
+ * outputs it as a circle, with rounded corners, or as a plain
+ * rectangle. Circle / rounded outputs are transparent PNGs (the
+ * corners are cut away, not painted over); rectangle output can be
+ * JPG or PNG.
  *
  * The DOM parts are injectable through `deps` (same pattern as
  * imageResizer) so the wiring stays testable in Node without a DOM.
@@ -119,6 +119,12 @@ export async function circleCropImage(
       throw new Error(`Corner radius must be 0 to 50 percent, got ${radiusPercent}`);
     }
   }
+  if (!Number.isFinite(quality) || quality <= 0 || quality > 1) {
+    throw new Error(`quality must be between 0 (exclusive) and 1, got ${quality}`);
+  }
+  if (options.format !== undefined && options.format !== 'image/jpeg' && options.format !== 'image/png') {
+    throw new Error(`Output format must be image/jpeg or image/png, got ${options.format}`);
+  }
   const format: 'image/jpeg' | 'image/png' =
     mode === 'square' ? (options.format ?? 'image/jpeg') : 'image/png';
 
@@ -159,6 +165,12 @@ export async function circleCropImage(
     ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, width, height);
     ctx.restore();
   } else {
+    if (format === 'image/jpeg') {
+      // JPEG has no transparency: white behind transparent pixels,
+      // not the black canvas export would otherwise produce.
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+    }
     ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, width, height);
   }
 

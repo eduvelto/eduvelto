@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('ImagePadNoCropTool rendered HTML', () => {
   it('renders the form in Bangla with image input, aspects, styles and zoom-out', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Pad Image (No Crop)');
@@ -70,7 +70,7 @@ describe('ImagePadNoCropTool rendered HTML', () => {
   });
 
   it('empty state shows no preview canvas, download link or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('<canvas');
     expect(html).not.toContain('padded.jpg');
     expect(html).not.toContain('role="status"');

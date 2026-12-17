@@ -6,7 +6,7 @@
 // with four layouts. Long titles wrap and shrink to fit, ending with
 // an ellipsis only if the title is very long. The text layout
 // (wrap + fit) is pure and unit-tested with an injected measure
-// function; the canvas drawing itself runs in the browser with the
+// function; the canvas drawing itself runs with the
 // device's standard system font. No external images — the card is
 // drawn, not downloaded. Download is a PNG for the og:image tag.
 
@@ -42,7 +42,16 @@ const ELLIPSIS = '…';
 function splitLongWord(word: string, maxWidth: number, measure: MeasureFn, fontSize: number): string[] {
   const pieces: string[] = [];
   let piece = '';
-  for (const ch of word) {
+  // Grapheme clusters, so a Bangla conjunct is never torn apart.
+  const Segmenter = (Intl as unknown as {
+    Segmenter?: new (locale: string, opts: { granularity: string }) => {
+      segment: (t: string) => Iterable<{ segment: string }>;
+    };
+  }).Segmenter;
+  const clusters = Segmenter
+    ? Array.from(new Segmenter('bn', { granularity: 'grapheme' }).segment(word), (seg) => seg.segment)
+    : Array.from(word);
+  for (const ch of clusters) {
     if (piece.length > 0 && measure(piece + ch, fontSize) > maxWidth) {
       pieces.push(piece);
       piece = ch;
@@ -67,6 +76,30 @@ export function wrapTextLines(
   fontSize: number,
   maxLines: number,
 ): string[] {
+  return wrapTextLinesDetailed(text, maxWidth, measure, fontSize, maxLines).lines;
+}
+
+/**
+ * wrapTextLines plus whether text was actually cut. fitTitle needs
+ * this: a title that naturally ends with "…" is not truncated, so
+ * looking for a trailing ellipsis gives the wrong answer.
+ */
+function wrapTextLinesDetailed(
+  text: string,
+  maxWidth: number,
+  measure: MeasureFn,
+  fontSize: number,
+  maxLines: number,
+): { lines: string[]; truncated: boolean } {
+  if (!Number.isFinite(maxWidth) || maxWidth <= 0) {
+    throw new Error(`maxWidth must be above 0, got ${maxWidth}`);
+  }
+  if (!Number.isFinite(fontSize) || fontSize <= 0) {
+    throw new Error(`fontSize must be above 0, got ${fontSize}`);
+  }
+  if (!Number.isInteger(maxLines) || maxLines < 1) {
+    throw new Error(`maxLines must be a whole number of 1 or more, got ${maxLines}`);
+  }
   const words = text.split(/\s+/).filter((w) => w.length > 0);
   const lines: string[] = [];
   let current = '';
@@ -83,14 +116,14 @@ export function wrapTextLines(
     }
   }
   if (current.length > 0) lines.push(current);
-  if (lines.length <= maxLines) return lines;
+  if (lines.length <= maxLines) return { lines, truncated: false };
   const kept = lines.slice(0, maxLines);
   let last = kept[maxLines - 1];
   while (last.length > 0 && measure(last + ELLIPSIS, fontSize) > maxWidth) {
     last = last.slice(0, -1);
   }
   kept[maxLines - 1] = last + ELLIPSIS;
-  return kept;
+  return { lines: kept, truncated: true };
 }
 
 /**
@@ -108,13 +141,17 @@ export function fitTitle(
 ): FittedTitle {
   const clean = title.replace(/\s+/g, ' ').trim();
   if (clean.length === 0) return { lines: [], fontSize: startSize, truncated: false };
+  if (!Number.isFinite(startSize) || !Number.isFinite(minSize) || minSize <= 0 || startSize < minSize) {
+    throw new Error(`Font sizes must satisfy startSize >= minSize > 0, got ${startSize}/${minSize}`);
+  }
   for (let size = startSize; size >= minSize; size -= 4) {
-    const lines = wrapTextLines(clean, maxWidth, measure, size, maxLines);
-    if (lines.length <= maxLines && !lines.some((l) => l.endsWith(ELLIPSIS))) {
-      return { lines, fontSize: size, truncated: false };
-    }
-    if (size === minSize) {
-      return { lines, fontSize: size, truncated: lines.some((l) => l.endsWith(ELLIPSIS)) };
+    const { lines, truncated } = wrapTextLinesDetailed(clean, maxWidth, measure, size, maxLines);
+    if (!truncated) return { lines, fontSize: size, truncated: false };
+    if (size === minSize || size - 4 < minSize) {
+      const atMin = size === minSize
+        ? { lines, truncated }
+        : wrapTextLinesDetailed(clean, maxWidth, measure, minSize, maxLines);
+      return { lines: atMin.lines, fontSize: minSize, truncated: atMin.truncated };
     }
   }
   return { lines: [], fontSize: minSize, truncated: false };
@@ -187,10 +224,13 @@ export function drawOgImage(canvas: HTMLCanvasElement, options: OgImageOptions):
 
   const sub = subtitle.trim();
   if (sub.length > 0) {
-    const subLines = wrapTextLines(sub, textWidth, (t, s) => {
+    // Keep the subtitle clear of the bottom band / site-name line.
+    const subLimit = layout === 'band' ? bandY - 8 : OG_HEIGHT - 110;
+    const room = Math.floor((subLimit - (y + 18)) / 46);
+    const subLines = room < 1 ? [] : wrapTextLines(sub, textWidth, (t, s) => {
       ctx.font = fontFor(s, 400);
       return ctx.measureText(t).width;
-    }, 36, 2);
+    }, 36, Math.min(2, room));
     ctx.font = fontFor(36, 400);
     ctx.fillStyle = textColor;
     for (const line of subLines) {
@@ -201,7 +241,12 @@ export function drawOgImage(canvas: HTMLCanvasElement, options: OgImageOptions):
 
   const site = siteName.trim();
   if (site.length > 0) {
-    ctx.font = fontFor(30, 700);
+    let siteSize = 30;
+    ctx.font = fontFor(siteSize, 700);
+    while (siteSize > 16 && ctx.measureText(site).width > textWidth) {
+      siteSize -= 2;
+      ctx.font = fontFor(siteSize, 700);
+    }
     if (layout === 'band') {
       // Site name sits on the accent band — use the background colour
       // so it stays readable on the accent.
@@ -212,4 +257,27 @@ export function drawOgImage(canvas: HTMLCanvasElement, options: OgImageOptions):
       ctx.fillText(site, textX, OG_HEIGHT - 96);
     }
   }
+}
+
+/**
+ * WCAG contrast ratio between two #rrggbb colours (1 = identical,
+ * 21 = black on white), or null when a colour is not #rrggbb. Pure.
+ * Hand-check: white on Eduvelto green #0a3d2c is above 7.
+ */
+export function ogContrastRatio(a: string, b: string): number | null {
+  const lum = (hex: string): number | null => {
+    const m = /^#([0-9a-fA-F]{6})$/.exec(hex.trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    const chan = (v: number) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * chan((n >> 16) & 255) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255);
+  };
+  const la = lum(a);
+  const lb = lum(b);
+  if (la === null || lb === null) return null;
+  const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
+  return (hi + 0.05) / (lo + 0.05);
 }

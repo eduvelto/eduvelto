@@ -42,7 +42,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('BlurBackgroundTool rendered HTML', () => {
   it('renders the form in Bangla with the honest NOT-AI copy', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('পেছন ঝাপসা করুন');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('বিষয়ের বাম দিক');
@@ -57,7 +57,7 @@ describe('BlurBackgroundTool rendered HTML', () => {
   });
 
   it('empty state shows no download link, preview or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('<img');

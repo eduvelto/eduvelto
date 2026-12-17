@@ -5,8 +5,7 @@
  * 4:5, 16:9, 9:16, 3:2) by adding padding around it — nothing is ever
  * cropped. Padding style: white, black, a blurred copy of the photo
  * itself, or a custom colour. Extra padding ("zoom out") grows the
- * canvas 0–50% around the photo. All processing is 100% in the
- * browser; the file never leaves the device.
+ * canvas 0–50% around the photo.
  *
  * The DOM parts are injectable through `deps` (same pattern as
  * imageResizer) so the wiring stays testable in Node without a DOM.
@@ -125,6 +124,12 @@ export async function padImage(
   if (style !== 'white' && style !== 'black' && style !== 'blur' && style !== 'custom') {
     throw new Error(`Unknown pad style "${style}"`);
   }
+  if (format !== 'image/jpeg' && format !== 'image/png') {
+    throw new Error(`Output format must be image/jpeg or image/png, got ${format}`);
+  }
+  if (style === 'custom' && !/^#[0-9a-fA-F]{6}$/.test(customColor)) {
+    throw new Error(`Custom padding colour must be a #rrggbb colour, got ${customColor}`);
+  }
   if (!Number.isFinite(quality) || quality <= 0 || quality > 1) {
     throw new Error(`quality must be between 0 (exclusive) and 1, got ${quality}`);
   }
@@ -149,9 +154,21 @@ export async function padImage(
     const coverScale = Math.max(layout.canvasWidth / img.naturalWidth, layout.canvasHeight / img.naturalHeight);
     const bw = img.naturalWidth * coverScale;
     const bh = img.naturalHeight * coverScale;
+    if (format === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, layout.canvasWidth, layout.canvasHeight);
+    }
     ctx.save();
     ctx.filter = 'blur(24px)';
-    ctx.drawImage(img, (layout.canvasWidth - bw) / 2, (layout.canvasHeight - bh) / 2, bw, bh);
+    // Expanded by the blur radius so the edges do not fade to
+    // transparent (a black fringe in JPEG).
+    ctx.drawImage(
+      img,
+      (layout.canvasWidth - bw) / 2 - 24,
+      (layout.canvasHeight - bh) / 2 - 24,
+      bw + 48,
+      bh + 48,
+    );
     ctx.restore();
     ctx.filter = 'none';
   } else {

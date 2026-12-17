@@ -35,6 +35,8 @@ function fakeDeps(
   const canvasSize = { width: 0, height: 0 };
   const fakeImg = { naturalWidth: imageWidth, naturalHeight: imageHeight } as unknown as HTMLImageElement;
   const fullCtx = {
+    fillStyle: '',
+    fillRect: () => ctx.calls.push('fillRect'),
     save: () => ctx.calls.push('save'),
     restore: () => ctx.calls.push('restore'),
     beginPath: () => ctx.calls.push('beginPath'),

@@ -1,6 +1,9 @@
 // Eduvelto — Photo Collage Maker tool UI (pi7 image-tools build, 5 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1). 2–6 photos are
-// composed on a canvas in the browser — nothing is uploaded.
+// composed on a canvas. Depth-8: append/remove/reorder-free list,
+// drag/drop + paste, empty-MIME + HEIC intake, Bangla-digit gap,
+// layout/count error named honestly, stale-result invalidation, and
+// cover-crop drawing that cannot spill into neighbouring cells.
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
@@ -8,7 +11,12 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
 import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
 import { canvasToBlob, formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
-import { computeCollageLayout, type CollageLayoutName } from '../../lib/tools/photoCollage';
+import { COLLAGE_LAYOUTS, computeCollageLayout, coverCropRect, type CollageLayoutName } from '../../lib/tools/photoCollage';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 const LAYOUTS: { name: CollageLayoutName; bn: string; en: string; w: number; h: number }[] = [
   { name: 'grid2x2', bn: 'গ্রিড ২×২', en: 'Grid 2×2', w: 1000, h: 1000 },
@@ -19,12 +27,10 @@ const LAYOUTS: { name: CollageLayoutName; bn: string; en: string; w: number; h: 
   { name: 'bigPlus2', bn: '১ বড় + ২ ছোট', en: '1 big + 2 small', w: 1200, h: 800 },
 ];
 
-/** Draw an image cover-fitting a rect (centre-cropped, no stretch). */
+/** Draw an image cover-fitting a rect (centre-cropped source, no spill). */
 function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number): void {
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * scale;
-  const dh = img.naturalHeight * scale;
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  const src = coverCropRect(img.naturalWidth, img.naturalHeight, w, h);
+  ctx.drawImage(img, src.x, src.y, src.w, src.h, x, y, w, h);
 }
 
 export function PhotoCollageTool() {
@@ -35,41 +41,45 @@ export function PhotoCollageTool() {
   const [bg, setBg] = useState('#ffffff');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError | 'need-two' | 'bad-gap' | 'bad-count' | 'too-many'>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number } | null>(null);
+  const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number; format: 'image/jpeg' | 'image/png' } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
-  function handleFiles(list: FileList | null): void {
-    setResultUrl(null);
+  function invalidate(): void {
+    setResultUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
     setResultInfo(null);
-    setError(null);
-    if (!list) {
-      setFiles([]);
-      return;
-    }
-    const next = Array.from(list).slice(0, 6);
-    if (next.some((f) => !f.type.startsWith('image/'))) {
-      setFiles([]);
-      setError('not-image');
-      return;
-    }
-    if (next.some((f) => isOverLimit(f))) {
-      setFiles([]);
-      setError('too-big');
-      return;
-    }
-    setFiles(next);
   }
+
+  function handleFiles(picked: File[]): void {
+    if (picked.length === 0) return;
+    invalidate();
+    setError(null);
+    if (picked.some((f) => isHeicLike(f))) { setError('heic'); return; }
+    if (picked.some((f) => !isAcceptedImage(f))) { setError('not-image'); return; }
+    if (picked.some((f) => isOverLimit(f))) { setError('too-big'); return; }
+    if (files.length + picked.length > 6) { setError('too-many'); return; }
+    setFiles((prev) => [...prev, ...picked]);
+  }
+
+  usePasteFiles(handleFiles);
 
   async function handleMake(): Promise<void> {
     if (files.length < 2) {
       setError('need-two');
       return;
     }
-    const gapPx = Number(gap);
-    if (!Number.isFinite(gapPx) || gapPx < 0 || gapPx > 100) {
+    const gapPx = parseLocalizedNumber(gap);
+    if (gapPx === null || gapPx < 0 || gapPx > 100) {
       setError('bad-gap');
+      return;
+    }
+    const countSpec = COLLAGE_LAYOUTS[layout];
+    if (files.length < countSpec.min || files.length > countSpec.max) {
+      setError('bad-count');
       return;
     }
     const spec = LAYOUTS.find((l) => l.name === layout) ?? LAYOUTS[0];
@@ -92,7 +102,7 @@ export function PhotoCollageTool() {
         if (r) drawCover(ctx, img, r.x, r.y, r.width, r.height);
       });
       const blob = await canvasToBlob(canvas, format, 0.92);
-      setResultInfo({ width: spec.w, height: spec.h, size: blob.size });
+      setResultInfo({ width: spec.w, height: spec.h, size: blob.size, format });
       setResultUrl(URL.createObjectURL(blob));
     } catch {
       setError('failed');
@@ -112,14 +122,29 @@ export function PhotoCollageTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="collage-files">{t({ bn: 'ছবিগুলো (২–৬টি)', en: 'Photos (2–6)' })}</label>
-          <input id="collage-files" style={inputStyle} type="file" accept="image/*" multiple onChange={(e) => handleFiles(e.target.files)} />
+          <DropArea multiple onFiles={handleFiles}>
+            <input id="collage-files" style={inputStyle} type="file" accept="image/*" multiple onChange={(e) => { handleFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
+          </DropArea>
           {files.length > 0 ? (
-            <p style={noteStyle}>{t({ bn: `${files.length}টি ছবি বাছা হয়েছে`, en: `${files.length} photo(s) selected` })}</p>
+            <>
+              <p style={noteStyle}>{t({ bn: `${localNum(lang, files.length)}টি ছবি বাছা হয়েছে — আরও যোগ করা যায়, ক্রম অনুযায়ী বসবে।`, en: `${files.length} photo(s) selected — you can add more; they appear in this order.` })}</p>
+              <ul style={{ margin: '6px 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.9 }}>
+                {files.map((f, i) => (
+                  <li key={`${f.name}-${i}`}>
+                    {f.name}{' '}
+                    <button type="button" aria-label={t({ bn: `${f.name} সরান`, en: `Remove ${f.name}` })} style={{ minHeight: 36, padding: '2px 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer' }} onClick={() => { invalidate(); setFiles((prev) => prev.filter((_, j) => j !== i)); }}>
+                      {t({ bn: 'সরান', en: 'Remove' })}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <ClearButton onClear={() => { invalidate(); setFiles([]); setError(null); }} />
+            </>
           ) : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="collage-layout">{t({ bn: 'লেআউট', en: 'Layout' })}</label>
-          <select id="collage-layout" style={inputStyle} value={layout} onChange={(e) => setLayout(e.target.value as CollageLayoutName)}>
+          <select id="collage-layout" style={inputStyle} value={layout} onChange={(e) => { invalidate(); setLayout(e.target.value as CollageLayoutName); }}>
             {LAYOUTS.map((l) => (
               <option key={l.name} value={l.name}>{t({ bn: l.bn, en: l.en })}</option>
             ))}
@@ -127,15 +152,16 @@ export function PhotoCollageTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="collage-gap">{t({ bn: 'ফাঁক (পিক্সেল)', en: 'Gap (pixels)' })}</label>
-          <input id="collage-gap" style={inputStyle} type="number" min="0" max="100" value={gap} onChange={(e) => setGap(e.target.value)} />
+          <input id="collage-gap" style={inputStyle} type="text" inputMode="numeric" value={gap} onChange={(e) => { invalidate(); setGap(e.target.value); }} />
+          <p style={noteStyle}>{t({ bn: '০–১০০ পিক্সেল; বাংলা সংখ্যাও চলবে।', en: '0–100 pixels; Bangla digits work too.' })}</p>
         </div>
         <div>
           <label style={labelStyle} htmlFor="collage-bg">{t({ bn: 'পেছনের রং', en: 'Background colour' })}</label>
-          <input id="collage-bg" style={{ ...inputStyle, padding: 4 }} type="color" value={bg} onChange={(e) => setBg(e.target.value)} />
+          <input id="collage-bg" style={{ ...inputStyle, padding: 4 }} type="color" value={bg} onChange={(e) => { invalidate(); setBg(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="collage-format">{t({ bn: 'ফরম্যাট', en: 'Format' })}</label>
-          <select id="collage-format" style={inputStyle} value={format} onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png')}>
+          <select id="collage-format" style={inputStyle} value={format} onChange={(e) => { invalidate(); setFormat(e.target.value as 'image/jpeg' | 'image/png'); }}>
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
           </select>
@@ -146,31 +172,34 @@ export function PhotoCollageTool() {
           {t({ bn: 'কোলাজ বানান', en: 'Make collage' })}
         </Button>
       </div>
-      {error ? (
+      {error === 'need-two' || error === 'bad-gap' || error === 'bad-count' || error === 'too-many' ? (
         <p style={errorStyle} role="alert">
-          {error === 'not-image'
-            ? t({ bn: 'শুধু ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose image files only (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'A file is over 10 MB — choose a smaller file.' })
-              : error === 'need-two'
-                ? t({ bn: 'কোলাজের জন্য অন্তত ২টি ছবি লাগবে।', en: 'A collage needs at least 2 photos.' })
-                : error === 'bad-gap'
-                  ? t({ bn: 'ফাঁক ০–১০০ পিক্সেলের মধ্যে দিন।', en: 'Gap must be between 0 and 100 pixels.' })
-                  : t({ bn: 'কোলাজ বানানো যায়নি — ফাইলগুলো নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not make the collage — the files may be corrupt or unsupported.' })}
+          {error === 'need-two'
+            ? t({ bn: 'কোলাজের জন্য অন্তত ২টি ছবি লাগবে।', en: 'A collage needs at least 2 photos.' })
+            : error === 'bad-gap'
+              ? t({ bn: 'ফাঁক ০–১০০ পিক্সেলের মধ্যে দিন।', en: 'Gap must be between 0 and 100 pixels.' })
+              : error === 'too-many'
+                ? t({ bn: 'সর্বোচ্চ ৬টি ছবি নেওয়া যায় — বাড়তি ছবি যোগ হয়নি।', en: 'At most 6 photos — the extra photos were not added.' })
+                : t({
+                    bn: `এই নকশায় ${localNum(lang, COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max ? COLLAGE_LAYOUTS[layout].min : `${COLLAGE_LAYOUTS[layout].min}–${COLLAGE_LAYOUTS[layout].max}`)}টি ছবি লাগে — ছবি যোগ করুন, সরান, বা অন্য নকশা বাছুন।`,
+                    en: `This layout needs ${COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max ? COLLAGE_LAYOUTS[layout].min : `${COLLAGE_LAYOUTS[layout].min}–${COLLAGE_LAYOUTS[layout].max}`} photos — add or remove photos, or pick another layout.`,
+                  })}
         </p>
-      ) : null}
+      ) : (
+        <ImageErrorText error={error} failedBn="কোলাজ বানানো যায়নি — ফাইলগুলো নষ্ট বা অসমর্থিত হতে পারে।" failedEn="Could not make the collage — the files may be corrupt or unsupported." />
+      )}
       {resultUrl && resultInfo ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
               {t({ bn: 'ফলাফল: ', en: 'Result: ' })}
-              {resultInfo.width}×{resultInfo.height}
+              {localNum(lang, resultInfo.width)}×{localNum(lang, resultInfo.height)}
               {t({ bn: ' পিক্সেল • ', en: ' px • ' })}
               {formatBytes(resultInfo.size)}
             </strong>
           </p>
           <img src={resultUrl} alt={t({ bn: 'কোলাজের প্রিভিউ', en: 'Collage preview' })} style={{ display: 'block', maxWidth: '100%', marginTop: 12, borderRadius: 8, border: '1px solid var(--line)' }} />
-          <a ref={downloadRef} href={resultUrl} download={format === 'image/png' ? 'collage.png' : 'collage.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={resultInfo.format === 'image/png' ? 'collage.png' : 'collage.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

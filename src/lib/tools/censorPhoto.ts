@@ -5,8 +5,7 @@
  * region comes from sliders — this tool does NOT detect faces and does
  * not find anything automatically; the user picks the area). Pixelate
  * reuses pixelateImageData from imageCanvas on the region's ImageData;
- * blur draws the region through ctx.filter. All processing is 100% in
- * the browser; the file never leaves the device.
+ * blur draws the region through ctx.filter.
  *
  * The DOM parts are injectable through `deps` (same pattern as
  * imageResizer) so the wiring stays testable in Node without a DOM.
@@ -85,6 +84,9 @@ export async function censorImage(
   }
   const blockPx = mode === 'pixelate' ? validatePixelBlockPx(options.blockPx ?? 16) : 16;
   const blurPx = mode === 'blur' ? validateBlurPx(options.blurPx ?? 12) : 12;
+  if (format !== 'image/jpeg' && format !== 'image/png') {
+    throw new Error(`Output format must be image/jpeg or image/png, got ${format}`);
+  }
   if (!Number.isFinite(quality) || quality <= 0 || quality > 1) {
     throw new Error(`quality must be between 0 (exclusive) and 1, got ${quality}`);
   }
@@ -103,6 +105,12 @@ export async function censorImage(
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Could not get a 2d canvas context to draw this image');
+  if (format === 'image/jpeg') {
+    // JPEG has no transparency: lay transparent pixels on white
+    // instead of the black canvas export would otherwise produce.
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+  }
   ctx.drawImage(img, 0, 0, width, height);
 
   if (mode === 'pixelate') {
@@ -118,8 +126,17 @@ export async function censorImage(
     if (!regionCtx) throw new Error('Could not get a 2d canvas context to draw this image');
     regionCtx.drawImage(img, rect.x, rect.y, rect.w, rect.h, 0, 0, rect.w, rect.h);
     ctx.save();
+    // Clip to the region: an unclipped blurred draw spills outside the
+    // box, and its fading edge lets the sharp original show through
+    // around the border. Drawing the blurred copy three times inside
+    // the clip builds the edge back to (near) full opacity.
+    ctx.beginPath();
+    ctx.rect(rect.x, rect.y, rect.w, rect.h);
+    ctx.clip();
     ctx.filter = `blur(${blurPx}px)`;
-    ctx.drawImage(regionCanvas as unknown as CanvasImageSource, rect.x, rect.y);
+    for (let i = 0; i < 3; i += 1) {
+      ctx.drawImage(regionCanvas as unknown as CanvasImageSource, rect.x, rect.y);
+    }
     ctx.restore();
     ctx.filter = 'none';
   }

@@ -2,19 +2,25 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // ICO bytes are written for real in src/lib/tools/faviconMeme.ts
 // (PNG-embedded ICO). PNG downloads per size are canvas exports.
-// File stays on device. No ICO claim is made that is not delivered.
+// No ICO claim is made that is not delivered. Depth-8: centre-crop
+// (no stretch), .ico holds sizes up to 256px (512 PNG-only), stale
+// invalidation, empty-MIME/HEIC intake.
 
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { Button } from '../../components/ui';
-import { buildIco, FAVICON_SIZES } from '../../lib/tools/faviconMeme';
+import { buildIco, FAVICON_SIZES, faviconCropRect } from '../../lib/tools/faviconMeme';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import {
-  cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
+  cardStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 export function FaviconGeneratorTool() {
   const { t, lang } = useLanguage();
@@ -22,7 +28,8 @@ export function FaviconGeneratorTool() {
   const [preview, setPreview] = useState<string | null>(null);
   const [sizes, setSizes] = useState<Set<number>>(new Set([16, 32, 48]));
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError>(null);
+  const [srcSize, setSrcSize] = useState<{ w: number; h: number } | null>(null);
   const [pngUrls, setPngUrls] = useState<{ size: number; url: string; bytes: number }[]>([]);
   const [icoUrl, setIcoUrl] = useState<string | null>(null);
   // Ads rollout B3 (27 Nov 2026): the .ico is the bundled take-away
@@ -32,7 +39,13 @@ export function FaviconGeneratorTool() {
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [icoBytes, setIcoBytes] = useState(0);
 
+  function invalidate(): void {
+    setPngUrls((prev) => { prev.forEach((p) => URL.revokeObjectURL(p.url)); return []; });
+    setIcoUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
+  }
+
   function toggleSize(size: number): void {
+    invalidate();
     setSizes((prev) => {
       const next = new Set(prev);
       if (next.has(size)) {
@@ -43,13 +56,23 @@ export function FaviconGeneratorTool() {
   }
 
   function handleFile(next: File | null): void {
-    setPngUrls([]); setIcoUrl(null); setError(null); setPreview(null);
+    invalidate(); setError(null);
+    setPreview((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
+    setSrcSize(null);
     if (!next) { setFile(null); return; }
-    if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
+    if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
+    if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
     if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setPreview(URL.createObjectURL(next));
+    const url = URL.createObjectURL(next);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); setSrcSize({ w: img.naturalWidth, h: img.naturalHeight }); };
+    img.onerror = () => { URL.revokeObjectURL(url); setFile(null); setError('unreadable'); };
+    img.src = url;
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   async function handleGenerate(): Promise<void> {
     if (!file) return;
@@ -58,18 +81,22 @@ export function FaviconGeneratorTool() {
       const deps = realImageDeps();
       const img = await deps.loadImage!(file);
       const chosen = [...sizes].sort((a, b) => a - b);
+      const crop = faviconCropRect(img.naturalWidth, img.naturalHeight);
       const pngs: { size: number; url: string; bytes: number; buf: ArrayBuffer }[] = [];
       for (const size of chosen) {
         const canvas = deps.createCanvas!(size, size);
-        const ctx = canvas.getContext('2d') as unknown as { drawImage: (img: unknown, x: number, y: number, w: number, h: number) => void } | null;
+        const ctx = canvas.getContext('2d') as unknown as {
+          drawImage: (img: unknown, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number) => void;
+        } | null;
         if (!ctx) throw new Error('no-context');
-        ctx.drawImage(img, 0, 0, size, size);
+        ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, size, size);
         const blob = await new Promise<Blob>((resolve, reject) => {
           canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('export-failed'))), 'image/png');
         });
         pngs.push({ size, url: URL.createObjectURL(blob), bytes: blob.size, buf: await blob.arrayBuffer() });
       }
-      const ico = buildIco(pngs.map((p) => ({ size: p.size, png: p.buf })));
+      // ICO entries hold at most 256px; 512 stays a PNG download only.
+      const ico = buildIco(pngs.filter((p) => p.size <= 256).map((p) => ({ size: p.size, png: p.buf })));
       setIcoBytes(ico.size);
       setIcoUrl(URL.createObjectURL(ico));
       setPngUrls(pngs.map((p) => ({ size: p.size, url: p.url, bytes: p.bytes })));
@@ -89,7 +116,21 @@ export function FaviconGeneratorTool() {
       </div>
       <div>
         <label style={labelStyle} htmlFor="favicon-file">{t({ bn: 'ছবির ফাইল (বর্গাকার ভালো)', en: 'Image file (square works best)' })}</label>
-        <input id="favicon-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+        <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
+          <input id="favicon-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+        </DropArea>
+        {file ? <ClearButton onClear={() => handleFile(null)} /> : null}
+        {srcSize ? (
+          <p style={noteStyle}>
+            {t({ bn: 'মূল ছবি: ', en: 'Original: ' })}{localNum(lang, srcSize.w)}×{localNum(lang, srcSize.h)}
+            {srcSize.w !== srcSize.h
+              ? t({ bn: ' — মাঝখান থেকে বর্গাকার অংশ কেটে নেওয়া হবে, টেনে বিকৃত করা হবে না।', en: ' — the centre square will be cropped out, never stretched.' })
+              : ''}
+            {Math.min(srcSize.w, srcSize.h) < Math.max(...sizes)
+              ? t({ bn: ' বাছা সবচেয়ে বড় আকারটি মূল ছবির চেয়ে বড়, তাই সেটি কিছুটা ঝাপসা হতে পারে।', en: ' The largest chosen size is bigger than the original, so it may look soft.' })
+              : ''}
+          </p>
+        ) : null}
       </div>
       {preview ? <img src={preview} alt={t({ bn: 'মূল ছবির প্রিভিউ', en: 'Preview of the original image' })} style={previewStyle} /> : null}
       <div style={{ marginTop: 14 }}>
@@ -107,22 +148,16 @@ export function FaviconGeneratorTool() {
             </button>
           ))}
         </div>
-        <p style={noteStyle}>{t({ bn: '১৬/৩২/৪৮ ব্রাউজার ট্যাবের জন্য; ১৮০ অ্যাপল টাচ আইকনের জন্য; ১৯২/৫১২ PWA-এর জন্য।', en: '16/32/48 are for browser tabs; 180 is for the Apple touch icon; 192/512 are for PWAs.' })}</p>
+        <p style={noteStyle}>{t({ bn: '১৬/৩২/৪৮ ব্রাউজার ট্যাবের জন্য; ১৮০ অ্যাপল টাচ আইকনের জন্য; ১৯২/৫১২ PWA-এর জন্য। .ico ফাইলে ২৫৬ পিক্সেল পর্যন্ত আকার থাকে; ৫১২ শুধু PNG হিসেবে নামবে।', en: '16/32/48 are for browser tabs; 180 is for the Apple touch icon; 192/512 are for PWAs. The .ico holds sizes up to 256px; 512 downloads as PNG only.' })}</p>
       </div>
       <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleGenerate()} loading={busy} disabled={!file}>
           {t({ bn: 'ফ্যাভিকন তৈরি করুন', en: 'Generate favicon' })}
         </Button>
-        <Button onClick={() => setSizes(new Set([16, 32, 48]))}>{t({ bn: 'সাধারণ আকার (১৬/৩২/৪৮)', en: 'Standard sizes (16/32/48)' })}</Button>
+        <Button onClick={() => { invalidate(); setSizes(new Set([16, 32, 48])); }}>{t({ bn: 'সাধারণ আকার (১৬/৩২/৪৮)', en: 'Standard sizes (16/32/48)' })}</Button>
       </div>
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : t({ bn: 'ফ্যাভিকন বানানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not make the favicon — the file may be corrupt or unsupported.' })}
-        </p>
-      ) : null}
+      <ImageErrorText error={error} failedBn="ফ্যাভিকন বানানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।" failedEn="Could not make the favicon — the file may be corrupt or unsupported." />
       {pngUrls.length > 0 ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'তৈরি আকার', en: 'Sizes made' })}</p>
@@ -147,7 +182,7 @@ export function FaviconGeneratorTool() {
               <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
             </>
           ) : null}
-          <p style={noteStyle}>{t({ bn: '.ico ফাইলটিতে বাছা সব আকারের PNG ডেটা আসল ICO কাঠামোয় লেখা আছে।', en: 'The .ico file contains the chosen sizes as PNG data inside a real ICO container.' })}</p>
+          <p style={noteStyle}>{t({ bn: '.ico ফাইলটিতে বাছা আকারগুলোর (২৫৬ পিক্সেল পর্যন্ত) PNG ডেটা আসল ICO কাঠামোয় লেখা আছে।', en: 'The .ico file contains the chosen sizes up to 256px as PNG data inside a real ICO container.' })}</p>
         </div>
       ) : null}
     </section>

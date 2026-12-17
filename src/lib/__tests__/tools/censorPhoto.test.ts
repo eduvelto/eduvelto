@@ -44,6 +44,11 @@ function fakeDeps(
   const fullCtx = {
     save: () => {},
     restore: () => {},
+    fillStyle: '',
+    fillRect: () => {},
+    beginPath: () => {},
+    rect: () => {},
+    clip: () => {},
     set filter(v: string) {
       ctx.filters.push(v);
     },
@@ -153,7 +158,12 @@ describe('censorImage (fake-DOM wiring)', () => {
     // A temp canvas holds the region (400x300) before the blurred draw.
     expect(canvasSizes).toContainEqual({ width: 400, height: 300 });
     expect(ctx.filters).toContain('blur(12px)');
-    expect(ctx.drawnRegion).toEqual([{ x: 200, y: 150 }]);
+    // Drawn three times inside the clip so the blurred edge is opaque.
+    expect(ctx.drawnRegion).toEqual([
+      { x: 200, y: 150 },
+      { x: 200, y: 150 },
+      { x: 200, y: 150 },
+    ]);
   });
 
   it('rejects a non-image file, bad strength and a region outside the image', async () => {

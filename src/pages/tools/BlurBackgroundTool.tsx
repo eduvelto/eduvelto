@@ -2,8 +2,7 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // The user marks the subject area with sliders; everything outside it
-// is blurred via canvas — 100% in the browser, the photo never leaves
-// the device.
+// is blurred via canvas.
 //
 // HONEST COPY (mandatory): this is NOT AI — the user marks the subject
 // area themselves and everything outside it is blurred; the AI
@@ -23,9 +22,13 @@ import {
 import { formatBytes } from '../../lib/tools/imageCanvas';
 import { ToolSection } from './eduToolUi';
 import {
-  inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
+  inputStyle, labelStyle, gridStyle, noteStyle, resultStyle,
   Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
 } from './toolShared';
+import {
+  ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
+  type ImageToolError,
+} from './imageToolShared';
 
 const PRESETS: { value: BlurSubjectPresetName; bn: string; en: string }[] = [
   { value: 'centre', bn: 'মাঝখানে', en: 'Centre' },
@@ -44,21 +47,31 @@ export function BlurBackgroundTool() {
   const [blurPx, setBlurPx] = useState(15);
   const [outputType, setOutputType] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImageToolError>(null);
+  const [resultType, setResultType] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
-  function handleFile(next: File | null): void {
-    setResultUrl(null);
+  function invalidate(): void {
+    setResultUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
     setDims(null);
+  }
+
+  function handleFile(next: File | null): void {
+    invalidate();
     setError(null);
     if (!next) {
       setFile(null);
       return;
     }
-    if (!next.type.startsWith('image/')) {
+    if (isHeicLike(next)) {
+      setFile(null);
+      setError('heic');
+      return;
+    }
+    if (!isAcceptedImage(next)) {
       setFile(null);
       setError('not-image');
       return;
@@ -69,10 +82,28 @@ export function BlurBackgroundTool() {
       return;
     }
     setFile(next);
+    // Decode check now, so a corrupt file errors here, not on Run.
+    const url = URL.createObjectURL(next);
+    const img = new Image();
+    img.onload = () => URL.revokeObjectURL(url);
+    img.onerror = () => { URL.revokeObjectURL(url); setFile(null); setError('unreadable'); };
+    img.src = url;
   }
 
+  usePasteFiles((files) => handleFile(files[0] ?? null));
+
   function setSubjectPart(key: keyof FractionRect, pct: number): void {
-    setSubject((prev) => ({ ...prev, [key]: pct / 100 }));
+    invalidate();
+    setSubject((prev) => {
+      const next = { ...prev, [key]: pct / 100 };
+      // Keep the rectangle inside the photo, like the censor sliders:
+      // left/top clamp against width/height and vice versa.
+      if (key === 'x') next.x = Math.min(next.x, 1 - prev.w);
+      if (key === 'y') next.y = Math.min(next.y, 1 - prev.h);
+      if (key === 'w') next.w = Math.max(0.05, Math.min(next.w, 1 - prev.x));
+      if (key === 'h') next.h = Math.max(0.05, Math.min(next.h, 1 - prev.y));
+      return next;
+    });
   }
 
   async function handleBlur(): Promise<void> {
@@ -83,6 +114,7 @@ export function BlurBackgroundTool() {
     setDims(null);
     try {
       const result = await renderBlurredBackground(file, { subject, blurPx, outputType });
+      setResultType(outputType);
       setResultBytes(result.blob.size);
       setDims({ width: result.width, height: result.height });
       setResultUrl(URL.createObjectURL(result.blob));
@@ -93,12 +125,12 @@ export function BlurBackgroundTool() {
     }
   }
 
-  const ext = outputType === 'image/png' ? 'png' : 'jpg';
+  const ext = resultType === 'image/png' ? 'png' : 'jpg';
   const downloadName = file ? `${baseName(file.name)}-blurred-bg.${ext}` : `photo-blurred-bg.${ext}`;
   const slider = (key: keyof FractionRect, id: string, labelBn: string, labelEn: string) => (
     <div>
       <label style={labelStyle} htmlFor={id}>
-        {t({ bn: labelBn, en: labelEn })} — {Math.round(subject[key] * 100)}%
+        {t({ bn: labelBn, en: labelEn })} — {localNum(lang, Math.round(subject[key] * 100))}%
       </label>
       <input
         id={id}
@@ -123,11 +155,14 @@ export function BlurBackgroundTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="blur-bg-file">{t({ bn: 'ছবির ফাইল', en: 'Photo file' })}</label>
-          <input id="blur-bg-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
+            <input id="blur-bg-file" style={inputStyle} type="file" accept="image/*" onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+          </DropArea>
+          {file ? <ClearButton onClear={() => handleFile(null)} /> : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="blur-bg-output">{t({ bn: 'ডাউনলোডের ধরন', en: 'Download format' })}</label>
-          <select id="blur-bg-output" style={inputStyle} value={outputType} onChange={(e) => setOutputType(e.target.value as 'image/jpeg' | 'image/png')}>
+          <select id="blur-bg-output" style={inputStyle} value={outputType} onChange={(e) => { invalidate(); setOutputType(e.target.value as 'image/jpeg' | 'image/png'); }}>
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
           </select>
@@ -139,7 +174,7 @@ export function BlurBackgroundTool() {
             key={p.value}
             type="button"
             style={{ minHeight: 44, padding: '8px 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
-            onClick={() => setSubject({ ...BLUR_SUBJECT_PRESETS[p.value] })}
+            onClick={() => { invalidate(); setSubject({ ...BLUR_SUBJECT_PRESETS[p.value] }); }}
           >
             {t({ bn: p.bn, en: p.en })}
           </button>
@@ -153,9 +188,9 @@ export function BlurBackgroundTool() {
       </div>
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="blur-bg-strength">
-          {t({ bn: 'ঝাপসার মাত্রা', en: 'Blur strength' })} — {blurPx}px
+          {t({ bn: 'ঝাপসার মাত্রা', en: 'Blur strength' })} — {localNum(lang, blurPx)}px
         </label>
-        <input id="blur-bg-strength" style={{ width: '100%' }} type="range" min={5} max={30} value={blurPx} onChange={(e) => setBlurPx(Number(e.target.value))} />
+        <input id="blur-bg-strength" style={{ width: '100%' }} type="range" min={5} max={30} value={blurPx} onChange={(e) => { invalidate(); setBlurPx(Number(e.target.value)); }} />
       </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleBlur()} loading={busy} disabled={!file}>
@@ -169,15 +204,7 @@ export function BlurBackgroundTool() {
           en: 'Note: this is not AI — you mark the subject yourself with the sliders; there is no AI subject-detection option here.',
         })}
       </p>
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-image'
-            ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
-              : t({ bn: 'ঝাপসা করা যায়নি — ফাইলটি নষ্ট হতে পারে, অথবা বিষয়ের জায়গাটি ছবির বাইরে চলে গেছে।', en: 'Could not blur — the file may be corrupt, or the subject area may fall outside the photo.' })}
-        </p>
-      ) : null}
+      <ImageErrorText error={error} failedBn="ঝাপসা করা যায়নি — ফাইলটি নষ্ট হতে পারে। আবার চেষ্টা করুন।" failedEn="Could not blur — the file may be corrupt. Please try again." />
       {resultUrl && dims ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>

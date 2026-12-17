@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('RoundCornersTool rendered HTML', () => {
   it('renders the drop zone and options panel side by side in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('Round Corners');
     expect(html).toContain('ছবির কোণাগুলো');
     expect(html).toContain('id="round-corners-files"');
@@ -70,7 +70,7 @@ describe('RoundCornersTool rendered HTML', () => {
   });
 
   it('empty state shows no download link and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('-rounded.png');
     expect(html).not.toContain('কোণা গোল করা হয়েছে');
     expect(html).not.toContain('role="status"');
