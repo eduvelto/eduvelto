@@ -14,6 +14,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { HEIC_CONVERT_MAX_MB, convertHeicToPng, heicOutputFileName } from '../../lib/tools/heicConvert';
 import { isHeicFile } from '../../lib/tools/heicToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { fmtBytes } from './toolShared';
+import { localNum, usePasteFiles } from './imageToolShared';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -33,8 +35,8 @@ export function HeicToPngTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [error, setError] = useState<'not-heic' | 'too-big' | 'failed' | null>(null);
+  const [done, setDone] = useState<boolean>(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
@@ -43,7 +45,7 @@ export function HeicToPngTool() {
 
   function clearResults(): void {
     setError(null);
-    setDone(null);
+    setDone(false);
     setDims(null);
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
@@ -61,16 +63,18 @@ export function HeicToPngTool() {
     }
     if (!isHeicFile(next, next.name)) {
       setFile(null);
-      setError(t({ bn: 'শুধু HEIC/HEIF ছবি চলবে — .heic বা .heif ফাইল বাছুন।', en: 'Only HEIC/HEIF photos work — choose a .heic or .heif file.' }));
+      setError('not-heic');
       return;
     }
     if (next.size > HEIC_CONVERT_MAX_MB * 1024 * 1024) {
       setFile(null);
-      setError(t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' }));
+      setError('too-big');
       return;
     }
     setFile(next);
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   function removeFiles(): void {
     setFile(null);
@@ -95,14 +99,9 @@ export function HeicToPngTool() {
         img.src = url;
       });
       setDims(size);
-      setDone(
-        t({
-          bn: `PNG তৈরি হয়েছে — প্রতিটি পিক্সেল হুবহু আছে।`,
-          en: `PNG created — every pixel kept exactly.`,
-        }),
-      );
+      setDone(true);
     } catch {
-      setError(t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।', en: 'Could not convert — the photo may be corrupt or not a HEIC file. Please try again.' }));
+      setError('failed');
     } finally {
       setBusy(false);
     }
@@ -110,7 +109,7 @@ export function HeicToPngTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="এইচইআইসি থেকে পিএনজি" titleEn="HEIC to PNG" descBn="আইফোনের HEIC ছবিকে PNG-তে রূপান্তর করুন — প্রতিটি পিক্সেল হুবহু থাকবে, স্বচ্ছতাও ধরে রাখা যাবে।" descEn="PNG keeps every pixel." />
+      <ToolHero titleBn="এইচইআইসি থেকে পিএনজি" titleEn="HEIC to PNG" descBn="আইফোনের HEIC ছবিকে PNG-তে রূপান্তর করুন — প্রতিটি পিক্সেল হুবহু থাকবে, স্বচ্ছতাও ধরে রাখা যাবে।" descEn="Convert an iPhone HEIC photo to PNG — every pixel kept exactly, transparency preserved." />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={removeFiles}
@@ -128,13 +127,13 @@ export function HeicToPngTool() {
             inputId="heic-png-file"
             labelBn="HEIC ছবি এখানে ছাড়ুন"
             labelEn="Drop your HEIC photo here"
-            hintBn="একটি.heic বা.heif ফাইল, সর্বোচ্চ ১০ MB।"
-            hintEn="One.heic or.heif file, at most 10 MB."
+            hintBn="একটি .heic বা .heif ফাইল, সর্বোচ্চ ১০ MB।"
+            hintEn="One .heic or .heif file, at most 10 MB. You can also paste one (Ctrl+V)."
             accept=".heic,.heif,image/heic,image/heif"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={
               file ? (
-                <p style={{ ...noteStyle, marginTop: 12 }}>{t({ bn: 'ফাইল: ', en: 'File: ' })}{file.name} — {(file.size / 1024).toFixed(1)} KB</p>
+                <p style={{ ...noteStyle, marginTop: 12 }}>{t({ bn: 'ফাইল: ', en: 'File: ' })}{file.name} — {fmtBytes(file.size)}</p>
               ) : null
             }
           />
@@ -148,13 +147,21 @@ export function HeicToPngTool() {
           </p>
         }
       >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {error ? (
+            <p style={errorStyle} role="alert">
+              {error === 'not-heic'
+                ? t({ bn: 'শুধু HEIC/HEIF ছবি চলবে — .heic বা .heif ফাইল বাছুন।', en: 'Only HEIC/HEIF photos work — choose a .heic or .heif file.' })
+                : error === 'too-big'
+                  ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
+                  : t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।', en: 'Could not convert — the photo may be corrupt or not a HEIC file. Please try again.' })}
+            </p>
+          ) : null}
         {done && resultUrl && resultBlob && file ? (
           <div style={resultStyle} role="status">
-            <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.7 }}>{done}</p>
+            <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.7 }}>{t({ bn: 'PNG তৈরি হয়েছে — প্রতিটি পিক্সেল হুবহু আছে।', en: 'PNG created — every pixel kept exactly.' })}</p>
             <p style={{ margin: '0 0 8px', fontSize: 15 }}>
-              <strong>{heicOutputFileName(file.name, 'png')}</strong> — {(resultBytes / 1024).toFixed(1)} KB
-              {dims ? `, ${dims.width}×${dims.height} px` : ''}
+              <strong>{heicOutputFileName(file.name, 'png')}</strong> — {fmtBytes(file.size)} → {fmtBytes(resultBytes)}
+              {dims ? `, ${localNum(lang, dims.width)}×${localNum(lang, dims.height)} px` : ''}
             </p>
             <img src={resultUrl} alt={heicOutputFileName(file.name, 'png')} style={{ width: '100%', maxWidth: 320, borderRadius: 8, display: 'block', marginBottom: 10 }} />
             <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(heicOutputFileName(file.name, 'png'), resultBlob)} />

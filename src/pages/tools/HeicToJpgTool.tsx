@@ -2,8 +2,9 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/heicToJpg.ts (heic2any 0.0.4, lazy).
-// The photo never leaves the device: it is decoded 100% in the
-// browser (libheif WebAssembly).
+// Depth-4 (17 Dec 2026): drag/drop + paste and clear/reset (the PNG
+// and WebP tools already had a drop zone), quality change invalidates
+// a stale result, real file-size formatting, Bangla-digit quality.
 
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -14,19 +15,23 @@ import {
   HEIC_MAX_MB,
 } from '../../lib/tools/heicToJpg';
 import {
-  cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
+  cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+import { ClearButton, DropArea, localNum, usePasteFiles } from './imageToolShared';
+
+type HeicError = 'not-heic' | 'too-big' | 'failed' | null;
 
 export function HeicToJpgTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(0.92);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<HeicError>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const urlRef = useRef<string | null>(null);
@@ -38,14 +43,18 @@ export function HeicToJpgTool() {
     };
   }, []);
 
-  function handleFile(next: File | null): void {
-    setError(null);
-    setDims(null);
+  function clearResult(): void {
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
       urlRef.current = null;
     }
     setResultUrl(null);
+    setDims(null);
+  }
+
+  function handleFile(next: File | null): void {
+    setError(null);
+    clearResult();
     if (!next) {
       setFile(null);
       return;
@@ -63,6 +72,14 @@ export function HeicToJpgTool() {
     setFile(next);
   }
 
+  usePasteFiles((files) => handleFile(files[0] ?? null));
+
+  function handleClear(): void {
+    handleFile(null);
+    setQuality(0.92);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
+
   async function handleConvert(): Promise<void> {
     if (!file) return;
     try {
@@ -73,10 +90,9 @@ export function HeicToJpgTool() {
     }
     setBusy(true);
     setError(null);
-    setDims(null);
+    clearResult();
     try {
-      const blob = await convertHeicToJpg(file, quality);
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      const blob = await convertHeicToJpg(file, quality, file.name);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
       setResultUrl(url);
@@ -90,6 +106,7 @@ export function HeicToJpgTool() {
       });
       setDims(size);
     } catch {
+      clearResult();
       setError('failed');
     } finally {
       setBusy(false);
@@ -104,36 +121,40 @@ export function HeicToJpgTool() {
         <span style={trustChipStyle}>heic2any (libheif) • 0.0.4</span>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
-      <div>
+      <DropArea onFiles={(files) => handleFile(files[0] ?? null)}>
         <label style={labelStyle} htmlFor="heic-jpg-file">{t({ bn: 'HEIC ছবি', en: 'HEIC photo' })}</label>
-        <input id="heic-jpg-file" style={inputStyle} type="file" accept=".heic,.heif,image/heic,image/heif" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+        <input id="heic-jpg-file" ref={fileInputRef} style={inputStyle} type="file" accept=".heic,.heif,image/heic,image/heif" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+        {file ? (
+          <p style={noteStyle} role="status">{file.name} — {fmtBytes(file.size)}</p>
+        ) : null}
+      </DropArea>
       {file ? (
         <div style={{ marginTop: 12 }}>
           <label style={labelStyle} htmlFor="heic-jpg-quality">
-            {t({ bn: 'JPG কোয়ালিটি', en: 'JPG quality' })} — {Math.round(quality * 100)}%
+            {t({ bn: 'JPG কোয়ালিটি', en: 'JPG quality' })} — {localNum(lang, Math.round(quality * 100))}%
           </label>
           <input
             id="heic-jpg-quality"
-            style={{ width: '100%' }}
+            style={{ width: '100%', minHeight: 44 }}
             type="range"
             min={50}
             max={100}
             value={Math.round(quality * 100)}
-            onChange={(e) => setQuality(Number(e.target.value) / 100)}
+            onChange={(e) => { clearResult(); setQuality(Number(e.target.value) / 100); }}
           />
         </div>
       ) : null}
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleConvert()} loading={busy} disabled={!file}>
           {t({ bn: 'JPG-তে রূপান্তর করুন', en: 'Convert to JPG' })}
         </Button>
+        {file ? <ClearButton onClear={handleClear} /> : null}
       </div>
       <PrivacyNote limitMb={HEIC_MAX_MB} />
       <p style={noteStyle}>
         {t({
-          bn: 'আইফোনে নতুন ছবি সরাসরি JPG-তে তুলতে চাইলে সেটিংসে ক্যামেরা ফরম্যাট "Most Compatible" করে নিন।',
-          en: 'To take new iPhone photos directly as JPG, set the camera format to "Most Compatible" in Settings.',
+          bn: 'আইফোনে নতুন ছবি সরাসরি JPG-তে তুলতে চাইলে সেটিংসে ক্যামেরা ফরম্যাট "Most Compatible" করে নিন। লাইভ ছবির ক্ষেত্রে শুধু মূল স্থির ছবিটিই বদলানো হয়।',
+          en: 'To take new iPhone photos directly as JPG, set the camera format to "Most Compatible" in Settings. For a live photo, only the main still photo is converted.',
         })}
       </p>
       {error ? (
@@ -148,13 +169,12 @@ export function HeicToJpgTool() {
           <p style={headlineLabelStyle}>{t({ bn: 'JPG তৈরি হয়েছে', en: 'JPG created' })}</p>
           <p style={headlineStyle}>JPG</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'আগের আকার', en: 'Original size' })} value={file ? `${(file.size / 1024).toFixed(1)} KB` : '—'} />
-            <Tile label={t({ bn: 'JPG আকার', en: 'JPG size' })} value={`${(resultBytes / 1024).toFixed(1)} KB`} />
-            <Tile label={t({ bn: 'আকার (পিক্সেল)', en: 'Dimensions (px)' })} value={dims ? `${dims.width}×${dims.height}` : '…'} />
+            <Tile label={t({ bn: 'আগের আকার', en: 'Original size' })} value={file ? fmtBytes(file.size) : '—'} />
+            <Tile label={t({ bn: 'JPG আকার', en: 'JPG size' })} value={fmtBytes(resultBytes)} />
+            <Tile label={t({ bn: 'আকার (পিক্সেল)', en: 'Dimensions (px)' })} value={dims ? `${localNum(lang, dims.width)}×${localNum(lang, dims.height)}` : '…'} />
           </div>
           <img src={resultUrl} alt={file ? heicJpegFileName(file.name) : 'JPG'} style={{ width: '100%', maxWidth: 320, borderRadius: 8, marginTop: 12, display: 'block' }} />
           <a ref={downloadRef} href={resultUrl} download={file ? heicJpegFileName(file.name) : 'photo.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
-          {/* Ads rollout B3 (27 Nov 2026): this image download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}

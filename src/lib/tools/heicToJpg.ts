@@ -44,9 +44,16 @@ export function heicJpegFileName(fileName: string): string {
  * @param quality JPEG quality 0.1–1 (default 0.92).
  * @throws on empty/non-HEIC input, bad quality, or a decode failure.
  */
-export async function convertHeicToJpg(blob: Blob, quality = 0.92): Promise<Blob> {
+export async function convertHeicToJpg(
+  blob: Blob,
+  quality = 0.92,
+  name?: string,
+): Promise<Blob> {
   if (!(blob instanceof Blob) || blob.size === 0) {
     throw new Error('convertHeicToJpg needs a non-empty HEIC file');
+  }
+  if (name !== undefined && !isHeicFile(blob, name)) {
+    throw new Error('Only HEIC/HEIF photos work — choose a .heic or .heif file');
   }
   validateHeicQuality(quality);
   const { default: heic2any } = await import('heic2any');

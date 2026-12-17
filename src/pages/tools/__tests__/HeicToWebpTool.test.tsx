@@ -51,7 +51,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('HeicToWebpTool rendered HTML', () => {
   it('renders the drop zone and options panel side by side in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('HEIC to WebP');
     expect(html).toContain('আইফোনের HEIC ছবিকে ছোট WebP');
     expect(html).toContain('id="heic-webp-file"');
@@ -68,7 +68,7 @@ describe('HeicToWebpTool rendered HTML', () => {
   });
 
   it('empty state shows no download link and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('WebP তৈরি হয়েছে');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');

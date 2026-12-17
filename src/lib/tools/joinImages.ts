@@ -4,7 +4,7 @@
 // gap and a background colour. All processing is 100% in the browser via
 // canvas; the images never leave the device. No AI involved.
 
-import { realImageDeps } from './imageConvert';
+import { assertImageFile, realImageDeps } from './imageConvert';
 import type { ImageDomDeps } from './imageCompressor';
 
 export type JoinDirection = 'horizontal' | 'vertical';
@@ -18,8 +18,8 @@ export interface JoinImagesOptions {
   gap?: number;
   /** Background colour, e.g. '#ffffff' (default white). */
   background?: string;
-  outputType?: 'image/jpeg' | 'image/png';
-  /** JPEG quality 0–1 (default 0.92). Ignored for PNG. */
+  outputType?: 'image/jpeg' | 'image/png' | 'image/webp';
+  /** JPG/WebP quality 0–1 (default 0.92). Ignored for PNG. */
   quality?: number;
 }
 
@@ -124,9 +124,10 @@ export async function renderJoinedImages(
   if (!/^#[0-9a-fA-F]{6}$/.test(background)) {
     throw new Error(`Background must be a #rrggbb colour, got "${background}"`);
   }
-  if (outputType !== 'image/jpeg' && outputType !== 'image/png') {
-    throw new Error(`outputType must be image/jpeg or image/png, got ${outputType}`);
+  if (outputType !== 'image/jpeg' && outputType !== 'image/png' && outputType !== 'image/webp') {
+    throw new Error(`outputType must be image/jpeg, image/png or image/webp, got ${outputType}`);
   }
+  for (const f of files) assertImageFile(f);
   if (!Number.isFinite(quality) || quality <= 0 || quality > 1) {
     throw new Error(`quality must be between 0 (exclusive) and 1, got ${quality}`);
   }
