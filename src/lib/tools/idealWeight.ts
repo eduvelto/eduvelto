@@ -39,6 +39,9 @@ function round1(n: number): number {
  */
 export function idealWeight(input: IdealWeightInput): IdealWeightResult {
   const { heightCm, sex } = input;
+  if (sex !== 'male' && sex !== 'female') {
+    throw new Error(`Sex must be 'male' or 'female', got ${sex}`);
+  }
   if (!Number.isFinite(heightCm) || heightCm <= 0 || heightCm > 300) {
     throw new Error(`Height must be between 1 and 300 cm, got ${heightCm}`);
   }
@@ -55,8 +58,8 @@ export function idealWeight(input: IdealWeightInput): IdealWeightResult {
   const hamwiKg = round1(sex === 'male' ? 48 + 2.7 * inchesOver5Ft : 45.5 + 2.2 * inchesOver5Ft);
   const toBmi = (targetBmi: number): number | null => {
     if (input.currentWeightKg === undefined || input.currentWeightKg === null) return null;
-    if (!Number.isFinite(input.currentWeightKg) || input.currentWeightKg <= 0) {
-      throw new Error(`Current weight must be more than 0, got ${input.currentWeightKg}`);
+    if (!Number.isFinite(input.currentWeightKg) || input.currentWeightKg <= 0 || input.currentWeightKg > 500) {
+      throw new Error(`Current weight must be between 0 and 500 kg, got ${input.currentWeightKg}`);
     }
     return round1(input.currentWeightKg - targetBmi * heightM * heightM);
   };

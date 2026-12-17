@@ -4841,7 +4841,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `আদর্শ ওজন ক্যালকুলেটর`,
       intro: `আদর্শ ওজন ক্যালকুলেটর আপনার উচ্চতা অনুযায়ী স্বাস্থ্যকর ওজনের পরিসর বের করে দেয়। চারটি প্রচলিত সূত্রের ফলাফল একসঙ্গে দেখানো হয় — Devine, Robinson, Miller ও Hamwi। সঙ্গে BMI ১৮.৫–২৪.৯ অনুযায়ী স্বাস্থ্যকর পরিসর, আর বর্তমান ওজন থেকে লক্ষ্য ওজনে পৌঁছাতে কত কমাতে বা বাড়াতে হবে তাও দেখানো হয়। এটি সাধারণ তথ্য, চিকিৎসা পরামর্শ নয়।`,
       howTo: [
-        `উচ্চতার ঘরে আপনার উচ্চতা লিখুন (সেমি বা ফুট-ইঞ্চি)।`,
+        `উচ্চতার ঘরে আপনার উচ্চতা সেন্টিমিটারে লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে)।`,
         `বর্তমান ওজনের ঘরে ওজন লিখুন (কেজি)।`,
         `চারটি সূত্রের আদর্শ ওজন ও স্বাস্থ্যকর পরিসর দেখুন।`,
         `লক্ষ্য BMI ২৫ বা ২২-এ পৌঁছাতে কত কমাতে/বাড়াতে হবে তা দেখুন।`,
@@ -4859,7 +4859,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Ideal Weight Calculator`,
       intro: `The ideal weight calculator finds the healthy weight range for your height. Results from four common formulas are shown together — Devine, Robinson, Miller and Hamwi. It also shows the healthy range for BMI 18.5–24.9, and how much to lose or gain to reach a target BMI of 25 or 22. This is general information, not medical advice.`,
       howTo: [
-        `Enter your height (cm or feet–inches).`,
+        `Enter your height in centimetres (Bangla digits ০-৯ are accepted).`,
         `Enter your current weight (kg).`,
         `See the ideal weight from all four formulas and the healthy range.`,
         `See how much to lose or gain to reach BMI 25 or 22.`,
@@ -6812,7 +6812,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `অবসর সঞ্চয় পরিকল্পনাকারী`,
       intro: `এই পরিকল্পনাকারী দেখায় প্রতি মাসে কত জমাতে হবে, যাতে অবসরের সময় যথেষ্ট টাকা থাকে। নিয়মিত জমা চক্রবৃদ্ধি হারে বহু বছর ধরে বাড়ে। আপনি যে লাভের হার লিখবেন তা একটি ধারণা, কোনো নিশ্চয়তা নয়। এটি অবসর পর্যন্ত দীর্ঘমেয়াদি পরিকল্পনা; যেকোনো স্বল্পমেয়াদি লক্ষ্যের জন্য Savings Goal Calculator, আর অবসরে মোট কত তহবিল লাগবে তা জানতে Retirement Corpus Calculator ব্যবহার করুন।`,
       howTo: [
-        `বর্তমান বয়স ও অবসরের বয়স লিখুন।`,
+        `বর্তমান বয়স ও অবসরের বয়স পূর্ণ বছরে লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে); হার ০–১০০%-এর মধ্যে রাখুন।`,
         `এখন কত সঞ্চয় আছে তা লিখুন।`,
         `প্রতি মাসে কত জমাতে পারবেন তা লিখুন।`,
         `ধরে নেওয়া বার্ষিক লাভের হার লিখে ভবিষ্যৎ তহবিল দেখুন।`,
@@ -6830,7 +6830,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Retirement Savings Planner`,
       intro: `This planner shows how much to save each month to have enough money when you retire. Regular deposits grow by compound interest over many years. The return rate you enter is an assumption, never a guarantee. This is the long-term plan up to retirement; for any shorter-term target use the Savings Goal Calculator, and to find the total fund you need at retirement use the Retirement Corpus Calculator.`,
       howTo: [
-        `Enter your current age and retirement age.`,
+        `Enter your current age and retirement age in whole years (Bangla digits ০-৯ are accepted); keep the rate between 0 and 100%.`,
         `Enter how much you have saved already.`,
         `Enter how much you can add each month.`,
         `Enter an assumed annual return rate and read the projected fund.`,
@@ -6926,7 +6926,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ম্যাক্রো পুষ্টি ক্যালকুলেটর`,
       intro: `এই ক্যালকুলেটর দৈনিক ক্যালোরিকে প্রোটিন, শর্করা ও চর্বিতে ভাগ করে, যাতে লক্ষ্যের সঙ্গে মিলিয়ে খাবারের পরিকল্পনা করা যায়। এটি সাধারণ তথ্য, চিকিৎসা পরামর্শ নয়।`,
       howTo: [
-        `দৈনিক ক্যালোরির লক্ষ্য লিখুন, সাধারণত টিডিইই থেকে পাওয়া।`,
+        `লিঙ্গ, ওজন (কেজি), উচ্চতা (সেমি), বয়স ও কাজের ধরন লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে) — টুলটি প্রথমে টিডিইই বের করে।`,
         `লক্ষ্য বেছে নিন: ওজন ধরে রাখা, কমানো বা বাড়ানো।`,
         `প্রতিটি ম্যাক্রোর গ্রাম ও ক্যালোরি দেখুন।`,
         `প্রোটিনের ফলাফল শরীরের ওজনের সঙ্গে মিলিয়ে দেখুন।`,
@@ -6936,7 +6936,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ওজন অনুযায়ী প্রোটিন কত দরকার?`, a: `অনেক সক্রিয় প্রাপ্তবয়স্ক দিনে প্রতি কিলোগ্রামে 1.6 থেকে 2.2 গ্রাম প্রোটিনের লক্ষ্য রাখেন; 70 কিলোগ্রামে প্রায় 112 থেকে 154 গ্রাম।` },
         { q: `চর্বিতে ক্যালোরি বেশি কেন?`, a: `চর্বিতে প্রতি গ্রামে 9 ক্যালোরি থাকে, প্রোটিন ও শর্করার 4 ক্যালোরির চেয়ে দ্বিগুণের বেশি।` },
-        { q: `ভাগ কি বদলানো যায়?`, a: `হ্যাঁ, এগুলো শুরুর জন্য প্রচলিত ভাগ, কোনো ব্যবস্থাপত্র নয়; আপনি নিজের ভাগ বেছে নিতে পারেন।` },
+        { q: `ভাগ কি বদলানো যায়?`, a: `টুলে তিনটি প্রচলিত ভাগ আছে — ধরে রাখা, কমানো ও বাড়ানো। এগুলো শুরুর অনুপাত, কোনো ব্যবস্থাপত্র নয়।` },
         { q: `অসুস্থতা থাকলে কী করব?`, a: `কিডনির রোগ, ডায়াবেটিস বা খাবারে প্রভাব ফেলে এমন অসুস্থতা থাকলে চিকিৎসক বা নিবন্ধিত পুষ্টিবিদের কাছে যান।` },
       ],
     },
@@ -6944,7 +6944,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Macro Nutrient Calculator`,
       intro: `This calculator splits your daily calories into protein, carbohydrates, and fat, so you can plan meals to match your goal. This is general information, not medical advice.`,
       howTo: [
-        `Enter your daily calorie target, usually from a TDEE calculator.`,
+        `Enter your sex, weight (kg), height (cm), age and activity level (Bangla digits ০-৯ are accepted) — the tool works out your TDEE first.`,
         `Choose your goal: maintain, lose, or gain weight.`,
         `Read the grams and calories for each macro.`,
         `Compare the protein result with your body weight.`,
@@ -6954,7 +6954,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `How much protein do I need for my weight?`, a: `Many active adults aim for 1.6 to 2.2 g of protein per kilogram a day; at 70 kg that is about 112 to 154 g.` },
         { q: `Why does fat have more calories?`, a: `Fat gives 9 calories per gram, more than double the 4 calories in protein and carbohydrate.` },
-        { q: `Can I change the split?`, a: `Yes, these are common starting splits, not a prescription; pick the split that fits your goal.` },
+        { q: `Can I change the split?`, a: `The tool offers three common splits — maintain, lose and gain. They are starting ratios, not a prescription.` },
         { q: `What if I have a health condition?`, a: `If you have kidney disease, diabetes, or a condition that affects diet, see a doctor or a registered dietitian.` },
       ],
     },
@@ -8108,7 +8108,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `আয়তন কনভার্টার`,
       intro: `এই টুলটি আয়তনের একক বদলায় — লিটার, মিলিলিটার, ঘনমিটার, ঘন সেন্টিমিটার, গ্যালন, কোয়ার্ট, পাইন্ট, কাপ, ফ্লুইড আউন্স, টেবিল চামচ ও চা চামচ। এখানে গ্যালন, কোয়ার্ট ও পাইন্ট মার্কিন মাপের। সাধারণ ইউনিট কনভার্টারেও আয়তন আছে, তবে এই টুলে রান্নার মার্কিন এককগুলোও আছে।`,
       howTo: [
-        `ঘরে মানটি লিখুন।`,
+        `ঘরে মানটি লিখুন (বাংলা সংখ্যা ০-৯ লেখা যাবে); গ্রাম জড়িত থাকলে ফলাফল আনুমানিক (≈) দেখানো হয়।`,
         `কোন একক থেকে বদলাবেন তা বেছে নিন।`,
         `কোন এককে নিতে চান তা বেছে নিন।`,
         `ফলাফল দেখুন; প্রয়োজনে মান বদলে আবার দেখুন।`,
@@ -8127,7 +8127,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Volume Converter`,
       intro: `This tool converts volume units — litre, millilitre, cubic metre, cubic centimetre, gallon, quart, pint, cup, fluid ounce, tablespoon and teaspoon. Gallon, quart and pint here are US measures. The general unit converter also has volume, but this tool adds the US cooking units.`,
       howTo: [
-        `Type the value in the box.`,
+        `Type the value in the box (Bangla digits ০-৯ are accepted); when grams are involved the result is shown as approximate (≈).`,
         `Pick the unit you are converting from.`,
         `Pick the unit you want to convert to.`,
         `Read the result; change the value to try again.`,
@@ -8529,8 +8529,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুলটি জুতার সাইজ এক পদ্ধতি থেকে অন্য পদ্ধতিতে বদলায় — মার্কিন (US), ব্রিটিশ (UK), ইউরোপীয় (EU) ও জাপানি (JP), সঙ্গে পায়ের দৈর্ঘ্য সেন্টিমিটারে। পুরুষ ও নারীর আলাদা তালিকা আছে; ফলাফল আনুমানিক, কারণ ব্র্যান্ডভেদে সাইজ বদলায়।`,
       howTo: [
         `পুরুষ নাকি নারী, তা বেছে নিন।`,
-        `আপনার সাইজটি লিখুন।`,
         `কোন পদ্ধতির সাইজ তা বেছে নিন।`,
+        `তালিকা থেকে আপনার সাইজটি বেছে নিন।`,
         `অন্য পদ্ধতিগুলোর সাইজ ও পায়ের দৈর্ঘ্য দেখুন।`,
       ],
       formula: `নিয়ম: তালিকা থেকে সাইজের সারি মিলিয়ে নেওয়া হয়; কোনো সূত্রে গুণ-ভাগ করা হয় না। যেমন পুরুষের US ৯ = UK ৮.৫, EU ৪২.৫, JP ২৭, পায়ের দৈর্ঘ্য ২৬.০ সেমি।`,
@@ -8547,8 +8547,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool converts shoe sizes between systems — US, UK, EU and JP — along with foot length in centimetres. There are separate tables for men and women; results are approximate because sizes vary by brand.`,
       howTo: [
         `Choose men or women.`,
-        `Type your size.`,
         `Pick which system your size is in.`,
+        `Choose your size from the list.`,
         `Read the sizes in the other systems and the foot length.`,
       ],
       formula: `Rule: the size row is matched in the table; no multiply or divide formula is used. For example, men's US 9 = UK 8.5, EU 42.5, JP 27, foot length 26.0 cm.`,
@@ -8567,8 +8567,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুলটি পোশাকের সাইজ এক পদ্ধতি থেকে অন্য পদ্ধতিতে বদলায় — XS থেকে XXL লেবেল, মার্কিন, ব্রিটিশ ও ইউরোপীয় সংখ্যা। পুরুষ ও নারীর আলাদা তালিকা আছে; ফলাফল আনুমানিক, কারণ ব্র্যান্ডভেদে সাইজ বদলায়।`,
       howTo: [
         `পুরুষ নাকি নারী, তা বেছে নিন।`,
-        `আপনার সাইজটি লিখুন (যেমন M বা ৪০)।`,
         `কোন পদ্ধতির সাইজ তা বেছে নিন।`,
+        `তালিকা থেকে আপনার সাইজটি বেছে নিন (যেমন M বা ৪০)।`,
         `অন্য পদ্ধতিগুলোর সাইজ দেখুন।`,
       ],
       formula: `নিয়ম: তালিকা থেকে সাইজের সারি মিলিয়ে নেওয়া হয়; কোনো সূত্রে গুণ-ভাগ করা হয় না। যেমন পুরুষের M = US ৩৮, UK ৩৮, EU ৪৮; নারীর M = US ৮–১০, UK ১২–১৪, EU ৪০।`,
@@ -8585,8 +8585,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool converts clothing sizes between systems — XS to XXL labels, US, UK and EU numbers. There are separate tables for men and women; results are approximate because sizes vary by brand.`,
       howTo: [
         `Choose men or women.`,
-        `Type your size (such as M or 40).`,
         `Pick which system your size is in.`,
+        `Choose your size from the list (such as M or 40).`,
         `Read the sizes in the other systems.`,
       ],
       formula: `Rule: the size row is matched in the table; no multiply or divide formula is used. For example, men's M = US 38, UK 38, EU 48; women's M = US 8–10, UK 12–14, EU 40.`,

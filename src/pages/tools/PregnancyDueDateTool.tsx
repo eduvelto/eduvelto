@@ -32,7 +32,12 @@ import {
 } from './healthShared';
 
 function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Local calendar date — toISOString() is UTC, which is still
+  // "yesterday" in Dhaka in the early morning.
+  const now = new Date();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${m}-${d}`;
 }
 
 export function PregnancyDueDateTool() {
@@ -58,7 +63,8 @@ export function PregnancyDueDateTool() {
     }
   }, [lmp, result]);
 
-  const invalid = lmp.trim() !== '' && result === null;
+  const futureLmp = result !== null && lmp > todayIso();
+  const invalid = (lmp.trim() !== '' && result === null) || futureLmp;
 
   function loadExample(): void {
     setLmp('2026-01-01');
@@ -100,7 +106,7 @@ export function PregnancyDueDateTool() {
           en: 'Note: this is only an estimate — not medical advice. Always see a doctor for accurate information and care.',
         })}
       </p>
-      {result ? (
+      {result && !futureLmp ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'সম্ভাব্য প্রসবের তারিখ', en: 'Estimated due date' })}</p>
           <p style={headlineStyle}>{result.dueDate}</p>
@@ -125,7 +131,7 @@ export function PregnancyDueDateTool() {
               <p style={tileLabelStyle}>{t({ bn: '৩য় ত্রৈমাসিক শুরু', en: '3rd trimester starts' })}</p>
               <p style={tileValueStyle}>{result.thirdTrimesterStart}</p>
             </div>
-            {age ? (
+            {age && age.weeks <= 45 ? (
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'আজকের হিসাবে গর্ভকাল', en: 'Gestational age today' })}</p>
                 <p style={tileValueStyle}>
@@ -143,7 +149,14 @@ export function PregnancyDueDateTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক তারিখ দিন।', en: 'Enter a valid date.' })}
+          {futureLmp
+            ? t({ bn: 'শেষ মাসিকের তারিখ ভবিষ্যতে হতে পারে না — আজ বা আগের তারিখ দিন।', en: 'The last period date cannot be in the future — enter today or an earlier date.' })
+            : t({ bn: 'সঠিক তারিখ দিন।', en: 'Enter a valid date.' })}
+        </p>
+      ) : null}
+      {result && !futureLmp && age && age.weeks > 45 ? (
+        <p style={formulaStyle}>
+          {t({ bn: 'এই তারিখটি অনেক আগের, তাই আজকের গর্ভকাল দেখানো হচ্ছে না — তারিখটি ঠিক আছে কি না যাচাই করুন।', en: 'This date is long past, so a gestational age for today is not shown — please check the date.' })}
         </p>
       ) : null}
     </section>

@@ -1,7 +1,7 @@
 // Eduvelto — Shoe Size Converter (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Standard US/UK/EU/JP size charts; sizes vary by brand — results are approximate.
-// 100% in-browser; nothing is uploaded.
+// 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, activeButtonStyle } from './toolUi';
@@ -41,7 +41,16 @@ export function ShoeSizeConverterTool() {
   );
   const pickGender = (g: ShoeGender) => {
     setGender(g);
-    setSize(g === 'men' ? '9' : '8');
+    // Default must exist in the CURRENT system (EU 8 / JP 9 do not).
+    const t2 = g === 'men' ? SHOE_SIZE_MEN : SHOE_SIZE_WOMEN;
+    const def = t2.find((r) => r.us === (g === 'men' ? 9 : 8)) ?? t2[0];
+    setSize(String(def[from]));
+  };
+  const pickSystem = (sys: ShoeSystem) => {
+    // Keep the same shoe: carry the current row into the new system
+    // instead of leaving a size that may not exist there (US 9 -> EU 9).
+    if (row) setSize(String(row[sys]));
+    setFrom(sys);
   };
   const loadExample = () => { setGender('men'); setFrom('us'); setSize('9'); };
   return (
@@ -54,7 +63,7 @@ export function ShoeSizeConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="shoe-from">{t({ bn: 'কোন সাইজ থেকে', en: 'Size system' })}</label>
-          <select id="shoe-from" style={shortInputStyle} value={from} onChange={(e) => setFrom(e.target.value as ShoeSystem)}>
+          <select id="shoe-from" style={shortInputStyle} value={from} onChange={(e) => pickSystem(e.target.value as ShoeSystem)}>
             {SYSTEMS.map((s) => (<option key={s.id} value={s.id}>{t({ bn: s.bn, en: s.en })}</option>))}
           </select>
         </div>

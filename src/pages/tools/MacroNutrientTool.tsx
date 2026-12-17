@@ -63,9 +63,9 @@ export function MacroNutrientTool() {
   const heightV = parseAmount(height);
   const ageV = parseAmount(age);
   const invalid =
-    (weightV !== null && weightV <= 0) ||
-    (heightV !== null && heightV <= 0) ||
-    (ageV !== null && ageV <= 0) ||
+    (weightV !== null && (weightV <= 0 || weightV > 500)) ||
+    (heightV !== null && (heightV <= 0 || heightV > 250)) ||
+    (ageV !== null && (ageV <= 0 || ageV > 120)) ||
     (weight.trim() !== '' && weightV === null) ||
     (height.trim() !== '' && heightV === null) ||
     (age.trim() !== '' && ageV === null);
@@ -133,7 +133,7 @@ export function MacroNutrientTool() {
           <input
             id="macro-weight"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.1"
             inputMode="decimal"
@@ -149,7 +149,7 @@ export function MacroNutrientTool() {
           <input
             id="macro-height"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.1"
             inputMode="decimal"
@@ -165,7 +165,7 @@ export function MacroNutrientTool() {
           <input
             id="macro-age"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             inputMode="numeric"
             value={age}
@@ -255,9 +255,9 @@ export function MacroNutrientTool() {
             })}
           </p>
         </div>
-      ) : invalid ? (
+      ) : invalid || ready ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — ওজন, উচ্চতা ও বয়স শূন্যের বেশি হতে হবে।', en: 'Enter valid values — weight, height and age must be greater than zero.' })}
+          {t({ bn: 'সঠিক মান দিন — ওজন ০–৫০০ কেজি, উচ্চতা ০–২৫০ সেমি ও বয়স ০–১২০ বছরের মধ্যে হতে হবে; এই মানের মিশ্রণে হিসাবটি প্রযোজ্য নাও হতে পারে।', en: 'Enter valid values — weight within 0–500 kg, height within 0–250 cm and age within 0–120 years; some combinations fall outside the formula range.' })}
         </p>
       ) : null}
     </section>

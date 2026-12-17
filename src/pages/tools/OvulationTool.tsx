@@ -50,9 +50,13 @@ export function OvulationTool() {
     }
   }, [lmp, cycleV]);
 
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const futureLmp = result !== null && lmp > todayIso;
   const invalid =
     (lmp.trim() !== '' && result === null) ||
-    (cycle.trim() !== '' && cycleV === null);
+    (cycle.trim() !== '' && cycleV === null) ||
+    futureLmp;
 
   function loadExample(): void {
     setLmp('2026-01-01');
@@ -90,7 +94,7 @@ export function OvulationTool() {
           <input
             id="ovul-cycle"
             style={inputStyle}
-            type="number"
+            type="text"
             min="21"
             max="35"
             inputMode="numeric"
@@ -121,7 +125,7 @@ export function OvulationTool() {
           en: 'Note: this is only an estimate — not medical advice and not a reliable method of contraception. See a doctor for accurate information.',
         })}
       </p>
-      {result ? (
+      {result && !futureLmp ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'সম্ভাব্য ডিম্বস্ফোটনের দিন', en: 'Likely ovulation day' })}</p>
           <p style={headlineStyle}>{result.ovulationDate}</p>
@@ -161,7 +165,14 @@ export function OvulationTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক তারিখ ও চক্রের দৈর্ঘ্য (২১–৩৫ দিন) দিন।', en: 'Enter a valid date and cycle length (21–35 days).' })}
+          {futureLmp
+            ? t({ bn: 'শেষ মাসিকের তারিখ ভবিষ্যতে হতে পারে না — আজ বা আগের তারিখ দিন।', en: 'The last period date cannot be in the future — enter today or an earlier date.' })
+            : t({ bn: 'সঠিক তারিখ ও চক্রের দৈর্ঘ্য (২১–৩৫ দিন) দিন।', en: 'Enter a valid date and cycle length (21–35 days).' })}
+        </p>
+      ) : null}
+      {result && !futureLmp && result.nextPeriodDate < todayIso ? (
+        <p style={formulaStyle}>
+          {t({ bn: 'এই হিসাবের তারিখগুলো ইতিমধ্যে পার হয়ে গেছে — সাম্প্রতিক হিসাবের জন্য সর্বশেষ মাসিকের তারিখ দিন।', en: 'These dates have already passed — enter your most recent period date for a current estimate.' })}
         </p>
       ) : null}
     </section>

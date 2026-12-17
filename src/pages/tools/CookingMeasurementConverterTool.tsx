@@ -1,10 +1,11 @@
 // Eduvelto — Cooking Measurement Converter (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// 100% in-browser; nothing is uploaded.
+// 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { convertCooking, COOKING_UNITS, COOKING_DENSITIES, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,9 +22,7 @@ const errorStyle: CSSProperties = {
 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function CookingMeasurementConverterTool() {
@@ -46,14 +45,16 @@ export function CookingMeasurementConverterTool() {
   }, [v, from, to, ingredient]);
   const swap = () => { setFrom(to); setTo(from); };
   const clear = () => setValue('');
-  const loadExample = () => { setValue('1'); setFrom('cup'); setTo('gram'); };
+  const loadExample = () => { setValue('1'); setFrom('cup'); setTo('gram'); setIngredient('water'); };
+  const usesGrams = from === 'gram' || to === 'gram';
+  const densityInfo = COOKING_DENSITIES[ingredient];
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="রান্নার মাপ কনভার্টার" titleEn="Cooking Measurement Converter" descBn="কাপ, চামচ, মিলিলিটার ও গ্রামের মধ্যে রান্নার উপকরণের মাপ বদলান।" descEn="Convert cooking measures between cups, spoons, millilitres and grams." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="cooking-measurement-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>
-          <input id="cooking-measurement-converter-value" style={shortInputStyle} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
+          <input id="cooking-measurement-converter-value" style={shortInputStyle} type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cooking-measurement-converter-from">{t({ bn: 'থেকে', en: 'From' })}</label>
@@ -84,13 +85,16 @@ export function CookingMeasurementConverterTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: `${formatConverted(v)} ${fromLabel ? fromLabel.bn : ''} =`, en: `${formatConverted(v)} ${fromLabel ? fromLabel.en : ''} =` })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{formatConverted(result)} {toLabel ? t({ bn: toLabel.bn, en: toLabel.en }) : ''}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{usesGrams ? '≈ ' : ''}{formatConverted(result)} {toLabel ? t({ bn: toLabel.bn, en: toLabel.en }) : ''}</p>
+            {usesGrams && densityInfo ? (
+              <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `${densityInfo.bn}-এর আনুমানিক ঘনত্ব ${densityInfo.density} গ্রাম/মিলিলিটার ধরে হিসাব — আসল ওজন কিছুটা আলাদা হতে পারে।`, en: `Using the approximate density of ${densityInfo.en.toLowerCase()}, ${densityInfo.density} g/mL — the real weight may differ a little.` })}</p>
+            ) : null}
           </div>
           <Tiles items={tileItems} />
           <ButtonRow><CopyButton text={`${formatConverted(v)} ${fromLabel ? fromLabel.en : ''} = ${formatConverted(result)} ${toLabel ? toLabel.en : ''}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — সংখ্যা লিখুন এবং একক বেছে নিন।', en: 'Enter a valid number and pick both units.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — শূন্য বা তার বেশি সংখ্যা লিখুন এবং একক বেছে নিন।', en: 'Enter a valid number (zero or more) and pick both units.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'গ্রামে বদলাতে উপকরণের ঘনত্ব লাগে — এখানে আনুমানিক ঘনত্ব ব্যবহার করা হয়েছে (পানি ১, ময়দা ০.৫৩, চিনি ০.৮৫, মধু ১.৪২ গ্রাম/মিলি)। রান্নায় হালকা পার্থক্য হতে পারে।', en: 'Converting to grams needs each ingredient’s density — approximate densities are used here (water 1, flour 0.53, sugar 0.85, honey 1.42 g/mL). Small differences in cooking are normal.' })}</p>
     </section>

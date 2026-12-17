@@ -338,8 +338,12 @@ export function convertCooking(
   to: string,
   ingredient = 'water',
 ): number | null {
-  if (!isValidValue(value)) return null;
-  const density = COOKING_DENSITIES[ingredient]?.density ?? 1;
+  if (!isValidValue(value) || value < 0) return null;
+  const info = COOKING_DENSITIES[ingredient];
+  // An unknown ingredient must not silently use water's density —
+  // that would present a wrong gram weight as if it were right.
+  if (info === undefined && (from === 'gram' || to === 'gram')) return null;
+  const density = info?.density ?? 1;
   const toMl = (v: number, unit: string): number | null => {
     if (unit === 'gram') return v / density;
     const f = COOKING_VOLUME_TABLE[unit];
@@ -352,7 +356,8 @@ export function convertCooking(
   };
   const ml = toMl(value, from);
   if (ml === null) return null;
-  return fromMl(ml, to);
+  const result = fromMl(ml, to);
+  return result !== null && Number.isFinite(result) ? result : null;
 }
 
 // ----------------------------------------------------------------- shoe size
