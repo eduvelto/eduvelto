@@ -4,8 +4,19 @@
 // (1 cP = 1 mPa·s = 0.001 Pa·s; 1 P = 0.1 Pa·s). Kinematic units
 // (cSt, m²/s) are deliberately excluded: converting to them needs density.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Number field value, also accepting Bangla-digit strings (১.৫). */
+function num(v: unknown): number {
+  return typeof v === 'number' ? v : (parseLocalizedNumber(String(v ?? '')) ?? Number.NaN);
+}
 
 function fmt(n: number): string {
+  // Small non-zero results (0.1 cP = 0.0001 Pa·s) must not round
+  // to a misleading "0" at two decimal places.
+  if (n !== 0 && Math.abs(n) < 0.01) {
+    return n.toLocaleString('en-US', { maximumSignificantDigits: 4 });
+  }
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -66,10 +77,13 @@ export const viscosityConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 1, from: 'pas', to: 'cp' }, headline: '1,000 cP' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = String(inputs.from);
-    const to = String(inputs.to);
-    if (!Number.isFinite(value) || !(from in TO_PA_S) || !(to in TO_PA_S)) {
+    const value = num(inputs.value);
+    const from = String(inputs.from ?? '').trim().toLowerCase();
+    const to = String(inputs.to ?? '').trim().toLowerCase();
+    // hasOwnProperty, not `in`: 'constructor' in TO_PA_S is true via
+    // the prototype chain and would produce a NaN headline.
+    const isUnit = (u: string): boolean => Object.prototype.hasOwnProperty.call(TO_PA_S, u);
+    if (!Number.isFinite(value) || !isUnit(from) || !isUnit(to)) {
       return {
         ok: false,
         error: {

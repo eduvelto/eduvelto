@@ -5,6 +5,7 @@
 // logMAR 0.30. This is a unit conversion only — not a substitute
 // for an eye test.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -50,7 +51,10 @@ export const visionAcuityConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { snellenDenominator: '40' }, headline: '0.50' },
   compute: (inputs) => {
-    const denom = Number(inputs.snellenDenominator);
+    const denom =
+      typeof inputs.snellenDenominator === 'number'
+        ? inputs.snellenDenominator
+        : (parseLocalizedNumber(String(inputs.snellenDenominator ?? '')) ?? Number.NaN);
     const allowed = [20, 25, 30, 40, 50, 60, 70, 80, 100, 200];
     if (!Number.isFinite(denom) || !allowed.includes(denom)) {
       return {

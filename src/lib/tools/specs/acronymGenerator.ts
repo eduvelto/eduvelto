@@ -52,7 +52,38 @@ export const acronymGeneratorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const used = words.filter((w) => !SKIP_WORDS.has(w.toLowerCase().replace(/[^a-z]/g, '')));
+    // Hyphenated parts count separately (State-of-the-Art -> SA,
+    // Mother-in-Law -> MIL); accented first letters count as their
+    // base letter (École -> E, not C).
+    const parts = text.split(/[\s\-\u2013\u2014]+/).filter((w) => w.length > 0);
+    const baseLetters = (w: string): string =>
+      w
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z]/g, '');
+    const used = parts.filter(
+      (w) => !SKIP_WORDS.has(baseLetters(w).toLowerCase()) && baseLetters(w).length > 0,
+    );
+    // A word in another script (e.g. Bangla) must not be silently
+    // dropped while the rest still produces an acronym.
+    if (parts.some((w) => baseLetters(w).length === 0 && /\p{L}/u.test(w))) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ইংরেজি অক্ষর দিয়ে নাম বা বাক্যাংশ লিখুন — অন্য ভাষার শব্দ বাদ দিয়ে সংক্ষিপ্ত নাম বানানো হয় না।',
+          en: 'Write the name or phrase in English letters — words in another script are not silently dropped.',
+        },
+      };
+    }
+    if (used.length === 0 && !parts.some((w) => baseLetters(w).length > 0)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ইংরেজি অক্ষর দিয়ে নাম বা বাক্যাংশ লিখুন — সংখ্যা বা চিহ্ন দিয়ে সংক্ষিপ্ত নাম হয় না।',
+          en: 'Write the name or phrase in English letters — numbers or symbols cannot make an acronym.',
+        },
+      };
+    }
     if (used.length === 0) {
       return {
         ok: false,
@@ -62,7 +93,7 @@ export const acronymGeneratorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const acronym = used.map((w) => w.replace(/[^A-Za-z]/g, '').charAt(0).toUpperCase()).join('');
+    const acronym = used.map((w) => baseLetters(w).charAt(0).toUpperCase()).join('');
     if (acronym.length === 0) {
       return {
         ok: false,

@@ -3,6 +3,12 @@
 // Animal index = (year − 4) mod 12; element from the year's last digit.
 // Entertainment only — for fun, not a prediction.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Number field value, also accepting Bangla-digit strings (২০২৬). */
+function num(v: unknown): number {
+  return typeof v === 'number' ? v : (parseLocalizedNumber(String(v ?? '')) ?? Number.NaN);
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -68,7 +74,7 @@ export const chineseZodiacCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { birthYear: 2026 }, headline: 'Fire Horse' },
   compute: (inputs) => {
-    const year = Number(inputs.birthYear);
+    const year = num(inputs.birthYear);
     if (!Number.isFinite(year) || !Number.isInteger(year)) {
       return {
         ok: false,

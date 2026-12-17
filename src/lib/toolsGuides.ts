@@ -22684,7 +22684,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `জন্মতারিখ ও ইংরেজি অক্ষরে পুরো নাম দিলে এই টুল পিথাগোরীয় সংখ্যাতত্ত্ব অনুযায়ী লাইফ পাথ ও ডেস্টিনি সংখ্যা বের করে। এটি একটি পুরোনো প্রথা, এর পেছনে বৈজ্ঞানিক প্রমাণ নেই — শুধু মজা ও ভাবনার জন্য নিন।`,
       howTo: [
         `জন্মতারিখ বাছুন।`,
-        `পুরো নাম ইংরেজি অক্ষরে লিখুন; বাংলা অক্ষর গোনা হয় না।`,
+        `পুরো নাম ইংরেজি অক্ষরে লিখুন; বাংলা অক্ষর গোনা হয় না, তবে é-এর মতো চিহ্নযুক্ত অক্ষর মূল অক্ষর হিসেবে গোনা হয়।`,
         `লাইফ পাথ সংখ্যাটি পড়ুন।`,
         `ডেস্টিনি সংখ্যা এবং দুই যোগফল মিলিয়ে দেখুন।`,
       ],
@@ -22702,7 +22702,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Enter your birth date and full name in English letters to find your life path and destiny numbers in Pythagorean numerology. It is an old tradition with no scientific evidence behind it — take it as fun and reflection only.`,
       howTo: [
         `Pick your birth date.`,
-        `Write your full name in English letters; Bangla letters are not counted.`,
+        `Write your full name in English letters; Bangla letters are not counted, but accented letters such as é count as their base letter.`,
         `Read the life path number.`,
         `Check the destiny number and the two sums behind them.`,
       ],
@@ -23334,7 +23334,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `নামের বানান বদলালে সংখ্যাও বদলাতে পারে, মিলিয়ে দেখুন।`,
         `ফলটি মজা হিসেবেই নিন, সিদ্ধান্তের ভিত্তি করবেন না।`,
       ],
-      formula: `নিয়ম: প্রতিটি অক্ষরের মান তার অবস্থান অনুযায়ী, A = ১ থেকে Z = ২৬। সব অক্ষর যোগ করে যোগফলের অঙ্কগুলো বারবার যোগ করা হয়, যতক্ষণ না এক অঙ্কের সংখ্যা আসে। অক্ষর ছাড়া বাকি চিহ্ন বাদ যায়।`,
+      formula: `নিয়ম: প্রতিটি অক্ষরের মান তার অবস্থান অনুযায়ী, A = ১ থেকে Z = ২৬। সব অক্ষর যোগ করে যোগফলের অঙ্কগুলো বারবার যোগ করা হয়, যতক্ষণ না এক অঙ্কের সংখ্যা আসে। অক্ষর ছাড়া বাকি চিহ্ন বাদ যায়, আর é-এর মতো চিহ্নযুক্ত অক্ষর মূল অক্ষর (e) হিসেবে গোনা হয়।`,
       example: `উদাহরণ: Ali Hasan নামে অক্ষরের মানের যোগফল ৬৫। অঙ্ক যোগ করলে ৬ + ৫ = ১১, আবার ১ + ১ = ২, তাই ভাগ্য সংখ্যা ২।`,
       faq: [
         { q: `বাংলা অক্ষরে নাম বসালে চলবে?`, a: `না, নাম ইংরেজি অক্ষরে বসাতে হবে; ইংরেজি অক্ষর না থাকলে হিসাব হবে না।` },
@@ -23352,7 +23352,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Try a different spelling and see whether the number changes.`,
         `Take the result as fun, not as a basis for decisions.`,
       ],
-      formula: `Rule: each letter is worth its position, A = 1 to Z = 26. The letters are added, then the digits of the sum are added again and again until one digit remains. Anything that is not a letter is ignored.`,
+      formula: `Rule: each letter is worth its position, A = 1 to Z = 26. The letters are added, then the digits of the sum are added again and again until one digit remains. Anything that is not a letter is ignored, and accented letters such as é count as their base letter (e).`,
       example: `Example: the letters of Ali Hasan add up to 65. Adding digits, 6 + 5 = 11, then 1 + 1 = 2, so the destiny number is 2.`,
       faq: [
         { q: `Can I enter my name in Bangla letters?`, a: `No, English letters are needed; with none, there is nothing to add.` },
@@ -23367,7 +23367,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `শুভ সংখ্যা ক্যালকুলেটর`,
       intro: `জন্মতারিখ বসালে এই টুল তারিখের সব অঙ্ক যোগ করে ১ থেকে ৯-এর মধ্যে একটি শুভ সংখ্যা বের করে দেয়। এটি শুধু বিনোদনের জন্য — মজা করে দেখার খেলা, ভাগ্য বলার কোনো উপায় নয়।`,
       howTo: [
-        `জন্মতারিখ বছর-মাস-দিন আকারে বসান, যেমন 2005-02-21।`,
+        `জন্মতারিখ বছর-মাস-দিন আকারে বসান, যেমন 2005-02-21; বাংলা অঙ্কেও লেখা যায়।`,
         `শুভ সংখ্যাটি পড়ুন; অঙ্কের মোট যোগফলও দেখানো হয়।`,
         `তারিখ ভুল আকারে বসালে বা বাস্তবে না থাকলে তা জানিয়ে দেওয়া হয়।`,
         `ফলটি মজা হিসেবেই নিন, সিদ্ধান্তের ভিত্তি করবেন না।`,
@@ -23385,7 +23385,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Lucky Number Calculator`,
       intro: `Enter your birth date and this tool adds up all its digits to give a lucky number from 1 to 9. It is for entertainment only — a bit of fun, not a prediction about luck.`,
       howTo: [
-        `Enter the birth date as year-month-day, for example 2005-02-21.`,
+        `Enter the birth date as year-month-day, for example 2005-02-21; Bangla digits work too.`,
         `Read the lucky number; the total digit sum is shown too.`,
         `A wrongly shaped or impossible date is flagged instead.`,
         `Take the result as fun, not as a basis for decisions.`,
@@ -23562,7 +23562,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `শব্দের সংখ্যা আর ব্যবহৃত অক্ষরের সংখ্যা মিলিয়ে দেখুন।`,
         `ছোট শব্দগুলো বাদ গেছে কি না খেয়াল করুন।`,
       ],
-      formula: `নিয়ম: ফাঁক দিয়ে শব্দ ভাগ করে, ছোট শব্দগুলো বাদ দিয়ে, বাকি প্রতিটি শব্দের প্রথম ইংরেজি অক্ষর বড় হাতের করে পরপর বসানো হয়।`,
+      formula: `নিয়ম: ফাঁক ও হাইফেন দিয়ে শব্দ ভাগ করে, ছোট শব্দগুলো বাদ দিয়ে, বাকি প্রতিটি অংশের প্রথম ইংরেজি অক্ষর বড় হাতের করে পরপর বসানো হয়; é-এর মতো চিহ্নযুক্ত অক্ষর মূল অক্ষর হিসেবে ধরা হয়।`,
       example: `উদাহরণ: Bangladesh University of Engineering and Technology বসালে of ও and বাদ গিয়ে প্রথম অক্ষরগুলো হয় B, U, E, T — সংক্ষিপ্ত রূপ BUET। ছয়টি শব্দের মধ্যে চারটি অক্ষর ব্যবহৃত হয়।`,
       faq: [
         { q: `বাংলা নামে চলবে কি?`, a: `না, শুধু ইংরেজি লেখার জন্য কাজ করে।` },
@@ -23580,7 +23580,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the word count and how many letters were used.`,
         `Notice which small words were skipped.`,
       ],
-      formula: `Rule: the text is split into words on spaces, the small words are dropped, and the first English letter of each remaining word is uppercased and joined in order.`,
+      formula: `Rule: the text is split into words on spaces and hyphens, the small words are dropped, and the first English letter of each remaining part is uppercased and joined in order; accented letters such as é count as their base letter.`,
       example: `Example: Bangladesh University of Engineering and Technology drops of and and, leaving B, U, E, T — the acronym BUET, using four letters from six words.`,
       faq: [
         { q: `Does it work for Bangla names?`, a: `No, it works for English input only.` },

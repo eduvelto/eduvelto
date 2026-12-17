@@ -8,6 +8,29 @@
 // master numbers instead of being reduced further. A tradition for
 // fun and reflection — no scientific evidence behind it.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
+
+/**
+ * Parse a YYYY-MM-DD birth date, accepting Bangla digits. Returns
+ * 'shape' for a wrongly shaped value and 'impossible' for a date
+ * that does not exist (31 Feb, 29 Feb in a non-leap year). Checked
+ * arithmetically, not via Date.UTC, which maps years 0-99 onto
+ * 1900-1999 and would reject real dates in those years.
+ */
+function parseBirthDate(
+  input: unknown,
+): { raw: string; year: number; month: number; day: number } | 'shape' | 'impossible' {
+  const raw = normalizeBanglaDigits(String(input ?? '')).trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!match) return 'shape';
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) return 'impossible';
+  return { raw, year, month, day };
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -65,9 +88,8 @@ export const numerologyCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { birthDate: '1990-04-15', fullName: 'Ali Hasan' }, headline: '11' },
   compute: (inputs) => {
-    const raw = String(inputs.birthDate ?? '');
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-    if (!match) {
+    const parsed = parseBirthDate(inputs.birthDate);
+    if (parsed === 'shape') {
       return {
         ok: false,
         error: {
@@ -76,11 +98,7 @@ export const numerologyCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    const check = new Date(Date.UTC(year, month - 1, day));
-    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    if (parsed === 'impossible') {
       return {
         ok: false,
         error: {
@@ -90,7 +108,11 @@ export const numerologyCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const name = String(inputs.fullName ?? '').trim();
-    const letters = name.replace(/[^A-Za-z]/g, '');
+    // Accented letters count as their base letter (José -> JOSE).
+    const letters = name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Za-z]/g, '');
     if (letters.length === 0) {
       return {
         ok: false,
@@ -100,7 +122,8 @@ export const numerologyCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const dateDigitSum = `${match[1]}${match[2]}${match[3]}`
+    const { raw } = parsed;
+    const dateDigitSum = raw.replace(/-/g, '')
       .split('')
       .reduce((sum, digit) => sum + Number(digit), 0);
     const lifePath = reduceNumber(dateDigitSum);

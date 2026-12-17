@@ -7,6 +7,29 @@
 // Capricorn Dec 22–Jan 19, Aquarius Jan 20–Feb 18,
 // Pisces Feb 19–Mar 20. For fun only — not a prediction.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
+
+/**
+ * Parse a YYYY-MM-DD birth date, accepting Bangla digits. Returns
+ * 'shape' for a wrongly shaped value and 'impossible' for a date
+ * that does not exist (31 Feb, 29 Feb in a non-leap year). Checked
+ * arithmetically, not via Date.UTC, which maps years 0-99 onto
+ * 1900-1999 and would reject real dates in those years.
+ */
+function parseBirthDate(
+  input: unknown,
+): { raw: string; year: number; month: number; day: number } | 'shape' | 'impossible' {
+  const raw = normalizeBanglaDigits(String(input ?? '')).trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!match) return 'shape';
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) return 'impossible';
+  return { raw, year, month, day };
+}
 
 interface ZodiacSign {
   en: string;
@@ -78,9 +101,8 @@ export const zodiacSignCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { birthDate: '1990-04-15' }, headline: 'Aries' },
   compute: (inputs) => {
-    const raw = String(inputs.birthDate ?? '');
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-    if (!match) {
+    const parsed = parseBirthDate(inputs.birthDate);
+    if (parsed === 'shape') {
       return {
         ok: false,
         error: {
@@ -89,11 +111,7 @@ export const zodiacSignCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    const check = new Date(Date.UTC(year, month - 1, day));
-    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    if (parsed === 'impossible') {
       return {
         ok: false,
         error: {
@@ -102,6 +120,7 @@ export const zodiacSignCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
+    const { raw, month, day } = parsed;
     const sign = signFor(month, day);
     if (!sign) {
       return {
