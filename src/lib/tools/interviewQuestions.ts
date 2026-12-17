@@ -161,7 +161,13 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
 export function interviewQuestionsByCategory(
   category: InterviewCategoryId | 'all',
 ): readonly InterviewQuestion[] {
-  if (category === 'all') return INTERVIEW_QUESTIONS;
+  // Allowlist: an unknown / prototype-chain value is an error, never
+  // a silently empty list that looks like "no questions".
+  if (category !== 'all' && !INTERVIEW_CATEGORIES.some((c) => c.id === category)) {
+    throw new Error(`Unknown interview category: ${category}`);
+  }
+  // A copy, so a caller mutating the result cannot corrupt the bank.
+  if (category === 'all') return [...INTERVIEW_QUESTIONS];
   return INTERVIEW_QUESTIONS.filter((q) => q.category === category);
 }
 

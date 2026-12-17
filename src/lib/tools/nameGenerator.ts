@@ -24,20 +24,20 @@ export const DEFAULT_GENERATE_COUNT = 10;
 
 const SLOGAN_TEMPLATES: Record<SloganStyle, Record<GeneratorLang, string[]>> = {
   punchy: {
-    bn: ['{keyword} — ছোট, কিন্তু মনে রাখার মতো', '{keyword}: একটাই নাম, একটাই ভরসা', '{keyword} — আজই, এখনই', '{keyword} মানেই সেরা', '{keyword} — সহজ, সরল, সেরা', '{keyword}: আপনার পছন্দ, আমাদের প্রতিশ্রুতি'],
-    en: ['{keyword} — small, but unforgettable', '{keyword}: one name, one promise', '{keyword} — today, right now', '{keyword} means the best', '{keyword} — simple, honest, best', '{keyword}: your choice, our promise'],
+    bn: ['{keyword} — ছোট, কিন্তু মনে রাখার মতো', '{keyword}: একটাই নাম, একটাই ভরসা', '{keyword} — আজই, এখনই', '{keyword} মানেই সেরা', '{keyword} — সহজ, সরল, সেরা', '{keyword}: আপনার পছন্দ, আমাদের প্রতিশ্রুতি', '{keyword} — মনে থাকবেই', '{keyword}: সহজ পছন্দ, ঠিক পছন্দ', '{keyword} — একবার দেখলেই বুঝবেন', '{keyword} মানেই নিজের মতো'],
+    en: ['{keyword} — small, but unforgettable', '{keyword}: one name, one promise', '{keyword} — today, right now', '{keyword} means the best', '{keyword} — simple, honest, best', '{keyword}: your choice, our promise', '{keyword} — hard to forget', '{keyword}: the easy choice, the right choice', '{keyword} — see it once, get it', '{keyword} means made for you'],
   },
   trustworthy: {
-    bn: ['{keyword} — ভরসার আরেক নাম', '{keyword}: বিশ্বাসই আমাদের পরিচয়', '{keyword} — বছরের পর বছর ভরসা', '{keyword} মানেই নিশ্চিন্ত', '{keyword}: মানের নিশ্চয়তা, প্রতিবার', '{keyword} — আপনার আস্থা, আমাদের অঙ্গীকার'],
-    en: ['{keyword} — another name for trust', '{keyword}: trust is our identity', '{keyword} — trusted year after year', '{keyword} means peace of mind', '{keyword}: quality assured, every time', '{keyword} — your trust, our commitment'],
+    bn: ['{keyword} — ভরসার আরেক নাম', '{keyword}: বিশ্বাসই আমাদের পরিচয়', '{keyword} — বছরের পর বছর ভরসা', '{keyword} মানেই নিশ্চিন্ত', '{keyword}: মানের যত্ন, প্রতিবার', '{keyword} — আপনার আস্থা, আমাদের অঙ্গীকার', '{keyword} — কথা রাখার নাম', '{keyword}: সেবায় সততা, কাজে যত্ন', '{keyword} — আপনার পাশে, সবসময়', '{keyword} মানেই নির্ভরযোগ্য সেবা'],
+    en: ['{keyword} — another name for trust', '{keyword}: trust is our identity', '{keyword} — trusted year after year', '{keyword} means peace of mind', '{keyword}: quality cared for, every time', '{keyword} — your trust, our commitment', '{keyword} — a name that keeps its word', '{keyword}: honest service, careful work', '{keyword} — by your side, always', '{keyword} means service you can rely on'],
   },
   fun: {
-    bn: ['{keyword} — মজা এখানেই!', '{keyword}: হাসি আর আনন্দের ঠিকানা', '{keyword} — একবার এলে বারবার আসবেন', '{keyword} মানেই উৎসব', '{keyword}: মজার শুরু এখান থেকে', '{keyword} — ভালো লাগার গ্যারান্টি'],
-    en: ['{keyword} — the fun starts here!', '{keyword}: home of smiles and joy', '{keyword} — come once, come back again', '{keyword} means celebration', '{keyword}: where the fun begins', '{keyword} — guaranteed to make you smile'],
+    bn: ['{keyword} — মজা এখানেই!', '{keyword}: হাসি আর আনন্দের ঠিকানা', '{keyword} — একবার এলে বারবার আসবেন', '{keyword} মানেই উৎসব', '{keyword}: মজার শুরু এখান থেকে', '{keyword} — ভালো লাগার মতোই', '{keyword} — আনন্দের নতুন ঠিকানা', '{keyword}: মজা আর মান একসঙ্গে', '{keyword} — হাসিমুখেই ফিরবেন', '{keyword} মানেই রঙিন অভিজ্ঞতা'],
+    en: ['{keyword} — the fun starts here!', '{keyword}: home of smiles and joy', '{keyword} — come once, come back again', '{keyword} means celebration', '{keyword}: where the fun begins', '{keyword} — made to make you smile', '{keyword} — a new address for joy', '{keyword}: fun and quality together', '{keyword} — you will leave smiling', '{keyword} means a colourful experience'],
   },
   premium: {
-    bn: ['{keyword} — সেরাদের পছন্দ', '{keyword}: মানের শীর্ষে', '{keyword} — অভিজাত মানের নিশ্চয়তা', '{keyword} মানেই শ্রেষ্ঠত্ব', '{keyword}: যেখানে মানই প্রথম', '{keyword} — সেরা মানের প্রতিশ্রুতি'],
-    en: ['{keyword} — the choice of the best', '{keyword}: at the top of quality', '{keyword} — a mark of fine quality', '{keyword} means excellence', '{keyword}: where quality comes first', '{keyword} — a promise of the finest quality'],
+    bn: ['{keyword} — সেরাদের পছন্দ', '{keyword}: মানের শীর্ষে', '{keyword} — অভিজাত মানের ছোঁয়া', '{keyword} মানেই শ্রেষ্ঠত্ব', '{keyword}: যেখানে মানই প্রথম', '{keyword} — সেরা মানের প্রতিশ্রুতি', '{keyword} — রুচির পরিচয়', '{keyword}: যত্নে গড়া, মানে সেরা', '{keyword} — বিশেষদের জন্য বিশেষ', '{keyword} মানেই পরিশীলিত পছন্দ'],
+    en: ['{keyword} — the choice of the best', '{keyword}: at the top of quality', '{keyword} — a touch of fine quality', '{keyword} means excellence', '{keyword}: where quality comes first', '{keyword} — a promise of the finest quality', '{keyword} — a mark of taste', '{keyword}: crafted with care, made to last', '{keyword} — special, for those who notice', '{keyword} means a refined choice'],
   },
 };
 
@@ -101,6 +101,25 @@ function fillKeyword(template: string, keyword: string): string {
   return template.split('{keyword}').join(keyword);
 }
 
+/** Trim + collapse inner whitespace; reject non-strings honestly. */
+function cleanKeyword(keyword: string): string {
+  if (typeof keyword !== 'string') throw new Error('keyword must be text');
+  const clean = keyword.trim().replace(/\s+/g, ' ');
+  if (clean === '') throw new Error('keyword must not be empty');
+  return clean;
+}
+
+function checkCountAndSeed(count: number, seed: number): void {
+  if (!Number.isInteger(count) || count <= 0) {
+    throw new Error('count must be a whole number greater than 0');
+  }
+  // A fractional / NaN / boolean seed used to index the bank with
+  // NaN and print "undefined" into the result.
+  if (!Number.isInteger(seed)) {
+    throw new Error('seed must be a whole number');
+  }
+}
+
 /**
  * Generate slogans from the template bank for a style and language.
  *
@@ -115,15 +134,17 @@ export function generateSlogans(
   count: number = DEFAULT_GENERATE_COUNT,
   seed = 0,
 ): string[] {
-  const clean = keyword.trim();
-  if (clean === '') throw new Error('keyword must not be empty');
-  if (!Number.isInteger(count) || count <= 0) {
-    throw new Error('count must be a whole number greater than 0');
+  const clean = cleanKeyword(keyword);
+  checkCountAndSeed(count, seed);
+  // Allowlist lookup: SLOGAN_TEMPLATES.punchy['constructor'] would
+  // otherwise resolve through the prototype chain to a function.
+  if (!SLOGAN_STYLES.includes(style) || (lang !== 'bn' && lang !== 'en')) {
+    throw new Error(`unknown slogan style or language: ${style}/${lang}`);
   }
-  const bank = SLOGAN_TEMPLATES[style]?.[lang];
-  if (!bank) throw new Error(`unknown slogan style or language: ${style}/${lang}`);
+  const bank = SLOGAN_TEMPLATES[style][lang];
   const out: string[] = [];
-  for (let i = 0; i < count; i += 1) {
+  // Never repeat a template in one list: cap at the bank size.
+  for (let i = 0; i < Math.min(count, bank.length); i += 1) {
     out.push(fillKeyword(pickRotated(bank, seed, i), clean));
   }
   return out;
@@ -145,25 +166,30 @@ export function generateBusinessNames(
   count: number = DEFAULT_GENERATE_COUNT,
   seed = 0,
 ): string[] {
-  const clean = keyword.trim();
-  if (clean === '') throw new Error('keyword must not be empty');
-  if (!Number.isInteger(count) || count <= 0) {
-    throw new Error('count must be a whole number greater than 0');
-  }
-  const prefixes = NAME_PREFIXES[style]?.[lang];
-  const suffixes = NAME_SUFFIXES[type]?.[lang];
-  if (!prefixes || !suffixes) {
+  const clean = cleanKeyword(keyword);
+  checkCountAndSeed(count, seed);
+  if (
+    !BUSINESS_NAME_STYLES.includes(style)
+    || !BUSINESS_TYPES.includes(type)
+    || (lang !== 'bn' && lang !== 'en')
+  ) {
     throw new Error(`unknown business name style or type: ${style}/${type}`);
   }
+  const prefixes = NAME_PREFIXES[style][lang];
+  const suffixes = NAME_SUFFIXES[type][lang];
   const out: string[] = [];
-  for (let i = 0; i < count; i += 1) {
+  const seen = new Set<string>();
+  // Cap at the number of distinct shapes so a long list never repeats.
+  for (let i = 0; i < Math.min(count, prefixes.length + suffixes.length); i += 1) {
     if (i % 2 === 0) {
       // Each shape rotates through its own bank: the first prefix is
       // bank[seed], the first suffix is bank[seed] — so seed 0, count 2
       // gives ["নেক্সট আলো", "আলো স্টোর"] for shop/modern/bn.
-      out.push(`${pickRotated(prefixes, seed, i / 2)} ${clean}`);
+      const name = `${pickRotated(prefixes, seed, i / 2)} ${clean}`;
+      if (!seen.has(name)) { seen.add(name); out.push(name); }
     } else {
-      out.push(`${clean} ${pickRotated(suffixes, seed, (i - 1) / 2)}`);
+      const name = `${clean} ${pickRotated(suffixes, seed, (i - 1) / 2)}`;
+      if (!seen.has(name)) { seen.add(name); out.push(name); }
     }
   }
   return out;

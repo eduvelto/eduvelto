@@ -23,8 +23,8 @@ export function InterviewQuestionsTool() {
 
   return (
     <ToolSection id="interview-questions-title" titleBn="ইন্টারভিউ প্রশ্নোত্তর" titleEn="Interview Questions"
-      descBn="১২টি সাধারণ ইন্টারভিউ প্রশ্ন ও প্রতিটির উত্তরের প্রস্তুতি-নির্দেশনা।"
-      descEn="12 common interview questions, each with a guide on how to prepare a good answer.">
+      descBn="সাধারণ ইন্টারভিউ প্রশ্ন ও প্রতিটির উত্তরের প্রস্তুতি-নির্দেশনা।"
+      descEn="Common interview questions, each with a guide on how to prepare a good answer.">
       <p style={noteStyle}>{t(INTERVIEW_INTRO)}</p>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }} role="group"

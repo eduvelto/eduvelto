@@ -108,11 +108,14 @@ function validateRateInput(input: FreelancerRateInput): void {
   if (!Number.isFinite(withdrawalFee) || withdrawalFee < 0) {
     throw new Error('withdrawalFee must be a number of 0 or more');
   }
+  if (input.currency !== 'BDT' && input.currency !== 'USD') {
+    throw new Error('currency must be BDT or USD');
+  }
 }
 
-/** Hourly rate to quote at a given platform fee, from the pre-tax base. */
-function hourlyAtFee(preTaxBase: number, feePercent: number, billableHours: number): number {
-  return roundMoney(preTaxBase / (1 - feePercent / 100) / billableHours);
+/** Unrounded hourly rate at a given platform fee, from the pre-tax base. */
+function hourlyRawAtFee(preTaxBase: number, feePercent: number, billableHours: number): number {
+  return preTaxBase / (1 - feePercent / 100) / billableHours;
 }
 
 export function calculateRate(input: FreelancerRateInput): FreelancerRateResult {
@@ -121,10 +124,21 @@ export function calculateRate(input: FreelancerRateInput): FreelancerRateResult 
   // Gross up the goal for tax, then add the year's costs (incl. withdrawal
   // charges): this is the amount that must be billed before any fee.
   const preTaxBase = input.annualGoal / (1 - input.taxRate / 100) + input.annualCosts + withdrawalFee;
-  const hourlyRate = hourlyAtFee(preTaxBase, input.platformFee, input.billableHoursPerYear);
+  // Finite inputs can still overflow (huge goal, tax/fee near 100%):
+  // never headline an Infinity rate.
+  if (!Number.isFinite(preTaxBase)) {
+    throw new Error('the amounts are too large to calculate — check the goal, tax and fee');
+  }
+  const hourlyRaw = hourlyRawAtFee(preTaxBase, input.platformFee, input.billableHoursPerYear);
+  const hourlyRate = roundMoney(hourlyRaw);
   const annualGrossNeeded = roundMoney(preTaxBase / (1 - input.platformFee / 100));
+  if (!Number.isFinite(hourlyRate) || !Number.isFinite(annualGrossNeeded)) {
+    throw new Error('the amounts are too large to calculate — check the goal, tax and fee');
+  }
   function comparisonRow(platformId: PlatformId, feePercent: number): PlatformComparisonRow {
-    const hourly = hourlyAtFee(preTaxBase, feePercent, input.billableHoursPerYear);
+    const hourly = roundMoney(hourlyRawAtFee(preTaxBase, feePercent, input.billableHoursPerYear));
+    // Day rate = displayed hourly x 8, so the two figures on screen
+    // always agree with each other.
     return { platformId, feePercent, hourlyRate: hourly, dayRate: roundMoney(hourly * STANDARD_DAY_HOURS) };
   }
   const comparison: PlatformComparisonRow[] = [
@@ -157,7 +171,14 @@ export function convertCurrency(
   if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
     throw new Error('exchangeRate must be a number greater than 0');
   }
-  return direction === 'USD_TO_BDT'
+  if (direction !== 'USD_TO_BDT' && direction !== 'BDT_TO_USD') {
+    throw new Error('direction must be USD_TO_BDT or BDT_TO_USD');
+  }
+  const converted = direction === 'USD_TO_BDT'
     ? roundMoney(amount * exchangeRate)
     : roundMoney(amount / exchangeRate);
+  if (!Number.isFinite(converted)) {
+    throw new Error('the converted amount is too large to calculate');
+  }
+  return converted;
 }
