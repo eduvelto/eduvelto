@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 import {
   COMPLAINT_IMAGE_MAX_BYTES,
   COMPLAINT_UPLOAD_TIMEOUT_MS,
+  buildStoreHelpWhatsAppUrl,
   buildStoreReceiptMessage,
   buildStoreReceiptWhatsAppUrl,
   complaintImagePath,
@@ -291,6 +292,17 @@ describe('receipt (localStorage)', () => {
     const url = buildStoreReceiptWhatsAppUrl(receipt, 'bn');
     expect(url.startsWith('https://wa.me/')).toBe(true);
     expect(url).toContain(encodeURIComponent('AB12CD34EF'));
+  });
+  it('the WhatsApp help link carries product and TrxID for a paid-but-not-downloaded buyer', () => {
+    const url = buildStoreHelpWhatsAppUrl(
+      { productName: 'Medical Admission Question Bank', trxId: 'AB12CD34EF', method: 'bkash', mobile: '01712345678', name: 'Rahim Uddin' },
+      'bn',
+    );
+    expect(url.startsWith('https://wa.me/')).toBe(true);
+    const text = decodeURIComponent(url.split('?text=')[1]);
+    expect(text).toContain('Medical Admission Question Bank');
+    expect(text).toContain('TrxID: AB12CD34EF');
+    expect(text).toContain('01712345678');
   });
   it('withTimeout resolves a fast promise and rejects a slow one', async () => {
     await expect(withTimeout(Promise.resolve('ok'), 1000)).resolves.toBe('ok');

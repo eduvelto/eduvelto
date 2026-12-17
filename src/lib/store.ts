@@ -830,6 +830,35 @@ export function buildStoreReceiptWhatsAppUrl(receipt: StoreReceipt, lang: 'bn' |
   return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${text}`;
 }
 
+/** Help link shown when an order cannot be placed (duplicate TrxID
+ *  or orders unavailable) — 17 Dec 2026, first medical-PDF sale:
+ *  the buyer paid but got no file and the error had no help route.
+ *  Prefills product + TrxID so the owner can check and send the
+ *  file manually. Buyer still presses Send in WhatsApp. */
+export function buildStoreHelpWhatsAppUrl(
+  help: { productName: string; trxId: string; method: PaymentMethod; mobile?: string; name?: string },
+  lang: 'bn' | 'en',
+): string {
+  const method = help.method === 'bkash' ? 'bKash' : 'Nagad';
+  const lines =
+    lang === 'bn'
+      ? [
+          'আসসালামু আলাইকুম! Eduvelto স্টোরে পেমেন্ট করেছি, কিন্তু PDF ডাউনলোড হয়নি।',
+          `প্রোডাক্ট: ${help.productName}`,
+          `পেমেন্ট মাধ্যম: ${method}`,
+          `TrxID: ${help.trxId}`,
+        ]
+      : [
+          'Assalamu Alaikum! I paid on the Eduvelto store but the PDF did not download.',
+          `Product: ${help.productName}`,
+          `Payment method: ${method}`,
+          `TrxID: ${help.trxId}`,
+        ];
+  if (help.name?.trim()) lines.push(lang === 'bn' ? `নাম: ${help.name.trim()}` : `Name: ${help.name.trim()}`);
+  if (help.mobile?.trim()) lines.push(lang === 'bn' ? `মোবাইল: ${help.mobile.trim()}` : `Mobile: ${help.mobile.trim()}`);
+  return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 // ---------------------------------------------------------------------------
 // Complaints (owner addition 29 Nov 2026, 06:34).
 // ---------------------------------------------------------------------------

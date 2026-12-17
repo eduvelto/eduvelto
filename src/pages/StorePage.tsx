@@ -35,6 +35,7 @@ import { normalizeBkashNumber } from '../lib/referrals';
 import { requestStoreReceiptViaApi } from '../lib/whatsappReceipt';
 import { downloadStoreProduct, isRedownloadExpired } from '../lib/storeDownload';
 import {
+  buildStoreHelpWhatsAppUrl,
   buildStoreReceiptWhatsAppUrl,
   COMPLAINT_TYPES,
   COMPLAINT_TYPE_LABELS,
@@ -203,11 +204,13 @@ export function PaymentModal({
   const [mobile, setMobile] = useState('');
   const [trxId, setTrxId] = useState('');
   const [error, setError] = useState('');
+  const [showHelp, setShowHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
 
   async function handleSubmit() {
     setError('');
+    setShowHelp(false);
     if (name.trim().length === 0) {
       setError(t({ bn: 'নাম লিখুন।', en: 'Please enter your name.' }));
       return;
@@ -243,6 +246,7 @@ export function PaymentModal({
     setBusy(false);
     if (!res.ok) {
       if (res.reason === 'duplicate') {
+        setShowHelp(true);
         setError(
           t({
             bn: 'এই TrxID দিয়ে আগেই ডাউনলোড হয়েছে — অন্য TrxID ব্যবহার করুন।',
@@ -257,6 +261,7 @@ export function PaymentModal({
           }),
         );
       } else {
+        setShowHelp(true);
         setError(
           t({
             bn: 'এখন অর্ডার নেওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করুন।',
@@ -384,6 +389,24 @@ export function PaymentModal({
           <p data-form-error style={{ color: '#b00020', margin: '0 0 12px', lineHeight: 1.6 }}>
             {error}
           </p>
+        ) : null}
+        {showHelp ? (
+          <a
+            className="ev-btn"
+            data-whatsapp-help
+            href={buildStoreHelpWhatsAppUrl(
+              { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId), method, mobile, name },
+              lang === 'bn' ? 'bn' : 'en',
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'block', textAlign: 'center', fontWeight: 700, marginBottom: 12 }}
+          >
+            {t({
+              bn: 'পেমেন্ট করে থাকলে TrxIDসহ WhatsApp-এ সাহায্য নিন',
+              en: 'Already paid? Get help on WhatsApp with your TrxID',
+            })}
+          </a>
         ) : null}
         <button
           type="button"
@@ -708,6 +731,16 @@ export function ReceiptCard({
         >
           {isRedownloadExpired(receipt) ? t({ bn: 'আবার ডাউনলোডের সময় শেষ — WhatsApp-এ জানান', en: 'Re-download window ended — message us on WhatsApp' }) : t({ bn: 'আবার ডাউনলোড করুন', en: 'Download again' })}
         </button>
+        {!isRedownloadExpired(receipt) ? (
+          <a
+            className="ev-btn ev-btn-sm"
+            data-direct-download
+            href={product.pdfPath}
+            download={product.pdfFilename}
+          >
+            {t({ bn: 'সরাসরি ডাউনলোড লিংক', en: 'Direct download link' })}
+          </a>
+        ) : null}
         <a
           className="ev-btn ev-btn-sm"
           data-whatsapp-receipt
@@ -728,8 +761,8 @@ export function ReceiptCard({
       </div>
       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
-          bn: 'রিসিপ্ট পাঠানো ঐচ্ছিক — না পাঠালেও ডাউনলোড সম্পূর্ণ। রিসিপ্টটি আপনার ব্রাউজারে সংরক্ষিত আছে।',
-          en: 'Sending the receipt is optional — the download is complete either way.',
+          bn: 'ডাউনলোড শুরু না হলে “সরাসরি ডাউনলোড লিংক” বোতামে চাপুন। রিসিপ্ট পাঠানো ঐচ্ছিক — না পাঠালেও ডাউনলোড সম্পূর্ণ। রিসিপ্টটি আপনার ব্রাউজারে সংরক্ষিত আছে।',
+          en: 'If the download did not start, tap the “Direct download link” button. Sending the receipt is optional — the download is complete either way.',
         })}
       </p>
     </div>
