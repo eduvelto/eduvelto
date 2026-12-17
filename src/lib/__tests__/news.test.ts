@@ -81,6 +81,27 @@ describe('Eduvelto News data', () => {
     expect(resolveRouteSeo('/news/no-such-story')).toBeNull();
   });
 
+  // 17 Dec 2026 short-title pass: headlines stay the on-page H1,
+  // but the search title must fit 60 chars and the description
+  // 160 in BOTH languages — a new story with a long headline
+  // needs seoTitleBn/seoTitleEn or this fails.
+  it('every news search title <= 60 and description <= 160, bn + en, unique', () => {
+    const seen = new Set<string>();
+    for (const n of NEWS_ITEMS) {
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(newsPath(n.slug), lang)!;
+        expect(seo.title.length, `${n.slug} (${lang}) title: ${seo.title}`).toBeLessThanOrEqual(60);
+        expect(
+          seo.description.length,
+          `${n.slug} (${lang}) desc ${seo.description.length}: ${seo.description}`,
+        ).toBeLessThanOrEqual(160);
+        const key = `${lang}:${seo.title}`;
+        expect(seen.has(key), `duplicate news title ${key}`).toBe(false);
+        seen.add(key);
+      }
+    }
+  });
+
   it('uncertain dates stay labelled uncertain, never firm', () => {
     const gsa = newsBySlug('government-school-admission-2027');
     expect(gsa?.uncertaintyEn).toContain('expected');

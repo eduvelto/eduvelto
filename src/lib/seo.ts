@@ -81,6 +81,17 @@ export type { SeoData };
 
 export { SITE_URL };
 
+/** Trim a meta description to <=160 chars at a word boundary,
+ *  keeping the trailing source/verified suffix intact. */
+function newsMetaDescription(summary: string, suffix: string): string {
+  const full = `${summary} ${suffix}`;
+  if (full.length <= 160) return full;
+  const budget = 160 - suffix.length - 2; // space + ellipsis
+  const cut = summary.slice(0, budget);
+  const atWord = cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:।.]+$/, '');
+  return `${atWord}… ${suffix}`;
+}
+
 
 /** Shared Organization structured data (visible on every public page).
  *  sameAs lists the Eduvelto organization's own profiles ONLY:
@@ -4923,11 +4934,20 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         const item = newsBySlug(newsMatch[1]);
         if (item) {
           entry = {
-            title: `${item.headlineBn} | Eduvelto`,
-            description: `${item.summaryBn} উৎস: ${item.sourceNameBn}। যাচাই: ${item.verifiedDate}।`,
+            // Short editorial seoTitle when the headline would push
+            // the search title past 60 chars (17 Dec 2026 pass);
+            // the full headline stays the on-page H1 / crumb.
+            title: `${item.seoTitleBn ?? item.headlineBn} | Eduvelto`,
+            description: newsMetaDescription(
+              item.summaryBn,
+              `উৎস: ${item.sourceNameBn}। যাচাই: ${item.verifiedDate}।`,
+            ),
             crumb: item.headlineBn,
-            titleEn: `${item.headlineEn} | Eduvelto`,
-            descriptionEn: `${item.summaryEn} Source: ${item.sourceNameEn}. Verified: ${item.verifiedDate}.`,
+            titleEn: `${item.seoTitleEn ?? item.headlineEn} | Eduvelto`,
+            descriptionEn: newsMetaDescription(
+              item.summaryEn,
+              `Source: ${item.sourceNameEn}. Verified: ${item.verifiedDate}.`,
+            ),
             crumbEn: item.headlineEn,
             ogType: 'article',
           };

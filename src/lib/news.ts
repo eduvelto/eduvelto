@@ -65,6 +65,10 @@ export interface NewsItem {
   date: string;
   headlineBn: string;
   headlineEn: string;
+  /** Short search-result title (<=49 chars, so title + ' | Eduvelto' <= 60).
+      Headline stays the on-page H1; omit when the headline already fits. */
+  seoTitleBn?: string;
+  seoTitleEn?: string;
   summaryBn: string;
   summaryEn: string;
   /** Full story paragraphs (2–3 per item). */
@@ -94,6 +98,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'বাংলাদেশে প্রথমবার এইচএসসি সম্পূরক পরীক্ষা শুরু',
     headlineEn: 'HSC Supplementary Exams Begin for the First Time in Bangladesh',
+    seoTitleBn: 'প্রথমবার এইচএসসি সম্পূরক পরীক্ষা শুরু',
+    seoTitleEn: 'HSC Supplementary Exams Begin in Bangladesh',
     summaryBn:
       'দেশের ইতিহাসে প্রথমবারের মতো এইচএসসি পরীক্ষায় এক বা দুই বিষয়ে অকৃতকার্য শিক্ষার্থীরা পুরো এক বছর অপেক্ষা না করে এক মাসের মধ্যেই আবার পরীক্ষা দিতে পারছে। মোট ৩,৬৫,৯১১ জন পরীক্ষার্থী ১ থেকে ১৫ ডিসেম্বর ২০২৬ পর্যন্ত সম্পূরক পরীক্ষায় অংশ নিচ্ছে।',
     summaryEn:
@@ -120,6 +126,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-11-23',
     headlineBn: 'পুনর্নিরীক্ষণে ৫,৫৪৮ এইচএসসি শিক্ষার্থী পাস, আরও ১,৬২০ জন পেল জিপিএ-৫',
     headlineEn: '5,548 HSC Students Pass After Reassessment, 1,620 More Get GPA-5',
+    seoTitleBn: 'পুনর্নিরীক্ষণে এইচএসসিতে পাস ৫,৫৪৮ জন',
+    seoTitleEn: '5,548 HSC Students Pass After Reassessment',
     summaryBn:
       '২৩ নভেম্বর ২০২৬ প্রকাশিত সংশোধিত এইচএসসি ফলে ২৩,১৪৫ জন শিক্ষার্থীর ফল বদলেছে। পরীক্ষায় অকৃতকার্য ৫,৫৪৮ জন শিক্ষার্থী এখন পাস করেছে এবং উত্তরপত্র পুনর্নিরীক্ষণের পর আরও ১,৬২০ জন জিপিএ-৫ পেয়েছে।',
     summaryEn:
@@ -146,6 +154,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-11-29',
     headlineBn: 'মেডিকেল ভর্তি পরীক্ষা ১৮ ডিসেম্বর; এইচএসসি পুনঃপরীক্ষার্থীরা বাদ পড়তে পারে',
     headlineEn: 'Medical Admission Test Set for 18 December; HSC Retake Students May Miss Out',
+    seoTitleBn: 'মেডিকেল ভর্তি পরীক্ষা ১৮ ডিসেম্বর',
+    seoTitleEn: 'Medical Admission Test on 18 December 2026',
     summaryBn:
       '২০২৬-২৭ শিক্ষাবর্ষের এমবিবিএস ও বিডিএস ভর্তি পরীক্ষা ১৮ ডিসেম্বর ২০২৬ অনুষ্ঠিত হবে বলে জানিয়েছে স্বাস্থ্য শিক্ষা অধিদপ্তর। অনলাইন আবেদন ২৫ নভেম্বর থেকে ৩ ডিসেম্বর পর্যন্ত চলবে, তবে এইচএসসি সম্পূরক পরীক্ষায় অংশ নেওয়া শিক্ষার্থীরা সময়মতো যোগ্যতার শর্ত পূরণ করতে নাও পারে।',
     summaryEn:
@@ -172,6 +182,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'বুয়েটে ১,৩০৯ আসনে আবেদন শুরু; ভর্তি পরীক্ষা ১ ফেব্রুয়ারি',
     headlineEn: 'BUET Opens Applications for 1,309 Seats; Admission Test on 1 February',
+    seoTitleBn: 'বুয়েটে ১,৩০৯ আসনে ভর্তি আবেদন শুরু',
+    seoTitleEn: 'BUET Admission: Applications for 1,309 Seats',
     summaryBn:
       'বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (বুয়েট) ২০২৬-২৭ শিক্ষাবর্ষের স্নাতক ভর্তির বিজ্ঞপ্তি প্রকাশ করেছে। অনলাইন আবেদন ১ ডিসেম্বর ২০২৬ শুরু হয়েছে এবং ৭ জানুয়ারি ২০২৭ শেষ হবে; ভর্তি পরীক্ষা হবে ১ ফেব্রুয়ারি ২০২৭।',
     summaryEn:
@@ -198,6 +210,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-05',
     headlineBn: 'ঢাকা বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা শুরু ৫ ডিসেম্বর',
     headlineEn: 'Dhaka University Admission Tests Begin on 5 December',
+    seoTitleBn: 'ঢাকা বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা শুরু',
+    seoTitleEn: 'Dhaka University Admission Tests Begin',
     summaryBn:
       'ঢাকা বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি পরীক্ষা শুরু হচ্ছে ৫ ডিসেম্বর ২০২৬ আইবিএ ইউনিট দিয়ে। এরপর বিজ্ঞান ইউনিট ১২ ডিসেম্বর, কলা, আইন ও সামাজিক বিজ্ঞান ১৯ ডিসেম্বর, চারুকলা ২২ ডিসেম্বর এবং ব্যবসায় শিক্ষা ২৬ ডিসেম্বর। বিজ্ঞান, কলা ও ব্যবসায় শিক্ষার পরীক্ষা হবে ঢাকা ও আরও সাতটি বিভাগীয় শহরে; আইবিএ ও চারুকলা শুধু ঢাকায়।',
     summaryEn:
@@ -224,6 +238,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-03',
     headlineBn: 'সরকারি স্কুলে ভর্তি ২০২৭: আবেদন শেষ, লটারি ১৫ ডিসেম্বর বিকেল ৩টায়',
     headlineEn: 'Government School Admission 2027: Applications Closed, Lottery at 3 pm on 15 December',
+    seoTitleBn: 'সরকারি স্কুলে ভর্তি ২০২৭: লটারি ১৫ ডিসেম্বর',
+    seoTitleEn: 'Govt School Admission 2027: Lottery 15 Dec',
     summaryBn:
       '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির ডিজিটাল লটারি ১৫ ডিসেম্বর বিকেল ৩টায়, প্রবেশপত্র ১৪ ডিসেম্বর দুপুর ২টা থেকে, আর ঢাকায় দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা ১৭ থেকে ১৯ ডিসেম্বর।',
     summaryEn:
@@ -254,6 +270,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-11-30',
     headlineBn: 'উপবৃত্তি কর্মসূচিতে আসছে প্রায় এক কোটি শিক্ষার্থী',
     headlineEn: 'Stipend Programme to Cover Nearly One Crore Students',
+    seoTitleBn: 'উপবৃত্তি পাচ্ছে প্রায় এক কোটি শিক্ষার্থী',
+    seoTitleEn: 'Stipend for Nearly One Crore Students',
     summaryBn:
       'সরকারের সম্প্রসারিত উপবৃত্তি কর্মসূচিতে ২০২৬-২৭ অর্থবছরে ষষ্ঠ থেকে দ্বাদশ শ্রেণির প্রায় ৯৯.৩৪ লাখ শিক্ষার্থী আসবে — গত বছর ছিল ৬৫.২৫ লাখ। পরিবারের আয় যাই হোক, সব ছাত্রীই উপবৃত্তি পাবে; ছাত্রদের বাছাই হবে পারিবারিক অবস্থা নিয়ে ৩০টি প্রশ্নের মূল্যায়নের মাধ্যমে।',
     summaryEn:
@@ -280,6 +298,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-09-08',
     headlineBn: 'পিসা ২০২৫: পূর্ব এশিয়া শীর্ষে, বিশ্বব্যাপী স্কোর সর্বনিম্নে',
     headlineEn: 'PISA 2025: East Asia Leads as Global Scores Hit Record Lows',
+    seoTitleBn: 'পিসা ২০২৫: পূর্ব এশিয়া শীর্ষে',
+    seoTitleEn: 'PISA 2025: East Asia Leads, Scores Fall',
     summaryBn:
       'ওইসিডির পিসা ২০২৫-এর ফল ৮ সেপ্টেম্বর ২০২৬ প্রকাশিত হয়েছে — এতে দেখা গেছে পূর্ব এশিয়ার শিক্ষাব্যবস্থা বিশ্বের বাকি অংশের চেয়ে অনেক এগিয়ে। চীনের চারটি অংশগ্রহণকারী অঞ্চল — বেইজিং, সাংহাই, জিয়াংসু ও চচিয়াং — শীর্ষে রয়েছে, সিঙ্গাপুর পড়ায় প্রথম; অন্যদিকে ওইসিডি গড় বিজ্ঞান, পড়া ও গণিতে সর্বকালের সর্বনিম্নে নেমেছে।',
     summaryEn:
@@ -306,6 +326,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'মেডিকেল ভর্তির আবেদনের সময় বাড়ছে না; শেষ তারিখ ৩ ডিসেম্বর',
     headlineEn: 'Medical Admission Deadline Will Not Be Extended; Apply by 3 December',
+    seoTitleBn: 'মেডিকেল ভর্তির সময় বাড়ছে না',
+    seoTitleEn: 'Medical Admission Deadline Not Extended',
     summaryBn:
       'স্বাস্থ্য শিক্ষা অধিদপ্তর জানিয়েছে, ২০২৬-২৭ শিক্ষাবর্ষের এমবিবিএস ও বিডিএস ভর্তির আবেদনের সময় বাড়ানো হবে না। অনলাইন আবেদন ৩ ডিসেম্বর রাত ১১:৫৯-এ শেষ হবে; ফি ১,০০০ টাকা ৪ ডিসেম্বরের মধ্যে দিতে হবে। ভর্তি পরীক্ষা ১৮ ডিসেম্বর।',
     summaryEn:
@@ -336,6 +358,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'ছয় বিশ্ববিদ্যালয়ে ভর্তির আবেদন শুরু ১ ডিসেম্বর থেকে',
     headlineEn: 'Six Universities Open Admission Applications from 1 December',
+    seoTitleBn: 'ছয় বিশ্ববিদ্যালয়ে ভর্তির আবেদন শুরু',
+    seoTitleEn: 'Six Universities Open Admission Applications',
     summaryBn:
       'ঢাকা বিশ্ববিদ্যালয়ের আবেদন ২৮ নভেম্বর শেষ হয়েছে — ৬,১২৫ আসনের বিপরীতে আবেদন করেছে ২,৪৮,২২৪ জন। বুয়েট, বুটেক্স ও বিইউপির আবেদন ১ ডিসেম্বর শুরু হয়েছে; চট্টগ্রাম ও কুমিল্লা বিশ্ববিদ্যালয় ১০ ডিসেম্বর এবং রুয়েট ১২ ডিসেম্বর থেকে আবেদন নেবে।',
     summaryEn:
@@ -362,6 +386,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'এইচএসসিতে পাসের হারে মেয়েরা এগিয়ে, জিপিএ-৫-এ ছেলেরা',
     headlineEn: 'Girls Lead HSC Pass Rate, Boys Ahead in GPA-5',
+    seoTitleBn: 'এইচএসসিতে পাসের হারে মেয়েরা এগিয়ে',
+    seoTitleEn: 'Girls Lead HSC Pass Rate, Boys in GPA-5',
     summaryBn:
       'এ বছরের এইচএসসি ও সমমান পরীক্ষায় মেয়ে শিক্ষার্থীদের পাসের হার ৫৬.৩১ শতাংশ, ছেলেদের ৪৭.৭৫ শতাংশ। তবে জিপিএ-৫ পেয়েছে ২০,৩৬৩ ছেলে ও ১৯,৭২১ মেয়ে। মোট ১২,৪০,৭৯৮ জন পরীক্ষা দিয়েছে, পাস করেছে ৬,৪৬,৬৮৫ জন — পাসের হার ৫২.১২ শতাংশ।',
     summaryEn:
@@ -388,6 +414,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-11-18',
     headlineBn: 'শিক্ষক নিয়োগের নবম পরীক্ষা ডিসেম্বরে হতে পারে; খালি ২ লাখের বেশি পদ',
     headlineEn: 'Ninth Teacher Recruitment Exam May Be Held in December; Over 200,000 Posts Vacant',
+    seoTitleBn: 'শিক্ষক নিয়োগের নবম পরীক্ষা ডিসেম্বরে?',
+    seoTitleEn: 'Ninth Teacher Recruitment Exam in December?',
     summaryBn:
       'বেসরকারি স্কুল-কলেজ-মাদ্রাসায় শিক্ষক নিয়োগের নবম পরীক্ষা ডিসেম্বরে হতে পারে — প্রতিষ্ঠান প্রধানদের মৌখিক পরীক্ষা ৯ ডিসেম্বর শেষ হওয়ার পর। এটাই প্রথমবার সরাসরি নিয়োগের পরীক্ষা হবে, শুধু নিবন্ধন নয়। দেশে মাধ্যমিক স্তরে ২ লাখের বেশি শিক্ষক পদ খালি আছে।',
     summaryEn:
@@ -444,6 +472,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'বেসরকারি স্কুলে ভর্তি চলছে ১–২৭ ডিসেম্বর; প্রতিটি স্কুলের নিজের তারিখ',
     headlineEn: 'Non-Government School Admissions Run 1–27 December; Each School Sets Its Own Dates',
+    seoTitleBn: 'বেসরকারি স্কুলে ভর্তি ১–২৭ ডিসেম্বর',
+    seoTitleEn: 'Non-Govt School Admissions 1–27 December',
     summaryBn:
       'সরকারি স্কুলের ভর্তি কেন্দ্রীয় জিএসএ পোর্টালে হলেও বেসরকারি স্কুলগুলো নিজ নিজ নিয়মে ভর্তি নিচ্ছে — ১ ডিসেম্বর থেকে ফরম, ২৭ ডিসেম্বরের মধ্যে পরীক্ষা। প্রথম শ্রেণির লটারি কেন্দ্রীয়ভাবে ১৫ ডিসেম্বর।',
     summaryEn:
@@ -474,6 +504,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'কমনওয়েলথ শেয়ার্ড বৃত্তির আবেদন শেষ ৮ ডিসেম্বর',
     headlineEn: 'Commonwealth Shared Scholarships Close on 8 December',
+    seoTitleBn: 'কমনওয়েলথ শেয়ার্ড বৃত্তি: শেষ ৮ ডিসেম্বর',
+    seoTitleEn: 'Commonwealth Shared Scholarships Close 8 Dec',
     summaryBn:
       'যুক্তরাজ্যে স্নাতকোত্তর পড়ার জন্য কমনওয়েলথ শেয়ার্ড বৃত্তির আবেদন ৮ ডিসেম্বর ২০২৬ বিকেল ৪টা (জিএমটি) পর্যন্ত চলবে। বাংলাদেশসহ যোগ্য কমনওয়েলথ দেশের শিক্ষার্থীরা আবেদন করতে পারবে; টিউশন ফি ও থাকার খরচ যুক্তরাজ্য সরকার ও বিশ্ববিদ্যালয় যৌথভাবে দেবে।',
     summaryEn:
@@ -534,6 +566,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-11',
     headlineBn: 'ঢাকা বিশ্ববিদ্যালয়ের বিজ্ঞান ইউনিটের পরীক্ষা শনিবার, আসনপ্রতি লড়বে ৫৩ জন',
     headlineEn: 'Dhaka University Science Unit Test on Saturday; 53 Candidates per Seat',
+    seoTitleBn: 'ঢাবি বিজ্ঞান ইউনিটের পরীক্ষা শনিবার',
+    seoTitleEn: 'DU Science Unit Test: 53 Candidates per Seat',
     summaryBn:
       'ঢাকা বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা শনিবার, ১২ ডিসেম্বর ২০২৬ অনুষ্ঠিত হবে। ১,৮৯১টি আসনের বিপরীতে আবেদন করেছে ৯৯,৮৮৯ জন — অর্থাৎ প্রতি আসনের জন্য লড়বে গড়ে ৫৩ জন পরীক্ষার্থী।',
     summaryEn:
@@ -562,6 +596,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-07',
     headlineBn: 'গুচ্ছ ভর্তির আবেদনের তারিখ বদলেছে: ১৫ ডিসেম্বর থেকে ১৫ জানুয়ারি',
     headlineEn: 'GST Cluster Admission Application Dates Changed: 15 December to 15 January',
+    seoTitleBn: 'গুচ্ছ ভর্তির আবেদনের তারিখ বদলেছে',
+    seoTitleEn: 'GST Cluster Application Dates Changed',
     summaryBn:
       'সাধারণ, বিজ্ঞান ও প্রযুক্তি (জিএসটি) গুচ্ছভুক্ত ২৩টি বিশ্ববিদ্যালয়ের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি আবেদনের সময়সীমা বদলানো হয়েছে। নতুন সিদ্ধান্ত অনুযায়ী আবেদন শুরু হবে ১৫ ডিসেম্বর ২০২৬ দুপুর ১২টায় এবং চলবে ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট পর্যন্ত।',
     summaryEn:
@@ -590,6 +626,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-10',
     headlineBn: 'সরকারি স্কুলে ভর্তির আবেদন শেষ ১১ ডিসেম্বর, প্রথম শ্রেণির লটারি ১৫ ডিসেম্বর',
     headlineEn: 'Government School Admission Applications Close on 11 December; Class 1 Lottery on 15 December',
+    seoTitleBn: 'সরকারি স্কুল ভর্তি: আবেদন শেষ, লটারি ১৫ ডিসেম্বর',
+    seoTitleEn: 'Govt School Admission Closes, Lottery 15 Dec',
     summaryBn:
       '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির আসন পূরণ হবে ১৫ ডিসেম্বর বিকেল ৩টার ডিজিটাল লটারিতে, প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে, আর ঢাকার বাইরের সরকারি স্কুলগুলোতে ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা হবে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে একই দিনে।',
     summaryEn:
@@ -618,6 +656,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-10',
     headlineBn: 'শিক্ষক নিয়োগের বিজ্ঞপ্তি ৩১ ডিসেম্বরের মধ্যে আসতে পারে, শূন্য পদ ৭৭,৭৯৯টি',
     headlineEn: 'Teacher Recruitment Circular May Come by 31 December; 77,799 Posts Vacant',
+    seoTitleBn: 'শিক্ষক নিয়োগ বিজ্ঞপ্তি ৩১ ডিসেম্বরের মধ্যে?',
+    seoTitleEn: 'Teacher Circular by 31 December? 77,799 Posts',
     summaryBn:
       'বেসরকারি স্কুল, কলেজ ও মাদ্রাসায় শিক্ষক নিয়োগের নতুন বিজ্ঞপ্তি ৩১ ডিসেম্বর ২০২৬-এর মধ্যে প্রকাশিত হতে পারে বলে প্রতিবেদনে বলা হয়েছে। এমপিওভুক্ত প্রতিষ্ঠানে শূন্য পদের সংখ্যা দাঁড়িয়েছে ৭৭,৭৯৯টিতে, তবে চূড়ান্ত সিদ্ধান্ত শিক্ষা মন্ত্রণালয়ের অনুমোদনের ওপর নির্ভর করছে।',
     summaryEn:
@@ -650,6 +690,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-10',
     headlineBn: 'সরকারি প্রাথমিক বিদ্যালয়ে প্রায় ৪৮ হাজার শিক্ষক পদ শূন্য, পদোন্নতি শুরু',
     headlineEn: 'About 48,000 Teacher Posts Vacant in Government Primary Schools; Promotions Restarting',
+    seoTitleBn: 'প্রাথমিকে ৪৮ হাজার শিক্ষক পদ শূন্য',
+    seoTitleEn: '48,000 Primary Teacher Posts Vacant',
     summaryBn:
       'সরকারি প্রাথমিক বিদ্যালয়গুলোতে প্রায় ৪৮ হাজার শিক্ষক পদ শূন্য রয়েছে — এর মধ্যে ৩৬ হাজারের বেশি প্রধান শিক্ষকের এবং প্রায় ১২ হাজার সহকারী শিক্ষকের পদ। মন্ত্রী বলেছেন, আদালতের বাধা কেটে যাওয়ায় ২০১৭ সাল থেকে আটকে থাকা প্রধান শিক্ষক পদোন্নতির কাজ এখন চলছে।',
     summaryEn:
@@ -682,6 +724,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-01',
     headlineBn: 'বিয়াম ফাউন্ডেশনে ৬৫ পদে নিয়োগ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর',
     headlineEn: 'BIAM Foundation Recruiting for 65 Posts; Applications Close on 24 December',
+    seoTitleBn: 'বিয়াম ফাউন্ডেশনে ৬৫ পদে নিয়োগ',
+    seoTitleEn: 'BIAM Foundation Recruitment: 65 Posts',
     summaryBn:
       'বাংলাদেশ ইনস্টিটিউট অব অ্যাডমিনিস্ট্রেশন অ্যান্ড ম্যানেজমেন্ট (বিয়াম) ফাউন্ডেশন তার ২২টি ল্যাবরেটরি ও মডেল স্কুল অ্যান্ড কলেজে অধ্যক্ষ, সহকারী শিক্ষকসহ ৬৫টি শূন্য পদে নিয়োগের বিজ্ঞপ্তি দিয়েছে। অনলাইনে আবেদন করা যাবে ২৪ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত।',
     summaryEn:
@@ -710,6 +754,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-07',
     headlineBn: 'পুলিশের সাব-ইন্সপেক্টর পদে আবেদন চলছে, শেষ তারিখ ২৬ ডিসেম্বর',
     headlineEn: 'Bangladesh Police Sub-Inspector Applications Open; Deadline 26 December',
+    seoTitleBn: 'পুলিশে সাব-ইন্সপেক্টর নিয়োগ, শেষ ২৬ ডিসেম্বর',
+    seoTitleEn: 'Police Sub-Inspector Recruitment 2026',
     summaryBn:
       'বাংলাদেশ পুলিশ ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) পদে নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে। অনলাইনে আবেদন শুরু হয়েছে ৬ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং চলবে ২৬ ডিসেম্বর রাত ১১টা ৫৯ মিনিট পর্যন্ত। নারী ও পুরুষ উভয়ই আবেদন করতে পারবেন।',
     summaryEn:
@@ -738,6 +784,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-10',
     headlineBn: 'দুর্নীতি দমন কমিশনে কনস্টেবল ও অফিস সহায়ক পদে ৪০ জনের নিয়োগ',
     headlineEn: 'Anti-Corruption Commission Recruiting 40 Constables and Office Support Staff',
+    seoTitleBn: 'দুদকে কনস্টেবলসহ ৪০ পদে নিয়োগ',
+    seoTitleEn: 'ACC Recruitment: 40 Constable & Support Posts',
     summaryBn:
       'দুর্নীতি দমন কমিশনের প্রধান কার্যালয়ে কনস্টেবল পদে ৩০ জন ও অফিস সহায়ক পদে ১০ জন নিয়োগের বিজ্ঞপ্তি প্রকাশিত হয়েছে। অনলাইনে আবেদন শুরু ২১ ডিসেম্বর ২০২৬ সকাল ১০টায়, শেষ ১৪ জানুয়ারি ২০২৭ বিকেল ৫টায়।',
     summaryEn:
@@ -764,6 +812,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-12',
     headlineBn: 'ধান গবেষণা ইনস্টিটিউটে সাইন্টিফিক ও অডিট অফিসার পদে নিয়োগ',
     headlineEn: 'Bangladesh Rice Research Institute Recruiting Scientific and Audit Officers',
+    seoTitleBn: 'ধান গবেষণা ইনস্টিটিউটে অফিসার নিয়োগ',
+    seoTitleEn: 'BRRI Scientific & Audit Officer Recruitment',
     summaryBn:
       'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), গাজীপুর বিজ্ঞপ্তি নং-০১ (২০২৬-২০২৭)-এর মাধ্যমে ৯ম গ্রেডের ৯টি পদে নিয়োগ দেবে। অনলাইনে আবেদন ১৫ ডিসেম্বর ২০২৬ থেকে ১১ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
     summaryEn:
@@ -790,6 +840,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-12',
     headlineBn: 'ধান গবেষণা ইনস্টিটিউটে বিজ্ঞপ্তি নং-০২-এ ৪৫ পদে নিয়োগ',
     headlineEn: 'Bangladesh Rice Research Institute Recruiting for 45 Posts under Circular No. 02',
+    seoTitleBn: 'BRRI বিজ্ঞপ্তি-০২: ৪৫ পদে নিয়োগ',
+    seoTitleEn: 'BRRI Circular 02: Recruitment for 45 Posts',
     summaryBn:
       'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), গাজীপুর নিয়োগ বিজ্ঞপ্তি নং-০২ (২০২৬-২০২৭)-এর মাধ্যমে ১৮টি ক্যাটাগরিতে ৪৫টি পদে নিয়োগ দেবে। অনলাইনে আবেদন ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১১ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
     summaryEn:
@@ -816,6 +868,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     date: '2026-12-09',
     headlineBn: 'সাধারণ বীমা কর্পোরেশনে ১৯৯ পদে নিয়োগ, আবেদন শুরু ১৫ ডিসেম্বর',
     headlineEn: 'Sadharan Bima Corporation Recruiting for 199 Posts; Applications Open 15 December',
+    seoTitleBn: 'সাধারণ বীমায় ১৯৯ পদে নিয়োগ শুরু',
+    seoTitleEn: 'Sadharan Bima Recruitment: 199 Posts Open',
     summaryBn:
       'সাধারণ বীমা কর্পোরেশন অফিস সহকারী কাম-কম্পিউটার মুদ্রাক্ষরিক, গাড়িচালক ও এমএলএসএস পদে মোট ১৯৯ জন নিয়োগ দেবে। অনলাইনে আবেদন ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ৫ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
     summaryEn:
@@ -840,6 +894,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-08',
     headlineBn: 'এলজিইডিতে সার্ভেয়ারসহ ২৬৩ পদে নিয়োগ, আবেদন শুরু ১৫ ডিসেম্বর',
     headlineEn: 'LGED Recruiting for 263 Posts Including Surveyors; Applications Open 15 December',
+    seoTitleBn: 'এলজিইডিতে ২৬৩ পদে নিয়োগ শুরু',
+    seoTitleEn: 'LGED Recruitment: 263 Posts, Apply Now',
     summaryBn: 'স্থানীয় সরকার প্রকৌশল অধিদপ্তর (এলজিইডি) রাজস্ব খাতের তিনটি পদে মোট ২৬৩ জন নিয়োগ দেবে — সার্ভেয়ার ২২৩, হিসাবরক্ষক ২০ ও উচ্চমান সহকারী ২০। অনলাইনে আবেদন ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১৪ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Local Government Engineering Department (LGED) will recruit 263 people in three revenue posts — 223 surveyors, 20 accountants and 20 upper division assistants. Online applications run from 10:00 am on 15 December 2026 to 5:00 pm on 14 January 2027.',
     storyBn: [
@@ -860,6 +916,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-08',
     headlineBn: 'ভূমি মন্ত্রণালয়ে সার্ভেয়ার পদে ৩০২ জনের স্থায়ী নিয়োগ',
     headlineEn: 'Ministry of Land Recruiting 302 Surveyors in Permanent Posts',
+    seoTitleBn: 'ভূমি মন্ত্রণালয়ে ৩০২ সার্ভেয়ার নিয়োগ',
+    seoTitleEn: 'Land Ministry: 302 Surveyor Posts',
     summaryBn: 'ভূমি মন্ত্রণালয় সার্ভেয়ার পদে ৩০২ জনকে স্থায়ী নিয়োগ দেবে। অনলাইনে আবেদন ১৩ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১২ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Ministry of Land will recruit 302 surveyors in permanent posts. Online applications run from 10:00 am on 13 December 2026 to 5:00 pm on 12 January 2027.',
     storyBn: [
@@ -881,6 +939,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-11-27',
     headlineBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তরে ৭৪৬ পদে নিয়োগ, শেষ তারিখ ২৩ ডিসেম্বর',
     headlineEn: 'Directorate under the Prime Minister\u2019s Office Recruiting for 746 Posts; Deadline 23 December',
+    seoTitleBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীনে ৭৪৬ পদে নিয়োগ',
+    seoTitleEn: 'PMO Directorate Recruitment: 746 Posts',
     summaryBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন একটি অধিদপ্তরে ১৭টি ক্যাটাগরিতে ৭৪৬টি শূন্য পদে নিয়োগের আবেদন চলছে। অনলাইনে আবেদন ৩ ডিসেম্বর ২০২৬ রাত ৮টা থেকে ২৩ ডিসেম্বর রাত ৮টা পর্যন্ত।',
     summaryEn: 'A directorate under the Prime Minister\u2019s Office is recruiting for 746 vacant posts in 17 categories. Online applications run from 8:00 pm on 3 December 2026 to 8:00 pm on 23 December.',
     storyBn: [
@@ -903,6 +963,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-11-26',
     headlineBn: 'বাংলাদেশ ব্যাংকে সহকারী পরিচালক পদে ১৫০ জনের নিয়োগ, শেষ তারিখ ২৭ ডিসেম্বর',
     headlineEn: 'Bangladesh Bank Recruiting 150 Assistant Directors; Deadline 27 December',
+    seoTitleBn: 'বাংলাদেশ ব্যাংকে ১৫০ সহকারী পরিচালক নিয়োগ',
+    seoTitleEn: 'Bangladesh Bank: 150 Assistant Director Posts',
     summaryBn: 'বাংলাদেশ ব্যাংক ৯ম গ্রেডের সহকারী পরিচালক পদে ১৫০ জন নিয়োগ দেবে। অনলাইনে আবেদন ৩০ নভেম্বর থেকে ২৭ ডিসেম্বর ২০২৬ পর্যন্ত, ফি ২০০ টাকা।',
     summaryEn: 'Bangladesh Bank will recruit 150 assistant directors in the 9th grade. Online applications run from 30 November to 27 December 2026, with a fee of Tk 200.',
     storyBn: [
@@ -923,6 +985,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-11-25',
     headlineBn: 'পানি উন্নয়ন বোর্ডে ৮৭৯ পদে নিয়োগ, আবেদনের শেষ তারিখ ৪ জানুয়ারি',
     headlineEn: 'Bangladesh Water Development Board Recruiting for 879 Posts; Deadline 4 January',
+    seoTitleBn: 'পানি উন্নয়ন বোর্ডে ৮৭৯ পদে নিয়োগ',
+    seoTitleEn: 'BWDB Recruitment: 879 Posts, Deadline 4 Jan',
     summaryBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড চারটি পদে মোট ৮৭৯ জন নিয়োগ দেবে। অনলাইনে আবেদন ৩ ডিসেম্বর ২০২৬ সকাল ৯টা থেকে ৪ জানুয়ারি ২০২৭ বিকেল ৪টা পর্যন্ত।',
     summaryEn: 'The Bangladesh Water Development Board will recruit 879 people in four posts. Online applications run from 9:00 am on 3 December 2026 to 4:00 pm on 4 January 2027.',
     storyBn: [
@@ -943,6 +1007,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-03',
     headlineBn: 'দুর্নীতি দমন কমিশনে আরও ১৫৯ পদে নিয়োগ, শেষ তারিখ ৩১ ডিসেম্বর',
     headlineEn: 'Anti-Corruption Commission Recruiting for a Further 159 Posts; Deadline 31 December',
+    seoTitleBn: 'দুদকে আরও ১৫৯ পদে নিয়োগ',
+    seoTitleEn: 'ACC Recruitment: 159 More Posts, Apply by 31 Dec',
     summaryBn: 'দুর্নীতি দমন কমিশন ছয়টি পদে ১৫৯ জন নিয়োগ দেবে, যার মধ্যে ডাটা এন্ট্রি অপারেটর ১২০ জন। অনলাইনে আবেদন ৯ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ৩১ ডিসেম্বর বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Anti-Corruption Commission will recruit 159 people in six posts, including 120 data entry operators. Online applications run from 10:00 am on 9 December 2026 to 5:00 pm on 31 December.',
     storyBn: [
@@ -963,6 +1029,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-11-19',
     headlineBn: 'বেপজায় নিরাপত্তা প্রহরীসহ ৩৩২ পদে নিয়োগ, শেষ তারিখ ২৪ ডিসেম্বর',
     headlineEn: 'BEPZA Recruiting for 332 Posts Including Security Guards; Deadline 24 December',
+    seoTitleBn: 'বেপজায় ৩৩২ পদে নিয়োগ, শেষ ২৪ ডিসেম্বর',
+    seoTitleEn: 'BEPZA Recruitment: 332 Posts, Deadline 24 Dec',
     summaryBn: 'বাংলাদেশ রপ্তানি প্রক্রিয়াকরণ এলাকা কর্তৃপক্ষ (বেপজা) তিনটি পদে ৩৩২ জন নিয়োগ দেবে — নিরাপত্তা প্রহরী ২০০, অফিস সহায়ক ১২৯ ও নিরাপত্তা কর্মকর্তা ৩। অনলাইনে আবেদন ২৪ নভেম্বর থেকে ২৪ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Bangladesh Export Processing Zones Authority (BEPZA) will recruit 332 people in three posts — 200 security guards, 129 office support staff and 3 security officers. Online applications run from 24 November to 5:00 pm on 24 December 2026.',
     storyBn: [
@@ -983,6 +1051,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-11-26',
     headlineBn: 'ডাক বিভাগের কেন্দ্রীয় সার্কেলে ৪৯০ পদে নিয়োগ, শেষ তারিখ ৩০ ডিসেম্বর',
     headlineEn: 'Post Office Central Circle Recruiting for 490 Posts; Deadline 30 December',
+    seoTitleBn: 'ডাক বিভাগে ৪৯০ পদে নিয়োগ',
+    seoTitleEn: 'Post Office Recruitment: 490 Posts',
     summaryBn: 'পোস্টমাস্টার জেনারেল, কেন্দ্রীয় সার্কেল, ঢাকার অধীনে ডাক বিভাগে দুটি বিজ্ঞপ্তিতে মোট ৪৯০ পদে নিয়োগ চলছে। অনলাইনে আবেদন ৩০ নভেম্বর সকাল ১০টা থেকে ৩০ ডিসেম্বর ২০২৬ বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Post Office under the Postmaster General, Central Circle, Dhaka is recruiting for 490 posts under two circulars. Online applications run from 10:00 am on 30 November to 5:00 pm on 30 December 2026.',
     storyBn: [
@@ -1003,6 +1073,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-14',
     headlineBn: 'পরিসংখ্যান ব্যুরোতে ১৯৬ পদে নিয়োগ, আবেদনের শেষ তারিখ ৩১ ডিসেম্বর',
     headlineEn: 'Bangladesh Bureau of Statistics Recruiting for 196 Posts; Deadline 31 December',
+    seoTitleBn: 'পরিসংখ্যান ব্যুরোতে ১৯৬ পদে নিয়োগ',
+    seoTitleEn: 'BBS Recruitment: 196 Posts, Deadline 31 Dec',
     summaryBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) ১৭টি ক্যাটাগরিতে ১৯৬ জন নিয়োগ দেবে। অনলাইনে আবেদন ১৭ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ৩১ ডিসেম্বর বিকেল ৫টা পর্যন্ত।',
     summaryEn: 'The Bangladesh Bureau of Statistics (BBS) will recruit 196 people in 17 categories. Online applications run from 10:00 am on 17 December 2026 to 5:00 pm on 31 December.',
     storyBn: [
@@ -1023,6 +1095,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-10-25',
     headlineBn: 'চট্টগ্রাম বন্দরের ৩৯৩ পদের আবেদন শেষ হয়েছে ৮ ডিসেম্বর',
     headlineEn: 'Chattogram Port Applications for 393 Posts Closed on 8 December',
+    seoTitleBn: 'চট্টগ্রাম বন্দরের আবেদন শেষ হয়েছে',
+    seoTitleEn: 'Chattogram Port Applications Closed',
     summaryBn: 'চট্টগ্রাম বন্দর কর্তৃপক্ষের ২২টি ক্যাটাগরিতে ৩৯৩ পদের অনলাইন আবেদন শেষ হয়েছে ৮ ডিসেম্বর ২০২৬ রাত ১১টা ৫৯ মিনিটে। কোনো কোনো তালিকায় শেষ তারিখ ১৩ ডিসেম্বর লেখা থাকলেও অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী আবেদন আর চলছে না।',
     summaryEn: 'Online applications for 393 posts in 22 categories at the Chattogram Port Authority closed at 11:59 pm on 8 December 2026. Some lists show 13 December as the deadline, but under the official circular applications are no longer open.',
     storyBn: [
@@ -1041,6 +1115,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-13',
     headlineBn: 'চলমান সরকারি নিয়োগ বিজ্ঞপ্তি: ডিসেম্বরে যেসব আবেদন চলছে',
     headlineEn: 'Current Government Recruitment Circulars: Applications Open This December',
+    seoTitleBn: 'চলমান সরকারি নিয়োগ বিজ্ঞপ্তি ডিসেম্বর ২০২৬',
+    seoTitleEn: 'Current Govt Job Circulars: December 2026',
     summaryBn: 'ডিসেম্বর ২০২৬-এ প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তর, বেপজা, ডাক বিভাগ, পানি উন্নয়ন বোর্ডসহ একাধিক সরকারি প্রতিষ্ঠানে বড় নিয়োগের আবেদন চলছে। প্রতিটির শেষ তারিখ ও অফিসিয়াল আবেদন পোর্টাল একসঙ্গে দেওয়া হলো।',
     summaryEn: 'Applications are open this December 2026 for large recruitments at several government bodies, including a directorate under the Prime Minister\u2019s Office, BEPZA, the Post Office and the Water Development Board. Deadlines and official application portals are listed together.',
     storyBn: [
@@ -1061,6 +1137,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-13',
     headlineBn: 'সুইজারল্যান্ডের EPFL মাস্টার্স ফেলোশিপ: আবেদনের শেষ দিন ১৫ ডিসেম্বর',
     headlineEn: 'EPFL Master Excellence Fellowship in Switzerland: Apply by 15 December 2026',
+    seoTitleBn: 'EPFL মাস্টার্স ফেলোশিপ: শেষ ১৫ ডিসেম্বর',
+    seoTitleEn: 'EPFL Excellence Fellowship: Deadline 15 Dec',
     summaryBn: 'সুইজারল্যান্ডের EPFL-এ মাস্টার্সে ভর্তির আবেদনকারীদের জন্য Excellence Fellowship-এর বিবেচনায় আসতে হলে ১৫ ডিসেম্বর ২০২৬-এর মধ্যে আবেদন জমা, ফি পরিশোধ ও যাচাই সম্পন্ন করতে হবে। ফেলোশিপে প্রতি সেমিস্টারে ১০,০০০ সুইস ফ্রাঁ পর্যন্ত পাওয়া যায়।',
     summaryEn: 'Students applying for a master\u2019s degree at EPFL in Switzerland must submit, pay for and validate their application by 15 December 2026 to be considered for the Excellence Fellowship, worth CHF 10,000 per semester.',
     storyBn: [
@@ -1083,6 +1161,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-13',
     headlineBn: 'প্যারিসের ENS-এ মাসে ১,০০০ ইউরো অনুদানসহ ভর্তি: শেষ দিন ১৫ ডিসেম্বর',
     headlineEn: 'Study in Paris with a \u20ac1,000 Monthly Grant: ENS International Selection Closes 15 December 2026',
+    seoTitleBn: 'প্যারিসের ENS ভর্তি: শেষ দিন ১৫ ডিসেম্বর',
+    seoTitleEn: 'ENS Paris Admission: €1,000/Month, Closes 15 Dec',
     summaryBn: 'ফ্রান্সের বিখ্যাত École normale supérieure (ENS-PSL), প্যারিসে International Selection 2027-এর আবেদন শেষ হচ্ছে ১৫ ডিসেম্বর ২০২৬, প্যারিস সময় দুপুর ২টায়। নির্বাচিত শিক্ষার্থীরা তিন বছর ধরে মাসে ১,০০০ ইউরো অনুদান ও ক্যাম্পাসে থাকার ঘর পাবেন।',
     summaryEn: 'Applications for the International Selection 2027 at \u00c9cole normale sup\u00e9rieure (ENS-PSL) in Paris close on 15 December 2026 at 2:00 pm Paris time. Selected students receive a \u20ac1,000 monthly grant for three years and a room on an ENS campus.',
     storyBn: [
@@ -1105,6 +1185,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-13',
     headlineBn: 'তাইওয়ানের National Taiwan University-তে ভর্তি: দ্বিতীয় পর্বে আবেদন চলছে',
     headlineEn: 'National Taiwan University Admissions Open: Second Round for September 2027 Entry',
+    seoTitleBn: 'তাইওয়ানের NTU-তে ভর্তির আবেদন চলছে',
+    seoTitleEn: 'National Taiwan University Admissions 2027',
     summaryBn: 'তাইওয়ানের শীর্ষ বিশ্ববিদ্যালয় National Taiwan University (NTU)-তে সেপ্টেম্বর ২০২৭ সেশনে আন্তর্জাতিক শিক্ষার্থীদের দ্বিতীয় পর্বের আবেদন চলছে। আবেদনের শেষ তারিখ ২৮ জানুয়ারি ২০২৭, তাইওয়ান সময় বিকেল ৪টা।',
     summaryEn: 'National Taiwan University (NTU), Taiwan\u2019s top university, is accepting second-round international applications for September 2027 entry until 28 January 2027 at 4:00 pm Taiwan time.',
     storyBn: [
@@ -1127,6 +1209,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-13',
     headlineBn: 'ইউরোপে পূর্ণ বৃত্তিতে মাস্টার্স: Erasmus Mundus আবেদন চলছে, শেষ জানুয়ারিতে',
     headlineEn: 'Fully Funded Master\u2019s in Europe: Erasmus Mundus Applications Open Until January 2027',
+    seoTitleBn: 'Erasmus Mundus পূর্ণ বৃত্তিতে মাস্টার্স',
+    seoTitleEn: 'Erasmus Mundus Fully Funded Master’s 2027',
     summaryBn: 'ইউরোপীয় ইউনিয়নের Erasmus Mundus Joint Masters প্রোগ্রামে ২০২৭ সেশনের আবেদন চলছে। বেশিরভাগ প্রোগ্রামের শেষ তারিখ জানুয়ারি ২০২৭-এ। বৃত্তিতে টিউশন ফি মওকুফের পাশাপাশি মাসে ১,৪০০ ইউরো পর্যন্ত ভাতা পাওয়া যায়।',
     summaryEn: 'Applications are open for the European Union\u2019s Erasmus Mundus Joint Masters for 2027 entry, with most programme deadlines in January 2027. Scholarships waive tuition and pay up to \u20ac1,400 a month.',
     storyBn: [
@@ -1149,6 +1233,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'ফ্রান্সের Eiffel বৃত্তি ২০২৭: মাস্টার্সে মাসে ১,২০০ ইউরো, শেষ তারিখ ৬ জানুয়ারি',
     headlineEn: 'France Excellence Eiffel Scholarship 2027: €1,200 a Month for Master’s Students, Deadline 6 January',
+    seoTitleBn: 'ফ্রান্সের Eiffel বৃত্তি ২০২৭',
+    seoTitleEn: 'Eiffel Excellence Scholarship France 2027',
     summaryBn: 'ফ্রান্সের France Excellence Eiffel বৃত্তির ২০২৭ সালের আবেদন চলছে। মাস্টার্সে মাসে ১,২০০ ইউরো ও পিএইচডিতে মাসে ২,০০০ ইউরো ভাতা মিলবে, তবে শিক্ষার্থী নিজে সরাসরি আবেদন করতে পারবে না — ফ্রান্সের কোনো প্রতিষ্ঠানকে আবেদন পাঠাতে হবে ৬ জানুয়ারি ২০২৭-এর মধ্যে।',
     summaryEn: 'Applications are open for France’s Excellence Eiffel Scholarship for 2027, paying €1,200 a month at master’s level and €2,000 a month for doctoral study. Students cannot apply directly — a French institution must submit the application, to reach Campus France by 6 January 2027.',
     storyBn: [
@@ -1171,6 +1257,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'সুইডেনের SI বৃত্তি ২০২৭: বাংলাদেশি শিক্ষার্থীদের প্রথম ধাপ শেষ ১৫ জানুয়ারি',
     headlineEn: 'Swedish Institute Scholarships 2027: First Step for Bangladeshi Students Closes 15 January',
+    seoTitleBn: 'সুইডেনের SI বৃত্তি ২০২৭: প্রথম ধাপ',
+    seoTitleEn: 'Swedish Institute Scholarships 2027',
     summaryBn: 'সুইডেনের Swedish Institute (SI) বৃত্তিতে বাংলাদেশ যোগ্য দেশের তালিকায় আছে। পূর্ণ টিউশন ফি ও মাসে ১২,০০০ ক্রোনা ভাতার এই বৃত্তির প্রথম ধাপে সুইডিশ মাস্টার্স প্রোগ্রামে আবেদন করতে হবে ১৫ জানুয়ারি ২০২৭-এর মধ্যে; বৃত্তির পোর্টাল খুলবে ৮–২৪ ফেব্রুয়ারি।',
     summaryEn: 'Bangladesh is on the eligible-country list for the Swedish Institute (SI) scholarships, which pay full tuition plus SEK 12,000 a month. The first step — applying to Swedish master’s programmes — closes on 15 January 2027, before the scholarship portal opens from 8 to 24 February.',
     storyBn: [
@@ -1193,6 +1281,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'কেমব্রিজে Gates বৃত্তি: জানুয়ারির কোর্সগুলোর আবেদন শেষ ৬ জানুয়ারি',
     headlineEn: 'Gates Cambridge Scholarship: January-Deadline Courses Close on 6 January 2027',
+    seoTitleBn: 'কেমব্রিজে Gates বৃত্তি: শেষ ৬ জানুয়ারি',
+    seoTitleEn: 'Gates Cambridge Scholarship: Deadline 6 Jan',
     summaryBn: 'যুক্তরাজ্যের University of Cambridge-এ Gates Cambridge বৃত্তিতে পূর্ণ ফি ও বছরে ২৩,১৫২ পাউন্ড ভাতা মেলে। আন্তর্জাতিক পর্বে যেসব কোর্সের শেষ তারিখ ৬ জানুয়ারি ২০২৭, সেগুলোর আবেদন এখনো চলছে; ৮ ডিসেম্বরের কোর্সগুলো ইতিমধ্যে বন্ধ।',
     summaryEn: 'The Gates Cambridge Scholarship at the University of Cambridge covers full fees plus a £23,152 annual maintenance allowance. In the international round, courses with a 6 January 2027 funding deadline are still open, while 8 December courses have already closed.',
     storyBn: [
@@ -1215,6 +1305,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'দক্ষিণ কোরিয়ার KAIST-এ স্নাতকোত্তর ভর্তি ও পূর্ণ বৃত্তি: আবেদন শুরু ৭ জানুয়ারি',
     headlineEn: 'KAIST Graduate Admission and Full Scholarship in South Korea: Applications Open 7 January 2027',
+    seoTitleBn: 'KAIST-এ স্নাতকোত্তর ভর্তি ও পূর্ণ বৃত্তি',
+    seoTitleEn: 'KAIST Graduate Admission & Full Scholarship',
     summaryBn: 'দক্ষিণ কোরিয়ার KAIST-এ ২০২৭ সালের শরৎ সেশনে স্নাতকোত্তর ভর্তির আবেদন চলবে ৭ জানুয়ারি থেকে ৫ ফেব্রুয়ারি ২০২৭ পর্যন্ত। আন্তর্জাতিক শিক্ষার্থীদের KAIST বৃত্তিতে পূর্ণ টিউশন ফি, স্বাস্থ্যবিমা ও মাসিক ভাতা মেলে; বৃত্তির জন্য আলাদা আবেদন লাগে না।',
     summaryEn: 'Graduate applications for Fall 2027 entry at KAIST in South Korea run from 7 January to 5 February 2027. The KAIST Scholarship for international students covers full tuition, health insurance and a monthly stipend, with no separate scholarship application.',
     storyBn: [
@@ -1237,6 +1329,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-14',
     headlineBn: 'মেডিকেল ভর্তি পরীক্ষার প্রবেশপত্র ডাউনলোড শুরু আজ, পরীক্ষা ১৮ ডিসেম্বর',
     headlineEn: 'Medical Admission Admit Cards Available from Today; Test on 18 December 2026',
+    seoTitleBn: 'মেডিকেল প্রবেশপত্র ডাউনলোড শুরু',
+    seoTitleEn: 'Medical Admit Card Download Started',
     summaryBn: '২০২৬-২৭ শিক্ষাবর্ষের এমবিবিএস ও বিডিএস ভর্তি পরীক্ষার প্রবেশপত্র ডাউনলোড শুরু হচ্ছে সোমবার, ১৪ ডিসেম্বর ২০২৬ থেকে, চলবে ১৭ ডিসেম্বর পর্যন্ত। সম্মিলিত ভর্তি পরীক্ষা শুক্রবার, ১৮ ডিসেম্বর সকাল ১০টা থেকে ১১টা ১৫ মিনিট পর্যন্ত।',
     summaryEn: 'Admit cards for the 2026-27 MBBS and BDS admission tests can be downloaded from Monday, 14 December 2026 until 17 December. The combined admission test will be held on Friday, 18 December, from 10:00 to 11:15 am.',
     storyBn: [
@@ -1259,6 +1353,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-14',
     headlineBn: 'ঢাবি IBA বিবিএ প্রথম ধাপের ফল প্রকাশ, যোগাযোগ মূল্যায়ন ১৭ ডিসেম্বর',
     headlineEn: 'Dhaka University IBA BBA First-Phase Result Published; Communication Assessment on 17 December',
+    seoTitleBn: 'ঢাবি IBA বিবিএ প্রথম ধাপের ফল প্রকাশ',
+    seoTitleEn: 'DU IBA BBA First-Phase Result Published',
     summaryBn: 'ঢাকা বিশ্ববিদ্যালয়ের IBA বিবিএ ভর্তি পরীক্ষার প্রথম ধাপের ফল প্রকাশিত হয়েছে। নির্বাচিত প্রার্থীদের বৃহস্পতিবার, ১৭ ডিসেম্বর ২০২৬ সকাল সাড়ে ৭টার মধ্যে IBA পরীক্ষা হলে উপস্থিত হতে হবে যোগাযোগ মূল্যায়ন পরীক্ষার জন্য।',
     summaryEn: 'The first-phase result of the Dhaka University IBA BBA admission test has been published. Selected candidates must report to the IBA Examination Hall by 7:30 am on Thursday, 17 December 2026 for the Communication Assessment Test.',
     storyBn: [
@@ -1281,6 +1377,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'হাঙ্গেরির Stipendium Hungaricum বৃত্তি ২০২৭: আবেদনের শেষ তারিখ ১৫ জানুয়ারি',
     headlineEn: 'Stipendium Hungaricum Scholarship 2027 in Hungary: Deadline 15 January 2027',
+    seoTitleBn: 'হাঙ্গেরির Stipendium Hungaricum বৃত্তি',
+    seoTitleEn: 'Stipendium Hungaricum Scholarship 2027',
     summaryBn: 'হাঙ্গেরি সরকারের Stipendium Hungaricum বৃত্তির ২০২৭/২৮ শিক্ষাবর্ষের আহ্বান প্রকাশিত হয়েছে, আবেদন শুরুর ঘোষণা আসছে শীঘ্রই। বাংলাদেশ অংশীদার দেশের তালিকায় আছে; অনলাইন আবেদনের শেষ সময় শুক্রবার, ১৫ জানুয়ারি ২০২৭ মধ্য ইউরোপীয় সময় দুপুর ২টা, বাংলাদেশ সময় সন্ধ্যা ৭টা।',
     summaryEn: 'The 2027/28 call for Hungary’s Stipendium Hungaricum Scholarship has been published, with the application opening to be announced soon. Bangladesh is a partner country; the online deadline is Friday, 15 January 2027 at 2:00 pm Central European Time, 7:00 pm in Bangladesh.',
     storyBn: [
@@ -1303,6 +1401,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'Queen Elizabeth Commonwealth বৃত্তি: দুই বছরের মাস্টার্সে আবেদন শেষ ১৩ জানুয়ারি',
     headlineEn: 'Queen Elizabeth Commonwealth Scholarships: Two-Year Master’s Applications Close 13 January 2027',
+    seoTitleBn: 'Queen Elizabeth Commonwealth বৃত্তি',
+    seoTitleEn: 'Queen Elizabeth Commonwealth Scholarships',
     summaryBn: 'Queen Elizabeth Commonwealth Scholarships (QECS)-এর ২০২৭-২৮ সালের প্রথম চক্রের আবেদন চলছে। নিম্ন ও মধ্যম আয়ের কমনওয়েলথ দেশে দুই বছরের মাস্টার্সে পূর্ণ টিউশন ফি, জীবনযাপন ভাতা ও যাতায়াতের বিমান ভাড়া মিলবে; আবেদন শেষ বুধবার, ১৩ জানুয়ারি ২০২৭, বাংলাদেশ সময় রাত ৯টা।',
     summaryEn: 'Applications are open for cycle 1 of the 2027-28 Queen Elizabeth Commonwealth Scholarships (QECS): a fully funded two-year master’s degree in a low or middle-income Commonwealth country, closing on Wednesday, 13 January 2027 at 15:00 UTC, 9:00 pm in Bangladesh.',
     storyBn: [
@@ -1325,6 +1425,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'যুক্তরাষ্ট্রে পূর্ণ বৃত্তিতে স্নাতক: American University-র আবেদন শেষ ১৫ জানুয়ারি',
     headlineEn: 'Full Undergraduate Scholarship in the USA: American University Deadline 15 January 2027',
+    seoTitleBn: 'American University-তে পূর্ণ বৃত্তিতে স্নাতক',
+    seoTitleEn: 'American University Full Scholarship 2027',
     summaryBn: 'যুক্তরাষ্ট্রের American University-র Emerging Global Leader Scholarship-এ দুজন আন্তর্জাতিক শিক্ষার্থীর পূর্ণ টিউশন, থাকা ও খাওয়ার খরচ দেওয়া হয় চার বছর ধরে। Common Application ও বৃত্তির আবেদন — দুটোই শেষ করতে হবে শুক্রবার, ১৫ জানুয়ারি ২০২৭-এর মধ্যে।',
     summaryEn: 'American University’s Emerging Global Leader Scholarship covers full tuition, room and board for two international students for four years. Both the Common Application and the scholarship application must be completed by Friday, 15 January 2027.',
     storyBn: [
@@ -1347,6 +1449,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-15',
     headlineBn: 'ফ্রান্সে গবেষণার MOPGA ফেলোশিপ: আবেদনের শেষ দিন আজ ১৫ ডিসেম্বর',
     headlineEn: 'MOPGA Research Fellowship in France: Applications Close Today, 15 December 2026',
+    seoTitleBn: 'ফ্রান্সে MOPGA গবেষণা ফেলোশিপ',
+    seoTitleEn: 'MOPGA Fellowship France: Deadline 15 Dec',
     summaryBn: 'ফ্রান্সের Make Our Planet Great Again (MOPGA) ২০২৭ ফেলোশিপে ১২ মাসের গবেষণার জন্য মাসে ২,৫০০ ইউরো ভাতা মিলবে। ডিসেম্বর ২০২১ থেকে ডিসেম্বর ২০২৬-এর মধ্যে পিএইচডি সম্পন্ন করা বিদেশি গবেষকদের আবেদনের শেষ দিন আজ, ১৫ ডিসেম্বর ২০২৬।',
     summaryEn: 'France’s Make Our Planet Great Again (MOPGA) 2027 fellowship pays €2,500 a month for a 12-month research stay. Foreign researchers who defended their PhD between December 2021 and December 2026 must apply by today, 15 December 2026.',
     storyBn: [
@@ -1369,6 +1473,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-15',
     headlineBn: 'অস্ট্রেলিয়ার সিডনি বিশ্ববিদ্যালয়ে গবেষণা বৃত্তি: শেষ তারিখ ১৮ ডিসেম্বর',
     headlineEn: 'University of Sydney Research Scholarships in Australia: Deadline 18 December 2026',
+    seoTitleBn: 'সিডনি বিশ্ববিদ্যালয়ে গবেষণা বৃত্তি',
+    seoTitleEn: 'University of Sydney RTP Scholarships',
     summaryBn: 'University of Sydney-তে ২০২৭ সালের Research Period 3 ও 4-এ গবেষণা ডিগ্রি শুরু করা আন্তর্জাতিক শিক্ষার্থীদের RTP বৃত্তির আবেদন শেষ শুক্রবার, ১৮ ডিসেম্বর ২০২৬। বৃত্তিতে বছরে ৪৪,২৯৩ অস্ট্রেলীয় ডলার ভাতা ও পূর্ণ টিউশন ফি মিলতে পারে।',
     summaryEn: 'International students starting a research degree at the University of Sydney in Research Periods 3 and 4 of 2027 must apply for the RTP scholarships by Friday, 18 December 2026. The awards pay a stipend of A$44,293 a year and can cover full tuition.',
     storyBn: [
@@ -1391,6 +1497,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-15',
     headlineBn: 'সুইডেনের KTH-তে পূর্ণ টিউশন বৃত্তি: আবেদন শেষ ১৫ জানুয়ারি ২০২৭',
     headlineEn: 'KTH Scholarship in Sweden Covers Full Master’s Tuition: Apply by 15 January 2027',
+    seoTitleBn: 'সুইডেনের KTH-তে পূর্ণ টিউশন বৃত্তি',
+    seoTitleEn: 'KTH Scholarship Sweden: Full Tuition 2027',
     summaryBn: 'সুইডেনের KTH Royal Institute of Technology-র KTH Scholarship-এ এক বা দুই বছরের মাস্টার্সের পূর্ণ টিউশন ফি দেওয়া হয়, তবে জীবনযাপনের খরচ নয়। বৃত্তির ফরম খুলেছে ১ ডিসেম্বর ২০২৬, শেষ ১৫ জানুয়ারি ২০২৭।',
     summaryEn: 'The KTH Scholarship at KTH Royal Institute of Technology in Sweden covers the full tuition fee of a one- or two-year master’s programme, but not living costs. The scholarship form opened on 1 December 2026 and closes on 15 January 2027.',
     storyBn: [
@@ -1413,6 +1521,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-15',
     headlineBn: 'বেলজিয়ামের KU Leuven-এ পূর্ণ ফি মওকুফ ও বছরে ১৩,২০০ ইউরো: শেষ ১৫ জানুয়ারি',
     headlineEn: 'KU Leuven Scholarship in Belgium: Full Fee Waiver Plus €13,200 a Year, Deadline 15 January 2027',
+    seoTitleBn: 'KU Leuven বৃত্তি: পূর্ণ ফি মওকুফ',
+    seoTitleEn: 'KU Leuven Scholarship: Full Fee Waiver',
     summaryBn: 'বেলজিয়ামের KU Leuven-এর Inspiring the Outstanding Scholarship-এ পূর্ণ টিউশন ফি মওকুফ ও বছরে ১৩,২০০ ইউরো ভাতা মিলবে সর্বোচ্চ দুই বছর। সব দেশের শিক্ষার্থী যোগ্য, তবে বৃত্তি মাত্র একটি; আবেদন শেষ ১৫ জানুয়ারি ২০২৭, মধ্য ইউরোপীয় সময় রাত ১১টা ৫৯ মিনিট।',
     summaryEn: 'KU Leuven’s Inspiring the Outstanding Scholarship in Belgium waives full tuition and pays €13,200 a year for up to two years. All nationalities are eligible, but there is only one scholarship; applications close on 15 January 2027 at 23:59 CET.',
     storyBn: [
@@ -1435,6 +1545,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-15',
     headlineBn: 'অস্ট্রেলিয়ার UNSW-তে আন্তর্জাতিক বৃত্তি: পূর্ণ টিউশন পর্যন্ত, শেষ ২৬ ফেব্রুয়ারি',
     headlineEn: 'UNSW International Scholarships in Australia: Up to Full Tuition, Deadline 26 February 2027',
+    seoTitleBn: 'অস্ট্রেলিয়ার UNSW আন্তর্জাতিক বৃত্তি',
+    seoTitleEn: 'UNSW International Scholarships 2027',
     summaryBn: 'অস্ট্রেলিয়ার UNSW-তে Term 2, ২০২৭-এ পড়া শুরু করা আন্তর্জাতিক শিক্ষার্থীদের বৃত্তির আবেদন চলছে ১ ডিসেম্বর ২০২৬ থেকে ২৬ ফেব্রুয়ারি ২০২৭ পর্যন্ত। International Scientia বৃত্তিতে পূর্ণ টিউশন ফি অথবা বছরে ২০,০০০ অস্ট্রেলীয় ডলার মিলতে পারে।',
     summaryEn: 'Applications are open from 1 December 2026 to 26 February 2027 for UNSW scholarships for international students commencing in Term 2, 2027. The International Scientia Coursework Scholarship can pay full tuition or A$20,000 a year.',
     storyBn: [
@@ -1457,6 +1569,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-13',
     headlineBn: 'BITAC-এ ৬৯ পদে নিয়োগ: অনলাইন আবেদন শুরু আজ, শেষ ১৪ জানুয়ারি',
     headlineEn: 'BITAC Recruitment for 69 Posts: Online Applications Open Today, Close 14 January 2027',
+    seoTitleBn: 'BITAC-এ ৬৯ পদে নিয়োগ শুরু',
+    seoTitleEn: 'BITAC Recruitment: 69 Posts, Apply Online',
     summaryBn: 'শিল্প মন্ত্রণালয়ের অধীন বাংলাদেশ শিল্প কারিগরি সহায়তা কেন্দ্রে (BITAC) ১৩টি ক্যাটাগরিতে ৬৯ পদে নিয়োগের অনলাইন আবেদন শুরু হচ্ছে আজ, ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে। আবেদন করা যাবে bitac.teletalk.com.bd-এ, শেষ ১৪ জানুয়ারি ২০২৭ বিকেল ৫টা।',
     summaryEn: 'Online applications open today, 15 December 2026 at 10:00 am, for 69 posts in 13 categories at the Bangladesh Industrial Technical Assistance Center (BITAC) under the Ministry of Industries. Apply at bitac.teletalk.com.bd by 5:00 pm on 14 January 2027.',
     storyBn: [
@@ -1479,6 +1593,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-07',
     headlineBn: 'শরীয়তপুর জেলা প্রশাসকের কার্যালয়ে ২৬ পদে নিয়োগ: আবেদন শুরু আজ',
     headlineEn: 'DC Office Shariatpur Recruitment for 26 Posts: Applications Open Today',
+    seoTitleBn: 'শরীয়তপুর ডিসি অফিসে ২৬ পদে নিয়োগ',
+    seoTitleEn: 'DC Office Shariatpur: 26 Posts Open',
     summaryBn: 'শরীয়তপুর জেলা প্রশাসকের কার্যালয় ও অধীন উপজেলা নির্বাহী অফিসারের কার্যালয়গুলোতে ৬টি ক্যাটাগরিতে ২৬ পদে নিয়োগের আবেদন শুরু হচ্ছে আজ, ১৫ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে। শুধু শরীয়তপুর জেলার স্থায়ী বাসিন্দারা আবেদন করতে পারবেন dcshariatpur.teletalk.com.bd-এ, শেষ ৪ জানুয়ারি ২০২৭ বিকেল ৫টা।',
     summaryEn: 'Applications open today, 15 December 2026 at 10:00 am, for 26 posts in six categories at the Deputy Commissioner’s Office, Shariatpur and subordinate Upazila Nirbahi Officer offices. Only permanent residents of Shariatpur district may apply, at dcshariatpur.teletalk.com.bd, by 5:00 pm on 4 January 2027.',
     storyBn: [
@@ -1501,6 +1617,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-15',
     headlineBn: 'আজই শেষ জাহাঙ্গীরনগর ও কৃষি গুচ্ছের আবেদন, দুপুরে শুরু GST গুচ্ছের',
     headlineEn: 'Jahangirnagar and Agriculture Cluster Applications Close Today; GST Cluster Opens at Noon',
+    seoTitleBn: 'আজ শেষ জাহাঙ্গীরনগর ও কৃষি গুচ্ছের আবেদন',
+    seoTitleEn: 'Jahangirnagar & Agri Cluster Close Today',
     summaryBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ও কৃষি গুচ্ছের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি আবেদনের শেষ দিন আজ, ১৫ ডিসেম্বর ২০২৬। একই দিন দুপুর ১২টায় শুরু হচ্ছে GST গুচ্ছের আবেদন, চলবে ১৫ জানুয়ারি ২০২৭ পর্যন্ত।',
     summaryEn: 'Applications for 2026-27 admission at Jahangirnagar University and the agriculture cluster close today, 15 December 2026. The GST cluster application window opens the same day at 12:00 noon and runs until 15 January 2027.',
     storyBn: [
@@ -1523,6 +1641,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-14',
     headlineBn: 'QS র‍্যাংকিংয়ে ২৫ ধাপ এগিয়ে ১৭৪তম কুইন্স ইউনিভার্সিটি বেলফাস্ট',
     headlineEn: 'Queen\'s University Belfast Climbs 25 Places to 174th in QS Rankings',
+    seoTitleBn: 'QS র‍্যাংকিংয়ে ১৭৪তম কুইন্স বেলফাস্ট',
+    seoTitleEn: 'Queen’s Belfast Rises to 174 in QS Ranking',
     summaryBn: 'যুক্তরাজ্যের কুইন্স ইউনিভার্সিটি বেলফাস্টের ২০২৫-২৬ বার্ষিক প্রতিবেদন প্রকাশিত হয়েছে ১৪ ডিসেম্বর ২০২৬। বিশ্ববিদ্যালয়টি জানিয়েছে, QS বিশ্ব র‍্যাংকিংয়ে তারা ২৫ ধাপ এগিয়ে ১৭৪তম হয়েছে এবং গবেষণা অনুদান রেকর্ড ১২ কোটি ৭১ লাখ পাউন্ডে পৌঁছেছে।',
     summaryEn: 'Queen\'s University Belfast published its 2025-26 Annual Report on 14 December 2026, reporting a rise of 25 places to 174th in the QS World University Rankings and record research awards of £127.1 million.',
     storyBn: ['কুইন্স ইউনিভার্সিটি বেলফাস্ট ১৪ ডিসেম্বর ২০২৬ তাদের ২০২৫-২৬ বার্ষিক প্রতিবেদন প্রকাশ করেছে। প্রতিবেদন অনুযায়ী QS বিশ্ব বিশ্ববিদ্যালয় র‍্যাংকিংয়ে বিশ্ববিদ্যালয়টি ২৫ ধাপ এগিয়ে বিশ্বে ১৭৪তম অবস্থানে উঠেছে, যা তাদের ইতিহাসের সেরা ফল এবং বিশ্বের শীর্ষ ১২ শতাংশের মধ্যে জায়গা করে দিয়েছে। একই বছরে গবেষণা অনুদান বেড়ে রেকর্ড ১২ কোটি ৭১ লাখ পাউন্ড হয়েছে।', 'প্রতিবেদনে আরও বলা হয়েছে, স্নাতকদের ৯১ শতাংশ চাকরি বা উচ্চশিক্ষায় গেছেন এবং স্নাতক বেকারত্বের হার রাসেল গ্রুপের বিশ্ববিদ্যালয়গুলোর মধ্যে সর্বনিম্ন। বিশ্ববিদ্যালয়টি শিক্ষার্থীদের ভোটে যুক্তরাজ্যের সেরা বিশ্ববিদ্যালয়ের স্বীকৃতি পেয়েছে বলেও জানানো হয়েছে। বিদেশে পড়তে আগ্রহীদের জন্য র‍্যাংকিং একটি সূচক মাত্র — কোর্স, ফি, বৃত্তি ও ভিসার শর্ত অফিসিয়াল ওয়েবসাইটে যাচাই করে সিদ্ধান্ত নিন।'],
@@ -1537,6 +1657,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বৃত্তি', categoryEn: 'Scholarships', date: '2026-12-16',
     headlineBn: 'ম্যাককোয়ারি বিশ্ববিদ্যালয়ে এক বছরের পূর্ণ টিউশন ফি বৃত্তি, শেষ ১৮ ডিসেম্বর',
     headlineEn: 'Macquarie University Full-Tuition Scholarship for One Year Closes 18 December',
+    seoTitleBn: 'ম্যাককোয়ারিতে পূর্ণ টিউশন ফি বৃত্তি',
+    seoTitleEn: 'Macquarie Full-Tuition Scholarship',
     summaryBn: 'অস্ট্রেলিয়ার ম্যাককোয়ারি বিশ্ববিদ্যালয়ের মেডিব্যাংক একাডেমিক এক্সিলেন্স বৃত্তিতে এক বছরের পূর্ণ টিউশন ফি মওকুফ পাওয়া যাবে। ২০২৭ সালের প্রথম সেশনে ভর্তি হতে চাওয়া আন্তর্জাতিক শিক্ষার্থীদের আবেদনের শেষ দিন ১৮ ডিসেম্বর ২০২৬ রাত ১১টা ৫৯ মিনিট।',
     summaryEn: 'Macquarie University\'s Medibank Academic Excellence Scholarship waives 100 percent of tuition fees for up to one year. International students starting in Session 1, 2027 must apply by 11:59 pm on 18 December 2026.',
     storyBn: ['অস্ট্রেলিয়ার ম্যাককোয়ারি বিশ্ববিদ্যালয় আন্তর্জাতিক শিক্ষার্থীদের জন্য মেডিব্যাংক একাডেমিক এক্সিলেন্স বৃত্তির আবেদন নিচ্ছে, যার শেষ দিন শুক্রবার, ১৮ ডিসেম্বর ২০২৬ রাত ১১টা ৫৯ মিনিট। বৃত্তিতে সর্বোচ্চ এক বছরের জন্য মোট টিউশন ফির ১০০ শতাংশ মওকুফ পাওয়া যাবে — এটি পুরো ডিগ্রির বৃত্তি নয়। ২০২৭ সালের প্রথম সেশনে পূর্ণকালীন স্নাতক বা স্নাতকোত্তর কোর্সওয়ার্ক শুরু করতে হবে এবং কমপক্ষে দুই বছরের যোগ্য ডিগ্রির পূর্ণ ভর্তি-প্রস্তাব (ফুল অফার) থাকতে হবে।', 'যোগ্যতায় স্নাতকোত্তর পর্যায়ে WAM-সমতুল্য ৮৫ এবং স্নাতক পর্যায়ে ATAR-সমতুল্য ৯৫ নম্বর চাওয়া হয়েছে। একই বছরে ম্যাককোয়ারির অন্য বৃত্তির সঙ্গে এটি নেওয়া যাবে না এবং কিছু ক্লিনিক্যাল ও মনোবিজ্ঞান কোর্স বাদ দেওয়া হয়েছে। আবেদনের আগে বিশ্ববিদ্যালয়ের অফিসিয়াল পেজে নিজের কোর্স যোগ্য কিনা যাচাই করুন।'],
@@ -1551,6 +1673,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বৃত্তি', categoryEn: 'Scholarships', date: '2026-12-16',
     headlineBn: 'সিঙ্গাপুরে A*STAR স্নাতক বৃত্তি: পিএইচডি গবেষণায় আবেদন শেষ ১ ফেব্রুয়ারি',
     headlineEn: 'A*STAR Graduate Scholarship in Singapore: PhD Applications Close 1 February',
+    seoTitleBn: 'সিঙ্গাপুরে A*STAR স্নাতক বৃত্তি',
+    seoTitleEn: 'A*STAR Graduate Scholarship Singapore',
     summaryBn: 'সিঙ্গাপুরের A*STAR গ্র্যাজুয়েট বৃত্তিতে সিঙ্গাপুরের বিশ্ববিদ্যালয়ে সর্বোচ্চ চার বছর পিএইচডি বা EngD পড়ার সুযোগ রয়েছে। বছরে দুইবার আবেদন নেওয়া হয় — পরের শেষ তারিখ ১ ফেব্রুয়ারি ২০২৭।',
     summaryEn: 'The A*STAR Graduate Scholarship funds up to four years of PhD or EngD study at a Singapore university. Applications run twice a year, with the next deadline on 1 February 2027.',
     storyBn: ['সিঙ্গাপুরের বিজ্ঞান, প্রযুক্তি ও গবেষণা সংস্থা A*STAR-এর গ্র্যাজুয়েট বৃত্তিতে সিঙ্গাপুরের কোনো বিশ্ববিদ্যালয়ে সর্বোচ্চ চার বছর পিএইচডি বা EngD গবেষণা করা যায়। বৃত্তির চারটি ধারা রয়েছে — STEM, সেমিকন্ডাক্টর, কোয়ান্টাম ও কম্পিউটিং। অফিসিয়াল পেজ অনুযায়ী বছরে দুটি আবেদন-চক্র থাকে, যার শেষ তারিখ ১ ফেব্রুয়ারি ও ১০ আগস্ট; আসন্ন চক্রের শেষ দিন ১ ফেব্রুয়ারি ২০২৭।', 'A*STAR জানিয়েছে সবাই আবেদন করতে পারবেন। তবে সিঙ্গাপুরের নাগরিক বা স্থায়ী বাসিন্দা নন এমন বৃত্তিপ্রাপ্তদের সিঙ্গাপুরভিত্তিক প্রতিষ্ঠানে তিন বছরের চাকরির অঙ্গীকার (সার্ভিস কমিটমেন্ট) থাকবে। ভাতা ও টিউশন কভারেজের বিস্তারিত অফিসিয়াল বৃত্তি পেজ থেকে যাচাই করে আবেদন করুন।'],
@@ -1565,6 +1689,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বৃত্তি', categoryEn: 'Scholarships', date: '2026-11-16',
     headlineBn: 'চীনা সরকারি বৃত্তি ২০২৭-২৮: বাংলাদেশিদের আবেদন শেষ ১০ জানুয়ারি',
     headlineEn: 'Chinese Government Scholarship 2027-28: Bangladeshi Applicants Apply by 10 January',
+    seoTitleBn: 'চীনা সরকারি বৃত্তি ২০২৭-২৮',
+    seoTitleEn: 'Chinese Government Scholarship 2027-28',
     summaryBn: 'ঢাকায় চীনা দূতাবাস ২০২৭-২৮ শিক্ষাবর্ষের চীনা সরকারি বৃত্তি (টাইপ A) ঘোষণা করেছে। স্নাতক, স্নাতকোত্তর ও পিএইচডিসহ বিভিন্ন পর্যায়ে বাংলাদেশি শিক্ষার্থীরা আবেদন করতে পারবেন ১০ জানুয়ারি ২০২৭ পর্যন্ত।',
     summaryEn: 'The Chinese Embassy in Dhaka has announced the Chinese Government Scholarship (Type A) for 2027-28. Bangladeshi students can apply for bachelor’s, master’s, doctoral and scholar programmes until 10 January 2027.',
     storyBn: ['ঢাকাস্থ চীনা দূতাবাস ১৬ নভেম্বর ২০২৬ এক বিজ্ঞপ্তিতে ২০২৭-২৮ শিক্ষাবর্ষের চীনা সরকারি বৃত্তির (টাইপ A) আবেদন আহ্বান করেছে। স্নাতক, স্নাতকোত্তর, ডক্টরাল, জেনারেল স্কলার ও সিনিয়র স্কলার — এসব পর্যায়ে মেধাবী বাংলাদেশি আবেদনকারীরা আবেদন করতে পারবেন। আবেদনের শেষ তারিখ ১০ জানুয়ারি ২০২৭। দূতাবাসের বিজ্ঞপ্তি অনুযায়ী বৃত্তিতে টিউশন ফি, আবাসন ও চিকিৎসা বীমাসহ সুবিধা রয়েছে।', 'আবেদন করতে হবে চীনা সরকারি বৃত্তির অফিসিয়াল পোর্টাল campuschina.org-এ টাইপ A বেছে নিয়ে। মাসিক জীবনযাত্রা ভাতা ও বিমান ভাড়ার বিস্তারিত অফিসিয়াল পোর্টাল ও দূতাবাসের বিজ্ঞপ্তি থেকে যাচাই করে নিন। শেষ দিনের আগেই সব নথি প্রস্তুত রাখুন, কারণ বিশ্ববিদ্যালয়ভেদে অতিরিক্ত শর্ত থাকতে পারে।'],
@@ -1579,6 +1705,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'বৃত্তি', categoryEn: 'Scholarships', date: '2026-12-16',
     headlineBn: 'যুক্তরাষ্ট্রে এক সেমিস্টারের Global UGRAD এক্সচেঞ্জ: আবেদন শেষ ১১ জানুয়ারি',
     headlineEn: 'Global UGRAD Exchange to the USA for One Semester: Apply by 11 January',
+    seoTitleBn: 'যুক্তরাষ্ট্রে Global UGRAD এক্সচেঞ্জ',
+    seoTitleEn: 'Global UGRAD Exchange USA: Apply by 11 Jan',
     summaryBn: 'বাংলাদেশি স্নাতক শিক্ষার্থীদের জন্য যুক্তরাষ্ট্রে এক সেমিস্টারের Global UGRAD এক্সচেঞ্জ প্রোগ্রাম ২০২৭-২৮-এর আবেদন চলছে। মার্কিন দূতাবাস ঢাকার তথ্য অনুযায়ী আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭।',
     summaryEn: 'Applications are open for the Global UGRAD exchange programme 2027-28, one semester of non-degree study in the USA for Bangladeshi undergraduates. The U.S. Embassy in Dhaka lists the deadline as 11 January 2027.',
     storyBn: ['Global UGRAD হলো যুক্তরাষ্ট্রের পররাষ্ট্র দপ্তরের অর্থায়নে পরিচালিত মেধাভিত্তিক এক্সচেঞ্জ প্রোগ্রাম, যেখানে বাংলাদেশি স্নাতক শিক্ষার্থীরা যুক্তরাষ্ট্রের কলেজ বা বিশ্ববিদ্যালয়ে এক সেমিস্টার (ডিগ্রি ছাড়া) পড়তে পারেন — ২০২৭ সালের ফল বা ২০২৮ সালের স্প্রিং সেমিস্টারে। ঢাকায় মার্কিন দূতাবাসের পেজ অনুযায়ী আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭।', 'যোগ্যতা: বাংলাদেশের নাগরিক ও বাংলাদেশে বসবাসকারী, ১ আগস্ট ২০২৭-এর মধ্যে বয়স ১৮+, দেশে পূর্ণকালীন স্নাতক শিক্ষার্থী এবং নির্ধারিত বিষয়গুলোর (যেমন কম্পিউটার বিজ্ঞান, প্রকৌশল, ব্যবসা, কৃষি, ডেটা সায়েন্স) কোনো একটিতে পড়ছেন, মে ২০২৮-এর পর অন্তত এক সেমিস্টার বাকি থাকতে হবে। প্রোগ্রাম শেষে দেশে ফিরে আসার অঙ্গীকার ও দুই বছরের হোম রেসিডেন্সি শর্ত প্রযোজ্য। আবেদন ও সুবিধার বিস্তারিত অফিসিয়াল পেজে যাচাই করুন।'],
@@ -1593,6 +1721,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-14',
     headlineBn: 'BIWTA-তে ১৩৮ পদে নিয়োগ: আবেদন শুরু ২২ ডিসেম্বর, শেষ ২০ জানুয়ারি',
     headlineEn: 'BIWTA Recruitment for 138 Posts: Applications Open 22 December, Close 20 January',
+    seoTitleBn: 'BIWTA-তে ১৩৮ পদে নিয়োগ',
+    seoTitleEn: 'BIWTA Recruitment: 138 Posts',
     summaryBn: 'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্তৃপক্ষে (BIWTA) ১৭টি ক্যাটাগরিতে ১৩৮ পদে নিয়োগ বিজ্ঞপ্তি প্রকাশিত হয়েছে। অনলাইন আবেদন ২২ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ২০ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত biwta.teletalk.com.bd-এ।',
     summaryEn: 'The Bangladesh Inland Water Transport Authority (BIWTA) has published a circular for 138 posts in 17 categories. Apply online at biwta.teletalk.com.bd from 10:00 am on 22 December 2026 to 5:00 pm on 20 January 2027.',
     storyBn: ['বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্তৃপক্ষ (BIWTA) ১৪ ডিসেম্বর ২০২৬ তারিখের বিজ্ঞপ্তিতে ১৭টি ক্যাটাগরিতে মোট ১৩৮টি পদে নিয়োগের ঘোষণা দিয়েছে। পদগুলোর মধ্যে রয়েছে সহকারী পরিচালক, মেডিকেল অফিসার, সিনিয়র ইন্সট্রাক্টর, ইঞ্জিন/ড্রেজার ইন্সট্রাক্টর, ড্রাইভার, ডেমোনস্ট্রেটরসহ বিভিন্ন পদ। অনলাইন আবেদন শুরু ২২ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং শেষ ২০ জানুয়ারি ২০২৭ বিকেল ৫টায়, শুধু biwta.teletalk.com.bd পোর্টালে।', 'আবেদনকারীর বয়স ১ ডিসেম্বর ২০২৬ তারিখে ১৮ থেকে ৩২ বছরের মধ্যে হতে হবে। পদভেদে শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা আলাদা, তাই আবেদনের আগে অফিসিয়াল পোর্টাল থেকে পূর্ণ বিজ্ঞপ্তি পড়ে নিজের পদের শর্ত ও ফি যাচাই করুন। সরকারি নিয়োগে আবেদন সরাসরি অনলাইনে হয় — চাকরি পাইয়ে দেওয়ার নামে কাউকে টাকা দেবেন না।'],
@@ -1607,6 +1737,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-09',
     headlineBn: 'সাধারণ বীমা করপোরেশনে ১৯৯ পদে নিয়োগ: শেষ ৫ জানুয়ারি',
     headlineEn: 'Sadharan Bima Corporation Recruitment for 199 Posts: Deadline 5 January',
+    seoTitleBn: 'সাধারণ বীমায় ১৯৯ পদে নিয়োগ: শেষ ৫ জানুয়ারি',
+    seoTitleEn: 'Sadharan Bima 199 Posts: Deadline 5 January',
     summaryBn: 'সাধারণ বীমা করপোরেশনে অফিস সহায়ক কাম কম্পিউটার মুদ্রাক্ষরিক ১২২, ড্রাইভার ১২ ও এমএলএসএস ৬৫ — মোট ১৯৯ পদে আবেদন চলছে। শেষ তারিখ ৫ জানুয়ারি ২০২৭ বিকেল ৫টা, আবেদন sbc.teletalk.com.bd-এ।',
     summaryEn: 'Applications are open for 199 posts at Sadharan Bima Corporation — 122 office assistant-cum-computer typists, 12 drivers and 65 MLSS. Apply at sbc.teletalk.com.bd by 5:00 pm on 5 January 2027.',
     storyBn: ['সাধারণ বীমা করপোরেশন তিনটি ক্যাটাগরিতে মোট ১৯৯টি পদে নিয়োগ বিজ্ঞপ্তি দিয়েছে — অফিস সহায়ক কাম কম্পিউটার মুদ্রাক্ষরিক ১২২টি (গ্রেড-১৬), ড্রাইভার ১২টি (গ্রেড-১৬) এবং এমএলএসএস ৬৫টি (গ্রেড-২০)। অনলাইন আবেদন শুরু হয়েছে ১৫ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং শেষ হবে ৫ জানুয়ারি ২০২৭ বিকেল ৫টায়, sbc.teletalk.com.bd পোর্টালে।', 'মুদ্রাক্ষরিক পদে এইচএসসি ও টাইপিং দক্ষতা, ড্রাইভার পদে অষ্টম শ্রেণি পাসসহ ড্রাইভিং লাইসেন্স ও অভিজ্ঞতা এবং এমএলএসএস পদে অষ্টম শ্রেণি পাস চাওয়া হয়েছে। আবেদন ফি ১১২ টাকা, অনগ্রসর শ্রেণির জন্য ৫৬ টাকা। আবেদনের আগে করপোরেশনের অফিসিয়াল ওয়েবসাইট sbc.gov.bd থেকে পূর্ণ বিজ্ঞপ্তি যাচাই করুন।'],
@@ -1621,6 +1753,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-15',
     headlineBn: '৫০তম বিসিএসের চূড়ান্ত ফল: ক্যাডার পদে সুপারিশ পেলেন ১,৪৩৪ জন',
     headlineEn: '50th BCS Final Result: 1,434 Candidates Recommended for Cadre Posts',
+    seoTitleBn: '৫০তম বিসিএসের চূড়ান্ত ফল প্রকাশ',
+    seoTitleEn: '50th BCS Final Result: 1,434 Recommended',
     summaryBn: 'বাংলাদেশ সরকারি কর্ম কমিশন (বিপিএসসি) ১৫ ডিসেম্বর ২০২৬ ৫০তম বিসিএসের চূড়ান্ত ফল প্রকাশ করেছে। ক্যাডার পদে সাময়িকভাবে সুপারিশ পেয়েছেন ১,৪৩৪ জন; উপযুক্ত প্রার্থী না পাওয়ায় ৪৪৫টি ক্যাডার পদ শূন্য রয়ে গেছে।',
     summaryEn: 'The Bangladesh Public Service Commission published the 50th BCS final result on 15 December 2026, provisionally recommending 1,434 candidates for cadre posts, while 445 cadre posts remained vacant for lack of suitable candidates.',
     storyBn: ['বাংলাদেশ সরকারি কর্ম কমিশন (বিপিএসসি) ১৫ ডিসেম্বর ২০২৬ ৫০তম বিসিএসের চূড়ান্ত ফল প্রকাশ করেছে। মোট ১,৮৭৯টি ক্যাডার পদের বিপরীতে সাময়িকভাবে সুপারিশ পেয়েছেন ১,৪৩৪ জন প্রার্থী। উপযুক্ত প্রার্থী পাওয়া না যাওয়ায় ৪৪৫টি ক্যাডার পদ শূন্য রয়ে গেছে বলে সংবাদমাধ্যমে জানানো হয়েছে।', 'এই বিসিএসে মৌখিক পরীক্ষার জন্য যোগ্য হয়েছিলেন ৬,১৬৫ জন; লিখিত পরীক্ষা হয়েছিল ২০২৬ সালের ৯ এপ্রিল থেকে ৭ মে পর্যন্ত। নন-ক্যাডার পদের ফল পরের সপ্তাহে প্রকাশের কথা জানানো হয়েছে। ফল ও পরবর্তী নির্দেশনা বিপিএসসির অফিসিয়াল ওয়েবসাইট bpsc.gov.bd থেকে যাচাই করুন।'],
@@ -1635,6 +1769,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-16',
     headlineBn: '১৭ ডিসেম্বর শেষ মেডিকেল প্রবেশপত্র, ১৮ ডিসেম্বর পরীক্ষা; ১৯ ডিসেম্বর ঢাবি কলা ইউনিট',
     headlineEn: 'Medical Admit Cards End 17 December, Test 18 December; DU Arts Unit Test 19 December',
+    seoTitleBn: 'মেডিকেল পরীক্ষা ১৮, ঢাবি কলা ইউনিট ১৯ ডিসেম্বর',
+    seoTitleEn: 'Medical Test 18 Dec, DU Arts Unit 19 Dec',
     summaryBn: 'মেডিকেল ভর্তি পরীক্ষার প্রবেশপত্র ডাউনলোডের শেষ দিন ১৭ ডিসেম্বর ২০২৬, পরীক্ষা ১৮ ডিসেম্বর সকাল ১০টায়। ঢাকা বিশ্ববিদ্যালয়ের কলা, আইন ও সামাজিক বিজ্ঞান ইউনিটের পরীক্ষা ১৯ ডিসেম্বর সকাল ১১টায়।',
     summaryEn: 'Medical admission admit-card downloads end on 17 December 2026, with the test at 10:00 am on 18 December. Dhaka University’s Arts, Law and Social Science unit test follows at 11:00 am on 19 December.',
     storyBn: ['২০২৬-২৭ শিক্ষাবর্ষের এমবিবিএস/বিডিএস ভর্তি পরীক্ষার প্রবেশপত্র ডাউনলোডের শেষ দিন আগামীকাল, ১৭ ডিসেম্বর ২০২৬। যারা এখনো ডাউনলোড করেননি, তাঁদের আজই dgme.teletalk.com.bd থেকে প্রবেশপত্র নামিয়ে পরীক্ষার কেন্দ্র ও সময় মিলিয়ে নেওয়া উচিত। ভর্তি পরীক্ষা অনুষ্ঠিত হবে ১৮ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১১টা ১৫ মিনিট পর্যন্ত।', 'একই সপ্তাহে ঢাকা বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষাও চলছে: IBA-এর যোগাযোগ মূল্যায়ন (কমিউনিকেশন অ্যাসেসমেন্ট) ১৭ ডিসেম্বর সকালে, কলা, আইন ও সামাজিক বিজ্ঞান ইউনিটের পরীক্ষা ১৯ ডিসেম্বর সকাল ১১টা থেকে দুপুর সাড়ে ১২টা পর্যন্ত, চারুকলা ইউনিট ২২ ডিসেম্বর এবং ব্যবসায় শিক্ষা ইউনিট ২৬ ডিসেম্বর। আসন বিন্যাস ও সর্বশেষ নির্দেশনা বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি পোর্টালে যাচাই করুন।'],
