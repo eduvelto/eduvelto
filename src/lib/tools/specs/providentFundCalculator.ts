@@ -6,8 +6,23 @@
 // at 7-8% (employer matches); market practice is commonly 10% + 10%.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const providentFundCalculatorSpec: GeneratedToolSpec = {
@@ -77,40 +92,41 @@ export const providentFundCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyBasic: 30000, employeePct: 10, employerPct: 10, annualRate: 8, years: 10 }, headline: '৳1,097,676.21' },
   compute: (inputs) => {
-    const basic = Number(inputs.monthlyBasic);
-    const empPct = Number(inputs.employeePct);
-    const emprPct = Number(inputs.employerPct);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.years);
+    const basic = num(inputs.monthlyBasic);
+    const empPct = num(inputs.employeePct);
+    const emprPct = num(inputs.employerPct);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.years);
     if (
       !Number.isFinite(basic) || !Number.isFinite(empPct) || !Number.isFinite(emprPct)
       || !Number.isFinite(rate) || !Number.isFinite(years)
       || basic < 0 || empPct < 0 || empPct > 100 || emprPct < 0 || emprPct > 100
-      || rate < 0 || rate > 30 || years < 1 || years > 40
+      || rate < 0 || rate > 30 || !Number.isInteger(years) || years < 1 || years > 40
     ) {
       return {
         ok: false,
         error: {
-          bn: 'সবগুলো মান ঠিকভাবে বসান — মেয়াদ ০ বছরের বেশি হতে হবে।',
-          en: 'Enter all values correctly — the duration must be more than 0 years.',
+          bn: 'সবগুলো মান ঠিকভাবে বসান — জমার হার ০–১০০%, সুদ ০–৩০% ও মেয়াদ পূর্ণ বছরে ১–৪০ বছর হতে হবে।',
+          en: 'Enter all values correctly — contributions 0–100%, interest 0–30% and duration 1–40 whole years.',
         },
       };
     }
     const monthly = (basic * (empPct + emprPct)) / 100;
-    const months = Math.round(years * 12);
+    const months = years * 12;
     const r = rate / 100 / 12;
     const balance = r === 0 ? monthly * months : monthly * ((Math.pow(1 + r, months) - 1) / r);
-    if (!Number.isFinite(balance) || !Number.isFinite(monthly)) {
+    const contributed = monthly * months;
+    const interest = balance - contributed;
+    if (!Number.isFinite(balance) || !Number.isFinite(monthly)
+      || !Number.isFinite(contributed) || !Number.isFinite(interest)) {
       return {
         ok: false,
         error: {
-          bn: 'সবগুলো মান ঠিকভাবে বসান — মেয়াদ ০ বছরের বেশি হতে হবে।',
-          en: 'Enter all values correctly — the duration must be more than 0 years.',
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
         },
       };
     }
-    const contributed = monthly * months;
-    const interest = balance - contributed;
     return {
       ok: true,
       headline: `৳${fmt(balance)}`,
@@ -124,7 +140,7 @@ export const providentFundCalculatorSpec: GeneratedToolSpec = {
         bn: `মাসিক জমা ${fmt(monthly)} টাকা, ${fmt(rate)}% বার্ষিক সুদে মাসিক চক্রবৃদ্ধি ধরা হয়েছে। সুদের হার অনুমান মাত্র — আসল হার তহবিলের নিয়ম অনুযায়ী ভিন্ন হবে।`,
         en: `Monthly contribution ৳${fmt(monthly)}, compounded monthly at ${fmt(rate)}% a year. The rate is an assumption — the actual rate follows your fund\u2019s rules.`,
       },
-      copyText: `Provident fund: ৳${fmt(monthly)}/month for ${years} years at ${fmt(rate)}% = ৳${fmt(balance)}`,
+      copyText: `Provident fund: ৳${fmt(monthly)}/month for ${fmt(years)} years at ${fmt(rate)}% = ৳${fmt(balance)}`,
     };
   },
 };

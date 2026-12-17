@@ -5,8 +5,23 @@
 // area and paper, so no rate is stated here.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const printCostCalculatorSpec: GeneratedToolSpec = {
@@ -73,10 +88,10 @@ export const printCostCalculatorSpec: GeneratedToolSpec = {
     headline: '৳820',
   },
   compute: (inputs) => {
-    const pages = Number(inputs.pages);
-    const copies = Number(inputs.copies);
-    const pricePerPage = Number(inputs.pricePerPage);
-    const binding = Number(inputs.bindingPerCopy);
+    const pages = num(inputs.pages);
+    const copies = num(inputs.copies);
+    const pricePerPage = num(inputs.pricePerPage);
+    const binding = num(inputs.bindingPerCopy);
     if (![pages, copies, pricePerPage, binding].every(Number.isFinite)) {
       return {
         ok: false,
@@ -91,8 +106,8 @@ export const printCostCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'পৃষ্ঠা ও কপি অন্তত ১ হতে হবে; দাম শূন্য বা তার বেশি বসান।',
-          en: 'Pages and copies must be at least 1; prices must be zero or more.',
+          bn: 'পৃষ্ঠা ১–১,০০,০০০, কপি ১–১০,০০০, প্রতি পৃষ্ঠার দাম ০–১,০০০ টাকা ও বাঁধাই ০–১,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'Pages must be 1–100,000, copies 1–10,000, price per page ৳0–1,000 and binding ৳0–100,000.',
         },
       };
     }

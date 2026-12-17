@@ -10929,7 +10929,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `মাসিক মূল বেতন লিখুন।`,
         `কর্মচারী ও নিয়োগকর্তার জমার শতাংশ লিখুন।`,
-        `বার্ষিক সুদের হার ও মেয়াদ বছর হিসেবে লিখুন।`,
+        `বার্ষিক সুদের হার ও মেয়াদ পূর্ণ বছরে (১–৪০ বছর) লিখুন।`,
         `ফলাফলে মাসিক জমা, মোট জমা, সুদের আয় ও তহবিলের মোট দেখুন।`,
       ],
       formula: `নিয়ম: মাসিক জমা = মূল বেতন × (কর্মচারীর হার + নিয়োগকর্তার হার) ÷ ১০০। প্রতি মাসের জমায় মাসিক চক্রবৃদ্ধি সুদ ধরা হয়। শ্রম আইন ২০০৬, ধারা ২৬৪ অনুযায়ী কর্মচারীর অংশ ৭–৮%, নিয়োগকর্তা সমপরিমাণ দেন; বাজারে সাধারণত ১০% + ১০% প্রচলিত।`,
@@ -10947,7 +10947,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter your monthly basic salary.`,
         `Enter the employee and employer contribution percentages.`,
-        `Enter the annual interest rate and the duration in years.`,
+        `Enter the annual interest rate and the duration in whole years (1–40).`,
         `Read the monthly contribution, total contributed, interest earned and fund balance.`,
       ],
       formula: `Rule: monthly contribution = basic salary × (employee rate + employer rate) ÷ 100, compounded monthly. Under Labour Act 2006, section 264, the employee share is 7–8% with the employer paying an equal amount; market practice is commonly 10% + 10%.`,
@@ -14096,7 +14096,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `পড়তে কত মিনিট লেগেছে তা সময়ের ঘরে লিখুন — আধা মিনিট হলে ০.৫ লিখুন।`,
         `ফলাফলে শব্দসংখ্যা, পড়ার গতি (WPM) ও গতির মাত্রা দেখুন।`,
       ],
-      formula: `সূত্র: পড়ার গতি (WPM) = শব্দ সংখ্যা ÷ সময় (মিনিট)। গতির মাত্রা: ১০০-এর নিচে ধীর, ১০০ থেকে ২০০-এর নিচে গড়, ২০০ থেকে ৩০০-এর নিচে দ্রুত, ৩০০ বা তার বেশি খুব দ্রুত।`,
+      formula: `সূত্র: পড়ার গতি (WPM) = শব্দ সংখ্যা ÷ সময় (মিনিট)। গতির মাত্রা: ১০০-এর নিচে ধীর, ১০০ থেকে ২০০-এর নিচে গড়, ২০০ থেকে ৩০০-এর নিচে দ্রুত, ৩০০ বা তার বেশি খুব দ্রুত। শুধু যতিচিহ্ন দিয়ে তৈরি টোকেন শব্দ হিসেবে ধরা হয় না।`,
       example: `উদাহরণ: ৩৬০ শব্দের একটি অনুচ্ছেদ পড়তে ২ মিনিট লেগেছে। হিসাব: 360 ÷ 2 = 180, অর্থাৎ পড়ার গতি 180 WPM, যা গড় মাত্রায় পড়ে।`,
       faq: [
         { q: `সময় সেকেন্ডে মাপলে কী লিখব?`, a: `সেকেন্ডকে ৬০ দিয়ে ভাগ করে মিনিটে বদলে নিন। যেমন ৯০ সেকেন্ড = ৯০ ÷ ৬০ = ১.৫ মিনিট, তাই সময়ের ঘরে 1.5 লিখুন।` },
@@ -14114,7 +14114,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter how many minutes the reading took — write 0.5 for half a minute.`,
         `Read the word count, your speed in WPM, and the speed level.`,
       ],
-      formula: `Formula: reading speed (WPM) = number of words ÷ time in minutes. Speed levels: below 100 is slow, 100 to under 200 is average, 200 to under 300 is fast, and 300 or above is very fast.`,
+      formula: `Formula: reading speed (WPM) = number of words ÷ time in minutes. Speed levels: below 100 is slow, 100 to under 200 is average, 200 to under 300 is fast, and 300 or above is very fast. Punctuation-only tokens are not counted as words.`,
       example: `Example: a passage of 360 words took 2 minutes to read. Calculation: 360 ÷ 2 = 180, so the reading speed is 180 WPM, which falls in the average level.`,
       faq: [
         { q: `What if I timed myself in seconds?`, a: `Divide the seconds by 60 to get minutes. For example, 90 seconds = 90 ÷ 60 = 1.5 minutes, so enter 1.5 in the time box.` },
@@ -22306,7 +22306,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `কে টাকা দিলেন, কে নিলেন, কত টাকা, কোন তারিখে ও কী বাবদ — এই তথ্য বসালে একটি সাজানো রসিদের লেখা তৈরি করে এই টুল, যা কপি করে খাতায় লেখা বা ছাপানো যায়। তথ্য ঠিক আছে কি না তা টুল যাচাই করে না; যা বসাবেন হুবহু তাই আসবে।`,
       howTo: [
         `যিনি টাকা দিয়েছেন ও যিনি নিয়েছেন, দুজনের নাম লিখুন।`,
-        `টাকার পরিমাণ লিখুন; তা শূন্যের বেশি হতে হবে।`,
+        `টাকার পরিমাণ লিখুন; অন্তত ১ টাকা এবং পয়সা পর্যন্ত (দশমিকের পর সর্বোচ্চ ২ ঘর) হতে হবে।`,
         `তারিখ বাছুন এবং কী বাবদ টাকা দেওয়া হলো তা লিখুন।`,
         `রসিদের টাকা বড় করে দেখুন এবং কপি বোতামে পুরো লেখাটি কপি করুন।`,
       ],
@@ -22314,7 +22314,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: দাতা আলী হাসান, গ্রহীতা এডুভেল্টো, অঙ্ক ৫,০০০ টাকা, তারিখ ২০২৬-১২-০৩ ও উদ্দেশ্য টিউশন ফি দিলে রসিদের বড় অঙ্ক দেখাবে ৳5,000 এবং কপি করা লেখায় ছয়টি লাইনই থাকবে।`,
       faq: [
         { q: `রসিদটি কি আইনত যথেষ্ট?`, a: `এটি শুধু সাজানো লেখা; বড় অঙ্কের লেনদেনে রসিদে স্বাক্ষর রাখা ভালো।` },
-        { q: `কোনো ঘর খালি রাখলে কী হয়?`, a: `সেই জায়গায় ড্যাশ বসে, হিসাব থামে না; শুধু টাকার অঙ্ক শূন্যের বেশি না হলে রসিদ তৈরি হয় না।` },
+        { q: `কোনো ঘর খালি রাখলে কী হয়?`, a: `সেই জায়গায় ড্যাশ বসে, হিসাব থামে না; শুধু টাকার অঙ্ক অন্তত ১ টাকা না হলে রসিদ তৈরি হয় না।` },
         { q: `অঙ্ক কথায় লেখা হয় কি?`, a: `না, অঙ্ক সংখ্যাতেই থাকে; কথায় লিখতে চাইলে কপি করা লেখায় নিজে যোগ করুন।` },
         { q: `ছাপানো যাবে কি?`, a: `কপি করা লেখা যেকোনো জায়গায় বসিয়ে ছাপানো যায়; টুল নিজে আলাদা ফাইল বানায় না।` },
       ],
@@ -22324,7 +22324,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Enter who paid, who received, the amount, the date and the purpose, and this tool writes a neat receipt you can copy into a ledger or print. It does not check that the details are true; exactly what you type is what appears.`,
       howTo: [
         `Write the names of the payer and the receiver.`,
-        `Enter the amount; it must be more than zero.`,
+        `Enter the amount; at least ৳1, to the paisa (at most 2 decimal places).`,
         `Pick the date and write what the payment was for.`,
         `See the receipt amount shown large, and copy the full text with the copy button.`,
       ],
@@ -22332,7 +22332,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: payer Ali Hasan, receiver Eduvelto, amount 5,000 taka, date 2026-12-03 and purpose tuition fee gives a headline of ৳5,000, with all six lines in the copied text.`,
       faq: [
         { q: `Is this receipt legally enough?`, a: `It is only formatted text; for large payments, keep a signature on the receipt.` },
-        { q: `What if a field is left empty?`, a: `A dash appears there and nothing stops; only an amount of zero or less prevents the receipt.` },
+        { q: `What if a field is left empty?`, a: `A dash appears there and nothing stops; only an amount under ৳1 prevents the receipt.` },
         { q: `Is the amount written in words?`, a: `No, it stays in figures; add the words yourself to the copied text if needed.` },
         { q: `Can I print it?`, a: `Paste the copied text anywhere and print it; the tool does not make a separate file.` },
       ],
@@ -22345,7 +22345,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `ভাড়াটিয়া ও বাড়িওয়ালার নাম লিখুন।`,
         `কোন মাসের ভাড়া তা লিখুন, যেমন ডিসেম্বর ২০২৬।`,
-        `মাসিক ভাড়ার অঙ্ক লিখুন; তা শূন্যের বেশি হতে হবে।`,
+        `মাসিক ভাড়ার অঙ্ক লিখুন; অন্তত ১ টাকা এবং পয়সা পর্যন্ত (দশমিকের পর সর্বোচ্চ ২ ঘর) হতে হবে।`,
         `তারিখ বাছুন, তারপর কপি বোতামে রসিদের পুরো লেখাটি কপি করুন।`,
       ],
       formula: `নিয়ম: কোনো হিসাব নেই — আপনার দেওয়া নাম, মাস, অঙ্ক ও তারিখ নির্দিষ্ট ছাঁচে সাজানো হয়: HOUSE RENT RECEIPT, Received from, Amount, Rent for the month of, Date, Received by। কোনো ঘর খালি রাখলে সেখানে ড্যাশ (—) বসে।`,
@@ -22353,7 +22353,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `বাড়িওয়ালার স্বাক্ষর লাগবে কি?`, a: `স্বাক্ষর থাকলে রসিদ আরও জোরালো হয়; টুল শুধু লেখাটি সাজিয়ে দেয়।` },
         { q: `একসঙ্গে কয়েক মাসের রসিদ হবে?`, a: `একবারে একটি মাসের রসিদ হয়; মাসের ঘরে যা লিখবেন হুবহু তাই আসবে, তাই প্রতিটি মাস আলাদা রাখাই ভালো।` },
-        { q: `ভাড়া শূন্য দিলে কী হয়?`, a: `রসিদ তৈরি হয় না; ভাড়ার অঙ্ক শূন্যের বেশি হতে হবে।` },
+        { q: `ভাড়া শূন্য দিলে কী হয়?`, a: `রসিদ তৈরি হয় না; ভাড়ার অঙ্ক অন্তত ১ টাকা হতে হবে।` },
         { q: `বাসার ঠিকানা যোগ করা যায় কি?`, a: `আলাদা ঘর নেই; দরকার হলে কপি করা লেখায় ঠিকানা নিজে যোগ করে নিন।` },
       ],
     },
@@ -22363,7 +22363,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Write the tenant's and landlord's names.`,
         `Write the rent month, for example December 2026.`,
-        `Enter the monthly rent; it must be more than zero.`,
+        `Enter the monthly rent; at least ৳1, to the paisa (at most 2 decimal places).`,
         `Pick the date, then copy the full receipt text with the copy button.`,
       ],
       formula: `Rule: there is no calculation — your names, month, amount and date are arranged in a fixed layout: HOUSE RENT RECEIPT, Received from, Amount, Rent for the month of, Date, Received by. An empty field shows a dash (—).`,
@@ -22371,7 +22371,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Does it need the landlord's signature?`, a: `A signature makes the receipt stronger; the tool only formats the text.` },
         { q: `Can it cover several months at once?`, a: `One month at a time; the month field shows exactly what you type, so keeping each month separate is better.` },
-        { q: `What if the rent is zero?`, a: `No receipt is made; the rent must be more than zero.` },
+        { q: `What if the rent is zero?`, a: `No receipt is made; the rent must be at least ৳1.` },
         { q: `Can I add the house address?`, a: `There is no address field; add it to the copied text yourself if needed.` },
       ],
     },
