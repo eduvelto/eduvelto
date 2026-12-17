@@ -10020,7 +10020,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `ভ্যাট ক্যালকুলেটর দিয়ে কোনো দামের সঙ্গে ভ্যাট যোগ করা যায়, আবার ভ্যাটসহ মোট দাম থেকে ভ্যাট বাদ দিয়ে মূল দামও বের করা যায়। বাংলাদেশে ভ্যাটের সাধারণ হার ১৫%, তবে কিছু পণ্য ও সেবায় হ্রাসকৃত হার প্রযোজ্য হতে পারে, তাই হারটি নিজে বসানোর সুযোগ রাখা হয়েছে।`,
       howTo: [
         `ভ্যাট যোগ করবেন নাকি বাদ দেবেন, তা বেছে নিন।`,
-        `টাকার পরিমাণ বসান — যোগের ক্ষেত্রে মূল দাম, বাদের ক্ষেত্রে ভ্যাটসহ মোট দাম।`,
+        `টাকার পরিমাণ বসান — যোগের ক্ষেত্রে মূল দাম, বাদের ক্ষেত্রে ভ্যাটসহ মোট দাম; বাংলা সংখ্যাও চলবে, তবে ঘর ফাঁকা রাখলে হিসাব হবে না।`,
         `ভ্যাটের হার শতাংশে বসান; সাধারণ হার ১৫%।`,
         `ফলাফলে মোট বা মূল দামের সঙ্গে ভ্যাটের পরিমাণ আলাদা করে দেখুন।`,
       ],
@@ -10037,7 +10037,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `The VAT Calculator adds VAT to a price, or removes VAT from a total to find the base price. The standard VAT rate in Bangladesh is 15%, but reduced rates apply to some goods and services, so you can enter the rate yourself.`,
       howTo: [
         `Choose whether to add VAT or remove it.`,
-        `Enter the amount — the base price when adding, or the VAT-inclusive total when removing.`,
+        `Enter the amount — the base price when adding, or the VAT-inclusive total when removing. Bangla digits work too, but a blank box is not treated as zero.`,
         `Enter the VAT rate as a percentage; the standard rate is 15%.`,
         `Read the total or base price, with the VAT amount shown separately.`,
       ],
@@ -12181,7 +12181,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `একক দাম তুলনা ক্যালকুলেটর`,
       intro: `একক দাম তুলনা ক্যালকুলেটর দুটি প্যাকের দাম ও পরিমাণ থেকে প্রতি এককের দাম বের করে কোন প্যাকটি সাশ্রয়ী তা দেখায়। বড় প্যাক মানেই সবসময় সস্তা নয় — এই হিসাবেই তা ধরা পড়ে। বাজারে বা দোকানে কেনার আগে দুটি মাপের তুলনা করতে এটি কাজে লাগে।`,
       howTo: [
-        `প্যাক A-এর দাম ও পরিমাণ লিখুন।`,
+        `প্যাক A-এর দাম ও পরিমাণ লিখুন; বাংলা সংখ্যাও চলবে, তবে ঘর ফাঁকা রাখলে তা শূন্য ধরা হবে না। দাম ০–১,০০,০০,০০০ টাকা ও পরিমাণ ০.০১–১০,০০,০০০-এর মধ্যে হতে হবে।`,
         `প্যাক B-এর দাম ও পরিমাণ লিখুন।`,
         `পরিমাণের একক বেছে নিন — দুটি প্যাকেই একই একক হতে হবে, যেমন দুটিই গ্রামে।`,
         `ফলাফলে সাশ্রয়ী প্যাক, প্রতি এককের দাম দুটি ও সাশ্রয়ের শতাংশ দেখুন।`,
@@ -12199,7 +12199,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Unit Price Comparison Calculator`,
       intro: `The Unit Price Comparison Calculator works out the price per unit for two packs from their prices and quantities, and shows which pack is cheaper. A bigger pack is not always cheaper — this calculation reveals it. It helps you compare two sizes before buying at the bazar or shop.`,
       howTo: [
-        `Enter pack A's price and quantity.`,
+        `Enter pack A's price and quantity. Bangla digits work too, but a blank box is not treated as zero. Prices must be 0–10,000,000 taka and quantities 0.01–1,000,000.`,
         `Enter pack B's price and quantity.`,
         `Choose the quantity unit — it must be the same for both packs, for example both in grams.`,
         `Read the cheaper pack, both unit prices and the saving percentage.`,
@@ -21241,10 +21241,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ইউপিএস ব্যাকআপ ক্যালকুলেটর`,
       intro: `ব্যাটারির ভোল্টেজ ও ক্ষমতা, লোড, কতটা ডিসচার্জ করা যাবে এবং ইনভার্টারের দক্ষতা থেকে ইউপিএস কতক্ষণ চলবে তা হিসাব করে এই টুল। এটি আদর্শ হিসাব; ব্যাটারি পুরোনো হলে, লোড বেশি হলে বা ঠান্ডায় আসল ব্যাকআপ কম হতে পারে।`,
       howTo: [
-        `ব্যাটারির ভোল্টেজ ও ক্ষমতা (Ah) লিখুন; শুরুতে ১২ V ও ১০০ Ah থাকে।`,
+        `ব্যাটারির ভোল্টেজ ও ক্ষমতা (Ah) লিখুন; শুরুতে ১২ V ও ১০০ Ah থাকে, বাংলা সংখ্যাও চলবে।`,
         `যেসব যন্ত্র চলবে তাদের মোট লোড ওয়াটে লিখুন; শুরুতে ২০০ ওয়াট থাকে।`,
-        `ডিসচার্জের গভীরতা বসান — লেড-অ্যাসিডে ৫০%, লিথিয়ামে ৮০–৯০%।`,
-        `ইনভার্টারের দক্ষতা বসান, শুরুতে ৮৫%; তারপর ব্যাকআপ সময় ঘণ্টা ও মিনিটে পড়ুন।`,
+        `ডিসচার্জের গভীরতা বসান (১–১০০%) — লেড-অ্যাসিডে ৫০%, লিথিয়ামে ৮০–৯০%।`,
+        `ইনভার্টারের দক্ষতা বসান (১–১০০%), শুরুতে ৮৫%; তারপর ব্যাকআপ সময় ঘণ্টা ও মিনিটে পড়ুন।`,
       ],
       formula: `নিয়ম: মোট শক্তি (Wh) = ভোল্টেজ × Ah। ব্যবহারযোগ্য শক্তি = মোট × ডিসচার্জের গভীরতা × দক্ষতা। ব্যাকআপ সময় = ব্যবহারযোগ্য শক্তি ÷ লোড।`,
       example: `উদাহরণ: ১২ V, ১০০ Ah ব্যাটারির মোট শক্তি ১,২০০ Wh। ৫০% গভীরতা ও ৮৫% দক্ষতায় ব্যবহারযোগ্য ১,২০০ × ০.৫ × ০.৮৫ = ৫১০ Wh। ২০০ ওয়াট লোডে সময় ৫১০ ÷ ২০০ = ২.৫৫ ঘণ্টা, অর্থাৎ ১৫৩ মিনিট।`,
@@ -21259,10 +21259,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `UPS Backup Calculator`,
       intro: `From battery voltage and capacity, your load, how deeply the battery may discharge and inverter efficiency, this tool estimates how long a UPS will run. It is an ideal estimate; an old battery, a heavy load or cold weather shortens real backup time.`,
       howTo: [
-        `Enter the battery voltage and capacity in Ah; they start at 12 V and 100 Ah.`,
+        `Enter the battery voltage and capacity in Ah; they start at 12 V and 100 Ah, and Bangla digits work too.`,
         `Enter the total load in watts; it starts at 200 W.`,
-        `Set the depth of discharge: 50% for lead-acid, 80–90% for lithium.`,
-        `Set inverter efficiency, starting at 85%, then read the backup time in hours and minutes.`,
+        `Set the depth of discharge (1–100%): 50% for lead-acid, 80–90% for lithium.`,
+        `Set inverter efficiency (1–100%), starting at 85%, then read the backup time in hours and minutes.`,
       ],
       formula: `Rule: total energy (Wh) = voltage × Ah. Usable energy = total × depth of discharge × efficiency. Backup time = usable energy ÷ load.`,
       example: `Example: a 12 V, 100 Ah battery holds 1,200 Wh. At 50% depth and 85% efficiency, usable energy is 1,200 × 0.5 × 0.85 = 510 Wh. On a 200 W load that runs 510 ÷ 200 = 2.55 hours, or 153 minutes.`,
@@ -21355,7 +21355,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `টায়ারের আকার ক্যালকুলেটর`,
       intro: `টায়ারের গায়ে লেখা মাপ, যেমন 205/55 R16, থেকে সাইডওয়ালের উচ্চতা, মোট ব্যাস, পরিধি ও প্রতি কিলোমিটারে ঘূর্ণন বের করে এই টুল। হিসাবটি লেখা মাপের ওপর ভিত্তি করে; আসল টায়ারের মাপ প্রস্তুতকারকভেদে কিছুটা আলাদা হতে পারে, আর বোঝাই অবস্থায় ব্যাস কার্যত কমে যায়।`,
       howTo: [
-        `টায়ারের প্রস্থ মিলিমিটারে লিখুন; শুরুতে ২০৫ থাকে।`,
+        `টায়ারের প্রস্থ মিলিমিটারে লিখুন; শুরুতে ২০৫ থাকে, বাংলা সংখ্যাও চলবে।`,
         `অ্যাসপেক্ট অনুপাত শতাংশে লিখুন; শুরুতে ৫৫ থাকে।`,
         `রিমের ব্যাস ইঞ্চিতে লিখুন; শুরুতে ১৬ থাকে।`,
         `মোট ব্যাস পড়ুন; সঙ্গে সাইডওয়াল, পরিধি ও প্রতি কিলোমিটারে ঘূর্ণন থাকে।`,
@@ -21373,7 +21373,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Tyre Size Calculator`,
       intro: `From a tyre marking such as 205/55 R16, this tool works out the sidewall height, overall diameter, circumference and revolutions per kilometre. The figures come from the marked size; a real tyre varies a little by maker, and under load the effective diameter is smaller.`,
       howTo: [
-        `Enter the tyre width in millimetres; it starts at 205.`,
+        `Enter the tyre width in millimetres; it starts at 205, and Bangla digits work too.`,
         `Enter the aspect ratio as a percentage; it starts at 55.`,
         `Enter the rim diameter in inches; it starts at 16.`,
         `Read the overall diameter, with sidewall, circumference and revolutions per kilometre.`,
@@ -21469,7 +21469,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও ফাইলের আকার ক্যালকুলেটর`,
       intro: `বিটরেট ও সময়কাল থেকে ভিডিও ফাইলের আনুমানিক আকার মেগাবাইট বা গিগাবাইটে বের করে এই টুল। ধরে নেওয়া হয় বিটরেট ধ্রুব এবং তাতে অডিওও ধরা আছে। ভ্যারিয়েবল বিটরেটের ভিডিওতে আসল আকার কিছুটা কম-বেশি হতে পারে।`,
       howTo: [
-        `বিটরেট Mbps-এ লিখুন; শুরুতে ৮ থাকে। অডিও আলাদা জানা থাকলে যোগ করে নিন।`,
+        `বিটরেট Mbps-এ লিখুন; শুরুতে ৮ থাকে, বাংলা সংখ্যাও চলবে। অডিও আলাদা জানা থাকলে যোগ করে নিন।`,
         `সময়কাল মিনিটে লিখুন; শুরুতে ১০ থাকে।`,
         `আনুমানিক আকার পড়ুন; ১,০২৪ MB বা বেশি হলে গিগাবাইটে দেখায়।`,
         `সঙ্গে মেগাবাইট ও গিগাবাইট দুই হিসাবই মিলিয়ে নিন।`,
@@ -21487,7 +21487,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video File Size Calculator`,
       intro: `From bitrate and duration, this tool estimates a video file's size in MB or GB. It assumes a constant bitrate that already includes audio. A variable-bitrate video can come out a little smaller or larger.`,
       howTo: [
-        `Enter the bitrate in Mbps; it starts at 8. Add the audio bitrate if you know it separately.`,
+        `Enter the bitrate in Mbps; it starts at 8, and Bangla digits work too. Add the audio bitrate if you know it separately.`,
         `Enter the duration in minutes; it starts at 10.`,
         `Read the estimated size; at 1,024 MB or more it shows in GB.`,
         `Check both the MB and GB figures alongside.`,
