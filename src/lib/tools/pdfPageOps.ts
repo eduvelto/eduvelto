@@ -583,7 +583,12 @@ export async function rotatePdfPages(
       if (![90, 180, 270].includes(rot)) {
         throw new Error(`Rotation for page ${i + 1} must be 90, 180 or 270 degrees, got ${rot}`);
       }
-      page.setRotation(degrees(rot));
+      // Additive (depth batch 4, 17 Dec 2026): the chosen turn is
+      // added to the page's existing rotation, matching the guide's
+      // "rotate BY 90°" wording and the organizer. Previously this
+      // set an absolute rotation, so turning an already-90° page by
+      // 90° visibly did nothing.
+      page.setRotation(degrees((page.getRotation().angle + rot) % 360));
     }
     output.addPage(page);
   });

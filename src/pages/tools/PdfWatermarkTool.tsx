@@ -1,15 +1,19 @@
 // Eduvelto — PDF Watermark tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy). File stays on device.
+// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy).
 // HONEST LIMIT: the watermark uses pdf-lib's built-in Helvetica font,
 // which has no Bangla glyphs — Bangla letters become '?' in the PDF.
 // The UI states this plainly and shows the Latin-safe preview.
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount, latinSafeText, stampPdfWatermark, type WatermarkColor, type WatermarkPosition } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, latinSafeText, sanitizePdfFileName, stampPdfWatermark, type WatermarkColor, type WatermarkPosition } from '../../lib/tools/pdfPageOps';
+import { downloadBlob, formatFileSize, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import {
   cardStyle, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
@@ -46,44 +50,69 @@ export function PdfWatermarkTool() {
   const [pageList, setPageList] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const downloadRef = useRef<HTMLAnchorElement | null>(null);
-  const [resultBytes, setResultBytes] = useState(0);
+  const [result, setResult] = useState<{ blob: Blob; text: string; opacityPct: number; stampedPages: number; originalPages: number; originalBytes: number } | null>(null);
+  const [outputName, setOutputName] = useState('');
 
-  async function handleFile(next: File | null): Promise<void> {
-    setResultUrl(null); setPageCount(null); setError(null);
-    if (!next) { setFile(null); return; }
-    if (next.type !== 'application/pdf' && !next.name.toLowerCase().endsWith('.pdf')) {
-      setFile(null); setError('not-pdf'); return;
+  // Any option change makes a finished result stale.
+  function invalidate(): void { setResult(null); }
+
+  function clearFile(): void {
+    setFile(null); setPageCount(null); setResult(null); setError(null); setOutputName(''); setPageList('');
+  }
+
+  async function handleFile(next: File): Promise<void> {
+    setResult(null); setPageCount(null); setError(null);
+    if (!looksLikePdf(next)) {
+      setFile(null);
+      setError(t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
+      return;
     }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
-    setFile(next);
+    if (isOverLimit(next)) {
+      setFile(null);
+      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
+      return;
+    }
     try {
-      setPageCount(await getPdfPageCount(next));
-    } catch {
-      setFile(null); setError('unreadable');
+      const pages = await getPdfPageCount(next);
+      setFile(next);
+      setPageCount(pages);
+      setOutputName(pdfOutputName(next.name, 'watermarked'));
+    } catch (e) {
+      setFile(null);
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
 
   async function handleStamp(): Promise<void> {
-    if (!file || !text.trim()) return;
-    setBusy(true); setError(null); setResultUrl(null);
+    if (!file || !text.trim() || pageCount === null) return;
+    const size = parseLocalizedNumber(fontSize);
+    if (size === null || size < 8 || size > 200) {
+      setError(t({ bn: 'অক্ষরের আকার ৮ থেকে ২০০ পয়েন্টের মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write a font size between 8 and 200 points (Bangla digits work too).' }));
+      return;
+    }
+    setBusy(true); setError(null); setResult(null);
     try {
       const pages =
-        pageList.trim() && pageCount !== null ? parsePageSelection(pageList, pageCount) : undefined;
+        pageList.trim() ? parsePageSelection(pageList, pageCount) : undefined;
       const blob = await stampPdfWatermark(file, {
         text,
         opacity: Number(opacity),
-        fontSize: Number(fontSize),
+        fontSize: size,
         position,
         angleDeg: Number(rotation),
         color,
         pages,
       });
-      setResultBytes(blob.size);
-      setResultUrl(URL.createObjectURL(blob));
+      setResult({
+        blob,
+        text: latinSafeText(text.trim()),
+        opacityPct: Math.round(Number(opacity) * 100),
+        stampedPages: pages ? pages.length : pageCount,
+        originalPages: pageCount,
+        originalBytes: file.size,
+      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -98,18 +127,15 @@ export function PdfWatermarkTool() {
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতায় নিজের নাম বা লেখা ওয়াটারমার্ক হিসেবে বসান — সব পাতায় বা বাছা পাতায়।', en: 'Add your name or text as a watermark on PDF pages — every page or only the ones you choose.' })}</p>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
-      <div style={gridStyle}>
-        <div>
-          <label style={labelStyle} htmlFor="pdf-wm-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-          <input id="pdf-wm-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-        </div>
+      <PdfFilePicker id="pdf-wm-file" labelBn="পিডিএফ ফাইল" labelEn="PDF file" file={file} pageCount={pageCount} maxMb={10} onFile={(f) => void handleFile(f)} onClear={clearFile} />
+      <div style={{ ...gridStyle, marginTop: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-text">{t({ bn: 'ওয়াটারমার্কের লেখা', en: 'Watermark text' })}</label>
-          <input id="pdf-wm-text" style={inputStyle} type="text" value={text} maxLength={60} onChange={(e) => setText(e.target.value)} placeholder="Eduvelto" />
+          <input id="pdf-wm-text" style={inputStyle} type="text" value={text} maxLength={60} onChange={(e) => { setText(e.target.value); invalidate(); }} placeholder="Eduvelto" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-position">{t({ bn: 'অবস্থান', en: 'Position' })}</label>
-          <select id="pdf-wm-position" style={inputStyle} value={position} onChange={(e) => setPosition(e.target.value as WatermarkPosition)}>
+          <select id="pdf-wm-position" style={inputStyle} value={position} onChange={(e) => { setPosition(e.target.value as WatermarkPosition); invalidate(); }}>
             {POSITIONS.map((p) => (
               <option key={p.value} value={p.value}>{t({ bn: p.bn, en: p.en })}</option>
             ))}
@@ -117,19 +143,19 @@ export function PdfWatermarkTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-opacity">{t({ bn: 'অস্বচ্ছতা (opacity): ', en: 'Opacity: ' })}{Math.round(Number(opacity) * 100)}%</label>
-          <input id="pdf-wm-opacity" style={inputStyle} type="range" min="0.1" max="1" step="0.05" value={opacity} onChange={(e) => setOpacity(e.target.value)} />
+          <input id="pdf-wm-opacity" style={inputStyle} type="range" min="0.1" max="1" step="0.05" value={opacity} onChange={(e) => { setOpacity(e.target.value); invalidate(); }} />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="pdf-wm-size">{t({ bn: 'অক্ষরের আকার (pt)', en: 'Font size (pt)' })}</label>
-          <input id="pdf-wm-size" style={inputStyle} type="number" min="8" max="200" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
+          <label style={labelStyle} htmlFor="pdf-wm-size">{t({ bn: 'অক্ষরের আকার (pt, ৮–২০০; বাংলা সংখ্যাও চলবে)', en: 'Font size (pt, 8–200; Bangla digits work)' })}</label>
+          <input id="pdf-wm-size" style={inputStyle} type="text" inputMode="numeric" value={fontSize} onChange={(e) => { setFontSize(e.target.value); invalidate(); }} aria-describedby="pdf-wm-size-hint" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-rotation">{t({ bn: 'ঘোরানো (ডিগ্রি): ', en: 'Rotation (degrees): ' })}{rotation}°</label>
-          <input id="pdf-wm-rotation" style={inputStyle} type="range" min="-90" max="90" step="5" value={rotation} onChange={(e) => setRotation(e.target.value)} />
+          <input id="pdf-wm-rotation" style={inputStyle} type="range" min="-90" max="90" step="5" value={rotation} onChange={(e) => { setRotation(e.target.value); invalidate(); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-color">{t({ bn: 'রং', en: 'Colour' })}</label>
-          <select id="pdf-wm-color" style={inputStyle} value={color} onChange={(e) => setColor(e.target.value as WatermarkColor)}>
+          <select id="pdf-wm-color" style={inputStyle} value={color} onChange={(e) => { setColor(e.target.value as WatermarkColor); invalidate(); }}>
             {COLORS.map((c) => (
               <option key={c.value} value={c.value}>{t({ bn: c.bn, en: c.en })}</option>
             ))}
@@ -137,7 +163,7 @@ export function PdfWatermarkTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-pages">{t({ bn: 'কোন পাতায় (যেমন 1, 3-5; খালি রাখলে সব পাতায়)', en: 'Pages (e.g. 1, 3-5; leave empty for all pages)' })}</label>
-          <input id="pdf-wm-pages" style={inputStyle} type="text" inputMode="numeric" value={pageList} onChange={(e) => setPageList(e.target.value)} placeholder="1, 3-5" disabled={pageCount === null} />
+          <input id="pdf-wm-pages" style={inputStyle} type="text" inputMode="numeric" value={pageList} onChange={(e) => { setPageList(e.target.value); invalidate(); }} placeholder="1, 3-5" disabled={pageCount === null} />
         </div>
       </div>
       {text.trim() ? (
@@ -152,31 +178,24 @@ export function PdfWatermarkTool() {
       ) : null}
       <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button onClick={() => void handleStamp()} loading={busy} disabled={!file || !text.trim()}>
-          {t({ bn: 'ওয়াটারমার্ক বসান', en: 'Add watermark' })}
+          {busy ? t({ bn: 'ওয়াটারমার্ক বসানো হচ্ছে…', en: 'Adding watermark…' }) : t({ bn: 'ওয়াটারমার্ক বসান', en: 'Add watermark' })}
         </Button>
-        <Button onClick={() => setText('Eduvelto')}>{t({ bn: 'উদাহরণ লোড করুন', en: 'Load example' })}</Button>
+        <Button onClick={() => { setText('Eduvelto'); invalidate(); }}>{t({ bn: 'উদাহরণ লোড করুন', en: 'Load example' })}</Button>
       </div>
+      {file ? <PdfOutputNameField id="pdf-wm-output-name" value={outputName} onChange={setOutputName} /> : null}
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
-            : error}
-        </p>
-      ) : null}
-      {resultUrl ? (
+      {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+      {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'ওয়াটারমার্ক', en: 'Watermark' })}</p>
-          <p style={headlineStyle}>{safePreview}</p>
+          <p style={headlineStyle}>{result.text}</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'পাতা', en: 'Pages' })} value={pageCount ?? '—'} />
-            <Tile label={t({ bn: 'অস্বচ্ছতা', en: 'Opacity' })} value={`${Math.round(Number(opacity) * 100)}%`} />
-            <Tile label={t({ bn: 'নতুন ফাইলের আকার', en: 'New file size' })} value={`${(resultBytes / 1024).toFixed(1)} KB`} />
+            <Tile label={t({ bn: 'ছাপ পড়া পাতা', en: 'Pages stamped' })} value={`${result.stampedPages} / ${result.originalPages}`} />
+            <Tile label={t({ bn: 'অস্বচ্ছতা', en: 'Opacity' })} value={`${result.opacityPct}%`} />
+            <Tile label={t({ bn: 'মূল ফাইলের আকার', en: 'Original file size' })} value={formatFileSize(result.originalBytes)} />
+            <Tile label={t({ bn: 'নতুন ফাইলের আকার', en: 'New file size' })} value={formatFileSize(result.blob.size)} />
           </div>
-          <a ref={downloadRef} href={resultUrl} download="watermarked.pdf" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
-          {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, 'watermarked.pdf'), result.blob)} />
         </div>
       ) : null}
     </section>

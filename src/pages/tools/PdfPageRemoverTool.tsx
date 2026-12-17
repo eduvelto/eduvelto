@@ -1,17 +1,33 @@
-// Eduvelto — PDF Page Remover tool UI (Batch 3, 27 Nov 2026).
+// Eduvelto — PDF Page Remover tool UI (Batch 3, 27 Nov 2026;
+// depth batch 4, 17 Dec 2026: drag/drop/paste + clear file via
+// PdfFilePicker, stale-result invalidation when ticks change,
+// before/after size+pages, editable output name, bn/en engine
+// errors, download via canonical downloadBlob instead of a leaked
+// object URL + hidden anchor).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy). File stays on device.
+// Logic in src/lib/tools/pdfPageOps.ts (pdf-lib, lazy).
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount, removePdfPages } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, removePdfPages, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { downloadBlob, formatFileSize, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, isOverLimit,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+
+interface RemoveResult {
+  blob: Blob;
+  kept: number;
+  removed: number;
+  originalPages: number;
+  originalBytes: number;
+}
 
 export function PdfPageRemoverTool() {
   const { t, lang } = useLanguage();
@@ -20,27 +36,45 @@ export function PdfPageRemoverTool() {
   const [remove, setRemove] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const downloadRef = useRef<HTMLAnchorElement | null>(null);
-  const [keptCount, setKeptCount] = useState(0);
-  const [resultBytes, setResultBytes] = useState(0);
+  const [result, setResult] = useState<RemoveResult | null>(null);
+  const [outputName, setOutputName] = useState('');
 
-  async function handleFile(next: File | null): Promise<void> {
-    setResultUrl(null); setRemove(new Set()); setPageCount(null); setError(null);
-    if (!next) { setFile(null); return; }
-    if (next.type !== 'application/pdf' && !next.name.toLowerCase().endsWith('.pdf')) {
-      setFile(null); setError('not-pdf'); return;
+  function clearFile(): void {
+    setFile(null);
+    setPageCount(null);
+    setRemove(new Set());
+    setResult(null);
+    setError(null);
+    setOutputName('');
+  }
+
+  async function handleFile(next: File): Promise<void> {
+    setResult(null); setRemove(new Set()); setPageCount(null); setError(null);
+    if (!looksLikePdf(next)) {
+      setFile(null);
+      setError(t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
+      return;
     }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
-    setFile(next);
+    if (isOverLimit(next)) {
+      setFile(null);
+      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
+      return;
+    }
     try {
-      setPageCount(await getPdfPageCount(next));
-    } catch {
-      setFile(null); setError('unreadable');
+      const pages = await getPdfPageCount(next);
+      setFile(next);
+      setPageCount(pages);
+      setOutputName(pdfOutputName(next.name, 'pages-removed'));
+    } catch (e) {
+      setFile(null);
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
 
   function toggle(page: number): void {
+    // Any tick change makes a finished result stale — drop it so the
+    // download can never be a different page set than the ticks show.
+    setResult(null);
     setRemove((prev) => {
       const next = new Set(prev);
       if (next.has(page)) next.delete(page); else next.add(page);
@@ -48,16 +82,22 @@ export function PdfPageRemoverTool() {
     });
   }
 
+  const removesAll = pageCount !== null && remove.size >= pageCount;
+
   async function handleRemove(): Promise<void> {
-    if (!file || pageCount === null || remove.size === 0) return;
-    setBusy(true); setError(null); setResultUrl(null);
+    if (!file || pageCount === null || remove.size === 0 || removesAll) return;
+    setBusy(true); setError(null); setResult(null);
     try {
       const blob = await removePdfPages(file, [...remove].sort((a, b) => a - b));
-      setKeptCount(pageCount - remove.size);
-      setResultBytes(blob.size);
-      setResultUrl(URL.createObjectURL(blob));
+      setResult({
+        blob,
+        kept: pageCount - remove.size,
+        removed: remove.size,
+        originalPages: pageCount,
+        originalBytes: file.size,
+      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'failed');
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -70,49 +110,55 @@ export function PdfPageRemoverTool() {
         <p style={heroDescStyle}>{t({ bn: 'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF সংরক্ষণ করুন।', en: 'Remove unwanted pages from a PDF and save a new PDF.' })}</p>
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
-      <div>
-        <label style={labelStyle} htmlFor="pdf-remove-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-remove-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-remove-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={pageCount}
+        maxMb={10}
+        onFile={(f) => void handleFile(f)}
+        onClear={clearFile}
+      />
       {pageCount !== null && file ? (
         <div style={{ marginTop: 14 }}>
           <p style={noteStyle}>{t({ bn: 'সরাতে চাওয়া পাতাগুলোতে টিক দিন (মোট পাতা: ', en: 'Tick the pages to remove (total pages: ' })}{pageCount}{t({ bn: ')। কমপক্ষে একটি পাতা থাকতে হবে।', en: '). At least one page must remain.' })}</p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
-              <label key={page} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 12px', fontSize: 14, background: remove.has(page) ? 'var(--teal-soft)' : 'var(--surface)', cursor: 'pointer' }}>
-                <input type="checkbox" checked={remove.has(page)} onChange={() => toggle(page)} />
+              <label key={page} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid var(--line)', borderRadius: 8, padding: '8px 12px', fontSize: 14, background: remove.has(page) ? 'var(--teal-soft)' : 'var(--surface)', cursor: 'pointer', minHeight: 44, boxSizing: 'border-box' }}>
+                <input type="checkbox" checked={remove.has(page)} onChange={() => toggle(page)} aria-label={`${t({ bn: 'পাতা', en: 'Page' })} ${page}`} />
                 {t({ bn: 'পাতা ', en: 'Page ' })}{page}
               </label>
             ))}
           </div>
+          {remove.size > 0 ? (
+            <p style={noteStyle} role="status">
+              {removesAll
+                ? t({ bn: 'সব পাতায় টিক দেওয়া হয়েছে — অন্তত একটি পাতা রাখুন, নইলে ফাঁকা PDF হয়ে যাবে।', en: 'Every page is ticked — keep at least one page, or the new PDF would be empty.' })
+                : t({ bn: `${remove.size}টি পাতা সরানো হবে, ${pageCount - remove.size}টি থাকবে।`, en: `${remove.size} page(s) will be removed, ${pageCount - remove.size} will remain.` })}
+            </p>
+          ) : null}
+          <PdfOutputNameField id="pdf-remove-output-name" value={outputName} onChange={setOutputName} />
           <div style={{ marginTop: 14 }}>
-            <Button onClick={() => void handleRemove()} loading={busy} disabled={remove.size === 0}>
-              {t({ bn: 'পাতা সরিয়ে নতুন পিডিএফ বানান', en: 'Remove pages & make new PDF' })}
+            <Button onClick={() => void handleRemove()} loading={busy} disabled={remove.size === 0 || removesAll}>
+              {busy ? t({ bn: 'পাতা সরানো হচ্ছে…', en: 'Removing pages…' }) : t({ bn: 'পাতা সরিয়ে নতুন পিডিএফ বানান', en: 'Remove pages & make new PDF' })}
             </Button>
           </div>
         </div>
       ) : null}
       <PrivacyNote />
-      {error ? (
-        <p style={errorStyle} role="alert">
-          {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
-            : error}
-        </p>
-      ) : null}
-      {resultUrl ? (
+      {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+      {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'বাকি পাতা', en: 'Pages kept' })}</p>
-          <p style={headlineStyle}>{keptCount}</p>
+          <p style={headlineStyle}>{result.kept}</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'সরানো পাতা', en: 'Pages removed' })} value={remove.size} />
-            <Tile label={t({ bn: 'নতুন ফাইলের আকার', en: 'New file size' })} value={`${(resultBytes / 1024).toFixed(1)} KB`} />
-            <Tile label={t({ bn: 'মূল পাতা', en: 'Original pages' })} value={pageCount ?? '—'} />
+            <Tile label={t({ bn: 'সরানো পাতা', en: 'Pages removed' })} value={result.removed} />
+            <Tile label={t({ bn: 'মূল ফাইল', en: 'Original file' })} value={`${result.originalPages} ${t({ bn: 'পাতা', en: 'pages' })} · ${formatFileSize(result.originalBytes)}`} />
+            <Tile label={t({ bn: 'নতুন ফাইল', en: 'New file' })} value={`${result.kept} ${t({ bn: 'পাতা', en: 'pages' })} · ${formatFileSize(result.blob.size)}`} />
           </div>
-          <a ref={downloadRef} href={resultUrl} download="pages-removed.pdf" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
-          {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
+          {/* Ads rollout B2 (27 Nov 2026): Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, 'pages-removed.pdf'), result.blob)} />
         </div>
       ) : null}
     </section>

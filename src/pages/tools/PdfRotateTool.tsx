@@ -10,14 +10,16 @@
 // tools / guide sections live in toolPageShell.tsx + toolsMetaDetails.ts
 // (pdf-rotate has a guide-only record; the shell fallbacks render).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: rotatePdfPages() + getPdfPageCount() in src/lib/tools/pdfPageOps.ts (pdf-lib, dynamic import). 100% in-browser; nothing is uploaded.
+// Engine: rotatePdfPages() + getPdfPageCount() in src/lib/tools/pdfPageOps.ts (pdf-lib, dynamic import).
 import {useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, ButtonRow, inputStyle, cardStyle, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { rotatePdfPages, getPdfPageCount } from '../../lib/tools/pdfPageOps';
-import { downloadBlob } from '../../lib/tools/pdfSample';
+import { rotatePdfPages, getPdfPageCount, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { downloadBlob, formatFileSize, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
+import { PdfOutputNameField } from './pdfSingleFileShared';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -56,6 +58,7 @@ export function PdfRotateTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   function clearResults(): void {
     setError(null);
@@ -67,13 +70,24 @@ export function PdfRotateTool() {
     if (!selected) return;
     clearResults();
     setRotations({});
-    if (selected.size > 50 * 1024 * 1024) { setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' })); return; }
+    if (!looksLikePdf(selected)) {
+      setFile(null); setPageCount(0);
+      setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
+      return;
+    }
+    if (selected.size > 50 * 1024 * 1024) {
+      setFile(null); setPageCount(0);
+      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
+      return;
+    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
-    } catch {
-      setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন।', en: 'Could not read the file — check it is a valid PDF.' }));
+      setOutputName(pdfOutputName(selected.name, 'rotated'));
+    } catch (e) {
+      setFile(null); setPageCount(0);
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
 
@@ -94,6 +108,7 @@ export function PdfRotateTool() {
       setFile(sample);
       setPageCount(1);
       setRotations({});
+      setOutputName(pdfOutputName(sample.name, 'rotated'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — এবার ঘোরান।', en: 'Sample PDF created — now rotate it.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
@@ -104,10 +119,12 @@ export function PdfRotateTool() {
     setFile(null);
     setPageCount(0);
     setRotations({});
+    setOutputName('');
     clearResults();
   }
 
   function setRotation(page: number, deg: number): void {
+    setDone(null); setResultBlob(null);
     setRotations((prev) => {
       const next = { ...prev };
       if (deg === 0) delete next[page];
@@ -117,12 +134,14 @@ export function PdfRotateTool() {
   }
 
   function rotateAll(deg: number): void {
+    setDone(null); setResultBlob(null);
     const next: Record<number, number> = {};
     for (let p = 1; p <= pageCount; p += 1) next[p] = deg;
     setRotations(next);
   }
 
   function rotateOddEven(odd: boolean, deg: number): void {
+    setDone(null); setResultBlob(null);
     setRotations((prev) => {
       const next = { ...prev };
       for (let p = 1; p <= pageCount; p += 1) {
@@ -145,16 +164,23 @@ export function PdfRotateTool() {
     try {
       const blob = await rotatePdfPages(file, rotations);
       setResultBlob(blob);
-      setDone(t({ bn: `${rotatedCount}টি পাতা ঘোরানো হয়েছে। নিচে বিনামূল্যে ডাউনলোড করুন।`, en: `${rotatedCount} page(s) rotated. Download it free below.` }));
+      setDone(t({ bn: `${rotatedCount}টি পাতা ঘোরানো হয়েছে। মূল ফাইল ${formatFileSize(file.size)} (${pageCount} পাতা), নতুন ফাইল ${formatFileSize(blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`, en: `${rotatedCount} page(s) rotated. Original ${formatFileSize(file.size)} (${pageCount} pages), new file ${formatFileSize(blob.size)}. Download it free below.` }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'ঘোরানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not rotate — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="ev-card" style={cardStyle}>
+    <section
+      className="ev-card"
+      style={cardStyle}
+      onPaste={(e) => {
+        const pasted = e.clipboardData?.files?.[0];
+        if (pasted) { e.preventDefault(); void handleFile(pasted); }
+      }}
+    >
       <ToolHero titleBn="পিডিএফ ঘোরান" titleEn="PDF Rotate" descBn="PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°/১৮০°/২৭০° ঘোরান।" descEn="Rotate all pages of a PDF, or selected pages, by 90°/180°/270°." />
       <PdfBatchLayout
         hasFile={file !== null}
@@ -174,8 +200,8 @@ export function PdfRotateTool() {
             typeChip="PDF"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন, পেস্টও করা যায় — সর্বোচ্চ ৫০ MB।"
+            hintEn="Or click to choose a file, or paste one — at most 50 MB."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>
@@ -215,12 +241,13 @@ export function PdfRotateTool() {
                 <button type="button" style={quickButtonStyle} onClick={() => rotateAll(270)}>{t({ bn: 'সব পাতা ২৭০°', en: 'All pages 270°' })}</button>
                 <button type="button" style={quickButtonStyle} onClick={() => rotateOddEven(true, 90)}>{t({ bn: 'বিজোড় পাতা ৯০°', en: 'Odd pages 90°' })}</button>
                 <button type="button" style={quickButtonStyle} onClick={() => rotateOddEven(false, 90)}>{t({ bn: 'জোড় পাতা ৯০°', en: 'Even pages 90°' })}</button>
-                <button type="button" style={quickButtonStyle} onClick={() => setRotations({})}>{t({ bn: 'সব মুছুন', en: 'Clear all' })}</button>
+                <button type="button" style={quickButtonStyle} onClick={() => { setRotations({}); setDone(null); setResultBlob(null); }}>{t({ bn: 'সব মুছুন', en: 'Clear all' })}</button>
               </div>
               <p style={{ margin: '0 0 10px', fontSize: 15, lineHeight: 1.7, color: 'var(--heading)' }}>
                 <strong>{t({ bn: `${rotatedCount}টি পাতা ঘোরানো হবে`, en: `${rotatedCount} page(s) will be rotated` })}</strong>
               </p>
-              <p style={noteStyle}>{t({ bn: 'ঘূর্ণন মূল ফাইলে নয়, নতুন ফাইলে লেখা হয় — আপনার আসল PDF অপরিবর্তিত থাকে।', en: 'Rotation is written to a new file — your original PDF stays unchanged.' })}</p>
+              <p style={noteStyle}>{t({ bn: 'ঘূর্ণন মূল ফাইলে নয়, নতুন ফাইলে লেখা হয় — আপনার আসল PDF অপরিবর্তিত থাকে। পাতা আগে থেকেই ঘোরানো থাকলে বাছা ঘূর্ণন তার সঙ্গে যোগ হয়।', en: 'Rotation is written to a new file — your original PDF stays unchanged. If a page is already rotated in the file, the chosen turn is added to it.' })}</p>
+              <PdfOutputNameField id="pr-output-name" value={outputName} onChange={setOutputName} />
             </>
           ) : (
             <p style={noteStyle}>{t({ bn: 'এখনো কোনো ফাইল যোগ হয়নি — বাম দিক থেকে PDF বাছুন।', en: 'No files added yet — choose a PDF from the left.' })}</p>
@@ -236,7 +263,7 @@ export function PdfRotateTool() {
         {done && resultBlob ? (
           <div style={{ marginTop: 12 }}>
             {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('eduvelto-rotated.pdf', resultBlob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, 'eduvelto-rotated.pdf'), resultBlob)} />
           </div>
         ) : null}
       </PdfBatchLayout>
