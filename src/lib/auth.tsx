@@ -14,10 +14,16 @@
 //   needs auth (login/register/admin/ceo/app/profile/exam/…) — load
 //   immediately on mount, exactly like before; (2) otherwise the
 //   visitor is treated as signed out (header shows Login, no
-//   skeleton) and the chunk loads on first interaction
-//   (pointer/keyboard), when the tab regains focus, or after a 15 s
-//   backstop — whichever comes first. Any auth action loads it on
-//   demand regardless.
+//   skeleton) and the chunk loads ONLY on first interaction
+//   (pointer/keyboard). Any auth action loads it on demand
+//   regardless. (17 Dec 2026, TBT fix: the old 15 s backstop +
+//   visibilitychange trigger pulled the ~505 KB Firebase chunk and
+//   its Firestore Listen/Write channels into the PageSpeed trace
+//   of a signed-out reader who never touched auth — TBT jumped to
+//   1,390 ms and the channels timed out in the console. A stored
+//   session still loads eagerly above, so signed-in users are
+//   unaffected; a signed-out reader who never interacts never
+//   needs Firebase at all.)
 // - Google sign-in uses signInWithRedirect, NOT signInWithPopup: the
 //   popup fails on the owner's phone (21 Nov 2026 — tapping Google
 //   login errored immediately with no account chooser: the popup
@@ -220,8 +226,8 @@ export function AuthProvider(props: { children: ReactNode }) {
       };
     }
     // Public page, no session: render as signed out now; load
-    // Firebase on first interaction / refocus / 15 s backstop so it
-    // never competes with first paint, LCP or the TBT window.
+    // Firebase only on first interaction so it never competes with
+    // first paint, LCP or the TBT window (see header comment).
     setLoading(false);
     let done = false;
     const load = (): void => {
@@ -230,19 +236,12 @@ export function AuthProvider(props: { children: ReactNode }) {
       cleanup();
       void ensureImpl();
     };
-    const onVisibility = (): void => {
-      if (document.visibilityState === 'visible') load();
-    };
-    const timer = window.setTimeout(load, 15000);
     const cleanup = (): void => {
-      window.clearTimeout(timer);
       window.removeEventListener('pointerdown', load);
       window.removeEventListener('keydown', load);
-      document.removeEventListener('visibilitychange', onVisibility);
     };
     window.addEventListener('pointerdown', load, { passive: true });
     window.addEventListener('keydown', load);
-    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       cleanup();
       unsubscribeRef.current?.();

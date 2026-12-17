@@ -74,26 +74,43 @@ export function useAppVersionGate(): { status: GateStatus; config: AppVersionCon
 
   useEffect(() => {
     // Native app: gate immediately (blocking old versions is its job).
-    // Web: defer to idle — the check drags in the Firebase chunk, and on
-    // the web it only drives an update banner (fail-open either way).
+    // Web: the check drags in the Firebase chunk + a Firestore Listen
+    // channel and only drives an update banner (fail-open either
+    // way), so it must not run during initial load — idle-with-10 s
+    // still landed inside the PageSpeed trace (TBT fix, 17 Dec
+    // 2026). Run it on first interaction or after 30 s.
     if (isNativeApp()) {
       void check();
       return;
     }
-    const ric = window.requestIdleCallback?.bind(window);
-    if (ric) {
-      const id = ric(() => void check(), { timeout: 10000 });
-      return () => window.cancelIdleCallback?.(id);
-    }
-    const t = window.setTimeout(() => void check(), 10000);
-    return () => window.clearTimeout(t);
+    let done = false;
+    const run = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+      void check();
+    };
+    const timer = window.setTimeout(run, 30000);
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', run);
+      window.removeEventListener('keydown', run);
+    };
+    window.addEventListener('pointerdown', run, { passive: true });
+    window.addEventListener('keydown', run);
+    return cleanup;
   }, [check]);
 
   useEffect(() => {
-    const onOnline = () => void check();
+    // Re-check when connectivity returns — but only after the first
+    // (deferred) check has run, so an 'online' event during initial
+    // load cannot drag Firebase in early either.
+    const onOnline = () => {
+      if (status !== 'checking') void check();
+    };
     window.addEventListener('online', onOnline);
     return () => window.removeEventListener('online', onOnline);
-  }, [check]);
+  }, [check, status]);
 
   return { status, config };
 }
