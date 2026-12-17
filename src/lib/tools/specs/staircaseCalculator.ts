@@ -1,13 +1,24 @@
 // Eduvelto — Staircase Calculator (generated tool, tools-generator batch 07, 3 Dec 2026).
 //
-// Number of steps = ceil(total rise / riser height); total run = steps
-// × tread depth. The usual rule of thumb is a riser of about 7 inches
+// Number of risers (steps) = ceil(total rise / riser height); the
+// treads you step on are one fewer (the top floor is the last
+// surface), so total run = (steps - 1) × tread depth, and each
+// actual riser measures total rise / steps. The usual rule of thumb is a riser of about 7 inches
 // and a tread of about 11 inches; the local building rules set the
 // exact limits.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const staircaseCalculatorSpec: GeneratedToolSpec = {
@@ -60,9 +71,9 @@ export const staircaseCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { totalRiseFt: 10, riserHeightIn: 7, treadDepthIn: 11 }, headline: '18' },
   compute: (inputs) => {
-    const riseFt = Number(inputs.totalRiseFt);
-    const riser = Number(inputs.riserHeightIn);
-    const tread = Number(inputs.treadDepthIn);
+    const riseFt = num(inputs.totalRiseFt);
+    const riser = num(inputs.riserHeightIn);
+    const tread = num(inputs.treadDepthIn);
     if (!Number.isFinite(riseFt) || !Number.isFinite(riser) || !Number.isFinite(tread)) {
       return {
         ok: false,
@@ -81,9 +92,12 @@ export const staircaseCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const steps = Math.ceil((riseFt * 12) / riser);
-    const runIn = steps * tread;
+    // Epsilon: an exactly divisible rise (e.g. 1.1 ft / 6.6 in = 2)
+    // must not gain a phantom step from float division.
+    const steps = Math.ceil((riseFt * 12) / riser - 1e-9);
+    const runIn = (steps - 1) * tread;
     const runFt = runIn / 12;
+    const actualRiser = (riseFt * 12) / steps;
     return {
       ok: true,
       headline: fmt(steps),
@@ -91,13 +105,13 @@ export const staircaseCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'ধাপের সংখ্যা', en: 'Number of steps' }, value: fmt(steps) },
         { label: { bn: 'মোট দৈর্ঘ্য', en: 'Total run' }, value: `${fmt(runFt)} ফুট` },
-        { label: { bn: 'ধাপের উচ্চতা', en: 'Riser height' }, value: `${fmt(riser)} ইঞ্চি` },
+        { label: { bn: 'প্রতিটি ধাপের আসল উচ্চতা', en: 'Actual riser height' }, value: `${fmt(actualRiser)} ইঞ্চি` },
       ],
       note: {
-        bn: 'ধাপের সংখ্যা সবসময় পূর্ণ সংখ্যায় নেওয়া হয় — ভাগশেষ থাকলে এক ধাপ বাড়িয়ে নেওয়া হয়। ধাপের উচ্চতা ও গভীরতার সঠিক সীমা স্থানীয় নির্মাণ বিধিতে দেখে নিন।',
-        en: 'The step count is always rounded up to a whole number. Check the local building rules for the exact riser and tread limits.',
+        bn: 'ধাপের সংখ্যা পূর্ণ সংখ্যায় নেওয়া হয় বলে প্রতিটি ধাপের আসল উচ্চতা বসানো মানের চেয়ে কিছুটা কম হতে পারে। মোট দৈর্ঘ্যে উপরের মেঝেকে শেষ ধাপ ধরা হয়, তাই পা রাখার ধাপ একটি কম। ধাপের উচ্চতা ও গভীরতার সঠিক সীমা স্থানীয় নির্মাণ বিধিতে দেখে নিন।',
+        en: 'Because the step count is rounded up to a whole number, each actual riser can be a little lower than the value entered. The top floor counts as the final surface, so there is one fewer tread than risers. Check the local building rules for the exact riser and tread limits.',
       },
-      copyText: `Staircase: ${fmt(riseFt)} ft rise, ${fmt(riser)} in riser, ${fmt(tread)} in tread = ${fmt(steps)} steps, total run ${fmt(runFt)} ft.`,
+      copyText: `Staircase: ${fmt(riseFt)} ft rise, ${fmt(riser)} in riser, ${fmt(tread)} in tread = ${fmt(steps)} steps (actual riser ${fmt(actualRiser)} in), total run ${fmt(runFt)} ft.`,
     };
   },
 };

@@ -11,10 +11,19 @@
 // men 5'5" or shorter, so for them the height-to-wrist ratio is
 // used instead (r = height / wrist; men: small over 10.4, medium
 // 9.6–10.4, large under 9.6). Frame size is a rough guide only.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
@@ -67,9 +76,18 @@ export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { gender: 'male', heightCm: 170, wristCm: 17 }, headline: 'মাঝারি' },
   compute: (inputs) => {
-    const gender = String(inputs.gender ?? 'male');
-    const heightCm = Number(inputs.heightCm);
-    const wristCm = Number(inputs.wristCm);
+    const gender = String(inputs.gender ?? '');
+    const heightCm = num(inputs.heightCm);
+    const wristCm = num(inputs.wristCm);
+    if (gender !== 'male' && gender !== 'female') {
+      return {
+        ok: false,
+        error: {
+          bn: 'লিঙ্গ বাছুন — পুরুষ বা নারী।',
+          en: 'Choose a gender — male or female.',
+        },
+      };
+    }
     if (!Number.isFinite(heightCm) || !Number.isFinite(wristCm)) {
       return {
         ok: false,
@@ -111,7 +129,7 @@ export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
       headline: frameBn,
       headlineLabel: { bn: 'শরীরের গঠন', en: 'Body frame size' },
       tiles: [
-        { label: { bn: 'শরীরের গঠন', en: 'Frame size' }, value: frameBn },
+        { label: { bn: 'শরীরের গঠন', en: 'Frame size' }, value: `${frameBn} / ${frame}` },
         { label: { bn: 'কবজির মাপ', en: 'Wrist circumference' }, value: `${fmt(wristCm)} cm` },
         { label: { bn: 'উচ্চতা', en: 'Height' }, value: `${fmt(heightCm)} cm` },
       ],

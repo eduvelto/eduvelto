@@ -15084,7 +15084,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `কবজির মাপ সেমিতে বসান (১০–২৫ সেমি) — ফিতা কবজির সবচেয়ে সরু জায়গায় জড়িয়ে মাপুন।`,
         `ফলাফলে গঠন ছোট, মাঝারি না বড় তা দেখুন।`,
       ],
-      formula: `শ্রেণিবিন্যাস হয় কবজির মাপের সারণি অনুযায়ী (MedlinePlus): নারীদের ক্ষেত্রে উচ্চতা অনুযায়ী তিনটি ব্যান্ড, আর ১৬৫ সেমির বেশি লম্বা পুরুষদের জন্য একটি ব্যান্ড — কবজি ১৬.৫ সেমি পর্যন্ত ছোট, ১৬.৫–১৯.০ সেমি মাঝারি, তার বেশি বড়। ১৬৫ সেমি বা তার কম লম্বা পুরুষদের ক্ষেত্রে উচ্চতা-কবজি অনুপাত ব্যবহার হয়।`,
+      formula: `শ্রেণিবিন্যাস হয় কবজির মাপের সারণি অনুযায়ী (MedlinePlus): নারীদের ক্ষেত্রে উচ্চতা অনুযায়ী তিনটি ব্যান্ড, আর ১৬৫ সেমির বেশি লম্বা পুরুষদের জন্য একটি ব্যান্ড — কবজি ১৬.৫ সেমি পর্যন্ত ছোট, ১৬.৫–১৯.০ সেমি মাঝারি, তার বেশি বড়। ১৬৫ সেমি বা তার কম লম্বা পুরুষদের ক্ষেত্রে উচ্চতা-কবজি অনুপাত (উচ্চতা ÷ কবজির মাপ) ব্যবহার হয়: অনুপাত ১০.৪-এর বেশি হলে ছোট, ৯.৬–১০.৪ হলে মাঝারি, ৯.৬-এর কম হলে বড়।`,
       example: `উদাহরণ: পুরুষ, উচ্চতা ১৭০ সেমি, কবজির মাপ ১৭ সেমি। উচ্চতা ১৬৫ সেমির বেশি, তাই পুরুষদের ব্যান্ড প্রযোজ্য: ১৭ সেমি পড়ে ১৬.৫–১৯.০ সেমির মধ্যে। অর্থাৎ গঠন মাঝারি।`,
       faq: [
         { q: `কবজি কীভাবে মাপব?`, a: `নমনীয় ফিতা কবজির সবচেয়ে সরু অংশে, হাতের গোড়ার ঠিক নিচে জড়িয়ে সেমিতে মাপ নিন।` },
@@ -15102,7 +15102,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter your wrist circumference in cm (10–25 cm) — wrap a tape around the narrowest part of the wrist.`,
         `Read whether your frame is small, medium or large.`,
       ],
-      formula: `The classification follows the wrist-circumference table (MedlinePlus): three height bands for women, and one band for men over 165 cm — wrist up to 16.5 cm is small, 16.5–19.0 cm medium, and over that large. For men of 165 cm or shorter, the height-to-wrist ratio is used instead.`,
+      formula: `The classification follows the wrist-circumference table (MedlinePlus): three height bands for women, and one band for men over 165 cm — wrist up to 16.5 cm is small, 16.5–19.0 cm medium, and over that large. For men of 165 cm or shorter, the height-to-wrist ratio (height ÷ wrist) is used instead: a ratio over 10.4 is small, 9.6–10.4 medium, and under 9.6 large.`,
       example: `Example: a man, height 170 cm, wrist 17 cm. His height is over 165 cm, so the men's band applies: 17 cm falls within 16.5–19.0 cm. His frame size is therefore medium.`,
       faq: [
         { q: `How do I measure my wrist?`, a: `Wrap a flexible tape around the narrowest part of the wrist, just below the hand, and read it in centimetres.` },
@@ -15305,7 +15305,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pregnancy-weight-gain-calculator': {
     bn: {
       title: `গর্ভাবস্থায় ওজন বৃদ্ধি ক্যালকুলেটর`,
-      intro: `গর্ভাবস্থায় মোট কতটা ওজন বাড়া সুপারিশ করা হয়, তা নির্ভর করে গর্ভধারণের আগের BMI-এর ওপর। এই ক্যালকুলেটর আগের ওজন ও উচ্চতা থেকে BMI বের করে ইনস্টিটিউট অব মেডিসিনের (IOM) ২০০৯ সালের সুপারিশ অনুযায়ী মোট ওজন বৃদ্ধির পরিসর দেখায়। এটি সাধারণ সুপারিশ — প্রত্যেকের প্রয়োজন আলাদা, তাই সিদ্ধান্তের আগে অবশ্যই চিকিৎসকের পরামর্শ নিন।`,
+      intro: `গর্ভাবস্থায় মোট কতটা ওজন বাড়া সুপারিশ করা হয়, তা নির্ভর করে গর্ভধারণের আগের BMI-এর ওপর। এই ক্যালকুলেটর আগের ওজন ও উচ্চতা থেকে BMI বের করে ইনস্টিটিউট অব মেডিসিনের (IOM) ২০০৯ সালের সুপারিশ অনুযায়ী মোট ওজন বৃদ্ধির পরিসর দেখায়। এই পরিসর একটি শিশুর গর্ভাবস্থার জন্য — যমজ বা একাধিক শিশুর ক্ষেত্রে আলাদা। এটি সাধারণ সুপারিশ — প্রত্যেকের প্রয়োজন আলাদা, তাই সিদ্ধান্তের আগে অবশ্যই চিকিৎসকের পরামর্শ নিন।`,
       howTo: [
         `গর্ভধারণের আগের ওজন কেজিতে বসান।`,
         `উচ্চতা সেমিতে বসান।`,
@@ -15323,7 +15323,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Pregnancy Weight Gain Calculator`,
-      intro: `How much weight gain is recommended in pregnancy depends on your BMI before pregnancy. This calculator works out that BMI from your pre-pregnancy weight and height, then shows the total gain range from the Institute of Medicine (IOM) 2009 recommendations. It is a general recommendation — individual needs differ, so always consult a doctor before making decisions.`,
+      intro: `How much weight gain is recommended in pregnancy depends on your BMI before pregnancy. This calculator works out that BMI from your pre-pregnancy weight and height, then shows the total gain range from the Institute of Medicine (IOM) 2009 recommendations. This range is for a pregnancy with one baby — it differs for twins or more. It is a general recommendation — individual needs differ, so always consult a doctor before making decisions.`,
       howTo: [
         `Enter your pre-pregnancy weight in kg.`,
         `Enter your height in cm.`,
@@ -23258,8 +23258,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ধাপের গভীরতা ইঞ্চিতে বসান, ৯ থেকে ১৪ ইঞ্চির মধ্যে; শুরুতে ১১ থাকে।`,
         `ধাপের সংখ্যা ও মোট দৈর্ঘ্য পড়ুন।`,
       ],
-      formula: `নিয়ম: ধাপের সংখ্যা = মোট উচ্চতা (ইঞ্চিতে) ÷ ধাপের উচ্চতা, ভগ্নাংশ এলে পরের পূর্ণ সংখ্যায় নেওয়া হয়। মোট দৈর্ঘ্য = ধাপের সংখ্যা × ধাপের গভীরতা, ফুটে দেখানো হয়।`,
-      example: `উদাহরণ: উচ্চতা ১০ ফুট অর্থাৎ ১২০ ইঞ্চি, ধাপের উচ্চতা ৭ ইঞ্চি হলে ১২০ ÷ ৭ ≈ ১৭.১৪, তাই ধাপ হবে ১৮টি। গভীরতা ১১ ইঞ্চি হলে মোট দৈর্ঘ্য ১৮ × ১১ = ১৯৮ ইঞ্চি, অর্থাৎ ১৬.৫ ফুট।`,
+      formula: `নিয়ম: ধাপের সংখ্যা = মোট উচ্চতা (ইঞ্চিতে) ÷ ধাপের উচ্চতা, ভগ্নাংশ এলে পরের পূর্ণ সংখ্যায় নেওয়া হয়। উপরের মেঝেই শেষ পা রাখার জায়গা, তাই পা রাখার ধাপ ধাপের সংখ্যার চেয়ে একটি কম: মোট দৈর্ঘ্য = (ধাপের সংখ্যা − ১) × ধাপের গভীরতা, ফুটে দেখানো হয়।`,
+      example: `উদাহরণ: উচ্চতা ১০ ফুট অর্থাৎ ১২০ ইঞ্চি, ধাপের উচ্চতা ৭ ইঞ্চি হলে ১২০ ÷ ৭ ≈ ১৭.১৪, তাই ধাপ হবে ১৮টি। গভীরতা ১১ ইঞ্চি হলে পা রাখার ধাপ ১৭টি, মোট দৈর্ঘ্য ১৭ × ১১ = ১৮৭ ইঞ্চি, অর্থাৎ প্রায় ১৫.৫৮ ফুট।`,
       faq: [
         { q: `ধাপের সংখ্যা বাড়িয়ে নেওয়া হয় কেন?`, a: `ধাপ ভগ্নাংশ হয় না বলে ভাগশেষ থাকলে এক ধাপ বাড়িয়ে পূর্ণ সংখ্যা করা হয়।` },
         { q: `তাহলে প্রতিটি ধাপের আসল উচ্চতা কত হবে?`, a: `মোট উচ্চতাকে ধাপের সংখ্যা দিয়ে ভাগ করলে পাওয়া যাবে; উপরের উদাহরণে ১২০ ÷ ১৮ ≈ ৬.৬৭ ইঞ্চি।` },
@@ -23276,8 +23276,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the tread depth in inches, 9 to 14; it starts at 11.`,
         `Read the number of steps and the total run.`,
       ],
-      formula: `Rule: steps = total rise in inches ÷ riser height, rounded up to a whole number. Total run = steps × tread depth, shown in feet.`,
-      example: `Example: a 10-foot rise is 120 inches; with a 7-inch riser, 120 ÷ 7 ≈ 17.14, so 18 steps. With an 11-inch tread the run is 18 × 11 = 198 inches, or 16.5 feet.`,
+      formula: `Rule: steps = total rise in inches ÷ riser height, rounded up to a whole number. The top floor is the final surface you step onto, so there is one fewer tread than risers: total run = (steps − 1) × tread depth, shown in feet.`,
+      example: `Example: a 10-foot rise is 120 inches; with a 7-inch riser, 120 ÷ 7 ≈ 17.14, so 18 steps. With an 11-inch tread there are 17 treads to step on, so the run is 17 × 11 = 187 inches, or about 15.58 feet.`,
       faq: [
         { q: `Why is the step count rounded up?`, a: `Steps cannot be fractions, so any remainder adds one whole step.` },
         { q: `What will each riser actually measure?`, a: `Total rise divided by the step count; in the example, 120 ÷ 18 ≈ 6.67 inches.` },

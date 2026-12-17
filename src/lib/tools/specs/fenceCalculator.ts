@@ -4,10 +4,19 @@
 // straight run always has an end post at each end. For the brief's
 // example (40 m / 2 m) this gives 20 panels and 21 posts, as stated.
 // User-entered figures only.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const fenceCalculatorSpec: GeneratedToolSpec = {
@@ -51,8 +60,8 @@ export const fenceCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 40, spacing: 2 }, headline: '21টি খুঁটি' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const spacing = Number(inputs.spacing);
+    const length = num(inputs.length);
+    const spacing = num(inputs.spacing);
     if (!Number.isFinite(length) || !Number.isFinite(spacing)) {
       return {
         ok: false,
@@ -80,7 +89,9 @@ export const fenceCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const panels = Math.ceil(length / spacing);
+    // Epsilon: 8.4 / 2.8 is exactly 3 panels, but float division
+    // gives 3.0000000000000004 and ceil would overbuy a panel+post.
+    const panels = Math.ceil(length / spacing - 1e-9);
     const posts = panels + 1;
     return {
       ok: true,

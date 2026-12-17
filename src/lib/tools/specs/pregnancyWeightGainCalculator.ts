@@ -7,10 +7,25 @@
 // (18.5–24.9): 11.5–16 kg; overweight (25.0–29.9): 7–11.5 kg;
 // obese (30 or higher): 5–9 kg. Individual needs differ, so this
 // is a guide only — a doctor advises on each pregnancy.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
+}
+
+// BMI near a category boundary must not display as the boundary
+// (24.996 shown as 25 next to "normal weight"); keep 3 decimals.
+function fmtBmi(n: number): string {
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 }
 
 export const pregnancyWeightGainCalculatorSpec: GeneratedToolSpec = {
@@ -54,8 +69,8 @@ export const pregnancyWeightGainCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { weightKg: 55, heightCm: 160 }, headline: '11.5–16 kg' },
   compute: (inputs) => {
-    const weightKg = Number(inputs.weightKg);
-    const heightCm = Number(inputs.heightCm);
+    const weightKg = num(inputs.weightKg);
+    const heightCm = num(inputs.heightCm);
     if (!Number.isFinite(weightKg) || !Number.isFinite(heightCm)) {
       return {
         ok: false,
@@ -106,15 +121,15 @@ export const pregnancyWeightGainCalculatorSpec: GeneratedToolSpec = {
       headline: range,
       headlineLabel: { bn: 'সুপারিশকৃত মোট ওজন বৃদ্ধি', en: 'Recommended total weight gain' },
       tiles: [
-        { label: { bn: 'বিএমআই', en: 'BMI' }, value: fmt(bmi) },
-        { label: { bn: 'বিএমআই শ্রেণি', en: 'BMI category' }, value: categoryBn },
+        { label: { bn: 'বিএমআই', en: 'BMI' }, value: fmtBmi(bmi) },
+        { label: { bn: 'বিএমআই শ্রেণি', en: 'BMI category' }, value: `${categoryBn} / ${categoryEn}` },
         { label: { bn: 'সুপারিশকৃত ওজন বৃদ্ধি', en: 'Recommended gain range' }, value: range },
       ],
       note: {
-        bn: 'এটি আইওএম ২০০৯-এর সাধারণ সুপারিশ — প্রত্যেকের প্রয়োজন আলাদা হতে পারে। গর্ভাবস্থায় ওজন নিয়ে সিদ্ধান্তের আগে অবশ্যই চিকিৎসকের পরামর্শ নিন।',
-        en: 'This is the general IOM 2009 recommendation — individual needs can differ. Always consult a doctor before making decisions about weight during pregnancy.',
+        bn: 'এটি একটি শিশুর গর্ভাবস্থার জন্য আইওএম ২০০৯-এর সাধারণ সুপারিশ — যমজ বা একাধিক শিশুর ক্ষেত্রে পরিসর আলাদা, আর প্রত্যেকের প্রয়োজনও আলাদা হতে পারে। গর্ভাবস্থায় ওজন নিয়ে সিদ্ধান্তের আগে অবশ্যই চিকিৎসকের পরামর্শ নিন।',
+        en: 'This is the general IOM 2009 recommendation for a pregnancy with one baby — the range differs for twins or more, and individual needs can differ. Always consult a doctor before making decisions about weight during pregnancy.',
       },
-      copyText: `Pregnancy weight gain: BMI ${fmt(bmi)} (${categoryEn}), recommended total gain ${range}.`,
+      copyText: `Pregnancy weight gain: BMI ${fmtBmi(bmi)} (${categoryEn}), recommended total gain ${range}.`,
     };
   },
 };

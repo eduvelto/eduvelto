@@ -5,10 +5,22 @@
 // the 0.30 default is the conservative end, so the estimate budgets
 // enough fuel. Actual use varies by engine, size and load — the
 // manufacturer's datasheet governs. Cost = fuel × price per litre.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny positive results must not round to a fake 0.
+  if (n !== 0 && Math.abs(n) < 0.005) return n.toPrecision(2);
+  const digits = n !== 0 && Math.abs(n) < 0.1 ? 4 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const generatorFuelCalculatorSpec: GeneratedToolSpec = {
@@ -70,10 +82,10 @@ export const generatorFuelCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { load: 5, hours: 8, rate: 0.3, price: 100 }, headline: '12 L' },
   compute: (inputs) => {
-    const load = Number(inputs.load);
-    const hours = Number(inputs.hours);
-    const rate = Number(inputs.rate);
-    const price = Number(inputs.price);
+    const load = num(inputs.load);
+    const hours = num(inputs.hours);
+    const rate = num(inputs.rate);
+    const price = num(inputs.price);
     if (!Number.isFinite(load) || !Number.isFinite(hours) || !Number.isFinite(rate) || !Number.isFinite(price)) {
       return {
         ok: false,
