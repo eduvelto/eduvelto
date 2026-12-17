@@ -21,6 +21,7 @@ import {
   type CryptoPrices,
   type FiatCurrency,
 } from '../../lib/tools/crypto';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 type Direction = 'coinToFiat' | 'fiatToCoin';
 type Status = 'idle' | 'loading' | 'ok' | 'error';
@@ -37,21 +38,27 @@ export function CryptoConverterTool() {
   const [fetchedAt, setFetchedAt] = useState<Date | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const lastFetchRef = useRef(0);
+  const fetchSeqRef = useRef(0);
 
   const fetchPrices = useCallback(async (force: boolean) => {
     const now = Date.now();
     if (!force && prices && now - lastFetchRef.current < CACHE_MS) return;
+    // Only the newest fetch may write state — a slow older response
+    // must not overwrite (or clear) a fresher one.
+    const seq = ++fetchSeqRef.current;
     setStatus('loading');
     try {
       const res = await fetch(COINGECKO_URL);
       if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
       const parsed = parseCoinGeckoResponse(await res.json());
       if (!parsed) throw new Error('CoinGecko returned no usable prices');
+      if (seq !== fetchSeqRef.current) return;
       setPrices(parsed);
-      setFetchedAt(new Date(now));
-      lastFetchRef.current = now;
+      setFetchedAt(new Date());
+      lastFetchRef.current = Date.now();
       setStatus('ok');
     } catch {
+      if (seq !== fetchSeqRef.current) return;
       // Never show a stale or invented price.
       setPrices(null);
       setFetchedAt(null);
@@ -78,27 +85,34 @@ export function CryptoConverterTool() {
 
   const coinInfo = CRYPTO_COINS.find((c) => c.id === coin) ?? CRYPTO_COINS[0];
   const price = prices ? priceFor(prices, coin, fiat) : null;
-  const amountNum = Number(amount);
-  const validAmount = Number.isFinite(amountNum) && amountNum >= 0;
+  // Blank is not 0, and Bangla digits are accepted.
+  const amountNum = parseLocalizedNumber(amount);
+  const validAmount = amountNum !== null && amountNum >= 0;
   let result: number | null = null;
+  let resultTooLarge = false;
   if (validAmount && price !== null) {
     try {
       result = convertCrypto(amountNum, price, direction);
     } catch {
-      result = null;
+      resultTooLarge = true;
     }
   }
 
   const fiatSymbol = fiat === 'USD' ? '$' : '৳';
   const fiatName = fiat === 'USD' ? 'USD' : 'BDT';
-  const fmtFiat = (v: number) =>
-    new Intl.NumberFormat('en-US', {
+  const fmtFiat = (v: number) => {
+    // A tiny nonzero result must not display as a fake ৳0.00.
+    if (v !== 0 && Math.abs(v) < 0.01) return `${fiatSymbol}${v.toPrecision(3)}`;
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: fiat,
-      maximumFractionDigits: fiat === 'USD' ? 2 : 2,
+      maximumFractionDigits: 2,
     }).format(v);
+  };
   const fmtCoin = (v: number) =>
-    v.toLocaleString('en-US', { maximumFractionDigits: 8 });
+    v !== 0 && Math.abs(v) < 1e-8
+      ? v.toPrecision(4)
+      : v.toLocaleString('en-US', { maximumFractionDigits: 8 });
 
   function swap() {
     setDirection((d) => (d === 'coinToFiat' ? 'fiatToCoin' : 'coinToFiat'));
@@ -130,7 +144,7 @@ export function CryptoConverterTool() {
           <label style={labelStyle} htmlFor="cr-amount">
             {t({ bn: `পরিমাণ (${fromLabel})`, en: `Amount (${fromLabel})` })}
           </label>
-          <input id="cr-amount" style={inputStyle} type="number" min="0" step="any" value={amount}
+          <input id="cr-amount" style={inputStyle} type="text" inputMode="decimal" value={amount}
             onChange={(e) => setAmount(e.target.value)} />
         </div>
       </div>
@@ -193,6 +207,19 @@ export function CryptoConverterTool() {
         <div style={resultStyle} role="status">
           <p style={{ margin: 0 }}>{t({ bn: 'সঠিক পরিমাণ বসালেই ফলাফল এখানে দেখাবে।', en: 'Enter a correct amount to see the result here.' })}</p>
         </div>
+      ) : null}
+      {status === 'ok' && price === null ? (
+        <p style={errorStyle} role="alert">
+          {t({
+            bn: 'এই মুদ্রার লাইভ দাম এই মুহূর্তে পাওয়া যায়নি — অন্য মুদ্রা বাছুন বা হালনাগাদ চাপুন। অনুমানের দাম দেখানো হয় না।',
+            en: 'No live price came back for this coin just now — pick another coin or press refresh. No guessed price is shown.',
+          })}
+        </p>
+      ) : null}
+      {resultTooLarge ? (
+        <p style={errorStyle} role="alert">
+          {t({ bn: 'পরিমাণটি অনেক বড় — ছোট পরিমাণ দিয়ে চেষ্টা করুন।', en: 'That amount is too large — try a smaller amount.' })}
+        </p>
       ) : null}
       <p style={noteStyle}>
         {t({

@@ -3,7 +3,6 @@
 // (no own h1 / Breadcrumb). Engine: buildBoxShadow() in
 // src/lib/tools/boxShadow.ts. Set offset, blur, spread, colour and
 // opacity, see the shadow live, and copy the box-shadow CSS.
-// 100% in-browser; nothing is uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -70,9 +69,12 @@ export function BoxShadowTool() {
       return;
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(css).then(() => {
-        setDone(t({ bn: 'box-shadow CSS কপি হয়েছে।', en: 'The box-shadow CSS is copied.' }));
-      });
+      void navigator.clipboard.writeText(css).then(
+        () => setDone(t({ bn: 'box-shadow CSS কপি হয়েছে।', en: 'The box-shadow CSS is copied.' })),
+        () => setError(t({ bn: 'কপি করা যায়নি — CSS লাইনটি নিজে বেছে কপি করুন।', en: 'Copy failed — select the CSS line and copy it manually.' })),
+      );
+    } else {
+      setError(t({ bn: 'কপি করা যায়নি — CSS লাইনটি নিজে বেছে কপি করুন।', en: 'Copy failed — select the CSS line and copy it manually.' }));
     }
   }
 
@@ -133,7 +135,7 @@ export function BoxShadowTool() {
             <SliderRow id="boxshadow-y" labelBn="উপরে-নিচে অফসেট" labelEn="Vertical offset" value={offsetY} min={-50} max={50} step={1} unit="px" onChange={setOffsetY} />
             <SliderRow id="boxshadow-blur" labelBn="ব্লার" labelEn="Blur" value={blur} min={0} max={100} step={1} unit="px" onChange={setBlur} />
             <SliderRow id="boxshadow-spread" labelBn="স্প্রেড" labelEn="Spread" value={spread} min={-50} max={50} step={1} unit="px" onChange={setSpread} />
-            <SliderRow id="boxshadow-opacity" labelBn="স্বচ্ছতা" labelEn="Opacity" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
+            <SliderRow id="boxshadow-opacity" labelBn="অস্বচ্ছতা" labelEn="Opacity" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
             <label style={optionLabelStyle} htmlFor="boxshadow-color">{t({ bn: 'ছায়ার রং', en: 'Shadow colour' })}</label>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
               <input
@@ -156,7 +158,7 @@ export function BoxShadowTool() {
               <input type="checkbox" checked={inset} onChange={() => setInset(!inset)} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'ইনসেট — বাক্সের ভেতরে ছায়া (চাপা দেখায়)', en: 'Inset — shadow inside the box (pressed-in look)' })}</span>
             </label>
-            <p style={noteStyle}>{t({ bn: 'হালকা পটভূমিতে ১৫ থেকে ৩০ শতাংশ স্বচ্ছতার গাঢ় রং স্বাভাবিক দেখায়।', en: 'A dark colour at 15 to 30 percent opacity looks natural on light backgrounds.' })}</p>
+            <p style={noteStyle}>{t({ bn: 'হালকা পটভূমিতে ১৫ থেকে ৩০ শতাংশ অস্বচ্ছতার গাঢ় রং স্বাভাবিক দেখায়।', en: 'A dark colour at 15 to 30 percent opacity looks natural on light backgrounds.' })}</p>
           </fieldset>
         }
       >

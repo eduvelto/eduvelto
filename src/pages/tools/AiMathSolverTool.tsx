@@ -11,7 +11,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { getProviderStatus } from '../../lib/aiProviders';
-import { aiFailureText, mathPrompt } from '../../lib/tools/aiTools';
+import { AI_MATH_PROBLEM_MAX_CHARS, aiFailureText, mathPrompt } from '../../lib/tools/aiTools';
 import { aiQuotaRemaining, askAiQuestion } from '../../lib/aiQuota';
 import {
   ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton,
@@ -54,6 +54,15 @@ export function AiMathSolverTool() {
   async function handleSolve(): Promise<void> {
     const input = problem.trim();
     if (input === '' || busy) return;
+    if (input.length > AI_MATH_PROBLEM_MAX_CHARS) {
+      // Refuse rather than let the message cap silently cut the
+      // problem in half and solve only part of it.
+      setError(t({
+        bn: `সমস্যাটি অনেক লম্বা — ${AI_MATH_PROBLEM_MAX_CHARS} অক্ষরের মধ্যে একটি সমস্যা লিখুন।`,
+        en: `That problem is too long — write one problem within ${AI_MATH_PROBLEM_MAX_CHARS} characters.`,
+      }));
+      return;
+    }
     setBusy(true);
     setError(null);
     setQuotaHit(false);
@@ -65,6 +74,13 @@ export function AiMathSolverTool() {
     if (result.kind !== 'ai') {
       if (result.kind === 'quota-exhausted') setQuotaHit(true);
       else setError(aiFailureText(result, aiLang));
+      return;
+    }
+    if (result.text.trim() === '') {
+      setError(t({
+        bn: 'AI কোনো সমাধান ফেরত দেয়নি — আবার চেষ্টা করুন।',
+        en: 'The AI returned no solution — please try again.',
+      }));
       return;
     }
     setResult(result.text.trim());
@@ -104,7 +120,7 @@ export function AiMathSolverTool() {
           id="ai-math-problem"
           style={inputStyle}
           value={problem}
-          onChange={(e) => setProblem(e.target.value)}
+          onChange={(e) => { setProblem(e.target.value); setResult(''); setError(null); setCachedResult(false); }}
           placeholder={t({ bn: 'যেমন: 2x + 6 = 14 হলে x-এর মান কত?', en: 'E.g. If 2x + 6 = 14, what is x?' })}
         />
       </div>

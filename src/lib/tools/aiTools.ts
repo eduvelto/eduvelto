@@ -51,7 +51,14 @@ export const AI_GRAMMAR_LANGUAGES: ReadonlyArray<{
  * over-long sentence is hard-split so no chunk ever exceeds the cap.
  */
 export function chunkTextForAi(text: string, maxChars: number = AI_TEXT_MAX_CHARS): string[] {
-  const normalized = text.replace(/\s+/g, ' ').trim();
+  // A zero/negative/NaN cap would loop forever hard-splitting;
+  // a boolean must not become a 1-char cap.
+  const cap =
+    typeof maxChars === 'number' && Number.isFinite(maxChars) && maxChars >= 1
+      ? Math.floor(maxChars)
+      : AI_TEXT_MAX_CHARS;
+  maxChars = cap;
+  const normalized = (typeof text === 'string' ? text : '').replace(/\s+/g, ' ').trim();
   if (normalized === '') return [];
   if (normalized.length <= maxChars) return [normalized];
   const sentences = normalized.split(/(?<=[।.!?])\s+/).filter(Boolean);
@@ -89,6 +96,11 @@ export function pickRelevantChunks(
   maxChunks: number = AI_QA_MAX_CHUNKS,
   chunkChars: number = AI_TEXT_MAX_CHARS,
 ): string[] {
+  const limit =
+    typeof maxChunks === 'number' && Number.isFinite(maxChunks) && maxChunks >= 1
+      ? Math.floor(maxChunks)
+      : AI_QA_MAX_CHUNKS;
+  maxChunks = limit;
   const chunks = chunkTextForAi(text, chunkChars);
   if (chunks.length === 0) return [];
   const words = [
@@ -170,7 +182,15 @@ export function grammarPrompt(
   return `Correct the grammar, spelling and punctuation of the following ${languageName} text. Reply with ONLY the corrected text, no explanation.\n\n${text}`;
 }
 
+/** Longest problem the solver accepts: the AI message cap is 2000
+ *  chars and the prompt wrapper needs room, so anything longer is
+ *  refused in the UI instead of being silently truncated mid-problem. */
+export const AI_MATH_PROBLEM_MAX_CHARS = 1500;
+
 export function mathPrompt(problem: string, lang: AiToolLang): string {
+  if (typeof problem !== 'string' || problem.trim() === '') {
+    throw new Error('Write the problem first / আগে সমস্যাটি লিখুন');
+  }
   return lang === 'bn'
     ? `নিচের গণিত/হোমওয়ার্ক সমস্যাটি ধাপে ধাপে সমাধান করো — প্রতিটি ধাপে কী করছো তা সংক্ষেপে লেখো, শেষে চূড়ান্ত উত্তর আলাদা লাইনে দাও। ধাপগুলো যাচাইযোগ্য রাখো।\n\nসমস্যা: ${problem}`
     : `Solve the maths/homework problem below step by step — briefly explain each step, and give the final answer on its own last line. Keep the steps checkable.\n\nProblem: ${problem}`;

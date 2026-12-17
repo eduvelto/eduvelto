@@ -75,6 +75,14 @@ export function TextSummarizerTool() {
             <p style={{ margin: '0 0 6px', fontSize: 16 }}>
               {t({ bn: 'সারাংশ', en: 'Summary' })}
             </p>
+            {result.summary.length >= result.totalSentences ? (
+              <p style={noteStyle}>
+                {t({
+                  bn: 'লেখাটি ছোট, তাই পুরো লেখাটাই দেখানো হচ্ছে — বাদ দেওয়ার মতো বাক্য নেই।',
+                  en: 'The text is short, so the whole text is shown — there is nothing to leave out.',
+                })}
+              </p>
+            ) : null}
             {result.summary.map((sentence, i) => (
               <p key={i} style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>{sentence}</p>
             ))}
