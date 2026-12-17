@@ -376,6 +376,33 @@ describe('buildHubLinksHtml (12 Dec 2026 SEO audit)', () => {
   });
 });
 
+describe('jobs/admissions hub prerender templates (17 Dec 2026)', () => {
+  it('SSR preloads every jobs/admissions page component and retries shell renders', () => {
+    const entryServer = readFileSync(join(process.cwd(), 'src', 'entry-server.tsx'), 'utf8');
+    for (const page of [
+      'JobsPage',
+      'JobHubPage',
+      'JobsCommonPage',
+      'JobGuidePage',
+      'PublicBcsEnglishPage',
+      'RecentRepeatedPage',
+      'PracticeDraftsPage',
+      'SyllabusMockPage',
+      'AdmissionsIndexPage',
+      'AdmissionUnitPage',
+      'NursingMockPage',
+      'NuHubPage',
+      'NuGroupPage',
+    ]) {
+      expect(entryServer, `${page} missing from ssrReady preloads`).toContain(`import('./pages/${page}')`);
+    }
+    const prerender = readFileSync(join(process.cwd(), 'scripts', 'prerender.mjs'), 'utf8');
+    expect(prerender).toContain('dictionary|jobs|admissions');
+    expect(PRERENDER_STATIC_PATHS).toContain('/jobs');
+    expect(PRERENDER_STATIC_PATHS).toContain('/admissions');
+  });
+});
+
 describe('dictionary Function-serving data + shell (15 Dec 2026, 20k file limit)', () => {
   it('buildDictionaryWordsData keys by slug with the thin flag', () => {
     const data = buildDictionaryWordsData(

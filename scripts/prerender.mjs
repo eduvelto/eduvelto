@@ -2694,6 +2694,7 @@ async function main() {
   const { render, ssrReady } = await import(pathToFileURL(ssrEntryPath).href);
   // Phase 2 (16 Dec 2026): resolve preloaded content templates so
   // tool/guide/news/store pages prerender real body, not shell.
+  // Jobs/admissions hub templates joined the preload list 17 Dec.
   if (ssrReady) await ssrReady;
   const template = readFileSync(templatePath, 'utf8');
   const rootMarker = '<div id="root">';
@@ -2738,7 +2739,7 @@ async function main() {
       // templates (entry-server ssrReady) and only when the first
       // render is shell-only (no H1) — resolved templates render
       // fully first time, so this rarely fires after page one.
-      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary)(\/|$)/.test(url)) {
+      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions)(\/|$)/.test(url)) {
         await new Promise((r) => setTimeout(r, 10));
         const retry = render(url, initialData);
         if (retry.html.length > html.length) ({ html, helmet } = retry);

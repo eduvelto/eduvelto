@@ -80,6 +80,23 @@ export const ssrReady: Promise<unknown> = Promise.all([
   import('./pages/StorePage'),
   import('./pages/GuidesHubPage'),
   import('./pages/DictionaryHubPage'),
+  // Phase 2 remaining hub templates (17 Dec 2026): jobs +
+  // admissions hubs/sub-hubs prerender real H1/body, not shell.
+  // Every component behind a prerendered /jobs or /admissions
+  // path in scripts/prerender.mjs is listed here.
+  import('./pages/JobsPage'),
+  import('./pages/JobHubPage'),
+  import('./pages/JobsCommonPage'),
+  import('./pages/JobGuidePage'),
+  import('./pages/PublicBcsEnglishPage'),
+  import('./pages/RecentRepeatedPage'),
+  import('./pages/PracticeDraftsPage'),
+  import('./pages/SyllabusMockPage'),
+  import('./pages/AdmissionsIndexPage'),
+  import('./pages/AdmissionUnitPage'),
+  import('./pages/NursingMockPage'),
+  import('./pages/NuHubPage'),
+  import('./pages/NuGroupPage'),
   // PageSpeed phase 2 (17 Dec 2026): homepage below-fold/tab
   // widgets went lazy on the client; preload them here so the
   // prerendered homepage keeps their full static HTML.
