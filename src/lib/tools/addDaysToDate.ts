@@ -56,6 +56,9 @@ export function isValidDate(d: SimpleDate): boolean {
     Number.isInteger(d.year) &&
     Number.isInteger(d.month) &&
     Number.isInteger(d.day) &&
+    // Civil years 1–9999: there is no year 0 (depth-7).
+    d.year >= 1 &&
+    d.year <= 9999 &&
     d.month >= 1 &&
     d.month <= 12 &&
     d.day >= 1 &&
@@ -72,12 +75,19 @@ export function parseIsoDate(text: string): SimpleDate | null {
 
 export function formatIso(d: SimpleDate): string {
   const p = (n: number): string => String(n).padStart(2, '0');
-  return `${d.year}-${p(d.month)}-${p(d.day)}`;
+  return `${String(d.year).padStart(4, '0')}-${p(d.month)}-${p(d.day)}`;
+}
+
+/** UTC date for a civil date — Date.UTC alone reads years 0–99 as 1900–1999. */
+function utcDate(d: SimpleDate): Date {
+  const date = new Date(Date.UTC(2000, d.month - 1, d.day));
+  date.setUTCFullYear(d.year);
+  return date;
 }
 
 /** Weekday of a date (0 = Sunday … 6 = Saturday), via UTC so the local zone never shifts it. */
 export function weekdayOf(d: SimpleDate): number {
-  return new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay();
+  return utcDate(d).getUTCDay();
 }
 
 export function weekdayName(weekday: number, lang: 'bn' | 'en'): string {
@@ -103,7 +113,8 @@ export function formatBanglaDate(d: SimpleDate, lang: 'bn' | 'en'): string {
 }
 
 function shiftDays(d: SimpleDate, days: number): SimpleDate {
-  const dt = new Date(Date.UTC(d.year, d.month - 1, d.day + days));
+  const dt = utcDate(d);
+  dt.setUTCDate(dt.getUTCDate() + days);
   return { year: dt.getUTCFullYear(), month: dt.getUTCMonth() + 1, day: dt.getUTCDate() };
 }
 
@@ -162,6 +173,11 @@ export function addToDate(
     const shifted = shiftMonths(start, amount * 12, dir);
     date = shifted.date;
     clamped = shifted.clamped;
+  }
+  // A huge amount can leave the civil range (100,000 years from
+  // 2026 used to answer year 102026 with no warning — depth-7).
+  if (!isValidDate(date)) {
+    throw new Error('Result is outside the supported year range 0001-9999');
   }
   return { date, weekday: weekdayOf(date), clamped, iso: formatIso(date) };
 }

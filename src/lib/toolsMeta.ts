@@ -3089,7 +3089,7 @@ export const TOOLS_META: ToolMeta[] = [
     titleBn: 'স্টপওয়াচ',
     titleEn: 'Stopwatch',
     descriptionBn: 'সেকেন্ডের ভগ্নাংশ পর্যন্ত সময় মাপুন — ল্যাপসহ',
-    descriptionEn: 'Time with sub-second precision, with laps, right in the browser.',
+    descriptionEn: 'Time events to a tenth of a second, with laps and lap splits.',
     crumbBn: 'স্টপওয়াচ',
     crumbEn: 'Stopwatch',
     relatedSlugs: ['world-clock', 'pomodoro-timer', 'exam-countdown-timer'],

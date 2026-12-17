@@ -54,13 +54,20 @@ export function formatHMS(totalSeconds: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
 }
 
-/** Stopwatch display "MM:SS.t" from milliseconds. */
+/**
+ * Stopwatch display from milliseconds: "MM:SS.t" under an hour,
+ * "H:MM:SS.t" from one hour (depth-7: 90 minutes used to read
+ * "90:00.0"). Tenths only — the display ticks every 100 ms.
+ */
 export function formatStopwatch(ms: number): string {
   const total = Number.isFinite(ms) ? Math.max(0, Math.floor(ms)) : 0;
-  const m = Math.floor(total / 60000);
+  const h = Math.floor(total / 3600000);
+  const m = Math.floor((total % 3600000) / 60000);
   const s = Math.floor((total % 60000) / 1000);
   const t = Math.floor((total % 1000) / 100);
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${t}`;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}.${t}` : `${mm}:${ss}.${t}`;
 }
 
 export type PomodoroPhase = 'focus' | 'shortBreak' | 'longBreak';

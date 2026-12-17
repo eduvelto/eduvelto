@@ -7,7 +7,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { COMMON_TIME_ZONES, convertBetweenZones, formatInZone } from '../../lib/tools/timeZones';
+import { COMMON_TIME_ZONES, convertBetweenZones, formatInZone, resolveWallClock } from '../../lib/tools/timeZones';
 import {
   inputStyle, labelStyle, gridStyle, cardStyle, resultStyle, headlineStyle,
   headlineLabelStyle, tileGridStyle, noteStyle, buttonRowStyle, ToolHero, CopyButton, Tile,
@@ -35,6 +35,12 @@ export function WorldDateConverterTool() {
   const result = useMemo(
     () => convertBetweenZones(date, time, fromZone, toZone),
     [date, time, fromZone, toZone],
+  );
+  // A DST-gap time (clocks jump over it) gets its own honest error
+  // instead of a silently shifted result (depth-7).
+  const isGap = useMemo(
+    () => !result && resolveWallClock(date, time, fromZone).kind === 'gap',
+    [result, date, time, fromZone],
   );
 
   function zoneName(zone: string): string {
@@ -118,17 +124,25 @@ export function WorldDateConverterTool() {
           <div style={buttonRowStyle}>
             <CopyButton
               text={t({
-                bn: `${zoneName(fromZone)}-এ ${result.fromLocal} = ${zoneName(toZone)}-এ ${result.toLocal}।`,
-                en: `${result.fromLocal} in ${zoneName(fromZone)} = ${result.toLocal} in ${zoneName(toZone)}.`,
+                bn: `${zoneName(fromZone)}-এ ${result.fromLocal} (${result.fromOffset}) = ${zoneName(toZone)}-এ ${result.toLocal} (${result.toOffset})।`,
+                en: `${result.fromLocal} in ${zoneName(fromZone)} (${result.fromOffset}) = ${result.toLocal} in ${zoneName(toZone)} (${result.toOffset}).`,
               })}
               labelBn="ফলাফল কপি করুন"
               labelEn="Copy result"
             />
           </div>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'মূল সময়', en: 'Original time' })} value={result.fromLocal} sub={zoneName(fromZone)} />
-            <Tile label={t({ bn: 'রূপান্তরিত সময়', en: 'Converted time' })} value={result.toLocal} sub={zoneName(toZone)} />
+            <Tile label={t({ bn: 'মূল সময়', en: 'Original time' })} value={result.fromLocal} sub={`${zoneName(fromZone)} · ${result.fromOffset}`} />
+            <Tile label={t({ bn: 'রূপান্তরিত সময়', en: 'Converted time' })} value={result.toLocal} sub={`${zoneName(toZone)} · ${result.toOffset}`} />
           </div>
+          {result.ambiguous ? (
+            <p style={noteStyle} role="note">
+              {t({
+                bn: 'নোট: এই স্থানীয় সময়টি ওই দিন দুবার আসে (দিবালোক সংরক্ষণ শেষে ঘড়ি পেছায়)। প্রথমবারের সময় ধরে হিসাব করা হয়েছে।',
+                en: 'Note: this local time occurs twice that day (clocks go back when daylight saving ends). The first occurrence is used.',
+              })}
+            </p>
+          ) : null}
           <p style={noteStyle}>
             {t({
               bn: 'সময় অঞ্চলের হিসাব আপনার ব্রাউজারের Intl তথ্য দিয়ে হয় — দিনের আলো সংরক্ষণ (DST) পরিবর্তনও এতে ধরা থাকে। তারিখ বদলে গেলে (যেমন রাতের সময়) রূপান্তরিত তারিখটিই দেখানো হয়।',
@@ -138,7 +152,12 @@ export function WorldDateConverterTool() {
         </div>
       ) : (
         <p style={{ marginTop: 14, color: '#b3261e', fontSize: 14 }} role="alert">
-          {t({ bn: 'সঠিক তারিখ ও সময় দিন।', en: 'Enter a valid date and time.' })}
+          {isGap
+            ? t({
+                bn: 'এই সময়টি ওই অঞ্চলে ওই দিন আসেই না — দিবালোক সংরক্ষণ শুরুতে ঘড়ি এগিয়ে যাওয়ায় এই সময়টি বাদ পড়ে। অন্য সময় বেছে নিন।',
+                en: 'That time never occurs in that zone on that day — clocks jump forward when daylight saving starts, skipping it. Choose another time.',
+              })
+            : t({ bn: 'সঠিক তারিখ ও সময় দিন।', en: 'Enter a valid date and time.' })}
         </p>
       )}
       <p style={noteStyle}>

@@ -4,7 +4,7 @@
 // src/lib/tools/addDaysToDate.ts — the Bangla date comes from the
 // shared banglaDate.ts (never re-derived). Add or subtract days,
 // business days, weeks, months or years from a date and get the
-// weekday. Everything runs in the browser; nothing is uploaded.
+// weekday.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, Tiles } from './toolUi';
@@ -21,6 +21,7 @@ import {
   type DateUnit,
 } from '../../lib/tools/addDaysToDate';
 import { todayIso } from '../../lib/tools/businessDocs';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -45,15 +46,23 @@ export function AddDaysToDateTool() {
       setError(t({ bn: 'শুরুর তারিখটি ঠিক নয় — ক্যালেন্ডার থেকে বেছে নিন।', en: 'The start date is not valid — pick one from the calendar.' }));
       return;
     }
-    const n = Number(amount);
-    if (!Number.isInteger(n)) {
-      setError(t({ bn: 'পরিমাণ পূর্ণ সংখ্যায় লিখুন।', en: 'Write the amount as a whole number.' }));
+    // Bangla digits accepted (depth-7: type="number" rejected them,
+    // and the library's English error leaked into the Bangla UI).
+    const n = parseLocalizedNumber(amount);
+    if (n === null || !Number.isInteger(n) || n < 0 || n > 100000) {
+      setError(t({
+        bn: 'পরিমাণ ০ থেকে ১,০০,০০০-এর মধ্যে পূর্ণ সংখ্যায় লিখুন (বাংলা সংখ্যাও চলবে)।',
+        en: 'Write the amount as a whole number from 0 to 100,000 (Bangla digits work too).',
+      }));
       return;
     }
     try {
       setResult(addToDate(start, n, unit, direction));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'হিসাব করা যায়নি।', en: 'The date could not be worked out.' }));
+    } catch {
+      setError(t({
+        bn: 'ফলাফলের তারিখ ০০০১–৯৯৯৯ সালের বাইরে চলে যাচ্ছে — পরিমাণ কমিয়ে আবার চেষ্টা করুন।',
+        en: 'The result falls outside the years 0001–9999 — try a smaller amount.',
+      }));
     }
   }
 
@@ -81,7 +90,7 @@ export function AddDaysToDateTool() {
             <label style={optionLabelStyle} htmlFor="start-date">{t({ bn: 'শুরুর তারিখ', en: 'Start date' })}</label>
             <input id="start-date" type="date" style={inputStyle} value={startDate} onChange={(e) => setStartDate(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="amount">{t({ bn: 'পরিমাণ (পূর্ণ সংখ্যা, সর্বোচ্চ ১,০০,০০০)', en: 'Amount (whole number, up to 100,000)' })}</label>
-            <input id="amount" type="number" min="0" max="100000" step="1" style={inputStyle} value={amount} onChange={(e) => setAmount(e.target.value)} />
+            <input id="amount" type="text" inputMode="numeric" autoComplete="off" style={inputStyle} value={amount} onChange={(e) => setAmount(e.target.value)} />
             <span style={optionLabelStyle}>{t({ bn: 'যোগ না বিয়োগ', en: 'Add or subtract' })}</span>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 15, color: 'var(--heading)' }}>

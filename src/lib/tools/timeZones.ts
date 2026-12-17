@@ -114,21 +114,49 @@ export function utcOffsetLabel(date: Date, zone: string): string {
 }
 
 /**
- * Interpret a wall-clock date/time (YYYY-MM-DD + HH:MM) as being in
- * `zone` and return the corresponding instant (Date). The offset is
- * found by iterating: guess UTC, read the zone offset at that guess,
- * correct once — accurate to the minute for every real zone
- * (offsets change only at DST transitions, handled by the iteration).
+ * How a wall-clock time resolves in a zone:
+ * - `exact`: one instant has that local time.
+ * - `ambiguous`: the local time happens twice (clocks go back at the
+ *   end of DST); `instant` is the FIRST occurrence.
+ * - `gap`: the local time never happens (clocks jump forward at the
+ *   start of DST) — there is no instant to return.
+ * - `invalid`: malformed input, an impossible date (30 February),
+ *   or a zone this browser does not know.
  */
-export function wallClockInZoneToDate(dateStr: string, timeStr: string, zone: string): Date | null {
+export type WallClockResolution =
+  | { kind: 'exact' | 'ambiguous'; instant: Date }
+  | { kind: 'gap' | 'invalid'; instant: null };
+
+function isLeapYearNum(y: number): boolean {
+  return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+}
+
+/** UTC ms for a civil date/time, correct for years 1–9999. */
+function civilToUtcMs(y: number, mo: number, d: number, hh: number, mm: number): number {
+  const date = new Date(Date.UTC(2000, mo - 1, d, hh, mm));
+  date.setUTCFullYear(y);
+  return date.getTime();
+}
+
+/**
+ * Resolve a wall-clock date/time (YYYY-MM-DD + HH:MM) in `zone`.
+ * Depth-7: impossible dates used to roll over (2026-02-30 became
+ * 2 March) and a DST-gap time silently became a different local
+ * time (02:30 in New York on spring-forward day became 01:30).
+ * Both are now reported honestly instead of guessed.
+ */
+export function resolveWallClock(dateStr: string, timeStr: string, zone: string): WallClockResolution {
   const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
   const timeMatch = /^(\d{2}):(\d{2})$/.exec(timeStr);
-  if (!dateMatch || !timeMatch) return null;
+  if (!dateMatch || !timeMatch) return { kind: 'invalid', instant: null };
   const [, y, mo, d] = dateMatch.map(Number);
   const [, hh, mm] = timeMatch.map(Number);
-  if (mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mm > 59) return null;
-  // Offset of `zone` at the guessed instant, in minutes.
-  const offsetMinutesAt = (instant: Date): number | null => {
+  const daysInMonth = [31, isLeapYearNum(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  if (y < 1 || y > 9999 || mo < 1 || mo > 12 || d < 1 || d > daysInMonth || hh > 23 || mm > 59) {
+    return { kind: 'invalid', instant: null };
+  }
+  // Offset of `zone` at an instant, in minutes (Intl is the source).
+  const offsetMinutesAt = (instantMs: number): number | null => {
     try {
       const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: zone,
@@ -139,23 +167,46 @@ export function wallClockInZoneToDate(dateStr: string, timeStr: string, zone: st
         minute: '2-digit',
         second: '2-digit',
         hour12: false,
-      }).formatToParts(instant);
+      }).formatToParts(new Date(instantMs));
       const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
       let hour = get('hour');
       if (hour === 24) hour = 0;
-      const asUTC = Date.UTC(get('year'), get('month') - 1, get('day'), hour, get('minute'), get('second'));
-      return (asUTC - instant.getTime()) / 60000;
+      const asUTC = civilToUtcMs(get('year'), get('month'), get('day'), hour, get('minute'))
+        + get('second') * 1000;
+      return (asUTC - instantMs) / 60000;
     } catch {
       return null;
     }
   };
-  const naiveUtc = Date.UTC(y, mo - 1, d, hh, mm);
-  const off1 = offsetMinutesAt(new Date(naiveUtc));
-  if (off1 === null) return null;
-  const corrected = new Date(naiveUtc - off1 * 60000);
-  const off2 = offsetMinutesAt(corrected);
-  if (off2 === null) return null;
-  return new Date(naiveUtc - off2 * 60000);
+  const naiveUtc = civilToUtcMs(y, mo, d, hh, mm);
+  // Candidate instants from the offsets seen a day either side of the
+  // naive guess: a DST transition near the wall time shows up as two
+  // different offsets, and each candidate is verified by reading the
+  // local time back — only exact read-backs count.
+  const offsets = new Set<number>();
+  for (const probe of [naiveUtc - 86400000, naiveUtc, naiveUtc + 86400000]) {
+    const off = offsetMinutesAt(probe);
+    if (off === null) return { kind: 'invalid', instant: null };
+    offsets.add(off);
+  }
+  const matches: number[] = [];
+  for (const off of offsets) {
+    const candidate = naiveUtc - off * 60000;
+    if (offsetMinutesAt(candidate) === off && !matches.includes(candidate)) matches.push(candidate);
+  }
+  if (matches.length === 0) return { kind: 'gap', instant: null };
+  matches.sort((a, b) => a - b);
+  return { kind: matches.length > 1 ? 'ambiguous' : 'exact', instant: new Date(matches[0]) };
+}
+
+/**
+ * Interpret a wall-clock date/time as being in `zone` and return the
+ * corresponding instant, or null when the date/time is invalid or
+ * falls in a DST gap. Ambiguous times return the first occurrence;
+ * use resolveWallClock when the distinction must be shown.
+ */
+export function wallClockInZoneToDate(dateStr: string, timeStr: string, zone: string): Date | null {
+  return resolveWallClock(dateStr, timeStr, zone).instant;
 }
 
 /** One row of a meeting-time plan: a zone and the local time there. */
@@ -181,22 +232,38 @@ export function planMeetingTime(instant: Date, zones: readonly string[]): Meetin
   }));
 }
 
+export interface ZoneConversion {
+  instant: Date;
+  fromLocal: string;
+  toLocal: string;
+  /** UTC offset labels at that instant, e.g. "UTC+06:00" (DST-aware). */
+  fromOffset: string;
+  toOffset: string;
+  /** True when the entered local time happens twice (DST ends). */
+  ambiguous: boolean;
+}
+
 /**
  * Convert a wall-clock time from one zone to another. Returns null
- * for an unparsable input. Pure: hand-check — 15:00 in Dhaka on
- * 2026-11-27 is 09:00 the same day in London.
+ * for an invalid input or a DST-gap time that never occurs. Pure:
+ * hand-check — 15:00 in Dhaka on 2026-11-27 is 09:00 the same day
+ * in London (UTC+06:00 → UTC+00:00).
  */
 export function convertBetweenZones(
   dateStr: string,
   timeStr: string,
   fromZone: string,
   toZone: string,
-): { instant: Date; fromLocal: string; toLocal: string } | null {
-  const instant = wallClockInZoneToDate(dateStr, timeStr, fromZone);
-  if (!instant) return null;
+): ZoneConversion | null {
+  const resolved = resolveWallClock(dateStr, timeStr, fromZone);
+  if (!resolved.instant) return null;
+  const { instant } = resolved;
   return {
     instant,
     fromLocal: formatInZone(instant, fromZone, 'en'),
     toLocal: formatInZone(instant, toZone, 'en'),
+    fromOffset: utcOffsetLabel(instant, fromZone),
+    toOffset: utcOffsetLabel(instant, toZone),
+    ambiguous: resolved.kind === 'ambiguous',
   };
 }

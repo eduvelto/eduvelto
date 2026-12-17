@@ -556,18 +556,23 @@ export function formatCountdown(ms: number): string | null {
 }
 
 // -------------------------------------------------------------- week number
-/** ISO 8601 week number: { isoYear, week }. */
+/** ISO 8601 week number: { isoYear, week }. Years 1–9999. */
 export function isoWeekNumber(year: number, month: number, day: number): { isoYear: number; week: number } | null {
   if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
-  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (Number.isNaN(date.getTime()) || date.getUTCDate() !== day) return null;
+  // No year 0 in the civil calendar (depth-7: year 99 used to be read
+  // as 1999 by Date.UTC and answered week 53 of 1998).
+  if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const date = new Date(Date.UTC(2000, month - 1, day));
+  date.setUTCFullYear(year);
+  if (Number.isNaN(date.getTime()) || date.getUTCFullYear() !== year
+    || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
   // Thursday of this week decides the ISO year.
   const dayOfWeek = (date.getUTCDay() + 6) % 7; // Mon=0 … Sun=6
   const thursday = new Date(date);
   thursday.setUTCDate(date.getUTCDate() - dayOfWeek + 3);
   const isoYear = thursday.getUTCFullYear();
-  const firstThursday = new Date(Date.UTC(isoYear, 0, 4));
+  const firstThursday = new Date(Date.UTC(2000, 0, 4));
+  firstThursday.setUTCFullYear(isoYear);
   const firstDayOfWeek = (firstThursday.getUTCDay() + 6) % 7;
   firstThursday.setUTCDate(4 - firstDayOfWeek);
   const week = 1 + Math.round((thursday.getTime() - firstThursday.getTime()) / (7 * 24 * 60 * 60 * 1000));

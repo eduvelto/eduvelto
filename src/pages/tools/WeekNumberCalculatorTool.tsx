@@ -1,11 +1,11 @@
 // Eduvelto — Week Number Calculator (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // ISO 8601 week number (Monday start, week 1 holds the first Thursday).
-// 100% in-browser; nothing is uploaded.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { isoWeekNumber } from '../../lib/tools/converterTools';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -22,7 +22,8 @@ const errorStyle: CSSProperties = {
 };
 
 export function WeekNumberCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const num = (n: number | string) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
   const today = new Date();
   const defaultDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const [date, setDate] = useState(defaultDate);
@@ -32,7 +33,15 @@ export function WeekNumberCalculatorTool() {
     return { y: parts[0], m: parts[1], d: parts[2] };
   }, [date]);
   const week = useMemo(() => (parsed ? isoWeekNumber(parsed.y, parsed.m, parsed.d) : null), [parsed]);
-  const weekday = parsed ? new Date(parsed.y, parsed.m - 1, parsed.d).toLocaleDateString('en-US', { weekday: 'long' }) : null;
+  // Weekday in the UI language (depth-7: Bangla UI showed the English
+  // weekday), read in UTC so the local zone never shifts the day.
+  const weekday = parsed && week
+    ? (() => {
+        const date = new Date(Date.UTC(2000, parsed.m - 1, parsed.d));
+        date.setUTCFullYear(parsed.y);
+        return date.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', { weekday: 'long', timeZone: 'UTC' });
+      })()
+    : null;
   const loadExample = () => setDate('2026-01-01');
   return (
     <section className="ev-card" style={cardStyle}>
@@ -51,12 +60,12 @@ export function WeekNumberCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'ISO সপ্তাহ', en: 'ISO week' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: `${week.isoYear} সালের ${week.week} নম্বর সপ্তাহ`, en: `Week ${week.week} of ${week.isoYear}` })}</p>
-            <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${date} — ${weekday ?? ''}`, en: `${date} — ${weekday ?? ''}` })}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{t({ bn: `${num(week.isoYear)} সালের ${num(week.week)} নম্বর সপ্তাহ`, en: `Week ${week.week} of ${week.isoYear}` })}</p>
+            <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `${num(date)} — ${weekday ?? ''}`, en: `${date} — ${weekday ?? ''}` })}</p>
           </div>
           <Tiles items={[
-            { labelBn: 'সপ্তাহ নম্বর', labelEn: 'Week number', value: String(week.week) },
-            { labelBn: 'ISO বছর', labelEn: 'ISO year', value: String(week.isoYear) },
+            { labelBn: 'সপ্তাহ নম্বর', labelEn: 'Week number', value: num(week.week) },
+            { labelBn: 'ISO বছর', labelEn: 'ISO year', value: num(week.isoYear) },
             { labelBn: 'বার', labelEn: 'Weekday', value: weekday ?? '—' },
           ]} />
           <ButtonRow><CopyButton text={`${date} is ISO week ${week.week} of ${week.isoYear}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>

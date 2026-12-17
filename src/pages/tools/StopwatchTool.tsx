@@ -1,7 +1,7 @@
 // Eduvelto — Stopwatch tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: formatStopwatch() + lapDurations() in src/lib/tools/timerEngine.ts. 100% in-browser; nothing is uploaded.
-import {useCallback, useEffect, useState, type CSSProperties } from 'react';
+// Engine: formatStopwatch() + lapDurations() in src/lib/tools/timerEngine.ts.
+import {useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {ToolHero, CopyButton, ButtonRow, cardStyle, noteStyle } from './toolUi';
@@ -43,12 +43,19 @@ export function StopwatchTool() {
     return () => window.clearInterval(id);
   }, [running]);
 
+  // Running time in the tab title; restore the page's own title
+  // afterwards (depth-7: it used to reset to plain "Eduvelto").
+  const titleBeforeRef = useRef<string | null>(null);
   useEffect(() => {
     if (!running) return;
-    document.title = formatStopwatch(elapsed);
+    titleBeforeRef.current = document.title;
     return () => {
-      document.title = 'Eduvelto';
+      if (titleBeforeRef.current !== null) document.title = titleBeforeRef.current;
+      titleBeforeRef.current = null;
     };
+  }, [running]);
+  useEffect(() => {
+    if (running) document.title = formatStopwatch(elapsed);
   }, [running, elapsed]);
 
   const toggle = useCallback(() => {
@@ -75,7 +82,10 @@ export function StopwatchTool() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      // Leave keys to the focused control (depth-7: Space on the
+      // focused Copy button toggled the stopwatch instead).
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement
+        || e.target instanceof HTMLSelectElement || e.target instanceof HTMLButtonElement) return;
       if (e.code === 'Space') { e.preventDefault(); toggle(); }
       else if (e.key === 'l' || e.key === 'L') lap();
       else if (e.key === 'r' || e.key === 'R') reset();

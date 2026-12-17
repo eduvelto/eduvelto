@@ -94,10 +94,14 @@ export interface WorkingDaysResult {
   totalDays: number;
   weekendDays: number;
   holidayDays: number;
+  /** Holiday entries that could not be read as dates (depth-7:
+   *  they used to be silently dropped, so a typo looked counted). */
+  invalidHolidays: string[];
 }
 
 function parseIsoDate(s: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  if (s.startsWith('0000-')) return null; // no year 0
   const d = new Date(`${s}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
   // Reject impossible dates like 2026-02-30 (Date rolls them over).
@@ -118,9 +122,15 @@ export function calculateWorkingDays(
   if (endDate.getTime() < startDate.getTime()) return null;
   const weekendDaysOfWeek = weekend === 'fri-sat' ? new Set([5, 6]) : new Set([0, 6]);
   const holidaySet = new Set<string>();
+  const invalidHolidays: string[] = [];
   for (const h of holidays) {
-    const d = parseIsoDate(h.trim());
+    const entry = h.trim();
+    if (entry === '') continue;
+    // Bangla digits (২০২৬-১১-১৫) count the same as 2026-11-15.
+    const normalized = entry.replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)));
+    const d = parseIsoDate(normalized);
     if (d) holidaySet.add(d.toISOString().slice(0, 10));
+    else invalidHolidays.push(entry);
   }
   // Arithmetic count, not a day-by-day loop: a 0001-9999 range used to
   // iterate 3.65M days (~3s freeze) from two date inputs.
@@ -140,7 +150,7 @@ export function calculateWorkingDays(
     }
   }
   const workingDays = totalDays - weekendDays - holidayDays;
-  return { workingDays, totalDays, weekendDays, holidayDays };
+  return { workingDays, totalDays, weekendDays, holidayDays, invalidHolidays };
 }
 
 // ----------------------------------------------------------- Dog age (#156)

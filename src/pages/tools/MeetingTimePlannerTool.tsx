@@ -8,7 +8,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
-  COMMON_TIME_ZONES, planMeetingTime, wallClockInZoneToDate,
+  COMMON_TIME_ZONES, planMeetingTime, resolveWallClock,
 } from '../../lib/tools/timeZones';
 import {
   inputStyle, labelStyle, gridStyle, cardStyle, resultStyle, headlineStyle,
@@ -29,10 +29,11 @@ export function MeetingTimePlannerTool() {
   const [baseZone, setBaseZone] = useState('Asia/Dhaka');
   const [zones, setZones] = useState<string[]>(PRESET_ZONES);
 
-  const instant = useMemo(
-    () => wallClockInZoneToDate(date, time, baseZone),
+  const resolved = useMemo(
+    () => resolveWallClock(date, time, baseZone),
     [date, time, baseZone],
   );
+  const instant = resolved.instant;
   const rows = useMemo(() => (instant ? planMeetingTime(instant, zones) : null), [instant, zones]);
 
   const workingCount = rows ? rows.filter((r) => r.workingHour).length : 0;
@@ -111,7 +112,11 @@ export function MeetingTimePlannerTool() {
           ))}
         </div>
       </div>
-      {rows ? (
+      {rows && zones.length === 0 ? (
+        <p style={noteStyle} role="note">
+          {t({ bn: 'দেখার জন্য অন্তত একটি সময় অঞ্চল বেছে নিন।', en: 'Choose at least one time zone to show.' })}
+        </p>
+      ) : rows ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'কর্মঘণ্টার (সকাল ৯টা–বিকেল ৫টা) মধ্যে আছে', en: 'Inside working hours (09:00–17:00) in' })}</p>
           <p style={headlineStyle}>
@@ -136,6 +141,14 @@ export function MeetingTimePlannerTool() {
               />
             ))}
           </div>
+          {resolved.kind === 'ambiguous' ? (
+            <p style={noteStyle} role="note">
+              {t({
+                bn: 'নোট: এই স্থানীয় সময়টি ওই দিন দুবার আসে (দিবালোক সংরক্ষণ শেষে ঘড়ি পেছায়)। প্রথমবারের সময় ধরে হিসাব করা হয়েছে।',
+                en: 'Note: this local time occurs twice that day (clocks go back when daylight saving ends). The first occurrence is used.',
+              })}
+            </p>
+          ) : null}
           <p style={noteStyle}>
             {t({
               bn: 'সময় অঞ্চলের হিসাব আপনার ব্রাউজারের Intl তথ্য দিয়ে হয় — দিনের আলো সংরক্ষণ (DST) পরিবর্তনও এতে ধরা থাকে।',
@@ -145,7 +158,12 @@ export function MeetingTimePlannerTool() {
         </div>
       ) : (
         <p style={{ marginTop: 14, color: '#b3261e', fontSize: 14 }} role="alert">
-          {t({ bn: 'সঠিক তারিখ ও সময় দিন।', en: 'Enter a valid date and time.' })}
+          {resolved.kind === 'gap'
+            ? t({
+                bn: 'এই সময়টি ওই অঞ্চলে ওই দিন আসেই না — দিবালোক সংরক্ষণ শুরুতে ঘড়ি এগিয়ে যাওয়ায় এই সময়টি বাদ পড়ে। অন্য সময় বেছে নিন।',
+                en: 'That time never occurs in that zone on that day — clocks jump forward when daylight saving starts, skipping it. Choose another time.',
+              })
+            : t({ bn: 'সঠিক তারিখ ও সময় দিন।', en: 'Enter a valid date and time.' })}
         </p>
       )}
     </section>
