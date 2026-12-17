@@ -140,3 +140,78 @@ export async function convertImageFormat(
   }
   return { blob: encoded, width, height, format, mime: info.mime };
 }
+
+/** True for HEIC/HEIF inputs, which most browsers cannot decode —
+ *  the UI points those users at the dedicated HEIC tools instead of
+ *  a generic failure. Pure. */
+export function isHeicInput(file: Blob & { name?: string }): boolean {
+  if (file.type === 'image/heic' || file.type === 'image/heif') return true;
+  return /\.(heic|heif)$/i.test(file.name ?? '');
+}
+
+/**
+ * Output names for a batch, de-duplicated so two inputs like
+ * "photo.png" and "photo.webp" converted to JPG do not overwrite
+ * each other in the ZIP: photo.jpg, photo-2.jpg, photo-3.jpg. Pure.
+ */
+export function uniqueOutputFileNames(inputNames: string[], format: ConvertOutputFormat): string[] {
+  const seen = new Map<string, number>();
+  return inputNames.map((name) => {
+    const base = outputFileName(name, format);
+    const count = (seen.get(base.toLowerCase()) ?? 0) + 1;
+    seen.set(base.toLowerCase(), count);
+    if (count === 1) return base;
+    const dot = base.lastIndexOf('.');
+    return `${base.slice(0, dot)}-${count}${base.slice(dot)}`;
+  });
+}
+
+export interface BatchConvertItem {
+  inputName: string;
+  outputName: string;
+  ok: boolean;
+  result?: FormatConvertResult;
+  /** 'heic' | 'failed' when ok is false. */
+  error?: 'heic' | 'failed';
+}
+
+/**
+ * Convert several images one by one. A bad file never kills the
+ * batch: it comes back as an honest per-file error while the rest
+ * still convert. onProgress(done, total) fires after each file.
+ */
+export async function convertImageBatch(
+  files: (Blob & { name?: string })[],
+  options: FormatConvertOptions = {},
+  deps: FormatConvertDeps = {},
+  onProgress?: (done: number, total: number) => void,
+): Promise<BatchConvertItem[]> {
+  const format = options.format ?? 'png';
+  const names = uniqueOutputFileNames(files.map((f) => f.name ?? 'image'), format);
+  const items: BatchConvertItem[] = [];
+  for (let i = 0; i < files.length; i += 1) {
+    const file = files[i];
+    if (isHeicInput(file)) {
+      items.push({ inputName: file.name ?? 'image', outputName: names[i], ok: false, error: 'heic' });
+    } else {
+      try {
+        const result = await convertImageFormat(file, options, deps);
+        items.push({ inputName: file.name ?? 'image', outputName: names[i], ok: true, result });
+      } catch {
+        items.push({ inputName: file.name ?? 'image', outputName: names[i], ok: false, error: 'failed' });
+      }
+    }
+    onProgress?.(i + 1, files.length);
+  }
+  return items;
+}
+
+/** ZIP of the successful batch results (jszip loaded lazily). */
+export async function buildConvertedZip(items: BatchConvertItem[]): Promise<Blob> {
+  const ok = items.filter((i) => i.ok && i.result);
+  if (ok.length === 0) throw new Error('No converted images to zip');
+  const { default: JSZip } = await import('jszip');
+  const zip = new JSZip();
+  for (const item of ok) zip.file(item.outputName, item.result!.blob);
+  return zip.generateAsync({ type: 'blob' });
+}

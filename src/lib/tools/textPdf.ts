@@ -399,6 +399,8 @@ export interface ImagesPdfOptions {
   fit?: ImagePdfFit;
   /** Margin in millimetres, 0–50 (default: the pre-existing 36 pt ≈ 13 mm). */
   marginMm?: number;
+  /** Called after each page is placed: (donePages, totalPages). */
+  onProgress?: (donePages: number, totalPages: number) => void;
 }
 
 /** One page's geometry in PDF points: the page size and the rect the
@@ -434,6 +436,9 @@ export function pdfPagesLayout(
   const pageSize = options.pageSize ?? 'a4';
   if (pageSize !== 'a4' && pageSize !== 'letter' && pageSize !== 'same') {
     throw new Error(`pageSize must be a4, letter or same, got "${pageSize}"`);
+  }
+  if (options.marginMm !== undefined && !Number.isFinite(options.marginMm)) {
+    throw new Error(`marginMm must be a number between 0 and 50, got ${options.marginMm}`);
   }
   const margin =
     options.marginMm === undefined ? 36 : mmToPt(Math.min(50, Math.max(0, options.marginMm)));
@@ -493,6 +498,7 @@ export async function buildImagesPdf(
       );
     }
     doc.addImage(img.dataUrl, format, page.x, page.y, page.w, page.h);
+    options.onProgress?.(i + 1, images.length);
   });
   const out = doc.output('arraybuffer');
   return new Blob([out], { type: 'application/pdf' });

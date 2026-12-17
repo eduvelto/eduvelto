@@ -18,7 +18,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, inputStyle, cardStyle, noteStyle } from './toolUi';
 import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { mergePdfs, getPdfPageCount, parsePageSelection, type MergeFileInput } from '../../lib/tools/pdfPageOps';
+import { mergePdfs, getPdfPageCount, parsePageSelection, sanitizePdfFileName, selectedPageCount, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
@@ -57,8 +57,22 @@ export function PdfMergerTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outName, setOutName] = useState('');
+  const [resultName, setResultName] = useState('eduvelto-merged.pdf');
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
 
-  const totalPages = entries.reduce((a, e) => a + e.pages, 0);
+  // Any change to files/order/range/rotation/name makes a previous
+  // merged result stale — it must never stay downloadable.
+  function clearResult(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
+
+  // Pages that will actually be merged (ranges honoured); null when
+  // a range is invalid, so the total never misleads.
+  const selectedCounts = entries.map((e) => selectedPageCount(e.range, e.pages));
+  const hasBadRange = selectedCounts.some((c) => c === null);
+  const totalPages = selectedCounts.reduce<number>((a, c) => a + (c ?? 0), 0);
   const totalBytes = entries.reduce((a, e) => a + e.file.size, 0);
 
   async function handleFiles(selected: FileList | null): Promise<void> {
@@ -93,6 +107,7 @@ export function PdfMergerTool() {
   }
 
   function move(id: string, dir: -1 | 1): void {
+    clearResult();
     setEntries((prev) => {
       const i = prev.findIndex((e) => e.id === id);
       const j = i + dir;
@@ -104,6 +119,7 @@ export function PdfMergerTool() {
   }
 
   function update(id: string, patch: Partial<MergeEntry>): void {
+    clearResult();
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, ...patch } : e)));
   }
 
@@ -122,7 +138,12 @@ export function PdfMergerTool() {
       setError(t({ bn: 'মার্জ করতে অন্তত ২টি PDF ফাইল লাগবে।', en: 'Merging needs at least 2 PDF files.' }));
       return;
     }
+    if (hasBadRange) {
+      setError(t({ bn: 'একটি পাতার পরিসর ঠিক নয় — “1,3-5” ধরনে লিখুন, পাতার নম্বর ফাইলের পাতার মধ্যে রাখুন।', en: 'One page range is not valid — write it like “1,3-5” with page numbers inside the file.' }));
+      return;
+    }
     setBusy(true);
+    setProgress({ done: 0, total: entries.length });
     try {
       const inputs: MergeFileInput[] = [];
       for (const e of entries) {
@@ -137,13 +158,15 @@ export function PdfMergerTool() {
         }
         inputs.push({ blob: e.file, name: e.file.name, pages, rotations });
       }
-      const result = await mergePdfs(inputs);
+      const result = await mergePdfs(inputs, (done, total) => setProgress({ done, total }));
+      setResultName(sanitizePdfFileName(outName));
       setResultBlob(result.blob);
       setDone(t({ bn: `${entries.length}টি PDF একত্র হয়েছে — মোট ${result.totalPages} পাতা। নিচে বিনামূল্যে ডাউনলোড করুন।`, en: `${entries.length} PDFs merged — ${result.totalPages} pages in total. Download it free below.` }));
     } catch (e) {
       setError(e instanceof Error ? e.message : t({ bn: 'মার্জ করা যায়নি — ফাইলগুলো সঠিক PDF কি না দেখুন।', en: 'Could not merge — check the files are valid PDFs.' }));
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -186,7 +209,7 @@ export function PdfMergerTool() {
                           <option value={180}>180°</option>
                           <option value={270}>270°</option>
                         </select>
-                        <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer', color: '#b3261e' }} onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))}>{t({ bn: 'সরান', en: 'Remove' })}</button>
+                        <button type="button" style={{ minHeight: 36, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer', color: '#b3261e' }} onClick={() => { clearResult(); setEntries((prev) => prev.filter((x) => x.id !== e.id)); }}>{t({ bn: 'সরান', en: 'Remove' })}</button>
                       </div>
                     </div>
                   ))}
@@ -203,11 +226,11 @@ export function PdfMergerTool() {
             <>
               <Tiles items={[
                 { labelBn: 'ফাইল', labelEn: 'Files', value: String(entries.length) },
-                { labelBn: 'মোট পাতা', labelEn: 'Total pages', value: String(totalPages) },
+                { labelBn: 'মার্জ হবে এমন পাতা', labelEn: 'Pages to merge', value: hasBadRange ? '—' : String(totalPages) },
                 { labelBn: 'আনুমানিক আকার', labelEn: 'Estimated size', value: fmtBytes(totalBytes) },
               ]} />
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
-                <button type="button" style={ghostButtonStyle} onClick={() => setEntries((prev) => [...prev].sort((a, b) => a.file.name.localeCompare(b.file.name)))}>
+                <button type="button" style={ghostButtonStyle} onClick={() => { clearResult(); setEntries((prev) => [...prev].sort((a, b) => a.file.name.localeCompare(b.file.name))); }}>
                   {t({ bn: 'নাম অনুযায়ী সাজান (A–Z)', en: 'Sort by name (A–Z)' })}
                 </button>
               </div>
@@ -215,6 +238,20 @@ export function PdfMergerTool() {
           ) : (
             <p style={noteStyle}>{t({ bn: 'এখনো কোনো ফাইল যোগ হয়নি — বাম দিক থেকে PDF বাছুন।', en: 'No files added yet — choose PDFs from the left.' })}</p>
           )}
+          {hasBadRange ? (
+            <p style={{ ...noteStyle, margin: '10px 0 0', color: '#b3261e' }} role="alert">
+              {t({ bn: 'একটি পাতার পরিসর ঠিক নয় — “1,3-5” ধরনে লিখুন।', en: 'One page range is not valid — write it like “1,3-5”.' })}
+            </p>
+          ) : null}
+          <div style={{ marginTop: 14 }}>
+            <label style={noteStyle} htmlFor="pm-out-name">{t({ bn: 'মার্জ করা PDF-এর নাম', en: 'Merged PDF name' })}</label>
+            <input id="pm-out-name" style={{ ...inputStyle, marginTop: 6 }} type="text" value={outName} placeholder="eduvelto-merged" onChange={(ev) => { setOutName(ev.target.value); clearResult(); }} />
+          </div>
+          {progress ? (
+            <p style={{ ...noteStyle, margin: '10px 0 0' }} role="status">
+              {t({ bn: `মার্জ হচ্ছে: ফাইল ${progress.done}/${progress.total}`, en: `Merging: file ${progress.done}/${progress.total}` })}
+            </p>
+          ) : null}
           {/* Remove files sits beside the big Run button (6 Dec 2026,
               owner video gap-fix) — always visible, disabled when
               there is nothing to remove. */}
@@ -238,7 +275,7 @@ export function PdfMergerTool() {
       {done && resultBlob ? (
         <div style={{ marginTop: 12 }}>
           {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('eduvelto-merged.pdf', resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(resultName, resultBlob)} />
         </div>
       ) : null}
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}

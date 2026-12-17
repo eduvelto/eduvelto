@@ -13,7 +13,9 @@
  * on this engine (see their tool UIs for the honest explanation).
  */
 
-export { parsePageSelection } from './pdfSplitter';
+import { parsePageSelection } from './pdfSplitter';
+
+export { parsePageSelection };
 
 export type WatermarkPosition =
   | 'center'
@@ -450,13 +452,50 @@ export interface MergeResult {
  * reorderPdfPages). Password-protected or corrupt files throw.
  * Hand-check: merge(2-page, 3-page) -> 5 pages, order preserved.
  */
-export async function mergePdfs(files: MergeFileInput[]): Promise<MergeResult> {
+/**
+ * How many pages a merge entry will actually contribute: the parsed
+ * range size, or the whole file when the range is blank. Returns
+ * null for an invalid range so the UI can flag it before merging
+ * instead of showing a misleading total. Pure.
+ */
+export function selectedPageCount(range: string, pageCount: number): number | null {
+  if (range.trim() === '') return pageCount;
+  try {
+    return parsePageSelection(range, pageCount).length;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Turn a user-typed output name into a safe PDF filename: strips
+ * path separators and control characters, collapses spaces, and
+ * ensures exactly one ".pdf" ending. Blank input uses the fallback.
+ * Bangla names are kept as-is. Pure.
+ */
+export function sanitizePdfFileName(raw: string, fallback = 'eduvelto-merged.pdf'): string {
+  const cleaned = raw
+    .replace(/[\\/:*?"<>|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\.pdf$/i, '')
+    .replace(/^[\s.]+/, '')
+    .trim();
+  if (cleaned === '' || cleaned === '.' || cleaned === '..') return fallback;
+  return `${cleaned.slice(0, 100)}.pdf`;
+}
+
+export async function mergePdfs(
+  files: MergeFileInput[],
+  onProgress?: (doneFiles: number, totalFiles: number) => void,
+): Promise<MergeResult> {
   if (!Array.isArray(files) || files.length < 2) {
     throw new Error('Merging needs at least 2 PDF files');
   }
   const { PDFDocument, degrees } = await import('pdf-lib');
   const output = await PDFDocument.create();
   const perFilePages: number[] = [];
+  let doneFiles = 0;
   for (const file of files) {
     if (!(file.blob instanceof Blob) || file.blob.size === 0) {
       throw new Error(`"${file.name}" is empty or not a file`);
@@ -492,6 +531,8 @@ export async function mergePdfs(files: MergeFileInput[]): Promise<MergeResult> {
       output.addPage(page);
     });
     perFilePages.push(wanted.length);
+    doneFiles += 1;
+    onProgress?.(doneFiles, files.length);
   }
   const bytes = await output.save();
   return {
