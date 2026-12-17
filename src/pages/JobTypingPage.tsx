@@ -52,6 +52,7 @@ export default function JobTypingPage({ variant = 'tool' }: { variant?: 'tool' |
           <li>{t({ bn: 'সহজ, মাঝারি বা কঠিন স্তর এবং একটি অনুচ্ছেদ বেছে নিন।', en: 'Choose an easy, medium or hard level and a passage.' })}</li>
           <li>{t({ bn: 'নিচের ঘরে অনুচ্ছেদটি টাইপ করুন। প্রথম অক্ষর লিখলেই সময় গণনা শুরু হয়; পেস্ট করা যায় না।', en: 'Type the passage in the box below. Timing starts with the first character; pasting is disabled.' })}</li>
           <li>{t({ bn: 'শব্দ/মিনিট, নির্ভুলতা, ভুল ও সময় দেখুন, তারপর আবার শুরু করে আগের ফলাফলের সঙ্গে মিলিয়ে দেখুন।', en: 'Read your WPM, accuracy, errors and time, then restart and compare with your previous result.' })}</li>
+          <li>{t({ bn: 'অনুচ্ছেদ শেষ হলে চাইলে নাম লিখে ফলাফল সার্টিফিকেট (PNG) ডাউনলোড করুন বা ফলাফল কপি করে শেয়ার করুন। কার্ডে গতি, নির্ভুলতা, তারিখ ও একটি ফলাফল কোড থাকে।', en: 'When the passage is finished, optionally add your name and download a result certificate (PNG), or copy the result to share it. The card shows speed, accuracy, date and a result code.' })}</li>
         </ol>
         <p style={{ margin: '0 0 12px' }}>
           {t({
@@ -64,9 +65,13 @@ export default function JobTypingPage({ variant = 'tool' }: { variant?: 'tool' |
           <strong>{t({ bn: 'বাংলা টাইপিং কি Avro ও Bijoy দুটোতেই করা যায়?', en: 'Can I practise Bangla in both Avro and Bijoy?' })}</strong>{' '}
           {t({ bn: 'হ্যাঁ, বিন্যাস বেছে নেওয়া যায়। কোন বিন্যাস অফিসিয়াল, তা সংশ্লিষ্ট বিজ্ঞপ্তি থেকে যাচাই করুন।', en: 'Yes, you can choose the layout. Check the relevant circular to confirm which layout is official.' })}
         </p>
-        <p style={{ margin: 0 }}>
+        <p style={{ margin: '0 0 8px' }}>
           <strong>{t({ bn: 'এই ফলাফল কি চাকরির পরীক্ষার ফলাফলের সমান?', en: 'Is this result the same as a job-test result?' })}</strong>{' '}
           {t({ bn: 'না, এটি অনুশীলনের ফলাফল। আসল পরীক্ষার নিয়ম, সময় ও মূল্যায়ন কর্তৃপক্ষ অনুযায়ী আলাদা হতে পারে।', en: 'No, this is a practice result. Rules, timing and scoring in a real test can differ by authority.' })}
+        </p>
+        <p style={{ margin: 0 }}>
+          <strong>{t({ bn: 'ফলাফল সার্টিফিকেটের কোডটি কী?', en: 'What is the code on the result certificate?' })}</strong>{' '}
+          {t({ bn: 'কোডটি কার্ডে ছাপা নাম, গতি, নির্ভুলতা ও তারিখ থেকে তৈরি, তাই কোডটি কার্ডের তথ্যের সঙ্গে মেলে। এটি সরকারি বা সার্ভার-যাচাইকৃত সনদ নয় এবং পরিচয় যাচাই করে না।', en: 'The code is made from the name, speed, accuracy and date printed on the card, so it matches the card’s data. It is not an official or server-verified certificate and does not verify identity.' })}
         </p>
       </section>
     </PageShell>

@@ -13,6 +13,8 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { Card } from './ui';
+import TypingResultCertificate from './TypingResultCertificate';
+import { typingCpm } from '../lib/tools/typingCertificate';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   scoreTyping,
@@ -245,8 +247,16 @@ export default function JobTypingSimulator({
           })}
         </p>
       ) : null}
+      {done && score !== null ? (
+        <TypingResultCertificate
+          key={finishedAt ?? 'done'}
+          wpm={score.wpm}
+          cpm={typingCpm(score.correctChars, elapsedSeconds)}
+          accuracy={score.accuracy}
+        />
+      ) : null}
       <p style={{ margin: '12px 0 0' }}>
-        <button type="button" onClick={reset} style={{ padding: '8px 14px', borderRadius: 6, cursor: 'pointer' }}>
+        <button type="button" onClick={reset} style={{ padding: '10px 16px', minHeight: 44, borderRadius: 6, cursor: 'pointer' }}>
           {t({ bn: 'আবার শুরু করুন', en: 'Start again' })}
         </button>
       </p>
