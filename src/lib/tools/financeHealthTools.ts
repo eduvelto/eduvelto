@@ -79,10 +79,16 @@ export interface StepsCaloriesResult {
 
 export function calculateStepsCalories(steps: number, weightKg: number, strideM = 0.762): StepsCaloriesResult | null {
   if (!isValid(steps) || !isValid(weightKg) || !isValid(strideM)) return null;
-  if (steps < 0 || weightKg <= 0 || weightKg > 500 || strideM <= 0 || strideM > 2) return null;
-  const distanceM = round2(steps * strideM);
-  const distanceKm = round2(distanceM / 1000);
-  const calories = round2(distanceKm * weightKg * 0.53);
+  // Steps are whole numbers; huge counts overflowed to Infinity.
+  if (!Number.isInteger(steps) || steps < 0 || weightKg <= 0 || weightKg > 500 || strideM <= 0 || strideM > 2) return null;
+  const rawDistanceM = steps * strideM;
+  if (!Number.isFinite(rawDistanceM)) return null;
+  const distanceM = round2(rawDistanceM);
+  const distanceKm = round2(rawDistanceM / 1000);
+  // Calories from the unrounded distance: rounding km first skewed
+  // short walks (100 steps showed 2.97 kcal instead of 2.83).
+  const calories = round2((rawDistanceM / 1000) * weightKg * 0.53);
+  if (!Number.isFinite(distanceM) || !Number.isFinite(distanceKm) || !Number.isFinite(calories)) return null;
   return { calories, distanceKm, distanceM };
 }
 
@@ -259,13 +265,22 @@ export function calculateAutoLoan(
 ): AutoLoanResult | null {
   if (!isValid(price) || !isValid(downPayment) || !isValid(annualRatePercent) || !isValid(years)) return null;
   if (price <= 0 || downPayment < 0 || downPayment >= price || annualRatePercent < 0 || years <= 0) return null;
+  // Honest limits: no car loan runs past 50 years or 100% a year;
+  // beyond that the totals overflowed to Infinity.
+  if (annualRatePercent > 100 || years > 50) return null;
   const loanAmount = round2(price - downPayment);
+  if (!Number.isFinite(loanAmount) || loanAmount <= 0) return null;
   if (!Number.isInteger(years * 12)) return null;
   const months = years * 12;
   const monthlyPayment = emiMonthly(loanAmount, annualRatePercent, months);
   if (monthlyPayment === null) return null;
-  const totalPayment = round2(monthlyPayment * months);
-  return { loanAmount, monthlyPayment, totalPayment, totalInterest: round2(totalPayment - loanAmount) };
+  // A rounded-down EMI on a tiny loan summed to less than the loan,
+  // showing negative interest; the final payment makes up the rest.
+  const totalPayment = Math.max(round2(monthlyPayment * months), loanAmount);
+  if (!Number.isFinite(totalPayment)) return null;
+  const totalInterest = round2(totalPayment - loanAmount);
+  if (!Number.isFinite(totalInterest)) return null;
+  return { loanAmount, monthlyPayment, totalPayment, totalInterest };
 }
 
 // --------------------------------------------------------- Inflation (#162)
@@ -354,6 +369,9 @@ export interface AdsenseRevenueResult {
 
 export function calculateAdsenseRevenue(pageviews: number, rpm: number): AdsenseRevenueResult | null {
   if (!isValid(pageviews) || !isValid(rpm)) return null;
-  if (pageviews < 0 || rpm < 0) return null;
-  return { estimatedEarnings: round2((pageviews / 1000) * rpm) };
+  // Pageviews are whole numbers; huge inputs overflowed to Infinity.
+  if (!Number.isInteger(pageviews) || pageviews < 0 || rpm < 0) return null;
+  const estimatedEarnings = round2((pageviews / 1000) * rpm);
+  if (!Number.isFinite(estimatedEarnings)) return null;
+  return { estimatedEarnings };
 }

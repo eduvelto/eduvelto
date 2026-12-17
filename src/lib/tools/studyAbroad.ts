@@ -179,6 +179,20 @@ export function estimateStudyAbroadCost(input: StudyAbroadInput): StudyAbroadRes
   const yearlyTotalForeign = input.tuitionPerYear + semesterFeePerYear + yearlyLivingForeign;
   const yearlyTotalBdt = yearlyTotalForeign * input.exchangeRateBdt;
   const oneOffTotalBdt = visaFeeBdt + airTicketBdt + insuranceBdt;
+  // All-zero costs showed a fake ৳0 headline; huge inputs overflowed
+  // to Infinity totals. Both are errors, not estimates.
+  if (yearlyTotalForeign <= 0 && oneOffTotalBdt <= 0) {
+    throw new Error('enter a tuition, living cost or one-off cost above 0');
+  }
+  const figures = [
+    yearlyLivingForeign, yearlyTotalForeign, yearlyTotalBdt, oneOffTotalBdt,
+    input.livingPerMonth * input.exchangeRateBdt,
+    oneOffTotalBdt + STUDY_YEARS * yearlyTotalBdt,
+    oneOffTotalBdt / input.exchangeRateBdt + yearlyTotalForeign * STUDY_YEARS,
+  ];
+  if (figures.some((f) => !Number.isFinite(roundMoney(f)))) {
+    throw new Error('those figures are too large to estimate — check the numbers');
+  }
   return {
     countryId: input.countryId,
     currency: country.currency,

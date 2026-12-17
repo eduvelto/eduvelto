@@ -30,8 +30,19 @@ export function calculateApplicationFee(input: ApplicationFeeInput): Application
   if (!Number.isInteger(copies) || copies < 1) throw new Error('Copies must be at least 1');
   if (!Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) throw new Error('VAT rate must be 0–100');
   if (!Number.isFinite(serviceCharge) || serviceCharge < 0) throw new Error('Service charge cannot be negative');
-  const baseTotal = Math.round(feePerApplication * copies * 100) / 100;
-  const vat = Math.round(baseTotal * (vatRate / 100) * 100) / 100;
-  const grandTotal = Math.round((baseTotal + vat + serviceCharge) * 100) / 100;
-  return { baseTotal, vat, serviceCharge, grandTotal };
+  // A zero fee with no charge showed a fake ৳0 total.
+  if (feePerApplication === 0 && serviceCharge === 0) {
+    throw new Error('Enter a fee or a service charge above 0');
+  }
+  const roundPaisa = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
+  const baseTotal = roundPaisa(feePerApplication * copies);
+  const vat = roundPaisa(baseTotal * (vatRate / 100));
+  // The charge tile showed the raw float while the total used it
+  // unrounded, so the tiles could disagree by a paisa.
+  const roundedCharge = roundPaisa(serviceCharge);
+  const grandTotal = roundPaisa(baseTotal + vat + roundedCharge);
+  if (![baseTotal, vat, roundedCharge, grandTotal].every(Number.isFinite)) {
+    throw new Error('Those figures are too large — check the numbers');
+  }
+  return { baseTotal, vat, serviceCharge: roundedCharge, grandTotal };
 }

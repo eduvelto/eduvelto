@@ -100,7 +100,9 @@ describe('audit-next finance/health regressions (17 Dec 2026)', () => {
     expect(classifyBloodPressure(118, 76).category).toBe('normal');
     expect(() => classifyBloodPressure(80, 120)).toThrow(/swapped/);
     expect(classifyBloodSugar('fasting', 30).category).toBe('low');
-    expect(classifyBloodSugar('fasting', 0).category).toBe('low');
+    // Depth13-B: 0 is not a reading (a blank field became 0 and
+    // showed "low sugar") — it now throws like HbA1c 0.
+    expect(() => classifyBloodSugar('fasting', 0)).toThrow();
     expect(classifyBloodSugar('fasting', 90).category).toBe('normal');
     expect(() => classifyBloodSugar('hba1c', 0)).toThrow();
   });

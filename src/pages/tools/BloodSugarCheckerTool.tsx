@@ -5,8 +5,9 @@
 // anyone — confirm with a lab test and a doctor.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { SUGAR_CATEGORY_LABELS, SUGAR_CATEGORY_MEANINGS, classifyBloodSugar, type SugarTestType } from '../../lib/tools/healthVitals';
+import { ClearBtn, CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { SUGAR_CATEGORY_LABELS, SUGAR_CATEGORY_MEANINGS, classifyBloodSugar, mgDlToMmolL, mmolLToMgDl, type SugarTestType } from '../../lib/tools/healthVitals';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 function testTypeLabel(testType: SugarTestType): { bn: string; en: string } {
   if (testType === 'fasting') return { bn: 'খালি পেটে (ফাস্টিং)', en: 'Fasting' };
@@ -15,14 +16,19 @@ function testTypeLabel(testType: SugarTestType): { bn: string; en: string } {
 }
 
 export function BloodSugarCheckerTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const [testType, setTestType] = useState<SugarTestType>('fasting');
   const [value, setValue] = useState('110');
   const [unit, setUnit] = useState<'mgDl' | 'mmolL'>('mgDl');
 
   const outcome = useMemo(() => {
     try {
-      const result = classifyBloodSugar(testType, Number(value), testType === 'hba1c' ? 'mgDl' : unit);
+      // A blank field used to become 0 and show "low sugar".
+      const parsed = parseLocalizedNumber(value);
+      if (parsed === null) throw new Error('blank');
+      const result = classifyBloodSugar(testType, parsed, testType === 'hba1c' ? 'mgDl' : unit);
       return { kind: 'ok' as const, result };
     } catch (err) {
       return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
@@ -65,7 +71,7 @@ export function BloodSugarCheckerTool() {
               ? t({ bn: 'HbA1c (%)', en: 'HbA1c (%)' })
               : t({ bn: `সুগারের মাত্রা (${unit === 'mgDl' ? 'mg/dL' : 'mmol/L'})`, en: `Sugar level (${unit === 'mgDl' ? 'mg/dL' : 'mmol/L'})` })}
           </label>
-          <input id="sugar-value" style={inputStyle} type="number" min="0" step="any" value={value}
+          <input id="sugar-value" style={inputStyle} type="text" inputMode="decimal" value={value}
             placeholder={isHba1c ? '6.5' : '110'}
             onChange={(e) => setValue(e.target.value)} />
         </div>
@@ -75,7 +81,18 @@ export function BloodSugarCheckerTool() {
               {t({ bn: 'একক', en: 'Unit' })}
             </label>
             <select id="sugar-unit" style={{ ...inputStyle, minHeight: 44 }} value={unit}
-              onChange={(e) => setUnit(e.target.value as 'mgDl' | 'mmolL')}>
+              onChange={(e) => {
+                const next = e.target.value as 'mgDl' | 'mmolL';
+                const parsed = parseLocalizedNumber(value);
+                if (parsed !== null && parsed > 0 && next !== unit) {
+                  // Convert the reading; reinterpreting 110 mg/dL as
+                  // 110 mmol/L showed a diabetes-range result.
+                  try {
+                    setValue(String(next === 'mmolL' ? mgDlToMmolL(parsed) : mmolLToMgDl(parsed)));
+                  } catch { /* keep the typed value */ }
+                }
+                setUnit(next);
+              }}>
               <option value="mgDl">mg/dL</option>
               <option value="mmolL">mmol/L</option>
             </select>
@@ -85,14 +102,15 @@ export function BloodSugarCheckerTool() {
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
         <LoadExampleBtn onLoad={loadExample} />
+        <ClearBtn onClear={() => setValue('')} />
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — সুগারের মাত্রা ০ বা তার বেশি সংখ্যা হতে হবে; HbA1c শতাংশে লিখুন।',
-              en: 'Could not check — the sugar level must be a number of 0 or more; enter HbA1c as a percentage.',
+              bn: 'হিসাব করা যায়নি — সুগারের মাত্রা ০-এর বেশি সংখ্যা হতে হবে; HbA1c শতাংশে লিখুন। খালি ঘর ০ ধরা হয় না। মান খুব বড় হলে একক ঠিক আছে কি না দেখুন।',
+              en: 'Could not check — the sugar level must be a number above 0; enter HbA1c as a percentage. A blank field is not read as 0. If the value is very large, check the unit.',
             })}
           </p>
         ) : (
@@ -107,16 +125,20 @@ export function BloodSugarCheckerTool() {
               {t(SUGAR_CATEGORY_MEANINGS[outcome.result.category])}
             </p>
             <Tiles items={[
-              { label: t(testTypeLabel(testType)), value: isHba1c ? `${outcome.result.valueMgDl}%` : `${outcome.result.valueMgDl} mg/dL` },
+              { label: t(testTypeLabel(testType)), value: isHba1c ? `${num(outcome.result.valueMgDl)}%` : `${num(outcome.result.valueMgDl)} mg/dL` },
               ...(outcome.result.valueMmolL !== null
-                ? [{ label: t({ bn: 'mmol/L-এ', en: 'In mmol/L' }), value: `${outcome.result.valueMmolL} mmol/L` }]
+                ? [{ label: t({ bn: 'mmol/L-এ', en: 'In mmol/L' }), value: `${num(outcome.result.valueMmolL)} mmol/L` }]
                 : []),
               { label: t({ bn: 'স্বাভাবিক সীমা', en: 'Normal range' }), value: isHba1c ? t({ bn: '৫.৭%-এর নিচে', en: 'Below 5.7%' }) : testType === 'fasting' ? t({ bn: '১০০ mg/dL-এর নিচে', en: 'Below 100 mg/dL' }) : t({ bn: '১৪০ mg/dL-এর নিচে', en: 'Below 140 mg/dL' }) },
             ]} />
             <p style={noteStyle}>
               {t({
-                bn: 'mg/dL থেকে mmol/L পেতে ১৮ দিয়ে ভাগ করুন; mmol/L থেকে mg/dL পেতে ১৮ দিয়ে গুণ করুন।',
-                en: 'To go from mg/dL to mmol/L, divide by 18; from mmol/L to mg/dL, multiply by 18.',
+                bn: isHba1c
+                  ? 'HbA1c শতাংশে মাপা হয়; এটি স্ক্রিনিং সীমা, রোগ নির্ণয় নয়।'
+                  : `হিসাব: ${num(outcome.result.valueMgDl)} mg/dL ÷ ১৮ = ${num(outcome.result.valueMmolL ?? '')} mmol/L। এটি স্ক্রিনিং সীমা, রোগ নির্ণয় নয়।`,
+                en: isHba1c
+                  ? 'HbA1c is measured as a percentage; this is a screening range, not a diagnosis.'
+                  : `Working: ${outcome.result.valueMgDl} mg/dL ÷ 18 = ${outcome.result.valueMmolL} mmol/L. This is a screening range, not a diagnosis.`,
               })}
             </p>
             <div style={{ marginTop: 12 }}>

@@ -11,15 +11,16 @@
 // — never "live".
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { ClearBtn, CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { STUDY_COUNTRIES, STUDY_YEARS, estimateStudyAbroadCost, getStudyCountry, type StudyCountryId } from '../../lib/tools/studyAbroad';
 
-function fmtBdt(value: number): string {
-  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+function groupBdt(value: number): string {
+  return value.toLocaleString('en-IN', { maximumFractionDigits: 0 });
 }
 
-function fmtForeign(value: number, symbol: string): string {
-  return `${symbol}${value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+function groupForeign(value: number): string {
+  return value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 }
 
 const COUNTRY_NAMES: Record<StudyCountryId, { bn: string; en: string }> = {
@@ -32,7 +33,11 @@ const COUNTRY_NAMES: Record<StudyCountryId, { bn: string; en: string }> = {
 };
 
 export function StudyAbroadCostEstimatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
+  const fmtBdt = (value: number): string => `৳${num(groupBdt(value))}`;
+  const fmtForeign = (value: number, symbol: string): string => `${symbol}${num(groupForeign(value))}`;
   const [countryId, setCountryId] = useState<StudyCountryId>('uk');
   const [tuition, setTuition] = useState('26500');
   const [living, setLiving] = useState('1350');
@@ -46,15 +51,20 @@ export function StudyAbroadCostEstimatorTool() {
 
   const outcome = useMemo(() => {
     try {
+      // Blank fields used to become 0 silently.
+      const fields = [tuition, living, exchangeRate, semesterFee, visaFee, airTicket, insurance]
+        .map((v) => parseLocalizedNumber(v));
+      if (fields.some((v) => v === null)) throw new Error('blank field');
+      const [tuitionN, livingN, rateN, semesterN, visaN, airN, insuranceN] = fields as number[];
       const result = estimateStudyAbroadCost({
         countryId,
-        tuitionPerYear: Number(tuition),
-        livingPerMonth: Number(living),
-        exchangeRateBdt: Number(exchangeRate),
-        semesterFeePerYear: Number(semesterFee),
-        visaFeeBdt: Number(visaFee),
-        airTicketBdt: Number(airTicket),
-        insuranceBdt: Number(insurance),
+        tuitionPerYear: tuitionN,
+        livingPerMonth: livingN,
+        exchangeRateBdt: rateN,
+        semesterFeePerYear: semesterN,
+        visaFeeBdt: visaN,
+        airTicketBdt: airN,
+        insuranceBdt: insuranceN,
       });
       return { kind: 'ok' as const, result };
     } catch (err) {
@@ -103,7 +113,7 @@ export function StudyAbroadCostEstimatorTool() {
 
       <p style={noteStyle}>
         {t({
-          bn: `${countryName}: টিউশন ${country.symbol}${country.tuitionMin.toLocaleString('en-US')}–${country.symbol}${country.tuitionMax.toLocaleString('en-US')}/বছর; থাকার খরচ ${country.symbol}${country.livingMonthlyMin.toLocaleString('en-US')}–${country.symbol}${country.livingMonthlyMax.toLocaleString('en-US')}/মাস। ${country.rangeNote}`,
+          bn: `${countryName}: টিউশন ${country.symbol}${num(country.tuitionMin.toLocaleString('en-US'))}–${country.symbol}${num(country.tuitionMax.toLocaleString('en-US'))}/বছর; থাকার খরচ ${country.symbol}${num(country.livingMonthlyMin.toLocaleString('en-US'))}–${country.symbol}${num(country.livingMonthlyMax.toLocaleString('en-US'))}/মাস। ${country.rangeNote}`,
           en: `${countryName}: tuition ${country.symbol}${country.tuitionMin.toLocaleString('en-US')}–${country.symbol}${country.tuitionMax.toLocaleString('en-US')}/year; living ${country.symbol}${country.livingMonthlyMin.toLocaleString('en-US')}–${country.symbol}${country.livingMonthlyMax.toLocaleString('en-US')}/month. ${country.rangeNote}`,
         })}
       </p>
@@ -113,63 +123,64 @@ export function StudyAbroadCostEstimatorTool() {
           <label style={labelStyle} htmlFor="sa-tuition">
             {t({ bn: `বছরে টিউশন ফি (${country.symbol})`, en: `Tuition per year (${country.symbol})` })}
           </label>
-          <input id="sa-tuition" style={inputStyle} type="number" min="0" step="any" value={tuition}
+          <input id="sa-tuition" style={inputStyle} type="text" inputMode="decimal" value={tuition}
             onChange={(e) => setTuition(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-living">
             {t({ bn: `মাসে থাকার খরচ (${country.symbol})`, en: `Living cost per month (${country.symbol})` })}
           </label>
-          <input id="sa-living" style={inputStyle} type="number" min="0" step="any" value={living}
+          <input id="sa-living" style={inputStyle} type="text" inputMode="decimal" value={living}
             onChange={(e) => setLiving(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-rate">
             {t({ bn: `বিনিময় হার — ১ ${country.currency} = কত ৳? (আপনি বসান)`, en: `Exchange rate — 1 ${country.currency} = how many ৳? (you enter it)` })}
           </label>
-          <input id="sa-rate" style={inputStyle} type="number" min="0" step="any" value={exchangeRate}
+          <input id="sa-rate" style={inputStyle} type="text" inputMode="decimal" value={exchangeRate}
             onChange={(e) => setExchangeRate(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-semester">
             {t({ bn: `বছরে সেমিস্টার ফি (${country.symbol}) — জার্মানির জন্য`, en: `Semester fee per year (${country.symbol}) — for Germany` })}
           </label>
-          <input id="sa-semester" style={inputStyle} type="number" min="0" step="any" value={semesterFee}
+          <input id="sa-semester" style={inputStyle} type="text" inputMode="decimal" value={semesterFee}
             onChange={(e) => setSemesterFee(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-visa">
             {t({ bn: 'ভিসা ফি — একবারের (৳)', en: 'Visa fee — one-off (৳)' })}
           </label>
-          <input id="sa-visa" style={inputStyle} type="number" min="0" step="any" value={visaFee}
+          <input id="sa-visa" style={inputStyle} type="text" inputMode="decimal" value={visaFee}
             onChange={(e) => setVisaFee(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-air">
             {t({ bn: 'বিমান টিকিট — একবারের (৳)', en: 'Air ticket — one-off (৳)' })}
           </label>
-          <input id="sa-air" style={inputStyle} type="number" min="0" step="any" value={airTicket}
+          <input id="sa-air" style={inputStyle} type="text" inputMode="decimal" value={airTicket}
             onChange={(e) => setAirTicket(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sa-insurance">
             {t({ bn: 'বিমা — একবারের (৳)', en: 'Insurance — one-off (৳)' })}
           </label>
-          <input id="sa-insurance" style={inputStyle} type="number" min="0" step="any" value={insurance}
+          <input id="sa-insurance" style={inputStyle} type="text" inputMode="decimal" value={insurance}
             onChange={(e) => setInsurance(e.target.value)} />
         </div>
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
         <LoadExampleBtn onLoad={loadExample} />
+        <ClearBtn onClear={() => { setTuition(''); setLiving(''); setSemesterFee('0'); setVisaFee('0'); setAirTicket('0'); setInsurance('0'); }} />
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — টিউশন, থাকার খরচ, হার ও একবারের খরচগুলো ঠিক আছে কি না দেখুন। বিনিময় হার ০-এর বেশি হতে হবে।',
-              en: 'Could not calculate — check that the tuition, living cost, exchange rate and one-off costs are correct. The exchange rate must be above 0.',
+              bn: 'হিসাব করা যায়নি — টিউশন, থাকার খরচ, হার ও একবারের খরচগুলো ঠিক আছে কি না দেখুন। বিনিময় হার ০-এর বেশি হতে হবে, আর সব খরচ ০ হলে হিসাব হয় না। খালি ঘর ০ ধরা হয় না।',
+              en: 'Could not calculate — check the tuition, living cost, exchange rate and one-off costs. The exchange rate must be above 0, and all-zero costs cannot be estimated. A blank field is not read as 0.',
             })}
           </p>
         ) : (
@@ -187,12 +198,12 @@ export function StudyAbroadCostEstimatorTool() {
               { label: t({ bn: 'মাসে থাকার খরচ (৳)', en: 'Monthly living cost (৳)' }), value: fmtBdt(outcome.result.monthlyLivingBdt) },
               { label: t({ bn: 'বছরে থাকার খরচ', en: 'Living cost per year' }), value: fmtForeign(outcome.result.yearlyLivingForeign, outcome.result.symbol) },
               { label: t({ bn: 'একবারের খরচ (৳)', en: 'One-off costs (৳)' }), value: fmtBdt(outcome.result.oneOffTotalBdt) },
-              { label: t({ bn: `${STUDY_YEARS} বছরের মোট (৳)`, en: `${STUDY_YEARS}-year total (৳)` }), value: fmtBdt(outcome.result.fourYearTotalBdt) },
+              { label: t({ bn: `${num(STUDY_YEARS)} বছরের মোট (৳)`, en: `${STUDY_YEARS}-year total (৳)` }), value: fmtBdt(outcome.result.fourYearTotalBdt) },
             ]} />
             <p style={noteStyle}>
               {t({
-                bn: `হিসাব: (${tuition} + ${semesterFee} + ${living} × ১২) × ${exchangeRate}। ${STUDY_YEARS} বছরের মোট = একবারের খরচ + ৪ × বছরের মোট। বিনিময় হার আপনি বসিয়েছেন — আনুমানিক ডিসেম্বর ২০২৬-এর মান, "লাইভ" নয়।`,
-                en: `Maths: (${tuition} + ${semesterFee} + ${living} × 12) × ${exchangeRate}. ${STUDY_YEARS}-year total = one-off costs + 4 × yearly total. You entered the exchange rate yourself — an approximate Dec 2026 value, not "live".`,
+                bn: `হিসাব: (${num(tuition)} + ${num(semesterFee)} + ${num(living)} × ১২) × ${num(exchangeRate)} = ${fmtBdt(outcome.result.yearlyTotalBdt)}। ${num(STUDY_YEARS)} বছরের মোট = একবারের খরচ + ৪ × বছরের মোট = ${fmtBdt(outcome.result.fourYearTotalBdt)}। বিনিময় হার আপনি বসিয়েছেন — আনুমানিক ডিসেম্বর ২০২৬-এর মান, "লাইভ" নয়।`,
+                en: `Maths: (${tuition} + ${semesterFee} + ${living} × 12) × ${exchangeRate} = ${fmtBdt(outcome.result.yearlyTotalBdt)}. ${STUDY_YEARS}-year total = one-off costs + 4 × yearly total = ${fmtBdt(outcome.result.fourYearTotalBdt)}. You entered the exchange rate yourself — an approximate Dec 2026 value, not "live".`,
               })}
             </p>
             <div style={{ marginTop: 12 }}>
