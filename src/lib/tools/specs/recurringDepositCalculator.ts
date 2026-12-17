@@ -10,8 +10,23 @@
 // Deposits are assumed at the start of each month.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const recurringDepositCalculatorSpec: GeneratedToolSpec = {
@@ -64,9 +79,9 @@ export const recurringDepositCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyDeposit: 5000, annualRate: 7, tenureMonths: 12 }, headline: '৳62,310.66' },
   compute: (inputs) => {
-    const monthly = Number(inputs.monthlyDeposit);
-    const rate = Number(inputs.annualRate);
-    const months = Number(inputs.tenureMonths);
+    const monthly = num(inputs.monthlyDeposit);
+    const rate = num(inputs.annualRate);
+    const months = num(inputs.tenureMonths);
     if (!Number.isFinite(monthly) || !Number.isFinite(rate) || !Number.isFinite(months)) {
       return {
         ok: false,
@@ -114,6 +129,15 @@ export const recurringDepositCalculatorSpec: GeneratedToolSpec = {
       maturity = monthly * ((Math.pow(1 + i, quarters) - 1) / (1 - Math.pow(1 + i, -1 / 3)));
     }
     const interest = maturity - invested;
+    if (!Number.isFinite(maturity) || !Number.isFinite(interest)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(maturity)}`,

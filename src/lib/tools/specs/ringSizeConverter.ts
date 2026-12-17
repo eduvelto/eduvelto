@@ -9,9 +9,24 @@
 // (all agree on the US/UK/EU columns; JP column taken by majority).
 // Correction to the brief: 52 mm is US 6, UK L½ (not M — M is US 6¼), EU 52, JP 12.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 /** Published ring-size table rows: inside circumference (mm), US, UK, EU (ISO 8653), Japan. */
@@ -72,7 +87,7 @@ export const ringSizeConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { circumference: 52 }, headline: 'US 6' },
   compute: (inputs) => {
-    const circ = Number(inputs.circumference);
+    const circ = num(inputs.circumference);
     if (!Number.isFinite(circ)) {
       return {
         ok: false,
@@ -95,7 +110,10 @@ export const ringSizeConverterSpec: GeneratedToolSpec = {
     }
     let match = TABLE[0];
     for (const row of TABLE) {
-      if (Math.abs(row.circ - circ) < Math.abs(match.circ - circ)) match = row;
+      // An exact midpoint between rows rounds up to the larger size
+      // (a touch loose beats a ring that will not go on); the small
+      // tolerance stops float noise deciding the tie (depth21B).
+      if (Math.abs(row.circ - circ) <= Math.abs(match.circ - circ) + 1e-9) match = row;
     }
     return {
       ok: true,
@@ -107,7 +125,7 @@ export const ringSizeConverterSpec: GeneratedToolSpec = {
         { label: { bn: 'জাপান', en: 'Japan' }, value: String(match.jp) },
       ],
       note: {
-        bn: `তালিকার সবচেয়ে কাছের সারিটি দেখানো হয়েছে (পরিধি ${fmt(match.circ)} মিমি)। জাপানি আকারটি আনুমানিক — ব্র্যান্ডভেদে প্রায় এক সাইজের পার্থক্য হতে পারে।`,
+        bn: `তালিকার সবচেয়ে কাছের সারিটি দেখানো হয়েছে (পরিধি ${toBanglaDigits(fmt(match.circ))} মিমি)। জাপানি আকারটি আনুমানিক — ব্র্যান্ডভেদে প্রায় এক সাইজের পার্থক্য হতে পারে।`,
         en: `Shown is the nearest row of the table (circumference ${fmt(match.circ)} mm). The Japanese size is approximate — brands can differ by about one size.`,
       },
       copyText: `Finger circumference ${fmt(circ)} mm = US ${match.us}, UK ${match.uk}, EU ${match.eu}, Japan ${match.jp}`,

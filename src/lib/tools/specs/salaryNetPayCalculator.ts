@@ -6,10 +6,24 @@
 // Slabs come from the ONE shared table in ../incomeTax (same table the
 // income-tax calculator uses) so the two tools can never disagree.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 import { calculateIncomeTax, DEFAULT_BD_TAX_SLABS_2025_26 } from '../incomeTax';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function yearlyTax(income: number): number {
@@ -47,7 +61,7 @@ export const salaryNetPayCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyGross: 50000 }, headline: '৳48,333.33' },
   compute: (inputs) => {
-    const monthly = Number(inputs.monthlyGross);
+    const monthly = num(inputs.monthlyGross);
     if (!Number.isFinite(monthly) || monthly < 0 || monthly > 1000000000000) {
       return {
         ok: false,

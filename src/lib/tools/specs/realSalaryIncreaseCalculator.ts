@@ -6,8 +6,23 @@
 // (1 + inflation). When inflation beats the raise, real pay falls.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const realSalaryIncreaseCalculatorSpec: GeneratedToolSpec = {
@@ -59,9 +74,9 @@ export const realSalaryIncreaseCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { salary: 50000, raise: 10, inflation: 8 }, headline: '1.85%' },
   compute: (inputs) => {
-    const salary = Number(inputs.salary);
-    const raise = Number(inputs.raise);
-    const inflation = Number(inputs.inflation);
+    const salary = num(inputs.salary);
+    const raise = num(inputs.raise);
+    const inflation = num(inputs.inflation);
     if (!Number.isFinite(salary) || !Number.isFinite(raise) || !Number.isFinite(inflation)) {
       return {
         ok: false,
@@ -101,12 +116,12 @@ export const realSalaryIncreaseCalculatorSpec: GeneratedToolSpec = {
     const realRaise = ((1 + raise / 100) / (1 + inflation / 100) - 1) * 100;
     const realSalary = (salary * (1 + raise / 100)) / (1 + inflation / 100);
     const nominalSalary = salary * (1 + raise / 100);
-    if (!Number.isFinite(realSalary) || !Number.isFinite(nominalSalary)) {
+    if (!Number.isFinite(realRaise) || !Number.isFinite(realSalary) || !Number.isFinite(nominalSalary)) {
       return {
         ok: false,
         error: {
-          bn: 'তিনটি সংখ্যাই ঠিকভাবে বসান।',
-          en: 'Enter all three numbers correctly.',
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
         },
       };
     }

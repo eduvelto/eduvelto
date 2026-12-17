@@ -3,13 +3,32 @@
 // Reading speed = words ÷ minutes, in words per minute (WPM).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function countWords(text: string): number {
-  const words = text.trim().split(/\s+/).filter((w) => w.length > 0);
-  return words.length;
+  // Punctuation-only tokens (— !!! ???) are not words (depth21A);
+  // a token must contain a letter or digit in any script.
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
 function speedLabel(wpm: number): string {
@@ -51,7 +70,7 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
       key: 'minutes',
       kind: 'number',
       label: { bn: 'পড়তে সময় লেগেছে (মিনিট)', en: 'Time taken (minutes)' },
-      min: 0.1,
+      min: 0,
       max: 600,
       step: 0.1,
       defaultValue: 1,
@@ -66,8 +85,9 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
     headline: '204 WPM',
   },
   compute: (inputs) => {
-    const passage = String(inputs.passage ?? '');
-    const minutes = Number(inputs.minutes);
+    // Passage must be real text; true/123/['a b'] are not a passage.
+    const passage = typeof inputs.passage === 'string' ? inputs.passage : '';
+    const minutes = num(inputs.minutes);
     const words = countWords(passage);
     if (words === 0) {
       return {
@@ -78,16 +98,27 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isFinite(minutes) || minutes < 0.1 || minutes > 600) {
+    // Guide promises any time above 0 (a 3-second read is 0.05 min);
+    // the old 0.1 floor rejected those (depth21A).
+    if (!Number.isFinite(minutes) || minutes <= 0 || minutes > 600) {
       return {
         ok: false,
         error: {
-          bn: 'সময় ০.১ থেকে ৬০০ মিনিটের মধ্যে হতে হবে।',
-          en: 'Time must be between 0.1 and 600 minutes.',
+          bn: 'সময় ০-এর বেশি এবং সর্বোচ্চ ৬০০ মিনিট হতে হবে।',
+          en: 'Time must be greater than 0 and at most 600 minutes.',
         },
       };
     }
     const wpm = words / minutes;
+    if (!Number.isFinite(wpm)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'সময়টি এত ছোট যে গতি ঠিকভাবে দেখানো যাচ্ছে না — বড় সময় বসান।',
+          en: 'That time is too small to show the speed exactly — enter a larger time.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(wpm)} WPM`,

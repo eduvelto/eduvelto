@@ -4,9 +4,23 @@
 // nights. The target comes from the National Sleep Foundation's
 // 2015 guidance: adults aged 18–64 need 7–9 hours a night.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
@@ -60,9 +74,9 @@ export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { hours: 6, nights: 7, target: '8' }, headline: '14 ঘণ্টা' },
   compute: (inputs) => {
-    const hours = Number(inputs.hours);
-    const nights = Number(inputs.nights);
-    const target = Number(inputs.target);
+    const hours = num(inputs.hours);
+    const nights = num(inputs.nights);
+    const target = num(inputs.target);
     if (!Number.isFinite(hours) || !Number.isFinite(nights) || !Number.isFinite(target)) {
       return {
         ok: false,
@@ -116,10 +130,16 @@ export const sleepDebtCalculatorSpec: GeneratedToolSpec = {
         },
       ],
       note: {
-        bn: 'ঘুমের ঘাটতি এক রাতে পুরোপুরি পূরণ হয় না — কয়েক রাত ধরে নিয়মিত ঘুমিয়ে ধীরে ধীরে পূরণ করুন।',
-        en: 'Sleep debt is not repaid in a single night — catch up gradually over several nights of regular sleep.',
+        bn:
+          debt < 0
+            ? `লক্ষ্যের চেয়ে ${fmt(-debt)} ঘণ্টা বেশি ঘুম হয়েছে, তাই ঘাটতি ০। ঘুমের ঘাটতি এক রাতে পুরোপুরি পূরণ হয় না — কয়েক রাত ধরে নিয়মিত ঘুমিয়ে ধীরে ধীরে পূরণ করুন।`
+            : 'ঘুমের ঘাটতি এক রাতে পুরোপুরি পূরণ হয় না — কয়েক রাত ধরে নিয়মিত ঘুমিয়ে ধীরে ধীরে পূরণ করুন।',
+        en:
+          debt < 0
+            ? `You slept ${fmt(-debt)} hours more than the target, so the debt is 0. Sleep debt is not repaid in a single night — catch up gradually over several nights of regular sleep.`
+            : 'Sleep debt is not repaid in a single night — catch up gradually over several nights of regular sleep.',
       },
-      copyText: `Sleep debt: ${fmt(Math.max(0, debt))} hours over ${fmt(nights)} nights (slept ${fmt(hours)}h/night, target ${fmt(target)}h/night)`,
+      copyText: `Sleep debt: ${fmt(Math.max(0, debt))} hours over ${fmt(nights)} nights (slept ${fmt(hours)}h/night, target ${fmt(target)}h/night${debt < 0 ? `, surplus ${fmt(-debt)} hours` : ''})`,
     };
   },
 };

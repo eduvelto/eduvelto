@@ -4,6 +4,38 @@
 // All figures are user-entered, so no external source applies.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
+/**
+ * Single-line receipt text (depth21A): whitespace/newlines collapse to
+ * one space so a pasted newline cannot forge extra receipt lines in
+ * the copied text; a non-string value is invalid (null), blank is '—'.
+ */
+function textField(value: unknown): string | null {
+  if (value === undefined || value === null) return '—';
+  if (typeof value !== 'string') return null;
+  return value.replace(/\s+/g, ' ').trim() || '—';
+}
+
+/** Calendar check that also accepts years 0000–0099 (Date.UTC maps them to the 1900s). */
+function isValidDate(date: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!m) return false;
+  const d = new Date(0);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCFullYear(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.getUTCFullYear() === Number(m[1])
+    && d.getUTCMonth() === Number(m[2]) - 1
+    && d.getUTCDate() === Number(m[3]);
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -70,19 +102,24 @@ export const rentReceiptGeneratorSpec: GeneratedToolSpec = {
     headline: '৳12,000',
   },
   compute: (inputs) => {
-    const tenant = String(inputs.tenantName ?? '').trim() || '—';
-    const landlord = String(inputs.landlordName ?? '').trim() || '—';
-    const month = String(inputs.rentMonth ?? '').trim() || '—';
-    const amount = Number(inputs.amount);
-    const date = String(inputs.receiptDate ?? '').trim() || '—';
-    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
-    const dateValid = dateMatch !== null && (() => {
-      const d = new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3])));
-      return d.getUTCFullYear() === Number(dateMatch[1])
-        && d.getUTCMonth() === Number(dateMatch[2]) - 1
-        && d.getUTCDate() === Number(dateMatch[3]);
-    })();
-    if (date !== '—' && !dateValid) {
+    const tenant = textField(inputs.tenantName);
+    const landlord = textField(inputs.landlordName);
+    const month = textField(inputs.rentMonth);
+    const amount = num(inputs.amount);
+    if (tenant === null || landlord === null || month === null) {
+      return {
+        ok: false,
+        error: {
+          bn: 'রসিদের তথ্য ঠিকভাবে বসান।',
+          en: 'Enter the receipt details correctly.',
+        },
+      };
+    }
+    const rawDate = inputs.receiptDate;
+    const date = typeof rawDate === 'string'
+      ? rawDate.trim() || '—'
+      : rawDate === undefined || rawDate === null ? '—' : '';
+    if (date !== '—' && !isValidDate(date)) {
       return {
         ok: false,
         error: {
@@ -97,6 +134,17 @@ export const rentReceiptGeneratorSpec: GeneratedToolSpec = {
         error: {
           bn: 'মাসিক ভাড়া ১ থেকে ১,০০,০০,০০০ টাকার মধ্যে হতে হবে।',
           en: 'The monthly rent must be between ৳1 and ৳10,000,000.',
+        },
+      };
+    }
+    // A receipt must show the exact amount: more than paisa (2dp)
+    // precision previously rounded silently, e.g. ৳12,000.555 -> ৳12,000.56.
+    if (Math.abs(amount * 100 - Math.round(amount * 100)) > 0.0001) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ভাড়ার অঙ্ক পয়সা পর্যন্ত (দশমিকের পর সর্বোচ্চ ২ ঘর) বসান।',
+          en: 'Enter the rent to the paisa (at most 2 decimal places).',
         },
       };
     }
