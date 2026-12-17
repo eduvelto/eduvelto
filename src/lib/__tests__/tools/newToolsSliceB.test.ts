@@ -103,9 +103,9 @@ describe('inventory EOQ calculator', () => {
     if (r.ok) {
       // √(2×10000×500/10) = √1,000,000 = 1,000; orders 10; cycle 36.5 days;
       // ordering 10×500 = 5,000; holding 500×10 = 5,000; total 10,000.
-      expect(r.headline).toBe('1,000 একক');
+      expect(r.headline).toBe('1,000'); // language-neutral; label carries the unit (depth15B)
       expect(r.tiles[0].value).toBe('10');
-      expect(r.tiles[1].value).toBe('36.5 দিন');
+      expect(r.tiles[1].value).toBe('36.5');
       expect(r.tiles[2].value).toBe('৳5,000');
       expect(r.tiles[3].value).toBe('৳5,000');
       expect(r.tiles[4].value).toBe('৳10,000');
@@ -118,7 +118,7 @@ describe('inventory EOQ calculator', () => {
     });
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.headline).toBe('200 একক');
+      expect(r.headline).toBe('200');
       expect(r.tiles[0].value).toBe('6');
       expect(r.tiles[4].value).toBe('৳1,200');
     }

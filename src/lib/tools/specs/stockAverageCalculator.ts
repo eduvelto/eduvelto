@@ -7,7 +7,10 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
+  // they never display as exactly 0 (depth15B).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-IN', { maximumFractionDigits: digits });
 }
 
 export const stockAverageCalculatorSpec: GeneratedToolSpec = {
@@ -86,12 +89,21 @@ export const stockAverageCalculatorSpec: GeneratedToolSpec = {
       shares: Number(inputs[`shares${i}`]),
       price: Number(inputs[`price${i}`]),
     }));
-    if (lots.some((lot) => !Number.isFinite(lot.shares) || !Number.isFinite(lot.price) || lot.shares < 0 || lot.price < 0)) {
+    if (lots.some((lot) => !Number.isFinite(lot.shares) || !Number.isFinite(lot.price) || lot.shares < 0 || lot.price < 0 || !Number.isInteger(lot.shares) || lot.shares > 1e12 || lot.price > 1e12)) {
       return {
         ok: false,
         error: {
           bn: 'শেয়ার সংখ্যা ও দাম ঠিকভাবে বসান — কোনোটিই ঋণাত্মক হতে পারবে না।',
           en: 'Enter the share counts and prices correctly — none of them can be negative.',
+        },
+      };
+    }
+    if (lots.some((lot) => lot.shares > 0 && lot.price === 0)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'যে লটে শেয়ার আছে তার দাম বসান — দাম ০ রাখলে গড় দাম কম দেখাবে।',
+          en: 'Enter the price for every lot that holds shares — a 0 price understates the average.',
         },
       };
     }
@@ -111,8 +123,8 @@ export const stockAverageCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'শেয়ার ও দাম ঠিকভাবে বসান।',
-          en: 'Enter the shares and prices correctly.',
+          bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান বসান।',
+          en: 'That amount is too large to show exactly — enter smaller values.',
         },
       };
     }

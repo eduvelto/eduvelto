@@ -7,7 +7,10 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
+  // they never display as exactly 0 (depth15B).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-IN', { maximumFractionDigits: digits });
 }
 
 export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
@@ -60,7 +63,7 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
     const dividend = Number(inputs.dividend);
     const price = Number(inputs.price);
     const shares = Number(inputs.shares);
-    if (!Number.isFinite(dividend) || !Number.isFinite(price) || !Number.isFinite(shares) || dividend < 0 || dividend > 1e9 || shares < 0 || shares > 1e12) {
+    if (!Number.isFinite(dividend) || !Number.isFinite(price) || !Number.isFinite(shares) || dividend < 0 || dividend > 1e9 || shares < 0 || shares > 1e12 || !Number.isInteger(shares)) {
       return {
         ok: false,
         error: {
@@ -69,7 +72,7 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (price < 0.01 || price > 1e9) {
+    if (price <= 0 || price > 1e9) {
       return {
         ok: false,
         error: {
@@ -79,6 +82,15 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const yieldPct = (dividend / price) * 100;
+    if (!Number.isFinite(yieldPct) || !Number.isFinite(dividend * shares)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান বসান।',
+          en: 'That amount is too large to show exactly — enter smaller values.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(yieldPct)}%`,
