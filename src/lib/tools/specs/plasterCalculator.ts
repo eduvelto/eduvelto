@@ -7,8 +7,24 @@
 // wastage is not included.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits, parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20C).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const plasterCalculatorSpec: GeneratedToolSpec = {
@@ -63,9 +79,9 @@ export const plasterCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { wallAreaSqFt: 100, thicknessMm: '12', mixRatio: '1:4' }, headline: '0.84' },
   compute: (inputs) => {
-    const area = Number(inputs.wallAreaSqFt);
-    const thickness = Number(inputs.thicknessMm);
-    const mix = String(inputs.mixRatio);
+    const area = num(inputs.wallAreaSqFt);
+    const thickness = num(inputs.thicknessMm);
+    const mix = typeof inputs.mixRatio === 'string' ? normalizeBanglaDigits(inputs.mixRatio.trim()) : '';
     const parts = mix.split(':').map(Number);
     if (!Number.isFinite(area) || !Number.isFinite(thickness) || !['1:4', '1:5', '1:6'].includes(mix)) {
       return {
@@ -91,12 +107,16 @@ export const plasterCalculatorSpec: GeneratedToolSpec = {
     const cementCuFt = (dryCuFt * parts[0]) / totalParts;
     const sandCuFt = (dryCuFt * parts[1]) / totalParts;
     const bags = cementCuFt / 1.25;
+    // Whole bags to buy; epsilon guard so a float 1.0000000001 does
+    // not force a second bag (depth20C).
+    const wholeBags = Math.ceil(bags - Math.max(1e-9, bags * 1e-12));
     return {
       ok: true,
       headline: fmt(bags),
       headlineLabel: { bn: 'সিমেন্টের ব্যাগ', en: 'Cement bags' },
       tiles: [
         { label: { bn: 'সিমেন্টের ব্যাগ', en: 'Cement bags' }, value: fmt(bags) },
+        { label: { bn: 'কিনতে হবে (পূর্ণ ব্যাগ)', en: 'Whole bags to buy' }, value: fmt(wholeBags) },
         { label: { bn: 'বালু', en: 'Sand' }, value: `${fmt(sandCuFt)} ঘনফুট` },
         { label: { bn: 'প্লাস্টারের আয়তন', en: 'Plaster volume' }, value: `${fmt(wetCuFt)} ঘনফুট` },
       ],

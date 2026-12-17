@@ -14817,7 +14817,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `ঋণের পরিমাণ টাকায় বসান।`,
         `বার্ষিক সুদের হার শতাংশে বসান।`,
-        `মেয়াদ বছর হিসেবে বসান — ব্যক্তিগত ঋণে ১ থেকে ৫ বছর।`,
+        `মেয়াদ বছর হিসেবে বসান — ব্যক্তিগত ঋণে ১ থেকে ৫ বছর, পূর্ণ মাসে (যেমন ১.৫ বছর = ১৮ মাস)।`,
         `ফলাফলে মাসিক ইএমআই ও মোট সুদ দেখুন।`,
       ],
       formula: `হ্রাসমান জের পদ্ধতির সূত্র: ইএমআই = P × r × (১+r)^n ÷ ((১+r)^n − ১), যেখানে P ঋণের পরিমাণ, r = বার্ষিক হার ÷ ১২ ÷ ১০০ এবং n = মেয়াদ মাসে। সুদের হার শূন্য হলে ইএমআই = পরিমাণ ÷ মাস।`,
@@ -14835,7 +14835,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the loan amount in taka.`,
         `Enter the annual interest rate in percent.`,
-        `Enter the tenure in years — 1 to 5 years for a personal loan.`,
+        `Enter the tenure in years — 1 to 5 years for a personal loan, in whole months (e.g. 1.5 years = 18 months).`,
         `Read the monthly EMI and total interest in the result.`,
       ],
       formula: `The reducing-balance formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r = annual rate ÷ 12 ÷ 100, and n is the tenure in months. At a zero rate, EMI = amount ÷ months.`,
@@ -22495,7 +22495,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মাসিক চক্র ট্র্যাকার`,
       intro: `শেষ মাসিক শুরুর তারিখ ও চক্রের দৈর্ঘ্য দিলে এই টুল পরের মাসিক, ডিম্বস্ফোটনের আনুমানিক দিন ও উর্বর সময়ের হিসাব দেয়। এগুলো সাধারণ চক্রের ধারণাভিত্তিক অনুমান মাত্র, চিকিৎসা পরামর্শ নয়; চক্র মাসে মাসে বদলাতে পারে।`,
       howTo: [
-        `শেষ মাসিক শুরুর তারিখ বাছুন।`,
+        `শেষ মাসিক শুরুর (অতীতের) তারিখ বাছুন।`,
         `চক্রের দৈর্ঘ্য লিখুন, ২১ থেকে ৪৫ দিনের মধ্যে; শুরুতে ২৮ দিন থাকে।`,
         `পরের মাসিকের আনুমানিক তারিখটি পড়ুন।`,
         `ডিম্বস্ফোটনের দিন ও উর্বর সময় দেখে নিন, অনুমান হিসেবেই ধরুন।`,
@@ -22513,7 +22513,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Period Tracker`,
       intro: `Enter the first day of your last period and your cycle length to estimate the next period, ovulation day and fertile window. These are estimates from a standard cycle model, not medical advice; cycles can vary month to month.`,
       howTo: [
-        `Pick the date your last period started.`,
+        `Pick the date your last period started (a past date).`,
         `Enter the cycle length, between 21 and 45 days; it starts at 28.`,
         `Read the estimated next period date.`,
         `Check the ovulation day and fertile window, treating both as estimates.`,
@@ -22923,7 +22923,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `হিসাবের তারিখ বদলালে কী হয়?`, a: `ওই তারিখ পর্যন্ত সপ্তাহের হিসাব বদলে যায়, তাই আজকের হিসাব চাইলে আজকের তারিখই বাছুন।` },
         { q: `প্রসবের তারিখ কি নিশ্চিত?`, a: `না, এটি ২৮০ দিনের সূত্রে আনুমানিক তারিখ; আসল প্রসব আগে-পরে হতে পারে।` },
-        { q: `তারিখের ব্যবধান বেশি হলে?`, a: `হিসাবের তারিখ শেষ মাসিকের ৩০০ দিনের বেশি পরে হলে টুল হিসাব করে না।` },
+        { q: `তারিখের ব্যবধান বেশি হলে?`, a: `হিসাবের তারিখ শেষ মাসিকের ৩০০ দিনের বেশি পরে হলে টুল হিসাব করে না। সম্ভাব্য প্রসবের তারিখ (২৮০ দিন) পেরিয়ে গেলে ফলাফলে চিকিৎসকের সঙ্গে যোগাযোগের কথা বলা হয়।` },
         { q: `আলট্রাসনোগ্রামের হিসাব আলাদা হলে?`, a: `চিকিৎসকের দেওয়া হিসাবই ধরুন; এই টুল শুধু তারিখভিত্তিক অনুমান দেয়।` },
       ],
     },
@@ -22941,7 +22941,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `What if I change the calculation date?`, a: `The week count changes to that date, so pick today for today's count.` },
         { q: `Is the due date certain?`, a: `No, it is estimated by the 280-day rule; the birth can come earlier or later.` },
-        { q: `What if the dates are far apart?`, a: `A calculation date more than 300 days after the last period is not accepted.` },
+        { q: `What if the dates are far apart?`, a: `A calculation date more than 300 days after the last period is not accepted. Past the 280-day due date, the result advises contacting a doctor.` },
         { q: `What if an ultrasound dating differs?`, a: `Follow your doctor's dating; this tool gives a date-based estimate only.` },
       ],
     },
@@ -23141,7 +23141,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ফোন নম্বর ভ্যালিডেটর`,
       intro: `ফোন নম্বর বসালে এই টুল জানায় নম্বরটি বাংলাদেশি মোবাইল নাকি আন্তর্জাতিক গঠনের, আর বাংলাদেশি হলে প্রথম তিন অঙ্ক দেখে অপারেটরের নামও দেখায়। এটি শুধু গঠন পরীক্ষা করে — নম্বরটি চালু আছে কি না বা কার নামে আছে তা জানায় না।`,
       howTo: [
-        `নম্বরটি বসান; মাঝে ফাঁক বা হাইফেন থাকলেও চলবে, সেগুলো বাদ যায়।`,
+        `নম্বরটি বসান; বাংলা অঙ্ক, মাঝে ফাঁক, হাইফেন, ডট বা বন্ধনী থাকলেও চলবে, সেগুলো বাদ যায়।`,
         `বাংলাদেশি নম্বর হলে অপারেটর ও অঙ্কের সংখ্যা পড়ুন।`,
         `আন্তর্জাতিক নম্বর + চিহ্ন দিয়ে শুরু করে বসান; দেশের কোড দেখানো হয়।`,
         `গঠন না মিললে কোন আকারে নম্বর লাগবে তা জানিয়ে দেওয়া হয়।`,
@@ -23151,7 +23151,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `নম্বরটি চালু আছে কি না জানা যাবে?`, a: `না, এটি শুধু গঠন পরীক্ষা; চালু আছে কি না এখানে জানা যায় না।` },
         { q: `অপারেটর বদলে নিলে নাম ঠিক থাকবে?`, a: `অপারেটর প্রিফিক্স থেকে বের হয়, তাই নম্বর অন্য অপারেটরে নেওয়া হলে নাম নাও মিলতে পারে।` },
-        { q: `+880 দিয়ে বাংলাদেশি নম্বর বসালে?`, a: `তখন এটি আন্তর্জাতিক গঠন হিসেবে ধরা হবে এবং দেশের কোড +880 দেখাবে।` },
+        { q: `+880 দিয়ে বাংলাদেশি নম্বর বসালে?`, a: `তখন দেশের কোড +880-এর সঙ্গে প্রিফিক্স থেকে অপারেটরও দেখাবে। +880-এর পরের অংশটি সঠিক বাংলাদেশি মোবাইল গঠনের (1 দিয়ে শুরু, পরের অঙ্ক ৩–৯) না হলে নম্বরটি বাতিল হবে। 880 বা 00880 দিয়েও বসানো যায়।` },
         { q: `ল্যান্ডলাইন নম্বর চলবে কি?`, a: `না, শুধু বাংলাদেশি মোবাইল গঠন আর + দিয়ে শুরু আন্তর্জাতিক গঠনই ধরা হয়।` },
       ],
     },
@@ -23159,7 +23159,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Phone Number Validator`,
       intro: `Enter a phone number to see whether it fits the Bangladeshi mobile or international format, with the operator named from the first three digits for Bangladeshi numbers. It checks format only — not whether the number is active or who owns it.`,
       howTo: [
-        `Enter the number; spaces and hyphens are fine, they are removed.`,
+        `Enter the number; Bangla digits, spaces, hyphens, dots and parentheses are fine, they are removed.`,
         `For a Bangladeshi number, read the operator and digit count.`,
         `Enter international numbers starting with +; the country code is shown.`,
         `If the format does not fit, the tool explains the shape it expects.`,
@@ -23169,7 +23169,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Can it tell if the number is active?`, a: `No, it checks format only; active status is not shown.` },
         { q: `Is the operator always right?`, a: `It comes from the prefix, so a number ported to another operator may not match.` },
-        { q: `What about a Bangladeshi number with +880?`, a: `It is treated as international format and shows the country code +880.` },
+        { q: `What about a Bangladeshi number with +880?`, a: `It shows the country code +880 plus the operator from the prefix. The part after +880 must still be a valid Bangladeshi mobile shape (starts with 1, next digit 3–9) or the number is rejected. 880 and 00880 forms also work.` },
         { q: `Do landline numbers work?`, a: `No, only the Bangladeshi mobile format and +-prefixed international format are recognised.` },
       ],
     },
@@ -23296,13 +23296,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `দেয়ালের ক্ষেত্রফল বর্গফুটে বসান, ১ থেকে ১,০০,০০০ পর্যন্ত।`,
         `পুরুত্ব বাছুন — ১২, ২০ বা ২৫ মিমি।`,
         `মিশ্রণের অনুপাত বাছুন — সিমেন্ট:বালু ১:৪, ১:৫ বা ১:৬।`,
-        `সিমেন্টের ব্যাগ, বালুর ঘনফুট আর প্লাস্টারের আয়তন পড়ুন।`,
+        `সিমেন্টের ব্যাগ, কেনার জন্য পূর্ণ ব্যাগের সংখ্যা, বালুর ঘনফুট আর প্লাস্টারের আয়তন পড়ুন।`,
       ],
       formula: `নিয়ম: প্লাস্টারের আয়তন = ক্ষেত্রফল × পুরুত্ব; শুষ্ক আয়তন পেতে ১.৩৩ দিয়ে গুণ করা হয়। তারপর অনুপাত অনুযায়ী সিমেন্ট ও বালু ভাগ হয়, আর সিমেন্টের ব্যাগ = সিমেন্টের ঘনফুট ÷ ১.২৫।`,
       example: `উদাহরণ: ১০০ বর্গফুট দেয়ালে ১২ মিমি পুরুত্ব ও ১:৪ মিশ্রণে প্লাস্টারের আয়তন প্রায় ৩.৯৪ ঘনফুট, শুষ্ক আয়তন প্রায় ৫.২৪ ঘনফুট। সিমেন্ট তার পাঁচ ভাগের এক ভাগ, প্রায় ১.০৫ ঘনফুট, অর্থাৎ প্রায় ০.৮৪ ব্যাগ; বালু লাগবে প্রায় ৪.১৯ ঘনফুট।`,
       faq: [
         { q: `১.৩৩ গুণকটি কেন?`, a: `ভেজা প্লাস্টারের আয়তন থেকে শুষ্ক উপকরণের আয়তনে যেতে প্রচলিত গুণক এটি।` },
-        { q: `ব্যাগ ভগ্নাংশ এলে কী করব?`, a: `কেনার সময় পরের পূর্ণ ব্যাগ পর্যন্ত ধরুন, সঙ্গে অপচয়ের জন্য কিছুটা বাড়তি রাখুন।` },
+        { q: `ব্যাগ ভগ্নাংশ এলে কী করব?`, a: `ফলাফলের ‘কিনতে হবে (পূর্ণ ব্যাগ)’ ঘরে উপরের পূর্ণ ব্যাগের সংখ্যা দেখানো হয়; সঙ্গে অপচয়ের জন্য কিছুটা বাড়তি রাখুন।` },
         { q: `অপচয় কি ধরা আছে?`, a: `না, অপচয় ধরা হয়নি; কিছুটা বাড়তি সিমেন্ট ও বালু রাখা ভালো।` },
         { q: `দরজা-জানালার জায়গা বাদ দেব কি?`, a: `হ্যাঁ, ক্ষেত্রফল বসানোর আগে সেগুলোর জায়গা বাদ দিয়ে নিলে হিসাব ঠিক হবে।` },
       ],
@@ -23314,13 +23314,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the wall area in square feet, from 1 to 100,000.`,
         `Choose the thickness: 12, 20 or 25 mm.`,
         `Choose the mix ratio, cement to sand: 1:4, 1:5 or 1:6.`,
-        `Read the cement bags, sand in cubic feet and plaster volume.`,
+        `Read the cement bags, the whole bags to buy, sand in cubic feet and plaster volume.`,
       ],
       formula: `Rule: plaster volume = area × thickness, multiplied by 1.33 for the dry volume. Cement and sand split by the mix ratio, and cement bags = cement cubic feet ÷ 1.25.`,
       example: `Example: 100 sq ft at 12 mm with a 1:4 mix gives about 3.94 cu ft of plaster, or 5.24 cu ft dry. Cement is one fifth of that, about 1.05 cu ft, which is roughly 0.84 bags; sand comes to about 4.19 cu ft.`,
       faq: [
         { q: `Why the 1.33 factor?`, a: `It is the standard factor converting wet plaster volume to dry material volume.` },
-        { q: `What if bags come out as a fraction?`, a: `Round up to the next whole bag when buying, with a little extra for wastage.` },
+        { q: `What if bags come out as a fraction?`, a: `The ‘Whole bags to buy’ tile rounds up to the next whole bag; keep a little extra for wastage too.` },
         { q: `Is wastage included?`, a: `No, it is not; keep some extra cement and sand.` },
         { q: `Should I subtract doors and windows?`, a: `Yes, deduct their area before entering the wall area for a closer figure.` },
       ],

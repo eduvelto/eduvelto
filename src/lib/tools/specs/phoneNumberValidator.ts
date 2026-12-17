@@ -5,6 +5,8 @@
 // not a valid phone number.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -69,8 +71,13 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { phoneNumber: '01712345678' }, headline: 'সঠিক আকারের ফোন নম্বর' },
   compute: (inputs) => {
-    const raw = String(inputs.phoneNumber ?? '').trim();
-    const cleaned = raw.replace(/[\s-]/g, '');
+    const raw = typeof inputs.phoneNumber === 'string' ? inputs.phoneNumber.trim() : '';
+    // Bangla digits and common separators (spaces, hyphens, dots,
+    // parentheses) are accepted and stripped (depth20C).
+    let cleaned = normalizeBanglaDigits(raw).replace(/[\s\-().]/g, '');
+    // 880… / 00880… without '+' is the same Bangladeshi number.
+    if (/^8801[3-9]\d{8}$/.test(cleaned)) cleaned = `+${cleaned}`;
+    if (/^008801[3-9]\d{8}$/.test(cleaned)) cleaned = `+${cleaned.slice(2)}`;
     const invalid = {
       ok: false as const,
       error: {
@@ -92,15 +99,21 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
           { label: { bn: 'অঙ্কের সংখ্যা', en: 'Digits' }, value: fmt(cleaned.length) },
         ],
         note: {
-          bn: 'নম্বরটি বাংলাদেশি মোবাইল নম্বরের গঠন মেনে চলে। এটি শুধু গঠন যাচাই — নম্বরটি চালু আছে কি না তা এখানে জানা যায় না।',
-          en: 'The number follows the Bangladeshi mobile format. This checks the format only — it cannot tell whether the number is active.',
+          bn: 'নম্বরটি বাংলাদেশি মোবাইল নম্বরের গঠন মেনে চলে। অপারেটর প্রিফিক্স থেকে ধরা — নম্বর অন্য অপারেটরে নেওয়া হলে (পোর্ট করা হলে) নাম নাও মিলতে পারে। এটি শুধু গঠন যাচাই — নম্বরটি চালু আছে কি না তা এখানে জানা যায় না।',
+          en: 'The number follows the Bangladeshi mobile format. The operator is from the prefix — if the number was ported to another operator the name may differ. This checks the format only — it cannot tell whether the number is active.',
         },
         copyText: `Phone number ${cleaned} is a valid Bangladeshi mobile number (${operator.en}).`,
       };
     }
-    if (/^\+\d{7,15}$/.test(cleaned)) {
+    // A +880 number must still be a real Bangladeshi mobile shape:
+    // +8801212345678 (012…) is not valid just because it has a +.
+    if (/^\+880/.test(cleaned) && !/^\+8801[3-9]\d{8}$/.test(cleaned)) {
+      return invalid;
+    }
+    if (/^\+[1-9]\d{6,14}$/.test(cleaned)) {
       const digits = cleaned.slice(1);
       const code = dialCodeFor(digits);
+      const bdOperator = code === '880' ? OPERATORS[`0${digits.slice(3, 5)}`] : undefined;
       return {
         ok: true,
         headline: 'সঠিক আকারের আন্তর্জাতিক নম্বর',
@@ -108,6 +121,9 @@ export const phoneNumberValidatorSpec: GeneratedToolSpec = {
         tiles: [
           { label: { bn: 'নম্বর', en: 'Number' }, value: cleaned },
           { label: { bn: 'দেশের কোড', en: 'Country dial code' }, value: code ? `+${code}` : '—' },
+          ...(bdOperator
+            ? [{ label: { bn: 'অপারেটর (প্রিফিক্স থেকে)', en: 'Operator (from prefix)' }, value: `${bdOperator.en} · ${bdOperator.bn}` }]
+            : []),
           { label: { bn: 'ধরন', en: 'Format' }, value: 'International · আন্তর্জাতিক' },
           { label: { bn: 'অঙ্কের সংখ্যা', en: 'Digits' }, value: fmt(digits.length) },
         ],

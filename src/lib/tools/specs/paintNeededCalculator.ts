@@ -7,8 +7,24 @@
 // surface and paint vary. Litres round up; cans are 5 L.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20C).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const TOO_LARGE = {
@@ -65,9 +81,9 @@ export const paintNeededCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { area: 40, coats: 2, coverage: 10 }, headline: '8 L' },
   compute: (inputs) => {
-    const area = Number(inputs.area);
-    const coats = Number(inputs.coats);
-    const coverage = Number(inputs.coverage);
+    const area = num(inputs.area);
+    const coats = num(inputs.coats);
+    const coverage = num(inputs.coverage);
     if (![area, coats, coverage].every((v) => Number.isFinite(v)) || area <= 0 || coats <= 0 || !Number.isInteger(coats) || coverage <= 0) {
       return {
         ok: false,
@@ -77,16 +93,19 @@ export const paintNeededCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const exact = (area * coats) / coverage;
-    if (!Number.isFinite(exact)) return { ok: false, error: TOO_LARGE };
-    const litres = Math.ceil(exact);
+    const totalArea = area * coats;
+    const exact = totalArea / coverage;
+    if (!Number.isFinite(totalArea) || !Number.isFinite(exact)) return { ok: false, error: TOO_LARGE };
+    // Epsilon guard: 2.1 m² at 0.3 m²/L is exactly 7 L, but float
+    // division gives 7.000000000000001 and a plain ceil overbuys 8 L.
+    const litres = Math.ceil(exact - Math.max(1e-9, exact * 1e-12));
     const cans = Math.ceil(litres / 5);
     return {
       ok: true,
       headline: `${fmt(litres)} L`,
       headlineLabel: { bn: 'রং লাগবে', en: 'Paint needed' },
       tiles: [
-        { label: { bn: 'মোট আয়তন', en: 'Total area to cover' }, value: `${fmt(area * coats)} m²` },
+        { label: { bn: 'মোট আয়তন', en: 'Total area to cover' }, value: `${fmt(totalArea)} m²` },
         { label: { bn: 'ঠিক পরিমাণ', en: 'Exact amount' }, value: `${fmt(exact)} L` },
         { label: { bn: '৫ লিটারের ক্যান', en: '5 L cans' }, value: fmt(cans) },
       ],

@@ -6,8 +6,24 @@
 // rates higher than secured loans because no collateral is taken).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20C).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const personalLoanEmiCalculatorSpec: GeneratedToolSpec = {
@@ -60,9 +76,9 @@ export const personalLoanEmiCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { loanAmount: 500000, annualRate: 14, tenureYears: 3 }, headline: '৳17,088.81' },
   compute: (inputs) => {
-    const loan = Number(inputs.loanAmount);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const loan = num(inputs.loanAmount);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (!Number.isFinite(loan) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -90,18 +106,23 @@ export const personalLoanEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 5) {
+    // Tenure must land on whole months — 1.04 years is 12.48
+    // instalments, which is not a real schedule (depth20C).
+    if (years < 1 || years > 5 || Math.abs(years * 12 - Math.round(years * 12)) > 1e-9) {
       return {
         ok: false,
         error: {
-          bn: 'ব্যক্তিগত ঋণের মেয়াদ ১ থেকে ৫ বছরের মধ্যে হতে হবে।',
-          en: 'A personal loan tenure must be between 1 and 5 years.',
+          bn: 'ব্যক্তিগত ঋণের মেয়াদ ১ থেকে ৫ বছরের মধ্যে এবং পূর্ণ মাসে হতে হবে (যেমন ১.৫ বছর = ১৮ মাস)।',
+          en: 'A personal loan tenure must be between 1 and 5 years, in whole months (e.g. 1.5 years = 18 months).',
         },
       };
     }
-    const months = years * 12;
+    const months = Math.round(years * 12);
     const r = rate / 12 / 100;
-    const emi = r === 0 ? loan / months : (loan * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    // expm1/log1p avoids catastrophic cancellation at tiny rates,
+    // where (1+r)^n − 1 loses most of its digits (depth20C).
+    const growth = Math.expm1(months * Math.log1p(r));
+    const emi = r === 0 ? loan / months : (loan * r * (1 + growth)) / growth;
     const totalPaid = emi * months;
     const totalInterest = totalPaid - loan;
     return {
