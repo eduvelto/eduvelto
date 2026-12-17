@@ -5,7 +5,19 @@
 // approximation, accurate to a fraction of a degree for everyday air.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -50,9 +62,10 @@ export const dewPointCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { tempC: 25, humidity: 60 }, headline: '16.68°C' },
   compute: (inputs) => {
-    const tempC = Number(inputs.tempC);
-    const rh = Number(inputs.humidity);
-    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || tempC < -40 || tempC > 60 || rh <= 0 || rh > 100) {
+    const tempC = num(inputs.tempC);
+    const rh = num(inputs.humidity);
+    // Humidity floor is 1% as the field, error text and guide all state (depth18C).
+    if (!Number.isFinite(tempC) || !Number.isFinite(rh) || tempC < -40 || tempC > 60 || rh < 1 || rh > 100) {
       return {
         ok: false,
         error: {

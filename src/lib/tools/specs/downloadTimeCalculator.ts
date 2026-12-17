@@ -5,11 +5,25 @@
 // 1 GB = 1,024 MB here.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 function fmtTime(totalSeconds: number): string {
+  // Sub-second downloads must not headline as "0 sec" (depth18C).
+  if (totalSeconds < 1) return `${fmt(totalSeconds)} sec`;
   const s = Math.round(totalSeconds);
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
@@ -67,8 +81,8 @@ export const downloadTimeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { size: 500, sizeUnit: 'MB', speed: 10 }, headline: '6 min 40 sec' },
   compute: (inputs) => {
-    const size = Number(inputs.size);
-    const speed = Number(inputs.speed);
+    const size = num(inputs.size);
+    const speed = num(inputs.speed);
     const sizeUnit = String(inputs.sizeUnit ?? 'MB');
     if (!Number.isFinite(size) || !Number.isFinite(speed) || (sizeUnit !== 'MB' && sizeUnit !== 'GB')) {
       return {
@@ -83,22 +97,32 @@ export const downloadTimeCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'ফাইলের আকার ০-এর বেশি হতে হবে।',
-          en: 'The file size must be greater than 0.',
+          bn: 'ফাইলের আকার ০-এর বেশি ও ১০,০০,০০০-এর মধ্যে হতে হবে।',
+          en: 'The file size must be greater than 0 and at most 1,000,000.',
         },
       };
     }
-    if (speed < 0.01 || speed > 1000000) {
+    // Any positive speed is real (even below 0.01 Mbps); only the cap stays (depth18C).
+    if (speed <= 0 || speed > 1000000) {
       return {
         ok: false,
         error: {
-          bn: 'ডাউনলোড গতি ০-এর বেশি হতে হবে — গতি ০ হলে ডাউনলোড শেষ হবে না।',
-          en: 'The download speed must be greater than 0 — at 0 speed the download never finishes.',
+          bn: 'ডাউনলোড গতি ০-এর বেশি ও ১০,০০,০০০ Mbps-এর মধ্যে হতে হবে — গতি ০ হলে ডাউনলোড শেষ হবে না।',
+          en: 'The download speed must be greater than 0 and at most 1,000,000 Mbps — at 0 speed the download never finishes.',
         },
       };
     }
     const sizeMB = sizeUnit === 'GB' ? size * 1024 : size;
     const seconds = (sizeMB * 8) / speed;
+    if (!Number.isFinite(seconds)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'গতির তুলনায় ফাইলটি অনেক বড় — ছোট ফাইল বা বেশি গতি বসান।',
+          en: 'The file is too large for that speed — enter a smaller file or a higher speed.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: fmtTime(seconds),

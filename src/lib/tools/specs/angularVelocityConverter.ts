@@ -4,7 +4,19 @@
 // revolutions per second. 1 rpm = 2π/60 rad/s = 6 deg/s = 1/60 rev/s.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth18C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -66,9 +78,12 @@ export const angularVelocityConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 60, from: 'rpm', to: 'rad/s' }, headline: '6.28 rad/s' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = UNITS[String(inputs.from ?? 'rpm')];
-    const to = UNITS[String(inputs.to ?? 'rad/s')];
+    const value = num(inputs.value);
+    // Own keys only: 'toString'/'constructor' must not resolve via the prototype chain.
+    const fromKey = String(inputs.from ?? 'rpm');
+    const toKey = String(inputs.to ?? 'rad/s');
+    const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
+    const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {
       return {
         ok: false,
@@ -79,7 +94,8 @@ export const angularVelocityConverterSpec: GeneratedToolSpec = {
       };
     }
     const result = (value * from.factor) / to.factor;
-    if (!Number.isFinite(result)) {
+    const inRpm = (value * from.factor) / UNITS.rpm.factor;
+    if (!Number.isFinite(result) || !Number.isFinite(inRpm)) {
       return {
         ok: false,
         error: {
@@ -95,7 +111,7 @@ export const angularVelocityConverterSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'আগের মান', en: 'From value' }, value: `${fmt(value)} ${from.symbol}` },
         { label: { bn: 'নতুন মান', en: 'To value' }, value: `${fmt(result)} ${to.symbol}` },
-        { label: { bn: 'আরপিএমে', en: 'In rpm' }, value: `${fmt((value * from.factor) / UNITS.rpm.factor)} rpm` },
+        { label: { bn: 'আরপিএমে', en: 'In rpm' }, value: `${fmt(inRpm)} rpm` },
       ],
       copyText: `${fmt(value)} ${from.symbol} = ${fmt(result)} ${to.symbol}`,
     };
