@@ -1,7 +1,7 @@
 // CGPA Target Planner — unit tests.
 // Every expected value below is hand-computed; see the comments.
 import { describe, it, expect } from 'vitest';
-import { CGPA_MAX, planCgpaTarget } from '../../tools/cgpaTarget';
+import { CGPA_MAX, planCgpaTarget, planPerSemester } from '../../tools/cgpaTarget';
 
 describe('planCgpaTarget — worked example from the spec', () => {
   it('current 3.20 over 60 credits, target 3.50 over 120 total -> needed 3.80', () => {
@@ -76,5 +76,39 @@ describe('planCgpaTarget validation', () => {
     expect(() => planCgpaTarget({ ...base, completedCredits: 0 })).toThrow(/completedCredits/);
     expect(() => planCgpaTarget({ ...base, totalCredits: 60 })).toThrow(/totalCredits/);
     expect(() => planCgpaTarget({ ...base, totalCredits: 40 })).toThrow(/totalCredits/);
+  });
+});
+
+describe('depth3: secured boundary + per-semester plan', () => {
+  it('needed GPA exactly 0 is already secured (0 in remaining credits holds target)', () => {
+    // Needed = (1.50 x 120 - 3.00 x 60) / 60 = (180 - 180) / 60 = 0.
+    const r = planCgpaTarget({ currentCgpa: 3.0, completedCredits: 60, targetCgpa: 1.5, totalCredits: 120 });
+    expect(r.neededGpa).toBe(0);
+    expect(r.status).toBe('secured');
+  });
+
+  it('needed GPA exactly 4.00 is possible, just above is impossible', () => {
+    // (3.50x120 - 3.00x60)/60 = (420-180)/60 = 4.00 exactly.
+    const exact = planCgpaTarget({ currentCgpa: 3.0, completedCredits: 60, targetCgpa: 3.5, totalCredits: 120 });
+    expect(exact.neededGpa).toBe(4);
+    expect(exact.status).toBe('possible');
+    const over = planCgpaTarget({ currentCgpa: 3.0, completedCredits: 60, targetCgpa: 3.51, totalCredits: 120 });
+    expect(over.status).toBe('impossible');
+  });
+});
+
+describe('planPerSemester', () => {
+  it('splits 60 remaining credits over 4 semesters at 3.80', () => {
+    const r = planCgpaTarget({ currentCgpa: 3.2, completedCredits: 60, targetCgpa: 3.5, totalCredits: 120 });
+    const rows = planPerSemester(r, 4);
+    expect(rows).toHaveLength(4);
+    expect(rows[0]).toEqual({ semester: 1, credits: 15, gpa: 3.8, points: 57 });
+    expect(rows.reduce((sum, row) => sum + row.points, 0)).toBe(228);
+  });
+  it('rejects non-whole or out-of-range semester counts', () => {
+    const r = planCgpaTarget({ currentCgpa: 3.2, completedCredits: 60, targetCgpa: 3.5, totalCredits: 120 });
+    expect(() => planPerSemester(r, 0)).toThrow(/semesters/);
+    expect(() => planPerSemester(r, 2.5)).toThrow(/semesters/);
+    expect(() => planPerSemester(r, 21)).toThrow(/semesters/);
   });
 });

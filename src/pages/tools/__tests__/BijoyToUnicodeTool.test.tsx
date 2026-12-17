@@ -78,3 +78,16 @@ describe('BijoyToUnicodeTool rendered HTML', () => {
     expect(html).toContain('disabled');
   });
 });
+
+describe('depth3 Bijoy depth controls', () => {
+  it('renders swap, .txt load/download, digit toggle, counts and honest mixed-text note', async () => {
+    const html = await renderTool();
+    expect(html).toContain('দিক বদলে ফল ইনপুটে নিন');
+    expect(html).toContain('.txt ফাইল থেকে লেখা নিন');
+    expect(html).toContain('ফল .txt ডাউনলোড করুন');
+    expect(html).toContain('সংখ্যাও বাংলা সংখ্যায় বদলান');
+    expect(html).toContain('অক্ষর');
+    expect(html).toContain('ইংরেজি শব্দও বদলে যাবে');
+    expect(html).not.toContain('সব কাজ ব্রাউজারেই হয়');
+  });
+});
