@@ -1,6 +1,6 @@
 // Eduvelto — JSON to CSV tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: jsonToCsv() + csvToJson() in src/lib/tools/docConverters.ts. 100% in-browser; nothing is uploaded.
+// Engine: jsonToCsv() + csvToJson() in src/lib/tools/docConverters.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -27,22 +27,52 @@ function downloadText(filename: string, text: string, type = 'text/plain'): void
 }
 
 
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+const bnNum = (n: number | string): string => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+
+/** Bangla version of an engine error (the engines throw English). */
+function errorBn(message: string): string {
+  const row = /^Row (\d+) has (\d+) fields but the header has (\d+)/.exec(message);
+  if (row) return `${bnNum(row[1])} নম্বর সারিতে ${bnNum(row[2])}টি ক্ষেত্র আছে, কিন্তু হেডারে আছে ${bnNum(row[3])}টি — উদ্ধৃতি ছাড়া কমা আছে কি না দেখুন।`;
+  const lineCol = /\(line (\d+), column (\d+)\)/.exec(message);
+  if (/Could not parse the JSON/.test(message)) {
+    return lineCol
+      ? `JSON পড়া যায়নি — ${bnNum(lineCol[1])} নম্বর লাইন, ${bnNum(lineCol[2])} নম্বর কলামের কাছে ভুল আছে।`
+      : 'JSON পড়া যায়নি — বন্ধনী, কমা ও উদ্ধৃতি চিহ্ন মিলিয়ে দেখুন।';
+  }
+  if (/no columns/.test(message)) return 'JSON অবজেক্টগুলোতে কোনো কী নেই — কলাম বানানোর মতো কিছু নেই।';
+  if (/array is empty/.test(message)) return 'JSON তালিকাটি খালি — বদলানোর মতো কোনো সারি নেই।';
+  if (/Every row must be an object/.test(message)) return 'প্রতিটি সারি অবজেক্ট হতে হবে — একটি সারি অবজেক্ট নয়।';
+  if (/needs an array of objects/.test(message)) return 'JSON থেকে CSV করতে অবজেক্টের তালিকা লাগবে (বা একটি অবজেক্ট, বা {"data": [...]})।';
+  if (/never closed/.test(message)) return 'একটি উদ্ধৃতি চিহ্ন বন্ধ করা হয়নি — ডাবল কোটগুলো মিলিয়ে দেখুন।';
+  if (/repeated column/.test(message)) return 'হেডারে একই কলামের নাম দুবার আছে — একটির নাম বদলে দিন, নইলে তথ্য হারাবে।';
+  if (/header row with a name/.test(message)) return 'প্রথম সারিটি হেডার হতে হবে এবং প্রতিটি কলামের নাম থাকতে হবে।';
+  if (/Only a header row/.test(message)) return 'শুধু হেডার সারি পাওয়া গেছে — অন্তত একটি তথ্যের সারি যোগ করুন।';
+  if (/CSV is empty/.test(message)) return 'আগে CSV লেখা বসান।';
+  return `বদলানো যায়নি: ${message}`;
+}
+
 const SAMPLE_JSON = '[\n  {"name": "Rahim", "marks": 85},\n  {"name": "Karim", "marks": 90},\n  {"name": "Salma", "marks": 78}\n]';
 
 export function JsonToCsvTool() {
   const { t, lang } = useLanguage();
   const [mode, setMode] = useState<'json-csv' | 'csv-json'>('json-csv');
   const [input, setInput] = useState(SAMPLE_JSON);
-  const result = useMemo(() => {
+  const result = useMemo<{ output: string; infoBn: string; infoEn: string } | { errorBn: string; errorEn: string }>(() => {
     try {
       if (mode === 'json-csv') {
         const r = jsonToCsv(input);
-        return { output: r.csv, info: `${r.rowCount} rows, ${r.columns.length} columns (${r.columns.join(', ')})` };
+        return {
+          output: r.csv,
+          infoBn: `${bnNum(r.rowCount)}টি সারি, ${bnNum(r.columns.length)}টি কলাম (${r.columns.join(', ')})`,
+          infoEn: `${r.rowCount} rows, ${r.columns.length} columns (${r.columns.join(', ')})`,
+        };
       }
       const r = csvToJson(input);
-      return { output: r.json, info: `${r.rowCount} rows` };
+      return { output: r.json, infoBn: `${bnNum(r.rowCount)}টি সারি`, infoEn: `${r.rowCount} rows` };
     } catch (e) {
-      return { error: e instanceof Error ? e.message : 'Could not convert' };
+      const message = e instanceof Error ? e.message : 'Could not convert';
+      return { errorBn: errorBn(message), errorEn: message };
     }
   }, [input, mode]);
 
@@ -66,11 +96,11 @@ export function JsonToCsvTool() {
         <ExampleButton onLoad={() => setInput(mode === 'json-csv' ? SAMPLE_JSON : 'name,marks\nRahim,85\nKarim,90')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
-      {'error' in result ? (
-        <p style={errorStyle} role="alert">{result.error}</p>
+      {'errorEn' in result ? (
+        <p style={errorStyle} role="alert">{t({ bn: result.errorBn, en: result.errorEn })}</p>
       ) : (
         <>
-          <p style={noteStyle}>{result.info}</p>
+          <p style={noteStyle}>{t({ bn: result.infoBn, en: result.infoEn })}</p>
           <div style={{ marginTop: 8 }}>
             <label style={labelStyle} htmlFor="j2c-output">{t({ bn: 'ফলাফল', en: 'Result' })}</label>
             <textarea id="j2c-output" style={{ ...inputStyle, minHeight: 160 }} value={result.output} readOnly />
@@ -82,7 +112,7 @@ export function JsonToCsvTool() {
           </ButtonRow>
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'সারি জুড়ে কলামের নাম আলাদা হলে সবগুলো কলাম নেওয়া হয়; যে সারিতে মান নেই সেখানে ঘর ফাঁকা থাকে। ভেতরের অবজেক্ট বা অ্যারে JSON লেখা হিসেবে ঘরে বসে। একক অবজেক্ট বা {"data": [...]} আকারও চলে।', en: 'When rows have different keys, all columns are used; a missing value leaves an empty cell. Nested objects or arrays go into the cell as JSON text. A single object or a {"data": [...]} wrapper also works.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'সারি জুড়ে কলামের নাম আলাদা হলে সবগুলো কলাম নেওয়া হয়; যে সারিতে মান নেই সেখানে ঘর ফাঁকা থাকে। ভেতরের অবজেক্ট বা অ্যারে JSON লেখা হিসেবে ঘরে বসে। একক অবজেক্ট বা {"data": [...]} আকারও চলে। উল্টো দিকে কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা CSV চলবে, ফাঁকা লাইন বাদ যাবে, আর সারির ক্ষেত্রসংখ্যা হেডারের সমান না হলে ভুল দেখানো হবে।', en: 'When rows have different keys, all columns are used; a missing value leaves an empty cell. Nested objects or arrays go into the cell as JSON text. A single object or a {"data": [...]} wrapper also works. In the reverse direction, comma, semicolon and tab CSV all work, blank lines are skipped, and a row whose field count differs from the header is reported as an error.' })}</p>
     </section>
   );
 }

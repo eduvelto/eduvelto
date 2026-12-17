@@ -43,10 +43,10 @@ export function ColorConverterTool() {
   const color = useMemo(() => convertColor(input), [input]);
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="রং কনভার্টার" titleEn="Color Converter" descBn="HEX, RGB, HSL ও CMYK রংয়ের মধ্যে রূপান্তর করুন।" descEn="Convert colours between HEX, RGB, HSL and CMYK." />
+      <ToolHero titleBn="রং কনভার্টার" titleEn="Color Converter" descBn="HEX, RGB, HSL, CMYK ও নাম দেওয়া রংয়ের মধ্যে রূপান্তর করুন।" descEn="Convert colours between HEX, RGB, HSL, CMYK and named colours." />
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 220px' }}>
-          <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl() / cmyk())', en: 'Enter a colour (HEX / rgb() / hsl() / cmyk())' })}</label>
+          <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl() / cmyk() / নাম)', en: 'Enter a colour (HEX / rgb() / hsl() / cmyk() / name)' })}</label>
           <input id="cc-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="#12766e" />
         </div>
         <div>
@@ -65,6 +65,7 @@ export function ColorConverterTool() {
               { label: 'RGB', value: rgbString(color.rgb) },
               { label: 'HSL', value: hslString(color.hsl) },
               { label: 'CMYK', value: cmykString(color.cmyk) },
+              ...(color.name ? [{ label: t({ bn: 'নাম', en: 'Name' }), value: color.name }] : []),
               ...(color.alpha !== undefined
                 ? [{ label: 'RGBA', value: `rgba(${color.rgb.r}, ${color.rgb.g}, ${color.rgb.b}, ${color.alpha})` }]
                 : []),
@@ -78,13 +79,13 @@ export function ColorConverterTool() {
           </div>
         </>
       ) : (
-        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%) বা cmyk(85%, 0%, 7%, 54%)। RGB-র মান ০–২৫৫ ও শতকরা মান ০–১০০ হতে হবে।', en: 'Could not read that colour. Examples: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%) or cmyk(85%, 0%, 7%, 54%). RGB values must be 0–255 and percentages 0–100.' })}</div>
+        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%), cmyk(85%, 0%, 7%, 54%) বা red, teal, rebeccapurple-এর মতো রংয়ের নাম। RGB-র মান ০–২৫৫ ও শতকরা মান ০–১০০ হতে হবে।', en: 'Could not read that colour. Examples: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%), cmyk(85%, 0%, 7%, 54%) or a colour name like red, teal or rebeccapurple. RGB values must be 0–255 and percentages 0–100.' })}</div>
       )}
       <ButtonRow>
         <ExampleButton onLoad={() => setInput('#f59e0b')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'rgb(255 0 0), rgba(255, 0, 0, 0.5), #ff000080-এর মতো স্বচ্ছতাসহ রং এবং বাংলা সংখ্যাও চলবে। স্বচ্ছতা থাকলে RGBA মান আলাদা করে দেখানো হয়।', en: 'Modern forms like rgb(255 0 0), rgba(255, 0, 0, 0.5) and #ff000080 work too, as do Bangla digits. When transparency is present, the RGBA value is shown separately.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'rgb(255 0 0), rgba(255, 0, 0, 0.5), #ff000080-এর মতো স্বচ্ছতাসহ রং, red/teal/rebeccapurple-এর মতো নাম (transparent-ও) এবং বাংলা সংখ্যাও চলবে। রংটির ঠিক নাম থাকলে নামটিও দেখানো হয়; স্বচ্ছতা থাকলে RGBA মান আলাদা করে দেখানো হয়।', en: 'Modern forms like rgb(255 0 0), rgba(255, 0, 0, 0.5) and #ff000080 work too, as do names like red, teal and rebeccapurple (and transparent) and Bangla digits. When the colour has an exact name it is shown too; when transparency is present, the RGBA value is shown separately.' })}</p>
     </section>
   );
 }
