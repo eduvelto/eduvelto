@@ -19,8 +19,7 @@
  *
  * The WASM module is loaded with a dynamic `import()` INSIDE the
  * functions only (never a static import), so it is lazy-loaded when
- * the user protects a file. All processing is 100% in the browser:
- * the file never leaves the device.
+ * the user protects a file.
  *
  * Pure functions (apart from the lazy library load): no network, no
  * storage. The Emscripten virtual filesystem is used only inside one
@@ -152,6 +151,18 @@ export async function protectPdf(
 ): Promise<Blob> {
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('protectPdf needs a non-empty PDF file');
+  }
+  // The size limit was exported and shown in the UI but never
+  // enforced here, and a non-PDF only failed inside qpdf with a
+  // generic message (depth8).
+  if (pdf.size > PDF_PROTECT_MAX_MB * 1024 * 1024) {
+    throw new Error(`This PDF is larger than ${PDF_PROTECT_MAX_MB} MB — choose a smaller file`);
+  }
+  const header = new TextDecoder('latin1').decode(
+    new Uint8Array(await pdf.slice(0, 5).arrayBuffer()),
+  );
+  if (header !== '%PDF-') {
+    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
   validateProtectOptions(userPassword, ownerPassword);
   const owner = ownerPassword.length > 0 ? ownerPassword : userPassword;

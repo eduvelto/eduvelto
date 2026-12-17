@@ -2,7 +2,7 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/pdfToPpt.ts (pdf.js extraction + OOXML .pptx
-// written with JSZip, both lazy). The PDF never leaves the device.
+// written with JSZip, both lazy).
 // Honest limits in the UI: one editable text slide per page (first
 // line = title, rest = bullets); images, charts, colours and the
 // original layout are not carried over; scanned PDFs are refused
@@ -22,9 +22,10 @@ import { baseNameOf, isPdfFile } from '../../lib/tools/pdfToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, isOverLimit,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
 type ErrorKind = 'not-pdf' | 'too-big' | 'too-many-pages' | 'password' | 'unreadable' | 'no-text' | 'failed';
 
@@ -37,6 +38,7 @@ export function PdfToPptTool() {
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<ErrorKind | null>(null);
   const [result, setResult] = useState<{ blob: Blob; name: string } | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   async function handleFile(next: File | null): Promise<void> {
     setError(null);
@@ -44,10 +46,11 @@ export function PdfToPptTool() {
     setSlides([]);
     setResult(null);
     setProgress('');
-    if (!next) { setFile(null); return; }
+    if (!next) { setFile(null); setOutputName(''); return; }
     if (!isPdfFile(next, next.name)) { setFile(null); setError('not-pdf'); return; }
     if (isOverLimit(next, PDF_TO_PPT_MAX_MB)) { setFile(null); setError('too-big'); return; }
     setFile(next);
+    setOutputName(pptxFileName(baseNameOf(next.name)));
     setBusy(true);
     try {
       const rows = await extractPdfRows(next, {
@@ -98,10 +101,19 @@ export function PdfToPptTool() {
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
       </div>
       <AdSlot placement="in-content" />
-      <div>
-        <label style={labelStyle} htmlFor="pdf-ppt-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-ppt-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-ppt-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={extracted?.pageCount ?? null}
+        maxMb={PDF_TO_PPT_MAX_MB}
+        onFile={(f) => void handleFile(f)}
+        onClear={() => void handleFile(null)}
+      />
+      {file ? (
+        <PdfOutputNameField id="pdf-ppt-output-name" value={outputName} onChange={setOutputName} />
+      ) : null}
       <p style={noteStyle}>
         {t({
           bn: 'সতর্কতা: শুধু লেখাই স্লাইডে যাবে — প্রতিটি শব্দ সম্পাদনা করা যাবে, কিন্তু ছবি, চার্ট, রং ও আসল সাজানো আসবে না। ঘন পাতা ঘন স্লাইড হবে (লেখা ছোট হয়ে যাবে)। স্ক্যান করা পিডিএফে লেখা থাকে না, তাই সেটি থেকে স্লাইড বানানো যায় না।',
@@ -157,11 +169,12 @@ export function PdfToPptTool() {
           <p style={headlineLabelStyle}>{t({ bn: 'PowerPoint ফাইল তৈরি হয়েছে', en: 'PowerPoint file created' })}</p>
           <p style={headlineStyle}>.pptx</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'ফাইলের নাম', en: 'File name' })} value={result.name} />
-            <Tile label={t({ bn: 'ফাইলের আকার', en: 'File size' })} value={fmtBytes(result.blob.size)} />
+            <Tile label={t({ bn: 'ফাইলের নাম', en: 'File name' })} value={pptxFileName(outputName.replace(/\.pptx$/i, ''))} />
+            <Tile label={t({ bn: 'আগের আকার', en: 'Original size' })} value={file ? fmtBytes(file.size) : '—'} />
+            <Tile label={t({ bn: 'নতুন আকার', en: 'New size' })} value={fmtBytes(result.blob.size)} />
           </div>
           <div style={{ marginTop: 14 }}>
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pptxFileName(outputName.replace(/\.pptx$/i, '')), result.blob)} />
           </div>
         </div>
       ) : null}

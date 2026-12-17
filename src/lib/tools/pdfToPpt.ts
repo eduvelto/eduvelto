@@ -2,7 +2,7 @@
  * PDF to PPT — pure logic (S12, 12 Dec 2026).
  *
  * Converts a PDF's text layer into a real, editable .pptx
- * presentation, 100% in the browser. One slide per PDF page: the
+ * presentation. One slide per PDF page: the
  * page's first line becomes the slide title, the remaining lines
  * become bullet text (table rows keep their cells separated by " | ").
  * Every word is a real PowerPoint text box the user can edit — this
@@ -45,7 +45,13 @@ export interface ConvertedPpt {
 
 /** "report.pdf" -> "report.pptx". */
 export function pptxFileName(baseName: string): string {
-  const safe = baseName.replace(/[\\/:*?"<>|]/g, '_').trim() || 'presentation';
+  const safe =
+    baseName
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim()
+      .replace(/[. ]+$/, '')
+      .slice(0, 100)
+      .replace(/[. ]+$/, '') || 'presentation';
   return `${safe}.pptx`;
 }
 

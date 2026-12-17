@@ -2,7 +2,7 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: unlockPdf() in src/lib/tools/pdfUnlocker.ts (qpdf-wasm
 // --decrypt, verified 6 Dec 2026 for AES-256 / AES-128 / RC4-40 /
-// permissions-only). 100% in-browser; nothing is uploaded.
+// permissions-only).
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -11,7 +11,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import { unlockPdf } from '../../lib/tools/pdfUnlocker';
 import { protectPdf } from '../../lib/tools/pdfPasswordProtector';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -119,18 +120,19 @@ export function PdfUnlockerTool() {
       const result = await unlockPdf(file, password);
       setProgress('');
       setResultBlob(result.blob);
+      const sizeNote = t({ bn: ` আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(result.blob.size)}।`, en: ` Size: ${formatFileSize(file.size)} to ${formatFileSize(result.blob.size)}.` });
       if (!result.wasEncrypted) {
-        setDone(t({ bn: `এই ফাইলে কোনো লক ছিল না — ${result.pageCount} পাতার ফাইলটি যেমন ছিল তেমনই আছে।`, en: `This file had no lock — the ${result.pageCount}-page file is unchanged.` }));
+        setDone(t({ bn: `এই ফাইলে কোনো লক ছিল না — ${result.pageCount} পাতার ফাইলটি যেমন ছিল তেমনই আছে।`, en: `This file had no lock — the ${result.pageCount}-page file is unchanged.` }) + sizeNote);
         return;
       }
       setDone(
-        result.hadOpenPassword
+        (result.hadOpenPassword
           ? t({ bn: `লক খোলা হয়েছে — ${result.pageCount} পাতার ফাইলটি আর পাসওয়ার্ড চাইবে না। পাতা, বুকমার্ক, লিংক ও ফর্ম — সব আগের মতোই আছে।`, en: `Unlocked — the ${result.pageCount}-page file will no longer ask for a password. Pages, bookmarks, links and forms are all as they were.` })
-          : t({ bn: `ছাপা ও কপির বাধা তুলে দেওয়া হয়েছে — ${result.pageCount} পাতার ফাইলটি এখন ছাপা ও কপি করা যাবে।`, en: `The printing and copying limits are lifted — the ${result.pageCount}-page file can now be printed and copied.` }),
-      );
+          : t({ bn: `ছাপা ও কপির বাধা তুলে দেওয়া হয়েছে — ${result.pageCount} পাতার ফাইলটি এখন ছাপা ও কপি করা যাবে।`, en: `The printing and copying limits are lifted — the ${result.pageCount}-page file can now be printed and copied.` })) + sizeNote);
+
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'ফাইলটি আনলক করা যায়নি — পাসওয়ার্ড দেখে আবার চেষ্টা করুন।', en: 'Could not unlock the file — check the password and try again.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -184,7 +186,7 @@ export function PdfUnlockerTool() {
               type="password"
               autoComplete="off"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => { setPassword(e.target.value); clearResults(); }}
               placeholder={t({ bn: 'ফাইল খুলতে যে পাসওয়ার্ড লাগে', en: 'The password needed to open the file' })}
             />
             <p style={noteStyle}>

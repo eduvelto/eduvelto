@@ -17,8 +17,7 @@
 // page's CropBox (what the reader shows), not the MediaBox.
 //
 // Engine: pdf-lib (dynamic import) + pdf.js render via the shared
-// pdfRender.ts helper (auto-detect only). 100% in-browser; nothing
-// is uploaded.
+// pdfRender.ts helper (auto-detect only).
 
 import { mmToPt, displayedSize } from './pdfPrintLayout';
 import { openPdfForRender, renderPdfPages, type ImageDataLike } from './pdfRender';
@@ -84,7 +83,14 @@ export function inkBoundingBox(
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      if (data[i] < darkBelow || data[i + 1] < darkBelow || data[i + 2] < darkBelow) {
+      // A fully transparent pixel reads (0,0,0,0) — black by the
+      // channel test alone. Pages rendered without a white
+      // background would then look like solid ink and auto-crop
+      // would silently keep the whole page (depth8).
+      if (
+        data[i + 3] > 0 &&
+        (data[i] < darkBelow || data[i + 1] < darkBelow || data[i + 2] < darkBelow)
+      ) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -157,6 +163,9 @@ export async function detectContentRect(
   paddingPt = 10,
   deps?: PdfDomDeps,
 ): Promise<{ rect: VisualRect | null; displayWidth: number; displayHeight: number }> {
+  if (!Number.isFinite(paddingPt) || paddingPt < 0 || paddingPt > 72) {
+    throw new Error(`Auto-detect padding must be between 0 and 72 pt, got ${paddingPt}`);
+  }
   const usedDeps = deps ?? defaultPdfDomDeps();
   const { doc } = await openPdfForRender(pdf);
   if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > doc.numPages) {
@@ -333,7 +342,12 @@ export async function cropPdf(pdf: Blob, options: CropOptions): Promise<CropResu
       const top = Math.min(box.y + box.height, crop.y + crop.height);
       if (right > x && top > y) {
         page.setCropBox(x, y, right - x, top - y);
-        croppedPages.push(pageNo);
+        // Count only pages whose frame actually shrank — zero
+        // margins used to report every page as "cropped" while
+        // changing nothing (depth8).
+        if (right - x < box.width - 0.5 || top - y < box.height - 0.5) {
+          croppedPages.push(pageNo);
+        }
       }
     }
     output.addPage(page);

@@ -5,7 +5,6 @@
 // The crop changes only the visible frame — trimmed content is
 // HIDDEN, not deleted, so the crop can be undone and the file does
 // not shrink (the UI says so; this is not a privacy control).
-// 100% in-browser; nothing is uploaded.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -21,7 +20,9 @@ import {
   type CropUnit,
   type VisualRect,
 } from '../../lib/tools/pdfCropper';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -107,10 +108,14 @@ export function PdfCropperTool() {
   const [pageCount, setPageCount] = useState(0);
   const [mode, setMode] = useState<CropMode>('auto');
   const [unit, setUnit] = useState<CropUnit>('mm');
-  const [top, setTop] = useState(10);
-  const [right, setRight] = useState(10);
-  const [bottom, setBottom] = useState(10);
-  const [left, setLeft] = useState(10);
+  const [topText, setTopText] = useState('10');
+  const [rightText, setRightText] = useState('10');
+  const [bottomText, setBottomText] = useState('10');
+  const [leftText, setLeftText] = useState('10');
+  const top = parseLocalizedNumber(topText) ?? Number.NaN;
+  const right = parseLocalizedNumber(rightText) ?? Number.NaN;
+  const bottom = parseLocalizedNumber(bottomText) ?? Number.NaN;
+  const left = parseLocalizedNumber(leftText) ?? Number.NaN;
   const [pagesText, setPagesText] = useState('');
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
@@ -182,7 +187,7 @@ export function PdfCropperTool() {
           let firstPage = 1;
           if (pagesText.trim() !== '') {
             const first = pagesText.split(/[,-]/)[0].trim();
-            const n = Number(first);
+            const n = parseLocalizedNumber(first) ?? Number.NaN;
             if (Number.isInteger(n) && n >= 1 && n <= pageCount) firstPage = n;
           }
           const rendered = await renderPagePreview(file, firstPage, 1);
@@ -218,6 +223,10 @@ export function PdfCropperTool() {
   async function handleCrop(): Promise<void> {
     if (!file) return;
     clearResults();
+    if (mode !== 'auto' && [top, right, bottom, left].some((v) => !Number.isFinite(v) || v < 0)) {
+      setError(t({ bn: 'কাটার পরিমাণ ০ বা তার বেশি লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write each crop amount as 0 or more (Bangla digits work too).' }));
+      return;
+    }
     setBusy(true);
     try {
       const result = await cropPdf(file, {
@@ -242,13 +251,17 @@ export function PdfCropperTool() {
       const cropped = result.croppedPages.length;
       setDone(
         t({
-          bn: `${cropped} পাতা ক্রপ হয়েছে — ${result.pageCount} পাতার মধ্যে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `${cropped} of ${result.pageCount} page(s) cropped. Download it free below.`,
+          bn: cropped === 0
+            ? `কোনো পাতার ফ্রেম বদলায়নি — পরিমাণ বাড়িয়ে আবার চেষ্টা করুন। আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(result.blob.size)}।`
+            : `${cropped} পাতা ক্রপ হয়েছে — ${result.pageCount} পাতার মধ্যে। আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(result.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: cropped === 0
+            ? `No page frame changed — increase the amounts and try again. Size: ${formatFileSize(file.size)} to ${formatFileSize(result.blob.size)}.`
+            : `${cropped} of ${result.pageCount} page(s) cropped. Size: ${formatFileSize(file.size)} to ${formatFileSize(result.blob.size)}. Download it free below.`,
         }),
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'ক্রপ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not crop — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -326,7 +339,7 @@ export function PdfCropperTool() {
                     name="crop-mode"
                     value={key}
                     checked={mode === key}
-                    onChange={() => setMode(key)}
+                    onChange={() => { setMode(key); clearResults(); }}
                     style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                   />
                   <span>{t(MODE_LABELS[key])}</span>
@@ -342,7 +355,7 @@ export function PdfCropperTool() {
                   id="crop-unit"
                   style={inputStyle}
                   value={unit}
-                  onChange={(e) => setUnit(e.target.value as CropUnit)}
+                  onChange={(e) => { setUnit(e.target.value as CropUnit); clearResults(); }}
                 >
                   {(Object.keys(UNIT_LABELS) as CropUnit[]).map((key) => (
                     <option key={key} value={key}>
@@ -355,25 +368,25 @@ export function PdfCropperTool() {
                     <label style={optionLabelStyle} htmlFor="crop-top">
                       {t({ bn: 'উপর', en: 'Top' })}
                     </label>
-                    <input id="crop-top" style={inputStyle} type="number" min={0} step="any" value={top} onChange={(e) => setTop(Number(e.target.value))} />
+                    <input id="crop-top" style={inputStyle} type="text" inputMode="decimal" value={topText} onChange={(e) => { setTopText(e.target.value); clearResults(); }} />
                   </div>
                   <div>
                     <label style={optionLabelStyle} htmlFor="crop-right">
                       {t({ bn: 'ডান', en: 'Right' })}
                     </label>
-                    <input id="crop-right" style={inputStyle} type="number" min={0} step="any" value={right} onChange={(e) => setRight(Number(e.target.value))} />
+                    <input id="crop-right" style={inputStyle} type="text" inputMode="decimal" value={rightText} onChange={(e) => { setRightText(e.target.value); clearResults(); }} />
                   </div>
                   <div>
                     <label style={optionLabelStyle} htmlFor="crop-bottom">
                       {t({ bn: 'নিচ', en: 'Bottom' })}
                     </label>
-                    <input id="crop-bottom" style={inputStyle} type="number" min={0} step="any" value={bottom} onChange={(e) => setBottom(Number(e.target.value))} />
+                    <input id="crop-bottom" style={inputStyle} type="text" inputMode="decimal" value={bottomText} onChange={(e) => { setBottomText(e.target.value); clearResults(); }} />
                   </div>
                   <div>
                     <label style={optionLabelStyle} htmlFor="crop-left">
                       {t({ bn: 'বাম', en: 'Left' })}
                     </label>
-                    <input id="crop-left" style={inputStyle} type="number" min={0} step="any" value={left} onChange={(e) => setLeft(Number(e.target.value))} />
+                    <input id="crop-left" style={inputStyle} type="text" inputMode="decimal" value={leftText} onChange={(e) => { setLeftText(e.target.value); clearResults(); }} />
                   </div>
                 </div>
                 <p style={noteStyle}>
@@ -397,7 +410,7 @@ export function PdfCropperTool() {
               inputMode="text"
               placeholder="1, 3-5"
               value={pagesText}
-              onChange={(e) => setPagesText(e.target.value)}
+              onChange={(e) => { setPagesText(e.target.value); clearResults(); }}
             />
           </>
         }

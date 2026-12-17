@@ -1,8 +1,7 @@
 /**
  * PDF to Excel — pure logic (S12, 12 Dec 2026).
  *
- * Converts a PDF's text layer into a real .xlsx workbook, 100% in the
- * browser. The file never leaves the device; no server, no API.
+ * Converts a PDF's text layer into a real .xlsx workbook.
  *
  * Pipeline: pdf.js (same lazy pattern as pdfToWord.ts, incl. the
  * standardFontDataUrl fix — without it standard-14-font PDFs extract
@@ -127,13 +126,29 @@ export function itemsToRows(items: PositionedItem[]): string[][] {
 
 /**
  * A cell that is plainly a number becomes a real Excel number so
- * sums/sorting work: "1,250" → 1250, "85.5" → 85.5, "-3" → -3.
- * Percentages, dates, phone-like strings with leading zeros and
- * anything with letters stay text (converting those would lose data).
+ * sums/sorting work: "1,250" → 1250, "85.5" → 85.5, "-3" → -3,
+ * Bangla digits "১২৫০" → 1250, lakh grouping "1,25,000" → 125000.
+ * Percentages, dates, phone-like strings with leading zeros,
+ * over-long digit strings (>15 significant digits, which a double
+ * cannot hold exactly) and anything with letters stay text
+ * (converting those would lose data).
  */
 export function cellValue(cell: string): string | number {
-  const text = cell.trim();
-  if (/^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$/.test(text)) {
+  // Bangla digits (১২৫০, ৪২.৫) are numbers too — a Bangla result sheet
+  // must sum in Excel exactly like an English one (depth8).
+  const text = cell
+    .trim()
+    .replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  // Western grouping (1,250,000) and lakh grouping (12,50,000) both
+  // occur in Bangladeshi documents; either is a plain number.
+  if (
+    /^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d{0,2}(,\d{2})*,\d{3}|[1-9]\d*)(\.\d+)?$/.test(text)
+  ) {
+    const digits = text.replace(/[-,.]/g, '').replace(/^0+(?=\d)/, '');
+    // More than 15 significant digits cannot survive a JS/Excel
+    // double exactly (12345678901234567890 would silently change) —
+    // keep those as text instead of corrupting the value.
+    if (digits.length > 15) return cell;
     const n = Number(text.replace(/,/g, ''));
     if (Number.isFinite(n)) return n;
   }
@@ -142,7 +157,13 @@ export function cellValue(cell: string): string | number {
 
 /** "report.pdf" -> "report.xlsx" (same safe-name rules as Word tool). */
 export function xlsxFileName(baseName: string): string {
-  const safe = baseName.replace(/[\\/:*?"<>|]/g, '_').trim() || 'document';
+  const safe =
+    baseName
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim()
+      .replace(/[. ]+$/, '')
+      .slice(0, 100)
+      .replace(/[. ]+$/, '') || 'document';
   return `${safe}.xlsx`;
 }
 

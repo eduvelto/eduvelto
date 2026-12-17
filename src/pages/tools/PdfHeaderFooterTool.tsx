@@ -6,7 +6,6 @@
 // {total} page count, {date} today's date, {file} file name.
 // Footer defaults to "Page {page} of {total}". {page} is the file
 // position (page 2 shows 2 even when the cover is skipped).
-// 100% in-browser; nothing is uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -18,7 +17,9 @@ import {
   type HeaderFooterColor,
   type StampPosition,
 } from '../../lib/tools/pdfHeaderFooter';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { latinSafeText } from '../../lib/tools/pdfPageOps';
 import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 
@@ -97,7 +98,7 @@ export function PdfHeaderFooterTool() {
   const [footerText, setFooterText] = useState('Page {page} of {total}');
   const [headerPosition, setHeaderPosition] = useState<StampPosition>('top-center');
   const [footerPosition, setFooterPosition] = useState<StampPosition>('bottom-center');
-  const [fontSize, setFontSize] = useState(12);
+  const [fontSizeText, setFontSizeText] = useState('12');
   const [color, setColor] = useState<HeaderFooterColor>('black');
   const [skipFirst, setSkipFirst] = useState(false);
   const [pagesText, setPagesText] = useState('');
@@ -156,6 +157,11 @@ export function PdfHeaderFooterTool() {
     clearResults();
     setBusy(true);
     try {
+      const fontSize = parseLocalizedNumber(fontSizeText);
+      if (fontSize === null || fontSize < 6 || fontSize > 24) {
+        setError(t({ bn: 'অক্ষরের আকার ৬ থেকে ২৪ পয়েন্টের মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write a text size between 6 and 24 pt (Bangla digits work too).' }));
+        return;
+      }
       const pages =
         pagesText.trim() !== '' ? parsePageSelection(pagesText, pageCount) : undefined;
       const result = await stampPdfHeaderFooter(file, {
@@ -172,8 +178,8 @@ export function PdfHeaderFooterTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.stampedPages.length} পাতায় হেডার/ফুটার বসানো হয়েছে — ${result.pageCount} পাতার মধ্যে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `Header/footer stamped on ${result.stampedPages.length} of ${result.pageCount} page(s). Download it free below.`,
+          bn: `${result.stampedPages.length} পাতায় হেডার/ফুটার বসানো হয়েছে — ${result.pageCount} পাতার মধ্যে। আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(result.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `Header/footer stamped on ${result.stampedPages.length} of ${result.pageCount} page(s). Size: ${formatFileSize(file.size)} to ${formatFileSize(result.blob.size)}. Download it free below.`,
         }),
       );
       if (result.hadNonLatin) {
@@ -182,7 +188,7 @@ export function PdfHeaderFooterTool() {
         );
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'হেডার/ফুটার বসানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not stamp the header/footer — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -236,7 +242,7 @@ export function PdfHeaderFooterTool() {
               type="text"
               placeholder="My Report"
               value={headerText}
-              onChange={(e) => setHeaderText(e.target.value)}
+              onChange={(e) => { setHeaderText(e.target.value); clearResults(); }}
             />
             {headerHasNonLatin ? (
               <p style={warningStyle}>{t({ bn: 'সতর্কতা: বাংলা বা অন্য ভাষার অক্ষর ছাপায় ? হয়ে যাবে — ছাপার অক্ষর শুধু ল্যাটিন অক্ষর লিখতে পারে।', en: 'Note: non-Latin letters will print as ? — the stamp font can only write Latin letters.' })}</p>
@@ -248,7 +254,7 @@ export function PdfHeaderFooterTool() {
               id="hf-header-pos"
               style={inputStyle}
               value={headerPosition}
-              onChange={(e) => setHeaderPosition(e.target.value as StampPosition)}
+              onChange={(e) => { setHeaderPosition(e.target.value as StampPosition); clearResults(); }}
             >
               {(['top-left', 'top-center', 'top-right'] as StampPosition[]).map((key) => (
                 <option key={key} value={key}>{t(POSITION_LABELS[key])}</option>
@@ -262,7 +268,7 @@ export function PdfHeaderFooterTool() {
               style={inputStyle}
               type="text"
               value={footerText}
-              onChange={(e) => setFooterText(e.target.value)}
+              onChange={(e) => { setFooterText(e.target.value); clearResults(); }}
             />
             {footerHasNonLatin ? (
               <p style={warningStyle}>{t({ bn: 'সতর্কতা: বাংলা বা অন্য ভাষার অক্ষর ছাপায় ? হয়ে যাবে — ছাপার অক্ষর শুধু ল্যাটিন অক্ষর লিখতে পারে।', en: 'Note: non-Latin letters will print as ? — the stamp font can only write Latin letters.' })}</p>
@@ -274,7 +280,7 @@ export function PdfHeaderFooterTool() {
               id="hf-footer-pos"
               style={inputStyle}
               value={footerPosition}
-              onChange={(e) => setFooterPosition(e.target.value as StampPosition)}
+              onChange={(e) => { setFooterPosition(e.target.value as StampPosition); clearResults(); }}
             >
               {(['bottom-left', 'bottom-center', 'bottom-right'] as StampPosition[]).map((key) => (
                 <option key={key} value={key}>{t(POSITION_LABELS[key])}</option>
@@ -286,11 +292,10 @@ export function PdfHeaderFooterTool() {
             <input
               id="hf-size"
               style={inputStyle}
-              type="number"
-              min={6}
-              max={24}
-              value={fontSize}
-              onChange={(e) => setFontSize(Number(e.target.value))}
+              type="text"
+              inputMode="decimal"
+              value={fontSizeText}
+              onChange={(e) => { setFontSizeText(e.target.value); clearResults(); }}
             />
             <label style={optionLabelStyle} htmlFor="hf-color">
               {t({ bn: 'রং', en: 'Colour' })}
@@ -299,7 +304,7 @@ export function PdfHeaderFooterTool() {
               id="hf-color"
               style={inputStyle}
               value={color}
-              onChange={(e) => setColor(e.target.value as HeaderFooterColor)}
+              onChange={(e) => { setColor(e.target.value as HeaderFooterColor); clearResults(); }}
             >
               {(Object.keys(COLOR_LABELS) as HeaderFooterColor[]).map((key) => (
                 <option key={key} value={key}>{t(COLOR_LABELS[key])}</option>
@@ -309,7 +314,7 @@ export function PdfHeaderFooterTool() {
               <input
                 type="checkbox"
                 checked={skipFirst}
-                onChange={(e) => setSkipFirst(e.target.checked)}
+                onChange={(e) => { setSkipFirst(e.target.checked); clearResults(); }}
                 style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
               />
               <span>{t({ bn: 'প্রথম পাতা পরিষ্কার রাখুন (প্রচ্ছদ)', en: 'Leave the first page clean (cover page)' })}</span>
@@ -323,7 +328,7 @@ export function PdfHeaderFooterTool() {
               type="text"
               placeholder="2-10"
               value={pagesText}
-              onChange={(e) => setPagesText(e.target.value)}
+              onChange={(e) => { setPagesText(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>
               {t({

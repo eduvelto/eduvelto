@@ -19,6 +19,8 @@ import {
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
 
 export function PdfPasswordProtectorTool() {
   const { t, lang } = useLanguage();
@@ -31,6 +33,7 @@ export function PdfPasswordProtectorTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  const [outputName, setOutputName] = useState('');
   const [verified, setVerified] = useState<'idle' | 'checking' | 'ok' | 'wrong'>('idle');
   const urlRef = useRef<string | null>(null);
 
@@ -41,16 +44,21 @@ export function PdfPasswordProtectorTool() {
     };
   }, []);
 
-  function handleFile(next: File | null): void {
-    setError(null);
-    setVerified('idle');
+  function clearResult(): void {
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
       urlRef.current = null;
     }
     setResultUrl(null);
+    setVerified('idle');
+  }
+
+  function handleFile(next: File | null): void {
+    setError(null);
+    clearResult();
     if (!next) {
       setFile(null);
+      setOutputName('');
       return;
     }
     if (!isPdfFile(next, next.name)) {
@@ -64,6 +72,7 @@ export function PdfPasswordProtectorTool() {
       return;
     }
     setFile(next);
+    setOutputName(next.name.replace(/\.pdf$/i, '') + '-protected.pdf');
   }
 
   async function handleProtect(): Promise<void> {
@@ -103,7 +112,7 @@ export function PdfPasswordProtectorTool() {
     }
   }
 
-  const protectedName = file ? file.name.replace(/\.pdf$/i, '') + '-protected.pdf' : 'protected.pdf';
+  const protectedName = sanitizePdfFileName(outputName || 'protected.pdf');
 
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="pdf-password-title">
@@ -112,10 +121,18 @@ export function PdfPasswordProtectorTool() {
         <p style={heroDescStyle}>{t({ bn: 'PDF ফাইলে পাসওয়ার্ড বসিয়ে তা পাসওয়ার্ড ছাড়া যাতে না খোলা যায় সেই ব্যবস্থা করুন।', en: 'Add a password to a PDF file so it cannot be opened without it.' })}</p>
         <span style={trustChipStyle}>QPDF • AES-256</span>
       </div>
-      <div>
-        <label style={labelStyle} htmlFor="pdf-protect-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-protect-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-protect-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        maxMb={PDF_PROTECT_MAX_MB}
+        onFile={(f) => handleFile(f)}
+        onClear={() => handleFile(null)}
+      />
+      {file ? (
+        <PdfOutputNameField id="pdf-protect-output-name" value={outputName} onChange={setOutputName} />
+      ) : null}
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="pdf-protect-password">{t({ bn: 'পাসওয়ার্ড (খুলতে লাগবে)', en: 'Password (needed to open)' })}</label>
         <input
@@ -124,7 +141,7 @@ export function PdfPasswordProtectorTool() {
           type="password"
           autoComplete="new-password"
           value={userPassword}
-          onChange={(e) => setUserPassword(e.target.value)}
+          onChange={(e) => { setUserPassword(e.target.value); clearResult(); }}
           placeholder={t({ bn: `কমপক্ষে ${PDF_PROTECT_MIN_PASSWORD} অক্ষর`, en: `At least ${PDF_PROTECT_MIN_PASSWORD} characters` })}
         />
       </div>
@@ -136,7 +153,7 @@ export function PdfPasswordProtectorTool() {
           type="password"
           autoComplete="new-password"
           value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
+          onChange={(e) => { setConfirmPassword(e.target.value); clearResult(); }}
         />
       </div>
       <div style={{ marginTop: 12 }}>
@@ -147,7 +164,7 @@ export function PdfPasswordProtectorTool() {
           type="password"
           autoComplete="new-password"
           value={ownerPassword}
-          onChange={(e) => setOwnerPassword(e.target.value)}
+          onChange={(e) => { setOwnerPassword(e.target.value); clearResult(); }}
         />
       </div>
       <div style={{ marginTop: 14 }}>

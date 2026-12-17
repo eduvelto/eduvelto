@@ -136,6 +136,110 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
   if (/non-empty PDF file is required|needs a non-empty/.test(message)) {
     return pick(lang, 'আগে একটি PDF ফাইল বাছুন।', 'Choose a PDF file first.');
   }
+  // Depth8 PDF slice: unlocker / cropper / grayscale / header-footer
+  // engine messages, which those UIs used to show raw in English.
+  if (/Wrong password/.test(message)) {
+    return pick(
+      lang,
+      'পাসওয়ার্ড ভুল — ফাইলটি আনলক করা যায়নি। পাসওয়ার্ড দেখে আবার চেষ্টা করুন (ফাইলটি বেশি নষ্ট হলেও এমন হতে পারে)।',
+      'Wrong password — the file could not be unlocked. Check the password and try again (or the file may be too damaged to open).',
+    );
+  }
+  if (/needs a password to open/.test(message)) {
+    return pick(
+      lang,
+      'এই PDF খুলতে পাসওয়ার্ড লাগবে — পাসওয়ার্ডের ঘরে তা লিখুন। অজানা পাসওয়ার্ড ফেরত পাওয়া যায় না।',
+      'This PDF needs a password to open — type it in the password field. An unknown password cannot be recovered.',
+    );
+  }
+  const largerThan = message.match(/larger than (\d+) MB/);
+  if (largerThan) {
+    return pick(
+      lang,
+      `ফাইলটি ${largerThan[1]} MB-এর বেশি — ছোট PDF বাছুন।`,
+      `This PDF is larger than ${largerThan[1]} MB — choose a smaller file.`,
+    );
+  }
+  if (/password-protected — remove the password/.test(message)) {
+    return pick(
+      lang,
+      'এই PDF-এ পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।',
+      'This PDF is password-protected — remove the password first.',
+    );
+  }
+  const tooManyPages = message.match(/has (\d+) pages — this tool (?:converts|processes) up to (\d+)/);
+  if (tooManyPages) {
+    return pick(
+      lang,
+      `এই PDF-এ ${tooManyPages[1]}টি পাতা আছে — একবারে সর্বোচ্চ ${tooManyPages[2]} পাতা করা যায়।`,
+      `This PDF has ${tooManyPages[1]} pages — this tool handles up to ${tooManyPages[2]} pages at a time.`,
+    );
+  }
+  if (/no readable text/.test(message)) {
+    return pick(
+      lang,
+      'এই PDF-এ পড়ার মতো লেখা পাওয়া যায়নি — এটি সম্ভবত স্ক্যান করা বা ছবির PDF।',
+      'No readable text was found in this PDF — it is probably a scanned or image PDF.',
+    );
+  }
+  if (/edge must be 0 or more/.test(message)) {
+    return pick(
+      lang,
+      'কাটার পরিমাণ ০ বা তার বেশি লিখুন (বাংলা সংখ্যাও চলবে)।',
+      'Write each crop amount as 0 or more (Bangla digits work too).',
+    );
+  }
+  if (/margins must be less than the page/.test(message)) {
+    return pick(
+      lang,
+      'দুই দিকের কাটা মিলে পাতার মাপের চেয়ে কম হতে হবে — পরিমাণ কমান।',
+      'The margins from both sides together must be less than the page size — reduce the amounts.',
+    );
+  }
+  if (/Region needs|Region must fit/.test(message)) {
+    return pick(
+      lang,
+      'নির্দিষ্ট অংশ ঠিকমতো দেওয়া হয়নি — ডান দিক বাম দিকের চেয়ে বড় ও নিচের দিক ওপরের চেয়ে বড় হতে হবে, আর অংশটি পাতার ভেতরে থাকতে হবে।',
+      'The region is not valid — Right must be greater than Left, Bottom greater than Top, and the region must fit inside the page.',
+    );
+  }
+  if (/Auto-detect padding/.test(message)) {
+    return pick(lang, 'স্বয়ংক্রিয় কাটার বাড়তি জায়গা ০ থেকে ৭২ পয়েন্টের মধ্যে রাখুন।', 'Keep the auto-detect padding between 0 and 72 pt.');
+  }
+  if (/Write a header or a footer/.test(message)) {
+    return pick(lang, 'হেডার বা ফুটার (বা দুটোই) লিখুন — দুটোই খালি।', 'Write a header or a footer (or both) — both are empty.');
+  }
+  if (/Text size must be between 6 and 24/.test(message)) {
+    return pick(
+      lang,
+      'অক্ষরের আকার ৬ থেকে ২৪ পয়েন্টের মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।',
+      'Write a text size between 6 and 24 pt (Bangla digits work too).',
+    );
+  }
+  if (/wider than the page/.test(message)) {
+    return pick(
+      lang,
+      'হেডার/ফুটারের লেখা পাতার চেয়ে চওড়া — লেখা ছোট করুন বা অক্ষরের আকার কমান।',
+      'The header/footer text is wider than the page — shorten the text or use a smaller text size.',
+    );
+  }
+  if (/No page would be stamped/.test(message)) {
+    return pick(
+      lang,
+      'কোনো পাতায় বসানো যাবে না — বাছা পাতা ও প্রথম পাতা বাদ দেওয়ার বিকল্প মিলে কিছুই বাকি থাকে না।',
+      'No page would be stamped — the chosen pages and the skip-first-page option leave nothing to stamp.',
+    );
+  }
+  if (/Quality must be/.test(message)) {
+    return pick(lang, 'মান বাছুন — সাধারণ, ভালো বা ছাপার।', 'Choose a quality — Standard, High, or Print.');
+  }
+  if (/Could not unlock|Could not protect/.test(message)) {
+    return pick(
+      lang,
+      'কাজটি করা যায়নি — ফাইলটি নষ্ট হতে পারে। ফাইল ও পাসওয়ার্ড দেখে আবার চেষ্টা করুন।',
+      'That did not work — the file may be corrupt. Check the file and password, then try again.',
+    );
+  }
   return pick(
     lang,
     'কাজটি করা যায়নি — ফাইল ও সেটিংস দেখে আবার চেষ্টা করুন।',

@@ -1,7 +1,7 @@
 // Eduvelto — PDF Unlocker logic (6 Dec 2026, PDF batch step 5).
 //
-// Removes the password/lock from a PDF the user is allowed to open,
-// 100% in the browser. Two cases, exactly as the spec (§2.24):
+// Removes the password/lock from a PDF the user is allowed to open.
+// Two cases, exactly as the spec (§2.24):
 // (a) open-password — the user supplies it; (b) permissions-only
 // (opens fine, blocks printing/copying) — blank password lifts the
 // limits without knowing any password.

@@ -1,8 +1,7 @@
 /**
  * PDF to Word — pure logic (Tool #142).
  *
- * Converts a PDF's text layer into an editable .docx, 100% in the
- * browser. The file never leaves the device.
+ * Converts a PDF's text layer into an editable .docx.
  *
  * Pipeline: pdf.js (Mozilla, `pdfjs-dist` 5.4.624 legacy, same lazy
  * dynamic-import pattern as pdfToJpg.ts) extracts the text per page,
@@ -183,7 +182,13 @@ export function splitLineIntoRuns(line: string): TextRunSegment[] {
 
 /** "report.pdf" -> "report.docx" (same safe-name rules as the JPG tool). */
 export function docxFileName(baseName: string): string {
-  const safe = baseName.replace(/[\\/:*?"<>|]/g, '_').trim() || 'document';
+  const safe =
+    baseName
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim()
+      .replace(/[. ]+$/, '')
+      .slice(0, 100)
+      .replace(/[. ]+$/, '') || 'document';
   return `${safe}.docx`;
 }
 
@@ -365,7 +370,10 @@ export async function extractPdfText(
     standardFontDataUrl?: string;
   },
 ): Promise<ExtractedPdfText> {
-  if (!isPdfFile(pdf)) {
+  // Pass the file name too: some Android pickers give an empty MIME
+  // type for a real .pdf, and the name is then the only signal
+  // (same as pdfToExcel; depth8).
+  if (!isPdfFile(pdf, (pdf as File).name)) {
     throw new Error('extractPdfText needs a PDF file');
   }
   const maxPages = options?.maxPages ?? PDF_TO_WORD_MAX_PAGES;

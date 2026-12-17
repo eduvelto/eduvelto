@@ -13,7 +13,7 @@
 //
 // Latin-only stamped text (built-in Helvetica): non-Latin characters
 // become '?' via latinSafeText, and the caller is told when that
-// happened. 100% in-browser; nothing is uploaded.
+// happened.
 
 import { latinSafeText } from './pdfPageOps';
 import { displayedSize } from './pdfPrintLayout';
@@ -120,6 +120,9 @@ export async function stampPdfHeaderFooter(
     throw new Error(`Edge distance must be between 0 and 144 pt, got ${margin}`);
   }
   const colorName = options.color ?? 'black';
+  if (!['black', 'grey', 'dark-green', 'red', 'blue'].includes(colorName)) {
+    throw new Error(`Colour must be black, grey, dark-green, red or blue, got "${colorName}"`);
+  }
   const headerPosition = options.headerPosition ?? 'top-center';
   const footerPosition = options.footerPosition ?? 'bottom-center';
   if (headerRaw && !headerPosition.startsWith('top')) {
@@ -147,6 +150,15 @@ export async function stampPdfHeaderFooter(
     }
   });
   const wantedSet = new Set(wanted);
+  // Refuse a run that would stamp nothing (e.g. only page 1 chosen
+  // while the cover is skipped) instead of handing back an unchanged
+  // file dressed as a result (depth8).
+  const effective = [...wantedSet].filter((p) => !(skipFirst && p === 1));
+  if (effective.length === 0) {
+    throw new Error(
+      'No page would be stamped — the chosen pages and the skip-first-page option leave nothing to stamp',
+    );
+  }
   const colorRgb =
     colorName === 'grey'
       ? rgb(0.5, 0.5, 0.5)
@@ -195,6 +207,11 @@ export async function stampPdfHeaderFooter(
       if (safe !== resolved) hadNonLatin = true;
       if (!safe) return;
       const textWidth = font.widthOfTextAtSize(safe, fontSize);
+      if (textWidth > displayWidth) {
+        throw new Error(
+          'The header/footer text is wider than the page — shorten the text or use a smaller text size',
+        );
+      }
       const anchor = textStampAnchor(
         position,
         textWidth,

@@ -2,8 +2,7 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/pdfToWord.ts (pdf.js 5.4.624 legacy + docx
-// 9.16.0, both lazy). The PDF never leaves the device: text is
-// extracted and the .docx is generated 100% in the browser.
+// 9.16.0, both lazy).
 //
 // Font selection is the point of this tool: the user picks a Bangla
 // font (6) and an English font (4); each run is set in the font for
@@ -40,16 +39,17 @@ import { useRewardedAd } from '../../lib/rewardedAd';
 import {
   BANGLA_FONTS, DEFAULT_BANGLA_FONT, DEFAULT_ENGLISH_FONT, ENGLISH_FONTS,
   PDF_TO_WORD_MAX_MB, PDF_TO_WORD_MAX_PAGES, PDF_TO_WORD_MIN_TEXT_CHARS,
-  buildWordDocument, extractPdfText, packWordDocument, triggerBlobDownload,
+  buildWordDocument, docxFileName, extractPdfText, packWordDocument, triggerBlobDownload,
   type BanglaFont, type EnglishFont, type ExtractedPdfText,
 } from '../../lib/tools/pdfToWord';
-import { isPdfFile } from '../../lib/tools/pdfToJpg';
+import { baseNameOf, isPdfFile } from '../../lib/tools/pdfToJpg';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import { PdfToWordPreview } from './PdfToWordPreview';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
 export function PdfToWordTool() {
   const { t } = useLanguage();
@@ -64,6 +64,7 @@ export function PdfToWordTool() {
   const [fallbackRuns, setFallbackRuns] = useState(0);
   const [convertedRuns, setConvertedRuns] = useState(0);
   const [result, setResult] = useState<{ url: string; name: string; bytes: number } | null>(null);
+  const [outputName, setOutputName] = useState('');
   const urlsRef = useRef<string[]>([]);
 
   useEffect(() => {
@@ -88,6 +89,7 @@ export function PdfToWordTool() {
     setProgress('');
     if (!next) {
       setFile(null);
+      setOutputName('');
       return;
     }
     if (!isPdfFile(next, next.name)) {
@@ -101,6 +103,7 @@ export function PdfToWordTool() {
       return;
     }
     setFile(next);
+    setOutputName(docxFileName(baseNameOf(next.name)));
     setBusy(true);
     try {
       const text = await extractPdfText(next, {
@@ -147,7 +150,7 @@ export function PdfToWordTool() {
       setConvertedRuns(built.convertedRuns);
       setResult({
         url,
-        name: file.name.replace(/\.pdf$/i, '') || 'document',
+        name: docxFileName(baseNameOf(file.name)),
         bytes: blob.size,
       });
     } catch {
@@ -160,7 +163,7 @@ export function PdfToWordTool() {
   /** Download the built .docx — the RewardedAdButton's free-download path calls this. */
   function handleDownload(): void {
     if (!result) return;
-    triggerBlobDownload(result.url, `${result.name}.docx`);
+    triggerBlobDownload(result.url, docxFileName(outputName.replace(/\.docx$/i, '')));
   }
 
   const hasText = extracted !== null && extracted.totalChars >= PDF_TO_WORD_MIN_TEXT_CHARS;
@@ -174,10 +177,19 @@ export function PdfToWordTool() {
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
       </div>
       <AdSlot placement="in-content" />
-      <div>
-        <label style={labelStyle} htmlFor="pdf-word-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-word-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-word-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={extracted?.pageCount ?? null}
+        maxMb={PDF_TO_WORD_MAX_MB}
+        onFile={(f) => void handleFile(f)}
+        onClear={() => void handleFile(null)}
+      />
+      {file ? (
+        <PdfOutputNameField id="pdf-word-output-name" value={outputName} onChange={setOutputName} />
+      ) : null}
       {/* Font choice is always visible: the user picks fonts first,
           then a file — the choice applies to whatever is converted. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 14 }}>
@@ -187,7 +199,7 @@ export function PdfToWordTool() {
             id="pdf-word-bn-font"
             style={inputStyle}
             value={banglaFont}
-            onChange={(e) => setBanglaFont(e.target.value as BanglaFont)}
+            onChange={(e) => { setBanglaFont(e.target.value as BanglaFont); clearResult(); }}
           >
             {BANGLA_FONTS.map((f) => (
               <option key={f} value={f}>{f}</option>
@@ -205,7 +217,7 @@ export function PdfToWordTool() {
             id="pdf-word-en-font"
             style={inputStyle}
             value={englishFont}
-            onChange={(e) => setEnglishFont(e.target.value as EnglishFont)}
+            onChange={(e) => { setEnglishFont(e.target.value as EnglishFont); clearResult(); }}
           >
             {ENGLISH_FONTS.map((f) => (
               <option key={f} value={f}>{f}</option>
@@ -282,6 +294,7 @@ export function PdfToWordTool() {
           banglaFont={banglaFont}
           englishFont={englishFont}
           convertedRuns={convertedRuns}
+          originalBytes={file?.size}
           onDownload={handleDownload}
         />
       ) : null}
@@ -303,6 +316,7 @@ export function PdfToWordResult({
   banglaFont,
   englishFont,
   convertedRuns,
+  originalBytes,
   onDownload,
 }: {
   extracted: ExtractedPdfText;
@@ -310,6 +324,7 @@ export function PdfToWordResult({
   banglaFont: BanglaFont;
   englishFont: EnglishFont;
   convertedRuns: number;
+  originalBytes?: number;
   onDownload: () => void;
 }) {
   const { t, lang } = useLanguage();
@@ -324,7 +339,10 @@ export function PdfToWordResult({
         <Tile label={t({ bn: 'অক্ষর', en: 'Characters' })} value={extracted.totalChars.toLocaleString()} />
         <Tile label={t({ bn: 'বাংলা ফন্ট', en: 'Bangla font' })} value={banglaFont} />
         <Tile label={t({ bn: 'ইংরেজি ফন্ট', en: 'English font' })} value={englishFont} />
-        <Tile label={t({ bn: 'ফাইলের আকার', en: 'File size' })} value={fmtBytes(result.bytes)} />
+        {originalBytes !== undefined ? (
+          <Tile label={t({ bn: 'আগের আকার', en: 'Original size' })} value={fmtBytes(originalBytes)} />
+        ) : null}
+        <Tile label={t({ bn: 'নতুন আকার', en: 'New size' })} value={fmtBytes(result.bytes)} />
         {convertedRuns > 0 ? (
           <Tile label={t({ bn: 'বিজয়ে রূপান্তরিত', en: 'Converted to Bijoy' })} value={convertedRuns} />
         ) : null}

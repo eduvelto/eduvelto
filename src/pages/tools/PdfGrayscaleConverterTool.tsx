@@ -3,8 +3,7 @@
 // Engine: grayscalePdf() in src/lib/tools/pdfGrayscale.ts (pdf.js
 // render + luminance pixel pass, pdf-lib assembly). Output pages are
 // pictures: text is no longer selectable, links stop working and form
-// fields become flat — the UI states this plainly. 100% in-browser;
-// nothing is uploaded.
+// fields become flat — the UI states this plainly.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -12,7 +11,8 @@ import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, inf
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import { GRAYSCALE_LABELS, grayscalePdf, type GrayscaleQuality } from '../../lib/tools/pdfGrayscale';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -110,13 +110,13 @@ export function PdfGrayscaleConverterTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.pageCount} পাতার রঙিন PDF সাদা-কালো হয়েছে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `All ${result.pageCount} pages are now grayscale. Download it free below.`,
+          bn: `${result.pageCount} পাতার রঙিন PDF সাদা-কালো হয়েছে। আকার: ${formatFileSize(file.size)} থেকে ${formatFileSize(result.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `All ${result.pageCount} pages are now grayscale. Size: ${formatFileSize(file.size)} to ${formatFileSize(result.blob.size)}. Download it free below.`,
         }),
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'সাদা-কালো করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not convert to grayscale — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -168,7 +168,7 @@ export function PdfGrayscaleConverterTool() {
                   name="gray-quality"
                   value={key}
                   checked={quality === key}
-                  onChange={() => setQuality(key)}
+                  onChange={() => { setQuality(key); clearResults(); }}
                   style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }}
                 />
                 <span>{t(GRAYSCALE_LABELS[key])}</span>

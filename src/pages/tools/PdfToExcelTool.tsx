@@ -2,7 +2,7 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Logic in src/lib/tools/pdfToExcel.ts (pdf.js + SheetJS, both lazy).
-// The PDF never leaves the device. Honest limits in the UI: text
+// Honest limits in the UI: text
 // layer only (scanned PDFs refused, no empty workbook), columns are
 // split by horizontal gap and the preview shows exactly what will be
 // written, images/colours/merged cells/formulas are not carried over.
@@ -22,9 +22,10 @@ import { baseNameOf, isPdfFile } from '../../lib/tools/pdfToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, isOverLimit,
   noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
+import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
 type ErrorKind = 'not-pdf' | 'too-big' | 'too-many-pages' | 'password' | 'unreadable' | 'no-text' | 'failed';
 
@@ -36,16 +37,18 @@ export function PdfToExcelTool() {
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<ErrorKind | null>(null);
   const [result, setResult] = useState<{ blob: Blob; name: string } | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   async function handleFile(next: File | null): Promise<void> {
     setError(null);
     setExtracted(null);
     setResult(null);
     setProgress('');
-    if (!next) { setFile(null); return; }
+    if (!next) { setFile(null); setOutputName(''); return; }
     if (!isPdfFile(next, next.name)) { setFile(null); setError('not-pdf'); return; }
     if (isOverLimit(next, PDF_TO_EXCEL_MAX_MB)) { setFile(null); setError('too-big'); return; }
     setFile(next);
+    setOutputName(xlsxFileName(baseNameOf(next.name)));
     setBusy(true);
     try {
       const rows = await extractPdfRows(next, {
@@ -94,10 +97,19 @@ export function PdfToExcelTool() {
         <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
       </div>
       <AdSlot placement="in-content" />
-      <div>
-        <label style={labelStyle} htmlFor="pdf-excel-file">{t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}</label>
-        <input id="pdf-excel-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-excel-file"
+        labelBn="পিডিএফ ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={extracted?.pageCount ?? null}
+        maxMb={PDF_TO_EXCEL_MAX_MB}
+        onFile={(f) => void handleFile(f)}
+        onClear={() => void handleFile(null)}
+      />
+      {file ? (
+        <PdfOutputNameField id="pdf-excel-output-name" value={outputName} onChange={setOutputName} />
+      ) : null}
       <p style={noteStyle}>
         {t({
           bn: 'সতর্কতা: শুধু পিডিএফের লেখাই রূপান্তর হয়। কলাম ভাগ করা হয় লেখার মাঝের ফাঁক দেখে — নিচের প্রিভিউতে ঠিক যা দেখছেন, Excel ফাইলেও তাই যাবে। ছবি, রং, মেশানো ঘর (merged cell) ও সূত্র আসবে না। স্ক্যান করা পিডিএফে লেখা থাকে না, তাই সেটি রূপান্তর করা যায় না।',
@@ -164,11 +176,12 @@ export function PdfToExcelTool() {
           <p style={headlineLabelStyle}>{t({ bn: 'Excel ফাইল তৈরি হয়েছে', en: 'Excel file created' })}</p>
           <p style={headlineStyle}>.xlsx</p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'ফাইলের নাম', en: 'File name' })} value={result.name} />
-            <Tile label={t({ bn: 'ফাইলের আকার', en: 'File size' })} value={fmtBytes(result.blob.size)} />
+            <Tile label={t({ bn: 'ফাইলের নাম', en: 'File name' })} value={xlsxFileName(outputName.replace(/\.xlsx$/i, ''))} />
+            <Tile label={t({ bn: 'আগের আকার', en: 'Original size' })} value={file ? fmtBytes(file.size) : '—'} />
+            <Tile label={t({ bn: 'নতুন আকার', en: 'New size' })} value={fmtBytes(result.blob.size)} />
           </div>
           <div style={{ marginTop: 14 }}>
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(xlsxFileName(outputName.replace(/\.xlsx$/i, '')), result.blob)} />
           </div>
         </div>
       ) : null}

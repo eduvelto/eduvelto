@@ -9,8 +9,7 @@
 // Honest trade-off (spec §2.33, stated in the UI): output pages are
 // pictures — text is NO LONGER selectable, links stop working and
 // form fields become flat. Text-only documents usually GROW (text
-// becomes images); photo-heavy files may shrink. 100% in-browser;
-// nothing is uploaded.
+// becomes images); photo-heavy files may shrink.
 
 import {
   applyGrayscale,
@@ -83,7 +82,17 @@ export async function grayscalePdf(
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('grayscalePdf needs a non-empty PDF file');
   }
-  const preset = GRAYSCALE_PRESETS[options.quality ?? 'high'];
+  const quality = options.quality ?? 'high';
+  if (!(quality in GRAYSCALE_PRESETS)) {
+    throw new Error(`Quality must be standard, high or print, got "${quality}"`);
+  }
+  if (
+    options.maxPages !== undefined &&
+    (!Number.isInteger(options.maxPages) || options.maxPages < 1)
+  ) {
+    throw new Error(`maxPages must be a whole number of 1 or more, got ${options.maxPages}`);
+  }
+  const preset = GRAYSCALE_PRESETS[quality];
   const jpegBytes: Uint8Array[] = [];
   const pageSizes: Array<{ width: number; height: number }> = [];
   const { pageCount } = await renderPdfPages(
