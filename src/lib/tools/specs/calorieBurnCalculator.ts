@@ -6,6 +6,15 @@
 // batting/bowling 4.8, football casual 7.0. Estimate, not a measurement.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -74,9 +83,11 @@ export const calorieBurnCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { activity: 'running', weightKg: 70, durationMinutes: 30 }, headline: '343' },
   compute: (inputs) => {
     const activity = String(inputs.activity ?? 'running');
-    const met = METS[activity];
-    const weight = Number(inputs.weightKg);
-    const minutes = Number(inputs.durationMinutes);
+    // Own-property check: 'constructor'/'__proto__' previously resolved
+    // through the prototype chain and headlined NaN with ok:true.
+    const met = Object.prototype.hasOwnProperty.call(METS, activity) ? METS[activity] : undefined;
+    const weight = num(inputs.weightKg);
+    const minutes = num(inputs.durationMinutes);
     if (met === undefined || !Number.isFinite(weight) || !Number.isFinite(minutes) || weight < 1 || weight > 300 || minutes < 1 || minutes > 1440) {
       return {
         ok: false,

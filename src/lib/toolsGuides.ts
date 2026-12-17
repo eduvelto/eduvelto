@@ -14970,10 +14970,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে বছর, মাস ও দিনে বয়স দেখুন।`,
         `পাশের টাইলে মোট দিন, সপ্তাহ ও মাস মিলিয়ে নিন।`,
       ],
-      formula: `এটি পঞ্জিকার হিসাব: দুই তারিখের বছরের, মাসের ও দিনের পার্থক্য আলাদা করে বের করা হয়; দিন ঋণাত্মক হলে আগের মাস থেকে দিন ধার নেওয়া হয়, মাস ঋণাত্মক হলে বছর থেকে ১২ মাস ধার নেওয়া হয়। মোট দিন হলো দুই তারিখের সরাসরি পার্থক্য।`,
+      formula: `এটি পঞ্জিকার হিসাব: দুই তারিখের বছরের, মাসের ও দিনের পার্থক্য আলাদা করে বের করা হয়; দিন ঋণাত্মক হলে আগের মাস থেকে দিন ধার নেওয়া হয় (প্রয়োজনে তার আগের মাস থেকেও, যেমন ৩১ জানুয়ারি থেকে ১ মার্চ), মাস ঋণাত্মক হলে বছর থেকে ১২ মাস ধার নেওয়া হয়। মোট দিন হলো দুই তারিখের সরাসরি পার্থক্য।`,
       example: `উদাহরণ: জন্ম ১৫ জুন ২০২৫, তারিখ ৩ ডিসেম্বর ২০২৬। বছর ১, মাস জুন থেকে ডিসেম্বর = ৫ (দিনের ধারের পর), দিন ৩ − ১৫ ঋণাত্মক বলে নভেম্বরের ৩০ দিন ধার নিয়ে ১৮ দিন। অর্থাৎ বয়স ১ বছর ৫ মাস ১৮ দিন, মোট ৫৩৬ দিন।`,
       faq: [
-        { q: `"কোন তারিখ পর্যন্ত" জন্মতারিখের আগে বসালে কী হবে?`, a: `ভুলের বার্তা দেখাবে — ওই তারিখটি জন্মতারিখের পরে হতে হবে।` },
+        { q: `"কোন তারিখ পর্যন্ত" জন্মতারিখের আগে বসালে কী হবে?`, a: `ভুলের বার্তা দেখাবে — ওই তারিখটি জন্মতারিখের দিন বা তার পরে হতে হবে। জন্মের দিনেই বসালে বয়স আসে ০ বছর, ০ মাস, ০ দিন।` },
         { q: `আজকের বয়স জানতে চাইলে?`, a: `"কোন তারিখ পর্যন্ত" ঘরে আজকের তারিখ বসান; টুলটি নিজে থেকে আজকের তারিখ ধরে না, আপনি যে তারিখ দেবেন সেটাই হিসাব হয়।` },
         { q: `মোট সপ্তাহ ভগ্নাংশে আসে কেন?`, a: `মোট দিনকে ৭ দিয়ে ভাগ করা হয়, তাই পূর্ণ সপ্তাহ না হলে দশমিক আসে।` },
         { q: `বৃদ্ধি ঠিক আছে কি না এখান থেকে বোঝা যাবে?`, a: `না — এটি শুধু বয়সের হিসাব। শিশুর বৃদ্ধি বা স্বাস্থ্য নিয়ে প্রশ্ন থাকলে ডাক্তারের পরামর্শ নিন।` },
@@ -14988,10 +14988,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the age in years, months and days.`,
         `Check the total days, weeks and months in the tiles beside it.`,
       ],
-      formula: `It is calendar arithmetic: the difference in years, months and days is worked out separately; if the days go negative, days are borrowed from the previous month, and if the months go negative, 12 months are borrowed from the years. Total days is the direct difference between the two dates.`,
+      formula: `It is calendar arithmetic: the difference in years, months and days is worked out separately; if the days go negative, days are borrowed from the previous month (and the month before that if needed, as from 31 January to 1 March), and if the months go negative, 12 months are borrowed from the years. Total days is the direct difference between the two dates.`,
       example: `Example: born 15 June 2025, as of 3 December 2026. That is 1 year; June to December gives 5 months after borrowing; and 3 − 15 is negative, so borrowing November's 30 days gives 18 days. The age is 1 year, 5 months, 18 days — 536 days in total.`,
       faq: [
-        { q: `What if the "as of" date is before the birth date?`, a: `An error appears — the "as of" date must be after the birth date.` },
+        { q: `What if the "as of" date is before the birth date?`, a: `An error appears — the "as of" date must be on or after the birth date. On the birth day itself the age is 0 years, 0 months, 0 days.` },
         { q: `How do I get today's age?`, a: `Enter today's date in the "as of" field; the tool does not assume today by itself, it calculates for the date you give.` },
         { q: `Why are total weeks a decimal?`, a: `Total days are divided by 7, so anything short of whole weeks shows a decimal.` },
         { q: `Can this tell me if growth is on track?`, a: `No — it only calculates age. Consult a doctor with any questions about a baby's growth or health.` },
@@ -15160,7 +15160,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `দিনে ৩০ মিনিট শারীরিক কাজ করেন কি না ও পরিবারে ডায়াবেটিসের ইতিহাস বাছুন।`,
         `আগে রক্তে শর্করা বেশি ধরা পড়লে বা রক্তচাপের ওষুধ খেলে সেই ঘরগুলো চিহ্নিত করে স্কোর ও ঝুঁকির মাত্রা দেখুন।`,
       ],
-      formula: `স্কোর যোগ হয় এভাবে: বয়সে সর্বোচ্চ ৪, BMI-তে সর্বোচ্চ ৩, কোমরের মাপে সর্বোচ্চ ৪, দিনে ৩০ মিনিট শারীরিক কাজ না করলে ২, পরিবারে নিকট আত্মীয়ের ডায়াবেটিস থাকলে ৫ (দূর সম্পর্কের হলে ৩), আগে শর্করা বেশি ধরা পড়লে ৫, রক্তচাপের ওষুধে ২। মোট ৭-এর নিচে কম ঝুঁকি, ১২–১৪ মাঝারি, ১৫–২০ বেশি, ২০-এর বেশি খুব বেশি ঝুঁকি।`,
+      formula: `স্কোর যোগ হয় এভাবে: বয়সে সর্বোচ্চ ৪, BMI-তে সর্বোচ্চ ৩, কোমরের মাপে সর্বোচ্চ ৪, দিনে ৩০ মিনিট শারীরিক কাজ না করলে ২, পরিবারে নিকট আত্মীয়ের ডায়াবেটিস থাকলে ৫ (দূর সম্পর্কের হলে ৩), আগে শর্করা বেশি ধরা পড়লে ৫, রক্তচাপের ওষুধে ২। মোট ৭-এর নিচে কম ঝুঁকি, ৭–১১ সামান্য বেশি, ১২–১৪ মাঝারি, ১৫–২০ বেশি, ২০-এর বেশি খুব বেশি ঝুঁকি।`,
       example: `উদাহরণ: ৫০ বছর বয়সী পুরুষ, ওজন ৮৫ কেজি, উচ্চতা ১৭০ সেমি, কোমর ১০০ সেমি, শারীরিক কাজ করেন না, বাবার ডায়াবেটিস আছে। BMI = ৮৫ ÷ ১.৭² ≈ ২৯.৪১। পয়েন্ট: বয়স ২ + BMI ১ + কোমর ৩ + কাজ না করা ২ + পারিবারিক ইতিহাস ৫ = ১৩ — মাঝারি ঝুঁকি।`,
       faq: [
         { q: `এই স্কোর কি ডায়াবেটিস আছে কি না বলে দেয়?`, a: `না — এটি ঝুঁকির স্ক্রিনিং অনুমান মাত্র। ডায়াবেটিস আছে কি না জানতে রক্ত পরীক্ষা লাগে; চিকিৎসকের কাছে যান।` },
@@ -15178,7 +15178,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Say whether you are physically active 30 minutes a day, and choose your family history of diabetes.`,
         `Tick the boxes for past high blood glucose or blood-pressure medicine if they apply, then read your score and risk level.`,
       ],
-      formula: `Points add up as follows: age up to 4, BMI up to 3, waist size up to 4, no 30 minutes of daily activity 2, a first-degree relative with diabetes 5 (second-degree 3), past high blood glucose 5, and blood-pressure medicine 2. A total under 7 is low risk, 12–14 moderate, 15–20 high, and over 20 very high risk.`,
+      formula: `Points add up as follows: age up to 4, BMI up to 3, waist size up to 4, no 30 minutes of daily activity 2, a first-degree relative with diabetes 5 (second-degree 3), past high blood glucose 5, and blood-pressure medicine 2. A total under 7 is low risk, 7–11 slightly elevated, 12–14 moderate, 15–20 high, and over 20 very high risk.`,
       example: `Example: a man aged 50, weight 85 kg, height 170 cm, waist 100 cm, not physically active, whose father has diabetes. BMI = 85 ÷ 1.7² ≈ 29.41. Points: age 2 + BMI 1 + waist 3 + inactivity 2 + family history 5 = 13 — moderate risk.`,
       faq: [
         { q: `Does this score tell me if I have diabetes?`, a: `No — it is only a screening estimate of risk. Knowing whether you have diabetes needs a blood test; see a doctor.` },
@@ -21054,7 +21054,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `এইচডিএলের মান বসান।`,
         `তিনটি মানের প্রতিটির স্তর দেখুন এবং ফলাফল নিয়ে ডাক্তারের সঙ্গে কথা বলুন।`,
       ],
-      formula: `নিয়ম: মোট কোলেস্টেরল ২০০-এর নিচে কাঙ্ক্ষিত, ২০০–২৩৯ সীমান্ত উচ্চ, ২৪০ বা বেশি উচ্চ। এলডিএল ১০০-এর নিচে উত্তম, ১৯০ বা বেশি খুব উচ্চ। এইচডিএল ৪০-এর নিচে কম, ৬০ বা বেশি সুরক্ষামূলক ধরা হয়।`,
+      formula: `নিয়ম: মোট কোলেস্টেরল ২০০-এর নিচে কাঙ্ক্ষিত, ২০০–২৩৯ সীমান্ত উচ্চ, ২৪০ বা বেশি উচ্চ। এলডিএল ১০০-এর নিচে উত্তম, ১৯০ বা বেশি খুব উচ্চ। এইচডিএল ৪০-এর নিচে কম, ৬০ বা বেশি সুরক্ষামূলক ধরা হয়। মোট কোলেস্টেরল সাধারণত এলডিএল ও এইচডিএলের যোগফলের চেয়ে কম হয় না — তেমন মান বসালে টুলটি রিপোর্ট আবার দেখতে বলবে।`,
       example: `উদাহরণ: মোট ২২০, এলডিএল ১৪০ ও এইচডিএল ৪৫ mg/dL বসালে মোট ও এলডিএল দুটোই সীমান্ত উচ্চ আর এইচডিএল সাধারণ স্তরে দেখায়।`,
       faq: [
         { q: `রিপোর্টে mmol/L একক থাকলে?`, a: `সেই মান সরাসরি বসাবেন না; এই টুল শুধু mg/dL নেয়, তাই আগে একক বদলে নিন বা ল্যাবের কাছে mg/dL মান চান।` },
@@ -21072,7 +21072,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the HDL value.`,
         `Read the level for each of the three, and discuss the result with a doctor.`,
       ],
-      formula: `Rule: total cholesterol under 200 is desirable, 200–239 borderline high, 240 or more high. LDL under 100 is optimal, 190 or more very high. HDL under 40 is low, 60 or more counts as protective.`,
+      formula: `Rule: total cholesterol under 200 is desirable, 200–239 borderline high, 240 or more high. LDL under 100 is optimal, 190 or more very high. HDL under 40 is low, 60 or more counts as protective. Total cholesterol is normally at least LDL + HDL — values below that make the tool ask you to re-check the report.`,
       example: `Example: total 220, LDL 140 and HDL 45 mg/dL shows total and LDL as borderline high, with HDL in the typical range.`,
       faq: [
         { q: `What if my report uses mmol/L?`, a: `Do not enter that value directly; this tool takes mg/dL only, so convert first or ask the lab for mg/dL.` },

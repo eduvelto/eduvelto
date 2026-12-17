@@ -5,6 +5,15 @@
 // blood-pressure medicine. A screening estimate only, not a diagnosis.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -122,10 +131,10 @@ export const diabetesRiskCalculatorSpec: GeneratedToolSpec = {
     headline: '13',
   },
   compute: (inputs) => {
-    const age = Number(inputs.age);
-    const weight = Number(inputs.weightKg);
-    const height = Number(inputs.heightCm);
-    const waist = Number(inputs.waistCm);
+    const age = num(inputs.age);
+    const weight = num(inputs.weightKg);
+    const height = num(inputs.heightCm);
+    const waist = num(inputs.waistCm);
     const sex = String(inputs.sex ?? 'male');
     const activity = String(inputs.activity ?? 'no');
     const family = String(inputs.familyHistory ?? 'none');
@@ -143,7 +152,7 @@ export const diabetesRiskCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (age < 18 || age > 100 || weight < 20 || weight > 300 || height < 100 || height > 250 || waist < 40 || waist > 200
+    if (!Number.isInteger(age) || age < 18 || age > 100 || weight < 20 || weight > 300 || height < 100 || height > 250 || waist < 40 || waist > 200
       || (sex !== 'male' && sex !== 'female') || (activity !== 'yes' && activity !== 'no')
       || (family !== 'none' && family !== 'second' && family !== 'first')) {
       return {

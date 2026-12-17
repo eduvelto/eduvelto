@@ -5,10 +5,13 @@
 // conception ≈ last period + 14 days. Both are estimates.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function parseDate(raw: string): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+function parseDate(raw: unknown): number | null {
+  if (typeof raw !== 'string') return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normalizeBanglaDigits(raw.trim()));
   if (!match) return null;
   const ms = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   const check = new Date(ms);
@@ -74,8 +77,18 @@ export const conceptionDateCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { method: 'due-date', dueDate: '2026-10-08', lastPeriod: '2026-01-01' }, headline: '15 Jan 2026' },
   compute: (inputs) => {
     const method = String(inputs.method ?? 'due-date');
-    const dueMs = parseDate(String(inputs.dueDate ?? ''));
-    const lastMs = parseDate(String(inputs.lastPeriod ?? ''));
+    // An unknown method previously fell through to the due-date branch.
+    if (method !== 'due-date' && method !== 'last-period') {
+      return {
+        ok: false,
+        error: {
+          bn: 'হিসাবের ভিত্তি বাছুন — প্রসবের তারিখ বা শেষ মাসিকের তারিখ।',
+          en: 'Choose the basis: expected due date or last period date.',
+        },
+      };
+    }
+    const dueMs = parseDate(inputs.dueDate);
+    const lastMs = parseDate(inputs.lastPeriod);
     let conceptionMs: number | null = null;
     let dueOutMs: number | null = null;
     if (method === 'last-period') {

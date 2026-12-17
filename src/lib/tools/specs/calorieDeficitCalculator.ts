@@ -6,6 +6,15 @@
 // estimate for the first weeks — real loss slows as weight drops.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -57,9 +66,9 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { tdee: 2200, lossKg: 5, deficit: 500 }, headline: '77 দিন' },
   compute: (inputs) => {
-    const tdee = Number(inputs.tdee);
-    const lossKg = Number(inputs.lossKg);
-    const deficit = Number(inputs.deficit);
+    const tdee = num(inputs.tdee);
+    const lossKg = num(inputs.lossKg);
+    const deficit = num(inputs.deficit);
     if (!Number.isFinite(tdee) || !Number.isFinite(lossKg) || !Number.isFinite(deficit)) {
       return {
         ok: false,
@@ -73,8 +82,8 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'দৈনিক ক্যালোরি চাহিদা ০-এর বেশি হতে হবে।',
-          en: 'Your daily calorie need must be greater than 0.',
+          bn: 'দৈনিক ক্যালোরি চাহিদা ০-এর বেশি ও ২০,০০০-এর মধ্যে হতে হবে।',
+          en: 'Your daily calorie need must be greater than 0 and at most 20,000.',
         },
       };
     }
@@ -82,8 +91,8 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'কমাতে চাওয়া ওজন ০-এর বেশি হতে হবে।',
-          en: 'The weight you want to lose must be greater than 0.',
+          bn: 'কমাতে চাওয়া ওজন ০-এর বেশি ও ৫০০ কেজির মধ্যে হতে হবে।',
+          en: 'The weight you want to lose must be greater than 0 and at most 500 kg.',
         },
       };
     }
@@ -91,8 +100,8 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'দৈনিক ঘাটতি ০-এর বেশি হতে হবে।',
-          en: 'The daily deficit must be greater than 0.',
+          bn: 'দৈনিক ঘাটতি কমপক্ষে ১ কিলোক্যালরি হতে হবে।',
+          en: 'The daily deficit must be at least 1 kcal.',
         },
       };
     }
@@ -117,10 +126,15 @@ export const calorieDeficitCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট ঘাটতি দরকার', en: 'Total deficit needed' }, value: `${fmt(totalDeficit)} kcal` },
         { label: { bn: 'সাপ্তাহিক কমবে', en: 'Weekly loss' }, value: `${fmt((deficit * 7) / 7700)} kg/সপ্তাহ` },
       ],
-      note: {
-        bn: '৭,৭০০-এর নিয়ম শুরুর সপ্তাহগুলোর আনুমানিক হিসাব — ওজন কমলে শরীরের চাহিদা কমে, তাই কমা ধীর হয়। খুব কম ক্যালোরি খাওয়া ঝুঁকিপূর্ণ হতে পারে; নিরাপদ সীমা নিয়ে চিকিৎসকের পরামর্শ নিন।',
-        en: 'The 7,700 rule is an estimate for the first weeks — as weight drops, the body needs less, so loss slows. Eating very few calories can be risky; ask a doctor about a safe limit.',
-      },
+      note: targetCalories < 1000
+        ? {
+            bn: 'সতর্কতা: এই লক্ষ্য দৈনিক ক্যালোরি খুবই কম। চিকিৎসকের তত্ত্বাবধান ছাড়া এত কম ক্যালোরি খাবেন না — ঘাটতি কমিয়ে নিরাপদ সীমা নিয়ে চিকিৎসকের পরামর্শ নিন। ৭,৭০০-এর নিয়মও শুরুর সপ্তাহগুলোর আনুমানিক হিসাব মাত্র।',
+            en: 'Warning: this target is very few calories a day. Do not eat this little without medical supervision — reduce the deficit and ask a doctor about a safe limit. The 7,700 rule is also only an estimate for the first weeks.',
+          }
+        : {
+            bn: '৭,৭০০-এর নিয়ম শুরুর সপ্তাহগুলোর আনুমানিক হিসাব — ওজন কমলে শরীরের চাহিদা কমে, তাই কমা ধীর হয়। খুব কম ক্যালোরি খাওয়া ঝুঁকিপূর্ণ হতে পারে; নিরাপদ সীমা নিয়ে চিকিৎসকের পরামর্শ নিন।',
+            en: 'The 7,700 rule is an estimate for the first weeks — as weight drops, the body needs less, so loss slows. Eating very few calories can be risky; ask a doctor about a safe limit.',
+          },
       copyText: `To lose ${fmt(lossKg)} kg with a ${fmt(deficit)} kcal/day deficit from a ${fmt(tdee)} kcal TDEE: eat ${fmt(targetCalories)} kcal/day for about ${fmt(days)} days`,
     };
   },

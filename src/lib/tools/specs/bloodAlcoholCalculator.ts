@@ -9,6 +9,15 @@
 // safe level for driving is zero.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -72,10 +81,10 @@ export const bloodAlcoholCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { standardDrinks: 2, weightKg: 70, gender: 'male', hoursSinceFirst: 1 }, headline: '0.044%' },
   compute: (inputs) => {
-    const drinks = Number(inputs.standardDrinks);
-    const weightKg = Number(inputs.weightKg);
+    const drinks = num(inputs.standardDrinks);
+    const weightKg = num(inputs.weightKg);
     const gender = String(inputs.gender ?? 'male');
-    const hours = Number(inputs.hoursSinceFirst);
+    const hours = num(inputs.hoursSinceFirst);
     if (![drinks, weightKg, hours].every((v) => Number.isFinite(v))) {
       return {
         ok: false,
@@ -108,10 +117,15 @@ export const bloodAlcoholCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'স্বাভাবিক হতে সময়', en: 'Hours to sober' }, value: `${fmt(hoursToSober)} ঘণ্টা` },
         { label: { bn: 'স্ট্যান্ডার্ড পানীয়', en: 'Standard drinks' }, value: fmt(drinks) },
       ],
-      note: {
-        bn: 'এটি কেবল একটি আনুমানিক হিসাব — আসল মাত্রা খাবার, স্বাস্থ্য ও অন্যান্য কারণে আলাদা হতে পারে। মদ্যপানের পর কখনো গাড়ি চালাবেন না; গাড়ি চালানোর জন্য নিরাপদ মাত্রা শুধু শূন্য।',
-        en: 'This is only an estimate — the real level varies with food, health and other factors. Never drive after drinking; the only safe level for driving is zero.',
-      },
+      note: bac >= 0.3
+        ? {
+            bn: 'আনুমানিক মাত্রা খুবই বেশি — এটি জীবনঝুঁকির পর্যায় হতে পারে। কেউ অসুস্থ বোধ করলে বা অচেতন হলে দেরি না করে জরুরি চিকিৎসা সহায়তা নিন। এটি কেবল অনুমান; মদ্যপানের পর কখনো গাড়ি চালাবেন না।',
+            en: 'The estimated level is very high — this can be life-threatening. If anyone feels ill or loses consciousness, get emergency medical help at once. This is only an estimate; never drive after drinking.',
+          }
+        : {
+            bn: 'এটি কেবল একটি আনুমানিক হিসাব — আসল মাত্রা খাবার, স্বাস্থ্য ও অন্যান্য কারণে আলাদা হতে পারে। মদ্যপানের পর কখনো গাড়ি চালাবেন না; গাড়ি চালানোর জন্য নিরাপদ মাত্রা শুধু শূন্য।',
+            en: 'This is only an estimate — the real level varies with food, health and other factors. Never drive after drinking; the only safe level for driving is zero.',
+          },
       copyText: `Blood alcohol: estimated BAC ${bac.toFixed(3)}% (${fmt(drinks)} drinks, ${fmt(weightKg)} kg), about ${fmt(hoursToSober)} hours to sober.`,
     };
   },
