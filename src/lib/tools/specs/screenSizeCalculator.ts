@@ -4,6 +4,7 @@
 // width = d × a / √(a² + b²), height = d × b / √(a² + b²).
 // 1 inch = 2.54 cm.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -59,8 +60,12 @@ export const screenSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { diagonal: 27, aspect: '16:9' }, headline: '23.53 × 13.24 ইঞ্চি' },
   compute: (inputs) => {
-    const diagonal = Number(inputs.diagonal);
-    const ratio = RATIOS[String(inputs.aspect ?? '16:9')];
+    const diagonal =
+      typeof inputs.diagonal === 'number'
+        ? inputs.diagonal
+        : (parseLocalizedNumber(String(inputs.diagonal ?? '')) ?? Number.NaN);
+    const aspect = String(inputs.aspect ?? '16:9');
+    const ratio = RATIOS[aspect];
     if (!Number.isFinite(diagonal) || diagonal < 1 || diagonal > 120) {
       return {
         ok: false,
@@ -95,7 +100,7 @@ export const screenSizeCalculatorSpec: GeneratedToolSpec = {
         bn: 'এটি শুধু স্ক্রিনের ভেতরের অংশের মাপ — বেজেল বা ফ্রেমের মাপ এতে নেই।',
         en: 'This is the display area only — it does not include the bezel or frame.',
       },
-      copyText: `Screen size: ${fmt(diagonal)} in diagonal (${String(inputs.aspect)}) → ${fmt(widthIn)} × ${fmt(heightIn)} in (${fmt(widthIn * 2.54)} × ${fmt(heightIn * 2.54)} cm).`,
+      copyText: `Screen size: ${fmt(diagonal)} in diagonal (${aspect}) → ${fmt(widthIn)} × ${fmt(heightIn)} in (${fmt(widthIn * 2.54)} × ${fmt(heightIn * 2.54)} cm).`,
     };
   },
 };

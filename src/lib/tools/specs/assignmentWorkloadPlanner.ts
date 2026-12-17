@@ -6,6 +6,12 @@
 // words ≤500/day light, ≤1,500/day steady, above that heavy.
 // Pure arithmetic on the figures the user enters.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Number field value, also accepting Bangla-digit strings (৬০). */
+function num(v: unknown): number {
+  return typeof v === 'number' ? v : (parseLocalizedNumber(String(v ?? '')) ?? Number.NaN);
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -61,9 +67,9 @@ export const assignmentWorkloadPlannerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { total: 60, unit: 'pages', daysLeft: 10 }, headline: '6 পৃষ্ঠা/দিন' },
   compute: (inputs) => {
-    const total = Number(inputs.total);
+    const total = num(inputs.total);
     const unit = String(inputs.unit ?? '');
-    const days = Number(inputs.daysLeft);
+    const days = num(inputs.daysLeft);
     if (!Number.isFinite(total) || !Number.isFinite(days)) {
       return {
         ok: false,
@@ -121,8 +127,8 @@ export const assignmentWorkloadPlannerSpec: GeneratedToolSpec = {
         { label: { bn: 'কাজের চাপ', en: 'Workload' }, value: band },
       ],
       note: {
-        bn: 'চাপের মাত্রা একটি আনুমানিক ধারণা — পৃষ্ঠায় দিনে ৫-এর নিচে হালকা, ১৫-এর উপরে ভারী; শব্দে ৫০০-এর নিচে হালকা, ১৫০০-এর উপরে ভারী। ভারী দিনগুলো দুই বেলায় ভাগ করে নিন।',
-        en: 'The workload band is a rough guide — under 5 pages a day is light, over 15 is heavy; for words, under 500 is light and over 1,500 is heavy. Split heavy days into two sessions.',
+        bn: 'চাপের মাত্রা একটি আনুমানিক ধারণা — পৃষ্ঠায় দিনে ৫ বা তার কম হালকা, ১৫ পর্যন্ত স্থির গতি, তার বেশি ভারী; শব্দে ৫০০ বা তার কম হালকা, ১,৫০০ পর্যন্ত স্থির গতি, তার বেশি ভারী। ভারী দিনগুলো দুই বেলায় ভাগ করে নিন।',
+        en: 'The workload band is a rough guide — 5 or fewer pages a day is light, up to 15 is a steady pace, above that heavy; for words, 500 or fewer is light, up to 1,500 steady, above that heavy. Split heavy days into two sessions.',
       },
       copyText: `Workload: ${fmt(perDay)} ${unitLabel}/day for ${fmt(days)} days (${fmt(total)} ${unitLabel} total) — ${band}.`,
     };

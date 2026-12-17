@@ -5,9 +5,13 @@
 // The headline is the 40% tint — the middle of the light side.
 // Pure colour math; no colours are looked up or claimed as trends.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
 
 function parseHex(raw: string): [number, number, number] | null {
-  const hex = raw.trim().replace(/^#/, '');
+  // Bangla digits (০-৯) typed on a Bangla keyboard count as 0-9, and
+  // the CSS shorthand #RGB expands to #RRGGBB.
+  let hex = normalizeBanglaDigits(raw.trim()).replace(/^#/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(hex)) hex = [...hex].map((c) => c + c).join('');
   if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
   return [
     parseInt(hex.slice(0, 2), 16),
@@ -63,8 +67,8 @@ export const colorPaletteGeneratorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'রং #RRGGBB ধাঁচে লিখুন — যেমন #0A3D2C।',
-          en: 'Write the colour in #RRGGBB format — for example #0A3D2C.',
+          bn: 'রং #RRGGBB বা সংক্ষেপে #RGB ধাঁচে লিখুন — যেমন #0A3D2C।',
+          en: 'Write the colour in #RRGGBB or shorthand #RGB format — for example #0A3D2C.',
         },
       };
     }
@@ -90,7 +94,7 @@ export const colorPaletteGeneratorSpec: GeneratedToolSpec = {
         bn: 'বড় মানটি ৪০% টিন্ট — মূল রঙের সঙ্গে ৪০% সাদা মেশানো। টিন্টে সাদা, শেডে কালো মেশানো হয়।',
         en: 'The headline is the 40% tint — the base colour mixed with 40% white. Tints mix in white, shades mix in black.',
       },
-      copyText: `Palette from ${String(inputs.base)}: ${[...tints, ...shades].map((c) => `${c.label} ${c.hex}`).join(', ')}`,
+      copyText: `Palette from ${toHex(base)}: ${[...tints, ...shades].map((c) => `${c.label} ${c.hex}`).join(', ')}`,
     };
   },
 };

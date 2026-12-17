@@ -6,6 +6,7 @@
 // Check digits must be 02–98. The remainder is folded digit by digit so
 // no big-number type is needed.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
 
 export const ibanValidatorSpec: GeneratedToolSpec = {
   slug: 'iban-validator',
@@ -37,7 +38,7 @@ export const ibanValidatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { iban: 'GB29 NWBK 6016 1331 9268 19' }, headline: 'Valid IBAN' },
   compute: (inputs) => {
-    const raw = String(inputs.iban ?? '').trim().toUpperCase().replace(/\s+/g, '');
+    const raw = normalizeBanglaDigits(String(inputs.iban ?? '')).trim().toUpperCase().replace(/[\s-]+/g, '');
     if (!raw) {
       return {
         ok: false,

@@ -1,9 +1,12 @@
 // Eduvelto — Character Frequency Counter (generated tool, tools-generator batch 07, 3 Dec 2026).
 //
 // Count every letter in the text (case-insensitive, spaces
-// ignored). The headline is the letter that appears the most,
-// with its count. Ties go to the letter that comes first in the
-// alphabet.
+// ignored). Letters are grapheme clusters, so a Bangla letter with
+// its kar sign (লা) or a conjunct (ক্ত) counts as ONE character —
+// counting bare \p{L} code points would drop the vowel signs and
+// report bare consonants. The headline is the letter that appears
+// the most, with its count. Ties go to the letter that comes first
+// in the alphabet.
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
@@ -41,7 +44,22 @@ export const characterFrequencyCounterSpec: GeneratedToolSpec = {
   example: { inputs: { text: 'hello world' }, headline: 'l — 3 বার' },
   compute: (inputs) => {
     const text = String(inputs.text ?? '');
-    const letters = text.toLowerCase().match(/\p{L}/gu) ?? [];
+    const lowered = text.toLowerCase();
+    // Intl.Segmenter is not in this project's TS lib yet; type it locally.
+    const SegmenterCtor = (
+      Intl as unknown as {
+        Segmenter?: new (
+          locales: undefined,
+          options: { granularity: 'grapheme' },
+        ) => { segment: (s: string) => Iterable<{ segment: string }> };
+      }
+    ).Segmenter;
+    const clusters = SegmenterCtor
+      ? [...new SegmenterCtor(undefined, { granularity: 'grapheme' }).segment(lowered)].map(
+          (s) => s.segment,
+        )
+      : (lowered.match(/\p{L}\p{M}*/gu) ?? []);
+    const letters = clusters.filter((c) => /\p{L}/u.test(c));
     if (letters.length === 0) {
       return {
         ok: false,
@@ -68,8 +86,8 @@ export const characterFrequencyCounterSpec: GeneratedToolSpec = {
         { label: { bn: 'সবচেয়ে বেশি ব্যবহৃত অক্ষর', en: 'Most frequent character' }, value: headline },
       ],
       note: {
-        bn: 'বড় হাতের ও ছোট হাতের একই অক্ষর একসঙ্গে গোনা হয়, আর ফাঁকা জায়গা গণনায় আসে না। সমান সংখ্যায় থাকলে বর্ণমালায় আগে আসা অক্ষরটিকে ধরা হয়।',
-        en: 'Uppercase and lowercase forms of the same letter are counted together, and spaces are not counted. On a tie, the letter that comes first in the alphabet is shown.',
+        bn: 'বড় হাতের ও ছোট হাতের একই অক্ষর একসঙ্গে গোনা হয়, আর ফাঁকা জায়গা গণনায় আসে না। কার বা যুক্তাক্ষরসহ অক্ষর (যেমন লা, ক্ত) একটি অক্ষর হিসেবে গোনা হয়। সমান সংখ্যায় থাকলে বর্ণমালায় আগে আসা অক্ষরটিকে ধরা হয়।',
+        en: 'Uppercase and lowercase forms of the same letter are counted together, and spaces are not counted. A letter with its vowel sign or a conjunct (such as লা or ক্ত) counts as one character. On a tie, the letter that comes first in the alphabet is shown.',
       },
       copyText: `Character frequency: most frequent is '${topLetter}' (${topCount} times) out of ${letters.length} letters, ${counts.size} unique.`,
     };
