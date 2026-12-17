@@ -6,9 +6,24 @@
 // inverter efficiency. Real runtime runs shorter with battery age, heavy
 // loads and temperature (BLUETTI / JSCalc runtime guides).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const upsBackupCalculatorSpec: GeneratedToolSpec = {
@@ -77,14 +92,14 @@ export const upsBackupCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { voltage: 12, capacityAh: 100, loadWatts: 200, dod: 50, efficiency: 85 }, headline: '2.55 ঘণ্টা' },
   compute: (inputs) => {
-    const voltage = Number(inputs.voltage);
-    const capacityAh = Number(inputs.capacityAh);
-    const loadWatts = Number(inputs.loadWatts);
-    const dod = Number(inputs.dod);
-    const efficiency = Number(inputs.efficiency);
+    const voltage = num(inputs.voltage);
+    const capacityAh = num(inputs.capacityAh);
+    const loadWatts = num(inputs.loadWatts);
+    const dod = num(inputs.dod);
+    const efficiency = num(inputs.efficiency);
     if (
       ![voltage, capacityAh, loadWatts, dod, efficiency].every((v) => Number.isFinite(v) && v > 0) ||
-      dod > 100 || efficiency > 100
+      dod < 1 || dod > 100 || efficiency < 1 || efficiency > 100
     ) {
       return {
         ok: false,
@@ -97,8 +112,10 @@ export const upsBackupCalculatorSpec: GeneratedToolSpec = {
     const totalWh = voltage * capacityAh;
     const usableWh = totalWh * (dod / 100) * (efficiency / 100);
     const hours = usableWh / loadWatts;
-    const minutes = Math.round(hours * 60);
-    if (!Number.isFinite(hours) || !Number.isFinite(totalWh)) {
+    // Not rounded to a whole minute: a sub-minute backup must not
+    // display as a fake 0 minutes (depth22B).
+    const minutes = hours * 60;
+    if (!Number.isFinite(hours) || !Number.isFinite(totalWh) || !Number.isFinite(usableWh)) {
       return {
         ok: false,
         error: {
