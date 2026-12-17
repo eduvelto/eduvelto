@@ -9,6 +9,7 @@ describe('calculateTip', () => {
       tip: 100,
       total: 1100,
       perPerson: 275,
+      perPersonRemainder: 0,
     });
   });
 
@@ -18,6 +19,7 @@ describe('calculateTip', () => {
       tip: 127.5,
       total: 977.5,
       perPerson: 488.75,
+      perPersonRemainder: 0,
     });
   });
 
@@ -27,6 +29,7 @@ describe('calculateTip', () => {
       tip: 100,
       total: 600,
       perPerson: 600,
+      perPersonRemainder: 0,
     });
   });
 
@@ -35,6 +38,7 @@ describe('calculateTip', () => {
       tip: 0,
       total: 700,
       perPerson: 233.33,
+      perPersonRemainder: 0.01,
     });
   });
 

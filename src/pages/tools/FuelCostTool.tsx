@@ -1,9 +1,10 @@
 // Eduvelto — Fuel Cost Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: fuelCost() + BD_FUEL_PRICES (BPC/Energy Division, checked 2026-11-27) in src/lib/tools/financeNew.ts. 100% in-browser; nothing is uploaded.
+// Engine: fuelCost() + BD_FUEL_PRICES (BPC/Energy Division, checked 2026-11-27) in src/lib/tools/financeNew.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, Tiles, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import {ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { BD_FUEL_PRICES, fuelCost, distanceForBudget } from '../../lib/tools/financeNew';
 
 const resultStyle: CSSProperties = {
@@ -20,11 +21,7 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
@@ -50,11 +47,11 @@ export function FuelCostTool() {
   const distanceV = parseNum(distance);
   const mileageV = parseNum(mileage);
   const priceV = parseNum(price);
-  const tripsV = parseNum(trips) ?? 26;
+  const tripsV = trips.trim() === '' ? 26 : parseNum(trips);
   const budgetV = parseNum(budget);
 
   const result = useMemo(() => {
-    if (distanceV === null || mileageV === null || priceV === null) return null;
+    if (distanceV === null || mileageV === null || priceV === null || tripsV === null) return null;
     try { return fuelCost({ distanceKm: distanceV, mileageKmPerLitre: mileageV, pricePerLitre: priceV, tripsPerMonth: tripsV }); } catch { return null; }
   }, [distanceV, mileageV, priceV, tripsV]);
   const budgetKm = useMemo(() => {
@@ -62,6 +59,8 @@ export function FuelCostTool() {
     try { return distanceForBudget(budgetV, mileageV, priceV); } catch { return null; }
   }, [budgetV, mileageV, priceV]);
   const fuelInfo = BD_FUEL_PRICES[fuel];
+  const unitBn = fuel === 'cng' ? 'ঘনমিটার' : 'লিটার';
+  const unitEn = fuel === 'cng' ? 'm³' : 'litre';
 
   function pickFuel(next: FuelKey): void {
     setFuel(next);
@@ -74,11 +73,11 @@ export function FuelCostTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="fc-distance">{t({ bn: 'দূরত্ব (কিমি)', en: 'Distance (km)' })}</label>
-          <input id="fc-distance" style={inputStyle} type="number" min="0" inputMode="decimal" value={distance} onChange={(e) => setDistance(e.target.value)} placeholder="100" />
+          <input id="fc-distance" style={inputStyle} type="text" inputMode="decimal" value={distance} onChange={(e) => setDistance(e.target.value)} placeholder="100" />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="fc-mileage">{t({ bn: 'মাইলেজ (কিমি/লিটার)', en: 'Mileage (km/litre)' })}</label>
-          <input id="fc-mileage" style={inputStyle} type="number" min="0" step="0.1" inputMode="decimal" value={mileage} onChange={(e) => setMileage(e.target.value)} placeholder="10" />
+          <label style={labelStyle} htmlFor="fc-mileage">{t({ bn: `মাইলেজ (কিমি/${unitBn})`, en: `Mileage (km/${unitEn})` })}</label>
+          <input id="fc-mileage" style={inputStyle} type="text" inputMode="decimal" value={mileage} onChange={(e) => setMileage(e.target.value)} placeholder="10" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fc-fuel">{t({ bn: 'জ্বালানির ধরন', en: 'Fuel type' })}</label>
@@ -87,16 +86,16 @@ export function FuelCostTool() {
           </select>
         </div>
         <div>
-          <label style={labelStyle} htmlFor="fc-price">{t({ bn: 'দাম (টাকা/লিটার) — নিজে বদলাতে পারেন', en: 'Price (taka/litre) — you can change it' })}</label>
-          <input id="fc-price" style={inputStyle} type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+          <label style={labelStyle} htmlFor="fc-price">{t({ bn: `দাম (টাকা/${unitBn}) — নিজে বদলাতে পারেন`, en: `Price (taka/${unitEn}) — you can change it` })}</label>
+          <input id="fc-price" style={inputStyle} type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fc-trips">{t({ bn: 'মাসে যাত্রা সংখ্যা', en: 'Trips per month' })}</label>
-          <input id="fc-trips" style={inputStyle} type="number" min="0" inputMode="numeric" value={trips} onChange={(e) => setTrips(e.target.value)} placeholder="26" />
+          <input id="fc-trips" style={inputStyle} type="text" inputMode="numeric" value={trips} onChange={(e) => setTrips(e.target.value)} placeholder="26" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fc-budget">{t({ bn: 'মাসিক বাজেট (টাকা) — কত কিমি চলবে?', en: 'Monthly budget (taka) — how far will it go?' })}</label>
-          <input id="fc-budget" style={inputStyle} type="number" min="0" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="5000" />
+          <input id="fc-budget" style={inputStyle} type="text" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="5000" />
         </div>
       </div>
       <ButtonRow>
@@ -108,19 +107,19 @@ export function FuelCostTool() {
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'প্রতি যাত্রায় খরচ', en: 'Cost per trip' })}</p>
             <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{fmtMoney(result.costPerTrip)}</p>
-            <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: ${distanceV} কিমি ÷ ${mileageV} কিমি/লিটার = ${result.litres} লিটার × ৳${priceV}`, en: `Formula: ${distanceV} km ÷ ${mileageV} km/L = ${result.litres} L × ৳${priceV}` })}</p>
+            <p style={{ margin: '8px 0 0', fontSize: 15 }}>{t({ bn: `সূত্র: ${distanceV} কিমি ÷ ${mileageV} কিমি/${unitBn} = ${result.litres} ${unitBn} × ৳${priceV} = ${fmtMoney(result.costPerTrip)}`, en: `Formula: ${distanceV} km ÷ ${mileageV} km/${unitEn} = ${result.litres} ${unitEn} × ৳${priceV} = ${fmtMoney(result.costPerTrip)}` })}</p>
           </div>
           <Tiles items={[
-            { labelBn: 'লিটার লাগবে', labelEn: 'Litres needed', value: String(result.litres) },
+            { labelBn: `${unitBn} লাগবে`, labelEn: `${unitEn} needed`, value: String(result.litres) },
             { labelBn: 'প্রতি কিমি খরচ', labelEn: 'Cost per km', value: fmtMoney(result.costPerKm) },
             { labelBn: 'মাসিক খরচ', labelEn: 'Monthly cost', value: fmtMoney(result.costPerMonth) },
-            { labelBn: 'মাসিক লিটার', labelEn: 'Litres per month', value: String(result.litresPerMonth) },
+            { labelBn: `মাসিক ${unitBn}`, labelEn: `${unitEn} per month`, value: String(result.litresPerMonth) },
             { labelBn: 'বাজেটে চলবে', labelEn: 'Budget buys', value: budgetKm === null ? '—' : `${budgetKm} km` },
           ]} />
-          <ButtonRow><CopyButton text={`Fuel cost ${fmtMoney(result.costPerTrip)} per trip, ${fmtMoney(result.costPerMonth)} per month`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
+          <ButtonRow><CopyButton text={`Fuel cost ${fmtMoney(result.costPerTrip)} per trip (${result.litres} ${unitEn}), ${fmtMoney(result.costPerMonth)} per month`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={() => { setDistance(''); setMileage(''); setPrice(''); setTrips(''); setBudget(''); }} /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — মাইলেজ ০-এর বেশি হতে হবে।', en: 'Enter valid values — mileage must be more than 0.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — মাইলেজ ও দাম ০-এর বেশি, মাসে যাত্রা পূর্ণসংখ্যা হতে হবে। বাংলা সংখ্যাও চলবে।', en: 'Enter valid values — mileage and price above 0, trips a whole number. Bangla digits work too.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: lang === 'bn' ? fuelInfo.sourceLabelBn : fuelInfo.sourceLabelEn, en: fuelInfo.sourceLabelEn })} • {t({ bn: `যাচাই: ${fuelInfo.checkedOn}`, en: `Checked: ${fuelInfo.checkedOn}` })}</p>
       <p style={noteStyle}>{t({ bn: 'সিএনজি ও এলপিজির দাম তালিকাভুক্ত মূল্য মাত্র — পাম্পে যাচাই করুন। জ্বালানির দাম সরকারি বিজ্ঞপ্তিতে মাসে বদলাতে পারে, তাই ভ্রমণের আগে দামটি মিলিয়ে নিন।', en: 'CNG and LPG prices are secondary listings only — check at the pump. Fuel prices can change monthly by government notification, so confirm the price before a trip.' })}</p>

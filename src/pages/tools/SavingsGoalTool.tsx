@@ -1,9 +1,10 @@
 // Eduvelto — Savings Goal Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: savingsGoalMonthly() + monthsToReachTarget() in src/lib/tools/financeNew.ts. 100% in-browser; nothing is uploaded.
+// Engine: savingsGoalMonthly() + monthsToReachTarget() in src/lib/tools/financeNew.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, Tiles, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import {ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { savingsGoalMonthly, monthsToReachTarget } from '../../lib/tools/financeNew';
 
 const resultStyle: CSSProperties = {
@@ -20,11 +21,7 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
@@ -39,21 +36,24 @@ export function SavingsGoalTool() {
   const [monthlySave, setMonthlySave] = useState('5000');
   const targetV = parseNum(target);
   const monthsV = parseNum(months);
-  const savedV = parseNum(saved) ?? 0;
-  const rateV = parseNum(rate) ?? 0;
+  const savedV = saved.trim() === '' ? 0 : parseNum(saved);
+  const rateV = rate.trim() === '' ? 0 : parseNum(rate);
   const monthlyV = parseNum(monthlySave);
 
   const result = useMemo(() => {
-    if (targetV === null || monthsV === null) return null;
+    if (targetV === null || monthsV === null || savedV === null || rateV === null) return null;
     try {
-      return savingsGoalMonthly({ target: targetV, months: Math.round(monthsV), annualRatePercent: rateV, alreadySaved: savedV });
+      // No silent rounding: 1.5 months is an error, not 2 months.
+      return savingsGoalMonthly({ target: targetV, months: monthsV, annualRatePercent: rateV, alreadySaved: savedV });
     } catch {
       return null;
     }
   }, [targetV, monthsV, rateV, savedV]);
-  const reverseMonths = mode === 'reverse' && targetV !== null && monthlyV !== null ? (() => {
+  const reverseMonths = mode === 'reverse' && targetV !== null && monthlyV !== null && savedV !== null && rateV !== null ? (() => {
     try { return monthsToReachTarget(targetV, monthlyV, rateV, savedV); } catch { return null; }
   })() : null;
+  const clear = () => { setTarget(''); setMonths(''); setSaved(''); setRate(''); setMonthlySave(''); };
+  const loadExample = () => { setMode('goal'); setTarget('120000'); setMonths('24'); setSaved('0'); setRate('0'); setMonthlySave('5000'); };
 
   const tabStyle = (active: boolean): CSSProperties => ({
     minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)',
@@ -70,26 +70,26 @@ export function SavingsGoalTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="sg-target">{t({ bn: 'লক্ষ্য (টাকা)', en: 'Target (taka)' })}</label>
-          <input id="sg-target" style={inputStyle} type="number" min="0" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="120000" />
+          <input id="sg-target" style={inputStyle} type="text" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="120000" />
         </div>
         {mode === 'goal' ? (
           <div>
             <label style={labelStyle} htmlFor="sg-months">{t({ bn: 'সময় (মাস)', en: 'Time (months)' })}</label>
-            <input id="sg-months" style={inputStyle} type="number" min="1" inputMode="numeric" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="24" />
+            <input id="sg-months" style={inputStyle} type="text" inputMode="numeric" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="24" />
           </div>
         ) : (
           <div>
             <label style={labelStyle} htmlFor="sg-monthly">{t({ bn: 'মাসে জমাবেন (টাকা)', en: 'Monthly saving (taka)' })}</label>
-            <input id="sg-monthly" style={inputStyle} type="number" min="0" inputMode="decimal" value={monthlySave} onChange={(e) => setMonthlySave(e.target.value)} placeholder="5000" />
+            <input id="sg-monthly" style={inputStyle} type="text" inputMode="decimal" value={monthlySave} onChange={(e) => setMonthlySave(e.target.value)} placeholder="5000" />
           </div>
         )}
         <div>
           <label style={labelStyle} htmlFor="sg-saved">{t({ bn: 'ইতিমধ্যে জমানো (টাকা)', en: 'Already saved (taka)' })}</label>
-          <input id="sg-saved" style={inputStyle} type="number" min="0" inputMode="decimal" value={saved} onChange={(e) => setSaved(e.target.value)} placeholder="0" />
+          <input id="sg-saved" style={inputStyle} type="text" inputMode="decimal" value={saved} onChange={(e) => setSaved(e.target.value)} placeholder="0" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sg-rate">{t({ bn: 'বার্ষিক রিটার্ন (%) — ০ মানে সুদ নেই', en: 'Annual return (%) — 0 means no interest' })}</label>
-          <input id="sg-rate" style={inputStyle} type="number" min="0" step="0.1" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="0" />
+          <input id="sg-rate" style={inputStyle} type="text" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="0" />
         </div>
       </div>
       {mode === 'goal' && result ? (
@@ -109,7 +109,8 @@ export function SavingsGoalTool() {
               { labelBn: 'সুদ/রিটার্ন থেকে', labelEn: 'Interest earned', value: fmtMoney(result.interestEarned) },
               { labelBn: 'মাস', labelEn: 'Months', value: String(monthsV) },
             ]} />
-            <ButtonRow><CopyButton text={`Save ${fmtMoney(result.monthlyNeeded)} per month for ${monthsV} months to reach ${fmtMoney(targetV ?? 0)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
+            <p style={noteStyle}>{t({ bn: `ধাপ: লক্ষ্য ${fmtMoney(targetV ?? 0)} − জমানো ${fmtMoney(savedV ?? 0)}, সময় ${monthsV} মাস, বার্ষিক হার ${rateV ?? 0}% (আপনার দেওয়া) — মাসিক জমা পরের পূর্ণ টাকায় গোল করা।`, en: `Steps: target ${fmtMoney(targetV ?? 0)} − saved ${fmtMoney(savedV ?? 0)}, over ${monthsV} months at ${rateV ?? 0}% a year (your rate) — monthly saving rounded up to the next taka.` })}</p>
+            <ButtonRow><CopyButton text={`Save ${fmtMoney(result.monthlyNeeded)} per month for ${monthsV} months to reach ${fmtMoney(targetV ?? 0)}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
           </>
         )
       ) : null}
@@ -117,10 +118,12 @@ export function SavingsGoalTool() {
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'লক্ষ্যে পৌঁছাতে সময় লাগবে', en: 'Time to reach the goal' })}</p>
           <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{reverseMonths} {t({ bn: 'মাস', en: 'months' })}</p>
+          <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `ধাপ: মাসে ${fmtMoney(monthlyV ?? 0)} করে, জমানো ${fmtMoney(savedV ?? 0)} থেকে লক্ষ্য ${fmtMoney(targetV ?? 0)} — শেষ মাসে কম জমালেও চলতে পারে।`, en: `Steps: saving ${fmtMoney(monthlyV ?? 0)} a month from ${fmtMoney(savedV ?? 0)} toward ${fmtMoney(targetV ?? 0)} — the final month may need less.` })}</p>
+          <ButtonRow><CopyButton text={`Saving ${fmtMoney(monthlyV ?? 0)} per month reaches ${fmtMoney(targetV ?? 0)} in ${reverseMonths} months`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /><ClearButton onClear={clear} /><ExampleButton onLoad={loadExample} /></ButtonRow>
         </div>
       ) : null}
       {((mode === 'goal' && !result) || (mode === 'reverse' && reverseMonths === null)) ? (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — লক্ষ্য ০-এর বেশি, মাস কমপক্ষে ১ হতে হবে।', en: 'Enter valid values — target must be above 0, months at least 1.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — লক্ষ্য ০-এর বেশি, মাস পূর্ণসংখ্যা ও কমপক্ষে ১, হার ০–১০০-এর মধ্যে হতে হবে। বাংলা সংখ্যাও চলবে।', en: 'Enter valid values — target above 0, months a whole number of at least 1, rate between 0 and 100. Bangla digits work too.' })}</p>
       ) : null}
       <p style={noteStyle}>{t({ bn: 'হারের ঘরে কোনো ডিপিএস বা ব্যাংক হার আগে থেকে বসানো নেই — আপনার ব্যাংক বা ডিপিএসের হার জেনে নিজে লিখুন। মুদ্রাস্ফীতি এখানে ধরা হয়নি।', en: 'No DPS or bank rate is pre-filled — type the rate your bank or DPS actually offers. Inflation is not included here.' })}</p>
     </section>
