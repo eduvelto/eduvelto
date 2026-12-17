@@ -565,9 +565,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে পিডিএফ`,
       intro: `এক বা একাধিক ছবি থেকে পিডিএফ ফাইল তৈরি করুন। ছবি তোলা নোট, সার্টিফিকেট বা ফরমের ছবি একসঙ্গে একটি পিডিএফে পাঠাতে এটি কাজে আসে। `,
       howTo: [
-        `ছবিগুলো বাছুন — একসঙ্গে একাধিক ছবি বাছা যায়।`,
-        `তীর চিহ্ন দিয়ে ছবির ক্রম সাজান; প্রতিটি ছবি পিডিএফের এক পাতা হবে।`,
-        `পিডিএফ বানান বোতামে ক্লিক করুন।`,
+        `ছবিগুলো বাছুন — একসঙ্গে একাধিক ছবি বাছা যায়, টেনে ছাড়া বা পেস্টও করা যায়।`,
+        `তীর চিহ্ন দিয়ে ক্রম সাজান, নাম অনুযায়ী সাজান, বা ⟳ বোতামে আড়াআড়ি ছবি ঘোরান; প্রতিটি ছবি পিডিএফের এক পাতা হবে।`,
+        `পাতার আকার (A4, Letter বা ছবির আকারের মতো), ছবি বসানো ও মার্জিন (০–৫০ মিমি, বাংলা সংখ্যাও চলবে) ঠিক করে, চাইলে PDF-এর নাম দিয়ে পিডিএফ বানান বোতামে ক্লিক করুন।`,
         `তৈরি পিডিএফটি ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: JPG, PNG ও WebP ছবি চলে; অন্য ছবি JPEG-এ বদলে নেওয়া হয়। প্রতিটি ছবি ১০ MB-এর মধ্যে হতে হবে। প্রতিটি ছবি A4 পাতায় বসানো হয়, ছবির অনুপাত ঠিক রেখে।`,
@@ -582,9 +582,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image to PDF`,
       intro: `Turn one or more images into a PDF file. It is handy for sending photographed notes, certificates or forms together as a single PDF.`,
       howTo: [
-        `Choose your images — you can pick several at once.`,
-        `Use the arrows to order the images; each image becomes one PDF page.`,
-        `Click the Make PDF button.`,
+        `Choose your images — you can pick several at once, or drag-and-drop or paste them.`,
+        `Order them with the arrows, sort by name, or rotate a sideways photo with the ⟳ button; each image becomes one PDF page.`,
+        `Set the page size (A4, Letter or same as image), the fit and the margin (0–50 mm, Bangla digits work), optionally name the PDF, then click Make PDF.`,
         `Download the finished PDF.`,
       ],
       formula: `Key rule: JPG, PNG and WebP images work; other images are converted to JPEG first. Each image must be within 10 MB. Each image is placed on an A4 page, keeping its aspect ratio.`,
@@ -5095,13 +5095,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-merger': {
     bn: {
       title: `পিডিএফ মার্জার`,
-      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই মোট পাতা ও আনুমানিক আকার দেখা যায়। সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।`,
+      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই বেছে নেওয়া পাতার মোট সংখ্যা ও আনুমানিক আকার দেখা যায়, আর মার্জ করা ফাইলের নামও নিজে দেওয়া যায়। সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।`,
       howTo: [
         `PDF ফাইলগুলো বাছুন (সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB)।`,
         `প্রতিটি ফাইলের পাতার সংখ্যা ও আকার দেখুন।`,
         `উপরে-নিচের বোতামে ক্রম বদলান, বা নাম অনুযায়ী সাজান।`,
         `চাইলে পাতার পরিসর লিখুন (যেমন 1,3-5) ও ঘূর্ণন বাছুন।`,
-        `“মার্জ করুন” চাপুন — eduvelto-merged.pdf তৈরি হবে, তারপর নিচে বিনামূল্যে ডাউনলোড করুন।`,
+        `চাইলে মার্জ করা PDF-এর নাম লিখুন, তারপর “মার্জ করুন” চাপুন — ফাঁকা রাখলে নাম হবে eduvelto-merged.pdf; নিচে বিনামূল্যে ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: পাতার পরিসর লেখা হয় “1,3-5” ধরনে — ১-ভিত্তিক, ডুপ্লিকেট বাদ যায়। পরিসর ফাঁকা রাখলে পুরো ফাইল নেওয়া হয়। ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম।`,
       example: `উদাহরণ: ১০ পাতার একটি ফাইল ও ৫ পাতার একটি ফাইল মার্জ করলে মোট হয় ১৫ পাতা। প্রথম ফাইলে পরিসর “1,3-5” লিখলে শুধু ১, ৩, ৪, ৫ নম্বর পাতা নেওয়া হয় — মোট হয় ৪ + ৫ = ৯ পাতা।`,
@@ -5114,13 +5114,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `PDF Merger`,
-      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. Total pages and estimated size are shown before merging. At most 25 files, each at most 50 MB.`,
+      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. The number of pages that will actually merge (ranges honoured) and the estimated size are shown before merging, and you can name the merged file yourself. At most 25 files, each at most 50 MB.`,
       howTo: [
         `Choose the PDF files (at most 25, each at most 50 MB).`,
         `See each file page count and size.`,
         `Reorder with the up/down buttons, or sort by name.`,
         `Optionally enter a page range (such as 1,3-5) and a rotation.`,
-        `Press “Merge” — eduvelto-merged.pdf is created, then download it free below.`,
+        `Optionally name the merged PDF, then press “Merge” — left blank it is eduvelto-merged.pdf; download it free below.`,
       ],
       formula: `Rule: page ranges are written as “1,3-5” — 1-based, duplicates removed. An empty range takes the whole file. The order you set is the order in the final PDF.`,
       example: `Example: merging a 10-page file and a 5-page file gives 15 pages in total. With the range “1,3-5” on the first file, only pages 1, 3, 4 and 5 are taken — 4 + 5 = 9 pages in total.`,
@@ -15516,7 +15516,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ব্যাকগ্রাউন্ড ঝাপসা করুন`,
       intro: `ছবির মূল বিষয়টি স্পষ্ট রেখে পেছনের অংশ ঝাপসা করতে এই টুল ব্যবহার করুন। বিষয়টি AI দিয়ে চেনা হয় না — স্লাইডার দিয়ে আপনিই বিষয়ের জায়গাটি চিহ্নিত করেন, আর তার বাইরের সবকিছু ঝাপসা হয়ে যায়। তাই বিষয় মাঝখানে থাকলে ফল সবচেয়ে ভালো হয়।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবির ফাইল বাছুন — একসঙ্গে সর্বোচ্চ ২০টি, প্রতিটি সর্বোচ্চ ১০ MB; টেনে ছাড়া বা পেস্টও করা যায়।`,
         `"মাঝখানে" বা "উপরের দুই-তৃতীয়াংশ" প্রিসেট বাছুন, অথবা স্লাইডারে বিষয়ের বাম, উপর, প্রস্থ ও উচ্চতা নিজে ঠিক করুন।`,
         `ঝাপসার মাত্রা ঠিক করুন (৫–৩০ পিক্সেল) ও ডাউনলোডের ধরন JPG বা PNG বাছুন।`,
         `"পেছন ঝাপসা করুন" চাপুন, প্রিভিউ দেখে ডাউনলোড করুন।`,
@@ -16008,12 +16008,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'image-format-converter': {
     bn: {
       title: `ছবির ফরম্যাট বদলান`,
-      intro: `ছবির ফরম্যাট বদলাতে এই টুল ব্যবহার করুন — JPG, PNG, WebP বা ICO-তে রূপান্তর করা যায়। AVIF, JFIF, BMP ও GIF ফাইলও খোলে। ফরমের জন্য JPG, স্বচ্ছ পেছনের জন্য PNG, ওয়েবসাইটের জন্য ছোট WebP আর ফ্যাভিকনের জন্য ICO কাজে আসে।`,
+      intro: `ছবির ফরম্যাট বদলাতে এই টুল ব্যবহার করুন — একসঙ্গে অনেক ছবি JPG, PNG, WebP বা ICO-তে রূপান্তর করা যায়, সবগুলো এক ZIP ফাইলেও নামানো যায়। AVIF, JFIF, BMP ও GIF ফাইলও খোলে। ফরমের জন্য JPG, স্বচ্ছ পেছনের জন্য PNG, ওয়েবসাইটের জন্য ছোট WebP আর ফ্যাভিকনের জন্য ICO কাজে আসে।`,
       howTo: [
         `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
         `লক্ষ্য ফরম্যাট বাছুন — JPG, PNG, WebP বা ICO।`,
         `JPG বা WebP হলে কোয়ালিটি ঠিক করুন (১০–১০০%, শুরুতে ৯২%)।`,
-        `রূপান্তর করে ডাউনলোড করুন; নামের শেষাংশ নতুন ফরম্যাট অনুযায়ী বদলে যাবে।`,
+        `রূপান্তর করে প্রতিটি ছবি আলাদা বা সব একসঙ্গে ZIP ফাইলে ডাউনলোড করুন; নামের শেষাংশ নতুন ফরম্যাট অনুযায়ী বদলে যাবে, একই নাম হলে -2, -3 যোগ হয়। একটি ছবি না খুললে বাকিগুলো তবু রূপান্তর হয়।`,
       ],
       formula: `নিয়ম: ছবির মাপ (পিক্সেল) একই থাকে, শুধু ফরম্যাট বদলায়। PNG ও ICO-তে কোয়ালিটির স্লাইডার কাজ করে না। ICO ফাইলে ১৬, ৩২ ও ৪৮ পিক্সেলের তিনটি মাপ একসাথে থাকে।`,
       example: `উদাহরণ: photo.PNG ফাইল JPG-তে বদলালে নাম হয় photo.jpg, মাপ একই থাকে। স্বচ্ছ PNG-কে JPG করলে স্বচ্ছ অংশ সাদা হয়ে যায়, কারণ JPG-তে স্বচ্ছতা থাকে না। লোগো থেকে ICO বানালে ফ্যাভিকনের তিনটি মাপই এক ফাইলে পাওয়া যায়।`,
@@ -16026,12 +16026,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Image Format Converter`,
-      intro: `Use this tool to convert an image between JPG, PNG, WebP and ICO. AVIF, JFIF, BMP and GIF files open too. JPG suits forms, PNG keeps transparency, WebP is small for websites, and ICO is for favicons.`,
+      intro: `Use this tool to convert images between JPG, PNG, WebP and ICO — several at once, with all results in one ZIP download. AVIF, JFIF, BMP and GIF files open too. JPG suits forms, PNG keeps transparency, WebP is small for websites, and ICO is for favicons.`,
       howTo: [
-        `Choose an image file (up to 10 MB).`,
+        `Choose image files — up to 20 at once, each up to 10 MB; drag-and-drop or paste works too.`,
         `Pick the target format — JPG, PNG, WebP or ICO.`,
         `For JPG or WebP, set the quality (10–100%, starting at 92%).`,
-        `Convert and download; the file extension changes to the new format.`,
+        `Convert, then download each image separately or all together as a ZIP; the extension changes to the new format and duplicate names get -2, -3. If one image cannot open, the rest still convert.`,
       ],
       formula: `Rule: the pixel size stays the same; only the format changes. The quality slider does not apply to PNG or ICO. An ICO file contains three sizes together: 16, 32 and 48 px.`,
       example: `Example: converting photo.PNG to JPG gives photo.jpg at the same size. Converting a transparent PNG to JPG turns the transparent parts white, because JPG has no transparency. Making an ICO from a logo gives all three favicon sizes in one file.`,
