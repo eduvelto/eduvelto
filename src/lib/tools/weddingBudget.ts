@@ -84,6 +84,12 @@ export function planWeddingBudget(input: WeddingBudgetInput): WeddingBudgetResul
       throw new Error(`${name} must be a number of 0 or more`);
     }
   }
+  if (!Number.isInteger(input.guests)) {
+    throw new Error('guests must be a whole number');
+  }
+  if (contingencyPercent > 100) {
+    throw new Error('contingencyPercent must be between 0 and 100');
+  }
   const foodCost = input.guests * input.perPlateCost;
   const categories: WeddingCategory[] = [
     { id: 'food', amount: roundMoney(foodCost) },
@@ -96,6 +102,9 @@ export function planWeddingBudget(input: WeddingBudgetInput): WeddingBudgetResul
   const subtotal = categories.reduce((sum, c) => sum + c.amount, 0);
   const contingencyAmount = roundMoney((subtotal * contingencyPercent) / 100);
   const total = roundMoney(subtotal + contingencyAmount);
+  if (![foodCost, subtotal, contingencyAmount, total].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     categories,
     foodCost: roundMoney(foodCost),

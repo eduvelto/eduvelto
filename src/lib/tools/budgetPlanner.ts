@@ -69,6 +69,9 @@ export function calculateBudget(input: BudgetInput): BudgetResult {
   );
   const remaining = roundMoney(input.income - totalExpenses);
   const savingsRate = input.income > 0 ? roundPercent((remaining / input.income) * 100) : 0;
+  if (![totalExpenses, remaining, savingsRate].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     totalExpenses,
     remaining,

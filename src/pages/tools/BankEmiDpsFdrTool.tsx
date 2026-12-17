@@ -72,15 +72,40 @@ export function BankEmiDpsFdrTool() {
   const fdrRateV = parseAmount(fdrRate);
   const fdrYearsV = parseAmount(fdrYears);
   const compoundingV = parseAmount(compounding);
-  const allVals = [loanV, emiRateV, emiYearsV, depositV, dpsRateV, dpsMonthsV, principalV, fdrRateV, fdrYearsV, compoundingV];
-  const allRaws = [loanAmount, emiRate, emiYears, monthlyDeposit, dpsRate, dpsMonths, principal, fdrRate, fdrYears, compounding];
+  // Only the ACTIVE mode's fields can invalidate — a bad DPS term
+  // left behind must not block the EMI tab with a hidden-field error.
+  const modeVals =
+    mode === 'emi'
+      ? [loanV, emiRateV, emiYearsV]
+      : mode === 'dps'
+        ? [depositV, dpsRateV, dpsMonthsV]
+        : [principalV, fdrRateV, fdrYearsV, compoundingV];
+  const modeRaws =
+    mode === 'emi'
+      ? [loanAmount, emiRate, emiYears]
+      : mode === 'dps'
+        ? [monthlyDeposit, dpsRate, dpsMonths]
+        : [principal, fdrRate, fdrYears, compounding];
   const invalid =
-    allVals.some((v) => v !== null && v < 0) ||
-    allRaws.some((raw, i) => raw.trim() !== '' && allVals[i] === null) ||
-    (emiYearsV !== null && (!Number.isInteger(emiYearsV) || emiYearsV <= 0)) ||
-    (dpsMonthsV !== null && (!Number.isInteger(dpsMonthsV) || dpsMonthsV <= 0)) ||
-    (fdrYearsV !== null && fdrYearsV <= 0) ||
-    (compoundingV !== null && (!Number.isInteger(compoundingV) || compoundingV <= 0));
+    modeVals.some((v) => v !== null && v < 0) ||
+    modeRaws.some((raw, i) => raw.trim() !== '' && modeVals[i] === null) ||
+    (mode === 'emi' &&
+      ((emiRateV !== null && emiRateV > 100) ||
+        (emiYearsV !== null && (!Number.isInteger(emiYearsV) || emiYearsV <= 0 || emiYearsV > 100)))) ||
+    (mode === 'dps' &&
+      ((dpsRateV !== null && dpsRateV > 100) ||
+        (dpsMonthsV !== null && (!Number.isInteger(dpsMonthsV) || dpsMonthsV <= 0 || dpsMonthsV > 1440)))) ||
+    (mode === 'fdr' &&
+      ((fdrRateV !== null && fdrRateV > 100) ||
+        (fdrYearsV !== null && (fdrYearsV <= 0 || fdrYearsV > 120)) ||
+        (compoundingV !== null && (!Number.isInteger(compoundingV) || compoundingV <= 0))));
+  const modeReady =
+    !invalid &&
+    (mode === 'emi'
+      ? loanV !== null && emiRateV !== null && emiYearsV !== null
+      : mode === 'dps'
+        ? depositV !== null && dpsRateV !== null && dpsMonthsV !== null
+        : principalV !== null && fdrRateV !== null && fdrYearsV !== null);
 
   const emiResult = useMemo(() => {
     if (mode !== 'emi' || invalid || loanV === null || emiRateV === null || emiYearsV === null) return null;
@@ -187,9 +212,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-loan-amount"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={loanAmount}
               onChange={(e) => setLoanAmount(e.target.value)}
@@ -203,9 +226,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-emi-rate"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={emiRate}
               onChange={(e) => setEmiRate(e.target.value)}
@@ -218,9 +239,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-emi-years"
               style={inputStyle}
-              type="number"
-              min="1"
-              step="1"
+              type="text"
               inputMode="numeric"
               value={emiYears}
               onChange={(e) => setEmiYears(e.target.value)}
@@ -236,9 +255,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-dps-deposit"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={monthlyDeposit}
               onChange={(e) => setMonthlyDeposit(e.target.value)}
@@ -252,9 +269,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-dps-rate"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={dpsRate}
               onChange={(e) => setDpsRate(e.target.value)}
@@ -267,9 +282,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-dps-months"
               style={inputStyle}
-              type="number"
-              min="1"
-              step="1"
+              type="text"
               inputMode="numeric"
               value={dpsMonths}
               onChange={(e) => setDpsMonths(e.target.value)}
@@ -285,9 +298,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-fdr-principal"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={principal}
               onChange={(e) => setPrincipal(e.target.value)}
@@ -301,9 +312,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-fdr-rate"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.01"
+              type="text"
               inputMode="decimal"
               value={fdrRate}
               onChange={(e) => setFdrRate(e.target.value)}
@@ -316,9 +325,7 @@ export function BankEmiDpsFdrTool() {
             <input
               id="bank-fdr-years"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.5"
+              type="text"
               inputMode="decimal"
               value={fdrYears}
               onChange={(e) => setFdrYears(e.target.value)}
@@ -466,7 +473,14 @@ export function BankEmiDpsFdrTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, মেয়াদ পূর্ণসংখ্যা হতে হবে।', en: 'Enter valid values — no value can be negative, and terms must be whole numbers.' })}
+          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, হার ০–১০০% এবং মেয়াদ সীমার মধ্যে পূর্ণসংখ্যা হতে হবে।', en: 'Enter valid values — no value can be negative, the rate must be 0–100%, and the term a whole number within its limit.' })}
+        </p>
+      ) : modeReady ? (
+        <p style={errorStyle} role="alert">
+          {t({
+            bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান দিয়ে চেষ্টা করুন।',
+            en: 'That amount is too large to show exactly — try smaller values.',
+          })}
         </p>
       ) : null}
       <p style={formulaStyle}>

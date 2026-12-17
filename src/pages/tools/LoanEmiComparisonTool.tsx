@@ -5,8 +5,8 @@
 // caps, an amortisation schedule and a CSV download. This tool COMPARES
 // loans — the existing single-loan 'loan-emi-calculator' does not.
 // All figures are estimates, not a bank offer. Bank rates shown are
-// indicative — Dec 2026, confirm with the bank. Client-side only.
-import { useMemo, useState, type CSSProperties } from 'react';
+// indicative — Dec 2026, confirm with the bank.
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import {
@@ -20,6 +20,7 @@ import {
   flatRateEmi,
   processingFee,
 } from '../../lib/tools/loanEmiComparison';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const tableWrapStyle: CSSProperties = { overflowX: 'auto', marginTop: 12 };
 
@@ -57,7 +58,7 @@ const loanCardStyle: CSSProperties = {
 };
 
 function fmtMoney(value: number): string {
-  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+  return `৳${value.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
 }
 
 interface LoanForm {
@@ -92,11 +93,30 @@ export function LoanEmiComparisonTool() {
   const [showFullSchedule, setShowFullSchedule] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
 
-  const activeLoans = useMemo(() => loans.filter((loan) => loan.active), [loans]);
+  // Carry each loan's original number: removing Loan 1 must not
+  // renumber Loan 2 as "Loan 1" in the table/schedule.
+  const activeLoans = useMemo(
+    () => loans.map((loan, index) => ({ ...loan, index })).filter((loan) => loan.active),
+    [loans],
+  );
 
+  // Blank/invalid fields must error, not silently become 0
+  // (Number('')); Bangla digits are accepted.
+  function num(raw: string): number {
+    return parseLocalizedNumber(raw) ?? Number.NaN;
+  }
+  function monthsOf(loan: LoanForm): number {
+    const months = num(loan.years) * 12;
+    // 5.5 years = 66 months is fine; 5.1 years is not a whole
+    // number of months and must not be silently rounded.
+    if (!Number.isInteger(months) || months <= 0 || months > 360) {
+      throw new Error('tenure must be a whole number of months up to 30 years');
+    }
+    return months;
+  }
   function effectiveFee(loan: LoanForm): number {
-    if (!loan.useCapFee) return Number(loan.customFee);
-    const principal = Number(loan.principal);
+    if (!loan.useCapFee) return num(loan.customFee);
+    const principal = num(loan.principal);
     if (!Number.isFinite(principal) || principal < 0) return 0;
     return processingFee(principal);
   }
@@ -104,12 +124,18 @@ export function LoanEmiComparisonTool() {
   const comparison = useMemo(() => {
     try {
       const rows = compareLoans(
-        activeLoans.map((loan) => ({
-          principal: Number(loan.principal),
-          annualRatePercent: Number(loan.rate),
-          months: Math.round(Number(loan.years) * 12),
-          processingFee: effectiveFee(loan),
-        })),
+        activeLoans.map((loan) => {
+          const principal = num(loan.principal);
+          if (!Number.isFinite(principal) || principal <= 0) {
+            throw new Error('principal must be above 0');
+          }
+          return {
+            principal,
+            annualRatePercent: num(loan.rate),
+            months: monthsOf(loan),
+            processingFee: effectiveFee(loan),
+          };
+        }),
       );
       return { kind: 'ok' as const, rows };
     } catch (err) {
@@ -124,11 +150,7 @@ export function LoanEmiComparisonTool() {
     const loan = activeLoans[Math.min(selectedLoan, activeLoans.length - 1)];
     if (!loan) return null;
     try {
-      return buildSchedule(
-        Number(loan.principal),
-        Number(loan.rate),
-        Math.round(Number(loan.years) * 12),
-      );
+      return buildSchedule(num(loan.principal), num(loan.rate), monthsOf(loan));
     } catch {
       return null;
     }
@@ -140,8 +162,8 @@ export function LoanEmiComparisonTool() {
     if (!loan) return null;
     try {
       return {
-        reducingEmi: emi(Number(loan.principal), Number(loan.rate), Math.round(Number(loan.years) * 12)),
-        flat: flatRateEmi(Number(loan.principal), Number(loan.rate), Math.round(Number(loan.years) * 12)),
+        reducingEmi: emi(num(loan.principal), num(loan.rate), monthsOf(loan)),
+        flat: flatRateEmi(num(loan.principal), num(loan.rate), monthsOf(loan)),
       };
     } catch {
       return null;
@@ -173,11 +195,16 @@ export function LoanEmiComparisonTool() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `loan-${selectedLoan + 1}-schedule.csv`;
+    a.download = `loan-${(activeLoans[selectedLoan]?.index ?? selectedLoan) + 1}-schedule.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setDownloaded(true);
   }
+
+  // The "CSV downloaded" note must not outlive an edit.
+  useEffect(() => {
+    setDownloaded(false);
+  }, [loans, selectedLoan]);
 
   const visibleSchedule = showFullSchedule ? schedule : schedule?.slice(0, 12);
   const cheapest = comparison.kind === 'ok' ? comparison.rows.find((row) => row.cheapestByTotalInterest) : undefined;
@@ -195,9 +222,9 @@ export function LoanEmiComparisonTool() {
 
       {loans.map((loan, index) => {
         if (!loan.active) return null;
-        const feeValue = loan.useCapFee ? effectiveFee(loan) : Number(loan.customFee);
+        const feeValue = loan.useCapFee ? effectiveFee(loan) : num(loan.customFee);
         const presetValue = (() => {
-          const rateNum = Number(loan.rate);
+          const rateNum = num(loan.rate);
           if (rateNum === AVERAGE_ADVANCE_RATE_PERCENT) return 'yardstick';
           const match = INDICATIVE_HOME_LOAN_RATES.find((r) => r.ratePercent === rateNum);
           return match ? match.bank : '';
@@ -217,17 +244,17 @@ export function LoanEmiComparisonTool() {
             <div style={{ ...gridStyle, marginTop: 12 }}>
               <div>
                 <label style={labelStyle} htmlFor={`lc-principal-${index}`}>{t({ bn: 'ঋণের পরিমাণ (টাকা)', en: 'Loan amount (taka)' })}</label>
-                <input id={`lc-principal-${index}`} style={inputStyle} type="number" min="0" step="any"
+                <input id={`lc-principal-${index}`} style={inputStyle} type="text" inputMode="decimal"
                   value={loan.principal} onChange={(e) => updateLoan(index, { principal: e.target.value })} />
               </div>
               <div>
                 <label style={labelStyle} htmlFor={`lc-rate-${index}`}>{t({ bn: 'বার্ষিক সুদের হার (%)', en: 'Annual interest rate (%)' })}</label>
-                <input id={`lc-rate-${index}`} style={inputStyle} type="number" min="0" step="any"
+                <input id={`lc-rate-${index}`} style={inputStyle} type="text" inputMode="decimal"
                   value={loan.rate} onChange={(e) => updateLoan(index, { rate: e.target.value })} />
               </div>
               <div>
                 <label style={labelStyle} htmlFor={`lc-years-${index}`}>{t({ bn: 'মেয়াদ (বছর)', en: 'Tenure (years)' })}</label>
-                <input id={`lc-years-${index}`} style={inputStyle} type="number" min="1" max="30" step="any"
+                <input id={`lc-years-${index}`} style={inputStyle} type="text" inputMode="decimal"
                   value={loan.years} onChange={(e) => updateLoan(index, { years: e.target.value })} />
               </div>
               <div>
@@ -253,7 +280,7 @@ export function LoanEmiComparisonTool() {
               </div>
               <div>
                 <label style={labelStyle} htmlFor={`lc-fee-${index}`}>{t({ bn: 'প্রসেসিং ফি (টাকা)', en: 'Processing fee (taka)' })}</label>
-                <input id={`lc-fee-${index}`} style={inputStyle} type="number" min="0" step="any"
+                <input id={`lc-fee-${index}`} style={inputStyle} type="text" inputMode="decimal"
                   value={loan.useCapFee ? String(feeValue) : loan.customFee}
                   disabled={loan.useCapFee}
                   onChange={(e) => updateLoan(index, { customFee: e.target.value })} />
@@ -315,8 +342,8 @@ export function LoanEmiComparisonTool() {
         {comparison.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — পরিমাণ, হার, মেয়াদ আর ফি ঠিক আছে কি না দেখুন। পরিমাণ ও মেয়াদ ০-এর বেশি হতে হবে, হার ও ফি ০ বা তার বেশি।',
-              en: 'Could not calculate — check that the amount, rate, tenure and fee are correct. Amount and tenure must be above 0, rate and fee 0 or above.',
+              bn: 'হিসাব করা যায়নি — সব ঘর পূরণ করুন। পরিমাণ ০-এর বেশি, হার ০–১০০%, ফি ০ বা তার বেশি, আর মেয়াদ পুরো মাসে মেলে এমন বছর (সর্বোচ্চ ৩০ বছর) হতে হবে।',
+              en: 'Could not calculate — fill every field. The amount must be above 0, the rate 0–100%, the fee 0 or above, and the tenure a number of years that makes whole months (up to 30 years).',
             })}
           </p>
         ) : (
@@ -324,8 +351,8 @@ export function LoanEmiComparisonTool() {
             {cheapest && (
               <p style={{ margin: '0 0 6px', fontSize: 16 }}>
                 {t({
-                  bn: `সবচেয়ে কম মোট সুদ: লোন ${cheapest.index + 1} — ${fmtMoney(cheapest.totalInterest)} সুদ`,
-                  en: `Lowest total interest: Loan ${cheapest.index + 1} — ${fmtMoney(cheapest.totalInterest)} interest`,
+                  bn: `সবচেয়ে কম মোট সুদ: লোন ${(activeLoans[cheapest.index]?.index ?? cheapest.index) + 1} — ${fmtMoney(cheapest.totalInterest)} সুদ`,
+                  en: `Lowest total interest: Loan ${(activeLoans[cheapest.index]?.index ?? cheapest.index) + 1} — ${fmtMoney(cheapest.totalInterest)} interest`,
                 })}
               </p>
             )}
@@ -350,7 +377,7 @@ export function LoanEmiComparisonTool() {
                   {comparison.rows.map((row) => (
                     <tr key={row.index}>
                       <td style={tdStyle}>
-                        {t({ bn: `লোন ${row.index + 1}`, en: `Loan ${row.index + 1}` })}
+                        {t({ bn: `লোন ${(activeLoans[row.index]?.index ?? row.index) + 1}`, en: `Loan ${(activeLoans[row.index]?.index ?? row.index) + 1}` })}
                         {row.cheapestByTotalInterest ? ` ★ ${t({ bn: 'কম সুদ', en: 'lowest interest' })}` : ''}
                       </td>
                       <td style={tdStyle}>{fmtMoney(row.principal)}</td>
@@ -380,7 +407,7 @@ export function LoanEmiComparisonTool() {
             </p>
             <div style={{ marginTop: 12 }}>
               <CopyBtn
-                text={comparison.rows.map((row) => `Loan ${row.index + 1}: EMI ${fmtMoney(row.emi)}/month, total interest ${fmtMoney(row.totalInterest)}, total cost ${fmtMoney(row.totalCost)}`).join(' | ')}
+                text={comparison.rows.map((row) => `Loan ${(activeLoans[row.index]?.index ?? row.index) + 1}: EMI ${fmtMoney(row.emi)}/month, total interest ${fmtMoney(row.totalInterest)}, total cost ${fmtMoney(row.totalCost)}`).join(' | ')}
                 labelBn="তুলনা কপি করুন" labelEn="Copy comparison" />
             </div>
           </>
@@ -399,11 +426,11 @@ export function LoanEmiComparisonTool() {
             <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--heading)' }}>
               {t({ bn: 'কিস্তির তালিকা:', en: 'Amortisation schedule:' })}
             </span>
-            {activeLoans.map((_, i) => (
-              <button key={i} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+            {activeLoans.map((loan, i) => (
+              <button key={loan.index} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
                 aria-pressed={selectedLoan === i}
                 onClick={() => { setSelectedLoan(i); setShowFullSchedule(false); }}>
-                {t({ bn: `লোন ${i + 1}`, en: `Loan ${i + 1}` })}
+                {t({ bn: `লোন ${loan.index + 1}`, en: `Loan ${loan.index + 1}` })}
               </button>
             ))}
           </div>

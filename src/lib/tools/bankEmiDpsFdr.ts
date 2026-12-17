@@ -76,8 +76,11 @@ function roundMoney(value: number): number {
  * EMI engine's 1,000,000 / 12-month hand-check, halved).
  */
 export function calculateBankEmi(input: BankEmiInput): BankEmiResult {
-  if (!Number.isFinite(input.years) || input.years <= 0 || !Number.isInteger(input.years)) {
-    throw new Error(`years must be a positive integer, got ${input.years}`);
+  if (!Number.isFinite(input.years) || input.years <= 0 || input.years > 100 || !Number.isInteger(input.years)) {
+    throw new Error(`years must be a positive integer up to 100, got ${input.years}`);
+  }
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${input.annualRatePercent}`);
   }
   return calculateEmi({
     principal: input.loanAmount,
@@ -97,8 +100,11 @@ export function calculateDps(input: DpsInput): DpsResult {
   if (!Number.isFinite(input.monthlyDeposit) || input.monthlyDeposit < 0) {
     throw new Error(`monthlyDeposit must be a finite number >= 0, got ${input.monthlyDeposit}`);
   }
-  if (!Number.isFinite(input.months) || input.months <= 0 || !Number.isInteger(input.months)) {
-    throw new Error(`months must be a positive integer, got ${input.months}`);
+  if (!Number.isFinite(input.months) || input.months <= 0 || input.months > 1440 || !Number.isInteger(input.months)) {
+    throw new Error(`months must be a positive integer up to 1440, got ${input.months}`);
+  }
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${input.annualRatePercent}`);
   }
   const result = futureValueWithContributions({
     principal: 0,
@@ -106,6 +112,9 @@ export function calculateDps(input: DpsInput): DpsResult {
     annualRatePercent: input.annualRatePercent,
     years: input.months / 12,
   });
+  if (![result.futureValue, result.totalContributed, result.interestEarned].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     maturityValue: result.futureValue,
     totalDeposited: result.totalContributed,

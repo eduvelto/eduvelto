@@ -5,9 +5,8 @@
 // businessDocs.ts, jsPDF dynamic import). A list of time entries
 // becomes a PDF invoice: each entry is priced as its hours times
 // one hourly rate, tax is added on top, and the total hours appear
-// in the totals block. Everything runs in the browser; nothing is
-// uploaded.
-import { useState, type CSSProperties } from 'react';
+// in the totals block.
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, ToolStepHeader, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle, toolCardStyle } from './PdfBatchLayout';
@@ -15,6 +14,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildTimesheetInvoicePdfBytes, calculateTimesheetInvoice } from '../../lib/tools/timesheetInvoice';
 import { CURRENCIES, currencyByCode, formatMoney, formatShortDate, isoPlusDays, todayIso } from '../../lib/tools/businessDocs';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -55,6 +55,12 @@ export function TimesheetInvoiceTool() {
     setReplacedNote(null);
   }
 
+  // A built PDF must never outlive an edit to any field.
+  useEffect(() => {
+    clearResults();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [businessName, businessLines, clientName, clientLines, docNumber, date, dueDate, hourlyRate, currencyCode, taxPercent]);
+
   function input() {
     return {
       businessName,
@@ -62,8 +68,9 @@ export function TimesheetInvoiceTool() {
       clientName,
       clientLines,
       entriesText,
-      hourlyRate: Number(hourlyRate),
-      taxPercent: Number(taxPercent),
+      // Blank/invalid must error, not silently become 0 (Number('')).
+      hourlyRate: parseLocalizedNumber(hourlyRate) ?? Number.NaN,
+      taxPercent: parseLocalizedNumber(taxPercent) ?? Number.NaN,
       currencyCode,
       docNumber,
       date: formatShortDate(date),
@@ -100,7 +107,22 @@ export function TimesheetInvoiceTool() {
       }
       setDone(t({ bn: 'ইনভয়েস তৈরি হয়েছে — নিচে ডাউনলোড করুন।', en: 'The invoice is ready — download it below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'ইনভয়েস বানানো যায়নি।', en: 'The invoice could not be built.' }));
+      const raw = err instanceof Error ? err.message : '';
+      const lineMatch = /^Line (\d+):/.exec(raw);
+      setError(
+        t({
+          bn: lineMatch
+            ? `${lineMatch[1]} নম্বর লাইনে ভুল আছে — লিখুন: তারিখ | ঘণ্টা | বিবরণ (ঘণ্টা যেমন 7.5, 7:30 বা 7h30, মিনিট ৬০-এর কম)।`
+            : raw.includes('hourlyRate')
+              ? 'ঘণ্টাপ্রতি হার সঠিকভাবে লিখুন — খালি রাখা যাবে না, ঋণাত্মকও নয়।'
+              : raw.includes('taxPercent')
+                ? 'করের হার ০–১০০%-এর মধ্যে লিখুন — খালি রাখা যাবে না।'
+                : raw.includes('too large')
+                  ? 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান দিয়ে চেষ্টা করুন।'
+                  : 'ইনভয়েস বানানো যায়নি — এন্ট্রিগুলো দেখুন।',
+          en: raw || 'The invoice could not be built.',
+        }),
+      );
     } finally {
       setBusy(false);
     }
@@ -163,7 +185,7 @@ export function TimesheetInvoiceTool() {
             <label style={optionLabelStyle} htmlFor="due-date">{t({ bn: 'দিতে হবে (তারিখ)', en: 'Due date' })}</label>
             <input id="due-date" type="date" style={inputStyle} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="hourly-rate">{t({ bn: 'ঘণ্টাপ্রতি হার', en: 'Hourly rate' })}</label>
-            <input id="hourly-rate" type="number" min="0" step="0.01" style={inputStyle} value={hourlyRate} onChange={(e) => setHourlyRate(e.target.value)} />
+            <input id="hourly-rate" type="text" inputMode="decimal" style={inputStyle} value={hourlyRate} onChange={(e) => setHourlyRate(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="currency">{t({ bn: 'মুদ্রা', en: 'Currency' })}</label>
             <select id="currency" value={currencyCode} onChange={(e) => setCurrencyCode(e.target.value)} style={selectStyle}>
               {CURRENCIES.map((c) => (
@@ -171,7 +193,7 @@ export function TimesheetInvoiceTool() {
               ))}
             </select>
             <label style={optionLabelStyle} htmlFor="tax-percent">{t({ bn: 'কর (%)', en: 'Tax (%)' })}</label>
-            <input id="tax-percent" type="number" min="0" max="100" step="0.5" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
+            <input id="tax-percent" type="text" inputMode="decimal" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
           </fieldset>
         }
       >

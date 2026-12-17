@@ -7,9 +7,10 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { DEFAULT_CONTINGENCY_PERCENT, planWeddingBudget } from '../../lib/tools/weddingBudget';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 function fmtBdt(value: number): string {
-  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+  return `৳${value.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
 }
 
 const CATEGORY_NAMES: Record<string, { bn: string; en: string }> = {
@@ -34,15 +35,18 @@ export function WeddingBudgetPlannerTool() {
 
   const outcome = useMemo(() => {
     try {
+      // Blank/invalid must error, not silently become 0 (Number(''));
+      // Bangla digits are accepted.
+      const num = (raw: string): number => parseLocalizedNumber(raw) ?? Number.NaN;
       const result = planWeddingBudget({
-        guests: Number(guests),
-        perPlateCost: Number(perPlate),
-        venueCost: Number(venue),
-        decorationCost: Number(decoration),
-        photographyCost: Number(photography),
-        attireCost: Number(attire),
-        otherCost: Number(other),
-        contingencyPercent: Number(contingency),
+        guests: num(guests),
+        perPlateCost: num(perPlate),
+        venueCost: num(venue),
+        decorationCost: num(decoration),
+        photographyCost: num(photography),
+        attireCost: num(attire),
+        otherCost: num(other),
+        contingencyPercent: num(contingency),
       });
       return { kind: 'ok' as const, result };
     } catch (err) {
@@ -77,56 +81,56 @@ export function WeddingBudgetPlannerTool() {
           <label style={labelStyle} htmlFor="wb-guests">
             {t({ bn: 'অতিথির সংখ্যা', en: 'Number of guests' })}
           </label>
-          <input id="wb-guests" style={inputStyle} type="number" min="0" step="any" value={guests}
+          <input id="wb-guests" style={inputStyle} type="text" inputMode="numeric" value={guests}
             onChange={(e) => setGuests(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-plate">
             {t({ bn: 'প্রতি প্লেট খাবারের খরচ (৳)', en: 'Food cost per plate (৳)' })}
           </label>
-          <input id="wb-plate" style={inputStyle} type="number" min="0" step="any" value={perPlate}
+          <input id="wb-plate" style={inputStyle} type="text" inputMode="decimal" value={perPlate}
             onChange={(e) => setPerPlate(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-venue">
             {t({ bn: 'ভেন্যু (৳)', en: 'Venue (৳)' })}
           </label>
-          <input id="wb-venue" style={inputStyle} type="number" min="0" step="any" value={venue}
+          <input id="wb-venue" style={inputStyle} type="text" inputMode="decimal" value={venue}
             onChange={(e) => setVenue(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-decoration">
             {t({ bn: 'সাজসজ্জা (৳)', en: 'Decoration (৳)' })}
           </label>
-          <input id="wb-decoration" style={inputStyle} type="number" min="0" step="any" value={decoration}
+          <input id="wb-decoration" style={inputStyle} type="text" inputMode="decimal" value={decoration}
             onChange={(e) => setDecoration(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-photo">
             {t({ bn: 'ছবি ও ভিডিও (৳)', en: 'Photography & video (৳)' })}
           </label>
-          <input id="wb-photo" style={inputStyle} type="number" min="0" step="any" value={photography}
+          <input id="wb-photo" style={inputStyle} type="text" inputMode="decimal" value={photography}
             onChange={(e) => setPhotography(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-attire">
             {t({ bn: 'পোশাক (৳)', en: 'Attire (৳)' })}
           </label>
-          <input id="wb-attire" style={inputStyle} type="number" min="0" step="any" value={attire}
+          <input id="wb-attire" style={inputStyle} type="text" inputMode="decimal" value={attire}
             onChange={(e) => setAttire(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-other">
             {t({ bn: 'অন্যান্য খরচ (৳)', en: 'Other costs (৳)' })}
           </label>
-          <input id="wb-other" style={inputStyle} type="number" min="0" step="any" value={other}
+          <input id="wb-other" style={inputStyle} type="text" inputMode="decimal" value={other}
             onChange={(e) => setOther(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="wb-contingency">
             {t({ bn: `জরুরি খরচ (%): ${contingency}%`, en: `Contingency (%): ${contingency}%` })}
           </label>
-          <input id="wb-contingency" style={inputStyle} type="number" min="0" step="any" value={contingency}
+          <input id="wb-contingency" style={inputStyle} type="text" inputMode="decimal" value={contingency}
             onChange={(e) => setContingency(e.target.value)} />
         </div>
       </div>
@@ -139,8 +143,8 @@ export function WeddingBudgetPlannerTool() {
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — অতিথি, প্রতি প্লেটের দাম ও অন্যান্য খরচগুলো ঠিক আছে কি না দেখুন। কোনো অঙ্ক ঋণাত্মক হতে পারে না।',
-              en: 'Could not calculate — check that the guests, per-plate cost and other costs are correct. No figure can be negative.',
+              bn: 'হিসাব করা যায়নি — সব ঘর পূরণ করুন; অতিথি পূর্ণসংখ্যা, জরুরি খরচ ০–১০০% হতে হবে, কোনো অঙ্ক ঋণাত্মক হতে পারে না। যে খাত নেই সেখানে ০ লিখুন।',
+              en: 'Could not calculate — fill every field; guests must be a whole number, contingency 0–100%, and no figure can be negative. Enter 0 for a category you do not need.',
             })}
           </p>
         ) : (
