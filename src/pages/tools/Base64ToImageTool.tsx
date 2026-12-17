@@ -4,8 +4,7 @@
 // detectImageFormat() in src/lib/tools/base64ToImage.ts (pure — the
 // real format is read from the file signature, not from the data URL
 // label). Paste bare Base64, a full data URL, URL-safe Base64, or a
-// snippet of HTML/CSS containing a data URL. 100% in-browser; the
-// pasted text is never sent anywhere. The reverse direction is the
+// snippet of HTML/CSS containing a data URL. The reverse direction is the
 // Image to Base64 tool.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -224,8 +223,16 @@ export function Base64ToImageTool() {
             <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.7 }}>{done}</p>
             <p style={{ margin: '0 0 8px', fontSize: 15 }}>
               <strong>{result.name}</strong> — {result.format.format.toUpperCase()}
-              {result.width > 0 ? `, ${result.width}×${result.height} px` : ''}, {(result.bytes / 1024).toFixed(1)} KB
+              {result.width > 0 ? `, ${result.width}×${result.height} px` : ''}, {result.bytes < 1024 ? `${result.bytes} B` : `${(result.bytes / 1024).toFixed(1)} KB`}
             </p>
+            {result.width === 0 && result.format.format !== 'svg' ? (
+              <p style={{ margin: '0 0 8px', fontSize: 14 }}>
+                {t({
+                  bn: 'প্রিভিউতে ছবিটি খোলেনি — ফাইলটি অসম্পূর্ণ/নষ্ট হতে পারে, বা এই ফরম্যাট প্রিভিউতে চলে না। ডাউনলোড করে যাচাই করুন।',
+                  en: 'The preview could not open this image — the file may be truncated or damaged, or this format cannot be previewed. Download it to check.',
+                })}
+              </p>
+            ) : null}
             {result.format.format === 'svg' ? (
               <p style={{ margin: '0 0 8px', fontSize: 14 }}>{t({ bn: 'SVG-এর প্রিভিউ দেখানো হয় না — সরাসরি ডাউনলোড করুন।', en: 'SVG files are not previewed — download the file directly.' })}</p>
             ) : (

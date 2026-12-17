@@ -24,11 +24,15 @@ export function parseHexColor(hex: string): { r: number; g: number; b: number } 
 
 /** A hex colour + opacity (0..1) as an rgba() string. Throws on an invalid hex. */
 export function hexToRgba(hex: string, opacity: number): string {
-  const rgb = parseHexColor(hex);
+  const rgb = typeof hex === 'string' ? parseHexColor(hex) : null;
   if (!rgb) throw new Error('সঠিক হেক্স রং দিন, যেমন #000000।');
-  if (!Number.isFinite(opacity)) throw new Error('অস্বচ্ছতা সঠিক সংখ্যা হতে হবে।');
+  if (typeof opacity !== 'number' || !Number.isFinite(opacity)) {
+    throw new Error('অস্বচ্ছতা সঠিক সংখ্যা হতে হবে।');
+  }
   const a = Math.max(0, Math.min(1, opacity));
-  const alpha = Number(a.toFixed(3));
+  // A tiny-but-nonzero opacity must not round to a fake fully
+  // transparent 0.
+  const alpha = a !== 0 && Number(a.toFixed(6)) === 0 ? a.toPrecision(2) : String(Number(a.toFixed(6)));
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
 }
 
@@ -49,10 +53,17 @@ export interface BoxShadowOptions {
   inset: boolean;
 }
 
-/** Format a px number without trailing zeros (e.g. 2.5, not 2.50). */
+/** Format a px number without trailing zeros (e.g. 2.5, not 2.50).
+ *  Tiny values keep their digits instead of a fake 0, and huge
+ *  values never come out in exponent form (invalid CSS length). */
 export function formatPx(n: number): string {
-  if (!Number.isFinite(n)) throw new Error('মান সঠিক সংখ্যা হতে হবে।');
-  return Number(n.toFixed(2)).toString();
+  if (typeof n !== 'number' || !Number.isFinite(n)) {
+    throw new Error('মান সঠিক সংখ্যা হতে হবে।');
+  }
+  if (Math.abs(n) >= 1e15) throw new Error('মান অনেক বড়।');
+  const rounded = Number(n.toFixed(6));
+  if (n !== 0 && rounded === 0) return n.toPrecision(2);
+  return String(rounded);
 }
 
 /**
@@ -60,6 +71,7 @@ export function formatPx(n: number): string {
  * or `inset 0px 2px 8px 0px rgba(0, 0, 0, 0.15)`. Throws on an invalid colour.
  */
 export function buildBoxShadow(opts: BoxShadowOptions): string {
+  if (typeof opts.inset !== 'boolean') throw new Error('ইনসেট সত্য বা মিথ্যা হতে হবে।');
   const rgba = hexToRgba(opts.color, opts.opacity);
   const parts = [
     formatPx(opts.offsetX) + 'px',

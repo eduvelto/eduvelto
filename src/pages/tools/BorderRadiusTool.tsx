@@ -3,13 +3,13 @@
 // (no own h1 / Breadcrumb). Engine: buildBorderRadius() in
 // src/lib/tools/borderRadius.ts. Set each corner in px, % or rem,
 // preview the shape and copy the shortest border-radius CSS.
-// 100% in-browser; nothing is uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildBorderRadius, borderRadiusCss, type RadiusUnit } from '../../lib/tools/borderRadius';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -20,39 +20,64 @@ const preStyle: CSSProperties = { margin: '10px 0', padding: '12px', borderRadiu
 
 export function BorderRadiusTool() {
   const { t, lang } = useLanguage();
-  const [topLeft, setTopLeft] = useState(16);
-  const [topRight, setTopRight] = useState(16);
-  const [bottomRight, setBottomRight] = useState(16);
-  const [bottomLeft, setBottomLeft] = useState(16);
+  const [topLeft, setTopLeft] = useState('16');
+  const [topRight, setTopRight] = useState('16');
+  const [bottomRight, setBottomRight] = useState('16');
+  const [bottomLeft, setBottomLeft] = useState('16');
   const [unit, setUnit] = useState<RadiusUnit>('px');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
 
-  const corners = { topLeft, topRight, bottomRight, bottomLeft };
-  const css = borderRadiusCss(corners, unit);
-  const previewRadius = buildBorderRadius(corners, unit);
+  // Blank is not 0, Bangla digits work, and a negative value is an
+  // honest error instead of silently becoming 0 in the CSS.
+  const parsed = [topLeft, topRight, bottomRight, bottomLeft].map(parseLocalizedNumber);
+  const valid = parsed.every((v) => v !== null && v >= 0);
+  const corners = {
+    topLeft: parsed[0] ?? 0, topRight: parsed[1] ?? 0,
+    bottomRight: parsed[2] ?? 0, bottomLeft: parsed[3] ?? 0,
+  };
+  let css = '';
+  let previewRadius = '0px';
+  if (valid) {
+    try {
+      css = borderRadiusCss(corners, unit);
+      previewRadius = buildBorderRadius(corners, unit);
+    } catch {
+      css = '';
+    }
+  }
+  const inputError = valid && css !== '' ? null : t({
+    bn: 'প্রতিটি কোণায় শূন্য বা তার বেশি সঠিক সংখ্যা দিন।',
+    en: 'Enter a correct number, zero or more, for every corner.',
+  });
 
   function copyCss(): void {
     setError(null);
     setDone(null);
+    if (!css) {
+      setError(inputError);
+      return;
+    }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(css).then(() => {
-        setDone(t({ bn: 'border-radius CSS কপি হয়েছে।', en: 'The border-radius CSS is copied.' }));
-      });
+      void navigator.clipboard.writeText(css).then(
+        () => setDone(t({ bn: 'border-radius CSS কপি হয়েছে।', en: 'The border-radius CSS is copied.' })),
+        () => setError(t({ bn: 'কপি করা যায়নি — CSS লাইনটি নিজে বেছে কপি করুন।', en: 'Copy failed — select the CSS line and copy it manually.' })),
+      );
+    } else {
+      setError(t({ bn: 'কপি করা যায়নি — CSS লাইনটি নিজে বেছে কপি করুন।', en: 'Copy failed — select the CSS line and copy it manually.' }));
     }
   }
 
-  function cornerInput(id: string, labelBn: string, labelEn: string, value: number, setValue: (v: number) => void) {
+  function cornerInput(id: string, labelBn: string, labelEn: string, value: string, setValue: (v: string) => void) {
     return (
       <div>
         <label style={optionLabelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}</label>
         <input
           id={id}
-          type="number"
-          min={0}
-          step={unit === 'rem' ? 0.25 : 1}
+          type="text"
+          inputMode="decimal"
           value={value}
-          onChange={(e) => { setValue(Number(e.target.value)); setError(null); setDone(null); }}
+          onChange={(e) => { setValue(e.target.value); setError(null); setDone(null); }}
           style={inputStyle}
         />
       </div>
@@ -66,7 +91,7 @@ export function BorderRadiusTool() {
         hasFile={false}
         onRemoveFiles={() => {}}
         onRun={copyCss}
-        runDisabled={false}
+        runDisabled={!css}
         runLabelBn="CSS কপি করুন"
         runLabelEn="Copy CSS"
         busyLabelBn="কপি হচ্ছে…"
@@ -93,7 +118,7 @@ export function BorderRadiusTool() {
                 {t({ bn: 'প্রিভিউ', en: 'Preview' })}
               </div>
             </div>
-            <pre style={preStyle}>{css}</pre>
+            <pre style={preStyle}>{css || inputError}</pre>
             <p style={noteStyle}>{t({ bn: 'প্রিভিউ টাইপ করার সঙ্গে সঙ্গে বদলায়, তাই বসানোর আগেই ফলাফল জানা যায়।', en: 'The preview updates as you type, so you know the result before you paste it.' })}</p>
           </div>
         }

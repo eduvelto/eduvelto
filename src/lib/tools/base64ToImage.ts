@@ -6,7 +6,7 @@
 // ignored. The real format is read from the file signature (magic
 // bytes), not from the label in the data URL, so a PNG mislabelled
 // as JPEG still saves as PNG. Pure — no DOM — so it is unit-testable
-// in Node. Nothing is uploaded; decoding happens in the browser.
+// in Node.
 
 export const BASE64_MAX_CHARS = 5_000_000;
 
@@ -34,9 +34,23 @@ const FORMATS: Record<ImageFormatId, { mime: string; extension: string }> = {
 
 /** Pull a data URL out of pasted text (bare, or inside HTML/CSS). */
 export function extractDataUrl(text: string): { mimeHint: string | null; base64: string } | null {
-  const match = text.match(/data:([^;,]*)(;base64)?,([A-Za-z0-9+/=_-]+)/i);
-  if (match) {
-    return { mimeHint: match[1] || null, base64: match[3] };
+  if (typeof text !== 'string') return null;
+  // A data URL that is NOT base64 (e.g. percent-encoded SVG,
+  // data:image/svg+xml,%3Csvg...) must not be silently truncated at
+  // the first % and decoded as garbage — reject it honestly.
+  // Parameters before ;base64 (charset etc.) are allowed, and line
+  // breaks inside the payload are ignored as promised.
+  const dataUrl = text.match(/data:([^,]*),([\s\S]*)/i);
+  if (dataUrl) {
+    const header = dataUrl[1];
+    const parts = header.split(';').map((p) => p.trim().toLowerCase());
+    if (!parts.includes('base64')) return null;
+    const mimeHint = parts[0] || null;
+    // Payload runs to the first quote/bracket that ends an HTML/CSS
+    // snippet; whitespace inside it is line wrapping, not the end.
+    const payload = dataUrl[2].split(/["')\]}>]/)[0].replace(/\s+/g, '');
+    if (!/^[A-Za-z0-9+/=_-]+$/.test(payload)) return null;
+    return { mimeHint, base64: payload };
   }
   const cleaned = text.replace(/\s+/g, '');
   if (cleaned.length === 0) return null;
@@ -47,9 +61,14 @@ export function extractDataUrl(text: string): { mimeHint: string | null; base64:
 
 /** Base64 (standard or URL-safe, padding optional) -> bytes. Pure. */
 export function decodeBase64ToBytes(base64: string): Uint8Array {
+  if (typeof base64 !== 'string') {
+    throw new Error('Nothing to decode — paste a Base64 string or data URL');
+  }
   const cleaned = base64.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
   if (cleaned.length === 0) throw new Error('Nothing to decode — paste a Base64 string or data URL');
-  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned)) {
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.replace(/=+$/, '').length % 4 === 1) {
+    // A lone trailing character (length % 4 === 1) can never be
+    // valid Base64 — it means the string was truncated.
     throw new Error('This does not look like Base64 — check for stray characters');
   }
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -99,7 +118,7 @@ export function detectImageFormat(bytes: Uint8Array): DetectedImageFormat | null
   });
   if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return id('png');
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return id('jpeg');
-  if (startsWith(bytes, [0x47, 0x49, 0x46, 0x38])) return id('gif');
+  if (asciiAt(bytes, 0, 'GIF87a') || asciiAt(bytes, 0, 'GIF89a')) return id('gif');
   if (bytes.length >= 12 && asciiAt(bytes, 0, 'RIFF') && asciiAt(bytes, 8, 'WEBP')) return id('webp');
   if (startsWith(bytes, [0x42, 0x4d])) return id('bmp');
   if (startsWith(bytes, [0x00, 0x00, 0x01, 0x00])) return id('ico');
@@ -114,14 +133,27 @@ export function detectImageFormat(bytes: Uint8Array): DetectedImageFormat | null
     if (brand === 'heic' || brand === 'heix' || brand === 'hevc' || brand === 'hevx' || brand === 'mif1' || brand === 'msf1') return id('heic');
   }
   // SVG: text that starts with <svg, or an XML declaration / comment before it.
-  const head = new TextDecoder('utf-8', { fatal: false }).decode(bytes.subarray(0, Math.min(bytes.length, 512)));
-  const stripped = head.replace(/^\s*(<\?xml[^?]*\?>\s*)?(<!--[\s\S]*?-->\s*)?/, '');
-  if (/^<svg[\s>]/.test(stripped)) return id('svg');
+  const head = new TextDecoder('utf-8', { fatal: false }).decode(bytes.subarray(0, Math.min(bytes.length, 1024)));
+  const stripped = head
+    .replace(/^\uFEFF/, '')
+    .replace(/^\s*(<\?xml[^?]*\?>\s*)?(<!DOCTYPE[^>]*>\s*)?(<!--[\s\S]*?-->\s*)?/i, '');
+  if (/^<svg[\s>]/i.test(stripped)) return id('svg');
   return null;
 }
 
 /** "my-icon" + png -> "my-icon.png". */
 export function imageFileName(stem: string, format: DetectedImageFormat): string {
-  const clean = stem.trim().replace(/[\\/:*?"<>|]/g, '_') || 'image';
-  return `${clean}.${format.extension}`;
+  // Never "image.undefined": the extension must be a known one.
+  const known = Object.prototype.hasOwnProperty.call(FORMATS, format?.format)
+    ? FORMATS[format.format]
+    : null;
+  const extension = known ? known.extension : 'bin';
+  const clean = (typeof stem === 'string' ? stem : '')
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, '_')
+    .replace(/^\.+/, '')
+    .replace(/\.+$/, '')
+    .slice(0, 100)
+    .trim() || 'image';
+  return `${clean}.${extension}`;
 }

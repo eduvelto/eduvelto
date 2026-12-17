@@ -16,7 +16,8 @@ type Token =
   | { kind: 'op'; value: string }
   | { kind: 'fn'; value: string }
   | { kind: 'lparen' }
-  | { kind: 'rparen' };
+  | { kind: 'rparen' }
+  | { kind: 'deg' };
 
 function tokenize(expr: string): Token[] {
   const tokens: Token[] = [];
@@ -53,6 +54,13 @@ function tokenize(expr: string): Token[] {
       throw new Error(`Unknown name: ${word}`);
     }
     if ('+-*/^%'.includes(ch)) { tokens.push({ kind: 'op', value: ch }); i += 1; continue; }
+    // Symbols the guide itself prints: × ÷ − π √ and the degree sign.
+    if (ch === '×' || ch === '·') { tokens.push({ kind: 'op', value: '*' }); i += 1; continue; }
+    if (ch === '÷') { tokens.push({ kind: 'op', value: '/' }); i += 1; continue; }
+    if (ch === '−' || ch === '–') { tokens.push({ kind: 'op', value: '-' }); i += 1; continue; }
+    if (ch === 'π') { tokens.push({ kind: 'num', value: Math.PI }); i += 1; continue; }
+    if (ch === '√') { tokens.push({ kind: 'fn', value: 'sqrt' }); i += 1; continue; }
+    if (ch === '°') { tokens.push({ kind: 'deg' }); i += 1; continue; }
     if (ch === '(') { tokens.push({ kind: 'lparen' }); i += 1; continue; }
     if (ch === ')') { tokens.push({ kind: 'rparen' }); i += 1; continue; }
     throw new Error(`Unexpected character: ${ch}`);
@@ -62,6 +70,10 @@ function tokenize(expr: string): Token[] {
 
 /** Evaluate an expression string. Hand-check: "2+3*4"=14, "sin(30)"=0.5 (deg), "2^3"=8. */
 export function evaluateExpression(input: string, angleMode: AngleMode = 'deg'): number {
+  if (typeof input !== 'string') throw new Error('Enter an expression');
+  if (angleMode !== 'deg' && angleMode !== 'rad') {
+    throw new Error('Angle mode must be deg or rad / মোড ডিগ্রি বা রেডিয়ান হতে হবে');
+  }
   if (input.length > 1000) throw new Error('Expression is too long / হিসাবটি খুব লম্বা');
   const tokens = tokenize(normalizeBanglaDigits(input));
   if (tokens.length === 0) throw new Error('Enter an expression');
@@ -130,6 +142,17 @@ export function evaluateExpression(input: string, angleMode: AngleMode = 'deg'):
     let value = parseFactor();
     for (;;) {
       const t = peek();
+      // Postfix percent (the guide's 50% = 0.5): a % with no operand
+      // after it divides by 100. A % followed by a value stays the
+      // remainder operator (10%3 = 1).
+      if (t && t.kind === 'op' && t.value === '%') {
+        const after = tokens[pos + 1];
+        if (!after || after.kind === 'rparen' || after.kind === 'op' || after.kind === 'deg') {
+          pos += 1;
+          value /= 100;
+          continue;
+        }
+      }
       if (t && t.kind === 'op' && (t.value === '*' || t.value === '/' || t.value === '%')) {
         pos += 1;
         const rhs = parseFactor();
@@ -157,6 +180,14 @@ export function evaluateExpression(input: string, angleMode: AngleMode = 'deg'):
       return t.value === '-' ? -v : v;
     }
     let base = parsePrimary();
+    // Degree sign: 30° means 30 degrees (converted to radians), in
+    // either angle mode — so sin(30°) works as the guide prints it.
+    if (peek()?.kind === 'deg') {
+      pos += 1;
+      // In degree mode the value already reads as degrees (sin()
+      // converts); in radian mode convert degrees to radians.
+      if (angleMode === 'rad') base = (base * Math.PI) / 180;
+    }
     const next = peek();
     if (next && next.kind === 'op' && next.value === '^') {
       pos += 1;
@@ -175,7 +206,15 @@ export function evaluateExpression(input: string, angleMode: AngleMode = 'deg'):
       if (depth > 100) throw new Error('Expression is nested too deeply / হিসাবটি খুব গভীরভাবে সাজানো');
       pos += 1;
       const open = peek();
-      if (!open || open.kind !== 'lparen') throw new Error(`Expected ( after ${t.value}`);
+      if (!open || open.kind !== 'lparen') {
+        // √16 without brackets, as printed in the guide.
+        if (t.value === 'sqrt') {
+          const arg = parsePrimary();
+          depth -= 1;
+          return applyFn('sqrt', arg);
+        }
+        throw new Error(`Expected ( after ${t.value}`);
+      }
       pos += 1;
       const arg = parseExpr();
       const close = peek();
@@ -206,6 +245,10 @@ export function evaluateExpression(input: string, angleMode: AngleMode = 'deg'):
 
 /** Round for display (12 significant digits, trims float noise). */
 export function formatCalcResult(value: number): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new Error('Result is not a finite number');
+  }
+  if (Object.is(value, -0)) return '0';
   if (Number.isInteger(value) && Math.abs(value) < 1e15) return String(value);
   // 12 significant digits (not 12 decimal places, which zeroed 1e-13).
   return String(Number(value.toPrecision(12)));

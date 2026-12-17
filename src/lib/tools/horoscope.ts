@@ -259,8 +259,20 @@ export interface DailyReading {
  * Deterministic: same inputs always give the same reading.
  */
 export function getDailyReading(signId: string, dateIso: string): DailyReading {
-  const variants = VARIANTS[signId];
+  // Own-property check: "constructor"/"__proto__" must be rejected
+  // as unknown signs, not read off the prototype chain.
+  const variants = Object.prototype.hasOwnProperty.call(VARIANTS, signId)
+    ? VARIANTS[signId]
+    : undefined;
   if (!variants) throw new Error(`Unknown zodiac sign: ${signId}`);
+  // The date must be a real calendar day — "2026-13-40" or free text
+  // must not quietly produce a reading for a day that does not exist.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso);
+  if (!m || !isValidMonthDay(Number(m[2]), Number(m[3])) ||
+      (Number(m[2]) === 2 && Number(m[3]) === 29 &&
+        !(Number(m[1]) % 4 === 0 && (Number(m[1]) % 100 !== 0 || Number(m[1]) % 400 === 0)))) {
+    throw new Error(`Invalid date: ${dateIso}`);
+  }
   const rand = mulberry32(hashSeed(`${dateIso}|${signId}`));
   const variantIndex = Math.floor(rand() * variants.bn.length);
   const luckyNumber = 1 + Math.floor(rand() * 99);
@@ -279,6 +291,9 @@ export function getDailyReading(signId: string, dateIso: string): DailyReading {
 
 /** Local "YYYY-MM-DD" for a Date (no UTC shift). */
 export function localDateIso(date: Date = new Date()): string {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+    throw new Error('Invalid date');
+  }
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
@@ -303,8 +318,13 @@ export function isValidMonthDay(month: number, day: number): boolean {
   return day <= maxDay;
 }
 
-/** Zodiac sign for a birth month/day (1-based month). */
+/** Zodiac sign for a birth month/day (1-based month). Impossible
+ *  dates (Feb 30, month 13, day 0, booleans) throw instead of
+ *  silently mapping onto a sign. */
 export function signForDate(month: number, day: number): ZodiacSign {
+  if (!isValidMonthDay(month, day)) {
+    throw new Error(`No zodiac sign for ${month}/${day}`);
+  }
   const found = ZODIAC_SIGNS.find((s) => inRange(month, day, s));
   if (!found) throw new Error(`No zodiac sign for ${month}/${day}`);
   return found;
