@@ -7,13 +7,13 @@
 // higher, 0.5x is one octave lower); keeping the pitch while
 // changing speed needs time-stretching, which this tool does not
 // do. The result is encoded as WAV with the shared PCM16 encoder.
-// No dependency, no upload.
+// No dependency.
 //
 // HONEST OUTPUT: the result is WAV, labelled WAV. Browsers can
 // decode MP3 but have no built-in MP3 encoder, so MP3 out is not
 // possible here — the UI never promises it.
 
-import { assertAudioFile } from './videoCommon';
+import { assertAudioFile, sanitizeOutputBase } from './videoCommon';
 import {
   decodeAudioFile,
   encodeWavPcm16,
@@ -67,6 +67,9 @@ export function validateSpeed(speed: number): number {
  * semitones, a musical fifth; 0.5x is -12.
  */
 export function speedToSemitones(speed: number): number {
+  if (!Number.isFinite(speed) || speed <= 0) {
+    throw new Error(`Speed must be a positive number, got ${speed}`);
+  }
   return 12 * Math.log2(speed);
 }
 
@@ -78,7 +81,14 @@ export function speedToSemitones(speed: number): number {
  */
 export function changeSpeedDecoded(audio: DecodedAudio, speed: number): DecodedAudio {
   const checked = validateSpeed(speed);
+  if (!Number.isFinite(audio.sampleRate) || audio.sampleRate <= 0) {
+    throw new Error(`Sample rate must be positive, got ${audio.sampleRate}`);
+  }
   const inFrames = audio.channelData[0]?.length ?? 0;
+  if (inFrames === 0) throw new Error('This file has no audio samples to change');
+  for (const channel of audio.channelData) {
+    if (channel.length !== inFrames) throw new Error('Channels have different lengths');
+  }
   const outFrames = Math.max(1, Math.floor(inFrames / checked));
   const channelData = audio.channelData.map((channel) => {
     const out = new Float32Array(outFrames);
@@ -103,8 +113,8 @@ export function changeSpeedDecoded(audio: DecodedAudio, speed: number): DecodedA
 
 /** Output filename: "lecture.mp3" -> "lecture-1.25x.wav" (always WAV). */
 export function buildSpeedWavFilename(originalName: string, speed: number): string {
-  const base = originalName.replace(/\.[^.]*$/, '').trim() || 'audio';
-  return `${base}-${speed}x.wav`;
+  const label = Number.isFinite(speed) ? String(Math.round(speed * 100) / 100) : '1';
+  return `${sanitizeOutputBase(originalName, 'audio')}-${label}x.wav`;
 }
 
 /**

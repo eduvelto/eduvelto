@@ -90,8 +90,9 @@ describe('applyVolume', () => {
     expect(samples[0]).toBeCloseTo(LIMITER_CEILING);
     expect(samples[1]).toBeCloseTo(LIMITER_CEILING);
     expect(samples[2]).toBeCloseTo(-LIMITER_CEILING);
-    expect(samples[3]).toBeCloseTo(0.1 * dbToGain(12));
-    expect(out.clampedSamples).toBe(3);
+    expect(samples[3]).toBeLessThan(0.1 * dbToGain(12)); // depth9 envelope release still recovering
+    expect(samples[3]).toBeGreaterThan(0.3);
+    expect(out.clampedSamples).toBe(4); // depth9 envelope limiter also turns down the sample after the peak (release)
     expect(out.limiterEngaged).toBe(true);
     expect(out.peakAfter).toBeCloseTo(LIMITER_CEILING);
   });

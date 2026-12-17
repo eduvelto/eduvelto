@@ -5,8 +5,7 @@
 // draw the frame to a canvas, and encode the frames as an animated
 // GIF with a hand-written GIF89a encoder (fixed 252-colour palette,
 // optional Floyd–Steinberg dithering, LZW compression, loop
-// forever). No dependency, no upload — the video never leaves the
-// tab.
+// forever). No dependency.
 //
 // HONEST LIMITS: a GIF holds at most 256 colours per frame and no
 // sound, so colours shift a little (dithering helps) and the sound
@@ -15,7 +14,7 @@
 // run the tab out of memory. Width, frame rate and length are the
 // three things that decide the file size.
 
-import { assertVideoFile } from './videoCommon';
+import { assertVideoFile, sanitizeOutputBase } from './videoCommon';
 
 /** The clip is at most 15 seconds long. */
 export const GIF_MAX_SECONDS = 15;
@@ -27,6 +26,36 @@ export const GIF_WIDTH_MIN = 240;
 export const GIF_WIDTH_MAX = 640;
 /** 15 s at 15 fps is the most frames a GIF ever holds here. */
 export const GIF_MAX_FRAMES = 225;
+/**
+ * Output height cap (depth9): a very tall video at 640 px wide
+ * would otherwise produce a multi-thousand-pixel-high GIF and run
+ * the tab out of memory. Width shrinks to fit instead.
+ */
+export const GIF_MAX_HEIGHT = 960;
+
+/**
+ * Output size for a video of videoWidth x videoHeight at the chosen
+ * width, keeping the aspect ratio and capping the height at
+ * GIF_MAX_HEIGHT (shrinking the width to fit). Pure: 1280x720 at
+ * 400 -> 400x225; 720x1280 at 400 -> 400x711; 360x6400 at 640 ->
+ * height capped at 960.
+ */
+export function gifOutputSize(
+  videoWidth: number,
+  videoHeight: number,
+  width: number,
+): { width: number; height: number } {
+  if (![videoWidth, videoHeight, width].every((n) => Number.isFinite(n) && n > 0)) {
+    throw new Error(`Video size must be positive, got ${videoWidth}x${videoHeight}`);
+  }
+  let outWidth = Math.round(width);
+  let outHeight = Math.max(1, Math.round((videoHeight * outWidth) / videoWidth));
+  if (outHeight > GIF_MAX_HEIGHT) {
+    outHeight = GIF_MAX_HEIGHT;
+    outWidth = Math.max(1, Math.round((videoWidth * outHeight) / videoHeight));
+  }
+  return { width: outWidth, height: outHeight };
+}
 
 export interface GifOptions {
   /** Clip start in seconds. */
@@ -266,13 +295,19 @@ export function encodeGif(
   if (!Number.isFinite(width) || width < 1 || !Number.isFinite(height) || height < 1) {
     throw new Error(`Frames must have a positive size, got ${width}x${height}`);
   }
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width > 65535 || height > 65535) {
+    throw new Error(`Frames must have a whole-number size up to 65535, got ${width}x${height}`);
+  }
   for (const frame of frames) {
     if (frame.width !== width || frame.height !== height) {
       throw new Error('All frames must be the same size');
     }
+    if (frame.data.length < width * height * 4) {
+      throw new Error('A frame is missing pixel data');
+    }
   }
-  if (!Number.isFinite(options.fps) || options.fps <= 0) {
-    throw new Error(`Frame rate must be a positive number, got ${options.fps}`);
+  if (!Number.isFinite(options.fps) || options.fps < 0.1 || options.fps > 100) {
+    throw new Error(`Frame rate must be from 0.1 to 100 fps, got ${options.fps}`);
   }
   const dither = options.dither ?? true;
   const delay = Math.max(1, Math.round(100 / options.fps));
@@ -363,6 +398,15 @@ export function validateGifOptions(
  * (2, 15, 15) -> 225 times.
  */
 export function gifFrameTimes(start: number, length: number, fps: number): number[] {
+  if (!Number.isFinite(start) || start < 0) {
+    throw new Error(`Start must be a number of seconds from 0 up, got ${start}`);
+  }
+  if (!Number.isFinite(length) || length <= 0) {
+    throw new Error(`Length must be a positive number of seconds, got ${length}`);
+  }
+  if (!Number.isFinite(fps) || fps <= 0) {
+    throw new Error(`Frame rate must be a positive number, got ${fps}`);
+  }
   // Count first (ceil, so a 0.5 s clip at 5 fps gives 3 frames),
   // then place each frame at start + i/fps rounded to the
   // millisecond — stepping by 1/fps accumulates float error and
@@ -377,8 +421,7 @@ export function gifFrameTimes(start: number, length: number, fps: number): numbe
 
 /** Output filename: "clip.mp4" -> "clip.gif". */
 export function buildGifFilename(originalName: string): string {
-  const base = originalName.replace(/\.[^.]*$/, '').trim() || 'video';
-  return `${base}.gif`;
+  return `${sanitizeOutputBase(originalName, 'video')}.gif`;
 }
 
 function defaultLoadVideo(file: Blob): Promise<HTMLVideoElement> {
@@ -437,9 +480,11 @@ async function defaultCaptureFrames(
   if (!Number.isFinite(video.videoWidth) || video.videoWidth <= 0 || !Number.isFinite(video.videoHeight)) {
     throw new Error('Could not read this video’s size');
   }
-  const height = Math.max(1, Math.round((video.videoHeight * width) / video.videoWidth));
+  const size = gifOutputSize(video.videoWidth, video.videoHeight, width);
+  const height = size.height;
+  const outWidth = size.width;
   const canvas = document.createElement('canvas');
-  canvas.width = width;
+  canvas.width = outWidth;
   canvas.height = height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) {
@@ -448,9 +493,9 @@ async function defaultCaptureFrames(
   const frames: GifFrame[] = [];
   for (let i = 0; i < times.length; i++) {
     await seekVideo(video, times[i] as number);
-    ctx.drawImage(video, 0, 0, width, height);
-    const imageData = ctx.getImageData(0, 0, width, height);
-    frames.push({ width, height, data: imageData.data });
+    ctx.drawImage(video, 0, 0, outWidth, height);
+    const imageData = ctx.getImageData(0, 0, outWidth, height);
+    frames.push({ width: outWidth, height, data: imageData.data });
     onProgress?.(i + 1, times.length);
   }
   return frames;
@@ -458,8 +503,7 @@ async function defaultCaptureFrames(
 
 /**
  * Turn up to 15 seconds of a video into a looping animated GIF.
- * Frames are captured and encoded in this tab; the video is never
- * uploaded. Progress is reported as frames are captured.
+ * Progress is reported as frames are captured.
  */
 export async function makeGif(
   file: Blob,
@@ -491,7 +535,7 @@ export async function makeGif(
       frames: frames.length,
       width: first.width,
       height: first.height,
-      seconds: checked.length,
+      seconds: frames.length / checked.fps,
       fps: checked.fps,
       mimeType: 'image/gif',
     };

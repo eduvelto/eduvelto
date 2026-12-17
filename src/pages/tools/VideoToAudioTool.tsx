@@ -2,13 +2,12 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // The video's audio track is decoded with the Web Audio API and encoded
-// to WAV with a hand-written encoder, 100% in the browser; the file
-// never leaves the device. The output is honestly WAV audio — MP3 is
+// to WAV with a hand-written encoder. The output is honestly WAV — MP3 is
 // not possible without an encoder library, and none is added, so the
 // UI never promises it. Real-browser decode check still owed before
 // ship (Node has no AudioContext).
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -22,6 +21,7 @@ import {
   formatBytes,
   formatSeconds,
   MAX_VIDEO_FILE_BYTES,
+  sanitizeOutputBase,
 } from '../../lib/tools/videoCommon';
 
 const inputStyle: CSSProperties = {
@@ -138,6 +138,13 @@ export function VideoToAudioTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultName, setResultName] = useState('');
+  const [resultSize, setResultSize] = useState(0);
+  const resultUrlRef = useRef<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
+  useEffect(() => () => {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
   const [audioInfo, setAudioInfo] = useState<{
     sampleRate: number;
     numberOfChannels: number;
@@ -166,7 +173,10 @@ export function VideoToAudioTool() {
   const supported = isWebAudioSupported();
 
   function handleFileChange(next: File | null): void {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = null;
     setResultUrl(null);
+    setResultSize(0);
     setAudioInfo(null);
     setError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -183,7 +193,9 @@ export function VideoToAudioTool() {
       return;
     }
     setFile(next);
-    setPreviewUrl(URL.createObjectURL(next));
+    const preview = URL.createObjectURL(next);
+    previewUrlRef.current = preview;
+    setPreviewUrl(preview);
   }
 
   async function handleExtract(): Promise<void> {
@@ -200,7 +212,10 @@ export function VideoToAudioTool() {
         duration: result.duration,
       });
       setResultName(buildAudioFilename(file.name));
-      setResultUrl(URL.createObjectURL(result.blob));
+      setResultSize(result.blob.size);
+      const url = URL.createObjectURL(result.blob);
+      resultUrlRef.current = url;
+      setResultUrl(url);
     } catch {
       setError('failed');
     } finally {
@@ -209,7 +224,10 @@ export function VideoToAudioTool() {
   }
 
   return (
-    <section className="ev-card" style={cardStyle} aria-labelledby="video-to-audio-title">
+    <section className="ev-card" style={cardStyle} aria-labelledby="video-to-audio-title"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); handleFileChange(e.dataTransfer.files?.[0] ?? null); }}
+      onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFileChange(e.clipboardData.files[0] ?? null); }}>
       <div style={heroStyle}>
         <h2 id="video-to-audio-title" style={{ fontSize: 22, color: '#fff', margin: '0 0 4px', fontFamily: 'var(--font-head)' }}>
           {t({ bn: 'ভিডিও থেকে অডিও নিন', en: 'Extract audio from video' })}
@@ -223,8 +241,8 @@ export function VideoToAudioTool() {
       </div>
       <p style={noteStyle}>
         {t({
-          bn: 'শুধু নিজের বানানো, বা ব্যবহারের অধিকার আছে এমন ভিডিও থেকেই অডিও নিন। WAV হলো কম্প্রেশন ছাড়া পূর্ণ মানের অডিও — ফাইলটি বড় হবে, তবে সাউন্ডের মান একদম ঠিক থাকবে।',
-          en: 'Only convert videos you made or have the right to use. WAV is uncompressed, full-quality audio — the file will be larger, but the sound quality stays exactly as it was.',
+          bn: 'শুধু নিজের বানানো, বা ব্যবহারের অধিকার আছে এমন ভিডিও থেকেই অডিও নিন। WAV কম্প্রেশন ছাড়া অডিও — ফাইলটি বড় হবে। ভিডিওতে আগে হারানো মান ফিরে আসবে না।',
+          en: 'Only convert videos you made or have the right to use. WAV is uncompressed audio — the file will be larger. It cannot restore quality the video already lost.',
         })}
       </p>
       {!supported ? (
@@ -243,7 +261,7 @@ export function VideoToAudioTool() {
           id="video-to-audio-file"
           style={inputStyle}
           type="file"
-          accept="video/*"
+          accept="video/*,.mp4,.webm,.mov,.mkv,.m4v"
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
         <p style={noteStyle}>
@@ -251,6 +269,11 @@ export function VideoToAudioTool() {
           {formatBytes(MAX_VIDEO_FILE_BYTES)}
         </p>
       </div>
+      {file ? (
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, marginTop: 8 }} onClick={() => handleFileChange(null)}>
+          {t({ bn: 'ফাইল সরিয়ে ফেলুন', en: 'Clear file' })}
+        </button>
+      ) : null}
       {previewUrl ? (
         <video src={previewUrl} controls style={previewStyle} aria-label={t({ bn: 'ভিডিও প্রিভিউ', en: 'Video preview' })} />
       ) : null}
@@ -302,9 +325,15 @@ export function VideoToAudioTool() {
               <p style={statLabelStyle}>{t({ bn: 'ধরন', en: 'Format' })}</p>
               <p style={statValueStyle}>WAV</p>
             </div>
+            <div style={statTileStyle}>
+              <p style={statLabelStyle}>{t({ bn: 'আকার', en: 'Size' })}</p>
+              <p style={statValueStyle}>{file ? `${formatBytes(file.size)} → ` : ''}{formatBytes(resultSize)}</p>
+            </div>
           </div>
+          <label style={{ ...labelStyle, marginTop: 12 }} htmlFor="video-audio-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+          <input id="video-audio-out-name" style={inputStyle} type="text" value={resultName} onChange={(e) => setResultName(e.target.value)} />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-            <a ref={downloadRef} href={resultUrl} download={resultName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+            <a ref={downloadRef} href={resultUrl} download={`${sanitizeOutputBase(resultName, 'audio')}.wav`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
             {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
             <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
             <button

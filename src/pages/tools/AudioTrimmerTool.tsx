@@ -3,17 +3,18 @@
 // PageShell (no own h1 / Breadcrumb). Engine: trimAudioToWav() in
 // src/lib/tools/audioTrimmer.ts. Cut a section out of an audio file
 // by start and end time, with optional fade in and fade out, and
-// save the clip as WAV. 100% in-browser; nothing is uploaded.
+// save the clip as WAV.
 // The cut is accurate to a single sample. There is no draggable
 // waveform — the times are typed.
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { parseTimeInput, decodeAudioFile } from '../../lib/tools/audioCommon';
 import { trimAudioToWav, buildTrimmedWavFilename } from '../../lib/tools/audioTrimmer';
-import { assertAudioFile, formatBytes, formatSeconds } from '../../lib/tools/videoCommon';
+import { assertAudioFile, formatBytes, formatSeconds, sanitizeOutputBase } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -42,6 +43,9 @@ export function AudioTrimmerTool() {
   const [fadeOut, setFadeOut] = useState('0');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const pickRef = useRef(0);
+  const fileUrlRef = useRef<string | null>(null);
+  const [outName, setOutName] = useState('');
   const [result, setResult] = useState<TrimResult | null>(null);
 
   function clearResults(): void {
@@ -49,8 +53,13 @@ export function AudioTrimmerTool() {
     setResult(null);
   }
 
+  useEffect(() => () => {
+    if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
+  }, []);
+
   function handleFiles(files: FileList): void {
     const next = files[0] ?? null;
+    const token = ++pickRef.current;
     clearResults();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     setFileUrl(null);
@@ -68,14 +77,18 @@ export function AudioTrimmerTool() {
       return;
     }
     setFile(next);
-    setFileUrl(URL.createObjectURL(next));
+    const previewUrl = URL.createObjectURL(next);
+    fileUrlRef.current = previewUrl;
+    setFileUrl(previewUrl);
     // Read the real length so the note under the result can show it.
     decodeAudioFile(next)
       .then((decoded) => {
+        if (token !== pickRef.current) return;
         setDuration(decoded.duration);
         setEnd(String(Math.min(10, Math.round(decoded.duration * 10) / 10)));
       })
       .catch(() => {
+        if (token !== pickRef.current) return;
         setError(t({ bn: 'অডিওটি ডিকোড করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not decode this audio — it may be corrupt or in an unsupported format.' }));
       });
   }
@@ -90,9 +103,10 @@ export function AudioTrimmerTool() {
       const trimmed = await trimAudioToWav(file, {
         start: startSeconds,
         end: endSeconds,
-        fadeIn: Number(fadeIn) || 0,
-        fadeOut: Number(fadeOut) || 0,
+        fadeIn: Math.min(30, Math.max(0, parseLocalizedNumber(fadeIn) ?? 0)),
+        fadeOut: Math.min(30, Math.max(0, parseLocalizedNumber(fadeOut) ?? 0)),
       });
+      setOutName(buildTrimmedWavFilename(file.name));
       setResult({
         blob: trimmed.blob,
         name: buildTrimmedWavFilename(file.name),
@@ -103,9 +117,11 @@ export function AudioTrimmerTool() {
       });
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : t({ bn: 'অডিওটি কাটা যায়নি।', en: 'Could not trim this audio.' }),
+        err instanceof Error && /must be before end/.test(err.message)
+          ? t({ bn: 'শুরুর সময় শেষের সময়ের আগে হতে হবে।', en: 'The start must be before the end.' })
+          : err instanceof Error && /Cannot read the time|Type a time/.test(err.message)
+            ? t({ bn: 'সময় পড়া যায়নি — সেকেন্ডে (75.5) বা মিনিট:সেকেন্ডে (1:15.5) লিখুন।', en: 'Could not read that time — write seconds (75.5) or minutes:seconds (1:15.5).' })
+            : t({ bn: 'অডিওটি কাটা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not trim this audio — it may be corrupt or unsupported.' }),
       );
     } finally {
       setBusy(false);
@@ -113,7 +129,7 @@ export function AudioTrimmerTool() {
   }
 
   return (
-    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
+    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }} onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFiles(e.clipboardData.files); }}>
       <ToolHero
         titleBn="অডিও ট্রিমার"
         titleEn="Audio Trimmer"
@@ -123,7 +139,9 @@ export function AudioTrimmerTool() {
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={() => {
+          pickRef.current += 1;
           if (fileUrl) URL.revokeObjectURL(fileUrl);
+          fileUrlRef.current = null;
           setFile(null);
           setFileUrl(null);
           setDuration(null);
@@ -174,7 +192,7 @@ export function AudioTrimmerTool() {
               placeholder="0:12"
               value={start}
               disabled={duration === null}
-              onChange={(e) => setStart(e.target.value)}
+              onChange={(e) => { setStart(e.target.value); setResult(null); }}
             />
             <label style={optionLabelStyle} htmlFor="audio-trim-end">
               {t({ bn: 'শেষ (খালি রাখলে শেষ পর্যন্ত)', en: 'End (leave empty to keep everything after the start)' })}
@@ -187,7 +205,7 @@ export function AudioTrimmerTool() {
               placeholder="0:42"
               value={end}
               disabled={duration === null}
-              onChange={(e) => setEnd(e.target.value)}
+              onChange={(e) => { setEnd(e.target.value); setResult(null); }}
             />
             <p style={noteStyle}>
               {t({
@@ -210,7 +228,7 @@ export function AudioTrimmerTool() {
                   inputMode="decimal"
                   value={fadeIn}
                   disabled={duration === null}
-                  onChange={(e) => setFadeIn(e.target.value)}
+                  onChange={(e) => { setFadeIn(e.target.value); setResult(null); }}
                 />
               </div>
               <div>
@@ -227,7 +245,7 @@ export function AudioTrimmerTool() {
                   inputMode="decimal"
                   value={fadeOut}
                   disabled={duration === null}
-                  onChange={(e) => setFadeOut(e.target.value)}
+                  onChange={(e) => { setFadeOut(e.target.value); setResult(null); }}
                 />
               </div>
             </div>
@@ -259,10 +277,13 @@ export function AudioTrimmerTool() {
                 { labelBn: 'মূল ফাইল', labelEn: 'Original', value: formatSeconds(result.originalSeconds) },
                 { labelBn: 'ধরন', labelEn: 'Format', value: 'WAV' },
                 { labelBn: 'চ্যানেল', labelEn: 'Channels', value: String(result.numberOfChannels) },
+                { labelBn: 'আকার', labelEn: 'Size', value: `${file ? formatBytes(file.size) : ''} → ${formatBytes(result.blob.size)}` },
               ]}
             />
+            <label style={optionLabelStyle} htmlFor="audio-trim-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+            <input id="audio-trim-out-name" style={inputStyle} type="text" value={outName} onChange={(e) => setOutName(e.target.value)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(`${sanitizeOutputBase(outName, 'audio')}.wav`, result.blob)} />
             </div>
             <p style={noteStyle}>
               {t({

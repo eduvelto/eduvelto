@@ -3,8 +3,8 @@
 // PageShell (no own h1 / Breadcrumb). Engine: boostAudioToWav() in
 // src/lib/tools/audioVolumeBooster.ts. Raise or lower the volume
 // of an audio file by up to 12 dB, or normalise it, with a limiter
-// so the result never clips. 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// so peaks stay under the ceiling.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
@@ -15,7 +15,8 @@ import {
   buildBoostedWavFilename,
   type VolumeResult,
 } from '../../lib/tools/audioVolumeBooster';
-import { assertAudioFile, formatBytes, formatSeconds } from '../../lib/tools/videoCommon';
+import { assertAudioFile, formatBytes, formatSeconds, sanitizeOutputBase } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -33,6 +34,7 @@ export function formatDbfs(db: number): string {
 
 interface BoostResult extends VolumeResult {
   name: string;
+  wasNormalize: boolean;
 }
 
 export function AudioVolumeBoosterTool() {
@@ -44,17 +46,25 @@ export function AudioVolumeBoosterTool() {
   const [normalize, setNormalize] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const pickRef = useRef(0);
+  const fileUrlRef = useRef<string | null>(null);
+  const [outName, setOutName] = useState('');
   const [result, setResult] = useState<BoostResult | null>(null);
 
-  const dbNum = Number(db);
+  const dbNum = parseLocalizedNumber(db) ?? Number.NaN;
 
   function clearResults(): void {
     setError(null);
     setResult(null);
   }
 
+  useEffect(() => () => {
+    if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
+  }, []);
+
   function handleFiles(files: FileList): void {
     const next = files[0] ?? null;
+    const token = ++pickRef.current;
     clearResults();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     setFileUrl(null);
@@ -71,10 +81,13 @@ export function AudioVolumeBoosterTool() {
       return;
     }
     setFile(next);
-    setFileUrl(URL.createObjectURL(next));
+    const previewUrl = URL.createObjectURL(next);
+    fileUrlRef.current = previewUrl;
+    setFileUrl(previewUrl);
     decodeAudioFile(next)
-      .then((decoded) => setDuration(decoded.duration))
+      .then((decoded) => { if (token === pickRef.current) setDuration(decoded.duration); })
       .catch(() => {
+        if (token !== pickRef.current) return;
         setError(t({ bn: 'অডিওটি ডিকোড করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not decode this audio — it may be corrupt or in an unsupported format.' }));
       });
   }
@@ -85,30 +98,29 @@ export function AudioVolumeBoosterTool() {
     clearResults();
     try {
       const boosted = await boostAudioToWav(file, { db: dbNum, normalize });
-      setResult({ ...boosted, name: buildBoostedWavFilename(file.name) });
+      setOutName(buildBoostedWavFilename(file.name));
+      setResult({ ...boosted, name: buildBoostedWavFilename(file.name), wasNormalize: normalize });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : t({ bn: 'ভলিউম বদলানো যায়নি।', en: 'Could not change the volume.' }),
-      );
+      setError(t({ bn: 'ভলিউম বদলানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not change the volume — the file may be corrupt or unsupported.' }));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
+    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }} onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFiles(e.clipboardData.files); }}>
       <ToolHero
         titleBn="অডিও ভলিউম বুস্টার"
         titleEn="Audio Volume Booster"
-        descBn="অডিওর ভলিউম ১২ dB পর্যন্ত বাড়ান বা কমান, অথবা নরমালাইজ করুন — লিমিটার থাকায় ফলাফল কখনো ক্লিপ করবে না, WAV ফাইল হিসেবে নামবে।"
-        descEn="Raise or lower the volume of an audio file by up to 12 dB, or normalise it, with a limiter so the result never clips."
+        descBn="অডিওর ভলিউম ১২ dB পর্যন্ত বাড়ান বা কমান, অথবা নরমালাইজ করুন — লিমিটার পিকগুলো সীমার নিচে রাখে, WAV ফাইল হিসেবে নামবে।"
+        descEn="Raise or lower the volume of an audio file by up to 12 dB, or normalise it, with a limiter that keeps peaks under the ceiling."
       />
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={() => {
+          pickRef.current += 1;
           if (fileUrl) URL.revokeObjectURL(fileUrl);
+          fileUrlRef.current = null;
           setFile(null);
           setFileUrl(null);
           setDuration(null);
@@ -161,20 +173,20 @@ export function AudioVolumeBoosterTool() {
               step="0.5"
               value={Number.isFinite(dbNum) ? dbNum : 0}
               disabled={normalize || duration === null}
-              onChange={(e) => setDb(e.target.value)}
+              onChange={(e) => { setDb(e.target.value); setResult(null); }}
               aria-label={t({ bn: 'ভলিউমের পরিবর্তন স্লাইডার', en: 'Volume change slider' })}
             />
             <input
               id="audio-volume-db-number"
               style={{ ...inputStyle, marginTop: 8 }}
-              type="number"
+              type="text"
               min="-12"
               max="12"
               step="0.5"
               inputMode="decimal"
               value={db}
               disabled={normalize || duration === null}
-              onChange={(e) => setDb(e.target.value)}
+              onChange={(e) => { setDb(e.target.value); setResult(null); }}
               aria-label={t({ bn: 'ভলিউমের পরিবর্তন (dB)', en: 'Volume change (dB)' })}
             />
             <p style={noteStyle}>
@@ -188,7 +200,7 @@ export function AudioVolumeBoosterTool() {
                 id="audio-volume-normalize"
                 type="checkbox"
                 checked={normalize}
-                onChange={() => setNormalize(!normalize)}
+                onChange={() => { setNormalize(!normalize); setResult(null); }}
                 style={{ marginTop: 4 }}
               />
               <span>
@@ -212,7 +224,7 @@ export function AudioVolumeBoosterTool() {
         {result ? (
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.7 }}>
-              {normalize
+              {result.wasNormalize
                 ? t({
                     bn: `নরমালাইজ করা হয়েছে — সবচেয়ে জোরালো পিক আগে ছিল ${formatDbfs(result.peakBeforeDb)}, এখন ${formatDbfs(result.peakAfterDb)}।`,
                     en: `Normalised — the loudest peak was ${formatDbfs(result.peakBeforeDb)} before and is ${formatDbfs(result.peakAfterDb)} now.`,
@@ -231,6 +243,7 @@ export function AudioVolumeBoosterTool() {
                   labelEn: 'Gain',
                   value: `${result.gainDb > 0 ? '+' : ''}${result.gainDb.toFixed(1)} dB`,
                 },
+                { labelBn: 'আকার', labelEn: 'Size', value: `${file ? formatBytes(file.size) : ''} → ${formatBytes(result.blob.size)}` },
                 {
                   labelBn: 'লিমিটার',
                   labelEn: 'Limiter',
@@ -240,8 +253,13 @@ export function AudioVolumeBoosterTool() {
                 },
               ]}
             />
+            {result.peakBefore === 0 ? (
+              <p style={noteStyle}>{t({ bn: 'এই ফাইলে কোনো শব্দ নেই (নীরব), তাই ভলিউম বদলায়নি।', en: 'This file is silent, so the volume did not change.' })}</p>
+            ) : null}
+            <label style={optionLabelStyle} htmlFor="audio-volume-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+            <input id="audio-volume-out-name" style={inputStyle} type="text" value={outName} onChange={(e) => setOutName(e.target.value)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(`${sanitizeOutputBase(outName, 'audio')}.wav`, result.blob)} />
             </div>
             <p style={noteStyle}>
               {t({

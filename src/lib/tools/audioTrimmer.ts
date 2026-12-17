@@ -4,7 +4,7 @@
 // Approach: decode the file with the Web Audio API (decodeAudioData),
 // slice the samples between the start and end times, apply optional
 // linear fades at the edges, and encode the clip as WAV with the
-// shared hand-written PCM16 encoder. No dependency, no upload.
+// shared hand-written PCM16 encoder. No dependency.
 //
 // HONEST OUTPUT: the clip is WAV, labelled WAV. Browsers can decode
 // MP3 but have no built-in MP3 encoder, so MP3 out is not possible
@@ -89,12 +89,16 @@ export function validateTrimTimes(
     );
   }
   const clipLength = clampedEnd - clampedStart;
-  return {
-    start: clampedStart,
-    end: clampedEnd,
-    fadeIn: Math.min(Math.max(fadeIn, 0), clipLength),
-    fadeOut: Math.min(Math.max(fadeOut, 0), clipLength),
-  };
+  let checkedFadeIn = Math.min(Math.max(fadeIn, 0), clipLength);
+  let checkedFadeOut = Math.min(Math.max(fadeOut, 0), clipLength);
+  // Overlapping fades would double-dip the middle of the clip
+  // (gains multiply); scale both down so they just meet (depth9).
+  if (checkedFadeIn + checkedFadeOut > clipLength) {
+    const scale = clipLength / (checkedFadeIn + checkedFadeOut);
+    checkedFadeIn *= scale;
+    checkedFadeOut *= scale;
+  }
+  return { start: clampedStart, end: clampedEnd, fadeIn: checkedFadeIn, fadeOut: checkedFadeOut };
 }
 
 /**
@@ -105,6 +109,20 @@ export function validateTrimTimes(
  */
 export function trimDecodedAudio(audio: DecodedAudio, options: TrimOptions): DecodedAudio {
   const { start, end, fadeIn, fadeOut } = options;
+  if (!Number.isFinite(audio.sampleRate) || audio.sampleRate <= 0) {
+    throw new Error(`Sample rate must be positive, got ${audio.sampleRate}`);
+  }
+  const available = audio.channelData[0]?.length ?? 0;
+  if (available === 0) throw new Error('This file has no audio samples to trim');
+  for (const channel of audio.channelData) {
+    if (channel.length !== available) throw new Error('Channels have different lengths');
+  }
+  if (![start, end, fadeIn, fadeOut].every(Number.isFinite) || start < 0 || end <= start) {
+    throw new Error(`Trim range must satisfy 0 <= start < end, got ${start} to ${end}`);
+  }
+  if (Math.round(end * audio.sampleRate) > available) {
+    throw new Error('Trim end is past the end of the audio samples');
+  }
   const sampleRate = audio.sampleRate;
   const startFrame = Math.round(start * sampleRate);
   const endFrame = Math.round(end * sampleRate);

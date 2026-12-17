@@ -3,12 +3,12 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // The user picks start/end seconds; the video is seeked to the start,
 // its stream is captured and recorded with MediaRecorder until the end.
-// The video never leaves the device. The trimmed clip is honestly
+// The trimmed clip is honestly
 // WebM (MediaRecorder's native format) — never labelled MP4.
 // Real-browser trim check still owed before ship (Node has no
 // MediaRecorder).
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
 import { Button } from '../../components/ui';
@@ -24,7 +24,9 @@ import {
   formatSeconds,
   isMediaRecorderSupported,
   MAX_VIDEO_FILE_BYTES,
+  sanitizeOutputBase,
 } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -136,13 +138,11 @@ function loadRealVideo(file: Blob): Promise<HTMLVideoElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.muted = true;
     video.playsInline = true;
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
-      resolve(video);
-    };
+    (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl = url;
+    video.onloadedmetadata = () => resolve(video);
     video.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error('Could not decode this video'));
@@ -163,11 +163,19 @@ export function VideoTrimmerTool() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultName, setResultName] = useState('');
+  const [resultSize, setResultSize] = useState(0);
+  const resultUrlRef = useRef<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
+  useEffect(() => () => {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
   const [trimmedSeconds, setTrimmedSeconds] = useState(0);
+  const [resultRange, setResultRange] = useState<{ start: number; end: number } | null>(null);
   const [copied, setCopied] = useState(false);
 
   async function copySummary(): Promise<void> {
-    const summary = `${t({ bn: 'কাটা অংশের দৈর্ঘ্য: ', en: 'Trimmed clip length: ' })}${formatSeconds(trimmedSeconds)} (${formatSeconds(Number(start))} – ${formatSeconds(Number(end))}, WebM)`;
+    const summary = `${t({ bn: 'কাটা অংশের দৈর্ঘ্য: ', en: 'Trimmed clip length: ' })}${formatSeconds(trimmedSeconds)} (${formatSeconds(startNum)} – ${formatSeconds(endNum)}, WebM)`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
@@ -178,8 +186,8 @@ export function VideoTrimmerTool() {
   }
 
   const supported = isMediaRecorderSupported();
-  const startNum = Number(start);
-  const endNum = Number(end);
+  const startNum = parseLocalizedNumber(start) ?? Number.NaN;
+  const endNum = parseLocalizedNumber(end) ?? Number.NaN;
   const rangeInvalid =
     duration !== null &&
     Number.isFinite(startNum) &&
@@ -187,7 +195,10 @@ export function VideoTrimmerTool() {
     !(startNum >= 0 && endNum <= duration && startNum < endNum);
 
   function handleFileChange(next: File | null): void {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = null;
     setResultUrl(null);
+    setResultSize(0);
     setError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
@@ -205,6 +216,7 @@ export function VideoTrimmerTool() {
     }
     setFile(next);
     const url = URL.createObjectURL(next);
+    previewUrlRef.current = url;
     setPreviewUrl(url);
     // Read the real duration with a separate object URL so revoking it
     // after metadata loads cannot break the preview element.
@@ -212,9 +224,14 @@ export function VideoTrimmerTool() {
     const probe = document.createElement('video');
     probe.preload = 'metadata';
     probe.onloadedmetadata = () => {
+      if (!Number.isFinite(probe.duration) || probe.duration <= 0) {
+        setError('failed');
+        URL.revokeObjectURL(probeUrl);
+        return;
+      }
       setDuration(probe.duration);
       setStart('0');
-      setEnd(String(Math.min(10, Math.floor(probe.duration))));
+      setEnd(String(Math.min(10, Math.round(probe.duration * 10) / 10)));
       URL.revokeObjectURL(probeUrl);
     };
     probe.onerror = () => {
@@ -230,11 +247,15 @@ export function VideoTrimmerTool() {
     setError(null);
     setResultUrl(null);
     try {
-      const range = validateTrimRange(Number(start), Number(end), duration);
+      const range = validateTrimRange(startNum, endNum, duration);
       const result = await trimVideo(file, range.start, range.end, { loadVideo: loadRealVideo });
       setTrimmedSeconds(result.trimmedSeconds);
+      setResultRange({ start: result.start, end: result.end });
       setResultName(buildTrimmedFilename(file.name));
-      setResultUrl(URL.createObjectURL(result.blob));
+      setResultSize(result.blob.size);
+      const url = URL.createObjectURL(result.blob);
+      resultUrlRef.current = url;
+      setResultUrl(url);
     } catch {
       setError('failed');
     } finally {
@@ -243,7 +264,10 @@ export function VideoTrimmerTool() {
   }
 
   return (
-    <section className="ev-card" style={cardStyle} aria-labelledby="video-trimmer-title">
+    <section className="ev-card" style={cardStyle} aria-labelledby="video-trimmer-title"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); handleFileChange(e.dataTransfer.files?.[0] ?? null); }}
+      onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFileChange(e.clipboardData.files[0] ?? null); }}>
       <div style={heroStyle}>
         <h2 id="video-trimmer-title" style={{ fontSize: 22, color: '#fff', margin: '0 0 4px', fontFamily: 'var(--font-head)' }}>
           {t({ bn: 'ভিডিও কাটুন', en: 'Trim video' })}
@@ -271,7 +295,7 @@ export function VideoTrimmerTool() {
           id="video-trim-file"
           style={inputStyle}
           type="file"
-          accept="video/*"
+          accept="video/*,.mp4,.webm,.mov,.mkv,.m4v"
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
         <p style={noteStyle}>
@@ -282,6 +306,11 @@ export function VideoTrimmerTool() {
             : ''}
         </p>
       </div>
+      {file ? (
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, marginTop: 8 }} onClick={() => handleFileChange(null)}>
+          {t({ bn: 'ফাইল সরিয়ে ফেলুন', en: 'Clear file' })}
+        </button>
+      ) : null}
       {previewUrl ? (
         <video src={previewUrl} controls style={previewStyle} aria-label={t({ bn: 'ভিডিও প্রিভিউ', en: 'Video preview' })} />
       ) : null}
@@ -294,14 +323,14 @@ export function VideoTrimmerTool() {
           <input
             id="video-trim-start"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             max={duration ?? 0}
             step="0.1"
             inputMode="decimal"
             value={start}
             disabled={duration === null}
-            onChange={(e) => setStart(e.target.value)}
+            onChange={(e) => { setStart(e.target.value); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
           />
           <input
             id="video-trim-start-range"
@@ -312,7 +341,7 @@ export function VideoTrimmerTool() {
             step="0.1"
             value={Number.isFinite(startNum) ? Math.min(startNum, duration ?? 0) : 0}
             disabled={duration === null}
-            onChange={(e) => setStart(e.target.value)}
+            onChange={(e) => { setStart(e.target.value); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
             aria-label={t({ bn: 'শুরুর সময় স্লাইডার', en: 'Start time slider' })}
           />
         </div>
@@ -324,14 +353,14 @@ export function VideoTrimmerTool() {
           <input
             id="video-trim-end"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             max={duration ?? 0}
             step="0.1"
             inputMode="decimal"
             value={end}
             disabled={duration === null}
-            onChange={(e) => setEnd(e.target.value)}
+            onChange={(e) => { setEnd(e.target.value); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
           />
           <input
             id="video-trim-end-range"
@@ -342,7 +371,7 @@ export function VideoTrimmerTool() {
             step="0.1"
             value={Number.isFinite(endNum) ? Math.min(endNum, duration ?? 0) : 0}
             disabled={duration === null}
-            onChange={(e) => setEnd(e.target.value)}
+            onChange={(e) => { setEnd(e.target.value); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
             aria-label={t({ bn: 'শেষের সময় স্লাইডার', en: 'End time slider' })}
           />
         </div>
@@ -395,19 +424,25 @@ export function VideoTrimmerTool() {
           <div style={statGridStyle}>
             <div style={statTileStyle}>
               <p style={statLabelStyle}>{t({ bn: 'শুরু', en: 'Start' })}</p>
-              <p style={statValueStyle}>{formatSeconds(Number(start))}</p>
+              <p style={statValueStyle}>{formatSeconds(resultRange?.start ?? 0)}</p>
             </div>
             <div style={statTileStyle}>
               <p style={statLabelStyle}>{t({ bn: 'শেষ', en: 'End' })}</p>
-              <p style={statValueStyle}>{formatSeconds(Number(end))}</p>
+              <p style={statValueStyle}>{formatSeconds(resultRange?.end ?? 0)}</p>
             </div>
             <div style={statTileStyle}>
               <p style={statLabelStyle}>{t({ bn: 'ধরন', en: 'Format' })}</p>
               <p style={statValueStyle}>WebM</p>
             </div>
+            <div style={statTileStyle}>
+              <p style={statLabelStyle}>{t({ bn: 'আকার', en: 'Size' })}</p>
+              <p style={statValueStyle}>{file ? `${formatBytes(file.size)} → ` : ''}{formatBytes(resultSize)}</p>
+            </div>
           </div>
+          <label style={{ ...labelStyle, marginTop: 12 }} htmlFor="video-trim-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+          <input id="video-trim-out-name" style={inputStyle} type="text" value={resultName} onChange={(e) => setResultName(e.target.value)} />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-            <a ref={downloadRef} href={resultUrl} download={resultName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+            <a ref={downloadRef} href={resultUrl} download={`${sanitizeOutputBase(resultName, 'video')}.webm`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
             {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
             <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
             <button

@@ -2,18 +2,17 @@
  * Video Format Converter — pure logic + injectable-DOM wiring (100-Tools
  * Project, second batch).
  *
- * Approach: re-encode the user's video with MediaRecorder. WebM is the
- * native output and is offered everywhere; MP4 is offered ONLY where the
- * browser reports it can record it — MediaRecorder.isTypeSupported(
- * 'video/mp4') (Safari supports it; Chrome/Firefox generally do not).
- * No ffmpeg, no dependency, no fake conversions.
+ * Approach: re-encode the user's video with MediaRecorder. Each
+ * format is offered ONLY where the browser reports it can record it
+ * — MediaRecorder.isTypeSupported(mimeType). No ffmpeg, no
+ * dependency, no fake conversions.
  *
  * The UI must state which output formats THIS browser supports BEFORE
  * the user starts — `detectSupportedFormats` is the helper for that.
  * The format-support check is injectable so it is unit-testable in Node.
  */
 
-import { assertVideoFile, buildWebmFilename, WEBM_MIME_TYPE } from './videoCommon';
+import { assertVideoFile, buildMp4Filename, buildWebmFilename, WEBM_MIME_TYPE } from './videoCommon';
 
 export type VideoOutputFormat = 'webm' | 'mp4';
 
@@ -131,24 +130,22 @@ export function resolveOutputFormat(
 
 /** Output filename: "clip.mov" + webm -> "clip.webm"; + mp4 -> "clip.mp4". */
 export function buildConvertedFilename(originalName: string, format: VideoOutputFormat): string {
-  if (format === 'mp4') {
-    const base = originalName.replace(/\.[^.]*$/, '') || 'video';
-    return `${base}.mp4`;
-  }
-  return buildWebmFilename(originalName, '-converted');
+  // Both formats get the suffix (depth9: MP4 used to keep the exact
+  // original name, so clip.mp4 -> clip.mp4 looked like no conversion).
+  return format === 'mp4'
+    ? buildMp4Filename(originalName, '-converted')
+    : buildWebmFilename(originalName, '-converted');
 }
 
 function defaultLoadVideo(file: Blob): Promise<HTMLVideoElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.muted = true;
     video.playsInline = true;
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
-      resolve(video);
-    };
+    (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl = url;
+    video.onloadedmetadata = () => resolve(video);
     video.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error('Could not decode this video — it may be corrupt or in an unsupported format'));
@@ -189,15 +186,27 @@ async function defaultRecordWholeVideo(
     }
   };
   video.addEventListener('ended', stopRecording, { once: true });
-  recorder.start();
+  const safetyMs =
+    Number.isFinite(video.duration) && video.duration > 0
+      ? video.duration * 1000 + 15000
+      : 10 * 60 * 1000;
+  const safety = setTimeout(stopRecording, safetyMs);
   try {
     video.currentTime = 0;
+    recorder.start();
     await video.play();
   } catch {
+    clearTimeout(safety);
+    video.removeEventListener('ended', stopRecording);
     stopRecording();
     throw new Error('Could not play this video in the browser');
   }
-  return done;
+  try {
+    return await done;
+  } finally {
+    clearTimeout(safety);
+    video.removeEventListener('ended', stopRecording);
+  }
 }
 
 /**
@@ -215,6 +224,14 @@ export async function convertVideo(
   const loadVideo = deps.loadVideo ?? defaultLoadVideo;
   const recordWholeVideo = deps.recordWholeVideo ?? defaultRecordWholeVideo;
   const video = await loadVideo(file);
-  const blob = await recordWholeVideo(video, resolved.mimeType);
-  return { blob, format: resolved.format, mimeType: resolved.mimeType };
+  const objectUrl = (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl;
+  try {
+    const blob = await recordWholeVideo(video, resolved.mimeType);
+    if (blob.size === 0) {
+      throw new Error('Recording produced an empty video — try a different browser');
+    }
+    return { blob, format: resolved.format, mimeType: resolved.mimeType };
+  } finally {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  }
 }

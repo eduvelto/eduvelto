@@ -69,7 +69,7 @@ describe('VideoTrimmerTool rendered HTML', () => {
     const html = await renderTool();
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('ডাউনলোড করুন');
-    expect(html).not.toContain('.webm');
+    expect(html).not.toContain('download='); // depth9: accept lists .webm extension
     expect(html).not.toContain('<video');
     expect(html).toContain('disabled');
   });

@@ -3715,7 +3715,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `কাটা অংশের দৈর্ঘ্য দেখুন।`,
         `নতুন ভিডিও ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। শুরুর সময় শেষের সময়ের চেয়ে ছোট হতে হয়, আর দুটোই ভিডিওর দৈর্ঘ্যের মধ্যে থাকতে হয়। ফলাফল WebM ফাইল হয়, নামের শেষে "-trimmed" যোগ হয়।`,
+      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। শুরুর সময় শেষের সময়ের চেয়ে ছোট হতে হয়, আর দুটোই ভিডিওর দৈর্ঘ্যের মধ্যে থাকতে হয়; বাংলা সংখ্যাও চলবে। অংশটি আবার রেকর্ড হয়, তাই কাটতে প্রায় অংশটির দৈর্ঘ্যের সমান সময় লাগে। ফলাফল WebM ফাইল হয়, নামের শেষে "-trimmed" যোগ হয় — নাম বদলে নেওয়া যায়।`,
       example: `উদাহরণ: ৬০ সেকেন্ডের ভিডিওতে ১০ থেকে ৪০ সেকেন্ড বাছলে নতুন ভিডিও ৩০ সেকেন্ডের হয়।`,
       faq: [
         { q: `ভিডিওর মাঝের অংশ কি কাটা যাবে?`, a: `না, এই টুল শুধু শুরু ও শেষ কেটে মাঝের অংশ রাখে। মাঝের অংশ কাটতে দুবার ট্রিম করুন।` },
@@ -3732,7 +3732,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the length of the trimmed part.`,
         `Download the new video.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. The start time must be before the end time, and both must be inside the video's length. The result is a WebM file with "-trimmed" added to its name.`,
+      formula: `Rule: the file may be at most 200 MB. The start time must be before the end time, both inside the video's length; Bangla digits work too. The part is re-recorded, so trimming takes about as long as the part itself. The result is a WebM file with "-trimmed" added to its name — you can rename it before downloading.`,
       example: `Example: in a 60-second video, choosing 10 to 40 seconds makes a new 30-second video.`,
       faq: [
         { q: `Can I cut out the middle part?`, a: `No, this tool keeps the middle and cuts the ends. To cut the middle, trim twice.` },
@@ -3752,11 +3752,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `বদলানো ভিডিও ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। ফরম্যাট — MP4 ও WebM। কোন ফরম্যাট ব্রাউজারে রেকর্ড করা যায় তা ব্রাউজারের ওপর নির্ভর করে; না চললে টুলটি জানিয়ে দেয়।`,
-      example: `উদাহরণ: MP4 ভিডিও WebM-তে বদলালে ওয়েবসাইটে চালানো সহজ হয়। WebM থেকে MP4-তে বদলালে ফোনের অনেক অ্যাপে চালানো যায়।`,
+      example: `উদাহরণ: MP4 ভিডিও WebM-তে বদলালে ওয়েবসাইটে চালানো সহজ হয়। WebM থেকে MP4-তে বদলালে ফোনের অনেক অ্যাপে চালানো যায়। দুই ক্ষেত্রেই নামের শেষে "-converted" যোগ হয়, যেমন clip.mp4 থেকে clip-converted.mp4।`,
       faq: [
         { q: `সব ফরম্যাট কি সব ব্রাউজারে চলবে?`, a: `না, কোন ফরম্যাট চলে তা ব্রাউজারের ওপর নির্ভর করে। টুলটি আপনার ব্রাউজারে কোনটি চলে তা দেখায়।` },
         { q: `ভিডিওর মান কি কমবে?`, a: `ভিডিও আবার রেকর্ড করা হয়, তাই মান সামান্য কমতে পারে।` },
-        { q: `অডিও কি থাকবে?`, a: `হ্যাঁ, ভিডিওর অডিও একই থাকে।` },
+        { q: `অডিও কি থাকবে?`, a: `অডিওসহ আবার রেকর্ড হয়, তবে মান হুবহু এক থাকে না — ডাউনলোডের আগে ফলাফল শুনে দেখুন।` },
         ],
     },
     en: {
@@ -3769,11 +3769,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Download the converted video.`,
       ],
       formula: `Rule: the file may be at most 200 MB. Formats are MP4 and WebM. Which format a browser can record depends on the browser; the tool tells you when one is not supported.`,
-      example: `Example: converting an MP4 video to WebM makes it easier to play on a website. Converting WebM to MP4 makes it play in many phone apps.`,
+      example: `Example: converting an MP4 video to WebM makes it easier to play on a website. Converting WebM to MP4 makes it play in many phone apps. Either way "-converted" is added to the name, such as clip.mp4 becoming clip-converted.mp4.`,
       faq: [
         { q: `Do all formats work in every browser?`, a: `No, it depends on the browser. The tool shows which formats your browser supports.` },
         { q: `Will the video quality fall?`, a: `The video is re-recorded, so the quality may fall slightly.` },
-        { q: `Will the audio stay?`, a: `Yes, the video's audio stays the same.` },
+        { q: `Will the audio stay?`, a: `The audio is re-recorded with the video, but the quality is not identical — check the result before relying on it.` },
         ],
     },
   },
@@ -3788,7 +3788,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `WAV ফাইল ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। ফলাফল WAV ফাইল হয় — অসংকুচিত অডিও, তাই ফাইল বড় হতে পারে। ভিডিওর ছবির অংশ ফেলে দেওয়া হয়।`,
-      example: `উদাহরণ: ৫ মিনিটের ভিডিও থেকে বের করা WAV অডিও প্রায় ৫০ MB হতে পারে। ছোট করতে অডিও কম্প্রেসর ব্যবহার করুন, বা MP3-তে বদলে নিন।`,
+      example: `উদাহরণ: ৫ মিনিটের (৩০০ সেকেন্ড) স্টেরিও 44,100 Hz ভিডিও থেকে WAV হয় 44,100 × ২ × ২ × ৩০০ ≈ ৫২.৯ MB। ছোট করতে অডিও কনভার্টার দিয়ে MP3-তে বদলে নিন (128 kbps-এ প্রায় ৪.৮ MB)।`,
       faq: [
         { q: `ফলাফল কি MP3 হবে?`, a: `না, ফলাফল WAV ফাইল হয়। MP3-তে বদলাতে অন্য টুল ব্যবহার করুন।` },
         { q: `WAV ফাইল বড় হয় কেন?`, a: `WAV অসংকুচিত অডিও — মান ভালো, তবে ফাইল বড় হয়।` },
@@ -3805,7 +3805,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Download the WAV file.`,
       ],
       formula: `Rule: the file may be at most 200 MB. The result is a WAV file — uncompressed audio, so the file can be large. The video picture is dropped.`,
-      example: `Example: the WAV audio from a 5-minute video can be about 50 MB. Use an audio compressor to shrink it, or convert it to MP3.`,
+      example: `Example: 5 minutes (300 seconds) of stereo 44,100 Hz audio becomes 44,100 × 2 × 2 × 300 ≈ 52.9 MB of WAV. Convert it to MP3 with the Audio Converter to shrink it (about 4.8 MB at 128 kbps).`,
       faq: [
         { q: `Will the result be an MP3?`, a: `No, the result is a WAV file. Use another tool to convert it to MP3.` },
         { q: `Why is the WAV file large?`, a: `WAV is uncompressed audio — good quality, but a large file.` },
@@ -14509,6 +14509,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৩ মিনিটের (১৮০ সেকেন্ড) একটি রেকর্ডিং MP3 করলে আকার হবে প্রায় ১২৮,০০০ × ১৮০ ÷ ৮ = ২৮,৮০,০০০ বাইট, অর্থাৎ প্রায় ২.৯ MB। একই ফাইল স্টেরিও ৪৪,১০০ Hz WAV হলে প্রায় ৪৪,১০০ × ২ × ২ × ১৮০ ≈ ৩১.৮ MB হবে।`,
       faq: [
         { q: `MP3 নাকি WAV — কোনটি বাছব?`, a: `পাঠানো বা শেয়ারের জন্য MP3 সুবিধাজনক, কারণ ফাইল ছোট। পরে সম্পাদনা করতে চাইলে WAV রাখুন, কারণ এতে মান কমে না।` },
+        { q: `সারাউন্ড (৫.১) অডিও চলবে?`, a: `হ্যাঁ, চ্যানেলগুলো স্টেরিওতে মিশিয়ে দেওয়া হয়। একই ফরম্যাটে বদলালে নামের শেষে "-converted" যোগ হয়।` },
         { q: `ফাইল পড়া যায়নি — এমন বার্তা এলে কী করব?`, a: `ফাইলটি নষ্ট বা অসমর্থিত হতে পারে। WAV, MP3 বা OGG ফাইল দিয়ে আবার চেষ্টা করুন।` },
         { q: `MP3 এনকোডার লোড না হলে?`, a: `তখন WAV বেছে রূপান্তর করুন — টুলের বার্তাতেও সেটাই বলা হয়, WAV সবসময় তৈরি করা যায়।` },
         { q: `রূপান্তরে শব্দের মান কি বাড়ে?`, a: `না। MP3 থেকে WAV করলেও হারানো মান ফিরে আসে না; রূপান্তর শুধু ফরম্যাট বদলায়।` },
@@ -14527,6 +14528,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: a 3-minute (180-second) recording converted to MP3 is about 128,000 × 180 ÷ 8 = 2,880,000 bytes, roughly 2.9 MB. The same recording as stereo 44,100 Hz WAV is about 44,100 × 2 × 2 × 180 ≈ 31.8 MB.`,
       faq: [
         { q: `Should I choose MP3 or WAV?`, a: `MP3 is easier to send or share because the file is small. Keep WAV if you plan to edit later, since it loses no quality.` },
+        { q: `Does surround (5.1) audio work?`, a: `Yes, the channels are mixed down to stereo. Converting to the same format adds "-converted" to the name.` },
         { q: `What if the file could not be read?`, a: `The file may be damaged or in an unsupported format. Try again with a WAV, MP3 or OGG file.` },
         { q: `What if the MP3 encoder fails to load?`, a: `Choose WAV and convert instead — the tool's own message suggests this, and WAV can always be produced.` },
         { q: `Does converting improve the sound quality?`, a: `No. Converting MP3 to WAV does not bring back lost quality; it only changes the format.` },
@@ -20323,7 +20325,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `চাইলে ফেইড-ইন ও ফেইড-আউটের দৈর্ঘ্য ঠিক করুন, প্রতিটি সর্বোচ্চ ৩০ সেকেন্ড।`,
         `অডিও কেটে WAV ডাউনলোড করুন চাপুন।`,
       ],
-      formula: `নিয়ম: কাটা অংশের দৈর্ঘ্য = শেষের সময় − শুরুর সময়। শেষের সময় ফাইলের চেয়ে বড় দিলে তা ফাইলের শেষেই থামে, আর ফেইড কাটা অংশের চেয়ে লম্বা হলে তা ছোট করে নেওয়া হয়। WAV অসংকুচিত, তাই ফাইল বড় হয়।`,
+      formula: `নিয়ম: কাটা অংশের দৈর্ঘ্য = শেষের সময় − শুরুর সময়। শেষের সময় ফাইলের চেয়ে বড় দিলে তা ফাইলের শেষেই থামে। দুই ফেইড মিলে কাটা অংশের চেয়ে লম্বা হলে দুটোই অনুপাতে ছোট হয়, যাতে মাঝখানে শব্দ ডুবে না যায়। সময় ও ফেইডে বাংলা সংখ্যা চলবে। WAV অসংকুচিত, তাই ফাইল বড় হয়।`,
       example: `উদাহরণ: একটি গানে শুরু 0:12 ও শেষ 0:42 দিলে কাটা অংশ হয় ঠিক ৩০ সেকেন্ডের। 44,100 Hz স্টেরিও হলে WAV ফাইলটি হয় প্রায় ৫ MB, কারণ প্রতি মিনিটে প্রায় ১০ MB জায়গা লাগে।`,
       faq: [
         { q: `ফলাফল MP3 পাওয়া যাবে?`, a: `না, ফলাফল সবসময় WAV। দরকার হলে পরে অডিও কনভার্টার দিয়ে বদলে নিন।` },
@@ -20341,7 +20343,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set fades if wanted, each up to 30 seconds.`,
         `Press Trim the audio and download the WAV.`,
       ],
-      formula: `Rule: clip length = end − start. An end past the file stops at its end; over-long fades are shortened. WAV is uncompressed, so files are large.`,
+      formula: `Rule: clip length = end − start. An end past the file stops at its end. If the two fades together are longer than the clip, both shrink in proportion so the middle does not dip. Bangla digits work in the times and fades. WAV is uncompressed, so files are large.`,
       example: `Example: start 0:12, end 0:42 gives exactly 30 seconds. Stereo at 44,100 Hz makes the WAV about 5 MB; each minute takes roughly 10 MB.`,
       faq: [
         { q: `Can I get the result as MP3?`, a: `No, always WAV. Convert afterwards if needed.` },
@@ -20361,8 +20363,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `অথবা নরমালাইজ চালু করুন, তখন dB-এর মান ধরা হয় না।`,
         `ভলিউম বদলে WAV ডাউনলোড করুন চাপুন।`,
       ],
-      formula: `নিয়ম: +৬ dB মানে শব্দের মাত্রা প্রায় দ্বিগুণ, কারণ গেইন = ১০^(dB÷২০)। নরমালাইজ সবচেয়ে জোরালো পিককে −১ dBFS-এ আনে। কোনো অংশ সীমা ছাড়াতে গেলে লিমিটার তা নামিয়ে দেয়, তাই ফলাফল ক্লিপ করে না।`,
-      example: `উদাহরণ: একটি রেকর্ডিংয়ের সবচেয়ে জোরালো পিক −১২ dBFS হলে নরমালাইজ তা −১ dBFS-এ তুলবে, অর্থাৎ প্রায় +১১ dB গেইন লাগবে। ফলাফলে আগের ও পরের পিক এবং লিমিটার কাজ করেছে কি না দেখানো হয়।`,
+      formula: `নিয়ম: +৬ dB মানে শব্দের মাত্রা প্রায় দ্বিগুণ, কারণ গেইন = ১০^(dB÷২০)। নরমালাইজ সবচেয়ে জোরালো পিককে −১ dBFS-এ আনে, তবে সর্বোচ্চ +২৪ dB পর্যন্ত — প্রায় নীরব ফাইলে হিসহিস শব্দ বাড়ানো হয় না। লিমিটার পিকের আশপাশের শব্দ মসৃণভাবে নামিয়ে সীমার নিচে রাখে।`,
+      example: `উদাহরণ: একটি রেকর্ডিংয়ের সবচেয়ে জোরালো পিক −১২ dBFS হলে নরমালাইজ তা −১ dBFS-এ তুলবে, অর্থাৎ প্রায় +১১ dB গেইন লাগবে। পিক −৪০ dBFS হলে +২৪ dB সীমায় পিক পৌঁছাবে −১৬ dBFS-এ। ফলাফলে আগের ও পরের পিক এবং লিমিটার কাজ করেছে কি না দেখানো হয়।`,
       faq: [
         { q: `বেশি বাড়ালে শব্দ নষ্ট হবে?`, a: `লিমিটার কর্কশ ক্লিপিং আটকায়, তবে খুব বেশি বাড়ালে শব্দ চাপা শোনাতে পারে।` },
         { q: `নরমালাইজ আর +১২ dB কি একই?`, a: `না। নরমালাইজ ফাইলের পিক দেখে গেইন ঠিক করে; +১২ dB সব ফাইলে একই বদল আনে।` },
@@ -20379,8 +20381,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Or turn on normalise; the dB value is then ignored.`,
         `Press Change the volume and download the WAV.`,
       ],
-      formula: `Rule: +6 dB roughly doubles the level, because gain = 10^(dB÷20). Normalising puts the loudest peak at −1 dBFS. If any part would pass the ceiling, the limiter turns it down, so the result does not clip.`,
-      example: `Example: a peak of −12 dBFS normalises to −1 dBFS, about +11 dB of gain. Both peaks and limiter action are shown.`,
+      formula: `Rule: +6 dB roughly doubles the level, because gain = 10^(dB÷20). Normalising puts the loudest peak at −1 dBFS, but adds at most +24 dB — a near-silent file is not blasted into hiss. The limiter smoothly turns down the sound around peaks to keep them under the ceiling.`,
+      example: `Example: a peak of −12 dBFS normalises to −1 dBFS, about +11 dB of gain. A peak of −40 dBFS only reaches −16 dBFS because of the +24 dB cap. Both peaks and limiter action are shown.`,
       faq: [
         { q: `Will boosting too much spoil the sound?`, a: `The limiter prevents clipping, but large boosts can sound squashed.` },
         { q: `Is normalise the same as +12 dB?`, a: `No. Normalise uses the file's own peak; +12 dB is the same change for every file.` },
@@ -20395,7 +20397,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `অডিও স্পিড চেঞ্জার একটি অডিও ফাইলকে অর্ধেক থেকে দ্বিগুণ গতিতে চালানোর মতো করে বদলে দেয়। এটি টেপ বা রেকর্ডের মতো কাজ করে — গতির সঙ্গে পিচও বদলায়, দ্রুত করলে গলা চিকন আর ধীর করলে ভারী শোনায়।`,
       howTo: [
         `অডিও ফাইল বাছুন, সর্বোচ্চ ২০০ MB।`,
-        `গতি ঠিক করুন ০.৫× থেকে ২×-এর মধ্যে; শুরুতে ১.২৫× থাকে।`,
+        `গতি ঠিক করুন ০.৫× থেকে ২×-এর মধ্যে (বাংলা সংখ্যাও চলবে); শুরুতে ১.২৫× থাকে।`,
         `গতি বদলে WAV ডাউনলোড করুন চাপুন।`,
         `আগের ও নতুন দৈর্ঘ্য মিলিয়ে ফাইলটি নামান।`,
       ],
@@ -20413,7 +20415,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Audio Speed Changer remakes an audio file at anywhere from half speed to double speed. Like tape, the pitch moves with the speed.`,
       howTo: [
         `Choose an audio file up to 200 MB.`,
-        `Set the speed between 0.5× and 2×; it starts at 1.25×.`,
+        `Set the speed between 0.5× and 2× (Bangla digits work too); it starts at 1.25×.`,
         `Press Change the speed and download the WAV.`,
         `Check the old and new lengths, then save the file.`,
       ],
@@ -20475,8 +20477,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফ্রেম রেট বাছুন ৫, ১০ বা ১৫ fps এবং প্রস্থ ২৪০ থেকে ৬৪০ পিক্সেলের মধ্যে।`,
         `GIF বানিয়ে ডাউনলোড করুন চাপুন; চাইলে ডিদারিং চালু বা বন্ধ রাখুন।`,
       ],
-      formula: `নিয়ম: ফ্রেমের সংখ্যা = দৈর্ঘ্য × fps, সর্বোচ্চ ২২৫টি। উচ্চতা ভিডিওর অনুপাত ধরে হিসাব হয়। প্রস্থ, ফ্রেম রেট ও দৈর্ঘ্য বাড়ালে ফাইল দ্রুত বড় হয়।`,
-      example: `উদাহরণ: ১২৮০ × ৭২০ ভিডিও থেকে ৫ সেকেন্ড, ১০ fps ও ৪০০ পিক্সেল প্রস্থ নিলে GIF হয় ৪০০ × ২২৫ পিক্সেলের এবং তাতে থাকে ৫০টি ফ্রেম। শব্দ কিন্তু GIF-এ থাকবে না।`,
+      formula: `নিয়ম: ফ্রেমের সংখ্যা = দৈর্ঘ্য × fps, সর্বোচ্চ ২২৫টি। উচ্চতা ভিডিওর অনুপাত ধরে হিসাব হয়, তবে সর্বোচ্চ ৯৬০ পিক্সেল — খুব লম্বা ভিডিওতে প্রস্থ কমিয়ে মানিয়ে নেওয়া হয়। প্রস্থ, ফ্রেম রেট ও দৈর্ঘ্য বাড়ালে ফাইল দ্রুত বড় হয়।`,
+      example: `উদাহরণ: ১২৮০ × ৭২০ ভিডিও থেকে ৫ সেকেন্ড, ১০ fps ও ৪০০ পিক্সেল প্রস্থ নিলে GIF হয় ৪০০ × ২২৫ পিক্সেলের এবং তাতে থাকে ৫০টি ফ্রেম। ৭২০ × ১২৮০ খাড়া ভিডিওতে ৪০০ পিক্সেল প্রস্থে উচ্চতা হয় ৭১১ পিক্সেল। শব্দ কিন্তু GIF-এ থাকবে না।`,
       faq: [
         { q: `১৫ সেকেন্ডের বেশি নেওয়া যায়?`, a: `না, একটি GIF-এর অংশ সর্বোচ্চ ১৫ সেকেন্ডের হয়। লম্বা ভিডিওর আলাদা অংশ বেছে নিন।` },
         { q: `ভিডিও শেষ হওয়ার আগেই অংশ শেষ হলে?`, a: `দৈর্ঘ্য ভিডিওর বাকি অংশ অনুযায়ী ছোট করে নেওয়া হয়।` },
@@ -20493,8 +20495,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Pick 5, 10 or 15 fps and width 240 to 640 pixels.`,
         `Make and download the GIF; dithering is optional.`,
       ],
-      formula: `Rule: frames = length × fps, at most 225. Height follows the video's ratio. Wider, faster or longer clips grow the file quickly.`,
-      example: `Example: from 1280 by 720 video, 5 seconds at 10 fps and 400 pixels wide gives a 400 by 225 GIF with 50 frames, and no sound.`,
+      formula: `Rule: frames = length × fps, at most 225. Height follows the video's ratio, capped at 960 pixels — for a very tall video the width shrinks to fit. Wider, faster or longer clips grow the file quickly.`,
+      example: `Example: from 1280 by 720 video, 5 seconds at 10 fps and 400 pixels wide gives a 400 by 225 GIF with 50 frames, and no sound. A portrait 720 by 1280 video at 400 pixels wide gives a height of 711 pixels.`,
       faq: [
         { q: `Can I take more than 15 seconds?`, a: `No, at most 15 seconds. Choose another part.` },
         { q: `What if the clip runs past the video's end?`, a: `It is shortened to what remains.` },
