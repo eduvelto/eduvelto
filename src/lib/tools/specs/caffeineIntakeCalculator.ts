@@ -5,10 +5,22 @@
 // and manufacturer labels), compared with the 400 mg/day limit for
 // healthy adults (FDA and EFSA, 2015). Actual content varies by
 // brand and preparation — read the label for exact figures.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny positive results must not round to a fake 0.
+  if (n !== 0 && Math.abs(n) < 0.005) return n.toPrecision(2);
+  const digits = n !== 0 && Math.abs(n) < 0.1 ? 4 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const caffeineIntakeCalculatorSpec: GeneratedToolSpec = {
@@ -74,10 +86,10 @@ export const caffeineIntakeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { coffee: 3, tea: 2, energy: 0, cola: 0 }, headline: '379 mg' },
   compute: (inputs) => {
-    const coffee = Number(inputs.coffee);
-    const tea = Number(inputs.tea);
-    const energy = Number(inputs.energy);
-    const cola = Number(inputs.cola);
+    const coffee = num(inputs.coffee);
+    const tea = num(inputs.tea);
+    const energy = num(inputs.energy);
+    const cola = num(inputs.cola);
     if (!Number.isFinite(coffee) || !Number.isFinite(tea) || !Number.isFinite(energy) || !Number.isFinite(cola)) {
       return {
         ok: false,
@@ -108,12 +120,12 @@ export const caffeineIntakeCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'সীমার মধ্যে বাকি', en: 'Remaining under the limit' }, value: `${fmt(Math.max(0, limit - total))} mg` },
         {
           label: { bn: 'অবস্থা', en: 'Status' },
-          value: under ? 'সীমার নিচে' : 'সীমার বেশি',
+          value: under ? 'সীমার মধ্যে / Within limit' : 'সীমার বেশি / Over the limit',
         },
       ],
       note: {
-        bn: 'এই মানগুলো সাধারণ গড় — আসল ক্যাফেইন ব্র্যান্ড ও বানানোর ধরনে বদলায়, তাই সঠিক মানের জন্য লেবেল দেখুন। গর্ভবতী নারী ও শিশুদের সীমা কম।',
-        en: 'These are typical averages — real caffeine varies by brand and preparation, so read the label for the exact figure. The limit is lower for pregnant women and children.',
+        bn: 'এই মানগুলো সাধারণ গড় — আসল ক্যাফেইন ব্র্যান্ড ও বানানোর ধরনে বদলায়, তাই সঠিক মানের জন্য লেবেল দেখুন। ৪০০ মিলিগ্রাম সীমা সুস্থ প্রাপ্তবয়স্কদের জন্য; গর্ভবতী নারী ও শিশুদের সীমা কম, তাদের ক্ষেত্রে এই তুলনা প্রযোজ্য নয়।',
+        en: 'These are typical averages — real caffeine varies by brand and preparation, so read the label for the exact figure. The 400 mg limit is for healthy adults; it is lower for pregnant women and children, so this comparison does not apply to them.',
       },
       copyText: `Daily caffeine: ${fmt(total)} mg (${fmt(coffee)} coffee, ${fmt(tea)} tea, ${fmt(energy)} energy drinks, ${fmt(cola)} cola) vs the ${fmt(limit)} mg limit`,
     };

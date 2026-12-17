@@ -2,10 +2,29 @@
 //
 // Scaled amount = original amount × (target servings / original servings).
 // User-entered figures only.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny positive results must not round to a fake 0.
+  if (n !== 0 && Math.abs(n) < 0.005) return n.toPrecision(2);
+  const digits = n !== 0 && Math.abs(n) < 0.1 ? 4 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false health
+// label or a fake ৳0 cost); Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
+}
+
+// Scale factor needs more precision than 2 decimals (1/3 is 0.3333×,
+// not 0.33×) so the shown factor matches the scaled amount.
+function fmtFactor(n: number): string {
+  if (n !== 0 && Math.abs(n) < 0.00005) return n.toPrecision(2);
+  return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
 }
 
 export const recipeScalerSpec: GeneratedToolSpec = {
@@ -69,9 +88,9 @@ export const recipeScalerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { originalServings: 4, targetServings: 8, amount: 250, unit: 'g' }, headline: '500 g' },
   compute: (inputs) => {
-    const original = Number(inputs.originalServings);
-    const target = Number(inputs.targetServings);
-    const amount = Number(inputs.amount);
+    const original = num(inputs.originalServings);
+    const target = num(inputs.targetServings);
+    const amount = num(inputs.amount);
     const unit = String(inputs.unit);
     if (!Number.isFinite(original) || !Number.isFinite(target) || !Number.isFinite(amount) || !['g', 'ml', 'pcs', 'tbsp'].includes(unit)) {
       return {
@@ -107,7 +126,7 @@ export const recipeScalerSpec: GeneratedToolSpec = {
       headline: `${fmt(scaled)} ${unit}`,
       headlineLabel: { bn: 'নতুন পরিমাণ', en: 'Scaled amount' },
       tiles: [
-        { label: { bn: 'স্কেল ফ্যাক্টর', en: 'Scale factor' }, value: `${fmt(factor)}×` },
+        { label: { bn: 'স্কেল ফ্যাক্টর', en: 'Scale factor' }, value: `${fmtFactor(factor)}×` },
         { label: { bn: 'আসল পরিমাণ', en: 'Original amount' }, value: `${fmt(amount)} ${unit}` },
         { label: { bn: 'পরিবেশন', en: 'Servings' }, value: `${fmt(original)} → ${fmt(target)}` },
       ],
@@ -115,7 +134,7 @@ export const recipeScalerSpec: GeneratedToolSpec = {
         bn: 'মসলা, লবণ ও বেকিং পাউডারের মতো উপকরণ স্কেল করার সময় স্বাদ দেখে একটু কম-বেশি করতে হয়; রান্নার সময়ও আনুপাতিকভাবে বদলায় না।',
         en: 'Seasoning, salt and baking powder may need adjusting by taste, and cooking time does not scale in the same proportion.',
       },
-      copyText: `Recipe scaled ${fmt(original)} → ${fmt(target)} servings (×${fmt(factor)}): ${fmt(amount)} ${unit} → ${fmt(scaled)} ${unit}`,
+      copyText: `Recipe scaled ${fmt(original)} → ${fmt(target)} servings (×${fmtFactor(factor)}): ${fmt(amount)} ${unit} → ${fmt(scaled)} ${unit}`,
     };
   },
 };
