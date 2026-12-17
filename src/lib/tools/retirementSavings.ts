@@ -50,10 +50,10 @@ export interface RequiredSavingInput {
 }
 
 function validateAges(currentAge: number, retirementAge: number): number {
-  if (!Number.isFinite(currentAge) || currentAge < 0 || currentAge >= 120) {
+  if (!Number.isInteger(currentAge) || currentAge < 0 || currentAge >= 120) {
     throw new Error(`currentAge must be between 0 and 120, got ${currentAge}`);
   }
-  if (!Number.isFinite(retirementAge) || retirementAge <= currentAge || retirementAge > 120) {
+  if (!Number.isInteger(retirementAge) || retirementAge <= currentAge || retirementAge > 120) {
     throw new Error(`retirementAge must be above currentAge and <= 120, got ${retirementAge}`);
   }
   return retirementAge - currentAge;

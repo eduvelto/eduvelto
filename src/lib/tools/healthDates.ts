@@ -129,7 +129,7 @@ export interface SleepOption {
 }
 
 export function parseClockTime(value: string): number {
-  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value.trim());
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(value.trim());
   if (!match) throw new Error(`time must be HH:MM (24-hour), got ${value}`);
   return Number(match[1]) * 60 + Number(match[2]);
 }

@@ -1,10 +1,11 @@
 // Eduvelto — Ideal Weight Calculator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: idealWeight() in src/lib/tools/idealWeight.ts (Devine/Robinson/Miller/Hamwi + BMI 18.5–24.9 range). 100% in-browser; nothing is uploaded.
+// Engine: idealWeight() in src/lib/tools/idealWeight.ts (Devine/Robinson/Miller/Hamwi + BMI 18.5–24.9 range). 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {ToolHero, Tiles, ButtonRow, ExampleButton, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { idealWeight, ASIAN_BMI_NOTE_BN, ASIAN_BMI_NOTE_EN } from '../../lib/tools/idealWeight';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,9 +22,7 @@ const errorStyle: CSSProperties = {
 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 
@@ -35,14 +34,16 @@ export function IdealWeightTool() {
   const [weight, setWeight] = useState('90');
   const heightV = parseNum(height);
   const weightV = parseNum(weight);
+  const weightInvalid = weight.trim() !== '' && (weightV === null || weightV <= 0 || weightV > 500);
+  const heightInvalid = height.trim() !== '' && (heightV === null || heightV <= 0 || heightV > 300);
   const result = useMemo(() => {
-    if (heightV === null) return null;
+    if (heightV === null || weightInvalid) return null;
     try {
       return idealWeight({ heightCm: heightV, sex, currentWeightKg: weightV ?? undefined });
     } catch {
       return null;
     }
-  }, [heightV, weightV, sex]);
+  }, [heightV, weightV, sex, weightInvalid]);
 
   function loadExample(): void {
     setSex('male');
@@ -63,11 +64,11 @@ export function IdealWeightTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="iw-height">{t({ bn: 'উচ্চতা (সেমি)', en: 'Height (cm)' })}</label>
-          <input id="iw-height" style={inputStyle} type="number" min="1" max="300" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="175" />
+          <input id="iw-height" style={inputStyle} type="text" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="175" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="iw-weight">{t({ bn: 'বর্তমান ওজন (কেজি, ঐচ্ছিক)', en: 'Current weight (kg, optional)' })}</label>
-          <input id="iw-weight" style={inputStyle} type="number" min="0" step="0.1" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="90" />
+          <input id="iw-weight" style={inputStyle} type="text" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="90" />
         </div>
       </div>
       <ButtonRow>
@@ -98,9 +99,11 @@ export function IdealWeightTool() {
             <p style={noteStyle}>{t({ bn: 'Devine/Robinson/Miller/Hamwi সূত্রগুলো ৫ ফুট (১৫২.৪ সেমি) বা তার বেশি উচ্চতার জন্য — এই উচ্চতায় শুধু উপরের স্বাস্থ্যকর পরিসরটি প্রযোজ্য।', en: 'The Devine/Robinson/Miller/Hamwi formulas apply from 5 ft (152.4 cm) upward — at this height only the healthy range above applies.' })}</p>
           )}
         </>
-      ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক উচ্চতা দিন (১–৩০০ সেমি)।', en: 'Enter a valid height (1–300 cm).' })}</p>
-      )}
+      ) : heightInvalid || weightInvalid ? (
+        <p style={errorStyle} role="alert">{weightInvalid && !heightInvalid
+          ? t({ bn: 'বর্তমান ওজন সঠিকভাবে দিন (০–৫০০ কেজি), অথবা ঘরটি খালি রাখুন।', en: 'Enter a valid current weight (0–500 kg), or leave that box empty.' })
+          : t({ bn: 'সঠিক উচ্চতা দিন (১–৩০০ সেমি)।', en: 'Enter a valid height (1–300 cm).' })}</p>
+      ) : null}
       <p style={noteStyle}>{t({ bn: ASIAN_BMI_NOTE_BN, en: ASIAN_BMI_NOTE_EN })}</p>
       <p style={noteStyle}>{t({ bn: 'ডিভাইন, রবিনসন, মিলার ও হামউই ১৯৬০–৮০ দশকের চিকিৎসা-সাহিত্যের পরিচিত সূত্র — এগুলো অনুমান, প্রেসক্রিপশন নয়। ওজন নিয়ে সিদ্ধান্তের আগে চিকিৎসকের সঙ্গে কথা বলুন।', en: 'Devine, Robinson, Miller and Hamwi are commonly quoted clinical formulas from the 1960s–80s — estimates, not prescriptions. Talk to a doctor before acting on weight.' })}</p>
     </section>

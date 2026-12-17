@@ -1,7 +1,7 @@
 // Eduvelto — Clothing Size Converter (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Standard XS–XXL ↔ US/UK/EU chart; sizes vary by brand — approximate.
-// 100% in-browser; nothing is uploaded.
+// 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, activeButtonStyle } from './toolUi';
@@ -35,7 +35,16 @@ export function ClothingSizeConverterTool() {
   const [size, setSize] = useState('M');
   const table = gender === 'men' ? CLOTHING_SIZE_MEN : CLOTHING_SIZE_WOMEN;
   const row = useMemo(() => (size.trim() === '' ? null : clothingSizeRow(size, from, gender)), [size, from, gender]);
-  const pickGender = (g: ShoeGender) => { setGender(g); setSize('M'); };
+  const pickGender = (g: ShoeGender) => {
+    setGender(g);
+    // Keep the letter label; 'M' is not a valid US/UK/EU number size.
+    setSize(row ? row.label : 'M');
+    setFrom('label');
+  };
+  const pickSystem = (sys: ClothingSystem) => {
+    if (row) setSize(row[sys]);
+    setFrom(sys);
+  };
   const loadExample = () => { setGender('men'); setFrom('label'); setSize('M'); };
   return (
     <section className="ev-card" style={cardStyle}>
@@ -47,7 +56,7 @@ export function ClothingSizeConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="clothing-from">{t({ bn: 'কোন সাইজ থেকে', en: 'Size system' })}</label>
-          <select id="clothing-from" style={shortInputStyle} value={from} onChange={(e) => { setFrom(e.target.value as ClothingSystem); setSize(''); }}>
+          <select id="clothing-from" style={shortInputStyle} value={from} onChange={(e) => pickSystem(e.target.value as ClothingSystem)}>
             {SYSTEMS.map((s) => (<option key={s.id} value={s.id}>{t({ bn: s.bn, en: s.en })}</option>))}
           </select>
         </div>

@@ -70,7 +70,10 @@ export function RetirementSavingsTool() {
     ) ||
     (currentAgeV !== null &&
       retirementAgeV !== null &&
-      (retirementAgeV <= currentAgeV || retirementAgeV > 120));
+      (retirementAgeV <= currentAgeV || retirementAgeV > 120)) ||
+    (currentAgeV !== null && (!Number.isInteger(currentAgeV) || currentAgeV >= 120)) ||
+    (retirementAgeV !== null && !Number.isInteger(retirementAgeV)) ||
+    (rateV !== null && rateV > 100);
   const ready =
     !invalid &&
     currentAgeV !== null &&
@@ -152,7 +155,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-current-age"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             max="120"
             step="1"
@@ -169,7 +172,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-age"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             max="120"
             step="1"
@@ -185,7 +188,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-savings"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -201,7 +204,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-monthly"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -217,7 +220,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-rate"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -232,7 +235,7 @@ export function RetirementSavingsTool() {
           <input
             id="retirement-target"
             style={inputStyle}
-            type="number"
+            type="text"
             min="0"
             step="0.01"
             inputMode="decimal"
@@ -358,9 +361,9 @@ export function RetirementSavingsTool() {
           </p>
           <SummaryDownload filename="retirement-savings-summary.txt" text={summary} durationSeconds={15} />
         </div>
-      ) : invalid ? (
+      ) : invalid || ready ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — অবসরের বয়স বর্তমান বয়সের বেশি হতে হবে।', en: 'Enter valid values — the retirement age must be above the current age.' })}
+          {t({ bn: 'সঠিক মান দিন — বয়স পূর্ণ বছরে লিখুন, অবসরের বয়স বর্তমান বয়সের বেশি হতে হবে এবং হার ০–১০০%-এর মধ্যে হতে হবে। অঙ্ক খুব বড় হলে হিসাব দেখানো যায় না।', en: 'Enter valid values — ages in whole years, retirement age above current age, and a rate between 0 and 100%. Very large amounts cannot be shown.' })}
         </p>
       ) : null}
     </section>
