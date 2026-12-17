@@ -1298,6 +1298,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/faq" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/creator</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/creator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/creator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/creator" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/accessibility</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/accessibility" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/accessibility" />
@@ -4639,6 +4645,18 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games/drive-3d" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games/drive-3d" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/games/drive-3d" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/games/number-memory</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games/number-memory" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games/number-memory" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/games/number-memory" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/games/word-scramble</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/games/word-scramble" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/games/word-scramble" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/games/word-scramble" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/learn/practice</loc>

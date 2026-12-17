@@ -213,6 +213,9 @@ const MapPinGamePage = lazy(() => import('./pages/games/MapPinGamePage'));
 const RunnerGamePage = lazy(() => import('./pages/games/RunnerGamePage'));
 const ColorBlindGamePage = lazy(() => import('./pages/games/ColorBlindGamePage'));
 const Drive3DGamePage = lazy(() => import('./pages/games/Drive3DGamePage'));
+const NumberMemoryGamePage = lazy(() => import('./pages/games/NumberMemoryGamePage'));
+const WordScrambleGamePage = lazy(() => import('./pages/games/WordScrambleGamePage'));
+const CreatorHubPage = lazy(() => import('./pages/CreatorHubPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
    same pattern as the /learn guides (slug prop, never a raw URL). */
@@ -1453,6 +1456,9 @@ export default function App() {
         <Route path="games/runner" element={<RunnerGamePage />} />
         <Route path="games/color-blind" element={<ColorBlindGamePage />} />
         <Route path="games/drive-3d" element={<Drive3DGamePage />} />
+        <Route path="games/number-memory" element={<NumberMemoryGamePage />} />
+        <Route path="games/word-scramble" element={<WordScrambleGamePage />} />
+        <Route path="creator" element={<CreatorHubPage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
         <Route path="news/medical-admission-test-18-december-2026" element={<NewsArticlePage slug="medical-admission-test-18-december-2026" />} />
@@ -1846,6 +1852,7 @@ export default function App() {
         <Route path="/smartboard" element={<LegacyRedirect />} />
         <Route path="/smartboard/*" element={<LegacyRedirect />} />
         <Route path="/faq" element={<LegacyRedirect />} />
+        <Route path="/creator" element={<LegacyRedirect />} />
         <Route path="/accessibility" element={<LegacyRedirect />} />
         <Route path="/copyright-policy" element={<LegacyRedirect />} />
         <Route path="/sheet-builder" element={<LegacyRedirect />} />

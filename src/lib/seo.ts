@@ -1134,6 +1134,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Answers to the most-asked questions about Eduvelto — free features, question papers, store and library.',
     crumbEn: 'FAQ',
   },
+  '/creator': {
+    title: 'ক্রিয়েটর হাব — থাম্বনেইল, কেস, শব্দ গণনা | Eduvelto',
+    description:
+      'ক্রিয়েটর হাব — YouTube থাম্বনেইল ডাউনলোড, অদৃশ্য লেখা, কেস বদল, শব্দ গণনা আর ঘুমের চক্র এক পেজে, ট্যাবে ট্যাবে।',
+    crumb: 'ক্রিয়েটর হাব',
+    titleEn: 'Creator Hub — Thumbnail, Case, Word Count | Eduvelto',
+    descriptionEn:
+      'Creator Hub — YouTube thumbnail download, invisible text, case converter, word counter and sleep cycle on one tabbed page.',
+    crumbEn: 'Creator Hub',
+  },
   '/accessibility': {
     title: 'অ্যাক্সেসিবিলিটি বিবৃতি | Eduvelto',
     description:
@@ -1418,6 +1428,26 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'Drive a 3D city — pick up sidewalk passengers, earn fares and dodge traffic. Play with keyboard or touch buttons, no login.',
     crumbEn: '3D Drive',
+  },
+  '/games/number-memory': {
+    title: 'নাম্বার মেমোরি — সংখ্যা মনে রাখার খেলা | Eduvelto Games',
+    description:
+      'নাম্বার মেমোরি — সংখ্যাটি দেখে মনে রাখুন, লুকিয়ে গেলে হুবহু লিখুন। প্রতিটি ধাপে এক অঙ্ক বাড়ে। লগইন ছাড়াই খেলুন।',
+    crumb: 'নাম্বার মেমোরি',
+    titleEn: 'Number Memory — Remember the Digits | Eduvelto Games',
+    descriptionEn:
+      'Number Memory — memorise the number, then type it back when it hides. One more digit every level. Play without login.',
+    crumbEn: 'Number Memory',
+  },
+  '/games/word-scramble': {
+    title: 'ওয়ার্ড স্ক্র্যাম্বল — অক্ষর সাজিয়ে শব্দ | Eduvelto Games',
+    description:
+      'ওয়ার্ড স্ক্র্যাম্বল — এলোমেলো অক্ষর সাজিয়ে ইংরেজি শব্দ বের করুন, ইঙ্গিতসহ ১০ রাউন্ড। লগইন ছাড়াই খেলুন।',
+    crumb: 'ওয়ার্ড স্ক্র্যাম্বল',
+    titleEn: 'Word Scramble — Unscramble the Letters | Eduvelto Games',
+    descriptionEn:
+      'Word Scramble — rearrange the scrambled letters to find the English word, 10 rounds with hints. Play without login.',
+    crumbEn: 'Word Scramble',
   },
   // 100-tools project, Phase 1 (26 Nov 2026) + batch 2 (27 Nov 2026):
   // the Tools hub. The tool pages are dynamic (resolveRouteSeo

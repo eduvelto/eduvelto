@@ -2,12 +2,11 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, buttonStyle, activeButtonStyle, noteStyle } from './toolUi';
-import { formatCitation, type CitationStyle } from '../../lib/tools/citation';
+import { formatCitation, type CitationSourceType, type CitationStyle } from '../../lib/tools/citation';
 
 
 const outputStyle: CSSProperties = {
@@ -41,21 +40,35 @@ export function CitationGeneratorTool() {
   const [title, setTitle] = useState('');
   const [source, setSource] = useState('');
   const [url, setUrl] = useState('');
+  const [sourceType, setSourceType] = useState<CitationSourceType>('book');
   const output = useMemo(() => {
     try {
-      return { text: formatCitation(style, { author, year, title, source, url }), error: '' };
+      return { text: formatCitation(style, { author, year, title, source, url, sourceType }), error: '' };
     } catch (err) {
       return { text: '', error: err instanceof Error ? err.message : '' };
     }
-  }, [style, author, year, title, source, url]);
-  const styles: CitationStyle[] = ['apa', 'mla', 'chicago'];
+  }, [style, author, year, title, source, url, sourceType]);
+  const styles: CitationStyle[] = ['apa', 'mla', 'chicago', 'harvard'];
+  const styleLabel = (s: CitationStyle) => (s === 'harvard' ? 'Harvard' : s.toUpperCase());
+  const sourceTypes: { id: CitationSourceType; bn: string; en: string }[] = [
+    { id: 'book', bn: 'বই', en: 'Book' },
+    { id: 'journal', bn: 'জার্নাল নিবন্ধ', en: 'Journal article' },
+    { id: 'website', bn: 'ওয়েবসাইট', en: 'Website' },
+  ];
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="উদ্ধৃতি জেনারেটর" titleEn="Citation Generator" descBn="APA, MLA ও Chicago নিয়মে বই বা নিবন্ধের উদ্ধৃতি বানান।" descEn="Create citations for books or articles in APA, MLA and Chicago styles." chipBn="আপনার দেওয়া তথ্য সাজানো হয় — কোনো উৎস খোঁজা হয় না" chipEn="Your input is formatted — no source is fetched" />
+      <ToolHero titleBn="উদ্ধৃতি জেনারেটর" titleEn="Citation Generator" descBn="APA, MLA, Chicago ও Harvard নিয়মে বই, জার্নাল নিবন্ধ বা ওয়েবসাইটের উদ্ধৃতি বানান।" descEn="Create citations for books, journal articles or websites in APA, MLA, Chicago and Harvard styles." chipBn="আপনার দেওয়া তথ্য সাজানো হয় — কোনো উৎস খোঁজা হয় না" chipEn="Your input is formatted — no source is fetched" />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }} role="group" aria-label={t({ bn: 'উদ্ধৃতির ধরন', en: 'Citation style' })}>
         {styles.map((s) => (
           <button key={s} type="button" style={style === s ? activeButtonStyle : buttonStyle} aria-pressed={style === s} onClick={() => setStyle(s)}>
-            {s.toUpperCase()}
+            {styleLabel(s)}
+          </button>
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }} role="group" aria-label={t({ bn: 'উৎসের ধরন', en: 'Source type' })}>
+        {sourceTypes.map((st) => (
+          <button key={st.id} type="button" style={sourceType === st.id ? activeButtonStyle : buttonStyle} aria-pressed={sourceType === st.id} onClick={() => setSourceType(st.id)}>
+            {t({ bn: st.bn, en: st.en })}
           </button>
         ))}
       </div>
@@ -91,7 +104,7 @@ export function CitationGeneratorTool() {
         <ExampleButton onLoad={() => { setAuthor('Rahman, A.'); setYear('2024'); setTitle('Learning Bangla'); setSource('Dhaka Press'); }} />
         <ClearButton onClear={() => { setAuthor(''); setYear(''); setTitle(''); setSource(''); setUrl(''); }} disabled={author === '' && title === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'এই টুল শুধু আপনার দেওয়া তথ্য সাজায়; লেখক, সাল বা প্রকাশকের তথ্য যাচাই করে না। ব্যবহারের আগে নিজে মিলিয়ে নিন।', en: 'This tool only arranges the details you type; it does not verify the author, year or publisher. Check them yourself before using the citation.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'এই টুল শুধু আপনার দেওয়া তথ্য সাজায়; লেখক, সাল বা প্রকাশকের তথ্য যাচাই করে না। Harvard জার্নাল উদ্ধৃতিতে ভলিউম ও পৃষ্ঠা নম্বর এখানে দেওয়া হয় না — প্রতিষ্ঠান চাইলে উৎস থেকে যোগ করুন। ব্যবহারের আগে নিজে মিলিয়ে নিন।', en: 'This tool only arranges the details you type; it does not verify the author, year or publisher. Harvard journal citations here omit volume and page numbers — add them from the source if your institution requires them. Check everything yourself before using the citation.' })}</p>
     </section>
   );
 }

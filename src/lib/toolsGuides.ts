@@ -2745,14 +2745,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'citation-generator': {
     bn: {
       title: `সাইটেশন জেনারেটর`,
-      intro: `এই টুল দিয়ে বই, প্রবন্ধ বা ওয়েবসাইটের তথ্য থেকে APA, MLA বা Chicago ধরনে সাইটেশন (উৎসের উল্লেখ) বানানো যায়। অ্যাসাইনমেন্ট ও গবেষণাপত্রে উৎসের তালিকা তৈরিতে এটি কাজে লাগে।`,
+      intro: `এই টুল দিয়ে বই, প্রবন্ধ বা ওয়েবসাইটের তথ্য থেকে APA, MLA, Chicago বা Harvard ধরনে সাইটেশন (উৎসের উল্লেখ) বানানো যায়। অ্যাসাইনমেন্ট ও গবেষণাপত্রে উৎসের তালিকা তৈরিতে এটি কাজে লাগে।`,
       howTo: [
-        `ধরন বেছে নিন — APA, MLA বা Chicago।`,
+        `ধরন বেছে নিন — APA, MLA, Chicago বা Harvard, আর উৎসের ধরন (বই, জার্নাল নিবন্ধ বা ওয়েবসাইট)।`,
         `লেখক, শিরোনাম, বছর ও প্রকাশকের তথ্য লিখুন।`,
         `সাইটেশনটি দেখুন।`,
         `কপি বোতামে চাপ দিয়ে নিন।`,
       ],
-      formula: `নিয়ম: টুলটি আপনার লেখা তথ্য দিয়েই সাইটেশন সাজায় — এটি উৎস খোঁজে না বা তথ্য যাচাই করে না। APA-তে লেখক, বছর, শিরোনাম; MLA-তে লেখক, শিরোনাম, প্রকাশক; Chicago-তে পাদটীকার ধরন ব্যবহৃত হয়।`,
+      formula: `নিয়ম: টুলটি আপনার লেখা তথ্য দিয়েই সাইটেশন সাজায় — এটি উৎস খোঁজে না বা তথ্য যাচাই করে না। APA-তে লেখক, বছর, শিরোনাম; MLA-তে লেখক, শিরোনাম, প্রকাশক; Chicago-তে পাদটীকার ধরন, আর Harvard-এ লেখক (সাল) শিরোনাম ধরন ব্যবহৃত হয় — জার্নাল নিবন্ধে শিরোনাম একক উদ্ধৃতিতে থাকে, ওয়েবসাইটে Available at: দিয়ে লিংক থাকে।`,
       example: `উদাহরণ: APA ধরনে — Rahman, A. (2020). Bangladesh History. Dhaka: ABC Press. তথ্য ভুল লিখলে সাইটেশনও ভুল হবে — তাই উৎস মিলিয়ে নিন।`,
       faq: [
         { q: `কোন ধরন ব্যবহার করব?`, a: `শিক্ষক বা প্রতিষ্ঠান যে ধরন চেয়েছে সেটি ব্যবহার করুন। বাংলাদেশের অনেক প্রতিষ্ঠানে APA চলে।` },
@@ -2762,14 +2762,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Citation Generator`,
-      intro: `This tool formats book, article or website details into a citation in APA, MLA or Chicago style. It helps you build the reference list for an assignment or research paper.`,
+      intro: `This tool formats book, article or website details into a citation in APA, MLA, Chicago or Harvard style. It helps you build the reference list for an assignment or research paper.`,
       howTo: [
-        `Choose a style — APA, MLA or Chicago.`,
+        `Choose a style — APA, MLA, Chicago or Harvard — and the source type (book, journal article or website).`,
         `Type the author, title, year and publisher details.`,
         `Read the citation.`,
         `Tap the copy button to take it.`,
       ],
-      formula: `Rule: the tool formats only the details you type — it does not look up sources and does not verify them. APA uses author, year, title; MLA uses author, title, publisher; Chicago uses a footnote style.`,
+      formula: `Rule: the tool formats only the details you type — it does not look up sources and does not verify them. APA uses author, year, title; MLA uses author, title, publisher; Chicago uses a footnote style, and Harvard uses author (year) title — journal article titles go in single quotes and websites add Available at: before the link.`,
       example: `Example: in APA style — Rahman, A. (2020). Bangladesh History. Dhaka: ABC Press. Wrong details make a wrong citation, so check them against the source.`,
       faq: [
         { q: `Which style should I use?`, a: `Use the style your teacher or institution asks for. APA is common at many institutions in Bangladesh.` },
@@ -4873,12 +4873,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রশ্ন ও উত্তর লিখে কার্ড যোগ করুন।`,
         `“পড়া শুরু করুন” চাপুন — কার্ডে চাপ দিলে উত্তর দেখাবে।`,
         `“জানি” বা “জানি না” চাপুন; ভুল কার্ড শেষে আবার আসবে।`,
-        `ডেক JSON ফাইল হিসেবে এক্সপোর্ট করুন, বা অন্য ডিভাইস থেকে আমদানি করুন।`,
+        `ডেক JSON ফাইল হিসেবে এক্সপোর্ট করুন, অন্য ডিভাইস থেকে আমদানি করুন, বা ছোট ডেকের শেয়ার লিংক কপি করে পাঠান — লিংক খুললেই ডেকটি অন্যের তালিকায় যোগ হবে।`,
       ],
       formula: `নিয়ম: হালকা পুনরাবৃত্তি পদ্ধতি — ভুল উত্তর দিলে কার্ডটি আগামীকাল আবার আসে, ঠিক উত্তর দিলে ৩ দিন পর আসে। “এলোমেলো করে পড়ুন” বাছলে কার্ডগুলো নিরপেক্ষ শাফলে আসে।`,
       example: `উদাহরণ: “বাংলাদেশের রাজধানী কোনটি?” — উত্তর “ঢাকা”। ভুল উত্তর দিলে কার্ডটি সেশনের শেষে আবার আসে। ঠিক উত্তর দিলে পরের পড়া ৩ দিন পর।`,
       faq: [
-        { q: `ডেক কোথায় সংরক্ষণ হয়?`, a: `আপনার ডিভাইসের ব্রাউজারে (localStorage)। অন্য ডিভাইসে নিতে JSON এক্সপোর্ট করে আমদানি করুন।` },
+        { q: `ডেক কোথায় সংরক্ষণ হয়?`, a: `আপনার ডিভাইসের ব্রাউজারে (localStorage)। অন্য ডিভাইসে নিতে JSON এক্সপোর্ট করে আমদানি করুন, বা শেয়ার লিংক পাঠান — কার্ডগুলো লিংকের ভেতরেই থাকে।` },
         { q: `ভুল কার্ড আবার কখন আসে?`, a: `ভুল কার্ড একই সেশনের শেষে আবার আসে, যাতে না জানা কার্ড বারবার দেখা যায়। পরের পড়ার তারিখ হয় আগামীকাল।` },
         { q: `আমদানি করা ফাইলে ভুল থাকলে কী হয়?`, a: `ফাইল যাচাই করা হয় — কোন কার্ডে ভুল আছে তা নামসহ জানানো হয়, আর ভুল ডেক আমদানি করা হয় না।` },
         { q: `কতগুলো কার্ড বানানো যায়?`, a: `ডেকে কার্ডের সংখ্যার কোনো সীমা নেই, তবে খুব বড় ডেক ব্রাউজারে সংরক্ষণে জায়গা নিতে পারে।` },
@@ -4892,12 +4892,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Add cards with a question and an answer.`,
         `Press “Start studying” — tap a card to see the answer.`,
         `Press “I know” or “I don’t know”; wrong cards come back at the end.`,
-        `Export a deck as JSON, or import one from another device.`,
+        `Export a deck as JSON, import one from another device, or copy a share link for a small deck — opening the link adds the deck to the other person's list.`,
       ],
       formula: `Rule: light spaced repetition — a wrong answer brings the card back tomorrow, a right answer brings it back in 3 days. “Shuffle & study” shows cards in an unbiased shuffled order.`,
       example: `Example: “What is the capital of Bangladesh?” — answer “Dhaka”. A wrong answer brings the card back at the end of the session. A right answer schedules the next review in 3 days.`,
       faq: [
-        { q: `Where are decks stored?`, a: `In your device browser (localStorage). To move them to another device, export as JSON and import there.` },
+        { q: `Where are decks stored?`, a: `In your device browser (localStorage). To move them to another device, export as JSON and import there, or send a share link — the cards travel inside the link itself.` },
         { q: `When does a wrong card come back?`, a: `A wrong card returns at the end of the same session so you see it again, and its next review date is tomorrow.` },
         { q: `What if an imported file has errors?`, a: `The file is validated — the error names the bad card, and the broken deck is not imported.` },
         { q: `How many cards can a deck have?`, a: `There is no limit on cards per deck, but a very large deck takes storage space in the browser.` },

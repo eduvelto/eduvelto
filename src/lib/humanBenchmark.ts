@@ -113,3 +113,17 @@ export function benchmarkShareText(scores: BenchmarkScores, lang: 'bn' | 'en'): 
   }
   return `🧠 My Human Benchmark Stats on Eduvelto:\n⚡ Reaction: ${r} ms\n🔢 Number Memory: ${n} digits\n🐒 Chimp Test: ${c} numbers\n🎯 Aim Speed: ${a} ms\nTest your brain free: https://eduvelto.com/games/human-benchmark`;
 }
+
+/** Emoji row for a Number Memory run: one green square per level
+ *  cleared, then a red square for the level that ended the run. */
+export function numberMemoryEmojiRow(clearedLevels: number, endedWithMiss: boolean): string {
+  return '🟩'.repeat(Math.max(0, clearedLevels)) + (endedWithMiss ? '🟥' : '');
+}
+
+export function numberMemoryShareText(bestDigits: number, clearedLevels: number, lang: 'bn' | 'en'): string {
+  const row = numberMemoryEmojiRow(clearedLevels, true);
+  if (lang === 'bn') {
+    return `🔢 Eduvelto নাম্বার মেমোরি — ${bestDigits} অঙ্ক পর্যন্ত মনে রাখতে পেরেছি!\n${row}\nআপনিও চেষ্টা করুন: https://eduvelto.com/bn/games/number-memory`;
+  }
+  return `🔢 Eduvelto Number Memory — I remembered up to ${bestDigits} digits!\n${row}\nTry it: https://eduvelto.com/en/games/number-memory`;
+}

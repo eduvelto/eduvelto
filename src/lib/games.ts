@@ -42,7 +42,9 @@ export type GameId =
   | 'map-pin'
   | 'runner'
   | 'color-blind'
-  | 'drive-3d';
+  | 'drive-3d'
+  | 'number-memory'
+  | 'word-scramble';
 
 /** Hub filter categories — the AI Games Hub code's own five tabs. */
 export type GameCategory = 'viral' | 'simulation' | 'brain' | 'puzzle';
@@ -340,6 +342,36 @@ export const GAMES: readonly GameInfo[] = [
     tag: '3D',
     tagBn: 'থ্রিডি',
     bg: 'linear-gradient(135deg, #bae6fd, #38bdf8)',
+  },
+  {
+    // Standalone page for the Human Benchmark number-memory test
+    // (17 Dec 2026) — same helpers, same best-score storage.
+    id: 'number-memory',
+    slug: 'number-memory',
+    path: '/games/number-memory',
+    icon: '🔢',
+    nameBn: 'নাম্বার মেমোরি',
+    nameEn: 'Number Memory',
+    descBn: 'সংখ্যা দেখে মনে রাখুন, লুকিয়ে গেলে হুবহু লিখুন — প্রতিবার এক অঙ্ক বাড়ে।',
+    descEn: 'Memorise the number, then type it back when it hides — one more digit every level.',
+    cat: 'brain',
+    tag: 'MEMORY',
+    tagBn: 'স্মৃতি',
+    bg: 'linear-gradient(135deg, #fef9c3, #fde68a)',
+  },
+  {
+    id: 'word-scramble',
+    slug: 'word-scramble',
+    path: '/games/word-scramble',
+    icon: '🔀',
+    nameBn: 'ওয়ার্ড স্ক্র্যাম্বল',
+    nameEn: 'Word Scramble',
+    descBn: 'এলোমেলো অক্ষর সাজিয়ে ইংরেজি শব্দ বের করুন — ইঙ্গিতসহ ১০ রাউন্ড।',
+    descEn: 'Unscramble the letters to find the English word — 10 rounds with hints.',
+    cat: 'brain',
+    tag: 'WORDS',
+    tagBn: 'শব্দ',
+    bg: 'linear-gradient(135deg, #dcfce7, #86efac)',
   },
 ];
 
@@ -659,11 +691,22 @@ export function recordReactionGame(stats: ReactionStats, timesMs: readonly numbe
   return next;
 }
 
-export function reactionShareText(avgMs: number, bestMs: number, lang: 'bn' | 'en'): string {
+/** Emoji per round: green under 250 ms, yellow 250-350, red over. */
+export function reactionEmojiRow(timesMs: readonly number[]): string {
+  return timesMs.map((t) => (t < 250 ? '🟩' : t <= 350 ? '🟨' : '🟥')).join('');
+}
+
+export function reactionShareText(
+  avgMs: number,
+  bestMs: number,
+  lang: 'bn' | 'en',
+  timesMs: readonly number[] = [],
+): string {
+  const row = timesMs.length > 0 ? `\n${reactionEmojiRow(timesMs)}` : '';
   if (lang === 'bn') {
-    return `⚡ Eduvelto রিঅ্যাকশন টাইম — আমার গড় ${toBnDigits(avgMs)} মিলিসেকেন্ড!\nসেরা একক: ${toBnDigits(bestMs)} মিলিসেকেন্ড\nআপনিও চেষ্টা করুন: eduvelto.com/games/reaction`;
+    return `⚡ Eduvelto রিঅ্যাকশন টাইম — আমার গড় ${toBnDigits(avgMs)} মিলিসেকেন্ড!${row}\nসেরা একক: ${toBnDigits(bestMs)} মিলিসেকেন্ড\nআপনিও চেষ্টা করুন: https://eduvelto.com/bn/games/reaction`;
   }
-  return `⚡ Eduvelto Reaction Time — my average is ${avgMs} ms!\nBest single round: ${bestMs} ms\nTry it: eduvelto.com/games/reaction`;
+  return `⚡ Eduvelto Reaction Time — my average is ${avgMs} ms!${row}\nBest single round: ${bestMs} ms\nTry it: https://eduvelto.com/en/games/reaction`;
 }
 
 // ---------------------------------------------------------------------------

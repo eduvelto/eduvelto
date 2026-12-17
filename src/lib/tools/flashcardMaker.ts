@@ -117,7 +117,9 @@ export function importDeck(jsonText: string): FlashDeck {
     id: makeId(),
     title: obj.title.trim(),
     subject: typeof obj.subject === 'string' ? obj.subject.trim() : '',
-    examTag: 'Custom',
+    examTag: (['BCS', 'Bank', 'Primary', 'Admission', 'Custom'] as const).includes(obj.examTag as FlashDeck['examTag'])
+      ? (obj.examTag as FlashDeck['examTag'])
+      : 'Custom',
     cards,
     createdAt: now,
     updatedAt: now,
@@ -126,4 +128,67 @@ export function importDeck(jsonText: string): FlashDeck {
 
 export function exportDeck(deck: FlashDeck): string {
   return JSON.stringify({ title: deck.title, subject: deck.subject, examTag: deck.examTag, cards: deck.cards }, null, 2);
+}
+
+/** Share-link limits: a URL hash must stay short enough for chat apps. */
+export const FLASHCARD_SHARE_MAX_ENCODED = 8000;
+export const FLASHCARD_SHARE_MAX_CARDS = 50;
+
+function toBase64Url(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(encoded: string): string {
+  const padded = encoded.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (encoded.length % 4)) % 4);
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * Encode a deck into a URL hash (`#deck=...`) so it can be shared as a
+ * link. Only title/subject/tag and card front/back travel — review
+ * state (streak/nextReview) stays on the owner's device. Throws an
+ * honest error when the deck is too large for a link; JSON export is
+ * the route for big decks.
+ */
+export function encodeDeckHash(deck: FlashDeck): string {
+  if (deck.cards.length === 0) throw new Error('Add at least one card before sharing this deck');
+  if (deck.cards.length > FLASHCARD_SHARE_MAX_CARDS) {
+    throw new Error(`This deck has ${deck.cards.length} cards — share links hold at most ${FLASHCARD_SHARE_MAX_CARDS}. Export it as JSON instead.`);
+  }
+  const payload = JSON.stringify({
+    title: deck.title,
+    subject: deck.subject,
+    examTag: deck.examTag,
+    cards: deck.cards.map((c) => ({ front: c.front, back: c.back })),
+  });
+  const encoded = toBase64Url(payload);
+  if (encoded.length > FLASHCARD_SHARE_MAX_ENCODED) {
+    throw new Error('This deck is too large for a share link. Export it as JSON instead.');
+  }
+  return `#deck=${encoded}`;
+}
+
+/** Decode a `#deck=...` hash back into a fresh deck. Throws on bad data. */
+export function decodeDeckHash(hash: string): FlashDeck {
+  const match = hash.match(/#deck=([A-Za-z0-9_-]+)/);
+  if (!match) throw new Error('This link does not contain a flashcard deck');
+  if (match[1].length > FLASHCARD_SHARE_MAX_ENCODED) {
+    throw new Error('This shared deck link is too large to open');
+  }
+  let json: string;
+  try {
+    json = fromBase64Url(match[1]);
+  } catch {
+    throw new Error('This shared deck link is damaged and cannot be opened');
+  }
+  const deck = importDeck(json);
+  if (deck.cards.length > FLASHCARD_SHARE_MAX_CARDS) {
+    throw new Error(`This shared deck has ${deck.cards.length} cards — the share-link limit is ${FLASHCARD_SHARE_MAX_CARDS}`);
+  }
+  return deck;
 }

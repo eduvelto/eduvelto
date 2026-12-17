@@ -1,0 +1,155 @@
+// Creator Hub (17 Dec 2026) — one tabbed page for the tools creators
+// reach for most. Each tab embeds the EXISTING tool component (same
+// logic, no copy) and links to its full tool page with its guide.
+
+import { Suspense, lazy, useState, type ComponentType } from 'react';
+import { Link } from '../components/LangLink';
+import { PageShell } from '../components/PageShell';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const YoutubeThumbnailDownloaderTool = lazy(() =>
+  import('./tools/YoutubeThumbnailDownloaderTool').then((m) => ({ default: m.YoutubeThumbnailDownloaderTool })),
+);
+const InvisibleCharacterGeneratorTool = lazy(() =>
+  import('./tools/InvisibleCharacterGeneratorTool').then((m) => ({ default: m.InvisibleCharacterGeneratorTool })),
+);
+const TextCaseConverterTool = lazy(() =>
+  import('./tools/TextCaseConverterTool').then((m) => ({ default: m.TextCaseConverterTool })),
+);
+const WordCounterTool = lazy(() =>
+  import('./tools/WordCounterTool').then((m) => ({ default: m.WordCounterTool })),
+);
+const SleepCycleTool = lazy(() =>
+  import('./tools/SleepCycleTool').then((m) => ({ default: m.SleepCycleTool })),
+);
+
+interface CreatorTab {
+  id: string;
+  slug: string;
+  labelBn: string;
+  labelEn: string;
+  descBn: string;
+  descEn: string;
+  Tool: ComponentType;
+}
+
+const TABS: CreatorTab[] = [
+  {
+    id: 'thumbnail',
+    slug: 'youtube-thumbnail-downloader',
+    labelBn: 'থাম্বনেইল',
+    labelEn: 'Thumbnail',
+    descBn: 'YouTube ভিডিওর থাম্বনেইল ছবি ডাউনলোড করুন — শুধু ছবি, ভিডিও নয়।',
+    descEn: 'Download the thumbnail image of a YouTube video — the image only, not the video.',
+    Tool: YoutubeThumbnailDownloaderTool,
+  },
+  {
+    id: 'invisible',
+    slug: 'invisible-character-generator',
+    labelBn: 'অদৃশ্য লেখা',
+    labelEn: 'Invisible text',
+    descBn: 'অদৃশ্য ফাঁকা Unicode অক্ষর কপি করুন — ফাঁকা নাম বা খালি মেসেজের জন্য।',
+    descEn: 'Copy invisible blank Unicode characters — for blank names or empty messages.',
+    Tool: InvisibleCharacterGeneratorTool,
+  },
+  {
+    id: 'case',
+    slug: 'text-case-converter',
+    labelBn: 'কেস বদল',
+    labelEn: 'Case converter',
+    descBn: 'লেখা বড় হাতের, ছোট হাতের, টাইটেল কেসসহ নানা ধরনে বদলান।',
+    descEn: 'Convert text between upper case, lower case, title case and more.',
+    Tool: TextCaseConverterTool,
+  },
+  {
+    id: 'words',
+    slug: 'word-counter',
+    labelBn: 'শব্দ গণনা',
+    labelEn: 'Word counter',
+    descBn: 'ক্যাপশন বা স্ক্রিপ্টের শব্দ ও অক্ষর গুনুন।',
+    descEn: 'Count the words and characters in a caption or script.',
+    Tool: WordCounterTool,
+  },
+  {
+    id: 'sleep',
+    slug: 'sleep-cycle-calculator',
+    labelBn: 'ঘুমের চক্র',
+    labelEn: 'Sleep cycle',
+    descBn: 'ঘুমের চক্র ধরে কখন ঘুমালে সতেজ উঠবেন, হিসাব করুন।',
+    descEn: 'Work out when to sleep so you wake up at the end of a sleep cycle.',
+    Tool: SleepCycleTool,
+  },
+];
+
+export default function CreatorHubPage() {
+  const { lang, t } = useLanguage();
+  const bn = lang === 'bn';
+  const [activeId, setActiveId] = useState(TABS[0].id);
+  const active = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
+  const ActiveTool = active.Tool;
+
+  return (
+    <PageShell titleBn="ক্রিয়েটর হাব" titleEn="Creator Hub" wide>
+      <Breadcrumb items={[{ label: bn ? 'ক্রিয়েটর হাব' : 'Creator Hub' }]} />
+      <p style={{ color: 'var(--muted-ivory)', margin: '0 0 18px', fontSize: 15, lineHeight: 1.7, maxWidth: 760 }}>
+        {t({
+          bn: 'কনটেন্ট বানানোর কাজে সবচেয়ে বেশি লাগে এমন টুলগুলো এক পেজে — ট্যাব বেছে সরাসরি ব্যবহার করুন। প্রতিটি টুলের নিজের পেজে বিস্তারিত গাইডও আছে।',
+          en: 'The tools creators reach for most, on one page — pick a tab and use it right here. Each tool also has its own page with a full guide.',
+        })}
+      </p>
+
+      <div
+        role="tablist"
+        aria-label={t({ bn: 'ক্রিয়েটর টুল', en: 'Creator tools' })}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}
+      >
+        {TABS.map((tab) => {
+          const selected = tab.id === active.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveId(tab.id)}
+              style={{
+                minHeight: 44,
+                padding: '0 18px',
+                borderRadius: 999,
+                border: selected ? '2px solid #0a3d2c' : '1px solid var(--line)',
+                background: selected ? '#0a3d2c' : 'var(--surface)',
+                color: selected ? '#ffffff' : 'var(--heading)',
+                fontWeight: 700,
+                fontSize: 15,
+                cursor: 'pointer',
+                maxWidth: '100%',
+              }}
+            >
+              {bn ? tab.labelBn : tab.labelEn}
+            </button>
+          );
+        })}
+      </div>
+
+      <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7, color: 'var(--heading)' }}>
+        {bn ? active.descBn : active.descEn}{' '}
+        <Link to={`/tools/${active.slug}`} style={{ fontWeight: 700, color: '#0a3d2c' }}>
+          {t({ bn: 'টুলের পেজ ও গাইড খুলুন →', en: 'Open the tool page and guide →' })}
+        </Link>
+      </p>
+
+      <div role="tabpanel" style={{ minWidth: 0 }}>
+        <Suspense
+          fallback={
+            <p role="status" style={{ padding: 20, textAlign: 'center', color: 'var(--muted)' }}>
+              {t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}
+            </p>
+          }
+        >
+          <ActiveTool />
+        </Suspense>
+      </div>
+    </PageShell>
+  );
+}

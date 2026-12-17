@@ -1,12 +1,12 @@
 // Eduvelto — Flashcard Maker tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: createDeck() / addCard() / editCard() / deleteCard() / recordAnswer() / importDeck() / exportDeck() in src/lib/tools/flashcardMaker.ts (localStorage key eduvelto-flashcards-v1). 100% in-browser; nothing is uploaded.
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+// Engine: createDeck() / addCard() / editCard() / deleteCard() / recordAnswer() / importDeck() / exportDeck() in src/lib/tools/flashcardMaker.ts (localStorage key eduvelto-flashcards-v1).
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolHero, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import {
-  FLASHCARD_STORAGE_KEY, addCard, createDeck, deleteCard, editCard, exportDeck, importDeck, recordAnswer, dueCards,
+  FLASHCARD_STORAGE_KEY, addCard, createDeck, decodeDeckHash, deleteCard, editCard, encodeDeckHash, exportDeck, importDeck, recordAnswer, dueCards,
   type FlashDeck, type Flashcard,
 } from '../../lib/tools/flashcardMaker';
 import { shuffleFair } from '../../lib/tools/passwordRandom';
@@ -63,6 +63,25 @@ export function FlashcardMakerTool() {
   useEffect(() => {
     try { localStorage.setItem(FLASHCARD_STORAGE_KEY, JSON.stringify(decks)); } catch { /* storage full/blocked */ }
   }, [decks]);
+
+  // Shared deck link (#deck=...): open it once, keep it as your own
+  // deck, then clear the hash so a reload does not import it again.
+  const hashOpenedRef = useRef(false);
+  useEffect(() => {
+    if (hashOpenedRef.current) return;
+    hashOpenedRef.current = true;
+    if (!window.location.hash.startsWith('#deck=')) return;
+    try {
+      const deck = decodeDeckHash(window.location.hash);
+      setDecks((prev) => [...prev, deck]);
+      setActiveId(deck.id);
+      setNotice(t({ bn: `শেয়ার করা ডেক খোলা হয়েছে: ${deck.title} (${deck.cards.length}টি কার্ড) — এটি এখন আপনার ডেকের তালিকায় আছে।`, en: `Shared deck opened: ${deck.title} (${deck.cards.length} cards) — it is now in your deck list.` }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not open the shared deck link');
+    }
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const active = decks.find((d) => d.id === activeId) ?? null;
   const current = session[0] ?? null;
@@ -148,6 +167,17 @@ export function FlashcardMakerTool() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  async function handleCopyShareLink(deck: FlashDeck): Promise<void> {
+    setError(null);
+    try {
+      const link = `${window.location.origin}${window.location.pathname}${encodeDeckHash(deck)}`;
+      await navigator.clipboard.writeText(link);
+      setNotice(t({ bn: 'শেয়ার লিংক কপি হয়েছে — লিংকটি যাকে পাঠাবেন, তিনি এই ডেকটি খুলতে পারবেন। লিংকের ভেতরেই কার্ডগুলো থাকে, তাই যাকে পাঠাচ্ছেন তাকে বিশ্বাস করে পাঠান।', en: 'Share link copied — whoever you send it to can open this deck. The cards travel inside the link itself, so send it only to people you trust.' }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not copy the share link');
+    }
+  }
+
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="ফ্ল্যাশকার্ড মেকার" titleEn="Flashcard Maker" descBn="নিজের ফ্ল্যাশকার্ড ডেক বানান, পড়ুন ও সংরক্ষণ করুন — কোনো অ্যাকাউন্ট লাগে না।" descEn="Make your own flashcard decks, study them and keep them — no account needed." />
@@ -209,6 +239,9 @@ export function FlashcardMakerTool() {
             </button>
             {/* Ads rollout B3 (27 Nov 2026): this download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
             <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => handleExport(active)} />
+            <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => void handleCopyShareLink(active)} disabled={active.cards.length === 0}>
+              {t({ bn: 'শেয়ার লিংক কপি করুন', en: 'Copy share link' })}
+            </button>
           </ButtonRow>
           <p style={{ fontSize: 16, fontWeight: 700, margin: '14px 0 4px' }}>{active.title} <span style={{ color: 'var(--muted)', fontWeight: 400 }}>({active.cards.length} {t({ bn: 'কার্ড', en: 'cards' })}{dueCount > 0 ? ` • ${dueCount} ${t({ bn: 'আজকের পড়া বাকি', en: 'due today' })}` : ''})</span></p>
 
@@ -279,7 +312,7 @@ export function FlashcardMakerTool() {
           )}
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'ভুল কার্ড সেশনের শেষে আবার আসে — না জানা কার্ড বারবার দেখা যায়। ডেকগুলো এই ডিভাইসের ব্রাউজারে থাকে; অন্য ডিভাইসে নিতে JSON এক্সপোর্ট করে আমদানি করুন।', en: 'Wrong cards recycle to the end of the session so you see them again. Decks live in this device browser — export as JSON to move them to another device.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'ভুল কার্ড সেশনের শেষে আবার আসে — না জানা কার্ড বারবার দেখা যায়। ডেকগুলো এই ডিভাইসের ব্রাউজারে থাকে; ছোট ডেক শেয়ার লিংকে, বড় ডেক JSON এক্সপোর্ট করে অন্য ডিভাইসে নিন।', en: 'Wrong cards recycle to the end of the session so you see them again. Decks live in this device browser — copy a share link for a small deck, or export as JSON for a large one.' })}</p>
     </section>
   );
 }

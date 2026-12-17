@@ -8,6 +8,8 @@ import {
   dueCards,
   importDeck,
   exportDeck,
+  encodeDeckHash,
+  decodeDeckHash,
 } from '../../tools/flashcardMaker';
 
 describe('flashcardMaker', () => {
@@ -64,5 +66,34 @@ describe('flashcardMaker', () => {
     expect(() => importDeck('{"title":"D","cards":[{"front":"Q"}]}')).toThrow(/Card 1/);
     expect(() => importDeck('not json')).toThrow(/Could not read/);
     expect(() => importDeck('{"title":"D","cards":[]}')).toThrow(/no cards/);
+  });
+  it('share link: deck round-trips through the URL hash (Bangla included)', () => {
+    let deck = createDeck('বাংলা ডেক', 'বাংলাদেশ', 'BCS');
+    deck = addCard(deck, 'বাংলাদেশের রাজধানী কোনটি?', 'ঢাকা');
+    deck = addCard(deck, '2 + 2 = ?', '4');
+    const hash = encodeDeckHash(deck);
+    expect(hash.startsWith('#deck=')).toBe(true);
+    const opened = decodeDeckHash(hash);
+    expect(opened.title).toBe('বাংলা ডেক');
+    expect(opened.examTag).toBe('BCS');
+    expect(opened.cards.map((c) => c.front)).toEqual(['বাংলাদেশের রাজধানী কোনটি?', '2 + 2 = ?']);
+    expect(opened.cards[0].back).toBe('ঢাকা');
+    expect(opened.id).not.toBe(deck.id);
+  });
+  it('share link: empty and oversized decks get an honest error', () => {
+    const empty = createDeck('Empty', '', 'Custom');
+    expect(() => encodeDeckHash(empty)).toThrow(/at least one card/);
+    let big = createDeck('Big', '', 'Custom');
+    for (let i = 0; i < 51; i += 1) big = addCard(big, `Q${i}`, `A${i}`);
+    expect(() => encodeDeckHash(big)).toThrow(/Export it as JSON/);
+    let wordy = createDeck('Wordy', '', 'Custom');
+    wordy = addCard(wordy, 'x'.repeat(500), 'y'.repeat(1000));
+    for (let i = 0; i < 9; i += 1) wordy = addCard(wordy, 'x'.repeat(500), 'y'.repeat(1000));
+    expect(() => encodeDeckHash(wordy)).toThrow(/too large for a share link/);
+  });
+  it('share link: damaged or foreign hashes are rejected', () => {
+    expect(() => decodeDeckHash('#other=abc')).toThrow(/does not contain/);
+    expect(() => decodeDeckHash('#deck=!!!')).toThrow(/does not contain/);
+    expect(() => decodeDeckHash('#deck=aGVsbG8')).toThrow(/Could not read|no title|damaged/);
   });
 });

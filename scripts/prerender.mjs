@@ -379,6 +379,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/disclaimer',
   '/copyright-policy',
   '/faq',
+  '/creator',
   '/accessibility',
   '/life',
   '/life/budget',
@@ -1001,6 +1002,8 @@ export const PRERENDER_STATIC_PATHS = [
   '/games/runner',
   '/games/color-blind',
   '/games/drive-3d',
+  '/games/number-memory',
+  '/games/word-scramble',
 ];
 
 // ---------------------------------------------------------------------------

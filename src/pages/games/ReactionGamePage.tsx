@@ -18,6 +18,7 @@ import {
   toBnDigits,
   type ReactionStats,
 } from '../../lib/games';
+import { GameResultShare } from './GameResultShare';
 
 type Phase = 'idle' | 'waiting' | 'ready' | 'round-done' | 'finished' | 'early';
 
@@ -33,7 +34,6 @@ export default function ReactionGamePage() {
   const [times, setTimes] = useState<number[]>([]);
   const [lastMs, setLastMs] = useState<number | null>(null);
   const [stats, setStats] = useState<ReactionStats | null>(null);
-  const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState('');
   const startRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,7 +57,6 @@ export default function ReactionGamePage() {
     setTimes([]);
     setLastMs(null);
     setRound(1);
-    setCopied(false);
     setNotice('');
     setPhase('waiting');
     scheduleGreen();
@@ -141,23 +140,6 @@ export default function ReactionGamePage() {
 
   const avg = times.length > 0 ? reactionAverage(times) : 0;
 
-  const shareResult = async () => {
-    const text = reactionShareText(avg, stats?.bestMs ?? Math.min(...times), bn ? 'bn' : 'en');
-    try {
-      if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ text });
-        return;
-      }
-      throw new Error('no share');
-    } catch {
-      try {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-      } catch {
-        setNotice(bn ? 'কপি করা যায়নি — আবার চেষ্টা করুন।' : 'Could not copy — try again.');
-      }
-    }
-  };
 
   return (
     <PageShell titleBn="রিঅ্যাকশন টাইম" titleEn="Reaction Time" wide maxWidth={560}>
@@ -261,10 +243,11 @@ export default function ReactionGamePage() {
               ? `সেরা একক: ${toBnDigits(stats?.bestMs ?? 0)} মি.সে. · সেরা গড়: ${toBnDigits(stats?.bestAvgMs ?? 0)} মি.সে.`
               : `Best single: ${stats?.bestMs ?? 0} ms · Best average: ${stats?.bestAvgMs ?? 0} ms`}
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-            <button type="button" onClick={shareResult} className="ev-btn ev-btn-gold">
-              {copied ? (bn ? '✓ কপি হয়েছে' : '✓ Copied') : bn ? 'ফলাফল শেয়ার করুন' : 'Share result'}
-            </button>
+          <GameResultShare
+            text={reactionShareText(avg, stats?.bestMs ?? Math.min(...times), bn ? 'bn' : 'en', times)}
+            lang={bn ? 'bn' : 'en'}
+          />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 14 }}>
             <button type="button" onClick={startGame} className="ev-btn ev-btn-outline">
               {bn ? '↻ আবার খেলুন' : '↻ Play again'}
             </button>
