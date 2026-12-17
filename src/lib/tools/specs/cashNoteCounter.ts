@@ -5,6 +5,15 @@
 // Bangla digits (০-৯) are accepted by the shared renderer parser.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 const DENOMINATIONS = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1] as const;
 
 function fmt(n: number): string {
@@ -51,13 +60,13 @@ export const cashNoteCounterSpec: GeneratedToolSpec = {
     headline: '৳4,342',
   },
   compute: (inputs) => {
-    const counts = DENOMINATIONS.map((d) => Number(inputs[`count${d}`]));
+    const counts = DENOMINATIONS.map((d) => num(inputs[`count${d}`]));
     if (!counts.every((c) => Number.isFinite(c) && Number.isInteger(c) && c >= 0 && c <= 1000000)) {
       return {
         ok: false,
         error: {
-          bn: 'প্রতিটি ঘরে পূর্ণ সংখ্যা বসান — ঋণাত্মক বা ভগ্নাংশ সংখ্যা চলবে না।',
-          en: 'Enter a whole number in each field — negative or fractional counts are not accepted.',
+          bn: 'প্রতিটি ঘরে পূর্ণ সংখ্যা বসান (না থাকলে ০) — খালি ঘর, ঋণাত্মক বা ভগ্নাংশ সংখ্যা চলবে না।',
+          en: 'Enter a whole number in each field (0 if you have none) — blank fields, negative or fractional counts are not accepted.',
         },
       };
     }

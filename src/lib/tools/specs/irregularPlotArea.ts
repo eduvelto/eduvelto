@@ -10,22 +10,48 @@
 import type { GeneratedToolSpec } from './types';
 import { LAND_SQFT_PER_UNIT } from '../landMeasurement';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmtTrim(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero areas keep enough decimals so they never display
+  // as a fake 0 sq ft (depth23A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function fmt(n: number, digits = 2): string {
+  const a = Math.abs(n);
+  const needed =
+    n !== 0 && a < 10 ** -digits
+      ? Math.min(15, Math.ceil(-Math.log10(a)) + 2)
+      : digits;
   return n.toLocaleString('en-US', {
     minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
+    maximumFractionDigits: needed,
   });
 }
 
 /** Heron area, or null when the three sides cannot form a triangle. */
 function heronArea(x: number, y: number, z: number): number | null {
   if (x + y <= z || x + z <= y || y + z <= x) return null;
-  const s = (x + y + z) / 2;
-  const area = Math.sqrt(s * (s - x) * (s - y) * (s - z));
+  // Kahan's stable Heron form (sides sorted a >= b >= c): the plain
+  // s(s-a)(s-b)(s-c) form loses most of its digits on needle-shaped
+  // triangles (depth23A).
+  const [a, b, c] = [x, y, z].sort((p, q) => q - p);
+  const area = 0.25 * Math.sqrt(
+    (a + (b + c)) * (c - (a - b)) * (c + (a - b)) * (a + (b - c)),
+  );
   return Number.isFinite(area) && area > 0 ? area : null;
 }
 
@@ -94,11 +120,11 @@ export const irregularPlotAreaSpec: GeneratedToolSpec = {
     headline: '1,200 বর্গফুট',
   },
   compute: (inputs) => {
-    const a = Number(inputs.sideA);
-    const b = Number(inputs.sideB);
-    const c = Number(inputs.sideC);
-    const d = Number(inputs.sideD);
-    const e = Number(inputs.diagonal);
+    const a = num(inputs.sideA);
+    const b = num(inputs.sideB);
+    const c = num(inputs.sideC);
+    const d = num(inputs.sideD);
+    const e = num(inputs.diagonal);
     if (![a, b, c, d, e].every((v) => Number.isFinite(v) && v > 0 && v <= 100000)) {
       return {
         ok: false,

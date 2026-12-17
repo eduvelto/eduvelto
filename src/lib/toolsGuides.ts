@@ -23868,7 +23868,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `এক একক পণ্য এক বছর মজুত রাখতে কত টাকা খরচ হয় তা বসান।`,
         `ফলাফলে EOQ, বছরে অর্ডারের সংখ্যা, দুই অর্ডারের মাঝের দিন ও মোট বার্ষিক খরচ দেখুন।`,
       ],
-      formula: `সূত্র: EOQ = √(২ × বার্ষিক চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। বছরে অর্ডার = চাহিদা ÷ EOQ, আর দুই অর্ডারের মাঝের দিন = ৩৬৫ ÷ বছরে অর্ডার। EOQ পরিমাণে অর্ডার করলে বার্ষিক অর্ডার খরচ ও বার্ষিক ধারণ খরচ সমান হয়, আর মোট খরচ সবচেয়ে কম থাকে।`,
+      formula: `সূত্র: EOQ = √(২ × বার্ষিক চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। বছরে অর্ডার = চাহিদা ÷ EOQ, আর দুই অর্ডারের মাঝের দিন = ৩৬৫ ÷ বছরে অর্ডার। EOQ পরিমাণে অর্ডার করলে বার্ষিক অর্ডার খরচ ও বার্ষিক ধারণ খরচ সমান হয়, আর মোট খরচ সবচেয়ে কম থাকে। পণ্য পূর্ণ এককে কিনতে হয় বলে নিকটতম পূর্ণ এককের হিসাবও দেখানো হয়।`,
       example: `উদাহরণ: বার্ষিক চাহিদা ১০,০০০ একক, অর্ডার খরচ ৫০০ টাকা ও ধারণ খরচ এককপ্রতি বছরে ১০ টাকা হলে EOQ = √(২ × ১০,০০০ × ৫০০ ÷ ১০) = ১,০০০ একক। বছরে অর্ডার ১০ বার, প্রতি ৩৬.৫ দিনে একবার, আর অর্ডার ও ধারণ মিলিয়ে মোট খরচ বছরে ১০,০০০ টাকা।`,
       faq: [
         { q: `ধারণ খরচে কী কী ধরা হয়?`, a: `গুদাম ভাড়ার অংশ, পণ্যে আটকে থাকা টাকার সুদ, বিমা ও নষ্ট হওয়ার ঝুঁকি — এক একক এক বছর রাখার মোট খরচের ধারণা বসান।` },
@@ -23886,7 +23886,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter what it costs to keep one unit in stock for a year.`,
         `Read the EOQ, orders per year, days between orders and total annual cost.`,
       ],
-      formula: `Formula: EOQ = √(2 × annual demand × order cost ÷ holding cost). Orders per year = demand ÷ EOQ, and days between orders = 365 ÷ orders per year. At the EOQ, annual ordering cost equals annual holding cost and the total cost is at its lowest.`,
+      formula: `Formula: EOQ = √(2 × annual demand × order cost ÷ holding cost). Orders per year = demand ÷ EOQ, and days between orders = 365 ÷ orders per year. At the EOQ, annual ordering cost equals annual holding cost and the total cost is at its lowest. Because units are whole, the nearest whole number of units to order is shown as well.`,
       example: `Example: annual demand of 10,000 units, an order cost of ৳500 and holding cost of ৳10 per unit per year gives EOQ = √(2 × 10,000 × 500 ÷ 10) = 1,000 units. That is 10 orders a year, one every 36.5 days, with ordering plus holding costing ৳10,000 a year in total.`,
       faq: [
         { q: `What counts in holding cost?`, a: `A share of warehouse rent, interest on money tied up in stock, insurance and spoilage risk — enter your estimate of keeping one unit for a year.` },
@@ -24020,7 +24020,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `এর মধ্যে কত দিন ছুটি নিয়েছেন তা বসান।`,
         `জমা ছুটি, বাকি ব্যালেন্স ও প্রতি মাসে কত দিন জমে তা দেখুন।`,
       ],
-      formula: `নিয়ম: জমা ছুটি = বার্ষিক ছুটি × (কাজের সময় ÷ পুরো বছর)। মাস হিসেবে দিলে কাজের মাসকে ১২ দিয়ে, তারিখ দিলে কাজের দিনকে ৩৬৫ দিয়ে ভাগ করা হয়। বাকি ব্যালেন্স = জমা ছুটি − নেওয়া ছুটি। প্রতি মাসে জমে বার্ষিক ছুটি ÷ ১২ দিন।`,
+      formula: `নিয়ম: জমা ছুটি = বার্ষিক ছুটি × (কাজের সময় ÷ পুরো বছর)। মাস হিসেবে দিলে কাজের মাসকে ১২ দিয়ে, তারিখ দিলে কাজের দিনকে ৩৬৫ দিয়ে ভাগ করা হয় — তবে জমা ছুটি বার্ষিক ছুটির বেশি হয় না, অধিবর্ষের ৩৬৬ দিনেও নয়। বাকি ব্যালেন্স = জমা ছুটি − নেওয়া ছুটি। প্রতি মাসে জমে বার্ষিক ছুটি ÷ ১২ দিন।`,
       example: `উদাহরণ: বছরে ছুটি ২০ দিন হলে ৬ মাস কাজে জমে ২০ × ৬ ÷ ১২ = ১০ দিন। এর মধ্যে ৩ দিন ছুটি নেওয়া থাকলে বাকি ব্যালেন্স ৭ দিন। প্রতি মাসে জমে প্রায় ১.৬৭ দিন করে।`,
       faq: [
         { q: `বার্ষিক ছুটি কত দিন বসাব?`, a: `আপনার নিয়োগপত্র, চাকরির বিধি বা অফিসের নীতিতে যত দিন লেখা আছে তত। এই টুল নিজে থেকে কোনো পরিমাণ ধরে নেয় না।` },
@@ -24038,7 +24038,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter how many days of leave you have already taken.`,
         `Read the accrued leave, remaining balance and accrual per month.`,
       ],
-      formula: `Rule: accrued leave = annual leave × (time worked ÷ full year). Months are divided by 12; dates give days divided by 365. Remaining balance = accrued leave − leave taken. Each month accrues annual leave ÷ 12 days.`,
+      formula: `Rule: accrued leave = annual leave × (time worked ÷ full year). Months are divided by 12; dates give days divided by 365 — but accrued leave never exceeds the annual entitlement, not even over a 366-day leap-year span. Remaining balance = accrued leave − leave taken. Each month accrues annual leave ÷ 12 days.`,
       example: `Example: with 20 days of annual leave, six months of work accrues 20 × 6 ÷ 12 = 10 days. If 3 days have been taken, the remaining balance is 7 days. About 1.67 days accrue each month.`,
       faq: [
         { q: `What annual leave figure should I enter?`, a: `The days stated in your contract, service rules or office policy. This tool does not assume any figure for you.` },
