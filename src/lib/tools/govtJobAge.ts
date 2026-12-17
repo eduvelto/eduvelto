@@ -41,6 +41,28 @@ export interface GovtJobAgeResult {
   eligible: boolean;
   /** Whole years of eligibility left (0 when over the limit). */
   yearsLeft: number;
+  /**
+   * Last date (YYYY-MM-DD, local) on which the person is still
+   * eligible: the day before the (limit + 1)th birthday. Age counts
+   * in completed years, so eligibility runs through that day.
+   */
+  lastEligibleDate: string;
+  /**
+   * Whole days from the cut-off (asOf) date to the last eligible
+   * date — 0 on the last eligible day itself, 0 when already over.
+   */
+  daysRemaining: number;
+  /**
+   * Whole days the cut-off date is past the last eligible date —
+   * 1 on the (limit + 1)th birthday, 0 while still eligible.
+   */
+  daysOver: number;
+}
+
+function isoLocal(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
 }
 
 /**
@@ -57,5 +79,22 @@ export function checkGovtJobAge(dobIso: string, limit: number, asOf: Date = new 
   // person whose completed age equals the limit is still eligible — and
   // stays eligible until the day their completed age becomes limit + 1.
   const eligible = age.years <= limit;
-  return { age, limit, eligible, yearsLeft: eligible ? Math.max(0, limit - age.years) : 0 };
+  // Last eligible day = day before the (limit + 1)th birthday. The
+  // Date constructor rolls a 29-Feb birthday to 1 Mar in non-leap
+  // years, which matches the age engine (completed age increments on
+  // 1 Mar), so last eligible is 28 Feb in that case.
+  const [by, bm, bd] = dobIso.split('-').map(Number);
+  const last = new Date(by + limit + 1, bm - 1, bd);
+  last.setDate(last.getDate() - 1);
+  const ref = new Date(asOf.getFullYear(), asOf.getMonth(), asOf.getDate());
+  const diffDays = Math.round((last.getTime() - ref.getTime()) / 86400000);
+  return {
+    age,
+    limit,
+    eligible,
+    yearsLeft: eligible ? Math.max(0, limit - age.years) : 0,
+    lastEligibleDate: isoLocal(last),
+    daysRemaining: Math.max(0, diffDays),
+    daysOver: Math.max(0, -diffDays),
+  };
 }

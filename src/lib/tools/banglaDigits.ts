@@ -10,6 +10,15 @@ export function normalizeBanglaDigits(text: string): string {
 }
 
 /**
+ * Render a number (or numeric string) with Bangla digits ০-৯ for
+ * Bangla UI text — e.g. 32 -> "৩২", "67.5" -> "৬৭.৫". Non-digit
+ * characters (decimal point, minus, separators) pass through.
+ */
+export function toBanglaDigits(value: number | string): string {
+  return String(value).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+}
+
+/**
  * Parse a user-typed number from a text input, accepting Bangla
  * digits (০-৯), thousand-separator commas and surrounding spaces —
  * e.g. "১,২৩,৪৫৬.৫০" -> 123456.5. Returns null for blank or

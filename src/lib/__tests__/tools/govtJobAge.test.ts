@@ -5,6 +5,7 @@ import {
   GOVT_JOB_BCS_MAX_AGE,
   checkGovtJobAge,
 } from '../../tools/govtJobAge';
+import { parseLocalizedNumber, toBanglaDigits } from '../../tools/banglaDigits';
 
 describe('checkGovtJobAge', () => {
   it('DOB 2000-01-15 at 2026-11-27, limit 32 -> 26y 10m 12d, eligible, 6 years left', () => {
@@ -29,6 +30,36 @@ describe('checkGovtJobAge', () => {
     expect(checkGovtJobAge('2000-01-15', 32, new Date(2033, 0, 14)).eligible).toBe(true);
     // 15 Jan 2033: 33rd birthday, completed age 33 -> over the limit.
     expect(checkGovtJobAge('2000-01-15', 32, new Date(2033, 0, 15)).eligible).toBe(false);
+  });
+  it('cut-off date: last eligible date is the day before the 33rd birthday, with days remaining', () => {
+    // Circular cut-off 27 Nov 2026, DOB 15 Jan 2000, limit 32:
+    // last eligible 14 Jan 2033, which is 2240 days after the cut-off.
+    const r = checkGovtJobAge('2000-01-15', 32, new Date(2026, 10, 27));
+    expect(r.lastEligibleDate).toBe('2033-01-14');
+    expect(r.daysRemaining).toBe(2240);
+    expect(r.daysOver).toBe(0);
+  });
+  it('on the last eligible day daysRemaining is 0; the next day is 1 day over', () => {
+    const last = checkGovtJobAge('2000-01-15', 32, new Date(2033, 0, 14));
+    expect(last.eligible).toBe(true);
+    expect(last.daysRemaining).toBe(0);
+    const over = checkGovtJobAge('2000-01-15', 32, new Date(2033, 0, 15));
+    expect(over.eligible).toBe(false);
+    expect(over.daysRemaining).toBe(0);
+    expect(over.daysOver).toBe(1);
+  });
+  it('leap-day DOB: last eligible is 28 Feb before the rolled-over 33rd birthday', () => {
+    const r = checkGovtJobAge('2000-02-29', 32, new Date(2033, 1, 28));
+    expect(r.lastEligibleDate).toBe('2033-02-28');
+    expect(r.eligible).toBe(true);
+    const over = checkGovtJobAge('2000-02-29', 32, new Date(2033, 2, 1));
+    expect(over.eligible).toBe(false);
+    expect(over.daysOver).toBe(1);
+  });
+  it('Bangla-digit age limit parses and renders back', () => {
+    expect(parseLocalizedNumber('৩২')).toBe(32);
+    expect(toBanglaDigits(32)).toBe('৩২');
+    expect(toBanglaDigits('2033-01-14')).toBe('২০৩৩-০১-১৪');
   });
   it('reference data: general limit 32 for all, no separate quota limit, BCS 21-32', () => {
     expect(GOVT_JOB_AGE_REFERENCE.general).toBe(32);
