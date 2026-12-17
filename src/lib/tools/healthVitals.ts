@@ -61,6 +61,10 @@ export interface BloodPressureResult {
   systolic: number;
   diastolic: number;
   category: BloodPressureCategory;
+  /** Systolic − diastolic (mmHg). */
+  pulsePressure: number;
+  /** Diastolic + pulse pressure ÷ 3 (mmHg, 2 decimals). */
+  meanArterialPressure: number;
 }
 
 /**
@@ -75,6 +79,9 @@ export function classifyBloodPressure(systolic: number, diastolic: number): Bloo
   }
   if (!Number.isFinite(diastolic) || diastolic <= 0 || diastolic > 300) {
     throw new Error('diastolic must be a number above 0');
+  }
+  if (!Number.isInteger(systolic) || !Number.isInteger(diastolic)) {
+    throw new Error('blood pressure readings are whole numbers (mmHg)');
   }
   if (systolic <= diastolic) {
     throw new Error('systolic (upper number) must be higher than diastolic (lower number) — check the numbers are not swapped');
@@ -93,7 +100,9 @@ export function classifyBloodPressure(systolic: number, diastolic: number): Bloo
   } else {
     category = 'normal';
   }
-  return { systolic, diastolic, category };
+  const pulsePressure = systolic - diastolic;
+  const meanArterialPressure = Math.round((diastolic + pulsePressure / 3 + Number.EPSILON) * 100) / 100;
+  return { systolic, diastolic, category, pulsePressure, meanArterialPressure };
 }
 
 export type SugarTestType = 'fasting' | 'ogtt' | 'hba1c';

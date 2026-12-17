@@ -59,7 +59,9 @@ export function weightToGrams(weight: GoldWeightInput): number {
   const ratti = validateWeightPart(weight.ratti, 'ratti');
   const grams = validateWeightPart(weight.grams, 'grams');
   const total = bhori * GRAMS_PER_BHORI + ana * GRAMS_PER_ANA + ratti * GRAMS_PER_RATTI + grams;
-  return Math.round((total + Number.EPSILON) * 10000) / 10000;
+  const rounded = Math.round((total + Number.EPSILON) * 10000) / 10000;
+  if (!Number.isFinite(rounded)) throw new Error('weight is too large to show exactly');
+  return rounded;
 }
 
 /** Grams → bhori. Hand-check: 11.664 g → 1 bhori. */
@@ -109,10 +111,14 @@ export function calculateGoldValue(input: GoldValueInput): GoldValueResult {
     throw new Error('karat must be 24, 22, 21 or 18');
   }
   const grams = weightToGrams(input);
+  if (grams <= 0) throw new Error('weight must be greater than 0');
   const bhori = gramsToBhori(grams);
   const effectiveRatePerBhori = Math.round((input.ratePerBhori * purityFactor + Number.EPSILON) * 100) / 100;
   // Value from grams, not the 4-decimal rounded bhori: for tiny weights
   // the rounded bhori overstated value by double-digit percent.
   const valueBdt = Math.round(((grams / GRAMS_PER_BHORI) * input.ratePerBhori * purityFactor + Number.EPSILON) * 100) / 100;
+  if (!Number.isFinite(valueBdt) || !Number.isFinite(effectiveRatePerBhori)) {
+    throw new Error('result is too large to show exactly');
+  }
   return { grams, bhori, purityFactor, effectiveRatePerBhori, valueBdt };
 }

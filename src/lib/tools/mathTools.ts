@@ -306,6 +306,8 @@ export function medianModeOf(values: number[]): MedianModeResult | null {
 export interface StdDevResult {
   mean: number;
   count: number;
+  /** Σ(x − mean)² — shown in the worked steps. */
+  sumSquaredDeviations: number;
   populationVariance: number;
   populationSd: number;
   /** null when fewer than 2 values — sample SD needs n ≥ 2. */
@@ -315,17 +317,38 @@ export interface StdDevResult {
 
 export function standardDeviationOf(values: number[]): StdDevResult | null {
   if (values.length === 0 || values.some((v) => !Number.isFinite(v))) return null;
-  const mean = values.reduce((a, b) => a + b, 0) / values.length;
-  const sq = values.reduce((a, b) => a + (b - mean) * (b - mean), 0);
-  const popVar = sq / values.length;
+  // Scale by the largest magnitude first: [1e308, 1e308] used to give
+  // an Infinity mean, and squared deviations overflow long before
+  // the SD itself does. Null only when a reported figure (the
+  // variance) genuinely cannot be represented.
+  const scale = Math.max(...values.map((v) => Math.abs(v)));
   const n = values.length;
+  if (scale === 0) {
+    return {
+      mean: 0, count: n, sumSquaredDeviations: 0,
+      populationVariance: 0, populationSd: 0,
+      sampleVariance: n >= 2 ? 0 : null, sampleSd: n >= 2 ? 0 : null,
+    };
+  }
+  const scaled = values.map((v) => v / scale);
+  const scaledMean = scaled.reduce((a, b) => a + b, 0) / n;
+  const scaledSq = scaled.reduce((a, b) => a + (b - scaledMean) * (b - scaledMean), 0);
+  const mean = scaledMean * scale;
+  const sumSquaredDeviations = scaledSq * scale * scale;
+  const popVar = sumSquaredDeviations / n;
+  const sampleVar = n >= 2 ? sumSquaredDeviations / (n - 1) : null;
+  const popSd = Math.sqrt(scaledSq / n) * scale;
+  const sampleSd = n >= 2 ? Math.sqrt(scaledSq / (n - 1)) * scale : null;
+  if (![mean, sumSquaredDeviations, popVar, popSd].every(Number.isFinite)) return null;
+  if (sampleVar !== null && (!Number.isFinite(sampleVar) || !Number.isFinite(sampleSd as number))) return null;
   return {
     mean: round6(mean),
     count: n,
+    sumSquaredDeviations: round6(sumSquaredDeviations),
     populationVariance: round6(popVar),
-    populationSd: round6(Math.sqrt(popVar)),
-    sampleVariance: n >= 2 ? round6(sq / (n - 1)) : null,
-    sampleSd: n >= 2 ? round6(Math.sqrt(sq / (n - 1))) : null,
+    populationSd: round6(popSd),
+    sampleVariance: sampleVar === null ? null : round6(sampleVar),
+    sampleSd: sampleSd === null ? null : round6(sampleSd),
   };
 }
 
@@ -1024,12 +1047,27 @@ export interface ProbabilityResult {
   probability: number;
   percent: number;
   complement: number;
+  /** Favourable/total reduced to lowest terms (0/total → 0/1). */
+  simplifiedNum: number;
+  simplifiedDen: number;
+  /** (total − favourable) ÷ favourable; null when favourable is 0. */
+  oddsAgainst: number | null;
 }
 
 export function probabilityOf(favourable: number, total: number): ProbabilityResult | null {
   if (!isInt(favourable) || !isInt(total) || total <= 0 || favourable < 0 || favourable > total) return null;
+  // Beyond the safe-integer range the counts themselves are not exact.
+  if (total > Number.MAX_SAFE_INTEGER) return null;
   const p = favourable / total;
-  return { probability: round6(p), percent: round6(p * 100), complement: round6(1 - p) };
+  const g = favourable === 0 ? total : gcd(favourable, total);
+  return {
+    probability: round6(p),
+    percent: round6(p * 100),
+    complement: round6(1 - p),
+    simplifiedNum: favourable / g,
+    simplifiedDen: total / g,
+    oddsAgainst: favourable === 0 ? null : round6((total - favourable) / favourable),
+  };
 }
 
 /** P(A and B) for two independent events, each 0–1. */

@@ -69,17 +69,41 @@ export function calculateMessMeal(input: MessMealInput): MessMealResult {
   const mealRate = input.bazarCost / totalMeals;
   const sharedSharePerMember = input.sharedCost / input.members.length;
 
-  const members = input.members.map((member) => {
-    const mealCost = member.meals * mealRate;
-    const totalCost = mealCost + sharedSharePerMember;
+  // Paisa-exact allocation (largest remainder): each member's meal
+  // cost and shared share are whole paisa and sum EXACTLY to the
+  // bazar / shared totals, so rounded figures in the account can
+  // never add up to more (or less) than the real money.
+  const allocate = (total: number, weights: number[], rotate = 0): number[] => {
+    const totalPaisa = Math.round(total * 100);
+    const weightSum = weights.reduce((a, b) => a + b, 0);
+    const raw = weights.map((w) => (weightSum > 0 ? (totalPaisa * w) / weightSum : 0));
+    const base = raw.map((r) => Math.floor(r));
+    let left = totalPaisa - base.reduce((a, b) => a + b, 0);
+    const order = raw
+      .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+      .sort((a, b) => b.frac - a.frac || ((a.i - rotate + weights.length) % weights.length) - ((b.i - rotate + weights.length) % weights.length));
+    for (const { i } of order) {
+      if (left <= 0) break;
+      base[i] += 1;
+      left -= 1;
+    }
+    return base.map((p) => p / 100);
+  };
+  const mealCosts = allocate(input.bazarCost, input.members.map((m) => m.meals));
+  const sharedShares = allocate(input.sharedCost, input.members.map(() => 1), 1);
+
+  const members = input.members.map((member, i) => {
+    const mealCost = mealCosts[i];
+    const sharedShare = sharedShares[i];
+    const totalCost = Math.round((mealCost + sharedShare) * 100) / 100;
     return {
       name: member.name,
       meals: member.meals,
       deposit: member.deposit,
       mealCost,
-      sharedShare: sharedSharePerMember,
+      sharedShare,
       totalCost,
-      balance: member.deposit - totalCost,
+      balance: Math.round((member.deposit - totalCost) * 100) / 100,
     };
   });
 

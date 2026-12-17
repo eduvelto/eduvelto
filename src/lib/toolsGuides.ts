@@ -5948,8 +5948,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `হিসাবের বোতাম চাপুন বা ফলাফল নিজে থেকে আসতে দিন।`,
         `গড়, ভেদাঙ্ক ও উভয় পরিমিত ব্যবধান দেখুন।`,
       ],
-      formula: `সূত্র: প্রতিটি মান থেকে গড় বিয়োগ করে বর্গ করুন, যোগ করুন, তারপর ভাগ দিন। জনসংখ্যা ভেদাঙ্কে ভাগ হয় মোট সংখ্যা (n) দিয়ে; নমুনা ভেদাঙ্কে ভাগ হয় (n − 1) দিয়ে। পরিমিত ব্যবধান হলো ভেদাঙ্কের বর্গমূল।`,
-      example: `উদাহরণ: 2, 4, 4, 4, 5, 5, 7, 9-এর গড় 5। বর্গ পার্থক্যের যোগফল 32। জনসংখ্যা ভেদাঙ্ক 32 ÷ 8 = 4, তাই জনসংখ্যা পরিমিত ব্যবধান 2। নমুনা ভেদাঙ্ক 32 ÷ 7 = 4.571429, নমুনা পরিমিত ব্যবধান 2.13809।`,
+      formula: `সূত্র: প্রতিটি মান থেকে গড় বিয়োগ করে বর্গ করুন, যোগ করুন, তারপর ভাগ দিন। সমগ্রক ভেদাঙ্কে ভাগ হয় মোট সংখ্যা (n) দিয়ে; নমুনা ভেদাঙ্কে ভাগ হয় (n − ১) দিয়ে। পরিমিত ব্যবধান হলো ভেদাঙ্কের বর্গমূল। ফলাফলে Σ(x − গড়)²সহ ধাপে ধাপে হিসাব দেখায়। বাংলা সংখ্যায়ও লেখা যায়।`,
+      example: `উদাহরণ: ২, ৪, ৪, ৪, ৫, ৫, ৭, ৯-এর গড় ৫। বর্গ পার্থক্যের যোগফল ৩২। সমগ্রক ভেদাঙ্ক ৩২ ÷ ৮ = ৪, তাই সমগ্রক পরিমিত ব্যবধান ২। নমুনা ভেদাঙ্ক ৩২ ÷ ৭ = ৪.৫৭১৪২৯, নমুনা পরিমিত ব্যবধান ২.১৩৮০৯।`,
       faq: [
         { q: `জনসংখ্যা ও নমুনা সংস্করণের পার্থক্য কী?`, a: `জনসংখ্যা সংস্করণে ভাগ হয় n দিয়ে, নমুনায় (n − 1) দিয়ে। পুরো দল থাকলে প্রথমটি, অংশমাত্র থাকলে দ্বিতীয়টি ব্যবহার করুন।` },
         { q: `একটি সংখ্যার নমুনা পরিমিত ব্যবধান কত?`, a: `পাওয়া যায় না — নমুনা হিসাবে কমপক্ষে 2টি মান দরকার, তাই টুলটি ফাঁকা দেখায়।` },
@@ -5966,7 +5966,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press calculate, or let the result appear on its own.`,
         `Read the mean, variance and both standard deviations.`,
       ],
-      formula: `Formula: subtract the mean from each value, square each difference, add them up, then divide. Population variance divides by the count (n); sample variance divides by (n − 1). Standard deviation is the square root of variance.`,
+      formula: `Formula: subtract the mean from each value, square each difference, add them up, then divide. Population variance divides by the count (n); sample variance divides by (n − 1). Standard deviation is the square root of variance. The result shows the worked steps, including Σ(x − mean)². Bangla digits are accepted.`,
       example: `Example: for 2, 4, 4, 4, 5, 5, 7, 9, the mean is 5 and the squared differences add to 32. Population variance is 32 ÷ 8 = 4, so population SD is 2. Sample variance is 32 ÷ 7 = 4.571429, sample SD 2.13809.`,
       faq: [
         { q: `How do population and sample differ?`, a: `Population divides by n; sample by (n − 1). Use population for a whole group, sample for part of one.` },
@@ -6678,8 +6678,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `হিসাবের বোতাম চাপুন বা ফলাফল নিজে থেকে আসতে দিন।`,
         `সম্ভাবনা, শতকরা মান ও বিপরীত সম্ভাবনা দেখুন।`,
       ],
-      formula: `সূত্র: সম্ভাবনা = অনুকূল ফলাফল ÷ মোট ফলাফল। বিপরীত সম্ভাবনা = 1 − সম্ভাবনা। স্বাধীন ঘটনার জন্য P(A ও B) = P(A) × P(B); P(A বা B) = P(A) + P(B) − P(A) × P(B)।`,
-      example: `উদাহরণ: ছক্কায় 6 পাওয়ার সম্ভাবনা 1 ÷ 6 = 0.166667, অর্থাৎ 16.6667%। না পাওয়ার সম্ভাবনা 1 − 0.166667 = 0.833333।`,
+      formula: `সূত্র: সম্ভাবনা = অনুকূল ফলাফল ÷ মোট ফলাফল। বিপরীত সম্ভাবনা = ১ − সম্ভাবনা। স্বাধীন ঘটনার জন্য P(A ও B) = P(A) × P(B); P(A বা B) = P(A) + P(B) − P(A) × P(B)। ফলাফলে সরল ভগ্নাংশ ও বিপক্ষে অডসও দেখায়। বাংলা সংখ্যায়ও লেখা যায়।`,
+      example: `উদাহরণ: ছক্কায় ৬ পাওয়ার সম্ভাবনা ১ ÷ ৬ = ০.১৬৬৬৬৭, অর্থাৎ ১৬.৬৬৬৭%। না পাওয়ার সম্ভাবনা ১ − ০.১৬৬৬৬৭ = ০.৮৩৩৩৩৩, আর বিপক্ষে অডস ৫ : ১।`,
       faq: [
         { q: `অনুকূল ফলাফল মোটের চেয়ে বেশি হলে কী হয়?`, a: `ফলাফল আসে না; অনুকূল ফলাফল মোট ফলাফলের চেয়ে বেশি হতে পারে না।` },
         { q: `মোট ফলাফল শূন্য হলে কী হয়?`, a: `ফলাফল আসে না; মোট ফলাফল শূন্যের বেশি হতে হবে।` },
@@ -6696,8 +6696,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press calculate, or let the result appear on its own.`,
         `Read the probability, the percent and the complement.`,
       ],
-      formula: `Formula: probability = favourable outcomes ÷ total outcomes. Complement = 1 − probability. For independent events, P(A and B) = P(A) × P(B); P(A or B) = P(A) + P(B) − P(A) × P(B).`,
-      example: `Example: rolling a 6 on a die has probability 1 ÷ 6 = 0.166667, or 16.6667%. Not rolling a 6 has probability 1 − 0.166667 = 0.833333.`,
+      formula: `Formula: probability = favourable outcomes ÷ total outcomes. Complement = 1 − probability. For independent events, P(A and B) = P(A) × P(B); P(A or B) = P(A) + P(B) − P(A) × P(B). The result also shows the simplified fraction and odds against. Bangla digits are accepted.`,
+      example: `Example: rolling a 6 on a die has probability 1 ÷ 6 = 0.166667, or 16.6667%. Not rolling a 6 has probability 1 − 0.166667 = 0.833333, and the odds against are 5 : 1.`,
       faq: [
         { q: `What if favourable outcomes exceed the total?`, a: `No result appears; favourable outcomes cannot be more than the total.` },
         { q: `What if the total is zero?`, a: `No result appears; the total must be greater than zero.` },
@@ -7178,8 +7178,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রতি কিলোমিটারে পেস ও ঘণ্টায় গতি দেখুন।`,
         `লক্ষ্য সময়ের জন্য প্রয়োজনীয় পেসও বের করে নিন।`,
       ],
-      formula: `পেস = সময় ÷ দূরত্ব। গতি = দূরত্ব ÷ সময়। ঘণ্টায় গতি = 60 ÷ পেস (প্রতি কিলোমিটারে মিনিট)।`,
-      example: `উদাহরণ: 30 মিনিটে 5 কিলোমিটার দৌড়ালে পেস 6:00 প্রতি কিলোমিটার, গতি ঘণ্টায় 10 কিলোমিটার। একই গতিতে 10 কিলোমিটারে লাগে 60 মিনিট, আর 21.1 কিলোমিটার হাফ ম্যারাথনে প্রায় 2 ঘণ্টা 7 মিনিট।`,
+      formula: `পেস = সময় ÷ দূরত্ব। গতি = দূরত্ব ÷ সময়। ঘণ্টায় গতি = ৬০ ÷ পেস (প্রতি কিলোমিটারে মিনিট)। লক্ষ্য সময় দিলে দরকারি পেস, আর পেস দিলে মোট সময়ও বের করা যায়। বাংলা সংখ্যায়ও লেখা যায়।`,
+      example: `উদাহরণ: ৩০ মিনিটে ৫ কিলোমিটার দৌড়ালে পেস ৬:০০ প্রতি কিলোমিটার, গতি ঘণ্টায় ১০ কিলোমিটার। একই গতিতে ১০ কিলোমিটারে লাগে ৬০ মিনিট, আর ২১.১ কিলোমিটার হাফ ম্যারাথনে প্রায় ২ ঘণ্টা ৭ মিনিট।`,
       faq: [
         { q: `50 মিনিটে 10 কিলোমিটার দৌড়ালে কত হয়?`, a: `পেস প্রতি কিলোমিটারে 5 মিনিট, গতি ঘণ্টায় 12 কিলোমিটার।` },
         { q: `স্প্লিট কীভাবে দেখব?`, a: `প্রতি কিলোমিটারে 5 মিনিট গতিতে 5 কিলোমিটার পার হয় 25 মিনিটে ও 10 কিলোমিটার 50 মিনিটে।` },
@@ -7196,7 +7196,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the pace per kilometre and the speed per hour.`,
         `Use the reverse mode to find the pace for a target time.`,
       ],
-      formula: `Pace = time ÷ distance. Speed = distance ÷ time. Speed in km/h = 60 ÷ pace in minutes per kilometre.`,
+      formula: `Pace = time ÷ distance. Speed = distance ÷ time. Speed in km/h = 60 ÷ pace in minutes per kilometre. A target time gives the pace needed, and a pace gives the total time. Bangla digits are accepted.`,
       example: `Example: running 5 km in 30 minutes gives a pace of 6:00 per km and a speed of 10 km/h. At the same pace, 10 km takes 60 minutes, and a 21.1 km half marathon takes about 2 hours 7 minutes.`,
       faq: [
         { q: `What is 10 km in 50 minutes?`, a: `A pace of 5 minutes per kilometre and a speed of 12 km/h.` },
@@ -10626,7 +10626,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `দরকার হলে ওভারটাইম গুণক বদলান; শ্রম আইনের হার ২।`,
         `ভাজক ঠিক করুন, সাধারণত ২০৮, তারপর ওভারটাইমের টাকা দেখুন।`,
       ],
-      formula: `সূত্র: সাধারণ ঘণ্টাপ্রতি হার = মাসিক মূল বেতন ÷ ২০৮, যেখানে ২০৮ = ২৬ কর্মদিবস × ৮ ঘণ্টা। ওভারটাইমের টাকা = সাধারণ হার × গুণক × ওভারটাইম ঘণ্টা। গুণক ও ভাজক দুটোই বদলানো যায়, কারণ চুক্তিভেদে এগুলো ভিন্ন হতে পারে।`,
+      formula: `সূত্র: সাধারণ ঘণ্টাপ্রতি হার = মাসিক মূল বেতন ÷ ২০৮, যেখানে ২০৮ = ২৬ কর্মদিবস × ৮ ঘণ্টা। ওভারটাইমের টাকা = সাধারণ হার × গুণক × ওভারটাইম ঘণ্টা। গুণক ও ভাজক দুটোই বদলানো যায়, কারণ চুক্তিভেদে এগুলো ভিন্ন হতে পারে। মাসে ওভারটাইম ঘণ্টা ৭৪৪-এর বেশি হতে পারে না (৩১ দিনের মাসের মোট ঘণ্টা); বাংলা সংখ্যায়ও লেখা যায়।`,
       example: `উদাহরণ: মূল বেতন ২০,০০০ টাকা হলে সাধারণ হার = ২০,০০০ ÷ ২০৮ = প্রায় ৯৬.১৫ টাকা। দ্বিগুণ হারে ওভারটাইমের হার প্রায় ১৯২.৩১ টাকা। ২০ ঘণ্টা ওভারটাইমে পাওয়া যাবে প্রায় ৩,৮৪৬.১৫ টাকা।`,
       faq: [
         { q: `মূল বেতন বলতে কী বোঝায়?`, a: `মোট বেতনের যে অংশটি মূল বেতন হিসেবে ধরা হয়, শুধু সেটি। বাড়িভাড়া বা অন্য ভাতা এখানে যোগ করবেন না।` },
@@ -10644,7 +10644,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Change the overtime multiplier if needed; the Labour Act rate is 2.`,
         `Set the divisor, usually 208, then read the overtime pay.`,
       ],
-      formula: `Formula: ordinary hourly rate = monthly basic wage ÷ 208, where 208 = 26 working days × 8 hours. Overtime pay = ordinary rate × multiplier × overtime hours. Both the multiplier and divisor can be changed, because contracts may differ.`,
+      formula: `Formula: ordinary hourly rate = monthly basic wage ÷ 208, where 208 = 26 working days × 8 hours. Overtime pay = ordinary rate × multiplier × overtime hours. Both the multiplier and divisor can be changed, because contracts may differ. Overtime hours in a month cannot exceed 744 (the hours in a 31-day month); Bangla digits are accepted.`,
       example: `Example: with a basic wage of ৳20,000, the ordinary rate is 20,000 ÷ 208 = about ৳96.15. At double rate, the overtime rate is about ৳192.31. For 20 overtime hours, the pay is about ৳3,846.15.`,
       faq: [
         { q: `What does basic wage mean here?`, a: `Only the part of salary counted as basic wage. Do not add house rent or other allowances.` },
@@ -11652,7 +11652,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `নির্ধারিত বিল ও মিটার বিল তুলনা করুন।`,
         `প্রিপেইড হলে রিচার্জের টাকা ও দৈনিক ব্যবহার বসিয়ে কত দিন চলবে দেখুন।`,
       ],
-      formula: `নিয়ম (ডিফল্ট হার): ডাবল চুলা মাসে ১,০৮০ টাকা, সিঙ্গেল চুলা ৯৯০ টাকা, মিটার/প্রিপেইড প্রতি ঘনমিটার ১৮ টাকা। মিটার বিল = ব্যবহার (ঘনমিটার) × ১৮। সমান-খরচের ব্যবহার: ডাবল চুলায় ৬০ ঘনমিটার, সিঙ্গেল চুলায় ৫৫ ঘনমিটার।`,
+      formula: `নিয়ম (ডিফল্ট হার): ডাবল চুলা মাসে ১,০৮০ টাকা, সিঙ্গেল চুলা ৯৯০ টাকা, মিটার/প্রিপেইড প্রতি ঘনমিটার ১৮ টাকা। মিটার বিল = ব্যবহার (ঘনমিটার) × ১৮। সমান-খরচের ব্যবহার: ডাবল চুলায় ৬০ ঘনমিটার, সিঙ্গেল চুলায় ৫৫ ঘনমিটার। হারগুলো বদলানো যায়; কোনো ঘর ফাঁকা রাখলে হিসাব হবে না। বাংলা সংখ্যায়ও লেখা যায়।`,
       example: `উদাহরণ: মাসে ৭০ ঘনমিটার ব্যবহারে মিটার বিল ৭০ × ১৮ = ১,২৬০ টাকা, যা ডাবল চুলার নির্ধারিত ১,০৮০ টাকার চেয়ে বেশি। প্রিপেইডে ৯০০ টাকা রিচার্জ দৈনিক ২ ঘনমিটার ব্যবহারে (দিনে ৩৬ টাকা) প্রায় ২৫ দিন চলে।`,
       faq: [
         { q: `এটি কি অফিসিয়াল বিল?`, a: `না, এটি আনুমানিক হিসাব। প্রকৃত বিলের জন্য আপনার গ্যাস কোম্পানির বিল দেখুন।` },
@@ -11670,7 +11670,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Compare the fixed bill with the metered bill.`,
         `For prepaid, enter the top-up amount and daily use to see how many days it lasts.`,
       ],
-      formula: `Rule (default rates): double burner ৳1,080 a month, single burner ৳990, metered/prepaid ৳18 per cubic metre. Metered bill = use (m³) × 18. Break-even use is 60 m³ for a double burner and 55 m³ for a single burner.`,
+      formula: `Rule (default rates): double burner ৳1,080 a month, single burner ৳990, metered/prepaid ৳18 per cubic metre. Metered bill = use (m³) × 18. Break-even use is 60 m³ for a double burner and 55 m³ for a single burner. The rates are editable; a blank field stops the calculation instead of counting as zero. Bangla digits are accepted.`,
       example: `Example: using 70 m³ in a month gives a metered bill of 70 × 18 = ৳1,260, more than the double-burner fixed bill of ৳1,080. A ৳900 prepaid top-up at 2 m³ a day (৳36 a day) lasts about 25 days.`,
       faq: [
         { q: `Is this an official bill?`, a: `No, it is an estimate. Check your gas company's bill for the actual amount.` },
@@ -11728,7 +11728,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রতি ভরির রেট টাকায় লিখুন।`,
         `ওজন গ্রাম ও ভরিতে এবং আনুমানিক মূল্য দেখুন।`,
       ],
-      formula: `নিয়ম: ১ ভরি = ১১.৬৬৪ গ্রাম = ১৬ আনা; ১ আনা = ০.৭২৯ গ্রাম। মূল্য = ওজন (ভরি) × প্রতি ভরির রেট × ক্যারাট/২৪। যেমন ২২ ক্যারাটে অনুপাত ২২/২৪।`,
+      formula: `নিয়ম: ১ ভরি = ১১.৬৬৪ গ্রাম = ১৬ আনা; ১ আনা = ০.৭২৯ গ্রাম। মূল্য = ওজন (ভরি) × প্রতি ভরির রেট × ক্যারাট/২৪। যেমন ২২ ক্যারাটে অনুপাত ২২/২৪। ওজনের কোনো ঘর ফাঁকা রাখলে তা শূন্য ধরা হয়, তবে মোট ওজন শূন্যের বেশি হতে হবে; বাংলা সংখ্যায়ও লেখা যায়।`,
       example: `উদাহরণ: ২ ভরি ২২ ক্যারাট স্বর্ণ, প্রতি ভরির রেট ১,৫০,০০০ টাকা বসালে মূল্য ২ × ১,৫০,০০০ × ২২/২৪ = ২,৭৫,০০০ টাকা। এটি শুধু উদাহরণের রেট, বাজারদর নয়।`,
       faq: [
         { q: `রেট কি টুল নিজে থেকে আনে?`, a: `না, প্রতি ভরির রেট সবসময় আপনি বসান। জুয়েলার্স সমিতি বা দোকানের রেট ব্যবহার করুন।` },
@@ -11746,7 +11746,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the rate per bhori in taka.`,
         `Read the weight in grams and bhori, and the estimated value.`,
       ],
-      formula: `Rule: 1 bhori = 11.664 grams = 16 ana; 1 ana = 0.729 grams. Value = weight (bhori) × rate per bhori × karat/24. For 22 karat, the purity factor is 22/24.`,
+      formula: `Rule: 1 bhori = 11.664 grams = 16 ana; 1 ana = 0.729 grams. Value = weight (bhori) × rate per bhori × karat/24. For 22 karat, the purity factor is 22/24. A blank weight box counts as zero, but the total weight must be above zero; Bangla digits are accepted.`,
       example: `Example: 2 bhori of 22-karat gold at an entered rate of ৳150,000 per bhori is worth 2 × 150,000 × 22/24 = ৳275,000. That rate is only an example, not a market price.`,
       faq: [
         { q: `Does the tool fetch the gold rate?`, a: `No, you always enter the per-bhori rate. Use the jewellers' association or shop rate.` },
@@ -12260,7 +12260,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রত্যেক সদস্যের নাম, মিল সংখ্যা আর জমা দেওয়া টাকা বসান; প্রয়োজনে সদস্য যোগ বা বাদ দিন।`,
         `মিল রেট আর প্রত্যেকের ফেরত বা বাকির হিসাব দেখুন, চাইলে কপি করে মেসের গ্রুপে পাঠান।`,
       ],
-      formula: `নিয়ম: মিল রেট = মোট বাজার খরচ ÷ মোট মিল। প্রত্যেকের খরচ = নিজের মিল × মিল রেট + যৌথ খরচ ÷ সদস্য সংখ্যা। জমা − খরচ ধনাত্মক হলে ফেরত, ঋণাত্মক হলে আরও দিতে হবে।`,
+      formula: `নিয়ম: মিল রেট = মোট বাজার খরচ ÷ মোট মিল। প্রত্যেকের খরচ = নিজের মিল × মিল রেট + যৌথ খরচ ÷ সদস্য সংখ্যা। জমা − খরচ ধনাত্মক হলে ফেরত, ঋণাত্মক হলে আরও দিতে হবে। প্রত্যেকের ভাগ পয়সা পর্যন্ত মিলিয়ে দেওয়া হয়, তাই সবার খরচ যোগ করলে মোট বাজার ও যৌথ খরচই পাওয়া যায়। বাংলা সংখ্যায়ও লেখা যায়।`,
       example: `উদাহরণ: বাজার ১৮,০০০ টাকা, যৌথ খরচ ৩,০০০ টাকা, তিন সদস্যের মিল যথাক্রমে ৬০, ৫০ ও ৪০ — মোট ১৫০ মিল, তাই মিল রেট ১২০ টাকা। যৌথ খরচ জনপ্রতি ১,০০০ টাকা। ৬০ মিল খাওয়া সদস্যের খরচ ৮,২০০ টাকা; জমা ৪,০০০ টাকা হলে তাকে আরও ৪,২০০ টাকা দিতে হবে।`,
       faq: [
         { q: `অর্ধেক মিল ধরা যাবে কি?`, a: `হ্যাঁ, মিলের ঘরে ৪২.৫-এর মতো ভগ্নাংশ বসানো যায়।` },
@@ -12277,7 +12277,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter each member's name, meals eaten and deposit paid; add or remove members as needed.`,
         `Read the meal rate and each member's refund or due, and copy the account to your mess group if you like.`,
       ],
-      formula: `Rule: meal rate = total bazar cost ÷ total meals. Each member pays meals × rate + shared cost ÷ number of members. Deposit − cost is positive for a refund and negative for money still owed.`,
+      formula: `Rule: meal rate = total bazar cost ÷ total meals. Each member pays meals × rate + shared cost ÷ number of members. Deposit − cost is positive for a refund and negative for money still owed. Shares are allocated to the paisa, so member costs sum exactly to the bazar and shared totals. Bangla digits are accepted.`,
       example: `Example: bazar 18,000 taka, shared cost 3,000 taka, and three members eating 60, 50 and 40 meals — 150 meals in total, so the rate is 120 taka. The shared cost is 1,000 taka each. The member who ate 60 meals owes 8,200 taka in total; against a 4,000 taka deposit, they still owe 4,200 taka.`,
       faq: [
         { q: `Can I enter half meals?`, a: `Yes, fractions such as 42.5 are accepted in the meals field.` },
@@ -18850,8 +18850,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `শ্রেণি ও তার সহজ মানে পড়ুন; ফল কপি করাও যায়।`,
         `সংকটজনক রিডিং এলে দেরি না করে জরুরি চিকিৎসা নিন।`,
       ],
-      formula: `নিয়ম: ১২০/৮০-এর নিচে স্বাভাবিক; সিস্টোলিক ১২০–১২৯ হলে কিছুটা উচ্চ; ১৩০ বা ডায়াস্টোলিক ৮০ থেকে স্টেজ ১; ১৪০/৯০ থেকে স্টেজ ২; ১৮০-এর বেশি বা ডায়াস্টোলিক ১২০-এর বেশি হলে সংকটজনক। দুই সংখ্যার শ্রেণি না মিললে বড়টাই ধরা হয়।`,
-      example: `উদাহরণ: রিডিং ১৩৫/৮৫ হলে সিস্টোলিক ১৩০-এর ঘরে আর ডায়াস্টোলিক ৮০-এর ঘরে পড়ে, তাই ফল আসবে স্টেজ ১ উচ্চ রক্তচাপ। একবারের রিডিং দিয়ে অবশ্য রোগ নির্ণয় হয় না।`,
+      formula: `নিয়ম: ১২০/৮০-এর নিচে স্বাভাবিক; সিস্টোলিক ১২০–১২৯ হলে কিছুটা উচ্চ; ১৩০ বা ডায়াস্টোলিক ৮০ থেকে স্টেজ ১; ১৪০/৯০ থেকে স্টেজ ২; ১৮০-এর বেশি বা ডায়াস্টোলিক ১২০-এর বেশি হলে সংকটজনক। দুই সংখ্যার শ্রেণি না মিললে বড়টাই ধরা হয়। রিডিং পূর্ণসংখ্যায় লিখুন; টুলটি পালস প্রেশার (উপরের − নিচের সংখ্যা) ও গড় ধমনী চাপও দেখায়। বাংলা সংখ্যায়ও লেখা যায়।`,
+      example: `উদাহরণ: রিডিং ১৩৫/৮৫ হলে সিস্টোলিক ১৩০-এর ঘরে আর ডায়াস্টোলিক ৮০-এর ঘরে পড়ে, তাই ফল আসবে স্টেজ ১ উচ্চ রক্তচাপ। পালস প্রেশার ১৩৫ − ৮৫ = ৫০, গড় ধমনী চাপ ৮৫ + ৫০ ÷ ৩ ≈ ১০১.৬৭ mmHg। একবারের রিডিং দিয়ে অবশ্য রোগ নির্ণয় হয় না।`,
       faq: [
         { q: `একবার বেশি এলেই কি উচ্চ রক্তচাপ?`, a: `না, একবারের রিডিং দিয়ে নির্ণয় হয় না; কয়েকবার মেপে ডাক্তারের সঙ্গে কথা বলুন।` },
         { q: `কোন সংখ্যাটি বেশি গুরুত্বপূর্ণ?`, a: `দুটোই; শ্রেণি না মিললে টুল বড় শ্রেণিটিই দেখায়।` },
@@ -18868,8 +18868,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the category and what it means; the result can be copied.`,
         `If the reading is a crisis, seek urgent care without delay.`,
       ],
-      formula: `Rule: below 120/80 is normal; systolic 120–129 is elevated; from 130, or diastolic 80, is stage 1; from 140/90 is stage 2; above 180, or diastolic above 120, is a crisis. When the two numbers disagree, the higher category wins.`,
-      example: `Example: a reading of 135/85 puts systolic in the 130s and diastolic in the 80s, so the result is stage 1 hypertension. One reading alone does not diagnose anything, though.`,
+      formula: `Rule: below 120/80 is normal; systolic 120–129 is elevated; from 130, or diastolic 80, is stage 1; from 140/90 is stage 2; above 180, or diastolic above 120, is a crisis. When the two numbers disagree, the higher category wins. Enter whole numbers; the tool also shows pulse pressure (upper − lower) and mean arterial pressure. Bangla digits are accepted.`,
+      example: `Example: a reading of 135/85 puts systolic in the 130s and diastolic in the 80s, so the result is stage 1 hypertension. Pulse pressure is 135 − 85 = 50 and mean arterial pressure is 85 + 50 ÷ 3 ≈ 101.67 mmHg. One reading alone does not diagnose anything, though.`,
       faq: [
         { q: `Does one high reading mean hypertension?`, a: `No. Measure on several occasions and talk to a doctor.` },
         { q: `Which number matters more?`, a: `Both; when they disagree, the tool shows the higher category.` },

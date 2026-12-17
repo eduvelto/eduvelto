@@ -5,7 +5,7 @@
 // Breadcrumb). Pure calculation lives in src/lib/tools/messMeal.ts.
 // The month's bazar cost, shared fixed cost and each member's
 // meals + deposit give the meal rate and who gets money back or
-// still owes. Nothing is stored or sent.
+// still owes. Shares are paisa-exact (they sum to the real totals).
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -64,7 +64,8 @@ export function MessMealRateTool() {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
-  const taka = (n: number): string => `৳${num(Math.round(n))}`;
+  // Paisa shown when present, so member figures add up exactly.
+  const taka = (n: number): string => `৳${num(n, Number.isInteger(n) ? 0 : 2)}`;
 
   const result = useMemo(() => {
     const bazarCost = parseAmount(bazar);
@@ -92,8 +93,8 @@ export function MessMealRateTool() {
   const summary = result
     ? [
         t({
-          bn: `মেসের মিল রেট: ${taka(result.mealRate)} (মোট ${num(result.totalMeals)} মিল)`,
-          en: `Mess meal rate: ${taka(result.mealRate)} (${num(result.totalMeals)} meals in total)`,
+          bn: `মেসের মিল রেট: ৳${num(result.mealRate, 2)} (মোট ${num(result.totalMeals)} মিল)`,
+          en: `Mess meal rate: ৳${num(result.mealRate, 2)} (${num(result.totalMeals)} meals in total)`,
         }),
         ...result.members.map((m) =>
           t({
@@ -119,14 +120,14 @@ export function MessMealRateTool() {
           <label style={labelStyle} htmlFor="mess-bazar">
             {t({ bn: 'মোট বাজার খরচ (টাকা)', en: 'Total bazar cost (taka)' })}
           </label>
-          <input id="mess-bazar" style={inputStyle} type="number" min={0} value={bazar}
+          <input id="mess-bazar" style={inputStyle} type="text" inputMode="decimal" value={bazar}
             onChange={(e) => setBazar(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="mess-shared">
             {t({ bn: 'যৌথ খরচ — বুয়া, গ্যাস, পানি (টাকা)', en: 'Shared cost — cook, gas, water (taka)' })}
           </label>
-          <input id="mess-shared" style={inputStyle} type="number" min={0} value={shared}
+          <input id="mess-shared" style={inputStyle} type="text" inputMode="decimal" value={shared}
             onChange={(e) => setShared(e.target.value)} />
         </div>
       </div>
@@ -145,14 +146,14 @@ export function MessMealRateTool() {
             <label style={labelStyle} htmlFor={`mess-meals-${i}`}>
               {t({ bn: 'মিল সংখ্যা', en: 'Meals eaten' })}
             </label>
-            <input id={`mess-meals-${i}`} style={inputStyle} type="number" min={0} step="0.5"
+            <input id={`mess-meals-${i}`} style={inputStyle} type="text" inputMode="decimal"
               value={member.meals} onChange={(e) => setMember(i, { meals: e.target.value })} />
           </div>
           <div>
             <label style={labelStyle} htmlFor={`mess-deposit-${i}`}>
               {t({ bn: 'জমা (টাকা)', en: 'Deposit paid (taka)' })}
             </label>
-            <input id={`mess-deposit-${i}`} style={inputStyle} type="number" min={0}
+            <input id={`mess-deposit-${i}`} style={inputStyle} type="text" inputMode="decimal"
               value={member.deposit} onChange={(e) => setMember(i, { deposit: e.target.value })} />
           </div>
           {members.length > 1 && (
@@ -177,11 +178,11 @@ export function MessMealRateTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'মিল রেট', en: 'Meal rate' })}</p>
-          <p style={headlineStyle}>{taka(result.mealRate)}</p>
+          <p style={headlineStyle}>৳{num(result.mealRate, 2)}</p>
           <p style={headlineLabelStyle}>
             {t({
-              bn: `মোট ${num(result.totalMeals)} মিল • যৌথ খরচ জনপ্রতি ${taka(result.sharedSharePerMember)}`,
-              en: `${num(result.totalMeals)} meals in total • shared cost ${taka(result.sharedSharePerMember)} per member`,
+              bn: `মোট ${num(result.totalMeals)} মিল • যৌথ খরচ জনপ্রতি প্রায় ${taka(result.sharedSharePerMember)} • মোট জমা ${taka(result.totalDeposit)}`,
+              en: `${num(result.totalMeals)} meals in total • shared cost about ${taka(result.sharedSharePerMember)} per member • deposits ${taka(result.totalDeposit)} in total`,
             })}
           </p>
           <div style={tileGridStyle}>
@@ -197,8 +198,8 @@ export function MessMealRateTool() {
                 </p>
                 <p style={tileLabelStyle}>
                   {t({
-                    bn: `খরচ ${taka(m.totalCost)} • জমা ${taka(m.deposit)}`,
-                    en: `Cost ${taka(m.totalCost)} • deposit ${taka(m.deposit)}`,
+                    bn: `মিলের খরচ ${taka(m.mealCost)} + যৌথ ${taka(m.sharedShare)} = ${taka(m.totalCost)} • জমা ${taka(m.deposit)}`,
+                    en: `Meals ${taka(m.mealCost)} + shared ${taka(m.sharedShare)} = ${taka(m.totalCost)} • deposit ${taka(m.deposit)}`,
                   })}
                 </p>
               </div>
@@ -211,16 +212,16 @@ export function MessMealRateTool() {
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: 'হিসাব: মিল রেট = মোট বাজার খরচ ÷ মোট মিল। প্রত্যেকের খরচ = নিজের মিল × মিল রেট + যৌথ খরচের সমান ভাগ। জমা থেকে খরচ বাদ দিলেই ফেরত বা বাকি বের হয়।',
-              en: 'How it works: meal rate = total bazar cost ÷ total meals. Each member pays meals × rate plus an equal share of the shared cost, settled against their deposit.',
+              bn: `হিসাব: মিল রেট = ${taka(parseAmount(bazar) ?? 0)} ÷ ${num(result.totalMeals)} মিল = ৳${num(result.mealRate, 2)}। প্রত্যেকের খরচ = নিজের মিল × মিল রেট + যৌথ খরচের সমান ভাগ; পয়সা পর্যন্ত হিসাব মিলিয়ে দেওয়া হয়, তাই সবার খরচ যোগ করলে মোট খরচই পাবেন। জমা থেকে খরচ বাদ দিলেই ফেরত বা বাকি বের হয়। বাংলা সংখ্যায়ও লেখা যায়।`,
+              en: `How it works: meal rate = ${taka(parseAmount(bazar) ?? 0)} ÷ ${num(result.totalMeals)} meals = ৳${num(result.mealRate, 2)}. Each member pays meals × rate plus an equal share of the shared cost, allocated to the paisa so the member costs sum exactly to the real total, settled against their deposit. Bangla digits are accepted.`,
             })}
           </p>
         </div>
       ) : (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'বাজার খরচ আর প্রত্যেকের মিল ও জমা ঠিকমতো বসান — মোট মিল শূন্যের বেশি হতে হবে।',
-            en: 'Enter the bazar cost and each member’s meals and deposit — total meals must be above zero.',
+            bn: 'বাজার খরচ আর প্রত্যেকের মিল ও জমা ঠিকমতো বসান — কোনো ঘর ফাঁকা রাখা যাবে না, মোট মিল শূন্যের বেশি হতে হবে। বাংলা সংখ্যায়ও লেখা যায়।',
+            en: 'Enter the bazar cost and each member’s meals and deposit — no field can be blank and total meals must be above zero. Bangla digits are accepted.',
           })}
         </p>
       )}
