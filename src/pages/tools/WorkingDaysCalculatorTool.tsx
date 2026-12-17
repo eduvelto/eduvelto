@@ -1,6 +1,6 @@
 // Eduvelto — Working Days Calculator tool UI.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: calculateWorkingDays() in src/lib/tools/financeHealthTools.ts. 100% in-browser.
+// Engine: calculateWorkingDays() in src/lib/tools/financeHealthTools.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
@@ -67,6 +67,14 @@ export function WorkingDaysCalculatorTool() {
             { labelBn: 'সাপ্তাহিক ছুটি', labelEn: 'Weekend days', value: String(result.weekendDays) },
             { labelBn: 'ছুটির দিন', labelEn: 'Holidays', value: String(result.holidayDays) },
           ]} />
+          {result.invalidHolidays.length > 0 ? (
+            <p style={errorStyle} role="alert">
+              {t({
+                bn: `এই ছুটির তারিখগুলো পড়া যায়নি, তাই গণনায় ধরা হয়নি: ${result.invalidHolidays.join(', ')}। বছর-মাস-দিন আকারে লিখুন, যেমন ২০২৬-১১-১৫।`,
+                en: `These holiday dates could not be read, so they were not counted: ${result.invalidHolidays.join(', ')}. Write them as year-month-day, like 2026-11-15.`,
+              })}
+            </p>
+          ) : null}
           <ButtonRow>
             <CopyButton text={`Working days: ${result.workingDays} (total ${result.totalDays}, weekends ${result.weekendDays}, holidays ${result.holidayDays})`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" />
             <ExampleButton onLoad={loadExample} />

@@ -9,6 +9,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+/** GPA values always show two decimals (5.00, 3.40 — depth-7: a
+ *  top score used to read "5" and 85% showed 3.4, not 3.40). */
+function fmtGpa(n: number): string {
+  return n.toFixed(2);
+}
+
 export const percentageToGpaCalculatorSpec: GeneratedToolSpec = {
   slug: 'percentage-to-gpa-calculator',
   category: 'education',
@@ -64,18 +70,18 @@ export const percentageToGpaCalculatorSpec: GeneratedToolSpec = {
     const gpa4 = percentage / 25;
     return {
       ok: true,
-      headline: fmt(gpa5),
+      headline: fmtGpa(gpa5),
       headlineLabel: { bn: 'জিপিএ (৫.০০ স্কেল)', en: 'GPA (5.00 scale)' },
       tiles: [
-        { label: { bn: 'জিপিএ (৫.০০ স্কেল)', en: 'GPA (5.00 scale)' }, value: fmt(gpa5) },
-        { label: { bn: 'জিপিএ (৪.০০ স্কেল)', en: 'GPA (4.00 scale)' }, value: fmt(gpa4) },
+        { label: { bn: 'জিপিএ (৫.০০ স্কেল)', en: 'GPA (5.00 scale)' }, value: fmtGpa(gpa5) },
+        { label: { bn: 'জিপিএ (৪.০০ স্কেল)', en: 'GPA (4.00 scale)' }, value: fmtGpa(gpa4) },
         { label: { bn: 'শতাংশ', en: 'Percentage' }, value: `${fmt(percentage)}%` },
       ],
       note: {
         bn: 'এটি সরল রৈখিক পদ্ধতির আনুমানিক মান; প্রতিষ্ঠানভেদে রূপান্তরের টেবিল আলাদা হয়।',
         en: 'This is an approximate value from the simple linear method; institutions use different conversion tables.',
       },
-      copyText: `Percentage to GPA: ${fmt(percentage)}% → ${fmt(gpa5)} on the 5.00 scale, ${fmt(gpa4)} on the 4.00 scale.`,
+      copyText: `Percentage to GPA: ${fmt(percentage)}% → ${fmtGpa(gpa5)} on the 5.00 scale, ${fmtGpa(gpa4)} on the 4.00 scale.`,
     };
   },
 };

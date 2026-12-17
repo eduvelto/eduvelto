@@ -114,12 +114,12 @@ describe('audit-next finance/health regressions (17 Dec 2026)', () => {
   it('working days arithmetic matches day-loop results, incl. holidays', () => {
     // Jan 2026: 31 days, Fri-Sat weekend = 10, working = 21
     expect(calculateWorkingDays('2026-01-01', '2026-01-31')).toEqual({
-      workingDays: 21, totalDays: 31, weekendDays: 10, holidayDays: 0,
+      workingDays: 21, totalDays: 31, weekendDays: 10, holidayDays: 0, invalidHolidays: [],
     });
     // 1 Jan 2026 is Thursday; holiday on it removes one working day,
     // holiday on Friday 2 Jan does not double-count.
     expect(calculateWorkingDays('2026-01-01', '2026-01-31', 'fri-sat', ['2026-01-01', '2026-01-02']))
-      .toEqual({ workingDays: 20, totalDays: 31, weekendDays: 10, holidayDays: 1 });
+      .toEqual({ workingDays: 20, totalDays: 31, weekendDays: 10, holidayDays: 1, invalidHolidays: [] });
     const huge = calculateWorkingDays('0001-01-01', '9999-12-31');
     expect(huge?.totalDays).toBe(3652059);
     expect((huge?.workingDays ?? 0) + (huge?.weekendDays ?? 0)).toBe(3652059);
