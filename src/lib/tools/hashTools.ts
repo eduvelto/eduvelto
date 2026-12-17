@@ -24,6 +24,14 @@ export function generateUuid(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
+/** UUID version (1–8), 0 for the nil UUID, null when not a valid UUID. */
+export function uuidVersion(value: string): number | null {
+  const v = value.trim();
+  if (/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(v)) return 0;
+  if (!isValidUuid(v)) return null;
+  return Number(v[14]);
+}
+
 export function isValidUuid(value: string): boolean {
   const v = value.trim();
   if (/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(v)) return true; // nil UUID

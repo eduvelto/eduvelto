@@ -1,5 +1,6 @@
 // no network. Timezone work uses Intl only — never hand-rolled DST math.
 // Dhaka is UTC+6 year-round (no DST); the code never assumes that for other zones.
+import { normalizeBanglaDigits } from './banglaDigits';
 
 /* ---------------------------------------------------------- Unix timestamp */
 
@@ -12,9 +13,9 @@ export interface UnixConverted {
   local: string;
 }
 
-/** Auto-detect seconds (10 digits) vs milliseconds (13 digits). */
+/** Auto-detect seconds (10 digits) vs milliseconds (13 digits). Bangla digits (০-৯) are accepted. */
 export function parseUnixInput(raw: string): { seconds: number; millis: boolean } {
-  const clean = raw.trim().replace(/,/g, '');
+  const clean = normalizeBanglaDigits(raw.trim()).replace(/[,\s]/g, '');
   if (!/^-?\d+$/.test(clean)) {
     throw new Error(`"${raw}" is not a Unix timestamp — a timestamp is digits only (10 digits = seconds, 13 = milliseconds)`);
   }
@@ -62,6 +63,15 @@ export function dateToUnix(dateText: string, timeText: string, zone: string): nu
   }
   const [y, m, d] = dateText.split('-').map(Number);
   const [hh, mm, ss = 0] = timeText.split(':').map(Number);
+  // Date.UTC silently rolls impossible values over (2026-02-30 becomes
+  // 2 Mar, 24:00 becomes the next day) — reject them instead.
+  const probe = new Date(Date.UTC(y, m - 1, d));
+  if (
+    m < 1 || m > 12 || d < 1 || d > 31 || hh > 23 || mm > 59 || ss > 59 ||
+    probe.getUTCFullYear() !== y || probe.getUTCMonth() !== m - 1 || probe.getUTCDate() !== d
+  ) {
+    throw new Error(`"${dateText} ${timeText}" is not a real date and time — check the day, month and hour`);
+  }
   // Guess UTC, then correct by the zone offset at that instant (two passes
   // converge because offsets change by at most 1-2 h at DST boundaries).
   let guess = Date.UTC(y, m - 1, d, hh, mm, ss);

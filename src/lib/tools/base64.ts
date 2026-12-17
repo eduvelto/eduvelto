@@ -27,11 +27,17 @@ export function encodeBase64(text: string): string {
 export function decodeBase64(encoded: string): string {
   const cleaned = encoded.replace(/\s/g, '');
   if (cleaned === '') return '';
-  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
+  // Padding is often lost when Base64 is copied through a URL or a
+  // message, so missing trailing "=" is accepted and restored. A
+  // length of 1 mod 4 can never be Base64, and "=" anywhere except
+  // up to two at the very end is rejected.
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(cleaned) || cleaned.replace(/=+$/, '').length % 4 === 1) {
     throw new Error('Not valid Base64: use only A–Z, a–z, 0–9, + and /, with up to two = at the end.');
   }
+  const core = cleaned.replace(/=+$/, '');
+  const padded = core + '='.repeat((4 - (core.length % 4)) % 4);
   try {
-    return binaryToUtf8(atob(cleaned));
+    return binaryToUtf8(atob(padded));
   } catch {
     throw new Error('Not valid Base64 text (decoding failed).');
   }
@@ -43,11 +49,13 @@ export function encodeBase64Url(text: string): string {
 
 export function decodeBase64Url(encoded: string): string {
   const cleaned = encoded.replace(/\s/g, '');
-  if (!/^[A-Za-z0-9_-]*$/.test(cleaned)) {
-    throw new Error('Not valid Base64URL: use only A–Z, a–z, 0–9, - and _.');
+  if (cleaned === '') return '';
+  // Optional trailing padding is accepted (some encoders keep it);
+  // a core length of 1 mod 4 can never be Base64URL.
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(cleaned) || cleaned.replace(/=+$/, '').length % 4 === 1) {
+    throw new Error('Not valid Base64URL: use only A–Z, a–z, 0–9, - and _, with up to two = at the end.');
   }
-  const padded = cleaned + '='.repeat((4 - (cleaned.length % 4)) % 4);
-  return decodeBase64(padded.replace(/-/g, '+').replace(/_/g, '/'));
+  return decodeBase64(cleaned.replace(/-/g, '+').replace(/_/g, '/'));
 }
 
 export function isValidBase64(value: string): boolean {
