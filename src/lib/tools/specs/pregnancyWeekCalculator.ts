@@ -5,6 +5,8 @@
 // LMP + 280 days (Naegele's rule). An estimate only.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function fmt(n: number): string {
@@ -12,7 +14,7 @@ function fmt(n: number): string {
 }
 
 function parseDate(raw: string): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normalizeBanglaDigits(raw.trim()));
   if (!match) return null;
   const ms = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   const check = new Date(ms);
@@ -68,8 +70,8 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { lmpDate: '2026-09-01', asOfDate: '2026-12-03' }, headline: '13 সপ্তাহ, 2 দিন' },
   compute: (inputs) => {
-    const lmp = parseDate(String(inputs.lmpDate ?? ''));
-    const asOf = parseDate(String(inputs.asOfDate ?? ''));
+    const lmp = typeof inputs.lmpDate === 'string' ? parseDate(inputs.lmpDate) : null;
+    const asOf = typeof inputs.asOfDate === 'string' ? parseDate(inputs.asOfDate) : null;
     if (lmp === null || asOf === null) {
       return {
         ok: false,
@@ -105,10 +107,14 @@ export const pregnancyWeekCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট দিন', en: 'Total days' }, value: `${fmt(days)} দিন` },
       ],
       note: {
-        bn: 'এটি একটি আনুমানিক হিসাব — নেগেলে সূত্রে প্রসবের তারিখ = শেষ মাসিক + ২৮০ দিন। সঠিক তথ্যের জন্য চিকিৎসকের সঙ্গে কথা বলুন।',
-        en: 'This is an estimate only — by Naegele’s rule the due date is the last period + 280 days. Confirm with a doctor for accurate information.',
+        bn: days > 280
+          ? 'সম্ভাব্য প্রসবের তারিখ পেরিয়ে গেছে — এটি আনুমানিক হিসাব মাত্র, দ্রুত চিকিৎসকের সঙ্গে যোগাযোগ করুন।'
+          : 'এটি একটি আনুমানিক হিসাব — নেগেলে সূত্রে প্রসবের তারিখ = শেষ মাসিক + ২৮০ দিন। সঠিক তথ্যের জন্য চিকিৎসকের সঙ্গে কথা বলুন।',
+        en: days > 280
+          ? 'The expected due date has passed — this is an estimate only; contact a doctor promptly.'
+          : 'This is an estimate only — by Naegele’s rule the due date is the last period + 280 days. Confirm with a doctor for accurate information.',
       },
-      copyText: `Pregnancy week: LMP ${String(inputs.lmpDate)}, as of ${String(inputs.asOfDate)} → ${weeks} weeks, ${extraDays} days (${trimesterEn}), due ${due}.`,
+      copyText: `Pregnancy week: LMP ${normalizeBanglaDigits(String(inputs.lmpDate).trim())}, as of ${normalizeBanglaDigits(String(inputs.asOfDate).trim())} → ${weeks} weeks, ${extraDays} days (${trimesterEn}), due ${due}.`,
     };
   },
 };

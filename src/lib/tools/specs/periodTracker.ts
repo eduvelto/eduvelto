@@ -5,6 +5,15 @@
 // + 1 day. All results are estimates — cycles vary from month to month.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits, parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -12,7 +21,7 @@ function fmt(n: number): string {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function parseDate(raw: string): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normalizeBanglaDigits(raw.trim()));
   if (!match) return null;
   const ms = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   const check = new Date(ms);
@@ -71,8 +80,8 @@ export const periodTrackerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { lastPeriod: '2026-11-20', cycleLength: 28 }, headline: '18 Dec 2026' },
   compute: (inputs) => {
-    const lastMs = parseDate(String(inputs.lastPeriod ?? ''));
-    const cycle = Number(inputs.cycleLength);
+    const lastMs = typeof inputs.lastPeriod === 'string' ? parseDate(inputs.lastPeriod) : null;
+    const cycle = num(inputs.cycleLength);
     if (lastMs === null) {
       return {
         ok: false,

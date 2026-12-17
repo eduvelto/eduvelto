@@ -5,6 +5,15 @@
 // external facts; the source note says so honestly.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
@@ -68,9 +77,9 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { mode: 'of', x: 25, y: 200 }, headline: '50' },
   compute: (inputs) => {
-    const mode = String(inputs.mode ?? 'of');
-    const x = Number(inputs.x);
-    const y = Number(inputs.y);
+    const mode = typeof inputs.mode === 'string' ? inputs.mode : '';
+    const x = num(inputs.x);
+    const y = num(inputs.y);
     if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0) {
       return {
         ok: false,
@@ -86,7 +95,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: true,
         headline: fmt(result),
-        headlineLabel: { bn: `${y}-এর ${x}%`, en: `${x}% of ${y}` },
+        headlineLabel: { bn: `${fmt(y)}-এর ${fmt(x)}%`, en: `${fmt(x)}% of ${fmt(y)}` },
         tiles: [
           { label: { bn: 'শতাংশ', en: 'Percentage' }, value: `${fmt(x)}%` },
           { label: { bn: 'যার শতাংশ', en: 'Of' }, value: fmt(y) },
@@ -96,7 +105,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
           bn: `ধাপে ধাপে: ${fmt(x)}% মানে ${fmt(x)} ÷ 100 = ${fmt(x / 100)}। তারপর ${fmt(x / 100)} × ${fmt(y)} = ${fmt(result)}।`,
           en: `Step by step: ${fmt(x)}% means ${fmt(x)} ÷ 100 = ${fmt(x / 100)}. Then ${fmt(x / 100)} × ${fmt(y)} = ${fmt(result)}.`,
         },
-        copyText: `${x}% of ${y} = ${fmt(result)}`,
+        copyText: `${fmt(x)}% of ${fmt(y)} = ${fmt(result)}`,
       };
     }
     if (mode === 'is') {
@@ -114,7 +123,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: true,
         headline: `${fmt(result)}%`,
-        headlineLabel: { bn: `${x}, ${y}-এর কত শতাংশ`, en: `${x} is what % of ${y}` },
+        headlineLabel: { bn: `${fmt(x)}, ${fmt(y)}-এর কত শতাংশ`, en: `${fmt(x)} is what % of ${fmt(y)}` },
         tiles: [
           { label: { bn: 'অংশ', en: 'Part' }, value: fmt(x) },
           { label: { bn: 'মোট', en: 'Whole' }, value: fmt(y) },
@@ -124,7 +133,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
           bn: `ধাপে ধাপে: অংশ ÷ মোট = ${fmt(x)} ÷ ${fmt(y)} = ${fmt(x / y)}। শতাংশে নিতে × 100 = ${fmt(result)}%।`,
           en: `Step by step: part ÷ whole = ${fmt(x)} ÷ ${fmt(y)} = ${fmt(x / y)}. Multiply by 100 for percent: ${fmt(result)}%.`,
         },
-        copyText: `${x} is ${fmt(result)}% of ${y}`,
+        copyText: `${fmt(x)} is ${fmt(result)}% of ${fmt(y)}`,
       };
     }
     if (mode !== 'change') {
@@ -157,7 +166,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
     return {
       ok: true,
       headline: `${fmt(Math.abs(result))}%`,
-      headlineLabel: { bn: `${x} থেকে ${y} — ${direction.bn}`, en: `${x} to ${y} — ${direction.en}` },
+      headlineLabel: { bn: `${fmt(x)} থেকে ${fmt(y)} — ${direction.bn}`, en: `${fmt(x)} to ${fmt(y)} — ${direction.en}` },
       tiles: [
         { label: { bn: 'আগের মান', en: 'Old value' }, value: fmt(x) },
         { label: { bn: 'নতুন মান', en: 'New value' }, value: fmt(y) },
@@ -173,7 +182,7 @@ export const percentageCalculatorSpec: GeneratedToolSpec = {
             ? 'No change — both values are equal. Formula: ((new − old) ÷ old) × 100.'
             : `Change is ${result > 0 ? 'an increase' : 'a decrease'} of ${fmt(Math.abs(result))}%. Formula: ((new − old) ÷ old) × 100.`,
       },
-      copyText: `Percentage change from ${x} to ${y} = ${fmt(result)}%`,
+      copyText: `Percentage change from ${fmt(x)} to ${fmt(y)} = ${fmt(result)}%`,
     };
   },
 };

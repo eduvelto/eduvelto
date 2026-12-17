@@ -4,8 +4,24 @@
 // with r = annual rate / 100 and n = years.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20C).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const presentValueCalculatorSpec: GeneratedToolSpec = {
@@ -58,9 +74,9 @@ export const presentValueCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { futureValue: 200000, annualRate: 8, years: 5 }, headline: '৳136,116.64' },
   compute: (inputs) => {
-    const future = Number(inputs.futureValue);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.years);
+    const future = num(inputs.futureValue);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.years);
     if (!Number.isFinite(future) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -97,8 +113,11 @@ export const presentValueCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const pv = future / Math.pow(1 + rate / 100, years);
-    const discount = future - pv;
+    // expm1/log1p keeps a tiny discount accurate instead of losing
+    // it to cancellation in future − pv (depth20C).
+    const logFactor = years * Math.log1p(rate / 100);
+    const pv = future * Math.exp(-logFactor);
+    const discount = future * -Math.expm1(-logFactor);
     return {
       ok: true,
       headline: `৳${fmt(pv)}`,
