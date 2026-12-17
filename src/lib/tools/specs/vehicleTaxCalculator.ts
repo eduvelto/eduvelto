@@ -7,17 +7,19 @@
 // of the same owner pays 50% more.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
-const AIT_BANDS: Record<string, { amount: number; bn: string; en: string }> = {
-  '1500': { amount: 25000, bn: '১৫০০ সিসি পর্যন্ত', en: 'Up to 1500 cc' },
-  '2000': { amount: 50000, bn: '১৫০১–২০০০ সিসি', en: '1501–2000 cc' },
-  '2500': { amount: 75000, bn: '২০০১–২৫০০ সিসি', en: '2001–2500 cc' },
-  '3000': { amount: 125000, bn: '২৫০১–৩০০০ সিসি', en: '2501–3000 cc' },
-  '3500': { amount: 150000, bn: '৩০০১–৩৫০০ সিসি', en: '3001–3500 cc' },
-  '3501': { amount: 200000, bn: '৩৫০০ সিসির বেশি', en: 'Above 3500 cc' },
+const AIT_BANDS: Record<string, { amount: number; bn: string; en: string; cc: string }> = {
+  '1500': { amount: 25000, bn: '১৫০০ সিসি পর্যন্ত', en: 'Up to 1500 cc', cc: '≤1500' },
+  '2000': { amount: 50000, bn: '১৫০১–২০০০ সিসি', en: '1501–2000 cc', cc: '1501–2000' },
+  '2500': { amount: 75000, bn: '২০০১–২৫০০ সিসি', en: '2001–2500 cc', cc: '2001–2500' },
+  '3000': { amount: 125000, bn: '২৫০১–৩০০০ সিসি', en: '2501–3000 cc', cc: '2501–3000' },
+  '3500': { amount: 150000, bn: '৩০০১–৩৫০০ সিসি', en: '3001–3500 cc', cc: '3001–3500' },
+  '3501': { amount: 200000, bn: '৩৫০০ সিসির বেশি', en: 'Above 3500 cc', cc: '>3500' },
 };
 
 export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
@@ -56,7 +58,11 @@ export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { engineCC: '1500' }, headline: '৳25,000' },
   compute: (inputs) => {
-    const band = AIT_BANDS[String(inputs.engineCC ?? '')];
+    // Bangla-digit band strings normalise to the option values;
+    // Own-property check stops 'toString'/'constructor' resolving via
+    // the prototype and producing a NaN headline (depth17A).
+    const bandKey = normalizeBanglaDigits(String(inputs.engineCC ?? ''));
+    const band = Object.prototype.hasOwnProperty.call(AIT_BANDS, bandKey) ? AIT_BANDS[bandKey] : undefined;
     if (!band) {
       return {
         ok: false,
@@ -72,7 +78,8 @@ export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
       headline: `৳${fmt(annual)}`,
       headlineLabel: { bn: 'বার্ষিক অগ্রিম আয়কর', en: 'Yearly advance income tax' },
       tiles: [
-        { label: { bn: 'ইঞ্জিনের ধাপ', en: 'Engine band' }, value: band.bn },
+        // Language-neutral tile value; the unit lives in the labels (depth17A).
+        { label: { bn: 'ইঞ্জিনের ধাপ (সিসি)', en: 'Engine band (cc)' }, value: band.cc },
         { label: { bn: 'মাসে গড়ে', en: 'Monthly average' }, value: `৳${fmt(annual / 12)}` },
         { label: { bn: 'অতিরিক্ত গাড়ির কর', en: 'Tax on an extra car' }, value: `৳${fmt(annual * 1.5)}` },
       ],
@@ -80,7 +87,7 @@ export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
         bn: 'এই অগ্রিম কর আয়করের সঙ্গে সমন্বয় করা যায়; এটি শুধু বার্ষিক অগ্রিম করের অঙ্ক, নিবন্ধন বা ফিটনেস ফি এতে নেই। একই মালিকের অতিরিক্ত প্রতিটি গাড়িতে ৫০% বেশি কর লাগে।',
         en: 'This advance tax can be adjusted against income tax; it is only the yearly advance tax amount, with no registration or fitness fee included. Each additional car of the same owner pays 50% more.',
       },
-      copyText: `Vehicle tax: ${band.en} → yearly advance income tax ৳${fmt(annual)} (monthly average ৳${fmt(annual / 12)}).`,
+      copyText: `Vehicle tax: ${band.en} → yearly advance income tax ৳${fmt(annual)} (monthly average ≈৳${fmt(annual / 12)}).`,
     };
   },
 };

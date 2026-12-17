@@ -5,12 +5,23 @@
 // shifts are not supported in v1.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits, parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 function parseTime(raw: string): number | null {
-  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(raw.trim());
+  // Bangla digits accepted: the bn placeholder itself shows ০৯:০০,
+  // which the Latin-only regex used to reject (depth17A).
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(normalizeBanglaDigits(raw.trim()));
   if (!match) return null;
   return Number(match[1]) * 60 + Number(match[2]);
 }
@@ -62,7 +73,7 @@ export const workHoursCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const start = parseTime(String(inputs.start ?? ''));
     const end = parseTime(String(inputs.end ?? ''));
-    const breakMinutes = Number(inputs.breakMinutes);
+    const breakMinutes = num(inputs.breakMinutes);
     if (start === null || end === null) {
       return {
         ok: false,
@@ -82,12 +93,12 @@ export const workHoursCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const span = end - start;
-    if (!Number.isFinite(breakMinutes) || breakMinutes < 0 || breakMinutes >= span) {
+    if (!Number.isFinite(breakMinutes) || breakMinutes < 0 || breakMinutes >= span || !Number.isInteger(breakMinutes)) {
       return {
         ok: false,
         error: {
-          bn: 'বিরতি ০ বা তার বেশি মিনিট হতে হবে, আর মোট সময়ের চেয়ে কম।',
-          en: 'Break must be 0 or more minutes, and less than the total span.',
+          bn: 'বিরতি ০ বা তার বেশি পূর্ণ মিনিট হতে হবে, আর মোট সময়ের চেয়ে কম।',
+          en: 'Break must be a whole number of minutes, 0 or more, and less than the total span.',
         },
       };
     }

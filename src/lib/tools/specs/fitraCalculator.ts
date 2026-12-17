@@ -6,6 +6,15 @@
 // Ramadan, so always check the current year's rate.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -51,8 +60,8 @@ export const fitraCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { perPersonAmount: 110, members: 5 }, headline: '৳550' },
   compute: (inputs) => {
-    const perPerson = Number(inputs.perPersonAmount);
-    const members = Number(inputs.members);
+    const perPerson = num(inputs.perPersonAmount);
+    const members = num(inputs.members);
     if (!Number.isFinite(perPerson) || !Number.isFinite(members)) {
       return {
         ok: false,
@@ -85,7 +94,7 @@ export const fitraCalculatorSpec: GeneratedToolSpec = {
         bn: 'ফিতরা ঈদের নামাজের আগেই দিতে হয়। গম, যব, খেজুর ও কিশমিশের হিসাবে পরিমাণ আলাদা হয় — প্রতি বছর নতুন হার ঘোষণা হয়, তাই চলতি বছরের হার দেখে নিন।',
         en: 'Fitra is due before the Eid prayer. The amount differs by item (wheat, barley, dates, raisins) — a new rate is announced every year, so check the current year’s rate.',
       },
-      copyText: `Fitra: ৳${fmt(perPerson)} per person × ${fmt(members)} members = ৳${fmt(total)}.`,
+      copyText: `Fitra: ৳${fmt(perPerson)} per person × ${fmt(members)} members ≈ ৳${fmt(total)}.`,
     };
   },
 };

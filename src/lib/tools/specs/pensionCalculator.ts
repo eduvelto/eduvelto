@@ -9,6 +9,15 @@
 // exact rate comes from the pension table for the service length.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -64,9 +73,9 @@ export const pensionCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { lastBasicPay: 50000, serviceYears: 25, pensionRatePercent: 90 }, headline: '৳22,500' },
   compute: (inputs) => {
-    const basic = Number(inputs.lastBasicPay);
-    const years = Number(inputs.serviceYears);
-    const rate = Number(inputs.pensionRatePercent);
+    const basic = num(inputs.lastBasicPay);
+    const years = num(inputs.serviceYears);
+    const rate = num(inputs.pensionRatePercent);
     if (!Number.isFinite(basic) || !Number.isFinite(years) || !Number.isFinite(rate)) {
       return {
         ok: false,

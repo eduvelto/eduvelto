@@ -7,6 +7,15 @@
 // corporations; commercial ৳300 in large city corporations.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits, parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -68,8 +77,12 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { areaDecimal: 10, landCategory: '10' }, headline: '৳100' },
   compute: (inputs) => {
-    const area = Number(inputs.areaDecimal);
-    const cat = LAND_RATES[String(inputs.landCategory ?? '')];
+    const area = num(inputs.areaDecimal);
+    // Bangla-digit category strings normalise to the option values;
+    // Own-property check stops 'toString'/'constructor' resolving via
+    // the prototype and producing a NaN headline (depth17A).
+    const catKey = normalizeBanglaDigits(String(inputs.landCategory ?? ''));
+    const cat = Object.prototype.hasOwnProperty.call(LAND_RATES, catKey) ? LAND_RATES[catKey] : undefined;
     if (!Number.isFinite(area) || !cat) {
       return {
         ok: false,
@@ -88,6 +101,19 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
+    // The exempt category only covers agricultural land up to 25 bigha
+    // (25 × 33 = 825 decimals). Above that a rate applies, but this
+    // table has no such rate — error honestly instead of headlining
+    // a false ৳0 (depth17A). No rate is guessed here.
+    if (cat.rate === 0 && area > 825) {
+      return {
+        ok: false,
+        error: {
+          bn: 'কৃষি জমি ২৫ বিঘা (৮২৫ শতক) পর্যন্ত করমুক্ত; তার বেশি হলে এই টুলে হার নেই — ভূমি অফিসে যাচাই করুন।',
+          en: 'Agricultural land is exempt only up to 25 bigha (825 decimals); above that this tool has no rate — check with the land office.',
+        },
+      };
+    }
     const tax = area * cat.rate;
     return {
       ok: true,
@@ -95,8 +121,10 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'বার্ষিক ভূমি উন্নয়ন কর', en: 'Yearly land development tax' },
       tiles: [
         { label: { bn: 'প্রতি শতকে হার', en: 'Rate per decimal' }, value: `৳${fmt(cat.rate)}` },
-        { label: { bn: 'জমির পরিমাণ', en: 'Land area' }, value: `${fmt(area)} শতক` },
-        { label: { bn: 'জমির ধরন', en: 'Land type' }, value: cat.bn },
+        // Tile values are language-neutral (depth17A): units live in
+        // the bn/en labels, not as Bangla text inside the value.
+        { label: { bn: 'জমির পরিমাণ (শতক)', en: 'Land area (decimals)' }, value: fmt(area) },
+        { label: { bn: 'বার্ষিক কর', en: 'Yearly tax' }, value: `৳${fmt(tax)}` },
       ],
       note: {
         bn: 'হার এলাকা ও ব্যবহারভেদে বদলায় — গ্রামে আবাসিক ১০ টাকা থেকে বড় সিটি করপোরেশনে বাণিজ্যিক ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত, তবে দাখিলার জন্য ১০ টাকা লাগে। এটা আনুমানিক হিসাব — ভূমি অফিসে মিলিয়ে নিন।',

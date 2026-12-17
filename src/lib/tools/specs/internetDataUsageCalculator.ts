@@ -7,8 +7,19 @@
 // use varies with network, device and codec.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero usage keeps 6 decimals so it never headlines as 0 GB (depth17A).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const RATES: Record<string, number> = { low: 0.3, sd: 0.7, hd: 3, uhd: 7 };
@@ -71,10 +82,12 @@ export const internetDataUsageCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { hours: 2, quality: 'hd', days: 30 }, headline: '180 GB' },
   compute: (inputs) => {
-    const hours = Number(inputs.hours);
+    const hours = num(inputs.hours);
     const quality = String(inputs.quality);
-    const days = Number(inputs.days);
-    if (!Number.isFinite(hours) || !Number.isFinite(days) || !(quality in RATES)) {
+    const days = num(inputs.days);
+    // Own-property check, not `in`: 'toString' in RATES is true via
+    // the prototype and used to produce a NaN headline (depth17A).
+    if (!Number.isFinite(hours) || !Number.isFinite(days) || !Object.prototype.hasOwnProperty.call(RATES, quality)) {
       return {
         ok: false,
         error: {
@@ -92,12 +105,12 @@ export const internetDataUsageCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (days < 1 || days > 31) {
+    if (days < 1 || days > 31 || !Number.isInteger(days)) {
       return {
         ok: false,
         error: {
-          bn: 'দিনের সংখ্যা ১ থেকে ৩১-এর মধ্যে হতে হবে।',
-          en: 'The number of days must be between 1 and 31.',
+          bn: 'দিনের সংখ্যা ১ থেকে ৩১-এর মধ্যে পূর্ণ সংখ্যা হতে হবে।',
+          en: 'The number of days must be a whole number between 1 and 31.',
         },
       };
     }
@@ -111,14 +124,15 @@ export const internetDataUsageCalculatorSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'মাসে মোট ডেটা', en: 'Total data per month' },
       tiles: [
         { label: { bn: 'প্রতিদিন', en: 'Per day' }, value: `${fmt(perDay)} GB` },
-        { label: { bn: 'মোট স্ট্রিমিং', en: 'Total streaming' }, value: `${fmt(totalHours)} ঘণ্টা` },
-        { label: { bn: 'হার', en: 'Rate' }, value: `${fmt(rate)} GB/ঘণ্টা` },
+        // Language-neutral tile values; units live in the labels (depth17A).
+        { label: { bn: 'মোট স্ট্রিমিং (ঘণ্টা)', en: 'Total streaming (hours)' }, value: fmt(totalHours) },
+        { label: { bn: 'হার (GB/ঘণ্টা)', en: 'Rate (GB/hour)' }, value: fmt(rate) },
       ],
       note: {
         bn: 'এই হার Netflix-এর প্রকাশিত সর্বোচ্চ মান — আসল ব্যবহার নেটওয়ার্ক, ডিভাইস ও কোডেকভেদে কম-বেশি হতে পারে। অন্যান্য অ্যাপের হার আলাদা।',
         en: 'These are Netflix’s published maximum rates — actual use varies with network, device and codec. Other apps use different rates.',
       },
-      copyText: `Streaming ${fmt(hours)} h/day at ${RATE_LABEL[quality]} (${fmt(rate)} GB/h) × ${fmt(days)} days = ${fmt(monthly)} GB/month`,
+      copyText: `Streaming ${fmt(hours)} h/day at ${RATE_LABEL[quality]} (${fmt(rate)} GB/h) × ${fmt(days)} days ≈ ${fmt(monthly)} GB/month`,
     };
   },
 };

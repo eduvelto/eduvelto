@@ -5,8 +5,19 @@
 // only the formula is fixed.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero rates keep 6 decimals so they never headline as 0% (depth17A).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const aprCalculatorSpec: GeneratedToolSpec = {
@@ -53,8 +64,8 @@ export const aprCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { rate: 12, frequency: '12' }, headline: '12.68%' },
   compute: (inputs) => {
-    const rate = Number(inputs.rate);
-    const n = Number(inputs.frequency);
+    const rate = num(inputs.rate);
+    const n = num(inputs.frequency);
     if (!Number.isFinite(rate) || rate < 0 || rate > 100 || ![1, 2, 4, 12, 365].includes(n)) {
       return {
         ok: false,
@@ -77,10 +88,10 @@ export const aprCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মাসিক সমতুল্য হার', en: 'Monthly-equivalent rate' }, value: `${fmt(monthlyEq)}%` },
       ],
       note: {
-        bn: `সূত্র: (১ + ${fmt(rate)}% ÷ ${fmt(n)})^${fmt(n)} − ১। চক্রবৃদ্ধি যত ঘন ঘন, কার্যকর হার তত বেশি।`,
-        en: `Formula: (1 + ${fmt(rate)}% ÷ ${fmt(n)})^${fmt(n)} − 1. The more often interest compounds, the higher the effective rate.`,
+        bn: `সূত্র: (১ + r ÷ ${fmt(n)})^${fmt(n)} − ১, যেখানে r হলো ${fmt(rate)}% দশমিকে। হার শূন্যের বেশি হলে চক্রবৃদ্ধি যত ঘন ঘন, কার্যকর হার তত বেশি; হার শূন্য হলে কার্যকর হারও শূন্য।`,
+        en: `Formula: (1 + r ÷ ${fmt(n)})^${fmt(n)} − 1, where r is ${fmt(rate)}% as a decimal. For a rate above zero, the more often interest compounds, the higher the effective rate; at a zero rate the effective rate is also zero.`,
       },
-      copyText: `Nominal ${fmt(rate)}% compounded ${fmt(n)} times a year = ${fmt(ear)}% effective annual rate (APR)`,
+      copyText: `Nominal ${fmt(rate)}% compounded ${fmt(n)} times a year ≈ ${fmt(ear)}% effective annual rate (APR)`,
     };
   },
 };

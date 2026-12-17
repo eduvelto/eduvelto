@@ -9952,7 +9952,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `সূত্র: বার্ষিক কর = জমির পরিমাণ (শতক) × প্রতি শতকের হার। প্রতিবেদিত হার: আবাসিক গ্রাম ১০ টাকা, উপজেলা পৌরসভা ২০ টাকা, জেলা শহর ৪০ টাকা, অন্যান্য সিটি করপোরেশন ৫০ টাকা, বড় সিটি করপোরেশন ৬০ টাকা, বাণিজ্যিক (বড় সিটি করপোরেশন) ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত।`,
       example: `উদাহরণ: গ্রামে ১০ শতক আবাসিক জমির বার্ষিক কর = ১০ × ১০ = ১০০ টাকা।`,
       faq: [
-        { q: `কৃষি জমিতে কি কর দিতে হয়?`, a: `২৫ বিঘা পর্যন্ত কৃষি জমি ভূমি উন্নয়ন কর থেকে মুক্ত। তার বেশি হলে হার প্রযোজ্য হয়।` },
+        { q: `কৃষি জমিতে কি কর দিতে হয়?`, a: `২৫ বিঘা (৮২৫ শতক) পর্যন্ত কৃষি জমি ভূমি উন্নয়ন কর থেকে মুক্ত, আর টুলে এই করমুক্ত হিসাবটাই আছে। তার বেশি জমি হলে হার প্রযোজ্য হয় — সেই হার টুলে নেই, তাই ভূমি অফিসে যাচাই করুন।` },
         { q: `শতক, বিঘা ও একরের সম্পর্ক কী?`, a: `১ বিঘা = ৩৩ শতক এবং ১ একর = ১০০ শতক। জমির পরিমাণ আগে শতকে বদলে নিন।` },
         { q: `এই হিসাব কি চূড়ান্ত?`, a: `এটি প্রতিবেদিত হারের ভিত্তিতে হিসাব। প্রকৃত দাবি জানতে ভূমি অফিসের খতিয়ান ও দাবি যাচাই করুন — বকেয়া বা জরিমানা থাকলে পরিমাণ বদলাতে পারে।` },
         { q: `কর কোথায় দিতে হয়?`, a: `ভূমি অফিসে বা সরকারি অনলাইন ভূমি সেবার মাধ্যমে দেওয়া যায়।` },
@@ -9969,7 +9969,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Formula: yearly tax = area (decimals) × rate per decimal. Reported rates: residential rural ৳10, upazila pourashava ৳20, district town ৳40, other city corporations ৳50, large city corporations ৳60, commercial (large city corporation) ৳300 per decimal. Agricultural land is exempt up to 25 bigha.`,
       example: `Example: 10 decimals of rural residential land = 10 × ৳10 = ৳100 per year.`,
       faq: [
-        { q: `Is agricultural land taxed?`, a: `Agricultural land up to 25 bigha is exempt from land development tax; above that the rate applies.` },
+        { q: `Is agricultural land taxed?`, a: `Agricultural land up to 25 bigha (825 decimals) is exempt from land development tax, and that exempt case is what this tool covers. Above that a rate applies — the tool has no such rate, so check with the land office.` },
         { q: `How do decimal, bigha and acre relate?`, a: `1 bigha = 33 decimals and 1 acre = 100 decimals. Convert your area to decimals first.` },
         { q: `Is this figure final?`, a: `It uses the reported rate schedule. Check the land office record and demand for the actual amount — arrears or penalties can change it.` },
         { q: `Where is the tax paid?`, a: `At the land office or through the government online land services.` },

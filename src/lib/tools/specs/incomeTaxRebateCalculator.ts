@@ -7,8 +7,19 @@
 // own limits.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth17A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero amounts keep 6 decimals so they never display as ৳0 (depth17A).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
@@ -52,8 +63,8 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { taxableIncome: 1000000, investment: 200000 }, headline: '৳30,000' },
   compute: (inputs) => {
-    const income = Number(inputs.taxableIncome);
-    const investment = Number(inputs.investment);
+    const income = num(inputs.taxableIncome);
+    const investment = num(inputs.investment);
     if (!Number.isFinite(income) || !Number.isFinite(investment)) {
       return {
         ok: false,
@@ -88,7 +99,7 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
         bn: 'কেবল অনুমোদিত বিনিয়োগ (সঞ্চয়পত্র, জীবন বীমা, ডিপিএস, অনুমোদিত শেয়ার বা ফান্ড) রেয়াতের আওতায় আসে, প্রতিটির নিজস্ব সীমা আছে। করবর্ষ ২০২৫-২৬-এর নিয়ম ধরা হয়েছে; রিটার্ন দেওয়ার আগে NBR-এর চলতি নির্দেশনা দেখে নিন।',
         en: 'Only eligible investments (sanchayapatra, life insurance, DPS, approved shares or funds) count for the rebate, each within its own limit. The assessment year 2025-26 rule is used; check the current NBR guidance before filing.',
       },
-      copyText: `Income tax rebate: lowest of 3% of income (৳${fmt(byIncome)}), 15% of investment (৳${fmt(byInvestment)}) and ৳1,000,000 = ৳${fmt(rebate)}.`,
+      copyText: `Income tax rebate: lowest of 3% of income (≈৳${fmt(byIncome)}), 15% of investment (≈৳${fmt(byInvestment)}) and ৳1,000,000 ≈ ৳${fmt(rebate)}.`,
     };
   },
 };
