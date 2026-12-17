@@ -58,3 +58,11 @@ describe('TYPE_RATIOS', () => {
     expect(TYPE_RATIOS.length).toBe(8);
   });
 });
+
+describe('depth13 type scale rem rounding', () => {
+  it('derives rem from the exact size, not the rounded px', () => {
+    const base = buildTypeScale(15.555, 1.067, 16).find((s) => s.step === 0);
+    expect(base?.px).toBe(15.55);
+    expect(base?.rem).toBe(0.9722);
+  });
+});

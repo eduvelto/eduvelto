@@ -17,6 +17,7 @@ export type CurlNoteCode =
   | 'compressed-auto'
   | 'file-upload-formdata'
   | 'upload-file'
+  | 'data-file'
   | 'unknown-option'
   | 'output-ignored'
   | 'verbose-ignored'
@@ -186,7 +187,7 @@ const VALUE_OPTIONS: Record<string, string> = {
   '--header': 'header',
   '-d': 'data',
   '--data': 'data',
-  '--data-raw': 'data',
+  '--data-raw': 'data-raw',
   '--data-binary': 'data',
   '--data-ascii': 'data',
   '--data-urlencode': 'urlencode',
@@ -206,6 +207,8 @@ const VALUE_OPTIONS: Record<string, string> = {
   '--connect-timeout': 'connect-timeout',
   '-o': 'output',
   '--output': 'output',
+  '-T': 'upload-file',
+  '--upload-file': 'upload-file',
 };
 
 function setHeader(headers: CurlHeader[], name: string, value: string): void {
@@ -239,6 +242,7 @@ export function parseCurl(command: string): ParsedCurl | null {
   let getMode = false;
   let headMode = false;
   let jsonMode = false;
+  let uploadMode = false;
   let urlencodedMode = false;
   const dataParts: string[] = [];
   let positionalOnly = false;
@@ -262,11 +266,25 @@ export function parseCurl(command: string): ParsedCurl | null {
         break;
       }
       case 'data':
+        // curl reads @file from disk (except --data-raw); fetch cannot,
+        // so the generated body would be the file name, not its contents.
+        if (value.startsWith('@')) addNote('data-file', value);
+        dataParts.push(value);
+        break;
+      case 'data-raw':
         dataParts.push(value);
         break;
       case 'urlencode':
         urlencodedMode = true;
-        dataParts.push(value);
+        if (value.startsWith('@') || /^[^=]+@/.test(value)) {
+          addNote('data-file', value);
+          dataParts.push(value);
+        } else if (!value.includes('=')) {
+          // Bare content: curl percent-encodes the whole value.
+          dataParts.push(encodeURIComponent(value));
+        } else {
+          dataParts.push(value);
+        }
         break;
       case 'json':
         jsonMode = true;
@@ -276,7 +294,9 @@ export function parseCurl(command: string): ParsedCurl | null {
         const eq = value.indexOf('=');
         if (eq >= 0) {
           const name = value.slice(0, eq);
-          const rest = value.slice(eq + 1);
+          // Drop curl modifiers such as ;type=image/png or ;filename=x.png
+          // so they do not end up inside the generated field value.
+          const rest = value.slice(eq + 1).split(/;(?=(?:type|filename|headers)=)/)[0];
           parsed.formFields.push({ name, value: rest.startsWith('@') ? rest.slice(1) : rest, isFile: rest.startsWith('@') });
         }
         break;
@@ -304,6 +324,10 @@ export function parseCurl(command: string): ParsedCurl | null {
         break;
       case 'output':
         addNote('output-ignored', kind);
+        break;
+      case 'upload-file':
+        uploadMode = true;
+        addNote('upload-file', value);
         break;
       default:
         break;
@@ -346,8 +370,6 @@ export function parseCurl(command: string): ParsedCurl | null {
         addNote('verbose-ignored', name);
       } else if (name === '--http1.0' || name === '--http1.1' || name === '--http2' || name === '--http3') {
         addNote('http-version-ignored', name);
-      } else if (name === '--upload-file') {
-        addNote('upload-file', name);
       } else {
         addNote('unknown-option', name);
       }
@@ -429,7 +451,7 @@ export function parseCurl(command: string): ParsedCurl | null {
     parsed.bodyKind = null;
   }
 
-  parsed.method = explicitMethod ?? (headMode ? 'HEAD' : parsed.body !== null || parsed.bodyKind === 'form' ? 'POST' : 'GET');
+  parsed.method = explicitMethod ?? (headMode ? 'HEAD' : uploadMode ? 'PUT' : parsed.body !== null || parsed.bodyKind === 'form' ? 'POST' : 'GET');
   return parsed;
 }
 
@@ -551,6 +573,7 @@ export function curlToFetch(command: string, options: CurlToFetchOptions = {}): 
       'compressed-auto': 'fetch handles compression automatically.',
       'file-upload-formdata': 'A file field needs a real File object; attach it from a file input.',
       'upload-file': '--upload-file needs a request body built from the file; read it and pass it as body.',
+      'data-file': 'curl reads this @file from disk; fetch cannot, so replace the body with the file contents.',
       'unknown-option': 'This curl option has no fetch equivalent.',
       'output-ignored': 'Output goes to the response value instead of a file.',
       'verbose-ignored': 'Silent/verbose only affect curl’s own output.',

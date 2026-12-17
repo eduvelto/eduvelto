@@ -653,9 +653,9 @@ export function generateHashtags(keywords: string): string[] {
   const parts = keywords.split(/[,\n]+/).map((p) => p.trim()).filter((p) => p !== '');
   const tags: string[] = [];
   for (const part of parts) {
-    const words = part.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')).filter((w) => w !== '');
+    const words = part.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{M}\p{N}_\u200c\u200d]/gu, '').replace(/^[\u200c\u200d]+|[\u200c\u200d]+$/g, '')).filter((w) => w !== '');
     if (words.length === 0) continue;
-    const tag = `#${words.map((w, i) => (i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join('')}`;
+    const tag = `#${words.map((w, i) => { if (i === 0) return w.toLowerCase(); const chars = [...w]; return chars[0].toUpperCase() + chars.slice(1).join('').toLowerCase(); }).join('')}`;
     if (!tags.includes(tag)) tags.push(tag);
   }
   return tags.slice(0, 30);

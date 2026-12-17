@@ -43,7 +43,7 @@ const NAMED_ENTITIES: Record<string, string> = {
   eacute: 'é', ecirc: 'ê', euml: 'ë', igrave: 'ì', iacute: 'í', icirc: 'î',
   iuml: 'ï', ntilde: 'ñ', ograve: 'ò', oacute: 'ó', ocirc: 'ô', otilde: 'õ',
   ouml: 'ö', oslash: 'ø', ugrave: 'ù', uacute: 'ú', ucirc: 'û', uuml: 'ü',
-  yacute: 'ý', yuml: 'ÿ', ensp: ' ', emsp: ' ', thinsp: ' ',
+  yacute: 'ý', yuml: 'ÿ', ensp: ' ', emsp: ' ', Tab: '\t', NewLine: '\n', thinsp: ' ',
   zwnj: '‌', zwj: '‍', lrm: '‎', rlm: '‏', sbquo: '‚', bdquo: '„',
   dagger: '†', Dagger: '‡', permil: '‰', lsaquo: '‹', rsaquo: '›',
   oline: '‾', frasl: '⁄', Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ',
@@ -78,9 +78,13 @@ export function stripHtmlTags(html: string, options?: StripHtmlOptions): string 
   // CDATA content is readable text — protect it from the tag stripper
   // (it may contain "<world>") and restore it at the end.
   const cdataParts: string[] = [];
+  // Pick a sentinel that does not occur in the input, so literal
+  // NUL-digit-NUL text in the page is never mistaken for a placeholder.
+  let sentinel = '\u0000';
+  while (out.includes(sentinel)) sentinel += '\u0000';
   out = out.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_m, content: string) => {
     cdataParts.push(content);
-    return `\u0000${cdataParts.length - 1}\u0000`;
+    return `${sentinel}${cdataParts.length - 1}${sentinel}`;
   });
   // Comments and <!...> declarations (doctype) carry no readable text.
   out = out.replace(/<!--[\s\S]*?-->/g, '');
@@ -95,7 +99,14 @@ export function stripHtmlTags(html: string, options?: StripHtmlOptions): string 
   // Block elements become line breaks so paragraphs and lists do not run together.
   out = out.replace(
     new RegExp(`<\\/?([A-Za-z][A-Za-z0-9]*)\\b${ATTRS}>`, 'g'),
-    (_tag, name: string) => (BLOCK_TAGS.has(name.toLowerCase()) ? '\n' : ''),
+    (_tag, name: string) => {
+      const tag = name.toLowerCase();
+      // Table cells sit side by side: a tab between cells, a line
+      // break per row, instead of a blank line per cell.
+      if (tag === 'td' || tag === 'th') return '\t';
+      if (tag === 'tr') return _tag.startsWith('</') ? '\n' : '';
+      return BLOCK_TAGS.has(tag) ? '\n' : '';
+    },
   );
   // Whatever tag-shaped text is left (e.g. an unclosed <span) is dropped;
   // a "<" followed by a space or digit is ordinary text and survives.
@@ -108,13 +119,13 @@ export function stripHtmlTags(html: string, options?: StripHtmlOptions): string 
   if (keepLineBreaks) {
     out = out
       .split('\n')
-      .map((line) => line.replace(/[ \t ]+/g, ' ').replace(/ +$/u, ''))
+      .map((line) => line.replace(/[  ]+/g, ' ').replace(/ ?\t ?/g, '\t').replace(/\t{2,}/g, '\t').replace(/^[ \t]+|[ \t]+$/gu, ''))
       .join('\n')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
   } else {
     out = out.replace(/\s+/g, ' ').trim();
   }
-  out = out.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => cdataParts[Number(i)] ?? '');
+  out = out.replace(new RegExp(`${sentinel}(\\d+)${sentinel}`, 'g'), (_m, i: string) => cdataParts[Number(i)] ?? '');
   return out;
 }

@@ -56,3 +56,10 @@ describe('reverseTextFull', () => {
     }
   });
 });
+
+describe('depth13 reverse lines line endings', () => {
+  it('handles CRLF and CR line endings without leaving stray CRs', () => {
+    expect(reverseTextFull('a\r\nb\r\nc', 'lines')).toBe('c\nb\na');
+    expect(reverseTextFull('a\rb', 'lines')).toBe('b\na');
+  });
+});

@@ -2,7 +2,6 @@
 // Keyword -> hashtag GENERATOR only. Never scrapes any site and never
 // extracts tags from a URL. Renders inside ToolsDetailPage's PageShell.
 // Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';

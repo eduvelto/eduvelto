@@ -55,6 +55,17 @@ export const KNOWN_INVISIBLE_NAMES: Record<number, string> = {
   0x034f: 'Combining Grapheme Joiner',
   0x061c: 'Arabic Letter Mark',
   0x180e: 'Mongolian Vowel Separator',
+  0x2000: 'En Quad',
+  0x2001: 'Em Quad',
+  0x2002: 'En Space',
+  0x2003: 'Em Space',
+  0x2004: 'Three-Per-Em Space',
+  0x2005: 'Four-Per-Em Space',
+  0x2006: 'Six-Per-Em Space',
+  0x2007: 'Figure Space',
+  0x2008: 'Punctuation Space',
+  0x2009: 'Thin Space',
+  0x200a: 'Hair Space',
   0x200b: 'Zero Width Space',
   0x200c: 'Zero Width Non-Joiner',
   0x200d: 'Zero Width Joiner',
@@ -74,8 +85,11 @@ export const KNOWN_INVISIBLE_NAMES: Record<number, string> = {
   0x2062: 'Invisible Times',
   0x2063: 'Invisible Separator',
   0x2064: 'Invisible Plus',
+  0x2800: 'Braille Pattern Blank',
   0x3000: 'Ideographic Space',
+  0x3164: 'Hangul Filler',
   0xfeff: 'Byte Order Mark (Zero Width No-Break Space)',
+  0xffa0: 'Halfwidth Hangul Filler',
   0xfff9: 'Interlinear Annotation Anchor',
   0xfffa: 'Interlinear Annotation Separator',
   0xfffb: 'Interlinear Annotation Terminator',
@@ -151,7 +165,14 @@ function inspectOne(char: string, index: number): UnicodeCharInfo {
     (codePoint >= 0xd800 && codePoint <= 0xdfff ? 'Lone surrogate (invalid)' : null);
   const kind = unicodeCategory(char);
   const isInvisible =
-    name !== null || kind === 'Cc' || kind === 'Cf' || kind === 'Zl' || kind === 'Zp';
+    name !== null ||
+    kind === 'Cc' ||
+    kind === 'Cf' ||
+    kind === 'Zs' ||
+    kind === 'Zl' ||
+    kind === 'Zp' ||
+    (codePoint >= 0xfe00 && codePoint <= 0xfe0f) ||
+    (codePoint >= 0xe0100 && codePoint <= 0xe01ef);
   return {
     index,
     char,

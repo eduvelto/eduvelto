@@ -52,7 +52,7 @@ export function buildTypeScale(basePx: number, ratio: number, rootPx = 16): Type
     const rawPx = basePx * Math.pow(ratio, step);
     if (!Number.isFinite(rawPx)) throw new Error('রেশিও অনেক বড় — ছোট রেশিও দিন।');
     const px = Number(rawPx.toFixed(2));
-    const rem = Number((px / rootPx).toFixed(4));
+    const rem = Number((rawPx / rootPx).toFixed(4));
     steps.push({ step, name: stepName(step), px, rem });
   }
   return steps;

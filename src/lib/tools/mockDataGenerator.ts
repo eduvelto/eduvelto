@@ -118,10 +118,13 @@ export function generateMockData(opts: MockDataOptions = {}): MockDataResult {
   const rowCount = Number.isFinite(opts.rows)
     ? Math.max(1, Math.min(Math.floor(opts.rows as number), MOCK_DATA_MAX_ROWS))
     : 10;
+  const requested = (opts.columns ?? []).filter((c) =>
+    (MOCK_DATA_COLUMNS as readonly string[]).includes(c),
+  );
   const columns: MockDataColumn[] = [
     ...new Set(
-      opts.columns && opts.columns.length > 0
-        ? opts.columns.filter((c) => (MOCK_DATA_COLUMNS as readonly string[]).includes(c))
+      requested.length > 0
+        ? requested
         : ['name', 'email', 'phone', 'city', 'country', 'company', 'date', 'price'],
     ),
   ] as MockDataColumn[];

@@ -132,3 +132,36 @@ describe('curlToFetch', () => {
     ]);
   });
 });
+
+describe('depth13 curl fixes', () => {
+  it('--upload-file and -T consume the file name and imply PUT', () => {
+    for (const cmd of [
+      'curl --upload-file f.txt https://example.com/up',
+      'curl -T f.txt https://example.com/up',
+    ]) {
+      const parsed = parseCurl(cmd);
+      expect(parsed?.url).toBe('https://example.com/up');
+      expect(parsed?.method).toBe('PUT');
+      expect(parsed?.notes.some((n) => n.code === 'upload-file')).toBe(true);
+    }
+  });
+  it('warns that -d @file reads from disk, but --data-raw stays literal', () => {
+    expect(parseCurl('curl -d @data.json https://example.com')?.notes).toContainEqual({
+      code: 'data-file',
+      option: '@data.json',
+    });
+    expect(
+      parseCurl('curl --data-raw @data.json https://example.com')?.notes.some(
+        (n) => n.code === 'data-file',
+      ),
+    ).toBe(false);
+  });
+  it('percent-encodes bare --data-urlencode content', () => {
+    expect(curlToFetch('curl --data-urlencode "hello world & friends" https://example.com')?.code)
+      .toContain('hello%20world%20%26%20friends');
+  });
+  it('strips -F modifiers from field values', () => {
+    const parsed = parseCurl('curl -F "file=@a.png;type=image/png" https://example.com');
+    expect(parsed?.formFields).toEqual([{ name: 'file', value: 'a.png', isFile: true }]);
+  });
+});
