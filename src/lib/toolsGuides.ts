@@ -21401,7 +21401,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: ইউরোপীয় (ISO) আকার হলো ভেতরের পরিধি মিলিমিটারে। টুলটি আপনার মাপের সবচেয়ে কাছের তালিকা-সারি বেছে সেই সারির চারটি আকার দেখায়।`,
       example: `উদাহরণ: পরিধি ৫২ মিমি দিলে সবচেয়ে কাছের সারি ৫১.৯ মিমি, তাই ফল আসে মার্কিন ৬, ব্রিটিশ L½, ইউরোপীয় ৫২ ও জাপানি ১২।`,
       faq: [
-        { q: `মাপ দুই সারির মাঝখানে পড়লে কী হয়?`, a: `কাছের সারিটাই দেখায়; আরাম চাইলে বড় সাইজের দিকেই ঝোঁকা ভালো, তবে দোকানে মেপে নেওয়াই নিশ্চিত উপায়।` },
+        { q: `মাপ দুই সারির মাঝখানে পড়লে কী হয়?`, a: `কাছের সারিটাই দেখায়; মাপ ঠিক মাঝখানে পড়লে বড় সাইজটাই দেখায়, যাতে আংটি টাইট না হয়। তবে দোকানে মেপে নেওয়াই নিশ্চিত উপায়।` },
         { q: `জাপানি আকার কতটা নির্ভরযোগ্য?`, a: `আনুমানিক; ব্র্যান্ডভেদে প্রায় এক সাইজ এদিক-ওদিক হতে পারে।` },
         { q: `৪৩.৫ মিমির কম বা ৭০.৪ মিমির বেশি হলে?`, a: `হিসাব করা যায় না বলে জানায়; প্রকাশিত তালিকার বাইরের মাপ টুলটি নেয় না, যাতে ভুল আকার না দেখায়।` },
         { q: `আঙুল মাপার সেরা সময় কখন?`, a: `আঙুল দিনভেদে ফুলতে পারে, তাই ঠান্ডা হাতে মাপলে আংটি টাইট হতে পারে; স্বাভাবিক অবস্থায় মাপুন।` },
@@ -21419,7 +21419,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: the European (ISO) size is the inside circumference in millimetres. The tool picks the table row nearest your measurement and shows that row's four sizes.`,
       example: `Example: a circumference of 52 mm is nearest the 51.9 mm row, so the result is US 6, UK L½, EU 52 and Japan 12.`,
       faq: [
-        { q: `What if my measurement falls between rows?`, a: `The nearer row is shown; for comfort lean larger, but being measured in a shop is the sure way.` },
+        { q: `What if my measurement falls between rows?`, a: `The nearer row is shown; exactly halfway, the larger size is shown so the ring is not too tight. Being measured in a shop is still the sure way.` },
         { q: `How reliable is the Japanese size?`, a: `Approximate; brands can differ by about one size.` },
         { q: `What about under 43.5 mm or over 70.4 mm?`, a: `The tool cannot convert it; measurements outside the published table are not accepted, so it never shows a wrong size.` },
         { q: `When is the best time to measure?`, a: `Fingers swell through the day, so a cold-hand measurement can make a ring tight; measure in normal conditions.` },
@@ -21588,7 +21588,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মাসিক রক্ষণাবেক্ষণ খরচ লিখুন; শুরুতে ৩,০০০ টাকা থাকে।`,
         `তুলনার সময়কাল বছর হিসেবে লিখুন, তারপর কোনটি সস্তা ও মাসিক সাশ্রয় পড়ুন।`,
       ],
-      formula: `নিয়ম: ঋণ = দাম − ডাউন পেমেন্ট, আর EMI বের হয় মানক সূত্রে। ভাড়ার খরচ = ভাড়া × মাস। কেনার খরচ = ডাউন পেমেন্ট + EMI × মাস + রক্ষণাবেক্ষণ × মাস।`,
+      formula: `নিয়ম: ঋণ = দাম − ডাউন পেমেন্ট, আর EMI বের হয় মানক সূত্রে। ভাড়ার খরচ = ভাড়া × মাস। কেনার খরচ = ডাউন পেমেন্ট + EMI × ঋণ চলার মাস (তুলনার সময় ঋণের মেয়াদের বেশি হলে EMI শুধু মেয়াদ পর্যন্তই ধরা হয়) + রক্ষণাবেক্ষণ × মাস। দুই খরচ ঠিক সমান হলে ফলাফলে সমান বলেই দেখায়।`,
       example: `উদাহরণ: ভাড়া ২৫,০০০ টাকা হলে ৫ বছরে খরচ ১৫,০০,০০০ টাকা। ৫০,০০,০০০ টাকার বাড়িতে ২০% ডাউন পেমেন্ট ১০,০০,০০০, ১২% সুদে ২০ বছরের ঋণে EMI প্রায় ৪৪,০৪৩.৪৫ টাকা; রক্ষণাবেক্ষণসহ ৫ বছরে কেনার খরচ প্রায় ৩৮,২২,৬০৬.৭২ টাকা। তাই নগদ খরচে ভাড়া মাসে প্রায় ৩৮,৭১০.১১ টাকা সস্তা, তবে বাড়ির মালিকানার মূল্য এতে ধরা নেই।`,
       faq: [
         { q: `ভাড়া সস্তা দেখালেই কি ভাড়া থাকা ভালো?`, a: `জরুরি নয়; কেনা মানে সম্পদ গড়া, যার মূল্য এই তুলনায় ধরা হয়নি — সিদ্ধান্তে দুটোই ভাবুন।` },
@@ -21606,7 +21606,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter monthly maintenance; it starts at 3,000 taka.`,
         `Enter the comparison period in years, then read the cheaper option and monthly saving.`,
       ],
-      formula: `Rule: loan = price − down payment, with the EMI from the standard formula. Renting costs rent × months. Buying costs down payment + EMI × months + maintenance × months.`,
+      formula: `Rule: loan = price − down payment, with the EMI from the standard formula. Renting costs rent × months. Buying costs down payment + EMI × the months the loan runs (if the comparison period is longer than the tenure, EMI counts only up to the tenure) + maintenance × months. If the two costs are exactly equal, the result says so.`,
       example: `Example: rent of 25,000 taka over 5 years costs 1,500,000 taka. A 5,000,000 taka home with 20% down means a 1,000,000 down payment and, at 12% over 20 years, an EMI of about 44,043.45 taka; with maintenance, buying costs about 3,822,606.72 taka over 5 years. So renting is about 38,710.11 taka a month cheaper in cash terms, but the home's value as an asset is not counted.`,
       faq: [
         { q: `If renting looks cheaper, is renting better?`, a: `Not necessarily; buying builds an asset whose value this comparison leaves out, so weigh both.` },

@@ -6,9 +6,24 @@
 // toLocaleString trims the trailing zero (same trap as the
 // child-education headline in batch 03).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
@@ -61,9 +76,9 @@ export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { currentSalary: 50000, incrementPct: 8, years: 5 }, headline: '৳73,466.4' },
   compute: (inputs) => {
-    const salary = Number(inputs.currentSalary);
-    const rate = Number(inputs.incrementPct);
-    const years = Number(inputs.years);
+    const salary = num(inputs.currentSalary);
+    const rate = num(inputs.incrementPct);
+    const years = num(inputs.years);
     if (!Number.isFinite(salary) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -105,7 +120,10 @@ export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
     return {
       ok: true,
       headline: `৳${fmt(future)}`,
-      headlineLabel: { bn: `${fmt(years)} বছর পর মাসিক বেতন`, en: `Monthly salary in ${fmt(years)} years` },
+      headlineLabel: {
+        bn: `${toBanglaDigits(fmt(years))} বছর পর মাসিক বেতন`,
+        en: `Monthly salary in ${fmt(years)} year${years === 1 ? '' : 's'}`,
+      },
       tiles: [
         { label: { bn: 'বৃদ্ধির পরিমাণ', en: 'Total increase' }, value: `৳${fmt(future - salary)}` },
         { label: { bn: 'মোট বৃদ্ধি', en: 'Total growth' }, value: `${fmt(growthPct)}%` },
@@ -115,7 +133,7 @@ export const salaryGrowthProjectorSpec: GeneratedToolSpec = {
         bn: 'ধরা হয়েছে প্রতি বছর একই হারে বেতন বাড়বে। মূল্যস্ফীতি হিসাবে ধরা হয়নি — আসল ক্রয়ক্ষমতা এর চেয়ে কম হবে।',
         en: 'This assumes the same increment every year. Inflation is not counted — the real purchasing power will be lower.',
       },
-      copyText: `Salary in ${fmt(years)} years: ৳${fmt(future)}/month (from ৳${fmt(salary)} at ${fmt(rate)}% a year).`,
+      copyText: `Salary in ${fmt(years)} year${years === 1 ? '' : 's'}: ৳${fmt(future)}/month (from ৳${fmt(salary)} at ${fmt(rate)}% a year).`,
     };
   },
 };

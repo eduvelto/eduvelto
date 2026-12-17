@@ -7,9 +7,24 @@
 // compares cash outgo only — it does not count the home's value as
 // an asset you keep after buying.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const rentVsBuyCalculatorSpec: GeneratedToolSpec = {
@@ -95,13 +110,13 @@ export const rentVsBuyCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { rent: 25000, price: 5000000, downPct: 20, rate: 12, tenure: 20, maintenance: 3000, years: 5 }, headline: '৳38,710.11' },
   compute: (inputs) => {
-    const rent = Number(inputs.rent);
-    const price = Number(inputs.price);
-    const downPct = Number(inputs.downPct);
-    const rate = Number(inputs.rate);
-    const tenure = Number(inputs.tenure);
-    const maintenance = Number(inputs.maintenance);
-    const years = Number(inputs.years);
+    const rent = num(inputs.rent);
+    const price = num(inputs.price);
+    const downPct = num(inputs.downPct);
+    const rate = num(inputs.rate);
+    const tenure = num(inputs.tenure);
+    const maintenance = num(inputs.maintenance);
+    const years = num(inputs.years);
     if (
       !Number.isFinite(rent) || !Number.isFinite(price) || !Number.isFinite(downPct) ||
       !Number.isFinite(rate) || !Number.isFinite(tenure) || !Number.isFinite(maintenance) ||
@@ -177,28 +192,35 @@ export const rentVsBuyCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const rentCheaper = rentCost <= buyCost;
+    // An exact tie is neither side cheaper — say so instead of
+    // labelling renting the winner with a ৳0 saving (depth21B).
+    const equal = rentCost === buyCost;
+    const rentCheaper = rentCost < buyCost;
     const monthlySaving = Math.abs(rentCost - buyCost) / months;
     return {
       ok: true,
       headline: `৳${fmt(monthlySaving)}`,
-      headlineLabel: rentCheaper
-        ? { bn: 'ভাড়া থাকলে মাসে বাঁচে', en: 'Monthly saving by renting' }
-        : { bn: 'কিনলে মাসে বাঁচে', en: 'Monthly saving by buying' },
+      headlineLabel: equal
+        ? { bn: 'দুটোতেই মাসিক খরচ সমান', en: 'Both cost the same per month' }
+        : rentCheaper
+          ? { bn: 'ভাড়া থাকলে মাসে বাঁচে', en: 'Monthly saving by renting' }
+          : { bn: 'কিনলে মাসে বাঁচে', en: 'Monthly saving by buying' },
       tiles: [
         { label: { bn: 'ভাড়ার মোট খরচ', en: 'Total rent cost' }, value: `৳${fmt(rentCost)}` },
         { label: { bn: 'কেনার মোট খরচ', en: 'Total buying cost' }, value: `৳${fmt(buyCost)}` },
         { label: { bn: 'মাসিক EMI', en: 'Monthly EMI' }, value: `৳${fmt(emi)}` },
         {
           label: { bn: 'সস্তা উপায়', en: 'Cheaper option' },
-          value: rentCheaper ? 'ভাড়া / Renting' : 'কেনা / Buying',
+          value: equal ? 'সমান / Equal' : rentCheaper ? 'ভাড়া / Renting' : 'কেনা / Buying',
         },
       ],
       note: {
         bn: 'এই তুলনায় শুধু নগদ খরচ ধরা হয়েছে — বাড়ির মালিকানার মূল্য ধরা হয়নি। কেনা মানে সম্পদ গড়া, ভাড়া মানে শুধু খরচ; সিদ্ধান্ত নেওয়ার সময় দুটোই ভাবুন।',
         en: 'This compares cash outgo only — it does not count the home’s value as an asset you keep. Buying builds an asset, renting is pure cost; weigh both when you decide.',
       },
-      copyText: `Rent vs buy over ${fmt(years)} years: rent ৳${fmt(rentCost)} vs buy ৳${fmt(buyCost)} — ${rentCheaper ? 'renting' : 'buying'} is cheaper by ৳${fmt(monthlySaving)}/month`,
+      copyText: equal
+        ? `Rent vs buy over ${fmt(years)} years: rent ৳${fmt(rentCost)} vs buy ৳${fmt(buyCost)} — both cost the same`
+        : `Rent vs buy over ${fmt(years)} years: rent ৳${fmt(rentCost)} vs buy ৳${fmt(buyCost)} — ${rentCheaper ? 'renting' : 'buying'} is cheaper by ৳${fmt(monthlySaving)}/month`,
     };
   },
 };
