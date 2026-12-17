@@ -7,6 +7,16 @@ export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
+/**
+ * Round a rate/money-per-thousand to 2 decimals, but keep 6 decimals
+ * when a non-zero value would otherwise round to exactly 0 — a real
+ * 0.001% CTR must not headline as 0.00% (depth15B).
+ */
+export function roundRate(n: number): number {
+  const rounded = round2(n);
+  return rounded === 0 && n !== 0 ? Math.round(n * 1e6) / 1e6 : rounded;
+}
+
 function isValid(n: number): boolean {
   return typeof n === 'number' && Number.isFinite(n);
 }
@@ -35,12 +45,12 @@ export function calculateRoi(cost: number, gain: number, years?: number): RoiRes
   if (!isValid(cost) || !isValid(gain)) return null;
   if (cost <= 0 || gain < 0) return null;
   const profit = round2(gain - cost);
-  const roiPercent = round2(((gain - cost) / cost) * 100);
+  const roiPercent = roundRate(((gain - cost) / cost) * 100);
   let annualizedRoiPercent: number | null = null;
   if (years !== undefined && years !== null) {
     if (!isValid(years) || years <= 0) return null;
     // gain 0 is a total loss: annualized ROI is -100%, not "no result".
-    annualizedRoiPercent = gain === 0 ? -100 : round2((Math.pow(gain / cost, 1 / years) - 1) * 100);
+    annualizedRoiPercent = gain === 0 ? -100 : roundRate((Math.pow(gain / cost, 1 / years) - 1) * 100);
   }
   if (!Number.isFinite(roiPercent) || (annualizedRoiPercent !== null && !Number.isFinite(annualizedRoiPercent))) return null;
   return { profit, roiPercent, annualizedRoiPercent };
@@ -321,8 +331,10 @@ export interface CpmResult {
 
 export function calculateCpm(spend: number, impressions: number): CpmResult | null {
   if (!isValid(spend) || !isValid(impressions)) return null;
-  if (spend < 0 || impressions <= 0) return null;
-  return { cpm: round2((spend / impressions) * 1000) };
+  // Impressions are a count of showings — whole numbers only.
+  if (spend < 0 || impressions <= 0 || !Number.isInteger(impressions)) return null;
+  const cpm = roundRate((spend / impressions) * 1000);
+  return Number.isFinite(cpm) ? { cpm } : null;
 }
 
 // -------------------------------------------------------------- CTR (#164)
@@ -332,8 +344,11 @@ export interface CtrResult {
 
 export function calculateCtr(clicks: number, impressions: number): CtrResult | null {
   if (!isValid(clicks) || !isValid(impressions)) return null;
+  // Clicks and impressions are counts — whole numbers only.
   if (clicks < 0 || impressions <= 0 || clicks > impressions) return null;
-  return { ctrPercent: round2((clicks / impressions) * 100) };
+  if (!Number.isInteger(clicks) || !Number.isInteger(impressions)) return null;
+  const ctrPercent = roundRate((clicks / impressions) * 100);
+  return Number.isFinite(ctrPercent) ? { ctrPercent } : null;
 }
 
 // ------------------------------------------------- Engagement rate (#165)
@@ -343,8 +358,11 @@ export interface EngagementRateResult {
 
 export function calculateEngagementRate(interactions: number, base: number): EngagementRateResult | null {
   if (!isValid(interactions) || !isValid(base)) return null;
+  // Interactions and reach/followers are counts — whole numbers only.
   if (interactions < 0 || base <= 0) return null;
-  return { ratePercent: round2((interactions / base) * 100) };
+  if (!Number.isInteger(interactions) || !Number.isInteger(base)) return null;
+  const ratePercent = roundRate((interactions / base) * 100);
+  return Number.isFinite(ratePercent) ? { ratePercent } : null;
 }
 
 // ----------------------------------------------------- YouTube money (#166)

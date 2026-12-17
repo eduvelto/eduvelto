@@ -8886,7 +8886,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `চাইলে সময়ের ঘরে বিনিয়োগের মেয়াদ বছরে লিখুন।`,
         `ফলাফলে লাভ, আরওআই শতাংশ ও বার্ষিক আরওআই দেখুন।`,
       ],
-      formula: `সূত্র: লাভ = প্রাপ্তি − খরচ। আরওআই = (প্রাপ্তি − খরচ) ÷ খরচ × ১০০। বার্ষিক আরওআই = (প্রাপ্তি ÷ খরচ)^(১ ÷ বছর) − ১, শতাংশে। খরচ শূন্যের বেশি হতে হবে, প্রাপ্তি শূন্য বা তার বেশি। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়।`,
+      formula: `সূত্র: লাভ = প্রাপ্তি − খরচ। আরওআই = (প্রাপ্তি − খরচ) ÷ খরচ × ১০০। বার্ষিক আরওআই = (প্রাপ্তি ÷ খরচ)^(১ ÷ বছর) − ১, শতাংশে। খরচ শূন্যের বেশি, প্রাপ্তি শূন্য বা তার বেশি, সময় বসালে তা শূন্যের বেশি হতে হবে। খুব ছোট হার ০% না দেখিয়ে বেশি দশমিকে দেখানো হয়।`,
       example: `উদাহরণ: খরচ ১০,০০০ টাকা, প্রাপ্তি ১২,০০০ টাকা, মেয়াদ ২ বছর। লাভ = ১২,০০০ − ১০,০০০ = ২,০০০ টাকা। আরওআই = ২,০০০ ÷ ১০,০০০ × ১০০ = ২০%। বার্ষিক আরওআই = (১.২)^(১ ÷ ২) − ১ = ৯.৫৪%।`,
       faq: [
         { q: `আরওআই ঋণাত্মক হলে কী বোঝায়?`, a: `প্রাপ্তি খরচের চেয়ে কম হলে লাভ ঋণাত্মক হয়, অর্থাৎ বিনিয়োগে ক্ষতি হয়েছে।` },
@@ -8904,7 +8904,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Optionally, enter the investment period in years.`,
         `Read the profit, ROI percentage and annualised ROI.`,
       ],
-      formula: `Formula: profit = gain − cost. ROI = (gain − cost) ÷ cost × 100. Annualised ROI = (gain ÷ cost)^(1 ÷ years) − 1, as a percentage. Cost must be above zero and gain zero or above. Results are shown to two decimal places.`,
+      formula: `Formula: profit = gain − cost. ROI = (gain − cost) ÷ cost × 100. Annualised ROI = (gain ÷ cost)^(1 ÷ years) − 1, as a percentage. Cost must be above zero, gain zero or above, and years (if entered) above zero. A very small rate is shown with more decimals instead of as 0%.`,
       example: `Example: cost 10,000 taka, gain 12,000 taka, period 2 years. Profit = 12,000 − 10,000 = 2,000 taka. ROI = 2,000 ÷ 10,000 × 100 = 20%. Annualised ROI = (1.2)^(1 ÷ 2) − 1 = 9.54%.`,
       faq: [
         { q: `What does a negative ROI mean?`, a: `If the gain is less than the cost, the investment lost money.` },
@@ -9268,7 +9268,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে প্রতি হাজার ইমপ্রেশনের খরচ (সিপিএম) দেখুন।`,
         `আরেকটি প্রচারণার সংখ্যা দিয়ে তুলনা করুন।`,
       ],
-      formula: `সূত্র: সিপিএম = খরচ ÷ ইমপ্রেশন × ১০০০। খরচ ০ বা তার বেশি, ইমপ্রেশন ০-এর বেশি হতে হবে। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। সিপিএম কম হলে একই টাকায় বিজ্ঞাপন বেশি বার দেখানো গেছে।`,
+      formula: `সূত্র: সিপিএম = খরচ ÷ ইমপ্রেশন × ১০০০। খরচ ০ বা তার বেশি, ইমপ্রেশন পূর্ণ সংখ্যায় ০-এর বেশি হতে হবে। খুব ছোট সিপিএম ০ না দেখিয়ে বেশি দশমিকে দেখানো হয়। সিপিএম কম হলে একই টাকায় বিজ্ঞাপন বেশি বার দেখানো গেছে।`,
       example: `উদাহরণ: খরচ ৫,০০০ টাকা, ইমপ্রেশন ২,৫০,০০০ বার। সিপিএম = ৫,০০০ ÷ ২,৫০,০০০ × ১০০০ = ২০ টাকা। অর্থাৎ প্রতি ১,০০০ বার দেখাতে খরচ হয়েছে ২০ টাকা।`,
       faq: [
         { q: `ইমপ্রেশন মানে কী?`, a: `বিজ্ঞাপনটি মোট কতবার পর্দায় দেখানো হয়েছে, সেই সংখ্যাই ইমপ্রেশন। একজন একাধিকবার দেখলে প্রতিবার গোনা হয়।` },
@@ -9286,7 +9286,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the cost per thousand impressions (CPM).`,
         `Compare it with another campaign's figures.`,
       ],
-      formula: `Formula: CPM = spend ÷ impressions × 1000. Spend must be 0 or above, and impressions above 0. The result is shown to two decimal places. A lower CPM means the ad was shown more times for the same money.`,
+      formula: `Formula: CPM = spend ÷ impressions × 1000. Spend must be 0 or above, and impressions a whole number above 0. A very small CPM is shown with more decimals instead of as 0. A lower CPM means the ad was shown more times for the same money.`,
       example: `Example: spend 5,000 taka, impressions 250,000. CPM = 5,000 ÷ 250,000 × 1000 = 20 taka. So every 1,000 showings cost 20 taka.`,
       faq: [
         { q: `What is an impression?`, a: `It is the number of times the ad was shown on screen. If one person sees it twice, that counts twice.` },
@@ -9306,7 +9306,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে সিটিআর শতাংশ দেখুন।`,
         `আরেকটি বিজ্ঞাপনের সংখ্যা দিয়ে তুলনা করুন।`,
       ],
-      formula: `সূত্র: সিটিআর = ক্লিক ÷ ইমপ্রেশন × ১০০। ক্লিক ০ বা তার বেশি, ইমপ্রেশন ০-এর বেশি হতে হবে, আর ক্লিক ইমপ্রেশনের বেশি হতে পারবে না। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। সিটিআর বেশি হলে বিজ্ঞাপনটি বেশি আকর্ষণীয়।`,
+      formula: `সূত্র: সিটিআর = ক্লিক ÷ ইমপ্রেশন × ১০০। ক্লিক ও ইমপ্রেশন পূর্ণ সংখ্যা হতে হবে, ইমপ্রেশন ০-এর বেশি, আর ক্লিক ইমপ্রেশনের বেশি হতে পারবে না। খুব ছোট হার ০% না দেখিয়ে বেশি দশমিকে দেখানো হয়। সিটিআর বেশি হলে বিজ্ঞাপনটি বেশি আকর্ষণীয়।`,
       example: `উদাহরণ: ক্লিক ৫০০টি, ইমপ্রেশন ৫০,০০০ বার। সিটিআর = ৫০০ ÷ ৫০,০০০ × ১০০ = ১%। অর্থাৎ প্রতি ১০০ বার দেখায় গড়ে ১টি ক্লিক পড়েছে।`,
       faq: [
         { q: `সিটিআর বেশি হওয়া কি ভালো?`, a: `সাধারণত হ্যাঁ — বেশি সিটিআর মানে বিজ্ঞাপনটি দেখে বেশি মানুষ ক্লিক করেছে।` },
@@ -9324,7 +9324,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the CTR as a percentage.`,
         `Compare it with another ad's figures.`,
       ],
-      formula: `Formula: CTR = clicks ÷ impressions × 100. Clicks must be 0 or above, impressions above 0, and clicks cannot be more than impressions. The result is shown to two decimal places. A higher CTR means a more attractive ad.`,
+      formula: `Formula: CTR = clicks ÷ impressions × 100. Clicks and impressions must be whole numbers, impressions above 0, and clicks cannot be more than impressions. A very small rate is shown with more decimals instead of as 0%. A higher CTR means a more attractive ad.`,
       example: `Example: 500 clicks, 50,000 impressions. CTR = 500 ÷ 50,000 × 100 = 1%. So on average 1 click came from every 100 showings.`,
       faq: [
         { q: `Is a higher CTR better?`, a: `Usually yes — a higher CTR means more people clicked after seeing the ad.` },
@@ -9344,7 +9344,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে এনগেজমেন্ট রেট শতাংশ দেখুন।`,
         `আরেকটি পোস্টের সংখ্যা দিয়ে তুলনা করুন।`,
       ],
-      formula: `সূত্র: এনগেজমেন্ট রেট = মোট প্রতিক্রিয়া ÷ ভিত্তি সংখ্যা × ১০০। প্রতিক্রিয়া ০ বা তার বেশি, ভিত্তি সংখ্যা ০-এর বেশি হতে হবে। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। হার বেশি হলে দর্শকের সাড়া বেশি।`,
+      formula: `সূত্র: এনগেজমেন্ট রেট = মোট প্রতিক্রিয়া ÷ ভিত্তি সংখ্যা × ১০০। প্রতিক্রিয়া ও ভিত্তি সংখ্যা পূর্ণ সংখ্যা হতে হবে, ভিত্তি ০-এর বেশি। খুব ছোট হার ০% না দেখিয়ে বেশি দশমিকে দেখানো হয়। হার বেশি হলে দর্শকের সাড়া বেশি।`,
       example: `উদাহরণ: মোট প্রতিক্রিয়া ১,২০০টি, ফলোয়ার ১০,০০০ জন। এনগেজমেন্ট রেট = ১,২০০ ÷ ১০,০০০ × ১০০ = ১২%। অর্থাৎ প্রতি ১০০ ফলোয়ারে গড়ে ১২টি প্রতিক্রিয়া পড়েছে।`,
       faq: [
         { q: `ভিত্তি সংখ্যায় কী লিখব?`, a: `সাধারণত ফলোয়ারের সংখ্যা লিখুন। চাইলে পোস্টের মোট দর্শক (রিচ) দিয়েও হিসাব করতে পারেন।` },
@@ -9362,7 +9362,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the engagement rate as a percentage.`,
         `Compare it with another post's figures.`,
       ],
-      formula: `Formula: engagement rate = total interactions ÷ base number × 100. Interactions must be 0 or above, and the base number above 0. The result is shown to two decimal places. A higher rate means more response from the audience.`,
+      formula: `Formula: engagement rate = total interactions ÷ base number × 100. Interactions and the base number must be whole numbers, the base above 0. A very small rate is shown with more decimals instead of as 0%. A higher rate means more response from the audience.`,
       example: `Example: total interactions 1,200, followers 10,000. Engagement rate = 1,200 ÷ 10,000 × 100 = 12%. So on average 12 interactions came from every 100 followers.`,
       faq: [
         { q: `What should I enter as the base?`, a: `Usually the number of followers. You can also use the post's total viewers (reach) instead.` },
@@ -11877,7 +11877,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `প্রতিটি জিনিসের পরিমাণ লিখুন — চাল ও পেঁয়াজ কেজিতে, ডিম ডজনে, তেল লিটারে।`,
         `প্রতিটি জিনিসের পাশে আজকের বাজারদর লিখুন।`,
-        `যে জিনিস কিনবেন না, তার পরিমাণ শূন্য রাখুন।`,
+        `যে জিনিস কিনবেন না, তার পরিমাণ ও দাম দুটোই শূন্য রাখুন; কিনলে দাম বসাতেই হবে।`,
         `ফলাফলে প্রতিটি জিনিসের খরচ ও মোট বাজার খরচ দেখুন।`,
       ],
       formula: `নিয়ম: প্রতিটি জিনিসের খরচ = পরিমাণ × একক দাম। মোট বাজার খরচ হলো সব জিনিসের খরচের যোগফল। ডিমের দাম প্রতি ডজনে আর তেলের দাম প্রতি লিটারে বসাতে হয়, বাকিগুলো প্রতি কেজিতে।`,
@@ -11895,7 +11895,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the quantity of each item — rice and onion in kg, eggs in dozen, oil in litres.`,
         `Enter today's bazar rate beside each item.`,
-        `Leave the quantity at zero for anything you will not buy.`,
+        `Leave both quantity and price at zero for anything you will not buy; anything you buy needs its price.`,
         `Read the cost of each item and the total bazar cost.`,
       ],
       formula: `Rule: each item costs quantity × unit price. The total bazar cost is the sum of all item costs. Egg price is per dozen and oil price per litre; the rest are per kilogram.`,
@@ -14625,7 +14625,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `প্রতি শেয়ারে বার্ষিক লভ্যাংশ টাকায় বসান।`,
         `শেয়ারের বর্তমান দাম বসান।`,
-        `আপনার কাছে কতটি শেয়ার আছে তা বসান।`,
+        `আপনার কাছে কতটি শেয়ার আছে তা পূর্ণ সংখ্যায় বসান।`,
         `ফলাফলে লভ্যাংশের হার ও বার্ষিক লভ্যাংশের আয় দেখুন।`,
       ],
       formula: `সূত্র: লভ্যাংশের হার = (প্রতি শেয়ারে বার্ষিক লভ্যাংশ ÷ বর্তমান শেয়ার দাম) × ১০০। বার্ষিক আয় = প্রতি শেয়ারে লভ্যাংশ × শেয়ার সংখ্যা। দাম শূন্য হলে ভাগ করা যায় না বলে ভুলের বার্তা দেখায়।`,
@@ -14643,7 +14643,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the annual dividend per share in taka.`,
         `Enter the current share price.`,
-        `Enter how many shares you hold.`,
+        `Enter how many shares you hold, as a whole number.`,
         `Read the dividend yield and the annual dividend income.`,
       ],
       formula: `Formula: dividend yield = (annual dividend per share ÷ current share price) × 100. Annual income = dividend per share × number of shares. A price of zero cannot be divided by, so an error message appears instead.`,
@@ -14894,7 +14894,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তৃতীয় লট না থাকলে সেখানে ০ রাখুন।`,
         `ফলাফলে মোট খরচ ও গড় কেনা দাম দেখুন।`,
       ],
-      formula: `সূত্র: মোট খরচ = প্রতিটি লটের (শেয়ার × দাম)-এর যোগফল; গড় দাম = মোট খরচ ÷ মোট শেয়ার। এটি শেয়ার-সংখ্যা অনুযায়ী ভারিত গড় — শুধু দামগুলোর সাধারণ গড় নয়। ব্রোকারেজ ও কর হিসাবে ধরা হয় না।`,
+      formula: `সূত্র: মোট খরচ = প্রতিটি লটের (শেয়ার × দাম)-এর যোগফল; গড় দাম = মোট খরচ ÷ মোট শেয়ার। এটি শেয়ার-সংখ্যা অনুযায়ী ভারিত গড় — শুধু দামগুলোর সাধারণ গড় নয়। শেয়ার আছে এমন লটে দাম বসাতেই হবে। ব্রোকারেজ ও কর হিসাবে ধরা হয় না।`,
       example: `উদাহরণ: প্রথম লটে ১০টি শেয়ার ১০০ টাকা করে = ১,০০০ টাকা; দ্বিতীয় লটে ৫টি শেয়ার ১২০ টাকা করে = ৬০০ টাকা। মোট খরচ ১,৬০০ টাকা, মোট শেয়ার ১৫টি, গড় দাম = ১,৬০০ ÷ ১৫ ≈ ১০৬.৬৭ টাকা। দামের সাধারণ গড় (১১০) থেকে এটি আলাদা, কারণ প্রথম লটে শেয়ার বেশি।`,
       faq: [
         { q: `তিনটির বেশি লট থাকলে কী করব?`, a: `আগের লটগুলো মিলিয়ে একটি লট হিসেবে বসান — মোট শেয়ার ও মোট খরচ ঠিক থাকলে গড় একই থাকবে।` },
@@ -14912,7 +14912,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Leave lot 3 at 0 if you do not have a third lot.`,
         `Read the total cost and average buying price in the result.`,
       ],
-      formula: `Formula: total cost = the sum of (shares × price) for each lot; average price = total cost ÷ total shares. It is a share-weighted average, not a plain average of the prices. Brokerage and tax are not included.`,
+      formula: `Formula: total cost = the sum of (shares × price) for each lot; average price = total cost ÷ total shares. It is a share-weighted average, not a plain average of the prices. Every lot holding shares needs its price. Brokerage and tax are not included.`,
       example: `Example: lot 1 is 10 shares at ৳100 = ৳1,000; lot 2 is 5 shares at ৳120 = ৳600. Total cost is ৳1,600 for 15 shares, so the average price is 1,600 ÷ 15 ≈ ৳106.67. That differs from the plain average of the prices (110) because the first lot holds more shares.`,
       faq: [
         { q: `What if I have more than three lots?`, a: `Combine earlier lots into one entry — as long as total shares and total cost are right, the average stays the same.` },
@@ -23861,7 +23861,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মজুত EOQ ক্যালকুলেটর`,
       intro: `মজুত EOQ ক্যালকুলেটর বার্ষিক চাহিদা, প্রতি অর্ডারের খরচ ও এককপ্রতি বার্ষিক ধারণ খরচ থেকে একবারে কত একক অর্ডার করা সবচেয়ে সাশ্রয়ী তা হিসাব করে। বেশি অর্ডার করলে ধারণ খরচ বাড়ে, ঘন ঘন অর্ডার করলে অর্ডার খরচ বাড়ে — EOQ সেই দুই খরচের ভারসাম্যের পরিমাণ। দোকান, গুদাম বা ছোট ব্যবসার মজুত পরিকল্পনায় এটি কাজে লাগে।`,
       howTo: [
-        `এক বছরে মোট কত একক বিক্রি বা ব্যবহার হয় তা বসান।`,
+        `এক বছরে মোট কত একক বিক্রি বা ব্যবহার হয় তা পূর্ণ সংখ্যায় বসান।`,
         `একবার অর্ডার দিতে পরিবহনসহ মোট কত টাকা খরচ হয় তা বসান।`,
         `এক একক পণ্য এক বছর মজুত রাখতে কত টাকা খরচ হয় তা বসান।`,
         `ফলাফলে EOQ, বছরে অর্ডারের সংখ্যা, দুই অর্ডারের মাঝের দিন ও মোট বার্ষিক খরচ দেখুন।`,
@@ -23879,7 +23879,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Inventory EOQ Calculator`,
       intro: `The Inventory EOQ Calculator works out the most economical quantity to order each time from annual demand, the cost per order and the holding cost per unit per year. Ordering more raises holding cost; ordering often raises ordering cost — the EOQ is the quantity where the two balance. It helps with stock planning for a shop, warehouse or small business.`,
       howTo: [
-        `Enter how many units you sell or use in a year.`,
+        `Enter how many units you sell or use in a year, as a whole number.`,
         `Enter the full cost of placing one order, including delivery.`,
         `Enter what it costs to keep one unit in stock for a year.`,
         `Read the EOQ, orders per year, days between orders and total annual cost.`,

@@ -8,7 +8,10 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
+  // they never display as exactly 0 (depth15B).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-IN', { maximumFractionDigits: digits });
 }
 
 export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
@@ -64,7 +67,7 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
   ],
   example: {
     inputs: { annualDemand: 10000, orderCost: 500, holdingCostPerUnitYear: 10 },
-    headline: '1,000 একক',
+    headline: '1,000',
   },
   compute: (inputs) => {
     const demand = Number(inputs.annualDemand);
@@ -79,14 +82,14 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (demand <= 0 || demand > 100000000
+    if (demand <= 0 || demand > 100000000 || !Number.isInteger(demand)
       || orderCost <= 0 || orderCost > 100000000
       || holdingCost <= 0 || holdingCost > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'তিনটি মানই শূন্যের বেশি হতে হবে — চাহিদা, অর্ডার খরচ ও ধারণ খরচ কোনোটিই শূন্য বা ঋণাত্মক হতে পারবে না।',
-          en: 'All three values must be above zero — demand, order cost and holding cost cannot be zero or negative.',
+          bn: 'তিনটি মানই শূন্যের বেশি ও সীমার মধ্যে হতে হবে — বার্ষিক চাহিদা পূর্ণ সংখ্যায় বসান।',
+          en: 'All three values must be above zero and within their limits — annual demand must be a whole number of units.',
         },
       };
     }
@@ -107,11 +110,11 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
     }
     return {
       ok: true,
-      headline: `${fmt(eoq)} একক`,
+      headline: fmt(eoq),
       headlineLabel: { bn: 'একবারে অর্ডারের পরিমাণ (EOQ)', en: 'Order quantity each time (EOQ)' },
       tiles: [
         { label: { bn: 'বছরে অর্ডার', en: 'Orders per year' }, value: fmt(ordersPerYear) },
-        { label: { bn: 'দুই অর্ডারের মাঝে দিন', en: 'Days between orders' }, value: `${fmt(cycleDays)} দিন` },
+        { label: { bn: 'দুই অর্ডারের মাঝে দিন', en: 'Days between orders' }, value: fmt(cycleDays) },
         { label: { bn: 'বার্ষিক অর্ডার খরচ', en: 'Annual ordering cost' }, value: `৳${fmt(annualOrderingCost)}` },
         { label: { bn: 'বার্ষিক ধারণ খরচ', en: 'Annual holding cost' }, value: `৳${fmt(annualHoldingCost)}` },
         { label: { bn: 'মোট বার্ষিক খরচ (অর্ডার + ধারণ)', en: 'Total annual cost (ordering + holding)' }, value: `৳${fmt(totalCost)}` },
