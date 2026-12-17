@@ -1,10 +1,8 @@
 /**
- * Shared pure helpers for the browser video/audio tools (100-Tools Project,
+ * Shared pure helpers for the video/audio tools (100-Tools Project,
  * second batch). No DOM in this file: everything here is pure and unit
- * tested. No network, no fetch, no Firestore — files never leave the
- * browser. Output formats are labelled honestly: MediaRecorder output is
- * WebM (MP4 only where the browser reports it), audio extraction is WAV
- * (MP3 is not possible without an encoder library, and none is added).
+ * tested. Output formats are labelled honestly: MediaRecorder output is
+ * WebM (MP4 only where the browser reports it), audio extraction is WAV.
  */
 
 /** Maximum video/audio file accepted by the video tools (200 MB). */
@@ -53,8 +51,12 @@ function hasMediaKind(file: Blob, kind: 'video' | 'audio', extensions: Set<strin
   if (type !== '' && type !== 'application/octet-stream') return false;
   const name = (file as { name?: unknown }).name;
   if (typeof name !== 'string') return false;
-  const ext = name.split('.').pop()?.toLowerCase() ?? '';
-  return extensions.has(ext);
+  // Require a real "base.ext" shape: a file literally named "mp4" or
+  // ".mp4" has no base name and is not accepted on extension alone
+  // (depth9: extension-only names slipped through).
+  const match = /^(.+)\.([^.]+)$/.exec(name.trim());
+  if (!match || !(match[1] as string).trim()) return false;
+  return extensions.has((match[2] as string).toLowerCase());
 }
 
 /** Throw unless the file is a non-empty video file within the size limit. */
@@ -96,12 +98,33 @@ export function isMediaRecorderSupported(): boolean {
   return typeof MediaRecorder !== 'undefined';
 }
 
-/** Human byte count: 500 -> "500 B", 1536 -> "1.5 KB", 2.5 MB -> "2.5 MB". */
+/** Human byte count: 500 -> "500 B", 1536 -> "1.5 KB", 2.5 GB -> "2.5 GB". */
 export function formatBytes(n: number): string {
   if (!Number.isFinite(n) || n < 0) return '0 B';
   if (n < 1024) return `${Math.round(n)} B`;
   if (n < 1024 * 1024) return `${parseFloat((n / 1024).toFixed(1))} KB`;
-  return `${parseFloat((n / 1024 / 1024).toFixed(2))} MB`;
+  if (n < 1024 * 1024 * 1024) return `${parseFloat((n / 1024 / 1024).toFixed(2))} MB`;
+  return `${parseFloat((n / 1024 / 1024 / 1024).toFixed(2))} GB`;
+}
+
+/**
+ * Safe output base name from a user file name or a user-typed name:
+ * drops any path, strips the extension, replaces characters that are
+ * illegal in file names (and control characters) with "-", trims
+ * leading/trailing dots and dashes, and caps the length. Falls back
+ * when nothing usable remains. Pure: "../../etc/passwd.mp4" ->
+ * "passwd"; "  .mp4" -> fallback; "my song.mp3" -> "my song".
+ */
+export function sanitizeOutputBase(originalName: string, fallback: string): string {
+  const leaf = originalName.split(/[\\/]/).pop() ?? '';
+  const noExt = leaf.replace(/\.[^.]*$/, '');
+  const cleaned = noExt
+    .replace(/[\u0000-\u001f\u007f<>:"/\\|?*]/g, '-')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.-]+|[\s.-]+$/g, '')
+    .slice(0, 100)
+    .replace(/[\s.-]+$/g, '');
+  return cleaned || fallback;
 }
 
 /**
@@ -122,18 +145,15 @@ export function formatSeconds(totalSeconds: number): string {
  * "clip" + "-trimmed" -> "clip-trimmed.webm".
  */
 export function buildWebmFilename(originalName: string, suffix: string): string {
-  const base = originalName.replace(/\.[^.]*$/, '') || 'video';
-  return `${base}${suffix}.webm`;
+  return `${sanitizeOutputBase(originalName, 'video')}${suffix}.webm`;
 }
 
 /** Output filename for an MP4 result: "my video.webm" + "-sd" -> "my video-sd.mp4". */
 export function buildMp4Filename(originalName: string, suffix: string): string {
-  const base = originalName.replace(/\.[^.]*$/, '') || 'video';
-  return `${base}${suffix}.mp4`;
+  return `${sanitizeOutputBase(originalName, 'video')}${suffix}.mp4`;
 }
 
 /** Output filename for a WAV result: "my video.mp4" -> "my video.wav". */
 export function buildWavFilename(originalName: string): string {
-  const base = originalName.replace(/\.[^.]*$/, '') || 'audio';
-  return `${base}.wav`;
+  return `${sanitizeOutputBase(originalName, 'audio')}.wav`;
 }

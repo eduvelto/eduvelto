@@ -3,19 +3,20 @@
 // PageShell (no own h1 / Breadcrumb). Engine: makeGif() in
 // src/lib/tools/videoToGif.ts. Turn up to 15 seconds of a video
 // into a looping animated GIF, with a choice of start, frame rate
-// and width. 100% in-browser; nothing is uploaded.
+// and width.
 //
 // HONEST LIMITS: a GIF holds at most 256 colours per frame and no
 // sound, so colours shift a little (dithering helps) and the sound
 // is dropped. Long or wide clips make a large file — width, frame
 // rate and length are the three things that decide the size.
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { makeGif, buildGifFilename, GIF_MAX_SECONDS } from '../../lib/tools/videoToGif';
-import { assertVideoFile, formatBytes, formatSeconds } from '../../lib/tools/videoCommon';
+import { assertVideoFile, formatBytes, formatSeconds, sanitizeOutputBase } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -69,7 +70,15 @@ export function VideoToGifTool() {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const pickRef = useRef(0);
+  const fileUrlRef = useRef<string | null>(null);
+  const [outName, setOutName] = useState('');
   const [result, setResult] = useState<GifResult | null>(null);
+
+  function invalidateResult(): void {
+    if (result) URL.revokeObjectURL(result.url);
+    setResult(null);
+  }
 
   function clearResults(): void {
     setError(null);
@@ -78,8 +87,13 @@ export function VideoToGifTool() {
     setResult(null);
   }
 
+  useEffect(() => () => {
+    if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
+  }, []);
+
   function handleFiles(files: FileList): void {
     const next = files[0] ?? null;
+    const token = ++pickRef.current;
     clearResults();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     setFileUrl(null);
@@ -98,13 +112,21 @@ export function VideoToGifTool() {
       return;
     }
     setFile(next);
-    setFileUrl(URL.createObjectURL(next));
+    const previewUrl = URL.createObjectURL(next);
+    fileUrlRef.current = previewUrl;
+    setFileUrl(previewUrl);
     probeVideo(next)
       .then((meta) => {
+        if (token !== pickRef.current) return;
+        if (!Number.isFinite(meta.duration) || meta.duration <= 0) {
+          setError(t({ bn: 'ভিডিওটির দৈর্ঘ্য পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not read this video’s length — it may be corrupt or unsupported.' }));
+          return;
+        }
         setDuration(meta.duration);
-        setLength(String(Math.min(5, Math.max(0.5, Math.floor(meta.duration)))));
+        setLength(String(Math.min(5, Math.round(meta.duration * 10) / 10)));
       })
       .catch(() => {
+        if (token !== pickRef.current) return;
         setError(t({ bn: 'ভিডিওটি ডিকোড করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not decode this video — it may be corrupt or in an unsupported format.' }));
       });
   }
@@ -117,8 +139,8 @@ export function VideoToGifTool() {
       const made = await makeGif(
         file,
         {
-          start: Number(start) || 0,
-          length: Number(length) || 0,
+          start: parseLocalizedNumber(start) ?? -1,
+          length: parseLocalizedNumber(length) ?? 0,
           fps: Number(fps),
           width: Number(width),
           dither,
@@ -127,6 +149,7 @@ export function VideoToGifTool() {
         (done, total) => setProgress({ done, total }),
       );
       setProgress(null);
+      setOutName(buildGifFilename(file.name));
       setResult({
         blob: made.blob,
         url: URL.createObjectURL(made.blob),
@@ -140,9 +163,11 @@ export function VideoToGifTool() {
     } catch (err) {
       setProgress(null);
       setError(
-        err instanceof Error
-          ? err.message
-          : t({ bn: 'GIF বানানো যায়নি।', en: 'Could not make the GIF.' }),
+        err instanceof Error && /past the end/.test(err.message)
+          ? t({ bn: 'শুরুর সময় ভিডিওর শেষের পরে — আগের সময় বাছুন।', en: 'The start is past the end of the video — pick an earlier start.' })
+          : err instanceof Error && /Length must/.test(err.message)
+            ? t({ bn: 'দৈর্ঘ্য ০-এর বেশি ও সর্বোচ্চ ১৫ সেকেন্ড হতে হবে।', en: 'Length must be over 0 and at most 15 seconds.' })
+            : t({ bn: 'GIF বানানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not make the GIF — the file may be corrupt or unsupported.' }),
       );
     } finally {
       setBusy(false);
@@ -150,7 +175,7 @@ export function VideoToGifTool() {
   }
 
   return (
-    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
+    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }} onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFiles(e.clipboardData.files); }}>
       <ToolHero
         titleBn="ভিডিও থেকে GIF"
         titleEn="Video to GIF"
@@ -160,7 +185,9 @@ export function VideoToGifTool() {
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={() => {
+          pickRef.current += 1;
           if (fileUrl) URL.revokeObjectURL(fileUrl);
+          fileUrlRef.current = null;
           setFile(null);
           setFileUrl(null);
           setDuration(null);
@@ -206,13 +233,13 @@ export function VideoToGifTool() {
             <input
               id="video-gif-start"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0"
               step="0.1"
               inputMode="decimal"
               value={start}
               disabled={duration === null}
-              onChange={(e) => setStart(e.target.value)}
+              onChange={(e) => { setStart(e.target.value); invalidateResult(); }}
             />
             <label style={optionLabelStyle} htmlFor="video-gif-length">
               {t({ bn: `দৈর্ঘ্য (সেকেন্ড, সর্বোচ্চ ${GIF_MAX_SECONDS})`, en: `Length (seconds, up to ${GIF_MAX_SECONDS})` })}
@@ -220,14 +247,14 @@ export function VideoToGifTool() {
             <input
               id="video-gif-length"
               style={inputStyle}
-              type="number"
+              type="text"
               min="0.5"
               max={GIF_MAX_SECONDS}
               step="0.5"
               inputMode="decimal"
               value={length}
               disabled={duration === null}
-              onChange={(e) => setLength(e.target.value)}
+              onChange={(e) => { setLength(e.target.value); invalidateResult(); }}
             />
             <p style={noteStyle}>
               {t({
@@ -245,7 +272,7 @@ export function VideoToGifTool() {
                   style={selectStyle}
                   value={fps}
                   disabled={duration === null}
-                  onChange={(e) => setFps(e.target.value)}
+                  onChange={(e) => { setFps(e.target.value); invalidateResult(); }}
                 >
                   <option value="5">5 fps</option>
                   <option value="10">10 fps</option>
@@ -261,7 +288,7 @@ export function VideoToGifTool() {
                   style={selectStyle}
                   value={width}
                   disabled={duration === null}
-                  onChange={(e) => setWidth(e.target.value)}
+                  onChange={(e) => { setWidth(e.target.value); invalidateResult(); }}
                 >
                   <option value="240">240 px</option>
                   <option value="320">320 px</option>
@@ -277,12 +304,18 @@ export function VideoToGifTool() {
                 en: '10 fps at 400 px wide is a good balance of smoothness and size. Halving the width makes the file roughly four times smaller.',
               })}
             </p>
+            <p style={noteStyle}>
+              {t({
+                bn: `আনুমানিক ফ্রেম: ${Math.min(225, Math.max(0, Math.ceil((parseLocalizedNumber(length) ?? 0) * Number(fps))))}টি — ফ্রেম বেশি হলে ফাইল বড় হয়।`,
+                en: `About ${Math.min(225, Math.max(0, Math.ceil((parseLocalizedNumber(length) ?? 0) * Number(fps))))} frames — more frames make a larger file.`,
+              })}
+            </p>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '12px 0 4px', cursor: 'pointer' }}>
               <input
                 id="video-gif-dither"
                 type="checkbox"
                 checked={dither}
-                onChange={() => setDither(!dither)}
+                onChange={() => { setDither(!dither); invalidateResult(); }}
                 style={{ marginTop: 4 }}
               />
               <span>
@@ -328,8 +361,10 @@ export function VideoToGifTool() {
                 { labelBn: 'ফ্রেম রেট', labelEn: 'Frame rate', value: `${result.fps} fps` },
               ]}
             />
+            <label style={optionLabelStyle} htmlFor="video-gif-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+            <input id="video-gif-out-name" style={inputStyle} type="text" value={outName} onChange={(e) => setOutName(e.target.value)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(`${sanitizeOutputBase(outName, 'video')}.gif`, result.blob)} />
             </div>
             <p style={noteStyle}>
               {t({

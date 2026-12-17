@@ -52,7 +52,7 @@ describe('validateTrimTimes', () => {
   });
 
   it('clamps fades to the clip length and negative values to zero', () => {
-    expect(validateTrimTimes(0, 2, 60, 5, 5)).toEqual({ start: 0, end: 2, fadeIn: 2, fadeOut: 2 });
+    expect(validateTrimTimes(0, 2, 60, 5, 5)).toEqual({ start: 0, end: 2, fadeIn: 1, fadeOut: 1 }); // depth9: overlapping fades scaled to meet
     expect(validateTrimTimes(0, 10, 60, -1, -2)).toEqual({ start: 0, end: 10, fadeIn: 0, fadeOut: 0 });
   });
 

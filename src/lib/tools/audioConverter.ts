@@ -17,6 +17,57 @@ export function floatTo16BitPcm(samples: Float32Array): Int16Array {
   return out;
 }
 
+
+/**
+ * Downmix any channel count to stereo (depth9): surround files
+ * (5.1 etc.) used to throw "needs 1 or 2 channels". Layout assumed
+ * FL, FR, then centre / LFE / surrounds: centre goes to both sides
+ * at 0.707, remaining channels alternate left/right at 0.707, and
+ * the result is peak-scaled to 1 so the mix never hard-clips.
+ * Mono/stereo pass through unchanged. Pure.
+ */
+export function downmixToStereo(channels: Float32Array[]): Float32Array[] {
+  if (channels.length <= 2) return channels;
+  const frames = channels[0]?.length ?? 0;
+  const left = new Float32Array(frames);
+  const right = new Float32Array(frames);
+  const add = (target: Float32Array, ch: Float32Array, gain: number) => {
+    for (let i = 0; i < frames; i += 1) target[i] = (target[i] as number) + (ch[i] ?? 0) * gain;
+  };
+  add(left, channels[0] as Float32Array, 1);
+  add(right, channels[1] as Float32Array, 1);
+  for (let c = 2; c < channels.length; c += 1) {
+    if (c === 2) {
+      add(left, channels[c] as Float32Array, Math.SQRT1_2);
+      add(right, channels[c] as Float32Array, Math.SQRT1_2);
+    } else if (c % 2 === 1) {
+      add(left, channels[c] as Float32Array, Math.SQRT1_2);
+    } else {
+      add(right, channels[c] as Float32Array, Math.SQRT1_2);
+    }
+  }
+  let peak = 0;
+  for (const ch of [left, right]) {
+    for (let i = 0; i < frames; i += 1) peak = Math.max(peak, Math.abs(ch[i] as number));
+  }
+  if (peak > 1) {
+    for (const ch of [left, right]) {
+      for (let i = 0; i < frames; i += 1) ch[i] = (ch[i] as number) / peak;
+    }
+  }
+  return [left, right];
+}
+
+function checkedStereo(channels: Float32Array[], label: string): Float32Array[] {
+  if (channels.length < 1) throw new Error(`${label} export needs at least 1 channel`);
+  const frames = channels[0]?.length ?? 0;
+  if (frames === 0) throw new Error('This file has no audio samples to convert (empty audio)');
+  for (const ch of channels) {
+    if (ch.length !== frames) throw new Error('Channels have different lengths');
+  }
+  return downmixToStereo(channels);
+}
+
 function writeAscii(view: DataView, offset: number, text: string): void {
   for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
 }
@@ -30,13 +81,8 @@ export function encodeWavPcm(channels: Float32Array[], sampleRate: number): Blob
   if (!Number.isInteger(sampleRate) || sampleRate <= 0) {
     throw new Error(`Sample rate must be a positive whole number, got ${sampleRate}`);
   }
-  if (channels.length < 1 || channels.length > 2) {
-    throw new Error('WAV export needs 1 or 2 channels');
-  }
+  channels = checkedStereo(channels, 'WAV');
   const frames = channels[0].length;
-  for (const ch of channels) {
-    if (ch.length !== frames) throw new Error('Channels have different lengths');
-  }
   const numChannels = channels.length;
   const bytesPerSample = 2;
   const blockAlign = numChannels * bytesPerSample;
@@ -94,13 +140,14 @@ export function encodeMp3Pcm(
   if (!Number.isInteger(sampleRate) || sampleRate <= 0) {
     throw new Error(`Sample rate must be a positive whole number, got ${sampleRate}`);
   }
-  if (channels.length < 1 || channels.length > 2) {
-    throw new Error('MP3 export needs 1 or 2 channels');
+  if (!Number.isInteger(bitrateKbps) || bitrateKbps < 32 || bitrateKbps > 320) {
+    throw new Error(`MP3 bitrate must be a whole number from 32 to 320 kbps, got ${bitrateKbps}`);
   }
+  if (sampleRate < 8000 || sampleRate > 48000) {
+    throw new Error(`MP3 export needs a sample rate from 8000 to 48000 Hz, got ${sampleRate}`);
+  }
+  channels = checkedStereo(channels, 'MP3');
   const frames = channels[0].length;
-  for (const ch of channels) {
-    if (ch.length !== frames) throw new Error('Channels have different lengths');
-  }
   const encoder = new Mp3Encoder(channels.length, sampleRate, bitrateKbps);
   const pcm = channels.map((ch) => floatTo16BitPcm(ch));
   const parts: Uint8Array[] = [];
@@ -137,9 +184,13 @@ export function looksLikeMp3(bytes: Uint8Array): boolean {
   return bytes.length >= 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
 }
 
-/** Seconds -> "m:ss" (65 -> "1:05"), for the duration display. */
+/** Seconds -> "m:ss" (65 -> "1:05") or "h:mm:ss" past an hour. */
 export function formatAudioDuration(totalSeconds: number): string {
   if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return '0:00';
   const whole = Math.floor(totalSeconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+  const seconds = String(whole % 60).padStart(2, '0');
+  if (whole >= 3600) {
+    return `${Math.floor(whole / 3600)}:${String(Math.floor(whole / 60) % 60).padStart(2, '0')}:${seconds}`;
+  }
+  return `${Math.floor(whole / 60)}:${seconds}`;
 }

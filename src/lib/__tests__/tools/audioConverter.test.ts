@@ -53,9 +53,9 @@ describe('encodeWavPcm', () => {
     expect(view.getInt16(50, true)).toBe(32767); // R1
   });
 
-  it('throws on 0 or 3 channels and on mismatched lengths', () => {
+  it('throws on 0 channels and mismatched lengths; 3+ channels downmix (depth9)', () => {
     expect(() => encodeWavPcm([], 44100)).toThrow();
-    expect(() => encodeWavPcm([new Float32Array(2), new Float32Array(2), new Float32Array(2)], 44100)).toThrow();
+    expect(encodeWavPcm([new Float32Array(2), new Float32Array(2), new Float32Array(2)], 44100).size).toBeGreaterThan(44);
     expect(() => encodeWavPcm([new Float32Array(2), new Float32Array(3)], 44100)).toThrow();
   });
 });
@@ -100,7 +100,7 @@ describe('formatAudioDuration', () => {
     expect(formatAudioDuration(0)).toBe('0:00');
     expect(formatAudioDuration(5)).toBe('0:05');
     expect(formatAudioDuration(65)).toBe('1:05');
-    expect(formatAudioDuration(3600)).toBe('60:00');
+    expect(formatAudioDuration(3600)).toBe('1:00:00'); // depth9 hours
     expect(formatAudioDuration(NaN)).toBe('0:00');
   });
 });

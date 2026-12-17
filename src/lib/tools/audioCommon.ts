@@ -1,13 +1,12 @@
 // Eduvelto — shared helpers for the browser audio tools (Media batch,
 // 6 Dec 2026, PrintxPDF replication).
 //
-// Everything here runs in the browser tab: files are decoded with the
-// Web Audio API and never uploaded. The WAV encoder lives in
+// Files are decoded with the Web Audio API. The WAV encoder lives in
 // videoToAudio.ts and is re-exported here so the audio tools share one
 // encoder. Time inputs follow the counterpart pages: plain seconds
 // ("75.5") or minutes:seconds ("1:15.5").
 
-import { assertAudioFile } from './videoCommon';
+import { assertAudioFile, sanitizeOutputBase } from './videoCommon';
 import { normalizeBanglaDigits } from './banglaDigits';
 import {
   encodeWavPcm16,
@@ -35,7 +34,7 @@ export function parseTimeInput(text: string): number {
   }
   const numbers = parts.map((part) => {
     // Plain decimal only: Number() alone would accept "0x10" / "1e2".
-    if (!/^\d+(\.\d+)?$/.test(part.trim())) return Number.NaN;
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(part.trim())) return Number.NaN;
     return Number(part);
   });
   if (numbers.some((n) => !Number.isFinite(n) || n < 0)) {
@@ -57,6 +56,9 @@ export function parseTimeInput(text: string): number {
   let total = seconds;
   if (numbers.length >= 2) total += (numbers[numbers.length - 2] as number) * 60;
   if (numbers.length === 3) total += (numbers[0] as number) * 3600;
+  if (!Number.isFinite(total)) {
+    throw new Error(`Cannot read the time "${text}" — the number is too large`);
+  }
   return total;
 }
 
@@ -83,6 +85,9 @@ export async function decodeAudioFile(file: Blob): Promise<DecodedAudio> {
     for (let c = 0; c < decoded.numberOfChannels; c++) {
       channelData.push(decoded.getChannelData(c));
     }
+    if (decoded.numberOfChannels < 1 || decoded.length === 0) {
+      throw new Error('This file has no audio samples');
+    }
     return {
       numberOfChannels: decoded.numberOfChannels,
       sampleRate: decoded.sampleRate,
@@ -100,6 +105,5 @@ export async function decodeAudioFile(file: Blob): Promise<DecodedAudio> {
 
 /** Output filename with a suffix: "my song.mp3" + "-trimmed" -> "my song-trimmed.wav". */
 export function buildSuffixedWavFilename(originalName: string, suffix: string): string {
-  const base = originalName.replace(/\.[^.]*$/, '').trim() || 'audio';
-  return `${base}${suffix}.wav`;
+  return `${sanitizeOutputBase(originalName, 'audio')}${suffix}.wav`;
 }

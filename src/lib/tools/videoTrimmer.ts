@@ -61,6 +61,9 @@ export function validateTrimRange(start: number, end: number, duration: number):
   if (!Number.isFinite(duration) || duration <= 0) {
     throw new Error(`Video duration must be a positive number of seconds, got ${duration}`);
   }
+  if (!Number.isFinite(start) || !Number.isFinite(end)) {
+    throw new Error(`Start and end must be numbers of seconds, got ${start} to ${end}`);
+  }
   const clampedStart = clampTrimValue(start, 0, duration);
   const clampedEnd = clampTrimValue(end, 0, duration);
   if (clampedStart >= clampedEnd) {
@@ -85,13 +88,11 @@ function defaultLoadVideo(file: Blob): Promise<HTMLVideoElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.muted = true;
     video.playsInline = true;
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
-      resolve(video);
-    };
+    (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl = url;
+    video.onloadedmetadata = () => resolve(video);
     video.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error('Could not decode this video — it may be corrupt or in an unsupported format'));
@@ -123,25 +124,44 @@ async function defaultRecordSegment(
       reject(new Error('Recording failed in this browser — try a different browser'));
     recorder.onstop = () => resolve(new Blob(chunks, { type: WEBM_MIME_TYPE }));
   });
-  const stopAtEnd = (): void => {
-    if (video.currentTime >= end || video.ended) {
-      video.pause();
-      if (recorder.state !== 'inactive') {
-        try {
-          recorder.stop();
-        } catch {
-          /* already stopped */
-        }
+  let settled = false;
+  const stopRecording = (): void => {
+    if (settled) return;
+    settled = true;
+    video.pause();
+    if (recorder.state !== 'inactive') {
+      try {
+        recorder.stop();
+      } catch {
+        /* already stopped */
       }
     }
   };
+  const stopAtEnd = (): void => {
+    if (video.currentTime >= end || video.ended) stopRecording();
+  };
+  // Safety net: a stalled video must not hang the tool forever.
+  const safety = setTimeout(stopRecording, Math.max(5000, (end - start) * 1000 + 10000));
   video.addEventListener('timeupdate', stopAtEnd);
-  recorder.start();
+  video.addEventListener('ended', stopRecording);
   try {
-    video.currentTime = start;
+    // Seek BEFORE starting the recorder so the clip does not begin
+    // with frames from before the start point.
+    await new Promise<void>((resolveSeek) => {
+      const onSeeked = (): void => {
+        video.removeEventListener('seeked', onSeeked);
+        resolveSeek();
+      };
+      video.addEventListener('seeked', onSeeked);
+      video.currentTime = start;
+      setTimeout(onSeeked, 3000);
+    });
+    recorder.start();
     await video.play();
   } catch {
+    clearTimeout(safety);
     video.removeEventListener('timeupdate', stopAtEnd);
+    video.removeEventListener('ended', stopRecording);
     if (recorder.state !== 'inactive') {
       try {
         recorder.stop();
@@ -154,7 +174,9 @@ async function defaultRecordSegment(
   try {
     return await done;
   } finally {
+    clearTimeout(safety);
     video.removeEventListener('timeupdate', stopAtEnd);
+    video.removeEventListener('ended', stopRecording);
   }
 }
 
@@ -172,18 +194,25 @@ export async function trimVideo(
   const loadVideo = deps.loadVideo ?? defaultLoadVideo;
   const recordSegment = deps.recordSegment ?? defaultRecordSegment;
   const video = await loadVideo(file);
-  const duration = video.duration;
-  if (!Number.isFinite(duration) || duration <= 0) {
-    throw new Error('Could not read this video’s duration — it may be corrupt or unsupported');
-  }
-  const range = validateTrimRange(start, end, duration);
-  const blob = await recordSegment(video, range.start, range.end);
-  return {
+  const objectUrl = (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl;
+  try {
+    const duration = video.duration;
+    if (!Number.isFinite(duration) || duration <= 0) {
+      throw new Error('Could not read this video’s duration — it may be corrupt or unsupported');
+    }
+    const range = validateTrimRange(start, end, duration);
+    const blob = await recordSegment(video, range.start, range.end);
+    if (blob.size === 0) {
+      throw new Error('Recording produced an empty video — try a different browser');
+    }
+    return {
     blob,
     start: range.start,
     end: range.end,
     trimmedSeconds: trimDurationSeconds(range.start, range.end),
     mimeType: WEBM_MIME_TYPE,
-  };
+    };
+  } finally {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  }
 }
-

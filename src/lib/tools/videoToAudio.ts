@@ -71,8 +71,8 @@ export function encodeWavPcm16(audio: DecodedAudio): Blob {
   if (!Number.isInteger(numberOfChannels) || numberOfChannels < 1) {
     throw new Error(`numberOfChannels must be a positive integer, got ${numberOfChannels}`);
   }
-  if (!Number.isFinite(sampleRate) || sampleRate <= 0) {
-    throw new Error(`sampleRate must be a positive number, got ${sampleRate}`);
+  if (!Number.isInteger(sampleRate) || sampleRate <= 0) {
+    throw new Error(`sampleRate must be a positive whole number, got ${sampleRate}`);
   }
   if (channelData.length !== numberOfChannels) {
     throw new Error(
@@ -80,6 +80,9 @@ export function encodeWavPcm16(audio: DecodedAudio): Blob {
     );
   }
   const frameCount = channelData[0]?.length ?? 0;
+  if (frameCount === 0) {
+    throw new Error('This file has no audio samples to extract (empty audio)');
+  }
   for (const channel of channelData) {
     if (channel.length !== frameCount) {
       throw new Error('All channels must have the same number of samples');

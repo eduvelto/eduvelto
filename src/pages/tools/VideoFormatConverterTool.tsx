@@ -2,16 +2,14 @@
 // batch).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// The video is re-encoded with MediaRecorder 100% in the browser; the
-// file never leaves the device. WebM is offered everywhere; MP4 is
+// The video is re-encoded with MediaRecorder. Each format is
 // offered ONLY where this browser reports it can record it
-// (MediaRecorder.isTypeSupported('video/mp4') — Safari supports it,
-// Chrome/Firefox generally do not). The supported formats are stated
+// (MediaRecorder.isTypeSupported). The supported formats are stated
 // BEFORE the user starts, and no fake conversion is ever offered.
 // Real-browser re-encode check still owed before ship (Node has no
 // MediaRecorder).
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -26,6 +24,7 @@ import {
   formatBytes,
   isMediaRecorderSupported,
   MAX_VIDEO_FILE_BYTES,
+  sanitizeOutputBase,
 } from '../../lib/tools/videoCommon';
 
 const inputStyle: CSSProperties = {
@@ -159,13 +158,11 @@ function loadRealVideo(file: Blob): Promise<HTMLVideoElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.muted = true;
     video.playsInline = true;
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
-      resolve(video);
-    };
+    (video as HTMLVideoElement & { __eduveltoObjectUrl?: string }).__eduveltoObjectUrl = url;
+    video.onloadedmetadata = () => resolve(video);
     video.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error('Could not decode this video'));
@@ -178,12 +175,21 @@ export function VideoFormatConverterTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [format, setFormat] = useState<VideoOutputFormat>('webm');
+  const [format, setFormat] = useState<VideoOutputFormat>(
+    () => detectSupportedFormatsInBrowser().supported[0]?.format ?? 'webm',
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
   const [resultName, setResultName] = useState('');
+  const [resultSize, setResultSize] = useState(0);
+  const resultUrlRef = useRef<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
+  useEffect(() => () => {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
   const [resultFormat, setResultFormat] = useState<VideoOutputFormat>('webm');
   const [copied, setCopied] = useState(false);
 
@@ -205,7 +211,10 @@ export function VideoFormatConverterTool() {
   }
 
   function handleFileChange(next: File | null): void {
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = null;
     setResultUrl(null);
+    setResultSize(0);
     setError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
@@ -221,7 +230,9 @@ export function VideoFormatConverterTool() {
       return;
     }
     setFile(next);
-    setPreviewUrl(URL.createObjectURL(next));
+    const preview = URL.createObjectURL(next);
+    previewUrlRef.current = preview;
+    setPreviewUrl(preview);
   }
 
   async function handleConvert(): Promise<void> {
@@ -233,7 +244,10 @@ export function VideoFormatConverterTool() {
       const result = await convertVideo(file, format, { loadVideo: loadRealVideo });
       setResultFormat(result.format);
       setResultName(buildConvertedFilename(file.name, result.format));
-      setResultUrl(URL.createObjectURL(result.blob));
+      setResultSize(result.blob.size);
+      const url = URL.createObjectURL(result.blob);
+      resultUrlRef.current = url;
+      setResultUrl(url);
     } catch {
       setError('failed');
     } finally {
@@ -242,7 +256,10 @@ export function VideoFormatConverterTool() {
   }
 
   return (
-    <section className="ev-card" style={cardStyle} aria-labelledby="video-format-converter-title">
+    <section className="ev-card" style={cardStyle} aria-labelledby="video-format-converter-title"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); handleFileChange(e.dataTransfer.files?.[0] ?? null); }}
+      onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFileChange(e.clipboardData.files[0] ?? null); }}>
       <div style={heroStyle}>
         <h2 id="video-format-converter-title" style={{ fontSize: 22, color: '#fff', margin: '0 0 4px', fontFamily: 'var(--font-head)' }}>
           {t({ bn: 'ভিডিওর ধরন বদলান', en: 'Convert video format' })}
@@ -265,8 +282,8 @@ export function VideoFormatConverterTool() {
         </p>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
           {t({
-            bn: 'MP4 শুধু সেই ব্রাউজারেই দেখায় যেখানে সেটা রেকর্ড করা যায় (যেমন Safari); Chrome/Firefox-এ সাধারণত শুধু WebM পাওয়া যায়।',
-            en: 'MP4 is only offered where the browser can record it (for example Safari); Chrome/Firefox usually offer WebM only.',
+            bn: 'কোন ফরম্যাট পাওয়া যাবে তা আপনার ব্রাউজারের ওপর নির্ভর করে — ওপরে যা দেখাচ্ছে, শুধু সেটাই এখানে বানানো যাবে। রূপান্তরে ভিডিওটি পুরোটা আবার রেকর্ড হয়, তাই লম্বা ভিডিওতে সময় লাগে।',
+            en: 'Which formats are available depends on your browser — only what is listed above can be made here. Converting re-records the whole video, so long videos take a while.',
           })}
         </p>
       </div>
@@ -286,7 +303,7 @@ export function VideoFormatConverterTool() {
           id="video-convert-file"
           style={inputStyle}
           type="file"
-          accept="video/*"
+          accept="video/*,.mp4,.webm,.mov,.mkv,.m4v"
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
         <p style={noteStyle}>
@@ -294,6 +311,11 @@ export function VideoFormatConverterTool() {
           {formatBytes(MAX_VIDEO_FILE_BYTES)}
         </p>
       </div>
+      {file ? (
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, marginTop: 8 }} onClick={() => handleFileChange(null)}>
+          {t({ bn: 'ফাইল সরিয়ে ফেলুন', en: 'Clear file' })}
+        </button>
+      ) : null}
       {previewUrl ? (
         <video src={previewUrl} controls style={previewStyle} aria-label={t({ bn: 'ভিডিও প্রিভিউ', en: 'Video preview' })} />
       ) : null}
@@ -307,7 +329,7 @@ export function VideoFormatConverterTool() {
             style={format === 'mp4' ? presetChipActiveStyle : presetChipStyle}
             aria-pressed={format === 'mp4'}
             disabled={!canMp4}
-            onClick={() => setFormat('mp4')}
+            onClick={() => { setFormat('mp4'); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
           >
             {t({ bn: 'আইফোন — MP4', en: 'iPhone — MP4' })}
           </button>
@@ -316,7 +338,7 @@ export function VideoFormatConverterTool() {
             style={format === 'webm' ? presetChipActiveStyle : presetChipStyle}
             aria-pressed={format === 'webm'}
             disabled={!canWebm}
-            onClick={() => setFormat('webm')}
+            onClick={() => { setFormat('webm'); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
           >
             {t({ bn: 'অ্যান্ড্রয়েড — WebM', en: 'Android — WebM' })}
           </button>
@@ -326,7 +348,7 @@ export function VideoFormatConverterTool() {
           style={inputStyle}
           value={format}
           disabled={support.supported.length === 0}
-          onChange={(e) => setFormat(e.target.value as VideoOutputFormat)}
+          onChange={(e) => { setFormat(e.target.value as VideoOutputFormat); if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current); resultUrlRef.current = null; setResultUrl(null); }}
         >
           {support.supported.map((f) => (
             <option key={f.format} value={f.format}>
@@ -377,12 +399,14 @@ export function VideoFormatConverterTool() {
               <p style={statValueStyle}>{resultFormat === 'mp4' ? 'MP4' : 'WebM'}</p>
             </div>
             <div style={statTileStyle}>
-              <p style={statLabelStyle}>{t({ bn: 'ফাইলের নাম', en: 'File name' })}</p>
-              <p style={statValueStyle}>{resultName}</p>
+              <p style={statLabelStyle}>{t({ bn: 'আকার', en: 'Size' })}</p>
+              <p style={statValueStyle}>{file ? `${formatBytes(file.size)} → ` : ''}{formatBytes(resultSize)}</p>
             </div>
           </div>
+          <label style={{ ...labelStyle, marginTop: 12 }} htmlFor="video-convert-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+          <input id="video-convert-out-name" style={inputStyle} type="text" value={resultName} onChange={(e) => setResultName(e.target.value)} />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-            <a ref={downloadRef} href={resultUrl} download={resultName} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+            <a ref={downloadRef} href={resultUrl} download={`${sanitizeOutputBase(resultName, 'video')}.${resultFormat}`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
             {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
             <RewardedAdButton lang={lang} onFreeDownload={() => downloadRef.current?.click()} />
             <button

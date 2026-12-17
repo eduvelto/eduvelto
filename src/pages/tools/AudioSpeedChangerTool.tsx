@@ -3,8 +3,8 @@
 // PageShell (no own h1 / Breadcrumb). Engine: changeSpeedToWav()
 // in src/lib/tools/audioSpeedChanger.ts. Speed audio up or slow it
 // down between half and double speed. The pitch changes with the
-// speed, like a tape. 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// speed, like a tape.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
@@ -15,7 +15,8 @@ import {
   buildSpeedWavFilename,
   speedToSemitones,
 } from '../../lib/tools/audioSpeedChanger';
-import { assertAudioFile, formatBytes, formatSeconds } from '../../lib/tools/videoCommon';
+import { assertAudioFile, formatBytes, formatSeconds, sanitizeOutputBase } from '../../lib/tools/videoCommon';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -42,18 +43,26 @@ export function AudioSpeedChangerTool() {
   const [speed, setSpeed] = useState('1.25');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const pickRef = useRef(0);
+  const fileUrlRef = useRef<string | null>(null);
+  const [outName, setOutName] = useState('');
   const [result, setResult] = useState<SpeedResult | null>(null);
 
-  const speedNum = Number(speed);
-  const semitones = Number.isFinite(speedNum) ? speedToSemitones(speedNum) : 0;
+  const speedNum = parseLocalizedNumber(speed) ?? Number.NaN;
+  const semitones = Number.isFinite(speedNum) && speedNum > 0 ? speedToSemitones(speedNum) : 0;
 
   function clearResults(): void {
     setError(null);
     setResult(null);
   }
 
+  useEffect(() => () => {
+    if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
+  }, []);
+
   function handleFiles(files: FileList): void {
     const next = files[0] ?? null;
+    const token = ++pickRef.current;
     clearResults();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     setFileUrl(null);
@@ -70,10 +79,13 @@ export function AudioSpeedChangerTool() {
       return;
     }
     setFile(next);
-    setFileUrl(URL.createObjectURL(next));
+    const previewUrl = URL.createObjectURL(next);
+    fileUrlRef.current = previewUrl;
+    setFileUrl(previewUrl);
     decodeAudioFile(next)
-      .then((decoded) => setDuration(decoded.duration))
+      .then((decoded) => { if (token === pickRef.current) setDuration(decoded.duration); })
       .catch(() => {
+        if (token !== pickRef.current) return;
         setError(t({ bn: 'অডিওটি ডিকোড করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not decode this audio — it may be corrupt or in an unsupported format.' }));
       });
   }
@@ -84,6 +96,7 @@ export function AudioSpeedChangerTool() {
     clearResults();
     try {
       const changed = await changeSpeedToWav(file, speedNum);
+      setOutName(buildSpeedWavFilename(file.name, changed.speed));
       setResult({
         blob: changed.blob,
         name: buildSpeedWavFilename(file.name, changed.speed),
@@ -93,18 +106,14 @@ export function AudioSpeedChangerTool() {
         newSeconds: changed.newSeconds,
       });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : t({ bn: 'গতি বদলানো যায়নি।', en: 'Could not change the speed.' }),
-      );
+      setError(t({ bn: 'গতি বদলানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not change the speed — the file may be corrupt or unsupported.' }));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
+    <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }} onPaste={(e) => { if (e.clipboardData.files.length > 0) handleFiles(e.clipboardData.files); }}>
       <ToolHero
         titleBn="অডিও স্পিড চেঞ্জার"
         titleEn="Audio Speed Changer"
@@ -114,7 +123,9 @@ export function AudioSpeedChangerTool() {
       <PdfBatchLayout
         hasFile={file !== null}
         onRemoveFiles={() => {
+          pickRef.current += 1;
           if (fileUrl) URL.revokeObjectURL(fileUrl);
+          fileUrlRef.current = null;
           setFile(null);
           setFileUrl(null);
           setDuration(null);
@@ -167,24 +178,24 @@ export function AudioSpeedChangerTool() {
               step="0.05"
               value={Number.isFinite(speedNum) ? speedNum : 1}
               disabled={duration === null}
-              onChange={(e) => setSpeed(e.target.value)}
+              onChange={(e) => { setSpeed(e.target.value); setResult(null); }}
               aria-label={t({ bn: 'গতির স্লাইডার', en: 'Speed slider' })}
             />
             <input
               id="audio-speed-number"
               style={{ ...inputStyle, marginTop: 8 }}
-              type="number"
+              type="text"
               min="0.5"
               max="2"
               step="0.05"
               inputMode="decimal"
               value={speed}
               disabled={duration === null}
-              onChange={(e) => setSpeed(e.target.value)}
+              onChange={(e) => { setSpeed(e.target.value); setResult(null); }}
               aria-label={t({ bn: 'গতি (গুণ)', en: 'Speed (times)' })}
             />
             <p style={noteStyle}>
-              {Number.isFinite(speedNum)
+              {Number.isFinite(speedNum) && speedNum > 0
                 ? t({
                     bn: `${speedNum}x গতিতে পিচ ${semitones >= 0 ? '+' : ''}${semitones.toFixed(1)} সেমিটোন ${semitones >= 0 ? 'ওপরে' : 'নিচে'} যায় — গতি দ্বিগুণ হলে এক অক্টেভ ওপরে, অর্ধেক হলে এক অক্টেভ নিচে।`,
                     en: `At ${speedNum}x the pitch moves ${semitones >= 0 ? '+' : ''}${semitones.toFixed(1)} semitones ${semitones >= 0 ? 'up' : 'down'} — double speed is one octave higher, half speed is one octave lower.`,
@@ -225,8 +236,11 @@ export function AudioSpeedChangerTool() {
                 },
               ]}
             />
+            <p style={noteStyle}>{t({ bn: 'আকার: ', en: 'Size: ' })}{file ? `${formatBytes(file.size)} → ` : ''}{formatBytes(result.blob.size)}</p>
+            <label style={optionLabelStyle} htmlFor="audio-speed-out-name">{t({ bn: 'আউটপুট ফাইলের নাম', en: 'Output file name' })}</label>
+            <input id="audio-speed-out-name" style={inputStyle} type="text" value={outName} onChange={(e) => setOutName(e.target.value)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(result.name, result.blob)} />
+              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(`${sanitizeOutputBase(outName, 'audio')}.wav`, result.blob)} />
             </div>
           </div>
         ) : null}

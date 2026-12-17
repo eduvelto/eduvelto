@@ -4,10 +4,10 @@
 // Approach: decode the file with the Web Audio API, scale every
 // sample by a gain from the chosen dB change (or by the gain that
 // puts the loudest peak at -1 dBFS when normalising), then run a
-// limiter over the result: any peak that would go past the ceiling
-// is turned down, so the output never clips and crackles. The clip
-// is encoded as WAV with the shared PCM16 encoder. No dependency,
-// no upload.
+// limiter over the result: a linked gain envelope turns peaks down
+// smoothly (depth9 — the old per-sample hard clamp flat-topped loud
+// peaks and broke stereo balance). The clip is encoded as WAV with
+// the shared PCM16 encoder. No dependency.
 //
 // HONEST OUTPUT: the result is WAV, labelled WAV. Browsers can
 // decode MP3 but have no built-in MP3 encoder, so MP3 out is not
@@ -30,6 +30,13 @@ export const NORMALISE_TARGET_DBFS = -1;
 
 /** The limiter ceiling: samples are never allowed past this level. */
 export const LIMITER_CEILING = 0.999;
+
+/**
+ * Normalising never adds more than this much gain (depth9): a
+ * near-silent file (peak -80 dBFS) would otherwise get +79 dB of
+ * hiss. The result note shows the real peak reached.
+ */
+export const NORMALISE_MAX_GAIN_DB = 24;
 
 export interface VolumeOptions {
   /** Change in dB, from -12 to +12. Ignored when normalising. */
@@ -108,6 +115,9 @@ export function validateVolumeOptions(options: VolumeOptions): VolumeOptions {
   if (typeof options.normalize !== 'boolean') {
     throw new Error('normalize must be true or false');
   }
+  // Normalising ignores the dB value (as the guide says), so it is
+  // not validated in that mode.
+  if (options.normalize) return { db: Number.isFinite(options.db) ? options.db : 0, normalize: true };
   if (!Number.isFinite(options.db)) {
     throw new Error(`Volume change must be a number of dB, got ${options.db}`);
   }
@@ -141,24 +151,41 @@ export function applyVolume(
   const peakBefore = measurePeak(audio);
   let gain: number;
   if (normalize) {
-    // Scale so the loudest peak sits at -1 dBFS; silence stays silent.
-    gain = peakBefore > 0 ? dbToGain(NORMALISE_TARGET_DBFS) / peakBefore : 1;
+    // Scale so the loudest peak sits at -1 dBFS, capped so
+    // near-silence is not blasted; silence stays silent.
+    gain =
+      peakBefore > 0
+        ? Math.min(dbToGain(NORMALISE_TARGET_DBFS) / peakBefore, dbToGain(NORMALISE_MAX_GAIN_DB))
+        : 1;
   } else {
     gain = dbToGain(db);
   }
-  let clampedSamples = 0;
+  // Linked envelope limiter: one gain for all channels (stereo
+  // balance kept), instant attack so no sample passes the ceiling,
+  // ~50 ms release so neighbouring samples are turned down smoothly
+  // instead of being flat-topped at the ceiling.
+  const frames = audio.channelData[0]?.length ?? 0;
+  const release =
+    audio.sampleRate > 0 ? 1 - Math.exp(-1 / (0.05 * audio.sampleRate)) : 1;
+  const envelope = new Float32Array(frames).fill(1);
+  let env = 1;
+  let limitedFrames = 0;
+  for (let i = 0; i < frames; i++) {
+    let peak = 0;
+    for (const channel of audio.channelData) {
+      peak = Math.max(peak, Math.abs((channel[i] as number) * gain));
+    }
+    const required = peak > LIMITER_CEILING ? LIMITER_CEILING / peak : 1;
+    env = required < env ? required : env + (1 - env) * release;
+    if (env > required) env = required;
+    envelope[i] = env;
+    if (env < 1) limitedFrames++;
+  }
+  const clampedSamples = limitedFrames * audio.channelData.length;
   const channelData = audio.channelData.map((channel) => {
     const out = new Float32Array(channel.length);
     for (let i = 0; i < channel.length; i++) {
-      let sample = (channel[i] as number) * gain;
-      if (sample > LIMITER_CEILING) {
-        sample = LIMITER_CEILING;
-        clampedSamples++;
-      } else if (sample < -LIMITER_CEILING) {
-        sample = -LIMITER_CEILING;
-        clampedSamples++;
-      }
-      out[i] = sample;
+      out[i] = (channel[i] as number) * gain * (envelope[i] as number);
     }
     return out;
   });

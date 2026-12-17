@@ -81,7 +81,7 @@ describe('resolveOutputFormat', () => {
 describe('buildConvertedFilename', () => {
   it('keeps the honest extension for the chosen format', () => {
     expect(buildConvertedFilename('clip.mov', 'webm')).toBe('clip-converted.webm');
-    expect(buildConvertedFilename('clip.mov', 'mp4')).toBe('clip.mp4');
+    expect(buildConvertedFilename('clip.mov', 'mp4')).toBe('clip-converted.mp4'); // depth9 suffix like WebM
     expect(buildConvertedFilename('clip', 'webm')).toBe('clip-converted.webm');
   });
 });

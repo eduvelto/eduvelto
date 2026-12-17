@@ -73,7 +73,7 @@ describe('VideoFormatConverterTool rendered HTML', () => {
   it('empty state shows no download link or converted result', async () => {
     const html = await renderTool();
     expect(html).not.toContain('ডাউনলোড করুন');
-    expect(html).not.toContain('.webm');
+    expect(html).not.toContain('download='); // depth9: accept lists .webm extension
     expect(html).not.toContain('<video');
   });
 
