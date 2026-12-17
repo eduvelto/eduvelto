@@ -489,20 +489,67 @@ export function wordFrequencies(text: string, limit = 10): Array<{ word: string;
 // Slug Generator
 // ---------------------------------------------------------------------------
 
+export interface SlugOptions {
+  separator?: '-' | '_';
+  /** 0 / undefined = no limit. Cuts at a separator boundary when possible. */
+  maxLength?: number;
+  /** Drop common English/Bangla function words (opt-in; never empties the slug). */
+  removeStopwords?: boolean;
+}
+
+const SLUG_STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'by', 'at', 'from',
+  'এবং', 'ও', 'এর', 'তে', 'থেকে', 'জন্য',
+]);
+
+const LATIN_FOLD: Record<string, string> = {
+  ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', đ: 'd', ð: 'd', ł: 'l', þ: 'th',
+};
+
+/** Fold Latin diacritics (café → cafe) without touching Bangla marks. */
+function foldLatin(text: string): string {
+  let out = '';
+  for (const ch of text) {
+    const lower = ch.toLowerCase();
+    if (LATIN_FOLD[lower]) { out += LATIN_FOLD[lower]; continue; }
+    const parts = [...ch.normalize('NFD')];
+    if (parts.length > 1 && /^[A-Za-z]$/.test(parts[0])) out += parts[0];
+    else out += ch;
+  }
+  return out;
+}
+
 /**
  * Title → URL-friendly slug. Bangla-aware: Bangla letters are kept
- * (valid in URLs, percent-encoded by browsers); Latin letters are
- * lowercased; spaces become hyphens; punctuation is dropped.
+ * as-is (valid in URLs, percent-encoded by browsers — they are NOT
+ * transliterated); Latin letters are lowercased and diacritics folded;
+ * spaces and underscores become the separator; punctuation is dropped.
  */
-export function generateSlug(title: string): string {
-  const slug = title
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, '')
-    .replace(/[\s_]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
+export function generateSlug(title: string, options?: SlugOptions): string {
+  const sep = options?.separator ?? '-';
+  let words = foldLatin(title.trim().toLowerCase())
+    .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
+    .split(/[\s_-]+/u)
+    .filter(Boolean);
+  if (options?.removeStopwords && words.length > 1) {
+    const kept = words.filter((w) => !SLUG_STOPWORDS.has(w));
+    if (kept.length > 0) words = kept;
+  }
+  let slug = words.join(sep);
+  const max = options?.maxLength ?? 0;
+  if (max > 0 && [...slug].length > max) {
+    slug = [...slug].slice(0, max).join('');
+    const cut = slug.lastIndexOf(sep);
+    if (cut > 0) slug = slug.slice(0, cut);
+    slug = slug.replace(new RegExp(`^\\${sep}+|\\${sep}+$`, 'g'), '');
+  }
   return slug;
+}
+
+/** Bulk mode: one slug per input line, blank lines stay blank (aligned). */
+export function generateSlugs(text: string, options?: SlugOptions): string[] {
+  if (text === '') return [];
+  return text.split('\n').map((line) => (line.trim() === '' ? '' : generateSlug(line, options)));
 }
 
 // ---------------------------------------------------------------------------
